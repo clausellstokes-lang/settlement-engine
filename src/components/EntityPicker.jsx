@@ -41,7 +41,7 @@ const PURPLE = swatch['#7C3AED'];
 export function missingReferenceLabel(refId) {
   const value = String(refId || '');
   if (value.startsWith('custom:')) return 'Deleted custom item';
-  if (value.startsWith('prebuilt:')) return 'Missing catalog item';
+  if (value.startsWith('prebuilt:')) return 'Missing catalogue item';
   return 'Missing linked item';
 }
 

@@ -48,7 +48,7 @@ const LAYER_COMMANDS = [
   ['forests', 'forests'],
   ['labels', 'labels'],
   ['markers', 'markers'],
-  ['travelers', 'the travelers lens'],
+  ['travelers', 'the travellers lens'],
   ['warFaith', 'the war & faith glyphs'],
   ['regionalImpacts', 'regional impacts'],
 ];

@@ -1,4 +1,186 @@
-# FIXES 2: STATE (a builder of the twenty-third chair)
+# SPELLING 1: STATE (a builder of the twenty-third chair, successor of FIXES 2 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 17:09 UTC on 2026-12-19 (the owner: "Do British spelling
+everywhere"; THE CHAIR'S RULING: one spelling, the British one, Oxford forms, the -ize ending kept, in every word a
+person reads; the American spelling ordered to FIXES 2 is struck). Read in at 17:12 UTC: the lane stood at
+`3fd49673dfdc`, START-SUCCESSOR.txt sha256 matched. Written 17:24 UTC; closed at its line at 18:04 UTC.
+
+## PUSHES
+
+| unit | sha | what |
+|---|---|---|
+| (M19) | `50766d2305f39dc80220a2dde8e16ba398fc9975` | the nineteenth merge taken by a fast forward (a plain merge), alone |
+| (S0) | `6c1ca1f5f9e0da1691cc88fdf85c272984956216` | THE MEASURE `SPELLING-MEASURE.md` and every place `SPELLING-PLACES.txt` beside this file; THE TABLE `tests/lint/oneSpelling.table.json` |
+| (S1a) | `ffac01e3badfbcc879b2bca52a36c537e97a068d` | the site's own lines, part 1: 80 places in 41 files (`SPELLING-ROWS-S1A.md`, old beside new), the Guide and About among them; 24 cases moved with a note naming the ruling, two stored word lists edited by hand (not re-recorded) |
+| (S2) | `538ac20029dfa665fe0e67c6e60d5a3d39377371` | money, legal text, sign-in and consent, by spelling alone: the Privacy page "we honor it" to "we honour it" twice (`src/components/legal/PrivacyPage.jsx`:72, :105, its character pin `tests/copy/pins/legal-privacy.txt` edited by hand, no version bump); the Pricing page "The living Realm (advance time, neighbors)" to "neighbours" (`src/copy/pricingPage.js`:149, which the one list's register already held in British); the First Hundred page "no chair and no license" to "licence", the noun (`src/components/founders/FirstHundredPage.jsx`:67, its pin in `tests/copy/wordsBuildC.pins.test.js` moved with a note) |
+| STATE | `87fddf904f83c1737e7998cf8db7464771f617dd` | the RESUME PLAN after (S2) |
+| CLOSE | this push | SPELLING 1 closed at its line: STATE whole, the chair's rulings of about 17:35 UTC written in, the RESUME PLAN current |
+
+## THE CHAIR'S RULINGS ON THE MEASURE (Z-32 point 4 of the chair's file, about 17:35 UTC; they bind the successor)
+
+(a) A label that is also a stored value: the label "Defense" is printed "Defence"; the stored category "Defense" stays
+letter for letter wherever it is a value. (b) THE RULE OF STORED WORDS: a word a saved town, a stored row, a share, the
+server or custom content's schema holds or matches stays letter for letter, never renamed, never aliased at load; its
+printed form turns British only at a print step that leaves the key untouched both ways; THE BUILDER COUNTS THOSE PRINT
+STEPS FIRST AND SENDS THE COUNTS BY MESSAGE. (c) A name met only in the source (one name in several files; a
+description that keys its own table) changes in every place together, one commit per name; a generated file only by
+the project's own script; the case proves every pair still meets. (d) A string the readers' pages or the server match
+changes only in its own commit, every place together, security cases green before and after, read by the chair before
+it merges; or it is left and listed. (e) THE ONE SPELLING IS ONE: an -ise form a person reads becomes -ize where it is
+not a stored word; words -ise in every spelling stay; analyse and paralyse keep -yse. (f) FOR STRIKING: toward and
+afterward become towards and afterwards; draft animals become draught animals; a written draft stays. (g) No edge
+bundle is built (FOR THE OWNER); the engine bundle's replay case is red on merge 19 already (three of seven).
+
+## THE CHAIR'S RULINGS BY MESSAGE AFTER THE CLOSE (18:08 UTC, verbatim; with the chair's restatement of 18:11 UTC)
+
+THE CHAIR'S RESTATEMENT, 18:11 UTC (it governs where section (a) below differs): the stored "Defense" stays letter for
+letter wherever code reads it, the battery's view key 'Systems/Defense' included; only the word printed for a person
+changes, through one print-step map, so the forty places that read the key do not move. The one list's rule: yes, as
+asked. SPELLING 1's choices for striking stand unless the owner strikes them.
+
+THE CHAIR'S MESSAGE OF 18:08 UTC, VERBATIM:
+
+> From the chair, 18:08 UTC. (S2) 538ac20029 READ, the chair's own reading of money and legal lines: four lines, each
+> changed by its spelling alone (licence the noun; honour twice on the Privacy page, its character pin edited by hand
+> with no version bump; neighbours in Pricing's row). STANDS.
+>
+> THE TWO STOPS, RULED:
+>
+> (a) "Defense": the stored category stays "Defense" letter for letter, in every save, every catalogue row and every
+> comparison (the three places your measure named, and any other). Where it is PRINTED as a word a person reads, it
+> prints "Defence", through ONE print-step map keyed by the stored value, used at every place it prints (the dossier's
+> pages, the readers' pages and the preview alike, since they share the drawing). No save, no served answer and no
+> stored list changes. A case, red first on your lane's tree: the printed label reads "Defence" at each place it
+> prints, and each comparison still reads the stored "Defense" (a plant: the map taken out, the case goes red; sha256
+> equal after). If a place prints it from served data that you cannot reach by the one map without touching a server
+> file, STOP and send me the place by message.
+>
+> (b) The one list's rule "british": YES, as you asked. It narrows to the -ise forms (the -ize ending is kept; the
+> owner may strike that); the -our and -re rows leave its register with a note naming the owner's word of about 17:00
+> UTC; the case of the one spelling, (S4), takes the American side and is the rule from now on. That is a rule
+> re-aimed by the owner's order, not weakened: say so in STATE, and keep the -ise arm green with its plant.
+>
+> Each its own push, as your plan says; then (S1b), (S3), (S4), pictures, in your plan's order. The goldens, fixtures,
+> the landing fixture and the edge bundles are not re-recorded; each red goes by name FOR THE OWNER'S SIGNING.
+
+The legal pin named in (S2) is a literal text file (`tests/copy/pins/legal-privacy.txt`, compared character for
+character by `tests/copy/legalTextPin.test.jsx`), not a hash.
+
+## (a) MEASURED, NOT BUILT: THE LABEL "Defense" IS ALSO A VIEW'S KEY (SUPERSEDED IN PART BY THE CHAIR'S 18:11 RESTATEMENT: the key 'Systems/Defense' and the reads of it stay; only the printed word moves, through one map)
+
+The four label places are `src/components/OutputContainer.jsx`:162 (the tab), `src/components/HowToUse.jsx`:372 (the
+Guide's list), `src/components/new/SummaryTab.jsx`:237 (a tile), `src/components/new/tabs/OverviewTab.jsx`:275 (a
+status row). `SummaryTab.jsx`:147 and `dailyLifeLogic.js`:99 are lists of the stored category: they stay. BUT the
+rendered dossier is read by the coherence battery as views keyed `'Group/Tab'` from the printed tab label, and by the
+printed status row: `src/domain/coherence/pageCensusFindings.js`:232 reads `V('Systems/Defense')` and :393 reads
+`OV.indexOf('Defense')` (the Overview's status row label, not the category). Turning the labels alone would leave that
+battery reading nothing for Defence, silently. So (a) is ONE COMMIT, every place together: the four labels; the two
+reads in `pageCensusFindings.js` (to `'Systems/Defence'` and `'Defence'`); and the cases and page laws keyed by the
+view: `tests/components/dossierPhoneFloorAllViews.test.jsx` (6), `tests/domain/bar6DefDeskGuards.test.js` (1),
+`tests/domain/coherence/pageCensusFindings.test.js` (15), `tests/domain/coherence/vocabularyPageFindings.test.js`
+(6), `tests/helpers/pageLaws/law13K.mjs`, `law15K.mjs`, `law8.mjs`, `law9.mjs`, `pageC.mjs`, `pageK.mjs`; then the
+cases that name the tab or the tile by its words (`git grep -n "'Defense'" tests` and read each: a category stays).
+Run each by name. (The same holds for "Rumors & News", already moved in (S1a) with its page laws and floor keys.)
+
+## THE STOP (sent to the chair with the counts; nothing of it changed until the chair rules)
+
+The list stands in `SPELLING-MEASURE.md`, section THE STOP: on the site's own lines the section label "Defense" (also
+an institution's stored category); on a settlement's page 96 strings (catalogue names a saved town stores and the forge
+matches on, and descriptions that key their own variant tables).
+
+
+## HELD: LINES BANKED BY A GUARD'S REGISTER (the chair's earlier ruling on FIXES 2's iii-39 and iv-36 kind: NOT NOW)
+
+Each of these lines stands in a guard's register by its literal or its hash; a British form would leave the row
+stale, so the register would have to change. Kept American until the chair rules:
+
+- `src/components/compendium/CatalogTabs.jsx`:43 "Monsters are rumor." (presumedThings.widened register)
+- `src/components/surveyor/CorpusFactoryPanel.jsx`:137 "a harbor-master" (presumedThings.widened register)
+- `src/components/howto/LivingWorldTab.jsx`:188 "no formal defenses", "some defenses" (presumedThings.widened register)
+- `src/components/new/dailyLifeLogic.js`:191 "economic center", :219 "There are defenses", :220 "minimal defenses"
+  (presumedThings.widened register; the census ledger DAILY_LIFE_CONTEXT keyed by the line's text)
+- `src/components/howto/AboutManifesto.jsx`:153 "as neighbors", :197 "your neighbors", :201 "an armorer"
+  (presumedThings.widened register, rows smith and house: tannery, by hash)
+
+## CHOICES MADE, FOR STRIKING
+
+1. "toward" and "afterward" are kept: a choice of word, not of spelling.
+2. "specialty" becomes "speciality" (the Oxford British form), as a word the ruling does not name.
+3. The command palette's map-lens words ("the travellers lens") move with the site; two cases that type the
+   American word to find it now type the British one.
+4. Out of reach: the map's pages (`src/components/map/`, tabled), the look's sample pages (not served), `public/map/`
+   and `public/landing-maps/`.
+
+## FOR THE OWNER
+
+- Under `supabase/` (never touched): 449 places, almost all in the four edge bundles built from `src/`, and 8 in the
+  functions' own lines (`SPELLING-MEASURE.md`, OUT OF REACH). A change to a bundled source leaves its bundle stale
+  until the owner rebuilds it.
+
+## FOR THE CHAIR'S READING
+
+- (S2), its own commit: the four lines in the PUSHES table, each changed by its spelling alone. The sign-in box and
+  the consent lines hold no American form outside the by-meaning words ("check your password", "Check your Library",
+  "a working draft"), which stay.
+
+## THE ONE LIST'S RULE "british" (a STOP sent to the chair)
+
+`tests/lint/oneList.walker.test.js` (T-49 point 4, THE ONE LIST) holds a rule `british` that forbids neighbour,
+colour, favour, behaviour, honour, centre (and the -ise forms normalis, organis, recognis), with 31 register rows in
+`tests/lint/oneList.register.json`. The owner's word of 2026-12-19 reverses it. Since (S1a) it is red by name: 17
+British lines and one count. THE ASK: narrow the rule to the -ise forms (the -ize ending is kept) and take out the
+register's rows for the -our and -re words; the case of the one spelling (S4) takes the American side. Not built
+until the chair rules.
+
+## FOR THE MERGER
+
+- (S0) adds files alone. The case of the one spelling, (S4), is the merger's check: after a meeting is resolved, its
+  reds name each place to put in British.
+
+## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+1. `git fetch origin lane/fixes-2-2026-12-19`, stand at its tip. Read COMMON (four files on `lane/chair-2026-11-08`),
+   the seating message of SPELLING 1 (the chair's word of 17:09 UTC on 2026-12-19; filed under
+   `docs/chair/2026-12-18/twenty-third/seats/` on the record if the chair filed it), Z-30 and every later entry naming
+   SPELLING or FIXES 2, and this file.
+2. THE ORDER: (M19), (S0), (S1a), (S2) DONE. SPELLING 1 CLOSED AT ITS LINE. NEXT, IN THIS ORDER, each its own
+   push, every case that pins a moved word moved with a note naming the ruling, a message to the chair a push:
+   (i) THE ONE LIST'S RULE `british`: a STOP sent at the close; read the chair's file for its ruling (search "one list"
+       or "oneList" in entries after Z-32), build what it rules. Until then `tests/lint/oneList.walker.test.js` stays
+       red by name (17 lines and one count since (S1a)).
+   (ii) (a), the printed word "Defense" to "Defence" through ONE print-step map keyed by the stored value, as the
+       chair ruled at 18:08 and restated at 18:11 (the view key and the comparisons stay), with its case and plant.
+   (iii) (e), the -ise forms a person reads to -ize: measure them first with the walker (the `forms` of the table
+       hold only the American side; add a scan for organis, recognis, realis, apologis, emphasis(e), favouris and the
+       like over the same reach), never a stored word; the one list's rule already forbids normalis, organis, recognis.
+   (iv) (f), towards, afterwards, draught animals: a choice for striking; build it with (S3).
+   (v) THE HELD lines (section HELD) once the chair rules on a guard's register rows.
+   (vi) (S3) a settlement's page: FIRST count the print steps of (b) (stored words whose printed form could turn
+       British at a print step) and send the counts by message; then the places of `SPELLING-PLACES.txt`
+       SETTLEMENT_PAGE / TO CHANGE and BY MEANING (licence the noun, practise the verb, storey a floor; story, a written
+       draft, check, a computer's program stay), never a STOP string (rule (b)); a name met only in the source (rule
+       (c)) one commit per name, every place together; generated prose files only through their sources under
+       `docs/content/` and `npm run gen:dossier-prose`; a string the readers' pages or the server match (rule (d)) in
+       its own commit with the security cases green before and after. Goldens, fixtures, the landing fixture
+       (`src/components/home/landingFixture.js`, compared to the forge by `tests/build/landingFixtureForgeRoad.test.js`)
+       and the edge bundles are not re-recorded: each red by name FOR THE OWNER'S SIGNING. The scratch walker and
+       applier of SPELLING 1 are lost with its container; `SPELLING-PLACES.txt` holds every place by line at
+       `50766d2305f3` (re-measure on the tip before building).
+   (vii) (S4) THE CASE `tests/lint/oneSpelling.walker.test.js`: read `tests/lint/oneSpelling.table.json` (`forms`);
+       walk string literals, templates and JSX text with the TypeScript parser (as `scripts/lib/style-law-scan.mjs`
+       `extractUnits` does, but keeping one-word strings) over `src/` outside `src/components/map/`, the sample pages
+       and `supabase/`; out of its reach by rule: a key-shaped string (one lower-case token with no space), a word
+       joined to code (`a.b`, `a:b`, `a_b`, or `a-b` in a string with no space), a string of CSS or markup; every other
+       hit is a row of a shrink-only register (the STOP list and the HELD lines, each naming its keeper and its
+       ruling); red first on `50766d2305f3`, a plant run in memory, the file's sha256 equal after.
+   (viii) Pictures, merge 19 `50766d2305f3` beside the tip, at 1440 and 390, device scale 1: the Compendium's front
+       page, a settlement's page where words changed, the Guide, the Pricing page and the sign-in box, with three-times
+       crops of a changed word; under `docs/chair/2026-12-18/twenty-third/fixes-2/pictures/`.
+   (ix) One line "DONE" with the tip.
+3. The places: `SPELLING-PLACES.txt` (buckets TO CHANGE and BY MEANING). The STOP list is never changed until ruled.
+4. Run cases by name through `sh scripts/gate-tail.sh` with `--maxWorkers=3`; `npm ci` first; never through a pipe.
+
+# FIXES 2 (CLOSED): ITS RECORD, KEPT BELOW SPELLING 1's STATE
 
 Lane `lane/fixes-2-2026-12-19`, made at the seventeenth merge `e194d5ee4a664675130be0dfd1dfc492131a8cfe`. The table built
 from is FIXES.md at `46e94ce556223b12da93b9c1a4da7dac0877f952` on `lane/census-2026-12-19` (never changed here). Start
@@ -96,7 +278,7 @@ the changed lines), `pictures/iv-create-basic-*`, `pictures/iv-go-to-dialog-*` (
 
 - The test pins named above, re-aimed to the new spoken names.
 
-## FAILS ON THE BASE TOO
+## FAILS ON THE BASE TOO (FIXES 2's list; SPELLING 1 adds, red on `6c1ca1f5f9e0` alike: `tests/components/libraryMobile.test.jsx` two arms; `tests/copy/wordsBuildC.pins.test.js` one arm, a DestroySettlementControl hash; `tests/lint/presumedThings.walker.test.js` the institutionFit "Harbour master's office" rows; `tests/lint/guideControls.guard.test.js` "Manage gallery")
 
 - `tests/lint/presumedThings.walker.test.js`: two fresh literals in `src/domain/townEdit/institutionFit.js` ("Harbour
   master's office"), red on `e194d5ee` alike, not this lane's.
@@ -109,7 +291,7 @@ the changed lines), `pictures/iv-create-basic-*`, `pictures/iv-go-to-dialog-*` (
 - `src/components/HowToUse.jsx`: three lines (270, 344, 370) take a curly apostrophe; EDIT TABS 7's unit (c2) changed
   the Guide's line on sharing in the same file, on other lines.
 
-## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+## FIXES 2's OWN RESUME PLAN (history; SPELLING 1's plan above governs)
 
 1. `git fetch origin lane/fixes-2-2026-12-19` and stand at its tip. Read COMMON (the four files on the chair's record),
    the start file, the chair's file from Z-24 on (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`

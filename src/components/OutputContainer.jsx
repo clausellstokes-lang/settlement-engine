@@ -63,7 +63,7 @@ const TableView = lazy(() => import('./TableView.jsx'));
 // (§777's survivor). The band is a sibling leaf; the drawer stays lazy inside.
 const PublicSimulationBand = lazy(() => import('./dossier/PublicSimulationBand.jsx'));
 const DossierSearchBar = lazy(() => import('./dossier/DossierSearchBar.jsx')); // X-19b: the dossier search (bar + results), both lazy
-const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened
+const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); const TownAddingPage = lazy(() => import('./townPages/TownAddingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened // TOWN PAGES 1: an adding page, its chunk loaded only when opened
 // STRIP-1 (owner ruling, ODQ §725): the legacy settlement-map tab is GONE from the
 // product. The dossier's tab set is Summary / Systems / World / Notes — there is no
 // fifth Map tab, no MapTabShell specifier, and no map body to keep off first paint.
@@ -72,7 +72,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8)
+import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 
@@ -242,7 +242,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null, barWord = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && editKit.editing ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page in Edit mode alone
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -565,7 +565,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // only while a stress entry is active, for the DM alone (its cast names who exploits and who is
   // blamed), painted with the criminal mark. The presence read stays inline: the page's composer
   // is lazy-only.
-  const hasCrisisTab = !playerView && !publicDossier && [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)));
+  const crisisMarkShown = useAddMarkShown(townDoor); const hasCrisisTab = !playerView && !publicDossier && (crisisMarkShown || [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)))); // TOWN PAGES 3: listed for the maker with no crisis, by the plus mark's one reading
   const allTabs = [...baseTabs,
     ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', tone: CRISIS_TONE }] : []),
     // Plot Hooks — a Summary sub-tab (spec §8); shown only when the settlement
@@ -591,7 +591,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
-    { id:'rumors', label:'Rumors & News' },
+    { id:'rumors', label:'Rumours & News' },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
@@ -883,7 +883,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--sem-page-bg)', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
+      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--dossier-ground-paint, var(--sem-page-bg))', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
@@ -937,11 +937,11 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
-        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>
-        <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
-          tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />
+        {!addingKind && <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>}
+        {!addingKind && <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
+          tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />}
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
-        <div style={{ position: 'relative', minHeight: 300, background: 'var(--sem-page-bg)' }}>
+        <div style={{ position: 'relative', minHeight: 300, background: 'var(--dossier-ground-paint, var(--sem-page-bg))' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
               Banner targeting:
                 • Thesis (identity-level prose) lives only on Summary & Overview —
@@ -1035,7 +1035,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 {searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ pinnedIds, onTogglePin, canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
-                ) : renderTab()}
+                ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => setTownAdding(null)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>
               </div>
             </FeatureErrorBoundary>

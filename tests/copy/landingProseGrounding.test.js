@@ -247,7 +247,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     expect(byLabel.route.startsWith('road ·'), 'the fixture route is no longer the road').toBe(true);
     expect(timber).toBe('Timber: present but depleted.');
     expect(byLabel.resource).toMatch(/^mountain_timber · present but depleted/);
-    expect(smith).toBe('Blacksmith: one, favored by the terrain and nearby resources.');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(smith).toBe('Blacksmith: one, favoured by the terrain and nearby resources.');
     expect(byLabel.institution).toMatch(/^blacksmith · selected/);
     expect(byLabel.institution).toContain('nearby resources + terrain');
     const receipts = fixture.voice.receipts.map((r) => r.text.toLowerCase()).join(' | ');
@@ -274,7 +275,8 @@ describe('the landing prose quotes the fixture it is about', () => {
     // The chronicle beside the realm map is region-scoped; the advance card is
     // town-scoped. The line exists to keep a reader from reading one as the other.
     // RE-WORDED (the strict pass, unit A, ruled line 27): "Meanwhile, the neighbors." names the region's card.
-    expect(landing.realm.regionLine).toBe('Meanwhile, the neighbors.');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(landing.realm.regionLine).toBe('Meanwhile, the neighbours.');
     const regionNames = fixture.realm.chronicle.map((entry) => entry.text).join(' ');
     const neighbourNamed = fixture.realm.neighbors.some((n) => regionNames.includes(n.name));
     expect(

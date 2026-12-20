@@ -24,21 +24,6 @@ afterEach(cleanup);
 /** A colour as jsdom serializes it in an inline style. */
 const asDrawn = (colour) => { const el = document.createElement('i'); el.style.color = colour; return el.style.color; };
 
-/**
- * THE SHEET'S OWN CLOSE IS THE EXPORT SHEET'S VERB (LOOK SITE 3, F4; LOOK SITE 2's owed point 5; the form of
- * `ExportSheet.jsx` at `42b4666f83ed`): a word underlined, no box, no ground at rest or under the pointer, in the
- * band's own gold so it reads on the dark band, at the verb's weight; the shared button's target floor kept.
- */
-function expectSheetVerb(close) {
-  expect(close.style.getPropertyValue('--sf-btn-bg'), 'no ground').toBe('transparent');
-  expect(close.style.getPropertyValue('--sf-btn-hover-bg'), 'no ground under the pointer').toBe('transparent');
-  expect(close.style.border, 'no box').toContain('transparent');
-  expect(close.style.textDecorationLine || close.style.textDecoration, 'the verb is underlined').toContain('underline');
-  expect(close.style.fontWeight, 'the verb\'s weight').toBe('700');
-  expect(close.style.color, 'the band\'s own gold').toBe(asDrawn(GOLD));
-  expect(Number.parseFloat(close.style.minHeight), 'the target floor kept').toBeGreaterThanOrEqual(40);
-}
-
 /** A control that prints its word: the word visible, the spoken name the old one, no drawn icon, no glyph. */
 function expectWord(button, word, name) {
   expect(button.getAttribute('aria-label') || button.textContent).toBe(name);
@@ -114,8 +99,15 @@ describe('the sign-in\'s sheet: Close', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  test('the close is the export sheet\'s verb, in the band\'s gold', () => {
+  // MOVED BY FIXES 5, unit (SG) (the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to its boxes and
+  // regular buttons. That is the only place it's allowed to be geometric"; the twenty-third chair's word of 18:47 UTC: "Close" in
+  // its box): the close is a regular button in its box, in the band's gold, no underline; the target floor kept.
+  test('the close is a regular button in its box, in the band\'s gold', () => {
     render(<AuthModal onClose={vi.fn()} />);
-    expectSheetVerb(within(screen.getByRole('dialog')).getByRole('button', { name: t('common.close') }));
+    const close = within(screen.getByRole('dialog')).getByRole('button', { name: t('common.close') });
+    expect(close.style.border, 'its box: a line of the band\'s gold').toBe(`1px solid ${asDrawn(GOLD)}`);
+    expect(close.style.textDecorationLine || close.style.textDecoration || '', 'no underline').not.toContain('underline');
+    expect(close.style.color, 'the band\'s own gold').toBe(asDrawn(GOLD));
+    expect(Number.parseFloat(close.style.minHeight), 'the target floor kept').toBeGreaterThanOrEqual(40);
   });
 });

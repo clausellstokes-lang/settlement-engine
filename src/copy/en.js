@@ -825,7 +825,7 @@ export const en = Object.freeze({
       },
       monsterThreat: {
         title: 'Regional threat',
-        body: 'Set how near the monsters are. In a safe heartland they are rumors; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
+        body: 'Set how near the monsters are. In a safe heartland they are rumours; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
       },
       magicLevel: {
         title: 'Magic in the world?',

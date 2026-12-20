@@ -362,7 +362,10 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
   const Long = () => <div className="lk-page"><Heads n={5} /><details id="hand-fold"><summary>Fold</summary><section><SectionHead id="hand-head-5">Head f</SectionHead></section></details></div>;
   beforeAll(() => { Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, get: () => 6000 }); });
 
-  test('R4 · the current section\'s entry is marked as the reader scrolls, in the names\' ink, bold (the one form)', async () => {
+  // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all", and the
+  // twenty-third chair's order: "The current section gets NO visible mark"): the current entry is still marked as the reader scrolls
+  // (`aria-current`, the select's value), and the sheet draws nothing for it; it was the names' ink, bold
+  test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), and the sheet draws no visible mark for it', async () => {
     places(LONG);
     const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={5} /></div></SectionList>);
     await scrollTo(0);
@@ -378,8 +381,8 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
       await scrollTo(0);
       expect(current(), `the fifth head at ${top}`).toEqual([want]);
     }
-    expect(block('.lk-sl-list a[aria-current]')).toBe(' color: var(--_ink); font-weight: 700; ');
-    // anchored: the sheet is read whole; its one mark (the ink and the weight) is asserted on the line above
+    expect(CSS, 'no rule of the sheet names the current entry').not.toMatch(/a\[aria-current\]/);
+    // anchored: the sheet is read whole; no mark for the current entry (asserted on the line above)
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|box-shadow: (?!none)|border-radius: (?!0)/i);
   });
 

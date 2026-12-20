@@ -1,12 +1,303 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 19: STATE (kept current at every push; FIFTH JOIN 18's and earlier sections below are left as they were)
+
+Seat: FIFTH JOIN 19, a joiner (SECURITY CLASS) of the TWENTY-FOURTH chair (session_01ACmDYWor3EuP2bx3xG75fL). Session:
+session_01ACmDYaoJfAhPa92C85wkNW. Seated 2026-12-19 by the chair's order of 23:19 UTC at the lane's tip
+`e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (checkout equal, read by name; no newer commit); start file
+`prompts/START-SUCCESSOR.txt` on the record at `e0b6f71c882a`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
+track), Z-33 to Z-35 and AA-1. This seat merges and reads; it writes no cure, takes no picture and moves no word.
+
+## THE TOWN MERGE, THREE LANES (the chair's order of 01:57 UTC and its rulings of 02:09 UTC, 02:51 UTC and about 04:05 UTC on 2026-12-20; AA-1 point 9, AA-3 points 6 to 9): made upon `c8a56b8eba371f1ec128360069815f864297a644` (merge 21 with its STATE)
+
+Each lane read by name first; each named sha merged, never a tip; each equal to its lane's tip at reading.
+
+A FIRST TRY STOPPED (01:59 UTC): the house's step met in two files (`CatalogTabs.jsx`, `compendiumGrammar.test.jsx`, one
+line each). The meeting was false: this clone was shallow (`git rev-parse --is-shallow-repository` printed true), and
+`git merge-base --all` printed a second, older ancestor (`3dec08d47583`) beside the true one. The merge was aborted, nothing
+settled. After `git fetch --unshallow origin` each step's `git merge-base --all HEAD <sha>` printed exactly the chair's
+ancestors before it was merged.
+
+| n | lane | sha merged | ancestors checked | merge commit | tree, EQUAL to the chair's trial | meetings |
+|---|---|---|---|---|---|---|
+| T (1) | `lane/town-house-2026-12-18` | `792a7dd090e4ec72bb2a290b2ce35a997b1ee56f` | `21c6c501ebfd` | `e62b7c84afd93c7313d93fa4c4fe69057c011a3e` | `75551528172aa3ad4dc7f8a719b84e6294a5bd21` | NONE |
+| T (2) | `lane/town-pages-2026-12-19` | `f55417f997917629eddf7aabc0226f0a44555d44` | `627ea8a07a60`, `c6a8740e11d9`, `a9a4f6122ce7` | `4a37d8e982f0f916dcb099fa06a5d3a70409e361` | `12a144e05c9bc311267048993d8bcd187ad7dde5` | TWO, the ruled ones, settled by the chair's lines (both sides kept): `src/components/OutputContainer.jsx` (the function head: its first line as the combined copy has it, its second as the pages' lane has it); `src/components/organic/DossierRail.jsx` (the SectionList line as the combined copy has it) |
+| T (3) | `lane/town-weight-2026-12-18` | `b958f360e5ebd61e8b77d6a506b9676e0602a9c7` | `f3ae7b029160`, `5781ffbb15d4` | `afa7f4c78a4a6974bdfbd506ed356b62dc6aa73e` | `e1414eea3860766b192bd0f3663493f8494ac52f` | NONE |
+
+THE GUARDED PATHS, `git diff --stat c8a56b8eba37 afa7f4c78a4a` on `tests/security`, `supabase`, `src/components/auth` and
+`src/components/AuthModal.jsx`: EXACTLY THE SIX the chair names, all under `tests/security`: one census row each in
+`editTabsNpcsSecretEye` and `houseDescReadCensus`, and four new case files, `townPagesOneDoor`, `townPagesPersonOneDoor`,
+`townPagesConnectionsReaders.pglite`, `townPagesSecretLineReaders.pglite`. Nothing under `supabase`, nothing of the sign-in.
+
+FIRST, BY NAME, those six: 19 cases, 18 passed; the one red `houseDescReadCensus`'s pinned total (the known one; its figure
+21, merge 21's 20, the pin 19).
+
+THE ONE SECURITY RUN on the tree `e1414eea3860`, `tests/security` whole in three shards, each `--maxWorkers=1`, ONE SHARD
+AT A TIME (02:10 to 03:55 UTC on 2026-12-20); no worker lost:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 98: 96 passed, 2 red | 1,124: 1,122 passed, 2 red | `playerFilesAtRest` 1 (known); `ledgerLeakCriminalIncome` LL-12 1 (ruled, below) |
+| 2/3 | 97: 96 passed, 1 red | 1,137: 1,136 passed, 1 red | `houseDescReadCensus` 1 (known) |
+| 3/3 | 97: 96 passed, 1 skipped | 1,355: 1,354 passed, 1 skipped | none |
+| sum | 292 | 3,616: 3,612 passed, 1 skipped, 3 red | EACH KNOWN OR RULED |
+
+THE REDS, BY NAME:
+- `tests/security/playerFilesAtRest.test.js` (f), the census with its count pin: known, held for the owner.
+- `tests/security/houseDescReadCensus.test.js`, the census's pinned total: known, held for the owner (21 against 19).
+- `tests/security/ledgerLeakCriminalIncome.test.js` > "LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader's
+  own birth > at rest the reader's page serves no row the hidden guild labels (live, the frozen copy, a fresh share)": a
+  stored figure, held for the owner's one signing by the chair's ruling of 02:51 UTC. Old `[24, 16, 13, 10, 7, 6, 5, 5, 5,
+  5, 4]`, new `[31, 19, 12, 11, 10, 9, 8]`.
+
+THE TOWN LANES' OWN CASES: the 52 case files the town merge adds or changes outside `tests/security`: 430 cases, 426
+passed, 4 red, two files, each run alone with one worker on the trees before and after the weight's step. Both RULED for
+the list to fix afterwards (below).
+
+BY NAME AFTER THE MERGE: `npm run lint` exit 0; `npm run build` exit 0. THE FIRST PAINT (the js and css files
+`dist/index.html` names, raw bytes summed; 9 files): merge 21 1,348,683; the town merge 1,348,829: 146 bytes MORE, FOR THE
+OWNER'S ONE SIGNING, no ceiling raised. THE GOLDEN MASTER's rows at the weight's step (the weight's STATE: 50 rows): FOR THE
+OWNER'S ONE SIGNING; not run here, nothing re-recorded. The weight's build guards, `docCounts`, `oneList.walker`,
+`densityCreateBoundary.walker` and `ruinFilterRoster.walker`: known by the chair's list, not run again here.
+
+## FOR THE LIST TO FIX AFTERWARDS (the town merge; the chair's ruling of about 04:05 UTC: the fast track, no case changed)
+
+- `tests/domain/townEdit/weightSeam.test.js` (the pages' lane), GREEN before the weight's step, RED after it: "the seam of
+  weight > two sizes too big: a power of the institution's own, added and listed; the prosperity one step up from the town
+  without it", line 72: expected the delta to contain the weighed add of the own power, received 47 lines without it; and
+  "... > a second add counts no weight twice: the first institution's weight is the rule's for the two, not laid on top of
+  itself", line 101: expected 18, received 20. The seam was built on the weight's first rule. A seat of the town editor
+  measures the seam against the weight's rule as merged, first of all, before anything of it is cured.
+- `tests/ui/townPagesTradeMark.test.jsx` (the pages' lane), RED ALIKE before and after the weight's step (the pages' STATE:
+  not steady): "the trade goods' plus on the maker's own saved page > a town with goods: one plus mark first in the Trade
+  Profile, above the two rolls, named", line 76 (TypeError: cannot read properties of null, reading 'querySelectorAll');
+  "... > a town with no trade: the Trade Profile is drawn for the maker and holds the mark alone", line 91 (TypeError:
+  cannot read properties of null, reading 'querySelector').
+
+## FOR THE NEXT MERGE
+
+- A merger's clone holds the whole history before it merges a lane that left the combined copy long ago; the check is
+  `git merge-base --all HEAD <sha>` against the chair's ancestors before each merge.
+
+## THE TWENTY-FIRST MERGE, SIX LANES (the chair's order of 23:19 UTC on 2026-12-19; AA-1 point 8): made upon `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20 with FIFTH JOIN 18's STATE alone)
+
+Each lane read by name first (23:21 UTC); each named sha merged, never a tip. The paper's lane and the fixes lane stood
+beyond their named shas by their STATE alone (`cc248aa77e00`, `ac6c19a2ba83`): NOT taken. The other four named shas equal
+their lanes' tips.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 21 (1) | `lane/edit-mode-2026-12-17` (EDIT MODE 17's (7b)) | `d42f91851b3c8c027862cbe4540d9159d66ca3f0` | `609e8ac92381` | NONE |
+| 21 (2) | `lane/edit-tabs-2026-12-18` (EDIT TABS 8's (TW)) | `850f548f0e78cbef43a2d567f19f2dea3e3d03e0` | `4f96250ba38c` | NONE |
+| 21 (3) | `lane/cures-after-2026-12-17` (CURES AFTER 18's (GT) and push 98) | `45843f8d73d804b0c1ae86ec24a97051665daa62` | `121f713d2a7d` | NONE |
+| 21 (4) | `lane/paper-2026-12-19` (PAPER 7's (3b), (3c), (4)) | `d3bcc87b780cc90f3e45ae0ac142bd83d26c2c53` | `d8fa92bbdd54` | NONE |
+| 21 (5) | `lane/fixes-2026-12-19` (FIXES 4's (LD), (BK3); FIXES 5's (SG)) | `be16a742e3a2372df140d30be7e12627c922354d` | `54e36e4b9b78` | NONE |
+| 21 (6) | `lane/fixes-2-2026-12-19` (SPELLING 1's (S1a), (S2) and its STATE) | `1d0eef4b7eea580c6fb43c985698b3481c715519` | `9ab0522d85ce` | NONE |
+
+THE MERGED TREE before this STATE commit is `87fad0d4bda96a422c8c821a3835e4bd1f131d8c`: EQUAL to the chair's trial tree.
+
+THE GUARDED PATHS, `git diff --stat 2c3cd4a4ba7e 9ab0522d85ce` on `tests/security`, `supabase`, `src/components/auth` and
+`src/components/AuthModal.jsx`: EXACTLY THE FIVE the order names, nothing else: `src/components/AuthModal.jsx` and
+`src/components/auth/sheetControls.jsx` ((SG)); `supabase/migrations/225_edit_mode_shared_copy.sql` ((7b));
+`tests/security/editModeSharedCopy.pglite.test.js` (the edit-mode lane's) and the new
+`tests/security/editTabsPageTwin.test.jsx` ((TW)).
+
+FIRST, BY NAME, ON THE MERGED TREE: `closeHead214`, `editModeSharedCopy`, `editTabsPageTwin`: 3 files, 177 of 177.
+
+THE ONE SECURITY RUN on the tree `87fad0d4bda9` (`9ab0522d85ce`), `tests/security` whole in three shards, each
+`--maxWorkers=1` through `sh scripts/gate-tail.sh`, ONE SHARD AT A TIME (23:28 UTC on 2026-12-19 to 01:09 UTC on
+2026-12-20); no worker lost, no file lost:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 96: 95 passed, 1 red | 1,115: 1,114 passed, 1 red | `playerFilesAtRest` 1 (the census with its count pin) |
+| 2/3 | 96: 95 passed, 1 red | 1,093: 1,092 passed, 1 red | `houseDescReadCensus` 1 (the pinned total) |
+| 3/3 | 96: 95 passed, 1 skipped | 1,395: 1,394 passed, 1 skipped | none |
+| sum | 288 (the whole; merge 20 read 287, the new `editTabsPageTwin`) | 3,603: 3,600 passed, 1 skipped, 2 red | THE TWO KNOWN ALONE, EACH STILL RED; NO NEW RED |
+
+No case green on merge 20 is red here.
+
+BY NAME AFTER THE MERGE:
+- `npm run lint` exit 0 (0 errors, 49 warnings); `npm run build` exit 0.
+- THE FIRST PAINT (the js and css files `dist/index.html` names, raw bytes summed; 9 files): merge 20 1,348,687 (built
+  again here, equal to FIFTH JOIN 18's figure); the merged tree 1,348,683: 4 bytes LESS. No rise.
+- THE SIGN-IN'S TWO BROWSER CASES on the merged tree's e2e build (the container's chromium, a scratch config outside the
+  repository with the repository's two dev servers, the local-data one and the configured one, traces off):
+  `e2e/signin-boxes.spec.js` and `e2e/signin-one-container.spec.js` all green (in one run with the four files below:
+  119 cases, 116 passed, the 3 red `blot-reach`'s).
+- THE FOUR LOOK CASES, on both trees (same config):
+
+| look case | merge 20 | merged tree |
+|---|---|---|
+| `dossier-sheet-head` (d1) made at 1440 and 1920, saved at 1440 and 1920 (4) | red, 4 | GREEN, 4 |
+| `dossier-ground` "one paper", made at 1440 | red | GREEN |
+| `dossier-bookmarks-box` "a made draft on Create" | red | GREEN |
+| `dossier-sheet-head` saved at 390 (d) | red | GREEN |
+
+  THE MERGED TREE TURNS ALL FOUR GREEN (7 of 7; merge 20 0 of 7).
+- `tests/build/aiMediaProvenance.test.js`: RED BY NAME, FOR THE OWNER, 2 of its cases, the same two lines ("every media
+  file on disk is registered with an origin"; "every file marked present carries every marker it declares"). No
+  picture's record made up, no picture touched.
+- Green: `appVoice.walker`, `styleLaw.walker`, `docCounts`, `homeLanding`.
+- `tests/lint/oneList.walker.test.js`: RED BY NAME since (S1a) (Z-33 point 9), 2 cases: 17 British lines refused as
+  retired words with no row, and one count (`british src/components/HowToUse.jsx 1 -> 2 Link a Neighbouring
+  Settlement`). Cured nothing; for the spelling's successor.
+- EACH LANE'S OWN CASE FILES outside `tests/security`, added or changed since merge 20, with the cases that read the
+  changed helpers and pins (`tests/helpers/pageLaws` law2, law6, law7; `helpPopoverName.base.json`;
+  `compendiumEntryCensus.base.json`; `tests/copy/pins/legal-privacy.txt`): 38 files, with the six named above 44
+  files, 983 cases, 975 passed, 8 red: `aiMediaProvenance` 2 and `oneList` 2 (above), and TWO FILES THE ORDER DOES NOT
+  NAME, each RED ON MERGE 20 TOO, the same cases and the same lines (run alone on both trees, `--maxWorkers=1`):
+  `tests/components/dossierPhoneFloorAllViews.test.jsx` 2 and `tests/ui/sectionListLive.test.jsx` 2 (below, FOR THE
+  FIX LIST).
+- THE FOUR OTHER BROWSER CASE FILES on the merged tree's e2e build: `e2e/bookmark-no-blot.spec.js`,
+  `e2e/library-date-one-line.spec.js` and `e2e/paper-edge-straightness.spec.js` green; `e2e/blot-reach.spec.js` 3 red,
+  RED ON MERGE 20 TOO, the same three cases and the same words (below, FOR THE FIX LIST).
+- The known reds of FIFTH JOIN 18's table (the source citations' held arm, the engine bundle's replay, the bundles'
+  freshness, the golden master, `neighbourMirrorLine`'s golden): NOT RUN AGAIN (no lane's FOR THE MERGER names them).
+  Nothing held for the owner was re-recorded.
+
+## FOR THE FIX LIST (merge 21)
+
+Each red on merge 20 as well, so not brought in by this merge; listed, nothing cured, no row added, no word moved:
+- `tests/components/dossierPhoneFloorAllViews.test.jsx`, "THE PHONE FLOORS: every dossier view": (a) "every line in
+  every tab clears its floor (prose 14px, chrome 12px) at phone width" and (b) "desktop is untouched: the SAME walk,
+  pinned to DESKTOP_BASELINE": each "expected 17 to be greater than 100" (the walk reads 17 lines where it wants more
+  than 100).
+- `tests/ui/sectionListLive.test.jsx`: "R5 IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at
+  its right ..." ("expected false to be 'Actions'") and "R8 not printed; and MOUNTED BY NOTHING: no file of the app
+  imports the component but the rail's part, which nothing mounts".
+- `e2e/blot-reach.spec.js`: "(1)(2) Create: a blot, a station and a press drawn as words wake at each corner of their
+  area" (refuses "blot"); "(4) before the late sheet arrives: the shared Button and the chosen sub tab draw no line and
+  no square" (refuses "the chosen tab's words in the chosen ink"); "(6) no box moved: every control stands where it stood
+  before the late chunk" (refuses "the control: no layer without the late chunk").
+- `tests/lint/oneList.walker.test.js`: red by name (17 lines and one count), for the spelling's successor (Z-33 point 9).
+
+FOR THE OWNER'S SIGNING: nothing new. The first paint falls by 4 bytes.
+
+## RESUME PLAN (FIFTH JOIN 19; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. A FULL clone (never shallow: `git rev-parse --is-shallow-repository` must print false; else `git fetch --unshallow
+   origin`), `npm ci`. Read the five COMMON files and the chair's file
+   `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1 and after) on `lane/chair-2026-11-08`.
+2. PUSHED: merges 15 to 21 and THE TOWN MERGE (three lanes, above), each with its one security run read.
+3. NEXT, at the chair's word by message: the merge it names (the paper, the fixes, the spelling, the search, the agreement
+   rows and the list to fix afterwards, at shas the chair names), with its own security run. Until the message, nothing
+   of any lane is the merger's. The method as FIFTH JOIN 18's RESUME PLAN gives it, with: `git merge-base --all` checked
+   against the chair's ancestors before each merge; each tree checked against the chair's trial; ONE SHARD AT A TIME
+   (about 30 minutes each, 292 files); the browser cases through a scratch config outside the repository that starts both
+   dev servers the repository's config starts (5173 and 5174), run with the tree as the working directory; push by
+   `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the shas to the chair;
+   end the turn.
+
 # FIFTH JOIN 18: STATE (kept current at every push; FIFTH JOIN 17's and earlier sections below are left as they were)
 
 Seat: FIFTH JOIN 18, a joiner (SECURITY CLASS) of the TWENTY-THIRD chair (session_01FE9mEubYxA8vXKc7fexbKy). Session:
 session_01FE9mEwnL9RGzPmHt6tzdoK. Seated 2026-12-19 at 15:45 UTC at the lane's tip
 `2836fee819a9a7c885772688fa79d7ec7b88c6df` (checkout equal, read by name; no newer commit); start file
 `prompts/START-SUCCESSOR.txt` on the record at `371ab33a8da6`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
-track) and Z-1 to Z-30. This seat merges and reads; it writes no cure, takes no picture and moves no word.
+track) and Z-1 to Z-33. This seat merges and reads; it writes no cure, takes no picture and moves no word.
+
+## THE TWENTY-FIRST MERGE: STOPPED BY THE OWNER'S ORDER, NOTHING OF IT PUSHED (the chair's order of 19:41 UTC and its STOP of 19:45 UTC on 2026-12-19)
+
+NAMED at 19:41 UTC upon `2c3cd4a4ba7e230d6a3d69bb8c6d29c314ed4281` (merge 20), six lanes in this order, each named sha
+merged by a plain merge, never a tip:
+1. `lane/edit-mode-2026-12-17` at `d42f91851b3c8c027862cbe4540d9159d66ca3f0` (EDIT MODE 17's (7b));
+2. `lane/edit-tabs-2026-12-18` at `850f548f0e78cbef43a2d567f19f2dea3e3d03e0` (EDIT TABS 8's (TW));
+3. `lane/cures-after-2026-12-17` at `45843f8d73d804b0c1ae86ec24a97051665daa62` (CURES AFTER 18's (GT) and push 98);
+4. `lane/paper-2026-12-19` at `d3bcc87b780cc90f3e45ae0ac142bd83d26c2c53` (PAPER 7's (3b), (3c), (4));
+5. `lane/fixes-2026-12-19` at `be16a742e3a2372df140d30be7e12627c922354d` (FIXES 4's (LD) and (BK3); FIXES 5's (SG));
+6. `lane/fixes-2-2026-12-19` at `1d0eef4b7eea580c6fb43c985698b3481c715519` (SPELLING 1's STATE).
+
+WHERE IT STOOD AT THE STOP (19:45 UTC):
+- MADE LOCALLY, NOT PUSHED: the six merges, each named sha equal to its lane's tip at reading, NO MEETING. The merged tree
+  `459441d5fcc35fae50308738ef5f72b70867ceaf`, EQUAL to the chair's trial tree. The merge commits were dropped at the stop
+  (this STATE stands upon merge 20 alone); a successor makes them again.
+- THE GUARDED PATHS, `git diff --stat` against merge 20, as the chair's order names them: `src/components/AuthModal.jsx`
+  and `src/components/auth/sheetControls.jsx` (the fixes lane's, (SG)); `supabase/migrations/225_edit_mode_shared_copy.sql`
+  (the edit-mode lane's, (7b)); under `tests/security`, `editModeSharedCopy` (the edit-mode lane's) and the new
+  `editTabsPageTwin` (the edit-tabs lane's, (TW)). Nothing else.
+- BY NAME on the merged tree: `editModeSharedCopy`, `editTabsPageTwin`, `closeHead214`: 3 files, 177 of 177.
+- THE ONE SECURITY RUN: NOT BEGUN. No shard ran. Nothing read of any run.
+- NOT RUN: lint, the build, the first paint, `e2e/signin-boxes`, `e2e/signin-one-container`, the four look cases on both
+  trees (sheet-head (d1) made and saved at 1440 and 1920; ground "one paper"; bookmarks-box "a made draft on Create";
+  sheet-head saved at 390 (d)), the walkers and the lanes' own cases.
+
+## THE TWENTIETH MERGE, SIX LANES (the chair's message of 17:45 UTC on 2026-12-19; Z-33 point 5): made upon `50766d2305f39dc80220a2dde8e16ba398fc9975` (merge 19)
+
+Each lane read by name first (17:45 UTC); each named sha merged, never a tip. Every named sha equals its lane's tip at
+reading.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 20 (1) | `lane/edit-mode-2026-12-17` (EDIT MODE 17's (c1), (5b) and (7)) | `66c0e71f899741fb335a38e3bc77f26ed68a68d2` | `b38764ae9dc8` | NONE |
+| 20 (2) | `lane/edit-tabs-2026-12-18` (EDIT TABS 8: merge 19 taken, (P45), (R1s), (A11), (MC1)) | `4950aa9cc17146151ee83e90fbe552d1150fda14` | `9c9f948029be` | NONE |
+| 20 (3) | `lane/cures-after-2026-12-17` (push 90; pushes 91 to 94) | `b8242f6aae5231fa55fcbb673ff9fd06e0c802a2` | `758aa62564bc` | NONE |
+| 20 (4) | `lane/paper-2026-12-19` (PAPER 6's (3), the grain, and its STATE) | `7fd1297fbf9027dd55cd7bfd5661d69d9cf4c731` | `a6715fb54f7d` | NONE |
+| 20 (5) | `lane/fixes-2026-12-19` (FIXES 1's gap case, FIXES 3 to its close, FIXES 4's merges of 18 and 19) | `0e0b2ffe1b21a1530f64e53ac1bcc883fbbd8daf` | `bafc1a0bf7b9` | NONE |
+| 20 (6) | `lane/fixes-2-2026-12-19` (SPELLING 1's measure; no product file) | `6c1ca1f5f9e0da1691cc88fdf85c272984956216` | `7adb8faaa11d` | NONE |
+
+THE MERGED TREE before this STATE commit is `50fda74b85f9a948ed4b109fac426ec05ab8dcef`: EQUAL to the chair's trial tree.
+
+THE GUARDED PATHS, `git diff --stat 50766d2305f3 7adb8faaa11d`:
+- Under `supabase`: `supabase/migrations/225_edit_mode_shared_copy.sql` alone (164 lines), the edit-mode lane's; part of it
+  reaches the tree through the edit-tabs lane, which took the edit-mode lane at `19cb25f6f5de` by a plain merge).
+- Under `src/components/auth`: NO CHANGE against merge 19.
+- Under `tests/security`: five files: `editModeSharedCopy`, `functionGrantClasses.js`, `galleryMapMemberCount` (the
+  edit-mode lane's, partly through the edit-tabs lane as above) and `editTabsAgreement` (EDIT TABS 8's (A11), the agreement
+  case's held row). By name on the merged tree, with `closeHead214`: 4 files, 193 of 193.
+
+THE ONE SECURITY RUN on the tree `50fda74b85f9` (`7adb8faaa11d`), `tests/security` whole in three shards, each
+`--maxWorkers=1` through `sh scripts/gate-tail.sh`. Shards 1 and 3 side by side with shard 2, 17:52 to 18:30 UTC. Shard 2's
+first run lost one file to a worker the kernel killed for lack of memory (94 of 96 files reported, 1,072 of 1,091 cases
+run, the red the known one; "Worker exited unexpectedly"); its run alone after that was cut by a restart of this
+container (nothing of it read); run once more alone, 18:35 to 19:00 UTC, whole:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 96: 95 passed, 1 red | 1,115: 1,114 passed, 1 red | `playerFilesAtRest` 1 |
+| 2/3 (run alone, whole) | 96: 95 passed, 1 red | 1,091: 1,090 passed, 1 red | `houseDescReadCensus` 1 |
+| 3/3 | 95: 94 passed, 1 skipped | 1,393: 1,392 passed, 1 skipped | none |
+| sum | 287 (the whole) | 3,599: 3,596 passed, 1 skipped, 2 red | THE TWO KNOWN ALONE; NO NEW RED |
+
+No case green on merge 19 is red here.
+
+BY NAME AFTER THE MERGE:
+- `npm run lint` exit 0 (0 errors, 49 warnings); `npm run build` exit 0.
+- THE FIRST PAINT (the js and css files `dist/index.html` names, raw bytes summed): merge 19 1,348,887; the merged tree
+  1,348,687: 200 bytes LESS (the entry chunk 513,279 to 513,079).
+- Green: `appVoice`, `styleLaw`, `docCounts`, `oneList`, `homeLanding`.
+- Each lane's own case files (added or changed since its last merged sha, outside `tests/security`), all green:
+  cures-after's `aboutCurrent`, `doorsGuideHowToUse`, `foundingWorlds`, `libraryMobile`, `libraryRowDateAndDelete`,
+  `sellingDoors`, `settlementCardSignals`, `wordsBuildC.pins`, `deepCraftKillList`, `settlementQuickGuide`,
+  `publicIdentitySingleRender.walker`, `evictedSaveRenewalOrder`; the paper's `paperEdge`, `dossierBookmarks`; the fixes
+  lane's `navFlowArrows`, `signinBlotGap`. The source citations' baseline: one row taken out by the cures-after lane, none
+  added (it does not grow). The fixes-2 lane adds `tests/lint/oneSpelling.table.json`, no case.
+- The edit-tabs lane's browser cases on the e2e build (chromium, scratch config, traces off): `sharing-jump-field-phone`
+  green; `bookmarks-one-spot` 3 of 4, the red the short window, RED BY THE OWNER'S STRIKE (Z-27 point 5).
+
+THE KNOWN REDS, each run on the merged tree AND on merge 19 itself (a scratch worktree of `50766d2305f3`):
+
+| known red | merged tree | merge 19 |
+|---|---|---|
+| `playerFilesAtRest` 1 | red | red (merge 19's run) |
+| `houseDescReadCensus` 1 | red | red (merge 19's run) |
+| `aiMediaProvenance` | red, 2 of 29, the same two lines | red, the same 2 |
+| the source citations' held arm (`sourceCitationIntegrity.walker`, ARM 2) | red: "no NEW past-EOF citation", 76 rows | red: the same 76 rows; AND "every baselined row is still live", which the merged tree turns green (the row taken out) |
+| the engine bundle's replay (`engineBundleReplay`) | red, 3 of 7 | red, the same 3 of 7 |
+| the bundles' freshness (`edgeSharedBundleReproducibility`) | red, 5 of 29 (the recorded source hash: aiGrounding, aiCharter, intentAtlas, aiOutputSchema, engine) | red, the same 5 |
+| the golden master (`generatorGoldenMaster`) | red, 1 of 3 | red, 1 of 3, a diff of the same size |
+| the three look cases of the grain | RED: `dossier-sheet-head` (d1) made and saved at 1440 and 1920 (4), `dossier-ground` "one paper" made at 1440, `dossier-bookmarks-box` "a made draft on Create" ("across the meeting") | GREEN, each |
+
+THE THREE LOOK FILES WHOLE (29 cases), on both trees: 10 red on BOTH (merge 19's own under this config, among them the
+shared and party pages that read a second server this scratch config does not start); 7 red on the merged tree ALONE:
+the six above and ONE BEYOND THE CHAIR'S NAMED LABELS, in the same case of `dossier-sheet-head`: saved at 390, "(d) x 24:
+one way (back 5.0), no step". Listed and left (fast track); for PAPER 7's (3b).
+
+- No red that the orders do not name, but that one. Nothing held for the owner was re-recorded.
+
+## FOR THE FIX LIST (merge 20)
+
+- `dossier-sheet-head` saved at 390, (d): red on the merged tree, green on merge 19; beside the grain's three, for PAPER 7.
 
 ## THE NINETEENTH MERGE, SIX LANES (the chair's order of 15:44 UTC on 2026-12-19; Z-28 point 4, Z-29 point 3): made upon `2836fee819a9a7c885772688fa79d7ec7b88c6df`
 
@@ -86,7 +377,13 @@ BY NAME AFTER THE MERGE:
    `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z-1 and after) on `lane/chair-2026-11-08`.
 2. PUSHED: merges 15 to 18 (FIFTH JOIN 17's sections below). PUSHED: THE NINETEENTH MERGE (six lanes, above), its
    security run read (two of merge 18's four known reds alone).
-3. NEXT: whatever merge the chair names by message, with its shas; until then nothing of any lane is the merger's. The
+   PUSHED: THE TWENTIETH MERGE (six lanes, above), its security run read (the two known reds alone), the known reds
+   run on both trees.
+3. THE OWNER STOPPED THE PROGRAM at 19:45 UTC on 2026-12-19; another account takes over. NEXT, at the new chair's word:
+   MERGE 21 as named above (the six shas in their order upon `2c3cd4a4ba7e`), made again from the start; its merged tree
+   should be `459441d5fcc3`; then its one security run (a shard at a time if memory is short: on merge 20 one worker was
+   killed for memory with three shards side by side), and the checks the section above lists as NOT RUN. Otherwise
+   whatever merge the new chair names by message, with its shas; until then nothing of any lane is the merger's. The
    method: each lane read by name, each sha named merged by a plain merge, never a tip; any meeting a STOP to the chair
    with both sides; the merged tree compared with the chair's trial tree; the guarded paths (`tests/security`,
    `supabase`, `src/components/auth`) checked by `git diff --stat` against the order; the changed security files by

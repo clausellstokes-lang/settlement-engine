@@ -189,11 +189,11 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Custom': 'src/components/generate/CharacterPresetCard.jsx',
   'Nearby resources': 'src/components/ConfigurationPanel.jsx',
   'Stress': 'src/components/ConfigurationPanel.jsx',
-  'Link a Neighboring Settlement': 'src/components/SettlementDetail.jsx',
+  'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
   'Edit Names': 'src/components/settlementDetail/SettlementDetailEditNames.jsx',
   'Filters': 'src/components/library/LibraryToolbar.jsx',
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
-  'Has neighbors': 'src/components/library/LibraryToolbar.jsx',
+  'Has neighbours': 'src/components/library/LibraryToolbar.jsx',
   'In crisis': 'src/components/library/LibraryToolbar.jsx',
   // The Library card's menu, and the rail's actions on a settlement's page (a Gallery settlement's among them).
   'Actions': ['src/components/settlements/SettlementCard.jsx', 'src/components/organic/DossierRail.jsx'],
@@ -206,10 +206,12 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Canonize': 'src/components/settlements/SettlementCard.jsx',
   'Books and export': 'src/components/settlements/CampaignFolder.jsx',
   'Import notes': 'src/components/settlements/CampaignFolder.jsx',
-  'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
   // EDIT TABS 7, unit (c2): the Sharing page hands its bookmark line "Share" (gallery/MakerSharing.jsx, `W.share`) from this file.
   'Share': 'src/copy/sharing.js',
+  'Update shared page': 'src/copy/sharing.js',
+  'Sharing': 'src/copy/sharing.js',
+  'Community': 'src/components/OutputContainer.jsx',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
@@ -272,15 +274,15 @@ function PowerUser() {
       </div>
 
       <div className="guide-group">
-        <SubHead>Link settlements as neighbors</SubHead>
+        <SubHead>Link settlements as neighbours</SubHead>
         <ol className="guide-steps">
-        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighboring Settlement</Q>.</Step>
+        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighbouring Settlement</Q>.</Step>
         <Step>Choose another saved settlement.</Step>
         <Step>Choose a relationship: Trade Partner, Allied, Patron, Client, Rival, Cold War or Hostile.</Step>
         <Step>Open either settlement&rsquo;s <Q>Relationships</Q> tab to see the link, its NPC contacts and its conflicts.</Step>
         </ol>
         {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
-        <Tip>A link adds each settlement to the other&rsquo;s neighbors at once, and gives both NPC contacts and conflicts that suit the relationship.</Tip>
+        <Tip>A link adds each settlement to the other&rsquo;s neighbours at once, and gives both NPC contacts and conflicts that suit the relationship.</Tip>
       </div>
 
       <div className="guide-group">
@@ -288,7 +290,7 @@ function PowerUser() {
         <ol className="guide-steps">
         <Step>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it.</Step>
         <Step>Export a campaign as one PDF from its folder.</Step>
-        <Step>With Cartographer, rename any NPC or power under <Q>Edit Names</Q> on a saved settlement. The new name reaches every linked neighbor.</Step>
+        <Step>With Cartographer, rename any NPC or power under <Q>Edit Names</Q> on a saved settlement. The new name reaches every linked neighbour.</Step>
         {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
         {!doorClosed(DOOR.REALM) && <Step><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
@@ -320,7 +322,7 @@ export const COMPENDIUM_TABS = Object.freeze([
   ['arcane', 'Magic and religion', 'Magical institutions, deities and faiths.'],
   ['living', 'Living world', 'How a region changes over time.'],
   ['stress', 'Stress and stability', 'Each stress, its severity, and how stresses combine.'],
-  ['neighbour', 'Neighbors', 'Each kind of relationship and what it changes.'],
+  ['neighbour', 'Neighbours', 'Each kind of relationship and what it changes.'],
   ['institutions', 'Institutions', 'Every institution and what it provides.'],
 ]);
 
@@ -340,7 +342,7 @@ function CompendiumLink({ tab, label, desc }) {
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
   generate: 'Forge a settlement. Signed in, choose Basic or Advanced.', // TABLE-2 row 26, ruled 13:15 UTC
-  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbors, edit, rename and export without limit.',
+  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename and export without limit.',
   // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
   realm: 'The world map, with the region’s Pulse, Chronicle and Pantheon beside it.',
   compendium: 'How a settlement is forged, what it is made of, and how it runs.',
@@ -379,7 +381,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['daily_life', 'Daily Life', 'Wealth, diet, crime and safety: what it is like to live here.'],
     ['traditions', 'Traditions', 'Holidays, festivals and rites, from the founding on.'],
     ['history', 'History', 'Past events that explain how things stand now.'],
-    ['rumors', 'Rumors & News', 'What this settlement has heard of the wider realm.'],
+    ['rumors', 'Rumours & News', 'What this settlement has heard of the wider realm.'],
     ['war', 'War', null],
     ['faith', 'Faith', null],
   ]},
@@ -395,15 +397,13 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
 // switch until they are ready, so the Guide names neither. They stay in the list above, which mirrors TAB_GROUPS.
 export const GUIDE_UNNAMED_TABS = Object.freeze(['war', 'faith']);
 
-// The sharing entry's sentences, each verbatim from the share panel (ShareToGallery.jsx). HELD (STRICT I 1's table):
-// a line that says what a share shows is built on the chair's ruling of that line alone.
+// The sharing entry's sentences, each verbatim from the Sharing page's words (src/copy/sharing.js, and the canon gate's line in ShareToGallery.jsx). HELD (STRICT I 1's table):
+// a line that says what a share shows is built on the chair's ruling of that line alone. CURES AFTER 17, (33) (5), the chair's
+// word of 15:58 UTC on 2026-12-19: the old share panel's sentences left with that panel; the private link's caption stands.
 export const SHARE_ENTRY_SENTENCES = Object.freeze([
-  'Public dossiers appear in the gallery.',
-  'Your name and email stay private.',
-  `${t('canon.markCanon')} before sharing the dossier publicly.`,
-  'An unlisted link is for your players.',
-  'It stays the same for as long as this settlement exists, and it always shows your latest changes.',
-  'A settlement can be listed in the gallery and have an unlisted link at the same time.',
+  `${t('canon.markCanon')} before sharing the dossier publicly.`, // row 20, ruled: the gate's own line (ShareToGallery.jsx)
+  'It stays the same until you make a new link.',
+  'It shows the settlement as of your last update.',
 ]);
 const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
 
@@ -439,16 +439,15 @@ function Reference() {
     ]},
     { heading: 'Use the Library and the Gallery', rows: [
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface stands here instead.
-      ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbors</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
+      ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbours</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
       ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>Actions</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
       ['Import', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import notes</Q> reads what you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
-      // EDIT TABS 7, unit (c2) (the chair's word of 13:02 UTC, FOR STRIKING): the press stands in the Sharing page's bookmark alone.
-      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab. {SHARE_ENTRY}</>],
-      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
+      ['Share', <>To share a saved settlement, open <Q>Sharing</Q> in its <Q>Community</Q> tab and press <Q>Share</Q>. After a change, press <Q>Update shared page</Q>. {SHARE_ENTRY}</>],
+      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Sharing</Q> in its <Q>Community</Q> tab. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
       // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
       ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
       ['Import', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Import</Q> to copy it into your {LIBRARY}.</>],
@@ -478,7 +477,7 @@ function Reference() {
     ...(doorClosed(DOOR.REALM) ? [] : [{ heading: 'The Realm\'s map', rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
       ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],
-      ['Relationships','In Layers, turn on Relationships to draw colored lines between linked settlements. A line\'s color gives the relationship type.'],
+      ['Relationships','In Layers, turn on Relationships to draw coloured lines between linked settlements. A line\'s colour gives the relationship type.'],
       ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
     ]}]),
   ];
@@ -496,7 +495,7 @@ function Reference() {
           <p>
             With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
             <a href="/compendium?mode=custom">Custom content</a>.{' '}
-            Custom items appear in the Settlement Editor catalog and sync to your account.
+            Custom items appear in the Settlement Editor catalogue and sync to your account.
           </p>
         )}
       </div>

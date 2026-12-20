@@ -14,7 +14,7 @@ import { institutionProvenanceOf } from '../../../domain/provenance/rosterProven
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
 import { houseBacksShownOf } from '../../../domain/dossier/powerSupport.js';
 import { walkUserEdits } from '../../../domain/userEdits.js';
-import { facesByHouse } from '../../../domain/people/cardPowers.js';
+import { cardHouseOf, facesByHouse } from '../../../domain/people/cardPowers.js';
 import { seatHouseFaceOf } from '../../../domain/dossier/seatHolder.js';
 import { nameOf } from '../../../domain/rulingPower.js';
 import { servicesShownOf } from '../../../domain/display/townOffers.js';
@@ -87,6 +87,17 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
   const backers = houseBacksShownOf(/** @type {any} */ (settlement) || {});
   // PEOPLE-6 LINKS: each house's face, the card whose `institution.key` is the row's name.
   const faces = facesByHouse(/** @type {any} */ (settlement)?.npcs);
+  // (PC) (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, opened at 17:25 UTC): every other person of the record whose
+  // house is the row's, in the record's order (the order the maker added them); read from the record the page is handed, so a
+  // reader's page lists only the people the reader's answer still ties to the house
+  /** @type {Map<string, object[]>} */
+  const peopleOfHouse = new Map();
+  for (const card of Array.isArray(/** @type {any} */ (settlement)?.npcs) ? /** @type {any} */ (settlement).npcs : []) {
+    const house = cardHouseOf(card);
+    if (!house) continue;
+    if (!peopleOfHouse.has(house)) peopleOfHouse.set(house, []);
+    /** @type {object[]} */ (peopleOfHouse.get(house)).push(card);
+  }
   // X-45: the houses the DM spoke for, through the settlement-level walk of the edit records
   const spoken = new Set();
   for (const edit of walkUserEdits(settlement)) if (edit.kind === 'institution' && edit.path === 'backs') spoken.add(edit.entityIndex);
@@ -121,6 +132,8 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
         face: faces.get(key) || seatHouseFaceOf(/** @type {never} */ (settlement), key) || null,
         // COHERENCE-POWERS: the face is the seat holder's, not this house's own (it names both hats)
         seatFaced: !faces.get(key) && !!seatHouseFaceOf(/** @type {never} */ (settlement), key),
+        // (PC): the people after the face, in the order added (the face itself is not listed again)
+        connections: (peopleOfHouse.get(key) || []).filter((card) => card !== faces.get(key)),
         // X-45: the DM spoke, even to say nobody (the mark outlives an emptied list)
         authored: spoken.has(i),
         // X-46 car 3: the place, not a house (its own group at the foot of the tab)

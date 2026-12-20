@@ -14,7 +14,7 @@
  * This file is now just modal chrome.
  */
 import { useEffect, useState } from 'react';
-import { GOLD, INK, INK_DEEP, CARD, serif_, SP, FS } from './theme.js';
+import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
 import Button from './primitives/Button.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
@@ -29,8 +29,9 @@ import { useStore } from '../store/index.js';
 // both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
 import '../styles/siteGrammar.css';
 import '../styles/signinSheet.css';
-// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4b); drawing only)
-import '../styles/paperPop.css';
+// No paper of its own past its box (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the
+// sign in back to its boxes and regular buttons. That is the only place it's allowed to be geometric"): the dialog wears no
+// `.paper-pop` mark, its hairline frame and its flat band as they were drawn before the new look.
 
 // The band's heading follows the form the panel shows (SITE-PAGE SIGNIN 11, step 2; the chair's ruling): sign in keeps
 // the copy's "Welcome back"; create account and forgot password take their route's own title, the words their pages
@@ -62,9 +63,10 @@ export default function AuthModal(props) {
   return <AuthModalShowing key={at} {...props} />;
 }
 
-// THE SHEET'S OWN CLOSE IS A VERB (LOOK SITE 3, F4): the form the export sheet's close took on the panels' lane, a word
-// underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor.
-const SHEET_CLOSE = Object.freeze({ color: GOLD, fontWeight: 700, textDecorationLine: 'underline', textUnderlineOffset: 3, '--sf-btn-hover-bg': 'transparent' });
+// THE SHEET'S OWN CLOSE IS A REGULAR BUTTON IN ITS BOX (FIXES 5, unit (SG), by the owner's word above): its word in the band's
+// own gold so it reads on the dark band, a line of that gold round it, the shared button's ground under the pointer and its
+// target floor; no underline (the export sheet's verb, LOOK SITE 3, F4, is left).
+const SHEET_CLOSE = Object.freeze({ color: GOLD, border: `1px solid ${GOLD}` });
 
 function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
   const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
@@ -107,13 +109,12 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
-        className="paper-pop" data-paper-pop="sign-in"
         style={{
           // The auth plate on the warm-dim ground: hairline frame, square-cut,
           // no elevation shadow (depth is the dim room, not a z-axis lift).
           background: CARD,
-          border: '1px solid transparent',
-          width: '90%', maxWidth: 420, overflow: 'visible',
+          border: `1px solid ${BORDER}`,
+          width: '90%', maxWidth: 420, overflow: 'hidden',
           // The tall forms can overrun a short window, a phone's or a desk's (SITE-PAGE SIGNIN 10, step 1: at 1440 x 600
           // the unbounded card hid its lowest controls). Bound the dialog to the visible height at every width and let
           // the body scroll within it; a card shorter than the bound draws at its natural height, as before.
@@ -130,8 +131,7 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
           <h2 id="auth-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {(HEADING[mode] || HEADING.signin)()}
           </h2>
-          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling), as the export
-              sheet's verb: underlined, no box, no ground under the pointer (LOOK SITE 3). */}
+          {/* The close prints its spoken name, in the band's own ink (LOOK SITE 2, the chair's ruling), in its box (FIXES 5). */}
           <Button variant="ghost" size="md" aria-label={t('common.close')} onClick={onClose} style={SHEET_CLOSE}>
             Close
           </Button>

@@ -159,7 +159,7 @@ export const landing = {
     asForged: [
       'Route: road.',
       'Timber: present but depleted.',
-      'Blacksmith: one, favored by the terrain and nearby resources.',
+      'Blacksmith: one, favoured by the terrain and nearby resources.',
     ],
     credit:      '5 credits',
     cta:         'Narrate',
@@ -210,7 +210,7 @@ export const landing = {
     // `body2` (the twelve weeks retold in a sentence) went with ruled line 24: the card beside it prints them.
     // The chronicle beside the realm map is the REGION's band, not the town's —
     // two cards that now say different things, and a reader needs to be told why.
-    regionLine: 'Meanwhile, the neighbors.',
+    regionLine: 'Meanwhile, the neighbours.',
     // ⛔ KEPT, AGAINST THE APPROVED DRAFT, AND THE REASON IS RECORDED. The other
     // two middle asks (forge.cta, commons.cta) are deleted; this one is not.
     // 'See Cartographer' is CONTROL #5 OF THE PURCHASE LOCKOUT the owner ordered

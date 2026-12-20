@@ -43,6 +43,11 @@ const FACES = [
 const WIDTHS = [1440, 1920, 390];
 const SHEET = (ground) => `body { background: ${ground} !important; } body * { visibility: hidden !important; }
   .dossier-ground, [data-dark-bar] { visibility: visible !important; }`;
+// THE PAPER ALONE AT THE SAME SPOT (PAPER 7, (3b); the twenty-third chair's ruling of 16:44 UTC on 2026-12-19, Z-31 point 4): the
+// page's paper carries the parchment's grain (PAPER 6, (3)), so its tone is no longer one tone; the dark's share is read against
+// the paper at the same pixel, shot with the bar hidden (the sheet alone, less its dark)
+const PAPER_ONLY = (ground) => `body { background: ${ground} !important; } body * { visibility: hidden !important; }
+  .dossier-ground { visibility: visible !important; }`;
 
 async function shot(page) {
   const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
@@ -98,9 +103,17 @@ for (const face of FACES) {
       style = await page.addStyleTag({ content: SHEET('#000') });
       const black = await shot(page);
       await style.evaluate((n) => n.remove());
+      style = await page.addStyleTag({ content: PAPER_ONLY('#fff') });
+      const paperWhite = await shot(page);
+      await style.evaluate((n) => n.remove());
+      style = await page.addStyleTag({ content: PAPER_ONLY('#000') });
+      const paperBlack = await shot(page);
+      await style.evaluate((n) => n.remove());
       const W = white.info.width, H = white.info.height;
       const alpha = (x, y) => 1 - (white.g(x, y) - black.g(x, y)) / 255;
       const tone = (x, y) => { const a = alpha(x, y); return a > 0.05 ? black.g(x, y) / a : null; };
+      // the paper's own tone at the same pixel, the bar hidden (null where the paper is not there)
+      const paperAt = (x, y) => { const a = 1 - (paperWhite.g(x, y) - paperBlack.g(x, y)) / 255; return a > 0.05 ? paperBlack.g(x, y) / a : null; };
       const L = Math.round(g.card.l), R = Math.round(g.card.r), bT = Math.round(g.bar.t), bB = Math.round(g.bar.b);
       const kidsLow = Math.max(...g.kids.map((k) => k.b));
 
@@ -185,8 +198,11 @@ for (const face of FACES) {
 
       // (d) AT THE FOOT. The phone (it reads right as it stands): the colour runs one way, no step, as before. The desk (unit
       // C2): the dark's foot WANDERS, and none of its dark lies on a word or a control.
-      const paperTone = tone(Math.round((L + R) / 2), Math.min(H - 1, bB + BELOW + 60)), darkTone = tone(Math.round((L + R) / 2), Math.round((bT + bB) / 2));
-      const share = (x, y) => { const c = tone(x, y); return c === null ? 0 : Math.min(1, Math.max(0, (paperTone - c) / (paperTone - darkTone))); };
+      // RE-AIMED (PAPER 7, (3b)): it read the share against ONE sampled tone of the paper (`tone` at the bar's middle column, 60 px
+      // under the band), which the grain no longer is; it reads it against the paper at the same pixel (`paperAt`, the bar hidden)
+      const darkTone = tone(Math.round((L + R) / 2), Math.round((bT + bB) / 2));
+      const rawShare = (x, y) => { const c = tone(x, y), p = paperAt(x, y); return c === null || p === null ? 0 : (p - c) / (p - darkTone); };
+      const share = (x, y) => Math.min(1, Math.max(0, rawShare(x, y)));
       if (!phone) {
         // (d1) across the bar, the line where the dark's share crosses one half wanders 6 px at the least; every column is the
         // full dark at the band's top and none of it at the band's foot (the band's own px: the same on every bar)
@@ -224,7 +240,12 @@ for (const face of FACES) {
       const pick = [0, 0.25, 0.5, 0.75, 1].map((f) => cols[Math.round(f * (cols.length - 1))]);
       expect(cols.length, 'presence control: columns clear of the words').toBeGreaterThan(4);
       for (const x of pick) {
-        const run = []; for (let y = top; y <= bottom; y += 1) run.push(tone(x, y));
+        // RE-AIMED (PAPER 7, (3b)): the run read the tone itself, which the grain moves by its own few levels under the blend; it
+        // reads the dark's share at each pixel against the paper at the same pixel (unclamped, the bar hidden), in the levels from the
+        // dark to the paper at the run's foot, so the run still goes from the dark's tone to the paper's and the thresholds are
+        // the same levels
+        const footPaper = paperAt(x, bottom);
+        const run = []; for (let y = top; y <= bottom; y += 1) run.push(footPaper - rawShare(x, y) * (footPaper - darkTone));
         const total = run[run.length - 1] - run[0];
         expect(total, `${tag} (d) x ${x}: from the dark to the paper`).toBeGreaterThan(150);
         let back = 0, big = 0;

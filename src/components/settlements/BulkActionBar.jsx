@@ -188,7 +188,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {bulk.deleteConfirm && (
         <DeleteConfirmation
           entityName={`${selectedCount} settlement${selectedCount === 1 ? '' : 's'}`}
-          details={selectedCount === 1 ? 'Its neighbor links go with it. This cannot be undone.' : 'Their neighbor links go with them. This cannot be undone.'}
+          details={selectedCount === 1 ? 'Its neighbour links go with it. This cannot be undone.' : 'Their neighbour links go with them. This cannot be undone.'}
           quoted={false} confirmLabel="Delete" cancelLabel="Keep"
           onConfirm={bulk.confirmDelete}
           onCancel={() => bulk.setDeleteConfirm(false)}

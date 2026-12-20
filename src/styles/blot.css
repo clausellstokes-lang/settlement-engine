@@ -76,6 +76,30 @@
   }
 }
 
+/* NOTHING INSIDE THE BOOKMARK DRAWS AN INK BLOT (FIXES 4, unit (BK3); the owner's word of about 18:02 UTC on 2026-12-19, "no
+   bookmark ink blots at all"): a blot of the family inside its desk box or its phone row draws no patch, its words in its ink's own
+   colour on the paper; the black under the pointer leaves the bookmark out below. By the container: a press added there later
+   draws none either. Presses outside the bookmark as they are. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    :is(.lk-dr, .lk-dr-frame .lk-sl-jump) :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain) { --blot-on: var(--blot-ink); }
+    :is(.lk-dr, .lk-dr-frame .lk-sl-jump) :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain)::before { content: none; }
+  }
+}
+
+/* THE SIGN-IN POP-UP DRAWS NO INK BLOT (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the
+   sign in back to its boxes and regular buttons. That is the only place it's allowed to be geometric"): a blot of the family inside
+   the dialog draws no patch but the plain box of its ink, its line and its words' colour, as where masks never draw. By the
+   dialog's own container, so a press added there later draws a box too; its actions today are the house's boxes
+   (auth/sheetControls.jsx) and reach none of this. Presses outside the pop-up as they are. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    [aria-labelledby="auth-modal-title"] :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain) { --blot-line: var(--blot-ink); --blot-fill: var(--blot-ink); --blot-on: var(--blot-words); }
+    [aria-labelledby="auth-modal-title"] :is(.sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled)) { background-color: var(--blot-fill); }
+    [aria-labelledby="auth-modal-title"] :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain)::before { content: none; }
+  }
+}
+
 /* G4, WHERE MASKS NEVER DRAW OR COLOURS ARE FORCED: the plain box of the ink, its line and its words' colour (BLOT EACH 1: the
    shared Button now draws no line and no fill until this sheet says which). */
 @supports not ((mask-image: none) or (-webkit-mask-image: none)) {
@@ -115,7 +139,9 @@
  *     set, the chosen one's black thins to the grey (`--oc-btn-blotgrey`, the late inks). Pointer on the chosen one, or off
  *     the set: nothing turns grey. Found by `:has()`; where a browser lacks it the chosen one stays black, today's look.
  * NOT: a coloured blot (it keeps its colour and deepens a step, G6, above), a press that cannot be pressed, a link inside a
- * sentence, the painted top bar and the phone's bottom bar, the sign-in sheet and pop-up. Only where a pointer can hover: on a
+ * sentence, the painted top bar and the phone's bottom bar, the sign-in sheet and pop-up, and ANYTHING INSIDE THE BOOKMARK (its
+ * desk box `aside.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; FIXES 4, unit (BK3), the owner's word of about 18:02 UTC on
+ * 2026-12-19, "no bookmark ink blots at all": by the container, so a press added there later draws none). Only where a pointer can hover: on a
  * touch device a tap would leave the black behind and read as chosen. A short fade at one of the site's motion times, none
  * where less motion is asked. The keyboard's ring is the house ring, unchanged. */
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
@@ -123,13 +149,13 @@
     /* (a) the presses that rest with no blot, not chosen, not inert, outside the painted bars and the sign-in; a current one is left out
        but in the bookmark's section links, where the current section's link takes one to its head (CURES AFTER 15, item (9)) */
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
-      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *) {
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *) {
       position: relative;
       isolation: isolate;
       --blot-hover-ink: transparent;
     }
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
-      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)::before {
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *)::before {
       content: '';
       position: absolute;
       z-index: -1;
@@ -144,17 +170,17 @@
        chosen tab's own patch (its box's height, the tight reach at its sides); an unchosen option of the shared Button and a
        station of the gauge wear the chosen option's own (the calm outline and its reach) */
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
-      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):is(.lk-tabs__sub, .lk-tabs__group, .lk-edit-tab)::before {
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *):is(.lk-tabs__sub, .lk-tabs__group, .lk-edit-tab)::before {
       inset: 0 calc(0px - var(--blot-tight-rx));
     }
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
-      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):is(.sf-btn[data-sf-words]:is([aria-pressed], [aria-checked], [aria-selected]), .sf-gauge-station)::before {
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *):is(.sf-btn[data-sf-words]:is([aria-pressed], [aria-checked], [aria-selected]), .sf-gauge-station)::before {
       inset: calc(-1px - var(--blot-calm-ry)) calc(-1px - var(--blot-calm-rx));
       -webkit-mask-image: var(--blot-own-calm, var(--blot-calm-17));
       mask-image: var(--blot-own-calm, var(--blot-calm-17));
     }
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
-      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover {
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *):hover {
       --blot-hover-ink: var(--oc-btn-blotchosen);
       --sf-link-ink: var(--oc-btn-blotchosenink);
       color: var(--oc-btn-blotchosenink);
