@@ -7,14 +7,24 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
 
 1. Read COMMON (the five files of the seating message), the start file
    `docs/chair/2026-12-19/twenty-fourth/prompts/START-CARDS-1.txt` on the record, and the chair's file
-   `CHAIR-HANDOFF-TWENTY-FOURTH.md` from AA-9 on, for every entry that names CARDS.
-2. DONE: STEP 1 (M-CARDS) was sent to the chair at 06:39 UTC; its table is below. STEP 2 (the Delete question) is
-   committed and pushed on this lane; the chair has its sha.
-3. NEXT: STEP 3 WAITS FOR THE CHAIR'S RULING on the M-CARDS table. When it comes, do one kind or one page per commit,
-   red first, with pictures old beside new. The tools are below.
-4. OPEN FOR STEP 3: the walk did not reach Edit mode (`canEditSettlement` is false in the e2e build). It also did not
-   reach the error, admin or Surveyor states. Before a kind is built, its places are reached in a browser, or named
-   as not reached.
+   `CHAIR-HANDOFF-TWENTY-FOURTH.md` from AA-9 on, for every entry that names CARDS. THE CHAIR'S RULING OF 06:56 UTC
+   (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
+2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (this push).
+3. NEXT, in the ruling's order, one kind or one page a commit, red first, pictures old beside new where a browser
+   reaches it:
+   - (b) the questions; (c) the warnings; (d) the notices; (e) the asides and the three records that are not the
+     search's (ChroniclePanel's two, PipelineRail's spine, UnaffiliatesSection's card: read each first);
+   - (f) LAST, each file its own commit, style only: the account's pages, `WelcomeCreditCard.jsx`, the AI error notice
+     of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`. `PurchaseModal.jsx`: first say whether any road
+     reaches it while purchases are closed;
+   - THE PIN (ruling point 5): one case under `tests/design/`, a stored list of every boxed-panel line that remains, by
+     file and count, under its reason, failing on any line not on it. Only shrinks.
+   - EDIT MODE IN A BROWSER (ruling point 6): `e2e/edit-mode-verbs-in-the-box.spec.js` enters it through the dev
+     server's store seam; walk Edit mode the same way. A state no browser reaches is a component case with the state
+     forced, named in STATE as not walked.
+4. TOOLS (scratch, outside the repository; lost with the container, rebuilt in minutes): a browser config pointing the
+   runner at `/opt/pw-browsers/chromium`, traces off, one worker; a dev server `npx vite --mode e2e --port 5173`; picture
+   scripts that seed saves in localStorage, open the question, shoot at scale 2 and compare pixels above and below it.
 
 ## M-CARDS (STEP 1)
 
@@ -137,7 +147,8 @@ Both use the same piece unchanged.
 
 ## SIGNED BY THE SEAT (N-96)
 
-Nothing.
+- `tests/design/deepCraftKillList.test.js`, the ceiling `tintedCallouts`: 131 -> 129. Cause: the two `RED_BG` lines this
+  seat took out of `BulkActionBar.jsx` (the export error's ground and its import). The ratchet demands the lower ceiling.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -145,5 +156,63 @@ Nothing. The first paint is as above.
 
 ## FOR THE MERGER
 
-`src/components/settlements/SettlementCard.jsx`: one line, the Delete question's cell (about line 739). No other
-lane's file is changed.
+`src/components/settlements/SettlementCard.jsx`: three lines, the cells of the Delete question, the destruction question and
+the locked share question (about lines 733, 739 and 777). `src/components/gallery/makerSharing.css`: one line, `.ms-ask`.
+`tests/design/deepCraftKillList.test.js`: one ceiling line. No other lane's file is changed.
+
+## THE CHAIR'S RULING OF STEP 3 (by message, 06:56 UTC on 2026-12-20; in short, letter for letter where quoted)
+
+STEP 2 stands. M-CARDS ruled. The forms: "A question as STEP 2. A warning: the question's form without the answers (its
+lead in the danger ink, any line under it in the body ink, no ground). A notice: one line in the second ink under the
+kit's hairline. An aside: the kit's Quotation. A record: the page's own Entry. NO NEW INK and no new device." Every role,
+live region, spoken name, word, answer, order and keyboard path stays letter for letter. A card is any boxed panel (a
+ground, a border around it, or a side bar) that carries a message or a question: on every page touched, panels with no
+side bar are listed too. NOT BUILT: the sign-in's `Alert`; the Services page's criminal band (a ruled device, E-29
+point 2); the About plates, the roadmap pills, the Sharing image field, the bookmark's ground; `.tp-warn` (the town
+lane's); the search's cards; every line behind a closed door and every dead line (none deleted). The first paint's
+compressed changes from the lazy chunks' names are accepted and join the owner's one list.
+
+## STEP 3 (a): THE LIBRARY'S THREE (done)
+
+THE CHANGE:
+- `DestroySettlementControl.jsx`: the destruction question loses its ground, border and side bar; 11 px padding keeps
+  its outer height. Its two typing fields keep their outlines (a field, not a card).
+- `src/components/gallery/makerSharing.css` `.ms-ask`: the side bar and the 1rem inset go. This is the Sharing form's
+  one question piece (`ShareAsk.jsx`), so the Sharing page's "Stop sharing" and "New link" questions lose it too.
+- `SettlementCard.jsx`: the destruction question's cell and the locked share question's cell take the ledger's rule;
+  the destruction cell also takes the ledger's 12 px side padding (as Delete's).
+- `BulkActionBar.jsx`: the export error's red ground goes (a warning: the danger ink, no ground); its role and words stay.
+
+THE LOCKED SHARE'S WORDS were read first (ruling point 3 (a)): "Stop sharing this settlement?", the Sharing form's note,
+and "A frozen settlement cannot be shared again until you reactivate it." They name no plan and say nothing a page
+withholds, so the row is built here.
+
+CASES:
+- `e2e/library-questions-on-paper.spec.js`, four tests (the destruction and the locked share, at 390 and 1440): red 4 of
+  4 on the base, for the panel alone; green 4 of 4 after. PLANT: the `.ms-ask` side bar put back reds the two locked
+  share tests; taken out, the file is equal (sha256 `5b7028a8...aec82`).
+- `tests/ui/libraryBulkAlertOnPaper.test.jsx` (the state FORCED: no browser road fails a bulk export on demand; NOT
+  WALKED): red on the base file, green after; the base file put back was the plant, restored byte for byte.
+- `e2e/delete-question-on-paper.spec.js`: still green, 2 of 2.
+- THE PLACES' CASES BY NAME, base and this lane: `librarySettlementDestroy`, `libraryLivingSurface`, `libraryMobile`,
+  `settlementCardSignals`, `makerSharingFromBefore`, `makerSharingLive`, `makerSharingBookmark`,
+  `makerDescriptionPaper`, `tests/security/editPageLockedShare` (run only), `deepCraftKillList`, `exportLaunchTeaser`:
+  135 cases. Base 132 green and 3 red; this lane, after the signed move below, the same 3 red (deepCraftKillList
+  borderRadius and boxShadow; libraryLivingSurface "canManageCampaigns=false ...").
+
+PIXELS above each question's row: equal, but for a half-pixel shift of the whole window by the picture tool's own
+scroll at 390 (the destruction; the same picture, read by eye). Everything below each row moves 1 px for the ledger's
+rule.
+
+PICTURES: `4-destroy-question-390/1440-old-beside-new.png`, `5-locked-share-question-390/1440-old-beside-new.png`. The
+bulk bar's export error is not pictured (the forced state above).
+
+LISTED FOR THE CHAIR, NOT BUILT (ruling point 2: panels with no side bar on a page touched):
+- the bulk bar itself: a ground of its own (`#F5EDE0`) around its count and its actions; a toolbar, not a message;
+- the bulk bar's campaign menu and the row's Actions menu: a ground and a border; floating menus, not messages;
+- the row's "Frozen" line (`SettlementCard.jsx`, a gold ground): a notice of a state, for (d).
+
+CHOICES, FOR STRIKING:
+- The Sharing page's two questions lose their side bar in the same stroke, since they are drawn by the same piece.
+- The locked share question keeps its own 1rem inset from its wrapper (`LockedShareStop.jsx`, not changed); the
+  destruction question stands at the ledger's 12 px, as Delete's.

@@ -89,11 +89,9 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
   };
 
   return (
-    <div style={{
-      marginTop: 6, padding: '10px 12px', fontFamily: sans,
-      background: swatch['#FAF8F4'], border: `1px solid ${swatch.danger}`,
-      borderLeft: `3px solid ${swatch.danger}`,
-    }}>
+    // WRITTEN ON THE PAPER (CARDS 1, AA-9 point 4; the chair's ruling of 06:56 UTC: "A question as STEP 2"): no ground, no
+    // border, no side bar; the old card's outer height kept, so nothing outside the question moves.
+    <div style={{ marginTop: 6, padding: '11px 0', fontFamily: sans }}>
       <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
         Record the destruction of {expected}?
       </div>

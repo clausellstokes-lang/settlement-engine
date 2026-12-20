@@ -730,7 +730,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       </tr>
 
       {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
-      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0 }}><LockedShareQuestion door={door} /></td></tr>}
+      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0, borderTop: LEDGER_CELL.borderTop }}><LockedShareQuestion door={door} /></td></tr>}
 
       {/* Delete confirmation — a full-width ledger row. DeleteConfirmation carries
           its own frame + confirm/cancel controls. */}
@@ -774,7 +774,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           </tr>
         }>
           <tr>
-            <td colSpan={colCount} style={{ padding:0 }}>
+            <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
               <DestroySettlementControl save={s} onCancel={() => setDestroyOpen(false)} />
             </td>
           </tr>
