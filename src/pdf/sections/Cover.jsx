@@ -19,6 +19,7 @@ import { humanize, num, stripZwnj, cap, label as toLabel } from '../lib/format.j
 import { formatCount } from '../../domain/formatNumber.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; // PAGE-1 SAFETY: the owner's line, led by its word
 import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 
 const TONE_COLOR = (key, fallback = palette.muted) => palette[key] || fallback;
 
@@ -262,7 +263,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
             <StatCell
               label="Prosperity"
               value={cap(prosperity)}
-              sub={topExport ? `Top export: ${topExport}` : null}
+              sub={topExport ? `Top export: ${goodNamePrinted(topExport)}` : null}
               tone={prosperityTone}
             />
           )}

@@ -33,6 +33,7 @@ import { chainHousesOf } from '../../domain/display/chainHouses.js'; // R2-CODE-
 import { SupplyChainFlow } from './SupplyChainFlow.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // SURFACES-3 item 1: the tab's food row
 import { revenuesOffTheLists, tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2 — the revenues that left the trade lists; W2-C-LEAVES-7 item 8 — the tab's trade lists
 
@@ -179,7 +180,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
               items={trade.local}
               tone="muted"
               emptyText="None recorded"
-              itemRender={(item) => label(item)}
+              itemRender={(item) => goodNamePrinted(label(item))}
             />
           </View>
         }
@@ -271,7 +272,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
                 c.processingInstitutions?.length ? { label: 'PROC', value: chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean).join(', ') } : null,
                 // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
                 // a chain whose card prints none keeps its row with no OUT cell
-                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map(label).filter(Boolean).join(', ') } : null,
+                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map((o) => goodNamePrinted(label(o))).filter(Boolean).join(', ') } : null,
                 c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
                 c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
               ].filter(b => b && b.value)}
