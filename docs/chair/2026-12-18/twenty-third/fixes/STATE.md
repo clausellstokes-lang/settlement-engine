@@ -24,6 +24,12 @@ FIXES 5 (seated by the chair's word of 18:47 UTC on 2026-12-19, from FIXES 4's c
 file, the seating messages of FIXES 1, 3 and 4, Z-31 to Z-33 and the chair's word of 18:47 UTC bind it. Its unit (SG) is the
 section below of that name; then (M20) when the chair sends merge 20's sha.
 
+FIXES 6 (seated by the twenty-fourth chair's word of 23:54 UTC on 2026-12-19, from FIXES 5's tip `ac6c19a2ba83`; start file
+`START-SUCCESSOR.txt` at `4049abba1631`, sha256 `53f5e946...47f2`, matched; the chair is session_01ACmDYWor3EuP2bx3xG75fL) is the
+lane's one writer now. Its seating message (filed under `docs/chair/2026-12-19/twenty-fourth/seats/` on the record), AA-1 and AA-2
+point 8 (c) to (h), Z-33 to Z-35 and the chair's message of 23:58 UTC ((TB)) bind it. Its unit is the section below named UNIT
+(BB) (GB) (T7) (TB); then (M21), a plain merge of the combined copy at the sha the chair names.
+
 ## THE INTAKE (the measure first)
 
 The census's own `fixes.mjs`, run in scratch with one line added to write each row's elements, gives the same TAKEN
@@ -410,6 +416,115 @@ commits (`19e4cf33de`, `f1336fd2b3`) drawing only, no word, behaviour, field, ch
 `1fe46c553e` and the pictures. Close's 1 px gold line at rest: FOR STRIKING, ADOPTED. `e2e/signin-one-container.spec.js`, not
 run here, goes FOR THE MERGER by name.
 
+## UNIT (BB) (GB) (T7) (TB), FIXES 6: THE DARK BAR ONE ROW; "GOVERNED BY" ON ITS OWN ROW; THE TWO TYPE FAULTS; NO LINE UNDER THE CHOSEN TAB (the owner's words of 2026-12-19 at 23:39, 23:46 and 23:57 UTC; the chair's word of 23:54 and 23:58 UTC)
+
+THE OWNER'S WORDS, letter for letter: "In the black have a "last updated"", "Remove the raw in the black.", "Governed by should be in
+its own row"; "For the phone, simplify designs but do not touch the desktop or tablet versions."; of the black band, "keep the black
+on the phone and desktop just simplify it shorten it. I'll let you refine the idea."; "Do fix 7"; and "In the picture you I just
+showed summary shouldn't have a line underneath it".
+
+THE MEASURE FIRST (two copies built, the lane's tip `ac6c19a2` and the combined copy `e0eddeb6`, served side by side; one saved town
+copied into each origin). The bar's box 85.6 px at 1440, 1024 and 390 on both (the chair's 86), the sheet head's name at 403 of 900,
+434 of 768 and 391 of 844 (the chair's figures), on the same town. The bar's dark is its `::before` (styles/siteWash.css 6), a
+border image whose top band takes the box's height less its 32 px foot: a box of any height holds it (no STOP). THE TAB'S RULE: the
+chosen main tab stands one pixel over the row's border and covers it with its ground; drawn at x1 and x2 nothing shows at a desk,
+but drawn at x1.25 or x1.5 (a desk at 125 % or 150 %) the two edges fall apart and a grey line shows under it (the darkest pixel 567
+of 765 at x1.5 on both trees); at 390 the five-tab row scrolls sideways and clips the tab inside its own border, so the whole rule
+shows at every scale.
+
+THE CURE.
+- (BB) `organic/DossierBar.jsx`, `organic/dossierBar.css`: every bar but a Gallery visitor's (`visit`) is ONE ROW: the name's line
+  laid open into the row (`.lk-db__id--row`, the name line `display: contents`), the name and the seal (drawn at 30 px, from 38),
+  then the threat's and the stress's clerk's words, and on the maker's own page "Narrated" where a narrative stands and no choice is
+  drawn, the phase's chip and "Edited · N"; the choice of view at the row's right end as before. Not printed in it: the kind, the
+  population, the route and "Raw" with its hint (the copy's key stays; the choice's two verbs untouched). "Last updated" + the day
+  at the bar's right end in `.lk-db__end`'s letters (`.lk-db__updated`, a flex item at its own width: never cut, never on two lines;
+  on a phone, where the row cannot hold it, it wraps whole under the row at its left), printed only where the band's gate holds,
+  no visitor's facts and no preview's word, and a day is handed. THE DAY: `SettlementDetail.jsx` hands
+  `formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null` (the Library card's own expression; galleryUtils's
+  form, "Dec 6, 2026"; '' for none or no parse) as `updated` to `SettlementDossierHero.jsx`, which hands it as `barUpdated` to
+  `OutputContainer.jsx` (a new prop at its function head), which hands it as `updated` to the bar. No reader's host hands it.
+  (e) `settlement/PhaseBadge.jsx`: a prop `deskSize`, the chip's size where the window is not a phone's (useIsMobile, 640); the
+  saved page's host hands 14; on a phone the chip keeps chromeFontSize's 12. Size only.
+- (GB) `new/tabs/OverviewTab.jsx`: the culture's sentence alone in `overview-identity-line`; "Governed by:" and the governing line
+  in a `<p className="lk-head__line">` of its own (`overview-identity-governs`) under it; either alone is one row. Nothing under
+  `src/domain/display/`, no composer of the public prose and nothing under `supabase/` touched.
+- (T7) (a) `styles/organicOverview.css`: the particulars' dot `'\00a0\00b7\0020'` (was `' \00b7\00a0'`): held to the fact before it,
+  the line breaking after the plain space after it (the escape's own space is eaten by a hex escape, hence `\0020`); the governing
+  row's dot is a run of its own (`.lk-overview-dot`, ` ·`, nowrap) followed by a plain space. (b) the character's line in
+  `\u201C`...`\u201D`, the History tab's own quotation form (`HistoryTab.jsx` prints `“${quote.text}”`; the kit has no quotation
+  device for a line in the head).
+- (TB) `styles/organicDevices.css`: `.lk-tabs__groups` draws its rule as its own 1 px line one pixel above its box's foot
+  (`padding-bottom: 2px; margin-bottom: -1px`, a gradient at `left bottom 1px`; the border taken off: the box is one pixel taller
+  and gives it back below, so nothing under it moves and the rule stands where it stood), and the chosen tab's own ground reaches
+  one pixel past it (`box-shadow: 0 1px 0 0 var(--_ground)`), inside the row's box, so a scrolling row does not clip it. Forced
+  colours keep a border line (no shadow, as before). Measured after, x1, x1.25, x1.5 and x2 at 1440, 1024 and 390, both tabs: no
+  pixel under the chosen tab darker than 726 of 765 (the tab's ground); outside the chosen tab the row is EQUAL TO THE PIXEL at x1
+  and x2 (at x1.25 and x1.5 the rule's own antialiasing moves by a shade on its one row, a phone's fading row's mask by a shade).
+
+THE MEASURE AFTER (the same town, x1, the first window): the bar's box 85.6 to 55.6 px at 1440 and 1024; at 390, 104 to 81.2 on this
+town, where "Last updated" folds (the row above it 52.6 of 56); the sheet head's name from 403 to 373 of 900 at 1440, 434 to 404 of
+768 at 1024, 410 to 387 of 844 at 390 (on this town; the chair's town read 391 at 390 before). The chip 12 to 14 px at 1440 and 1024,
+12 at 390. AT 1440 AND 1024 THE LINE OF PARTICULARS AND THE ROW OF TABS ARE EQUAL TO THE PIXEL before and after; what moves there is
+the bar (its row and its height, by the owner's order) and the "Governed by" row; everything under them stands 30 px higher.
+Pictures: `pictures/bb/bb-first-window-<1440|1024|390>-old-new.jpg` (the lane's tip beside the cure) and
+`pictures/bb/tb-tabs-<1440|1024|390>-tab<1|2>-x1_5-old-new.jpg`.
+
+THE CASES (each red on the lane's tip, green on the cure; a plant reds each and the file's sha256 is equal after):
+- (BB) `tests/ui/dossierBarOneRow.test.jsx` (new): 4 of 8 red on the tip; plant: the population back in the row: red (1 of 8).
+  `e2e/dossier-bar-one-row.spec.js` (new): 1440, 1024, 390: the box at most 56 px (at 390 the row above a fold), the seal 28 px or
+  more, no kind, population, route or "Raw", "Last updated <day>" one line, never cut, at the row's right end (folded at the left),
+  the chip 14 px at desk and tablet; Create's draft prints no "Last updated". Red 3 of 3 on the tip; plant: the seal at 38: red 3.
+- (GB) `tests/ui/overviewHeadRows.test.jsx` (new, with (T7) (b)): red 4 of 4 on the tip; `tests/ui/generalDeskTabFlow.test.js`
+  re-aimed (below). Plant: the governing line back in the culture's row: red.
+- (T7) `e2e/overview-head-folds.spec.js` (new): 1440, 1024, 390, 320: the two rows; no line of particulars and no line of the
+  governing row begins with the dot (each part's fragments read; a positive control that the line folds at 320). Red 4 of 4 on the
+  tip; plant: the old `::before`: red at 390 and 320, green at 1440 and 1024. Unit plants: the governing dot unheld: red (2);
+  straight marks: red (1).
+- (TB) `e2e/chosen-tab-no-rule.spec.js` (new): 1440, 1024, 390 at x1.5, the first tab chosen and the second: no dark pixel under
+  the chosen tab between its side lines; the rule under a tab not chosen. Red on the tip at 1440 and 390 (1024 at x1.5 happens to
+  fall on whole pixels there: green on the tip too); plant: the shadow taken out: red at 1440 and 390.
+
+RE-AIMED, each with a note naming the owner's word, beside a positive control (no case deleted, skipped or weakened):
+`tests/ui/dossierBarLive.test.jsx` (the pending list takes "the bar simplified": the live row's kind with its dot, population and
+route words and the population's figure are taken out of what the part is read against; the seal's 30 px is the bar's own
+constant; its signature list takes `updated`; every other word, figure, attribute and read held as before);
+`tests/ui/savedHeadStripInTheBar.test.jsx` (no "Raw", no "No narrative"; "Edited · 2" its control); `tests/components/
+lookPanelsPageHead.test.jsx` (no "Raw" in the facts; the phase mark and the edited mark its controls); `e2e/saved-head-strip.spec.js`
+(no "Raw" in the bar; the chip its control); `tests/ui/generalDeskTabFlow.test.js` (both rows, exact; the guard against a name held
+on one line kept over both rows).
+
+RUN BY NAME on the cure: the cases above; `galleryVisitorGuarantee`, `dossierBookmarks`, `editPagePreview`, `evictedSaveLibraryAcross`
+green; every file of `tests/design/` (61): 12 red, THE SAME 12 RED ON THE LANE'S TIP with the same messages (deepCraftKillList 3,
+foundersHallGrammar 3, organicHousesTowns 2, organicPeopleTowns 2, organicSamples 1, routeSheetFloors 1), `siteGrammarSheet` green.
+RED ON THE TIP AND THE COMBINED COPY ALIKE, not this unit's: `tests/ui/dossierFrameSwitch.test.jsx` (2: the owner's verbs counted 1),
+`tests/ui/dossierBarLive.test.jsx` (2: "narrated, showing the raw", the choice's verbs' own blot outlines carried by no live
+attribute; and "MOUNTED BY THE PAGE ALONE", `WizardOutputToolbar.jsx` naming `dossierBar.css`). THE BROWSER CASES, EACH BEFORE (the
+tip) AND AFTER, the shared and party pages with a configured dev server on :5174: `saved-head-strip` 2 red (re-aimed) / 2 green;
+`saved-bar-name-first` 3 / 3 green; `dossier-bar-scrolls` 9 / 9 green; `dossier-sheet-head` 9 / 9 green; `dossier-ground` 9 of 11
+green both (the same two red on both: "made at 390", the left heights read 0 of 3; "saved city at 1440", the image's fixed size);
+`dossier-bookmarks-box` 8 of 9 both (the same one red: "the right side, mirrored", "Notable connection under div.lk-dr__actions", its
+offsets 30 px less after). No look case turned red by this unit.
+
+THE LISTS (for the chair's table; nothing of them changed):
+- (e) THE PHASE BADGE ELSEWHERE: its chip stands in the dark bar alone (`SettlementDetail.jsx`, `chipOnly`); edit mode's bookmark draws
+  its verbs alone ("Mark Canon", "Reset", `organic/editModeVerbs.jsx`, no chip). Its "Clock-bound" mark (a canon town on the
+  world's clock) stands beside the chip in the bar at 12 px: not the chip; not changed.
+- (GB) THE TWO AS ONE LINE ELSEWHERE: none in an export, a card or a sheet: the print's identity page prints the culture's line
+  (`pdf/sections/IdentityDailyLife.jsx`) and the government on the Power page; the share image and the Gallery's facts print the
+  government alone. Only the look samples' frozen Overview (`organic/samples/look/LookOverview.jsx`, reading a frozen town) draws the
+  old one line.
+- (T7) (a) A LINE THAT BEGINS WITH THE DOT at 390 elsewhere on a settlement's page: World / NPCs, a person's parts line
+  (`.lk-people-parts`, `NPCsTab.jsx`). The kit's own rule `.lk-head__part + .lk-head__part::before { content: ' · ' }`
+  (`organicDevices.css`) breaks before its dot wherever a sheet head with two particulars or more folds (only the Overview's does
+  today: History's has one; the session view's is closed).
+- (T7) (b) STRAIGHT MARKS elsewhere on a settlement's page at 390: World / History, the character's line (`.lk-history-character`).
+
+THE COMMITS: (BB) `f02352aace5f95b26959bda0d8a5b6f2bd7c505e`, (GB) `54f0903daf84f28d3356492a373ff4b88794dd05`, (T7)
+`dde7da6a2cbb9d14f016f276eb63d782ce541be4`, (TB) `09da9e24dbb1ba717bbecd5011fadc3844597cab`; this STATE and the pictures after them.
+
+FOR STRIKING (FIXES 6): see CHOICES MADE, FOR STRIKING (FIXES 6) below.
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
@@ -431,6 +546,24 @@ run here, goes FOR THE MERGER by name.
   4 px, seen only on the keyboard's ring.
 - The pages for a new password and for verifying an email keep the site's look: nothing of them moved.
 
+## CHOICES MADE, FOR STRIKING (FIXES 6)
+
+- A GALLERY VISITOR'S BAR is not touched: its words, rows, seal (38 px) and height as they were (the chair's word, for striking).
+- The seal in the one row is drawn at 30 px (from 38; never under 28): the smallest change that holds the box at 56 px with the
+  bar's padding kept (55.6 px).
+- The day is handed as words (`updated`), formatted by the host with galleryUtils's `formatDate`; the bar imports nothing new.
+- At a phone's width "Last updated" folds whole under the row at its left only where the row cannot hold it (a flex wrap), not
+  always.
+- On a phone, where the row's own words cannot share one line (a long name with both standing's words and the chip), they wrap
+  rather than cut (the name was never cut); typical towns hold one row at 390.
+- The chip's 14 px is a prop of the badge (`deskSize`) handed by the saved page's host: its inline size cannot be met by the bar's
+  sheet without `!important`, which the sheet's guard forbids.
+- (TB) the rule is covered, not cut: the chosen tab's own ground (the flat ground it has always had) reaches one pixel past the rule
+  inside the row's box. The tab's three lines, words, size and place do not move; at x1 and x2 nothing outside the chosen tab moves.
+- (T7) (b) the curly marks are the History tab's own form (`\u201C`, `\u201D` in the line); the kit has no quotation device for a head
+  line.
+- (TB) at every width and on every page that draws the main tabs' row (the row is one drawing).
+
 ## SIGNED BY THE SEAT (N-96)
 
 - FIXES 3: `tests/components/navFlowArrows.test.jsx`, the seats' attribute pin: the current seat's attributes back to
@@ -443,6 +576,9 @@ run here, goes FOR THE MERGER by name.
 - (b) Choices: the Account AI form's one label style carries the new ink for every label it draws, "Paste your key"
   and "Replace key" with them (the chair's word of 13:12 kept their words; their ink was not named). The plans'
   sizes on Forge at the cap are size only; no word of a plan or a price moved.
+
+- FIXES 6: `tests/ui/dossierBarLive.test.jsx`, the part's signature list: `updated` added after `word` (the day of "Last updated",
+  FIXES 6 (BB)).
 
 ## WHAT FAILS ON THE BASE TOO (run by name on a worktree of `e194d5ee`)
 
@@ -484,6 +620,26 @@ before it merges. `tests/build/paperEdge.test.js`, `e2e/paper-edge-straightness.
 `e2e/signin-one-container.spec.js` (FIXES 5, (SG); the chair's word of 19:15 UTC): not run in this lane's container (it needs the
 configured dev server with its dummy sign-in service); run it by name on the joined tree.
 
+`src/components/OutputContainer.jsx` (FIXES 6, (BB)): THE FUNCTION HEAD, where the town merge meets. This lane's line reads
+`export default function OutputContainer({ ... barVisit = null, barWord = null, barUpdated = null }) {` (` barUpdated = null` added
+at its end); KEEP BOTH SIDES: the town pages' additions and ` barUpdated = null`. And the bar's mount: `... visit={barVisitLive}
+word={barWord} updated={barUpdated} />` (` updated={barUpdated}` added at its end).
+
+`src/components/settlementDetail/SettlementDossierHero.jsx` (FIXES 6): its head takes `updated = null` after `chip = null`, and its
+OutputContainer mount `barUpdated={updated}` after `chip={chip}`. `src/components/SettlementDetail.jsx`: one import line
+(`formatDate` from `./gallery/galleryUtils.js`) and, at the hero's mount, `chip={<PhaseBadge chipOnly deskSize={14} />}` with the
+`updated={...}` line under it. `src/components/settlement/PhaseBadge.jsx`: the prop `deskSize` in its head and the chip's
+`fontSize` line.
+
+`src/components/organic/DossierBar.jsx`, `src/components/organic/dossierBar.css` (FIXES 6): the row (`row`, `.lk-db__id--row`), the
+facts' three lines gated on `!row`, "Narrated" alone, the seal's size, `.lk-db__updated`, the signature's `updated = null`.
+
+`src/components/new/tabs/OverviewTab.jsx` (FIXES 6, (GB), (T7)): the identity line split into two rows and the character's line's
+marks; SPELLING 2 moves no word there. `src/styles/organicOverview.css`: the head's dot rule and `.lk-overview-dot`.
+
+`src/styles/organicDevices.css` (FIXES 6, (TB)): `.lk-tabs__groups`'s rule (its padding, margin and gradient), the chosen tab's
+shadow, the forced-colours line.
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
@@ -517,3 +673,19 @@ configured dev server with its dummy sign-in service); run it by name on the joi
    patch alone.
 5. The measure of the census: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same
    path, `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take --only <pages>`. Never committed.
+6. FIXES 6 (the twenty-fourth chair; its seating message under `docs/chair/2026-12-19/twenty-fourth/seats/` on the record, and
+   COMMON-TWENTY-FOURTH.md beside the four older COMMON files): UNIT (BB) (GB) (T7) (TB) BUILT (section of that name), four
+   commits, one push: (BB) `f02352aace5f`, (GB) `54f0903daf84`, (T7) `dde7da6a2cbb`, (TB) `09da9e24dbb1`, then this STATE with the
+   pictures. NEXT, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
+   chair names for merge 21 (by message, or by an AA entry of `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md`
+   that names FIXES); never a tip. A file that meets where this unit changed it (FOR THE MERGER, FIXES 6): settle it keeping both
+   sides and send the file with both sides and the settled lines; any other file that meets: STOP and send it. The merge is pushed
+   alone. Then, on the merged tree, by name: the unit's cases (the new `tests/ui/dossierBarOneRow.test.jsx`,
+   `tests/ui/overviewHeadRows.test.jsx`, the re-aimed `dossierBarLive`, `savedHeadStripInTheBar`, `lookPanelsPageHead`,
+   `generalDeskTabFlow`), `galleryVisitorGuarantee`, `dossierFrameSwitch`, `dossierBookmarks`, every file of `tests/design/`; on an
+   e2e build, one at a time, the new `e2e/dossier-bar-one-row`, `overview-head-folds`, `chosen-tab-no-rule` and `saved-head-strip`,
+   `saved-bar-name-first`, `dossier-bar-scrolls`, `dossier-sheet-head`, `dossier-ground`, `dossier-bookmarks-box` (their shared and
+   party cases need a configured dev server on :5174: `VITE_SUPABASE_URL=https://mock.supabase.co
+   VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false npx vite --mode e2e --port 5174 --strictPort`); the pictures
+   and the measure at 1440, 1024 and 390 again (one saved town copied into each copy's origin; the bar's box; the sheet head's name's
+   top); then one line "DONE" with the tip. THE CONTAINER IS SHORT OF MEMORY: vitest `--maxWorkers=3`, one heavy run at a time.
