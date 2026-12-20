@@ -35,6 +35,7 @@ import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
 import { GOOD_SOLD_TITLES, HOUSE_OF_WORK_LABEL } from '../../src/generators/economy/incomeLineSiblings.js';
 import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js';
 import { rowStoppedBy, stoppedRowMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -212,7 +213,10 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
 
   test('the births table: each description prints under its crisis with the mark before it, and the tab heads with the line of ordinary times', async () => {
     const failures = [];
-    for (const [seed, tab, desc, mark] of MARKED) {
+    for (const [seed, tab, stored, mark] of MARKED) {
+      // SPELLING 3 (B), the chair's ruling of 01:49 UTC on 2026-12-20: a house's description prints through the one spelling's
+      // print step at the one reader; the table keeps the stored line, letter for letter
+      const desc = tab === 'institutions' ? descPrintedBritish(stored) : stored;
       const text = await tabText(seed, tab);
       if (!text.includes(desc)) { failures.push(`${seed} ${tab}: the row does not print (${desc})`); continue; }
       if (!text.includes(`${mark} ${desc}`)) failures.push(`${seed} ${tab}: "${desc}" prints without "${mark}"`);

@@ -1,3 +1,43 @@
+# SPELLING 3: STATE (a builder of the twenty-fourth chair, successor of SPELLING 2 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 02:24 UTC on 2026-12-20 (session
+session_01ACmDYWor3EuP2bx3xG75fL). Read in: the lane at `f4eca528257d` as named; START-SUCCESSOR.txt sha256 matched; the
+record at `f69e97a9757f` (AA-1 to AA-5, nothing newer naming this seat). THE ORDER: THE PRINT STEPS AND NO MORE, groups
+(B), (E), (D), (J), (K) of the chair's ruling on the count below, in that order; (C) (F) (G) (L) (Z), (iv) with (S3) and
+(S4), and the pictures are a later seat's. Rule (d): a matched string stays letter for letter (`DS-DEF-4` of
+`src/data/dossierStateProse/defense.generated.js` above all); `galleryVeil.js` and `veilHeldHouseLines.js` are not edited.
+
+## SPELLING 3's PUSHES
+
+| group | sha | what |
+|---|---|---|
+| (B) | (this push) | A HOUSE'S DESCRIPTION PRINTS BRITISH, BY MEANING, AT THE ONE READER. New leaf `src/domain/display/institutionDescBritish.js` (`descPrintedBritish`, `isKnownDescLine`); `src/domain/display/institutionDescShown.js` calls it on its two engine returns alone, and on the `!set` return only where the stored line is one the catalogue's tables know (the catalogue's descs, the variants, both sibling tables, the church twins' pools). A DM's own words, a custom house's words and the fail-closed road (no audience) print as stored. By meaning: "Multi-story" to "Multi-storey"; "draft horses", "draft work" and a boat's "shallow draft" / "in the draft" to "draught"; a tale's "story", the noun "practice" and the verb "checks" stay; -ise to -ize (organised, monopolise, recognise, specialise and kin); "toward" to "towards"; defence, speciality, travellers, theatres, centre, labour, parlours, armourers, jewellers, fuelled, neighbourhood. THE PLACES (every caller of the one reader): the Institutions tab and its search cards, the Defence tab's force cards, the house popover (`houseDescriptionLine`), and the whole-document surfaces through `printRecord` (the PDF, the Foundry journal), owner's and readers' pages alike. THE CASE `tests/copy/houseDescBritish.test.js`: red first on `f4eca528` (four arms; the fifth, the keys, green before and after), green after; the plant (the map and the by-meaning rules emptied) reds four arms, the keys' arm stays green; sha256 equal after. The walk covers every line the tables hold against `tests/lint/oneSpelling.table.json`; the born towns (six tiers, both audiences) prove the record equal before and after printing and the stored lines still American. NAMED CASES, before and after: `tests/security/institutionDescSharedPage.test.js`, `tests/security/dmEditDefenseCopies.test.jsx`, `tests/security/dmEditDefenseCopyByName.test.jsx`, `tests/domain/display/institutionDescShown.test.js`: 43 of 43 green both times. THE 27 OTHER FILES THAT CALL THE READER, before and after: the same five reds (`playerFilesAtRest` (f), `finalLinesPrintGate` ARM 4, `ruinFilterRoster` two, `houseDescReadCensus` the pinned total) but two that the print moved. MOVED, each with a note naming the ruling, re-aimed through the print step and not weakened: `tests/components/bar3ServicesRows.test.jsx` (KEEP_FIELD, the tab's line), `tests/domain/display/institutionDescChurchTwins.test.js` (the reader prints the twin, printed), `tests/components/crisisStoppedRows.test.jsx` (the births table's Institutions rows). Thirteen more files that render or pin a moved line, run on the base worktree and after: THE SAME REDS by name. |
+
+## SPELLING 3: FOR STRIKING
+
+- (B) A boat's "shallow draft" and "in the draft" print "draught" (by meaning; the ruling named "draft horses" alone).
+- (B) "specialty" prints "speciality" (the one spelling's table); "toward" prints "towards" (choice (f)).
+- (B) A stored line of the church twins' pools counts as a line the tables know.
+
+## SPELLING 3: LEFT AND LISTED
+
+- (B) A catalogue description printed by a page that does not go through the one reader (the Compendium's own rows, the
+  catalogue picker): not this group's; the (S3) sweep's. The five `institutionServices.js` service descriptions of
+  group B print as services: taken with (D).
+
+## SPELLING 3's RESUME PLAN (it governs; SPELLING 2's below is history where they differ)
+
+1. Read COMMON-TWENTIETH.md with the four later COMMON files, the chair's file `CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1 and
+   after), this STATE's head down to SPELLING 1's part, and `SPELLING-PRINT-STEPS.md`. Base figures: SPELLING 3's pushes
+   above. The base worktree for before-runs: `git worktree add --detach <scratch>/base <sha>` outside the tree, with
+   `node_modules` linked.
+2. DONE: (B). NEXT, in order: (E) the goods and resources, ONE shared map called by the four seams
+   (`tradeListDisplay`, `priceListNames`, `resourceDisplayName`, `chainPrintName`) and nothing else; (D) the services'
+   printed names; (J) `printedGroupingOf` at the six places that print the stored category from a variable; (K) the
+   section and page labels as the ruling gives each. Each its own commit and push, red first, a plant, sha256 equal.
+3. AFTER (K): STATE whole, this plan current for (C) (F) (G) (L) (Z), (iv) with (S3) and (S4) and the pictures; one
+   message to the chair; "SPELLING 3: THE PRINT STEPS DONE".
+
 # SPELLING 2: STATE (a builder of the twenty-fourth chair, successor of SPELLING 1 on this lane)
 
 Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 23:32 UTC on 2026-12-19 (session
