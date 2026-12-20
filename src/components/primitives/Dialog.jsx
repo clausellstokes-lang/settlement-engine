@@ -10,10 +10,15 @@ import { useIconsOn } from './IconsContext.js';
 import DialogClose from './DialogClose.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { paperOffsets } from '../../design/paperNumber.js';
+import '../../styles/paperPop.css';
 
 // THE KEYS THE NEW FORM AND THE MAP'S OLD FORM SHARE, written once (the first paint's cure, T-48 point 5 (c)): each
 // style below spreads them in the place they stood, so the map's old form keeps every key, value and order it had.
 const PLATE = { width: 'min(100%, 460px)', maxHeight: 'min(90vh, 680px)', overflow: 'auto' };
+/** A question's own name for its paper (PAPER 9, (11) (a)): its title, as a slug; its number is paperOffsets(`pop:<name>`), worked here. */
+const popName = (title) => String(title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'dialog';
+const paperVars = (name) => { const o = paperOffsets(`pop:${name}`); return { '--paper-ol': `${o.l}px`, '--paper-or': `${o.r}px`, '--paper-ot': `${o.t}px`, '--paper-ob': `${o.b}px` }; };
 const HEAD = { display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.lg}px ${SP.lg}px ${SP.md}px` };
 const CHOICE_TAIL = { color: INK, textAlign: 'left', cursor: 'pointer', fontFamily: sans };
 const FIELD_TAIL = { color: INK, fontFamily: sans, fontSize: FS.sm, outline: 'none' };
@@ -54,6 +59,22 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         if (event.target === event.currentTarget) onCancel?.();
       }}
     >
+      {/* OUTSIDE THE MAP the plate wears the paper (PAPER 9, (11) (a)): the wrapper carries the mark, the plate's box, ground and
+          (transparent) line; the scrolling plate sits inside it, so nothing clips the paper's layer. The dialog's roles, name, focus
+          and scroll stay on the plate. Inside the icons' gate the old form below is drawn as it was. */}
+      <div
+        {...(!iconsOn ? { className: 'paper-pop', 'data-paper-pop': popName(title) } : {})}
+        style={!iconsOn ? {
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+          width: PLATE.width,
+          maxHeight: PLATE.maxHeight,
+          border: '1px solid transparent',
+          background: CARD,
+          ...paperVars(popName(title)),
+        } : { display: 'contents' }}
+      >
       <section
         ref={dialogRef}
         role="dialog"
@@ -61,8 +82,9 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         aria-label={title}
         tabIndex={-1}
         style={!iconsOn ? {
-          ...PLATE,
-          border: '1px solid var(--oc-ink-hairline)',
+          overflow: 'auto',
+          minHeight: 0,
+          flex: '1 1 auto',
           background: CARD,
         } : {
           ...PLATE,
@@ -147,6 +169,7 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
           {children}
         </div>
       </section>
+      </div>
     </div>
   );
 }

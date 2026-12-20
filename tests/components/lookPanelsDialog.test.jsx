@@ -32,7 +32,12 @@ describe('the shared dialog in the new look', () => {
   test('the plate: paper on the dimmed page, the root hairline its edge, no corner, no shadow; its head no fill and no icon', () => {
     const v = render(<ConfirmDialog open title="Mark settlement as canon?" body="Future changes." onConfirm={() => {}} onCancel={() => {}} />);
     const plate = v.getByRole('dialog');
-    expect(plate.style.border).toBe('1px solid var(--oc-ink-hairline)');
+    // RE-AIMED (PAPER 9, (11) (a); the owner's word "no straight edges in the paper"): the plate's edge, the root hairline ('1px solid
+    // var(--oc-ink-hairline)' on the plate), is LAID ASIDE: the wrapper round the plate wears the pop-up's mark and keeps the line's width,
+    // transparent; the plate inside has no line of its own. Inside the map's gate the old form's pin below is untouched.
+    expect(plate.parentElement.style.border).toBe('1px solid transparent');
+    expect(plate.parentElement.className).toBe('paper-pop');
+    expect(plate.style.border).toBe('');
     expect(['', '0', '0px']).toContain(plate.style.borderRadius);
     expect(['', 'none']).toContain(plate.style.boxShadow);
     const head = plate.querySelector('header');

@@ -13,6 +13,10 @@ import { outline, OUT_DIR, SETTINGS } from '../../scripts/generate-wash-outlines
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
 import { paperOffsets, STRIP_LENGTH } from '../../src/design/paperNumber.js';
 import { paperStripSvg } from '../../src/design/paperEdge.js';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ConfirmDialog } from '../../src/components/primitives/Dialog.jsx';
+import { IconsContext } from '../../src/components/primitives/IconsContext.js';
 
 const SCENES = ['forge', 'voice', 'realm', 'commons'];
 const css = readFileSync(join(OUT_DIR, 'wash-home.css'), 'utf8');
@@ -531,5 +535,39 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     // not in another lane's file
     const own = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'sectionList.css'), 'utf8');
     expect(own).not.toMatch(/scroll-state|--jump-st/);
+  });
+
+  // PAPER 9, (11) (a) (the twenty-fourth chair's word of 10:31 UTC on 2026-12-20): every question the shared dialog asks, outside the map,
+  // wears the pop-up's paper by a number of its own, worked at run time by the paper's own function from the question's title; the map's
+  // old form (inside the icons' gate) draws as it did (held by tests/components/lookPanelsDialog.test.jsx, untouched there).
+  it('the shared dialog wears the pop-up mark outside the map, each title its own number, the sheet its own; the map\'s form keeps none', () => {
+    const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'primitives', 'Dialog.jsx'), 'utf8');
+    expect(src).toMatch(/import '\.\.\/\.\.\/styles\/paperPop\.css';/);
+    expect(src).toMatch(/paperOffsets\(`pop:\$\{name\}`\)/);
+    const TITLES = ['Mark settlement as canon?', 'Leave this draft?', 'Reset?', 'Revert to raw?', 'Reset to draft?', 'Regenerate this section?', 'Leave without saving?'];
+    const mark = (title, inMap) => {
+      const el = React.createElement(ConfirmDialog, { open: true, title, body: 'x', onConfirm() {}, onCancel() {} });
+      return renderToStaticMarkup(inMap ? React.createElement(IconsContext.Provider, { value: true }, el) : el);
+    };
+    const numbers = new Set();
+    for (const t of TITLES) {
+      const html = mark(t, false);
+      expect(html, t).toMatch(/class="paper-pop" data-paper-pop="[a-z0-9-]+"/);
+      const nums = ['ol', 'or', 'ot', 'ob'].map((k) => new RegExp(`--paper-${k}:(\\d+)px`).exec(html)?.[1]);
+      expect(nums.every(Boolean), `${t}: the four numbers are set`).toBe(true);
+      const name = /data-paper-pop="([^"]+)"/.exec(html)[1];
+      const want = paperOffsets(`pop:${name}`);
+      expect(nums.map(Number), t).toEqual([want.l, want.r, want.t, want.b]);
+      numbers.add(nums.join(','));
+      // the line laid aside, its width kept; the scrolling plate inside it wears no line, no mark
+      expect(html).toMatch(/border:1px solid transparent/);
+      expect(html).toMatch(/<section[^>]*role="dialog"/);
+    }
+    // no two questions alike, and none like the three typed in paperPop.css
+    for (const typed of ['feedback', 'go-to', 'how-it-was-made']) { const o = paperOffsets(`pop:${typed}`); numbers.add([o.l, o.r, o.t, o.b].join(',')); }
+    expect(numbers.size, 'no two pop-ups alike').toBe(TITLES.length + 3);
+    // inside the map's gate: the old form, no mark, no wrapper
+    const old = mark('Mark settlement as canon?', true);
+    expect(old).not.toMatch(/paper-pop|--paper-/);
   });
 });
