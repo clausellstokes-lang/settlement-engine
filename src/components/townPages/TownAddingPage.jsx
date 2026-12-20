@@ -271,7 +271,7 @@ function AddingPage({ kind, saveId, onClose }) {
   /** A catalogue institution's description, through the one reader of a house's description, for the maker. */
   const descOf = (choice) => institutionDescShown(choice, base, { audience: 'owner' });
   const fitContext = (choice) => ({ townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null,
-    institution: choice.name, needs: choice.sizes?.population ?? null });
+    institution: choice.name, needs: choice.sizes?.population ?? null, record: base });
 
   const blocked = openFault || (custom ? 'custom_content_held' : null);
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S (TOWN PAGES 2, (B1) to (B3)): "Save", then "Cancel", each a line like every other action;
@@ -353,7 +353,7 @@ function AddingPage({ kind, saveId, onClose }) {
                   {g.rows.map((choice) => {
                     const facts = factRows(choice);
                     const note = sizeNote(choice.fit.sizeSteps, String(base?.tier || ''));
-                    const takesIn = takesInSentence(choice.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name));
+                    const takesIn = takesInSentence(choice.absorbs.takesIn.filter((n) => !n.protected).map((n) => n.name), base);
                     const isPicked = picked === choice.name;
                     return (
                       <li key={choice.name} className={isPicked ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.name}>
