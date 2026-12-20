@@ -310,7 +310,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   });
 
   // SERVICES — every row of the catalogue, as the Services tab lists it, under its category.
-  for (const { category, svc, index: i } of serviceRows(view.availableServices)) {
+  for (const { category, svc, index: i } of serviceRows(servicesShownOf(view, { audience: playerView || viewer.publicDossier === true ? 'player' : 'owner', stored: view.availableServices }))) { // (S5 A) the rows the Services page lists for this reader (ServicesTab.jsx :: serviceEntriesOf), derived rows with them, from this copy
     const row = asRecord(svc);
     const name = row ? asText(row.name) : asText(svc);
     if (!name) continue;
@@ -600,6 +600,7 @@ import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE
 const goalWithheld = (view, npc) => { const g = asRecord(asRecord(npc)?.goal) || {}; const shown = asRecord(asRecord(npcGoalShownOf(view, npc))?.goal) || {}; return ['short', 'long'].filter((k) => g[k] && shown[k] !== g[k]).map((k) => String(g[k])); };
 import { SEARCH_WORD_GROUPS } from './dossierSearchWords.js'; // SEARCH 1 (AA-2 point 8 (i)): the table of common words; at the end of the file, so no cited line moves
 import { SEARCH_SPELLING_PAIRS } from './dossierSearchSpellings.js'; // SEARCH 1 (W4): the spelling pairs
+import { servicesShownOf } from '../display/townOffers.js'; // SEARCH 5, S5 (A): the Services page's own rows for a reader; at the end of the file, so no cited line moves
 
 /** @type {Array<{ common: string[], own: string[] }>|null} the table, folded once on first use */
 let foldedWordGroups = null;
