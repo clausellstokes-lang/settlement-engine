@@ -607,9 +607,9 @@ let foldedWordGroups = null;
 let spellingTwins = null;
 
 /**
- * THE COMMON WORDS (SEARCH 1, the chair's AA-2 point 8 (i), and its ruling of 00:16 UTC on 2026-12-20): the own words
- * of every group of the table whose common word the folded query is, or begins as a name's beginning does once three
- * letters are typed. Each own word is then matched through `matchScore` over the same names and text as the typed
+ * THE COMMON WORDS (SEARCH 1, the chair's AA-2 point 8 (i), and its rulings of 00:16 and 00:58 UTC on 2026-12-20):
+ * the own words of every group of the table of which the folded query is a common word, WHOLE, a plural's s allowed
+ * on either side; a query that is only part of a common word names no group. Each own word is then matched through `matchScore` over the same names and text as the typed
  * word, so a common word finds nothing its group's own words, typed in full, would not find on the same page for the
  * same reader (tests/security/dossierSearchWords.test.js).
  * @param {string} q  an already-folded query
@@ -621,14 +621,15 @@ export function searchOwnWordsFor(q) {
   /** @type {Set<string>} */
   const out = new Set();
   for (const g of foldedWordGroups) {
-    if (g.common.some((c) => c === q || (q.length >= 3 && c.startsWith(q)))) for (const w of g.own) if (w !== q) out.add(w);
+    if (g.common.some((c) => c === q || `${c}s` === q || c === `${q}s`)) for (const w of g.own) if (w !== q) out.add(w);
   }
   return [...out];
 }
 
 /**
  * SEARCH 1 (W4): the folded query, then the query with each of its words that has a spelling twin replaced by it
- * (every mix of the two, each once). A twin is the typed word itself in its other spelling, so it is matched as the
+ * (every mix of the two, each once), its first four such words alone, so sixteen mixes at most (the chair's ruling of
+ * 00:58 UTC); a later one is matched as typed. A twin is the typed word itself in its other spelling, so it is matched as the
  * query is, with the same rank.
  * @param {string} q  an already-folded query
  * @returns {string[]}
@@ -644,9 +645,9 @@ export function searchQueryTwins(q) {
   const twins = /** @type {Map<string, string>} */ (spellingTwins);
   /** @type {string[]} */
   let out = [q];
-  for (const word of new Set(q.split(/[^a-z0-9']+/).filter(Boolean))) {
-    const twin = twins.get(word);
-    if (!twin) continue;
+  const twinned = [...new Set(q.split(/[^a-z0-9']+/).filter(Boolean))].filter((word) => twins.has(word)).slice(0, 4);
+  for (const word of twinned) {
+    const twin = /** @type {string} */ (twins.get(word));
     const re = new RegExp(`(^|[^a-z0-9'])${escapeRegExp(word)}(?![a-z0-9'])`, 'g');
     out = [...new Set(out.flatMap((v) => [v, v.replace(re, `$1${twin}`)]))];
   }

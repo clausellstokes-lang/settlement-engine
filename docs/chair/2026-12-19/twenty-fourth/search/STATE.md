@@ -6,11 +6,14 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
-## WHERE IT STANDS (push 2, written 01:02 UTC on 2026-12-20)
+## WHERE IT STANDS (push 3, written 01:13 UTC on 2026-12-20)
 
 PUSH 1 (`ccba81ccc9a83cc6728e9bcf991e9fe5a149a515`): (W2) the match, (W3) the order, (W4) either spelling, and the
 first ten rows. PUSH 2 (this one): (W1) THE TABLE WHOLE, 113 rows and 314 common words, with its counting case; the
-first paint measured after, unchanged. THE ORDER IS BUILT WHOLE. What is left is the chair's reading and what it
+first paint measured after, unchanged (`fbd563a0e3a226ba4030c544d63a51fb7285d23b`). PUSH 3 (this one): the chair's
+ruling of 00:58 UTC, which reached this seat after push 2 was pushed and so follows it: (1) a query names a group ONLY
+AS A WHOLE COMMON WORD, a plural's s allowed on either side, never by a beginning; (2) a query's mixes of twins are at
+most sixteen. THE ORDER IS BUILT WHOLE. What is left is the chair's reading and what it
 rules.
 
 ### The files (all of them this lane's own)
@@ -21,7 +24,7 @@ rules.
 - `src/domain/dossier/dossierSearchWords.js` (new): THE TABLE, 113 rows of `{ common, own }`, 314 common words. Data only.
 - `docs/chair/2026-12-19/twenty-fourth/search/TABLE-COVERAGE.md`: the kinds of house and the services no row reaches.
 - `src/domain/dossier/dossierSearchSpellings.js` (new): THE SPELLING PAIRS, 175, `[British, American]`. Data only.
-- `tests/domain/dossier/dossierSearchWords.test.js` (new): 17 cases.
+- `tests/domain/dossier/dossierSearchWords.test.js` (new): 19 cases.
 - `tests/security/dossierSearchWords.test.js` (new): 7 cases.
 - `docs/chair/2026-12-19/twenty-fourth/search/pictures/`: the owner's example, old beside new, 1440 and 390.
 
@@ -30,7 +33,9 @@ rules.
 1. TYPED: the folded query, and each mix of its words with their spelling twins (`searchQueryTwins`), each matched by
    the one matcher `matchScore`, the best taken. Its score is today's (5 the whole name, 4 its beginning, 3 a word of
    it, 2 anywhere in it, 1 the text).
-2. NAMED GROUPS: every row whose common word the query (or a twin) equals, or begins once three letters are typed.
+2. NAMED GROUPS: every row of which the query (or a twin) is a common word, whole, a plural's s allowed on either
+   side ("forgers" names the row of "forger"). A query that is only part of a common word names no group ("forge"
+   brings up no scribe). A query's twins: its first four words that have a twin, every mix, sixteen at most.
 3. A thing the typed word does not find is tried with the named groups' own words: through `matchScore` first (the
    guarantee stands on it), then kept only where the own word stands as whole words (`wholeWordsTier`, a plural's s
    allowed). In a NAME, or a person's role, title or office as the person's text already holds them: 1.5 the whole,
@@ -41,7 +46,7 @@ rules.
 
 | file | cure | base |
 |---|---|---|
-| `tests/domain/dossier/dossierSearchWords.test.js` | 17 of 17 | 11 red, 5 green (the walks of the table) at push 1 |
+| `tests/domain/dossier/dossierSearchWords.test.js` | 19 of 19 | 11 red, 5 green (the walks of the table) at push 1 |
 | `tests/security/dossierSearchWords.test.js` | 7 of 7 (99 s for both files) | 5 red, 2 green (the held rows' (a) and (b)) |
 
 AT PUSH 2 THE CASES CAUGHT THE TABLE ITSELF, before it was pushed: the walk of common words held by their own words
@@ -59,6 +64,11 @@ THE PLANTS, each in `dossierSearch.js` or the table, each reverted, the file's s
 | the guarantee: an own word read from the whole record | 1 case, the guarantee over four towns and three readers |
 | the twins dropped | 1 case, W4 |
 | a held service's name put in a row's own words | 2 cases, held rows (a) and (c) |
+| push 3: a beginning of three letters names a group again | 2 cases, the whole word and "forge" |
+| push 3: the twins unbounded | 1 case, the bound |
+
+PUSH 3 RED FIRST: the four cases of the ruling of 00:58 (the whole word, "forge", the bound, and the security case's
+named groups) red on push 2's tree, 22 of 26 green; 26 of 26 on the cure.
 
 THE SEARCH'S OLDER CASES, run by name on the cure: `dossier.smoke`, `dossierSearchTraditions`, `entityIndex`,
 `houseNamesDossierBatch`, `officeOneWord127`, `playersCardCategoryWithheld`, `personRenameGuardWide`,
@@ -72,7 +82,7 @@ red the same on the base (run there with the search's three files put back as th
 ON EVERY PAGE AND FOR EVERY READER, A COMMON WORD FINDS NOTHING THAT ITS GROUP'S OWN WORDS, TYPED IN FULL, WOULD NOT
 FIND THERE; A TWIN FINDS ONLY WHAT THE TWIN, TYPED, FINDS THERE. No new field is read; nothing is listed that is not
 listed today; nothing under `supabase/`, `publicSafe.js` or anything served changes. The case: every common word and
-its beginnings of two, three and four letters, the maker, a shared page (the party link's served document) and the
+with a plural's s, its beginnings of two, three and four letters (which name no group), the maker, a shared page (the party link's served document) and the
 player view, four born towns. THE HELD ROWS (the three slavery rows by catalogue id and two more rows of the criminal
 class) take no common word: (a) no own word holds or finds a held name; (b) no common word is, as whole words, a word
 of any; (c) on a town that holds them, for every common word and every reader, what a row adds holds none of them.
@@ -132,7 +142,7 @@ the combined copy at merge 20, as stale as that merge is (the dark bar of AA-2 p
    house names stand in the held rows' case (`tests/security/dossierSearchWords.test.js`, `HELD_HOUSE_NAMES`); do not
    repeat them elsewhere.
 1. `git fetch origin lane/search-words-2026-12-19` and stand at its tip; `npm ci`. Run the two case files by name:
-   17 of 17 and 7 of 7 (about 100 s together).
+   19 of 19 and 7 of 7 (about 100 s together).
 2. THE ORDER IS BUILT: push 1 and push 2. What remains is what the chair rules on reading the match and the table:
    a word struck or added is a change to `dossierSearchWords.js`, then the two case files (the counting case's pin
    moves by the rows changed: a mechanical move, listed under SIGNED BY THE SEAT), then `TABLE-COVERAGE.md` again

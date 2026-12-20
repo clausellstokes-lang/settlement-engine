@@ -2,7 +2,7 @@
  * SEARCH 1 (the owner's order of 2026-12-19; the chair's AA-2 point 8 (i) and its ruling of 00:16 UTC on 2026-12-20):
  * THE DOSSIER'S SEARCH FINDS A THING ALSO BY THE COMMON WORDS A PERSON AT THE TABLE TYPES FOR IT, AND STANDS WHAT IT
  * FINDS IN ORDER OF RELEVANCE.
- *   (W2) a common word, or its beginning from three letters, also searches its group's own words through the one
+ *   (W2) a common word typed whole (a plural's s allowed) also searches its group's own words through the one
  *        matcher, an own word counting only as whole words;
  *   (W3) from the top: the typed word in a NAME (today's four steps); an own word in a NAME or a person's role, title
  *        or office; the typed word in the text; an own word in the text. What the typed word finds today keeps its order;
@@ -107,12 +107,20 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
     expect(found(searchDossier(town, 'forger'))).toContain('npc:Tullia Pen@1.4');
   });
 
-  it('a beginning of a common word counts from three letters; a query equal to a common word always counts', () => {
+  it('A QUERY NAMES A GROUP ONLY AS A WHOLE COMMON WORD, a plural\'s s allowed either way (the chair\'s ruling of 00:58 UTC); a beginning names none, at any length', () => {
     const names = (q) => searchDossier(town, q).groups.flatMap((g) => g.objects.map((o) => o.names[0]));
-    expect(names('for')).toContain('Village scribe');
-    expect(searchOwnWordsFor('fo')).toEqual([]);
-    expect(searchOwnWordsFor('pu')).toEqual([]);
+    expect(names('forger')).toContain('Village scribe');
+    expect(names('forgers')).toContain('Village scribe'); // the query a plural of the common word
+    expect(searchOwnWordsFor('lodging')).toEqual(searchOwnWordsFor('lodgings'));
+    for (const q of ['fo', 'for', 'forg', 'pu', 'lodg', 'sorcer']) expect(searchOwnWordsFor(q), q).toEqual([]);
     expect(searchOwnWordsFor('pub').length).toBeGreaterThan(0);
+  });
+
+  it('"forge", the site\'s own word and a house\'s, does not bring up the scribes', () => {
+    const names = searchDossier(town, 'forge').groups.flatMap((g) => g.objects.map((o) => o.names[0]));
+    expect(names).toContain('Forger'); // the typed word\'s own steps stay as they are
+    expect(names).not.toContain('Village scribe');
+    expect(searchOwnWordsFor('forge')).toEqual([]);
   });
 
   it('a query that is no common word and begins none finds what it found before, and nothing by the table', () => {
@@ -170,6 +178,12 @@ describe('SEARCH 1 (W4): either spelling finds both, as the query itself', () =>
     expect(found(searchDossier(town, 'harbor'))).toEqual([`institution:Harbour master's office@${MATCH.PREFIX}`]);
     expect(found(searchDossier(town, 'armour repair'))).toEqual([`institution:Smithy@${MATCH.TEXT}`]);
     expect(found(searchDossier(town, 'defense'))).toEqual([`institution:Smithy@${MATCH.TEXT}`]);
+  });
+
+  it('THE BOUND: a query\'s mixes of twins are at most sixteen; its first four twinned words are twinned, a later one matched as typed', () => {
+    const six = searchQueryTwins('armour colour harbour honour labour rumour');
+    expect(six.length).toBe(16);
+    expect(six.every((v) => v.endsWith('labour rumour'))).toBe(true);
   });
 
   it('a query of several words takes every mix of its twins, and a part of a word takes none', () => {

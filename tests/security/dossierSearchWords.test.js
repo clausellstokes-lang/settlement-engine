@@ -5,7 +5,8 @@
  * so what a query finds lies inside what the typed word finds today together with what each named group's own words
  * find today, over the same enumeration for the same reader.
  *
- * Proved over every group of the table, every common word and its beginnings, and the three audiences (the maker; a
+ * Proved over every group of the table, every common word whole and with a plural's s, its beginnings (which name no
+ * group, by the chair's ruling of 00:58 UTC), and the three audiences (the maker; a
  * shared page, as the party link serves it; the player view) on born towns the security cases already use. Either
  * spelling of a word is the word itself: a twin finds only what the twin, typed, finds there. THE HELD ROWS take no
  * common word (the chair's ruling of 00:16 UTC on 2026-12-20, point 1).
@@ -52,24 +53,23 @@ const today = (enumeration, word) => {
 /** What a folded query finds TODAY, either spelling being the query itself. */
 const todayTyped = (enumeration, q) => new Set(searchQueryTwins(q).flatMap((v) => [...today(enumeration, v)]));
 
-/** Every query the guarantee is held for: each common word whole, its beginnings of three and four letters, and
- *  the beginnings of two letters, which name no group. */
-const QUERIES = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.common.flatMap((c) => {
-  const f = foldSearchText(c);
-  return [f, f.slice(0, 2), f.slice(0, 3), f.slice(0, 4)].map(foldSearchText); // folded as the search folds a query
-})))];
+/** Every common word typed whole, folded. */
+const WHOLE = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.common.map(foldSearchText)))];
+/** Every query the guarantee is held for: each common word whole and with a plural's s, and its beginnings of two,
+ *  three and four letters, which name no group. */
+const QUERIES = [...new Set(WHOLE.flatMap((f) => [f, `${f}s`, f.slice(0, 2), f.slice(0, 3), f.slice(0, 4)].map(foldSearchText)))]; // folded as the search folds a query
 
 describe('SEARCH 1: a common word finds nothing its group\'s own words would not find, for every reader', () => {
-  it('not vacuous: the owner\'s example finds through the table on every page of its village, and the table names a group for every query', () => {
+  it('not vacuous: the owner\'s example finds through the table on every page of its village, and the table names a group for every common word typed whole', () => {
     const village = TOWNS[3];
     for (const [who, page] of pagesOf(village)) {
       const keys = rankDossierObjects(page, 'forger').groups.flatMap((g) => g.objects.map((o) => o.key));
       expect(keys.filter((k) => !today(page, 'forger').has(k)).length, who).toBeGreaterThan(0);
     }
-    for (const q of QUERIES) expect(searchOwnWordsFor(q).length > 0, q).toBe(q.length >= 3);
+    for (const q of WHOLE) expect(searchOwnWordsFor(q).length, q).toBeGreaterThan(0);
   });
 
-  it('every group, every common word and its beginnings, three readers, four towns: what is found lies inside what the typed word and the named groups\' own words find today', () => {
+  it('every group, every common word whole, with a plural\'s s and its beginnings, three readers, four towns: what is found lies inside what the typed word and the named groups\' own words find today', () => {
     const leaks = [];
     let widened = 0;
     for (const t of TOWNS) {
@@ -90,9 +90,9 @@ describe('SEARCH 1: a common word finds nothing its group\'s own words would not
     expect(widened).toBeGreaterThan(0);
   }, 240000);
 
-  it('the named groups are exactly the groups whose common word the query is or begins', () => {
+  it('the named groups are exactly the groups of which the query is a common word, whole, a plural\'s s allowed either way', () => {
     for (const q of QUERIES) {
-      const names = (c) => c === q || (q.length >= 3 && c.startsWith(q));
+      const names = (c) => c === q || `${c}s` === q || c === `${q}s`;
       const own = new Set(SEARCH_WORD_GROUPS.filter((g) => g.common.some((c) => names(foldSearchText(c)))).flatMap((g) => g.own.map(foldSearchText)));
       own.delete(q);
       expect(new Set(searchOwnWordsFor(q)), q).toEqual(own);

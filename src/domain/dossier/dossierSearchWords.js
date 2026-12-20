@@ -5,9 +5,9 @@
  *
  * A row is a GROUP: its COMMON words, what a person at the table types, and its OWN words, what the town's pages print
  * for the things that answer, taken from the catalogue letter for letter (a house's name or a word of it, a service, a
- * title or a role, a good, a resource). A typed query that is a common word, or begins one, also searches the group's
- * own words, each through the search's one matcher over the same names and text (dossierSearch.js ::
- * searchOwnWordsFor). So a common word finds nothing that its own words, typed in full, would not find there.
+ * title or a role, a good, a resource). A typed query that is a common word, whole (a plural's s allowed on either
+ * side), also searches the group's own words; a query that is only part of a common word names no group. Each own
+ * word is searched through the search's one matcher over the same names and text (dossierSearch.js :: searchOwnWordsFor). So a common word finds nothing that its own words, typed in full, would not find there.
  *
  * THE RULES OF A ROW: a common word only where the things' own names do not already hold it; British and American
  * spellings both stand as common words where they differ (the search also reads either spelling as both,
