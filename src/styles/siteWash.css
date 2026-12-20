@@ -534,6 +534,16 @@
     url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2) / 768px 768px repeat,
     var(--sem-page-bg);
 }
+/* ── PAPER 9, (7): THE ROW'S LINE BACK AT A PHONE'S WIDTH ──────────────────────────────────────────────────────────────
+   (the twenty-fourth chair's word of 03:03 UTC on 2026-12-20; the owner's: "Bring the lines back underneath the action bar for
+   the phone. The phone can be more simplified and conventional than the desktop"). At a phone's width alone the row's hairline is
+   drawn again, in the colour and the width its own rule gives it (`organic/sectionList.css`), at rest and docked; no box moves. The
+   row's layer ends at the row's own foot (no band past it), so the column's words pass under the line whole and no word fades below
+   it: a line with a fade under it would read as two edges. Everything else of (3c) and (3d) stands: the page's paper with its grain,
+   its sides, its top and its backing. Above 600 px not one declaration above moves. */
+@media (max-width: 600px) {
+  .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { border-bottom-color: var(--_hairline); --jump-db: 0px; }
+}
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }

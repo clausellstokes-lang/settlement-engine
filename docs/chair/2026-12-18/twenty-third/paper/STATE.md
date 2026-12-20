@@ -36,6 +36,9 @@ combined copy at the sha the chair names, then the four look cases; see RESUME P
 at `5d926d9051e3` (both read and standing, AA-3 and AA-4); (6) merge 21 at `560bee404593`, then the four look cases (this push).
 EVERY UNIT OF PAPER 8's ORDER IS BUILT AND PUSHED.
 
+PAPER 9 seated on 2026-12-20 at about 03:03 UTC by the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), at `5461a79c31008589ed748e2ff76e049c037ffafe`
+(read by name, equal); one unit, (7): THE ROW'S LINE BACK AT A PHONE'S WIDTH (see PAPER 9, (7) below and RESUME PLAN point 00000000). PUSHED in the push that carries this entry.
+
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
 An outline is inked: its mask painted black on white at the size the browser paints it. For each side, the contour of
@@ -1128,7 +1131,65 @@ at 1440 and 1920): 249,243,228 on every pixel.
   by the entry). No budget moved. The other three reds of those two files (render-blocking CSS 22,963, the engine chunk, the
   consumers' census) read the same on both trees.
 
+### PAPER 9, (7): THE "JUMP TO" ROW'S LINE BACK AT A PHONE'S WIDTH (the twenty-fourth chair's word of 03:03 UTC on 2026-12-20)
+
+The owner's words: "Bring the lines back underneath the action bar for the phone. The phone can be more simplified and conventional than
+the desktop", then "Not underneath the tab". The chair's reading, FOR THE OWNER'S STRIKING: the action bar is the "Jump to" row
+(`.lk-sl-jump`); the tab rows are not touched.
+
+BUILT, `src/styles/siteWash.css` one block "PAPER 9, (7)" after (3d), inside `@media (max-width: 600px)` and nowhere else:
+`.lk-sl-jump { border-bottom-color: var(--_hairline); --jump-db: 0px; }` (the same selector as (3c)'s row rule, later, so it wins at a
+phone's width). (a) the hairline is drawn again in the colour and width of the row's own rule (`organic/sectionList.css`, unchanged:
+`border-bottom: 1px solid var(--_hairline)`); (b) the layer's foot band is none (`bottom: calc(0px - var(--jump-db))` and the foot strip's
+height both read the variable), so the layer ends at the row's foot. (c) the rest of (3c) and (3d) stands; (d) above 600 px not one
+declaration moved: (3c)'s and (3d)'s rules are unedited, the phone's block only overrides them.
+
+CASE, `tests/build/paperEdge.test.js`, one case at the end of the file: "at a phone's width the row's hairline is drawn again and its
+layer ends at its foot; above it (3c) and (3d) stand as built". It reads the phone's media block (hairline `var(--_hairline)`, not
+transparent; `--jump-db: 0px`; no background, no filter, no hairline width removed), reads the (3c) and (3d) block above it for the four
+declarations that must stand letter for letter (the row's rule with `--jump-db: 16px`, `bottom`, `mask-size`, the backing's height) and
+reads the row's own rule in `sectionList.css` for the colour and width. RED FIRST (presence control: the block was missing, 1 failed of
+33), green after (33 of 33). NO EXISTING CASE WEAKENED AND NONE EDITED: the (3c) case reads the base rule at line start and holds the
+hairline transparent in that rule (now the rule above the phone's block, which overrides it at 600 px and under); its assertions are
+unmoved, and the phone's line is held beside it by the new case.
+PLANTS (each red, 1 failed of 33; `siteWash.css` sha256 `5f8ed615bef44c86...` equal after): (1) the phone's hairline transparent; (2) the
+phone's band kept (`--jump-db: 16px`); (3) (3c)'s base band moved above 600 px (`--jump-db: 18px`).
+Run by name: `tests/build/paperEdge.test.js` and `tests/design/siteGrammarSheet.test.js` 57 passed, 2 skipped; the whole of `tests/design/` +
+paperEdge: 579 passed, 10 failed, THE SAME 10 FAILING ON THE UNTOUCHED TIP `5461a79c31` (foundersHallGrammar x3, legalLinkInk,
+organicHousesTowns x2, organicPeopleTowns x2, organicSamples, routeSheetFloors: none of them the paper's; left, fast track).
+
+MEASURED ON THE BUILT SITE (e2e builds of the tip and of this tree, `vite preview`; the saved sample town `/settlements/proof-save-1`
+by `e2e/support/pageProof.js`, deviceScaleFactor 2, animations off; the tool `tools/m.mjs` in scratch): at 390, the row's bottom border
+at rest and docked: `rgb(200, 184, 154)`, 1px (the tip: transparent); its layer's `bottom` 0px (the tip: -16px). The column's words,
+the largest darkening inside the row's top 6 px: 0 at rest and docked (the tip 0). Between the row's words and its line: 0 in every row
+of the row's box above the line, docked (the tip 3 in the two rows at its foot); the single row of device pixels under the line
+reads 184: the column's words passing under the line whole, as ordered. At 768 and 1024, at rest and docked: a crop of the row with 40
+px around it, the tip and this tree, same town (fixed by the fixture), same scroll, animations off: EQUAL PIXEL FOR PIXEL (0 bytes
+differ in 4 of 4; the control, the tip twice, 0). At 1440 the row is not drawn (`shown: false`, both trees).
+LOOK CASES BY NAME on this tree's e2e build (scratch config, traces off): `section-list-top` 2 of 2; `dossier-bookmarks` 3 of 3; `dossier-ground`
+"one paper" 2 of 2; `dossier-sheet-head` saved at 390 1 of 1. (Other cases of `dossier-ground` red on this machine and not named: the
+shared and party faces need the configured server on :5174, and "saved city at 1440: one fixed paper image" reads a declared size; none
+is the row's.)
+PICTURES, from the built sites, at 390, deviceScaleFactor 2, under `docs/chair/2026-12-18/twenty-third/paper/pictures/paper9-phone-row/`:
+`phone-rest-before-after.png`, `phone-docked-before-after.png` (before = the tip `5461a79c31`), and FOR THE CHAIR'S LOOK ALONE, NOT PUSHED AS
+STYLE: `phone-docked-variant-line-with-band-kept.png` (the pushed (a)+(b) beside (a) without (b), the band past the row kept; made by an
+injected `--jump-db: 16px` on the built page); the `raw-*` files are the single crops.
+FOR STRIKING: (1) the "action bar" is read as the "Jump to" row, not the tab rows. (2) (b), the band past the row ended at the row's foot
+at a phone's width, is the chair's own closing of the gap ("a line with a fade under it would read as two edges"); in the variant
+picture the band without (b) leaves the line broken and faint. (3) The cure is an override at 600 px and under rather than moving
+(3c)'s declarations into a `min-width` block, so the rules above are byte for byte as built. Nothing else closed.
+
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+00000000. NOTHING OF PAPER 9's ORDER IS LEFT ON THIS LANE: unit (7), the row's line back at a phone's width, is built and pushed (PAPER 9, (7)
+   above). A successor waits for the chair's next order and reads the chair's file first (`docs/chair/2026-12-19/twenty-fourth/
+   CHAIR-HANDOFF-TWENTY-FOURTH.md` on `lane/chair-2026-11-08`). PAPER 9's TOOLS (scratch; rebuild): e2e builds of the tip and of the tree
+   (`node --max-old-space-size=4096 node_modules/vite/bin/vite.js build --mode e2e --outDir <dir>`; `npm ci` first), each served by
+   `vite preview --outDir <dir> --port <n> --strictPort`; `tools/m.mjs` (the saved sample town by `e2e/support/pageProof.js` `makeSettlement`,
+   `prepare`, `settle`; the window set to W at deviceScaleFactor 2; the row at rest and docked: its bottom border colour and width, its
+   layer's `bottom`, a crop with 40 px around, and the column's darkening inside the row by a full shot against a shot with the column's
+   words transparent); `tools/pics.mjs` (before, after and the variant side by side by sharp); `pw.scratch.config.cjs` (testDir the repo's
+   `e2e`, `BASE` env as baseURL, `executablePath` `/opt/pw-browsers/chromium`, one project named `chromium`, traces off).
 
 0000000. NOTHING OF PAPER 8's ORDER IS LEFT ON THIS LANE (every unit of point 000000 is built and pushed). A successor waits for the
    chair's next order and reads the chair's file first (`docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on

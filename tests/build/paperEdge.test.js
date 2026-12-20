@@ -475,4 +475,31 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(back).toMatch(/var\(--sem-page-bg\);/);
     expect(back).not.toMatch(/mask|gradient\(|filter/);
   });
+
+  // PAPER 9, (7) (the twenty-fourth chair's word of 03:03 UTC on 2026-12-20; the owner's: "Bring the lines back underneath the action
+  // bar for the phone"): at a phone's width alone (max-width 600px) the row's hairline is drawn again, in the colour its own rule gives
+  // it (`organic/sectionList.css`, not changed), at rest and docked; the row's layer ends at the row's foot (--jump-db none), so no
+  // word fades below the line. Above 600 px the declarations of (3c) and (3d) stand letter for letter.
+  it('at a phone\'s width the row\'s hairline is drawn again and its layer ends at its foot; above it (3c) and (3d) stand as built', () => {
+    const u = unit();
+    const k = u.indexOf('PAPER 9, (7)');
+    expect(k, 'presence control: the phone\'s block').toBeGreaterThan(0);
+    const m = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(u.slice(k));
+    expect(m, 'presence control: the phone\'s media block').toBeTruthy();
+    const phone = m[1];
+    const row = /\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump \{([^}]*)\}/.exec(phone)?.[1] || '';
+    expect(row, 'the hairline in the row\'s own colour, not transparent').toMatch(/border-bottom-color: var\(--_hairline\);/);
+    expect(row).not.toMatch(/border-bottom-color: transparent/);
+    expect(row, 'the band past the row\'s foot is none').toMatch(/--jump-db: 0px;/);
+    expect(phone).not.toMatch(/border-bottom(-width)?:\s*0|background-color|filter\s*:/);
+    // above the phone's width: (3c) and (3d) as built, letter for letter
+    const base = u.slice(u.indexOf('PAPER 7, (3c)'), k);
+    expect(base).toContain('.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { background-color: transparent; border-bottom-color: transparent; --jump-dt: 12px; --jump-ds: 12px; --jump-db: 16px; }');
+    expect(base).toContain('bottom: calc(0px - var(--jump-db));');
+    expect(base).toContain('mask-size: 100% 100%, var(--jump-ds) 128px, var(--jump-ds) 128px, 128px var(--jump-dt), 128px var(--jump-db);');
+    expect(base).toContain('height: calc(var(--jump-dt) / 2);');
+    // the row's own rule (the fixes lane's file) gives the hairline its colour and width
+    const own = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'sectionList.css'), 'utf8');
+    expect(own).toMatch(/\.lk-sl-jump \{[^}]*border-bottom: 1px solid var\(--_hairline\);/);
+  });
 });
