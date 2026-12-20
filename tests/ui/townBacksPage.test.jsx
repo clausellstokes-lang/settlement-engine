@@ -81,18 +81,22 @@ afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, s
 const quillOf = (container) => within(container).queryByRole('button', { name: 'Edit who Granary backs' });
 
 describe('the Backs line\'s quill and the house\'s page', () => {
-  test('guard (a), the page: the roster is offered A to Z, the power stamped hidden is not; a press is one set-backs step', async () => {
+  test('guard (a), the page: the roster is offered A to Z, the power stamped hidden is not; a move is one set-backs step at Save', async () => {
     atWidth(1440);
     const { container } = render(<Live />);
     fireEvent.click(quillOf(container));
     const page = container.querySelector('[data-town-page="backs"]');
     expect(page).not.toBeNull();
-    const offered = [...page.querySelectorAll('[data-town-choice] button')].map((b) => b.textContent);
+    // RE-AIMED (TOWN SECOND 5, unit 3; the owner's words of 13:14 UTC on 2026-12-20): the blots became sliders, one per power the page
+    // lists, and the press became a move that is one `set-backs` step at Save, carrying the split the maker set
+    const offered = [...page.querySelectorAll('[data-town-choice] input[type="range"]')].map((s) => s.getAttribute('aria-label'));
     expect(offered).toEqual(['Merchant Council', 'Town Council']);
     expect(page.textContent).not.toContain('The Quiet Hand'); // anchored: the two open powers are asserted offered on the line above
-    fireEvent.click(within(page).getByRole('button', { name: 'Town Council' }));
-    await waitFor(() => expect(useStore.getState().townEdit?.steps?.length).toBe(1));
-    expect(watch.calls).toEqual([{ kind: 'set-backs', house: 'Granary', powers: ['Merchant Council', 'Town Council'], at: expect.any(String) }]);
+    fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '40' } });
+    expect(watch.calls).toEqual([]); // nothing is written until Save
+    fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
+    await waitFor(() => expect(container.querySelector('[data-town-page="backs"]')).toBeNull());
+    expect(watch.calls).toEqual([{ kind: 'set-backs', house: 'Granary', split: [['Merchant Council', 60], ['Town Council', 40]], at: expect.any(String) }]);
   });
 
   test('at a desk and a tablet the quill stands; at a phone\'s width it is not drawn', () => {

@@ -16,6 +16,7 @@
  *   4. a folded category on the Services tab opens when one of its rows is focused.
  */
 import React, { useState } from 'react';
+import { applyTownChange } from '../../src/domain/townEdit/door.js'; // TOWN SECOND 5: an old line written through the one door
 import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { render, cleanup, screen, fireEvent, act, within, waitFor } from '@testing-library/react';
 
@@ -278,7 +279,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(within(cardOf(container, 'Granary')).queryByRole('button', { name: /Edit who/ })).toBeNull();
   });
 
-  it('a viewer who may author, in edit mode, toggles the roster; the house keeps the DM word as one line and wears the mark', async () => {
+  it('a viewer who may author, in edit mode, moves the roster\'s sliders; the house keeps the DM word as one line and wears the mark', async () => {
     const { container } = render(<Live />);
     const quill = within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' });
     expect(quill.querySelector('[data-mark="quill"]'), 'the old verb is the kit\'s quill now').toBeTruthy();
@@ -288,14 +289,15 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     expect(editor.textContent).toContain('Backs');
     expect(editor.textContent).not.toContain('Who this institution stands behind'); // anchored: the page's "Backs" is asserted present on the line above
     expect(editor.textContent).not.toMatch(/the engine derived/);
-    // the chips are the roster, the derived backer already pressed
-    expect(within(editor).getByRole('button', { name: 'Merchant Council' }).getAttribute('aria-pressed')).toBe('true');
-    expect(within(editor).getByRole('button', { name: 'Town Council' }).getAttribute('aria-pressed')).toBe('false');
-    fireEvent.click(within(editor).getByRole('button', { name: 'Town Council' }));
-    await stepTaken(1);
+    // RE-AIMED (TOWN SECOND 5, unit 3; the owner's words of 13:14 UTC on 2026-12-20): the chips became sliders, the roster's powers each
+    // at its share; the derived backer stands at the hundred, the other at nought
+    expect(within(editor).getByRole('slider', { name: 'Merchant Council' }).value).toBe('100');
+    expect(within(editor).getByRole('slider', { name: 'Town Council' }).value).toBe('0');
+    fireEvent.change(within(editor).getByRole('slider', { name: 'Town Council' }), { target: { value: '50' } });
     await saveAndWait(container);
     const house = saved().institutions[0];
-    expect(house._userEdits.backs.value).toBe('Merchant Council · Town Council');
+    // RE-AIMED: the list became a push on the town's own reckoning (the merchants whole), so the line holds the push
+    expect(house._userEdits.backs.value).toBe('Merchant Council -50 · Town Council +50');
     const line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');
     expect(line.textContent).toContain('Town Council');
@@ -309,11 +311,11 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
 
   it('clearing every chip means nobody, still marked; "As the engine has it" lets the DM word go', async () => {
     const { container, rerender } = render(<Live />);
-    fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
-    let editor = pageOf(container);
-    fireEvent.click(within(editor).getByRole('button', { name: 'Merchant Council' })); // off
-    await stepTaken(1);
-    await saveAndWait(container);
+    // RE-AIMED (TOWN SECOND 5, unit 3): on the page the sliders always add up to a hundred, so a house backs nobody only by an old line,
+    // which the one door still writes for the old inline editors; it is written so here, and read, marked and let go as before
+    const cleared = applyTownChange(useStore.getState().savedSettlements[0], { kind: 'set-backs', house: 'Granary', powers: [] });
+    act(() => { useStore.setState((st) => ({ savedSettlements: [{ ...st.savedSettlements[0], settlement: cleared.town.settlement }] })); });
+    let editor;
     expect(saved().institutions[0]._userEdits.backs.value).toBe('');
     let line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('nobody');

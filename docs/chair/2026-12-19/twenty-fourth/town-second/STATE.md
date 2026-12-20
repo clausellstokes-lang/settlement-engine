@@ -447,6 +447,26 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   `hidden_power` (a hidden power named at any share, in any letter case). The `powers` change and every refusal of STEP 6 stand.
   CASES: `tests/domain/townEdit/houseBacks.test.js` +4 (10), red first (4 red), five plants each red, sha256 equal. The town editor's
   cases, the backs page's and the two leaves' (47 files, 684): green. The 18 towns' hashes: equal.
+- UNIT 2 PUSHED at `554c91541849c8f8e2039b4b839defabf8a2f78d`. POWER LAW 1's tip MERGED at `b09b400bc1bcb16c641e93f137521f81b05bfb33`
+  (the pure pass of the ruler's place, `src/domain/factions/legitimacyPlace.js`, descended from `c5fcbb98`; plain, no meeting; merge commit
+  `c4e6d33d`), by the chair's word of 15:53 UTC. The chair read unit 1 whole: it stands, and the re-pin below is signed by the chair.
+- UNIT 3, THE PAGE: BUILT. `townPages/TownBacksPage.jsx`: each listed power on one line, its name, one slider (the Create page's markup:
+  `cr-sliders`, `cr-slider`, a native range 0 to 100 by 1, its spoken name the power's, its spoken value the share) and its share as a bare
+  whole number, as the roster prints a share. It opens with the split as read now; the pressed blots left. A move follows
+  `townPages/backsSliders.js` (`moveShare`: the others above nought give way or take up in proportion, by the largest remainder, ties by
+  the page's order; a power at nought never moves by itself; the lone backer cannot be lowered by itself). Nothing is written until Save,
+  which is one `set-backs` step with the split, then the save. "As recorded" stays. The slider's four rules repeated in `townPages.css`.
+  CASES: `tests/ui/townBacksSliders.test.jsx` (6, new); `tests/ui/townBacksPage.test.jsx` (3) and `tests/components/institutionsInverted.test.jsx`
+  section 7 RE-AIMED (named below). RED FIRST: the four page cases red on the old page (the rule's own cases were written after the rule;
+  its red is shown by its plants). PLANTS, each red, sha256 equal: a power at nought moved (2 red); the lone backer lowered (2 red); the
+  remainder's ties reversed (1 red); Save without the step (1 red). The town pages' cases, their four security cases and the look-law
+  walkers that read these files (34 files): red only where the tip is red (six lint files, the same nine cases on the tip).
+- THE RE-AIMS OF UNIT 3 (the owner's words: the blots became sliders, the list became a push; none dropped, none weakened):
+  `townBacksPage.test.jsx` case 1: the offered powers read from the sliders' spoken names; the press is a move, nothing is written before
+  Save, and the step at Save carries the split. `institutionsInverted.test.jsx` section 7 case 2: the chips' pressed states became the
+  sliders' values (100 and 0); the toggle became a move to 50; the stored line became the push "Merchant Council -50 · Town Council +50";
+  every other assertion stands. Case 3: a house backs nobody on the page never (the sliders always add up to a hundred), so the empty line
+  is written through the one door's `powers: []` (as the old inline editors still write it); every assertion after it stands.
 - THE SET BY NAME (every case file that reads `powerSupport.js`, `userEditLines.js`, the rename or the backs pages, 82 files, with the
   three domain ratchets): red only where the tip `1fd415e0` is red, file for file (the same 12 files, run on the tip by name) and case for
   case, after the one re-pin below. `domainAnyCastBaseline` stands red as at the tip: `powerSupport.js` holds the tip's own casts, none added.
@@ -485,6 +505,9 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   allowed only the control's line and one import line in that file).
 
 ## CHOICES MADE, FOR STRIKING
+
+- TOWN SECOND 5: where no listed power stands above nought (a house the town ties to no one it lists, or an old line that cleared it), the
+  slider moved up takes the hundred. The page's share is the bare whole number, as the Power page's roster prints one.
 
 - (M-MARK) the lazy page's wait given 15 s (the case's own helper, every case of the file).
 - (T9) no walker row for the three files (they are COMPLIANT by the import); the name look-up's reason stands in no row.

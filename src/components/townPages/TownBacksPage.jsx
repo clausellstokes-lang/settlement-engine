@@ -6,12 +6,11 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
-import { houseBacksShownOf } from '../../domain/dossier/powerSupport.js';
+import { houseBackPointsOf } from '../../domain/dossier/powerSupport.js';
+import { moveShare } from './backsSliders.js';
 import { getEditRecord } from '../../domain/userEdits.js';
-import { nameOf } from '../../domain/rulingPower.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
-import { shownPowersOf } from '../new/tabs/institutionsView.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -23,16 +22,17 @@ import './townPages.css';
  * the tab's place, as `backs:<house>`, from the quill on the house's Backs line (BacksQuill.jsx), on the maker's own page, at a
  * desk's and a tablet's width.
  *
- * THE ROSTER'S POWERS AS TOGGLES, A TO Z (X-45: a house may back several; none chosen prints "nobody" on the line), a power
- * stamped hidden never offered (guard (a), the page's half; the door refuses one too). Each press is a step through the working
- * copy's door (`set-backs`); "As recorded" lets the maker's word go, back to the derived list, where the house holds one. Save
- * writes the steps; Cancel throws them away; with a step waiting, leaving asks once. Nothing is typed; no word is added.
+ * THE ROSTER'S POWERS, A TO Z, EACH ON ONE LINE WITH ONE SLIDER AND ITS SHARE (TOWN SECOND 5, unit 3; the owner's words of 13:14 UTC
+ * on 2026-12-20: sliders that add up to one hundred, every power listed, above nought backs and nought does not), a power stamped
+ * hidden never offered (guard (a), the page's half; the door refuses one too). The page opens with the split as it is read now
+ * (`houseBackPointsOf`); a move follows the sliders' rule (backsSliders.js); nothing is written until Save, which is one step through
+ * the working copy's door (`set-backs` with the split, stored as the maker's push) and the save. "As recorded" lets the maker's word
+ * go, back to the town's own reckoning, where the house holds one. Cancel throws it all away; with a change waiting, leaving asks
+ * once. The slider is the Create page's own (`PrioritySliders.jsx`, its look repeated in townPages.css). Nothing is typed.
  */
 
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
-/** An option is the house's own pick (no class of its own: the shared Button draws the chosen blot), as on a person's page. */
-const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
 
 /** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
 export default function TownBacksPage({ kind, saveId, onClose }) {
@@ -45,6 +45,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
+  const [draft, setDraft] = useState(/** @type {null | { at: unknown, points: readonly number[] }} */ (null));
   const closedRef = useRef(false);
 
   const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
@@ -54,11 +55,12 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   const town = count ? steps[count - 1].town?.settlement || base : base;
   const townName = town?.name || '';
   const house = (town ? liveInstitutions(town) : []).find((i) => i.name === name) || null; // the live roster, as the door reads it
-  // THE POWERS OFFERED: the roster's, a power stamped hidden left out, A to Z on the page
-  const offered = useMemo(() => shownPowersOf([...new Set((Array.isArray(town?.powerStructure?.factions) ? town.powerStructure.factions : [])
-    .filter((f) => f && f.hidden !== true && nameOf(f)).map((f) => nameOf(f)))]), [town]);
-  const chosen = useMemo(() => new Set((house ? houseBacksShownOf(town).get(name) || [] : []).map((b) => b.faction).filter((f) => offered.includes(f))),
-    [town, house, name, offered]);
+  // THE POWERS OFFERED (the roster's, a power stamped hidden left out, A to Z) AND THE SPLIT AS IT IS READ NOW
+  const read = useMemo(() => (house && town ? houseBackPointsOf(town, name) : null), [town, house, name]);
+  const offered = read ? read.listed : [];
+  // the maker's moves, held on the page until Save; a step through the door (As recorded) reads the town afresh
+  const shown = draft && draft.at === town ? draft.points : read ? read.split : [];
+  const moved = !!read && shown.some((v, i) => v !== read.split[i]);
   const authored = !!(house && getEditRecord(house, 'backs'));
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
@@ -72,11 +74,11 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   // THE LEAVE GUARD: while a step is taken and not saved, the site's own navigation asks once
   const clearGuard = useRef(() => {});
   useEffect(() => {
-    if (!count || working) return undefined;
+    if ((!count && !moved) || working) return undefined;
     const clear = setLeaveGuard((go) => { setAsking(() => () => { closedRef.current = true; cancelTownEdit(get, set); go(); }); return false; });
     clearGuard.current = clear;
     return clear;
-  }, [count, working]);
+  }, [count, moved, working]);
 
   /** ONE STEP through the working copy; every step stands until Save or Cancel. */
   const step = async (change) => {
@@ -87,17 +89,20 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     setWorking(false);
     if (!result.ok) setRefused(result.code);
   };
-  const toggle = (power) => {
-    const next = chosen.has(power) ? [...chosen].filter((p) => p !== power) : [...chosen, power];
-    return step({ kind: 'set-backs', house: name, powers: next, at: new Date().toISOString() });
-  };
+  const move = (/** @type {number} */ at, /** @type {number} */ value) => setDraft({ at: town, points: moveShare(shown, at, value) });
   const asRecorded = () => step({ kind: 'set-backs', house: name, recorded: true });
 
   const onSave = async () => {
-    if (working || !count) return;
+    if (working || (!count && !moved)) return;
     setWorking(true);
     setSaving(true);
     setSaveFault(null);
+    setRefused(null);
+    if (moved) {
+      const taken = await applyTownEditChange(get, set, { kind: 'set-backs', house: name, split: offered.map((n, i) => [n, shown[i]]), at: new Date().toISOString() });
+      if (!taken.ok) { setWorking(false); setSaving(false); setRefused(taken.code); return; }
+      setDraft(null);
+    }
     const result = await saveTownEdit(get, set);
     setWorking(false);
     setSaving(false);
@@ -106,16 +111,16 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     closedRef.current = true;
     onClose();
   };
-  const onCancel = () => { if (count) setAsking(() => close); else close(); };
+  const onCancel = () => { if (count || moved) setAsking(() => close); else close(); };
 
   const blocked = openFault || (base && !house ? 'unknown_house' : null);
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
-  const saveOff = working || !count || !!blocked;
+  const saveOff = working || (!count && !moved) || !!blocked;
   const acts = useMemo(() => [
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held, blocked]);
+  ], [saving, saveOff, working, count, held, blocked, moved, shown]);
   useHandRailActions(acts);
 
   const heading = house ? houseNameShownIn(house, town) : name;
@@ -130,13 +135,16 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
           <div className="tp-list">
             <section id="tp-backs-powers" data-lk-mark="Backs" className="tp-class">
               <h3 className="tp-class__head" id="tp-backs-head">Backs</h3>
-              <ul className="tp-roll" data-blot-set="" aria-labelledby="tp-backs-head">
-                {offered.map((power) => (
-                  <li key={power} className="tp-item" data-town-choice={power}>
-                    <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen.has(power)} disabled={working} onClick={() => toggle(power)}>{power}</Button>
-                  </li>
+              <div className="cr-sliders tp-sliders" role="group" aria-labelledby="tp-backs-head">
+                {offered.map((who, i) => (
+                  <div key={who} className="cr-slider" data-town-choice={who}>
+                    <span>{who}</span>
+                    <input type="range" aria-label={who} aria-valuetext={String(shown[i])} min={0} max={100} step={1} value={shown[i]}
+                      disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
+                    <span className="cr-val">{shown[i]}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
               {authored && <p className="tp-act"><Button variant="secondary" size="sm" data-town-backs-recorded="" disabled={working} onClick={asRecorded}>As recorded</Button></p>}
             </section>
           </div>
