@@ -17,7 +17,7 @@ sha256 matched) builds the chair's order of 15:34 UTC. The seating message is fi
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
-| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (`2c56fb504`); 4 THE CALL pushed (this push); the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
+| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (`2c56fb504`); 4 THE CALL pushed (`7df1b23fd`); 4b THE TAIL, 5 THE PRECONDITION and 6 THE LABEL committed one each (the shas: `git log` of the lane); the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -185,6 +185,48 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
   is whole by its new band, its two multipliers included, while the shares carry the earlier band's scaling. Whether a
   ruler that has lost rank should lose share by it as well is a loop nobody ordered.
 
+### 4b, THE TAIL (POWER LAW 2; the ruling of 15:34 UTC, point 4 (b))
+
+- `src/domain/factions/legitimacyPlace.js :: settleRulerPlace(settlement, seams)`: the cut by `withRulerPlaceCut`; where,
+  and only where, the WORD moved, the seams are re-run on the moved record (the capture rows, the standing sentences, the
+  seat's line under a crisis, the stability, the legitimacy tension's twins); else the pass's own record, equal to the
+  byte. Pure. THE SEAM FOR EDIT MODE: the town editor's builder calls `settleRulerPlace(record, PLACE_SEAMS)` at a step's
+  end in the place the chair ruled at 15:14 (after the seam of weight and the feed, before the income lines' reckoner).
+- `src/generators/power/placeSeams.js` (new): `PLACE_SEAMS`, the making's draw-free, idempotent writers:
+  `withCaptureRelations`, `settleStandingToLegitimacy`, `withSeatUnderCrisis` (new, at the END of
+  `power/claimStanding.js`: the seat's crisis twin alone, pure), `stabilityUnderLegitimacy` (new, at the END of
+  `power/rulingStructure.js`: the power step's inline rule lifted, the same rule, the step now calls it on the same line,
+  so no line moves), `legitimacyHeldTensions`.
+- `src/generators/generateSettlementPipeline.js`: the call becomes `finalCtx.settlement = settleRulerPlace(...)` on the
+  same line; the import line takes `PLACE_SEAMS`. The law's case is re-aimed to `settleRulerPlace(` (called once; after
+  it `powerStructure =` is written once, by the relation rows).
+- On the corpus the seams find stale lines in: the capture rows 16 towns, the seat's line 22; the stability, the standing
+  sentences and the tension's twins 0 (kept as seams all the same, as ruled: every draw-free idempotent writer).
+- Cases: `tests/generators/rulerPlaceTail.test.js` (6): c24-city-124 (Tolerated to Contested; its capture rows),
+  c24-village-4 (Contested to Crisis; the seat's twin), and records built by hand for the stability, the tension's twin,
+  a second run moving nothing, and a record the pass does not move equal to the byte. A plant (every seam the identity)
+  reds 4; restored equal by sha256.
+- NOT RE-RUN, named: the legacy annotations (`legacyGenerator.js :: deriveLegacyAnnotations`, draw-free, 277 towns cross
+  its 30 or 45): its step reads an earlier economy, so a re-run on the final record would move more than the word; a
+  successor measures it first. The two writers that draw and the people's conditions (below).
+
+### 5, THE PRECONDITION (POWER LAW 2; the ruling of 15:34 UTC, point 5)
+
+- The head comment of `src/domain/factions/legitimacyPlace.js` says it: the pass is the ONLY writer of the `place` row,
+  and a writer that derives the score afresh writes the breakdown afresh with it.
+- Cases: `tests/domain/legitimacyPlacePrecondition.test.js` (2): a legitimacy derived afresh by
+  `computePublicLegitimacy`, the ruler third, takes the cut once, derived again and laid again; a scan of `src/` finds
+  no writer of the row but the pass. A plant (the pass not taking an old row off) reds the first; restored equal.
+
+### 6, THE PRINTED ROW'S LABEL (POWER LAW 2; the ruling of 15:34 UTC, point 6, FOR THE OWNER TO STRIKE)
+
+- `src/pdf/lib/viewModel.js :: LEGITIMACY_FACTOR_LABELS` gains `place: "Ruler's rank"` (on the line of `food`, so no
+  line moves). OLD: the row would print by `humanize('place')`, "Place". NEW: "Ruler's rank". The standing sentence of
+  the page is not changed by one word.
+- Case: `tests/pdf/legitimacyPlaceLabel.test.js` (1): c24-town-168 (its ruler fourth) prints the row as "Ruler's rank",
+  never "Place". Red without the label; restored equal. A stored picture or golden of the printed dossier that moves is
+  for the owner's signing (none run by name here; the golden master is red on the base already).
+
 ## CHOICES MADE, FOR STRIKING
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
@@ -276,10 +318,11 @@ POWER LAW 2 holds the lane. A successor on another account starts here alone.
    the STOPs it met (two writers that draw; and the call's reds that are not a stored figure of legitimacy: in
    `legitimacyDefenseReconcile.test.js` and `voicePlan.test.js`). Read the chair's ruling on them in its file before
    the call is built.
-4. DONE: 3a (`65f7857ae`), 3b (`2c56fb504`), 4 (the call). NEXT, one commit each: the tail re-running the draw-free writers
-   of the census (#2, #3, #4's twin, #6, #7 lifted to a function, #8, #9) where the word moved, handed in as seams so
-   that TOWN SECOND 5 can call the same seam in Edit mode, one case each; (5) the precondition's case; (6) the printed
-   row's label "Ruler's rank" in `src/pdf/lib/viewModel.js`. Pictures and goldens are listed for the owner, never
+4. DONE: 3a (`65f7857ae`), 3b (`2c56fb504`), 4 the call (`7df1b23fd`), 4b the tail. NEXT, one commit each: the
+   re-aims the chair ruled at 17:10 that are not built (the voicePlan fixture moved to a made town that meets its premise;
+   a case in legitimacyDefenseReconcile for a seed with a `place` row whose word did not move); the sort of the four
+   reds left (fortuneLawMerits 1, fortuneLawSafety 3). (5) and (6) are DONE (see their sections and the lane's log).
+   Pictures and goldens are listed for the owner, never
    re-recorded.
 5. Then unit 4 (the base leaf), then unit 5 after TOWN SECOND 5's reading sha (`da887fa8e6bb194df7d2d2b0c925864c6901c27a`
    by the chair's seating of POWER LAW 2).
