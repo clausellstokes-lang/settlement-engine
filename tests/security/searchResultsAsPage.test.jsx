@@ -71,17 +71,72 @@ const withVeiledPower = (town) => {
   if (!other) return null;
   return { ...town, powerStructure: { ...ps, factions: ps.factions.map((f) => (f === other ? { ...f, category: 'criminal' } : f)) } };
 };
+/**
+ * (S0) The same town with powers, not the ruling one, stamped hidden as the stress infiltrator stamps one (a party to a
+ * conflict, and one whose name a service's line holds), so the copy the search searches for a reader carries none of their
+ * words: the witness for the kinds whose entries name a power.
+ */
+const withHiddenPower = (town) => {
+  const gov = governingFactionOf(town);
+  const ps = town.powerStructure || {};
+  const parties = new Set((town.conflicts || []).flatMap((c) => c?.parties || []).map(String));
+  const services = JSON.stringify(town.availableServices || {}).toLowerCase();
+  const rows = (ps.factions || []).filter((f) => f !== gov && typeof f?.faction === 'string');
+  const hidden = new Set([rows.find((f) => parties.has(f.faction)) || rows[0], rows.find((f) => services.includes(f.faction.toLowerCase()))].filter(Boolean));
+  if (!hidden.size) return null;
+  return { ...town, powerStructure: { ...ps, factions: ps.factions.map((f) => (hidden.has(f) ? { ...f, hidden: true } : f)) } };
+};
+/**
+ * (S0) A town with powers hidden whose maker's own words name a hidden power where a conflict's stakes and a person's role
+ * are printed (a maker writes such words; the projection masks a hidden power's name in every text it serves), on a conflict
+ * between two powers not hidden and on a tie whose two people the projection does not withhold: the witness for the tie and
+ * the conflict, whose entries otherwise differ only where the projection withholds the thing whole.
+ */
+const withHiddenPowerNamed = (town) => {
+  const hiddenTown = withHiddenPower(town);
+  const hidden = hiddenTown && hiddenTown.powerStructure.factions.find((f) => f?.hidden === true);
+  if (!hidden) return null;
+  const name = hidden.faction;
+  const hiddenNames = new Set(hiddenTown.powerStructure.factions.filter((f) => f?.hidden === true).map((f) => f.faction));
+  const conflict = (hiddenTown.conflicts || []).find((c) => (c?.parties || []).every((p) => !hiddenNames.has(String(p))));
+  const tie = (hiddenTown.relationships || []).find((r) => r?.from && r?.to);
+  if (!conflict || !tie) return null;
+  return {
+    ...hiddenTown,
+    conflicts: hiddenTown.conflicts.map((c) => (c === conflict ? { ...c, stakes: `What ${name} will pay` } : c)),
+    npcs: (hiddenTown.npcs || []).map((n) => (n?.id === tie.from ? { ...n, role: `${name} agent` } : n)),
+    relationships: hiddenTown.relationships.map((r) => (r === tie ? { ...r, npc1Role: `${name} agent` } : r)),
+  };
+};
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
   const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   return withPublicProse(town, composePublicProse(town));
 };
 
-/** The three readers, each with the record the dossier hands its pages (OutputContainer :: activeSettlement). */
+/**
+ * The copy the search searches for a reader (DossierSearchResults :: enumeration): where the search projects (the player flag),
+ * the settlement `enumerateDossierObjects` returns for it, never the record the results were handed.
+ */
+const searchedCopyOf = (record, publicDossier, playerView) => enumerateDossierObjects(
+  publicDossier ? record : printRecordOf(record, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions: [] }).settlement;
+/**
+ * The four readers: `record` is what the results are handed (OutputContainer :: activeSettlement), `page` what the page they
+ * are compared with is handed. A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: the third reader
+ * hands the results a whole record with the player flag and the page the copy the search searches for it, so a result there
+ * prints nothing the search's own projection withholds; the fourth is a shared page as the Gallery mounts it (both flags).
+ */
 const READERS = {
-  'the maker': (t) => ({ record: t, publicDossier: false, playerView: false }),
-  'a gallery visitor': (t) => ({ record: galleryPayloadFor(t), publicDossier: true, playerView: false }),
-  "the maker's player view": (t) => ({ record: recordWithRoleTitlesFollowed(t), publicDossier: false, playerView: true }),
+  'the maker': (t) => ({ record: t, page: t, publicDossier: false, playerView: false }),
+  'a gallery visitor': (t) => { const r = galleryPayloadFor(t); return { record: r, page: r, publicDossier: true, playerView: false }; },
+  'a page handed a whole record with the player flag': (t) => {
+    const r = recordWithRoleTitlesFollowed(t);
+    return { record: r, page: searchedCopyOf(r, false, true), publicDossier: false, playerView: true };
+  },
+  'a shared page as the Gallery mounts it': (t) => {
+    const r = recordWithRoleTitlesFollowed(galleryPayloadFor(t));
+    return { record: r, page: r, publicDossier: true, playerView: true };
+  },
 };
 const TOWN_ROWS = [['C', 'dp-town-36', 'C', 'dp-town-0'], ['V', 'dp-city-104', 'C', 'dp-city-1'], ['C', 'dp-village-0', 'C', 'dp-thorp-2']];
 const TABS = [{ id: 'services', label: 'Services' }, { id: 'relationships', label: 'Relationships' }, { id: 'resources', label: 'Resources' }, { id: 'power', label: 'Power' }, { id: 'institutions', label: 'Institutions' }, { id: 'npcs', label: 'People' }];
@@ -101,7 +156,8 @@ function resultsOf(f, queries, kind) {
 
 const KINDS = {
   service: {
-    queries: (rec) => Object.values(rec.availableServices || {}).flat().map((s) => (typeof s === 'string' ? s : s?.name)).filter(Boolean).slice(0, 6),
+    cap: 6,
+    names: (rec) => Object.values(rec.availableServices || {}).flat().map((s) => (typeof s === 'string' ? s : s?.name)).filter(Boolean),
     // the page's own search for each found service's own stored name: the rows the page draws for a found service (the
     // dossier's search also finds by common words, which the page's own search does not read)
     page: (f, queries) => {
@@ -113,7 +169,7 @@ const KINDS = {
       }
       const out = [];
       for (const q of names) {
-        const { container, unmount } = render(<ServicesTab services={f.record.availableServices} settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />);
+        const { container, unmount } = render(<ServicesTab services={f.page.availableServices} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />);
         const field = container.querySelector('input[aria-label="Search services"]');
         if (field) act(() => { fireEvent.change(field, { target: { value: q } }); });
         out.push(...texts(container, '[data-testid="service-row"]'));
@@ -121,46 +177,73 @@ const KINDS = {
       }
       return out;
     },
+    // every row the page draws, unsearched (the probes and the witness read the page whole)
+    whole: (f) => { const { container, unmount } = render(<ServicesTab services={f.page.availableServices} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '[data-testid="service-row"]'); unmount(); return t; },
   },
   neighbour: {
-    queries: (rec) => relationshipsEntriesOf(rec).lists.neighbours.map((n) => n?.neighbourName || n?.name).filter(Boolean).slice(0, 4),
-    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.record} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-neighbour'); unmount(); return t; },
+    cap: 4,
+    names: (rec) => relationshipsEntriesOf(rec).lists.neighbours.map((n) => n?.neighbourName || n?.name).filter(Boolean),
+    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.page} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-neighbour'); unmount(); return t; },
   },
   tie: {
-    queries: (rec) => (rec.relationships || []).map((r) => r?.npc1Name).filter(Boolean).slice(0, 4),
-    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.record} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-tie'); unmount(); return t; },
+    cap: 4,
+    names: (rec) => (rec.relationships || []).map((r) => r?.npc1Name).filter(Boolean),
+    witnessNames: (rec) => (rec.relationships || []).flatMap((r) => [r?.npc1Name, r?.npc2Name]).filter(Boolean),
+    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.page} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-tie'); unmount(); return t; },
   },
   conflict: {
-    queries: (rec) => (rec.conflicts || []).map((c) => c?.parties?.[0]).filter((p) => typeof p === 'string' && p).slice(0, 4),
-    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.record} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-conflict'); unmount(); return t; },
+    cap: 4,
+    names: (rec) => (rec.conflicts || []).map((c) => c?.parties?.[0]).filter((p) => typeof p === 'string' && p),
+    witnessNames: (rec) => (rec.conflicts || []).flatMap((c) => c?.parties || []).filter((p) => typeof p === 'string' && p),
+    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.page} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-conflict'); unmount(); return t; },
   },
   // (SP): a power is found by its name; the page's own rows are the roster's (each row, or a power served by its name alone)
   power: {
     type: 'faction',
-    queries: (rec) => (rec.powerStructure?.factions || []).map((p) => p?.faction || p?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
-    page: (f) => { const { container, unmount } = render(<PowerTab powerStructure={f.record.powerStructure} settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const fold = container.querySelector('#power-roster')?.closest('.lk-secfold'); const t = fold ? texts(fold, '.lk-secfold__body > *') : []; unmount(); return t; },
+    cap: 4,
+    names: (rec) => (rec.powerStructure?.factions || []).map((p) => p?.faction || p?.name).filter((n) => typeof n === 'string' && n),
+    page: (f) => { const { container, unmount } = render(<PowerTab powerStructure={f.page.powerStructure} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const fold = container.querySelector('#power-roster')?.closest('.lk-secfold'); const t = fold ? texts(fold, '.lk-secfold__body > *') : []; unmount(); return t; },
   },
   // (SB2): a house found by its name, against the page's houses (the roll and the fabric's roll)
   house: {
     type: 'institution',
-    queries: (rec) => (rec.institutions || []).map((i) => i?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
-    page: (f) => { const { container, unmount } = render(<InstitutionsTab settlement={f.record} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-houses-at'); unmount(); return t; },
+    cap: 4,
+    names: (rec) => (rec.institutions || []).map((i) => i?.name).filter((n) => typeof n === 'string' && n),
+    page: (f) => { const { container, unmount } = render(<InstitutionsTab settlement={f.page} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-houses-at'); unmount(); return t; },
   },
   // (SB2): a person found by name, against the page's people
   person: {
     type: 'npc',
-    queries: (rec) => (rec.npcs || []).map((n) => n?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
-    page: (f) => { const { container, unmount } = render(<NPCsTab npcs={f.record.npcs} settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-people-person'); unmount(); return t; },
+    cap: 4,
+    names: (rec) => (rec.npcs || []).map((n) => n?.name).filter((n) => typeof n === 'string' && n),
+    page: (f) => { const { container, unmount } = render(<NPCsTab npcs={f.page.npcs} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-people-person'); unmount(); return t; },
   },
   resource: {
-    queries: (rec) => {
+    cap: 4,
+    names: (rec) => {
       const ex = rec.resourceAnalysis?.exploitation || {};
       return [...(ex.unexploited || []), ...(ex.partiallyExploited || []), ...(ex.fullyExploited || [])]
-        .map((c) => plainGoodName(resourceDisplayName(c?.rawResource))).filter(Boolean).slice(0, 4);
+        .map((c) => plainGoodName(resourceDisplayName(c?.rawResource))).filter(Boolean);
     },
-    page: (f) => { const { container, unmount } = render(<ResourcesTab settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const fold = container.querySelector('#resources-exploitation')?.closest('.lk-secfold'); const t = fold ? texts(fold, '.lk-secfold__body > .lk-entry') : []; unmount(); return t; },
+    page: (f) => { const { container, unmount } = render(<ResourcesTab settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const fold = container.querySelector('#resources-exploitation')?.closest('.lk-secfold'); const t = fold ? texts(fold, '.lk-secfold__body > .lk-entry') : []; unmount(); return t; },
   },
 };
+
+/** Every entry of a kind its page draws, for the page's record (the page whole). */
+const drawnOf = (k, f, names) => (k.whole ? k.whole(f) : k.page(f, names));
+/**
+ * THE PROBES: where the page is handed the copy the search searched rather than the record the results were handed, the
+ * names of the kind that stand in an entry the page draws from the handed record and not from the searched copy (at most
+ * six), so the queries reach the things a result drawn from the handed record would print differently.
+ */
+function probesOf(k, f) {
+  if (f.page === f.record) return [];
+  const names = [...new Set(k.names(f.record))];
+  const searched = new Set(drawnOf(k, f, names));
+  const differing = drawnOf(k, { ...f, page: f.record }, names).filter((text) => !searched.has(text));
+  return names.filter((n) => differing.some((text) => text.includes(n))).slice(0, 6);
+}
+const queriesOf = (k, f) => [...new Set([...k.names(f.record).slice(0, k.cap), ...probesOf(k, f)])];
 
 afterEach(() => { cleanup(); act(() => { useStore.setState(STORE_EMPTY); }); });
 
@@ -174,6 +257,11 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     if (seat) CASES.push({ label: `${CASES[0].label}, its seat empty`, town: seat });
     const veiled = withVeiledPower(CASES[0].town);
     if (veiled) CASES.push({ label: `${CASES[0].label}, a power veiled`, town: veiled });
+    for (const c of CASES.slice(0, TOWN_ROWS.length)) { const hidden = withHiddenPower(c.town); if (hidden) CASES.push({ label: `${c.label}, powers hidden`, town: hidden }); }
+    // a town whose services name a power the town does not rule (its houses carry the power's name), that power hidden
+    const named = withHiddenPower(linked(born('C', 'dp-city-1'), born('V', 'dp-city-104')));
+    if (named) CASES.push({ label: 'C:dp-city-1, powers hidden', town: named });
+    for (const c of CASES.slice(0, TOWN_ROWS.length)) { const words = withHiddenPowerNamed(c.town); if (words) CASES.push({ label: `${c.label}, a hidden power named in its words`, town: words }); }
   }, 240000);
 
   for (const [kind, k] of Object.entries(KINDS)) {
@@ -183,7 +271,7 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         let drawn = 0;
         for (const c of CASES) {
           const f = face(c.town);
-          const queries = k.queries(f.record);
+          const queries = queriesOf(k, f);
           const results = queries.length ? resultsOf(f, queries, k.type || kind) : [];
           const page = new Set(k.page(f, queries));
           drawn += page.size;
@@ -195,6 +283,67 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         if (reader === 'the maker') expect(drawn, `NOT VACUOUS: the towns hold some ${kind} the maker's page draws`).toBeGreaterThan(0);
         if (kind === 'tie') expect(CASES.some((c) => /seat empty/.test(c.label)), 'the plant\'s witness: a town with its seat empty').toBe(true);
         if (kind === 'power') expect(CASES.some((c) => /a power veiled/.test(c.label)), 'the plant\'s witness: a town with a power veiled').toBe(true);
+      }, 240000);
+    }
+  }
+
+  // THE WITNESSES (S0): for each kind, a thing whose entry the page draws differently from the whole record and from the copy
+  // the search searches for a page handed a whole record with the player flag. Its query, in that order: (i) FINDS the thing
+  // in the searched copy; (ii) its result IS DRAWN; (iii) what is drawn is, word for word, the entry the page builds from the
+  // searched copy; (iv) no entry drawn from the whole record and withheld from the searched copy stands among the results.
+  // The same query holds (i) to (iv) for a shared page as the Gallery mounts it. A kind whose entries print alike from both
+  // copies on every town here (WITHOUT_WITNESS) holds (i) to (iii) on its first thing, and that the copies print alike.
+  const WITHOUT_WITNESS = new Set(['neighbour', 'resource']);
+  const R3 = 'a page handed a whole record with the player flag';
+  const R4 = 'a shared page as the Gallery mounts it';
+  /** The searched copy of a reader, as the page it would be handed. */
+  const searchedFace = (f) => ({ ...f, page: searchedCopyOf(f.record, f.publicDossier, f.playerView) });
+  /** The kind's things in the searched copy, found by a query (the search's own enumeration and ranking). */
+  const foundIn = (k, kind, f, q) => {
+    const enumeration = enumerateDossierObjects(f.publicDossier ? f.record : printRecordOf(f.record, { audience: 'owner' }), { publicDossier: f.publicDossier, playerView: f.playerView }, { customTraditions: [] });
+    return rankDossierObjects(enumeration, q, { tabs: TABS.map((t) => t.id) }).groups.flatMap((g) => g.objects).filter((o) => o.type === (k.type || kind)).length;
+  };
+  /** A town's witness of a kind for the third reader: a thing whose searched entry is not its whole entry, and the withheld. */
+  const witnessOf = (k, town) => {
+    const f = READERS[R3](town);
+    const fromSearched = drawnOf(k, f, k.names(f.page));
+    const fromWhole = drawnOf(k, { ...f, page: f.record }, k.names(f.record));
+    const searched = new Set(fromSearched);
+    const whole = new Set(fromWhole);
+    const withheld = fromWhole.filter((text) => !searched.has(text));
+    const names = [...new Set((k.witnessNames || k.names)(f.page))].sort((x, y) => y.length - x.length);
+    for (const entry of fromSearched) {
+      if (whole.has(entry)) continue;
+      const q = names.find((n) => entry.includes(n));
+      if (q) return { q, entry, withheld };
+    }
+    return { q: null, entry: null, withheld };
+  };
+  for (const [kind, k] of Object.entries(KINDS)) {
+    for (const reader of [R3, R4]) {
+      test(`the witness: ${kind}, for ${reader}`, () => {
+        let held = 0;
+        for (const c of CASES) {
+          const w = witnessOf(k, c.town);
+          if (WITHOUT_WITNESS.has(kind)) {
+            expect(w.withheld, `${c.label}: a ${kind}'s entries print alike from both copies`).toEqual([]);
+            const f0 = READERS[reader](c.town);
+            w.q = k.names(searchedFace(f0).page)[0] || null;
+          }
+          if (!w.q) continue;
+          const f = READERS[reader](c.town);
+          const fs = searchedFace(f);
+          const found = foundIn(k, kind, f, w.q);
+          expect(found, `(i) ${c.label}: "${w.q}" finds the ${kind} in the searched copy`).toBeGreaterThan(0);
+          const results = resultsOf(f, [w.q], k.type || kind);
+          expect(results.length, `(ii) ${c.label}: the ${kind} found by "${w.q}" is drawn`).toBeGreaterThan(0);
+          const page = new Set(k.page(fs, [w.q]));
+          for (const text of results) expect(page.has(text), `(iii) ${c.label}: a ${kind} result is not the searched copy's entry:\n${text}`).toBe(true);
+          if (reader === R3 && !WITHOUT_WITNESS.has(kind)) expect(results.some((text) => text === w.entry || text.includes(w.entry) || w.entry.includes(text)), `(ii) ${c.label}: the witness ${kind} itself is drawn`).toBe(true);
+          for (const text of results) expect(w.withheld.includes(text), `(iv) ${c.label}: a ${kind} result printed a withheld entry:\n${text}`).toBe(false);
+          held += 1;
+        }
+        expect(held, `a witness of the ${kind} held`).toBeGreaterThan(0);
       }, 240000);
     }
   }
