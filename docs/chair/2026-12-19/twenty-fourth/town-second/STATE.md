@@ -1,4 +1,7 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5)
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5, then TOWN SECOND 6)
+
+TOWN SECOND 6 SEATED at about 17:30 UTC on 2026-12-20 on the tip `cdd1776885089afb42a08d44ecc774130eed973a` (equal, read by name), by the
+chair's seating message; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 5 closed at its context line at that tip.
 
 TOWN SECOND 5 SEATED at about 14:46 UTC on 2026-12-20 on the tip `1fd415e073a80ff941e3089d3186f7af121e3dc7` (equal, read by name), by
 the chair's seating message stamped 14:45 UTC; start file `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-5.txt` on the
@@ -516,6 +519,26 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   three domain ratchets): red only where the tip `1fd415e0` is red, file for file (the same 12 files, run on the tip by name) and case for
   case, after the one re-pin below. `domainAnyCastBaseline` stands red as at the tip: `powerSupport.js` holds the tip's own casts, none added.
 
+## TOWN SECOND 6: UNIT 5, THE PROJECTION
+
+- PART (a), THE PURE MODULE: BUILT. `src/components/townPages/backsProjection.js`: `backsProjection(before, after)` returns the lines,
+  each a difference of the Power page's own readings of the two records (`derivePowerStrata`'s roster: `power`, `powerLabel`,
+  `powerRole` 'contender' and `powerBound`; `rulerRiskOf`'s `label`; `outrankingRivalOf`; `powerStructure.publicLegitimacy`'s `score` and
+  `label`), naming only the powers `listedPowersOf` gives. Its words in `src/copy/townPages.js` (`PROJECTION_WORDS` and six line makers).
+  Nothing imports it yet (no first paint moves).
+- CASES: `tests/ui/townBacksProjection.test.js` (6, new), RED FIRST (the module absent: the file red). PLANTS, each red, sha256 equal:
+  the listed filter dropped (1 red); the one line where nothing changes dropped (1 red); the word printed where it did not change (2
+  red); the risk printed where it did not change (3 red); the contend line dropped (1 red); rises and falls reversed (2 red).
+- WHAT IT PRINTS on the three towns of message two (the ruler's weightiest house's whole share moved to the strongest rival):
+  THE VILLAGE (`ts5-village-0`) SHOWS THE MOST LINES (six): "Elder Council: influence 47 to 41, now strong"; "Religious Authorities:
+  influence 40 to 46, now dominant"; "Most influence: Religious Authorities"; "Risk to the seat: contested"; "Religious Authorities now
+  outranks the ruler"; "Legitimacy falls". The town (four lines: two shares, most influence, the rival). The city (two shares).
+  "Contends" was met on none of 18 made towns under that push; its case stands on a made town with its contenders' shares set to nought.
+- THE RUNS: the projection's cases, the town pages' four security cases, `houseBacksHiddenTie`, `houseBacks`, `backsFeed`, the backs page
+  and sliders, `townPagesChanged`, `goalPrintSites` and `ruinFilterRoster` walkers (14 files): green but `powerKindNameReads`, red as on
+  the tip (five unlisted files, none of this unit's).
+- NOT BUILT YET: part (b), the drawing on the page; part (c)'s browser case; part (d)'s full set by name and the first paint after (b).
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -550,6 +573,12 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   allowed only the control's line and one import line in that file).
 
 ## CHOICES MADE, FOR STRIKING
+
+- TOWN SECOND 6, THE PROJECTION'S PHRASES, EACH FOR STRIKING (old: none; new): "{power}: influence {a} to {b}" with ", now {word}" where
+  the word changes; "Most influence: {power}" (none on a tie); "{power} now contends for the seat" / "{power} could now contend for the
+  seat" / "{power} no longer contends for the seat"; "Risk to the seat: {word}"; "{power} now outranks the ruler" (printed only where a
+  listed rival newly outranks; where none does any more, no line); "Legitimacy rises" / "Legitimacy falls" with ", now {word}"; "Nothing
+  changes in the town's powers." The page's words in lower case after "now" and after "Risk to the seat:".
 
 - TOWN SECOND 5: where no listed power stands above nought (a house the town ties to no one it lists, or an old line that cleared it), the
   slider moved up takes the hundred. The page's share is the bare whole number, as the Power page's roster prints one.
@@ -615,6 +644,10 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - none yet.
 
 ## RESUME PLAN
+
+TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT (section TOWN SECOND 6 above). NEXT: part (b), then (c) and (d), exactly
+as point 4b below lays them out; the pure module and its cases stand. The chair's ruling of 16:27 UTC and its reading of unit 4 (17:23
+UTC) come to the seat by message; until a successor holds them, point 4b and the TOWN SECOND 5 section are what of them is on the record.
 
 TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
 1. Read COMMON-TWENTIETH.md and the four later COMMON files, `START-SUCCESSOR.txt` and `START-TOWN-SECOND-1.txt`, the filed seating
