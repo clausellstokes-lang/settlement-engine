@@ -334,9 +334,12 @@ describe('premium-gate parity at the mount (R-2 MUST-FIX 3)', () => {
     expect(await screen.findByRole('heading', { name: 'Write your own' })).toBeTruthy();
   });
 
-  test('NPC-path parity: premium keeps Edit NPC details; free loses it', async () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1): old, premium kept "Edit NPC details" and free
+  // lost it; new, the button left with the old editor, so neither tier is shown it.
+  test('NPC-path parity: neither premium nor free is shown Edit NPC details', async () => {
     renderMount({ entryType: 'npc', auth: { tier: 'premium' } });
-    expect(await screen.findByRole('button', { name: 'Edit NPC details' })).toBeTruthy();
+    expect(await screen.findByText('Entity Inspector', { exact: false })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Edit NPC details' })).toBeNull();
     cleanup();
     renderMount({ entryType: 'npc', auth: { tier: 'free' } });
     expect(await screen.findByText('Entity Inspector', { exact: false })).toBeTruthy();

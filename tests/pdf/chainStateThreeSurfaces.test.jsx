@@ -33,6 +33,7 @@ import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { chainOutputsOnCard, chainCardUnderSiege } from '../../src/domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -104,7 +105,7 @@ const outputDisagreements = (town) => {
   const f = (/** @type {unknown} */ x) => String(x).toLowerCase().trim();
   // RE-KEYED BY IDENTITY (PDF-2 item 5, BRIEF-BAR8, 2026-11-17; rule R8): the tab's card hands `chainOutputsOnCard` the chain it
   // renders (`tabCard`), not the stored chain; the claim and its form are kept.
-  const tab = new Map(town.economicState.activeChains.map((/** @type {any} */ c) => [chainPrintName(c, town).label, chainOutputsOnCard(tabCard(c, town), town).slice(0, 3).map(f)]));
+  const tab = new Map(town.economicState.activeChains.map((/** @type {any} */ c) => [chainPrintName(c, town).label, chainOutputsOnCard(tabCard(c, town), town).slice(0, 3).map((/** @type {any} */ o) => f(goodNamePrinted(o)))])); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
   /** @type {string[]} */ const out = [];
   for (const row of find(EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')) {
     const label = chainPrintName(row.props.chain, town).label; const want = tab.get(label) || [];

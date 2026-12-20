@@ -55,47 +55,33 @@ async function savedPage(page, viewport) {
 }
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`at ${viewport.width} edit mode draws no head strip and its verbs stand in the box, in the ruled order, each reached`, async ({ page }) => {
+  // RE-AIMED (EDITOR OUT 1, the chair's ruling of 14:02 UTC on 2026-12-20): old title, "edit mode draws no head strip and its verbs stand in
+  // the box, in the ruled order, each reached".
+  test(`at ${viewport.width} the store's bit set by force draws no head strip and nothing of the old editor`, async ({ page }) => {
     test.setTimeout(90_000);
     await savedPage(page, viewport);
     // RE-AIMED (unit (A2)): was `(await actions(page)).getByRole('button', { name: /^Edit dossier$/ }).click()`
     await expect((await actions(page)).getByRole('button', { name: /^(Edit dossier|Full editor)$/ }), 'the paid editor\'s line hidden').toHaveCount(0);
     await page.evaluate(() => window.__store.getState().setEditMode(true));
+    await expect.poll(() => page.evaluate(() => window.__store.getState().editMode), 'positive control: the store\'s bit is set by force').toBe(true);
+    // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
+    // EDITOR OUT 1): old, with the bit on the box offered Stop Editing, Mark Canon and the strip's other verbs in the ruled order, and
+    // Stop Editing left edit mode; new, with the bit set by force the page draws nothing of the old editor: no Stop Editing, no
+    // Mark Canon, no panel of its stack; the box holds the read face's lines, and the chip stands once, in the bar.
     const box = await actions(page);
-    await expect(box.getByRole('button', { name: /^Stop Editing$/ }), 'positive control: edit mode entered').toBeVisible({ timeout: 10_000 });
-
-    // THE STRIP IS NOT DRAWN IN EDIT MODE: no "Back to list"; no verb of the strip stands outside the box
-    await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
-    for (const words of [/^Stop Editing$/, /^Export dossier$/, /^Share$/, /^Session mode$/]) {
-      const outside = await page.getByRole('button', { name: words }).evaluateAll((els) => els.filter((e) => !e.closest('.lk-dr__actions, .lk-dr-row__menu')).length);
-      expect(outside, `${words} outside the box`).toBe(0);
+    for (const words of [/^Stop Editing$/, /^Mark Canon$/, /^Reset$/, /^Revert to Raw$/]) {
+      await expect(page.getByRole('button', { name: words }), `${words} not drawn`).toHaveCount(0);
     }
+    for (const words of [/Link a Neighbouring Settlement/, /^Edit Names$/, /Make Changes/i]) {
+      await expect(page.getByText(words), `${words} not drawn`).toHaveCount(0);
+    }
+    await expect(box.getByRole('button', { name: /^(Edit dossier|Full editor)$/ }), 'the paid editor\'s line hidden').toHaveCount(0);
 
-    // EVERY VERB IN THE RULED ORDER, by role and name
-    // the lines' own presses (S3): a line's help mark ("?") is no action
-    const said = (await box.locator('.lk-dr__act .lk-act__press').allTextContents()).map((s) => s.trim());
-    // Mark Canon after Stop Editing (no Revert to Raw on this unnarrated town): the badge's verb in the box (unit (c)). The
-    // narrative's verb and Export dossier are hidden while purchases are closed; the Gallery's verb is gone (both re-aimed)
-    const expected = ['Stop Editing', 'Mark Canon'];
-    if (said.includes('Session mode')) expected.push('Session mode');
-    expect(said, 'the box\'s verbs in edit mode, in the ruled order').toEqual(expected);
-    for (const words of [/^Narrate with AI/, /^Export dossier$/, /^Share$/]) await expect(box.getByRole('button', { name: words }), `${words} not in the box`).toHaveCount(0);
-    for (const words of expected) await expect(box.getByRole('button', { name: words, exact: true })).toBeVisible();
+    // THE STRIP IS NOT DRAWN: no "Back to list"
+    await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
-
-    // MARK CANON IN THE BOX (unit (c), replacing "on its plain line"), with the phase's chip printed once on the page, in the bar
-    await expect(box.getByRole('button', { name: /^Mark Canon$/ })).toBeVisible();
     expect(await page.evaluate(() => [...document.querySelectorAll('.lk-db span[title^="In draft:"]')].filter((e) => e.offsetParent).length), 'the chip in the bar').toBe(1);
     const chips = await page.evaluate(() => [...document.querySelectorAll('main span[title^="In draft:"]')].filter((e) => e.offsetParent).length);
     expect(chips, 'the phase\'s chip once').toBe(1);
-
-    // THE GALLERY'S VERB: none in the box (re-aimed: was "keeps its own state", pressed when open); STOP EDITING keeps its handler
-    await expect((await actions(page)).getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
-    await (await actions(page)).getByRole('button', { name: 'Stop Editing', exact: true }).click();
-    // RE-AIMED (unit (A2)): was `expect(... { name: /^Edit dossier$/ }, 'positive control: edit mode left').toBeVisible()`
-    await expect.poll(() => page.evaluate(() => window.__store.getState().editMode), 'positive control: edit mode left').toBe(false);
-    await expect((await actions(page)).getByRole('button', { name: /^Stop Editing$/ }), 'edit mode left: no Stop Editing').toHaveCount(0);
-    await expect((await actions(page)).getByRole('button', { name: /^(Edit dossier|Full editor)$/ }), 'the paid editor\'s line hidden').toHaveCount(0);
-    await expect(page.getByRole('button', { name: /^Mark Canon$/ }), 'read mode: the chip alone').toHaveCount(0);
   });
 }

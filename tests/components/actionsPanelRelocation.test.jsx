@@ -65,12 +65,15 @@ describe('useNextActionRailHandlers — relocated verbs + routing', () => {
     expect(free.onExport).toBe(openExportUnlock);
   });
 
-  test('Edit stays a premium upsell for a free owner — opens the purchase modal', () => {
-    const setPurchaseModalOpen = vi.fn();
-    const h = handlers({ canEdit: false, setPurchaseModalOpen });
-    expect(typeof h.onEdit).toBe('function');
-    h.onEdit();
-    expect(setPurchaseModalOpen).toHaveBeenCalledWith(true);
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1): old, a free owner's Edit
+  // opened the purchase modal; new, no owner of any tier is handed an Edit, and nothing opens the modal.
+  test('no Edit is handed to a free owner or a paid one, and nothing opens the purchase modal', () => {
+    for (const canEdit of [false, true]) {
+      const setPurchaseModalOpen = vi.fn();
+      const h = handlers({ canEdit, setPurchaseModalOpen });
+      expect(h.onEdit, `canEdit ${canEdit}`).toBeUndefined();
+      expect(setPurchaseModalOpen).not.toHaveBeenCalled();
+    }
   });
 });
 
