@@ -115,10 +115,6 @@
   "count": 1,
   "reason": "dead: no page draws it"
  },
- "components/dossier/PendingChangesBar.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/dossier/WelcomeCreditCard.jsx": {
   "count": 1,
   "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"

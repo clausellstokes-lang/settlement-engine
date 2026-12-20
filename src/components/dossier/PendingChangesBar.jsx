@@ -25,14 +25,13 @@ import {
   selectPendingEditOwnerScope,
 } from '../../domain/pendingEditIntents.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { sans, FS, SP, swatch } from '../theme.js';
+import { sans, FS, SP, swatch, SECOND } from '../theme.js';
+import { INK as OINK } from '../../design/organic/ink.js';
 import CascadePreviewPanel from './CascadePreviewPanel.jsx';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-const AMBER = swatch['#D08020'];
-const AMBER_BG = swatch['#FBEAD0'];
 const INK = swatch['#1B1408'];
 
 function npcName(settlement, payload) {
@@ -173,16 +172,17 @@ export default function PendingChangesBar() {
         style={{
           margin: `${SP.sm}px auto`,
           maxWidth: 720,
-          padding: `${SP.sm}px ${SP.md}px`,
-          background: AMBER_BG,
-          border: `1px solid ${AMBER}`,
-          borderLeft: `3px solid ${AMBER}`,
+          // ON THE PAPER (CARDS 2, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the
+          // second ink under the kit's hairline; no ground, no box, no side bar. The old border's and bar's width join
+          // the padding, so the words keep their place.
+          padding: `${SP.sm}px ${SP.md + 1}px ${SP.sm + 1}px ${SP.md + 4}px`,
+          borderTop: `1px solid ${OINK.hairline}`,
           display: 'flex', alignItems: 'center', gap: SP.sm,
           fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
           flexWrap: 'wrap',
         }}
       >
-        <span style={{ fontWeight: 700, color: AMBER }}>
+        <span style={{ fontWeight: 700, color: SECOND }}>
           {failedCount > 0
             ? `${failedCount} ${failedCount === 1 ? 'change needs' : 'changes need'} attention`
             : `${count} unsaved ${noun}`}
