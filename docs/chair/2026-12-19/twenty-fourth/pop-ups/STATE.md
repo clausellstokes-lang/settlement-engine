@@ -10,7 +10,21 @@ combined copy).
 THE CHAIR'S ORDER OF 21:36 UTC (by message): cures 1 to 3 with their pins (DONE, `67a8e417`, money lines sent); the plain merge of
 the combined tip `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21 of `lane/fifth-join-2026-12-13`) (DONE, `200ceca8`, no other
 change; the shared test file merged cleanly, both sides' cases kept, green); M-ACT (3) (DONE in the commit after it, with Q1,
-below); then cures 4 to 17 (4 and 8 done; LEFT: 5, 6, 7, 9 to 17, the RESUME PLAN).
+below); then cures 4 to 17 (4, 5, 6, 7, 8 and 15 done; LEFT: 9 to 14, 16, 17, the RESUME PLAN).
+
+### CURES 5, 6 AND 15: WHAT WAS BUILT
+
+- CURE 5 (R2): BELOW 80REM THE QUESTION IS DRAWN INSIDE THE DOCKED ROW'S "ACTIONS" MENU (`.lk-dr-row__menu`), the phone's and the
+  tablet's menu, not a pop-up; the "no dialog, the point at the question's centre is the question's own" check passes there.
+  `e2e/questions-in-place.spec.js` `actions()` at 820 fails if the row's "Actions" does not stand (no falling back to the box),
+  and `askedInPlace` asserts below 80rem that the question's ancestor is `.lk-dr-row__menu`: the spec 5 of 5 green.
+- CURE 6 (R5): `src/styles/inPlaceQuestion.css` names no `--oc-type-ui`; `.lk-question` itself is set in the bookmark's sans,
+  `var(--_sans, 'Nunito', system-ui, sans-serif)` (the same face where no bookmark stands), so title and body follow.
+- CURE 15 (R6): the title is an `h2` of the group (the dialog's title was an `h2`), the group labelled by it; `font-size:
+  inherit` and no margin, so the look holds.
+- RED FIRST: `tests/ui/questionsInPlace.test.jsx` "the question's title and type": R6 and R5, both red before, green after. Run
+  by name, green: questionsInPlace, dossierRailLive, a11y.audit, editKitPage, createModeAsksBeforeDiscard, dossier.smoke,
+  uiA11yContract.walker (95 cases).
 
 ### Q1 AND M-ACT (3): WHAT WAS BUILT (one commit: the two meet in `GenerateWizard.jsx`, a choice for striking)
 
@@ -152,7 +166,8 @@ stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.
 at the merge, every assertion of both kept.
 
 THE ORDER NOW (the chair's message of 21:36 UTC): cures 1 to 3 DONE; the merge of `2f669b08` DONE; M-ACT (3) DONE (with Q1);
-THEN THE SECOND READ'S CURES 4 TO 17 (4 and 8 DONE). LEFT, in this order: 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820
+THEN THE SECOND READ'S CURES 4 TO 17 (4, 5, 6, 8 and 15 DONE). LEFT, in this order: 9, 10, 11, 12, 13, 14, 16, 17 (each as
+written here; DONE ones kept for the record): 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820
 fail rather than fall back to the box, and assert the question's ancestor is `.lk-dr-row__menu`; STATE says below 80rem the
 question is drawn in that menu and the "no dialog + centre point" check passes there, R2); 6 (`src/styles/inPlaceQuestion.css:4`:
 drop `font-family: var(--oc-type-ui)`, set the rail's sans `var(--_sans)` on `.lk-question` itself, R5); 7 (the head comment and

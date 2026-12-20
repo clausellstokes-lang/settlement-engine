@@ -58,7 +58,7 @@ export default function InPlaceQuestion({
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape answers as the first answer does, as the dialog's did
     <div role="group" aria-labelledby={`${id}-q`} data-question="" className="lk-question"
       onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); keep(); } }}>
-      <p id={`${id}-q`} className="lk-question__title">{title}</p>
+      <h2 id={`${id}-q`} className="lk-question__title">{title}</h2>
       {body && <p className="lk-question__body">{body}</p>}
       <div className="lk-question__answers">
         <Button ref={firstRef} variant="secondary" onClick={keep}>{cancelLabel}</Button>

@@ -212,3 +212,21 @@ describe('the cures of the chair\'s second read (1 to 4)', () => {
     expect(h.onRegenerateAi).not.toHaveBeenCalled();
   });
 });
+
+/** THE CHAIR'S CURES 6 AND 15 (R5, R6): the question's title is a heading inside its group, as the dialog's title was (an h2);
+ *  the question is set in the bookmark's own sans, title and body both, and names no token that does not exist. */
+describe('the question\'s title and type (cures 6 and 15)', () => {
+  test('R6: the title is a heading of the group, in its words', async () => {
+    const { default: InPlaceQuestion } = await import('../../src/components/primitives/InPlaceQuestion.jsx');
+    await mount(<InPlaceQuestion title="Leave this draft?" body="This draft is not saved and will be lost." onCancel={() => {}} onConfirm={() => {}} />);
+    const group = document.querySelector('[data-question]');
+    const h = within(group).getByRole('heading', { level: 2, name: 'Leave this draft?' });
+    expect(group.getAttribute('aria-labelledby')).toBe(h.id);
+  });
+  test('R5: the sheet sets the bookmark\'s sans on the question itself and names no --oc-type-ui', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync('src/styles/inPlaceQuestion.css', 'utf8');
+    expect(css).not.toMatch(/--oc-type-ui\b/);
+    expect(css).toMatch(/\.lk-question \{[^}]*font-family: var\(--_sans\b/);
+  });
+});

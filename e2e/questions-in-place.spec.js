@@ -17,9 +17,12 @@ const DESK = { width: 1440, height: 900 };
 const TABLET = { width: 820, height: 1180 };
 
 /** The bookmark's actions where they stand: the box's own list, or the docked row's menu opened. */
+// THE CHAIR'S CURE 5 (R2): below 80rem the docked row's "Actions" menu holds the actions (the phone's and the tablet's menu, not a
+// pop-up), and a question asked there stands in it; at 820 there is no falling back to the box.
 async function actions(page) {
   await page.mouse.move(0, 0);
   const more = page.locator('.lk-dr-row__more');
+  if ((page.viewportSize()?.width ?? 1440) < 1280) await expect(more, 'below 80rem the docked row\'s "Actions" stands').toBeVisible();
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
     return more.locator('.lk-dr-row__menu');
@@ -46,6 +49,9 @@ async function askedInPlace(page, where) {
   expect(await page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]').count(), 'no dialog, nothing modal').toBe(0);
   const q = where.locator('[data-question]');
   await expect(q).toBeVisible();
+  if ((page.viewportSize()?.width ?? 1440) < 1280) {
+    expect(await q.evaluate((el) => !!el.closest('.lk-dr-row__menu')), 'below 80rem the question stands in the row\'s "Actions" menu').toBe(true);
+  }
   expect(await q.evaluate((el) => { const r = el.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!top && el.contains(top); }),
     'the point at the question\'s centre is the question\'s own').toBe(true);
   return q;
