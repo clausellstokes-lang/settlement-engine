@@ -149,6 +149,45 @@ matches". `search-forger-new-1440.png`, `search-forger-new-390.png`: this lane: 
 services, the scribe and the ties. WHAT IN THEM IS NOT YET ON THE COMBINED COPY: the results alone. Everything else is
 the combined copy at merge 20, as stale as that merge is (the dark bar of AA-2 point 8 (c) is not in it).
 
+## THE NEXT UNIT, NOT BUILT: (SF) THE TABS FADE WHILE RESULTS SHOW (written 01:58 UTC on 2026-12-20)
+
+Ruled by the chair at 01:55 UTC on 2026-12-20 on the owner's word of about 01:53 ("...it remains for the entire
+dossier and while search is in order for the entire dossier, the tabs and subtab need to fade away"), FOR STRIKING:
+the search stays the whole dossier's; while results show, the two rows of tabs fade away. NOT BUILT BY THIS SEAT: its
+context passed two thirds of its line, and the unit is handed on whole. The chair's message is the brief; in short:
+
+1. WHEN: exactly while `isSearchActive(query)` (the results take the tab body's place); a query too short leaves the
+   rows as they are.
+2. WHAT GOES: both rows `DossierTabStrip` draws, at every width and for the three readers; they fade and their room
+   closes, so the results stand under the search field. The dark bar, the search field, the bookmark and its "Jump to"
+   row stay.
+3. BACK at once when the search ends by any road (the clear control, Escape, a group's heading, Enter, a card's link),
+   with the tab then open chosen; the tab state is never touched by the fade.
+4. WHILE AWAY: no focus, not read out, not pressable (`inert`); STATE says what a screen reader hears of the panel.
+5. MOTION: about 0.2 s; at once under reduced motion.
+6. WHERE: do NOT edit `src/components/dossier/DossierTabStrip.jsx` or its stylesheet (FIXES 6's ground). One wrapper
+   with one attribute where `src/components/OutputContainer.jsx` mounts the strip (today lines 941 and 942, just under
+   the `DossierSearchBar` line, inside the same parent; `searchQuery` is the state there), touching those lines alone
+   (three other lanes change that file's head and the dark bar's call). The rule goes in the search's own part of
+   `src/styles/organicChrome.css` (its head, lines 13 to 18, `.lk-chrome-search`). `isSearchActive` is exported by
+   `src/domain/dossier/dossierSearch.js`, which is lazy: importing it into OutputContainer would pull the search into
+   first paint; use a small test of the query's own (the folded length above one, as `isSearchActive` reads) or keep
+   the import lazy, and measure the first paint (1,325,724 bytes in 8 files must not move).
+7. No new word; no switch between "this tab" and "the whole dossier".
+8. CASES, red first, a plant each, sha256 equal after: a unit case (rows present with no query and a short one; away,
+   inert and unseen with results, three readers; back with the same tab on clear and on Escape; back with the pressed
+   tab chosen on a group's heading); a browser case at 390 and 1440 (the results' top under the search field, no row
+   between; the rows' box takes no room; clearing brings them back). `tests/ui/dossier.smoke.test.jsx` renders
+   `OutputContainer` with a query (lines about 282 and 315): a case there that asserts the rows drawn while searching
+   is re-aimed with a note naming the owner's word, not weakened. The two search case files stay green and untouched.
+9. PICTURES, old beside new, "forger" typed, 390 and 1440, on the lane's tree, under `pictures/`: the pictures'
+   script of this seat is lost with its scratch; rebuild it from this STATE's "The pictures" (the saved village
+   Langturm, seed `search-forger-12` on `makeSettlement`'s road, `saveRecord`, mock auth `AUTH.free`, `stillInit`;
+   `npx vite build --mode e2e --outDir <dir>` then `npx vite preview --mode e2e --outDir <dir> --port <p>`;
+   chromium launched with `executablePath: '/opt/pw-browsers/chromium'`; the field is the searchbox named "Search this
+   dossier").
+10. One commit, one push; its full sha to the chair in one line with the choices FOR STRIKING; then "SEARCH 1: DONE".
+
 ## RESUME PLAN (for a builder on another account, cold)
 
 0. Read COMMON (the twentieth's file and its four companions on the chair's record), the start file, AA-2 point 8 (i)
@@ -157,7 +196,7 @@ the combined copy at merge 20, as stale as that merge is (the dark bar of AA-2 p
    repeat them elsewhere.
 1. `git fetch origin lane/search-words-2026-12-19` and stand at its tip; `npm ci`. Run the two case files by name:
    19 of 19 and 7 of 7 (about 100 s together).
-2. THE ORDER IS BUILT: push 1 and push 2. What remains is what the chair rules on reading the match and the table:
+2. THE ORDER IS BUILT: pushes 1 to 4. THE NEXT UNIT IS (SF), above: build it first. What remains is what the chair rules on reading the match and the table:
    a word struck or added is a change to `dossierSearchWords.js`, then the two case files (the counting case's pin
    moves by the rows changed: a mechanical move, listed under SIGNED BY THE SEAT), then `TABLE-COVERAGE.md` again
    (the builder's script read `count.mjs`: the catalogue's names against the rows' own words by `wholeWordsTier`).
