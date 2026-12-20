@@ -47,6 +47,29 @@ equal. Its seating message is filed on the chair's record beside SEARCH 4's (`se
     before (A): `tests/ui/safetyReaderBytes.test.jsx` (1), `tests/lint/ruinFilterRoster.walker.test.js` (2),
     `tests/lint/finalLinesPrintGate.walker.test.js` (1). None of them this lane's.
   - THE FIRST PAINT after (A): raw bytes equal (8,210; 22,963; 1,325,924).
+- S5 (B) MEASURED (SEARCH 3's measure run again after (A), rebuilt in scratch: the guarantee's three born towns, linked; the
+  maker, a gallery visitor and the player view; every word the Services field reads: its hint's four words, each row's name,
+  its stored house's name, each word of four letters or more of its description; the field's own rule against the top
+  search's services). THE DERIVED ROWS ARE NOW FOUND AT THE TOP. Words that still find fewer: 5 of 425 (town), 7 of 791
+  (city), 1 of 116 (village), the same for the three readers; rows lost 12, 12, 2. EVERY ONE MATCHED THE FIELD THROUGH THE
+  STORED HOUSE NAME ALONE, a form the page does not print for that row (it prints the house's printed name): town "Parish
+  churches (2-5)", "Butchers (3-8)", "Carpenters (5-15)", "Blacksmiths (3-10)", "Parish burial grounds" (printed "Burial
+  grounds"); city "Cathedral (10,000+ only)", "Bakers (5-15)", "Butchers (3-8)", "Mills (2-5)", "Carpenters (5-15)",
+  "Blacksmiths (3-10)", "Parish churches (10-30)"; village "Parish church". No word the page prints finds fewer. EXCUSED by
+  (B); THE FIELD GOES at (D).
+- S5 (C) BUILT (the chair's closing of a gap, FOR THE OWNER'S STRIKING): where a group holds more drawn results than twelve,
+  the line under it reads "Show N more" (N the number left), the kit's verb, no box, and a press draws the rest in place; the
+  line no longer opens the tab (the group's heading does). For every tab's group. `src/components/dossier/DossierSearchResults.jsx`
+  (one `FoundGroup`). OLD BESIDE NEW (a line a reader reads): "40 more on Institutions" -> "Show 40 more".
+  - `tests/ui/searchShowMore.test.jsx` (new): on a city, for each group of more than one tab with the line, it reads "Show N
+    more", the press draws N, the line leaves, no press opens a tab. Red first (it read "40 more on Institutions"); green; THE
+    PLANT (the press draws at most twelve more) reds it (12 against 40); sha256 equal after.
+  - THE GUARANTEE (`tests/security/searchResultsAsPage.test.jsx`, a commit of its own): its reader of the results presses
+    every "Show N more" before it reads, so the guarantee holds for the rest as for the first twelve. 55 of 55.
+  - With `dossier.smoke`, `searchExactNameLandsOpen`, `lookChromeSearch`, `searchTabsFade`, `liveCardReadsItsPage`: 113 of 113.
+  - First paint raw bytes equal (1,325,924).
+  - CHOICE FOR STRIKING: the twelve drawn first are the first twelve the page has an entry for (before, a result with no
+    entry on its page took a place among the twelve and drew nothing), so N counts only what the press draws.
 - CHOICE FOR STRIKING: the index calls the function the page's own function calls (`servicesShownOf`), not the component's
   `serviceEntriesOf`, so that the domain imports no component file; the rows are the same by construction.
 
@@ -118,7 +141,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
 
 1. Read COMMON (five files on the chair's record), the two start files, the chair's file's AA entries naming SEARCH, the
    chair's rulings in this STATE, then this note. Stand at the lane's tip; `npm ci`.
-2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3: BUILT BY SEARCH 5 (its note above). (iii) the measure before S5: RULED; S5 (A) BUILT (above). NEXT: the chair's measure by message of where the first paint's 204 raw bytes came (SEARCH 3's 1,325,720 against 1,325,924), then S5 (B), (C), (D), then S6. WAS: S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
+2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3: BUILT BY SEARCH 5 (its note above). (iii) the measure before S5: RULED; S5 (A) BUILT (above). The 204 raw bytes PLACED, by message. (B) MEASURED and (C) BUILT (above). NEXT: S5 (D), the Services field leaves (see the note on the guarantee's service reader below), then S6. WAS: S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
    person and the person drawn by the name alone (`House`'s holder `.lk-houses-at`; a person's root `section.lk-people-person`),
    red first, a plant; the first paint before (`e411cb4ce`'s parent tree) and after (`npm run build`, then `VERIFY_DIST=1` on
    `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; a rise of RAW bytes is a STOP, a move of the
