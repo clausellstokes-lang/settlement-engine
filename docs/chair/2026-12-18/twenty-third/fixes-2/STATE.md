@@ -1,3 +1,50 @@
+# SPELLING 5: STATE (a builder of the twenty-fourth chair, successor of SPELLING 4 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of about 11:54 UTC on 2026-12-20 (session
+session_01ACmDYWor3EuP2bx3xG75fL; filed as `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-SPELLING-5.txt` on
+`lane/chair-2026-11-08`, AA-15). Read in: the lane at `75b642bd7cc8` as named; START-SUCCESSOR.txt sha256 matched. THE
+SEATING MESSAGE GOVERNS THIS LANE: its point 5 A to D (the ruling on the stop, group (E)'s ruling and measure, the order
+of work) stand there letter for letter; a successor reads it whole from that file.
+
+## SPELLING 5's PUSHES
+
+| step | sha | what |
+|---|---|---|
+| (1) | `1b0f797813` | THE LEAF `src/domain/display/goodNamesPrinted.js` (frozen GOOD_NAMES_PRINTED, ten pairs; goodNamePrinted), its case `tests/domain/display/goodNamesPrinted.test.js` (keys stored in seven named files; values differ by the five pairs alone), the keeper "stored-or-matched" with the six rows, the rule of growth in the walker's head. Plant red 3 of 5, sha256 equal. |
+| (2) | `24924dc52` | THE BLURBS of `bandLadders.js` 245 and 247 ("defence"), data by `gen:compendium-data`; four rows leave the one spelling's register; TWO ROWS OF `tests/lint/presumedThings.widened.register.json` RE-KEYED BY IDENTITY (hash f69937e74c199660 to adb3d77dc49254bd), named to the chair for signing. |
+| (3) | none | BY MESSAGE: the golden master and the sample and culture-line cases (33 files): the same 12 reds by name at the tip as on `a2c8ea8b7c12` (golden master 525 items both). |
+
+## SPELLING 5: A STOP SENT TO THE CHAIR (13:10 UTC), NOTHING OF IT PUSHED
+
+The PDF's surface of (E) is BUILT IN THE TREE, NOT COMMITTED: six PDF section files read the leaf at their print sites
+(Cover's top export; Overview's three geography lists; Services' chain card source and outputs; EconomicsTrade's local
+production and chain OUT; SupplyChainFlow's label, the EXPORT match on the stored word; ResourcesProduction's tags and
+chain rows, a joined output split and each piece read), a case `tests/pdf/goodNamesPrintedPdf.test.jsx` (13 green; plant
+red 6), and the closed list of importers as arm (e) of the leaf's case. Over the 58 case files that import those
+sections, against the lane at `24924dc52`: FOUR ARMS NEW RED, each comparing the PDF's printed word with the seam's
+stored word or with the tab's printed word: `tests/components/pdfCureRoutes3.test.jsx` (OVER A CORPUS, 5 of 6 towns;
+expected side read from `chainOutputsOnCard` at line 68), `tests/pdf/chainStateThreeSurfaces.test.jsx` (the flow's
+outputs; expected side from `chainOutputsOnCard` at line 107), `tests/pdf/tradeListsThreeSurfaces.test.jsx` (the guard
+town's local list against the tab's), `tests/components/pdfCureTradeListRoutes.test.jsx` (pdfcure-city-3). Every other
+red equal by name and detail on both. RULE BEFORE BUILDING ON: the case lines, and whether the PDF's commit waits to be
+pushed with the tab's. A successor without the chair's ruling rebuilds the PDF's work from this paragraph and the
+seating's C measure, and holds it unpushed until the ruling.
+
+## SPELLING 5: FOR STRIKING
+
+- (1) The lower-case key is stored only as a key of the price list's table (`priceListNames.js`), named among the seven files.
+- (1) The register's "about" line names the rule of growth (it said "nothing joins").
+- (2) The comment on `bandLadders.js` line 203 is left (no person reads it).
+
+## SPELLING 5's RESUME PLAN (it governs; SPELLING 4's below is history where they differ)
+
+1. READ the seating message of SPELLING 5 (its file above) whole, the COMMON files, the chair's file from AA-15 on.
+2. DONE: (1), (2), (3). THE STOP above waits for the chair's word.
+3. THEN as the seating's D gives it: (4) the later merge's second part by `git merge --no-ff <sha>` when the chair sends
+   it; (5) (E)'s surfaces as ruled (the PDF, the journal, Create and the pickers; the tab with the price list and the
+   prose after the merge); (6) the pictures; (7) (P1) by the chair's points 4 to 6 (in SPELLING 4's part below); (8) last,
+   on the chair's word, the town editor's sweep.
+
 # SPELLING 4: STATE (a builder of the twenty-fourth chair, successor of SPELLING 3 on this lane)
 
 Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 09:35 UTC on 2026-12-20 (session
