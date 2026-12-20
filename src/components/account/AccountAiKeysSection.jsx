@@ -215,7 +215,7 @@ export default function AccountAiKeysSection() {
 
         {/* ── Key-health status ───────────────────────────────────────────────── */}
         {statusRow?.has_key && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, background: CARD_ALT }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px ${SP.md + 1}px` }}>
             <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
             <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>

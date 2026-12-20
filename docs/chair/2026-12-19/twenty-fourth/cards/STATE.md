@@ -860,6 +860,19 @@ and the interview's pictures by a network mock, only if under half an hour; (5) 
 - (4) NOT DONE, SAID TO THE CHAIR: the local build is not configured, so both transports return their sign-in refusal before any
   network call; a network mock cannot reach them without a configured build (more than half an hour).
 
+THE CHAIR'S WORD OF 11:55 UTC (by message): (1) the auto-reload's ink (done, `238063db9`); (2) the AI keys' status row, listed
+and not built, IS BUILT; (3) the analyst's and the interview's pictures only if under half an hour; (4) close, with what is still
+boxed, as the pin lists it, in one table.
+- (2) DONE (this push): `AccountAiKeysSection.jsx`'s key-health row loses its 1 px box and its ground (`CARD_ALT`); the box's 1 px
+  join its padding (`SP.sm + 1`, `SP.md + 1`), so its words keep their place. THE BOX CARRIED NO STATE: it was the same neutral box
+  in every state; the key's health is carried by its pill (its own ink, ground and label), which is a chip and is left. Not one
+  word; role and ink unchanged. CASE: a row of `tests/design/accountPagesOnPaper.test.js` reading the status row's style (no box,
+  no ground): RED on the old file, GREEN after; PLANT: the old file put back reds it; sha256 equal after. Cases by name
+  (`accountPagesOnPaper`, the pin, `accountAiKeysSection`, `wordsBuildC.pins`, `deepCraftKillList`, `contrast`): 363, red only
+  `deepCraftKillList` borderRadius and boxShadow, as on the base. NOT WALKED: the row draws only for a saved key on the server.
+  LISTED, NOT BUILT: the key's health pill and the tier's label (chips: a 1 px ring round one word).
+- (3) NOT DONE: as at 11:42, the local build refuses before any network call; more than half an hour.
+
 ## CARDS 4 CLOSE
 
 GROUP (f) IS DONE. BUILT, each its own commit, each pushed and its full sha sent to the chair: `PipelineRail.jsx`
@@ -867,13 +880,13 @@ GROUP (f) IS DONE. BUILT, each its own commit, each pushed and its full sha sent
 account files (`7b2938f69`, `88a3d42a8`, `29f06797b`, `34f793e02`, `9f9e33d2d`, `8c4574cec`), `surveyorPanelKit.jsx` (this push).
 LEFT, NOT DRAWN, the pin's reason re-read (`1d9b27d2a`, `1c894e9b7`): `DossierActionBand.jsx` (dead), `UnaffiliatesSection.jsx`
 (REALM), `DeityAssignmentPanel.jsx` (CUSTOM_CONTENT), `WelcomeCreditCard.jsx` (dead).
-THE PIN NOW: no row reads "live, to build" or "to build last" but `PurchaseModal.jsx` (the pop-ups', PAPER 9's), `ChairDrawer.jsx`
+THE PIN AT THE CLOSE: 93 lines in 63 files (the sign-in's 1; REALM 29; CUSTOM_CONTENT 23; SHARE_CAMPAIGN 2; SESSION_VIEW_SHOWN 2; dead 22; the search's old cards 10; the town editor's 1; the pop-ups' `PurchaseModal.jsx` 1; `ChairDrawer.jsx` 1 and `ChairPlate.jsx` 1). No row reads "live, to build" or "to build last" but `PurchaseModal.jsx` (the pop-ups', PAPER 9's), `ChairDrawer.jsx`
 (the pop-ups') and `ChairPlate.jsx` (a mark on a row, left by the chair's word).
 SIGNED BY THE SEAT (N-96), CARDS 4: `deepCraftKillList` `rgbaLiterals` 113 -> 111 and `tintedCallouts` 126 -> 125
 (`DossierSessionNotices.jsx`).
 FOR THE MERGER: `tests/design/deepCraftKillList.test.js` (two ceiling lines); `tests/design/boxedPanels.base.json` (rows out, four
 reasons re-read). No other lane's file changed.
-RESUME PLAN FOR A SUCCESSOR: nothing of group (f) is left. A successor reads the chair's file for entries after AA-13 that name
+RESUME PLAN FOR A SUCCESSOR: nothing of group (f) is left, and the chair's words of 11:42 and 11:55 UTC are done but their pictures (point 3/4: the analyst's and the interview's answers need a configured build). A successor reads the chair's file for entries after AA-13 that name
 CARDS and takes the next unit from there; until then the lane rests at its tip.
 TOOLS (scratch, lost with the container): as CARDS 3's; and a script that, for an account file, adds its row to
 `accountPagesOnPaper`, lowers the pin, runs red, copies the cure in, runs green, puts the base file back as the plant and checks the

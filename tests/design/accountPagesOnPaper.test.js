@@ -26,4 +26,13 @@ describe("the account's pages are written on the paper", () => {
     expect(src, 'a side bar').not.toMatch(/borderLeft:\s*`[234]px solid/);
     expect(src, 'the old pale ground of a notice').not.toMatch(/background:\s*swatch\['#FAF8F4'\]/);
   });
+
+  test("the AI keys' status row stands on the paper: no box and no ground of its own (the chair's word of 11:55 UTC)", () => {
+    const src = readFileSync('src/components/account/AccountAiKeysSection.jsx', 'utf8');
+    const at = src.indexOf('Key-health status');
+    expect(at, 'the status row (positive control)').toBeGreaterThan(0);
+    const row = src.slice(at, src.indexOf('\n', src.indexOf('<div style=', at)));
+    expect(row, 'no box').not.toMatch(/border:\s*`1px solid/);
+    expect(row, 'no ground').not.toMatch(/background:/);
+  });
 });
