@@ -61,6 +61,13 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   chooseRole: 'Choose a role',
   institution: 'Institution',
   none: 'None',
+  // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
+  // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
+  findInstitution: 'Find an institution',
+  findTrade: 'Find a trade good',
+  searchInstitutions: 'Search institutions, e.g. blacksmith',
+  searchTrade: 'Search trade goods, e.g. salt',
+  nothingFound: 'Nothing found.',
   // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
   // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
   affiliation: 'Affiliation',

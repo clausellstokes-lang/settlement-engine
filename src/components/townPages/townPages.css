@@ -98,3 +98,11 @@
    "stands in the same row as the name"): the line takes the row, the die stands at its end. */
 .tp-namerow { display: flex; align-items: center; gap: 0.5rem; }
 .tp-namerow > .tp-line-edit { flex: 1 1 auto; min-width: 0; }
+
+/* THE ADDING PAGES' SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): at the head of the page's list, in the dossier's own field's look
+   (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
+.tp-find { margin-bottom: 1.25rem; }
+.tp-find__field { display: block; }
+.tp-find__label { display: block; margin: 0 0 0.25rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.tp-find__input { display: block; width: 100%; max-width: 32rem; }
+.tp-find__input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }

@@ -24,6 +24,7 @@ import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
 import TownPersonPage from './TownPersonPage.jsx';
+import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -197,6 +198,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
+  const [query, setQuery] = useState('');
   const panelRef = useRef(/** @type {HTMLElement | null} */ (null));
   const closedRef = useRef(false);
 
@@ -213,6 +215,24 @@ function AddingPage({ kind, saveId, onClose }) {
     return { exports: goodChoices(base).groups, imports };
   }, [base, custom, kind]);
   const heading = kind === 'crisis' ? W.addCrisis : kind === 'trade' ? W.addTrade : W.addInstitution;
+  // THE SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): what is listed, in the search's own order of relevance; never what may be added
+  const foundInstitutions = useMemo(() => (kind === 'institution' ? rankAddingRows(choices.groups.flatMap((g) => g.rows), query,
+    (c) => [institutionDisplayNameShownIn(c.name, base) || c.name, c.name], (c) => servicesOfInstitution(c.name), (c) => isHeldRow(c.name)) : null), [kind, choices, query, base]);
+  const foundGoods = useMemo(() => (kind === 'trade' && goods ? {
+    exports: rankAddingRows(goods.exports.flatMap((g) => g.rows), query, (r) => [r.label]),
+    imports: rankAddingRows(goods.imports, query, (r) => [r.label]),
+  } : null), [kind, goods, query]);
+  const nothing = (foundInstitutions && !foundInstitutions.length) || (foundGoods?.exports && !foundGoods.exports.length && !foundGoods.imports?.length);
+  const searchField = kind === 'institution' || kind === 'trade' ? (
+    <div className="tp-find">
+      <label className="tp-find__field" htmlFor={`tp-find-${kind}`}>
+        <span className="tp-find__label" id={`tp-find-${kind}-label`}>{kind === 'trade' ? W.findTrade : W.findInstitution}</span>
+        <input id={`tp-find-${kind}`} aria-labelledby={`tp-find-${kind}-label`} className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query}
+          placeholder={kind === 'trade' ? W.searchTrade : W.searchInstitutions} onChange={(e) => setQuery(e.target.value)} />
+      </label>
+      {nothing && <p className="tp-line" role="status" data-town-found="none">{W.nothingFound}</p>}
+    </div>
+  ) : null;
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -294,13 +314,16 @@ function AddingPage({ kind, saveId, onClose }) {
         <div className="tp-body">
           {kind === 'trade' ? (
             <div className="tp-list">
+              {searchField}
               {[['export', W.exports, 'tp-exports'], ['import', W.imports, 'tp-imports']].map(([side, words, id]) => {
                 const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null };
                 const rowOf = (row) => <GoodRow key={row.label} row={row} side={/** @type {'export' | 'import'} */ (side)} town={town} ctx={ctx} picked={picked} working={working} onTake={take} />;
+                const found = foundGoods ? foundGoods[side === 'export' ? 'exports' : 'imports'] : null;
+                if (found && !found.length) return null;
                 return (
                   <section key={side} id={id} data-lk-mark={words} className="tp-class">
                     <h3 className="tp-class__head">{words}</h3>
-                    {side === 'export' ? (goods?.exports || []).map((g) => (
+                    {found ? <ul className="tp-roll">{found.map(rowOf)}</ul> : side === 'export' ? (goods?.exports || []).map((g) => (
                       <div key={g.group}>
                         <p className="tp-changes__label">{g.groupLabel}</p>
                         <ul className="tp-roll">{g.rows.map(rowOf)}</ul>
@@ -340,14 +363,15 @@ function AddingPage({ kind, saveId, onClose }) {
             </div>
           ) : (
           <div className="tp-list">
+            {searchField}
             <div className="tp-sizes" role="group" aria-label={W.sizes}>
               {[null, ...SIZES].map((id) => (
                 <Button key={id || 'all'} size="sm" variant={size === id ? 'primary' : 'ghost'} aria-pressed={size === id} onClick={() => setSize(id)}>{id ? sizeWord(id) : ALL_SIZES}</Button>
               ))}
             </div>
-            {choices.groups.map((g) => (
-              <section key={g.category} id={`tp-class-${slugify(g.category)}`} data-lk-mark={g.category} className="tp-class">
-                <h3 className="tp-class__head">{g.category}</h3>
+            {(foundInstitutions ? (foundInstitutions.length ? [{ category: '', rows: foundInstitutions }] : []) : choices.groups).map((g) => (
+              <section key={g.category || 'found'} id={g.category ? `tp-class-${slugify(g.category)}` : 'tp-found'} data-lk-mark={g.category || undefined} className="tp-class">
+                {g.category && <h3 className="tp-class__head">{g.category}</h3>}
                 <ul className="tp-roll">
                   <li className="tp-rollhead" aria-hidden="true">{W.size}</li>
                   {g.rows.map((choice) => {

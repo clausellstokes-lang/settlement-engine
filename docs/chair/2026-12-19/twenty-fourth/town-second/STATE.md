@@ -21,7 +21,8 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 | T9, a ruined house does not count for a new person | `cb26af812` | PUSHED; READ BY THE CHAIR: IT STANDS |
 | STEP 3 (TP-P) | none | STOPPED by TOWN SECOND 1; RULED (R3: way (a)); built again by TOWN SECOND 2 after R1 and R2 |
 | TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | `6c8999da271513a3381a80c7915933708190d378`, STATE `02c5f675495c7f8657c321fdf7936db87b887514` | PUSHED; sent to the chair |
-| TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | see the STEP 3 section | PUSHED (this push) |
+| TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | page `7e0c78b1aea7be04638ffb8c126d4c13e51e6db4`, security `fb92b5463cc5ab67f6572afb1d3c4e28b230d2b4` | PUSHED; sent to the chair |
+| TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | see the STEP 2 section | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -226,6 +227,32 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - PICTURES, old beside new: `pictures/step3/add-person-{1440,820}-{old,new}.jpg` (the same town as R1's; opened from the bookmark's
   "Add NPC").
 
+## TOWN SECOND 2, STEP 2 (TP-S) BY R5: BUILT
+
+- `src/components/townPages/TownAddingPage.jsx`: on "Add an institution" and "Add a trade good", ONE field at the head of the
+  page's list, in the dossier's own field's look (the kit's `.lk-search`), its label printed above ("Find an institution", "Find a
+  trade good"), its temporary text "Search institutions, e.g. blacksmith" and "Search trade goods, e.g. salt" (the ink
+  `--oc-ink-secondary` at full strength, as the Library's; the ink FIXES 7 measured on the paper at 6.57 to 1). No `role="search"`
+  on it: the bookmark aligns its box to the dossier's own search field by that role.
+- THE RANKING: new `src/components/townPages/addingSearch.js :: rankAddingRows`, the search's own `rankDossierObjects` (its one
+  matcher, its spelling twins, its table of common words, its order of relevance) over the page's rows: an institution by its
+  printed name and catalogue name and by the services the catalogue gives it (`INSTITUTION_SERVICES`); a good by its label. Under
+  two letters nothing is searched and the page is as it was. With words typed, an institution's rows stand as one list in order of
+  relevance (no category heads); a good's rows stand under Exports and Imports, each in order of relevance, a side with none left out.
+  "Nothing found." where neither finds any.
+- THE HELD ROWS: the search's table holds back the slavery rows and two rows of the criminal class (its own list stands in
+  `tests/security/dossierSearchWords.test.js`). MEASURED: through their services "forger" reached "Human trafficking network" on the
+  adding page. So those rows are matched by their own names alone, through the one matcher (`isHeldRow`, the same list, in
+  `addingSearch.js`). A word their own name holds finds them by the name ("king" in "trafficking"), as the dossier's search does.
+- NEW `tests/ui/townPagesAddingSearch.test.jsx` (5): RED FIRST on `fb92b546` 5 of 5. GREEN 5 of 5. PLANTS: the ranking emptied: 4
+  red (both examples, the common word, the held rows' own names); the held rows' list emptied: 1 red; sha256 equal after.
+- No adding page of a service; "Add a crisis" has no field.
+- The field is `type="text"` with `role="searchbox"`, as the dossier's own (a `type="search"` field drew the browser's blue clear mark).
+- PICTURES, old beside new: `pictures/step2/{institution,trade}-{1440,820}-{old,new}.jpg` ("blacksmith" and "salt" typed on the new;
+  the old page has no field). The same town as R1's.
+- NEW WORDS: "Find an institution", "Find a trade good" (labels); "Search institutions, e.g. blacksmith", "Search trade goods, e.g.
+  salt" (temporary text); "Nothing found.".
+
 ## FOR THE LIST TO FIX AFTERWARDS (R6; TOWN SECOND 2 repairs neither)
 
 - The weight's guard Q1 (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken
@@ -254,6 +281,12 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - (STEP 3) the die on a new person's name writes the next free name of the simulator's pool (both given-name lists: the person has
   no gender before the add); presses walk the pool in order.
 - (STEP 3) a house the catalogue gives no face offers every role.
+- (STEP 2) the labels "Find an institution" and "Find a trade good"; the line "Nothing found." where no row is found.
+- (STEP 2) with words typed, the institutions stand as one list in order of relevance without their category heads; the size
+  buttons stay and still narrow the list.
+- (STEP 2) while the field has the keyboard's focus the site's own focus ring (a gold rounded outline) stands round it, as on
+  every field of the site; not changed.
+- (STEP 2) the held rows' list copied into `addingSearch.js` (the search keeps it in its security case alone).
 - (R2) the line's element `p.lk-crisis-prose` (the page's own prose class), its words in `src/copy/townPages.js` (`noCrisis`).
 - (R2 (c)) "one held back" in the pin's case is a crisis town drawn under a kit that answers every part hidden (the Crisis page
   holds no kit mark; no other road holds a crisis back that the case could stand up).
@@ -280,8 +313,9 @@ TOWN SECOND 2 (seated about 06:08 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    `.husky/_`). Push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`. Never force, never `--no-verify`,
    never a pull request, never master. One heavy run at a time (vitest `--maxWorkers=3`); browser cases through a scratch
    config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one server on 5173).
-3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4 (this STATE's sections).
-4. NEXT, IN THE CHAIR'S ORDER (R7): (3) STEP 2 with R5; (4)
+3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5 (this STATE's
+   sections).
+4. NEXT, IN THE CHAIR'S ORDER (R7): (4)
    STEP 4 (the die wherever "Reroll" or "Regenerate" rolls today; in `NPCsTab.jsx` and `HistoryTab.jsx` the control's own lines
    alone, a commit of their own) with T8 (at desk width the People page's eye mark on the end of a long line: the line ends
    before the marks from 768 px up; a browser case red first); (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on
