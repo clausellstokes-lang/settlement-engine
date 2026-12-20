@@ -55,7 +55,7 @@ import { isCriminalInstitution } from '../corruption.js';
 import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, backsNamesOf, formatBacksValue, parseBacksPush, parseBacksValue } from '../userEditLines.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
-import { backingRowFor } from '../../data/institutionBacking.js';
+import { backingRowFor } from '../../data/institutionBacking.js'; import { baseRowOf } from '../institutions/backingBase.js'; // POWER LAW (unit 5): the base of a house's support, in layers
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
 
@@ -332,7 +332,7 @@ function readBacks(settlement, withPush) {
     const inst = institutions[index];
     const key = String(inst?.name || '');
     if (!key) continue;
-    const row = backingRowFor(key);
+    const row = baseRowOf(backingRowFor(key), settlement, inst, backingArchetypeOf); // POWER LAW (unit 5; the chair's ruling of 20:24 UTC on 2026-12-20): the row's nature, the form of rule, the crises standing
     const weight = row ? row.weight : 1;
     /** @type {HouseBack[]} */
     const list = [];
