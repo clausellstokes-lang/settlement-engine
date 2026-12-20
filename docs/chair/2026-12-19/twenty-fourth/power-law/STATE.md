@@ -27,10 +27,10 @@ the income rule have both joined.
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
 | 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (`2c56fb504`); 4 THE CALL pushed (`7df1b23fd`); 4b THE TAIL (`7b88642e9`), 5 THE PRECONDITION (`f3c2dd69a`) and 6 THE LABEL (`dab4f3932`) pushed together, one commit each, with this STATE in the last push; the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
 | 3c | THE FOUR REDS RESTATED (POWER LAW 3; the chair's ruling at seating, point 5 (3)) | pushed, see its section |
-| 4 | the base leaf with its tables and cases | DRAFTED AND MEASURED, NOT COMMITTED: a STOP sent (the captured seat's names); the draft is `unit4-base-leaf.patch.txt` beside this file |
+| 4 | the base leaf with its tables and cases | pushed, `8600d460b` (the chair's ruling of 20:24 UTC: stands as measured; the captured seat by representation) |
+| 5 | the merge of `da887fa8e` (`dec6d812c`, clean) and the one call in `houseBacksOf` with the yardstick's case | pushed, `87ba71700`; FIVE TESTS MOVE WITH THE RULE, named below, for the chair |
 | 4f | the comment of TAIL-POWERS-B-2 laid back (AA-18 point 4 (g)) | pushed, `36a1b286e` |
 | 4g | MEASURE ONLY: the legacy annotations the tail does not re-run | measured, see its section |
-| 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
 
 ### Unit 1, as built
@@ -288,6 +288,40 @@ pass leaves it and once with the score before the cut and its band; everything e
   0.28, a betrayal 0.48 to 0.26). Insurgency barely moves: the power it raises is of the government kind, which lands on
   the seat. Rule by representation in peace is unchanged (17.3), as it must be.
 
+### 4, AS BUILT (POWER LAW 3; the chair's ruling of 20:24 UTC on 2026-12-20)
+
+- The draft of the section above, committed with one change: `underboss: 'representation'` in
+  `RULE_BY_GOVERNMENT_FAMILY` (a bought hall is a council in what every house sees); no figure moves.
+- Cases: `tests/domain/backingBase.test.js` (7). Red on the base (the leaf absent). Seven plants, each reds its own case:
+  the captured seat under 'above' (the chair's plant), a crisis row taken out, a lean doubled, the outlaw ignored,
+  representation owing a part, the open test ignored, the elders unplaced. Restored, sha256 equal.
+- THE TWO CRISES WHOSE RANK AGREEMENT FALLS (measured, the chair's ruling): in mass migration and a betrayal the lean lands
+  the risen power (the newcomers, the Inquiry) at its own share (implied 0 to 17.6 against 17.9 held; 0 to 19.4 against
+  19.4). The lean is taken from every house in proportion, so the powers already backed below their share (military,
+  noble, faith, arcane) fall a little further, while the seat stays above its share (implied 41.7 against 29.9 held). The
+  order of the middle powers moves; no fault in the lean. No cure built.
+
+### 5, THE CALL (POWER LAW 3)
+
+- Merged `da887fa8e6bb194df7d2d2b0c925864c6901c27a` by a plain merge (`dec6d812c`), clean.
+- `src/domain/dossier/powerSupport.js`: `const row = baseRowOf(backingRowFor(key), settlement, inst, backingArchetypeOf);`
+  in `readBacks`, its import on the line of the catalogue's import, so no line moves.
+- THE YARDSTICK: `tests/domain/dossier/backingBaseYardstick.test.js` (1; about 85 s): the sample (20 towns a size by size
+  alone; 3 a size for each crisis a size can hold) stands no farther by family and by crisis, closer over all, against the
+  same module with the call read as the row alone (`vi.doMock`). Red without the call. A first sample of town and city
+  alone found famine farther (40.6 against 38.8); the sizes the crisis holds were taken, as the corpus does.
+- RUN BY NAME, every test file that reads whom a house backs (13, and the one security file that does, read only): red
+  with the call and not on the base, FIVE, NONE RE-AIMED, each for the chair to name:
+  `tests/domain/dossier/powerSupport.test.js` "a merchant council that is the seat takes the government share, and the
+  merchant share only when no other merchant power is seated" (an exact split pinned; the one-kind part moves it);
+  `tests/domain/dossier/criminalHouseNoDefault.test.js` "rw3-city-infiltrated-1 (#636): ... the ruler keeps its other
+  default houses" (under rule from above a house owes the seat a part, so it backs the seat by the row and not by the
+  default); `tests/generators/people/castPowers.test.js` "the ruler is its own kind's first claimant: a Church Council ..."
+  (Religious Authorities 0.95, not 1: the far part of 0.05 under a faith council) and "I-5: under a MAXIMAL push every
+  floor holds on the soak slice" (NOT YET READ: whether a floor truly breaks); `tests/domain/bar6PowersCards.test.js`
+  "(a) the zero: in every town where a card, a seat's backing or a hook broke the rule at afa46d644" (7 of 62 towns; NOT
+  YET READ). Red on the base and unchanged: `tests/pdf/restoredSubsections.test.js` 1, `tests/components/handlerNotCrossed.test.jsx` 2.
+
 ### 4b, THE TAIL (POWER LAW 2; the ruling of 15:34 UTC, point 4 (b))
 
 - `src/domain/factions/legitimacyPlace.js :: settleRulerPlace(settlement, seams)`: the cut by `withRulerPlaceCut`; where,
@@ -428,48 +462,44 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
 
 ## RESUME PLAN
 
-POWER LAW 3 works the lane; this plan is current at every push. A successor on another account, which holds none of this
-account's messages, starts here alone.
+POWER LAW 3 CLOSED at its context line (20:50 UTC on 2026-12-20); the lane's tip carries this STATE. A successor on another
+account, which holds none of this account's messages, starts here alone.
 
 1. READ. COMMON (the twentieth, with the twenty-first to twenty-fourth beside it) on the record
-   (`lane/chair-2026-11-08`), `prompts/START-SUCCESSOR.txt`, POWER LAW 1's start file and the three seating messages
-   (`prompts/START-POWER-LAW-1.txt`, `seats/SEAT-POWER-LAW-1.txt`, `-2.txt`, and `-3.txt` once filed), entry AA-16 of the
-   chair's file (points 2, 6, 7), AA-18 points 4, 7 (2) and 9 (c) whole, and every later entry that names POWER LAW or
-   this lane. The parts that are security class are in no file: ask the chair by message for "who stands openly, and
-   what a reader is sent".
-2. SET UP. `npm ci`. Run by name, all green at the tip: `tests/domain/rulerPlace.test.js`,
-   `tests/domain/houseState.test.js`, `tests/domain/legitimacyPlace.test.js`, `tests/domain/legitimacySumPlace.test.js`,
-   `tests/domain/meritsPlace.test.js`, `tests/domain/legitimacyPlacePrecondition.test.js`,
-   `tests/generators/rulerPlaceLaw.test.js`, `tests/generators/rulerPlaceTail.test.js`,
-   `tests/pdf/legitimacyPlaceLabel.test.js`, `tests/generators/fortuneLawStanding.test.js`,
-   `tests/generators/fortuneLawSafety.test.js`, `tests/generators/fortuneLawMerits.test.js`.
-3. WHAT IS BUILT AND PUSHED: units 1 (leaves), 2 (corpus tool, M-LAW), 3 (the pass), 3a (the invariant), 3b (the
-   merits), 4 (the call), 4b (the tail through `PLACE_SEAMS`), 5 (the precondition), 6 (the label "Ruler's rank", for
-   the owner to strike), 3c (the four reds restated, POWER LAW 3). Each of 3a to 6 read whole by the chair (AA-18 point 4).
-4. WHAT IS RED AND WHY (with the call and the tail):
-   - RED ON THE BASE, not this lane's: vendorPdfLazy 1, proseWiringCensus.walker 9, proseComposed.walker 1,
-     espionageDormancyFence 1, townCartographyCalibration 2, tailNarrativeRows 1, powerEconomyFreshness A4 and A5,
-     npcConstraintPools 1, editCorpusRatchet 4, legitimacyDefenseReconcile "band-prone" (stops at its first town),
-     powerWordBandOfStoredShare 1, voicePlan 1 (the liar line), generatorGoldenMaster 1.
-   - THE GOLDEN MASTER: under the law 85 of 525 rows have a ruler below first, 73 scores and 13 words move. NOT
-     re-recorded by this lane: it is re-recorded once, on the combined copy, after the rank rule and the income rule have
-     both joined (the seating of POWER LAW 3, point 5 (2)).
-   - THE FOUR REDS OF THE CUT: restated and green (3c).
-5. THE ORDER OF WHAT IS LEFT (the seating of POWER LAW 3, point 5 (4) and (5)), one commit each, each pushed as it
-   passes, STATE current in the same push:
-   (d) unit 4 of the start file, THE BASE LEAF: DRAFTED AND MEASURED (its section above; the draft in
-   `unit4-base-leaf.patch.txt`, applied by `git apply`); WAITING ON THE CHAIR'S RULING on the captured seat's eight names
-   (a STOP sent) and on the draft's figures. Then: its cases (a walker over GOVERNMENT_FAMILY: every name placed; every
-   crisis of `STRESS_TYPE_MAP` has a lean row; every split sums to one over known kinds; an outlaw house owes the seat
-   nothing under every form; representation with no crisis is the same row), red first and planted, in one commit;
-   (e) unit 5, the one call in `houseBacksOf` (`const row = baseRowOf(backingRowFor(key), settlement, inst,
-   backingArchetypeOf);`), after a plain merge of `da887fa8e6bb194df7d2d2b0c925864c6901c27a` into this lane (a meeting is
-   a STOP), with the yardstick's case;
-   (e) note: `git merge-tree` finds the merge of `da887fa8e` into the tip clean (19:57 UTC);
-   (f) DONE (`36a1b286e`); (g) DONE (its section above);
-   then THE BASE POWERS' SIMPLER NAMES (AA-18 point 9 (c)): first the measure M-NAMES: measured, by message (POWER LAW 3,
-   20:10 UTC; a STOP sent, nothing built); the chair's message of 19:41 UTC binds it (asked of the chair by a successor); a match under `supabase/` or `tests/security/`, or a reader that keeps a thing from a
-   player, a shared page or a picture by a power's name, is a STOP; then, AT THE CHAIR'S WORD ONLY, the first road.
+   (`lane/chair-2026-11-08`), `prompts/START-SUCCESSOR.txt`, POWER LAW 1's start file and the seating messages
+   (`seats/SEAT-POWER-LAW-1.txt`, `-2.txt`, `-3.txt` once filed), AA-16 points 2, 6, 7, AA-18 points 4, 7 (2) and 9 (c),
+   and every later entry that names POWER LAW or this lane. The chair's messages to POWER LAW 3 of 19:41 and 20:24 UTC
+   bind; their substance stands here but for what is security class: ask the chair for them by message.
+2. SET UP. `npm ci`. Run by name, all green at the tip: `tests/domain/rulerPlace.test.js`, `tests/domain/houseState.test.js`,
+   `tests/domain/legitimacyPlace.test.js`, `tests/domain/legitimacySumPlace.test.js`, `tests/domain/meritsPlace.test.js`,
+   `tests/domain/legitimacyPlacePrecondition.test.js`, `tests/generators/rulerPlaceLaw.test.js`,
+   `tests/generators/rulerPlaceTail.test.js`, `tests/pdf/legitimacyPlaceLabel.test.js`,
+   `tests/generators/fortuneLawStanding.test.js`, `tests/generators/fortuneLawSafety.test.js`,
+   `tests/generators/fortuneLawMerits.test.js`, `tests/domain/backingBase.test.js`,
+   `tests/domain/dossier/backingBaseYardstick.test.js`.
+3. BUILT AND PUSHED: units 1, 2, 3, 3a, 3b, 4 (the call), 4b, 5 (the precondition), 6 (the label), 3c (the four reds
+   restated), 4f (the comment laid back), 4g (measured), unit 4 of the start file (the base leaf), unit 5 (the merge and
+   the call). Nothing re-recorded.
+4. RED AND WHY: the base's reds as before (vendorPdfLazy 1, proseWiringCensus.walker 9, proseComposed.walker 1,
+   espionageDormancyFence 1, townCartographyCalibration 2, tailNarrativeRows 1, powerEconomyFreshness A4 and A5,
+   npcConstraintPools 1, editCorpusRatchet 4, legitimacyDefenseReconcile "band-prone", powerWordBandOfStoredShare 1,
+   voicePlan 1, generatorGoldenMaster 1, restoredSubsections 1, handlerNotCrossed 2); THE FIVE THE BASE MOVES (section 5,
+   THE CALL): told to the chair at the close, none re-aimed. The golden master is re-recorded once, on the combined copy,
+   after the rank rule and the income rule have both joined: never on this lane.
+5. WHAT IS LEFT, in order:
+   (a) THE FIVE REDS OF THE CALL: read the two NOT YET READ first (castPowers I-5, bar6PowersCards (a)): a floor or a law
+   that truly breaks is a fault of the base, told to the chair before anything; the other three move by the rule. Each
+   re-aim only after the chair names it by message (the file and why), one commit each, every assertion kept, as the
+   owner's signing of 19:28 UTC allows.
+   (b) (g)'s 145 towns: SIGNED BY THE OWNER (the chair's ruling of 20:24 UTC): the re-run of the legacy annotations on the
+   moved record is this lane's, AFTER THE BASE JOINS, named here; not built.
+   (c) THE BASE POWERS' SIMPLER NAMES: M-NAMES measured, by message; the STOP stands for the guarded paths
+   (`tests/security/` and `supabase/` are never written). THE CHAIR ASKED (20:24 UTC) BY MESSAGE ONLY the full
+   file-by-file list for `src/` and the rest, each reader classed W, K or D as its message defines them: NOT SENT, the
+   successor's first act after (a)'s reading. RENAME NOTHING until the chair's word. Under the first road the name
+   patterns of `src/domain/facts/powerKind.js` and their readers are this lane's (the chair's message of 19:41 UTC): each
+   pattern to match the new name and the old alike, with a case for each new name. A town's birth storing its kind is
+   NOT built.
 6. On the list to fix afterwards, measure first: the two writers that draw (above), the stale multipliers beside the
    shares (named, not built).
 7. THE EDIT MODE'S SEAM: TOWN SECOND's builder calls `settleRulerPlace(record, PLACE_SEAMS)` at a step's end (after the
