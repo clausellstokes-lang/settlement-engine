@@ -50,6 +50,12 @@ cure on it) and AA-13 point 6.
     the tip with 1,208 of 1,386 cells moved, every Services cell among them; on this tree each Services cell moves 8 words
     further (the field's spoken name, 2, and its placeholder, 6), nothing else. FOR THE OWNER'S SIGNING; not re-recorded.
 
+  - PUSHED at `3d82f82f4f600f4c9bdd3c470cdde28cfc0104f5` (the two commits and STATE).
+  - THE FIRST PAINT, RAW BYTES EQUAL on the tip `dec005250` and on `0187713dc`: index.html 8,210; the render-blocking sheet
+    22,963; the entry's static closure 1,325,924 over 8 files. The page's field lands in a lazy chunk only.
+  - THE PICTURES, old (`dec005250`) beside new (`0187713dc`), the proof village's Services page, scale 2:
+    `pictures/s5d-services-{old,new}-{1440,390}.png` (old: one field on the page; new: none).
+
 ### SEARCH 6's CHOICES, FOR STRIKING
 - UNIT T's rule (`.lk-services-search + .lk-services-cat > .lk-secfold`) stays in the bill's sheet with the case that reads it,
   though no page draws the field now (the cheaper reading; the other: the rule and the case leave together).
@@ -228,8 +234,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    re-worded to say what a service is compared with. Before each push: the guarantee's file, dossier.smoke,
    searchShowMore, e2e/search-results-as-page.spec.js. Say the first paint's raw bytes after commit 2. Pictures of the
    Services page old beside new at 390 and 1440 (the seating of SEARCH 3's (SO) point 7).
-   NEXT (SEARCH 6): the first paint's raw bytes before and after, the pictures of the Services page old beside new, one
-   message; THEN, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
+   DONE (SEARCH 6): the first paint (raw bytes equal), the pictures; one message sent. NEXT, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
    "Nothing in this dossier matches" line? Count over the three towns and the measure's words, three readers. If it ever
    happens: say so and wait. If never: go on to S6's measure (the People filter, as (SO) part one was measured).
 
