@@ -69,7 +69,7 @@ function coherenceJudgmentView(judgment) {
     id: typeof judgment.id === 'string' ? judgment.id : null,
     label: typeof judgment.label === 'string'
       ? judgment.label
-      : 'Unnamed judgment',
+      : 'Unnamed judgement',
     status: COHERENCE_JUDGMENT_STATUSES.has(judgment.status)
       ? judgment.status
       : 'needs_review',

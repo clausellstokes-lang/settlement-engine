@@ -265,7 +265,7 @@ export function deriveInstitutionProfile(institution, settlement = {}, options =
     contributions.push({
       domain: 'services',
       label: 'Services offered',
-      detail: `${serviceCount} service${serviceCount > 1 ? 's' : ''} in its catalog`,
+      detail: `${serviceCount} service${serviceCount > 1 ? 's' : ''} in its catalogue`,
     });
   }
 

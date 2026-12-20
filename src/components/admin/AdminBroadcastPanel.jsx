@@ -139,7 +139,7 @@ export default function AdminBroadcastPanel() {
     setBusy(true); setError(null); setStatus(null);
     try {
       await callAdmin({ action: 'cancel_operator_broadcast', messageId });
-      setStatus('Broadcast canceled before delivery began.');
+      setStatus('Broadcast cancelled before delivery began.');
       await refresh();
     } catch (err) {
       setError(err?.message || 'Broadcast cancellation failed.');

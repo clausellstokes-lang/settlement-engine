@@ -1,3 +1,64 @@
+# SPELLING 4: STATE (a builder of the twenty-fourth chair, successor of SPELLING 3 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 09:35 UTC on 2026-12-20 (session
+session_01ACmDYWor3EuP2bx3xG75fL; filed as `seats/SEAT-SPELLING-4.txt` beside the chair's file). Read in: the lane at
+`f51cc16c7082` as named; START-SUCCESSOR.txt sha256 matched; the record at `7f5048f306b2`, then `1c4028211fd4` (AA-12
+point 9 restates the order; nothing newer naming this seat). THE ORDER (the seating message, newer than every file):
+(1) take the combined copy by fast-forward; (2) the census's rows (iv)-40 and (iv)-41; (3) the measure of (E) by
+message, then (E) as the chair rules (AA-9 point 14 (c): the map of printed names AT THE PRINT SITES ONLY, never inside
+a seam); (4) (C) (F) (G) (L) (Z), then (iv) with (S3) and (S4), and the pictures; (5) LAST, only on the chair's word that
+the later merge's second part stands: the sweep of the town editor's words. Until that word no line under
+`src/components/townPages/`, nor in `src/copy/townPages.js` or `src/copy/townFit.js`, is changed.
+
+## SPELLING 4's PUSHES
+
+| step | sha | what |
+|---|---|---|
+| (1) | `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` | THE COMBINED COPY (the later merge's first part), by fast-forward, no commit of this seat's; `npm ci`. |
+| (2) | none | THE CENSUS'S ROWS (iv)-40 and (iv)-41: their true source is `src/components/howto/AboutManifesto.jsx` (the census row's guess, `App.jsx` and `GalleryDetail.jsx`, is not it). Both were cured by SPELLING 2's `d8c5d3a5cf` ("neighbours"; "armourer", the American word in (iv)-40's sentence), which is not on merge 21, the census's base, and is on the combined copy. No commit owed. |
+| (C) | `80ea8141106b`, `fd61199da2` | FOUR CULTURE LINES THAT KEY THEIR OWN SIBLING TABLE, key and value together (rule (c)): theatre, harbour, civic centre, neighbourhood(s), towards (choice (f)); "organized" kept. Places: `src/data/cultureProfiles.js` (profiles, sibling keys, rows, twins), the census ledger (`docs/census/declarations/CULTURE_PROFILES_DAILY.json`, `CULTURE_ARCHITECTURAL_DETAILS.json`), the presumption register's row re-keyed by identity (prefix and hash). CASE `tests/copy/cultureLinesBritish.test.js` (9 green; every pair meets). Named cases before and after: `census2dTables`, `w2FixData2Culture`, `r3cRekeyedLinesTrue`, `wordsBuildC.pins`, `census4Ledger` green both; `presumedThings.walker` the same 3 reds (ARM 1 twice, ARM 3), its 28 rows equal. The second commit takes out the widened register's row "house: theater" for this line, stale once the line is British (the guard's family is read from the catalogue's stored American name), in its own commit as the guard demands: A FINDING, named to the chair. Left: the engine bundle and the frozen sample `city.people.json` keep the stored lines. |
+| (F) | none | NO CHANGE: its eight strings are pool keys (provenance, matched by registers and tests), never printed. |
+| (G) | `7d51523347` | THE COMPENDIUM'S OWN WORDS (rule (c)), the data rebuilt by `npm run gen:compendium-data`: "practising" (the verb), "honoured", the ladder heading "Defence Readiness" (id `defense-readiness` and anchor stay), the neighbours entries' group "Neighbours" (tab, anchor stay). CASE `tests/copy/compendiumWordsBritish.test.js` (source and generated both); plant (the heading back) red, sha256 equal after. 18 Compendium case files before and after: the same 3 reds (`voiceMechanics` the baseline arm, its detail equal; `compendiumGrammar` two arms) and one moved, re-aimed (SIGNED BY THE SEAT): `tests/ui/compendiumEntryCensus.base.json` the row `ladder-defense-readiness`, term "Defense Readiness" to "Defence Readiness". "Coherence Check": no American word. "Clear a neighbour" and the corpus line: British already. LEFT: "Defense readiness", "Labor capacity", "Labor" name causal rows the server's bundles hold (rule (b)). |
+| (L) | `de6234ce36` | THE ALLIED CONTACT SENTENCE, "mutual defence and policy", both its places together (`src/domain/relationships/neighbourBackLink.js`, `src/components/SettlementDetail.jsx`); the print-only re-composition still meets it. CASE `tests/copy/contactDescBritish.test.js`; plant red 2 of 2, sha256 equal after; `contactOneWord127`, `saves.neighbourLink` green. LEFT, matched: the lower-case house vocabulary (arcane vocabulary, world pulse, NPC goals, ladders, cause houses: they match the stored catalogue names); the pulse's lean token "toward answering in kind" (compared, never printed); "this story" (a tale). |
+| (Z) | none | NO CHANGE: "One per neighborhood." is a catalogue description that prints British already through (B)'s one reader; its raw print on Create's catalogue rows goes with (S3) (SPELLING 3's list). |
+| (S3) | (this push) | THE SITE'S OWN WORDS ON A SETTLEMENT'S PAGE, by the seating's rule ("a settlement's forged prose is not yours: only what the site itself prints"): the naval row's label "Naval Defence" (`src/domain/display/defenseDisplay.js`), the PDF's force head "ARCANE DEFENCE" (`src/pdf/sections/DefenseSecurity.jsx`), "in its catalogue" (`src/domain/display/institutionProfile.js`), "Unnamed judgement" (`src/pdf/lib/generationContracts.js`), "Broadcast cancelled" (`src/components/admin/AdminBroadcastPanel.jsx`). CASE `tests/copy/siteLabelsBritish.test.js`. MOVED with the label, re-aimed (SIGNED BY THE SEAT): the three cases that find the naval row by its printed label (`tests/ui/defenseTabFlow.test.js` 4 places, `tests/domain/display/navalRowStandsOnTheSea.test.js` 1, `tests/domain/defenseStateProseDesk.test.js` 1). 19 case files before and after: the same 2 reds by name, their counts equal (`dossierWordsHold` 1,208 rows, `safetyReaderBytes` 3,300 rows both times); every other case green both times. |
+
+## SPELLING 4: FOR STRIKING
+
+- (2) No commit: both census rows were cured already on the combined copy.
+- (C) "organized" kept (-ize); "towards" by choice (f).
+- (C) The widened register's row for the theatre line taken out, as the guard demands (the guard's family reads the American name).
+- (F) No change: pool keys never print.
+- (G) "Coherence Check" left (no American word); the ladder's id `defense-readiness` and its anchor kept.
+- (L) Only the contact sentence; the lower-case vocabulary is matched and stays.
+- (Z) No change: it prints British through the one reader.
+- (S3) Read narrowly: the cause-conjunction pools, the dossier's state prose, the news and threat lines, the daily-life
+  lines, the people's lines are the town's voice and are LEFT; only the site's own labels moved.
+
+## SPELLING 4: LEFT AND LISTED
+
+- (E): the measure sent by message (every print site, marked print-only, raw, matched or sent); BUILT ONLY AS THE CHAIR
+  RULES (AA-9 point 14 (c)).
+- Raw prints of a catalogue description on Create's rows (SPELLING 3's list): not built (the description is stored).
+- The engine bundle, the AI bundles and the frozen sample records keep their stored words (FOR THE OWNER: no bundle rebuilt).
+- "Defense & Security" (Foundry page, matched), "Defense readiness", "Labor capacity" (causal rows in server bundles).
+
+## SPELLING 4's RESUME PLAN (it governs; SPELLING 3's below is history where they differ)
+
+1. Read COMMON-TWENTIETH.md with the four later COMMON files and the seating message of SPELLING 4
+   (`docs/chair/2026-12-19/twenty-fourth/seats/SEAT-SPELLING-4.txt` on `lane/chair-2026-11-08`), the chair's file
+   `CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-9 point 14, AA-11 point 9, AA-12 point 9, every later entry naming SPELLING), this
+   STATE's head and `SPELLING-PRINT-STEPS.md`. Base figures: the pushes above (COMMON point 16 (d)).
+2. DONE: (1), (2), (C), (F), (G), (L), (Z), (S3) as above.
+3. (E): read the chair's ruling on the measure (by message or on the record); build it as ruled, at the print sites
+   only, one leaf map (stored to printed) and a case that proves each print site British and each sent or matched
+   value unchanged; a plant; one commit.
+4. (S4): the case `tests/lint/oneSpelling.walker.test.js` as SPELLING 1's plan (vii) gives it, its register shrink-only
+   and naming the town's forged prose as left by the seating's rule.
+5. Pictures (SPELLING 1's plan (viii)), the combined copy `a2c8ea8b7c12` beside the tip.
+6. LAST, only on the chair's word that the later merge's second part stands: the town editor's sweep (SPELLING 3's
+   plan step 7 (b)), on that copy.
+
 # SPELLING 3: STATE (a builder of the twenty-fourth chair, successor of SPELLING 2 on this lane)
 
 Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 02:24 UTC on 2026-12-20 (session

@@ -20,7 +20,7 @@ const birthApp = (seed) => {
     selectedStresses: stresses, _randomizePriorities: true }), null, { seed, customContent: {} });
 };
 /** @param {any} s */
-const naval = (s) => deriveSupportingCapabilities(s).find((c) => c.label === 'Naval Defense');
+const naval = (s) => deriveSupportingCapabilities(s).find((c) => c.label === 'Naval Defence');
 /** @param {string} route @param {boolean} [blockaded] */
 const town = (route, blockaded = false) => ({
   config: { tradeRouteAccess: route }, institutions: [{ name: 'Docks/port facilities' }],
