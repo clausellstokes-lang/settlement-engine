@@ -555,11 +555,14 @@ export function rankDossierObjects(enumeration, query, options = {}) {
   if (!isSearchActive(query)) return { total: 0, groups: [] };
   const q = foldSearchText(query);
   const allowed = Array.isArray(options.tabs) ? new Set(options.tabs) : null;
+  const typed = searchQueryTwins(q); // SEARCH 1 (W4): the query, and the query in its other spelling, matched alike
+  const ownWords = [...new Set(typed.flatMap(searchOwnWordsFor))]; // SEARCH 1 (W2): the own words of every group the query names
   /** @type {Map<string, SearchHit[]>} */
   const byTab = new Map();
   for (const object of enumeration.objects) {
     if (allowed && !allowed.has(object.tab)) continue;
-    const score = matchScore(object, q);
+    const direct = Math.max(...typed.map((t) => matchScore(object, t)));
+    const score = direct !== MATCH.NONE ? direct : ownWordScore(object, ownWords); // what the typed word finds keeps its place
     if (score === MATCH.NONE) continue;
     const list = byTab.get(object.tab) || [];
     list.push({ ...object, score });
@@ -595,3 +598,106 @@ import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 /** FAITH-CURE D-3b: the goal halves the door withholds on this card (the index's Goal trait reads the record). @param {unknown} view @param {unknown} npc @returns {string[]} */
 const goalWithheld = (view, npc) => { const g = asRecord(asRecord(npc)?.goal) || {}; const shown = asRecord(asRecord(npcGoalShownOf(view, npc))?.goal) || {}; return ['short', 'long'].filter((k) => g[k] && shown[k] !== g[k]).map((k) => String(g[k])); };
+import { SEARCH_WORD_GROUPS } from './dossierSearchWords.js'; // SEARCH 1 (AA-2 point 8 (i)): the table of common words; at the end of the file, so no cited line moves
+import { SEARCH_SPELLING_PAIRS } from './dossierSearchSpellings.js'; // SEARCH 1 (W4): the spelling pairs
+
+/** @type {Array<{ common: string[], own: string[] }>|null} the table, folded once on first use */
+let foldedWordGroups = null;
+/** @type {Map<string, string>|null} each spelling to its twin, both ways, folded once on first use */
+let spellingTwins = null;
+
+/**
+ * THE COMMON WORDS (SEARCH 1, the chair's AA-2 point 8 (i), and its rulings of 00:16, about 00:56 and 01:14 UTC on
+ * 2026-12-20): the own words of every group of the table of which the folded query is a common word, WHOLE, or one
+ * with an "s" added at its end; a query that is only part of a common word names no group. Each own word is then matched through `matchScore` over the same names and text as the typed
+ * word, so a common word finds nothing its group's own words, typed in full, would not find on the same page for the
+ * same reader (tests/security/dossierSearchWords.test.js).
+ * @param {string} q  an already-folded query
+ * @returns {string[]}  folded own words, each once
+ */
+export function searchOwnWordsFor(q) {
+  if (!q) return [];
+  foldedWordGroups ??= SEARCH_WORD_GROUPS.map((g) => ({ common: g.common.map(foldSearchText), own: g.own.map(foldSearchText) }));
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const g of foldedWordGroups) {
+    if (g.common.some((c) => c === q || `${c}s` === q)) for (const w of g.own) if (w !== q) out.add(w);
+  }
+  return [...out];
+}
+
+/**
+ * SEARCH 1 (W4): the folded query, then the query with each of its words that has a spelling twin replaced by it
+ * (every mix of the two, each once), its first four such words alone, so sixteen mixes at most (the chair's ruling of
+ * about 00:56 UTC); a later one is matched as typed. A twin is the typed word itself in its other spelling, so it is matched as the
+ * query is, with the same rank.
+ * @param {string} q  an already-folded query
+ * @returns {string[]}
+ */
+export function searchQueryTwins(q) {
+  if (!spellingTwins) {
+    spellingTwins = new Map();
+    for (const [gb, us] of SEARCH_SPELLING_PAIRS) {
+      spellingTwins.set(foldSearchText(gb), foldSearchText(us));
+      spellingTwins.set(foldSearchText(us), foldSearchText(gb));
+    }
+  }
+  const twins = /** @type {Map<string, string>} */ (spellingTwins);
+  /** @type {string[]} */
+  let out = [q];
+  const twinned = [...new Set(q.split(/[^a-z0-9']+/).filter(Boolean))].filter((word) => twins.has(word)).slice(0, 4);
+  for (const word of twinned) {
+    const twin = /** @type {string} */ (twins.get(word));
+    const re = new RegExp(`(^|[^a-z0-9'])${escapeRegExp(word)}(?![a-z0-9'])`, 'g');
+    out = [...new Set(out.flatMap((v) => [v, v.replace(re, `$1${twin}`)]))];
+  }
+  return out;
+}
+
+/**
+ * SEARCH 1 (the ruling of 00:16, point 3): how an own word stands in one folded string, as WHOLE WORDS only (a
+ * plural's s allowed on either side), never inside a longer word: the whole string (MATCH.EXACT), its beginning
+ * (MATCH.PREFIX), a word of it (MATCH.WORD), or not at all (MATCH.NONE).
+ * @param {string} s  a folded string @param {string} w  a folded own word @returns {number}
+ */
+export function wholeWordsTier(s, w) {
+  if (!s || !w) return MATCH.NONE;
+  const base = w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
+  const m = new RegExp(`(^|[^a-z0-9])${escapeRegExp(base)}s?(?![a-z0-9])`).exec(s);
+  if (!m) return MATCH.NONE;
+  if (m.index === 0 && !m[1] && m[0].length === s.length) return MATCH.EXACT;
+  return m.index === 0 && !m[1] ? MATCH.PREFIX : MATCH.WORD;
+}
+
+/**
+ * A person's role, title and office as the search already reads them into the person's text (the enumeration's
+ * people), off the record the reader's own page holds; a value the person's text does not hold is not read.
+ * @param {SearchObject} object @returns {string[]}
+ */
+function personRolesOf(object) {
+  if (object.type !== 'npc') return [];
+  const npc = asRecord(object.raw) || {};
+  return [npc.title, officeAsHeld(npc), npc.role].map(asText).filter((v) => v && object.text.includes(v));
+}
+
+/**
+ * THE ORDER OF RELEVANCE (SEARCH 1, W3, as the ruling of 00:16 corrected it): a thing the typed word does not find,
+ * found by a group's own word through the one matcher and kept only where the own word stands as whole words: in a
+ * NAME, or a person's role, title or office, by the name's steps (1.5 the whole, 1.4 its beginning, 1.3 a word of it),
+ * which stand under every name the typed word finds (MATCH.NAME, 2) and above the typed word in the text
+ * (MATCH.TEXT, 1); else in the text (0.5). Never MATCH.EXACT, so a thing found this way never opens as a typed name does.
+ * @param {SearchObject} object @param {string[]} ownWords @returns {number}
+ */
+function ownWordScore(object, ownWords) {
+  if (!ownWords.length) return MATCH.NONE;
+  const named = [...object.names, ...personRolesOf(object)].map(foldSearchText);
+  let best = /** @type {number} */ (MATCH.NONE);
+  let inText = false;
+  for (const w of ownWords) {
+    if (matchScore(object, w) === MATCH.NONE) continue; // the one matcher first: the guarantee stands on it
+    for (const n of named) best = Math.max(best, wholeWordsTier(n, w));
+    if (!inText && object.text.some((t) => wholeWordsTier(foldSearchText(t), w) !== MATCH.NONE)) inText = true;
+  }
+  if (best !== MATCH.NONE) return MATCH.TEXT + best / 10;
+  return inText ? MATCH.TEXT / 2 : MATCH.NONE;
+}
