@@ -191,3 +191,25 @@ by itself; the next chair rules on each step.
    gained (points 11 and 13); pictures 51 to 63 were shown (point 12); three slips of the chair are written down
    (point 14). EIGHT of ten seats are filled (point 16). NEXT is point 17.
 
+20. AT AA-15 (written 12:03 UTC on 2026-12-20): (1) THE SECOND PART OF THE LATER MERGE IS STILL NOT PUSHED; the
+   merger's checks were re-ordered so that it pushes after the one security run and two cases by name, and runs its
+   browser files after the push (AA-15 point 3). At its push the chair checks its trees against its own trial and
+   reads the held rows' commit. (2) THE CHAIR HAS READ WHOLE every push of the search lane through
+   `b9262be0589b91bd4e7f926c970db4eb850025a8` (the Services page's own field has left), the cards lane through
+   `ff6cd5aef8695c9f3f65f359e8edd63a79ce1b57` (CARDS 4 CLOSED, group (f) done; one cure sent back and built: a state a
+   side bar alone carried moves to the ink; nothing live and of that lane is left boxed), the paper lane through
+   `5ebafaf47cebbbad166734f6bc6d694de5d2890e` (PAPER 9 CLOSED; PAPER 10 seated; the cascade sheet, found cut under the
+   site's header and footer, is cured at the body; the portable pop-up is left, its two users being a closed door and
+   the tabled map) and the spelling lane through `75b642bd7cc804c8afcbd65f2d16aa0717794630` (points 5 to 8). (3) THE
+   SPELLING: SPELLING 4 CLOSED; SPELLING 5 IS SEATED with the ruling on its stop (the leaf's table keeps the stored
+   names as its keys; six rows join the register under the keeper "stored-or-matched"; the register's rule of growth).
+   THE CHAIR'S SLIP, CURED: a town's own prose had been left out and IS OWED THE ONE SPELLING, as step (P): measured
+   first by message, built only after the chair's ruling; a saved town keeps the words it stored (point 5). (4) THE
+   RULE FOR EVERY WORD OF THE CHAIR: to a builder at work it interrupts the turn; three words sent to join a turn sat
+   unread for an hour and a half (point 4). (5) WHO AN INSTITUTION BACKS is being built; a merge takes the town
+   editor's lane at `0ff12f411e24bbd90e0b843ca46d165a04cc2c8b` and nothing after it until the chair names a sha (point
+   9). (6) A FIND for the owner's list: the welcome credit's card is never drawn as the code stands (point 6 (d)). (7)
+   Pictures 64 to 72 were shown, each from a builder's own copy and said so (point 11). SEVEN of ten seats are filled
+   (point 15). NEXT is point 16: the second part's check; today's last merge at about 14:00 UTC; then the owner's one
+   list.
+
