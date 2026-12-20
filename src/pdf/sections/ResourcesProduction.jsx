@@ -22,6 +22,7 @@ import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch, factionColors } from '../theme.js';
 import { resourceDisplayName, RESOURCE_DISPLAY_LABELS } from '../../domain/display/resourceDisplayName.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { cap, label, humanize } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { criticalImportsShown } from '../../domain/display/criticalImportsShown.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1)
@@ -93,7 +94,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
                   // authored phrases, bare commodity words and raw RESOURCE_DATA keys, and
                   // `humanize` could only GUESS a spelling from the key ('Hot Springs
                   // Mineral') that disagreed with the catalogue ('Mineral Hot Springs').
-                  <Tag key={`adv-${i}`} tone="good">{resourceDisplayName(t)}</Tag>
+                  <Tag key={`adv-${i}`} tone="good">{goodNamePrinted(resourceDisplayName(t))}</Tag>
                 ))}
               </View>
             ) : (
@@ -109,7 +110,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
             {r.terrainCriticals?.length > 0 ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
                 {r.terrainCriticals.map((t, i) => (
-                  <Tag key={`crit-${i}`} tone="bad">{resourceDisplayName(t)}</Tag>
+                  <Tag key={`crit-${i}`} tone="bad">{goodNamePrinted(resourceDisplayName(t))}</Tag>
                 ))}
               </View>
             ) : (
@@ -418,7 +419,7 @@ function ChainGroup({ title, tone, rows }) {
           key={`c-${title}-${i}`}
           resource={humanize(c.resource)}
           processing={c.processing ? humanize(c.processing) : null}
-          output={c.output ? humanize(c.output) : null}
+          output={c.output ? humanize(String(c.output).split(', ').map(goodNamePrinted).join(', ')) : null}
           status={c.chainStatus || c.status}
           tone={tone}
         />
@@ -459,12 +460,12 @@ function ResourceRow({ kicker, hint, tone, items, customNames = [] }) {
                   marginRight: 3, marginBottom: 2,
                 }}
               >
-                <Text style={{ ...type.pill, fontSize: pt['8'], color: palette.gold }}>{humanize(label(it))}</Text>
+                <Text style={{ ...type.pill, fontSize: pt['8'], color: palette.gold }}>{humanize(goodNamePrinted(label(it)))}</Text>
                 <Text style={{ fontSize: pt['7.5'], color: palette.gold, marginLeft: 3 }}>*</Text>
               </View>
             );
           }
-          return <Tag key={`r-${kicker}-${i}`} tone={tone}>{Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? RESOURCE_DISPLAY_LABELS[it] : humanize(label(it))}</Tag>; // TAIL-DISPLAY-CIVIC-4 (V11): the catalogue's label, as the tab prints it
+          return <Tag key={`r-${kicker}-${i}`} tone={tone}>{Object.hasOwn(RESOURCE_DISPLAY_LABELS, it) ? RESOURCE_DISPLAY_LABELS[it] : humanize(goodNamePrinted(label(it)))}</Tag>; // TAIL-DISPLAY-CIVIC-4 (V11): the catalogue's label, as the tab prints it
         })}
       </View>
     </View>

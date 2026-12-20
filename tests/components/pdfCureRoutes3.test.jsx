@@ -35,6 +35,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { label } from '../../src/pdf/lib/format.js';
 import { setFlagOverride } from '../../src/lib/flagRegistry.js';
 import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js';
+import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
 import { tradeListsAsPrinted, exportsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { deriveMarketPrices } from '../../src/domain/display/marketPrices.js';
@@ -65,7 +66,7 @@ const cellsOf = (town) => leaves(EconomicsTrade({ settlement: town, narrativeMod
   .filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).map((x) => x.replace(/^(OUT|NORMALLY YIELDS) /, '').split('  ·  ')[0]);
 /** What each printed chain's card prints, in the table's order (a card with no output has no cell). @param {any} town */
 const cardsOf = (town) => (town.economicState.activeChains || []).filter((/** @type {any} */ c) => chainPrintName(c, town).label)
-  .map((/** @type {any} */ c) => chainOutputsOnCard(c, town).map(label).filter(Boolean).join(', ')).filter(Boolean);
+  .map((/** @type {any} */ c) => chainOutputsOnCard(c, town).map((/** @type {any} */ o) => goodNamePrinted(label(o))).filter(Boolean).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
 /** The rail's text. @param {any} [settlement] */
 const railText = (settlement) => { const { container } = render(<PipelineRail settlement={settlement} />); const text = container.textContent || ''; cleanup(); return text; };
 

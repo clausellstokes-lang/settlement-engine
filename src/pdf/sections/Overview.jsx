@@ -33,6 +33,7 @@ import {
 } from '../lib/format.js';
 import { statusCase } from '../../domain/display/labelCase.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { factsOf } from '../../domain/facts/factsOf.js';
@@ -362,7 +363,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                   items={o.geography.terrainAdvantages}
                   tone="good"
                   emptyText="None"
-                  itemRender={(it) => resourceDisplayName(it)}
+                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
                 />
               </View>
             }
@@ -373,7 +374,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                   items={o.geography.terrainCriticals}
                   tone="bad"
                   emptyText="None"
-                  itemRender={(it) => resourceDisplayName(it)}
+                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
                 />
               </View>
             }
@@ -384,7 +385,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
                   items={o.geography.nearbyResources?.slice(0, 6) || []}
                   tone="muted"
                   emptyText="None recorded"
-                  itemRender={(it) => resourceDisplayName(it)}
+                  itemRender={(it) => goodNamePrinted(resourceDisplayName(it))}
                 />
               </View>
             }

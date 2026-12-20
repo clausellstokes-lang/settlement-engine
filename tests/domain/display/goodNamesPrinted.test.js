@@ -34,6 +34,12 @@ const STORING_FILES = [
 const IMPORTERS = [
   'src/components/EntityPicker.jsx',
   'src/components/TradeDynamicsPanel.jsx',
+  'src/pdf/sections/Cover.jsx',
+  'src/pdf/sections/EconomicsTrade.jsx',
+  'src/pdf/sections/Overview.jsx',
+  'src/pdf/sections/ResourcesProduction.jsx',
+  'src/pdf/sections/Services.jsx',
+  'src/pdf/sections/SupplyChainFlow.jsx',
 ];
 
 /** Every file under src/ that imports the leaf. */
