@@ -6,6 +6,22 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
+## SEARCH 3, AFTER ITS CLOSE (the chair's message of 05:35 UTC on 2026-12-20; this note binds a successor first)
+
+- A FINDING OF THE (SB2) PUSH, SENT TO THE CHAIR BY MESSAGE, CURED at `9523a0114`: a found person is drawn from the reader's
+  own copy, as the old card was, and only where the People page draws that person. TWO CASES STAY RED FOR THE CHAIR'S RULING:
+  `tests/security/searchResultsAsPage.test.jsx` "person, for the maker's player view", and `tests/ui/dossier.smoke.test.jsx`
+  "X-20 (c)" (an exactly typed name landing expanded; the page's own entry holds no such state). Build nothing on them
+  before the chair rules. `dossier.smoke`'s player-view case was re-aimed to open the entry's fold; it is green.
+- AA-9 POINT 3, THE EXAMPLE WORDS, BUILT at `8fada00e8`: `DossierSearchBar.jsx`'s one placeholder by width (`useIsMobile(601)`,
+  the query `(max-width: 600px)`); `tests/ui/dossierSearchExampleWords.test.jsx` red 3 of 4 first, cure 4 of 4;
+  `tests/ui/lookChromeSearch.test.jsx`'s pinned sentence re-aimed to the ruled words (SIGNED BY THE SEAT, N-96 (a): old "Search
+  this dossier", new either ruled sentence, the width held by the new case). The look sample (`LookOverview.jsx`) is bound
+  by no case and stays. NOT DONE: the contrast ratio of the temporary text against the paper, and the pictures old beside new
+  at 1440 by 900 and 390 by 844 (scale 2).
+- AA-9 POINT 2 (the phone reads and does not edit): nothing to build here; a fault on a control the phone no longer draws is
+  dropped, not built.
+
 ## SEARCH 3, STEP 3: WHERE IT STANDS (written at its close; its context past two thirds of its line)
 
 - THE TOWN MERGE MERGED, PUSHED ALONE: `a637cd1a9cc3984d10e65ecbf94ea5cff8a96cef` (tree
