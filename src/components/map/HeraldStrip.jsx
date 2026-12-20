@@ -16,6 +16,10 @@ import { BORDER2, CARD, FS, GOLD, INK, MUTED, SECOND, SP, sans, swatch } from '.
 import { IconButton } from './IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import '../../styles/searchTempText.css';
+
+/** The realm search's temporary text: what it searches and ONE example, a settlement's name the realm's own filter (`matchesQuery`) finds. */
+export const REALM_SEARCH_WORDS = 'Search this realm, e.g. Ashford';
 
 /** The typed severity facet (frozen — never free text). */
 const SEVERITY_FACETS = Object.freeze([
@@ -49,7 +53,8 @@ export default function HeraldStrip({ query, onQuery, focusId, focusName, onClea
           <input
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Search the realm…"
+            className="sf-temp-text"
+            placeholder={REALM_SEARCH_WORDS}
             aria-label="Search the realm"
             style={{ flex: 1, minWidth: 0, border: 'none', background: 'none', outline: 'none', color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, minHeight: 24 }}
           />

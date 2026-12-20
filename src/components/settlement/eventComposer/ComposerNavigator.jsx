@@ -212,6 +212,7 @@ export function ComposerNavigator({ settlement, ctx, onPickVerb, onPickTargetVer
           items={searchItems}
           onAdd={(item) => onPickVerb(item.id)}
           placeholder="Search actions…"
+          example="road"
           categoryFilters={[...VERB_FAMILIES]}
           triggerLabel="Search all actions"
         />

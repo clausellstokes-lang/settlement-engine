@@ -125,7 +125,10 @@ function streamRoot(settlement) {
  * THE CRISES OF A CRISIS CHANGE (TOWN HOUSE 4): with `crisisAdd`, the crises are held as the record holds them and the
  * entry the simulator's own crisis step writes for the named type joins them; with `crisisDrop`, the named type is
  * taken out of the held crises.
- * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string }} [opts]
+ * THE WEIGHT LEFT TO THE SEAM (TOWN SECOND 1; the chair's ruling of 05:25 UTC on 2026-12-20): with `unweighed`, the
+ * simulator's pass of weight is not run on the working, so the seam (weightSeam.js) asks the rule of the simulator's own
+ * figures and lays it once. Passed only by the institution kinds' paired working and by the seam itself.
+ * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean }} [opts]
  * @returns {Rec} the working: a whole record, of which only WORKED_PARTS are ever read
  */
 export function workTown(settlement, roster, opts = {}) {
@@ -175,7 +178,7 @@ export function workTown(settlement, roster, opts = {}) {
     }
     if (ROSTER_STEPS.includes(name)) ctx.institutions = copy(roster);
   };
-  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold };
+  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
   return rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
 }
 
@@ -374,8 +377,8 @@ export function lateInstitutions(settlement) {
  *   institution last), the stored roster, over which a third working is made for the `late` mark alone
  */
 export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster) {
-  const first = weightSeam(workTown(settlement, firstRoster));
-  const second = weightSeam(workTown(settlement, secondRoster));
-  const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster)) : first;
+  const first = weightSeam(workTown(settlement, firstRoster, { unweighed: true }));
+  const second = weightSeam(workTown(settlement, secondRoster, { unweighed: true }));
+  const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster, { unweighed: true })) : first;
   return takeUnits(settlement, first, second, lateRef);
 }

@@ -19,4 +19,5 @@ MARKED=$(git diff "$BASE" -- "$CALL" | grep '^+[^+]' | grep -c 'TOWN WEIGHT 2')
 if [ "$ADDED" -ne 2 ] || [ "$REMOVED" -ne 0 ] || [ "$MARKED" -ne 2 ]; then
   echo "Q1 BROKEN: $CALL changes by $ADDED added ($MARKED marked) and $REMOVED removed lines; expected 2 added, both marked, none removed"; exit 1
 fi
+if [ "$(git diff "$BASE" -- "$CALL" | grep '^+[^+]' | grep 'weighFinalRecord(' | grep -c 'unweighed !== true')" -ne 1 ]; then echo "Q1 BROKEN: the call of the pass is not guarded by the town editor's one option, unweighed (TOWN SECOND 1, the chair's ruling of 05:25 UTC on 2026-12-20)"; exit 1; fi
 echo "Q1 holds: under src/generators and src/data only $PASS and the two marked lines of $CALL differ from $BASE"

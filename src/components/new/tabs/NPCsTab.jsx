@@ -94,7 +94,7 @@ function Line({ label, children, ...rest }) {
 }
 
 /** One person (NPCInlineCard) as an entry in the kit's small fold, shut at first paint. */
-function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onTogglePin, canAuthorNpc }) {
+export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onTogglePin, canAuthorNpc }) {
   const editMode = useStore((s) => s.editMode);
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
@@ -228,16 +228,24 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
  *   canAuthorNpc?: boolean, saveId?: string|null, playerView?: boolean, publicDossier?: boolean,
  *   placeNames?: Record<string, string> | null }} props
  */
+/**
+ * WHAT THE PAGE HANDS ITS PEOPLE'S ENTRIES, for one record and one reader: whether the reader is a reader, the record a card
+ * reads and the place names (A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: on the owner's page that record; on
+ * a players' page none), and the groups of people the page draws. The one function the page and the dossier search's results
+ * both call, so that a person found by the search is drawn exactly as this page draws that person.
+ * @param {any[]} npcs @param {any} settlement @param {{ publicDossier?: boolean, playerView?: boolean, placeNames?: Record<string, string> | null }} [viewer]
+ */
+export function peoplePageOf(npcs, settlement, { publicDossier = false, playerView = false, placeNames = null } = {}) {
+  const reader = publicDossier || playerView;
+  return { reader, town: reader ? null : settlement, names: reader ? null : placeNames, groups: npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement) : [] };
+}
+
 export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedIds, onTogglePin, canAuthorNpc = false,
   saveId = null, playerView = false, publicDossier = false, placeNames = null }) {
   const [search, setSearch] = useState('');
   const root = useRef(null);
-  const reader = publicDossier || playerView;
-  // A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: on the owner's page that record; on a players' page none.
-  const town = reader ? null : settlement;
-  const names = reader ? null : placeNames;
+  const { reader, town, names, groups } = useMemo(() => peoplePageOf(npcs, settlement, { publicDossier, playerView, placeNames }), [npcs, settlement, publicDossier, playerView, placeNames]);
   const pinnedCount = pinnedIds instanceof Set ? pinnedIds.size : 0;
-  const groups = useMemo(() => (npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement) : []), [npcs, settlement]);
   const unaffiliates = <UnaffiliatesSection saveId={saveId} settlement={settlement} playerView={playerView} publicDossier={publicDossier} />;
   if (!npcs?.length) {
     return (
@@ -256,7 +264,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
         <div className="lk-people-head">
           <SectionHead pill={SECTION_HELP.npcs}>{`${npcs.length} Key NPCs`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
           {pinnedCount > 0 && <span className="lk-people-tally" title={TALLY_TITLE}><ClerksWord>{pinnedCount} pinned</ClerksWord></span>}
-          {onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}
+          {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
         </div>
         <div className="lk-people-search">
           <input className="lk-search" value={search} onChange={(e) => setSearch(e.target.value)}
@@ -286,3 +294,4 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
 export default React.memo(NPCsTab);
 import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 4: the plus and the adding pages' door; at the end of the file, so no cited line moves
+import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves

@@ -184,7 +184,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                 // role=alert (SB5): the failure appears after the user acts, so
                 // it must interrupt assistive tech (WCAG 4.1.3, the Alert
                 // primitive's tone→liveness contract).
-                <div role="alert" style={{ borderLeft: '2px solid var(--oc-rubric)', paddingLeft: SP.md, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>
+                <div role="alert" style={{ paddingLeft: SP.md + 2, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>
                   {error}
                 </div>
               )}

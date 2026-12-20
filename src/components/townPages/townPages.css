@@ -35,7 +35,9 @@
 .tp-facts dt { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--_ink-secondary); }
 .tp-facts dd { margin: 0; }
 .tp-note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); }
-.tp-warn { border-left: 2px solid var(--_rubric); padding-left: 0.75rem; margin: 0.25rem 0 0; }
+/* NO SIDE BAR AND NO INDENT (the twenty-fourth chair's note of about 06:57 UTC on 2026-12-20, AA-11 point 4 (e); the owner's refusal of
+   boxed cards, AA-9 point 4): the warning's words stand on the paper in the danger ink, flush with the page's other lines. */
+.tp-warn { margin: 0.25rem 0 0; }
 .tp-reason { font-family: var(--_sans); font-size: var(--lk-t4); }
 .tp-warning { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
 .tp-act { margin: 0.5rem 0 0; }
@@ -93,3 +95,15 @@
 .tp-line-edit:focus { outline: none; box-shadow: inset 0 -2px 0 var(--_ink); }
 .tp-line-edit:disabled { color: var(--_ink-secondary); }
 .tp-roll--roles { max-height: 18rem; overflow-y: auto; }
+
+/* A NEW PERSON'S NAME AND ITS DIE IN ONE ROW (TOWN SECOND 2, STEP 3; the owner's order of 03:29 UTC on 2026-12-20: the die
+   "stands in the same row as the name"): the line takes the row, the die stands at its end. */
+.tp-namerow { display: flex; align-items: center; gap: 0.5rem; }
+.tp-namerow > .tp-line-edit { flex: 1 1 auto; min-width: 0; }
+
+/* THE ADDING PAGES' SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): at the head of the page's list, in the dossier's own field's look
+   (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
+.tp-find { margin-bottom: 1.25rem; }
+.tp-find__field { display: block; }
+.tp-find__input { display: block; width: 100%; max-width: 32rem; }
+.tp-find__input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }

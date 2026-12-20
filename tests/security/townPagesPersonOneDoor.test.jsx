@@ -164,22 +164,26 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
 });
 
 describe('a new person is the same page', () => {
-  test('Role and Institution first, the add the first step, an attribute after it, one Save', async () => {
+  test('Name, Affiliation and Role first (the owner\'s order), the add the first step, an attribute after it, one Save', async () => {
     const settlement = forge();
     seedStore(settlement);
     const { container, onClose } = drawPage(settlement, 'person', { ...INERT_KIT, owner: true, editing: true });
-    expect(sectionsOf(container)).toEqual(['Role', 'Institution', 'Name']);
+    // RE-AIMED (TOWN SECOND 2, R3 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20; the owner's order of 03:18 UTC: the
+    // name first, then the affiliation, then the role filtered to it, then the traits): was ['Role', 'Institution', 'Name'], and the
+    // same three before the traits; the steps follow the new order (the name typed, then the role chosen). Every other assertion
+    // stands letter for letter.
+    expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role']);
     // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks: the role's line and its options, the name's line
     const role = container.querySelector('[data-town-part="role"] textarea');
     await waitFor(() => expect(role.disabled).toBe(false), { timeout: 60_000 });
     // (D) the name field keeps the limit the door refuses at (the twenty-third chair, 12:28 UTC)
     expect(container.querySelector('[data-town-part="name"] textarea').maxLength).toBe(TYPED_NAME_MAX);
+    fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
     fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"] button'));
     expect(role.value, 'the option chosen is written into the role\'s line').toBe('Innkeeper');
-    fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
     const hooks = await waitOptions(container, 'hook');
-    expect(sectionsOf(container)).toEqual(['Role', 'Institution', 'Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title']);
+    expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title']);
     expect(watch.calls[0].change).toEqual({ kind: 'add-person', role: 'the innkeeper', institution: null, name: 'Wenna Hartley' });
     const hook = hooks[0].textContent;
     fireEvent.click(hooks[0]);

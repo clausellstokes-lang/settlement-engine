@@ -22,6 +22,7 @@ import { threatDisplay, isCalmThreat } from './settlementThreat.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import '../../styles/searchTempText.css';
 
 // S2r re-home (C5): InstantWorldEntry — the premium one-click realm composer —
 // was orphaned when the owner's create-page walk fix unmounted its only card
@@ -83,6 +84,9 @@ export default function SettlementPalette({
     });
   }, [saves, query]);
 
+  // The field's example (FIXES 8): the name of the first card the list prints; the field finds it by its own rule (a name).
+  const exampleName = saves[0]?.name || saves[0]?.settlement?.name || '';
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       {/* Header. `flexShrink: 0` so the search field keeps its own height when the
@@ -107,7 +111,8 @@ export default function SettlementPalette({
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search…"
+            className="sf-temp-text"
+            placeholder={exampleName ? `Search settlements, e.g. ${exampleName}` : 'Search settlements'}
             aria-label="Search settlements"
             style={{
               width: '100%',

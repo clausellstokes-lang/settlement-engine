@@ -57,6 +57,7 @@ export function EventComposerTargetField({
           items={institutionCatalogItems}
           onAdd={(item) => { setTarget(item.name); setAddCategory(item.category || 'civic'); }}
           placeholder="Search institutions..."
+          example="blacksmith"
           categoryFilters={institutionCategories}
           triggerLabel={target ? 'Pick a different institution' : undefined}
         />
@@ -77,6 +78,7 @@ export function EventComposerTargetField({
           items={stressorPickerItems}
           onAdd={(item) => { setTarget(item.key); setStressorPick(item); }}
           placeholder="Search stressors..."
+          example="famine"
           categoryFilters={mayDraw ? ['Settlement', 'Campaign', 'Custom'] : ['Settlement', 'Campaign']}
           triggerLabel={target ? 'Pick a different stressor' : undefined}
         />

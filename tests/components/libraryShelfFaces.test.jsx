@@ -289,7 +289,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // full six-control face was being drawn for a four-town shelf.
     expect(searchBox().placeholder,
       'the minimal face, keyed on the four settlements the GM can actually reach')
-      .toBe('4 settlements…');
+      .toBe('Search your 4 settlements, e.g. Ashford');
     expect(selectToggle(),
       'and the minimal face ships no Select toggle at all — the second witness to the face')
       .toBe(null);
@@ -305,7 +305,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // THE THRESHOLD VALUE IS THE OWNER'S. Five saves is the full face, as it has been
     // since the legibility wave — this unit moved the COUNT that is compared, never the 5.
     expect(searchBox().placeholder, 'five saves still draws the full face')
-      .toBe('5 settlements, NPCs and powers…');
+      .toBe('Search your 5 settlements, NPCs and powers, e.g. Ashford');
     expect(selectToggle(), 'with its Select toggle').toBeTruthy();
 
     fireEvent.change(searchBox(), { target: { value: 'zzzz' } });
@@ -319,7 +319,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // AND THE OTHER SIDE OF THE SAME THRESHOLD: four saves is the minimal face, which is
     // what proves U50-3 measured the COUNT rather than a moved boundary.
     expect(searchBox().placeholder, 'four saves is still the minimal face')
-      .toBe('4 settlements…');
+      .toBe('Search your 4 settlements, e.g. Ashford');
     expect(selectToggle(), 'which ships no Select toggle').toBe(null);
   });
 });

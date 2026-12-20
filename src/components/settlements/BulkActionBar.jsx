@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { FolderOpen, BookMarked, Download, Trash2, X } from 'lucide-react';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
-import { GOLD, INK, BODY, BORDER_STRONG, CARD, RED, RED_BG, FS, SP, sans, swatch } from '../theme.js';
+import { GOLD, INK, BODY, BORDER_STRONG, CARD, RED, FS, SP, sans, swatch } from '../theme.js';
 import DeleteConfirmation from '../DeleteConfirmation';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -53,6 +53,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
   const mobile = useIsMobile();
   const [moveOpen, setMoveOpen] = useState(false);
   const isMobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no town is moved or canonized
   const selectedCount = bulk.selectedIds.size;
   const disabled = selectedCount === 0;
   const isCampaignTargetBlocked = campaignId =>
@@ -95,7 +96,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
             they share one wrapping row inside the column; on desktop they are
             direct children of the bar (byte-identical via the Fragment). */}
         <ActionGroup isMobile={isMobile}>
-          {canManageCampaigns && (
+          {canManageCampaigns && !phone && (
             <div style={{ position: 'relative' }}>
               <Button variant="primary" size="sm" disabled={disabled} icon={<FolderOpen size={12} />}
                 aria-haspopup="menu" aria-expanded={moveOpen}
@@ -141,7 +142,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
             </div>
           )}
 
-          {canManageCampaigns && (
+          {canManageCampaigns && !phone && (
             <Button variant="secondary" size="sm" disabled={disabled} icon={<BookMarked size={12} />} onClick={bulk.canonizeBulk}>
               Canonize
             </Button>
@@ -180,7 +181,7 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
       {/* Export-error — a failed bulk export is no longer silent (P10); the
           selection is preserved (hook does not clear on failure) so retry works. */}
       {bulk.exportError && (
-        <div role="alert" style={{ padding: '6px 12px', fontSize: chromeFontSize(FS.xs, mobile), color: RED, background: RED_BG, fontFamily: sans }}>
+        <div role="alert" style={{ padding: '6px 12px', fontSize: chromeFontSize(FS.xs, mobile), color: RED, fontFamily: sans }}>
           {bulk.exportError}
         </div>
       )}

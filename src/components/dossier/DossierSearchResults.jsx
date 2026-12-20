@@ -34,27 +34,25 @@ import { derivePowerStrata } from '../../domain/dossier/powerStrata.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { computeChainSets } from '../new/tabHelpers.js';
 import { Ts } from '../new/tabConstants.js';
-import { NPCInlineCard, NPCRelCard2, ConflictCard } from '../new/npcComponents.jsx';
-import { NeighbourLinkCard } from '../new/neighbourComponents.jsx';
-import { ServiceItem } from '../new/serviceComponents.jsx';
-import { InstitutionCard, institutionsWithServices } from '../new/tabs/InstitutionsTab.jsx';
-import { serviceChainDepthMap } from '../new/tabs/ServicesTab.jsx';
-import { FactionRow } from '../new/tabs/power/PowerStrata.jsx';
-import { relationshipTypeStyle } from '../new/tabs/RelationshipsTab.jsx';
+import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
+import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
+import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
+import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
+import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
-import { ResourceChainCard } from '../new/tabs/ResourcesTab.jsx';
-import { exploitationCardShown } from '../../domain/display/validationOnPage.js';
+import { LedgerCard, ledgerEntriesOf } from '../new/tabs/ResourcesTab.jsx';
+import { neighbourIdFor, entityIdFor } from '../../domain/dossier/entityLinks.js';
+import { NameOnlyCard } from './NameOnlyCard.jsx';
+import { nameOnlyCardsOf } from '../../domain/display/nameOnlyCard.js';
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
 
 /**
  * What a tab computes once per page and hands every card: the chain-status sets (Services and
- * Institutions), the chain depths (Services), the houses with their service rows
- * (Institutions), the roster and the relational faction groups (Power), the history (the
- * event card's still-relevant mark).
+ * Institutions), the chain depths (Services), the history (the event card's still-relevant mark).
  * @param {Record<string, any>} settlement
  */
 function renderContext(settlement) {
@@ -62,10 +60,54 @@ function renderContext(settlement) {
     settlement,
     sets: computeChainSets(settlement),
     chainDepth: serviceChainDepthMap(settlement),
-    houses: new Map(institutionsWithServices(settlement).map((house) => [house.inst, house])),
-    roster: derivePowerStrata(settlement).roster,
     history: settlement?.history || {},
   };
+}
+
+/**
+ * WHAT EACH PAGE HANDS ITS ENTRIES, for the copy the search searched (the record the page is handed, or its projection where
+ * the search projects) and this reader (THE RESULTS WITHOUT BOXES, the
+ * owner's word of about 02:08 UTC on 2026-12-20: a result is drawn exactly as its own page draws that thing). Each is the
+ * page's own exported function, called with what the page calls it with; nothing is derived here.
+ * @param {Record<string, any>} record  the record the dossier's pages are handed
+ * @param {{ publicDossier: boolean, playerView: boolean }} viewer
+ */
+function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
+  const { roster } = derivePowerStrata(record);
+  const noShare = noShareOf(roster, publicDossier || playerView);
+  return {
+    record,
+    services: serviceEntriesOf(record, publicDossier || playerView ? 'player' : 'owner'),
+    audience: publicDossier ? 'reader' : 'owner',
+    relationships: relationshipsEntriesOf(record),
+    reader: publicDossier || playerView,
+    ledger: ledgerEntriesOf(record),
+    power: { rows: rosterRowsOf(roster, record, noShare), noShare },
+    houses: houseRollsOf(housesPageOf(record, { publicDossier, playerView, canAuthor })),
+    people: peoplePageOf(record?.npcs, record, { publicDossier, playerView }),
+  };
+}
+
+/** The houses' page as its two rolls hand each house (the roll addressed, the fabric's not), with the context each is handed. */
+function houseRollsOf(page) {
+  return { ctx: page.ctx, rolls: [...rollOf(page.houses, true), ...rollOf(page.fabricRoll, false)] };
+}
+
+/** The page's own row of a found service: its category, its name and its house (a string row by its words). */
+const sameService = (a, b) => (typeof a === 'string' || typeof b === 'string' ? a === b
+  : a?.name === b?.name && (a?.institution || '') === (b?.institution || ''));
+/** The page's own tie of a found tie: its two people and its kind, the one whose words match first where two do. */
+function pageTieOf(rels, found) {
+  const same = (rels || []).filter((rel) => rel.npc1Name === found.npc1Name && rel.npc2Name === found.npc2Name && rel.type === found.type);
+  return same.find((rel) => rel.description === found.description) || same[0] || null;
+}
+/** The page's own conflict of a found conflict: its parties and its issue. */
+const pageConflictOf = (conflicts, found) => (conflicts || []).find((c) =>
+  String(c.parties?.[0]) === String(found.parties?.[0]) && String(c.parties?.[1]) === String(found.parties?.[1]) && (c.issue || '') === (found.issue || '')) || null;
+
+/** The People page's two pieces: a person's entry, or a person served by the name alone (NameOnlyCard.jsx), as the page draws each. */
+function PersonOrName({ nameOnly = null, ...props }) {
+  return nameOnly ? <NameOnlyCard kind="npc" card={nameOnly} className="lk-people-person" /> : <Person {...props} />;
 }
 
 /**
@@ -75,54 +117,81 @@ function renderContext(settlement) {
  * `ui` is the result's own open state, for the cards whose tab holds that state for them.
  */
 const RENDERERS = Object.freeze({
+  // THE RESULTS WITHOUT BOXES (SB2): the People page's own entry (NPCsTab.jsx :: Person), found among the people the page
+  // draws for this reader and handed what the page hands it (peoplePageOf), under the page's own class.
   npc: {
-    Component: NPCInlineCard,
-    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader, settlement: ctx.reader ? null : ctx.settlement }), // AR-4: a reader's search; N-16: the page's own record on the owner's page
+    Component: PersonOrName, page: 'lk-people-page',
+    props: (o, ctx) => {
+      const npc = ctx.page.people.groups.flatMap((g) => g.members).find((n) => entityIdFor('npc', n, n?.name) === o.id);
+      // (S1) a person the page draws by the name alone (NPCsTab.jsx :: NameOnlyCards) is drawn by that same piece
+      const nameOnly = npc ? null : nameOnlyCardsOf('npc', ctx.page.record?.npcs).find((n) => entityIdFor('npc', n, n?.name) === o.id);
+      if (nameOnly) return { nameOnly };
+      if (!npc) return null;
+      const { town, reader, names } = ctx.page.people;
+      return { npc, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
+    },
   },
+  // THE RESULTS WITHOUT BOXES (SB2): the Institutions page's own entry (InstitutionsTab.jsx :: House), found among the
+  // houses its rolls hand for this reader and handed what the roll hands it (housesPageOf, rollOf), under the page's own
+  // class; no run's address (that address is the page's).
   institution: {
-    Component: InstitutionCard,
+    Component: House, page: 'lk-houses-page',
     props: (o, ctx) => {
-      const house = ctx.houses.get(o.raw);
-      return house ? { ...house, sets: ctx.sets, settlement: ctx.settlement, audience: ctx.audience } : null; // SURVEY S-A-4: the page's audience, as the Institutions tab states it
+      const found = ctx.page.houses.rolls.find(({ entry }) => entityIdFor('institution', entry.inst) === o.id);
+      return found ? { entry: found.entry, ctx: ctx.page.houses.ctx, kind: found.kind, runAddress: null } : null;
     },
   },
+  // THE RESULTS WITHOUT BOXES: the Services page's own entry, handed what that page hands a row its own search finds
+  // (ServicesTab.jsx :: Service; the page's category word beside it), under the page's own class.
   service: {
-    Component: ServiceItem,
+    Component: Service, page: 'lk-services-page',
     props: (o, ctx) => {
-      const svc = o.raw;
-      const host = o.meta.host;
-      return {
-        svc, accent: Ts[o.meta.category]?.accent, isCriminal: o.meta.category === 'criminal',
-        tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
-        vulnerable: ctx.sets.vulnerable, vulnerableNeeds: ctx.sets.vulnerableNeeds, depReasons: ctx.sets.depReasons, // W2: the row's mark in its needs' word
-        settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
-        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
-      };
+      const { b, sets } = ctx.page.services;
+      const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
+      if (!row) return null;
+      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, audience: ctx.page.audience, kind: Ts[row.cat]?.label };
     },
   },
+  // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster
+  // lists for this reader and handed what the roster hands it, under the page's own class. No ref of the roster's: a result
+  // is no row of the page's roster, so the roster's focus and its one-row-open rule do not reach it, and it opens by itself.
+  // Its jump verb goes to the power on its page, as the old card's did (the power's card is not drawn among the results).
   faction: {
-    Component: FactionRow,
+    Component: PowerRow, page: 'lk-power-page',
     props: (o, ctx, ui) => {
-      const i = ctx.roster.findIndex((r) => r.faction === o.raw);
-      if (i < 0) return null;
-      const r = ctx.roster[i];
+      const shown = ctx.page.power.rows.find(({ row }) => factionIdFromName(row.faction?.faction || row.faction?.name || row.name) === o.id);
+      if (!shown) return null;
       return {
-        settlement: ctx.settlement, r, i, last: true,
-        isExp: ui.open, onToggle: ui.toggle,
-        onJumpToPower: (name) => ctx.navigateToEntity(factionIdFromName(name)),
-        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
+        settlement: ctx.page.record, row: shown.row, i: shown.at, reader: ctx.page.reader, audience: ctx.page.audience,
+        noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
+        open: ui.open || undefined, // X-20 (c), S0b: an exactly typed name lands with its fold open; any other lands shut, as on its page
       };
     },
   },
+  // THE RESULTS WITHOUT BOXES: the Relationships page's own entries (RelationshipsTab.jsx :: NeighbourEntry, TieEntry,
+  // ConflictEntry), each handed what that page hands it, under the page's own class.
   neighbour: {
-    Component: NeighbourLinkCard,
-    props: (o, ctx) => ({ link: o.raw, settlement: ctx.settlement, styleFor: relationshipTypeStyle }),
+    Component: NeighbourEntry, page: 'lk-relationships-page',
+    props: (o, ctx) => {
+      const name = (x) => x?.neighbourName || x?.name;
+      const link = ctx.page.relationships.lists.neighbours.find((l) => (o.id ? neighbourIdFor(l) === o.id : name(l) === name(o.raw)));
+      return link ? { link, settlement: ctx.page.record } : null;
+    },
   },
   tie: {
-    Component: NPCRelCard2,
-    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement, reader: !!ctx.reader }), // 127-33: the tie's people, for the print door; N-16: a reader's page
+    Component: TieEntry, page: 'lk-relationships-page',
+    props: (o, ctx) => {
+      const rel = pageTieOf(ctx.page.relationships.page?.rels, o.raw);
+      return rel ? { rel, settlement: ctx.page.record, reader: ctx.page.reader } : null;
+    },
   },
-  conflict: { Component: ConflictCard, props: (o) => ({ conflict: o.raw }) },
+  conflict: {
+    Component: ConflictEntry, page: 'lk-relationships-page',
+    props: (o, ctx) => {
+      const conflict = pageConflictOf(ctx.page.relationships.page?.conflicts, o.raw);
+      return conflict ? { conflict } : null;
+    },
+  },
   event: {
     Component: HistoryEventCard,
     props: (o, ctx, ui) => ({ evt: o.raw, h: ctx.history, isExp: ui.open, onToggle: ui.toggle }),
@@ -139,12 +208,13 @@ const RENDERERS = Object.freeze({
     }),
   },
   hook: { Component: PlotHookCard, props: (o) => ({ hook: o.raw }) },
+  // THE RESULTS WITHOUT BOXES: the Resources page's own entry (ResourcesTab.jsx :: LedgerCard), handed what that page hands
+  // it (the grade the page prints, not the filing), under the page's own class.
   resource: {
-    Component: ResourceChainCard,
-    // P1: the grade the card prints is the Resources tab's (validationOnPage.js :: exploitationCardShown), not the filing.
+    Component: LedgerCard, page: 'lk-ledger-page',
     props: (o, ctx) => {
-      const shown = exploitationCardShown(ctx.settlement, o.raw, o.meta.stage);
-      return { chain: o.raw, stage: shown.stage, settlement: ctx.settlement, moved: shown.moved };
+      const entry = Object.values(ctx.page.ledger).flat().find((e) => e.filed === o.meta.stage && e.props.chain?.rawResource === o.raw.rawResource);
+      return entry ? entry.props : null;
     },
   },
   // SW-B7b item 3: one shipped site's carried text, verbatim — no new words; the group's header
@@ -178,8 +248,34 @@ function FoundObject({ object, ctx }) {
   const { Component } = entry;
   return (
     <EntityFocusOverride.Provider value={exact && object.id ? String(object.id) : null}>
-      <div data-search-object={object.type}><Component {...props} /></div>
+      <div data-search-object={object.type} className={entry.page}><Component {...props} /></div>
     </EntityFocusOverride.Provider>
+  );
+}
+
+/** Whether a found object is drawn: its page has an entry for it (FoundObject draws nothing where its builder answers null). */
+const drawnObject = (object, ctx) => !!RENDERERS[object.type]?.props(object, ctx, { open: false, toggle: () => {} });
+
+/**
+ * One group of results under its tab's heading. MORE THAN TWELVE (S5 (C), the twenty-fourth chair's closing of a gap, for the
+ * owner's striking): the first twelve drawn objects stand; where more are drawn, the line under them is a press, "Show N
+ * more", that draws the rest in place (the heading is the way to the tab).
+ * @param {{ group: { tab: string, objects: any[] }, label: string, ctx: any, onOpenTab: (tabId: string) => void }} props
+ */
+function FoundGroup({ group, label, ctx, onOpenTab }) {
+  const [all, setAll] = useState(false);
+  const drawn = group.objects.filter((object) => drawnObject(object, ctx));
+  const more = drawn.length - GROUP_CAP;
+  return (
+    <section className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
+      <SectionHead id={`search-${group.tab}`}><Verb onAction={() => onOpenTab(group.tab)}>{label}</Verb></SectionHead>
+      <div className="lk-chrome-found">
+        {(all ? drawn : drawn.slice(0, GROUP_CAP)).map((object) => (
+          <FoundObject key={object.key} object={object} ctx={ctx} />
+        ))}
+      </div>
+      {more > 0 && !all && <p className="lk-chrome-more"><Verb onAction={() => setAll(true)}>{`Show ${more} more`}</Verb></p>}
+    </section>
   );
 }
 
@@ -209,7 +305,12 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     [enumeration, query, tabSignature],
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
-  const ctx = { ...baseCtx, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
+  const canAuthor = !!npcProps.canAuthorNpc; // the Institutions page is handed the same word (OutputContainer :: npcAuthoringAllowed)
+  // A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: where the search projects (the player flag),
+  // every kind's entry is computed from the search's own copy, never from the record the results were handed.
+  const pageRecord = playerView ? enumeration.settlement : settlement;
+  const page = useMemo(() => pageContext(pageRecord, { publicDossier, playerView, canAuthor }), [pageRecord, publicDossier, playerView, canAuthor]);
+  const ctx = { ...baseCtx, page, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;
@@ -220,21 +321,9 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
       {result.total === 0 && (
         <p className="lk-chrome-none">{`Nothing in this dossier matches "${q}".`}</p>
       )}
-      {result.groups.map((group) => {
-        const label = labelOf(group.tab);
-        const more = group.objects.length - GROUP_CAP;
-        return (
-          <section key={group.tab} className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
-            <SectionHead id={`search-${group.tab}`}><Verb onAction={() => onOpenTab(group.tab)}>{label}</Verb></SectionHead>
-            <div className="lk-chrome-found">
-              {group.objects.slice(0, GROUP_CAP).map((object) => (
-                <FoundObject key={object.key} object={object} ctx={ctx} />
-              ))}
-            </div>
-            {more > 0 && <p className="lk-chrome-more"><Verb onAction={() => onOpenTab(group.tab)}>{`${more} more on ${label}`}</Verb></p>}
-          </section>
-        );
-      })}
+      {result.groups.map((group) => (
+        <FoundGroup key={`${q}:${group.tab}`} group={group} label={labelOf(group.tab)} ctx={ctx} onOpenTab={onOpenTab} />
+      ))}
     </Surface>
   );
 }

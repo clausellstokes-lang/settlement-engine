@@ -1239,7 +1239,7 @@ export const en = Object.freeze({
   palette: {
     dialogLabel:  'Go to',
     inputLabel:   'Go to a page, a settlement or an NPC',
-    placeholder:  'Go to a page, a settlement or an NPC…',
+    placeholder:  'Go to a page, a settlement or an NPC, e.g. Gallery',
     resultsLabel: 'Results',
     pageHint:     'page',
     goTo:         '{label} page, go to {label}',

@@ -1,7 +1,7 @@
 /**
  * DeleteConfirmation — Reusable inline delete confirmation panel.
  *
- * Renders an expandable warning with context-aware messaging.
+ * Renders an expandable question with context-aware messaging, written on the paper (no box).
  * Used by SettlementsPanel, CampaignSection, Compendium, and WorldMap.
  */
 import { FS, swatch } from './theme.js';
@@ -21,10 +21,9 @@ const BODY = swatch['#6B5340'];
 export default function DeleteConfirmation({ entityName, details, onConfirm, onCancel, confirmLabel = 'Yes, delete permanently', cancelLabel = 'Cancel', quoted = true }) {
   const mobile = useIsMobile();
   return (
-    <div style={{
-      marginTop: 6, padding: '10px 12px',
-      background: swatch['#FAF8F4'], border: '1px solid #e8c0c0', borderLeft: `3px solid ${swatch.danger}`,
-    }}>
+    // WRITTEN ON THE PAPER (CARDS 1, the owner's word of 2026-12-20, AA-9 point 4: "I refuse any of those cards"): no ground,
+    // no border, no side bar; the question in the danger ink, the line under it in the body ink, then the two answers.
+    <div style={{ marginTop: 6, padding: '11px 0' }}>
       <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
         {quoted ? <>Delete "{entityName}"?</> : <>Delete {entityName}?</>}
       </div>

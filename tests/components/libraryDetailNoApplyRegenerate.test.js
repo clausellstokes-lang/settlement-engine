@@ -5,8 +5,8 @@
  *
  * (1) `src/components/SettlementDetail.jsx` prints neither the button's words nor the line beside it, and calls no `onLoad`;
  *     the edit block it stood in opens on the state bar as before.
- * (2) THESE STAY, each still printed by its file: the History tab's "Regenerate" and the people's "Reroll" on a settlement's
- *     page; the draft's own verb on the create page ("Forge again"); the narrative's paid verbs (the three confirms'
+ * (2) THESE STAY, each still printed by its file: the History tab's and the people's rolls on a settlement's page (the die,
+ *     "Regenerate history" and "Regenerate NPCs", since TOWN SECOND 3); the draft's own verb on the create page ("Forge again"); the narrative's paid verbs (the three confirms'
  *     "Regenerate"); the Realm map's "Regenerate".
  */
 import { describe, it, expect } from 'vitest';
@@ -27,8 +27,10 @@ describe('the Library detail without "Apply Saved Configuration & Regenerate"', 
   });
 
   it('the other verbs stay, each printed by its file', () => {
-    expect(src('src/components/new/tabs/HistoryTab.jsx')).toMatch(/<Verb onAction=\{onReroll\}>Regenerate<\/Verb>/);
-    expect(src('src/components/new/tabs/NPCsTab.jsx')).toMatch(/<Verb onAction=\{onRerollNPCs\}>Reroll<\/Verb>/);
+    // RE-AIMED (TOWN SECOND 3, STEP 4 (ii) and (iii); the owner's order of 03:29 UTC on 2026-12-20): the History tab's and the
+    // people's rolls stand as the die, spoken "Regenerate history" and "Regenerate NPCs", the same press
+    expect(src('src/components/new/tabs/HistoryTab.jsx')).toMatch(/<DieMark label="Regenerate history" onPress=\{onReroll\} \/>/);
+    expect(src('src/components/new/tabs/NPCsTab.jsx')).toMatch(/<DieMark label="Regenerate NPCs" onPress=\{onRerollNPCs\} \/>/);
     expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/'Forge again'/);
     for (const f of ['src/components/dossier/DossierAiConfirms.jsx', 'src/components/settlement/NextActionRail.jsx', 'src/components/organic/DossierRail.jsx']) {
       expect(src(f), f).toMatch(/confirmLabel="Regenerate"/);

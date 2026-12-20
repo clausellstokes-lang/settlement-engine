@@ -26,6 +26,8 @@ import { useStore } from '../store';
 import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, FS, swatch } from './theme.js';
 import { buildRegistry } from '../lib/customRegistry.js';
 import IconButton from './primitives/IconButton.jsx';
+import { temporaryText } from './searchTempText.js';
+import '../styles/searchTempText.css';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 
@@ -52,6 +54,7 @@ export default function EntityPicker({
   onChange,
   single = false,
   placeholder = 'Search to add…',
+  example = '',          // one example the field finds (FIXES 8); the spoken name stays the placeholder
   maxSuggestions = 12,
 }) {
   // Normalize to an array of registry categories to pull suggestions from.
@@ -211,7 +214,8 @@ export default function EntityPicker({
             onFocus={() => setFocused(true)}
             onBlur={() => setTimeout(() => setFocused(false), 150)}
             onKeyDown={onInputKeyDown}
-            placeholder={placeholder}
+            className={example ? 'sf-temp-text' : undefined}
+            placeholder={temporaryText(placeholder, example)}
             aria-label={placeholder}
             role="combobox"
             aria-expanded={focused && suggestions.length > 0}

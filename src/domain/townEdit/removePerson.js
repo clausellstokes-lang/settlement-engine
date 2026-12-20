@@ -203,7 +203,7 @@ function apply(settlement, change) {
   const tiesBefore = list(settlement.relationships);
   const sources = new Set(tiesBefore.filter((t) => t.to === id && t.from !== id).map((t) => String(t.from)));
   const powerStructure = rec(settlement.powerStructure);
-  const place = { config: rec(settlement.config), institutions: list(settlement.institutions), tier: settlement.tier, government: powerStructure.government ?? null };
+  const place = { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null };
   const drawn = sources.size ? list(drawTies(people, place, root.fork('ties'), { sources })) : [];
   // a person's new tie stands where their old one stood, so the list's order does not move
   const relationships = tiesBefore.flatMap((t) => {
@@ -396,3 +396,4 @@ function leftOnRow(row, change) {
 }
 
 export default { kind: REMOVE_PERSON, apply, leftOnRow };
+import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves

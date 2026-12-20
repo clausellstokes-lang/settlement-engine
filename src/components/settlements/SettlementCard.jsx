@@ -36,6 +36,7 @@ import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
+import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -73,6 +74,7 @@ const plainModeOf = (editor) =>
 // container (jsdom-tolerant; every query is by text/label/testid, not tag).
 export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect }) {
   const mobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a town is opened and deleted, not changed
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
@@ -419,7 +421,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Living-world signal row (self-gating — nothing for a peaceful card). */}
             <LivingWorldSignalRow model={signals} />
             {!active && (
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, background:GOLD_BG, padding:'2px 6px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
+              // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
+              // ink under the kit's hairline; no ground. The hairline's 1 px comes out of the top padding, so the words keep their place.
+              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SECOND, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
                 Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
               </div>
             )}
@@ -612,7 +616,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               {/* Edit mode's door. It sets the editor's transient mode and opens the
                   same dossier the row already opens, so no new prop crosses the three
                   call sites this card has. */}
-              {canEditSettlement && (
+              {canEditSettlement && !phone && (
                 <Button variant="secondary" size="sm" disabled={!active}
                   onClick={() => active && enterEditMode()}
                   aria-label={t('edit.shell.enterNamed', { name: s.name })}>
@@ -621,7 +625,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
 
               {/* Overflow: campaign / canonize — infrequent, disclosed. */}
-              {active && menuHasLine && (
+              {active && menuHasLine && !phone && (
                 <div ref={menuRef} style={{ position:'relative' }}>
                   {/* The overflow prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
                   <Button
@@ -730,13 +734,13 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       </tr>
 
       {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
-      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0 }}><LockedShareQuestion door={door} /></td></tr>}
+      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0, borderTop: LEDGER_CELL.borderTop }}><LockedShareQuestion door={door} /></td></tr>}
 
       {/* Delete confirmation — a full-width ledger row. DeleteConfirmation carries
           its own frame + confirm/cancel controls. */}
       {deleteId === s.id && (
         <tr>
-          <td colSpan={colCount} style={{ padding:0 }}>
+          <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
               details={(s.settlement?.neighbourNetwork||[]).length > 1
@@ -774,7 +778,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           </tr>
         }>
           <tr>
-            <td colSpan={colCount} style={{ padding:0 }}>
+            <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
               <DestroySettlementControl save={s} onCancel={() => setDestroyOpen(false)} />
             </td>
           </tr>

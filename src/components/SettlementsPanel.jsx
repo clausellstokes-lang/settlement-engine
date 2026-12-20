@@ -59,6 +59,7 @@ import { chromeFontSize } from '../design/proseScale.js';
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no campaign is made
   const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34)); the new campaign's label (STRICT F 1)
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
@@ -739,6 +740,18 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     [filteredSaves, assignedIds],
   );
 
+  // The Library search's example (FIXES 8, (L)): the name of the first row the list prints, a campaign's folders first, in the
+  // order they are drawn, then the unassigned pile; the field finds it by its own rule (a row's name).
+  const firstRowName = useMemo(() => {
+    for (const campaign of campaigns) {
+      if (!(canManageCampaigns && isCampaignActive(campaign))) continue;
+      const ids = new Set((campaign.settlementIds || []).map(String));
+      const row = filteredSaves.find(s => ids.has(String(s.id)));
+      if (row) return row.name || '';
+    }
+    return unassignedSaves[0]?.name || '';
+  }, [campaigns, canManageCampaigns, filteredSaves, unassignedSaves]);
+
   const onViewSettlement = (s) => {
     if (!isSaveActive(s)) return;
     // SETTLEMENT_REOPENED — the revisit-gap event. Fired at the explicit
@@ -810,7 +823,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           query={libraryQuery} setQuery={setLibraryQuery}
           sort={librarySort} setSort={setLibrarySort}
           filters={libraryFilters} setFilters={setLibraryFilters}
-          totalCount={shelfSaves.length} visibleCount={filteredSaves.length}
+          totalCount={shelfSaves.length} visibleCount={filteredSaves.length} example={firstRowName}
           // The THRESHOLD (5) is the owner's and is unchanged; only the count it reads is
           // the shelf's now, so a phantom cannot draw the full face over a small library.
           minimal={shelfSaves.length < 5}
@@ -829,7 +842,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           just the library list now. */}
 
       {/* New campaign button */}
-      {canManageCampaigns && (
+      {canManageCampaigns && !phone && (
         <div style={{ display:'flex', gap:8, alignItems:'center' }}>
           {showNewCampaign ? (
             <div style={{ flex:1, display:'flex', gap:6, flexWrap:'wrap', alignItems:'flex-end' }}>

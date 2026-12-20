@@ -59,29 +59,36 @@ const openCrisis = async (container) => {
   return tab;
 };
 
-describe('the crises\' plus on the maker\'s own saved page', () => {
-  test('a town with crises: one plus mark at the top of the Crisis page, named, before the first crisis', async () => {
-    const { container } = await draw(crisisTown(), { kit: 'maker', props: { readOnly: true, saveId: 's1' } });
+// RE-AIMED (TOWN SECOND 2, R1 and R2 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20: every plus leaves the pages; "Add
+// crisis" is a line of the bookmark's actions, drawn wherever the door would open, WITH OR WITHOUT Edit mode; the Crisis page with no
+// crisis prints one line, "No crisis at present."). Was: one plus at the top of the Crisis page, named "Add a crisis", before the
+// first crisis; and, with no crisis, the page listed for the maker drawing the plus alone (no words). Now: the page holds no adding
+// mark and no heading of its own; with no crisis it is listed and prints the one line; the bookmark holds "Add crisis"; with Edit
+// mode on and off (the row "the maker's page out of Edit mode" moved here from the readers below, by R1 (b)).
+const bookmarkAdding = () => [...document.querySelectorAll('[data-town-add]')].map((m) => [m.getAttribute('data-town-add'), m.textContent, !!m.closest('.lk-dr__verbs')]);
+describe('the crises\' adding action on the maker\'s own saved page (the bookmark\'s, no plus)', () => {
+  test.each([['maker'], ['maker-reading']])('a town with crises (%s): no plus on the Crisis page; "Add crisis" in the bookmark', async (kit) => {
+    const { container } = await draw(crisisTown(), { kit, props: { readOnly: true, saveId: 's1' } });
     expect(await openCrisis(container)).not.toBeNull();
     const page = await screen.findByTestId('crisis-tab');
-    const marks = page.querySelectorAll('[data-town-add]');
-    expect(marks.length).toBe(1);
-    expect(marks[0].getAttribute('data-town-add')).toBe('crisis');
-    expect(marks[0].getAttribute('aria-label')).toBe('Add a crisis');
-    const first = page.querySelector('[data-testid="crisis-section"]');
-    expect(first).not.toBeNull();
-    expect(marks[0].compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(page.querySelectorAll('[data-town-add]').length).toBe(0);
+    expect(page.querySelector('[data-testid="crisis-section"]')).not.toBeNull();
     expect(page.querySelector('h1, h2:not(.lk-sechead__text)')).toBeNull(); // no heading of its own
+    expect(page.textContent).not.toContain('No crisis at present.');
+    const lines = bookmarkAdding();
+    expect(lines.length).toBeGreaterThan(0);
+    for (const line of lines) expect(line).toEqual(['crisis', 'Add crisis', true]);
   });
-  test('a town with no crisis: the Crisis page is listed for the maker and draws the mark alone', async () => {
+  test.each([['maker'], ['maker-reading']])('a town with no crisis (%s): the Crisis page is listed and prints one line', async (kit) => {
     const calm = calmTown();
     expect(calm.stress).toBeNull();
-    const { container } = await draw(calm, { kit: 'maker', props: { readOnly: true, saveId: 's1' } });
+    const { container } = await draw(calm, { kit, props: { readOnly: true, saveId: 's1' } });
     expect(await openCrisis(container)).not.toBeNull();
     const page = await screen.findByTestId('crisis-tab');
-    expect([...page.querySelectorAll('[data-town-add]')].map((m) => m.getAttribute('data-town-add'))).toEqual(['crisis']);
-    expect(page.textContent).toBe('');
+    expect(page.querySelectorAll('[data-town-add]').length).toBe(0);
+    expect(page.textContent).toBe('No crisis at present.');
     expect(page.querySelector('[data-testid="crisis-section"]')).toBeNull();
+    for (const line of bookmarkAdding()) expect(line).toEqual(['crisis', 'Add crisis', true]);
   });
 });
 
@@ -91,7 +98,6 @@ describe('a reader\'s page and the preview draw exactly as before', () => {
     ['a shared page (no save id)', { props: { readOnly: true } }],
     ['the preview inside the maker\'s own page (the kit on, no save id)', { kit: 'maker', props: { readOnly: true } }],
     ['the players\' preview inside the maker\'s own page', { kit: 'maker', props: { readOnly: true, playerView: true } }],
-    ['the maker\'s page out of Edit mode', { kit: 'maker-reading', props: { readOnly: true, saveId: 's1' } }],
   ];
   test.each(READERS)('%s: no plus mark in the document with crises', async (_name, opts) => {
     const { container } = await draw(crisisTown(), opts);

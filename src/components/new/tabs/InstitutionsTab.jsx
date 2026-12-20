@@ -131,7 +131,7 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
 }
 
 /** One house (InstitutionsTab :: InstitutionCard) as an entry. */
-function House({ entry, ctx, kind, runAddress }) {
+export function House({ entry, ctx, kind, runAddress }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
   const { settlement, sets, marks, audience, canAuthor, powers, roster } = ctx;
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
@@ -211,11 +211,33 @@ function House({ entry, ctx, kind, runAddress }) {
  * ruling (a) on LOOK STOP 7), so its houses' words carry none (`addressed` false).
  */
 function Roll({ entries, ctx, addressed = true }) {
+  return rollOf(entries, addressed).map(({ entry, kind, runAddress }, i) => <House key={i} entry={entry} ctx={ctx} kind={kind} runAddress={runAddress} />);
+}
+
+/** What a roll hands each house: its category word on a run's first house, and the run's address where the roll is addressed. */
+export function rollOf(entries, addressed = true) {
   return entries.map((entry, i) => {
     const kind = entry.category ? tokenCase(entry.category) : '';
     const first = i === 0 || entries[i - 1].category !== entry.category;
-    return <House key={i} entry={entry} ctx={ctx} kind={first ? kind : ''} runAddress={addressed && first && kind ? runAddressOf(kind) : null} />;
+    return { entry, kind: first ? kind : '', runAddress: addressed && first && kind ? runAddressOf(kind) : null };
   });
+}
+
+/**
+ * WHAT THE PAGE HANDS ITS HOUSES' ENTRIES, for one record and one reader: the houses, the fabric's houses as its roll hands
+ * them, and the context every house is handed. The one function the page and the dossier search's results both call, so that
+ * a house found by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
+ * @param {any} settlement @param {{ publicDossier?: boolean, playerView?: boolean, canAuthor?: boolean }} [viewer]
+ */
+export function housesPageOf(settlement, { publicDossier = false, playerView = false, canAuthor = false } = {}) {
+  const { entries, houses, fabric } = housesAndFabricOf(settlement, publicDossier || playerView ? 'player' : 'owner');
+  const sets = setsOf(settlement);
+  const { powers, roster } = rosterOf(settlement);
+  const marks = marksOf(settlement, entries);
+  // E-27 point 3 (P1): a fabric card is handed what the live tab hands it (its house, category, label and services) and no
+  // contact, backing or authored mark, so a person's card naming a fabric row prints nothing.
+  const fabricRoll = fabric.map(({ inst, category, label, services }) => ({ inst, category, label, services, fabric: true }));
+  return { entries, houses, fabric, fabricRoll, ctx: { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', canAuthor, powers, roster } };
 }
 
 /** The fabric's printed label (InstitutionsTab, X-46 car 3). */
@@ -226,12 +248,9 @@ const FABRIC_LABEL = 'The fabric of the settlement';
  * @param {{ settlement: any, canAuthor?: boolean, publicDossier?: boolean, playerView?: boolean }} props
  */
 export function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false, playerView = false }) {
-  const { entries, houses, fabric } = useMemo(() => housesAndFabricOf(settlement, publicDossier || playerView ? 'player' : 'owner'), [settlement, publicDossier, playerView]);
-  const sets = useMemo(() => setsOf(settlement), [settlement]);
-  const { powers, roster } = useMemo(() => rosterOf(settlement), [settlement]);
-  const marks = useMemo(() => marksOf(settlement, entries), [settlement, entries]);
+  const { entries, houses, fabric, fabricRoll, ctx } = useMemo(() => housesPageOf(settlement, { publicDossier, playerView, canAuthor }), [settlement, publicDossier, playerView, canAuthor]);
+  const { marks } = ctx;
   if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions are recorded for this settlement.</p></Surface>;
-  const ctx = { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', canAuthor, powers, roster };
   return (
     <Surface as="article" className="lk-page lk-houses-page">
       <div className="lk-houses-head"><InfoPill text={SECTION_HELP.institutions} /><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>
@@ -240,9 +259,7 @@ export function InstitutionsTab({ settlement, canAuthor = false, publicDossier =
       {fabric.length > 0 && (
         <>
           <GroupLabel><span id={runAddressOf(FABRIC_LABEL)}>{FABRIC_LABEL}</span></GroupLabel>
-          {/* E-27 point 3 (P1): a fabric card is handed what the live tab hands it (its house, category, label and
-              services) and no contact, backing or authored mark, so a person's card naming a fabric row prints nothing. */}
-          <Roll entries={fabric.map(({ inst, category, label, services }) => ({ inst, category, label, services, fabric: true }))} ctx={ctx} addressed={false} />
+          <Roll entries={fabricRoll} ctx={ctx} addressed={false} />
         </>
       )}
       <EconomyFreshnessNote settlement={settlement} variant="catalog" />
