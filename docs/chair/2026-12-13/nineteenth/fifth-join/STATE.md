@@ -1,5 +1,88 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 20: STATE (kept current at every push; FIFTH JOIN 19's and earlier sections below are left as they were)
+
+Seat: FIFTH JOIN 20, a joiner (SECURITY CLASS) of the TWENTY-FOURTH chair (session_01ACmDYWor3EuP2bx3xG75fL). Session:
+session_01ACmDYXWuLZyfEQAqvpNjoZ. Seated 2026-12-20 by the chair's order of 18:54 UTC at the lane's tip
+`1658498e0d2da085bc1149a57f785071ed2b4f67` (checkout equal, read by name; no newer commit); start file
+`prompts/START-SUCCESSOR.txt` on the record at `b17e84601d81`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
+track), AA-17 point 2 and AA-18 point 7 (4). This seat merges and reads; it writes no cure, takes no picture and moves no word.
+
+## THE NEXT MERGE, TWO LANES (the chair's order of 18:54 UTC on 2026-12-20): made upon `1658498e0d2da085bc1149a57f785071ed2b4f67`
+
+Each `git merge-base --all` printed one ancestor (step 1: `1fd415e073a8`, the town editor's sha merged before; step 2:
+`c592f04995ce`, the spelling lane's sha merged before), on a full clone.
+
+| n | lane | sha merged | merge commit | tree | meetings |
+|---|---|---|---|---|---|
+| (1) | `lane/editor-out-2026-12-20` (EDITOR OUT 1, stage one) | `918bfb8d1bf4` | `b8ef93b6511f` | `447134268b6d` | ONE, as ruled |
+| (2) | `lane/fixes-2-2026-12-19` (SPELLING 5) | `9c717e3230e5` | `0647ea485ff0` | `ea05b3a8c21c` | NONE |
+
+THE ONE MEETING: `src/components/SettlementDetail.jsx`, the line that sets `editMode`; settled by the chair: the editor lane's
+side taken whole (its comment line and `const editMode             = false;` as at `918bfb8d1bf4`), nothing else. EACH TREE
+EQUALS THE CHAIR'S TRIAL: after step (1) `447134268b6de218f497c8b707eb03cf4ad6654a`; after step (2)
+`ea05b3a8c21c9a092cfb52f479ea6f64e330cfc6`, the merged tree before this STATE.
+
+38 files against the lane's tip. THE GUARDED PATHS (`git diff --stat` against `1658498e0d2d` on `tests/security`, `supabase`,
+`src/components/auth`, `src/components/AuthModal.jsx`): NONE.
+
+THE ONE SECURITY RUN, `tests/security` whole in three shards, `--maxWorkers=1`, one at a time, through
+`sh scripts/gate-tail.sh`, on this machine (18:57 to 20:42 UTC); shards 2 and 3 were ALSO run by the chair on its own
+machine on the identical tree `ea05b3a8c21c` (19:28 to 19:54 UTC), with the same counts, as at the day's last merge.
+Shard 1: 99 files, 1,180 cases, 1,178 passed; red LL-12 of `ledgerLeakCriminalIncome` and `playerFilesAtRest` (f): BOTH
+STAY RED. Shard 2: 99 files, 1,120 cases, 1,119 passed; red the pin of `houseDescReadCensus` (21 against 19): STAYS RED.
+Shard 3: 98 files, 1,398 cases, 1,397 passed, 1 skipped, none red. NO NEW RED; no file lost. The two errors printed after a
+shard's teardown (`src/lib/blotReach.js`, `src/lib/blotDeal.js`) are the known ones (AA-17 point 6).
+
+`npm run lint` exit 0 (0 errors, 66 warnings). `npm run build` exit 0.
+
+THE FIRST PAINT (the js and css files `dist/index.html` names, raw bytes summed, 9 files each), each copy built here by its
+sha: the combined copy `423a5ad83139` 1,349,859 (equal to FIFTH JOIN 19's figure); the merged tree 1,348,268. THE MERGED
+TREE IS 1,591 BYTES SMALLER: no rise, nothing to sign.
+
+THE SIGN-IN'S TWO BROWSER CASES on the merged tree's e2e build (the container's chromium, a scratch config outside the
+repository with the local-data and the configured dev servers, one worker, traces off): `e2e/signin-boxes.spec.js` and
+`e2e/signin-one-container.spec.js`, 100 of 100.
+
+BY NAME, one worker: `tests/ui/dossier.smoke.test.jsx`, `tests/security/searchResultsAsPage.test.jsx` (the search's
+guarantee), and the lanes' own case files outside `tests/security` added or changed by their named shas (the editor lane:
+`actionsPanelRelocation`, `chronicleEditGate`, `editorOut`, `libraryDetailNoApplyRegenerate`, `lookPanelsEditFace`,
+`narrativeArchivePanel`, `nextActionRailNarrateGate`, `provenanceEditGate`, `settlementWorkbench`,
+`settlementWorkbenchMount`, `workbenchProseEditor`; the spelling lane: `pdfCureRoutes3`, `goodNamesPrinted`,
+`chainStateThreeSurfaces`, `goodNamesPrintedJournal`, `goodNamesPrintedPdf`): 18 files, 205 of 206; the one red in (c) below.
+The editor lane's browser files: `e2e/editor-out.spec.js` and `e2e/edit-mode-verbs-in-the-box.spec.js` green;
+`e2e/town-adding-actions.spec.js` 8 of 9, (a) below.
+
+## FOR THE LIST TO FIX AFTERWARDS (the next merge; ruled by the chair at 21:24 UTC on 2026-12-20, none cured here)
+
+- (a) `e2e/town-adding-actions.spec.js` > "at 390 by 844 no adding action is drawn on any of the four pages": red on the merged
+  tree (line 160) AND on the combined copy `423a5ad83139` (line 155, 8 of 9 there); green on the editor lane's own sha
+  `918bfb8d1bf4` (9 of 9), whose base predates the phone work. OLD, not brought by this merge (the chair's ruling).
+- (b) `tests/pdf/tradeListsThreeSurfaces.test.jsx` > "the guard town: where the three already agreed every pill still prints on
+  every surface (r2r-city-0)": green on the combined copy, RED on the merged tree and on the spelling lane's own sha
+  `9c717e3230e5` (4 of 5 each). Brought by step (2). The town's Economics tab prints its local pills in the stored form while
+  the PDF prints the British form. RULED BY THE CHAIR: a CURE OF THE TAB'S LOCAL PILLS, owed to the spelling lane's successor,
+  NOT a re-aim; the case stays as it is and stays red until that cure.
+- (c) `tests/components/pdfCureRoutes3.test.jsx` > "the players' surface is the one that hands the rail a record: the public
+  band hands the served record, no owner mount hands one": red on the merged tree, on the spelling lane's own sha and on the
+  combined copy. OLD.
+
+## RESUME PLAN (FIFTH JOIN 20; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. A FULL clone (`git rev-parse --is-shallow-repository` prints false; else `git fetch --unshallow origin`), `npm ci`. Read the
+   five COMMON files and the chair's file `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on
+   `lane/chair-2026-11-08`.
+2. PUSHED: the next merge (above) with its one security run, lint, build, first paint, the sign-in's browser cases and the
+   named files.
+3. OWED, at the chair's word (given at 21:24 UTC): THE WHOLE SUITE on the merged tree, `npx vitest run --shard=k/8`, k from 1
+   to 8, one shard at a time, each through `sh scripts/gate-tail.sh`; each shard's reds sorted by name against the combined
+   copy `423a5ad83139` (red there too: old; else new, for the list, cured by no one in this seat), written here shard by
+   shard. RUN SO FAR: none. NEXT: shard 1 of 8. Known by the chair's own trial as red on `423a5ad83139` already:
+   `voiceMechanics`, `defencePrinted`, `terrainReaderRouting` (2), `lifecycleRoundTrip` (2), `personRenameHeldForms`,
+   `titleKeyDoor127`.
+4. THE METHOD: as FIFTH JOIN 19's RESUME PLAN point 6; push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`,
+   never forced, no pull request; the shas to the chair.
+
 # FIFTH JOIN 19: STATE (kept current at every push; FIFTH JOIN 18's and earlier sections below are left as they were)
 
 Seat: FIFTH JOIN 19, a joiner (SECURITY CLASS) of the TWENTY-FOURTH chair (session_01ACmDYWor3EuP2bx3xG75fL). Session:
