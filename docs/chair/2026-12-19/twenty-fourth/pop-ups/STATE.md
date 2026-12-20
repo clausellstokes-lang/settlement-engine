@@ -4,12 +4,26 @@ Seat: POP-UPS 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx
 of it is the start file (filed by the chair as `seats/SEAT-POP-UPS-1.txt`). Base:
 `423a5ad83139913a15e21a9d7e52449c5321759e` (the combined copy), checked clean at seating.
 
-## WHERE IT STANDS (written 19:30 UTC on 2026-12-20)
+## WHERE IT STANDS (written 19:54 UTC on 2026-12-20)
 
-UNIT 0, THE MEASURE (M-POP), is below and pushed alone. NOTHING IS BUILT. The turn ended with one message to the
-chair; the next step is the chair's ruling, which reads this table against its own.
+UNIT 0 (M-POP) pushed at `305d7028`. THE CHAIR'S RULING of 19:43 UTC (by message): the owner signed everything at 19:28:49
+UTC ("I pre-sign everything and sign everything now"), so a case that pins a pop-up's presence is re-aimed by the seat in
+the unit's own commit and listed below; Q22 to Q24 are the town lane's; menus and drop lists are controls and stay; the
+sync, stale-deploy and signed-out notices become a line in the page's flow at the top of the main column; the two
+Filters sheets become a row that unfolds under the Filters control at a phone's width; the undo history is (9); none of
+the paper lane's three repairs is taken; the dark ones are left as they stand (the cleanup list); order (2), (3), (7),
+(5), (4), (6), (8) last. Start before the merge in files that neither `918bfb8d` nor `9c717e32` changes; take the plain
+merge of the combined copy's next tip at the sha the chair names BEFORE the first commit touching any file they change.
+
+UNIT (2), FIRST PART, BUILT: Q14 (the bookmark's "Regenerate the narrative?") and Q15 (the editing page's "Leave this
+edit?") are asked in the pressed line's place. Q1 (`GenerateWizard.jsx`, changed by `9c717e32`) WAITS FOR THE MERGE.
 
 ## RESUME PLAN (for a successor on another account)
+
+NOW: unit (2)'s first part is pushed (Q14, Q15). NEXT: wait for the chair to name the combined copy's next tip; merge it
+plainly; then Q1 (`src/components/GenerateWizard.jsx:635`, "Leave this draft?") by the same primitive
+(`src/components/primitives/InPlaceQuestion.jsx`), red first in `tests/ui/questionsInPlace.test.jsx`, a browser case in
+`e2e/questions-in-place.spec.js`; then units (3), (7), (5), (4), (6), (8) by the ruling above.
 
 1. Fetch `lane/pop-ups-2026-12-20`; its tip must be the commit that carries this file. Read COMMON (twentieth, then
    twenty-first to twenty-fourth), the seat file `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-POP-UPS-1.txt` on the
@@ -177,13 +191,54 @@ NOT POP-UPS, counted out: `App.jsx:861` (the corner's Back to top and Jump to bo
 6. Dark items with no live opener (Q9, Q10, Q11, Q21, N8, S5, $11, the action band's drawer mount): left as they
    stand, built over by nothing.
 
+## UNIT (2), FIRST PART: WHAT WAS BUILT
+
+- NEW `src/components/primitives/InPlaceQuestion.jsx` and its sheet `src/styles/inPlaceQuestion.css`: the question drawn
+  in the page's flow (`role="group"`, `data-question`), its title, body and two answers as the shared dialog's props; the
+  writing mark on the first answer at opening; Escape answers as the first answer; the mark back on the line after.
+- `src/components/organic/DossierRail.jsx` (a file several lanes meet; fewest lines): a line handed `ask` draws the
+  question in its place, in the copy that shows (the box, or the row's menu); asking unfolds the actions and opens the
+  row's menu; "Regenerate the narrative?" is handed to its own line (`regenerate` or `edit-regenerate`) instead of the
+  dialog; `useHandRailActions` returns whether a bookmark holds the page. The `<DossierRail` call and
+  `OutputContainer.jsx` are not touched.
+- `src/components/editKit/EditingPage.jsx`: "Leave this edit?" is handed to the Cancel line as `ask` (from Cancel, the
+  site's navigation and the browser's Back alike); where no bookmark holds the page it is asked at the page's head.
+- WORDS: none changed. Title, body and both answers letter for letter; each answer does what it did.
+- RED FIRST: `tests/ui/questionsInPlace.test.jsx` 4 of 4 red on the base (a dialog stood; `ask` unknown); green after.
+  PLANT: the bookmark's in-place drawing disabled, 4 of 4 red; taken out, sha256 equal.
+- BROWSER: `e2e/questions-in-place.spec.js`, 4 of 4 green at 1440x900 and 820x1180 (scratch config outside the tree,
+  the container's browser, traces off): no dialog, nothing modal, the point at the question's centre is the question's.
+- RUN BY NAME, green: the file above, `tests/ui/dossierRailLive.test.jsx`, `tests/components/editKitPage.test.jsx`,
+  `tests/security/editKitPage.test.jsx`, `tests/ui/dossier.smoke.test.jsx`, `tests/ui/a11y.audit.test.jsx`,
+  `tests/ui/dialogExit.test.jsx`, `tests/lint/dialogExit.walker.test.js`,
+  `tests/components/libraryDetailNoApplyRegenerate.test.js`, `tests/security/editTabsBookmarkActions.test.jsx`,
+  `tests/components/editKitBookmarkLine.test.jsx` (113 cases). RED ON THE BASE TOO, NOT THIS UNIT'S (run on a clean
+  worktree of `423a5ad8`): `tests/components/phoneChromeFloor.census.test.js` (2 cases),
+  `tests/ui/dossierFrameSwitch.test.jsx` (2), `tests/ui/editModeVerbsInTheBox.test.jsx` (the host case, 1).
+
+## RE-AIMED BY THE SEAT (the owner's signing of 19:28:49 UTC, the chair's ruling (A))
+
+- `tests/ui/dossierRailLive.test.jsx` THE CONFIRM (E-84 point 3) and EACH ACTS AS LIVE: OLD, the question read from a
+  dialog (`[role="dialog"], [role="alertdialog"]`), its close door "Close" read with it. NEW, the question read where it
+  stands (a dialog, or `[data-question]` in the line's place) by its title, body and two answers, the dialog's close door
+  not read on either side. KEPT: the bookmark's question equals the live panel's word for word; every press calls what the
+  live press calls, as often.
+- `tests/components/libraryDetailNoApplyRegenerate.test.js` the other verbs stay: OLD, DossierRail's source matches
+  `/confirmLabel="Regenerate"/`. NEW, it matches `/confirmLabel: 'Regenerate'/` (the answer handed as the question's
+  prop). KEPT: the bookmark's answer is "Regenerate".
+
 ## SIGNED BY THE SEAT (N-96)
 
 None.
 
 ## CHOICES MADE, FOR STRIKING
 
-None.
+- The dialog's third control, its close door "Close", is not drawn with a question asked in place: the two answers stand,
+  and Escape answers as the first.
+- At a phone's width the bookmark's Regenerate line asks in its place in the row's "Actions" menu, as at the tablet (it
+  was the dialog there too); nothing else of the phone's page changes.
+- The question's look: the title in the strong ink, bold; the body in the body ink; the two answers the house's buttons;
+  no box, no edge, no fill (`src/styles/inPlaceQuestion.css`).
 
 ## FOR THE OWNER'S SIGNING
 

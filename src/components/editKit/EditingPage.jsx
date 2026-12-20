@@ -9,7 +9,7 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../../styles/editKit.css';
@@ -201,11 +201,17 @@ export default function EditingPage({ address }) {
   const latest = useRef({ onSave, onCancel });
   useLayoutEffect(() => { latest.current = { onSave, onCancel }; });
   const stands = !!kit.owner && !!frame;
+  // THE LEAVE QUESTION, ASKED IN PLACE (POP-UPS 1, unit (2)): in the Cancel line's place, its words and its two answers as before
+  const ask = asking ? {
+    tone: 'warning', title: PAGE_WORDS.leaveTitle, body: PAGE_WORDS.leaveBody, cancelLabel: PAGE_WORDS.keep, confirmLabel: PAGE_WORDS.discard,
+    onCancel: () => setAsking(null),
+    onConfirm: () => { const go = asking; setAsking(null); changedRef.current = false; clearGuard.current(); go?.(); },
+  } : null;
   const acts = useMemo(() => (stands ? [
     { id: 'ek-page-save', words: saving ? PAGE_WORDS.saving : PAGE_WORDS.save, onAction: () => latest.current.onSave(), disabled: saving },
-    { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving },
-  ] : null), [stands, saving]);
-  useHandRailActions(acts);
+    { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving, ask },
+  ] : null), [stands, saving, asking]); // eslint-disable-line react-hooks/exhaustive-deps
+  const inRail = useHandRailActions(acts);
 
   if (!stands) return null;
   const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || frame.heading;
@@ -216,6 +222,7 @@ export default function EditingPage({ address }) {
           <span className="ek-page__state">{PAGE_WORDS.editing}</span>
         </div>
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
+        {ask && !inRail && <InPlaceQuestion {...ask} />}
         <h2 className="ek-page__heading">{frame.heading}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
@@ -267,10 +274,6 @@ export default function EditingPage({ address }) {
         </div>
         <div className="ek-page__room" aria-hidden="true" />
       </div>
-      <ConfirmDialog open={!!asking} tone="warning" title={PAGE_WORDS.leaveTitle} body={PAGE_WORDS.leaveBody}
-        cancelLabel={PAGE_WORDS.keep} confirmLabel={PAGE_WORDS.discard}
-        onCancel={() => setAsking(null)}
-        onConfirm={() => { const go = asking; setAsking(null); changedRef.current = false; clearGuard.current(); go?.(); }} />
     </Surface>
   );
 }
