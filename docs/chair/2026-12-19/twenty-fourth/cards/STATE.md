@@ -821,3 +821,10 @@ browser opens without the server is the question before an account's deletion (D
   reply (two lines, each a pale ground and a side bar). Cases by name (`recoveryQuestionsLoadFailed`,
   `accountRecoveryQuestionsSection`, `deepCraftKillList`, `contrast`): 108, red only `deepCraftKillList` borderRadius and
   boxShadow, as on the base file. NOT WALKED (a server's reply).
+- `AccountSeatTransferPanel.jsx` (a founder's seat, its price and credits): its note (the one piece that draws the transfer's
+  error and its reply; a side bar of the tone's colour). The bar's colour was its own (`accent`), now unused and taken out with
+  its import name (`SECOND`); the note's ink (`color`), role and live region unchanged. Cases by name (the files that name it:
+  `accountSeatTransferPanelSilent`, `launchLock.account`, `launchControlsHidden.account`, `accountSeatTransferPanelNote`, and the
+  rest): 305 with the pin, all green after; the full set beside the kill list and contrast, 397, red only `deepCraftKillList`
+  borderRadius and boxShadow. ONE FLAKE SEEN ON THE BASE FILE: `accountSeatTransferPanelSilent` "both switches off" red once,
+  green twice on re-run, not this file's change. NOT WALKED (a server's reply).

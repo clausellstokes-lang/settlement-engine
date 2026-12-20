@@ -20,7 +20,7 @@ import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { t } from '../../copy/index.js';
 
 const INCOMING_ACTIONABLE = ['initiated', 'nominee_verified', 'awaiting_payment'];
@@ -63,13 +63,12 @@ export function noteAria(tone) {
 
 function Note({ children, tone = 'muted' }) {
   const color = tone === 'danger' ? swatch.danger : tone === 'success' ? swatch.success : MUTED;
-  const accent = tone === 'danger' ? swatch.danger : SECOND;
   const aria = noteAria(tone);
   return (
     <div
       role={aria.role}
       aria-live={aria['aria-live']}
-      style={{ paddingLeft: SP.md, borderLeft: `3px solid ${accent}`, fontSize: FS['14'], color, marginTop: SP.sm, lineHeight: 1.55 }}
+      style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color, marginTop: SP.sm, lineHeight: 1.55 }}
     >
       {children}
     </div>
