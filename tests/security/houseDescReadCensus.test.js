@@ -38,6 +38,7 @@ const CENSUS = Object.freeze({
   'src/components/primitives/InstitutionCard.jsx .oneLiner': { count: 2, why: 'the popover prints the profile\'s line, which the shared reader chose' },
   // ── APART, WITH ITS REASON ──
   'src/components/primitives/InstitutionLink.jsx deriveInstitutionProfile': { count: 1, why: 'the trigger\'s honesty gate reads the contributions alone and prints no line' },
+  'src/components/townPages/TownAddingPage.jsx institutionDescShown': { count: 1, why: 'the adding page (TOWN PAGES 1) prints a catalogue institution\'s description for the maker alone (audience owner), through the shared reader; drawn only on the maker\'s own page in Edit mode' },
   'src/components/new/tabs/DefenseTab.jsx institutionDescShown': { count: 1, why: 'the defence copy of a house prints its own line or none, never the one-liner; the veil strips a hidden line from the copy' },
   'src/components/new/tabs/DefenseTab.jsx BARE': { count: 2, why: 'the same row: the gate on the copy\'s own line' },
   'src/domain/display/printRecord.js institutionDescShown': { count: 2, why: 'the whole-document record (the PDF, the owner\'s search) re-answers stored lines; the PDF has no players\' version' },

@@ -40,6 +40,7 @@ const { titleForHolder } = await import('../../../src/data/holderTitleForms.js')
 const { heldCardLine } = await import('../../../src/data/people/personMention.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { TOWN_SPECS, frozenSave } = await import('./townEditTowns.js');
+const { applyDrawnAdd } = await import('./drawnAdd.js');
 const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
 
 /** @type {any} */
@@ -64,7 +65,7 @@ describe('town editor: add a person, choice 14 bounded', () => {
   test('(a) a re-birth keeps the typed name, the role and the institution the maker gave', () => {
     births.force = heldLine; births.forceFirstOnly = true; births.count = 0;
     const change = { kind: 'add-person', role: face, institution: house.name, name: 'Hilde Brook' };
-    const result = applyTownChange(frozenSave(s), change);
+    const result = applyDrawnAdd(frozenSave(s), change); // MOVED (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, (PB)): the door's add is blank; the drawn birth (an institution's face) holds this case, drawnAdd.js
     births.force = null; births.forceFirstOnly = false;
     expect(result.ok, result.code).toBe(true);
     expect(births.count, 'the first birth clashed, so a second was drawn').toBeGreaterThanOrEqual(2);
@@ -78,7 +79,7 @@ describe('town editor: add a person, choice 14 bounded', () => {
 
   test('(b) where every try repeats a line, the add stands and `left` lists the newcomer by address', () => {
     births.force = heldLine; births.forceFirstOnly = false; births.count = 0;
-    const result = applyTownChange(frozenSave(s), { kind: 'add-person', role: face, institution: house.name });
+    const result = applyDrawnAdd(frozenSave(s), { kind: 'add-person', role: face, institution: house.name }); // MOVED (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, (PB)): the door's add is blank; the drawn birth (an institution's face) holds this case, drawnAdd.js
     const tries = births.count;
     births.force = null;
     expect(result.ok, result.code).toBe(true);

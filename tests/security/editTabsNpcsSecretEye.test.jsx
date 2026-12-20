@@ -94,6 +94,7 @@ const PLACES = Object.freeze({
   'src/components/settlement/eventComposer/editSeed.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
   'src/components/settlement/eventComposer/buildEvent.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
   'src/components/editKit/editKitState.js': 'the kit\'s switch as drawn: which people hold a secret, read to draw "Hide all secrets"; prints nothing',
+  'src/components/townPages/TownPersonPage.jsx': 'a person\'s editing page: the secret\'s line, the maker\'s own saved page alone (drawn only where the adding pages\' door stands, in Edit mode), THE CHAIR\'s yes of 17:47 UTC on 2026-12-19',
 });
 
 describe('the census of the places that read a person\'s secret', () => {

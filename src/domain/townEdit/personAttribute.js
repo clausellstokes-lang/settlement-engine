@@ -26,7 +26,8 @@
  * every attribute of `PERSON_ATTRIBUTES` is built. The standing and the title are the engine's working (`ENGINE_WORKED`),
  * answered `engine_worked` (TOWN PEOPLE 6, the town chair's ruling).
  *
- * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `engine_worked`, `not_built`, `unknown_part` (a goal's part that is
+ * REFUSALS (the maker's words, `typed`): `bad_words`, `words_too_long` (detail: the line's bound), `words_refused`, `not_an_option`
+ * (an attribute with no line of words). REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `engine_worked`, `not_built`, `unknown_part` (a goal's part that is
  * neither 'short' nor 'long', or a temperament's that is neither 'temperament' nor 'flaw'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
  * the maker is left with typed words), `no_seed`; for a typed name, the add's own: `bad_name`, `name_too_long` (detail:
  * TYPED_NAME_MAX), `name_refused` (the civility guard), `name_taken`.
@@ -51,9 +52,10 @@ import { generatePressureSentence } from '../../generators/narrativeGenerator.js
 import { allegianceOf } from '../people/allegiance.js';
 import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
 import { wholeNameTest } from './removePerson.js';
-import { FORMAT_CLASS, TYPED_NAME_MAX } from './addPerson.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from './typedWords.js';
+// the name's pool, under this module's name as before
+export { namePoolOf } from './typedWords.js';
 import { checkCivility } from '../../lib/civility.js';
-import { NAMING_DATA } from '../../data/namingData.js';
 import { applyPersonRename } from '../factionRename.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
@@ -78,6 +80,16 @@ export const PERSON_ATTRIBUTES = Object.freeze(['name', 'temperament', 'secret',
  * read-only; the lister and the kind answer `engine_worked`, as `never_offered` answers the looks.
  */
 export const ENGINE_WORKED = Object.freeze(['standing', 'title']);
+/**
+ * THE MAKER'S OWN WORDS ((PT), the twenty-third chair's ruling of 17:05 UTC, re-ruled on the owner's word of about 17:39 UTC
+ * on 2026-12-19): `{ kind: 'set-person-attribute', id, attribute, part?, typed }` writes the maker's words on the line of one
+ * of these attributes. Words equal to an option offered there are that option, the engine's own, with all that follows
+ * from it; other words are printed as written and read by nothing downstream, under the guard a typed name passes
+ * (addPerson.js :: typedWords, the line's bound never cutting an option); empty words empty the line.
+ */
+export const TYPED_ATTRIBUTES = Object.freeze(['temperament', 'secret', 'presentation', 'hook', 'goal']);
+/** The options that need a known role (a typed role's card has no category): not offered under a typed role. */
+const NEEDS_A_ROLE = Object.freeze(['hook', 'presentation', 'secret']);
 /** What is never offered (X-48): how a person looks, talks or fidgets. */
 export const NEVER_OFFERED = Object.freeze(['looks', 'physical', 'age', 'build', 'feature', 'clothes', 'tell', 'speech']);
 
@@ -387,32 +399,6 @@ function traitDealingOf(settlement, card, personality) {
 
 /** A person's name without the display pass's qualifier. @param {unknown} n */
 const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
-/** The share of a culture's family names a town of each size draws from (`npcGenerator.js :: pickFirst`, as it slices). */
-const SURNAME_SHARE = Object.freeze(/** @type {Record<string, number>} */ ({ thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }));
-
-/**
- * THE NAME'S POOL: the names the simulator draws a person's from (`npcGenerator.js :: pickFirst`): the culture's given
- * names for the person's gender with the culture's family names as the town's size slices them; a 'mixed' town's every
- * culture (the simulator picks one by a draw). Drawing nothing. @param {Rec} settlement @param {Rec} card @returns {string[]}
- */
-export function namePoolOf(settlement, card) {
-  const data = /** @type {Record<string, { maleNames?: string[], femaleNames?: string[], surnames?: string[] }>} */ (/** @type {unknown} */ (NAMING_DATA));
-  const culture = String(rec(settlement.config).culture || 'germanic');
-  const usable = Object.keys(data).filter((k) => Array.isArray(data[k].maleNames) && Array.isArray(data[k].femaleNames) && Array.isArray(data[k].surnames));
-  const cultures = culture === 'mixed' ? usable : [data[culture] ? culture : 'germanic'];
-  const share = SURNAME_SHARE[String(settlement.tier)] || 0.6;
-  /** @type {Set<string>} */
-  const out = new Set();
-  for (const c of cultures) {
-    const d = data[c];
-    const given = (card.gender === 'female' ? d.femaleNames : d.maleNames) || [];
-    const all = d.surnames || [];
-    const family = all.slice(0, Math.max(3, Math.round(all.length * share)));
-    for (const g of given) for (const f of family) out.add(`${g} ${f}`);
-  }
-  return [...out];
-}
-
 /** THE NAME'S OPTIONS: the pool, none another person carries, the person's own left out. @param {Rec} settlement @param {Rec} card */
 function nameOptions(settlement, card) {
   const carried = new Set(list(settlement.npcs).map((p) => bareName(p.name)));
@@ -536,6 +522,7 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   if (word === 'goal' && !GOAL_PARTS.includes(/** @type {string} */ (part))) return { ok: false, code: 'unknown_part' };
   if (word === 'temperament' && !Object.hasOwn(TEMPERAMENT_PARTS, String(part))) return { ok: false, code: 'unknown_part' };
   const o = word === 'goal' || word === 'temperament' ? { part } : {};
+  if (NEEDS_A_ROLE.includes(word) && !text(card.category)) return { ok: true, options: [], current: currentOf(word, card, o, rec(settlement)) };
   if (word === 'presentation') {
     const { pool, rows } = presentationRows(rec(settlement), card);
     return { ok: true, options: rows.map((r) => r.impression), current: currentOf(word, card, o, rec(settlement)), rows, pool };
@@ -559,6 +546,17 @@ function apply(settlement, change) {
   const attribute = String(change.attribute);
   const id = String(change.id);
   const options = 'options' in listed ? listed.options : [];
+  if (change.typed !== undefined) {
+    if (!TYPED_ATTRIBUTES.includes(attribute)) return { ok: false, code: 'not_an_option' };
+    const raw = typeof change.typed === 'string' ? change.typed : '';
+    const asOption = raw.trim().replace(/ {2,}/g, ' ');
+    // a pool option left as chosen stays the engine's own option
+    if (asOption && options.includes(asOption)) {
+      const { typed: _typed, ...picked } = change;
+      return apply(settlement, { ...picked, value: asOption });
+    }
+    return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), options), raw);
+  }
   const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
   const base = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id);
   let value;
@@ -584,7 +582,8 @@ function apply(settlement, change) {
   // a very rare secret is read beside the hook and the wants (rareSecrets.js): asked again after the change
   const rare = rareRowOf(card.secret);
   if (attribute === 'hook') {
-    card.plotHooks = [value];
+    // the hook the line shows (the first) replaced, the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
+    card.plotHooks = [value, ...(Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [])];
     delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'plotHooks', cause: 'attribute_set' });
   }
   if (attribute === 'presentation') {
@@ -760,6 +759,54 @@ function apply(settlement, change) {
     if (!standing[row.family].some((r) => r.key === row.row.key)) left.push({ thing: { kind: 'person', id: who }, cause: 'secret_unfit' });
   }
   return { ok: true, settlement, delta, left };
+}
+
+/** A line's key in TYPED_BOUNDS. @param {string} attribute @param {unknown} part */
+const lineOf = (attribute, part) => (attribute === 'temperament' ? (part === 'flaw' ? 'flaw' : 'temperament') : attribute === 'goal' ? (part === 'long' ? 'goal-long' : 'goal-short') : attribute);
+
+/**
+ * THE MAKER'S WORDS WRITTEN ((PT)): each at the place its attribute's option is stored (the temperament and the flaw in the
+ * personality, a goal's part in the goal with that part's intent taken away, the secret's words with nothing beside them, the
+ * presentation's first line, the one hook); nothing below is dealt again. Empty words empty the place.
+ * @param {Rec} settlement @param {Rec} change @param {string} attribute @param {string} id @param {number} bound @param {string} raw
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
+ */
+function writeTyped(settlement, change, attribute, id, bound, raw) {
+  const guarded = typedWords(raw, bound);
+  if ('code' in guarded) return 'detail' in guarded ? { ok: false, code: guarded.code, detail: guarded.detail } : { ok: false, code: guarded.code };
+  const words = guarded.words;
+  const card = /** @type {Rec} */ (list(settlement.npcs).find((p) => String(p.id) === id));
+  /** @type {string} */
+  let field = attribute;
+  if (attribute === 'temperament') {
+    field = 'personality';
+    const key = TEMPERAMENT_PARTS[change.part === 'flaw' ? 'flaw' : 'temperament'];
+    const personality = { ...rec(card.personality), [key]: words };
+    if (!words) delete personality[key];
+    card.personality = personality;
+  } else if (attribute === 'goal') {
+    const part = change.part === 'long' ? 'long' : 'short';
+    const intent = { ...rec(rec(card.goal).intent) };
+    delete intent[part];
+    /** @type {Rec} */
+    const goal = { ...rec(card.goal), [part]: words, intent };
+    if (!words) delete goal[part];
+    if (!Object.keys(intent).length) delete goal.intent;
+    card.goal = goal;
+  } else if (attribute === 'secret') {
+    if (words) card.secret = { what: words }; else delete card.secret;
+  } else if (attribute === 'presentation') {
+    /** @type {Rec} */
+    const presentation = { ...rec(card.presentation), impression: words };
+    if (!words) delete presentation.impression;
+    card.presentation = presentation;
+  } else if (attribute === 'hook') {
+    field = 'plotHooks';
+    // only the hook the line shows (the first); the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
+    const rest = Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [];
+    if (words) card.plotHooks = [words, ...rest]; else if (rest.length) card.plotHooks = rest; else delete card.plotHooks;
+  }
+  return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'person', id }, field, cause: 'attribute_typed' }], left: [] };
 }
 
 /**
