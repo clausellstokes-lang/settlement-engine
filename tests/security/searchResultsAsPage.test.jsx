@@ -159,6 +159,8 @@ function resultsOf(f, queries, kind) {
   const out = [];
   for (const q of queries) {
     const { container, unmount } = render(<DossierSearchResults settlement={f.record} query={q} tabs={TABS} publicDossier={f.publicDossier} playerView={f.playerView} onOpenTab={() => {}} />);
+    // (S5 C) every group's rest drawn by its press, so the guarantee holds for the rest as for the first twelve
+    for (const more of [...container.querySelectorAll('.lk-chrome-more button, .lk-chrome-more [role="button"]')]) act(() => { fireEvent.click(more); });
     out.push(...texts(container, `[data-search-object="${kind}"]`));
     unmount();
   }
