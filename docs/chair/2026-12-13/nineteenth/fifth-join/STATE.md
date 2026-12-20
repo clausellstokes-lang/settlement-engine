@@ -104,6 +104,10 @@ Shard 3's red files, all old: `powerKindNameReads`, `createAdvancedCensus` (2), 
 
 ## RESUME PLAN (FIFTH JOIN 20; a successor ON ANOTHER ACCOUNT starts here alone)
 
+STOPPED AT THE CHAIR'S STOP (AA-20 point 4, written 23:24 UTC on 2026-12-20; read on the record at 23:56 UTC, the chair's
+messages reaching this seat only at its turn's end): the whole suite stopped after shard 3 of 8; shard 4 NOT begun. The chair
+calls this merge MERGE 21 (pushed at `2f669b080f53`). FIFTH JOIN 20 CLOSED at this push.
+
 1. A FULL clone (`git rev-parse --is-shallow-repository` prints false; else `git fetch --unshallow origin`), `npm ci`. Read the
    five COMMON files and the chair's file `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on
    `lane/chair-2026-11-08`.
@@ -112,7 +116,7 @@ Shard 3's red files, all old: `powerKindNameReads`, `createAdvancedCensus` (2), 
 3. OWED, at the chair's word (given at 21:24 UTC): THE WHOLE SUITE on the merged tree, `npx vitest run --shard=k/8`, k from 1
    to 8, one shard at a time, each through `sh scripts/gate-tail.sh`; each shard's reds sorted by name against the combined
    copy `423a5ad83139` (red there too: old; else new, for the list, cured by no one in this seat), written here shard by
-   shard, under THE WHOLE SUITE below. RUN SO FAR: shards 1 to 3. NEXT: shard 4 of 8. Known by the chair's own trial as red on `423a5ad83139` already:
+   shard, under THE WHOLE SUITE below. RUN SO FAR: shards 1 to 3, no new red. NEXT: shards 4 to 8 of 8, one at a time, then the browser files the chair names (AA-20 point 5: "the shards left, then the browser files, are its successor's first work"); then the named reds (AA-20 point 13 (1)). Known by the chair's own trial as red on `423a5ad83139` already:
    `voiceMechanics`, `defencePrinted`, `terrainReaderRouting` (2), `lifecycleRoundTrip` (2), `personRenameHeldForms`,
    `titleKeyDoor127`.
 4. THE METHOD: as FIFTH JOIN 19's RESUME PLAN point 6; push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`,
