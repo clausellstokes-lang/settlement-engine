@@ -168,6 +168,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 225 (EDIT MODE 13): a member's chronicle cut by the houses the cut removes (its own test: editModeSharedCopy.pglite.test.js)
       create or replace function public._closed_chronicle_cut(p jsonb, r jsonb, c text[])
         returns jsonb language sql immutable as $$ select p $$;
+      -- 225 ((5), EDIT MODE 16): the houses a removal keeps, laid for the cut alone (its own test: editModeSharedCopy.pglite.test.js)
+      create or replace function public._gone_houses(s public.settlements)
+        returns jsonb language sql stable as $$ select '[]'::jsonb $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is

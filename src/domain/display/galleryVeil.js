@@ -840,7 +840,7 @@ export function applyVeil(publicSettlement, veil) {
   for (const g of groupings) GROUPING_REMOVERS[g](s);
   // THE VEIL ON STRINGS (STYLE-RULINGS-2 B10(a), SW-B7b item 2): a block hidden here drops the
   // rungs the owner's save shipped for it as TEXT, so the owner's later toggle needs no re-save.
-  dropVeiledPublicProse(s, groupings);
+  dropVeiledPublicProse(s, groupings, hiddenHouses);
 
   // VEIL-CURE: a string that names a house hidden whole, in any form the product prints for it, is withheld whole, whatever
   // wrote it (veilWithheld.js :: withholdStringsNamingHiddenHouses); before LL-2, so an edit entry of a withheld field leaves.
@@ -875,11 +875,12 @@ export const VEILED_PUBLIC_PROSE = Object.freeze({
  * Drop the shipped rungs of every hidden block (in place, on applyVeil's own clone). A rung
  * another site aliased (`{'@': site}`) resolves to null once its target is gone, which is the
  * same text hidden; an alias held BY a hidden rung is dropped with it.
- * @param {Rec} s @param {readonly string[]} groupings
+ * @param {Rec} s @param {readonly string[]} groupings @param {readonly Rec[]} [heldHouses] the houses held back whole ((TW), below)
  */
-function dropVeiledPublicProse(s, groupings) {
+function dropVeiledPublicProse(s, groupings, heldHouses = []) {
   const blocks = recAt(recAt(s, 'publicProse') || {}, 'blocks');
   if (!blocks) return;
+  dropHeldHouseLines(s, blocks, heldHouses, houseFormsOf); // (TW): the page twin, veilHeldHouseLines.js
   for (const g of groupings) {
     for (const [site, keys] of Object.entries(VEILED_PUBLIC_PROSE[g] || {})) {
       if (!(site in blocks)) continue;
@@ -1385,6 +1386,7 @@ function withVeilMarksOf(from, to) {
   return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
+import { dropHeldHouseLines } from './veilHeldHouseLines.js'; // (TW): at the end, so no cited line moves
 
 /**
  * VEIL-CURE: every form the product prints for a house: its stored name, its label (the display seam), and the label the

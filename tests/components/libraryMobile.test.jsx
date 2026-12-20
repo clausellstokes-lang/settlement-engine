@@ -24,6 +24,7 @@ import { describe, test, expect, afterEach, beforeAll, afterAll, vi } from 'vite
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
 import BulkActionBar from '../../src/components/settlements/BulkActionBar.jsx';
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
 // ── matchMedia width shim ─────────────────────────────────────────────────────
 const ORIGINAL_INNER_WIDTH = window.innerWidth;
