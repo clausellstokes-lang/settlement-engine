@@ -70,6 +70,21 @@ equal. Its seating message is filed on the chair's record beside SEARCH 4's (`se
   - First paint raw bytes equal (1,325,924).
   - CHOICE FOR STRIKING: the twelve drawn first are the first twelve the page has an entry for (before, a result with no
     entry on its page took a place among the twelve and drew nothing), so N counts only what the press draws.
+- (C) READ WHOLE BY THE CHAIR (10:03 UTC): it stands, with its choice. (D)'s QUESTION RULED (10:03 UTC): way (1), the found
+  service stays as it reads today (the RESUME PLAN below carries the ruling's terms).
+- S5 (D) COMMIT 1 BUILT AND PUSHED (`443f5585eb474fbcb27e744b93509bc2aae08315`, the guarantee's file alone, the field still on
+  the page): "the service reader by the page's own piece is the page's search view, for <reader>" (four readers). For
+  every case: the rows the page lists for the reader's page copy (`serviceEntriesOf` on `f.page`), matched by the field's
+  rule and drawn by the page's own `Service` piece with what its search view hands, equal the rows the search view draws,
+  letter for letter and in number; every service result is one of them; every impact sentence and every category word beside
+  a service result, the Services page whole prints for that reader. Built without the results or their renderers (the index
+  only learns which names were found). COUNTS: 11 cases for each reader; rows compared 101, 101, 103, 101 (the maker, a
+  gallery visitor, a page handed a whole record with the player flag, a shared page as the Gallery mounts it); service
+  results read the same numbers. THE PLANTS, each red alone, the source's sha256 equal after: (i) the renderer hands the row
+  of the record it was handed, not the searched copy's: red for the page handed a whole record with the player flag; (ii)
+  a sentence the page whole does not print, added to a found service: the impact check red for all four readers. The file:
+  59 of 59; with `dossier.smoke` and `searchShowMore` 14 of 14; `e2e/search-results-as-page.spec.js` 4 of 4.
+- SEARCH 5 CLOSES HERE at its context line; COMMIT 2 of (D) is NOT BUILT (the RESUME PLAN's point 3, COMMIT 2).
 - CHOICE FOR STRIKING: the index calls the function the page's own function calls (`servicesShownOf`), not the component's
   `serviceEntriesOf`, so that the domain imports no component file; the rows are the same by construction.
 
@@ -143,7 +158,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
 2. DONE: S3; the measure before S5 (ruled); S5 (A) (read whole by the chair, stands); the 204 bytes placed; (B) measured;
    (C) (read whole by the chair, stands).
 3. NEXT, (D), BY THE CHAIR'S RULING OF 10:03 UTC ON 2026-12-20, its way (1): the found service stays as it reads today.
-   COMMIT 1, `tests/security/searchResultsAsPage.test.jsx` alone, the field still on the page: a NEW service reader BESIDE
+   COMMIT 1 IS BUILT (`443f5585e`, above): what follows is its record. COMMIT 1, `tests/security/searchResultsAsPage.test.jsx` alone, the field still on the page: a NEW service reader BESIDE
    the old one: the rows of `serviceEntriesOf` on the reader's page copy (`f.page`, never the record), the words matched by
    the field's own rule (`b.allServices` whose `text` includes the word), each drawn by the page's own `Service` piece with
    exactly what the page's search view hands (`svc={b.shown(svc)} isCriminal sets settlement impactShown={false}
@@ -154,7 +169,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    that page whole. PLANTS, each red alone, sha256 equal after: (i) the renderer takes a service's row from the record, not
    the searched copy (the equality reds for a veiled reader); (ii) the found form prints a sentence the page whole does not
    ((b) reds). Push; send its full sha and counts (cases, readers, rows compared).
-   COMMIT 2, the source: the Services field leaves `ServicesTab.jsx` (its state, field, hints, its clear control, its
+   COMMIT 2 (THE NEXT STEP), the source: the Services field leaves `ServicesTab.jsx` (its state, field, hints, its clear control, its
    result lines "Not available." and "N results found"; the page prints every row); its sheet lines in
    `organicServicesBill.css` if nothing else reads them; the old reader leaves the guarantee's file; the derived rows'
    case is re-aimed to the new reader. Every other case that types into "Search services" (tests/components/
