@@ -615,8 +615,8 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   `powerKindNameReads`, the same five unlisted files as on the tip.
 
 - THE KIND PUSHED at `9899eb4f0a64b55946c052560560c4eea48925f8`, its sha sent to the chair.
-- THE PAGE AND THE QUILL, BUILT AND HELD IN THE SEAT'S CHECKOUT, NOT PUSHED (the chair's ruling of 19:03 UTC, point 2: the page's Save is
-  pushed only in one commit with the hides' carry). The files: `src/components/townPages/TownPowersPage.jsx` (new: every power of the
+- THE PAGE AND THE QUILL, BUILT AND HELD IN THE SEAT'S CHECKOUT UNTIL THE CARRY WAS RULED (the chair's ruling of 19:03 UTC, point 2: the
+  page's Save is pushed only in one commit with the hides' carry; it is, below). The files: `src/components/townPages/TownPowersPage.jsx` (new: every power of the
   roster, the hidden one too, A to Z, each in its own field as written, `maxLength` 60; Save is one `rename-powers` step with the changed
   fields together, then the save; Cancel; the leave question once; a refusal said in the aside), `src/components/townPages/PowersQuill.jsx`
   (new: the kit's quill, spoken "Rename the powers", drawn where the Backs line's quill is), one route line and one import in
@@ -648,6 +648,34 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   `before` (2 red); `freshShares` reading the raw `before` stays green BY CONSTRUCTION (a rename alone moves no share, so nothing is
   stripped). THE SET BY NAME (the town editor's step cases, the session's, `factionRename`, the backs page, sliders and projection cases,
   the four town pages security cases, the walkers, 60 files, 801): red only in `powerKindNameReads`, the same five files as on the tip.
+
+- THE PAGE WITH ITS SAVE, THE HIDES' CARRY, THE GUARD BEFORE THE DOOR AND THE QUILL, BUILT IN ONE COMMIT (the chair's ruling of 19:24
+  UTC as amended at 19:41 UTC, points 1, 3 and 6; ruled, by message). The page and the quill as listed above, and: the Save asks each new
+  name of the name guard with the row's narrative copy BEFORE the door (`powerNameHeldBy(record, old, new, row.aiData)`, as the library's
+  Edit Names row asks it) and refuses in place on a hold; then the one `rename-powers` step; then THE HIDES FIRST: the row's hides read
+  as they stand at Save, carried over each rename step of the working copy in order (`townPages/renameHides.js :: hidesToCarry`, the veil's
+  own `carryVeilAcrossRename`, each step with its own town before and after), each card address newly closed written through the eye's
+  one door (`setDossierEye`) and awaited, its answer laid on the store's row; a write that fails, or answers no row, REFUSES the Save
+  (`hides_not_carried`), the record unwritten and the working copy kept (a second Save carries again from the row as it then stands);
+  THEN the record. With no hide to carry no eye is written (the browser case, local mode). The quill is drawn by the Backs line's quill's
+  own hook (the town's door mounted, never at a phone's width). The Power tab's rule (m) comment restated (below).
+  CASES: `tests/ui/townPowersPage.test.jsx` (5: the page, a power's name refused, the guard with the narrative copy before the door, the
+  shared page and the players' page and a phone draw no quill, the widths and no door) and `tests/ui/townPowersHides.test.jsx` (5, new: a
+  power hidden by its eye keeps its hide under its new name, the address the served record gives it closed, written before the record; a
+  quarrel it is party to; two renames in one Save; a failed write refuses the Save, no record written, the working copy kept, the refusal
+  said; an eye moved since the page opened kept). PLANTS, each red, sha256 equal: the carry out (5 red), the record before the hides (6),
+  the quarrel skipped (1), a failed write let through (1), the guard before the door off (1); and the page's five of before. THE BROWSER
+  CASE: 2 passed again at 1440 and 820.
+  THE SET BY NAME (the 86 files of before with the two new case files, 88 files, 1,176): red only where the tip is red, case for case
+  (the same 16 cases in 9 files).
+- NAMED FOR THE CHAIR, NOT BUILT: the eye's door takes a card's address (and a person's secret) alone, so a power's FIELD hide (a
+  `field:faction:` address, which the older curate screen could write) is not carried by the page's Save; the store's old rename carried
+  it by a whole write of the hides. Measured, by message.
+- THE WORDS, FOR STRIKING, added: "A hidden power could not be kept hidden under its new name. Nothing was saved. Try again."
+- FOR THE OWNER'S STRIKING (signed by the owner's word of 19:28:49 UTC; the chair reads it): the Power tab's rule (m) comment in
+  `PowerTab.jsx`. OLD: "no quill (rule (m): its name stands everywhere; ...; its share is worked out)." NEW: "no quill on a power (rule
+  (m): its name stands everywhere; ...; its share is worked out), but for THE ONE RENAME QUILL of the roster (TOWN SECOND 7), drawn only
+  where the town's door is mounted, never at a phone's width." The security case G-T2 is unchanged and green.
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -756,13 +784,9 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 ## RESUME PLAN
 
 TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
-RULED 19:03 UTC (section TOWN SECOND 7). THE KIND IS BUILT AND PUSHED (`9899eb4f`). THE PAGE, THE QUILL, THEIR CASES AND THE BROWSER CASE ARE BUILT
-AND HELD UNPUSHED in the seat's checkout (listed in section TOWN SECOND 7, file by file, so a successor can build them again from it). NEXT, ON
-THE CHAIR'S WORD (SECURITY READ 1's reading): the hides' carry with the page's Save in ONE commit; the cure of `powerMoved` as ruled. A successor reads the chair's file for an AA entry newer than AA-17
-that names TOWN SECOND; the ruling may reach it by message alone. THEN, AS RULED: the step kind through the one door
-(`src/domain/townEdit/door.js`), pushed alone first with its cases, red on the tip and green after, with plants; then the page and the
-one quill (desk and tablet); then the browser case at 1440 and 820 through a scratch config outside the tree. STOP if the rename needs
-any change under `src/generators/`, `src/domain/factions/`, `supabase/` or `tests/security/`, or in `galleryVeil.js` or `publicSafe.js`.
+RULED 19:03, 19:24 AND 19:41 UTC (section TOWN SECOND 7). THE KIND (`9899eb4f`), THE FEED'S CURE (`58226d5c`) AND THE PAGE WITH ITS
+SAVE, THE HIDES' CARRY, THE GUARD AND THE QUILL (one commit after it) ARE BUILT AND PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but
+the chair's reading; the field hides of a power are named, not built; (f) the base names are not this lane's.
 
 TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) BUILT AND
 PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run; part (c), the browser case, BUILT AND PUSHED. UNIT 5 IS WHOLE. NEXT: nothing of unit 5; the

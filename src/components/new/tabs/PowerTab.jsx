@@ -168,8 +168,9 @@ function groupSupportByBasis(support) {
 function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = false }) {
   const oneOpen = useOneRowOpen();
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
-  // floats it at the right of the first line), out of it last; no quill (rule (m): its name stands everywhere; its description
-  // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out).
+  // floats it at the right of the first line), out of it last; no quill on a power (rule (m): its name stands everywhere; its description
+  // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out),
+  // but for THE ONE RENAME QUILL of the roster (TOWN SECOND 7), drawn only where the town's door is mounted, never at a phone's width.
   const { editing } = useEditKit();
   if (!roster.length) return null;
   const jumpToPower = (name) => {
@@ -179,6 +180,7 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = 
   return (
     <div className="lk-power-roster" ref={oneOpen}>
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
+        <PowersQuill />{/* TOWN SECOND 7, unit 6: the one quill, on the maker's own page wider than a phone */}
         {(noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement)).map(({ row, at: i }) => {
           if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard key={i} kind="faction" card={row.faction} className="lk-power-row" />;
           const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
@@ -490,3 +492,4 @@ function veiledRulerOf(settlement) {
 }
 import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
+import PowersQuill from '../../townPages/PowersQuill.jsx'; // TOWN SECOND 7, unit 6: the one quill opens the town's powers page; at the end of the file, so no cited line moves
