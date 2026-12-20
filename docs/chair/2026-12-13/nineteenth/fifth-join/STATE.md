@@ -8,6 +8,77 @@ session_01ACmDYaoJfAhPa92C85wkNW. Seated 2026-12-19 by the chair's order of 23:1
 `prompts/START-SUCCESSOR.txt` on the record at `e0b6f71c882a`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
 track), Z-33 to Z-35 and AA-1. This seat merges and reads; it writes no cure, takes no picture and moves no word.
 
+## THE TOWN MERGE, THREE LANES (the chair's order of 01:57 UTC and its rulings of 02:09 UTC, 02:51 UTC and about 04:05 UTC on 2026-12-20; AA-1 point 9, AA-3 points 6 to 9): made upon `c8a56b8eba371f1ec128360069815f864297a644` (merge 21 with its STATE)
+
+Each lane read by name first; each named sha merged, never a tip; each equal to its lane's tip at reading.
+
+A FIRST TRY STOPPED (01:59 UTC): the house's step met in two files (`CatalogTabs.jsx`, `compendiumGrammar.test.jsx`, one
+line each). The meeting was false: this clone was shallow (`git rev-parse --is-shallow-repository` printed true), and
+`git merge-base --all` printed a second, older ancestor (`3dec08d47583`) beside the true one. The merge was aborted, nothing
+settled. After `git fetch --unshallow origin` each step's `git merge-base --all HEAD <sha>` printed exactly the chair's
+ancestors before it was merged.
+
+| n | lane | sha merged | ancestors checked | merge commit | tree, EQUAL to the chair's trial | meetings |
+|---|---|---|---|---|---|---|
+| T (1) | `lane/town-house-2026-12-18` | `792a7dd090e4ec72bb2a290b2ce35a997b1ee56f` | `21c6c501ebfd` | `e62b7c84afd93c7313d93fa4c4fe69057c011a3e` | `75551528172aa3ad4dc7f8a719b84e6294a5bd21` | NONE |
+| T (2) | `lane/town-pages-2026-12-19` | `f55417f997917629eddf7aabc0226f0a44555d44` | `627ea8a07a60`, `c6a8740e11d9`, `a9a4f6122ce7` | `4a37d8e982f0f916dcb099fa06a5d3a70409e361` | `12a144e05c9bc311267048993d8bcd187ad7dde5` | TWO, the ruled ones, settled by the chair's lines (both sides kept): `src/components/OutputContainer.jsx` (the function head: its first line as the combined copy has it, its second as the pages' lane has it); `src/components/organic/DossierRail.jsx` (the SectionList line as the combined copy has it) |
+| T (3) | `lane/town-weight-2026-12-18` | `b958f360e5ebd61e8b77d6a506b9676e0602a9c7` | `f3ae7b029160`, `5781ffbb15d4` | `afa7f4c78a4a6974bdfbd506ed356b62dc6aa73e` | `e1414eea3860766b192bd0f3663493f8494ac52f` | NONE |
+
+THE GUARDED PATHS, `git diff --stat c8a56b8eba37 afa7f4c78a4a` on `tests/security`, `supabase`, `src/components/auth` and
+`src/components/AuthModal.jsx`: EXACTLY THE SIX the chair names, all under `tests/security`: one census row each in
+`editTabsNpcsSecretEye` and `houseDescReadCensus`, and four new case files, `townPagesOneDoor`, `townPagesPersonOneDoor`,
+`townPagesConnectionsReaders.pglite`, `townPagesSecretLineReaders.pglite`. Nothing under `supabase`, nothing of the sign-in.
+
+FIRST, BY NAME, those six: 19 cases, 18 passed; the one red `houseDescReadCensus`'s pinned total (the known one; its figure
+21, merge 21's 20, the pin 19).
+
+THE ONE SECURITY RUN on the tree `e1414eea3860`, `tests/security` whole in three shards, each `--maxWorkers=1`, ONE SHARD
+AT A TIME (02:10 to 03:55 UTC on 2026-12-20); no worker lost:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 98: 96 passed, 2 red | 1,124: 1,122 passed, 2 red | `playerFilesAtRest` 1 (known); `ledgerLeakCriminalIncome` LL-12 1 (ruled, below) |
+| 2/3 | 97: 96 passed, 1 red | 1,137: 1,136 passed, 1 red | `houseDescReadCensus` 1 (known) |
+| 3/3 | 97: 96 passed, 1 skipped | 1,355: 1,354 passed, 1 skipped | none |
+| sum | 292 | 3,616: 3,612 passed, 1 skipped, 3 red | EACH KNOWN OR RULED |
+
+THE REDS, BY NAME:
+- `tests/security/playerFilesAtRest.test.js` (f), the census with its count pin: known, held for the owner.
+- `tests/security/houseDescReadCensus.test.js`, the census's pinned total: known, held for the owner (21 against 19).
+- `tests/security/ledgerLeakCriminalIncome.test.js` > "LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader's
+  own birth > at rest the reader's page serves no row the hidden guild labels (live, the frozen copy, a fresh share)": a
+  stored figure, held for the owner's one signing by the chair's ruling of 02:51 UTC. Old `[24, 16, 13, 10, 7, 6, 5, 5, 5,
+  5, 4]`, new `[31, 19, 12, 11, 10, 9, 8]`.
+
+THE TOWN LANES' OWN CASES: the 52 case files the town merge adds or changes outside `tests/security`: 430 cases, 426
+passed, 4 red, two files, each run alone with one worker on the trees before and after the weight's step. Both RULED for
+the list to fix afterwards (below).
+
+BY NAME AFTER THE MERGE: `npm run lint` exit 0; `npm run build` exit 0. THE FIRST PAINT (the js and css files
+`dist/index.html` names, raw bytes summed; 9 files): merge 21 1,348,683; the town merge 1,348,829: 146 bytes MORE, FOR THE
+OWNER'S ONE SIGNING, no ceiling raised. THE GOLDEN MASTER's rows at the weight's step (the weight's STATE: 50 rows): FOR THE
+OWNER'S ONE SIGNING; not run here, nothing re-recorded. The weight's build guards, `docCounts`, `oneList.walker`,
+`densityCreateBoundary.walker` and `ruinFilterRoster.walker`: known by the chair's list, not run again here.
+
+## FOR THE LIST TO FIX AFTERWARDS (the town merge; the chair's ruling of about 04:05 UTC: the fast track, no case changed)
+
+- `tests/domain/townEdit/weightSeam.test.js` (the pages' lane), GREEN before the weight's step, RED after it: "the seam of
+  weight > two sizes too big: a power of the institution's own, added and listed; the prosperity one step up from the town
+  without it", line 72: expected the delta to contain the weighed add of the own power, received 47 lines without it; and
+  "... > a second add counts no weight twice: the first institution's weight is the rule's for the two, not laid on top of
+  itself", line 101: expected 18, received 20. The seam was built on the weight's first rule. A seat of the town editor
+  measures the seam against the weight's rule as merged, first of all, before anything of it is cured.
+- `tests/ui/townPagesTradeMark.test.jsx` (the pages' lane), RED ALIKE before and after the weight's step (the pages' STATE:
+  not steady): "the trade goods' plus on the maker's own saved page > a town with goods: one plus mark first in the Trade
+  Profile, above the two rolls, named", line 76 (TypeError: cannot read properties of null, reading 'querySelectorAll');
+  "... > a town with no trade: the Trade Profile is drawn for the maker and holds the mark alone", line 91 (TypeError:
+  cannot read properties of null, reading 'querySelector').
+
+## FOR THE NEXT MERGE
+
+- A merger's clone holds the whole history before it merges a lane that left the combined copy long ago; the check is
+  `git merge-base --all HEAD <sha>` against the chair's ancestors before each merge.
+
 ## THE TWENTY-FIRST MERGE, SIX LANES (the chair's order of 23:19 UTC on 2026-12-19; AA-1 point 8): made upon `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20 with FIFTH JOIN 18's STATE alone)
 
 Each lane read by name first (23:21 UTC); each named sha merged, never a tip. The paper's lane and the fixes lane stood
@@ -105,20 +176,18 @@ FOR THE OWNER'S SIGNING: nothing new. The first paint falls by 4 bytes.
 
 ## RESUME PLAN (FIFTH JOIN 19; a successor ON ANOTHER ACCOUNT starts here alone)
 
-1. A full clone, `npm ci`. Read the five COMMON files and the chair's file
+1. A FULL clone (never shallow: `git rev-parse --is-shallow-repository` must print false; else `git fetch --unshallow
+   origin`), `npm ci`. Read the five COMMON files and the chair's file
    `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1 and after) on `lane/chair-2026-11-08`.
-2. PUSHED: merges 15 to 20 (FIFTH JOIN 17's and 18's sections below). PUSHED: THE TWENTY-FIRST MERGE (six lanes,
-   above), its one security run read (the two known reds alone), the four look cases green on the merged tree.
-3. NEXT, at the chair's word by message: THE TOWN MERGE (AA-1 point 9, AA-3 points 6 to 9): the house's lane at
-   `792a7dd090e4`, the pages' at `f55417f99791`, the weight's at `b958f360e5eb`, last, upon this lane's tip, with the
-   chair's settled lines for its two meetings (`src/components/OutputContainer.jsx`,
-   `src/components/organic/DossierRail.jsx`); the merger settles nothing by its own choice. Until the message, nothing
-   of any lane is the merger's. The method as FIFTH JOIN 18's RESUME PLAN gives it, with: ONE SHARD AT A TIME (about 30
-   minutes each on this container, 288 files); the browser cases through a scratch config outside the repository that
-   starts BOTH dev servers the repository's config starts (the local-data one on 5173 and the configured one on 5174,
-   or the sign-in cases cannot reach their pages), run with the tree as the working directory; push by
-   `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the merged tip's full
-   sha to the chair; end the turn.
+2. PUSHED: merges 15 to 21 and THE TOWN MERGE (three lanes, above), each with its one security run read.
+3. NEXT, at the chair's word by message: the merge it names (the paper, the fixes, the spelling, the search, the agreement
+   rows and the list to fix afterwards, at shas the chair names), with its own security run. Until the message, nothing
+   of any lane is the merger's. The method as FIFTH JOIN 18's RESUME PLAN gives it, with: `git merge-base --all` checked
+   against the chair's ancestors before each merge; each tree checked against the chair's trial; ONE SHARD AT A TIME
+   (about 30 minutes each, 292 files); the browser cases through a scratch config outside the repository that starts both
+   dev servers the repository's config starts (5173 and 5174), run with the tree as the working directory; push by
+   `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the shas to the chair;
+   end the turn.
 
 # FIFTH JOIN 18: STATE (kept current at every push; FIFTH JOIN 17's and earlier sections below are left as they were)
 
