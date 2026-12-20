@@ -870,8 +870,14 @@ RULED 19:03, 19:24, 19:41, 20:55, 21:02 AND 21:13 UTC (section TOWN SECOND 7). T
 PAGE WITH ITS SAVE (`c3c01c0f`), NO HIDE LEFT BEHIND (`808a10f4`, superseded), THE AMENDED RULE'S RED CASES (`e3289726`) AND ITS CURE (the
 commit after it) ARE PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading. Named, not built: a fresh read of the
 server's row at Save; the server's part of a rename (a seat of the security class, by message); (f) the base names.
-UNIT 7 (a) BUILT, PUSHED AND READ (`ba8627b4`). UNIT 7 (b) BUILT AND PUSHED (the commit after it). TWO STOPS SENT BY MESSAGE AND AWAITING
-THE CHAIR'S RULING: the security case red since `c3c01c0f`, and unit 7 (c). THE PAGE'S SAVE JOINS THE COMBINED COPY ONLY WITH UNIT 7 (a) TO (c) BUILT and read by the chair and a second
+TOWN SECOND 7 CLOSED at the chair's word of 23:14 UTC (the account's line). FOR A SUCCESSOR ON ANOTHER ACCOUNT, IN ORDER:
+(1) UNIT 7 (a): built at `ba8627b4`, read by the chair: STANDS. (2) UNIT 7 (b): BUILT at `ad6a5ef111c9d5378a0632ba9ce1f027a5ed331d`, its
+cases red first with their plants, every case under `tests/security` red only where `ba8627b4` is red; NOT YET READ by the chair and a
+second reader. (3) ONE CASE UNDER `tests/security`, red since `c3c01c0f` by this lane's page and named to the chair by message, awaits
+the chair's ruling on its cure (outside this lane's files); build nothing for it before that ruling. (4) UNIT 7 (c): LEFT as ordered at
+22:40 UTC; its measure was sent by message and awaits the chair's ruling; build nothing of it before. (5) THE PAGE'S SAVE JOINS THE
+COMBINED COPY ONLY WITH UNIT 7 (a), (b) AND (c) BUILT AND READ by the chair and a second reader. (6) THEN the plain merge of the combined
+tip named below. THE PAGE'S SAVE JOINS THE COMBINED COPY ONLY WITH UNIT 7 (a) TO (c) BUILT and read by the chair and a second
 reader. THE NEXT UNIT AFTER THAT (the chair's word of 21:35 UTC): AFTER THE SECOND READER'S VERDICT ON `0e8964fa`, a PLAIN MERGE of the next combined tip,
 `2f669b080f5314cfabc5b0c053f389409bec07a0` on `lane/fifth-join-2026-12-13` (merge 21: the old paid editor's removal and the spelling lane),
 not taken before that verdict. The page's Save joins the combined copy only with all three rulings built and read (19:24 as amended at
