@@ -63,7 +63,8 @@ function renderContext(settlement) {
 }
 
 /**
- * WHAT EACH PAGE HANDS ITS ENTRIES, for the record the page itself is handed and this reader (THE RESULTS WITHOUT BOXES, the
+ * WHAT EACH PAGE HANDS ITS ENTRIES, for the copy the search searched (the record the page is handed, or its projection where
+ * the search projects) and this reader (THE RESULTS WITHOUT BOXES, the
  * owner's word of about 02:08 UTC on 2026-12-20: a result is drawn exactly as its own page draws that thing). Each is the
  * page's own exported function, called with what the page calls it with; nothing is derived here.
  * @param {Record<string, any>} record  the record the dossier's pages are handed
@@ -114,12 +115,10 @@ const RENDERERS = Object.freeze({
   npc: {
     Component: Person, page: 'lk-people-page',
     props: (o, ctx) => {
-      // the person the search found, from the reader's own copy (a player view's is the public projection), drawn only where
-      // the page draws that person
-      const drawn = ctx.page.people.groups.flatMap((g) => g.members).some((n) => entityIdFor('npc', n, n?.name) === o.id);
-      if (!drawn) return null;
+      const npc = ctx.page.people.groups.flatMap((g) => g.members).find((n) => entityIdFor('npc', n, n?.name) === o.id);
+      if (!npc) return null;
       const { town, reader, names } = ctx.page.people;
-      return { npc: o.raw, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
+      return { npc, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
     },
   },
   // THE RESULTS WITHOUT BOXES (SB2): the Institutions page's own entry (InstitutionsTab.jsx :: House), found among the
@@ -270,7 +269,10 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
   const canAuthor = !!npcProps.canAuthorNpc; // the Institutions page is handed the same word (OutputContainer :: npcAuthoringAllowed)
-  const page = useMemo(() => pageContext(settlement, { publicDossier, playerView, canAuthor }), [settlement, publicDossier, playerView, canAuthor]);
+  // A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: where the search projects (the player flag),
+  // every kind's entry is computed from the search's own copy, never from the record the results were handed.
+  const pageRecord = playerView ? enumeration.settlement : settlement;
+  const page = useMemo(() => pageContext(pageRecord, { publicDossier, playerView, canAuthor }), [pageRecord, publicDossier, playerView, canAuthor]);
   const ctx = { ...baseCtx, page, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
