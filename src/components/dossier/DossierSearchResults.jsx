@@ -253,6 +253,32 @@ function FoundObject({ object, ctx }) {
   );
 }
 
+/** Whether a found object is drawn: its page has an entry for it (FoundObject draws nothing where its builder answers null). */
+const drawnObject = (object, ctx) => !!RENDERERS[object.type]?.props(object, ctx, { open: false, toggle: () => {} });
+
+/**
+ * One group of results under its tab's heading. MORE THAN TWELVE (S5 (C), the twenty-fourth chair's closing of a gap, for the
+ * owner's striking): the first twelve drawn objects stand; where more are drawn, the line under them is a press, "Show N
+ * more", that draws the rest in place (the heading is the way to the tab).
+ * @param {{ group: { tab: string, objects: any[] }, label: string, ctx: any, onOpenTab: (tabId: string) => void }} props
+ */
+function FoundGroup({ group, label, ctx, onOpenTab }) {
+  const [all, setAll] = useState(false);
+  const drawn = group.objects.filter((object) => drawnObject(object, ctx));
+  const more = drawn.length - GROUP_CAP;
+  return (
+    <section className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
+      <SectionHead id={`search-${group.tab}`}><Verb onAction={() => onOpenTab(group.tab)}>{label}</Verb></SectionHead>
+      <div className="lk-chrome-found">
+        {(all ? drawn : drawn.slice(0, GROUP_CAP)).map((object) => (
+          <FoundObject key={object.key} object={object} ctx={ctx} />
+        ))}
+      </div>
+      {more > 0 && !all && <p className="lk-chrome-more"><Verb onAction={() => setAll(true)}>{`Show ${more} more`}</Verb></p>}
+    </section>
+  );
+}
+
 /**
  * @param {{
  *   settlement: object,
@@ -295,21 +321,9 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
       {result.total === 0 && (
         <p className="lk-chrome-none">{`Nothing in this dossier matches "${q}".`}</p>
       )}
-      {result.groups.map((group) => {
-        const label = labelOf(group.tab);
-        const more = group.objects.length - GROUP_CAP;
-        return (
-          <section key={group.tab} className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
-            <SectionHead id={`search-${group.tab}`}><Verb onAction={() => onOpenTab(group.tab)}>{label}</Verb></SectionHead>
-            <div className="lk-chrome-found">
-              {group.objects.slice(0, GROUP_CAP).map((object) => (
-                <FoundObject key={object.key} object={object} ctx={ctx} />
-              ))}
-            </div>
-            {more > 0 && <p className="lk-chrome-more"><Verb onAction={() => onOpenTab(group.tab)}>{`${more} more on ${label}`}</Verb></p>}
-          </section>
-        );
-      })}
+      {result.groups.map((group) => (
+        <FoundGroup key={`${q}:${group.tab}`} group={group} label={labelOf(group.tab)} ctx={ctx} onOpenTab={onOpenTab} />
+      ))}
     </Surface>
   );
 }
