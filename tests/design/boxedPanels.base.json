@@ -97,7 +97,7 @@
  },
  "components/dossier/DossierActionBand.jsx": {
   "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
+  "reason": "dead (CARDS 4: no page draws the band; the saved page mounts the dossier read-only, which skips it, and the Create page's embedded band returns null)"
  },
  "components/dossier/DossierSessionNotices.jsx": {
   "count": 2,
@@ -257,7 +257,7 @@
  },
  "components/new/tabs/UnaffiliatesSection.jsx": {
   "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
+  "reason": "behind a closed door: REALM (CARDS 4: the card draws only for a campaign whose npcConsequencesEnabled is lit; every preset declares it false and only the map's rules dialog lights it)"
  },
  "components/new/tabs/WhoRunsThisTownPanel.jsx": {
   "count": 1,
@@ -281,7 +281,7 @@
  },
  "components/settlement/DeityAssignmentPanel.jsx": {
   "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
+  "reason": "behind a closed door: CUSTOM_CONTENT (CARDS 4: with the door closed the panel draws only for a town that already carries a patron or a cult, which no open road sets; its other mount is the map's)"
  },
  "components/surveyor/surveyorPanelKit.jsx": {
   "count": 2,
