@@ -1,0 +1,100 @@
+EDITOR OUT 1's START FILE (a builder of the twenty-fourth chair: the old paid editor leaves the site; on the fast
+track; a measure first; the text of point 5 of its seating message after the words that open it; written 13:23 UTC on
+2026-12-20)
+
+WHY YOU ARE SEATED. THE OWNER'S WORDS OF 2026-12-20, letter for letter. About 13:00 UTC, with a picture of the maker's
+saved town taken while the paid full editor was open, in which the rows "Last export", "Campaign", "Link a
+Neighbouring Settlement" and "Edit Names" stood above the town's black bar: "Why are those things or boxes above the
+dossier? I want none of those". The chair then showed the owner one picture of everything that editor stacks above a
+town, and named each panel. The owner's word of about 13:18 UTC: "Remove the old paid editor". And the owner's steer
+of about 12:52 UTC, which binds every line you write: "So you've added a lot of things but necessarily requested. That
+also goes against the quiet and simplicity of tve design."
+
+SO NOTHING IS ADDED IN THE EDITOR'S PLACE. No line, no control, no hint, no notice, no word, on any page. The chair
+had offered the owner two lines in the bookmark for two of the editor's tools and has WITHDRAWN them. Where an ability
+would leave the site with the editor, it is NAMED to the chair, who names it to the owner; it is not given a new door
+by you.
+
+WHAT "THE OLD PAID EDITOR" IS. The store's flag `editMode` (`setEditMode` in `src/store/settlementSlice.js`); its
+switch in the bookmark ("Edit Dossier", and "Stop Editing" while it is on); and the stack that
+`src/components/SettlementDetail.jsx` mounts above a saved town's page while the flag is true: the settlement's state
+bar, the narration card, the coherence checks, the "Make changes" panel, the waiting intentions, the timeline, what
+neighbours send, the provenance block, "Link a Neighbouring Settlement" with the list of links and their effects,
+"Edit Names", the "what changed" slip, the chronicle and the narrative archive; with the two pop-ups only that stack
+can open (the side sheet that previews a change, and the successor question). WHAT IT IS NOT, AND YOU NEVER TOUCH:
+today's Edit mode, which stays and is from now the site's one editor: the edit kit (`data-edit-kit`), the quills, the
+bookmark's adding actions, the pages under `src/components/townPages/` and the changes under `src/domain/townEdit/`.
+`SettlementDetail.jsx` says in its own lines how the two modes stand to each other: read them before anything.
+
+THE RULE YOU BUILD (the chair's reading of the order, told to the owner). STAGE ONE, THE SMALLEST REMOVAL THAT IS
+WHOLE FOR A PERSON. (1) No control anywhere switches the flag on: the bookmark's "Edit Dossier" and "Stop Editing"
+leave, and so does every other switch your measure finds; the flag is false for every person on every page. (2)
+`SettlementDetail.jsx` no longer mounts the stack; what it mounted in both modes (the export sheet and the slip of a
+printed file's error) is mounted once, as it is today with the flag false. (3) The two pop-ups only the stack could
+open are no longer mounted. (4) NOTHING ELSE CHANGES: with the flag false, every tab of a town is drawn today exactly
+as it will be after you, for a reader, for a visitor, for a player and for the maker in today's Edit mode, at every
+width; not one pixel, not one control, not one word. STAGE TWO IS NOT YOURS NOW: the lines inside the dossier's tabs
+that draw something only while the flag is true, the panels' own files, the store's actions behind them and the domain
+behind those all STAY in the tree, dead to a person; you LIST them in STATE for the list of things to fix afterwards,
+and delete none.
+
+THE OWNER MUST KNOW WHAT LEAVES BEFORE ANYTHING IS MERGED. So:
+
+STEP 1, A MEASURE BEFORE ANYTHING IS BUILT (M-OUT), in ONE message to the chair, and then END YOUR TURN. (a) THE
+SWITCHES: every place that sets the flag true or false; for each, the control a person presses, its words, the file
+and line that draws it, and who is shown it (the tier, the maker or not, canon or not, the width). (b) THE PANELS: for
+each thing the stack mounts, every other mount of it anywhere, or "no other mount". (c) THE ABILITIES, one row each:
+asking for the narration of a settlement; linking a saved settlement to a neighbour, and removing a link; renaming a
+person; renaming a power; renaming the settlement itself; applying an event to a settlement, and whether a town marked
+canon can be changed by any other road; reading the timeline, the chronicle, the narrative archive and the "what
+changed" slip; seeing and applying what neighbours send; marking a town canon and un-marking it; exporting; and any
+other you find. For each row, one of two answers with its evidence: "ANOTHER DOOR STANDS" with the file and line of
+the door and who is shown it, or "LEAVES THE SITE WITH THE EDITOR". Say for each leaving ability what else on the site
+still reads or needs what it made (the Realm's pages above all). (d) THE OTHER READERS of the flag under
+`src/components`: file, line, and in a few words what each draws only while the flag is true (stage two's list). (e)
+THE CASES: every file under `tests/` and every spec under `e2e/` that sets the flag true or presses the switch, by
+name, with the counts; and for each, which of three kinds it is: it expects a panel ON THE TOWN'S PAGE; it drives an
+ability THROUGH the town's page; or it mounts a panel by itself and never needs the page. (f) THE PRINTED WORDS THAT
+PROMISE IT: every sentence a person can read that says the editor or one of its tools exists, or that a plan includes
+it (the Guide page, the pricing and plan copy, the landing, the glossary, hover notes, first-run text): file, line,
+and the sentence as printed. WHERE SUCH A SENTENCE SPEAKS OF A PLAN OR A PRICE IT IS THE OWNER'S: you change none of
+them at any step; the chair shows them to the owner old beside new. (g) THE SMALLEST BUILD of stage one, in files and
+in cases, and the first paint you expect. NOTHING IS BUILT BEFORE THE CHAIR'S RULING.
+
+STEP 2, THE REMOVAL, after the ruling, red first. ONE case, in a browser where the lane has the means and else on the
+mounted page, that for the maker of a saved town on a paid tier and on a free one, at 1440, 820 and 390 px, on every
+tab and second-row tab, finds no switch of the flag and nothing of the stack; PROVED WITH A PLANT (the old mount put
+back turns it red; the file's sha256 equal after). THE REST OF THE PAGE STAYS: the census of controls by role and
+spoken name, and of headings and paragraphs, on every tab with the flag false, EQUAL before and after, name for name,
+apart from the switch's own words; crops of every tab at 820 and 1440 equal pixel for pixel before and after. THE
+CASES OF KIND ONE AND TWO OF YOUR MEASURE: each expectation that a panel or its ability is reached from the town's
+page is RE-AIMED to its absence, with a note that names the owner's order, the old expectation and the new; every case
+is named in the commit message; NONE is deleted, skipped, weakened or quarantined, and where a re-aim is not honest
+for a case (it would assert nothing), STOP with its name: its fate is the owner's signing. THE CASES OF KIND THREE are
+not touched. No ceiling is raised; no golden, snapshot, stored picture or stored figure is re-recorded: where a step
+would need one, STOP and send it by name. THE FIRST PAINT DOES NOT RISE: measure raw before and after; a rise is a
+STOP with its bytes.
+
+STEP 3, THE PICTURES FOR THE OWNER, in your `pictures/` folder, scale 2, at 1440 by 900 and 820 by 1180: the maker's
+saved town with the old editor open (the whole stack, in a window tall enough to show it in one true view), above the
+same town after you; and the bookmark's "Actions" before and after. Under each pair one line: what left.
+
+NOT YOURS, NEVER TOUCHED: sign-in (`src/components/AuthModal.jsx`, `src/components/auth/`); every word about a plan, a
+price, credits or a purchase, and every control of buying or of narration that stands OUTSIDE the stack;
+`tests/security/`; `supabase/`; `src/domain/display/galleryVeil.js`, `publicSafe.js` and the veil's two lists;
+`src/components/townPages/`, `src/domain/townEdit/` and `src/domain/dossier/powerSupport.js` (another builder works
+there now); the search's files; the paper's sheets; `src/components/map/`. `src/components/OutputContainer.jsx` and
+the bookmark's files are met by several lanes: change the fewest lines, move none, reformat nothing.
+
+YOUR LANE is `lane/editor-out-2026-12-20`, new, made at the tip your seating message names. YOURS: the lines of stage
+one; your cases; your folder `docs/chair/2026-12-19/twenty-fourth/editor-out/` (STATE.md with its RESUME PLAN and
+CHOICES, and `pictures/`).
+
+READ FIRST: `docs/OPERATING_STANDARD.md` on master; the town editor's STATE on your tree
+(`docs/chair/2026-12-19/twenty-fourth/town-second/STATE.md`), for how the two edit modes stand;
+`e2e/support/pageProof.js` for the sample town and the test readers (`AUTH.paid`, `AUTH.free`).
+
+HOW YOU PUSH. One commit a unit; one push a step, with STATE and its RESUME PLAN current; after each push ONE line to
+the chair (the push's full sha, the cases, each choice FOR STRIKING), and go on in the same turn. A message that asks
+the chair's word (a STOP, or the measure) ends your turn. At your own context line, close with a RESUME PLAN and say
+so.
