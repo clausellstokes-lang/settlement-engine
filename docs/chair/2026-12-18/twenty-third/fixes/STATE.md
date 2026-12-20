@@ -857,4 +857,14 @@ lanes touch the People tab: keep both sides wherever they meet.
    census's `census.mjs` (copied from `lane/census-2026-12-19` at `965b3c18c58f`, `build` then `take --only <pages> --widths 1440,390`,
    scratch only), and builds the row's "new" cell and nothing more. A patched copy of `census.mjs` that also writes a full-page picture
    of each state (`SHOTS=<dir>`) serves the proof that a phone's-alone row moves nothing at 768 and 1440 (before and after, pixel by pixel).
+8. THE TOWN MERGE JOINED THIS LANE (the chair's order of 04:58 UTC on 2026-12-20): one plain merge of `9ba59548ee643c7d70ff034a61b32255bb25b89f`,
+   merge-base the one line `c8a56b8e`; only `src/components/OutputContainer.jsx` met, in the head of `OutputContainer` (props line: this
+   lane's, with `barUpdated = null`; second line: the town merge's, with `townAdding`); `NPCsTab.jsx` merged by itself. Merge commit
+   `0ce0b4f3b0ef4e7feef337dc13d313377385bb64`, tree `623f30930dc8a7312a87e541e62f0a1fae64fe7e`, pushed alone. CASES BY NAME ON THE MERGED TREE: 156 files
+   (the 94 touched-file cases of (A) and (B), FIXES 6's dark bar and Overview head cases, `tests/design/`): 137 files green, 19 files red
+   (30 cases; 1812 pass, 32 skipped). The 30 reds are the SAME 30, name for name, on the town merge's own tree (`9ba59548`): vendorPdfLazy,
+   launchLock.upsells, terrainReaderRouting, proseNumerics, dossierBarLive, dossierFrameSwitch, galleryCommentsTombstone,
+   libraryLivingSurface, partyLinkView, peopleRollProves, sectionListLive, verbLineTarget, and in `tests/design/`: deepCraftKillList,
+   foundersHallGrammar, legalLinkInk, organicHousesTowns, organicPeopleTowns, organicSamples, routeSheetFloors. None is this lane's; nothing was cured.
+   The two stored pins of FIXES 7 (`createBasicCensus.expected.json`, `compendiumEntryCensus.base.json`) are on the owner's one list. FIXES 7 IS DONE.
 
