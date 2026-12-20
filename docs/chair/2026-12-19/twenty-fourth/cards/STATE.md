@@ -732,5 +732,18 @@ the chronicle's entry does; its 14 px below kept. One import. Not one word, row 
   `pictures/15-spine-record-1440-old-beside-new.png`.
 - CHOICE, FOR STRIKING: the spine's words start at the rail's own edge (old: 15 px in, inside the box), as the chronicle's entry.
 
-NEXT (CARDS 4's order): `AiAnalystPanel.jsx` (2 side bars), `InterviewPanel.jsx` (2); then `WelcomeCreditCard.jsx`, the AI
+NEXT (CARDS 4's order): `InterviewPanel.jsx` (2); then `WelcomeCreditCard.jsx`, the AI
 error notice of `DossierSessionNotices.jsx`; then the six account files; then `surveyorPanelKit.jsx`'s refusal note.
+
+(1) THE ANALYST'S REPLY (`AiAnalystPanel.jsx`; of group (f): it prints the cost line in credits): the cited answer loses its slate
+side bar (its 2 px join its left padding, so its words keep their place); the musings lose their gold side bar and stand in the
+kit's Quotation (`className="lk-quote"` on the same `div`: no element, role or `data-` attribute changes), so the two voices stay
+apart (the report plain, the musings quoted). One import name (`SLATE`) leaves, unused; a code comment made true. Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/analystReplyOnPaper.test.jsx` (red first); green after. PLANT:
+  the gold bar put back reds both; taken out, sha256 equal. Cases by name (`aiAnalystPanelMusings`, `surveyorDoor`,
+  `oneList.walker`, `surveyorPanelsLazy`, `wordsBuildC.pins`, `notOnRecordOneSentence`, `deepCraftKillList`, `contrast`): 414, the
+  same 2 red and 2 skipped on the base file and on the cure (`deepCraftKillList` borderRadius and boxShadow).
+- NOT WALKED, NOT PICTURED: a reply needs the AI service (the local build answers "Sign in to use the analyst."); the state is
+  forced in the unit case.
+- CHOICES, FOR STRIKING: the answer stays plain (not quoted), so only the musings wear the quotation's indent and italic; the
+  musings' first letter moves from 10 px in to the quotation's 2rem.

@@ -33,7 +33,7 @@ import { useRoute } from '../hooks/useRoute.js';
 import { getSurveyorAiCost } from '../config/pricing.js';
 import { deriveAnchor, anchorSettlement } from '../domain/ai/contextAnchor.js';
 import { suggestedQuestions } from '../domain/ai/suggestedQuestions.js';
-import { BODY, MUTED, GOLD, RED, SLATE, SLATE_DEEP, sans, serif_, SP, FS } from './theme.js';
+import { BODY, MUTED, GOLD, RED, SLATE_DEEP, sans, serif_, SP, FS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 
@@ -119,7 +119,8 @@ export default function AnalystReply({ result, costLine = null }) {
           {PLAYER_SAFE_LABEL}
         </span>
       )}
-      <div style={{ fontSize: FS.sm, color: BODY, whiteSpace: 'pre-wrap', lineHeight: 1.45, borderLeft: `2px solid ${SLATE}`, paddingLeft: SP.sm }}>{result.answer}</div>
+      {/* ON THE PAPER (CARDS 4, AA-9 point 4): no side bar; its 2 px join the left padding, so the words keep their place. */}
+      <div style={{ fontSize: FS.sm, color: BODY, whiteSpace: 'pre-wrap', lineHeight: 1.45, paddingLeft: SP.sm + 2 }}>{result.answer}</div>
       {claims.length > 0 && (
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: xs, color: MUTED }}>
           {claims.map((c, i) => (
@@ -133,9 +134,10 @@ export default function AnalystReply({ result, costLine = null }) {
         </ul>
       )}
       {/* §3b TWO-VOICES: the MUSING register, visibly distinct from the cited report
-          above (serif, italic, a gold rule, a plain "suggestion" label). Never cited. */}
+          above (serif, italic, the kit's quotation, a plain "suggestion" label). Never cited. */}
       {musings.length > 0 && (
-        <div data-testid="analyst-musings" style={{ borderLeft: `2px solid ${GOLD}`, paddingLeft: SP.sm, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        // ON THE PAPER (CARDS 4; the aside's form, the chair's ruling of 06:56 UTC): the kit's Quotation, on the same element.
+        <div data-testid="analyst-musings" className="lk-quote" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <span style={{ fontSize: xs, color: GOLD, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
             The Surveyor muses · suggestions, not the record
           </span>

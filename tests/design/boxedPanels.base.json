@@ -1,8 +1,4 @@
 {
- "components/AiAnalystPanel.jsx": {
-  "count": 2,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/InterviewPanel.jsx": {
   "count": 2,
   "reason": "live, to build: CARDS step 3 (c) to (e)"
