@@ -44,6 +44,8 @@ import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
 import { LedgerCard, ledgerEntriesOf } from '../new/tabs/ResourcesTab.jsx';
 import { neighbourIdFor, entityIdFor } from '../../domain/dossier/entityLinks.js';
+import { NameOnlyCard } from './NameOnlyCard.jsx';
+import { nameOnlyCardsOf } from '../../domain/display/nameOnlyCard.js';
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
@@ -103,6 +105,11 @@ function pageTieOf(rels, found) {
 const pageConflictOf = (conflicts, found) => (conflicts || []).find((c) =>
   String(c.parties?.[0]) === String(found.parties?.[0]) && String(c.parties?.[1]) === String(found.parties?.[1]) && (c.issue || '') === (found.issue || '')) || null;
 
+/** The People page's two pieces: a person's entry, or a person served by the name alone (NameOnlyCard.jsx), as the page draws each. */
+function PersonOrName({ nameOnly = null, ...props }) {
+  return nameOnly ? <NameOnlyCard kind="npc" card={nameOnly} className="lk-people-person" /> : <Person {...props} />;
+}
+
 /**
  * THE RENDERER REGISTRY: object family -> the tab's own component and a props builder.
  * A builder answers null when the page has nothing to mount (a faction absent from the roster),
@@ -113,9 +120,12 @@ const RENDERERS = Object.freeze({
   // THE RESULTS WITHOUT BOXES (SB2): the People page's own entry (NPCsTab.jsx :: Person), found among the people the page
   // draws for this reader and handed what the page hands it (peoplePageOf), under the page's own class.
   npc: {
-    Component: Person, page: 'lk-people-page',
+    Component: PersonOrName, page: 'lk-people-page',
     props: (o, ctx) => {
       const npc = ctx.page.people.groups.flatMap((g) => g.members).find((n) => entityIdFor('npc', n, n?.name) === o.id);
+      // (S1) a person the page draws by the name alone (NPCsTab.jsx :: NameOnlyCards) is drawn by that same piece
+      const nameOnly = npc ? null : nameOnlyCardsOf('npc', ctx.page.record?.npcs).find((n) => entityIdFor('npc', n, n?.name) === o.id);
+      if (nameOnly) return { nameOnly };
       if (!npc) return null;
       const { town, reader, names } = ctx.page.people;
       return { npc, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
