@@ -6,7 +6,8 @@
  * name for several kinds: a power's own card, a quarrel's by its parties, and others. A rename gives such a card a new id. THE RULE: THE
  * SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS.
  *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads matched by
- *     position (a rename renames in place), over EVERY rename step of the working copy, each with its own town before and after.
+ *     position (a rename renames in place); a card counts as moved where its true id OR the id it is drawn under for visitors changes,
+ *     so a card's hide follows the card through every rename, under every name the card is shown by; over EVERY rename step of the working copy, each with its own town before and after.
  *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door; a hide carried by one rename
  *     step stays carried through every later step.
  *   - REFUSED: any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
@@ -14,10 +15,11 @@
  */
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../../domain/display/galleryVeil.js';
 import { nameOf } from '../../domain/rulingPower.js';
+import { servedCardIdsOf } from '../../domain/display/unseenCaptureIds.js';
 
 export const RENAME_STEP = 'rename-powers';
 
-/** @typedef {{ kind: string, oldId: string, newId: string }} Move */
+/** @typedef {{ kind: string, oldId: string, newId: string, oldDrawn: string, newDrawn: string }} Move */
 /** @typedef {{ address: string, type: 'card' | 'field', kind: string, id: string, hidden: boolean }} Writing */
 
 /** Every record of a list, by its path in the raw record. @param {unknown} root @param {readonly string[]} path @returns {any[]} */
@@ -34,6 +36,9 @@ function listAt(root, path) {
 export function movedKeys(before, after) {
   /** @type {Map<string, Move>} */
   const out = new Map();
+  // the ids each card is drawn under for visitors, where they are not its true ids (THE ONE RULE's own pairs; unit 7 (b))
+  const drawnBefore = servedCardIdsOf(before);
+  const drawnAfter = servedCardIdsOf(after);
   for (const [kind, spec] of Object.entries(CARD_KINDS)) {
     for (const path of spec.lists) {
       if (path.includes('*')) continue;
@@ -43,7 +48,10 @@ export function movedKeys(before, after) {
       for (let i = 0; i < was.length; i += 1) {
         const oldId = spec.idOf(was[i]);
         const newId = spec.idOf(now[i]);
-        if (oldId && newId && oldId !== newId) out.set(`${kind}\u0000${oldId}`, { kind, oldId, newId });
+        if (!oldId || !newId) continue;
+        const oldDrawn = drawnBefore.get(`${kind}:${oldId}`) ?? oldId;
+        const newDrawn = drawnAfter.get(`${kind}:${newId}`) ?? newId;
+        if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
       }
     }
   }
@@ -97,15 +105,17 @@ export function renameSaveCheck(overrides, baseTown, steps) {
       const carried = [];
       for (const m of movedKeys(before, after)) {
         const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
+        const olds = new Set([m.oldId, m.oldDrawn]);
+        const news = new Set([m.newId, m.newDrawn]);
         for (const w of writings) {
           if (w.kind !== m.kind) continue;
-          if (w.id === m.oldId) {
+          if (olds.has(w.id) && !news.has(w.id)) {
             if (w.type === 'card' && w.hidden) {
               const address = `card:${m.kind}:${m.newId}`;
               close.push(address);
               carried.push({ ...w, address, id: m.newId });
             } else return { refuse: named };
-          } else if (w.id === m.newId && !w.hidden) return { refuse: named };
+          } else if (news.has(w.id) && !olds.has(w.id) && !w.hidden) return { refuse: named };
         }
       }
       writings.push(...carried);

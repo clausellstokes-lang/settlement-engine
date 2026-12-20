@@ -744,7 +744,20 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   With the cases that read the page, the quill, the carry or the copy, and the players' page's source scan (22 files, 175): green but one
   case of `townPagesPersonQuill` (the person page's "Add NPC"), red once under the three-worker run after the window was torn down and
   green alone twice; that file reads nothing this unit changed.
-- UNIT 7 (b) AND (c): HELD BY THE CHAIR, for the next account.
+- UNIT 7 (a) READ BY THE CHAIR at `ba8627b4` (22:40 UTC): IT STANDS.
+- UNIT 7 (b): RULED, BY MESSAGE (the chair's 22:40 UTC), BUILT. THE GUARANTEE: A CARD'S HIDE FOLLOWS THE CARD THROUGH EVERY RENAME, UNDER
+  EVERY NAME THE CARD IS SHOWN BY. In `src/domain/display/unseenCaptureIds.js` (by the chair's word) the block of THE ONE RULE that builds
+  its pairs moved UNCHANGED into `trueAndServedIds(record, hidden)` (`diff` of the block before and after: empty), `oneRuleAt` calling
+  it, and `servedCardIdsOf(record)` exported (a card's true id to the id it is drawn under, where they differ). `movedKeys` counts a card
+  as moved where its true id OR its drawn id changes; `renameSaveCheck` reads a writing at either old id as at the old key and at either
+  new id as at the new key; (a) stands as it is. CASES: `tests/ui/renameHidesServed.pglite.test.jsx` (4, new, on both public roads of
+  the migration chain), `tests/ui/townPowersHides.test.jsx` (1 more, 28, at the page). PLANTS, each red, sha256 equal: the drawn ids
+  not compared (4 red: this is also the tip's behaviour, so it stands as the red first); the pairs' block changed in the move (3 red in
+  the four security cases the chair named). EVERY CASE UNDER `tests/security` (296 files, 3,653) after the move: red only in 4 cases,
+  each red on the tip `ba8627b4` run by name; one of them is this lane's own (below). The test walkers: red as on the tip, none of this
+  lane's files listed.
+- STOPPED, BY MESSAGE TO THE CHAIR: one case under `tests/security` red since `c3c01c0f` by this lane's page (measured; its cure is
+  outside this lane's files). UNIT 7 (c): STOPPED, by message (its measure found what the ruling names as a stop).
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -857,8 +870,8 @@ RULED 19:03, 19:24, 19:41, 20:55, 21:02 AND 21:13 UTC (section TOWN SECOND 7). T
 PAGE WITH ITS SAVE (`c3c01c0f`), NO HIDE LEFT BEHIND (`808a10f4`, superseded), THE AMENDED RULE'S RED CASES (`e3289726`) AND ITS CURE (the
 commit after it) ARE PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading. Named, not built: a fresh read of the
 server's row at Save; the server's part of a rename (a seat of the security class, by message); (f) the base names.
-UNIT 7 (a) BUILT AND PUSHED (the commit after `ef618a41`). UNIT 7 (b) AND (c): HELD BY THE CHAIR, for the next account; the chair
-gives them by message. THE PAGE'S SAVE JOINS THE COMBINED COPY ONLY WITH UNIT 7 (a) TO (c) BUILT and read by the chair and a second
+UNIT 7 (a) BUILT, PUSHED AND READ (`ba8627b4`). UNIT 7 (b) BUILT AND PUSHED (the commit after it). TWO STOPS SENT BY MESSAGE AND AWAITING
+THE CHAIR'S RULING: the security case red since `c3c01c0f`, and unit 7 (c). THE PAGE'S SAVE JOINS THE COMBINED COPY ONLY WITH UNIT 7 (a) TO (c) BUILT and read by the chair and a second
 reader. THE NEXT UNIT AFTER THAT (the chair's word of 21:35 UTC): AFTER THE SECOND READER'S VERDICT ON `0e8964fa`, a PLAIN MERGE of the next combined tip,
 `2f669b080f5314cfabc5b0c053f389409bec07a0` on `lane/fifth-join-2026-12-13` (merge 21: the old paid editor's removal and the spelling lane),
 not taken before that verdict. The page's Save joins the combined copy only with all three rulings built and read (19:24 as amended at

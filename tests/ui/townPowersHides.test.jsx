@@ -37,7 +37,8 @@ import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitC
 import { useStore } from '../../src/store/index.js';
 import { TOWN_EDIT_KEY } from '../../src/store/townEditSession.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { projectShareVeil, writeShareVeil, CARD_KINDS, curateModelFor, galleryPayloadFor } from '../../src/domain/display/galleryVeil.js';
+import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { closedCardAddresses } from '../../src/components/editKit/editKitState.js';
 import { nameOf } from '../../src/domain/rulingPower.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -305,4 +306,26 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
       const now = quarrel ? `card:conflict:${CARD_KINDS.conflict.idOf(after.conflicts[0])}` : cardOf(after.powerStructure.factions.find((f) => nameOf(f) === 'Qc Bloc'));
       expect(shut.has(now), `${now} closed`).toBe(true);
     });
+
+  test('A CARD\'S HIDE FOLLOWS THE CARD UNDER EVERY NAME IT IS SHOWN BY: a power drawn for visitors under another id, its description and its quarrel\'s hidden on the curate screen, renamed: refused, nothing written', async () => {
+    const base = { name: 'Saltford', tier: 'town',
+      powerStructure: { factions: [
+        { faction: 'Town Council', category: 'civic', power: 60, isGoverning: true, desc: 'The council meets weekly.' },
+        { faction: 'Thornwood Compact', category: 'criminal', power: 20, hidden: true, desc: 'It keeps its counsel.' },
+        { faction: 'Rope Guild', category: 'economic', power: 20, desc: 'They coil hemp by the quay at dawn.' }] },
+      conflicts: [{ parties: ['Rope Guild', 'Town Council'], issue: 'the tolls', stakes: 'the quay', description: 'A quarrel over the hemp quay tolls.' }],
+      institutions: [], npcs: [] };
+    const first = applyTownChange({ id: 's', name: 'Saltford', settlement: base }, { kind: 'rename-powers', renames: [['Rope Guild', 'Thornwood Compact Loyalists']] });
+    expect(first.ok, first.code).toBe(true);
+    const town = first.town.settlement;
+    const cards = curateModelFor(galleryPayloadFor(town, { shareDm: false }), []).sections.flatMap((x) => x.cards);
+    const eyes = [cards.find((c) => c.kind === 'faction' && /loyalists/i.test(String(c.name))), cards.find((c) => c.kind === 'conflict')]
+      .map((c) => c.eyes.find((e) => e.field === 'description').address);
+    seat(town, writeShareVeil(null, eyes.map((address) => ({ address, hidden: true }))));
+    const container = draw();
+    const before = JSON.stringify(row());
+    await renameAndSave(container, [['Thornwood Compact Loyalists', 'Qx Wardens']]);
+    await refused(container, 'Thornwood Compact Loyalists');
+    expect(JSON.stringify(row())).toBe(before);
+  });
 });
