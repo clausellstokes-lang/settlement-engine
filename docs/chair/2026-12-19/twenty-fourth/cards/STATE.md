@@ -14,7 +14,18 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    of that time) built point 4's three small things, each its own commit, then (b), (c) and the first notice of (d) (see "CARDS 2"
    below), and the chair's word of 07:42 UTC (`9ae35a2f2`). CARDS 2 CLOSED AT ITS CONTEXT LINE. CARDS 3 (seated by the
    chair's word of 08:49 UTC on 2026-12-20; see "CARDS 3" at the foot) made the notice's padding correction first. NEXT is
-   the rest of (d).
+   the rest of (d). CARDS 3 BUILT (d) and (e) and SENT THE EDIT-MODE WALK WITH THE POP-UPS' MEASURE (see "CARDS 3" at the foot,
+   its last section "THE MEASURE"); IT ENDED ITS TURN FOR THE CHAIR'S RULING. NEXT, IN ORDER, FOR A SUCCESSOR ALONE:
+   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-12 that name CARDS: the ruling on the
+   measure binds first; (2) WHEN THE CHAIR SENDS THE FIRST PART'S SHA, merge it at the next step's boundary
+   (`git fetch --unshallow origin` if shallow; `git merge-base --all HEAD <sha>` must print
+   `9ba59548ee643c7d70ff034a61b32255bb25b89f` alone; a plain merge, a commit of its own; a meeting outside a file this lane
+   changed is a STOP; British spelling after it); (3) (f) LAST, each file its own commit, style only, no word, price, plan's
+   name, condition or handler changed, each full sha said to the chair: the account's pages, `WelcomeCreditCard.jsx`, the AI
+   error notice of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`, and the files read into (f) by CARDS 3:
+   `DossierActionBand.jsx`, `DeityAssignmentPanel.jsx`, `AiAnalystPanel.jsx` (2), `InterviewPanel.jsx` (2), `PipelineRail.jsx`,
+   `UnaffiliatesSection.jsx`. `PurchaseModal.jsx`: see "THE MEASURE" (a road exists in the source while purchases are closed;
+   none was reached in the walk): list it and change nothing until the chair rules. Red first against the pin for each.
    THE CHAIR'S WORDS AFTER CARDS 2's CLOSE, BINDING (by message, 07:42, about 07:54 and 08:04 UTC):
    - DONE: the name field's temporary text on the paper (`9ae35a2f2`; see "CARDS 2" below).
    - THE KINDS: CARDS 2's reading of the 20 live lines (under (b) below) STANDS. ONE RULE OVER IT: a file that prints a
@@ -556,3 +567,47 @@ thesis and "Read full" unchanged. The file is now off the pin (0 side-bar lines)
   alone.
 - (e) IS DONE. NEXT: the edit-mode walk with the pop-ups' measure (A MEASURE, NO BUILD; ONE message with pictures; END THE
   TURN), then (f).
+
+## THE MEASURE: THE EDIT-MODE WALK AND THE POP-UPS (CARDS 3; A MEASURE, NO BUILD; sent by one message; the chair rules)
+
+THE EDIT-MODE WALK (a scratch probe; a premium maker's saved town; Edit mode by the store seam, one rename queued; every group
+and tab; at 1440 by 900 and at 1024 by 768 (the tablet); the probe reads every block with words outside the bookmark, the
+tab strip, controls and pop-ups, and reports a side bar of 2 to 4 px, a box, or a ground of its own, outermost only):
+- NO SIDE BAR IS DRAWN in Edit mode on any tab at either width (23 pages at 1440, 22 at 1024).
+- GROUNDS AND BOXES FOUND, the same at both widths, on every tab (they stand above the tabs):
+  - the edit panels, `oc-surface lk-page lk-edit-panel` (ground `#FBF5E6`): "Settlement state", "Want table-ready prose?"
+    (`AIInlineCard`, it offers "Narrate with AI": money's neighbourhood, (f) if built), "Provenance", "Link a Neighbouring
+    Settlement", "Edit Names". They are the kit's own page surface (`lk-page`), read here as PAPER, NOT CARDS: not listed to
+    build, for the chair's word;
+  - the event composer, "Make changes" (`EventComposer.jsx`): a 1 px box and a ground (`#FFFBF5`) round a form: A CARD BY THE
+    RULING'S DEFINITION (a boxed panel that carries words), NOT BUILT, for the chair's word;
+  - the Services tab's category frame (`lk-services-cat`, the criminal band): ruled not a card (E-29 point 2), not built.
+- STATES NOT WALKED (no browser road): the cascade sheet's failures, the composer's errors; the notices built in (d) were
+  walked one by one (pictures 8, 9, 10, 12).
+
+THE POP-UPS (every modal outside the sign-in; the source read by a helper, each row checked where a browser reached it):
+- THREE DRAWING PIECES, all STRAIGHT-EDGED, NO CORNER: `Dialog.jsx`'s Shell (ground `CARD` #FFFBF5, a 1 px hairline round it,
+  a ruled head; no shadow) for 18 users; `BottomSheet` (a top rule only); `PortablePopup` (a 1 px box, GOLD under the editor's
+  halo). Its OWN plate in about 25 more. ONLY THREE carry the torn edge (`.paper-pop`): the command palette, Feedback, "How it
+  was made". SHADOWS: `DossierLadderModal` (dead), `SurveyorGlossary`, `SimulationRulesDialog` (map), `MapShareEditorOverlay`
+  (map), `SuccessorPrompt` (`0 8px 32px`), the Surveyor door (`0 8px 28px`, and a 10 px corner, the one corner found).
+- REACHED IN A BROWSER, each measured by its computed style (ground, border, corner, shadow): Mark Canon's question (Shell;
+  #FFFBF5, 1 px, 0, none); the command palette (own, paper-pop; #FFFBF5, 1 px, 0, none); Feedback & support (own, paper-pop;
+  the same); an institution's profile from the Services tab (`InstitutionCard`; the same, straight); the cascade sheet (own;
+  #FBF5E6, a left rule only, 0, none); a chronicle entry (own; #FFFBF5, 1 px, straight; picture 9).
+- REACHABLE BY THE SOURCE, NOT OPENED IN THE WALK: the wizard's "Leave this draft?", Revert to raw, the AI confirms, the
+  rail's regenerate, Reset to draft, the town pages' leave-with-changes (the town lane's), the table view, "How it was made",
+  the glossary, Session mode, the successor prompt, the campaign folder's "Import notes", the card editor, the Library's
+  filters sheet, the Founders' Hall drawer (a 2 px gold left edge: the drawer's edge; it carries a consent line).
+- ADMIN ONLY: four Shell users. BEHIND THE REALM'S DOOR (the map, tabled): about ten. DEAD: `NextActionRail`'s dialog,
+  `DossierLadderModal`, `SettlementWorkbench` (flag off).
+- WHILE PURCHASES ARE CLOSED: `ExportUnlockDialog` and `ExportSheet` are not reached (staff only); `AvailableAtLaunchDialog`
+  is SHOWN BECAUSE exports are closed. `PurchaseModal.jsx` (own plate; #FFFBF5, a box, straight): ITS OWN BUY CONTROLS ARE
+  DISABLED, but SEVERAL OPENERS ARE NOT GATED BY `purchasesOpen()` in the source (checked by this seat: `store/aiSlice.js`
+  about :306 and :602, short credits for a narrative or an advance; `SettlementsPanel.jsx` about :202, a size refusal; the
+  pricing moments of `lib/pricingMoments.js`, first canonize and first AI use, which skip premium but never ask whether
+  purchases are open). IN THE WALK no click opened it: a free maker has no Mark Canon and no "Narrate with AI" (Edit mode is
+  a paid door), and a premium maker is skipped. FOR THE CHAIR: listed, not changed.
+- PICTURES (`pictures/`, scale 2, the whole window): `13-pop-1440-mark-canon.png`, `13-pop-1440-command-palette.png`,
+  `13-pop-390-command-palette.png`, `13-pop-1440-feedback.png`, `13-pop-390-feedback.png`, `13-pop-1440-institution-card.png`,
+  `13-pop-390-institution-card.png`, `13-pop-1440-cascade-preview.png`; and picture 9 (a chronicle entry).
