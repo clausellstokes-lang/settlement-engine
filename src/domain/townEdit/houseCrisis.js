@@ -1,0 +1,419 @@
+/**
+ * domain/townEdit/houseCrisis.js: THE CRISIS KINDS (TOWN HOUSE 4; the town chair's TC-1 point 6 (d), its words of 03:26
+ * and 03:32 UTC on 2026-12-19, narrowed by the owner's word: the settlement as it stands, no tick, no canon, no history
+ * written).
+ *
+ * THE CHANGES: `{ kind: 'add-crisis', type }`, `{ kind: 'remove-crisis', type }`, `type` a crisis type of the
+ * simulator's own table (`STRESS_TYPE_MAP`). Refused with `unknown_crisis`, `crisis_held` (an add the town already
+ * holds), `crisis_not_held` (a removal it does not), `no_seed` (a record with neither `_seed` nor id: the working
+ * cannot root its streams), `custom_content_held` (as the other kinds), and the door's own. Nothing is refused for not
+ * fitting: the fit's reasons are the page's (TOWN FIT's `crisisFit`).
+ *
+ * WHAT IT DOES:
+ *   1. works the town over twice by the simulator's own functions (houseWorking.js :: workTown), over the SAME roster
+ *      and the SAME people: once over the record, once over a copy whose settings hold the change (`stressTypes`), with
+ *      the crises held as the record holds them but for the one named (`crisisAdd`: the simulator's own crisis step
+ *      writes the new entry, its own cast step its cast, draw-free; `crisisDrop`: the named one taken out);
+ *   2. takes only the units the two workings differ on (houseWorking.js :: takeUnits): the economy, the powers (raised
+ *      and dropped as the simulator re-weighs them, the whole unit), the defence, the services, the viability, the
+ *      quarrels (by their limit), the reason, the pressure sentence, the arrival scene, the prominent tie, the
+ *      conditions; an institution's `desc` where its writer gives another under the crisis;
+ *   3. writes the crisis container (`stress`, and `stressors`, the same container) in the simulator's own shape (none,
+ *      one entry, or a list), the crisis entry and its cast as the second working gives them;
+ *   4. writes the record's own home for a maker's crisis, the settings' `stressorEdits { added, resolved }`, in the
+ *      homes the record holds, as the goods and the toggles are written (an add first takes the type out of
+ *      `resolved`, else adds `{ type }` to `added`; a removal first takes it out of `added`, else adds it to
+ *      `resolved`; an emptied object is taken out), and the worked settings' `stressTypes` (and `stressType`, the
+ *      first of them). A working's settings are never taken (K-1).
+ * HELD AND LISTED BY CODE (thing first): part `history` `history_held` (the working's history differs); part `npcs`
+ * `not_redealt` (the people are held); a power the change raises `power_faces_not_made`; a power no person is a
+ * member of `power_without_member`; a person whose membership's power is gone `membership_power_gone` (where: the
+ * power); the governing power `seat_empty` where the seat had a holder and has none after; a person who stood in for a
+ * role of a removed crisis `stand_in_left`; a person or a tie whose words name a removed crisis `words_name_removed`;
+ * the crisis `role_empty` (where: the role) for each role of the new cast no held person can take.
+ * THE SECOND UNIT (TOWN HOUSE 5, the town chair's ruling of 04:26 UTC on 2026-12-19): 5. the difference between the
+ * forge's landing of the houses' memberships (castPowers.js :: landMemberships's house half, `landingOf`) over the
+ * town before the change and after it is applied, draw-free, each person so moved listed `landing_moved` (field
+ * `memberships`); a membership the landing never gave (the floor) is never touched; each power whose members moved
+ * closes up its ranks with no draw (`rank_closed`), a raised power taking first the forge's FLOOR 2 landmark; 6. a gone
+ * power's mint (`power_dropped`) and a removed crisis's temporary person (`crisis_removed`; one that still serves another
+ * crisis keeps it, its `crisisIds` changed) leave by the people's own removal (removePerson.js), each with its lines; a
+ * refusal of the removal refuses the change; a structural person stays. `power_faces_not_made` is listed only for a
+ * raised power the forge would face by a mint alone (no lane has a mint's add: FOR LATER); `membership_power_gone` and
+ * `stand_in_left` stay only where the unit does not cure them.
+ * No id is minted. Nothing here reads the store, the browser, the network or a clock.
+ */
+import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from './houseWorking.js';
+import { unitLines, powersLeft } from './houseAdd.js';
+import { seatCandidatesOf } from '../dossier/seatHolder.js';
+import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { backingArchetypeOf, dealDoubledNiches, houseBacksOf } from '../dossier/powerSupport.js';
+import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
+import { familyOfInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
+import { NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
+import { isVeiledPower } from '../people/cardVeil.js';
+import { isCriminalPower } from '../people/allegiance.js';
+import { stressPowerRowOf } from '../people/stressPowerFaces.js';
+import removePersonKind from './removePerson.js';
+
+/** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('./delta.js').LeftLine} LeftLine */
+/** @typedef {Record<string, unknown>} Rec */
+
+export const ADD_CRISIS = 'add-crisis';
+export const REMOVE_CRISIS = 'remove-crisis';
+/** The settings' key of a maker's crises, and the record's two homes of the settings. */
+export const CRISIS_EDITS = 'stressorEdits';
+const SETTINGS_HOMES = Object.freeze(['config', '_config']);
+/** The parts a crisis working may move. */
+export const CRISIS_PARTS = Object.freeze([...WORKED_PARTS, 'arrivalScene', 'pressureSentence', 'prominentRelationship', 'activeConditions']);
+
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {unknown} v @returns {Rec[]} */
+const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
+/** The crisis container as a list. @param {unknown} v @returns {Rec[]} */
+export const crisesOf = (v) => (Array.isArray(v) ? v.map(rec) : v && typeof v === 'object' ? [rec(v)] : []);
+/** The container in the simulator's own shape. @param {Rec[]} l */
+const container = (l) => (l.length === 0 ? null : l.length === 1 ? l[0] : l);
+
+/**
+ * THE SETTINGS of a crisis change: `stressorEdits` in both homes, `stressTypes` and `stressType` in the worked settings.
+ * Changes the record in place.
+ * @param {Rec} settlement @param {string} type @param {boolean} add
+ */
+export function writeCrisisSettings(settlement, type, add) {
+  for (const home of SETTINGS_HOMES) {
+    const settings = settlement[home];
+    if (!settings || typeof settings !== 'object' || Array.isArray(settings)) continue;
+    const s = { .../** @type {Rec} */ (settings) };
+    const edits = rec(s[CRISIS_EDITS]);
+    const added = list(edits.added);
+    const resolved = Array.isArray(edits.resolved) ? edits.resolved.map(String) : [];
+    /** @type {Rec} */
+    const next = { ...edits };
+    if (add) {
+      if (resolved.includes(type)) next.resolved = resolved.filter((t) => t !== type);
+      else next.added = [...added, { type }];
+    } else if (added.some((e) => e.type === type)) next.added = added.filter((e) => e.type !== type);
+    else next.resolved = [...resolved, type];
+    for (const k of ['added', 'resolved']) if (Array.isArray(next[k]) && !(/** @type {unknown[]} */ (next[k])).length && !Array.isArray(edits[k])) delete next[k];
+    const emptied = ['added', 'resolved'].every((k) => !Array.isArray(next[k]) || !(/** @type {unknown[]} */ (next[k])).length);
+    if (emptied) delete s[CRISIS_EDITS];
+    else s[CRISIS_EDITS] = next;
+    if (home === 'config') {
+      const types = Array.isArray(s.stressTypes) ? s.stressTypes.map(String) : [];
+      const nextTypes = add ? [...types, type] : types.filter((t) => t !== type);
+      s.stressTypes = nextTypes;
+      s.stressType = nextTypes[0] ?? null;
+    }
+    settlement[home] = s;
+  }
+}
+
+/** The change lines of the settings' homes, field by field. @param {Rec} before @param {Rec} after @returns {DeltaLine[]} */
+function settingsLines(before, after) {
+  /** @type {DeltaLine[]} */
+  const out = [];
+  for (const home of SETTINGS_HOMES) {
+    const a = rec(before[home]);
+    const b = rec(after[home]);
+    for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      if (!sameJson(a[f], b[f])) out.push({ op: 'change', thing: { kind: 'part', name: home }, field: f, cause: 'crisis_listed' });
+    }
+  }
+  return out;
+}
+
+/** The container's lines (the proof's grain: a list keyed by type, else the whole part). @param {unknown} a @param {unknown} b @param {string} cause */
+function containerLines(a, b, cause) {
+  /** @type {DeltaLine[]} */
+  const out = [];
+  const la = crisesOf(a);
+  const lb = crisesOf(b);
+  const type = (/** @type {Rec} */ e) => String(e.type ?? '');
+  for (const e of la) if (!lb.some((x) => type(x) === type(e))) out.push({ op: 'remove', thing: { kind: 'crisis', type: type(e) }, cause });
+  for (const e of lb) if (!la.some((x) => type(x) === type(e))) out.push({ op: 'add', thing: { kind: 'crisis', type: type(e) }, cause });
+  if (Array.isArray(a) && Array.isArray(b)) {
+    for (const e of lb) {
+      const before = la.find((x) => type(x) === type(e));
+      if (!before) continue;
+      for (const f of new Set([...Object.keys(before), ...Object.keys(e)])) {
+        if (!sameJson(before[f], e[f])) out.push({ op: 'change', thing: { kind: 'crisis', type: type(e) }, field: f, cause: 'cast_drawn' });
+      }
+    }
+    const oa = la.map(type).filter((t) => lb.some((x) => type(x) === t));
+    const ob = lb.map(type).filter((t) => la.some((x) => type(x) === t));
+    if (!sameJson(oa, ob)) for (const p of ['stress', 'stressors']) out.push({ op: 'change', thing: { kind: 'part', name: p }, field: 'order', cause });
+  } else if (!sameJson(a, b)) {
+    for (const p of ['stress', 'stressors']) out.push({ op: 'change', thing: { kind: 'part', name: p }, cause });
+  }
+  return out;
+}
+
+
+/** @typedef {{ power: string, share: number, weight: number | null, largest: boolean }} Landed */
+
+/**
+ * THE FORGE'S LANDING of the houses' memberships (castPowers.js :: landMemberships, its house half): each house's shares
+ * as powerSupport.js deals them, the doubled niches dealt, share above 0, `largest` the first landed, on a power the town
+ * holds. Draw-free; no mint.
+ * @param {Rec} s @returns {Map<string, Landed[]>}
+ */
+export function landingOf(s) {
+  const powers = new Set(list(rec(s.powerStructure).factions).map((f) => String(f.faction ?? '')));
+  const byHouse = dealDoubledNiches(/** @type {never} */ (s), houseBacksOf(/** @type {never} */ (s)));
+  /** @type {Map<string, Landed[]>} */
+  const out = new Map();
+  for (const inst of list(s.institutions)) {
+    const name = String(inst.name ?? '');
+    if (isNoPowerInstitution(/** @type {never} */ (inst))) { out.set(name, []); continue; }
+    const landed = list(byHouse.get(name)).filter((b) => Number(b.share) > 0);
+    out.set(name, landed.map((b, i) => ({ power: String(b.faction), share: Number(b.share), weight: b.weight == null ? null : Number(b.weight), largest: i === 0 }))
+      .filter((b) => powers.has(b.power)));
+  }
+  return out;
+}
+
+/** @param {Rec} p @param {string} power */
+const memberOf = (p, power) => list(p.memberships).find((m) => String(m.power) === power);
+
+/**
+ * THE MEMBERSHIPS' DIFFERENCE (the town chair's ruling of 04:26 UTC, (1)): for each house face, the powers its house's
+ * landing gives after the change and not before join it (rank null), the powers it gave before and not after leave it;
+ * every other membership as it stands (the floor). Then each power whose members moved closes up its ranks with no draw
+ * (removePerson.js's R-6: by old rank, then the unranked in cast order, the first three), a power the change raised
+ * taking first the forge's FLOOR 2 landmark (the highest-weight member whose largest share lands on it; ties by share,
+ * then cast order). Changes the people in place.
+ * @param {Rec} before the record before the change @param {Rec} settlement the record after, its powers worked
+ * @returns {{ lines: DeltaLine[], landing: Map<string, Landed[]> }}
+ */
+function moveLanding(before, settlement) {
+  const was = landingOf(before);
+  const now = landingOf(settlement);
+  const factions = list(rec(settlement.powerStructure).factions);
+  const raised = new Set(factions.map((f) => String(f.faction ?? '')).filter((n) => !list(rec(before.powerStructure).factions).some((f) => f.faction === n)));
+  const veiled = new Set(factions.filter((f) => isVeiledPower(f) || stressPowerRowOf(settlement, f)?.veiled === true).map((f) => String(f.faction ?? '')));
+  /** @type {Map<string, Map<string, string>>} */
+  const causes = new Map();
+  const touch = (/** @type {string} */ id, /** @type {string} */ cause) => { if (!causes.has(id)) causes.set(id, new Map()); const c = /** @type {Map<string, string>} */ (causes.get(id)); if (!c.has('memberships')) c.set('memberships', cause); };
+  /** @type {Set<string>} */
+  const moved = new Set();
+  const people = list(settlement.npcs);
+  for (const p of people) {
+    const inst = rec(p.institution);
+    if (inst.kind !== 'house') continue;
+    const key = String(inst.key ?? '');
+    const a = list(was.get(key));
+    const b = list(now.get(key));
+    const lost = a.filter((x) => !b.some((y) => y.power === x.power)).map((x) => String(x.power));
+    const gained = b.filter((y) => !a.some((x) => x.power === y.power) && !memberOf(p, String(y.power)));
+    const held = list(p.memberships);
+    const kept = held.filter((m) => !lost.includes(String(m.power)));
+    if (kept.length === held.length && !gained.length) continue;
+    for (const m of held) if (lost.includes(String(m.power))) moved.add(String(m.power));
+    for (const g of gained) moved.add(String(g.power));
+    p.memberships = [...kept, ...gained.map((g) => ({ power: g.power, rank: null, share: Math.round(Number(g.share) * 10000) / 10000, veiled: veiled.has(String(g.power)) }))];
+    touch(String(p.id), 'landing_moved');
+  }
+  const order = new Map(people.map((p, i) => [p, i]));
+  for (const power of moved) {
+    if (!factions.some((f) => f.faction === power)) continue;
+    const members = people.filter((p) => memberOf(p, power));
+    const rankOf = (/** @type {Rec} */ p) => rec(memberOf(p, power)).rank;
+    const ranked = members.filter((p) => typeof rankOf(p) === 'number').sort((x, y) => Number(rankOf(x)) - Number(rankOf(y)));
+    let line = [...ranked, ...members.filter((p) => !ranked.includes(p))];
+    if (raised.has(power)) {
+      const landed = (/** @type {Rec} */ p) => list(now.get(String(rec(p.institution).key ?? ''))).find((x) => x.power === power);
+      const landmark = members.filter((p) => rec(p.institution).kind === 'house' && landed(p)?.largest && landed(p)?.weight != null)
+        .sort((x, y) => (Number(landed(y)?.weight) - Number(landed(x)?.weight)) || (Number(landed(y)?.share) - Number(landed(x)?.share)) || (Number(order.get(x)) - Number(order.get(y))))[0];
+      if (landmark) line = [landmark, ...line.filter((p) => p !== landmark)];
+    }
+    line.forEach((p, i) => {
+      const rank = i < 3 ? i + 1 : null;
+      const ms = list(p.memberships);
+      const at = ms.findIndex((m) => String(m.power) === power);
+      if (ms[at].rank === rank) return;
+      ms[at] = { ...ms[at], rank };
+      p.memberships = ms;
+      touch(String(p.id), 'rank_closed');
+    });
+  }
+  settlement.npcs = people;
+  /** @type {DeltaLine[]} */
+  const lines = [];
+  for (const [id, fields] of causes) for (const [field, cause] of fields) lines.push({ op: 'change', thing: { kind: 'person', id }, field, cause });
+  return { lines, landing: now };
+}
+
+/**
+ * Whether the forge would face a power the change raised by a MINT alone (castPowers.js :: landMemberships, its
+ * `sentFaced` and `lordless`), read over the people as they now stand, draw-free: a power with no archetype row; an
+ * appointed power; a claimant with no member of its line; a criminal power no house face joins; a noble body (not
+ * governing, not veiled, not a claimant) no landed house's head leads.
+ * @param {Rec} settlement @param {Rec} f @param {Map<string, Landed[]>} landing @returns {boolean}
+ */
+function mintOnly(settlement, f, landing) {
+  const name = String(f.faction ?? '');
+  const governing = nameOf(governingFactionOf(settlement));
+  if (!name || name === governing) return false;
+  const row = stressPowerRowOf(settlement, f);
+  const members = list(settlement.npcs).filter((p) => memberOf(p, name));
+  const housed = members.some((p) => rec(p.institution).kind === 'house');
+  const ofTheLine = Array.isArray(row?.ofTheLine) ? row.ofTheLine : [];
+  if (!BACKING_ARCHETYPES.includes(/** @type {never} */ (backingArchetypeOf(/** @type {never} */ (f))))) return true;
+  if (row?.appointed === true) return true;
+  if (row?.claimant === true && !members.some((p) => ofTheLine.includes(String(p.title ?? '')))) return true;
+  if (isCriminalPower(/** @type {never} */ (f)) && !housed) return true;
+  const noble = backingArchetypeOf(/** @type {never} */ (f)) === 'noble' && !isVeiledPower(f) && row?.claimant !== true;
+  if (!noble) return false;
+  return !members.some((p) => {
+    const key = String(rec(p.institution).key ?? '');
+    return rec(p.institution).kind === 'house' && list(landing.get(key)).find((x) => x.power === name)?.largest
+      && NOBLE_BODY_FACE.landedFamilies.includes(String(familyOfInstitution({ name: key })?.key || ''));
+  });
+}
+
+/** @param {unknown} v @param {string} key a lowercase word @returns {boolean} */
+const namesIt = (v, key) => !!key && JSON.stringify(v ?? '').toLowerCase().includes(key);
+
+/**
+ * @param {boolean} add @param {Rec} settlement @param {Rec} change
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
+ */
+function applyCrisis(add, settlement, change) {
+  const type = typeof change.type === 'string' ? change.type : '';
+  if (!Object.hasOwn(STRESS_TYPE_MAP, type)) return { ok: false, code: 'unknown_crisis' };
+  if (settlement._seed == null && settlement.id == null) return { ok: false, code: 'no_seed' };
+  if (holdsCustomContent(settlement)) return { ok: false, code: 'custom_content_held' };
+  const held = crisesOf(settlement.stress);
+  const holds = held.some((e) => e.type === type);
+  if (add && holds) return { ok: false, code: 'crisis_held' };
+  if (!add && !holds) return { ok: false, code: 'crisis_not_held' };
+
+  /** @type {Rec} */
+  const changed = { ...settlement };
+  writeCrisisSettings(changed, type, add);
+  const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
+  const first = workTown(settlement, roster);
+  const second = workTown(changed, roster, add ? { crisisAdd: type } : { crisisDrop: type });
+  const { parts, units } = takeUnits(settlement, first, second, first, CRISIS_PARTS);
+
+  const before = structuredClone(settlement);
+  const leftBefore = powersLeft(settlement);
+  const seatHeld = Boolean(rec(seatCandidatesOf(settlement)[0]).id);
+  /** @type {Rec} */
+  const storedParts = {};
+  for (const [part, value] of Object.entries(parts)) { storedParts[part] = settlement[part]; settlement[part] = value; }
+  for (const home of SETTINGS_HOMES) if (Object.hasOwn(changed, home)) settlement[home] = changed[home];
+  // the container: the stored crises, the one named added from the second working (its cast as the simulator gives it)
+  // or taken out; a stored entry the second working gives otherwise is taken from it
+  const worked = crisesOf(second.stress);
+  const firstWorked = crisesOf(first.stress);
+  /** @type {Rec[]} */
+  const next = [];
+  for (const e of held) {
+    if (!add && e.type === type) continue;
+    const a = firstWorked.find((x) => x.type === e.type);
+    const b = worked.find((x) => x.type === e.type);
+    next.push(a && b && !sameJson(a, b) ? structuredClone(b) : e);
+  }
+  const fresh = add ? worked.find((x) => x.type === type) : undefined;
+  if (fresh) next.push(structuredClone(fresh));
+  const box = container(next);
+  settlement.stress = box;
+  if (Object.hasOwn(settlement, 'stressors')) settlement.stressors = structuredClone(box);
+  // an institution's desc where its writer gives another under the crisis
+  /** @type {DeltaLine[]} */
+  const descLines = [];
+  const descOf = (/** @type {Rec} */ w, /** @type {string} */ name) => list(w.institutions).find((i) => i.name === name)?.desc;
+  settlement.institutions = list(settlement.institutions).map((inst) => {
+    const name = String(inst.name ?? '');
+    const a = descOf(first, name);
+    const b = descOf(second, name);
+    if (a === undefined || b === undefined || sameJson(a, b) || sameJson(inst.desc, b)) return inst;
+    descLines.push({ op: 'change', thing: { kind: 'institution', name }, field: 'desc', cause: 'desc_under_crisis' });
+    return { ...inst, desc: b };
+  });
+
+  const cause = add ? 'crisis_added' : 'crisis_removed';
+  // THE SECOND UNIT (the town chair's ruling of 04:26 UTC): the landing's difference, then the people a gone power or the
+  // removed crisis brought leave by the people's own removal
+  const { lines: landingLines, landing } = moveLanding(before, settlement);
+  const powersNow = new Set(list(rec(settlement.powerStructure).factions).map((f) => String(f.faction ?? '')));
+  const powersThen = new Set(list(rec(before.powerStructure).factions).map((f) => String(f.faction ?? '')));
+  /** @type {DeltaLine[]} */
+  const peopleLines = [];
+  /** @type {LeftLine[]} */
+  const peopleLeft = [];
+  /** @type {Set<string>} */
+  const departed = new Set();
+  /** @type {Array<[string, string]>} */
+  const leaving = [];
+  for (const p of list(settlement.npcs)) {
+    const inst = rec(p.institution);
+    const key = String(inst.key ?? '');
+    if (inst.kind === 'power' && powersThen.has(key) && !powersNow.has(key)) leaving.push([String(p.id), 'power_dropped']);
+    else if (!add && p.temporary === true && Array.isArray(p.crisisIds) && p.crisisIds.includes(type)) {
+      const rest = p.crisisIds.filter((c) => c !== type);
+      if (rest.length) {
+        settlement.npcs = list(settlement.npcs).map((x) => (x.id === p.id ? { ...x, crisisIds: rest } : x));
+        peopleLines.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field: 'crisisIds', cause: 'crisis_removed' });
+      } else leaving.push([String(p.id), 'crisis_removed']);
+    }
+  }
+  for (const [id, why] of leaving) {
+    const r = removePersonKind.apply(settlement, { kind: 'remove-person', id });
+    if (r.ok === false) return { ok: false, code: r.code };
+    departed.add(id);
+    for (const line of r.delta) peopleLines.push(line.op === 'remove' && line.thing.kind === 'person' && line.thing.id === id ? { ...line, cause: why } : line);
+    for (const line of r.left) if (!(line.thing.kind === 'power' && !powersNow.has(String(line.thing.name)))) peopleLeft.push(line);
+  }
+  /** @type {Set<string>} */
+  const seen = new Set();
+  /** @type {DeltaLine[]} */
+  const delta = [
+    ...containerLines(before.stress, settlement.stress, cause),
+    ...unitLines(storedParts, parts, units, 'crisis_worked', []),
+    ...descLines,
+    ...settingsLines(before, settlement),
+    ...landingLines,
+    ...peopleLines,
+  ].filter((l) => { const k = JSON.stringify([l.op, l.thing, l.field ?? null]); if (seen.has(k)) return false; seen.add(k); return true; });
+
+  /** @type {LeftLine[]} */
+  const left = [];
+  if (!sameJson(first.history, second.history)) left.push({ thing: { kind: 'part', name: 'history' }, cause: 'history_held' });
+  left.push({ thing: { kind: 'part', name: 'npcs' }, cause: 'not_redealt' });
+  const powersBefore = new Set(list(rec(before.powerStructure).factions).map((f) => String(f.faction ?? '')));
+  for (const f of list(rec(settlement.powerStructure).factions)) {
+    const name = String(f.faction ?? '');
+    if (name && !powersBefore.has(name) && mintOnly(settlement, f, landing)) left.push({ thing: { kind: 'power', name }, cause: 'power_faces_not_made' });
+  }
+  const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
+  for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line))) left.push(line);
+  if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id) {
+    const power = nameOf(governingFactionOf(settlement));
+    if (power) left.push({ thing: { kind: 'power', name: power }, cause: 'seat_empty' });
+  }
+  if (add) {
+    for (const role of list(rec(rec(fresh).cast).absent)) {
+      const where = String(role.role ?? role.kind ?? '');
+      if (where) left.push({ thing: { kind: 'crisis', type }, cause: 'role_empty', where });
+    }
+  } else {
+    const gone = held.find((e) => e.type === type) || {};
+    for (const role of list(rec(gone.cast).roles)) {
+      if (role.temporary === true && role.id != null && !departed.has(String(role.id))) left.push({ thing: { kind: 'person', id: String(role.id) }, cause: 'stand_in_left' });
+    }
+    const label = String(gone.label ?? rec(/** @type {Record<string, unknown>} */ (STRESS_TYPE_MAP)[type]).label ?? '').toLowerCase();
+    for (const p of list(settlement.npcs)) if (p.id != null && namesIt(p, label)) left.push({ thing: { kind: 'person', id: String(p.id) }, cause: 'words_name_removed' });
+    for (const t of list(settlement.relationships)) if (t.id != null && namesIt(t, label)) left.push({ thing: { kind: 'tie', id: String(t.id) }, cause: 'words_name_removed' });
+  }
+  left.push(...peopleLeft);
+  return { ok: true, settlement, delta, left: left.filter((l) => !(l.thing.kind === 'person' && departed.has(String(l.thing.id)))) };
+}
+
+export const addCrisis = { kind: ADD_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c) => applyCrisis(true, s, c) };
+export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c) => applyCrisis(false, s, c) };

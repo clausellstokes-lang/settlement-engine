@@ -384,9 +384,11 @@ export function titleLinesFor(title) {
  * @template {{ secret?: { what?: string, stakes?: string } | null, presentation?: Record<string, unknown> | null }} C
  * @param {C} card @param {string | null | undefined} title
  * @param {{ facts: import('../../domain/facts/factVocabulary.js').FactsLike | null, boundaries: Record<string, boolean>, held?: Set<string> | null }} town
+ * @param {Set<string> | null} [heldDealing] OPTIONAL (TOWN PEOPLE 2, 5c, the chair's ruling of 21:36 UTC on 2026-12-18): the
+ *   "How they deal" lines a settled presentation must not take, handed by the town editor's add alone; absent, nothing changes
  * @returns {C}
  */
-export function settleTitleLines(card, title, town) {
+export function settleTitleLines(card, title, town, heldDealing = null) {
   const lines = titleLinesFor(title);
   if (!lines || !card) return card;
   const admits = (/** @type {Readonly<{ needs?: readonly string[], excludes?: readonly string[], topic?: string | readonly string[] }> | undefined} */ d) => !d
@@ -403,7 +405,8 @@ export function settleTitleLines(card, title, town) {
   }
   const pAt = lines.presentations.findIndex((r) => r.impression === card.presentation?.impression);
   if (pAt >= 0 && !admits(TITLE_LINE_DECLARATIONS.presentation[lines.presentations[pAt].impression])) {
-    const r = nextAdmitted(lines.presentations, pAt, (x) => x.impression, TITLE_LINE_DECLARATIONS.presentation, () => true);
+    const r = nextAdmitted(lines.presentations, pAt, (x) => x.impression, TITLE_LINE_DECLARATIONS.presentation, (x) => !heldDealing || !heldDealing.has(String(x.behaviour || '').trim()))
+      ?? (heldDealing ? nextAdmitted(lines.presentations, pAt, (x) => x.impression, TITLE_LINE_DECLARATIONS.presentation, () => true) : null); // every admitted line held: the next admitted, as without the hold
     if (r) card.presentation = { ...r };
   }
   // FAULTS-PEOPLE (FR5): a row with a twin keeps its slot and prints the twin's words where its twin's declaration refuses

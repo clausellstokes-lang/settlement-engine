@@ -246,6 +246,14 @@ export const PIPELINE_REACHERS = Object.freeze({
       + 'would otherwise throw out of the pipeline rather than reproduce that world.',
     payloadAwaitedBy: Object.freeze(['src/store/settlementRederiveAction.js']),
   }),
+  'src/domain/townEdit/houseWorking.js': Object.freeze({
+    class: 'DERIVED',
+    why: 'the town editor\'s working (workTown) re-works an EXISTING saved town from its own record: it '
+      + 'calls the pipeline with a copy of that town\'s own config (settlement.config) and its own seed, '
+      + 'holding the roster and the people, so the law it runs under is the law the town was created with '
+      + 'and nothing here mints one. The working copy arms the lazy payloads before any change reaches it.',
+    payloadAwaitedBy: Object.freeze(['src/store/townEditSession.js']),
+  }),
   'src/engine/serviceEntry.js': Object.freeze({
     class: 'BIRTH',
     why: 'the engine service\'s one entry re-exports the pipeline and the mint, unwrapped, for the '

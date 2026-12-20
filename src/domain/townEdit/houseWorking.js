@@ -1,0 +1,381 @@
+/**
+ * domain/townEdit/houseWorking.js: THE PAIRED WORKING of an institution's change (TOWN HOUSE 1, unit H1; the chair's
+ * ruling of 22:24 UTC on 2026-12-18).
+ *
+ * A change of the roster takes from the simulator only what the change moves:
+ *   1. `workTown(settlement, roster)` works the town over BY THE SIMULATOR'S OWN FUNCTIONS, in their order, on their
+ *      own streams, starting from the STORED RECORD: its settings (`config`), its land (`config.nearbyResources...`),
+ *      its crises (the container and their types, as the record's settings hold them), its isolation, its people and ties, and the roster handed in. The forge's run is called with the
+ *      record's own settings and a watcher that only sets the held parts back after each step that would draw them
+ *      again; the streams are rooted in the record's `_seed` (or its id), a field the record holds.
+ *   2. The town is worked twice: once over the roster as the record holds it (the first working) and once over the
+ *      roster after the change (the second). The institution the change names stands LAST in both (an added one last
+ *      in the second; a removed one moved to last in the first), so every other institution draws at the same place.
+ *   3. `takeUnits(stored, first, second)`: what the two workings agree on stays as the record holds it, letter for
+ *      letter; what they differ on is taken from the second working BY UNITS (`UNIT_RULES` below names them part by
+ *      part). A unit that also differs between the stored record and the first working is marked with a second cause,
+ *      `counted_late` (the simulator had not counted an institution it placed after the economy).
+ *
+ * THE SEAM OF WEIGHT (`weightSeam`) is a plain pass-through today: nothing of TOWN WEIGHT 1's rule enters any figure
+ * until the owner's word (Z-10 point 4). The reasons an institution does not fit are TOWN FIT 1's and are neither
+ * computed nor checked here.
+ *
+ * Nothing here reads the store, the browser, the network or a clock.
+ */
+import { generateSettlementPipeline } from '../../generators/generateSettlementPipeline.js';
+import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+
+/** @typedef {Record<string, unknown>} Rec */
+
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {unknown} v @returns {boolean} */
+const isPlain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+/** @template T @param {T} v @returns {T} */
+const copy = (v) => (v === undefined ? v : structuredClone(v));
+
+/**
+ * Deep equality as the saved JSON sees it (a key holding `undefined` is no key).
+ * @param {unknown} a @param {unknown} b
+ * @returns {boolean}
+ */
+export function sameJson(a, b) {
+  if (a === b) return true;
+  if (a == null || b == null || typeof a !== typeof b) return a === undefined ? b === undefined : false;
+  if (typeof a !== 'object') return typeof a === 'number' && Number.isNaN(a) && Number.isNaN(/** @type {number} */ (b));
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a)) {
+    const bl = /** @type {unknown[]} */ (b);
+    return a.length === bl.length && a.every((x, i) => sameJson(x, bl[i]));
+  }
+  const ar = /** @type {Rec} */ (a);
+  const br = /** @type {Rec} */ (b);
+  for (const k of new Set([...Object.keys(ar), ...Object.keys(br)])) {
+    if (ar[k] === undefined && br[k] === undefined) continue;
+    if (!sameJson(ar[k], br[k])) return false;
+  }
+  return true;
+}
+
+/**
+ * Does the town hold custom content? The working runs with no custom content (`customContent: {}`), so a kind that
+ * stands on it refuses such a town (`custom_content_held`, the chair's word on (H1) of 23:04 UTC). Read from the
+ * record's own marks: the provenance of its custom content (`customContentProvenance`) where it names a materialized
+ * custom definition (the app's forge stamps every town with its content environment, the vanilla one for a plain town,
+ * and `settlementContentProvenance.js :: buildSettlementContentProvenance` lists in `materializedDefinitions` every
+ * custom definition the town materialized: a stamp that names none is not custom content; TOWN HOUSE 5, the town
+ * chair's word of 06:09 UTC on 2026-12-19), the custom land of its
+ * settings (`config.nearbyResourcesCustom`), and any object of the record a custom definition materialized
+ * (`isMaterializedCustomContent`: an institution, a service line, a trade good's endpoint, a resource's definition, a
+ * power, a crisis). The trace is not read.
+ * @param {Rec} settlement
+ * @returns {boolean}
+ */
+export function holdsCustomContent(settlement) {
+  const provenance = rec(settlement.customContentProvenance);
+  if (Array.isArray(provenance.materializedDefinitions) && provenance.materializedDefinitions.length) return true;
+  const land = rec(settlement.config).nearbyResourcesCustom;
+  if (Array.isArray(land) && land.length) return true;
+  const walk = (/** @type {unknown} */ v) => {
+    if (Array.isArray(v)) return v.some(walk);
+    if (!v || typeof v !== 'object') return false;
+    if (isMaterializedCustomContent(v)) return true;
+    return Object.values(v).some(walk);
+  };
+  return Object.entries(settlement).some(([key, value]) => key !== 'simulationTrace' && walk(value));
+}
+
+/** The steps that would set the roster again; after each, the held roster is put back. */
+const ROSTER_STEPS = Object.freeze(['assembleInstitutions', 'subsumptionPass', 'cascadePass', 'isolationPass',
+  'factionCorrelationPass', 'coherenceRepairPass']);
+/** The land the record holds, by the context key and the key of the record's settings that holds it. */
+const LAND = Object.freeze([
+  ['nearbyResources', 'nearbyResources'], ['nearbyResourcesNative', 'nearbyResources'],
+  ['nearbyResourcesDepleted', 'nearbyResourcesDepleted'], ['nearbyResourcesNativeDepleted', 'nearbyResourcesNativeDepleted'],
+  ['nearbyResourcesCustom', 'nearbyResourcesCustom'], ['nearbyResourceDefinitions', 'nearbyResourceDefinitions'],
+  ['nearbyResourceDefinitionsDepleted', 'nearbyResourceDefinitionsDepleted'],
+]);
+/** The steps that would draw the crises again. */
+const CRISIS_STEPS = Object.freeze(['resolveStress', 'isolationPass', 'stressConfirmPass']);
+
+/**
+ * THE PARTS A WORKING MAY MOVE: the parts the simulator works out from the roster, by (H0)'s table. Every other part
+ * of the record (the people, the ties, the history, the crises, the receipt, the names) is held as stored.
+ */
+export const WORKED_PARTS = Object.freeze(['economicState', 'powerStructure', 'availableServices', 'spatialLayout',
+  'structuralViolations', 'structuralSuggestions', 'resourceAnalysis', 'economicViability', 'settlementReason',
+  'defenseProfile', 'conflicts']);
+
+/**
+ * The streams' root: the record's own `_seed`, else its id.
+ * @param {Rec} settlement
+ */
+function streamRoot(settlement) {
+  const seed = settlement._seed ?? settlement.id;
+  return seed == null || seed === '' ? null : String(seed);
+}
+
+/**
+ * Work the town over by the simulator's own functions, from the stored record, over `roster`.
+ * THE TRADE LISTS HELD (the goods kinds, TC-1 point 6 (b), K-2): with `holdTradeLists`, the export and import lists
+ * are set back after the narratives step to what they were before it, so that a good the settings take out is not
+ * put back by a later writer of the forge (the narratives step puts imports back after the last re-apply).
+ * @param {Rec} settlement the stored record (read, never changed)
+ * @param {unknown[]} roster the roster to hold
+ * THE CRISES OF A CRISIS CHANGE (TOWN HOUSE 4): with `crisisAdd`, the crises are held as the record holds them and the
+ * entry the simulator's own crisis step writes for the named type joins them; with `crisisDrop`, the named type is
+ * taken out of the held crises.
+ * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string }} [opts]
+ * @returns {Rec} the working: a whole record, of which only WORKED_PARTS are ever read
+ */
+export function workTown(settlement, roster, opts = {}) {
+  const config = rec(settlement.config);
+  const receipt = rec(settlement.generationCoherenceReceipt);
+  const pins = { npcs: copy(settlement.npcs ?? []), relationships: copy(settlement.relationships ?? []), name: settlement.name };
+  /** @type {Rec | null} */
+  let tradeLists = null;
+  /** @type {unknown} */
+  let crisisMade = null;
+  /** @param {string} name @param {Rec} ctx */
+  const hold = (name, ctx) => {
+    if (opts.holdTradeLists && isPlain(ctx.economicState)) {
+      const eco = /** @type {Rec} */ (ctx.economicState);
+      if (name === 'generateNarratives' && tradeLists) Object.assign(eco, copy(tradeLists));
+      else tradeLists = { primaryExports: copy(eco.primaryExports), primaryImports: copy(eco.primaryImports) };
+    }
+    if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) ctx[key] = copy(config[from]);
+    if (CRISIS_STEPS.includes(name) && (opts.crisisAdd || opts.crisisDrop)) {
+      const base = Array.isArray(settlement.stress) ? settlement.stress : settlement.stress ? [settlement.stress] : [];
+      const type = opts.crisisAdd || opts.crisisDrop;
+      /** @type {unknown[]} */
+      let held = copy(base).filter((/** @type {any} */ e) => e?.type !== type);
+      if (opts.crisisAdd) {
+        if (name === 'resolveStress') {
+          const made = (Array.isArray(ctx.stress) ? ctx.stress : ctx.stress ? [ctx.stress] : []).find((/** @type {any} */ e) => e?.type === type);
+          crisisMade = made ? copy(made) : null;
+        }
+        if (crisisMade) held = [...held, copy(crisisMade)];
+      }
+      ctx.stress = held.length === 0 ? null : held.length === 1 ? held[0] : held;
+    } else if (CRISIS_STEPS.includes(name) && settlement.stress !== undefined) ctx.stress = copy(settlement.stress);
+    // the crises as the record holds them (the chair, 00:39 UTC on 2026-12-19): the types read from the record's own
+    // settings, so that a crisis the forge drew and its confirm pass dropped is not drawn again into the working
+    if (CRISIS_STEPS.includes(name)) {
+      const effective = rec(ctx.effectiveConfig);
+      const types = Array.isArray(config.stressTypes) ? copy(config.stressTypes) : [];
+      ctx.stressTypes = types;
+      effective.stressTypes = copy(types);
+      effective.stressType = config.stressType ?? null;
+      if (config.migrationDirection !== undefined) effective.migrationDirection = copy(config.migrationDirection);
+      else delete effective.migrationDirection;
+    }
+    if (name === 'isolationPass' || name === 'coherenceRepairPass') {
+      if (settlement.isolationSupport !== undefined) ctx.isolationSupport = copy(settlement.isolationSupport);
+      ctx.generationRepairs = copy(Array.isArray(receipt.repairs) ? receipt.repairs : []);
+    }
+    if (ROSTER_STEPS.includes(name)) ctx.institutions = copy(roster);
+  };
+  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold };
+  return rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+}
+
+/**
+ * THE SEAM OF WEIGHT: TOWN WEIGHT 1's rule joins here on the owner's word. A plain pass-through today.
+ * @param {Rec} working @returns {Rec}
+ */
+export function weightSeam(working) {
+  return working;
+}
+
+/**
+ * A quarrel's key: its two parties, unordered; '' where it names no two (two such make the list one unit).
+ * @param {Rec} item @returns {string}
+ */
+export function quarrelKey(item) {
+  const parties = item.parties;
+  return Array.isArray(parties) && parties.length === 2 ? parties.map(String).sort().join('\u0000') : '';
+}
+
+/**
+ * A trade good's key: its label, case aside (the forge's own `applyCustomTradeGoodsConfig` matches so). The lists hold
+ * plain labels, so this key reads the item itself.
+ * @param {unknown} item @returns {string}
+ */
+export function labelKey(item) {
+  return String(typeof item === 'string' ? item : rec(item).label ?? '').toLowerCase();
+}
+
+/**
+ * THE UNITS, part by part. A path (dots between keys; `[]` for a list's items) names how a list is matched:
+ *   - `whole`: the list is ONE unit, taken whole (its figures add up, or its items carry no key);
+ *   - a key function: the list's items are matched by that key, each item one unit.
+ * A plain object is walked key by key; a string, a number or a list with no rule is one unit.
+ * THE LIMIT ON QUARRELS (the chair, 01:24 UTC on 2026-12-19): a quarrel is keyed by its two `parties`, unordered (as
+ * the simulator's `power/conflicts.js` pairs them), so a quarrel the working cannot draw, which neither working
+ * holds, stays as the record holds it through every change, also when the change moves another quarrel.
+ * @type {Readonly<Record<string, 'whole' | ((item: Rec) => string)>>}
+ */
+export const UNIT_RULES = Object.freeze({
+  conflicts: quarrelKey,
+  'powerStructure.conflicts': quarrelKey,
+  'powerStructure.factions': 'whole',
+  'powerStructure.factionRelationships': 'whole',
+  'economicState.incomeSources': 'whole',
+  'economicState.activeChains': 'whole',
+  'availableServices.*': (item) => `${String(item.institution ?? '')}|${String(item.name ?? '')}`,
+  'defenseProfile.institutions.*': (item) => String(item.name ?? ''),
+  'economicState.tradeDependencies': (item) => `${String(item.institution ?? '')}|${String(item.good ?? item.resource ?? item.name ?? '')}`,
+  'resourceAnalysis.gaps': (item) => `${String(item.institution ?? '')}|${String(item.resource ?? item.name ?? '')}`,
+  activeConditions: (item) => String(item.id ?? ''),
+  'economicState.primaryExports': labelKey,
+  'economicState.primaryImports': labelKey,
+});
+
+/** @param {string[]} path */
+function ruleFor(path) {
+  const exact = path.join('.');
+  if (Object.hasOwn(UNIT_RULES, exact)) return UNIT_RULES[exact];
+  const starred = [...path.slice(0, -1), '*'].join('.');
+  return Object.hasOwn(UNIT_RULES, starred) ? UNIT_RULES[starred] : undefined;
+}
+
+/**
+ * One unit taken from the second working.
+ * @typedef {{ path: string[], key?: string, op: 'add' | 'change' | 'remove', late: boolean, institution: string | null }} TakenUnit
+ */
+
+/**
+ * Take one value by units. `s` stored, `a` first working, `b` second working, `l` the working a unit's `late` mark is
+ * read against (the first working, or a working over the roster in its stored order).
+ * @param {unknown} s @param {unknown} a @param {unknown} b @param {unknown} l @param {string[]} path @param {TakenUnit[]} out
+ * @returns {unknown}
+ */
+function takeValue(s, a, b, l, path, out) {
+  if (sameJson(a, b)) return s;
+  const rule = ruleFor(path);
+  if (typeof rule === 'function' && Array.isArray(a) && Array.isArray(b)) {
+    const keyed = takeKeyed(s, a, b, l, path, rule, out);
+    if (keyed !== undefined) return keyed;
+  }
+  if (rule !== 'whole' && isPlain(a) && isPlain(b)) {
+    const so = rec(s);
+    const ao = /** @type {Rec} */ (a);
+    const bo = /** @type {Rec} */ (b);
+    const lo = rec(l);
+    /** @type {Rec} */
+    const next = {};
+    for (const key of Object.keys(isPlain(s) ? so : bo)) {
+      if (Object.hasOwn(bo, key)) next[key] = takeValue(so[key], ao[key], bo[key], lo[key], [...path, key], out);
+      else if (Object.hasOwn(ao, key)) out.push({ path: [...path, key], op: 'remove', late: !sameJson(so[key], lo[key]), institution: null });
+      else next[key] = so[key];
+    }
+    for (const key of Object.keys(bo)) {
+      if (Object.hasOwn(next, key) || (isPlain(s) && Object.hasOwn(so, key))) continue;
+      if (sameJson(ao[key], bo[key])) continue;
+      out.push({ path: [...path, key], op: Object.hasOwn(ao, key) ? 'change' : 'add', late: !sameJson(so[key], lo[key]), institution: null });
+      next[key] = copy(bo[key]);
+    }
+    return next;
+  }
+  out.push({ path, op: 'change', late: !sameJson(s, l), institution: null });
+  return copy(b);
+}
+
+/**
+ * A keyed list taken item by item; undefined where a key repeats (the list is then one unit).
+ * @param {unknown} s @param {unknown[]} a @param {unknown[]} b @param {unknown} l @param {string[]} path
+ * @param {(item: Rec) => string} rawKey @param {TakenUnit[]} out
+ */
+function takeKeyed(s, a, b, l, path, rawKey, out) {
+  const sl = Array.isArray(s) ? s : [];
+  const keyOf = rawKey === labelKey ? labelKey : (/** @type {unknown} */ item) => rawKey(rec(item));
+  const index = (/** @type {unknown[]} */ l) => {
+    /** @type {Map<string, unknown>} */
+    const m = new Map();
+    for (const item of l) {
+      const k = keyOf(item);
+      if (m.has(k)) return null;
+      m.set(k, item);
+    }
+    return m;
+  };
+  const sm = index(sl);
+  const am = index(a);
+  const bm = index(b);
+  const lm = index(Array.isArray(l) ? l : []) || new Map();
+  if (!sm || !am || !bm) return undefined;
+  const institutionOf = (/** @type {unknown} */ item) => {
+    const r = rec(item);
+    return typeof r.institution === 'string' ? r.institution : typeof r.name === 'string' && path[0] === 'defenseProfile' ? r.name : null;
+  };
+  /** @type {unknown[]} */
+  const next = [];
+  for (const item of sl) {
+    const k = keyOf(item);
+    if (bm.has(k)) {
+      const bItem = bm.get(k);
+      const aItem = am.get(k);
+      if (am.has(k) && sameJson(aItem, bItem)) { next.push(item); continue; }
+      out.push({ path, key: k, op: 'change', late: !sameJson(item, lm.get(k)), institution: institutionOf(bItem) });
+      next.push(copy(bItem));
+    } else if (am.has(k)) {
+      out.push({ path, key: k, op: 'remove', late: !sameJson(item, lm.get(k)), institution: institutionOf(item) });
+    } else {
+      next.push(item);
+    }
+  }
+  // the second working's new items, each after the item before it in the second working
+  let at = -1;
+  for (const item of b) {
+    const k = keyOf(item);
+    const placed = next.findIndex((x) => keyOf(x) === k);
+    if (placed >= 0) { at = placed; continue; }
+    if (am.has(k) && sameJson(am.get(k), item)) continue;
+    out.push({ path, key: k, op: am.has(k) ? 'change' : 'add', late: lm.has(k), institution: institutionOf(item) });
+    next.splice(at + 1, 0, copy(item));
+    at += 1;
+  }
+  return next;
+}
+
+/**
+ * THE TAKE: the stored record's worked parts, with every unit the two workings differ on taken from the second.
+ * @param {Rec} stored @param {Rec} first @param {Rec} second
+ * @param {Rec} [lateRef] the working a unit's `late` mark is read against (default: the first working)
+ * @param {readonly string[]} [partList] the parts taken (default: WORKED_PARTS)
+ * @returns {{ parts: Rec, units: TakenUnit[] }} `parts`: the worked parts that changed, as they now stand
+ */
+export function takeUnits(stored, first, second, lateRef = first, partList = WORKED_PARTS) {
+  /** @type {TakenUnit[]} */
+  const units = [];
+  /** @type {Rec} */
+  const parts = {};
+  for (const part of partList) {
+    if (sameJson(first[part], second[part])) continue;
+    const before = units.length;
+    const next = takeValue(stored[part], first[part], second[part], lateRef[part], [part], units);
+    if (units.length > before && !sameJson(next, stored[part])) parts[part] = next;
+  }
+  return { parts, units };
+}
+
+/** The institutions the simulator placed after it worked the economy (H0): their names. @param {Rec} settlement */
+export function lateInstitutions(settlement) {
+  const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
+  return roster.map(rec).filter((i) => i.source === 'coherence_repair' || i.source === 'faction_boost').map((i) => String(i.name ?? ''));
+}
+
+/**
+ * The paired working of one change of the roster.
+ * @param {Rec} settlement the stored record (read)
+ * @param {unknown[]} firstRoster the roster as held, the named institution last where it stands there
+ * @param {unknown[]} secondRoster the roster after the change, the named institution last where it stands there
+ * @param {unknown[]} [lateRoster] where the first roster is not the stored order (a removal moves the named
+ *   institution last), the stored roster, over which a third working is made for the `late` mark alone
+ */
+export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster) {
+  const first = weightSeam(workTown(settlement, firstRoster));
+  const second = weightSeam(workTown(settlement, secondRoster));
+  const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster)) : first;
+  return takeUnits(settlement, first, second, lateRef);
+}
