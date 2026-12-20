@@ -5,9 +5,11 @@
  * point (c)): A RESULT IS DRAWN EXACTLY AS ITS OWN PAGE DRAWS THAT THING, so for each kind and each of the three readers (the
  * maker, a gallery visitor, the maker's player view) a result prints nothing that the page's own entry does not print for
  * that reader. On born towns, kind by kind and reader by reader: every result of the kind prints, letter for letter, what
- * one of the page's own entries prints there. A service is compared with the row the Services page's own search draws for
- * the same words (the form the result takes); the other kinds with the page's entries as the page opens. Each kind and
- * reader carries its presence control (results found, and the page drawing entries).
+ * one of the page's own entries prints there. A service is compared with the rows the Services page lists for that reader
+ * (its own function, on the copy the page is handed) whose words hold a service the search found, each drawn by the page's
+ * own piece as a found service is drawn (the form the result takes; the page's own field left on the owner's word of 02:22
+ * UTC on 2026-12-20, AA-8 point 6); the other kinds with the page's entries as the page opens. Each kind and reader carries
+ * its presence control (results found, and the page drawing entries).
  * (SB1): services, neighbours, ties, conflicts, resource chains. (SP): the powers, each result against the Power page's own
  * rows (PowerTab.jsx :: PowerRow, the roster) for that reader, so a found power prints no share, number, member or word the
  * roster does not print for that reader. (SB2): the houses (InstitutionsTab.jsx :: House) and the people (NPCsTab.jsx ::
@@ -180,9 +182,9 @@ function foundServiceNames(f, queries) {
 }
 /**
  * (S5 (D), the chair's ruling of 10:03 UTC on 2026-12-20) THE SERVICES PAGE'S OWN ROWS, FOR THE WORDS: the rows the page lists
- * for the reader's page copy (`serviceEntriesOf` on `f.page`, never the record), matched by the rule the page's field used
- * (a row's name, description and house, lower case, anywhere), each drawn by the page's own `Service` piece with what the
- * page's search view handed it. Built without the search's results and without their renderers.
+ * for the reader's page copy (`serviceEntriesOf` on `f.page`, never the record), matched by the rule the page's own field
+ * used before it left (a row's name, description and house, lower case, anywhere), each drawn by the page's own `Service`
+ * piece with what that field handed a found row. Built without the search's results and without their renderers.
  */
 function pageServiceRows(f, names) {
   const { b, sets } = serviceEntriesOf(f.page, f.publicDossier || f.playerView ? 'player' : 'owner');
@@ -203,25 +205,9 @@ const KINDS = {
   service: {
     cap: 6,
     names: (rec) => Object.values(rec.availableServices || {}).flat().map((s) => (typeof s === 'string' ? s : s?.name)).filter(Boolean),
-    // the page's own search for each found service's own stored name: the rows the page draws for a found service (the
-    // dossier's search also finds by common words, which the page's own search does not read)
-    page: (f, queries) => {
-      const view = f.publicDossier ? f.record : printRecordOf(f.record, { audience: 'owner' });
-      const enumeration = enumerateDossierObjects(view, { publicDossier: f.publicDossier, playerView: f.playerView }, { customTraditions: [] });
-      const names = new Set();
-      for (const q of queries) for (const g of rankDossierObjects(enumeration, q, { tabs: TABS.map((t) => t.id) }).groups) {
-        for (const o of g.objects) if (o.type === 'service') names.add(typeof o.raw === 'string' ? o.raw : o.raw?.name);
-      }
-      const out = [];
-      for (const q of names) {
-        const { container, unmount } = render(<ServicesTab services={f.page.availableServices} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />);
-        const field = container.querySelector('input[aria-label="Search services"]');
-        if (field) act(() => { fireEvent.change(field, { target: { value: q } }); });
-        out.push(...texts(container, '[data-testid="service-row"]'));
-        unmount();
-      }
-      return out;
-    },
+    // the rows the page lists for each found service's own stored name, drawn by the page's own piece (pageServiceRows; the
+    // dossier's search also finds by common words, which the page's rows are matched by through the names they found)
+    page: (f, queries) => pageServiceRows(f, foundServiceNames(f, queries)),
     // every row the page draws, unsearched (the probes and the witness read the page whole)
     whole: (f) => { const { container, unmount } = render(<ServicesTab services={f.page.availableServices} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '[data-testid="service-row"]'); unmount(); return t; },
   },
@@ -405,10 +391,11 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     }, 240000);
   }
 
-  // (S5 (D), the chair's ruling of 10:03 UTC on 2026-12-20) THE TWO SERVICE READERS ARE ONE: the page's own rows drawn by its
-  // own piece (pageServiceRows) equal, letter for letter and in number, the rows the page's search view draws for the same
-  // words, and every service result is one of them. And for the page whole: every impact sentence a service result prints,
-  // and every category word beside one, the page whole prints for that reader.
+  // (S5 (D), the chair's ruling of 10:03 UTC on 2026-12-20) A SERVICE RESULT IS THE PAGE'S OWN ROW: every service result is
+  // one of the rows the page lists for the words, drawn by its own piece (pageServiceRows; it was shown equal, letter for
+  // letter and in number, to the rows the page's own field drew before the field left, on the owner's word of 02:22 UTC).
+  // And for the page whole: every impact sentence a service result prints, and every category word beside one, the page
+  // whole prints for that reader.
   /** The Services page whole for a reader: its impact sentences and its categories' headings. */
   const servicesWhole = (f) => {
     const { container, unmount } = render(<ServicesTab services={f.page.availableServices} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />);
@@ -419,7 +406,7 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     return { impacts, heads };
   };
   for (const reader of Object.keys(READERS)) {
-    test(`the service reader by the page's own piece is the page's search view, for ${reader}`, () => {
+    test(`a service result is the page's own row, for ${reader}`, () => {
       let rows = 0;
       let results = 0;
       for (const c of CASES) {
@@ -427,9 +414,7 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         const queries = queriesOf(KINDS.service, f);
         if (!queries.length) continue;
         const names = foundServiceNames(f, queries);
-        const viaField = KINDS.service.page(f, queries);
         const viaPiece = pageServiceRows(f, names);
-        expect(viaPiece, `${c.label}: the page's own piece draws the rows its search view drew, letter for letter and in number`).toEqual(viaField);
         rows += viaPiece.length;
         const pieces = new Set(viaPiece);
         const { impacts, heads } = servicesWhole(f);
