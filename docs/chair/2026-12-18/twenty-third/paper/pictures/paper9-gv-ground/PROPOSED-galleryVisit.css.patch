@@ -1,0 +1,18 @@
+diff --git a/src/components/gallery/galleryVisit.css b/src/components/gallery/galleryVisit.css
+index 67e8c1397..0363269db 100644
+--- a/src/components/gallery/galleryVisit.css
++++ b/src/components/gallery/galleryVisit.css
+@@ -23,7 +23,13 @@
+ }
+ /* AT A PHONE the picture is set whole across the head of the page, sized to the screen's width, dissolving down into the paper;
+    it never rests on a background pinned to the screen (the style guide's section 4). */
++/* PAPER 9, unit (10) (the twenty-fourth chair's word of 04:48 UTC on 2026-12-20): the picture's box was resolved against `.gv-page`,
++   which stands inside main's side padding and under its head room, so it was a card of 366 px from (12, 73) whose top and sides read
++   as straight edges, and not what this note says. The page takes no box of its own here, so the picture resolves against the painted
++   wrapper, which spans the window from the top of the page: the picture runs from 0 to the window's width, begins at the page's head
++   under the site's header (which covers its top edge), and keeps its 75vw and its dissolve. No number is copied from another file. */
+ @media (max-width: 600px) {
++  .gv-page { position: static; }
+   .gv-ground { position: absolute; inset: 0 0 auto 0; height: 75vw; background-size: 100% auto; background-position: center top; }
+   .gv-ground::after { background: linear-gradient(to bottom, transparent 0, transparent 35%, var(--oc-page-ground, #fbf5e6) 100%); }
+ }

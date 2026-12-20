@@ -1243,7 +1243,27 @@ NAMED FILES for the two rows that name none: vi-13 and vi-18 are the one wrapper
 CAVEATS: the dossier's ground (vi-1, vi-3) is `position: relative` over the page's whole height (not fixed), so it fills the window at every scroll; the pages measured are one of each row's named pages (the other pages of a row share the same wrapper and the same box rule: the wrapper is one element, `src/App.jsx`). Rows vi-20 to vi-22 are held and not measured.
 RESULT: 17 rows (A) (vi-13, vi-14 and vi-18 among them), 1 row (C) (vi-2), and vi-5 (A at 1440, B at 390 alone): 17 + 1 + 1 = 19. Of nineteen rows, ONE FIX is proposed (vi-5 at a phone's width); the chair rules each.
 
+### PAPER 9, UNIT (10): THE GALLERY VISIT'S PICTURE AT A PHONE'S WIDTH: STOPPED AT THE CHAIR'S POINT 6, NOT PUSHED AS STYLE
+
+(10a) STOP 1 (sent): the rule's note names the owner's style guide, section 4 ("set whole across the head of the page, sized to the screen's width"); the commit is
+beyond this clone's history (boundary `70810ec92`). (10a) STOP 2 (sent): by measure at 390 by 844 the box of `.gv-ground` is the same on both pages, left 12, right 378,
+top 73.2, bottom 365.7, because `.gv-page` resolves it inside `main.app-route-main`'s 12 px side padding (`src/App.jsx` 761 to 770). The chair's ruling of 04:48 UTC:
+(a) both pages, the rule's own words, the box from 0 to the window's width and from the page's head under the header, no number copied, nothing else moved.
+BUILT IN THE TREE, NOT COMMITTED (patch beside the pictures): at 600 px and under `.gv-page { position: static; }` in `galleryVisit.css`, so `.gv-ground` resolves against the
+painted wrapper (0 to 390, from the top). `e2e/gallery-ground-phone.spec.js` (copy beside the pictures): red first on both pages (left 12, expected 0), green after
+(2 of 2). MEASURED after (dev servers on the tree, `tools/g10.mjs`, `tools/r10.mjs` in scratch): the box (0, 390) from top 0, height 292.5 (75vw, as before); the first
+heading's top equal before and after on both pages (gone 247.16; visitor 418.70); crops of the top 470 px at 768, 1024 and 1440 EQUAL PIXEL FOR PIXEL on both pages
+(0 bytes differ in 6 of 6). THE STRAIGHT-RUN MEASURE (9b) at 390 (picture shown against hidden, inside the window, the header's top 75 px left out): THE VISITOR'S PAGE
+none (0). THE GONE PAGE STILL SHOWS ONE: a vertical run of 28 px at x=378 (from y=190) and a 12 px horizontal run at its foot (y=201), and by the left side the same
+(`gone-390-right-edge-crop-x6.png`). CAUSE: on the gone page the dissolve is not the picture's own veil but the page's paper (`.gv-gone__wash::before`), whose box stands inside main's
+padding, 12 px in from each side; the picture now runs past it, so the outer 12 px of each side keep the picture unveiled and its edge (the paper's side) and the picture's foot meet there as straight lines.
+THE CHAIR'S POINT 6 SAYS STOP, NO MASK: nothing of the style is pushed; the patch and the spec are kept beside the pictures (`PROPOSED-*`).
+THE WAYS (named to the chair): (1) the gone page's paper takes the outer 12 px: at 600 px and under `.gv-gone__wash` runs `margin-inline: -12px`... (a number from main's padding, written beside the case that turns red if main changes) so its sides stand outside the window and its tear is no longer seen; its words move by nothing if its padding is held; or (2) the cure for the visitor's page alone (the gone page keeps its card), leaving the gone page's straight edges as they are.
+PICTURES, `docs/chair/2026-12-18/twenty-third/paper/pictures/paper9-gv-ground/`: `gone-390-before-after.png`, `visitor-390-before-after.png` (390 by 844, scale 2), `gone-390-right-edge-crop-x6.png`.
+
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+0000000000. UNIT (10) IS STOPPED (see PAPER 9, UNIT (10)): the uncommitted tree holds the proposed `galleryVisit.css` rule and `e2e/gallery-ground-phone.spec.js`; the patch and the spec are under `pictures/paper9-gv-ground/`. Needs the chair's word on the gone page's side edges.
 
 000000000. PAPER 9, (8) is built and pushed (`20eeab5945c5`) and (9), the measure of nineteen unmasked paper layers, is in STATE ("PAPER 9, (9)") and pushed; nothing built for it. PAPER 9's further tools (scratch): `tools/m8.mjs` (the strip's sweep), `tools/p8.mjs` (the pictures), `tools/m9.mjs` (the census rows: layer box against the window, and the layer shown against hidden across its box's sides).
 
