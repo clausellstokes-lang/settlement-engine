@@ -166,6 +166,11 @@ export function DependencySummary({ deps, item }) {
 
 // Human labels for registry category keys, used to build friendly picker
 // placeholders ("Search goods / services…" rather than "Add tradeGoods…").
+// ONE EXAMPLE a picker's own filter finds, by the registry bucket its field searches (the first bucket when it searches several);
+// a bucket whose catalogue holds nothing of its own (factions) has none, and says only what it searches (FIXES 8).
+export const PICKER_EXAMPLE_BY_BUCKET = {
+  tradeGoods: 'Eggs', services: 'Hospitality', resources: 'Fishing Grounds', institutions: 'Blacksmith',
+};
 const CAT_LABEL = {
   tradeGoods: 'goods', services: 'services', resources: 'resources',
   institutions: 'institutions', factions: 'factions', stressors: 'stressors',
@@ -222,6 +227,7 @@ export function DependenciesSection({ deps, draft, setDraft }) {
                 value={draft[dep.key] ?? (dep.single ? '' : [])}
                 onChange={(next) => setDraft(d => ({ ...d, [dep.key]: next }))}
                 placeholder={`Search ${(dep.categories || [dep.category]).filter(Boolean).map(c => CAT_LABEL[c] || c).join(' / ') || 'catalog'}…`}
+                example={PICKER_EXAMPLE_BY_BUCKET[(dep.categories || [dep.category]).filter(Boolean)[0]] || ''}
               />
             </label>
             {dep.hint && (

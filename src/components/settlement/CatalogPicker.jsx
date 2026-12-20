@@ -20,6 +20,8 @@ import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { temporaryText } from '../searchTempText.js';
+import '../../styles/searchTempText.css';
 
 export default function CatalogPicker({
   items,
@@ -28,6 +30,7 @@ export default function CatalogPicker({
   categoryFilters,
   closeOnPick = false,
   triggerLabel,
+  example = '',          // one example the field finds (FIXES 8); the spoken name stays the placeholder
 }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
@@ -69,7 +72,7 @@ export default function CatalogPicker({
       {/* Search bar */}
       <div style={{ display:'flex', alignItems:'center', gap:6, padding:'6px 8px', borderBottom:`1px solid ${BORDER}` }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- focus the search field when the picker panel expands */}
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder={placeholder || 'Search catalogue...'} aria-label={placeholder || 'Search catalogue'} autoFocus style={{ flex:1, border:'none', background:'transparent', fontSize:chromeFontSize(FS.xs, mobile), fontFamily:sans, color:INK, outline:'none' }}/>
+        <input className={example ? 'sf-temp-text' : undefined} value={query} onChange={e => setQuery(e.target.value)} placeholder={temporaryText(placeholder || 'Search catalogue...', example)} aria-label={placeholder || 'Search catalogue'} autoFocus style={{ flex:1, border:'none', background:'transparent', fontSize:chromeFontSize(FS.xs, mobile), fontFamily:sans, color:INK, outline:'none' }}/>
         <IconButton Icon={X} label="Close catalogue" tone="ghost" size="md" onClick={collapse}/>
       </div>
 
