@@ -372,6 +372,46 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   merge's first part `a2c8ea8b`: 1,349,656 beside 1,349,656 (the page 7,257 beside 7,257; the first style sheet 22,963 beside 22,963; the
   entry 513,561 beside 513,561). NO RISE.
 - STEP 6 measured, by message.
+- STEP 6 (iii): measured and ruled by message.
+
+## TOWN SECOND 4, STEP 6: WHO AN INSTITUTION BACKS, BUILT (the chair's rulings of 11:01 and 11:19 UTC on 2026-12-20)
+
+A maker's list of whom a house backs never holds a power the town keeps hidden; the town's own hidden ties stay as the town made them.
+
+- BUILT: the Backs line's "✎ Edit" verb is the kit's quill (`townPages/BacksQuill.jsx`), spoken "Edit who <house> backs", armed by
+  today's Edit mode (the kit's `editing`) with `canAuthor` as before, where the town's door stands (the maker's own saved page), on a
+  live house, wider than 600 px. It opens the house's page (`townPages/TownBacksPage.jsx`, routed by `TownAddingPage.jsx` as
+  `backs:<house>`): the roster's powers as toggles A to Z (several may be chosen; none prints "nobody" on the line), a power stamped
+  hidden not offered, "As recorded" where the house holds a maker's list, Save and Cancel the bookmark's. Each press is a step
+  through the one door: a new kind `set-backs` (`domain/townEdit/houseBacks.js`, one line in `kindTable.js`), on the live roster,
+  writing the house's `backs` edit record as before; it refuses a hidden power in any letter case. THE ONE READING
+  (`powerSupport.js` :: `houseBacksOf`): a maker's list leaves out a hidden power and keeps the town's own tie to one beside it;
+  `hiddenPowerFolds` and `backsLineHoldsHidden` stand there. The old inline editors' write (`InstitutionsTab.jsx`, both `onDone`s)
+  passes the same refusal. Nothing of power's figures, ranks or legitimacy moves. The hint line is gone.
+- `InstitutionsTab.jsx`, the Backs line's own lines only: the store's `editMode` read becomes `useBacksQuillShown()`; `mayEditBacks`
+  reads `editing && backsQuill` in place of `editMode`; the verb's line draws `<BacksQuill>`; both `onDone`s pass the refusal; two
+  imports at the end of the file.
+- CASES: `tests/domain/townEdit/houseBacks.test.js` (6), `tests/domain/townEdit/houseBacksHiddenTie.test.jsx` (6),
+  `tests/ui/townBacksPage.test.jsx` (3), `tests/components/institutionsInverted.test.jsx` (13, section 7 re-aimed). RED FIRST on
+  `0ff12f41`: 9 red (the kind, the quill and the page absent). PLANTS, each red and restored with sha256 equal: the door's hidden
+  refusal (two cases red), the page's hidden filter, the phone's rule, the kept hidden tie in the reading, the inline editors'
+  refusal.
+- THE RE-AIMS OF `institutionsInverted.test.jsx` section 7, case by case (none dropped, none weakened): (1) "no edit affordance
+  without authoring rights": unchanged, now drawn under the kit and the door. (2) "toggles the roster": the verb is pressed as
+  before and is the quill (asserted); the editor is the page; the hint's presence becomes its absence (the ruling: the hint goes),
+  anchored on the page's "Backs"; the two pressed states as before; "Done" becomes the bookmark's Save; the stored line, the line,
+  the mark and the Power web are read from the saved row as before. (3) "clearing every chip means nobody": the same, Save for Done;
+  "outside edit mode" is the kit's `editing` off in place of the old switch; "As recorded" on the page, then Save.
+- THE FIRST PAINT after the build: 1,349,656 beside 1,349,656 (the entry 513,561, the first style sheet 22,963, the page 7,257).
+  NO RISE. (A first try that refused in the store rose by 600 raw bytes and was taken back; the refusal stands in the inline
+  editors' calls, the store's only callers for this line.)
+- THE PEOPLE PAGE, for the owner: a person's ranks in a power are dealt when the town is made; changing who a house backs does not
+  move them until NPCs are regenerated.
+- THE SET BY NAME (the lane's cases and every file that mounts the Institutions page or reads `powerSupport.js`, 150 files):
+  1,727 run; red only where the lane's tip `0ff12f41` is red, file for file (the same 31, measured on that tip), after the one
+  re-pin below.
+- NOT YET: the pictures (point 2 (f) of the 11:01 ruling) and a browser case at 1440 and 820: owed, RESUME PLAN.
+
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -390,6 +430,11 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   reads the same export.
 
 ## FOR THE LIST TO FIX AFTERWARDS (R6; TOWN SECOND 2 repairs neither)
+
+- (TOWN SECOND 4, STEP 6) CODE NO PAGE REACHES NOW, left and not deleted (the chair's ruling of 11:01 UTC, 2 (e)): in
+  `InstitutionsTab.jsx`, `RollBacksEditor` and the `editingBacks` branch of the roll's house (nothing sets it since the verb became
+  the quill); the old card's `BacksEditor` (`InstitutionCard`, which the search mounts) stays armed by the old switch, which no page
+  sets.
 
 - The weight's guard Q1 (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken
   on the base by two generator files of TOWN PEOPLE 2 (`src/generators/narrativeGenerator.js`, `src/generators/people/poolMap.js`).
@@ -445,6 +490,10 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (TOWN SECOND 4) `tests/architecture/powerKindNameReads.test.js`, the row of `src/domain/dossier/powerSupport.js`: old `count: 5`, new
+  `count: 6`, its reason gaining the one read: the town's own tie to a power it keeps hidden, kept beside a maker's list by the
+  hidden rows' folded names (the reading of the chair's ruling of 11:19 UTC, 4 (c)). Exactly the one row this change adds.
+
 - `tests/ui/dossierRailLive.test.jsx`, case (1) FIELD BY FIELD: the part's one signature, old `[..., 'visit']`, new
   `[..., 'visit', 'adding']`: the prop R1 adds.
 
@@ -467,9 +516,13 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
    DONE SINCE: the merge of the first part, the label step, T8, the die at the edge, STEP 5 (sections above).
-   TOWN SECOND 4 (seated about 10:35 UTC): the first paint measured (section above, no rise); STEP 6 MEASURED AND SENT TO THE CHAIR BY
-   MESSAGE (nothing of it in a pushed file). NEXT: THE CHAIR'S RULING ON STEP 6 (its entry on the record names TOWN SECOND); NOTHING IS
-   BUILT BEFORE IT. A successor on another account reads the ruling on the record and builds what it rules, desk and tablet only.
+   TOWN SECOND 4 (seated about 10:35 UTC): the first paint measured (no rise); STEP 6 measured, ruled (11:01 and 11:19 UTC) and BUILT
+   (section above). NEXT: the pictures of the 11:01 ruling, 2 (f): old beside new on one town and one state, 1440 by 900 and 820 by
+   1180, scale 2: the line with its quill; the editing page with two powers chosen; the line after Save; the Power page's "Backed by"
+   after Save; and a browser case at 1440 and 820 (the quill, the page, Save) with its plant. Desk and tablet only.
+   THE MERGE RULE OF THIS STEP (the chair's ruling of 11:19 UTC, point 5, letter for letter): "with point 4 whole I RULE THAT NO
+   FURTHER CURE IS NEEDED BEFORE THE BUILD JOINS A MERGE. THE BUILD JOINS A MERGE ONLY AT A SHA I HAVE READ WHOLE AND NAMED. Until I
+   name one, a merge takes your lane at `0ff12f411e24bbd90e0b843ca46d165a04cc2c8b` and nothing after it."
    WAS NEXT: (6) STEP 6, WHO AN INSTITUTION BACKS (TB, AA-7 point 5 (g)): A MEASURE BY MESSAGE ALONE, NO BUILD, NOTHING OF PART (3)
    IN A PUSHED FILE (START-TOWN-SECOND-1.txt STEP 6): (1) why the editor of an institution's "Backs" line (it exists in
    `src/components/new/tabs/InstitutionsTab.jsx`) shows on no page today: the switch that arms it, and what today's Edit mode sets;
