@@ -719,7 +719,20 @@ lanes touch the People tab: keep both sides wherever they meet.
    COMMON-TWENTY-FOURTH.md beside the four older COMMON files): UNIT (BB) (GB) (T7) (TB) BUILT (section of that name), four
    commits, one push: (BB) `f02352aace5f`, (GB) `54f0903daf84`, (T7) `dde7da6a2cbb`, (TB) `09da9e24dbb1`, then this STATE with the
    pictures, pushed at `6d36f5232ea1`. Then (BK4) (AA-4 point 5; section UNIT (BK4)) BUILT, pushed at `3aed95f02d5b`; then (T7b)
-   (the chair's order of 01:36 UTC; section UNIT (T7b)) BUILT, pushed with this STATE. NEXT, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
+   (the chair's order of 01:36 UTC; section UNIT (T7b)) BUILT, pushed at `2e9e223f833d`. (M21) MADE: merge 21
+   (`c8a56b8eba371f1ec128360069815f864297a644`, the chair's message of 01:58 UTC) merged plainly, no file met, pushed alone at
+   `31e6674265502d2b3c80f27eeaff8fe621d5a64c`. ON THE MERGED TREE, by name: the unit's unit cases green; the reds are the ones red on
+   the lane's tip before (dossierFrameSwitch 2, dossierBarLive 2, sectionListLive R5 and R8, peopleRollProves 1) and, in
+   `tests/design/` (10 of 558), the same as before less deepCraftKillList's three (green now) plus `legalLinkInk` "Privacy: not one
+   character of the legal text changes", which is red on the combined copy at `c8a56b8e` itself (not this lane's). The browser
+   cases on the merged e2e build (the shared ones with a configured dev server on :5174): dossier-bar-one-row 3/3,
+   overview-head-folds 6/6, chosen-tab-no-rule 3/3, bookmark-no-blot 3/3, saved-head-strip 2/2, saved-bar-name-first 3/3,
+   dossier-bar-scrolls 9/9, dossier-sheet-head 9/9, dossier-ground 10/11 (the old red "saved city at 1440"; "made at 390" green
+   now), dossier-bookmarks-box 8/9 (the old red "the right side, mirrored"). The merged tree builds and serves (`vite build --mode
+   e2e`, `vite preview`). The measure on it is equal to the lane's (the same town, Evangechorion, a free maker's save copied into
+   each origin; 1440 by 900, 1024 by 768, 390 by 844, x1): the bar 55.6, 55.6, 81.2; the name's top 373, 404, 387. Pictures:
+   `pictures/bb/m21-first-window-<w>-old-merged.jpg`. THE UNIT IS DONE: a successor waits for the chair's next order.
+   WAS, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
    chair names for merge 21 (by message, or by an AA entry of `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md`
    that names FIXES); never a tip. A file that meets where this unit changed it (FOR THE MERGER, FIXES 6): settle it keeping both
    sides and send the file with both sides and the settled lines; any other file that meets: STOP and send it. The merge is pushed
