@@ -50,7 +50,10 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
 - THE CHAIR'S RULING OF 21:36 UTC: THE CELTIC POOL IS SPLIT into a Gaelic block and a Brittonic (Welsh) block, one
   people a town, each with its own names and its own town-name halves (ROWS-1b's Gaelic and Welsh halves); built WITH
   THE WIRING, after the owner's word on the lists, not before. Named in OWNER-NAMES.md under the Celtic section.
-- UNIT 4 (docs only): the rows of unit 3 in OWNER-NAMES.md for the owner, five per block, now beside would print.
+- UNIT 4 (docs only): the rows of unit 3 in OWNER-NAMES.md for the owner, five per block, now beside would print. DONE.
+  Town names drawn on this lane with the seed `names1-towns` (scratch script, not committed). FOUND, FOR THE WIRING: an
+  Arabic second word needs a space before it ("Khan al-Hayr"); halves of two blocks still meet in one town name
+  ("Ekhuacan", "Crnatsy") until a town's name is read from its own block.
 - THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b, then in the units the chair names.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
