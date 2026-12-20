@@ -6,6 +6,55 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
+## SEARCH 6: WHERE IT STANDS (seated on the chair's word of 2026-12-20; this note binds a successor first)
+
+SEARCH 6 succeeds SEARCH 5, SECURITY CLASS by its guarantee. Tip at seating `dec005250dbcd28559bf8b869b71b663b03bf033`, read by
+name, equal. Its seating message (the chair's word of this seating) governs; THE RULINGS are SEAT-SEARCH-4's S5 (A) to (D) and
+S6, SEAT-SEARCH-5, and the chair's file's AA-10 point 2, AA-11 point 3, AA-12 point 4 (every reader of a value read before a
+cure on it) and AA-13 point 6.
+
+- S5 (D) COMMIT 2 BUILT, two commits:
+  - THE SECURITY FILE (`8c73dea52c2ee100f67414031534bd0abb0a7e47`, `tests/security/searchResultsAsPage.test.jsx` alone, a
+    commit of its own): the old service reader (typing into the page's own field) leaves; `KINDS.service.page` is the page's
+    own piece (`pageServiceRows` over `foundServiceNames`), which commit 1 showed equal to the old reader letter for letter and
+    in number for all four readers. WHERE EACH ASSERTION WENT: "service, for <reader>" (4) and "the witness: service" (2)
+    compare with the new reader; "the rows the Services page derives, for <reader>" (4) reads the new reader (its call is
+    `KINDS.service.page(fs, [row.name])`, now the page's own piece); "the service reader by the page's own piece is the page's
+    search view" (4) is renamed "a service result is the page's own row, for <reader>": its equality of the two readers leaves
+    with the old reader (its subject), its other checks stay (every service result is one of the page's own rows; every impact
+    sentence and every category word beside one, the page whole prints; both presence checks). The header sentence says what a
+    service is compared with. 59 of 59. THE PLANT (the results' page copy taken from the handed record, not the searched copy:
+    one line of `DossierSearchResults.jsx`) reds "the witness: service, for a page handed a whole record with the player flag",
+    which compares with the new reader; the source's sha256 equal after.
+  - THE SOURCE (`0187713dc33c2280e88990fb84c153316861d0e1`): `src/components/new/tabs/ServicesTab.jsx` loses the field's own
+    lines (its state, the field and its two placeholders, its clear control, the lines "Not available." and "N results found",
+    its found rows, and the `useIsMobile`, `Button` and `AS_WORDS` that only the field read); the page prints every row. The
+    page's `Service` piece and its kind word stay. `src/styles/organicServicesBill.css` loses the field's box and the clear
+    control's two lines. Re-aimed, none dropped, the owner's word of 02:22 UTC (AA-8 point 6) named in each:
+    - `tests/components/servicesTabHeader.test.jsx`: the two placeholder cases become "draws no field and prints every row, on
+      a desktop / on a phone" (no input, no "Search services", no "Clear search", the four rows printed). Red 2 of 2 on the tip
+      first; 3 of 3 after.
+    - `tests/ui/servicesBillProves.test.jsx` (g): the typed state's "one clear control" becomes "the page draws no field or
+      clear control of its own"; the typed state's devices and tells are read on the found services as the one search draws
+      them (each row name of the page, at most twelve, every group's rest pressed), with a presence check. (i): the typed
+      links are the found services' links as the one search draws them, with a presence check. 6 of 6.
+    - `tests/lint/nameListColumns.walker.test.js`: the ruling for `ServicesTab.jsx :: results` leaves with the list (its
+      stale-ruling arm demands it).
+    - `tests/ui/servicesBandFold.test.js` UNCHANGED: its UNIT T case builds its own page with the field and reads the rule
+      "the first fold under the field draws no rule"; that rule is kept with it (FOR STRIKING, below).
+  - BEFORE THE PUSH, by name: the guarantee's file, `tests/ui/dossier.smoke.test.jsx`, `tests/ui/searchShowMore.test.jsx`:
+    73 of 73; `e2e/search-results-as-page.spec.js` 4 of 4.
+  - THE RING (every other file under `tests/` that reads `ServicesTab` or its sheet, 49 files): 972 green, 24 red; THE SAME 24
+    RED BY NAME on the tip before (12 files, none this lane's). One of them is a stored record,
+    `tests/ui/dossierWordsHold.test.jsx` ("each (town, tab, audience) prints the characters it printed at the record"): red on
+    the tip with 1,208 of 1,386 cells moved, every Services cell among them; on this tree each Services cell moves 8 words
+    further (the field's spoken name, 2, and its placeholder, 6), nothing else. FOR THE OWNER'S SIGNING; not re-recorded.
+
+### SEARCH 6's CHOICES, FOR STRIKING
+- UNIT T's rule (`.lk-services-search + .lk-services-cat > .lk-secfold`) stays in the bill's sheet with the case that reads it,
+  though no page draws the field now (the cheaper reading; the other: the rule and the case leave together).
+- The re-aimed (g) and (i) of `servicesBillProves` read the found services for the page's own row names, at most twelve.
+
 ## SEARCH 5: WHERE IT STANDS (seated on the chair's word of 08:22 UTC on 2026-12-20; this note binds a successor first)
 
 SEARCH 5 succeeds SEARCH 4, SECURITY CLASS by its guarantee. Tip at seating `ccc767b31f70002b93cab3a3d08cb7950e000570`, read by name,
@@ -169,7 +218,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    that page whole. PLANTS, each red alone, sha256 equal after: (i) the renderer takes a service's row from the record, not
    the searched copy (the equality reds for a veiled reader); (ii) the found form prints a sentence the page whole does not
    ((b) reds). Push; send its full sha and counts (cases, readers, rows compared).
-   COMMIT 2 (THE NEXT STEP), the source: the Services field leaves `ServicesTab.jsx` (its state, field, hints, its clear control, its
+   COMMIT 2 BUILT BY SEARCH 6 (its note above): `8c73dea52` (security) and `0187713dc` (source). WAS: COMMIT 2, the source: the Services field leaves `ServicesTab.jsx` (its state, field, hints, its clear control, its
    result lines "Not available." and "N results found"; the page prints every row); its sheet lines in
    `organicServicesBill.css` if nothing else reads them; the old reader leaves the guarantee's file; the derived rows'
    case is re-aimed to the new reader. Every other case that types into "Search services" (tests/components/
@@ -179,7 +228,8 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    re-worded to say what a service is compared with. Before each push: the guarantee's file, dossier.smoke,
    searchShowMore, e2e/search-results-as-page.spec.js. Say the first paint's raw bytes after commit 2. Pictures of the
    Services page old beside new at 390 and 1440 (the seating of SEARCH 3's (SO) point 7).
-   THEN, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
+   NEXT (SEARCH 6): the first paint's raw bytes before and after, the pictures of the Services page old beside new, one
+   message; THEN, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
    "Nothing in this dossier matches" line? Count over the three towns and the measure's words, three readers. If it ever
    happens: say so and wait. If never: go on to S6's measure (the People filter, as (SO) part one was measured).
 
