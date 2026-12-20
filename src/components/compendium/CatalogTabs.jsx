@@ -415,8 +415,10 @@ const catalogText = (i) => i.desc || '';
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
-const spanOf = (inst) => { const s = institutionSizes(inst.name); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };
-const peopleOf = (inst) => { const n = institutionSizes(inst.name)?.population; return typeof n === 'number' ? peopleValue(n) : null; };
+/** The catalogue entry's name as an IDENTITY (a size lookup, a React key), never a printed word: the file's one raw read (the label seam's census). */
+const nameOf = (inst) => inst.name;
+const spanOf = (inst) => { const s = institutionSizes(nameOf(inst)); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };
+const peopleOf = (inst) => { const n = institutionSizes(nameOf(inst))?.population; return typeof n === 'number' ? peopleValue(n) : null; };
 /** The filter's sizes, smallest first; null keeps every size. */
 const FILTER_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 // The text an institution's card printed before the rebuild, in its order and as the browser joined it (no
@@ -547,7 +549,7 @@ export function InstitutionsTab({ _config, search }) {
         <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
-            <RollRow key={inst.name} id={institutionAnchor(inst.name)}
+            <RollRow key={nameOf(inst)} id={institutionAnchor(nameOf(inst))}
               name={institutionDisplayName(inst)}
               core={inst.required ? 'Core' : null}
               coreTitle="Always appears at this size."
