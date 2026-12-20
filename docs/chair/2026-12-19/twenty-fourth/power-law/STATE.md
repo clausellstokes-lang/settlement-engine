@@ -23,12 +23,15 @@ is newer than the start file and binds beside it.
   first; null where no governing row), `legitimacyCutForPlace(place)`, the named constants `RULER_PLACE_NEAR_TIE` (3)
   and `RULER_PLACE_CUTS` ([0, 3, 6, 10, 15, 21], a place past the end takes the last row). A power is left out of the
   count when hidden (`hidden === true`) or of the criminal kind (`factionArchetype`).
-- `src/domain/institutions/houseState.js`: `houseStateFactor(inst)` (1 working, `REMNANT_HOUSE_WEIGHT` 0.1 for status
-  'remnant', 0 otherwise), reading `isLiveInstitution`; the one literal it spells is 'remnant', which the roster file
-  does not export.
-- Cases: `tests/domain/rulerPlace.test.js` (6), `tests/domain/houseState.test.js` (5). Red on the base (both files
-  fail to import with the leaves absent); one plant per case, eleven plants, each reds its own case; both leaves
-  restored and shown equal by sha256.
+- `src/domain/institutions/houseState.js`, AS THE CHAIR CORRECTED IT (14:29 UTC on 2026-12-20: the seating
+  message's (N2) and (N3) withdrawn; no tenth): `houseStateFactor(inst, town)` is nought where `isLiveInstitution`
+  is false, else `workingOf(name, conditionsOf(town), WEIGHT_SETTINGS).working` (1, a half, or nought). It imports
+  all four and re-spells none; nothing under `src/domain/townEdit/` is changed. The first push (`7d7bde9ff`) carried
+  the withdrawn leaf (a tenth for a remnant); the second commit replaces it.
+- Cases: `tests/domain/rulerPlace.test.js` (6), `tests/domain/houseState.test.js` (5, the last over five made towns:
+  the leaf equals `workingOf` for every live house). The place leaf: red on the base (absent), one plant per case,
+  six plants, each reds its own case. The state leaf: red against the pushed withdrawn leaf (3 cases), one plant per
+  case, five plants, each reds its own case. Both leaves restored and shown equal by sha256.
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -51,7 +54,7 @@ is newer than the start file and binds beside it.
 
 ## FOR THE MERGER
 
-Unit 1 adds four new files and touches no existing one.
+Unit 1 adds four new files and touches no existing one. The state leaf imports `src/domain/townEdit/weightWorking.js` and `townWeight.js` (TOWN SECOND 5's files), reading only.
 
 ## RESUME PLAN
 
