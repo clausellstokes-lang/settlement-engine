@@ -86,3 +86,94 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     and what is left of it, the town merge, its pictures and the wording pass on its pages, is the chair's, the
     merger's and the words' builders'. FOR STRIKING.
 
+- **AA-2 THE READING ENDED; PAPER 8, SPELLING 2 AND FIXES 6 SEATED, SEARCH 1'S START FILE WRITTEN; THE OWNER'S THREE
+  WORDS OF 23:39 TO 23:57 UTC RULED: THE DARK BAR ONE SHORT ROW WITH "Last updated" AND NO "Raw", "Governed by" ON ITS
+  OWN ROW, THE PHONE ALONE SIMPLIFIED, TWO TYPE FAULTS, NO LINE UNDER THE CHOSEN MAIN TAB, A SEARCH BY COMMON WORDS;
+  FOUR THINGS CLOSED AS NO WORRY (written 23:59 UTC on 2026-12-19).**
+  - 1. THE READING ENDED (AA-1 point 3): Z-30 down to Z-1 of the twenty-third chair's file are read, each whole, and
+    the town chair's entries TC-56 to TC-84 with them. One count of this chair's was corrected by that reading: the
+    top bar's plate prints the account's name at 12 px by the twenty-first chair's ruling on the plate's words, and it
+    is no fault.
+  - 2. THE OWNER WAS TOLD at about 23:28 UTC on 2026-12-19 where the release stands and what was started first, with
+    ONE PICTURE, taken by the chair from the combined copy at merge 20: a saved settlement's page at desk width. Said
+    with it: one fault (the phase's chip "Saved" at 12 px in the dark bar against the desk's floor of 14); what is
+    stale in it (on merge 20 the bookmark's links still take an ink blot under the pointer); and, for striking, that
+    the chosen main tab keeps its box of three lines (Z-19).
+  - 3. THE SPELLING'S HELD LINES ARE RULED: YES. The seven lines of the spelling's STATE, section HELD, turn British
+    by their spelling alone, in one commit of their own. Each line's row in the guard's register
+    (`tests/lint/presumedThings.widened.register.json`, which only shrinks) is re-keyed by identity in that commit:
+    the stale row out through the walker's own door, the same line banked again in the same file and slot under ONE
+    new reason of the `after-base:` family that names the owner's order of 2026-12-19 and says the spelling alone
+    changed, as the reason `after-base: words-2026-12` does for a ruled rewording. The count of rows is equal before
+    and after. THE CHAIR READS THAT COMMIT WHOLE before it merges. A line held by a total or a digest that waits for
+    the owner's signing is left and listed for that signing.
+  - 4. SEATED at 23:38 UTC, their seating messages filed under `seats/` beside this file. PAPER 8 on
+    `lane/paper-2026-12-19` from `cc248aa77e0068e1c8205b945866c3bc6510fa47`: the paper's (3d) as PAPER 7 left it built
+    and unpushed, then (5), the three papers that still read straight (Z-34 point 8), then, at a sha the chair names,
+    the combined copy merged into its lane and the four look cases, the head's case at 390 its to cure. SPELLING 2 on
+    `lane/fixes-2-2026-12-19` from `1d0eef4b7eea580c6fb43c985698b3481c715519`: the one list's rule narrowed (Z-33
+    point 9), "Defence" by one print step, the -ise forms, the held lines of point 3, then the count of print steps
+    for a settlement's page, which ends its turn: THE CHAIR RULES ON THE PRINT STEPS BEFORE ANYTHING OF A SETTLEMENT'S
+    PAGE IS BUILT. Its first push, the rule narrowed, stands at `1ad57c4c60d28babaaed9d4c5d1e3aa6724dc01d` (not yet
+    read by the chair).
+  - 5. THE OWNER'S WORDS OF 23:39 UTC on 2026-12-19, letter for letter, on that picture: "In the black have a "last
+    updated"", "Remove the raw in the black." and "Governed by should be in its own row". THE BLACK is the dossier's
+    dark bar.
+  - 6. THE OWNER'S WORDS OF ABOUT 23:46 UTC. The owner set before the chair a list of seven things about that page,
+    written by another hand, and ruled on it, letter for letter: "For the phone, simplify designs but do not touch the
+    desktop or tablet versions. 2,3,4, and 6 are not worries"; "For one, keep the black on the phone and desktop just
+    simplify it shorten it. I'll let you refine the idea."; "Do fix 7 and lastly I want:"; "Search that also finds
+    common words for a service it institutions or people or other objects, so "forger" finds the scriveners, sorted by
+    relevance. This is the biggest win at the table, and moderate work." THE LIST'S SEVEN, in the chair's words: (1)
+    the black band at a settlement's top, heavy and repeating what stands under it; (2) the chosen main tab's
+    straight-edged folder shape; (3) the desk footer's edge cutting a line of text; (4) small pale words in the
+    bookmark and the band; (5) "Raw" on every new town; (6) the quill's place at desk width; (7) two small type
+    faults: a phone's line that can begin with the separating dot, and the Overview's quote in straight marks.
+  - 7. THE OWNER'S WORDS OF ABOUT 23:57 UTC, letter for letter: "In the picture you I just showed summary shouldn't
+    have a line underneath it" and "Continue anything that may have stopped".
+  - 8. RULED, each told to the owner, who strikes what is not wanted:
+    - (a) CLOSED AS NO WORRY, NEVER RAISED AGAIN BY A CHAIR: the list's (2), (3), (4) and (6). The chosen main tab
+      keeps its three-sided box (the line of Z-19 left for striking is answered); the desk footer's edge, the
+      faintness of the bookmark's links and of the bar's facts, and the quill's place at desk width stand as built.
+    - (b) THE PHONE'S RULE, the owner's: a phone's layout may be simplified, and a simplification made for the phone
+      never changes the desk's or the tablet's version. The dark bar is the one thing the owner named on both.
+    - (c) THE DARK BAR, the chair's refinement of the owner's "simplify it shorten it": ONE ROW at every width. The
+      name and the seal as now; then the words of the town's standing the bar prints today (the threat's word, the
+      stress's word; on the maker's own page "Narrated" where it stands, the phase's chip, the count of hand edits);
+      at the right end, on the maker's own saved page, "Last updated" with the save's date. NOT PRINTED IN THE BAR ANY
+      MORE: the kind, the population and the route, which the sheet head prints under it, and "Raw". The bar's box
+      stood 86 px tall at 1440, 1024 and 390 by the chair's measure; after, 56 at most. The phase's chip reads 14 px
+      at desk and tablet widths. A GALLERY VISITOR'S BAR IS NOT TOUCHED (FOR STRIKING).
+    - (d) "LAST UPDATED" stands on the maker's own saved page alone, as "Last updated Dec 6, 2026": the date the
+      Library's card prints for that save, in the form the visitor's bar prints its day. NO PAGE THAT ANOTHER PERSON
+      READS PRINTS THE DATE, and nothing that is served to a reader changes.
+    - (e) "Raw" leaves the bar. On a narrated town the choice between the two views keeps its two verbs (FOR
+      STRIKING).
+    - (f) "Governed by" stands on a row of its own under the culture's sentence, at every width, on every page that
+      draws the head: THE DRAWING ALONE; what is served does not change.
+    - (g) THE TWO TYPE FAULTS: in the sheet head no line begins with the separating dot; the Overview's quote takes
+      curly marks.
+    - (h) NO LINE UNDER THE CHOSEN MAIN TAB: the row's rule does not run between the chosen tab's two side lines; at
+      every width (FOR STRIKING: the picture was the desk's).
+    - (i) THE SEARCH BY COMMON WORDS: the dossier's own search finds a thing also by the common words a person at the
+      table would type for it, by a table of groups, each a set of common words and the town's own words that answer
+      them, taken from the catalogue. THE GUARANTEE: ON EVERY PAGE AND FOR EVERY READER, A COMMON WORD FINDS NOTHING
+      THAT ITS GROUP'S OWN WORDS, TYPED IN FULL, WOULD NOT FIND THERE; no new field is read and nothing new is listed.
+      THE ORDER: a thing found by the typed word stands above a thing found only by a common word, step for step,
+      names before text; the groups under their tabs stay (FOR STRIKING). The rows about slavery and two more rows of
+      the criminal class take no common word. No slur stands in the table. The chair reads the table whole, and the
+      match, before anything merges.
+  - 9. SEATED FOR POINT 8. FIXES 6, at 23:55 UTC, on `lane/fixes-2026-12-19` from
+    `ac6c19a2ba8340e9a65f2a1224b5b85ff418b91d`: (c) to (g) of point 8 as one unit, and (h) added to it by message at
+    23:58 UTC; then, at a sha the chair names, the combined copy merged into its lane. Its seating message is filed
+    under `seats/`. SEARCH 1, a new builder on a new lane, `lane/search-words-2026-12-19`, from the combined copy: its
+    start file stands under `prompts/` beside this file, and it is seated when this entry is pushed. THE SEARCH STANDS
+    OUTSIDE THE LOOK AND THE WORDS: the owner ordered it by name on 2026-12-19, it is built now on a lane of its own,
+    and it joins a merge after the town merge (FOR STRIKING).
+  - 10. THE COUNT: five of ten: FIFTH JOIN 19 (merge 21, not yet pushed at this writing), PAPER 8, SPELLING 2, FIXES
+    6, SEARCH 1. No builder of this chair has asked the chair's word yet.
+  - 11. NEXT: merge 21's landing, its tree against the chair's trial, its STATE read, the owner's pictures old beside
+    new, and its sha named to PAPER 8 and FIXES 6; the town merge named with its settled lines (AA-1 point 9), the
+    weight's lane tried first; the readings owed (the spelling's pushes, the held lines' commit, the search's table);
+    then the one pass of look and language (Z-11 point 4), which the phone's rule of point 8 (b) now governs.
+

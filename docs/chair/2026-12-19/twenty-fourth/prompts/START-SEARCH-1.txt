@@ -1,0 +1,93 @@
+SEARCH 1's START FILE (a builder of the twenty-fourth chair, SECURITY CLASS by its guarantee; the text of point 5 of
+its seating message after the words that open it; written 23:59 UTC on 2026-12-19)
+
+WHY YOU ARE SEATED. At about 23:46 UTC on 2026-12-19 the owner wrote to the chair, letter for letter: "Search that
+also finds common words for a service it institutions or people or other objects, so "forger" finds the scriveners,
+sorted by relevance. This is the biggest win at the table, and moderate work." THE CHAIR'S READING, told to the owner,
+who strikes what is not wanted: the dossier's own search (the field "Search this dossier" on a settlement's page)
+finds a thing of the town also by the common words a person at the table would type for it, a service, the houses that
+give it, a person, a good or any other thing the search already finds; and what it finds stands in order of relevance.
+YOU BUILD THAT AND NOTHING BESIDE IT. The owner's rule, to this chair on 2026-12-19: "Build nothing I did not ask for:
+where my order leaves a gap, close it with the smallest thing and tell me in one line." Where this file leaves a gap,
+the smallest thing closes it, and you name it FOR STRIKING in STATE and in your message.
+
+YOUR LANE is `lane/search-words-2026-12-19`, new, made from the combined copy of the site at the tip your seating
+message names. The search's files are changed by no other lane: by the chair's own trial, neither merge 21 nor the
+town merge touches them. Yours: `src/domain/dossier/dossierSearch.js` (the search's pure half), the new table beside
+it, `src/components/dossier/DossierSearchBar.jsx` and `src/components/dossier/DossierSearchResults.jsx` only if the
+order below needs them, the search's own cases, and your STATE. NOT YOURS: every other file of the tree; the
+Compendium's own search (say in one line whether your table could serve it, and build nothing there); the town's own
+prose; the paintings; every other lane.
+
+READ FIRST: the head of `src/domain/dossier/dossierSearch.js` whole (what a result is; RANKING; AUDIENCE) and the file
+under it; every case that names the search (find them by `dossierSearch`, `searchDossier`, `rankDossierObjects` and
+`matchScore` under `tests/` and `e2e/`), those under `tests/security/` first; then the catalogue's own lists, wherever
+the tree holds them: the services, the kinds of house, the offices and roles a person holds, the goods and the
+resources.
+
+THE MEASURE FIRST, sent by message before the table is written: how the search matches today (its one matcher; whether
+a query of several words is matched whole; where the view ranks); the catalogue's lists and their counts; and the
+shape you propose for the table, in ten rows, the owner's example among them. GO ON without waiting: the chair's word
+reaches you when your turn ends and corrects by message.
+
+THE BUILD, three parts. Each part's case is red first, with a plant (the file's sha256 equal after). No case is
+deleted, skipped or weakened; no ceiling is raised.
+
+(W1) THE TABLE OF COMMON WORDS: one module of data beside the search, riding the search's own lazy chunk. THE FIRST
+PAINT DOES NOT MOVE: measure it before and after and say both figures. A row is a group: its COMMON WORDS (what a
+person types) and its OWN WORDS (what the town's pages print for the things that answer: a service's name, a house's
+name or kind, an office or a role, a good, a resource), taken from the catalogue letter for letter. THE CATALOGUE IS
+THE MEASURE: a walking case reads every own word against what the catalogue can print and is red on a word that no
+page can print; a counting case says how many services and how many kinds of house hold at least one common word, and
+you send the chair the counts and the list of those that hold none. THE FIRST TABLE covers every service and every
+kind of house, then the offices and roles of people, then the goods and the resources: a row only where a common word
+exists that the thing's own name does not already hold. THE WORDS are the plain English of the table, what players and
+the one who runs the game say; where the British and the American spelling differ, both stand as common words, since a
+person types either. NO SLUR AND NO VULGAR WORD stands in the table, and no name of a real people, faith, nation or
+person. THE CRIMINAL CLASS: its services take common words as the lawful ones do, EXCEPT the rows about slavery (by
+catalogue id alone: `slave_market`, `slave_market_district`, `enslaved_people`) and two more rows of that class which
+the chair names to you by message: those take no common word, and stand in no example, no case's title and no picture;
+a case holds that no group's own words reach them.
+
+(W2) THE MATCH. A typed query, folded as the search folds it, that is a common word of a group, or that begins one as
+the search's own rule of a name's beginning has it, also searches that group's own words, each through the search's
+one matcher, over THE SAME NAMES AND THE SAME TEXT that the search matches today for that reader. NO NEW FIELD IS
+READ; NO THING IS LISTED THAT IS NOT LISTED TODAY; `enumerateDossierObjects` does not change. THE GUARANTEE, which the
+chair reads before anything merges: ON EVERY PAGE AND FOR EVERY READER, A COMMON WORD FINDS NOTHING THAT ITS GROUP'S
+OWN WORDS, TYPED IN FULL, WOULD NOT FIND THERE. A case proves it over every group of the table and the three audiences
+(the maker; a shared page; the player view) on the fixture towns the security cases already use: what a common word
+finds lies inside what its own words find together. The search's cases of audience stay as they are, and green.
+Nothing under `supabase/` changes; `src/domain/display/publicSafe.js` does not change; under `tests/security/` only
+the new case's own file is written; nothing that is served changes.
+
+(W3) THE ORDER OF RELEVANCE. A thing found by the typed word itself stands above a thing found only by a common word,
+step for step: the typed word in a NAME first (the whole name, its beginning, a word of it, anywhere in it); then a
+group's own word in a NAME, by the same four steps; then the typed word in the text; then a group's own word in the
+text. Ties break as today. THE GROUPS UNDER THEIR TABS STAY, as the search is ruled: the groups run by their best
+thing, so the best answer stands first on the page (the chair tells the owner so, for striking). A case holds the
+order on a town where one word is answered both ways. THE OWNER'S OWN EXAMPLE IS A CASE: on a town that holds
+scriveners, the word "forger" finds them, above any thing that only holds those letters in its text. NO NEW WORD IS
+PRINTED: the results print as they print, and no line says why a thing was found (for striking).
+
+THE PUSHES: first (W2) and (W3) with a table of the ten rows, so that the owner's example can be shown; then (W1), the
+table whole. One message to the chair a push, with its full sha, its cases, your choices FOR STRIKING and, for the
+table, the counts and the whole table as pushed (the chair reads every word of it before it merges). With the first
+push: pictures of the search's results for the owner's example at 1440 and at 390, old (the combined copy at your
+seating) beside new, device scale 1, on a saved town that holds scriveners (made and saved by the e2e support's own
+ways), under `docs/chair/2026-12-19/twenty-fourth/search/pictures/` on your lane. After the second push, one line
+"DONE" with the tip; that line ends your turn.
+
+A STOP (build nothing of it, send it to the chair by message, and go on with the rest): a cure that needs a change
+under `supabase/`, in `publicSafe.js` or in what is listed; a row that would name a thing a page withholds; a common
+word that is a slur or a real people's, faith's or nation's name; a red on the base that is not yours (name it, with
+what fails on the base too).
+
+HOW TO RUN: cases by name, never through a pipe, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3
+<files>`; the push's hook runs the gates, so run no whole gate of your own. Browser runs one at a time, traces off,
+against `npx vite build --mode e2e` served by `npx vite preview`; the browser and its driver are installed: do not
+install them again; if this checkout's driver does not find the browser, launch it with `executablePath:
+'/opt/pw-browsers/chromium'`. What you write in STATE and in comments is British, the -ize ending kept.
+
+YOUR STATE is `docs/chair/2026-12-19/twenty-fourth/search/STATE.md` on your lane, with a RESUME PLAN at its foot,
+current AT EVERY PUSH and written for a builder on another account that holds none of this account's messages.
+

@@ -24,3 +24,9 @@ by itself; the next chair rules on each step.
 6. THE OWNER'S BRAND AND STYLE GUIDE reached this chair with the private hand-over and was read whole. It is private
    and stands in no pushed file. The next chair reads it whole before any page is built or worded.
 
+7. AT AA-2 (written 23:59 UTC on 2026-12-19): four builders are seated beside the merger: PAPER 8, SPELLING 2, FIXES 6
+   and SEARCH 1 (AA-2 points 4 and 9). THE OWNER SPOKE THREE TIMES between 23:39 and 23:57 UTC on 2026-12-19: the
+   words stand letter for letter in AA-2 points 5 to 7, and the chair's rulings in point 8. Read them before any page
+   of a settlement is touched. Four things of a list are CLOSED AS NO WORRY and are never raised again (point 8 (a)).
+   THE PHONE'S RULE (point 8 (b)) governs the one pass of look and language.
+
