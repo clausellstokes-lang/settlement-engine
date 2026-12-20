@@ -214,6 +214,12 @@ seed names1-east_asian-1). The Chinese can be wired only
 when its women's names reach the count by search; the
 Japanese and the Korean wait for a later search.
 
+## Next: unit 3
+
+Unit 3 (ROWS-1b) replaces other peoples' names and
+English town-name halves; its rows come to you the
+same way, before any wiring.
+
 ## The chair's six rulings, one line each
 
 1. Maya: "Ah Kom Pech", "Ix Kukil Xiu", the lord "Napot Xiu";

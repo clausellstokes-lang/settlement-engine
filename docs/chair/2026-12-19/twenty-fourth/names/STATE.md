@@ -31,7 +31,14 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   from towns made on this lane with the seeds `names1-<culture>-<n>` (settType town for seeds 1 to 6, city for 7 on),
   by a scratch script that is not committed. FOUND ON THE WAY, told the chair: the Celtic-inspired row has no blocks;
   its one pool mixes Gaelic and Welsh names, so one town holds both peoples (seed names1-celtic-7).
-- UNIT 3 ONWARD, THE WIRING: HELD for the owner's word on OWNER-NAMES.md, then in the units the chair names.
+- UNIT 3, ROWS-1b (the chair's YES of 21:25 UTC; docs only): `ROWS-1b.md` beside ROWS-1, replacing every entry of a
+  list still drawn that is ANOTHER PEOPLE'S name, and every English (or other foreign) town-name half, each replacement
+  of the block's own people, admitted by the seat's own fetch and a quoted line; Brittonic halves for a Brittonic block
+  only, Gaelic for the Gaelic only. The census's leads are leads only. The two Zapotec kings' names stay refused.
+  East-Asian stays as ruled at 21:24. IN HAND at 21:40 UTC: research of the halves (Celtic Gaelic and Welsh, Norse,
+  German, Slavic, Greek; Arabic, Latin, Steppe, South-Asian, Mesoamerican) and of the other peoples' names (Irish,
+  Norse, German, Latin, Byzantine; Arabic, Slavic, Steppe). NOT YET WRITTEN.
+- THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b, then in the units the chair names.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
 
@@ -40,12 +47,16 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
    `ROWS-1.md` beside it.
 2. Fetch the record and read the chair's entries newer than AA-19 that name NAMES 1 or this lane: a ruling on ROWS-1 there
    binds you.
-3. Research tables behind ROWS-1 were in this account's scratch and are lost to a successor; ROWS-1 itself carries
+3. UNIT 3: if `ROWS-1b.md` is absent or marked NOT WHOLE for a block, research that block's entries afresh by the
+   rules above (the entry lists are the seat's reading of `namingData.js`, by block, as ROWS-1 (v) and (vi) tag them
+   and the chair's census of 21:09 UTC proposes), write ROWS-1b, push it alone, send the chair one message with the
+   counts and the sha, and end the turn.
+4. Research tables behind ROWS-1 were in this account's scratch and are lost to a successor; ROWS-1 itself carries
    every name's address and admitting line. If ROWS-1.md is marked whole in every part and no ruling is found: the seat's turn ended at its message to the chair;
    wait for the ruling. If a part is marked NOT WHOLE: finish that part first, by search (recall may propose, only search
    admits; each name with what was fetched and the line that admits it), push ROWS-1.md alone, and send the chair one
    message with the counts of each part and the sha.
-4. The wiring, once ruled: in the units the ruling names, each red first with plants, each pushed alone with its sha said
+5. The wiring, once ruled: in the units the ruling names, each red first with plants, each pushed alone with its sha said
    in one line. The golden master is never re-recorded on this lane.
 
 ## SIGNED BY THE SEAT (N-96)
