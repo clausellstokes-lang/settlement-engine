@@ -124,6 +124,12 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Dream parlors (high magic)': 'Dream parlours (high magic)',
   'International trade center': 'International trade centre',
   'Undead labor':               'Undead labour',
+  // SPELLING 3 (D), the chair's ruling on the count (01:49 UTC on 2026-12-20): four SERVICES' names, printed British through
+  // the seam their rows already print through; no house bears any of the four names, the service tables keep their keys
+  'Theater':                    'Theatre',
+  'Dream Parlor':               'Dream Parlour',
+  'Gray market goods':          'Grey market goods',
+  'Apprenticeship programs':    'Apprenticeship programmes',
 });
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
