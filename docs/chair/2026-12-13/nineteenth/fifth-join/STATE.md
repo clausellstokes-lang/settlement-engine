@@ -67,6 +67,24 @@ The editor lane's browser files: `e2e/editor-out.spec.js` and `e2e/edit-mode-ver
   band hands the served record, no owner mount hands one": red on the merged tree, on the spelling lane's own sha and on the
   combined copy. OLD.
 
+## THE WHOLE SUITE on the merged tree `ea05b3a8c21c` (the chair's word of 21:24 UTC; `--shard=k/8`, `--maxWorkers=2`, one shard at a time)
+
+Each shard's red files run again by name on the combined copy `423a5ad83139` (a scratch worktree, the same packages), case by
+case.
+
+| shard | files | red files | cases | red cases | skipped | red cases NOT red on the combined copy |
+|---|---|---|---|---|---|---|
+| 1 of 8 (21:25 to 22:08 UTC) | 589 | 32 | 6,431 | 60 | 4 | NONE (60 of 60 red there too) |
+
+Shard 1's red files, all old: `engineBundleReplay` (3), `createFirstScreen.guards` (4), `institutionsFabricGroup`,
+`npcAuthoringScope` (16), `overviewIdentityRow`, `shareToGalleryReloadSeed`, `tailHouses5ExportsTerrain`, `w2FixData3Mine`,
+`close7Mirror` (2), `powerRenameTensionKeyed`, `townCartographyCalibration` (2), `worldFactRederive`, `generation`,
+`bar2People2Trade` (2), `bar3PeopleTies` (2), `bar8People`, `titleLinesClaimTheTrade`, `bar2PeoplePowers` (3),
+`tailDefeconMadeListWhole`, `supplyGoods`, `boundCardLinesReaders.walker`, `factLayers.walker`, `loadingNarrationRatchet`,
+`moduleScopeCwdRatchet`, `samenessHideable.walker`, `siteCoherenceRatchet`, `worldPulseFateTotality.walker`,
+`journalForceNoProvenance`, `restoredSubsections`, `generatorGoldenMasterLit` (3), `playerFilesAtRest` (the known (f)),
+`pricingPageBands`. One unhandled error, the known teardown of `src/lib/blotReach.js`.
+
 ## RESUME PLAN (FIFTH JOIN 20; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A FULL clone (`git rev-parse --is-shallow-repository` prints false; else `git fetch --unshallow origin`), `npm ci`. Read the
@@ -77,7 +95,7 @@ The editor lane's browser files: `e2e/editor-out.spec.js` and `e2e/edit-mode-ver
 3. OWED, at the chair's word (given at 21:24 UTC): THE WHOLE SUITE on the merged tree, `npx vitest run --shard=k/8`, k from 1
    to 8, one shard at a time, each through `sh scripts/gate-tail.sh`; each shard's reds sorted by name against the combined
    copy `423a5ad83139` (red there too: old; else new, for the list, cured by no one in this seat), written here shard by
-   shard. RUN SO FAR: none. NEXT: shard 1 of 8. Known by the chair's own trial as red on `423a5ad83139` already:
+   shard, under THE WHOLE SUITE below. RUN SO FAR: shard 1. NEXT: shard 2 of 8. Known by the chair's own trial as red on `423a5ad83139` already:
    `voiceMechanics`, `defencePrinted`, `terrainReaderRouting` (2), `lifecycleRoundTrip` (2), `personRenameHeldForms`,
    `titleKeyDoor127`.
 4. THE METHOD: as FIFTH JOIN 19's RESUME PLAN point 6; push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`,
