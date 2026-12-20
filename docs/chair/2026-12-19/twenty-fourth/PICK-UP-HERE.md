@@ -117,3 +117,17 @@ by itself; the next chair rules on each step.
    phone's measure is ruled by one rule of what stays and what is not drawn (point 6), FOR THE OWNER'S STRIKING. (6)
    THE LATER MERGE'S FIRST PART GOES WITHOUT THE SEARCH LANE AND WITHOUT THE TOWN EDITOR'S LANE (point 12 (b)).
 
+16. AT AA-11 (written 07:47 UTC on 2026-12-20): (1) THE SEARCH LANE'S CURE IS READ WHOLE AND RUN BY THE CHAIR, AND IT
+   STANDS (AA-11 point 3). The chair may now name that lane's sha AND HAS NOT YET: a successor reads every push above
+   `e15d43064b8778a187dbe42ffe7710b359627105` first; THE TOWN EDITOR'S LANE STILL JOINS ONLY AFTER THAT SHA HAS
+   JOINED. (2) THE FIRST PART OF THE LATER MERGE IS ORDERED from FIFTH JOIN 19 and is not yet pushed (point 9): five
+   merges upon the town merge, three files settled by the chair's lines, one case re-aimed and signed. If that seat is
+   gone, point 9 is the whole order, and a trial of your own gives the trees. (3) BUILT, READ WHOLE AND SHOWN, on the
+   town editor's lane (point 4): the plus marks gone, the adding actions in the bookmark, the Crisis page's line, the
+   new person's page in the owner's order with its die. (4) THE BOXED CARDS (point 6): the forms are ruled, a pin
+   keeps them out, CARDS 2 is at work, one fault is sent back. (5) THE SEARCH FIELDS outside a settlement's page are
+   done and FIXES 8 is closed (point 7); the dossier's own field has a cure under way (point 3 (g)). (6) The phone
+   lane's stop is ruled: a stored list of one tab, emptied at the merge with the town editor's lane, signed by the
+   chair in advance (point 5). (7) EIGHT of ten seats are filled (point 13). (8) What is noted for the one pass of
+   look and language is point 8. NEXT is point 14.
+
