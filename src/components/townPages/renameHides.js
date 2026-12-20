@@ -1,74 +1,106 @@
 /**
- * townPages/renameHides.js: THE HIDES A RENAME CARRIES (TOWN SECOND 7, unit 6; the chair's ruling of 19:24 UTC, amended at 19:41 UTC).
+ * townPages/renameHides.js: THE HIDES A RENAME CARRIES, AND THE WRITINGS IT CANNOT MOVE (TOWN SECOND 7, unit 6; the chair's rulings of
+ * 19:24 UTC as amended at 19:41 UTC, and of 20:55 UTC as amended at 21:02 and 21:13 UTC).
  *
- * A card's hide is kept on the saved row by the card's address, and a power's card, like a quarrel's, takes its address from a name: a
- * rename gives the card a new address. Before the record of a rename is saved, every closed card a rename step re-keyed is closed again
- * under its new address. THIS LEAF says which: the row's hides as they stand at Save, carried over each rename step of the working copy
- * in order (`veilRename.js :: carryVeilAcrossRename`, each step with its own town before and after), and of the carried hides the card
- * addresses closed now and not closed before. The page writes each through the eye's one door and saves the record only after.
+ * A writing of the eye (a hide, or a shown exception) is kept on the saved row by an address, and a card's address takes its id from a
+ * name for several kinds: a power's own card, a quarrel's by its parties, and others. A rename gives such a card a new id. THE RULE: THE
+ * SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS.
+ *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads matched by
+ *     position (a rename renames in place), over EVERY rename step of the working copy, each with its own town before and after.
+ *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door.
+ *   - REFUSED: any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
+ *     moved key's new id. A hide at the new id is no reason to refuse: landing on a hide shows nothing more.
  */
-import { carryVeilAcrossRename, veilKeysMovedBy } from '../../domain/display/veilRename.js';
-import { parseVeilAddress, readShareVeil } from '../../domain/display/galleryVeil.js';
-import { slugifyEntity } from '../../domain/dossier/entityLinks.js';
-import { factionIdFromName } from '../../lib/entities.js';
-import { closedCardAddresses } from '../editKit/editKitState.js';
+import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../../domain/display/galleryVeil.js';
+import { nameOf } from '../../domain/rulingPower.js';
 
 export const RENAME_STEP = 'rename-powers';
 
+/** @typedef {{ kind: string, oldId: string, newId: string }} Move */
+/** @typedef {{ address: string, type: 'card' | 'field', kind: string, id: string, hidden: boolean }} Writing */
+
+/** Every record of a list, by its path in the raw record. @param {unknown} root @param {readonly string[]} path @returns {any[]} */
+function listAt(root, path) {
+  let cur = root;
+  for (const seg of path) cur = cur && typeof cur === 'object' && !Array.isArray(cur) ? /** @type {any} */ (cur)[seg] : undefined;
+  return Array.isArray(cur) ? cur.filter((x) => x && typeof x === 'object' && !Array.isArray(x)) : [];
+}
+
 /**
- * @param {unknown} overrides the row's hides as they stand at Save (`gallery_member_overrides`)
- * @param {unknown} baseTown the town the working copy began from
- * @param {Array<{ change?: { kind?: unknown }, town?: { settlement?: unknown } }>} steps the working copy's steps, oldest first
- * @returns {string[]} the card addresses to close, in order
+ * The cards a step re-keyed, read from the raw records before and after it: every card kind, each list the veil reads, by position.
+ * @param {unknown} before @param {unknown} after @returns {Move[]}
  */
-export function hidesToCarry(overrides, baseTown, steps) {
-  let carried = overrides;
+export function movedKeys(before, after) {
+  /** @type {Map<string, Move>} */
+  const out = new Map();
+  for (const [kind, spec] of Object.entries(CARD_KINDS)) {
+    for (const path of spec.lists) {
+      if (path.includes('*')) continue;
+      const was = listAt(before, path);
+      const now = listAt(after, path);
+      if (was.length !== now.length) continue;
+      for (let i = 0; i < was.length; i += 1) {
+        const oldId = spec.idOf(was[i]);
+        const newId = spec.idOf(now[i]);
+        if (oldId && newId && oldId !== newId) out.set(`${kind}\u0000${oldId}`, { kind, oldId, newId });
+      }
+    }
+  }
+  return [...out.values()];
+}
+
+/**
+ * Every writing on the row: the veil's own deltas, and the older unmarked entries read by their keys.
+ * @param {unknown} overrides @returns {Writing[]}
+ */
+export function writingsOf(overrides) {
+  const veil = readShareVeil(overrides);
+  /** @type {Array<{ address: string, hidden: boolean }>} */
+  const raw = veil.deltas.map((d) => ({ address: d.address, hidden: d.hidden === true }));
+  if (!veil.marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
+    for (const [key, entry] of Object.entries(overrides)) {
+      if (entry === true || entry === false) raw.push({ address: key, hidden: entry });
+      else if (entry && typeof entry === 'object' && 'hidden' in entry) raw.push({ address: key, hidden: /** @type {any} */ (entry).hidden === true });
+    }
+  }
+  /** @type {Writing[]} */
+  const out = [];
+  for (const w of raw) {
+    const p = parseVeilAddress(w.address);
+    if (p && (p.type === 'card' || p.type === 'field')) out.push({ address: w.address, type: p.type, kind: p.kind, id: p.id, hidden: w.hidden });
+  }
+  return out;
+}
+
+/**
+ * THE CHECK OF A SAVE THAT RENAMES, over every rename step of the working copy. Answers the power that cannot be renamed yet (the step's
+ * first renamed power, as it was named before that step), or the card addresses to close.
+ * @param {unknown} overrides the row's writings @param {unknown} baseTown the town the working copy began from
+ * @param {Array<{ change?: any, town?: { settlement?: unknown } }>} steps the working copy's steps, oldest first
+ * @returns {{ refuse: string } | { refuse: null, close: string[] }}
+ */
+export function renameSaveCheck(overrides, baseTown, steps) {
+  const writings = writingsOf(overrides);
+  /** @type {string[]} */
+  const close = [];
   let before = baseTown;
   for (const step of Array.isArray(steps) ? steps : []) {
     const after = step?.town?.settlement ?? before;
-    if (step?.change?.kind === RENAME_STEP) carried = carryVeilAcrossRename(carried, before, after);
+    if (step?.change?.kind === RENAME_STEP) {
+      const pairs = Array.isArray(step.change.renames) ? step.change.renames : [];
+      const power = String(pairs[0]?.[0] ?? '');
+      for (const m of movedKeys(before, after)) {
+        const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
+        for (const w of writings) {
+          if (w.kind !== m.kind) continue;
+          if (w.id === m.oldId) {
+            if (w.type === 'card' && w.hidden) close.push(`card:${m.kind}:${m.newId}`);
+            else return { refuse: named };
+          } else if (w.id === m.newId && !w.hidden) return { refuse: named };
+        }
+      }
+    }
     before = after;
   }
-  if (carried === overrides) return [];
-  const was = closedCardAddresses(overrides);
-  return [...closedCardAddresses(carried)].filter((a) => !was.has(a));
-}
-
-/** A name's written forms in an id: the power's own id, its snake form and its slug. @param {string} name @returns {string[]} */
-const idFormsOf = (name) => {
-  const id = factionIdFromName(name) || '';
-  return [...new Set([id, id.slice('faction.'.length), slugifyEntity(name)].filter((f) => f && f !== 'unknown'))];
-};
-/** @param {string} text @param {string} form */
-const holdsForm = (text, form) => new RegExp(`(^|[^a-z0-9])${form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`, 'i').test(text);
-
-/**
- * A HIDE A RENAME WOULD LEAVE BEHIND (the chair's ruling of 20:55 UTC, by message): of the row's hides (each address with `hidden`
- * true; a shown exception falls back to the default, which hides more, and is passed), one whose address names the old id of a power
- * being renamed, as a card's own id or inside a compound one (any card a rename re-keys; or the old name's written forms in the
- * address), and which the carry does not rewrite through the eye's one door (a card address whose card the rename re-keys). Answers the
- * first such power's name, or null.
- * @param {unknown} overrides the row's hides as they stand @param {unknown} before the town before the renames
- * @param {unknown} after the town the renames would leave @param {Array<[string, string]>} renames
- * @returns {string | null}
- */
-export function hideLeftBehind(overrides, before, after, renames) {
-  const moved = veilKeysMovedBy(before, after);
-  /** @type {string[]} */
-  const hidden = readShareVeil(overrides).deltas.filter((d) => d.hidden === true).map((d) => d.address);
-  if (!readShareVeil(overrides).marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
-    for (const [key, entry] of Object.entries(overrides)) if (entry === true || (entry && typeof entry === 'object' && /** @type {any} */ (entry).hidden === true)) hidden.push(key);
-  }
-  for (const [from] of renames) {
-    const forms = idFormsOf(from);
-    for (const address of hidden) {
-      const p = parseVeilAddress(address);
-      const key = p && (p.type === 'card' || p.type === 'field') ? `${p.kind}\u0000${p.id}` : null;
-      const names = (key && moved.has(key)) || forms.some((f) => holdsForm(address, f));
-      if (!names) continue;
-      if (p && p.type === 'card' && key && moved.has(key)) continue; // the carry closes it again under its new address
-      return from;
-    }
-  }
-  return null;
+  return { refuse: null, close: [...new Set(close)] };
 }

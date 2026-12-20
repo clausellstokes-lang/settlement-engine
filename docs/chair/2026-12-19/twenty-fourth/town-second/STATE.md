@@ -698,6 +698,43 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   pure door's answer first, nothing stored, then the step), and the record renamed once.
 - NAMED FOR A SECURITY SEAT, LATER, NOT BUILT: a server door that carries a power's field hide across a rename.
 
+- THE RULE AMENDED: RULED, BY MESSAGE (the chair's 21:02 and 21:13 UTC, replacing points (1) to (3) of 20:55): THE SAVE MOVES NO KEY
+  THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS. RED FIRST PUSHED at `e328972635ef096b2210dbe8fc73864ee9ed6c07`
+  (17 red on `808a10f4`); THE CURE in the commit after it. `townPages/renameHides.js` (rewritten): `movedKeys` reads the keys from the
+  RAW record (every card kind, each list the veil reads, by position; never a public projection), over EVERY rename step the working
+  copy holds; `writingsOf` reads the row's writings (the veil's deltas, and the older unmarked entries by their keys); `renameSaveCheck`
+  refuses where a moved key's OLD id holds any writing but a card hide (a field writing in either state, a shown card writing), or its
+  NEW id holds a SHOWN writing (card or field); a hide at the new id is no refusal. A card hide at an old id is carried: its new address
+  closed through the eye's one door, CARRIED AS JUDGED BY RESULT (every such address must read closed in the last answer, or the Save
+  refuses with no record written; an address already closed is a no-op). PLACEMENT: the step is taken into the UNSAVED working copy
+  (no dry run), then the check runs on EVERY press (the second press after a refusal included), before any eye is written and before the
+  record. The writings read are the store's row with each answer of the door laid on it; A FRESH READ OF THE SERVER'S ROW AT SAVE IS NOT
+  BUILT (it needs a read outside this lane's files): named as later work.
+  THE ADDRESS FORMS THAT CAN HOLD A MOVED KEY, IN THIS SEAT'S READING, EACH COVERED: (1) `card:faction:<power id>`: carried if a hide,
+  refused if shown; (2) `field:faction:<power id>:<field>`, any field (members, goals, conflicts, description, capture, a literal key):
+  refused in either state; (3) `card:` and `field:` of every other card kind whose id is minted from names and moved by the rename (a
+  quarrel by its parties, a tension, an event, a tie, found by the raw walk, never by the name's text): as (1) and (2); (4) any of these
+  at a moved key's NEW id: refused if shown; (5) the older unmarked entries keyed by address: read as the same writings. NOT A MOVED KEY:
+  a person's card under a power's members (its id is the person's own, never the power's name); a list whose length a step moved (no
+  rename moves one).
+  THE TWO FAIL-CLOSED HALF-STATES, LEFT AS THEY ARE (the chair's word): a later eye write that fails leaves the earlier ones written
+  (each closes a new address and opens nothing); a record save that fails after the writes leaves the new addresses closed under names
+  the record does not yet hold.
+  THE WORDS, FOR STRIKING: "{power} cannot be renamed yet because of how its details are shared." (replacing the 20:55 line, which is
+  gone).
+  CASES (`tests/ui/townPowersHides.test.jsx`, 23): refused: a writing of the power's members, goals, conflicts, description, capture and a
+  literal-key field; a quarrel's stakes, description and hooks; a shown card and a shown field writing at the old id; a shown card and a
+  shown field writing at the new id; the second press after a refusal; a two-step chain (A to B, then B to C); a HIDDEN power holding a
+  card hide and a field hide. Saved: a card hide alone (carried, reads closed), a quarrel's card hide, two renames, a hide already at the
+  new address, A to B then B to A on a power with a card hide (closed at both addresses); a failed write refuses; an eye moved since kept.
+  The 20:55 case "a shown exception alone saves" is REPLACED by 21:02 point (3)(a). `townPowersPage` case 1 RE-AIMED BACK to one watched
+  call (no dry run). PLANTS, each red, sha256 equal: the check off (16 red); description only (9); card addresses only (14); this press's
+  renames only (2, the chain); old ids only (2, the new-id cases); the check on the moved path only (1, the second press); the keys over
+  the public projection (1, the hidden power). With the cases that read the page, the quill, the carry or the copy (20 files, 140): green.
+- NAMED FOR A SECURITY SEAT, LATER, BY WHAT ONLY: a server door that moves every writing of a renamed card whole; and THE SECOND ROAD,
+  the store's older rename (`renameFactionImpl` with `carryShareVeil`, reached from the workbench's power rename), which does not keep
+  this rule.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -805,10 +842,10 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 ## RESUME PLAN
 
 TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
-RULED 19:03, 19:24, 19:41 AND 20:55 UTC (section TOWN SECOND 7). THE KIND (`9899eb4f`), THE FEED'S CURE (`58226d5c`), THE PAGE WITH
-ITS SAVE, THE HIDES' CARRY, THE GUARD AND THE QUILL (`c3c01c0f`) AND NO HIDE LEFT BEHIND (the commit after it) ARE BUILT AND PUSHED.
-UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading (a second reader reads the 20:55 ruling; a change comes by message and
-binds as a ruling). Named, not built: the server door for a power's field hide (a security seat's); (f) the base names (not this lane's).
+RULED 19:03, 19:24, 19:41, 20:55, 21:02 AND 21:13 UTC (section TOWN SECOND 7). THE KIND (`9899eb4f`), THE FEED'S CURE (`58226d5c`), THE
+PAGE WITH ITS SAVE (`c3c01c0f`), NO HIDE LEFT BEHIND (`808a10f4`, superseded), THE AMENDED RULE'S RED CASES (`e3289726`) AND ITS CURE (the
+commit after it) ARE PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading. Named, not built: a fresh read of the
+server's row at Save; a server door moving every writing whole; the store's older rename road (security seats'); (f) the base names.
 
 TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) BUILT AND
 PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run; part (c), the browser case, BUILT AND PUSHED. UNIT 5 IS WHOLE. NEXT: nothing of unit 5; the
