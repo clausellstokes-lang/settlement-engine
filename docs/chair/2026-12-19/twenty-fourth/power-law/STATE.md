@@ -467,8 +467,8 @@ account's messages, starts here alone.
    a STOP), with the yardstick's case;
    (e) note: `git merge-tree` finds the merge of `da887fa8e` into the tip clean (19:57 UTC);
    (f) DONE (`36a1b286e`); (g) DONE (its section above);
-   then THE BASE POWERS' SIMPLER NAMES (AA-18 point 9 (c)): first the measure M-NAMES, BY MESSAGE ALONE (written here
-   only as "measured, by message"); a match under `supabase/` or `tests/security/`, or a reader that keeps a thing from a
+   then THE BASE POWERS' SIMPLER NAMES (AA-18 point 9 (c)): first the measure M-NAMES: measured, by message (POWER LAW 3,
+   20:10 UTC; a STOP sent, nothing built); the chair's message of 19:41 UTC binds it (asked of the chair by a successor); a match under `supabase/` or `tests/security/`, or a reader that keeps a thing from a
    player, a shared page or a picture by a power's name, is a STOP; then, AT THE CHAIR'S WORD ONLY, the first road.
 6. On the list to fix afterwards, measure first: the two writers that draw (above), the stale multipliers beside the
    shares (named, not built).
