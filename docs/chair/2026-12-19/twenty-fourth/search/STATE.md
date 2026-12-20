@@ -6,6 +6,31 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
+## SEARCH 4: WHERE IT STANDS (seated 06:25 UTC on 2026-12-20; this note binds a successor first)
+
+SEARCH 4 succeeds SEARCH 3, SECURITY CLASS by its guarantee. Tip at seating `3947c10c7224b430b6e1dd98d73eca11c3666047` (the
+chair's correction of 06:30 UTC: one commit past the seating message's tip, read whole by the chair; S7's words stand built).
+
+- S0, THE GUARANTEE: what the search's own projection withholds from a reader is neither found nor drawn, for every kind of
+  result and for every reader. Two commits, pushed together, each to be read whole by the chair:
+  - THE READERS (`tests/security/searchResultsAsPage.test.jsx`, a commit of its own): four readers (the maker; a gallery
+    visitor; a page handed a whole record with the player flag, its page handed the copy the search searched; a shared page as
+    the Gallery mounts it, both flags); witness towns for each kind; for each witnessed kind and the last two readers, a case
+    that the witness is found, drawn, drawn as the searched copy's entry, and never as a withheld one. 48 cases: red 11 before
+    the cure (the third reader, six kinds); 48 of 48 after; each kind's plant reds that kind, the file's sha256 equal after
+    each plant is taken out.
+  - THE CURE (`src/components/dossier/DossierSearchResults.jsx` alone, a commit of its own).
+  - NO WITNESS for the neighbour and the resource: no rule of the projection reaches what those two kinds' entries print
+    today, so their case holds that the two copies print alike (a change there reds it and asks for a witness).
+  - Other cases run on the cure: the five other security files that read the search, green; `tests/ui/dossier.smoke.test.jsx`
+    green but X-20 (c) (S0b, below); `tests/ui/safetyReaderBytes.test.jsx` red on this lane's base `3947c10c` as on the cure
+    (not this lane's; it mounts no search).
+- NEXT, IN ORDER (the seating message of 06:25 UTC on 2026-12-20, point 5): S0b (an exactly typed name lands with its fold
+  open, for a person, a house and a power; the X-20 (c) case re-aimed to the fold's state, both halves, a note naming the
+  owner's word of about 02:08 UTC; one more case each for a house and a power, red first); S7's rest (the temporary text's
+  contrast against the paper by the repository's own helper, the ratio said; pictures old beside new at 1440 by 900 and 390
+  by 844, scale 2); then ONE MESSAGE with the tip. Then S1 with S2 and S3; then S5 (A) to (D); then S6.
+
 ## SEARCH 3, AFTER ITS CLOSE (the chair's message of 05:35 UTC on 2026-12-20; this note binds a successor first)
 
 - A FINDING OF THE (SB2) PUSH, SENT TO THE CHAIR BY MESSAGE, CURED at `9523a0114`: a found person is drawn from the reader's
