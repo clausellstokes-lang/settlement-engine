@@ -11,7 +11,19 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
 2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
-   of that time) built point 4's three small things, each its own commit, and (b) (see "CARDS 2" below); NEXT is point 3 (c).
+   of that time) built point 4's three small things, each its own commit, then (b) and (c) (see "CARDS 2" below). NEXT is point 3 (d), the
+   notices; CARDS 2 passed two thirds of its line at (c)'s push and wrote this plan current there.
+   NEXT IN FULL, for a successor alone: (d) NOTICES, one commit, form "one line in the second ink under the kit's
+   hairline": `PendingChangesBar.jsx:179` (Edit mode's "N unsaved changes" bar: an amber ground, a full amber border and a
+   side bar; role status), `DossierActionBand.jsx:61` and `DossierNarrativeBanner.jsx:46` (violet side bars), `ChroniclePanel.jsx:219`
+   (a ground, a border, a side bar), `MarketPricesSection.jsx:106`, `DeityAssignmentPanel.jsx:72` (read each whole first; if one
+   reads as an aside or a record, move it to (e) and say so), and the Library row's "Frozen" line (`SettlementCard.jsx`, a
+   gold ground; listed at (a)); then (e) asides (`AiAnalystPanel` 2, `InterviewPanel` 2, `ChairDrawer`, `ChairPlate`: the kit's
+   `Quotation`) and the three records (`ChroniclePanel:321`, `PipelineRail`, `UnaffiliatesSection`: the page's own `Entry`);
+   then the edit-mode walk; then (f). Red first: take the file out of `tests/design/boxedPanels.base.json` (it reds), add a
+   case, cure, plant. Edit mode is reached in a browser by `window.__store.getState().setEditMode(true)` on a saved town's
+   page, and a pending change by `await window.__store.getState().queueEdit('rename-settlement', { newName: 'X' })`
+   (scratch script pattern: `e2e/edit-mode-verbs-in-the-box.spec.js`'s `savedPage`).
 3. NEXT, in the ruling's order, one kind or one page a commit, red first, pictures old beside new where a browser
    reaches it:
    - (b) the questions; (c) the warnings; (d) the notices; (e) the asides and the three records that are not the
@@ -322,3 +334,23 @@ STEP 3 (b), THE QUESTIONS (done, `acb508749`):
 - SEEN ON THE BASE, NOT BUILT (for the chair): at 1440 the header's painted arrow is drawn over the sheet's top (its title
   and "Close" half hidden), and a dark painted band covers the sheet's foot where Apply and Cancel stand.
 - THE PIN NOW: live, to build: 20 lines in 17 files.
+
+STEP 3 (c), THE WARNINGS (done, `181fd1193`):
+- THE CHANGE (the plan of CARDS 1's close, FOR STRIKING): the side bar goes and its width joins the left padding, so the
+  words keep their place: `ClerkNote.jsx` (2 px; the shared clerk's note, also drawn by `RefusalNotice.jsx` and, behind a
+  closed door, the Realm's three), `FeedbackWidget.jsx` (3 px, and its ground `#FAF8F4` goes too), `GalleryReportDialog.jsx`
+  and `GalleryModerationPanel.jsx` (2 px; the second is admin), `AdminClientErrorsPanel.jsx` (3 px; admin). Roles, inks
+  and words unchanged.
+- CASES: the pin (the five left `boxedPanels.base.json`, red first) and `tests/ui/warningsOnPaper.test.jsx` (ClerkNote and
+  the feedback send failure, STATES FORCED, NOT WALKED; red first, green after). PLANT: ClerkNote's bar put back reds both;
+  taken out, sha256 equal. The places' cases by name (`feedbackWidget`, `galleryReportQueue`, `adminMobileGate`,
+  `uiMiscHardening`, `publicChromeFloor.census`, `phoneChromeFloor.census`, `uiA11yContract.walker`, `errorCopyBaseline`,
+  `bottomAnchoredChrome.walker`, `dialogExit` x2, `launchLock.upsells`, `deepCraftKillList`, `boxedPanels`): 138 cases, red
+  only as on the base (run with the five old files put back): `deepCraftKillList` borderRadius and boxShadow,
+  `phoneChromeFloor.census` "the walk is live ..." and "each surface matches its registry row ...", `launchLock.upsells`
+  "GalleryDetail: the non-premium Import (premium) step ...".
+- NOT PICTURED: no browser road was found in the time given ("Last forged" on the Create page after a forge was tried by
+  a client-side route and not reached). LISTED, NOT BUILT (no side bar, on a page touched): `GalleryModerationPanel`'s
+  "No open reports." (a dashed box with a ground: a notice, admin) and its report entries (a red border and a ground:
+  records, admin).
+- THE PIN NOW: live, to build: 15 lines in 12 files.
