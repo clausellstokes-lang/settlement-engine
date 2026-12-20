@@ -32,8 +32,9 @@ import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 const PAPER = paperPlate('purchase', { width: '90%', maxWidth: 520, maxHeight: 'min(90vh, 680px)', background: CARD });
 
 // THE SHEET'S OWN CLOSE IS A VERB (LOOK SITE 3, F4): the form the export sheet's close took on the panels' lane, a word
-// underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor.
-const SHEET_CLOSE = Object.freeze({ color: GOLD, fontWeight: 700, textDecorationLine: 'underline', textUnderlineOffset: 3, '--sf-btn-hover-bg': 'transparent' });
+// underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor. The custom
+// property is the house's focus sign's ink (a11y.css reads it with `!important`), so under the key focus the word stays gold on the band.
+const SHEET_CLOSE = Object.freeze({ color: GOLD, '--sf-link-ink': GOLD, fontWeight: 700, textDecorationLine: 'underline', textUnderlineOffset: 3, '--sf-btn-hover-bg': 'transparent' });
 
 export default function PurchaseModal({ onClose }) {
   const mobile = useIsMobile();
