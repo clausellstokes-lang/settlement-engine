@@ -12,7 +12,7 @@ is newer than the start file and binds beside it.
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
-| 3 | the pass of (L1) in the making, with the law's case | after the chair's ruling on unit 2 |
+| 3 | the pass of (L1): first the pure pass alone (`src/domain/factions/legitimacyPlace.js`), then its call in the making with the red list | RULED 15:14 UTC; the pass pushed alone; the call next |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -63,12 +63,25 @@ is newer than the start file and binds beside it.
   (`rulingStructure.js:47`, `:67`, `:73`; `rulerKin.js:45`, `:91`; `stressFactions.js:218`, `:306`, `:310`). It does
   not use the live filter. Named only; nothing is changed there.
 
+### Unit 3, the pass (the chair's ruling of 15:14 UTC: the table, the 3-point tie, criminal kind out, `place` as the last key, "Town Mayor" is rule by representation)
+
+- `withRulerPlaceCut(settlement)`: pure, idempotent; the score is the fares less the cut (never under nought); the
+  cut taken is the breakdown's last key `place` (negative), written only where it is not nought; the band tuple is
+  read again; the shares are not touched. `legitimacyBandAt(score)` is the band tuple.
+- Cases: `tests/domain/legitimacyPlace.test.js` (6). Red on the base (absent); seven plants, each reds its case;
+  restored equal by sha256.
+
 ## CHOICES MADE, FOR STRIKING
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
 - The ruler the place leaf reads is the governing row (`governingFactionOf`), not the holder under the seat law. Under
   the seat law a holder apart from the form is not read yet; the measure names how many towns it touches.
 - A power exactly at the near tie (3 points above) keeps the ruler's place; 4 points above takes it.
+- The band tuple is spelled in the domain pass (`legitimacyBandAt`) beside `factionDynamics.js :: legitimacyBandFor`,
+  because a domain file may not import a generator (the boundary ratchet) and `factionDynamics.js` is keyed by line
+  by a census, so it is not made to delegate. A case pins the two equal at every score from 0 to 100.
+- Where the cut is larger than the score, the `place` row carries the cut TAKEN (the score down to nought), so the
+  pass can give it back exactly.
 
 ## CHOICES NOT BUILT
 
