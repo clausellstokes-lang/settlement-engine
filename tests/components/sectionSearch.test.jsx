@@ -102,7 +102,7 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('at a desk: named, square strip field, seen with the folds shut, before the first fold in focus order', () => {
     const c = drawSection();
     const field = screen.getByRole('textbox', { name: FIELD });
-    expect(field.getAttribute('placeholder')).toBe(FIELD);
+    expect(field.getAttribute('placeholder')).toBe(`${FIELD}, e.g. blacksmith`);
     expect(field.closest('.cr-strip-search')?.parentElement?.className).toBe('cr-search');
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, false, false]);
     expect(field.compareDocumentPosition(headOf(c, 'institutions')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

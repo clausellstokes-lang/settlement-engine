@@ -133,6 +133,7 @@
 .sg .cr-strip-search input { width: 100%; box-sizing: border-box; min-height: 44px; padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
   border: 1px solid var(--oc-btn-border); border-radius: 0; background: transparent; color: var(--oc-ink-strong);
   font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .cr-strip-search input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 .sg .cr-strip-clear { position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); display: inline-flex; }
 .sg .cr-strip-note { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .cr-strip-strong { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800; color: var(--oc-ink-strong); }
