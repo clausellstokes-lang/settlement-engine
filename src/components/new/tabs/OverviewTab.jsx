@@ -264,7 +264,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <span className="lk-head__label">{labelWords('Governed by')}</span>{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}{w}</React.Fragment>)}
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
-      {hist.historicalCharacter&&<p className="lk-head__line lk-i">"{hist.historicalCharacter}"</p>}
+      {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
+      {hist.historicalCharacter&&<p className="lk-head__line lk-i">{`\u201C${hist.historicalCharacter}\u201D`}</p>}
       {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
     </>
   );
