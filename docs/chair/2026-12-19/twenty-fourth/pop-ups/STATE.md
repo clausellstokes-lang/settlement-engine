@@ -183,6 +183,13 @@ to the form (signed out: after the question). No pictures from the seat. (7) One
 stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.js` is changed by `918bfb8d` too: settle it
 at the merge, every assertion of both kept.
 
+POP-UPS 2 CLOSED AT ITS LINE (the chair's message of 22:15 UTC), tip `7fee0b5d3` plus this file. FOR THE SUCCESSOR, IN ORDER:
+LEFT: cures 11, 12, 13, 14 (12 to 14 measure first), 16 and 17 (each as written below); then M-ACT (2)'s shared-page mount (the
+public band's "How it was made"); then N2, N3, N4 and N6 (N5 is void) and the units (7), (5), (4), (6), (8) LAST. CURE 7 STANDS
+DONE: built with cure 8 at `67a8e417` (InPlaceQuestion.jsx's head comment states R1; STATE's R1 and cure 8 lines say the same).
+READ BY THE CHAIR AND STANDING: the money lines of cures 3, 9 and 10; Q1 and M-ACT (3); the plain merge of `2f669b08`; the
+pronoun cure asked at 22:03. PUSHED WITH THEIR PINS, FOR THE NEXT CHAIR'S READING AT THE JOIN: cures 1, 2, 4, 5, 6, 8 and 15.
+
 THE ORDER NOW (the chair's message of 21:36 UTC): cures 1 to 3 DONE; the merge of `2f669b08` DONE; M-ACT (3) DONE (with Q1);
 THEN THE SECOND READ'S CURES 4 TO 17 (4, 5, 6, 8, 9, 10 and 15 DONE). LEFT, in this order: 11, 12, 13, 14, 16, 17 (each as
 written here; DONE ones kept for the record): 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820
