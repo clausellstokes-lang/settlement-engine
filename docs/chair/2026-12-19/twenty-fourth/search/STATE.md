@@ -137,6 +137,37 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
 - NOTED FOR THE ONE PASS: in this field the typed text and the temporary text share one ink, while on the Compendium, the
   Gallery, the Library and the Create page the typed text is the strong ink.
 
+## RESUME PLAN (SEARCH 5's, written past two thirds of its line; read it before SEARCH 4's below)
+
+1. Read the files of SEARCH 4's plan's point 1, then SEARCH 5's note above. Stand at the lane's tip; `npm ci`.
+2. DONE: S3; the measure before S5 (ruled); S5 (A) (read whole by the chair, stands); the 204 bytes placed; (B) measured;
+   (C) (read whole by the chair, stands).
+3. NEXT, (D), BY THE CHAIR'S RULING OF 10:03 UTC ON 2026-12-20, its way (1): the found service stays as it reads today.
+   COMMIT 1, `tests/security/searchResultsAsPage.test.jsx` alone, the field still on the page: a NEW service reader BESIDE
+   the old one: the rows of `serviceEntriesOf` on the reader's page copy (`f.page`, never the record), the words matched by
+   the field's own rule (`b.allServices` whose `text` includes the word), each drawn by the page's own `Service` piece with
+   exactly what the page's search view hands (`svc={b.shown(svc)} isCriminal sets settlement impactShown={false}
+   audience={publicDossier ? 'reader' : 'owner'} kind={Ts[cat]?.label}`), built without DossierSearchResults and without
+   the renderers. Assert for every case and three readers: the new reader's rows equal the old one's, letter for letter
+   and in number; every service result is one of them. ADDED and kept: every impact sentence a service result prints is
+   printed by the Services page whole for that reader, and every category word beside a result is a category heading on
+   that page whole. PLANTS, each red alone, sha256 equal after: (i) the renderer takes a service's row from the record, not
+   the searched copy (the equality reds for a veiled reader); (ii) the found form prints a sentence the page whole does not
+   ((b) reds). Push; send its full sha and counts (cases, readers, rows compared).
+   COMMIT 2, the source: the Services field leaves `ServicesTab.jsx` (its state, field, hints, its clear control, its
+   result lines "Not available." and "N results found"; the page prints every row); its sheet lines in
+   `organicServicesBill.css` if nothing else reads them; the old reader leaves the guarantee's file; the derived rows'
+   case is re-aimed to the new reader. Every other case that types into "Search services" (tests/components/
+   servicesTabHeader.test.jsx, tests/ui/servicesBillProves.test.jsx, tests/ui/servicesBandFold.test.js, and any other)
+   re-aimed, none dropped or weakened, each listed in STATE with where each assertion went, with a note naming the owner's
+   word of 02:22 UTC (AA-8 point 6); one under tests/security is a commit of its own. The header sentence of the guarantee
+   re-worded to say what a service is compared with. Before each push: the guarantee's file, dossier.smoke,
+   searchShowMore, e2e/search-results-as-page.spec.js. Say the first paint's raw bytes after commit 2. Pictures of the
+   Services page old beside new at 390 and 1440 (the seating of SEARCH 3's (SO) point 7).
+   THEN, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
+   "Nothing in this dossier matches" line? Count over the three towns and the measure's words, three readers. If it ever
+   happens: say so and wait. If never: go on to S6's measure (the People filter, as (SO) part one was measured).
+
 ## RESUME PLAN (SEARCH 4's, current at SEARCH 5's latest push; it supersedes SEARCH 3's below)
 
 1. Read COMMON (five files on the chair's record), the two start files, the chair's file's AA entries naming SEARCH, the
