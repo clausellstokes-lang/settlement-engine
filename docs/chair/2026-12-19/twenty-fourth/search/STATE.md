@@ -58,6 +58,10 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
   meeting there at the later merge keeps both intents. `tests/ui/dossierSearchFieldInk.test.js` red 2 of 3 first, 3 of 3
   after. As built: #6B5340 on the paper behind the field (#FBF5E6) 6.57 to 1; on the token #F7F0E4 6.31. The two NEW pictures
   of S7 retaken after the cure (`pictures/s7-field-new-{1440,390}.png`); the old kept.
+- S4b BUILT (the chair's message of 07:53 UTC): `SEARCH_HELD_ROWS` in `src/domain/dossier/dossierSearchWords.js`, one frozen
+  list of the held rows (`eb14ecb0d`); `tests/security/dossierSearchWords.test.js` keeps its literals and asserts the export
+  equals them (`8568b034c`); the plant (an id dropped from the source) reds it, sha256 equal after. The town editor's lane
+  takes the export when this lane's sha joins it.
 - NOTED FOR THE ONE PASS: in this field the typed text and the temporary text share one ink, while on the Compendium, the
   Gallery, the Library and the Create page the typed text is the strong ink.
 
@@ -70,7 +74,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    red first, a plant; the first paint before (`e411cb4ce`'s parent tree) and after (`npm run build`, then `VERIFY_DIST=1` on
    `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; a rise of RAW bytes is a STOP, a move of the
    compressed figures alone is named here with both figures); pictures old beside new at 390 by 844 and 1440 by 900, scale 2,
-   for a word that finds a house and a person. (iii) S5 (A) to (D) as the seating message of 06:25 UTC rules it (the derived
+   for a word that finds a house and a person. (iii) BEFORE S5, A MEASURE BY MESSAGE ONLY (the chair's message of 07:53 UTC): on the town of `tests/security/dossierSearchWords.test.js` case (c), with the Services page's derived rows in the index, for every common word and every reader, whether any held house or held service is found, and how a service a held house gives with other houses is found and drawn; any common word finding a held row is a STOP; case (c) must run over the derived rows too, with a witness. Held rows named in STATE and messages by catalogue id alone. Then S5 (A) to (D) as the seating message of 06:25 UTC rules it (the derived
    service rows by `serviceEntriesOf` into the index, in a commit of their own; the measure; "Show N more"; the Services
    field leaves). (iv) S6, the People filter, measured first.
 3. Browser runs: a scratch Playwright config outside the tree (`testDir` the scratch, `use.trace: 'off'`,
