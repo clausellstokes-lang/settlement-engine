@@ -30,6 +30,29 @@ red equal by name and detail on both. RULE BEFORE BUILDING ON: the case lines, a
 pushed with the tab's. A successor without the chair's ruling rebuilds the PDF's work from this paragraph and the
 seating's C measure, and holds it unpushed until the ruling.
 
+## SPELLING 5: AFTER THE STOP (14:20 UTC)
+
+- THE CHAIR'S WORD OF 14:00 UTC: (a) SIGNED: `tests/components/pdfCureRoutes3.test.jsx` line 68 and
+  `tests/pdf/chainStateThreeSurfaces.test.jsx` line 107 read the table on their expected side (the expected word alone;
+  a one-line note each; in the PDF's commit, named in its message). (b) The PDF's, the journal's and the tab's commits,
+  one a surface, go in ONE push after the merge; before it, on the merged tree, the 58 PDF case files by name: the four
+  arms green, every other red equal to the base's. HOLDS: (P2) waits for the owner's own word; no sweep of
+  `src/components/settlement/`, `src/components/settlementDetail/`, `src/components/townPages/TownBacksPage.jsx`, the
+  editMode block of `src/components/SettlementDetail.jsx`; no change in `src/generators/power/`,
+  `src/generators/factionDynamics.js`, `src/domain/dossier/powerSupport.js`, `src/data/institutionBacking.js`,
+  `src/data/stressPowerFaces.js` (none holds a word of the table) until the chair says.
+- (4) THE SECOND PART MERGED: `a9f4e9cbba2e` (`git merge --no-ff f90cbcf1a588`, plain, no meeting; its tree equals the
+  trial merge of the two tips), pushed alone. ON THE MERGED TREE the one spelling's walker has five unbanked rows, all in
+  the search lane's `src/domain/dossier/dossierSearchWords.js` (a matched string, left by rule (d)): named to the chair,
+  not a stop (AA-15 (e)); the last sweep's.
+- CREATE AND THE PICKERS, BUILT IN THE TREE, NOT COMMITTED: `TradeDynamicsPanel.jsx` (the card's name; the filter finds
+  both forms; the toggle key stays) and `EntityPicker.jsx` (chip and suggestion; a custom entry's words never re-spelt;
+  the search finds both), case `tests/components/goodNamesPrintedCreate.test.jsx` (3 green, plant red). A STOP SENT: the
+  stored figure `tests/components/createAdvancedCensus.expected.json` moves in its request arm (skipped unless
+  CREATE_ADVANCED_REQUESTS is set, and red on the base already): eight "act" rows (four a tier) hold the card's printed
+  name, "armor" to "armour", "jewelry" to "jewellery"; nothing re-recorded. The PDF's work is in the tree as well.
+  Both are saved only in the container: a successor rebuilds them from this STATE.
+
 ## SPELLING 5: FOR STRIKING
 
 - (1) The lower-case key is stored only as a key of the price list's table (`priceListNames.js`), named among the seven files.
