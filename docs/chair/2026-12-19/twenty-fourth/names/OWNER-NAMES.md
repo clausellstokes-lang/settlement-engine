@@ -89,7 +89,9 @@ Gaelic and Welsh names, so one town holds both peoples
 ("Owain ap Owain" beside "Mael Muire the Red", seed -7).
 A Welsh name would take the Welsh form ("Olwen the Quiet"
 stays: no Welsh form of the age found; "the Red" would be
-"Goch"). Splitting the two peoples is not built here.
+"Goch"). The chair's ruling: split it into a Gaelic and a
+Welsh block, one people a town, each with its own names
+and town-name halves; built with the wiring, after your word.
 Counts: Gaelic 13 of 13 replaced; Welsh 9 replaced, 4 stay
 English. 5 old list entries replaced, 3 leave unreplaced.
 
