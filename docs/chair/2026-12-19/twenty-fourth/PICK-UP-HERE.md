@@ -106,3 +106,14 @@ by itself; the next chair rules on each step.
    merge: SEARCH 3's pushes read whole and its merge checked (point 16). THE ONE LIST is point 17. HOW THE OWNER STOPS
    AND TYPES is point 18 (b): read it before the first interrupt. NEXT is AA-9 point 21.
 
+15. AT AA-10 (written 06:35 UTC on 2026-12-20): (1) A FINDING OF SECURITY CLASS ON THE SEARCH LANE (AA-10 point 2):
+   THE SEARCH LANE JOINS NO MERGE UNTIL THE CHAIR NAMES ITS SHA, AND THE TOWN EDITOR'S LANE
+   (`lane/town-second-2026-12-20`, which holds the search lane from its STEP 0) JOINS NO MERGE BEFORE THAT SHA HAS
+   JOINED. Nothing of it is in the combined copy. SEARCH 4 cures it first (S0; the particulars are the chair's, off
+   the record), and the chair reads its two commits whole. (2) The chair corrected three rulings of its own (point 3):
+   the adding actions stand in the bookmark's "Actions", not at the foot of its list; ONE example in each search
+   field; where the Crisis page is listed. (3) FIVE SEATS (point 7): TOWN SECOND 2, FIXES 8, PHONE VIEW 1, CARDS 1,
+   SEARCH 4; nine of ten are filled. (4) A dead shared link's page is proved, and one road cured (point 5). (5) The
+   phone's measure is ruled by one rule of what stays and what is not drawn (point 6), FOR THE OWNER'S STRIKING. (6)
+   THE LATER MERGE'S FIRST PART GOES WITHOUT THE SEARCH LANE AND WITHOUT THE TOWN EDITOR'S LANE (point 12 (b)).
+
