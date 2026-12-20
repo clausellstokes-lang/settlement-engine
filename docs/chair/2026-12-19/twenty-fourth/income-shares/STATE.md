@@ -1,4 +1,17 @@
-# INCOME SHARES 1: STATE
+# INCOME SHARES: STATE (seat 2 at work; seat 1 closed)
+
+## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
+
+Seating message: `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-INCOME-SHARES-2.txt` on the record when filed (the
+chair's word of 19:34 UTC). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the record at
+`c4e153df07bb2768fe69355ebf1c5697e140bd43` (sha256 matched at seating), with seat 1's start file and seating message.
+THE OWNER SIGNED EVERYTHING at 19:28:49 UTC on 2026-12-20: a test re-aimed or a stored figure moved BECAUSE OF THE
+ORDERED RULE is signed, each in a commit of its own that changes it alone, and only after the chair names it by message.
+The golden master is NOT re-recorded on this lane (once, on the combined copy). No test deleted, skipped or weakened.
+
+- (a) THE HISTORY COUNT: measured, by message (`scripts/history-count.mjs`, 3,000 towns: the 1,800 of the corpus and the
+  1,200 same-seed crisis pairs). No build.
+
 
 Seat: INCOME SHARES 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
 `lane/income-shares-2026-12-20`, made at `0b8f7b1d46105d06aeef1d012c28db5373818a4e` (POWER LAW 1's unit 1: the town
@@ -59,8 +72,10 @@ M-INC (f) and (j): measured, by message. The lean: among the powers that stand o
    `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/corpus.mjs /tmp/inc/corpus.jsonl 300 50`, then
    `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/leaf-check.mjs /tmp/inc/corpus.jsonl`
    (expect twiceNotOnce 0, leanLargestPrinted 3, middleOver3 only Timber Trade in towns at -4).
-4. Next: the history count (by message), then UNIT 3 as THE RULING above says, then the settlers, then unit 4 when
-   the chair names the sha. Push each alone with this STATE current; one line to the chair after each push.
+4. Next: the history count (by message) DONE (seat 2, (a)); then UNIT 3 as THE RULING above says, then the settlers,
+   then unit 4 when the chair names the sha. Push each alone with this STATE current; one line to the chair after each
+   push. The history count runs again by
+   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/history-count.mjs 300 50` (about 12 minutes).
 
 ## FOR THE CHAIR (asked in the measure's message)
 
