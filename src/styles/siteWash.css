@@ -544,6 +544,25 @@
 @media (max-width: 600px) {
   .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { border-bottom-color: var(--_hairline); --jump-db: 0px; }
 }
+/* ── PAPER 9, (8): THE STRIP ABOVE THE DOCKED ROW ───────────────────────────────────────────────────────────────────────
+   (the twenty-fourth chair's word of 04:02 UTC on 2026-12-20; item (R3) of the list to fix afterwards). Docked under the site's header,
+   the column's words showed in the last 4 to 8 px above the row's top, where the header's thinned lower edge and the row's top tear
+   leave the page bare (measured on the built tip, the largest darkening by the column: 205 at 390, 208 at 768, 189 at 1024). The
+   row is its own scroll-state container, and while it is stuck at its dock alone the backing of (3d) runs on upward over that strip
+   (10 px, under the header, which is opaque above it), its tiles shifted by the same depth so they stay in step with the layer's. At
+   rest nothing moves: a backing there would pale the sub tabs' chosen blot at its foot ((3c)'s own note). Where the browser has no
+   scroll-state query the strip stays as it was. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { container-type: scroll-state; --jump-st: 10px; }
+@container scroll-state(stuck: top) {
+  .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
+    top: calc(0px - var(--jump-st));
+    height: calc(var(--jump-st) + var(--jump-dt) / 2);
+    background:
+      url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2 + var(--jump-st)) / 768px 768px repeat,
+      var(--sem-page-bg);
+  }
+}
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }

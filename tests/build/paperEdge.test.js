@@ -502,4 +502,34 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const own = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'sectionList.css'), 'utf8');
     expect(own).toMatch(/\.lk-sl-jump \{[^}]*border-bottom: 1px solid var\(--_hairline\);/);
   });
+
+  // PAPER 9, (8) (the twenty-fourth chair's word of 04:02 UTC on 2026-12-20; item (R3) of the list to fix afterwards): docked under the
+  // site's header, the column's words showed in the last 4 to 8 px above the row's top, where the header's thinned edge and the row's
+  // top tear leave the page bare (measured on the built tip: up to 205 levels at 390, 208 at 768, 189 at 1024). A backing of the row's own
+  // paper, in step with its layer's, is drawn over that strip WHILE THE ROW IS STUCK AT ITS DOCK alone (a scroll-state query on the row
+  // itself: at rest the strip is the sub tabs' chosen blot's foot, which any backing there would pale). Written in this sheet alone.
+  it('the strip above the docked row is backed by the row\'s own paper, only while it is stuck at its dock', () => {
+    const u = unit();
+    const k = u.indexOf('PAPER 9, (8)');
+    expect(k, 'presence control: the strip\'s block').toBeGreaterThan(0);
+    const blk = u.slice(k, u.indexOf('@media print', k));
+    const row = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump \{([^}]*)\}/.exec(blk)?.[1] || '';
+    expect(row, 'the row is its own scroll-state container').toMatch(/container-type: scroll-state;/);
+    const st = Number(/--jump-st: (\d+)px;/.exec(row)?.[1]);
+    expect(st >= 8 && st <= 12, 'deep enough to meet the header\'s opaque part (8 px read at 768), no deeper than the layer\'s own reach').toBe(true);
+    const q = /\n@container scroll-state\(stuck: top\) \{([\s\S]*?)\n\}/.exec(blk)?.[1] || '';
+    expect(q, 'presence control: the docked query').not.toBe('');
+    const back = /\.lk-sl-jump::after \{([^}]*)\}/.exec(q)?.[1] || '';
+    expect(back).toMatch(/top: calc\(0px - var\(--jump-st\)\);/);
+    expect(back, 'the same half-band inside the row, and the strip above it').toMatch(/height: calc\(var\(--jump-st\) \+ var\(--jump-dt\) \/ 2\);/);
+    expect(back, 'the tiles in step with the layer\'s: shifted by the same depth').toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
+    expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
+    expect(back).toMatch(/var\(--sem-page-bg\);/);
+    expect(back, 'no gradient, no mask, no filter in a parchment rule').not.toMatch(/mask|gradient\(|filter/);
+    // at rest nothing moves: the (3d) backing's own rule above is the one at rest, and nothing but the query changes the row's pseudo-elements
+    expect(blk.replace(q, '')).not.toMatch(/::before|::after/);
+    // not in another lane's file
+    const own = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'sectionList.css'), 'utf8');
+    expect(own).not.toMatch(/scroll-state|--jump-st/);
+  });
 });

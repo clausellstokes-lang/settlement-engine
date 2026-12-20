@@ -1179,7 +1179,38 @@ at a phone's width, is the chair's own closing of the gap ("a line with a fade u
 picture the band without (b) leaves the line broken and faint. (3) The cure is an override at 600 px and under rather than moving
 (3c)'s declarations into a `min-width` block, so the rules above are byte for byte as built. Nothing else closed.
 
+### PAPER 9, (8): THE STRIP ABOVE THE DOCKED ROW (the chair's word of 04:02 UTC on 2026-12-20; item (R3) of the list to fix afterwards)
+
+(8a) MEASURED FIRST, on the built tip `1eb2c5d6a3` (e2e build, the saved sample town, scale 2, animations off, `tools/m8.mjs`: 81 scrolls of 20 px,
+the row docked; the column's words hidden in a second shot; the darkening is the shot without them less the shot as it stands, the largest
+over the width, per row of pixels, from the window's top to 6 px under the row's top). The strip's height: the site's header's box ends exactly
+at the row's top (23.4 px at 390, 40.8 at 768, 32.6 at 1024), so the strip is what the header's thinned lower edge leaves bare. WHERE THE WORDS
+SHOW: in the last 4 px above the row's top at 390 (19.5 to 23 px), 7 px at 768 (33.5 to 41) and 4.6 px at 1024 (28 to 33): between the
+header's thinned edge and the row's top tear (the row's layer reaches 6 px above its top but fades there); the header's opaque part shows none.
+The largest by the column on the tip, over the sweep: 205 at 390 (at 27 of 81 scrolls), 208 at 768 (56 of 81), 189 at 1024 (21 of 81).
+A second place, NOT THE STRIP AND NOT BUILT: the window's own top, 0 to 4 px (the header's top edge), where up to 205/60/59 show at a few
+scrolls, on the tip and after alike; it is the header's own thinned top, outside the chair's strip; a cure would run the backing the header's
+whole height (23 to 41 px, under the header) and is named FOR STRIKING.
+(8b) THE CURE, `src/styles/siteWash.css` one block "PAPER 9, (8)" after (7): `.lk-sl-jump { container-type: scroll-state; --jump-st: 10px; }` and, in
+`@container scroll-state(stuck: top)`, the (3d) backing runs on upward: `top: calc(0px - var(--jump-st))`, `height: calc(var(--jump-st) + var(--jump-dt) / 2)`,
+its tiles shifted by `+ var(--jump-st)` so they stay in step with the layer's. It paints only while the row is stuck at its dock, so AT REST NOTHING
+MOVES; under the header (opaque above the strip), the page's own paper, no gradient, no mask, no flat band. Nothing in another lane's file
+(`sectionList.css`, the tab rows, the header: untouched); no stacking order moved (the pseudo-element is the row's own, z-index -1 as (3d)'s).
+MEASURED AFTER (the same sweep, the built tree): inside the strip (every row of pixels from 4.5 px under the window's top to the row's top) NONE at 390, 768 and
+1024 (the sweep's remaining hits are the window's top band, 0 to 4 px). AT REST: a crop of the row with 60 px above it, the tip and this tree, same
+town and scroll, animations off: EQUAL PIXEL FOR PIXEL at 390, 768 and 1024 (0 bytes differ in 3 of 3). (7) stands (390: bottom border `rgb(200, 184, 154)` 1px, layer `bottom` 0px).
+CASE `tests/build/paperEdge.test.js`: "the strip above the docked row is backed by the row's own paper, only while it is stuck at its dock" (red first: the
+block missing, 1 of 34; green 34 of 34). PLANTS (each red, 1 of 34; `siteWash.css` sha256 `776ed6aadbd04189...` equal after): no container type; the depth 20 px;
+the tiles out of step; the query on `stuck: bottom`. By name green: `paperEdge`, `siteGrammarSheet`, `paperEdgeLaw`, `washOutlines` (126 passed, 2 skipped).
+LOOK CASES on this tree's build: `dossier-ground` "one paper" 2 of 2; `dossier-sheet-head` saved at 390 1 of 1; `dossier-bookmarks` 3 of 3; `section-list-top` 2 of 2.
+PICTURES, `docs/chair/2026-12-18/twenty-third/paper/pictures/paper9-strip/`: `docked-390-before-after.png`, `docked-1024-before-after.png`, the strips enlarged
+four times (`docked-390-strip-enlarged-before-after.png`, `docked-1024-strip-enlarged-before-after.png`: at 1024 the fragment of words under the header on the tip is gone), at rest
+`rest-390-before-after.png` and `rest-1024-before-after.png`. (The 390 sweep's worst scroll does not catch words in the enlarged crop's x range; the measure above is the proof.)
+FOR STRIKING: (1) the cure rests on a scroll-state container query (Chrome 133 and later; the container's own pseudo-element is styled by it); where a browser has none the strip stays as it was (no harm, no cure); no script of the product was possible without a rule in another lane's file. (2) The window's top band (0 to 4 px, the header's own top edge) is left: the order named the strip above the row. (3) 10 px deep: 8 is the least that meets the header's opaque part at 768 (7.3 px read), 12 would lie past the layer's own reach.
+
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+000000000. PAPER 9, (8) is built and pushed (above); (9), the measure of nineteen unmasked paper layers, follows as its own push (STATE alone): see the section "PAPER 9, (9)" if present, else it is open.
 
 00000000. NOTHING OF PAPER 9's ORDER IS LEFT ON THIS LANE: unit (7), the row's line back at a phone's width, is built and pushed (PAPER 9, (7)
    above). A successor waits for the chair's next order and reads the chair's file first (`docs/chair/2026-12-19/twenty-fourth/
