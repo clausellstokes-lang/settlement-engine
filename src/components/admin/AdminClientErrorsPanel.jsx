@@ -87,10 +87,10 @@ export default function AdminClientErrorsPanel() {
           role={over ? 'alert' : undefined}
           style={{
             margin: `${SP.sm}px 0`,
-            padding: `${SP.xs}px ${SP.md}px`,
+            // ON THE PAPER (CARDS 2, AA-9 point 4): no side bar; its 3 px join the left padding.
+            padding: `${SP.xs}px ${SP.md}px ${SP.xs}px ${SP.md + 3}px`,
             fontFamily: sans,
             fontSize: FS.sm,
-            borderLeft: `3px solid ${over ? swatch.danger : BORDER}`,
             color: over ? swatch.danger : SECOND,
           }}
         >

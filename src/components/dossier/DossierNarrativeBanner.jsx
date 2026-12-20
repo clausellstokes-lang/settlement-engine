@@ -36,15 +36,11 @@ export default function DossierNarrativeBanner({
           return (
             <div
               style={{
-                // ONE violet AI-layer treatment, matching the action band: a
-                // gradient tint + a single violet LEFT accent, no full or bottom
-                // border. Spacing (a bottom margin), not a hairline, separates the
-                // banner from tab content — so the narrative layer never paints two
-                // stacked violet bands with their own bottom borders (false floor).
-                padding: '12px 18px',
+                // ON THE PAPER (CARDS 3, AA-9 point 4; the aside's form, the chair's ruling of 06:56 UTC): no ground, no
+                // side bar; the prose is the kit's Quotation below. The old bar's 3 px join the left padding, so the
+                // eyebrow keeps its place. Spacing (a bottom margin) separates the banner from tab content.
+                padding: '12px 18px 12px 21px',
                 margin: '0 0 12px',
-                borderLeft: '3px solid rgba(123,79,207,0.70)',
-                background: 'linear-gradient(135deg, rgba(74,26,122,0.06), rgba(106,42,154,0.04))',
                 opacity: aiRegenerating ? 0.55 : 1,
               }}
             >
@@ -57,6 +53,8 @@ export default function DossierNarrativeBanner({
                   <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
                     Narrative Layer
                   </div>
+                  {/* THE KIT'S QUOTATION (organicDevices.css `.lk-quote`: indented italic, no rule at its left) */}
+                  <blockquote className="lk-quote">
                   {showThesis
                     ? nsrc.thesis.split(/\n\n+/).map((para, i, arr) => (
                         <p key={i} style={{ margin: 0, marginBottom: i < arr.length - 1 ? 10 : 0, fontSize: proseFontSize(FS.md, mobile), color: swatch['#2D1F0E'], lineHeight: 1.65, fontFamily: 'Georgia, serif' }}>
@@ -66,6 +64,7 @@ export default function DossierNarrativeBanner({
                     : <p style={{ margin: 0, fontSize: proseFontSize(FS.md, mobile), color: swatch['#2D1F0E'], lineHeight: 1.65, fontFamily: 'Georgia, serif' }}>
                         <ProseParagraph text={note} />
                       </p>}
+                  </blockquote>
                 </div>
               </div>
             </div>

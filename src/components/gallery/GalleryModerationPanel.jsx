@@ -118,7 +118,7 @@ function UnifiedReportQueue() {
         <Button variant="secondary" size="sm" onClick={load}>Refresh</Button>
       </div>
       {error && (
-        <div role="alert" style={{ borderLeft: '2px solid var(--oc-rubric)', paddingLeft: SP.md, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>{error}</div>
+        <div role="alert" style={{ paddingLeft: SP.md + 2, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>{error}</div>
       )}
       {targets.length === 0 ? (!error && (
         <div style={{ padding: SP.md, color: MUTED, fontFamily: sans, fontSize: FS.sm, border: `1px dashed ${BORDER}`, background: CARD_ALT }}>
