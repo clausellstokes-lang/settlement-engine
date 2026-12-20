@@ -255,10 +255,6 @@
   "count": 1,
   "reason": "another lane's: the search's old cards (DossierSearchResults)"
  },
- "components/new/tabs/MarketPricesSection.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/new/tabs/ResourcesTab.jsx": {
   "count": 3,
   "reason": "another lane's: the search's old cards (DossierSearchResults)"

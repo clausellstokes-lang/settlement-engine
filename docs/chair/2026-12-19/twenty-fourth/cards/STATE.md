@@ -523,3 +523,17 @@ inline size (the phone prose floor), ink and face. Words unchanged.
   the new in the same page). The prose's first letter: x 266.9 old, 298.9 new (the Quotation's 2rem). PICTURE:
   `pictures/11-narrative-aside-1440-old-beside-new.png`.
 - CHOICE, FOR STRIKING: the eyebrow "Narrative Layer" and its mark stay outside the quotation, in their place.
+
+(e) THE CRIER'S LINE (done, this push): `MarketPricesSection.jsx`, the quoted crier's line loses its side bar (the band's
+colour) and stands in the kit's Quotation (`blockquote.lk-quote`, its 2rem indent; its own top margin set to 0 and the old
+10 px below kept); the line keeps its own size, ink and italic. Words unchanged; the town's own prices, not the site's money.
+- CASES: the pin (the file left the list, red first) and `tests/ui/crierAsideOnPaper.test.jsx` (red first); green after.
+  PLANT: the side bar put back reds both; taken out, sha256 equal. Places' cases by name (`dossierLabelCase`,
+  `economicsLedgerProves`, `economicsTabFlow`, `nameListColumns.walker`, `tests/security/editTabsEconomics` (run only),
+  `deepCraftKillList`): 74, red only `deepCraftKillList` borderRadius and boxShadow, as on the base.
+- NOT WALKED, NOT PICTURED: the section draws only when a good's price has moved, and off a campaign every quote reads
+  usual; the state is forced in the unit case and named so.
+- CHOICE, FOR STRIKING: the crier's line keeps 0 above and 10 px below (the Quotation's own 0.4rem above is not taken).
+- THE PIN NOW: live, to build: 9 lines in 8 files, of which (e) has ChroniclePanel's entry card left; the other 7 files are
+  read as (f) (DossierActionBand, DeityAssignmentPanel, AiAnalystPanel 2, InterviewPanel 2, PipelineRail,
+  UnaffiliatesSection) or not a card (ChairPlate) or the pop-ups' measure (ChairDrawer).
