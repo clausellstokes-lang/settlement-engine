@@ -178,12 +178,10 @@ describe('the document\'s head after a settlement\'s page was open in the same w
     meta: ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:title', 'twitter:description'].map((k) => (document.head.querySelector(`meta[property="${k}"], meta[name="${k}"]`)?.getAttribute('content') ?? null)),
     jsonLd: document.getElementById('ld-gallery-item')?.textContent ?? null,
   });
-  // KNOWN ROAD (found by this file, sent to the chair, NOT CURED: the chair's word first): going from one gallery address to another in the
-  // same window, `applyDocumentHead` (src/lib/seo.js, last lines) clears the item's structured data (`ld-gallery-item`) only when the route is
-  // NOT a gallery item, so the open settlement's CreativeWork (its name, its facts, its address) stays in the head of the gone page. The title,
-  // description and card of the head are reset (equal to a fresh load). `test.fails` holds the road; when it is cured the case turns, and the
-  // marker is taken off.
-  test.fails('the head of a gone address, after a settlement was open, equals the head of the same address met fresh, and names no settlement', () => {
+  // THE ROAD FOUND BY THIS FILE, CURED (src/lib/seo.js, the last lines of `applyDocumentHead`): going from one gallery address to another in the
+  // same window kept the open settlement's structured data (`ld-gallery-item`: its name, its facts, its address) in the head of the next
+  // address, since the node was cleared only when the route was not a gallery item. It is cleared now unless it describes this very route.
+  test('the head of a gone address, after a settlement was open, equals the head of the same address met fresh, and names no settlement', () => {
     // a fresh window: no head of an earlier case stands
     document.getElementById('ld-gallery-item')?.remove();
     // a fresh window at the gone address (what a person who follows the old link into a new window sees)
@@ -200,5 +198,51 @@ describe('the document\'s head after a settlement\'s page was open in the same w
     expect(JSON.stringify(after)).not.toContain(NAME);
     // the structured data after the settlement left: the address's own generic node, or none; and the open settlement's carried its name
     expect(opened.jsonLd, 'presence control: the open settlement\'s structured data names it').toContain(NAME);
+  });
+
+  // the head is applied again on every render: a settlement's own node stands through a second run on its own address
+  test('(i) a settlement\'s own node survives a second run of applyDocumentHead on its own address', () => {
+    document.getElementById('ld-gallery-item')?.remove();
+    applyDocumentHead('gallery', { slug: 'ownaddr00001' });
+    setSharedDossierMeta({ slug: 'ownaddr00001', name: NAME, tier: 'village', settlement: { name: NAME } });
+    const before = document.getElementById('ld-gallery-item')?.textContent;
+    expect(before).toContain(NAME);
+    applyDocumentHead('gallery', { slug: 'ownaddr00001' });
+    applyDocumentHead('gallery', { slug: 'ownaddr00001' });
+    expect(document.getElementById('ld-gallery-item')?.textContent).toBe(before);
+  });
+
+  test('(ii) from an open settlement to another open settlement: no node names the first before the second loads; after it loads, the second alone', () => {
+    document.getElementById('ld-gallery-item')?.remove();
+    applyDocumentHead('gallery', { slug: 'firstaddr001' });
+    setSharedDossierMeta({ slug: 'firstaddr001', name: 'First Town', tier: 'village', settlement: { name: 'First Town' } });
+    expect(document.getElementById('ld-gallery-item')?.textContent).toContain('First Town');
+    applyDocumentHead('gallery', { slug: 'secondaddr02' });
+    expect(document.getElementById('ld-gallery-item'), 'before the second one\'s dossier loads: no node').toBeNull();
+    setSharedDossierMeta({ slug: 'secondaddr02', name: 'Second Town', tier: 'town', settlement: { name: 'Second Town' } });
+    const node = document.getElementById('ld-gallery-item')?.textContent;
+    expect(node).toContain('Second Town');
+    expect(node).not.toContain('First Town');
+    expect(document.querySelectorAll('#ld-gallery-item')).toHaveLength(1);
+  });
+
+  test('(iii) from an open settlement to the Gallery\'s index and to a page that is not the Gallery: no node, as before', () => {
+    for (const [view, params] of [['gallery', {}], ['compendium', {}], ['generate', {}], ['not-found', {}]]) {
+      document.getElementById('ld-gallery-item')?.remove();
+      applyDocumentHead('gallery', { slug: 'firstaddr001' });
+      setSharedDossierMeta({ slug: 'firstaddr001', name: 'First Town', tier: 'village', settlement: { name: 'First Town' } });
+      expect(document.getElementById('ld-gallery-item')).not.toBeNull();
+      applyDocumentHead(view, params);
+      expect(document.getElementById('ld-gallery-item'), view).toBeNull();
+    }
+  });
+
+  test('a node that cannot be read as JSON is removed, and no throw reaches the caller', () => {
+    applyDocumentHead('gallery', { slug: 'badaddr00001' });
+    const el = document.createElement('script');
+    el.type = 'application/ld+json'; el.id = 'ld-gallery-item'; el.textContent = '{not json';
+    document.head.appendChild(el);
+    expect(() => applyDocumentHead('gallery', { slug: 'badaddr00001' })).not.toThrow();
+    expect(document.getElementById('ld-gallery-item')).toBeNull();
   });
 });

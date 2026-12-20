@@ -367,5 +367,11 @@ export function applyDocumentHead(view, params) {
   // (lib/seoDossier.js, loaded lazily with the gallery); leaving a route clears
   // any stale item graph.
   upsertJsonLd('ld-site', h.jsonLd);
-  if (!h.isGalleryItem) removeJsonLd('ld-gallery-item');
+  // The item graph stands only while it describes THIS route: a gallery item whose canonical is the node's own address. Going from one
+  // settlement's address to another's (or to one that opens nothing) must not leave the first one's name and facts in the head.
+  let itemStands = false;
+  if (h.isGalleryItem && h.canonical) {
+    try { itemStands = JSON.parse(document.head.querySelector('script[type="application/ld+json"]#ld-gallery-item')?.textContent || 'null')?.url === h.canonical; } catch { itemStands = false; }
+  }
+  if (!itemStands) removeJsonLd('ld-gallery-item');
 }
