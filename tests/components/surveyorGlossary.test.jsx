@@ -33,11 +33,14 @@ describe('SurveyorGlossary — the in-place glossary affordance', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('opens a dialog with the code-truthful definition and a Compendium deep-link', () => {
+  // RE-AIMED BY POP-UPS 1, unit (3) (the owner's order of 13:01 UTC on 2026-12-20, "the only pop up in the whole site is now just
+  // the sign in"): the note unfolds in place, the note the word controls; was: opens a dialog
+  it('unfolds its note in place with the code-truthful definition and a Compendium deep-link', () => {
     render(<SurveyorGlossary id="stability-strained">Strained</SurveyorGlossary>);
     fireEvent.click(screen.getByRole('button', { name: /what is/i }));
-    const dialog = screen.getByRole('dialog');
-    expect(dialog).toBeTruthy();
+    const word = screen.getByRole('button', { name: /what is/i });
+    const note = document.getElementById(word.getAttribute('aria-controls'));
+    expect(note).toBeTruthy();
     // The definition IS the code BAND_HINT (never invented).
     const entry = glossaryEntryFor('stability-strained');
     expect(screen.getByText(entry.definition)).toBeTruthy();
@@ -47,11 +50,14 @@ describe('SurveyorGlossary — the in-place glossary affordance', () => {
     expect(link.getAttribute('href')).toMatch(/^\/compendium\/[a-z-]+#[a-z0-9-]+$/);
   });
 
-  it('Escape closes the dialog', () => {
+  // RE-AIMED BY POP-UPS 1, unit (3): Escape folds the note in place; was: Escape closes the dialog
+  it('Escape folds the note', () => {
     render(<SurveyorGlossary id="capture-capture">Capture</SurveyorGlossary>);
-    fireEvent.click(screen.getByRole('button', { name: /what is/i }));
-    expect(screen.getByRole('dialog')).toBeTruthy();
+    const word = screen.getByRole('button', { name: /what is/i });
+    fireEvent.click(word);
+    expect(document.getElementById(word.getAttribute('aria-controls'))).toBeTruthy();
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(word.getAttribute('aria-expanded')).toBe('false');
+    expect(document.querySelector('.lk-note')).toBeNull();
   });
 });
