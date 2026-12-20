@@ -20,6 +20,7 @@
  * the seating year rather than pretending the space was never designed.
  */
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
+import { paperPlate } from '../primitives/paperPlate.js';
 import { HALL, RING_TONE, RING_LABEL, numeralStyle, covenantProseStyle, quietLineStyle } from './hallRegister.js';
 import { chairNumeral, seatedLabel } from '../../lib/foundersHall.js';
 import Button from '../primitives/Button.jsx';
@@ -27,6 +28,8 @@ import IconButton from '../primitives/IconButton.jsx';
 import { SP, FS, serif_, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+
+const PAPER = paperPlate('founders-drawer', { width: 'min(420px, 100vw)', maxHeight: 'none', background: HALL.ground });
 
 /**
  * @param {Object} props
@@ -64,6 +67,17 @@ export default function ChairDrawer({ chair, onClose }) {
           border: 'none', borderRadius: 0,
         }}
       />
+      {/* ON THE PAPER (PAPER 10, unit (11)): the wrapper is the drawer's box; it carries the mark, the ground and the line laid aside (the
+          gold left edge of 2 px keeps its width, transparent), and the plate with the dialog's roles, its focus and its scroll sits inside it */}
+      <div
+        {...PAPER.wrap}
+        style={{
+          ...PAPER.wrap.style,
+          position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 1000,  // Z_LAYERS.modal
+          boxSizing: 'border-box',
+          borderLeft: '2px solid transparent',
+        }}
+      >
       <div
         ref={dialogRef}
         role="dialog"
@@ -71,11 +85,8 @@ export default function ChairDrawer({ chair, onClose }) {
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{
-          position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 1000,  // Z_LAYERS.modal
-          width: 'min(420px, 100vw)',
+          ...PAPER.plate,
           boxSizing: 'border-box',
-          background: HALL.ground,
-          borderLeft: `2px solid ${HALL.gold}`,
           padding: SP.xl,
           overflowY: 'auto',
           display: 'flex', flexDirection: 'column', gap: SP.md,
@@ -120,6 +131,7 @@ export default function ChairDrawer({ chair, onClose }) {
         <p style={{ ...quietLineStyle(mobile), color: HALL.faint, marginTop: 'auto' }}>
           Nothing on this plate is shown without its holder&rsquo;s consent.
         </p>
+      </div>
       </div>
     </>
   );
