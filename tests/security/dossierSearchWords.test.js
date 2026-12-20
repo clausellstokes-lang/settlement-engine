@@ -14,7 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { enumerateDossierObjects, rankDossierObjects, matchScore, foldSearchText, searchOwnWordsFor, searchQueryTwins, wholeWordsTier, MATCH } from '../../src/domain/dossier/dossierSearch.js';
-import { SEARCH_WORD_GROUPS } from '../../src/domain/dossier/dossierSearchWords.js';
+import { SEARCH_WORD_GROUPS, SEARCH_HELD_ROWS } from '../../src/domain/dossier/dossierSearchWords.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { institutionalCatalog, catalogIdForName } from '../../src/data/institutionalCatalog.js';
@@ -114,6 +114,12 @@ describe('SEARCH 1: the held rows take no common word', () => {
   const heldServices = [...givers].filter(([, houses]) => houses.every((h) => heldHouses.has(h))).map(([svc]) => svc);
   const good = SUPPLY_GOODS.enslaved_people;
   const heldNames = [...heldHouses, ...heldServices, good.name, ...good.names];
+
+  it('the source\'s one list of the held rows is exactly this file\'s (S4b)', () => {
+    expect([...SEARCH_HELD_ROWS.ids]).toEqual(HELD_IDS);
+    expect([...SEARCH_HELD_ROWS.houseNames]).toEqual(HELD_HOUSE_NAMES);
+    expect(Object.isFrozen(SEARCH_HELD_ROWS) && Object.isFrozen(SEARCH_HELD_ROWS.ids) && Object.isFrozen(SEARCH_HELD_ROWS.houseNames)).toBe(true);
+  });
 
   it('not vacuous: the catalogue holds the four houses, their menus and the good', () => {
     expect(heldHouses.size).toBe(4);
