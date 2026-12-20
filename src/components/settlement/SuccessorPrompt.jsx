@@ -27,6 +27,7 @@ import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, FS, SP, swatch } from '..
 import DialogClose from '../primitives/DialogClose.jsx';
 import Button from '../primitives/Button.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
+import { paperPlate } from '../primitives/paperPlate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -125,7 +126,9 @@ export default function SuccessorPrompt() {
       onClick={(e) => { if (e.target === e.currentTarget) dismiss(); }}
       onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) dismiss(); }}
     >
-      <div style={sheetStyle}>
+      {/* ON THE PAPER (PAPER 10, unit (11)): the wrapper carries the mark and the sheet's box and ground; its line and its shadow are laid aside */}
+      <div {...PAPER.wrap}>
+      <div style={PAPER.plate}>
         <header style={headerStyle}>
           <h2 id="succession-title" style={titleStyle}>
             <Crown size={16} aria-hidden="true" color={GOLD} /> A leader is gone.
@@ -211,6 +214,7 @@ export default function SuccessorPrompt() {
           </Button>
         </footer>
       </div>
+      </div>
     </div>
   );
 }
@@ -221,13 +225,7 @@ const overlayStyle = {
   display: 'flex', alignItems: 'center', justifyContent: 'center',
   zIndex: 1000,
 };
-const sheetStyle = {
-  width: 'min(440px, calc(100vw - 32px))',
-  maxHeight: 'calc(100vh - 32px)', overflow: 'auto',
-  background: CARD,
-  border: `1px solid ${BORDER}`,
-  boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
-};
+const PAPER = paperPlate('successor-prompt', { width: 'min(440px, calc(100vw - 32px))', maxHeight: 'calc(100vh - 32px)', background: CARD });
 const headerStyle = {
   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
   padding: '10px 12px',
