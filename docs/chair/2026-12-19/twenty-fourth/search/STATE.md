@@ -39,7 +39,42 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
   the browser's own placeholder colour (#757575; no sheet of the dossier gives `.lk-search::placeholder` a colour), which
   against the paper behind the field (#FBF5E6, read from the picture; the paper token #F7F0E4) measures 4.24 to 1 (4.07 on
   the token) by the formula of `tests/design/contrast.test.js`: under 4.5. Nothing built for it until the chair rules.
-- NEXT, IN ORDER: the chair's rulings on the contrast and on the house; then S1 with S2 and S3; then S5 (A) to (D); then S6.
+- THE COUNT GOVERNS: the readers' commit `d626caa24` says three kinds were red before the cure; six were, as this STATE says.
+  R2 measured, by message. THE HOUSE AND S0b (the chair's word of 07:33 UTC): nothing to build and no case; its page entry is
+  no fold, so an exactly typed name already lands with every line shown.
+- S1 BUILT (the security file `450f48b06`, the cure `e411cb4ce`): a person a reader's page draws by the name alone is found and
+  drawn among the results by the People page's own piece (`NameOnlyCard`), printing what the page prints. Case "a person drawn
+  by the name alone, for <reader>" (three readers, the maker never handed such a card; a witness copy cuts one person as the
+  server's cut sends a closed card): red 3 of 3 first, 3 of 3 after; the plant (such a person drawn as a full entry) reds 3
+  of 3, sha256 equal after. S1's other choices stand as SEARCH 3 named them, but that an exactly named power stands shut
+  (reversed by S0b).
+- S2 BUILT (in `450f48b06`): the witness town "houses undescribed" (a house with no description prints its identity line on
+  the maker's page and none on a reader's); the plant (the houses drawn in the maker's form: the handed record, the maker's
+  flags) reds the house for the gallery visitor, the page handed a whole record with the player flag, and the shared page as
+  the Gallery mounts it; the maker green; sha256 equal after. The security file: 52 cases; with
+  `liveCardReadsItsPage` and `editPageNameOnly`, 99 of 99.
+- THE CONTRAST (S7): a STOP with the chair (4.24 to 1). Built nothing.
+
+## RESUME PLAN (SEARCH 4's, current at its latest push; it supersedes SEARCH 3's below)
+
+1. Read COMMON (five files on the chair's record), the two start files, the chair's file's AA entries naming SEARCH, the
+   chair's rulings in this STATE, then this note. Stand at the lane's tip; `npm ci`.
+2. NEXT, IN ORDER: (i) the chair's word on the contrast of the search field's temporary text (the proposed cure, a look
+   line `.lk-search::placeholder { color: var(--_ink-secondary); opacity: 1; }` in `src/styles/organicDevices.css`, not the
+   search's file; build only on the word). (ii) S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
+   person and the person drawn by the name alone (`House`'s holder `.lk-houses-at`; a person's root `section.lk-people-person`),
+   red first, a plant; the first paint before (`e411cb4ce`'s parent tree) and after (`npm run build`, then `VERIFY_DIST=1` on
+   `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; a rise of RAW bytes is a STOP, a move of the
+   compressed figures alone is named here with both figures); pictures old beside new at 390 by 844 and 1440 by 900, scale 2,
+   for a word that finds a house and a person. (iii) S5 (A) to (D) as the seating message of 06:25 UTC rules it (the derived
+   service rows by `serviceEntriesOf` into the index, in a commit of their own; the measure; "Show N more"; the Services
+   field leaves). (iv) S6, the People filter, measured first.
+3. Browser runs: a scratch Playwright config outside the tree (`testDir` the scratch, `use.trace: 'off'`,
+   `launchOptions.executablePath: '/opt/pw-browsers/chromium'`), a dev server by `npm run dev -- --mode e2e`; the support
+   `e2e/support/pageProof.js` (`makeSettlement`, `prepare`, `settle`) reaches a saved dossier at `/settlements/proof-save-1`.
+4. Known reds not this lane's (red on `3947c10c` too): `tests/ui/safetyReaderBytes.test.jsx`, three cases of
+   `tests/ui/powerTabSwitch.test.jsx`.
+5. Push by `git push origin HEAD:refs/heads/lane/search-words-2026-12-19`, the commits named to the chair. NO PULL REQUEST.
 
 ## SEARCH 3, AFTER ITS CLOSE (the chair's message of 05:35 UTC on 2026-12-20; this note binds a successor first)
 
