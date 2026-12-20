@@ -71,7 +71,9 @@ const PLANTS = {
   P18: { views: { 'World/NPCs': ['Brother Anselm, Temple (1-3)'] } },
   P19: { views: { 'World/History': ['Tannery operating on stockpiles only: 2 inputs missing (hides, bark)'] } },
   P20: { views: { 'Systems/Defense': ['Under siege the outlying fields are lost first.'] }, record: { economicState: { foodSecurity: { hasSiege: false } } } },
-  NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defense', 'Fortress'] } },
+  // MOVED (SPELLING 2, unit (ii); the owner's word of 2026-12-19, ruled at 18:08 UTC, Z-33 point 9): the Overview's row prints
+  // "Defence" through the one print-step map; the view key 'Systems/Defense' stays.
+  NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defence', 'Fortress'] } },
   NEW2: { views: { 'Systems/Defense': [NO_ARCANE], 'Systems/Economics': [MAGIC] } },
   // R24-A1 (CLOSE-7): H7, the pool's own words, beside a priest who heals on the live roster
   NOHEAL: { views: { 'World/Daily Life': [NO_HEALER_H7] }, record: { institutions: [{ name: 'Priest (resident)' }], availableServices: { healing: [{ name: 'Healing', desc: '', institution: 'Priest (resident)' }] } } },

@@ -390,7 +390,7 @@ export function pageCensusFindings(settlement, views) {
     return l && !obj(econ.foodSecurity).hasSiege ? [l.slice(0, 120), 'not besieged'] : null;
   });
   run('NEW1', () => {
-    const head = OV[1] || ''; const at = OV.indexOf('Defense'); const verdict = at >= 0 ? OV[at + 1] || '' : '';
+    const head = OV[1] || ''; const at = OV.indexOf(printedGroupingOf('Defense')); const verdict = at >= 0 ? OV[at + 1] || '' : '';
     if (/underdefended/.test(head) && /^(Defensible|Well-defended|Fortress)$/.test(verdict)) return [head.slice(head.lastIndexOf('·')), `Defense ${verdict}`];
     if (/strong military presence/.test(head) && /^(Undefended|Lightly defended|Vulnerable)$/.test(verdict)) return [head.slice(head.lastIndexOf('·')), `Defense ${verdict}`];
     return null;
@@ -457,3 +457,4 @@ export function viewsOfSurfaces(surfaces) {
   for (const [id, text] of Object.entries(surfaces || {})) if (id.includes('/')) out[id] = s(text).split('\n');
   return out;
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves

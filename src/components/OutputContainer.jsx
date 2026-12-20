@@ -91,7 +91,7 @@ import {
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
 // A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
 import '../styles/siteWash.css';
-import '../styles/wash/wash-dossier.css';
+import '../styles/wash/wash-dossier.css'; import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 2 (ii): on this line, so no line moves
 
 
 // P102 / D-1 — Thematic group tabs façade (spec §8: Summary / Systems / World /
@@ -159,7 +159,7 @@ const TABS = [
   { id: 'economics',  label: 'Economics' },
   { id: 'services',   label: 'Services' },
   { id: 'institutions', label: 'Institutions' },
-  { id: 'defense',    label: 'Defense' },
+  { id: 'defense',    label: printedGroupingOf('Defense') }, // printed "Defence"; the stored word stays (SPELLING 2, unit (ii))
   { id: 'resources',  label: 'Resources' },
   { id: 'viability',  label: 'Outlook' },
   // Phase 5 W4e — the causal-engine + magic reads. Always available (every

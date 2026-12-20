@@ -272,7 +272,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     statusRowOf({ label: 'Prosperity', value: eco.prosperity, accent: PROSPERITY_COLORS[eco.prosperity], note: prosperityInCrisis }),
     statusRowOf({ label: 'Safety', value: safetyShown.band, accent: safetySeverityOf(sp.safetyLabel).color, note: safetyShown.qualifier, noteTestId: 'overview-safety-beside-law' }),
     statusRowOf({ label: 'Viability', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch['#8B1A1A']:via.viable===true?swatch['#1A5A28']:undefined }),
-    statusRowOf({ label: 'Defense', value: dp.readiness?.label, accent: dp.readiness?.color }),
+    statusRowOf({ label: printedGroupingOf('Defense'), value: dp.readiness?.label, accent: dp.readiness?.color }),
     // RELIANCE ON MAGIC, THE ONE READING (lane MAGIC, chair ruling 2, 2026-11-03): the view model's one reading, in the
     // word the Magic tab and Foundations print; the shared magic gate removes it where magic does not work. PAGE-1 MAGIC
     // (F3c): where this word and the Magical Capability bar sit on opposite sides, its note says what each counts.
@@ -449,3 +449,4 @@ import { tensionDescriptionShown } from '../../../domain/display/tensionDescript
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
+import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves

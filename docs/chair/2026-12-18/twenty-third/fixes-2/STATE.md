@@ -10,17 +10,26 @@ differ: units (i), (ii), (iii), (v), then (vi) BY ITS COUNT ALONE, sent by messa
 
 | unit | sha | what |
 |---|---|---|
-| (i) | the push carrying this line | THE ONE LIST'S RULE `british` RE-AIMED BY THE OWNER'S ORDER, NOT WEAKENED (Z-33 point 9, the chair's ruling of 18:08 UTC): it keeps the -ise arm alone (`normalis`, `organis`, `recognis`; the -ize ending is kept, the owner may strike that); its 30 rows of the -our and -re forms left `tests/lint/oneList.register.json` with a note naming the owner's word; the ceiling 143 to 113, by exactly those 30 lines (SIGNED BY THE SEAT, N-96); the plant now "organised", red when the arm is taken out, the file's sha256 equal after. The case was red on `1d0eef4b7eea` (two arms: 17 loose British lines, one row grown) and is green after. |
+| (i) | `1ad57c4c60d28babaaed9d4c5d1e3aa6724dc01d` | THE ONE LIST'S RULE `british` RE-AIMED BY THE OWNER'S ORDER, NOT WEAKENED (Z-33 point 9, the chair's ruling of 18:08 UTC): it keeps the -ise arm alone (`normalis`, `organis`, `recognis`; the -ize ending is kept, the owner may strike that); its 30 rows of the -our and -re forms left `tests/lint/oneList.register.json` with a note naming the owner's word; the ceiling 143 to 113, by exactly those 30 lines (SIGNED BY THE SEAT, N-96); the plant now "organised", red when the arm is taken out, the file's sha256 equal after. The case was red on `1d0eef4b7eea` (two arms: 17 loose British lines, one row grown) and is green after. |
+| (ii) | the push carrying this line | "Defense" PRINTED "Defence" through ONE print-step map keyed by the stored value: `src/data/categoryVocabulary.js` :: `GROUPING_PRINTED` / `printedGroupingOf` (and `storedGroupingOfPrinted`, its inverse, for the censuses that name a rendered view by its printed tab only). The four places it prints as a label: the dossier's tab (`src/components/OutputContainer.jsx` TABS), the Overview's status row (`src/components/new/tabs/OverviewTab.jsx`), the Summary's tile (`src/components/new/SummaryTab.jsx`), the Guide's list of tabs (`src/components/HowToUse.jsx`). The stored "Defense", the tab id `defense` and every comparison stay letter for letter; the battery's view key 'Systems/Defense' stays, the three walks naming a view by its printed tab reading it back through the map (`tests/components/pageCensusWalk.shared.mjs`, `tests/components/dossierPhoneFloorAllViews.test.jsx`, `scripts/census/sameness-census.render.census.jsx`); the battery's NEW1 reads the Overview's row by the printed word through the map (`src/domain/coherence/pageCensusFindings.js`). Each import added at the file's end, so no line-keyed row moves. THE CASE `tests/copy/defencePrinted.test.jsx`: red first on `1ad57c4c` (five of six arms), green after; the plant (the map emptied) reds all six; sha256 equal after. MOVED with a note naming the ruling: `tests/ui/lookChromeIndexTabs.test.jsx` (the Systems tabs' order), `tests/domain/coherence/pageCensusFindings.test.js` (NEW1's plant). Run by name, red on `1ad57c4c` alike and unchanged by (ii) (the same assertions, read on a base worktree): `tests/ui/lookChromeIndexTabs.test.jsx` arm (1) four times (a tab's inline style); `tests/ui/dossierWordsHold.test.jsx` (1208 rows, identical); `tests/components/dossierPhoneFloorAllViews.test.jsx` two arms; `tests/components/pageCensus.walker.test.jsx` eight births (P17 and the like). Nothing under `supabase/`; no served data prints this label. |
 
 ## SPELLING 2's RESUME PLAN (it governs; SPELLING 1's plan below is history where they differ)
 
 1. Read as SPELLING 1's plan step 1 says, with `COMMON-TWENTY-FOURTH.md`, AA-1 and every later AA entry naming SPELLING.
-2. DONE: (i). NEXT: (ii) "Defense" printed "Defence" through one print-step map keyed by the stored value (the four
-   label places of section (a) below; the view key 'Systems/Defense' and every comparison stay); its case red first, a
-   plant; a place printing from served data that needs a file under `supabase/`: STOP by message. Then (iii) the -ise
+2. DONE: (i), (ii). NEXT: (iii) the -ise
    forms a person reads to -ize, measured first, never a stored word. Then (v) THE HELD lines in one commit, each
    register row re-keyed by identity through `scripts/presumed-things-door.mjs` under one new `after-base:` reason,
    the count equal; send each row old beside new. Then (vi) the COUNT of print steps alone, by message: ENDS THE TURN.
+   The count includes THE STORED CATEGORY "Defense" WHERE IT IS PRINTED DYNAMICALLY (not built in (ii), FOR STRIKING):
+   Create's institution groups (`src/components/InstitutionalGrid.jsx`:313), the Compendium's catalogue filters
+   (`src/components/compendium/CatalogTabs.jsx`:169), the catalogue picker (`src/components/settlement/CatalogPicker.jsx`:82),
+   the category select, the Summary's category chips, the Institutions tab's groups; each can take the same map.
+
+## FINDINGS (named, not built)
+
+- The battery's NEW1 (`src/domain/coherence/pageCensusFindings.js`) looks for the Overview's row as a line of its own,
+  but the walk reads the row as one line, label and value together ("Defence:Vulnerable"), so NEW1 meets nothing on a
+  rendered page; it was so before (S1a) as well ("Defense:..."). For the list to fix afterwards.
 3. After the chair's word: one plain merge of the combined copy at the named sha; then (iv) with (S3), (S4), pictures,
    DONE, as SPELLING 1's plan (iv) to (ix) give them.
 

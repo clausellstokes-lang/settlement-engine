@@ -475,7 +475,7 @@ async function walkEveryView(container) {
         else expect(text.length).toBeGreaterThan(PANEL_MIN_CHARS);
       }, { timeout: 10_000 });
       const panel = container.querySelector(`#sf-panel-${tabId}`);
-      const view = `${groupName}/${tabName}`;
+      const view = `${groupName}/${storedGroupingOfPrinted(tabName)}`;
       visited.push(view);
 
       perView[view] = { prose: 0, chrome: 0, sub14: 0, sub12: 0 };
@@ -1039,3 +1039,4 @@ describe('THE PHONE FLOORS — every dossier view', () => {
 
 // CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
 test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase());
+import { storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the view keeps its stored key ('Systems/Defense')
