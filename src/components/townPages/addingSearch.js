@@ -1,16 +1,15 @@
 import { rankDossierObjects, isSearchActive, matchScore, foldSearchText, searchQueryTwins, MATCH } from '../../domain/dossier/dossierSearch.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
+import { SEARCH_HELD_ROWS } from '../../domain/dossier/dossierSearchWords.js';
 
 /**
  * THE ROWS THE SEARCH'S TABLE HOLDS BACK (the chair's ruling of 00:16 UTC on 2026-12-20, point 1; the search's own list stands in
  * tests/security/dossierSearchWords.test.js): no common word reaches them. Here they are matched by their own name alone, never
  * by their services or a common word, so a row the table holds back is found by typing its name and by nothing else.
  */
-const HELD_IDS = new Set(['slave_market', 'slave_market_district', 'enslaved_people']);
-const HELD_NAMES = new Set(['Kidnapping ring', 'Human trafficking network']);
-/** @param {string} name @returns {boolean} */
-export const isHeldRow = (name) => HELD_NAMES.has(name) || HELD_IDS.has(String(catalogIdForName(name) || ''));
+/** @param {string} name @returns {boolean} */ // THE HELD ROWS' ONE LIST (the chair's word of 07:52 UTC): the search lane's export
+export const isHeldRow = (name) => SEARCH_HELD_ROWS.houseNames.includes(name) || SEARCH_HELD_ROWS.ids.includes(String(catalogIdForName(name) || ''));
 
 /**
  * townPages/addingSearch.js: THE ADDING PAGES' SEARCH (TOWN SECOND 2, STEP 2; the owner's words of 03:17 UTC on 2026-12-20: "Add

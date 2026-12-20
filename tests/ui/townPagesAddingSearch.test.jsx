@@ -30,7 +30,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
-import { SEARCH_WORD_GROUPS } from '../../src/domain/dossier/dossierSearchWords.js';
+import { SEARCH_WORD_GROUPS, SEARCH_HELD_ROWS } from '../../src/domain/dossier/dossierSearchWords.js';
 import { institutionalCatalog, catalogIdForName } from '../../src/data/institutionalCatalog.js';
 
 beforeAll(() => {
@@ -114,9 +114,9 @@ describe('"Add a trade good": the field', () => {
 
 describe('the rows the search\'s table holds back', () => {
   test('found by their own name alone, by no common word of the table', async () => {
-    const held = new Set(['Kidnapping ring', 'Human trafficking network']);
+    const held = new Set(SEARCH_HELD_ROWS.houseNames); // THE HELD ROWS' ONE LIST: the search lane's export
     for (const tier of Object.values(institutionalCatalog)) for (const shelf of Object.values(tier)) for (const name of Object.keys(shelf)) {
-      if (['slave_market', 'slave_market_district', 'enslaved_people'].includes(catalogIdForName(name))) held.add(name);
+      if (SEARCH_HELD_ROWS.ids.includes(catalogIdForName(name))) held.add(name);
     }
     const { container } = draw(forge('adding-search-city', 'city'), 'institution');
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(10));
