@@ -6,6 +6,7 @@ import { RegenerationDeltaCard } from '../primitives/RegenerationDeltaCard.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 4: the kit's hairline above the partial refinement
 
 // Session-level notices cluster (AI error, partial-refinement, verifier
 // findings, regenerate delta) — all session-scoped, not tab-scoped, so they
@@ -49,9 +50,8 @@ export default function DossierSessionNotices({
           aria-live="assertive"
           style={{
             display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
-            padding: '8px 12px',
-            background: swatch.dangerBg,
-            borderLeft: '3px solid ' + swatch.danger,
+            // ON THE PAPER (CARDS 4, AA-9 point 4; the warning's form): no ground, no side bar; its 3 px join the left padding.
+            padding: '8px 12px 8px 15px',
             fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#5A1A1A'],
             fontFamily: 'Nunito, sans-serif',
           }}
@@ -72,9 +72,10 @@ export default function DossierSessionNotices({
       {hasPartialFailure && (
         <div
           style={{
-            padding: '6px 0 6px 10px',
-            background: 'rgba(196,128,60,0.08)',
-            borderLeft: '3px solid rgba(196,128,60,0.85)',
+            // ON THE PAPER (CARDS 4; the notice's form): the kit's hairline above, no ground, no side bar. The bar's 3 px join
+            // the left padding and the hairline's 1 px comes out of the top, so the words keep their place.
+            padding: '5px 0 6px 13px',
+            borderTop: `1px solid ${OINK.hairline}`,
             fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#8A5A20'],
             fontFamily: 'Nunito, sans-serif',
           }}

@@ -732,9 +732,6 @@ the chronicle's entry does; its 14 px below kept. One import. Not one word, row 
   `pictures/15-spine-record-1440-old-beside-new.png`.
 - CHOICE, FOR STRIKING: the spine's words start at the rail's own edge (old: 15 px in, inside the box), as the chronicle's entry.
 
-NEXT (CARDS 4's order): then `WelcomeCreditCard.jsx`, the AI
-error notice of `DossierSessionNotices.jsx`; then the six account files; then `surveyorPanelKit.jsx`'s refusal note.
-
 (1) THE ANALYST'S REPLY (`AiAnalystPanel.jsx`; of group (f): it prints the cost line in credits): the cited answer loses its slate
 side bar (its 2 px join its left padding, so its words keep their place); the musings lose their gold side bar and stand in the
 kit's Quotation (`className="lk-quote"` on the same `div`: no element, role or `data-` attribute changes), so the two voices stay
@@ -759,3 +756,29 @@ box, docked) IS A POP-UP'S AND IS NOT TOUCHED; nor its anchor chip or its field 
   boxShadow; `phoneChromeFloor.census` "the walk is live" and "each surface matches its registry row").
 - NOT WALKED, NOT PICTURED: an answer needs the AI service ("Sign in to use the Interview." locally); forced in the unit case.
 - CHOICE, FOR STRIKING: as the analyst's: the cited words plain, the conjecture quoted (2rem in, italic).
+
+(2) `WelcomeCreditCard.jsx` (it prints a price, "Cost: 5 credits", and "This one: free"): LEFT, DEAD. The saved page mounts the
+dossier read-only, which skips the card; the Create page hands the dossier its save id inside `draft`, never as the `saveId` prop,
+so the card's own gate (`!saveId`) stops it. A walk (a premium maker, the Create page, a first save) drew no card. A cure was built
+and taken back before any commit; the pin's reason now says dead (`a326e8d34`, a reason only).
+
+(2) THE DOSSIER'S SESSION NOTICES (`DossierSessionNotices.jsx`; of group (f): the AI error carries "View plans", the plans'
+opener, disabled while purchases are closed and, with the launch controls hidden, not drawn, by `Button.jsx`'s own rule): the AI
+error takes the warning's form (its danger ground and its side bar go; the bar's 3 px join its left padding; its ink, role,
+live region, words, opener and condition unchanged); the partial refinement, the file's other side bar, takes the notice's form
+(its amber wash and side bar go; the kit's hairline above; the bar's 3 px join its left padding and the hairline's 1 px comes out
+of its top). One import. Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/sessionNoticesOnPaper.test.jsx` (red first on the base file,
+  2 of 2); green after. PLANT: the danger bar put back reds the pin and the case; taken out, sha256 equal. Cases by name
+  (`launchLock.dossier`, `launchPillHostWrap.walker`, `deepCraftKillList`, `contrast`): 126, red only `deepCraftKillList`
+  borderRadius and boxShadow, as on the base.
+- SIGNED BY THE SEAT (N-96): `deepCraftKillList` `rgbaLiterals` 113 -> 111 (the partial refinement's wash and bar, two lines),
+  `tintedCallouts` 126 -> 125 (the AI error's danger ground, one line); the ratchet demands the lower ceilings.
+- NOT WALKED, NOT PICTURED: locally the narrative runs from the template and does not fail, and a partial refinement needs the AI
+  service; both states are forced in the unit case.
+- CHOICES, FOR STRIKING: the AI error keeps its dark red ink (no hairline: a warning); the partial refinement keeps its amber ink
+  under the hairline (the notice's form, its own ink kept, as CARDS 2's warnings kept theirs).
+
+NEXT (CARDS 4's order): the six account files (`AccountAiKeysSection.jsx`, `AccountAutoReloadPanel.jsx`,
+`AccountDataPrivacySection.jsx`, `AccountRecoveryQuestionsSection.jsx`, `AccountSeatTransferPanel.jsx`, `AccountShareTakeDown.jsx`),
+pictures at 1440 by 900 and 390 by 844 by the mock sign-in; then `surveyorPanelKit.jsx`'s refusal note.

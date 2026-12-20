@@ -87,10 +87,6 @@
   "count": 1,
   "reason": "dead (CARDS 4: no page draws the band; the saved page mounts the dossier read-only, which skips it, and the Create page's embedded band returns null)"
  },
- "components/dossier/DossierSessionNotices.jsx": {
-  "count": 2,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
  "components/dossier/EngineSections.jsx": {
   "count": 1,
   "reason": "dead: no page draws it"
