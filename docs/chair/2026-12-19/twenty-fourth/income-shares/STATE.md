@@ -11,6 +11,15 @@ The golden master is NOT re-recorded on this lane (once, on the combined copy). 
 
 - (a) THE HISTORY COUNT: measured, by message (`scripts/history-count.mjs`, 3,000 towns: the 1,800 of the corpus and the
   1,200 same-seed crisis pairs). No build.
+- (b) UNIT 3, THE CALL: BUILT. `src/generators/weightPass.js`: `layIncomeShares(settlement)`, called last inside
+  `weighFinalRecord`, after the powers and the weigher's income rows and prosperity are laid; it writes each row's share
+  and the order (a gone line's row leaves), every other field of a row kept (its stored `weight` among them); where
+  nothing moves nothing is written. No pin of a run holds the economy's rows (the run's pins are `powerStructure`,
+  `powerIntent`, `institutions`, `catalogForTier`, `generationRepairs`, `name`, `npcs`, `relationships`), so the rows
+  are reckoned under every pin; a case holds it under a held power structure. Not called where the making is asked
+  `unweighed` (the town editor's kinds): that is unit 4. Cases `tests/generators/incomeSharesCall.test.js` (6, over 10
+  towns: the six sizes and the four forced crises): red on the base (3 of 6), green with the call; a plant (the
+  stored weight written too) reds 3, taken out, the file's sha256 equal after. THE RED LIST, SORTED: see below.
 
 
 Seat: INCOME SHARES 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
@@ -72,7 +81,8 @@ M-INC (f) and (j): measured, by message. The lean: among the powers that stand o
    `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/corpus.mjs /tmp/inc/corpus.jsonl 300 50`, then
    `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/leaf-check.mjs /tmp/inc/corpus.jsonl`
    (expect twiceNotOnce 0, leanLargestPrinted 3, middleOver3 only Timber Trade in towns at -4).
-4. Next: the history count (by message) DONE (seat 2, (a)); then UNIT 3 as THE RULING above says, then the settlers,
+4. Next: the history count (by message) DONE (seat 2, (a)); UNIT 3's call DONE (seat 2, (b)): its red list sorted
+   (every case file by name, with the call and without), sent in one message; then the settlers,
    then unit 4 when the chair names the sha. Push each alone with this STATE current; one line to the chair after each
    push. The history count runs again by
    `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/history-count.mjs 300 50` (about 12 minutes).

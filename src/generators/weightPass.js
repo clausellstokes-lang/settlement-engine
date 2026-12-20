@@ -13,8 +13,17 @@
  * prosperity figure and nothing else.
  * A HELD POWER STRUCTURE (a re-derive under pins that hold it) keeps its powers as held, so weight never counts twice;
  * the incomes and the prosperity are weighed. Draws nothing; reads no clock, store, browser or network.
+ *
+ * HOW LARGE EACH INCOME LINE IS (INCOME SHARES, unit 3; the owner's "Build it." of 2026-12-20 and the chair's ruling of
+ * 16:04 UTC): last, after the powers and the weigher's income rows are laid, the reckoner
+ * (`economy/incomeShares.js :: reckonIncomeShares`) reads the record and answers each row's share and the order; a line
+ * whose houses stand and none works goes. Each row keeps its other fields (its stored `weight` among them): only the
+ * share and the order are written, so laying it twice equals laying it once. It writes no power, no legitimacy and no
+ * prosperity; an institution's own line keeps the weigher's share and the criminal row is held. No pin of a run holds the
+ * economy's rows, so the reckoner lays them under every pin.
  */
 import { weighTown } from '../domain/townEdit/townWeight.js';
+import { reckonIncomeShares } from './economy/incomeShares.js';
 import { chooseOrPin } from './pipeline.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
@@ -78,5 +87,24 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
     if (prosperityMoves) next.prosperity = w.prosperity.after;
     settlement.economicState = next;
   }
+  layIncomeShares(settlement);
+  return settlement;
+}
+
+/**
+ * Lays the reckoner's shares and order onto the record's income rows, in place; where nothing moves, nothing is written.
+ * @param {any} settlement
+ */
+export function layIncomeShares(settlement) {
+  const eco = settlement?.economicState;
+  const now = /** @type {any[]} */ (eco?.incomeSources || []);
+  if (!now.length) return settlement;
+  const { rows } = reckonIncomeShares(settlement);
+  if (same(now.map((l) => [l.source, l.percentage]), rows.map((r) => [r.source, r.percentage]))) return settlement;
+  const at = new Map(rows.map((r, i) => [r.source, [r.percentage, i]]));
+  const laid = now.filter((l) => at.has(String(l.source)))
+    .map((l) => ({ ...l, percentage: /** @type {[number, number]} */ (at.get(String(l.source)))[0] }))
+    .sort((a, b) => /** @type {[number, number]} */ (at.get(String(a.source)))[1] - /** @type {[number, number]} */ (at.get(String(b.source)))[1]);
+  settlement.economicState = { ...eco, incomeSources: laid };
   return settlement;
 }
