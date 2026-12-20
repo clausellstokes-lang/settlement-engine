@@ -25,6 +25,7 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
+import { paperPlate } from '../primitives/paperPlate.js';
 import { useStore } from '../../store/index.js';
 import {
   TABLE_EVENT_KINDS, MAGNITUDE_BANDS, TABLE_EVENT_META,
@@ -133,6 +134,8 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
   );
 }
 
+const PAPER = paperPlate('import-notes', { width: 'min(100%, 760px)', maxHeight: 'min(92vh, 780px)', background: CARD });
+
 export default function CampaignImportPanel({ campaign, settlements = [], onClose }) {
   const mobile = useIsMobile();
   const importTableEvents = useStore(s => s.importTableEvents);
@@ -188,9 +191,11 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
     <div role="presentation" className="oc-m-warmdim"
       style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: SP.lg }}
       onMouseDown={e => { if (e.target === e.currentTarget) onClose?.(); }}>
+      {/* ON THE PAPER (PAPER 10, unit (11)): the wrapper carries the mark and the plate's box and ground; the plate's line is laid aside */}
+      <div {...PAPER.wrap}>
       <section ref={dialogRef} role="dialog" aria-modal="true" aria-label="Import notes"
         tabIndex={-1}
-        style={{ width: 'min(100%, 760px)', maxHeight: 'min(92vh, 780px)', overflow: 'auto', border: `1px solid ${BORDER}`, background: CARD }}>
+        style={PAPER.plate}>
         <header style={{ display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`, background: CARD_ALT }}>
           <ScrollText size={18} color={GOLD} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -299,6 +304,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
           )}
         </div>
       </section>
+      </div>
     </div>
   );
 }
