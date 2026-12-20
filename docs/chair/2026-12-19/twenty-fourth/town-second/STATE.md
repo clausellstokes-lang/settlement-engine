@@ -23,7 +23,8 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 | TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | `6c8999da271513a3381a80c7915933708190d378`, STATE `02c5f675495c7f8657c321fdf7936db87b887514` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | page `7e0c78b1aea7be04638ffb8c126d4c13e51e6db4`, security `fb92b5463cc5ab67f6572afb1d3c4e28b230d2b4` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374391e27908a169a940702a2500d6e03a` | PUSHED; sent to the chair |
-| TOWN SECOND 2, STEP 4 (i): the die on a person's page | see the STEP 4 section | PUSHED (this push) |
+| TOWN SECOND 2, STEP 4 (i): the die on a person's page | `dee0c2a445c8f64bdd138afc0b254b70c0df5d25` | PUSHED |
+| TOWN SECOND 2, the chair's note of 06:57 UTC (AA-11 point 4 (e)): `.tp-warn` loses its side bar and indent, style only | the commit before this STATE's | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -264,6 +265,19 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - THE SET BY NAME (59 files): 759 of 759 green.
 - NOT YET: parts (ii) and (iii) (`NPCsTab.jsx` line 255, `HistoryTab.jsx` line 234) in a commit of their own; T8.
 
+## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
+
+- THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
+  !playerView && !publicDossier && (crisisMarkShown || a stress entry with a type or a label)`, where `crisisMarkShown =
+  useAddMarkShown(townDoor)` (`townPages/AddMark.jsx`: `kit.owner && door && !canon`, the saved row read from the store, a row
+  the store does not hold read as canon) and `townDoor` (line 245) is `saveId != null && !playerView && editKit.owner`. It is keyed
+  to the town's standing (the maker's own saved row, not canon), never to the width nor to what a page draws; the phone lane's
+  flag does not reach it. A players' page and a shared page never list it.
+- `src/components/OutputContainer.jsx`, the lines this lane changed (three, none moved): line 75 (the import of `addingActOf`),
+  line 245 (`addingKind = townDoor ? townAdding : null`, and its comment), and the `<DossierRail` call's attribute line that ends
+  `getCost={getCost}` (`adding={...}` appended).
+- `src/components/organic/DossierRail.jsx`: the prop `adding`, its one append, the hook passed to the line, two comment lines.
+
 ## FOR THE LIST TO FIX AFTERWARDS (R6; TOWN SECOND 2 repairs neither)
 
 - The weight's guard Q1 (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken
@@ -327,7 +341,8 @@ TOWN SECOND 2 (seated about 06:08 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5 (this STATE's
    sections).
 4. NEXT, IN THE CHAIR'S ORDER (R7): (4) STEP 4 WITH T8: PART (i) BUILT AND PUSHED (its section above); (ii), (iii) and T8 NOT
-   STARTED. THE MEASURE (TOWN SECOND 2, at 07:50 UTC): the rolling
+   STARTED. THEN `.tp-warn` IS DONE (the chair's note of 06:57 UTC, pushed); THEN T8; THEN who an institution backs (STEP 6, by
+   message). THE MEASURE (TOWN SECOND 2, at 07:50 UTC): the rolling
    control stands in THREE places on a settlement's pages: (i) `src/components/townPages/TownPersonPage.jsx` line 342, inside
    `roll(...)`: a "Reroll" button (`W.reroll`) under each part with options (name, temperament, flaw, goal-short, goal-long,
    secret, presentation, hook, tie): it becomes `DieMark` (`src/components/townPages/DieMark.jsx`, built in STEP 3) standing in
