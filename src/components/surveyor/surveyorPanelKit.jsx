@@ -110,8 +110,9 @@ export function RefusalNote({ error, refusalClass, doors }) {
     <div
       data-testid="surveyor-refusal"
       role="status"
+      // ON THE PAPER (CARDS 4, AA-9 point 4; the warning's form): no side bar; its 2 px join the left padding.
       style={{
-        borderLeft: `2px solid ${RED}`, paddingLeft: SP.sm,
+        paddingLeft: SP.sm + 2,
         display: 'flex', flexDirection: 'column', gap: 2,
       }}
     >
@@ -127,7 +128,7 @@ export function RefusalNote({ error, refusalClass, doors }) {
 
 /**
  * §3b THE MUSING REGISTER — visibly distinct from any cited/validated content: serif italic,
- * a gold rule, a plain "suggestion" label. Never a control, never the record.
+ * the kit's quotation, a plain "suggestion" label. Never a control, never the record.
  */
 export function MusingsBlock({ musings }) {
   const mobile = useIsMobile();
@@ -135,7 +136,9 @@ export function MusingsBlock({ musings }) {
   return (
     <div
       data-testid="surveyor-musings"
-      style={{ borderLeft: `2px solid ${GOLD}`, paddingLeft: SP.sm, display: 'flex', flexDirection: 'column', gap: 4 }}
+      // ON THE PAPER (CARDS 4; the aside's form): the kit's Quotation, on the same element.
+      className="lk-quote"
+      style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
     >
       <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: GOLD, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
         The Surveyor muses · suggestions, not the record

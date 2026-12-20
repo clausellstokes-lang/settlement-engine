@@ -243,10 +243,6 @@
   "count": 1,
   "reason": "behind a closed door: CUSTOM_CONTENT (CARDS 4: with the door closed the panel draws only for a town that already carries a patron or a cult, which no open road sets; its other mount is the map's)"
  },
- "components/surveyor/surveyorPanelKit.jsx": {
-  "count": 2,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
  "components/townPages/townPages.css": {
   "count": 1,
   "reason": "another lane's: the town editor (TOWN SECOND)"

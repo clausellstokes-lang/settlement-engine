@@ -832,5 +832,33 @@ browser opens without the server is the question before an account's deletion (D
 - THE ACCOUNT'S PAGES AT 390 BY 844: the one state a browser reaches (the deletion question) was measured at 390: nothing moved.
   The others are not walked at any width; their words keep their place by the padding at every width.
 
-NEXT (CARDS 4's order): the Surveyor's refusal note (`surveyorPanelKit.jsx`, 2 side bars), the last of group (f). Then CARDS 4's
-close: STATE whole, the RESUME PLAN current, one line to the chair.
+(4) THE SURVEYOR'S KIT (`surveyorPanelKit.jsx`; of group (f): its refusal note says what a refused request was charged): the pin
+counted two side bars there, both built. The refusal note takes the warning's form (its red bar goes, its 2 px join its left
+padding; its role, ink and words kept); the musings stand in the kit's Quotation (a class on the same `div`), as the analyst's.
+A code comment made true. Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/surveyorKitOnPaper.test.jsx` (red first, 2 of 2); green after.
+  PLANT: the base file put back reds all three; sha256 equal after. Cases by name (`surveyorProposalCard`, `surveyorAutonomyPanel`,
+  `surveyorCustomContentPanel`, `surveyorConstructionPanel`, `surveyorInterpretApplyPanel`, `wordsBuildC.pins`,
+  `deepCraftKillList`, `contrast`): 389; on the cure red `deepCraftKillList` borderRadius and boxShadow and two time-outs of about
+  one second (`surveyorInterpretApplyPanel` "lists comparator deviations ...", "a revise pass is DELTA-ONLY ..."); on the base file
+  the same four and a third time-out ("commits a settlement through the existing save path"): load, not this change.
+- NOT WALKED: both states need the AI service.
+
+## CARDS 4 CLOSE
+
+GROUP (f) IS DONE. BUILT, each its own commit, each pushed and its full sha sent to the chair: `PipelineRail.jsx`
+`06ac4ce45`, `AiAnalystPanel.jsx` `5e960d876`, `InterviewPanel.jsx` `039833a89`, `DossierSessionNotices.jsx` `287085ad6`, the six
+account files (`7b2938f69`, `88a3d42a8`, `29f06797b`, `34f793e02`, `9f9e33d2d`, `8c4574cec`), `surveyorPanelKit.jsx` (this push).
+LEFT, NOT DRAWN, the pin's reason re-read (`1d9b27d2a`, `1c894e9b7`): `DossierActionBand.jsx` (dead), `UnaffiliatesSection.jsx`
+(REALM), `DeityAssignmentPanel.jsx` (CUSTOM_CONTENT), `WelcomeCreditCard.jsx` (dead).
+THE PIN NOW: no row reads "live, to build" or "to build last" but `PurchaseModal.jsx` (the pop-ups', PAPER 9's), `ChairDrawer.jsx`
+(the pop-ups') and `ChairPlate.jsx` (a mark on a row, left by the chair's word).
+SIGNED BY THE SEAT (N-96), CARDS 4: `deepCraftKillList` `rgbaLiterals` 113 -> 111 and `tintedCallouts` 126 -> 125
+(`DossierSessionNotices.jsx`).
+FOR THE MERGER: `tests/design/deepCraftKillList.test.js` (two ceiling lines); `tests/design/boxedPanels.base.json` (rows out, four
+reasons re-read). No other lane's file changed.
+RESUME PLAN FOR A SUCCESSOR: nothing of group (f) is left. A successor reads the chair's file for entries after AA-13 that name
+CARDS and takes the next unit from there; until then the lane rests at its tip.
+TOOLS (scratch, lost with the container): as CARDS 3's; and a script that, for an account file, adds its row to
+`accountPagesOnPaper`, lowers the pin, runs red, copies the cure in, runs green, puts the base file back as the plant and checks the
+sha256.
