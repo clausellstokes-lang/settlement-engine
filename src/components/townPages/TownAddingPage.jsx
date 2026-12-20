@@ -24,6 +24,7 @@ import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
 import TownPersonPage from './TownPersonPage.jsx';
+import TownBacksPage from './TownBacksPage.jsx';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { sentenceCase } from '../../design/organic/deviceChoices.js';
 
@@ -182,6 +183,7 @@ function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
  */
 export default function TownAddingPage(props) {
   const kind = String(props.kind || '');
+  if (kind.startsWith('backs:')) return <TownBacksPage {...props} />; // TOWN SECOND 4, STEP 6: who a house backs, from the quill on its Backs line
   return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
 }
 
