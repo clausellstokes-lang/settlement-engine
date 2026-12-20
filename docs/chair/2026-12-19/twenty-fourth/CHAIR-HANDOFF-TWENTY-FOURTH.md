@@ -3365,3 +3365,175 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     CENSUS 2. CLOSED in this stretch: PAPER 10, TOWN SECOND 4, SEARCH 6, SPELLING 5, EDITOR OUT 1. NOT SEATED YET: a
     successor for the spelling; a builder for the pop-ups (point 4 (c)).
 
+- **AA-17 TODAY'S LAST MERGE IS PUSHED AND CHECKED; THE SLIDERS' PAGE IS BUILT AND SHOWN, AND HOW A SLIDER MOVES
+  INFLUENCE IS RULED; THE RANK RULE'S AND THE INCOME LINES' THREE TOWNS ARE TOLD; THE INCOME RECKONER STANDS AS A LEAF
+  AND ITS SEAT IS CLOSED; THE ORDER OF THE NEXT SEATS (written 16:47 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `c4e153df07bb2768fe69355ebf1c5697e140bd43` (AA-16) before this entry. THE OWNER HAS
+    NOT WRITTEN since 14:40:55 UTC on 2026-12-20 ("Build it.", AA-16 point 2 (u)): this entry holds no new word of the
+    owner's. THE LANES, each read by name at 16:43 UTC on 2026-12-20: THE COMBINED COPY
+    `423a5ad83139913a15e21a9d7e52449c5321759e` (point 2); the town editor's lane
+    `321f3e5496d2e5869bd331bc57c2fb6fd0d37d85` (point 3); `lane/power-law-2026-12-20` at
+    `b09b400bc1bcb16c641e93f137521f81b05bfb33` (point 4); `lane/income-shares-2026-12-20` at
+    `873d17b539976398802f711226aeddb95b0b80d5` (point 5); the others stand where AA-16 point 1 names them.
+  - 2. TODAY'S LAST MERGE IS PUSHED (16:35 UTC, FIFTH JOIN 19): `423a5ad83139913a15e21a9d7e52449c5321759e`.
+    - (a) FOUR PLAIN MERGES upon `1a95f0e6372b09d46b37f5c5cf48cddd9ad93164`, in the order the chair gave at 15:08 UTC
+      (AA-16 point 9): the search lane at `1f6e5120198ddb573c61c5b4b80c3a964df48db6` (merge commit
+      `588acc48324407e5ab9d13bfab18ea8995d75b68`; security class, first); the cards lane at
+      `ff6cd5aef8695c9f3f65f359e8edd63a79ce1b57` (`e87ecf2f6cfb545b00d42700dcbb7497a40d5988`); the spelling lane at
+      `c592f04995ce532c808d823ab3f3ba028e3c3281` (`6bf58f009aa5935eb2d57fd9cbeac78eec668841`); the town editor's lane
+      at `1fd415e073a80ff941e3089d3186f7af121e3dc7` (the head). Nothing met. 101 files; one guarded file,
+      `tests/security/searchResultsAsPage.test.jsx`, the search lane's own.
+    - (b) THE CHAIR'S OWN CHECKS at the pushed head: its tree equals the end of the chair's own trial merge of the
+      same four upon the same base; each of the four named shas is an ancestor; the old editor's removal, the power
+      law, the income shares, the sliders, the spelling lane's later tip and the struck paper unit are not; migration
+      225 keeps its sha256 (`8c5b1f7313cbaecc2f7610e120a86ed2adf5d039c08804d5b41fc2052c7b812e`).
+    - (c) THE ONE SECURITY RUN, SAID PLAINLY. The merger's machine runs `tests/security` one shard at a time on one
+      worker, about forty minutes a shard. Shards 1 and 2 of 3 ran on the merger's machine; SHARD 3 OF 3 RAN ON THE
+      CHAIR'S MACHINE, on a tree equal to the pushed head's, with the same lock file and the same installed packages.
+      Shard 1: 99 files, 1,178 of 1,180 cases (red: LL-12 of `ledgerLeakCriminalIncome`, and `playerFilesAtRest` (f)).
+      Shard 2: 99 files, 1,119 of 1,120 (red: the pin of `houseDescReadCensus`). Shard 3: 98 files, 1,397 cases passed
+      and 1 skipped by a guard that stood before, none red. THE THREE REDS ARE OLD, by name; NO NEW RED. The merger's
+      five named files (the dossier's smoke file, the search's guarantee, the adding pages' search, the search's
+      words, the hidden tie of whom a house backs) are 91 of 91 green.
+    - (d) THE FIRST PAINT at the pushed head against the second part (`f90cbcf1a588e59155eb4640359b3afcbcd346d4`) is
+      THE MERGER'S MEASURE, not measured again by the chair: 46 raw bytes and 43 gzip bytes apart, Brotli equal; the
+      merger calls it a small rise, for the owner's signing; no ceiling is raised. Its first message of figures it
+      struck itself within the minute as not measured.
+    - (e) IN THE COMBINED COPY NOW, of the owner's orders of 2026-12-20: one search bar in a dossier, its results
+      drawn as a page, the People page's own filter gone; no boxed cards; British spelling as far as the spelling
+      lane's sha of (a); the town editor with whom an institution backs, in the version with switches, which the
+      sliders replace at the next merge.
+    - (f) NOT IN IT, by the chair's rulings: the old paid editor's removal (named at
+      `918bfb8d1bf45a041483ac733a8fcbeb25defab9`; it joins the next merge unless the owner strikes it); the sliders;
+      the power law; the income shares; the spelling lane's tip `9c717e3230e5c01ee28957a3dbd112dbfa54bde9` (named for
+      the next merge); the paper lane above `f7459a296e13495565510036e7d2686702baa07d` (struck by the owner).
+    - (g) SHOWN TO THE OWNER at 16:39 UTC from the combined copy, old above new: the People page before this merge
+      (two fields drawn: the dossier's search and the page's own filter) and after it (one field). The owner was told
+      at 16:40 what is in the merge and what is not.
+    - (h) THE MERGER GOES ON with the four directories, the whole suite and the four browser files, keeping a RESUME
+      PLAN in its STATE; it is near its limit. CURES AFTER 20 and CENSUS 2 were NOT woken for the last stretch: their
+      successors take this merge's sha (the list to fix afterwards; the census's new take of every surface's words).
+  - 3. WHOM AN INSTITUTION BACKS, BY SLIDERS (the owner's order of 13:13:07 UTC, AA-16 point 2; TOWN SECOND 5 on the
+    town editor's lane).
+    - (a) UNIT 1, `da887fa8e6bb194df7d2d2b0c925864c6901c27a`, THE READING, READ WHOLE, STANDS: a maker's line is
+      stored as a PUSH on the town's own base (each power's name with its signed whole points); the base is worked out
+      afresh at each reading and never stored; `src/domain/userEditLines.js` parses, prints and re-keys the line;
+      `src/domain/dossier/powerSupport.js` answers a house's base, its split in whole points that add to 100, and the
+      powers a page lists. One stored count of readers was re-pinned from 6 to 7: SIGNED BY THE CHAIR.
+    - (b) UNIT 2, `554c91541849c8f8e2039b4b839defabf8a2f78d`, THE STEP, READ WHOLE, STANDS: the step `set-backs` takes
+      a split (each listed power with a whole share from 0 to 100, adding to 100) and stores the push, which is the
+      split less the base; a split equal to the base stores nothing and lets a held line go; the base is the town's
+      own reckoning with every maker's line set aside, so an old line of names is no base; it refuses a malformed
+      change, an unknown house, an unknown power and a power the town keeps hidden. Four new cases.
+    - (c) UNIT 3, `01e9bd66371f6cc4582184d08a76c639247ab782`, THE PAGE, READ WHOLE, STANDS:
+      `src/components/townPages/TownBacksPage.jsx` draws one slider a listed power, in the Create page's own slider
+      rows (no new look); moving one makes the others above nought give way or take up in proportion, so the sum is
+      always 100; a power at nought never moves by itself; nothing is written until Save, which is one step; "As
+      recorded" stays. Six new cases; three older cases RE-AIMED from the switches to the sliders, every assertion
+      kept: SIGNED BY THE CHAIR (`tests/ui/townBacksPage.test.jsx` case 1;
+      `tests/components/institutionsInverted.test.jsx` section 7, cases 2 and 3).
+    - (d) THE CHAIR DROVE THE PAGE in a browser at unit 3's sha: a house that opened at 50 and 50 was moved to 20 and
+      80, saved, and opened again at 20 and 80. SHOWN TO THE OWNER at 16:19 UTC (the old page of switches above the
+      new page as it opens and after one move, the same house), said to be from the lane's tip and not from the
+      combined copy. FAULTS SAID FIRST: a long power's name wrapped and the share stood far from its slider; CURED by
+      `321f3e5496d2e5869bd331bc57c2fb6fd0d37d85` (one line of the page's style sheet), READ, STANDS. CLOSINGS OF GAPS
+      TOLD, each for the owner to strike: the page can no longer set a house to back no one ("allow nobody"); a lone
+      backer at 100 cannot be dragged down by itself (another is raised); the Institutions line prints the backed
+      powers' names alone.
+    - (e) HOW A SLIDER MOVES INFLUENCE (unit 4, THE FEED) AND THE PROJECTION (unit 5): the builder's measure on an
+      unpushed prototype was RULED by the chair at 16:27 UTC. THE COUPLING IS ONE WHOLE, in one named constant (short
+      words offered to the owner once three towns are shown: "softer", "stronger"). The feed moves a listed power's
+      share by the support the town's houses give it now, less the support as the town was made; both sums are read
+      the same way over the same part of each house, so a push of nought moves nothing and a lapsed share does not
+      return by a push; the shift is carried on each listed row, whole, absent at nought, so the same push laid twice
+      changes nothing and every push taken back returns every share to the point. ONE CALL SITE, at a step's end in
+      the town editor's door: the step; the feed, always (a town with no push is left equal to the byte); the pass of
+      the ruler's place, where and only where the step moved a listed power's share, the governing row or the
+      legitimacy (so a town made before the rule keeps its legitimacy under a step that moves nothing of power); then
+      the place of the income reckoner, marked, not called. The feed keeps each row's share, its word and the one
+      Dominant true by the making's own functions; SENTENCES STORED AT THE MAKING STAY AS MADE, and the lines a moved
+      share or a moved word can contradict are counted and named on the list to fix afterwards. THE PROJECTION is
+      drawn from the page's held split before Save and names only listed powers; its phrases are the builder's, each
+      for the owner to strike. NOT BUILT, NAMED: the rule of weight still reads the catalogue's rows where a maker has
+      pushed a house; the living world's passes lay neither the feed nor the cut again. What a reader is sent:
+      measured and ruled BY MESSAGE; on the record only that the feed reads the powers the page lists alone.
+    - (f) THE MERGE RULE STANDS (AA-16 point 7 (f)): the sliders are read whole through the cure of (d) and are NOT
+      NAMED: they join with the feed and the projection, at a sha the chair has read whole, after the owner has seen
+      three towns old beside new. THE CHAIR RUNS THE BUILDER'S THREE TOWNS ITSELF at unit 4's sha before they are
+      told.
+  - 4. THE RULER'S PLACE AND LEGITIMACY (`lane/power-law-2026-12-20`). POWER LAW 1 CLOSED at its limit at 15:41 UTC
+    with the lane at `b09b400bc1bcb16c641e93f137521f81b05bfb33` (the tip read whole: a comment cured, STATE, a RESUME
+    PLAN, the three towns as text); THE CALL IN THE MAKING IS NOT PUSHED (sixteen case files red by it, unsorted).
+    POWER LAW 2 was seated at 15:56 UTC as its successor and holds the chair's four messages whole; owed by it: the
+    measures on the corpus, the sorted list of the red files, then the call. THE THREE TOWNS, made by the chair itself
+    at that tip and told to the owner at 15:58 UTC, old beside new: the village Baicheng, in peace, the faith above
+    its elders: 34 to 31, Contested still; the occupied town Qaryatzamin: 31 to 28, Contested to Legitimacy Crisis;
+    the city Bregko under a political fracture: 56 to 46, Tolerated still. SHORT WORDS OFFERED to the owner: "Spare
+    the villages"; "Steeper" or "gentler"; the printed row's name "Ruler's rank". Nothing is re-recorded before the
+    owner signs the counts (AA-16 point 12).
+  - 5. THE INCOME LINES (`lane/income-shares-2026-12-20`; the owner's "Build it.").
+    - (a) THE MEASURE M-INC (`7278700b4b9197291be86197a91b71d80174b720`: STATE, a prototype, tables, three towns;
+      nothing under `src/`) was read and RULED at 16:04 UTC and corrected at 16:08. THE RULING: the settings stand in
+      one frozen table, each the owner's to change by a word; TWO THINGS OF THE DESIGN ARE NOT BUILT because no record
+      holds them (the lean of a power that was put down; goods in transit); THE LEAN reads whom each house backs in
+      that town (the one reading the sliders write), among the powers that stand openly; THE CALL goes inside the
+      making's last weighing, after the powers and the income rows are laid; THE RECKONER WRITES A LINE'S SHARE AND
+      THE ORDER, NEVER ITS STORED WEIGHT, so laid twice equals laid once; ONE RULE FOR A LINE GOING, and it is the
+      reckoner's: a line whose houses stand and none of them works goes (a goods line too), found first, and no floor
+      lifts it; a line no house makes keeps its figure; under a siege the owner's rule of weight governs a house's
+      working; three draw-free readers of the income rows are settled on the final record through seams, each in its
+      own commit with a case (the tithes' sentence, the complexity label, the theocratic flag); the history's lead
+      line is not re-run; Edit mode is its unit 4, measure first, after the town editor's call site is named. What a
+      reader is sent: by message.
+    - (b) THE CORPUS, as told to the owner at 16:12 UTC: the middle town moves 3 points or less on a line (4 on one:
+      timber in towns); the largest line changes in 15 of 300 towns, 4 of 300 cities and 3 of 300 metropolises; a line
+      is lost only under siege; none is gained; every town adds to 100. OF THE 525 STORED TEST TOWNS OF THE GOLDEN
+      MASTER 357 MOVE: the owner's to sign.
+    - (c) BUILT: `82fa60f4743b7cafb205e2bdcae5967d10ac9ecd` (one word: the place leaf's `countsOpenly` exported) and
+      UNIT 2, `873d17b539976398802f711226aeddb95b0b80d5`: THE RECKONER AS A PURE LEAF,
+      `src/generators/economy/incomeShares.js`, READ BY NOTHING YET, with eight cases; READ WHOLE by the chair, STANDS
+      against the ruling. Its builder's corpus run, in its words: laid twice equals once in 3,000 of 3,000 towns; the
+      lean's largest printed move is 3 points. THE CHAIR'S RULINGS on its two open points: timber in towns stands as
+      measured; lines that print one share are listed by name (for the owner to strike). TWO SMALL THINGS NAMED for
+      its successor, neither to change without a measure: the floor's guard is a bare number beside the table; the
+      part a link filled by import gives to trade is taken before the pool.
+    - (d) THE THREE TOWNS, made by the chair itself and run through the built leaf, old beside new. The hamlet
+      Naglbrekka: Harvest 89 to 86; Iron & Metalwork 11 to 14. The town Palenqpeten: Market Taxes 31 to 32; Guild Fees
+      26 to 30; Gate Tolls 14 to 13; Property Rents 14; Grain Sales 9 to 5; Herbalist & Apothecary 6. The city
+      Skaldtun under a siege: the shadow economy's line held at 47; Guild Fees 11 to 16; Church Tithes 7 to 8;
+      Property Rents 8; Court Fees & Fines 6 to 7; Wool & Textile Trade 4 to 6; Grain Sales 4; Apothecary & Alchemy 3
+      to 2; Gate Tolls 6 to 2; Iron & Metalwork, 4, gone. A SLIP OF THE CHAIR, CURED: at 16:12 it told the owner the
+      prototype's figures; the built leaf prints four of them one point otherwise (Harvest, Iron & Metalwork, Market
+      Taxes, Guild Fees); the owner was told the built figures at 16:41. SHORT WORDS OFFERED: "Stronger" or "gentler";
+      "Keep idle lines".
+    - (e) INCOME SHARES 1 CLOSED at its limit at 16:20 UTC; its STATE at the tip holds the ruling and a RESUME PLAN.
+      NOT DONE: the count of the history's lines, unit 3 (the call in the making, with its red list sorted), the three
+      settlers, unit 4 (Edit mode). ITS SUCCESSOR IS NOT SEATED before the chair's stop: it heads the next seats
+      (point 8). THE LANE JOINS NO MERGE before the owner has seen the towns on a page and signed the counts (the
+      security files' part: by message).
+  - 6. FOR THE OWNER'S ONE SIGNING, added in this stretch: the golden master under the income rule (357 of 525 rows)
+    and every stored income pin; the first paint's bytes of point 2 (d); income lines of one share listed by name.
+    SIGNED BY THE CHAIR in this stretch, every assertion kept: the re-pin of point 3 (a); the three re-aims of point 3
+    (c). THE LIST TO FIX AFTERWARDS gains: the stored lines a moved share or a moved word of legitimacy can contradict
+    after the feed; the rule of weight reading the catalogue's rows where a maker has pushed a house; the living
+    world's passes laying neither the feed, the cut nor the income reckoner; the lean of a power put down and goods in
+    transit, not built; the two small things of point 5 (c); `validate:packets` red on the base in files that are not
+    the income lane's (its builder's note); two errors printed after a security shard's teardown
+    (`src/lib/blotReach.js` and `src/lib/blotDeal.js` reach for the page after it is gone), no case red by them.
+  - 7. THREE LESSONS OF THIS STRETCH, for the next chair. (1) A WORD THAT BINDS A BUILDER'S NEXT UNIT IS SENT TO
+    INTERRUPT ITS TURN: two of the chair's messages sent to wait for a turn's end reached TOWN SECOND 5 about an hour
+    late, after its second measure. (2) A SLOW MERGER: one shard of the security run on the chair's own machine, on
+    the same tree, saved the merge about forty minutes; do it from the start and say it plainly. (3) A BUILDER'S
+    FIGURES ARE DATA: the chair runs a builder's sample towns itself at the pushed sha before the owner is told (point
+    5 (d) is what it costs otherwise).
+  - 8. THE SEATS. FILED WITH THIS ENTRY, as sent: `seats/SEAT-POWER-LAW-2.txt`. AT WORK at this writing: FIFTH JOIN 19
+    (point 2 (h)), TOWN SECOND 5 (units 4 and 5), POWER LAW 2. RESTING: CURES AFTER 20, CENSUS 2. CLOSED in this
+    stretch: POWER LAW 1, INCOME SHARES 1. THE ORDER OF THE NEXT SEATS, the chair's: (1) the town editor's successor,
+    if TOWN SECOND 5 stops before the projection stands; (2) the power law's, if POWER LAW 2 stops before the call in
+    the making stands; (3) INCOME SHARES 2, from the RESUME PLAN of point 5 (e); (4) a merger for the next merge: the
+    old paid editor's removal (unless struck) and the spelling lane's tip first; the sliders with their feed and
+    projection, the rank rule and the income lines only after the owner has seen their towns and signed their counts,
+    each at a sha the chair has read whole and named; (5) a builder for the pop-ups (AA-16 point 4); (6) the
+    spelling's successor, the census's and the list to fix afterwards; (7) then the owner's one list for the one
+    signing, then N-145 in the owner's order.
+

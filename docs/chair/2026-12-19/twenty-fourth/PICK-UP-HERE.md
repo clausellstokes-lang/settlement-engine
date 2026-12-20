@@ -236,3 +236,19 @@ by itself; the next chair rules on each step.
    pictures, the town editor's sweep. (7) THEN the owner's one list for the one signing (AA-16 point 12 adds to it),
    old beside new; then N-145 in the owner's order.
 
+22. AT AA-17 (written 16:47 UTC on 2026-12-20): (1) TODAY'S LAST MERGE IS PUSHED at
+   `423a5ad83139913a15e21a9d7e52449c5321759e` and checked by the chair (its tree equals the chair's trial; one
+   security run, its third shard on the chair's own machine on the same tree; three old reds by name, no new; AA-17
+   point 2). In the combined copy now: one search bar in a dossier, no boxed cards, British spelling as far as it has
+   gone, the town editor with whom an institution backs in the version with switches. (2) FOR THE NEXT MERGE, read
+   whole and named: the old paid editor's removal at `918bfb8d1bf45a041483ac733a8fcbeb25defab9` (unless the owner
+   strikes it) and the spelling lane's tip `9c717e3230e5c01ee28957a3dbd112dbfa54bde9`. (3) THE SLIDERS' PAGE IS BUILT
+   AND SHOWN (the town editor's lane, read whole through `321f3e5496d2e5869bd331bc57c2fb6fd0d37d85`); how a slider
+   moves influence (the feed) and the projection are ruled and in the making (AA-17 point 3 (e)); the chair runs the
+   builder's three towns itself before the owner is told. (4) THE RANK RULE: its call in the making is not pushed;
+   POWER LAW 2 is at work; three towns are told (AA-17 point 4). (5) THE INCOME RECKONER STANDS AS A LEAF that nothing
+   reads (`873d17b539976398802f711226aeddb95b0b80d5`, read whole); its seat closed at its limit and ITS SUCCESSOR IS
+   NOT SEATED; three towns are told, with the chair's correction (AA-17 point 5). (6) NONE OF THE THREE JOINS A MERGE
+   before the owner has seen its towns old beside new and signed its counts. (7) THE ORDER OF THE NEXT SEATS is AA-17
+   point 8. (8) If a later entry follows this one, it governs.
+
