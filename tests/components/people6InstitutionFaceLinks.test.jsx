@@ -43,7 +43,8 @@ const MILLER = {
   institution: { kind: 'house', key: 'Mill', family: 'mills', title: 'the miller', veiled: false }, memberships: [],
 };
 const REEVE = {
-  // CULTURE-TRUE 127 (127-17 (6), re-pointed by meaning): a reeve born since 127 holds the mint form "the overseer" (its face
+  // FIXES 7, iii-41 (the chair's ruling of 2026-12-20): a door's spoken name is "Go to" and the words it prints (honorific and all), re-aimed here by name.
+// CULTURE-TRUE 127 (127-17 (6), re-pointed by meaning): a reeve born since 127 holds the mint form "the overseer" (its face
   // stays "the reeve"); a card still holding "the reeve" is a town saved before 127 and prints its old "Reeve"
   // (tests/domain/storedTitleHonorific127.test.js)
   id: 'npc_seat', name: 'Osric Vane', role: 'the overseer', title: 'the overseer', category: 'government',
@@ -97,7 +98,7 @@ describe('2. the Institutions card: the face row is a door to the NPC card', () 
     const { container } = render(<Dossier settlement={SETTLEMENT} setActiveTab={setActiveTab}><InstitutionsTab settlement={SETTLEMENT} /></Dossier>);
     const row = within(cardOf(container, 'Mill')).getByTestId('institution-face');
     expect(row.textContent).toBe('Connection: Master Miller Edda Marl'); // the pool's pick for npc_mill::Mill; re-keyed OWNER-WORDS-DOSSIER item 1 (the row opens on "Connection:")
-    fireEvent.click(within(row).getByRole('button', { name: 'Go to Edda Marl' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Go to Master Miller Edda Marl' }));
     expect(setActiveTab).toHaveBeenCalledWith('npcs', 'entity_link');
     expect(useStore.getState().focusedEntity?.id).toBe(entityIdFor('npc', MILLER));
   });
@@ -111,7 +112,7 @@ describe('2. the Institutions card: the face row is a door to the NPC card', () 
     const label = within(row).getByTestId('institution-face-label');
     expect(label.textContent).toBe('Connection:');
     expect(row.textContent.startsWith('Connection: ')).toBe(true);
-    const door = within(row).getByRole('button', { name: 'Go to Edda Marl' });
+    const door = within(row).getByRole('button', { name: 'Go to Master Miller Edda Marl' });
     expect(door.textContent).toBe('Master Miller Edda Marl');
     expect(door.contains(label)).toBe(false);
   });
@@ -227,7 +228,7 @@ describe('5. step 2: the honorific (the owner: "Priest Robert Thomas" on the ins
     const { container } = render(<Dossier settlement={CHURCHED} setActiveTab={setActiveTab}><InstitutionsTab settlement={CHURCHED} /></Dossier>);
     const row = within(cardOf(container, 'Stone and a bell.')).getByTestId('institution-face');
     expect(row.textContent).toBe('Connection: Priest Robert Thomas'); // re-keyed OWNER-WORDS-DOSSIER item 1 (the row opens on "Connection:")
-    fireEvent.click(within(row).getByRole('button', { name: 'Go to Robert Thomas' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Go to Priest Robert Thomas' }));
     expect(useStore.getState().focusedEntity?.id).toBe(entityIdFor('npc', PASTOR));
   });
 

@@ -591,7 +591,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
-    { id:'rumors', label:'Rumours & News' },
+    { id:'rumors', label:'Rumours & news' },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).

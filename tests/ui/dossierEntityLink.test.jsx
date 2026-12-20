@@ -159,7 +159,9 @@ describe('EntityLink — verbatim (pronoun) links', () => {
       </Harness>
     );
     // A resolved pronoun link shows "they" (the word), never "Iron Guild"…
-    const btn = screen.getByRole('button', { name: 'Go to Iron Guild' });
+    // (FIXES 7, iii-41, the chair's ruling of 2026-12-20: the spoken name is "Go to" and the words the link prints, so "Go to they";
+    //  it was "Go to Iron Guild". The target is still the entity: the click below.)
+    const btn = screen.getByRole('button', { name: 'Go to they' });
     expect(btn.textContent).toBe('they');
     expect(screen.queryByText('Iron Guild')).toBeNull();
     // …and clicking it navigates to the entity's card.
@@ -342,7 +344,9 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
         <p><ProseParagraph text={'⟦entity:npc_1|Mara Voss⟧ meets Odo Penn; ⟦pronoun:npc_1|she⟧ leaves.'} /></p>
       </Harness>,
     );
-    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }).map((b) => b.textContent)).toEqual(['Mara Voss', 'she']);
+    // FIXES 7, iii-41: a pronoun's spoken name holds its printed word ("Go to she", it was "Go to Mara Voss"); both doors are still found and counted.
+    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }).map((b) => b.textContent)).toEqual(['Mara Voss']);
+    expect(screen.getAllByRole('button', { name: 'Go to she' }).map((b) => b.textContent)).toEqual(['she']);
     expect(screen.getAllByRole('button', { name: 'Go to Odo Penn' })).toHaveLength(1);
   });
 

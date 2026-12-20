@@ -88,7 +88,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
     <button
       type="button"
       data-entity-type={entry.type || type}
-      aria-label={`Go to ${destination}`}
+      aria-label={`Go to ${label}`}
       onClick={activate}
       onKeyDown={onKeyDown}
       style={{
