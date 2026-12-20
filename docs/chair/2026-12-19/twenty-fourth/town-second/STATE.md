@@ -591,6 +591,10 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - (c) THE CASES THAT PIN THE ABSENCE: named to the chair; NONE CHANGED.
 - (d) THE DESIGN PROPOSED (by message): one kind through the one door carrying the page's renames together; the cascade on the door's
   copy; the guard and the typed name's refusals; the page and the quill as the seating message says. Awaiting the chair's ruling.
+- (f) THE BASE POWERS' SIMPLER NAMES (the owner's words of about 18:46 UTC; the chair's message of 18:48 UTC): MEASURED, sent as a second
+  message (about 19:05 UTC). Where each name is made and read by its letters; ROAD 1 (the making names anew) against ROAD 2 (a shown name
+  over the stored one): only ROAD 1 leaves a town reading one name everywhere; its files are the power law's lane's, none of this lane's
+  but `weightIncomeLines.js`. By letters, "Religion" and "Nobility" match no keyword of `inferFactionCategory`. Nothing built.
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -699,7 +703,7 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 ## RESUME PLAN
 
 TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
-THE MEASURE IS SENT AND AWAITS THE CHAIR'S RULING; NOTHING IS BUILT. A successor reads the chair's file for an AA entry newer than AA-17
+THE MEASURE (a) TO (e) AND ITS PART (f) ARE SENT AND AWAIT THE CHAIR'S RULING; NOTHING IS BUILT. A successor reads the chair's file for an AA entry newer than AA-17
 that names TOWN SECOND; the ruling may reach it by message alone. THEN, AS RULED: the step kind through the one door
 (`src/domain/townEdit/door.js`), pushed alone first with its cases, red on the tip and green after, with plants; then the page and the
 one quill (desk and tablet); then the browser case at 1440 and 820 through a scratch config outside the tree. STOP if the rename needs
