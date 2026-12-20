@@ -461,6 +461,13 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   its red is shown by its plants). PLANTS, each red, sha256 equal: a power at nought moved (2 red); the lone backer lowered (2 red); the
   remainder's ties reversed (1 red); Save without the step (1 red). The town pages' cases, their four security cases and the look-law
   walkers that read these files (34 files): red only where the tip is red (six lint files, the same nine cases on the tip).
+- UNIT 3 PUSHED at `01e9bd66371f6cc4582184d08a76c639247ab782`. The chair read units 2 and 3 whole (16:19 UTC): they stand; the three re-aims
+  below are SIGNED BY THE CHAIR. THE LOOK'S CURE (the chair's 16:19 UTC, point 2), a commit of its own: the slider row's columns in
+  `townPages.css` are "11rem 1fr 3rem" (name, slider, share); a name longer than the column still wraps; no case for a style line.
+- MESSAGE TWO SENT (16:19 UTC), by message: the feed measured on a prototype in scratch, nothing of it built. The chair's 15:16 and 15:35
+  UTC messages reached this seat only after it; held. The step's end has one order at one call site (the door's run of a change, after a
+  kind succeeds): the seam of weight (inside its kinds), the feed, the pass (`withRulerPlaceCut`, POWER LAW 1's), then INCOME SHARES 1's
+  reckoner, its place a comment and no call. No second figure of legitimacy is stored: the pass's `place` row is it.
 - THE RE-AIMS OF UNIT 3 (the owner's words: the blots became sliders, the list became a push; none dropped, none weakened):
   `townBacksPage.test.jsx` case 1: the offered powers read from the sliders' spoken names; the press is a move, nothing is written before
   Save, and the step at Save carries the split. `institutionsInverted.test.jsx` section 7 case 2: the chips' pressed states became the
@@ -614,5 +621,9 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    others give way in proportion by the largest remainder, a power at nought never moves by itself, the lone backer cannot be lowered
    by itself, nothing written until a move and Save); then MESSAGE TWO ((e) to (l) of the start file, with the chair's B3 and B5 asks)
    and END THE TURN; units 4 (the feed, with E5 and the state factor in its two sums) and 5 (the projection) only on the chair's ruling.
+   AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent and awaiting the chair's ruling. NEXT, ON THAT RULING: unit 4,
+   the feed (one new file under `src/domain/townEdit/`, its call in `door.js` after a kind succeeds, in the ruled order; the base read
+   once for the town; `houseStateFactor` in the two sums alone; the transfer's word ladder, `rulingPower.js` 645 to 656; the pass called,
+   never re-spelt); then unit 5, the projection. The sliders' build joins a merge only at a sha the chair names.
 5. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
    `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.
