@@ -51,3 +51,12 @@ by itself; the next chair rules on each step.
    striking (AA-5 point 4); (BK4) and (T7b) are to come. SPELLING 2's count is ruled group by group (AA-5 point 5);
    the ruling goes to it with merge 21's sha. NEXT is AA-5 point 8.
 
+11. AT AA-6 (written 02:35 UTC on 2026-12-20): MERGE 21 IS PUSHED and its tree equals the chair's trial (AA-6 point
+   2); one more red of it, the Privacy page's pin, goes on the one list for the owner's one signing (AA-6 points 2 (e)
+   and 12 (f)). THE TOWN MERGE is ordered and under way; A BUILDER'S CLONE HOLDS A SHORT HISTORY, so read the rule of
+   AA-6 point 3 (c) before any merge is ordered or trusted. THE OWNER SPOKE THREE TIMES ON THE SEARCH: the words stand
+   letter for letter in AA-6 points 4 to 6 with the chair's rulings (the whole dossier's search with the tabs fading;
+   a result drawn as its own page draws it; one search in the dossier), all three in SEARCH 2's hands. A FINDING OF
+   EDIT TABS 9 is ruled by message under one label and one sentence of guarantee (AA-6 point 8): its one push is read
+   whole by the chair before anything of it merges. Five builders are at work (AA-6 point 14). NEXT is AA-6 point 15.
+
