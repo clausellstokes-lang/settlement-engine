@@ -148,7 +148,7 @@ async function walkDossier(container) {
         await waitFor(() => { const p = container.querySelector(`#sf-panel-${id}`); expect(p).toBeTruthy(); expect((p?.textContent || '').length).toBeGreaterThan(15); }, { timeout: 10000 });
       } catch { /* an empty panel is read as it is */ }
       const panel = container.querySelector(`#sf-panel-${id}`);
-      const name = `web:${groupName}/${tabName}`;
+      const name = `web:${groupName}/${storedGroupingOfPrinted(tabName)}`;
       if (!panel) { views[name] = []; continue; }
       const seen = new Set(); const acc = [];
       const snap = () => { for (const [l, h, q, c] of linesWithHeading(panel)) if (!seen.has(l)) { seen.add(l); acc.push([l, h, q, c]); } };
@@ -274,3 +274,4 @@ for (const row of PLAN) {
     writeFileSync(`${OUT}/${row.seed}.json`, JSON.stringify({ seed: row.seed, size: row.size, ms: Date.now() - t0, surfaces: masked, stored: storedIndex(town, mask) }));
   }, 300000);
 }
+import { storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the view keeps its stored key ('Systems/Defense')

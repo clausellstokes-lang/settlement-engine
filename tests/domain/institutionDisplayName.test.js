@@ -29,6 +29,7 @@ import {
 } from '../../src/domain/display/institutionDisplayName.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
+import { SERVICE_DEPENDENCE } from '../../src/data/crisisDependence.js';
 
 /** Every distinct institution/service KEY the estate can hand the seam. */
 function everyCatalogueKey() {
@@ -39,6 +40,9 @@ function everyCatalogueKey() {
     }
   }
   for (const name of Object.keys(INSTITUTION_SERVICES || {})) keys.add(name);
+  // SPELLING 3, group (D) (the chair's ruling of 01:49 UTC on 2026-12-20): the seam also prints four SERVICES' names; a
+  // service name a record can hold is a key of the crisis table every service row reads (`SERVICE_DEPENDENCE`)
+  for (const name of Object.keys(SERVICE_DEPENDENCE || {})) keys.add(name);
   return keys;
 }
 
@@ -165,10 +169,15 @@ describe('institutionDisplayName — the enumeration is pinned to the catalogue'
     // name joins the seam, "Multiple criminal factions" → "Rival gangs"; the key stays the identifier.
     // CULTURE-TRUE 127 (the thirteenth chair's 127-2, rows B3, B4, D3): four more keys join the seam, each a house whose
     // name is one faith's or one nation's word (the great cathedral, the friary, the two reeves); the keys stay.
+    // SPELLING 2, group (A) (the owner's word of 2026-12-19, "British spelling everywhere"; the chair's ruling of 01:49 UTC on
+    // 2026-12-20): eight more keys join the seam, each printed in its British spelling; the keys stay.
+    // SPELLING 3, group (D) (the same ruling): four SERVICES' names join the seam, each printed British; the keys stay.
     expect(others).toEqual([
-      'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
-      'Cathedral (10,000+ only)', 'Gates (if walled)', 'Great cathedral', "Lord's reeve", 'Mills (2-5)', 'Monastery or friary',
-      'Multiple criminal factions', 'Village reeve',
+      'Apprenticeship programs', 'Bakers (5-15)', 'Blacksmiths (3-10)', 'Butchers (3-8)', 'Carpenters (5-15)',
+      'Cathedral (10,000+ only)', 'Dream Parlor', 'Dream parlors (high magic)', 'Gates (if walled)', 'Gray market goods', 'Great cathedral', 'International trade center',
+      "Lord's reeve", 'Mills (2-5)', 'Monastery or friary',
+      'Multiple criminal factions', 'Multiple theaters', 'Theater', 'Theaters', "Travelers' inn", 'Traveling hedge wizard', 'Traveling performers',
+      'Undead labor', 'Village reeve',
     ]);
     expect(institutionDisplayName('Multiple criminal factions')).toBe('Rival gangs');
     for (const key of others) expect({ key, inCatalogue: keys.has(key) }).toEqual({ key, inCatalogue: true });

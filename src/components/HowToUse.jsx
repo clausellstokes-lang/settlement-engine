@@ -371,7 +371,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['economics', 'Economics', 'Exports, imports, prosperity, supply chains, and what trade depends on.'],
     ['resources', 'Resources', 'Nearby resources and what they mean for the economy.'],
     ['power', 'Power', 'The government, the leading power, the people’s standing, and the politics between them.'],
-    ['defense', 'Defense', 'Walls, garrison, fortifications, and how threats are met.'],
+    ['defense', printedGroupingOf('Defense'), 'Walls, garrison, fortifications, and how threats are met.'],
     ['magic', 'Magic', 'How far magic reaches here, its roles, and what depends on it.'],
     ['viability', 'Outlook', 'What is fragile and what will break.'],
   ]},
@@ -579,3 +579,4 @@ export default function HowToUse() {
     </div>
   );
 }
+import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves

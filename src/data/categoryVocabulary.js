@@ -77,3 +77,19 @@ export const PRIORITY_CATEGORIES = Object.freeze([
   'military',
   'religion',
 ]);
+
+// THE ONE PRINT STEP OF A GROUPING'S WORD (SPELLING 2, unit (ii); the owner's word of 2026-12-19, "British spelling
+// everywhere"; the chair's rulings of 18:08 and 18:11 UTC, Z-33 point 9): a grouping is STORED as it stands above
+// ("Defense"), letter for letter, in every save, catalogue row, comparison and view key; where it is PRINTED as a word a
+// person reads, it passes through this one map, keyed by the stored value. A word not in the map prints as stored.
+export const GROUPING_PRINTED = Object.freeze({ Defense: 'Defence' });
+
+/** The word a person reads for a stored grouping (or section) word. */
+export const printedGroupingOf = (stored) => GROUPING_PRINTED[stored] ?? stored;
+
+/**
+ * The stored word a printed grouping word stands for: for the censuses that name a rendered view by its printed tab
+ * ('Group/Tab'), so the view keeps its stored key ('Systems/Defense'). Never used to load or match saved data.
+ */
+export const storedGroupingOfPrinted = (printed) =>
+  Object.keys(GROUPING_PRINTED).find((stored) => GROUPING_PRINTED[stored] === printed) ?? printed;

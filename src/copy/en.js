@@ -1222,7 +1222,7 @@ export const en = Object.freeze({
       invisible_format: 'Character {position} is invisible and would vanish when printed. Remove it, or use a plain space.',
       malformed_encoding: 'This text carries an incomplete character and cannot be saved. Retype the affected word.',
       length: 'This field holds {actual} characters. The limit is {max}.',
-      normalise: 'Normalise',
+      normalise: 'Normalize',
       asciiPreview: 'Use ASCII preview',
       surface: {
         'web-display': 'The page',

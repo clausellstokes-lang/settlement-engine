@@ -102,7 +102,7 @@ describe('the printed dossier: the two lines of a person card', () => {
       const words = townRumorWordsOf(s);
       const doc = await printed(s, 'canon_dossier');
       const chapters = find(doc, (n) => typeof n.type === 'function' && n.type.name === 'TownRumors');
-      const head = `Rumors in ${s.name}`;
+      const head = `Rumours in ${s.name}`; // SPELLING 3 (K), the chair's ruling of 01:49 UTC on 2026-12-20: the chapter heads as the tab does
       if (!words.length) { expect(chapters, `${seed}: no rumor, no chapter`).toEqual([]); continue; }
       expect(chapters.length, `${seed}: one chapter`).toBe(1);
       const said = texts(chapters[0]).join('');

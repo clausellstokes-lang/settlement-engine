@@ -270,7 +270,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
             <StatCell
               label="Safety"
               value={cap(safety)}
-              sub={defenseLabel ? `Defense: ${defenseLabel}` : null}
+              sub={defenseLabel ? `Defence: ${defenseLabel}` : null}
               tone={safetyTone}
             />
           )}

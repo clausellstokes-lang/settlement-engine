@@ -1,5 +1,5 @@
 {
-  "note": "THE GUARD OF THE ONE LIST (tests/lint/oneList.walker.test.js). Each row: a place that holds a retired word of T-49 point 4 today, the unit of the strict pass that cures it, or OUT (a line the pass does not reach) and its printer. It only shrinks.",
+  "note": "THE GUARD OF THE ONE LIST (tests/lint/oneList.walker.test.js). Each row: a place that holds a retired word of T-49 point 4 today, the unit of the strict pass that cures it, or OUT (a line the pass does not reach) and its printer. It only shrinks. THE RULE british RE-AIMED BY THE OWNER'S ORDER (the owner's word of about 17:00 UTC on 2026-12-19, \"British spelling everywhere\"; the chair's ruling of 18:08 UTC, Z-33 point 9): it keeps the -ise forms alone, and its 30 rows of the -our and -re forms left the register, being the one spelling now.",
   "rows": [
     {
       "rule": "customer-support",
@@ -26,14 +26,6 @@
       "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
     },
     {
-      "rule": "british",
-      "file": "src/components/CompendiumPanel.jsx",
-      "text": "Neighbour System",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
       "rule": "tier",
       "file": "src/components/CompendiumPanel.jsx",
       "text": "Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems.",
@@ -50,49 +42,9 @@
       "keeps": "the strict pass, unit C (Create), cures it"
     },
     {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Priorities, stresses, neighbour links, campaigns and names.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
       "rule": "forge-a-draft",
       "file": "src/components/HowToUse.jsx",
       "text": "Forge a draft",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Linking settlements as neighbours",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Link a Neighbouring Settlement",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "A link adds each settlement to the other&rsquo;s neighbour network and gives both NPC contacts and conflicts that suit the relationship type.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "on a saved settlement. The change reaches every linked neighbour&rsquo;s records.",
       "count": 1,
       "unit": "I",
       "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
@@ -109,30 +61,6 @@
       "rule": "tier",
       "file": "src/components/HowToUse.jsx",
       "text": "Size tiers, trade routes, and what each unlocks.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Neighbour System",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename, and export without limit.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.",
       "count": 1,
       "unit": "I",
       "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
@@ -226,14 +154,6 @@
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
     },
     {
-      "rule": "british",
-      "file": "src/components/account/AccountSubscriptionSection.jsx",
-      "text": "unlimited saves and unlimited PDF/JSON export. It also unlocks neighbours and custom content.",
-      "count": 1,
-      "unit": "G",
-      "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it"
-    },
-    {
       "rule": "customer-support",
       "file": "src/components/account/AccountSupportSection.jsx",
       "text": "Customer Support",
@@ -291,14 +211,6 @@
     },
     {
       "rule": "tier",
-      "file": "src/components/compendium/CompendiumGlobalSearch.jsx",
-      "text": "No matches for &ldquo;{…}&rdquo;. Try a tier, archetype, institution, neighbour, route, or stress name.",
-      "count": 1,
-      "unit": "E",
-      "keeps": "the strict pass, unit E (the Compendium’s frame), cures it"
-    },
-    {
-      "rule": "british",
       "file": "src/components/compendium/CompendiumGlobalSearch.jsx",
       "text": "No matches for &ldquo;{…}&rdquo;. Try a tier, archetype, institution, neighbour, route, or stress name.",
       "count": 1,
@@ -435,59 +347,11 @@
     },
     {
       "rule": "british",
-      "file": "src/components/generate/WizardLoadedBanners.jsx",
-      "text": "Neighbour active",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/generate/WizardLoadedBanners.jsx",
-      "text": "Clear neighbour",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it"
-    },
-    {
-      "rule": "british",
       "file": "src/components/home/landingFixture.js",
       "text": "· goal: have the old rights of the house of worship read out and recognised before anyone challenges them.",
       "count": 1,
       "unit": "OUT",
       "keeps": "out of the pass (START-STRICT-PASS A 2): a settlement’s own prose, the landing’s sample"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/howto/AboutManifesto.jsx",
-      "text": "Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty settlements needs an economy, a cast of people with reasons and a history for each, all of it remembered a year later when the party doubles back. Here that work is done and kept true. You set the frame: the terrain, the trade, the pressures, what the settlement cares about. A whole settlement stands inside it, and from then on it is yours. Name it. Regenerate the draft if it does not fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add your own institutions and gods, and link your towns as neighbours.",
-      "count": 1,
-      "unit": "H",
-      "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/howto/AboutManifesto.jsx",
-      "text": "Your slider values, trade route, terrain, stress conditions, forced or excluded institutions, and neighbour relationships are all constraints, and the simulator finds the most internally coherent settlement that satisfies all of them at once. Change one constraint and you get a systematically different settlement.",
-      "count": 1,
-      "unit": "H",
-      "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/howto/AboutManifesto.jsx",
-      "text": "A settlement is shaped by its neighbour before its own institutions are even chosen. A trade partner skews production toward complementary exports; a rival suppresses them; a patron leaves the settlement partly dependent on what the patron demands. Two identical configurations become two different economies depending on who sits next door.",
-      "count": 1,
-      "unit": "H",
-      "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/howto/AboutManifesto.jsx",
-      "text": "Who your neighbour is changes the economy",
-      "count": 1,
-      "unit": "H",
-      "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
     },
     {
       "rule": "tier",
@@ -496,22 +360,6 @@
       "count": 1,
       "unit": "H",
       "keeps": "the strict pass, unit H (About, the Founders, the First hundred, the Roadmap, the feedback dialog and the legal pages’ frames), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/library/LibraryToolbar.jsx",
-      "text": "Has neighbours",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/library/LibraryToolbar.jsx",
-      "text": "Show settlements under siege or besieging a neighbour.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
     },
     {
       "rule": "generate",
@@ -530,22 +378,6 @@
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
     },
     {
-      "rule": "british",
-      "file": "src/components/settlements/BulkActionBar.jsx",
-      "text": "This deletes {…} settlement{…} neighbour links. This cannot be undone. Export a copy first if you want one.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/settlements/LivingWorldGates.jsx",
-      "text": "Faith crosses BETWEEN settlements: a dominant creed spreads along trade, alliance, and war ties into its neighbours. Off: each settlement still grows its own pantheon, but no creed reaches across the borders.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
       "rule": "fork",
       "file": "src/components/settlements/SampleDashboard.jsx",
       "text": "Three samples you can fork into {…}.",
@@ -557,14 +389,6 @@
       "rule": "slot",
       "file": "src/components/settlements/SettlementCard.jsx",
       "text": "Active-save slots are full.",
-      "count": 1,
-      "unit": "F",
-      "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/components/settlements/SettlementCard.jsx",
-      "text": "Deleting it removes its {…} neighbour link{…}. This cannot be undone. Export a copy first if you want one.",
       "count": 1,
       "unit": "F",
       "keeps": "the strict pass, unit F (the Library and the DM Screen), cures it"
@@ -632,14 +456,6 @@
       "count": 1,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.recovery)"
-    },
-    {
-      "rule": "british",
-      "file": "src/copy/en.js",
-      "text": "with a neighbour active",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it (refusals.engineUnsupported)"
     },
     {
       "rule": "try-again-forms",
@@ -712,22 +528,6 @@
       "count": 1,
       "unit": "OUT",
       "keeps": "out of the pass (START-STRICT-PASS A 2): ai.progression: a settlement’s page, the Realm or the map prints it"
-    },
-    {
-      "rule": "british",
-      "file": "src/copy/en.js",
-      "text": "You have made your first mark; the settlements that follow will feel like neighbours to it, not strangers.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it (guidance.notes)"
-    },
-    {
-      "rule": "british",
-      "file": "src/copy/en.js",
-      "text": "Your library has grown past a single page. Try binding two of your settlements as neighbours, and watch their fortunes start to lean on one another.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it (guidance.notes)"
     },
     {
       "rule": "tier",
@@ -946,14 +746,6 @@
       "keeps": "HELD: moments.first_save, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
     },
     {
-      "rule": "british",
-      "file": "src/copy/en.js",
-      "text": "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export.",
-      "count": 1,
-      "unit": "J",
-      "keeps": "HELD: moments.third_save, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
-    },
-    {
       "rule": "narrative-layer",
       "file": "src/copy/en.js",
       "text": "Try the Narrative Layer once, on us.",
@@ -962,28 +754,12 @@
       "keeps": "HELD: moments.welcome_credit, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
     },
     {
-      "rule": "british",
-      "file": "src/copy/en.js",
-      "text": "Five settlements, neighbours linked, dossiers exported. The Founders’ Hall keeps thirty chairs, given by invitation. Ask for one by letter.",
-      "count": 1,
-      "unit": "J",
-      "keeps": "HELD: moments.founder_eligible, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
-    },
-    {
       "rule": "tier",
       "file": "src/copy/en.js",
       "text": "The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle.",
       "count": 1,
       "unit": "B",
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricingPitch.cartographer)"
-    },
-    {
-      "rule": "british",
-      "file": "src/copy/en.js",
-      "text": "binding neighbours…",
-      "count": 1,
-      "unit": "C",
-      "keeps": "the strict pass, unit C (Create), cures it (pipelineSteps.resolveNeighbour)"
     },
     {
       "rule": "slot",
@@ -1058,14 +834,6 @@
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
     },
     {
-      "rule": "british",
-      "file": "src/copy/pricingPage.js",
-      "text": "The living Realm (advance time, neighbours)",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
       "rule": "narrative-layer",
       "file": "src/copy/pricingPage.js",
       "text": "Narrative credits every month",
@@ -1080,14 +848,6 @@
       "count": 1,
       "unit": "B",
       "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it"
-    },
-    {
-      "rule": "british",
-      "file": "src/copy/sectionHelp.js",
-      "text": "The settlement's ties, inside and with its neighbours.",
-      "count": 1,
-      "unit": "I",
-      "keeps": "the strict pass, unit I (the Guide and the small notes), cures it"
     }
   ]
 }
