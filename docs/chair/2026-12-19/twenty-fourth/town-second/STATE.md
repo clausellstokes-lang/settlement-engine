@@ -27,8 +27,9 @@ seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN po
 | TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374391e27908a169a940702a2500d6e03a` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 4 (i): the die on a person's page | `dee0c2a445c8f64bdd138afc0b254b70c0df5d25` | PUSHED |
 | TOWN SECOND 2, the chair's note of 06:57 UTC (AA-11 point 4 (e)): `.tp-warn` loses its side bar and indent, style only | `d4a20432ad3f3cdab1d0134f7f06eecfd079f93a` | PUSHED; READ BY THE CHAIR: IT STANDS |
-| TOWN SECOND 3, (1) the warning's case and picture | `4e78ddb11` | PUSHED (this push) |
-| TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb0` | PUSHED (this push) |
+| TOWN SECOND 3, (1) the warning's case and picture | `4e78ddb116038f96d86980890cfe4a6ddeba8bb0` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb096928ba75a5e8b2c3dd6f48ae35c29e` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (3) STEP 4 (ii) and (iii): the die in the People page's head row and History's sheet head | `d50802d30804c065827077cf1763418f0e57dd15` | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -282,6 +283,23 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   `institution-forger-1440-{old,new}.jpg` ("forger" typed: one row, Village scribe), `trade-empty-1440-{old,new}.jpg`.
 - NEW WORDS (old beside new): "Find an institution" beside "Search institutions"; "Find a trade good" beside "Search trade goods".
 
+## TOWN SECOND 3, (3) STEP 4 (ii) AND (iii): THE DIE IN THE PEOPLE PAGE'S HEAD AND HISTORY'S HEAD: BUILT
+
+- `src/components/new/tabs/NPCsTab.jsx` line 255: `{onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}`;
+  `src/components/new/tabs/HistoryTab.jsx` line 234: `controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />`;
+  one import line each, appended at the file's end. No other line of either file; none moved.
+- RE-AIMED, each with a note: `tests/components/npcRowLockToggle.test.jsx` (the press found by its spoken name; the gated arm also
+  checks that no spoken name stands); `tests/components/sectionRerollBoundary.test.jsx` (the spoken names; its anchor `/Key NPCs/` read
+  without case, as the head prints "key NPCs" on the base: its NPCs arm was red on the base); `tests/components/libraryDetailNoApplyRegenerate.test.js`
+  (the two source lines). The second header comment of `tests/ui/townPagesPersonDice.test.jsx` goes (it described another file's case).
+- PLANT: the tip's two tab files put back: 5 red (the four re-aimed cases and the source case); sha256 equal after.
+- THE SET BY NAME (every case file that mounts either tab, 55 files, 1011 cases): BASE 4 red, AFTER 4 red, THE SAME FOUR BY NAME:
+  `peopleRollProves` (g) (boxes 0 to 63 and 0 to 1), `dossierWordsHold` (its stored record; the same cells moved by the same amounts on
+  both trees), and two of `organicPeopleTowns`. None is this lane's.
+- "Reroll" is now printed nowhere on a settlement's pages (one comment in `TownPersonPage.jsx` holds the word).
+- PICTURES, old beside new, 1440 by 900, scale 2, on a made draft (the roll is drawn there; a saved town's page holds none for its
+  maker, before and after): `pictures/heads/{people,history}-head-1440-{old,new}.jpg`.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -307,6 +325,8 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   `src/components/new/tabs/NPCsTab.jsx` lines 241 and 253 (`<AddMark kind="person" ...>`) and its import, line 284;
   `src/components/new/tabs/EconomicsTab.jsx` line 149 (`<AddMark kind="trade" ...>`), line 329 (`<TradeMarkFold ...>`) and their
   import, line 434. `CrisisTab.jsx` (mine for R2) lost its call.
+- `src/components/new/tabs/HistoryTab.jsx` line 7: `Verb` imported and no longer used since STEP 4 (iii) (a lint warning; the order
+  allowed only the control's line and one import line in that file).
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -337,6 +357,10 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   holds no kit mark; no other road holds a crisis back that the case could stand up).
 - (TOWN SECOND 3, (1)) the warning's case is a browser case (jsdom cannot read the old bar), on "Add an institution", the first row
   with a warning.
+- (TOWN SECOND 3, (3)) the die stands where the word stood: at the People page's head row's end; in History's sheet head, in the
+  head's row of controls under the town's lines (not beside its name: that would take lines of the shared head part). Its 2.75rem
+  target makes the People head about 5 px taller and sets History's drawing about 12 px in from the text's edge.
+- (TOWN SECOND 3, (3)) spoken "Regenerate NPCs" and "Regenerate history" (the chair's words), written in the tab files, not the copy file.
 - (TOWN SECOND 3, (2)) the copy keys `findInstitution` and `findTrade` keep their names.
 - (R1 (f)) "another reader" is held in jsdom alone (a kit that is not the maker's): in the dev server's local mode every signed-in
   face on the same browser storage opens the town as its maker.
@@ -362,15 +386,8 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    never a pull request, never master. One heavy run at a time (vitest `--maxWorkers=3`); browser cases through a scratch
    config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one dev server on 5173, `--mode e2e`).
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
-   `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture and (2) the labels (sections above).
+   `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
-   (3) STEP 4 (ii) AND (iii), A COMMIT OF THEIR OWN: the die (`src/components/townPages/DieMark.jsx`) in place of
-   `src/components/new/tabs/NPCsTab.jsx` line 255 (`{onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}`, the People page's
-   head row) and `src/components/new/tabs/HistoryTab.jsx` line 234 (`controls={onReroll && <Verb onAction={onReroll}>Regenerate</Verb>}`,
-   the sheet head): only those lines and one import line each (files other lanes meet: the fewest lines, none moved); spoken
-   "Regenerate NPCs" and "Regenerate history" (FOR STRIKING); cases that look for the printed word re-aimed to the spoken name with a
-   note. Pictures old beside new at 1440 of both heads. WITH IT, a comment only: the second header comment of
-   `tests/ui/townPagesPersonDice.test.jsx` (it describes the "Add a person" case, not this file) goes.
    (4) T8: at desk width, in the People page's list, the eye mark sits on the end of a long line; the line ends before the marks from
    768 px up; a browser case red first (if the cure needs a file not this lane's, STOP and say which).
    (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
