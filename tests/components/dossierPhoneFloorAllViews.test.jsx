@@ -115,7 +115,7 @@ const SHORT_PANELS = Object.freeze({
   // The chair's ruling of 2026-12-20 (CURES AFTER 19, R7; RUMORS 1 unit 3, 474506ef12): the closed doors' mark is the whole form of the
   // Rumours & News panel on a walk that is not the maker's own saved page. Its 17 characters stopped this walk at that tab from 2026-12-14.
   rumors: { text: 'Under development' },
-  // The War tab is the same closed door's mark (WarTab.jsx, DOORS 26 unit 1) and the same form; the walk reached it only once Rumours & News stood.
+  // STANDS BY THE CHAIR'S RULING (AA-7 point 8 (d), 2026-12-20): a closed door's mark is the whole form of its panel. The War tab prints the same mark (WarTab.jsx, DOORS 26 unit 1); the walk reached it only once Rumours & News stood.
   war: { text: 'Under development' },
   // FOOD-2's viability row (2026-11-03, 'the verdict alone') RETIRED at MERGE-WAVE's GREEN-BASE point (2026-11-08): from the
   // W2 DEF merge point the fixture city's viability tab prints its verdict sentence ("Varaghat can stand, but only …", W2 DEF's
