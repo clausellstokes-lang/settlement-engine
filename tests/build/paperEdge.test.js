@@ -380,7 +380,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   });  // PAPER 6: THE JOINT OF THE BAR AND THE BOX (red in e2e/dossier-bar-box-joint.spec.js (v), a straight row beyond the sheet:
   // at the bar's top, the end of the page layer's 12 px head fade drawn by the head strip 2,048 px long; on the box's side at
   // the bar's foot, the end of the box's top fade, varying with the page's number). The head strip is drawn 128 px long, at
-  // the desk and at a phone; the box's top strip 256 px long, its top band 20 px higher.
+  // the desk and at a phone; the box's top strip 128 px long (PAPER 6, after: 256 left (iv) red on two saved numbers), its top band 20 px higher.
   it('the head strip is drawn short, and the box\'s top strip short with its band raised, so no fade ends on one row', () => {
     const u = unit();
     const desk = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(u)?.[1] || '';
@@ -392,7 +392,66 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     expect(left).toMatch(/\n {4}top: calc\(0px - var\(--wash-box-dt\) - 20px\);\n/);
     expect(right, 'the right side keeps the left\'s top').not.toMatch(/\btop:/);
-    expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
-    expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+    expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+    expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+  });
+  // PAPER 6, unit (3): THE GRAIN under a settlement's page and the box, by the parchment's own tiles placed by the page's number
+  // (the box's apart), the page's layer its own (the scroll measured); the card's two inline grounds give way by one property the
+  // sheet hands, and the tab page's and the section list's surface grounds give way, on a page with its number alone.
+  it('the page\'s layer and the box\'s carry the parchment\'s grain, and the grounds over the page\'s layer give way', () => {
+    const u = unit();
+    const g = u.slice(u.indexOf('PAPER 6, unit (3)'));
+    expect(g).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \{ --dossier-ground-paint: transparent; \}/);
+    expect(g).toMatch(/\.dossier-ground \.oc-surface\.lk-sl,\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \.oc-surface\.lk-page \{ background-color: transparent; \}/);
+    const page = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(g)?.[1] || '';
+    const box = /\.page-wash\[data-paper\] \.lk-dr \{\n( {4}background:[^}]*)\}/.exec(g)?.[1] || '';
+    for (const b of [page, box]) {
+      expect(b).toMatch(/url\('\/textures\/parchment-hair\.png'\)/);
+      expect(b).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
+    }
+    expect(page, 'the page\'s layer its own, so a scroll does not repaint the grain').toMatch(/will-change: transform;/);
+    expect(box, 'the box not a layer of its own (a seam at its side)').not.toMatch(/will-change/);
+    expect(g).not.toMatch(/\.lk-dr(::before)? \{[^}]*will-change/);
+    expect(page).toMatch(/var\(--paper-ot, 0px\) var\(--paper-ol, 0px\)/);
+    expect(box).toMatch(/calc\(1024px - var\(--paper-ot, 0px\)\) calc\(1024px - var\(--paper-ol, 0px\)\)/);
+    expect(g, 'the box\'s own ground stays painted').not.toMatch(/\.lk-dr \{[^}]*transparent/);
+    expect(g, 'the foot band by the border image\'s bottom edge, no fill over the grain').toMatch(/--box-foot-tone: color-mix\(in srgb, var\(--sem-page-bg\) 99%, var\(--oc-ink-body\)\);\n {4}background-color: var\(--box-foot-tone\);\n {4}border-image: linear-gradient\(var\(--box-foot-tone\), var\(--box-foot-tone\)\) 0 0 1 0 \/ 0 0 var\(--wash-box-db\) 0 \/ 0 0 var\(--wash-box-db\) 0;/);
+    expect(g).not.toMatch(/filter\s*:/);
+    const oc = readFileSync(join(OUT_DIR, '..', '..', 'components', 'OutputContainer.jsx'), 'utf8');
+    expect(oc.match(/background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)'/g), 'the card\'s and the tab area\'s grounds').toHaveLength(2);
+    expect(oc).not.toMatch(/background: 'var\(--sem-page-bg\)'/);
+  });
+
+  // PAPER 7, (3c) (the twenty-third chair's order of 17:54 UTC on 2026-12-19): the "Jump to" row, where it stands (a phone, a desk
+  // under 80rem), sat on a flat band of the page tone with straight edges and a hairline under it. Its own ground and its hairline
+  // give way (the hairline's width kept: no box moves); a layer of its own carries the page's paper with its grain, placed apart
+  // from the page's, cut by the strips on all four sides: the sides inward over bands narrower than the row's padding, the top over
+  // 12 px, half past the row and half inside it (shallower reads straight; wholly past it pales the sub tabs' blot; wholly inside
+  // it lets the column's words show through under the header when docked), the foot past it.
+  it('the "Jump to" row takes the page\'s own paper, cut by the strips on every side, its flat ground and hairline gone', () => {
+    const u = unit();
+    const j = u.slice(u.indexOf('PAPER 7, (3c)'));
+    expect(u.indexOf('PAPER 7, (3c)'), 'presence control: the row\'s block').toBeGreaterThan(0);
+    const row = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump \{([^}]*)\}/.exec(j)?.[1] || '';
+    expect(row).toMatch(/background-color: transparent;/);
+    expect(row).toMatch(/border-bottom-color: transparent;/);
+    expect(row, 'the hairline\'s width kept').not.toMatch(/border-bottom(-width)?:\s*0/);
+    const ds = Number(/--jump-ds: (\d+)px;/.exec(row)?.[1]), dt = Number(/--jump-dt: (\d+)px;/.exec(row)?.[1]);
+    const db = Number(/--jump-db: (\d+)px;/.exec(row)?.[1]);
+    expect([ds > 0 && ds < 16, dt >= 12 && dt / 2 < 8, db >= 12], 'the side bands narrower than the row\'s least padding (1rem); the top deep enough to tear, half of it past the row; the foot deep enough to tear').toEqual([true, true, true]);
+    // the layer's rules, read together (its grain in a rule of its own, by the parchment's law: no parchment rule lays a gradient)
+    const layer = [...j.matchAll(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump::before \{([^}]*)\}/g)].map((m) => m[1]).join('');
+    expect(layer).toMatch(/position: absolute;/);
+    expect(layer).toMatch(/z-index: -1;/);
+    expect(layer).toMatch(/top: calc\(0px - var\(--jump-dt\) \/ 2\);/);
+    expect(layer).toMatch(/bottom: calc\(0px - var\(--jump-db\)\);/);
+    expect(layer).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\)\) calc\(2048px - var\(--paper-ol, 0px\)\)/);
+    expect(layer).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
+    expect(layer).toMatch(/var\(--sem-page-bg\);/);
+    expect(layer).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(layer).toMatch(/mask-size: 100% 100%, var\(--jump-ds\) 128px, var\(--jump-ds\) 128px, 128px var\(--jump-dt\), 128px var\(--jump-db\);/);
+    expect(layer).toMatch(/calc\(2048px - var\(--paper-ol\)\)/);
+    expect(layer).toMatch(/mask-composite: subtract, add, add, add, add;/);
+    expect(j).not.toMatch(/filter\s*:/);
   });
 });

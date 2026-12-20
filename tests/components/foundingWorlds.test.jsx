@@ -104,7 +104,9 @@ describe('FoundingWorlds', () => {
 });
 
 describe('FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08)', () => {
-  const faces = () => screen.getAllByRole('button', { name: /^Forge your own / }).map((b) => b.style.getPropertyValue('--sf-btn-bg'));
+  // RE-AIMED (CURES AFTER 18, unit (R18)): the blot's ink is read from `--blot-ink`; the box's own fill is empty at
+  // first paint by `f06cdb496a` (BLOT EACH 1 (B1), the owner's words of 2026-12-19: no button shows its box).
+  const faces = () => screen.getAllByRole('button', { name: /^Forge your own / }).map((b) => b.style.getPropertyValue('--blot-ink'));
   test('/create (no prop): the three Visit buttons stay the gold primary', async () => {
     installMatchMedia();
     const FoundingWorlds = await load();

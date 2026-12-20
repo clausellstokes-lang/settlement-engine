@@ -133,7 +133,7 @@ describe('the event composer while the custom content page is closed', () => {
     cleanup();
     render(<EventComposer />);
     pickType('APPLY_STRESSOR');
-    fireEvent.click(screen.getByText(/Add from catalog/));
+    fireEvent.click(screen.getByText(/Add from catalogue/));
     expect(filterPills()).toEqual(['All', 'Settlement', 'Campaign']);
   });
 
@@ -170,11 +170,12 @@ describe('the event composer while the custom content page is closed', () => {
     expect(o.stressors).toEqual(['The Grey Murrain']);
     cleanup();
     expect(fieldText('ADD_FACTION')).toContain('Every catalogued power is already present. Author a new one in your Compendium and it appears here.');
-    expect(fieldText('APPLY_STRESSOR')).toContain('Pick from the full catalog (incl. custom)');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(fieldText('APPLY_STRESSOR')).toContain('Pick from the full catalogue (incl. custom)');
     cleanup();
     render(<EventComposer />);
     pickType('APPLY_STRESSOR');
-    fireEvent.click(screen.getByText(/Add from catalog/));
+    fireEvent.click(screen.getByText(/Add from catalogue/));
     expect(filterPills()).toEqual(['All', 'Settlement', 'Campaign', 'Custom']);
   });
 });

@@ -6,7 +6,7 @@
 import { sentences, lineMarked, cardAt, entryAt, MARK_LEAD } from './pageB.mjs';
 
 // the history tells of the past (precision draw 2: "drew more pilgrims" 38 years ago is no claim of today)
-const SKIP_TABS = /^(Summary\/Plot Hooks|World\/Rumors & News|World\/History|Notes\/)/;
+const SKIP_TABS = /^(Summary\/Plot Hooks|World\/Rumours & News|World\/History|Notes\/)/;
 // a sentence that speaks of the crisis or of before it is the crisis's own account, not an ordinary-times claim
 export const SELF_AWARE = /\b(siege|besieg|famine|war\b|the army|armies|before the|used to|no longer|until the\b|cut off|stopped|nothing comes|remember|could bring|would bring|might bring|supplements? (mundane )?(treatment|medicine)|no (camels|caravans?|traders?|pilgrims?) )/i;
 

@@ -70,7 +70,7 @@ const SECTION_LOOK = {
   living:       { label:'Living world',     Icon: Globe },
   stress:       { label:'Stress and stability',           Icon: AlertTriangle },
   calamity:     { label:'Calamity',         Icon: AlertTriangle },
-  neighbour:    { label:'Neighbors', Icon: Link2 },
+  neighbour:    { label:'Neighbours', Icon: Link2 },
   az:           { label:'A–Z index',        Icon: List },
   custom:       { label:'Custom content', Icon: Sparkles },
 };

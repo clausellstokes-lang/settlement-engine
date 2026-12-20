@@ -283,7 +283,7 @@ function validateDefinitionsAndRevisions(ledger) {
       && artifactAdmission.ok === false
     ) {
       throw new TypeError(
-        'Archive reviewed artifact failed exact schema admission.',
+        'Archive reviewed artefact failed exact schema admission.',
       );
     }
     const contentHash = isReviewedDerivedContentCategory(revision.category)

@@ -591,7 +591,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
-    { id:'rumors', label:'Rumors & News' },
+    { id:'rumors', label:'Rumours & News' },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
@@ -883,7 +883,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--sem-page-bg)', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
+      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--dossier-ground-paint, var(--sem-page-bg))', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
@@ -941,7 +941,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
           tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
-        <div style={{ position: 'relative', minHeight: 300, background: 'var(--sem-page-bg)' }}>
+        <div style={{ position: 'relative', minHeight: 300, background: 'var(--dossier-ground-paint, var(--sem-page-bg))' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
               Banner targeting:
                 • Thesis (identity-level prose) lives only on Summary & Overview —

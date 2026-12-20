@@ -48,8 +48,14 @@ const settle = async (page) => {
 };
 // RE-AIMED BY CURES REDS 1 (X-4 point 2 (f), BOX FOLDS 1): the shut ribbon left; the box folds by its two parts, each by its own head
 // line. "Hidden" is both parts folded, each by its own line; one press of each opens them again.
+// RE-AIMED (EDIT TABS 8, the owner's order of about 07:45 UTC: "Edit" left the bookmark; a free maker's saved page draws no actions
+// part): a part is pressed by its head where it is drawn; the first case pins which face draws an actions part.
 const press = async (page) => {
-  for (const part of ['sections', 'actions']) await page.locator(`aside.lk-dr details[data-part="${part}"] > summary`).click();
+  for (const part of ['sections', 'actions']) {
+    const head = page.locator(`aside.lk-dr details[data-part="${part}"] > summary`);
+    if (part === 'actions' && await head.count() === 0) continue;
+    await head.click();
+  }
   await page.evaluate(() => document.activeElement?.blur());
   await page.waitForTimeout(350);
 };
@@ -176,6 +182,9 @@ test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 
     const faults = [];
     for (const face of ['made', 'saved']) {
       if (face === 'saved') await toSaved(page);
+      // RE-AIMED (EDIT TABS 8, the owner's order of about 07:45 UTC): the made draft draws its actions part; a free maker's saved page
+      // draws none.
+      await expect(page.locator('aside.lk-dr details[data-part="actions"]'), `${face}: the actions part`).toHaveCount(face === 'made' ? 1 : 0);
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {
         await page.setViewportSize({ width: w, height: h });
         faults.push(...await oneSpotFaults(page, `${face} ${w}x${h}`));

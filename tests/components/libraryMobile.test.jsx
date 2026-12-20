@@ -24,6 +24,7 @@ import { describe, test, expect, afterEach, beforeAll, afterAll, vi } from 'vite
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import LibraryToolbar from '../../src/components/library/LibraryToolbar.jsx';
 import BulkActionBar from '../../src/components/settlements/BulkActionBar.jsx';
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), launchControlsShown: () => true })); // the launch-locked controls drawn (the owner's word of 2026-12-18; CURES AFTER 17, (33))
 
 // ── matchMedia width shim ─────────────────────────────────────────────────────
 const ORIGINAL_INNER_WIDTH = window.innerWidth;
@@ -88,14 +89,15 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     const panel = screen.getByTestId('library-filter-panel');
     expect(panel).toBeTruthy();
     // A secondary chip is present once the inline disclosure is open.
-    expect(screen.getByRole('button', { name: 'Has neighbors' })).toBeTruthy();
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(screen.getByRole('button', { name: 'Has neighbours' })).toBeTruthy();
   });
 
   test('mobile: Filters is a sheet trigger; chips are hidden until opened', () => {
     setViewportWidth(360);
     render(<LibraryToolbar {...toolbarProps()} />);
     // Search + Sort + a Filters trigger; the secondary chips are NOT yet mounted.
-    expect(screen.queryByRole('button', { name: 'Has neighbors' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Has neighbours' })).toBeNull();
     expect(screen.queryByTestId('library-filter-panel')).toBeNull();
     const trigger = screen.getByRole('button', { name: /Filters/i });
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');

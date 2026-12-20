@@ -313,7 +313,7 @@ export function StressTab({ search='' }) {
   const list = stresses.length > 0 ? stresses : [
     { label:'Famine', description:'Food supply failure. Grain exports collapse. Safety degrades.' },
     { label:'Plague', description:'Disease active. Population loss. Social trust collapsed.' },
-    { label:'Siege', description:'Military encirclement. Imports cut. All resources redirected to defense.' },
+    { label:'Siege', description:'Military encirclement. Imports cut. All resources redirected to defence.' },
     { label:'Political Fracture', description:'Governance contested. Multiple powers claim legitimacy.' },
   ];
   const q = String(search || '').trim().toLowerCase();
@@ -369,7 +369,7 @@ export function StressTab({ search='' }) {
 // page showed before its rebuild: a relationship by its label or effect (the typed string as given) and by its printed
 // text (the string trimmed), as the section's own filter and the panel's in-place filter kept it; a system by its
 // printed text; a class's head and lead shown when a row shows or they hold the string.
-const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbor's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.";
+const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbour's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.";
 const CROSS_HEAD = 'Between linked settlements';
 const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
 export function NeighbourTab({ search='' }) {

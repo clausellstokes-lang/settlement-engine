@@ -32,7 +32,7 @@ export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? `${VINTAGE_OPEN.s
 
 /** @type {Readonly<Record<string, string>>} */
 export const SECTION_HELP = Object.freeze({
-  systemsHealth: `Safety, viability and defense. ${SYSTEMS_HEALTH_VINTAGE}`,
+  systemsHealth: `Safety, viability and defence. ${SYSTEMS_HEALTH_VINTAGE}`,
   tensions: 'Who is at odds with whom, and how badly.',
   foundations: 'What is holding up and what is under strain.',
   // One line with the Realm closed or open (the owner's word of 2026-12-13, N-90 point 3 (a)): the sentence about the

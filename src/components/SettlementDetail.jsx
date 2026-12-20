@@ -604,7 +604,7 @@ export default function SettlementDetail({
       <Surface className="lk-page lk-edit-panel">
         <p className="lk-edit-toggle">
           <Verb onAction={()=>setLinking(v=>!v)} pressed={linking} id="edit-link-neighbour">
-            Link a Neighboring Settlement <span className="lk-edit-hint">{linking?'Cancel':'Connect to another saved settlement'}</span>
+            Link a Neighbouring Settlement <span className="lk-edit-hint">{linking?'Cancel':'Connect to another saved settlement'}</span>
           </Verb>
         </p>
         {linking&&<LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/>}

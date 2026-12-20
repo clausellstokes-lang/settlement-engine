@@ -124,9 +124,10 @@ export const ROWS = [
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
   // a copy today (Account, Data and privacy, "Export data").
-  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', "? `Its ${s.settlement.neighbourNetwork.length} neighbor links go with it. This cannot be undone.`"],
+  // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', "? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`"],
   ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', "'This settlement will be gone for good.", ": 'This cannot be undone.'}"],
-  ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', "details={selectedCount === 1 ? 'Its neighbor links go with it. This cannot be undone.' : 'Their neighbor links go with them. This cannot be undone.'}"],
+  ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', "details={selectedCount === 1 ? 'Its neighbour links go with it. This cannot be undone.' : 'Their neighbour links go with them. This cannot be undone.'}"],
   // L11 (ruled by message): the clerk's affordance is withheld; the panel renders it only behind the constant.
   ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{TABLE_CLERK_OFFERED && <TableClerkAffordance'],
   ['BY-MESSAGE', 'L11', 'src/lib/tableClerkOffered.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
@@ -273,7 +274,8 @@ export const ROWS = [
   ['PLAIN-REST-1', '2800', 'src/components/founders/ChairDrawer.jsx', 'The chair speaks for itself.', 'This founder has not written a line for their plate.'],
   ['PLAIN-REST-1', '2809', 'src/components/founders/FirstHundredPage.jsx', 'while the world was still being built.</p>', null],
   ['PLAIN-REST-1', '2810', 'src/components/founders/FirstHundredPage.jsx', 'These are ours.', null],
-  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you. It grants no chair and no license.'],
+  // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): licence, the noun, in its British form.
+  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you. It grants no chair and no licence.'],
   ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are separate:'],
   ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'remaining: {remaining}.'],
   ['PLAIN-REST-1', '2822', 'src/components/founders/FoundersHallPage.jsx', 'could carry itself.', null],
@@ -318,7 +320,10 @@ export const HAND_BANKED = {
     // PLAIN REST 1, unit 5: re-keyed by identity from 6b4073c49958532e (D6's "... to show it here." cut).
     ['src/components/screen/DmScreen.jsx', 'house: library', '07912b09d91c0faf'],
     ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
-    ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '78021194a1fc27e8'],
+    // RE-PINNED (the chair's ruling of 16:16 UTC on 2026-12-19): from 78021194a1fc27e8; the line drawn now, "This
+    // cannot be undone. {expected} stays in your Library, marked destroyed.", was written by `e474954e03` (STRICT F 1,
+    // the Library's and the DM Screen's words built by the table), by `git log -S` on merge 18 `2836fee819a9`.
+    ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '7868c9ed2bf0df25'],
     // RULED-10 A21: the old row 6f68372971ffaad1 ("... draft save in your library.") left by --shrink.
     ['src/components/surveyor/ConstructionPanel.jsx', 'house: library', 'cc9d4df179c1b3ac'],
   ],
