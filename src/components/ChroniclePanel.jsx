@@ -318,12 +318,12 @@ function EntryCard({ entry, onOpen }) {
   const thesisText = entry.thesis || entry.summaryText || '(no thesis captured)';
 
   return (
+    // ON THE PAPER (CARDS 3, AA-9 point 4; the record's form, the chair's ruling of 06:56 UTC): the page's own entry,
+    // parted from the next by the kit's hairline above it (the kit's `.lk-entry` rule and padding); no ground, no box, no
+    // side bar. The reason's colour stays on its chip.
     <div style={{
-      padding: '10px 12px',
-      background: CARD,
-      border: `1px solid ${BORDER}`,
-      borderLeft: `3px solid ${meta.color}`,
-      marginBottom: 8,
+      padding: '0.7rem 0 0.75rem',
+      borderTop: `1px solid ${OINK.hairline}`,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
         <Chip color={meta.color} Icon={meta.Icon}>{meta.label}</Chip>

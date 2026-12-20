@@ -537,3 +537,22 @@ colour) and stands in the kit's Quotation (`blockquote.lk-quote`, its 2rem inden
 - THE PIN NOW: live, to build: 9 lines in 8 files, of which (e) has ChroniclePanel's entry card left; the other 7 files are
   read as (f) (DossierActionBand, DeityAssignmentPanel, AiAnalystPanel 2, InterviewPanel 2, PipelineRail,
   UnaffiliatesSection) or not a card (ChairPlate) or the pop-ups' measure (ChairDrawer).
+
+(e) THE CHRONICLE'S ENTRY, A RECORD (done, this push): `ChroniclePanel.jsx`'s entry card (the opened log, Edit mode) loses
+its ground (`CARD`), its box and its side bar (the reason's colour) and takes the page's own entry form: the kit's hairline
+above and the kit's `.lk-entry` padding (`0.7rem 0 0.75rem`); no gap between entries but the rule. Chips, time, trigger,
+thesis and "Read full" unchanged. The file is now off the pin (0 side-bar lines).
+- CASES: the pin (red first) and `tests/ui/chronicleEntryRecordOnPaper.test.jsx` (red first: a ground); green after. PLANT:
+  a side bar put back reds both; taken out, sha256 equal. Places' cases (`chronicleTriggerNoticeOnPaper`,
+  `chronicleSnapshotShape`, `chronicleLookMount`, `contrast`, `deepCraftKillList`, `boxedPanels`): 126, red only
+  `deepCraftKillList` borderRadius and boxShadow, as on the base.
+- WALKED on ONE town (Xochiac), hot swap. The entry's first letter: x 54 old, 39 new (the record starts at the log's own
+  edge). Everything below the log rises about 5 px (the card's 8 px gap and its two borders go, the hairline comes). PICTURE:
+  `pictures/12-chronicle-entry-1440-old-beside-new.png`.
+- LISTED, NOT BUILT (no side bar, on a page touched): the chronicle log's own frame (a 1 px border round the collapsible,
+  "earned" by its click target per its comment) and its opened ground (`#FAF8F4`); the entry pop-up itself (to the pop-ups'
+  measure).
+- CHOICES, FOR STRIKING: the record's words start at the log's edge (old: 15 px in); the reason's colour stays on its chip
+  alone.
+- (e) IS DONE. NEXT: the edit-mode walk with the pop-ups' measure (A MEASURE, NO BUILD; ONE message with pictures; END THE
+  TURN), then (f).
