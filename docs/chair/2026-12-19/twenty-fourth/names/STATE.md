@@ -42,6 +42,9 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   Brittonic block that does not yet exist (the Celtic-inspired row has no blocks); the Latin "augusta" and "iulii" carry
   an emperor's and a famous family's name; the Steppe clan names stand on one encyclopaedia page tagged for original
   research.
+- THE CHAIR'S RULING OF 21:36 UTC: THE CELTIC POOL IS SPLIT into a Gaelic block and a Brittonic (Welsh) block, one
+  people a town, each with its own names and its own town-name halves (ROWS-1b's Gaelic and Welsh halves); built WITH
+  THE WIRING, after the owner's word on the lists, not before. Named in OWNER-NAMES.md under the Celtic section.
 - THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b, then in the units the chair names.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
