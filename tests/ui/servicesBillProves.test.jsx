@@ -27,6 +27,7 @@ import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/d
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../src/domain/dossier/entityLinks.js';
 import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
+import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import { servicesOf } from '../../src/components/new/tabs/servicesView.js';
 import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
@@ -102,11 +103,21 @@ async function mount(el, rec, voices) {
 
 
 
-/** Type into the search field of a mounted page. */
-async function typeSearch(c, text) {
-  const field = c.querySelector('input[aria-label="Search services"]');
-  if (!field) return; // a town with no service prints no field, on either side
-  await act(async () => { fireEvent.change(field, { target: { value: text } }); });
+/**
+ * THE SEARCH TYPED, SINCE THE PAGE'S OWN FIELD LEFT (the owner's word of 02:22 UTC on 2026-12-20, AA-8 point 6: the search at
+ * the top is the dossier's only one). A found service is drawn among the dossier's results by the page's own piece; the
+ * arms that typed into the page's field read those found forms instead: for the names of the page's own rows (at most
+ * twelve), each query's results with every group's rest drawn by its press, handed to `read` and unmounted.
+ */
+const SERVICES_TAB = [{ id: 'services', label: 'Services' }];
+async function eachFound(rec, { props, voices, audience }, read, wrap = (el) => el) {
+  const names = [...new Set(Object.values(servicesOf(rec, rec.availableServices, audience) || {}).flat().map((r) => r?.name).filter(Boolean))].slice(0, 12);
+  for (const q of names) {
+    const view = await mount(wrap(<DossierSearchResults settlement={rec} query={q} tabs={SERVICES_TAB} publicDossier={props.publicDossier} playerView={props.playerView} onOpenTab={() => {}} />), rec, voices);
+    for (const more of [...view.container.querySelectorAll('.lk-chrome-more button')]) await act(async () => { fireEvent.click(more); });
+    read(view.container, q);
+    view.unmount();
+  }
 }
 
 
@@ -276,7 +287,8 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
     await ready();
     for (const t of FIXTURE_TOWNS) {
       const T = born(t.settType, t.seed);
-      for (const [state, { project, props, voices }] of Object.entries(STATES)) {
+      for (const [state, st] of Object.entries(STATES)) {
+        const { project, props, voices } = st;
         const rec = project(T);
         const live = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(live.container);
@@ -286,9 +298,13 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
         await openEverything(view.container);
         now[`${t.seed} / ${state}`] = devicesOf(view.container);
         tells[`${t.seed} / ${state}`] = tellsOf(view.container);
-        // the search typed: the clear control stands, its mark drawn by the sheet (it stays no box and no pill)
-        await typeSearch(view.container, 'a');
-        typed[`${t.seed} / ${state}`] = { cell: devicesOf(view.container), tells: tellsOf(view.container), clear: view.container.querySelectorAll('.lk-services-clear').length };
+        // the page at rest draws no field and no clear control of its own (the owner's word of 02:22 UTC)
+        const own = view.container.querySelectorAll('input, .lk-services-clear').length;
+        cleanup();
+        // the search typed: each found service as the one search draws it, no box, stripe, pill or bar (as the field's were)
+        const found = [];
+        await eachFound(rec, st, (c) => { if (c.querySelector('[data-search-object="service"]')) found.push({ cell: devicesOf(c), tells: tellsOf(c) }); });
+        typed[`${t.seed} / ${state}`] = { found, own };
         cleanup();
       }
     }
@@ -313,9 +329,12 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
     }
     expect(FEIGNED_CAPS).toEqual(expect.arrayContaining(['lk-entry__key', 'lk-word']));
     expect(liveLink['look-city / owner'], 'NON-VACUITY: the city\'s owner page opens its providers\' cards').toBeGreaterThan(0);
-    for (const [at, { cell, tells: k, clear }] of Object.entries(typed)) {
-      if (clear !== 1) left.push(`${at}, the search typed: ${clear} clear control(s)`);
-      if (cell[0] || cell[1] || cell[3] || cell[4] || k.pictographs || k.rounded || k.shadowed || k.otherRules) left.push(`${at}, the search typed: boxes ${cell[0]} stripes ${cell[1]} pills ${cell[3]} bars ${cell[4]} ${JSON.stringify(k)}`);
+    for (const [at, { found, own }] of Object.entries(typed)) {
+      if (own !== 0) left.push(`${at}: the page draws ${own} field or clear control(s) of its own`);
+      if (!found.length) left.push(`${at}, the search typed: NOT VACUOUS: no service found`);
+      for (const { cell, tells: k } of found) {
+        if (cell[0] || cell[1] || cell[3] || cell[4] || k.pictographs || k.rounded || k.shadowed || k.otherRules) left.push(`${at}, the search typed: boxes ${cell[0]} stripes ${cell[1]} pills ${cell[3]} bars ${cell[4]} ${JSON.stringify(k)}`);
+      }
     }
     expect(left).toEqual([]);
   });
@@ -370,7 +389,8 @@ describe('(h) EVERY NAME A LINK: a link to a service lands on that service\'s ow
  * THE LINK'S FORM (the chair's E-28 point 6): on a rebuilt tab a name that is a link is drawn as the kit draws a link, in
  * the colour and weight of the words it stands in with the kit's hairline underline, never in the old link's form.
  * Mounted as the app mounts the tab (the dossier's entity index provided, so a desk line's mention resolves to the live
- * link), on the owner's page and on a players' page at rest, every fold open and with the search typed: every live link
+ * link), on the owner's page and on a players' page at rest, every fold open, and with the search typed (its found services
+ * as the dossier's one search draws them, the page's own field gone on the owner's word of 02:22 UTC): every live link
  * the bill draws (a provider's house, a mention in a desk line) reads the look's constant as its own style. No link is
  * exempt (E-38 point 6).
  */
@@ -389,15 +409,19 @@ describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link
     await ready();
     for (const t of FIXTURE_TOWNS) {
       const T = born(t.settType, t.seed);
-      for (const [state, { project, props, voices }] of Object.entries(STATES)) {
+      for (const [state, st] of Object.entries(STATES)) {
+        const { project, props, voices } = st;
         const rec = project(T);
         const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{page(ServicesTab, rec, props)}</AsTheApp>, rec, voices);
         await openEverything(view.container);
         const open = offForm(view.container);
         const desk = view.container.querySelectorAll('.lk-services-desk button[data-entity-type]').length;
-        await typeSearch(view.container, 'a');
-        const typed = offForm(view.container);
-        now[`${t.seed} / ${state}`] = { links: open.links + typed.links, desk, off: [...open.off, ...typed.off] };
+        cleanup();
+        // the search typed: the links of each found service as the one search draws it (the page's own field left, 02:22 UTC)
+        const typed = { links: 0, off: [] };
+        await eachFound(rec, st, (c) => { const o = offForm(c); typed.links += o.links; typed.off.push(...o.off); },
+          (el) => <AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{el}</AsTheApp>);
+        now[`${t.seed} / ${state}`] = { links: open.links + typed.links, typedLinks: typed.links, desk, off: [...open.off, ...typed.off] };
         cleanup();
       }
     }
@@ -405,6 +429,7 @@ describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link
   test('each link in the colour and weight of its words, with the hairline underline', () => {
     expect(now['look-city / owner'].links, 'NON-VACUITY: the city\'s providers draw the live links').toBeGreaterThan(100);
     expect(now['look-city / players stamped at rest'].links).toBeGreaterThan(50);
+    expect(now['look-city / owner'].typedLinks, 'NON-VACUITY: the found services draw the live links').toBeGreaterThan(0);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
   });
 });
