@@ -313,7 +313,7 @@ function Verbs({ acts, place, asks = true }) {
         };
         return (
           <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
-            {a.ask ? (asks ? <InPlaceQuestion {...a.ask} restoreId={line.id} /> : null) : a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
+            {a.ask ? (asks ? (() => { const { key, ...q } = a.ask; return <InPlaceQuestion key={key ?? 'q'} {...q} restoreId={line.id} />; })() : null) : a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
           </li>
         );
       })}
@@ -353,6 +353,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   // THE CONFIRM, as the live panel holds it.
   const [confirmRegen, setConfirmRegen] = useState(false);
+  // THE MONEY'S QUESTION BELONGS TO ITS TOWN (the chair's cure 3 of 21:17 UTC on 2026-12-20): handed another town, it is put away
+  const [regenFor, setRegenFor] = useState(save?.id ?? null);
+  if ((save?.id ?? null) !== regenFor) { setRegenFor(save?.id ?? null); if (confirmRegen) setConfirmRegen(false); }
   const owner = !!save && !!handlers;
   const railHandlers = owner && handlers.onRegenerateAi
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
@@ -463,8 +466,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
   const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
   // A QUESTION ASKED (POP-UPS 1, unit (2)) is shown where it stands: the actions unfolded, the row's menu opened.
-  const asking = acts.some((a) => a.ask);
-  useLayoutEffect(() => { if (!asking) return; showBox(); if (box === false) showMenu(); }, [asking, box, showBox, showMenu]);
+  // EACH HELD MOVE BY ITS OWN KEY (the chair's cure 1): a question asked again (another Back, another site move) opens them again.
+  const asked = acts.find((a) => a.ask)?.ask;
+  const askKey = asked ? (asked.key ?? 'q') : null;
+  useLayoutEffect(() => { if (askKey == null) return; showBox(); if (box === false) showMenu(); }, [askKey, box, showBox, showMenu]);
   // A PRESS: that part folded or opened, the other as it stands; the sheet does not move (THE EQUAL BANDS).
   const pressOf = (/** @type {'sections' | 'actions'} */ part) => (e) => {
     e.preventDefault();

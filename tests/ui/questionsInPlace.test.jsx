@@ -106,3 +106,109 @@ describe('a page\'s handed line asks in its place (useHandRailActions with `ask`
     expect(onDiscard).toHaveBeenCalledTimes(1);
   });
 });
+
+/**
+ * THE CHAIR'S SECOND READ OF 5125390a (21:17 UTC on 2026-12-20), cures 1 to 4: the reader's probes A1, A2, M and C turned into
+ * cases on the real editing page (editKit/EditingPage.jsx) inside the real bookmark, and on the real rail.
+ *   A1 / A2: every Back and every site move while the question stands opens "Actions" again and puts the mark on its first answer
+ *            again, though the question was already standing (the part folded between, the mark moved away);
+ *   M:       a save in flight closes the page only if the page still stands on its own part; while it is in flight the leave
+ *            question cannot be answered "Discard and go back";
+ *   C:       a "Regenerate the narrative?" raised on one town is gone when the bookmark is handed another town.
+ */
+describe('the cures of the chair\'s second read (1 to 4)', () => {
+  const FLOOD = 'card:event:event.the-long-flood';
+  const QUARREL = 'card:event:event.the-toll-quarrel';
+  let hold = { kit: null };
+  async function loadKit() {
+    const { EditKitContext } = await import('../../src/components/editKit/EditKitContext.jsx');
+    const { useEditKitState } = await import('../../src/components/editKit/editKitState.js');
+    const { default: EditingPage } = await import('../../src/components/editKit/EditingPage.jsx');
+    const { HistoryTab } = await import('../../src/components/new/tabs/HistoryTab.jsx');
+    const { editKitTown } = await import('../fixtures/editKitTown.js');
+    return { EditKitContext, useEditKitState, EditingPage, HistoryTab, editKitTown };
+  }
+  async function openFlood(saveEdits) {
+    const { EditKitContext, useEditKitState, EditingPage, HistoryTab, editKitTown } = await loadKit();
+    function Harness() {
+      const record = React.useMemo(() => editKitTown(), []);
+      const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits: [], record,
+        saveEdits: saveEdits || vi.fn(async (_id, part, entries) => entries.map((e) => ({ part, ...e }))), updateSavedSettlement: vi.fn() });
+      React.useEffect(() => { if (!kit.editing) kit.toggleEditing(); }, [kit]);
+      hold.kit = kit;
+      return (
+        <EditKitContext.Provider value={kit}>
+          <DossierRail name="History" settlement={record} visit={{ acts: [], few: true }}>
+            {kit.openAddress ? <EditingPage address={kit.openAddress} /> : <HistoryTab settlement={record} narrativeNote={null} />}
+          </DossierRail>
+        </EditKitContext.Provider>
+      );
+    }
+    const utils = await mount(<Harness />);
+    await act(async () => { fireEvent.click(screen.getByLabelText('Edit The Long Flood')); });
+    const field = (name) => screen.getByRole('textbox', { name });
+    await act(async () => { const el = field('Description'); el.innerHTML = 'A month of water.'; fireEvent.input(el); });
+    return { ...utils, field };
+  }
+  const question = () => rail().querySelector('[data-question]');
+  const actionsOpen = () => rail().querySelector('details[data-part="actions"]').open;
+  const foldActions = async () => { await act(async () => { fireEvent.click(rail().querySelector('details[data-part="actions"] > summary')); }); };
+  const back = async () => { await act(async () => { window.dispatchEvent(new PopStateEvent('popstate', { state: null })); await new Promise((r) => setTimeout(r, 30)); }); };
+  afterEach(() => { window.history.replaceState(null, '', '/'); hold = { kit: null }; });
+
+  test('A1: Back while the question stands opens "Actions" again and puts the mark on "Keep editing" again', async () => {
+    const { field } = await openFlood();
+    await back();
+    expect(question(), 'Back with a change asks').toBeTruthy();
+    expect(document.activeElement?.textContent).toBe('Keep editing');
+    await foldActions();
+    expect(actionsOpen(), 'the part folded').toBe(false);
+    field('Name').focus();
+    await back();
+    expect(question(), 'still asked').toBeTruthy();
+    expect(actionsOpen(), 'Back opened "Actions" again').toBe(true);
+    expect(document.activeElement?.textContent, 'the mark on the first answer again').toBe('Keep editing');
+  });
+
+  test('A2: a site move while the question stands does the same', async () => {
+    const { navigate } = await import('../../src/hooks/useRoute.js');
+    const { field } = await openFlood();
+    await act(async () => { navigate('settlements'); await new Promise((r) => setTimeout(r, 30)); });
+    expect(question(), 'a site move with a change asks').toBeTruthy();
+    await foldActions();
+    field('Name').focus();
+    await act(async () => { navigate('compendium'); await new Promise((r) => setTimeout(r, 30)); });
+    expect(actionsOpen(), 'the move opened "Actions" again').toBe(true);
+    expect(document.activeElement?.textContent, 'the mark on the first answer again').toBe('Keep editing');
+  });
+
+  test('M: a save in flight cannot be discarded under it, and does not close a page standing on another part', async () => {
+    let finish;
+    const saveEdits = vi.fn(() => new Promise((r) => { finish = r; }));
+    await openFlood(saveEdits);
+    await back();
+    expect(question()).toBeTruthy();
+    await act(async () => { fireEvent.click(within(rail()).getByRole('button', { name: 'Save' })); });
+    const discard = within(rail()).queryByRole('button', { name: 'Discard and go back' });
+    expect(!discard || discard.disabled, '"Discard and go back" cannot be pressed while the save runs').toBe(true);
+    await act(async () => { hold.kit.openPart(QUARREL); });
+    expect(hold.kit.openAddress).toBe(QUARREL);
+    await act(async () => { finish([{ part: FLOOD, field: ['description'], html: 'A month of water.', font: 'lora', size: 'body', ink: 'ink' }]); await new Promise((r) => setTimeout(r, 30)); });
+    expect(hold.kit.openAddress, 'the save of the first part leaves the second part\'s page standing').toBe(QUARREL);
+  });
+
+  test('C: "Regenerate the narrative?" raised on one town is gone when the bookmark is handed another', async () => {
+    useStore.setState({ phase: 'draft', eventLog: [], aiSettlement: { narrated: true }, aiDailyLife: null, aiLoading: false,
+      aiRegenerating: false, isElevated: () => false, canExport: () => true, dossierEntitlements: {} });
+    const h = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
+    const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
+    const draw = (save) => <DossierRail name="Hand" settlement={TOWN} save={save} handlers={h} canEdit><div className="lk-page" /></DossierRail>;
+    const { rerender } = await mount(draw({ id: 'town-a', name: 'Dunham', aiData: {} }));
+    const line = within(rail()).getAllByRole('button').find((b) => /^Narrate again/.test(b.textContent));
+    await act(async () => { fireEvent.click(line); });
+    expect(question(), 'asked on the first town').toBeTruthy();
+    await act(async () => { rerender(draw({ id: 'town-b', name: 'Ashford', aiData: {} })); });
+    expect(question(), 'not asked on the second town').toBeNull();
+    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+  });
+});

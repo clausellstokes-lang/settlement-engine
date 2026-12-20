@@ -92,3 +92,33 @@ for (const viewport of [DESK, TABLET]) {
     await expect(where.getByRole('button', { name: /^Narrate again/ })).toBeVisible();
   });
 }
+
+// THE CHAIR'S CURE 1 (its second read of 5125390a, 21:17 UTC on 2026-12-20; cure 4's browser case): "Actions" folded through the
+// device's memory (`sf:dossier:folds`), Back with a change shows the question with the mark on "Keep editing"; folded again and
+// Back again, the question is shown and takes the mark again.
+test('at 1440 by 900, "Actions" folded: every Back opens it again and puts the mark on "Keep editing"', async ({ page }) => {
+  test.setTimeout(240_000);
+  await forgeAndKeep(page, DESK);
+  await page.evaluate(() => localStorage.setItem('sf:dossier:folds', 'actions'));
+  await page.reload();
+  await expect(page.locator('button.ek-mark--quill').filter({ visible: true }).first(), 'positive control: the maker\'s page with its quills').toBeVisible({ timeout: 30_000 });
+  await page.locator('button.ek-mark--quill').filter({ visible: true }).first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-edit-kit-page]')).toBeVisible({ timeout: 15_000 });
+  const field = page.locator('[data-edit-kit-page] [contenteditable="true"]').first();
+  await field.click();
+  await page.keyboard.type(' changed');
+  // the editing page's Save and Cancel are the actions now; "Actions" stands folded by the device's memory
+  const head = page.locator('aside.lk-dr details[data-part="actions"]');
+  await expect(head, 'positive control: "Actions" folded by the device\'s memory').toHaveJSProperty('open', false);
+  const keep = page.locator('aside.lk-dr [data-question]').getByRole('button', { name: 'Keep editing' });
+  for (const round of ['first', 'second']) {
+    await page.evaluate(() => window.history.back());
+    await expect(keep, `${round} Back: the question shown`).toBeVisible();
+    await expect(head, `${round} Back: "Actions" open`).toHaveJSProperty('open', true);
+    await expect(keep, `${round} Back: the mark on "Keep editing"`).toBeFocused();
+    await head.locator('summary').click();
+    await expect(head).toHaveJSProperty('open', false);
+    await field.click();
+  }
+});

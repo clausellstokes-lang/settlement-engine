@@ -5,11 +5,57 @@ lane, seated at `62b846923952d211b7450f559c3425acc9249d5b` (checked letter for l
 (filed by the chair as `seats/SEAT-POP-UPS-2.txt` when it files it). Base: `423a5ad83139913a15e21a9d7e52449c5321759e` (the
 combined copy).
 
-## WHERE IT STANDS (POP-UPS 2, written 20:46 UTC on 2026-12-20)
+## WHERE IT STANDS (POP-UPS 2, written 21:30 UTC on 2026-12-20)
 
-M-ACT (1) AND (2)'S GALLERY LINE BUILT, in one commit pushed alone (below, "M-ACT (1) AND (2) GALLERY: WHAT WAS BUILT"). NEXT: wait
-for the chair to name the combined copy's next tip (FIFTH JOIN 20's merge of `918bfb8d` and `9c717e32`), then the order of the
-RESUME PLAN from "THEN" on.
+M-ACT (1) AND (2)'S GALLERY LINE pushed at `a711ffa5`. THEN THE CHAIR'S SECOND READ OF `5125390a` (its message of 21:17 UTC):
+"STANDS WITH CURES", seventeen cures in order, its rulings R1 to R8 below. CURES 1, 2, 3 AND 4 BUILT, AND 8 WITH THEM (cure 1's
+pin cannot pass without it: the question put away by a newer one gave the mark back after the newer one took it), in one
+commit (below, "THE SECOND READ'S CURES"). LEFT: cures 5 to 7 and 9 to 17, in the chair's order (the RESUME PLAN). M-ACT (3)
+still waits for the combined tip the chair names.
+
+### THE CHAIR'S RULINGS ON THE SECOND READ (21:17 UTC; strikeable by the owner), set down as the chair's
+
+- R1. The keyboard: the question is reached and answered by keyboard; each time it appears the mark goes to its first answer
+  (folded part or not); Escape inside answers the safe choice; after "Keep editing" the mark goes back to where the person was
+  (the field) if still on the page, else to the line that raised it; after the other answer, as before. No Tab trap and no
+  Escape from outside: it is not a layer.
+- R2. The docked row's "Actions" menu at 820 and 390 is the phone's and the tablet's menu, not a pop-up: a question asked inside
+  it stands in place.
+- R3. The dialog's "Close" is struck (the dialog's frame, not the question's words).
+- R4. Ruling (D): `tests/components/libraryDetailNoApplyRegenerate.test.js` is the one file shared with `918bfb8d` (it edits the
+  first case, this lane the second; three clean merge trials); the merger runs the merged file once `918bfb8d` lands.
+- R5. The serif was not intended: the question uses the bookmark's own sans, title and body both.
+- R6. The question's title is a heading inside the group.
+- R7. The re-aims reader's run choices (a) to (e) are accepted.
+- R8. Q1 is released only if a three-dot diff of every open lane against the newest combined tip leaves `GenerateWizard.jsx`
+  untouched; otherwise it stays held with its true reason.
+
+### THE SECOND READ'S CURES: WHAT WAS BUILT (cures 1 to 4, and 8)
+
+- CURE 1 (`editKit/EditingPage.jsx`, `organic/DossierRail.jsx`): each held move has its own key, a counter bumped wherever the
+  page holds a move (the site's guard, the browser's Back, Cancel), carried on the question as `key`; the rail opens "Actions"
+  (the box's part, or the row's menu) on each new key, and the question is drawn under that key, so each move asks afresh and
+  takes the mark again. The key is a number, never the question's object rebuilt each render.
+- CURE 8, WITH IT (`primitives/InPlaceQuestion.jsx`): the mark goes to the first answer once the part is open (tried again over up
+  to four frames while the part opens); the question remembers what held the mark when it appeared and, after "Keep editing" or
+  Escape, gives it back there if it still stands (the page's body is no place), else to the line; after the other answer, to the
+  line, else there; put away unanswered (a newer question in its place) it moves nothing. Its head comment says R1.
+- CURE 2 (`editKit/EditingPage.jsx`): pressing Save puts away a question standing, so nothing discards under a save; after the
+  write the page closes only if it is still mounted and the kit's open part is still the one saved.
+- CURE 3 (`organic/DossierRail.jsx`, MONEY): "Regenerate the narrative?" is put away whenever the bookmark is handed another
+  town (`save.id`), inside the rail.
+- CURE 4, THE PINS: `tests/ui/questionsInPlace.test.jsx`, four cases on the real editing page inside the real bookmark and on the
+  real rail: A1 (Back twice, the part folded between: open again, the mark on "Keep editing" again), A2 (the same by site moves),
+  M (a save in flight: no discard under it; a page moved to another part is not closed by the first part's save), C (the
+  question gone when another town is handed). RED on the tip before the cures, 4 of 4, each for its own reason. PLANTS, one per
+  cure (the key reverted to one constant; the part check and the put-away on Save taken out; the town's reset taken out): each
+  reds its own case; restored, sha256 of the three files equal. BROWSER: `e2e/questions-in-place.spec.js` "at 1440 by 900,
+  'Actions' folded" ("Actions" folded through `sf:dossier:folds`; two rounds of Back, fold, Back): green; with cure 1 planted
+  out, red at the second Back. The spec's four older cases green.
+- RUN BY NAME, green: questionsInPlace, dossierRailLive, components/editKitPage, security/editKitPage,
+  libraryDetailNoApplyRegenerate, editTabsBookmarkActions, editKitBookmarkLine, dossier.smoke, a11y.audit, dialogExit,
+  dialogExit.walker (117 cases). Lint: no new warning in the three files. Both typecheck gates at their ceilings.
+- WORDS: none changed.
 
 ## WHERE IT STOOD AT POP-UPS 1'S CLOSE (written 20:14 UTC on 2026-12-20)
 
@@ -69,6 +115,22 @@ lines; the Gallery visitor's page and a shared page draw no "How it was made"; t
 to the form (signed out: after the question). No pictures from the seat. (7) One line to the chair per push. Money (8)
 stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.js` is changed by `918bfb8d` too: settle it
 at the merge, every assertion of both kept.
+
+THE SECOND READ'S CURES (the chair's message of 21:17 UTC, its full text carried by the chair's file when it files it): 1 to 4
+and 8 BUILT. LEFT, in this order: 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820 fail rather than fall back to the box,
+and assert the question's ancestor is `.lk-dr-row__menu`; STATE says below 80rem the question is drawn in that menu and the
+"no dialog + centre point" check passes there, R2); 6 (`src/styles/inPlaceQuestion.css:4`: drop `font-family:
+var(--oc-type-ui)`, set the rail's sans `var(--_sans)` on `.lk-question` itself, R5); 7 (the head comment and STATE say R1:
+DONE with 8); 9 (`DossierRail.jsx`: clear the regenerate question when handed actions replace the rail's own; pin it); 10 (MONEY,
+`DossierRail.jsx`: clear it when the narrate act turns busy, `aiLoading` or `aiRegenerating`; pin it); 11 (questionsInPlace on
+the real editing page: popstate raises "Leave this edit?" in place, Escape answers "Keep editing", where the mark lands: largely
+in A1, finish it); 12, 13, 14 (MEASURE FIRST, cure only if reproduced: the row menu left open at 820 after the answer; the
+bookmark's fade hiding the question at 1440 after scrolling to the end; the quill at 844x390 and 740x360 and "Discard and go
+back" below the screen); 15 (the title a heading, R6); 16 (STATE: the shared file of R4; quote the re-aimed dossierRailLive
+reading word for word and say it passes on the parent's code too, 24 of 24; Q1 per R8); 17 (at the cured head: `npm run
+check:tail` with its own exit code; then questionsInPlace, dossierRailLive, libraryDetailNoApplyRegenerate and editKitPage under
+the load bound; then the browser spec). MONEY (cures 3 and 10): after each push, send the chair the exact diff lines. HAZARD: never
+link another checkout's node_modules whole for the browser spec.
 
 ORDER FOR A SUCCESSOR: M-ACT (1)+(2 Gallery) first (free now): BUILT AND PUSHED BY POP-UPS 2; then at the chair's merge sha: the plain merge, Q1, M-ACT (2
 shared mount)+(3), N2, N3; then N4, N6; then units (7), (5), (4), (6), (8) by the ruling of 19:43.
