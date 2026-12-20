@@ -4,6 +4,8 @@
  * 17:25 UTC on 2026-12-19). WHAT IS GUARANTEED: where the share holds a house back whole, the readers' door (every road it serves,
  * the preview of each way included) and the readers' page carry no line that the town's saved words wrote of that house, exactly as
  * the server sends none; a house left open keeps its line; and the server's answer and the page agree, letter for letter.
+ * (EDIT TABS 9, the agreement row of a finding sent by message, cured under the line rule's guarantee) The search keeps every town
+ * whatever size word it speaks, and every form is read (`heldLineForms.js`).
  */
 import React from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -12,21 +14,15 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
-import { DOSSIER_STATE_PROSE_DEFENSE } from '../../src/data/dossierStateProse/defense.generated.js';
 import { writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
+import { FLAGS, SITE, BLOCK, linesOf, said } from './heldLineForms.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
 
 window.matchMedia = window.matchMedia || vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
-const POOLED = Object.entries(DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-4'].pools).filter(([k]) => k.startsWith('FIXTURE: '));
-const FLAGS = ['hasBlackMarket', 'hasThievesGuild', 'hasSmuggling', 'hasGangInfra'];
-const SITE = 'defense:criminal';
-const BLOCK = 'block:defense.criminalStructure';
-const linesOf = (s) => POOLED.flatMap(([, vs]) => vs.map((v) => v.text)).filter((t) => t.includes('{settlement}')).map((t) => t.replaceAll('{settlement}', s.name.trim()));
-const said = (v, s) => linesOf(s).filter((t) => JSON.stringify(v ?? null).includes(JSON.stringify(t).slice(1, -1)));
 const houseCard = (h) => `card:institution:${CARD_KINDS.institution.idOf(h)}`;
 const towns = [];
 beforeAll(async () => {
