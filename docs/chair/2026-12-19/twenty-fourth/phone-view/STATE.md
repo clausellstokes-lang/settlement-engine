@@ -127,6 +127,17 @@ Measured at 601: "Edit The settlement" opened, words typed, the window narrowed 
 words (its Save in the bookmark's Actions); widened again, the words stand. Nothing built; sent to the chair with the
 smallest ways.
 
+## STEP 4, THE PICTURES (07:47 UTC), `pictures/`: 27 pairs at 390 by 844, scale 2, OLD on the left and NEW on the right,
+each with one line of what left: every tab and second-row tab (24), the Library, the Forge page signed in, a fresh town
+with its menu open. (The small "flags" control is the dev server's own, drawn alike in both.)
+
+## THE PIXELS AT 820 AND 1440: the 48 crops (24 tabs at each width, the viewport at the page's top), taken on the base and on
+this tree, are EQUAL byte for byte.
+
+## THE FIRST PAINT (the js and css files `dist/index.html` names, 9 files): raw 1,348,829 before and after, EQUAL; gzip -9
+421,277 before, 421,295 after: 18 bytes MORE, from the content-hash names of the lazy chunks that changed, which the entry
+names (with every hash name normalized, the 9 files are equal letter for letter). Sent to the chair as a STOP with its bytes.
+
 ## CHOICES MADE, FOR STRIKING
 - The paid maker is the census's maker (the widest set of controls).
 - The end of a locked town's share (`LockedSharePress`, the Library) is not drawn at a phone's width: in doubt by the rule.
@@ -141,6 +152,4 @@ smallest ways.
 2. `npm ci`; a dev server `npm run dev -- --mode e2e --port 5173`; a scratch Playwright config outside the tree pointing at
    the container's chromium, traces off.
 3. A second dev server of the base on port 5176 from a worktree at `9ba59548` for every red-first run.
-4. LEFT: STEP 4, the pictures (390 by 844, scale 2, old beside new: every tab, the Library, a fresh town with its menu open,
-   the Sharing page, Versions); the pixel crops at 820 and 1440 before and after (equal); the first paint raw and compressed
-   before and after; the chair's word on the open editor.
+4. LEFT: the chair's word on the first paint's 18 compressed bytes and on the open editor; then the close.
