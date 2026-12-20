@@ -236,10 +236,8 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     const page = <div className="lk-page"><Heads n={0} /></div>;
-    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
-    // RE-AIMED AGAIN (CURES AFTER 19, row 9; the chair's ruling of 2026-12-20): the share line left the page's bookmark (EDIT TABS 6 unit (c),
-    // `e9741f017d`), so the action handed is Session mode, a line that still stands there. The row's shape asserted below is unchanged.
-    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
+    // The action handed is a standing one, Session mode: an action that prints nowhere would make this arm the same as the arm without (CURES AFTER 20, A1).
+    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect([...withActions.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
     expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
     cleanup();
@@ -333,7 +331,9 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
   test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at its right where actions stand, and "Jump to" at its left', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
-    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
+    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed was Share (was Export, now hidden while exports wait for launch)
+    // RE-AIMED AGAIN (CURES AFTER 19, row 9; the chair's ruling of 2026-12-20): the share line left the page's bookmark (EDIT TABS 6 unit (c),
+    // `e9741f017d`), so the action handed is Session mode, a line that still stands there. The row's shape asserted below is unchanged.
     const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
     const row = container.querySelector('.lk-sl-jump');
     expect(row.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
