@@ -1,6 +1,8 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, TOWN SECOND 2, then TOWN SECOND 3)
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4)
 
-TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, at 10:29 UTC); a successor starts at the RESUME PLAN's NEXT.
+TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, at 10:29 UTC). TOWN SECOND 4 SEATED at about 10:35 UTC on the tip
+`0e378fc33903b5e716d17c30ce37466eb55d3cb8` (equal, read by name), by the chair's seating message (filed on the record when the chair files it);
+`START-SUCCESSOR.txt` sha256 equal.
 
 The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 point 9; start file
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on `lane/chair-2026-11-08` at `60ba965f`, sha256
@@ -364,6 +366,13 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   "Beast & raider threat", "Indebted to Outside Power" beside "Indebted to outside power".
 - Pictures: `pictures/step5/{institution,crisis}-1440-{old,new}.jpg` (one town, the merged copy).
 
+## TOWN SECOND 4, (1) THE FIRST PAINT AGAINST THE FIRST PART; (2) STEP 6
+
+- THE FIRST PAINT, raw (the js and css files `dist/index.html` names, 9 files, and the page): this lane's tip `0e378fc3` against the later
+  merge's first part `a2c8ea8b`: 1,349,656 beside 1,349,656 (the page 7,257 beside 7,257; the first style sheet 22,963 beside 22,963; the
+  entry 513,561 beside 513,561). NO RISE.
+- STEP 6 measured, by message.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -458,7 +467,10 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
    DONE SINCE: the merge of the first part, the label step, T8, the die at the edge, STEP 5 (sections above).
-   NEXT AND LAST: (6) STEP 6, WHO AN INSTITUTION BACKS (TB, AA-7 point 5 (g)): A MEASURE BY MESSAGE ALONE, NO BUILD, NOTHING OF PART (3)
+   TOWN SECOND 4 (seated about 10:35 UTC): the first paint measured (section above, no rise); STEP 6 MEASURED AND SENT TO THE CHAIR BY
+   MESSAGE (nothing of it in a pushed file). NEXT: THE CHAIR'S RULING ON STEP 6 (its entry on the record names TOWN SECOND); NOTHING IS
+   BUILT BEFORE IT. A successor on another account reads the ruling on the record and builds what it rules, desk and tablet only.
+   WAS NEXT: (6) STEP 6, WHO AN INSTITUTION BACKS (TB, AA-7 point 5 (g)): A MEASURE BY MESSAGE ALONE, NO BUILD, NOTHING OF PART (3)
    IN A PUSHED FILE (START-TOWN-SECOND-1.txt STEP 6): (1) why the editor of an institution's "Backs" line (it exists in
    `src/components/new/tabs/InstitutionsTab.jsx`) shows on no page today: the switch that arms it, and what today's Edit mode sets;
    (2) whether the Power page follows a maker's change (`src/domain/dossier/powerSupport.js` and what reads it); (3) what a shared copy
