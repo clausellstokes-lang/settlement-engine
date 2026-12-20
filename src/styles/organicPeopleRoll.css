@@ -23,7 +23,7 @@
 
 /* A person: an entry whose summary is the lead (full measure), the house's mark and the quote; the fold beneath, shut at
    first paint. The fold's own mark stands at the lead's end, drawn here, never printed. */
-.lk-people-page .lk-people-person { padding: 0; }
+.lk-people-page .lk-people-person { padding-block: 0; padding-left: 0; }
 .lk-people-page .lk-people-person > .lk-fold { border-top: 0; }
 .lk-people-page .lk-people-person .lk-fold__summary { padding: 0.65rem 0 0.6rem; }
 .lk-people-page .lk-people-person .lk-fold > .lk-fold__summary::after { content: none; }

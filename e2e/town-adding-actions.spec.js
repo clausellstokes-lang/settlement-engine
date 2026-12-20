@@ -205,3 +205,45 @@ test('at 1440 by 900 the adding page\'s search field draws no label', async ({ p
   const box = await page.locator('.tp-find__label').boundingBox();
   expect(box && box.width <= 1 && box.height <= 1, `the label's box ${JSON.stringify(box)}`).toBe(true);
 });
+
+// T8, THE PEOPLE PAGE'S LINES END BEFORE THE MARKS (the twenty-fourth chair's AA-9 point 8 (d); way (a) granted at 09:47 UTC on
+// 2026-12-20): on the maker's saved town, where the eye and the quill stand at the row's right, every People row's words end before the
+// marks, at 1440 and at 768. On a reader's page (the kit off) the row's right padding stays 0 px.
+/** For each People row with marks: how far its words run past the marks' left edge (0 or less is clear). */
+const overMarks = (page) => page.evaluate(() => [...document.querySelectorAll('.lk-people-person')].map((row) => {
+  const lead = row.querySelector('.lk-people-line'); const marks = row.querySelector('.ek-marks');
+  if (!lead || !marks) return null;
+  const m = marks.getBoundingClientRect(); let right = 0;
+  for (const n of lead.childNodes) {
+    if (n.nodeType === 1 && n.classList.contains('ek-marks')) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const rc of r.getClientRects()) if (rc.top < m.bottom && rc.bottom > m.top) right = Math.max(right, rc.right);
+  }
+  return { name: row.querySelector('.lk-entry__name')?.textContent, over: Math.round(right - m.left) };
+}).filter(Boolean));
+test('T8: on the maker\'s saved town every People row\'s words end before the marks, at 1440 and at 768; a reader\'s row keeps no right padding', async ({ page, browser }) => {
+  test.setTimeout(300_000);
+  await forge(page, DESK);
+  const id = await save(page);
+  for (const width of [1440, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, id);
+    expect(await openTab(page, 'World', 'npcs')).toBe(true);
+    const rows = await overMarks(page);
+    expect(rows.length, 'positive control: the rows carry their marks').toBeGreaterThan(3);
+    expect(rows.filter((r) => r.over > 0), `at ${width}: rows whose words run under the marks`).toEqual([]);
+  }
+  // A READER'S PAGE: the same town, no one signed in; the kit is off and the row's right padding computes to 0 px, as before
+  const saves = await page.evaluate(() => localStorage.getItem('dnd_settlement_saves'));
+  const ctx = await browser.newContext({ viewport: DESK });
+  await ctx.addInitScript((rows) => { try { localStorage.setItem('dnd_settlement_saves', rows); } catch { /* private mode */ } }, saves);
+  const p = await ctx.newPage();
+  await p.goto(`/settlements/${encodeURIComponent(String(id))}`);
+  await expect(p.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+  expect(await openTab(p, 'World', 'npcs')).toBe(true);
+  expect(await p.locator('[data-edit-kit="on"]').count(), 'positive control: the kit is off').toBe(0);
+  const pads = await p.evaluate(() => [...document.querySelectorAll('.lk-people-person')].map((r) => getComputedStyle(r).paddingRight));
+  expect(pads.length, 'positive control: the reader\'s page lists people').toBeGreaterThan(3);
+  expect([...new Set(pads)]).toEqual(['0px']);
+  await ctx.close();
+});
