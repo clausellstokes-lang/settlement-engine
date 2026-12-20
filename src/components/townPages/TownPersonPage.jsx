@@ -1,0 +1,411 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Button from '../primitives/Button.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import { Surface } from '../organic/Manuscript.jsx';
+import { useStore } from '../../store/index.js';
+import { setLeaveGuard } from '../../hooks/useRoute.js';
+import { useEditKit } from '../editKit/EditKitContext.jsx';
+import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
+import { galleryMemberKey } from '../../domain/display/publicSafe.js';
+import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { personOf } from '../new/tabs/peopleView.js';
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
+import '../../styles/editKit.css';
+import '../../styles/editKitPage.css';
+import './townPages.css';
+
+/**
+ * townPages/TownPersonPage.jsx: A PERSON'S ONE PAGE (TOWN PAGES 4; the twenty-third chair's rulings of 10:56 and 11:03 UTC on
+ * 2026-12-19, (B) and (C); the owner, 2026-12-18: "if they ar editing an NPC for example they have the options of choosing
+ * temperament, goal, flaw, etc etc. that should all exist on that one page. But it would still be navigable if we add a
+ * bookmark with sections to it."). Drawn by the adding pages' frame (TownAddingPage.jsx) in the tab's place: `person:<key>`
+ * from the quill on a person's card, `person` from the plus on the NPCs page (a new person).
+ *
+ * ONE PAGE, SEVERAL STEPS, ONE SAVE: each pick or ask is its own step through the working copy's door (nothing is stepped back
+ * before a pick here); "What changes" shows every step's change; Save writes them all; Cancel throws them all away. A NEW
+ * PERSON is the same page: Role and Institution (and the name, typed or asked) first, the add its first step, the attributes
+ * after. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, Presentation, Hook, Tie,
+ * Standing, Title (the last two read-only: the engine's working); a new person's Role and Institution join them; where the
+ * person holds a constraint, its section links to the kit's editing page for that field, as the quill did, drawn only while no
+ * step waits. The looks, the tell and the speech are never offered. Codes are never printed (copy/townPages.js).
+ */
+
+const get = () => useStore.getState();
+const set = (fn) => useStore.setState(fn);
+const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
+/** A role of the simulator's ("the miller") as a maker reads it ("Miller"). @param {string} role */
+const roleWords = (role) => cap(String(role || '').replace(/^the\s+/i, ''));
+
+/** The button's own look cleared, so the page's sheet draws an option as a row (as the kit's marks clear it, AddMark.jsx). */
+/** An option is the house's own pick (no class of its own, so the shared Button draws the chosen black blot and the grey of a
+ * set under the pointer, styles/blot.css); its words wrap and stand at the left as a row's. */
+const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
+
+/** The parts a page lists, each a key, the attribute, its part. */
+const PARTS = Object.freeze([
+  ['name', 'name', null], ['temperament', 'temperament', 'temperament'], ['flaw', 'temperament', 'flaw'],
+  ['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'], ['secret', 'secret', null],
+  ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null],
+]);
+/** The refusals of a whole town (the door takes no change to it), under which the constraint's link still stands. */
+const REFUSED_TOWN = new Set(['canon_locked', 'custom_content_held']);
+/** Each part's heading as "What changes" names it (a part's words are never printed there). */
+const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
+  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie });
+/** The secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the
+ * chair by message.
+ * @param {any} c @returns {string} */
+const secretWordsOf = (c) => (typeof c?.secret === 'string' ? c.secret : String(c?.secret?.what || ''));
+/** THE GOAL'S TWO LINES (THE CHAIR's yes of 17:47 UTC on 2026-12-19): the person's present goal, read through the one door every
+ * goal print site reads (npcInteriorityRead.js :: npcGoalShownOf); a half the crossed pair's rule withholds starts empty. */
+const GOAL_PART = Object.freeze({ 'goal-short': 'short', 'goal-long': 'long' });
+/** THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part but
+ * the tie is ONE LINE, on paper with no box; a pool option chosen is written into it and its words can be changed there. Each
+ * part's key in the domain's bounds (addPerson.js :: TYPED_BOUNDS). */
+const LINE_OF = Object.freeze({ temperament: 'temperament', flaw: 'flaw', 'goal-short': 'goal-short', 'goal-long': 'goal-long', secret: 'secret', presentation: 'presentation', hook: 'hook' });
+/** The sections in the page's order: an id, the bookmark's words, the parts it holds and their sub-heads. */
+const SECTIONS = Object.freeze([
+  ['name', W.name, [['name', null]]],
+  ['temperament', W.temperament, [['temperament', null], ['flaw', W.flaw]]],
+  ['goal', W.goalHead, [['goal-short', W.goalShort], ['goal-long', W.goalLong]]],
+  ['secret', W.secretHead, [['secret', null]]],
+  ['presentation', W.presentation, [['presentation', null]]],
+  ['hook', W.hook, [['hook', null]]],
+  ['tie', W.tie, [['tie', null]]],
+]);
+
+/**
+ * @param {{ kind: string, saveId: string | number, onClose: () => void,
+ *   summarize: (step: { delta: any[], left: any[] }, before: any, after: any) => { added: string[], changed: string[], removed: string[], left: string[], warn: string[] } }} props
+ */
+export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
+  const kit = useEditKit();
+  const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
+  const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
+  const fresh = kind === 'person';
+  const [personKey, setPersonKey] = useState(/** @type {string | null} */ (fresh ? null : String(kind).slice('person:'.length)));
+  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number }} */ (null));
+  const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
+  const [working, setWorking] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
+  const [asks, setAsks] = useState(/** @type {Record<string, number>} */ ({}));
+  const [typed, setTyped] = useState('');
+  const [role, setRole] = useState('');
+  // each line's words while the maker changes them (absent: the line shows what stands)
+  const [drafts, setDrafts] = useState(/** @type {Record<string, string>} */ ({}));
+  // the option last chosen on each part in this sitting, with its row (a lister leaves the option a person holds out of its
+  // list; the one chosen here stays in it, wearing the chosen blot while the line holds it unchanged)
+  const [picked, setPicked] = useState(/** @type {Record<string, { option: string, row: any }>} */ ({}));
+  const [institution, setInstitution] = useState('');
+  const closedRef = useRef(false);
+
+  const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
+  const steps = useMemo(() => (held && Array.isArray(held.steps) ? held.steps : []), [held]);
+  const count = steps.length;
+  // THE TOWN AS THE STEPS LEAVE IT: the last step's, else the saved town
+  const town = count ? steps[count - 1].town?.settlement || base : base;
+  const townName = town?.name || '';
+  const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
+  const card = useMemo(() => (personKey == null ? null
+    : (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && galleryMemberKey(p) === personKey) || null), [town, personKey]);
+
+  // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
+  useEffect(() => {
+    const begun = beginTownEdit(get, set, saveId);
+    if (!begun.ok) Promise.resolve().then(() => setOpenFault(begun.code));
+    return () => { if (!closedRef.current) cancelTownEdit(get, set); };
+  }, [saveId]);
+  // THE LISTERS, loaded with the page (the simulator's lazy payloads armed first, as the working copy arms them for the door)
+  useEffect(() => {
+    let live = true;
+    import('../../domain/density/densityCreateBoundary.js')
+      .then((boundary) => boundary.loadGenerationLawPayloads())
+      .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js')]))
+      .then(([attributes, adding]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound }); })
+      .catch(() => { if (live) setOpenFault('door_unavailable'); });
+    return () => { live = false; };
+  }, []);
+
+  const lists = useMemo(() => {
+    if (!domain || !card || card.id == null || !town) return {};
+    /** @type {Record<string, any>} */
+    const out = {};
+    for (const [key, attribute, part] of PARTS) {
+      const listed = domain.options(town, card.id, attribute, part ? { part } : {});
+      out[key] = listed && listed.ok ? listed : null;
+    }
+    return out;
+  }, [domain, town, card]);
+
+  const close = useCallback(() => { closedRef.current = true; cancelTownEdit(get, set); onClose(); }, [onClose]);
+  // THE LEAVE GUARD: while a step is taken and not saved, the site's own navigation asks once
+  const clearGuard = useRef(() => {});
+  useEffect(() => {
+    if (!count || working) return undefined;
+    const clear = setLeaveGuard((go) => { setAsking(() => () => { closedRef.current = true; cancelTownEdit(get, set); go(); }); return false; });
+    clearGuard.current = clear;
+    return clear;
+  }, [count, working]);
+
+  /** ONE STEP through the working copy; every step stands until Save or Cancel. */
+  const step = async (change) => {
+    if (working) return null;
+    setWorking(true);
+    setRefused(null);
+    const result = await applyTownEditChange(get, set, change);
+    setWorking(false);
+    if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined }); return null; }
+    return result;
+  };
+  const partOf = (key) => PARTS.find(([k]) => k === key);
+  const pick = (key, value) => {
+    const [, attribute, part] = /** @type {any} */ (partOf(key));
+    const listed = lists[key];
+    const at = listed ? listed.options.indexOf(value) : -1;
+    setPicked((p) => ({ ...p, [key]: { option: value, row: at >= 0 && Array.isArray(listed.rows) ? listed.rows[at] : null } }));
+    return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), value });
+  };
+  /** THE MAKER'S WORDS on a part's line: an option's own words are that option (the engine's), other words the maker's. */
+  const write = (key, words) => {
+    const [, attribute, part] = /** @type {any} */ (partOf(key));
+    const listed = lists[key];
+    const plain = String(words).trim().replace(/ {2,}/g, ' ');
+    if (key === 'name') return step({ kind: 'set-person-attribute', id: card.id, attribute, value: words });
+    if (plain && listed && listed.options.includes(plain)) return pick(key, plain);
+    return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), typed: words });
+  };
+  const reroll = (key) => {
+    const [, attribute, part] = /** @type {any} */ (partOf(key));
+    const n = asks[key] || 0;
+    setAsks((a) => ({ ...a, [key]: n + 1 }));
+    return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), ask: n });
+  };
+  /** The role's line as the change carries it: a role of the simulator's by its words, else the maker's own words. */
+  const roleChange = () => {
+    const plain = role.trim().replace(/ {2,}/g, ' ');
+    const known = (domain?.roles || []).find((r) => r === plain || roleWords(r).toLowerCase() === plain.toLowerCase());
+    return known ? { role: known } : { role, roleTyped: true };
+  };
+  const add = async () => {
+    const name = typed.trim();
+    const result = await step({ kind: 'add-person', ...roleChange(), institution: institution || null, ...(name ? { name } : {}) });
+    if (!result) return;
+    const added = result.delta.find((line) => line.op === 'add' && line.thing?.kind === 'person');
+    const now = get()[TOWN_EDIT_KEY];
+    const people = now?.steps?.length ? now.steps[now.steps.length - 1].town?.settlement?.npcs : null;
+    const person = (Array.isArray(people) ? people : []).find((p) => p && added && String(p.id) === String(added.thing.id));
+    if (person) { setPersonKey(galleryMemberKey(person)); setTyped(''); }
+  };
+
+  const onSave = async () => {
+    if (working || !count) return;
+    setWorking(true);
+    setSaving(true);
+    setSaveFault(null);
+    const result = await saveTownEdit(get, set);
+    setWorking(false);
+    setSaving(false);
+    if (!result.ok) { setSaveFault(result.code); return; }
+    clearGuard.current();
+    closedRef.current = true;
+    onClose();
+  };
+  const onCancel = () => { if (count) setAsking(() => close); else close(); };
+
+  const blocked = openFault || (custom ? 'custom_content_held' : null) || (!fresh && base && !card ? 'unknown_person' : null);
+  // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page
+  const saveOff = working || !count || !!blocked;
+  // a page the door refuses lists Cancel alone: the bookmark lists only what works on its page (the twenty-third chair, 12:31 UTC)
+  const acts = useMemo(() => [
+    ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
+    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
+  ], [saving, saveOff, working, count, held, blocked]);
+  useHandRailActions(acts);
+
+  // "WHAT CHANGES" (the twenty-third chair, 12:11 UTC, (4)): a new person by name and role, each step by the person's name and the
+  // part's heading, never a part's words; the rest of the change (ties, what is left as it was) as every adding page prints it
+  const shown = useMemo(() => {
+    if (!count) return null;
+    const all = summarize({ delta: steps.flatMap((s) => s.delta || []), left: steps.flatMap((s) => s.left || []) }, base, town);
+    const people = Array.isArray(town?.npcs) ? town.npcs : [];
+    const named = (id) => people.find((p) => p && String(p.id) === String(id))?.name || '';
+    const added = [];
+    const changed = [];
+    const newNames = new Set();
+    for (const s of steps) {
+      const c = s.change || {};
+      if (c.kind === 'add-person') {
+        const line = (s.delta || []).find((d) => d.op === 'add' && d.thing?.kind === 'person');
+        const name = line ? named(line.thing.id) : '';
+        if (name) { newNames.add(name); added.push(newPersonLine(name, c.roleTyped ? String(c.role || '').trim() : roleWords(String(c.role || '')))); }
+      } else if (c.kind === 'set-person-attribute') {
+        const head = PART_HEAD[c.part ? `${c.attribute}:${c.part}` : c.attribute] || PART_HEAD[c.attribute];
+        const line = head ? personPartLine(named(c.id), head) : null;
+        if (line && !changed.includes(line)) changed.push(line);
+      }
+    }
+    const machinery = new Set(['NPCs', ...people.map((p) => p?.name).filter(Boolean)]);
+    return { ...all, added: [...added, ...all.added.filter((w) => !newNames.has(w) && !machinery.has(w))],
+      changed: [...changed, ...all.changed.filter((w) => !machinery.has(w))] };
+  }, [count, steps, base, town, summarize]);
+  const heading = fresh ? W.addPerson : (card?.name || '');
+  const nameOf = (id) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
+  const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
+  const address = card ? cardPartAddress('npc', card) : null;
+  // THE CARD'S ONE FIELD the quill opened (the kit's own list of the person's fields; its words printed only by the kit's page)
+  const field = card && address && base ? partFields(base, address)[0] || null : null;
+  const engine = useMemo(() => (card && town ? {
+    standing: personOf(card, { page: town, town, reader: false, placeNames: null, canAuthorNpc: false, editMode: false }).standingWords || '',
+    title: typeof card.title === 'string' ? card.title : '',
+  } : null), [card, town]);
+
+  /** A part's line: on paper, no box; named by its heading; Enter or leaving it writes its words. */
+  const line = (key, labelId, standing, bound) => {
+    const draft = drafts[key];
+    const commit = async () => {
+      if (draft === undefined) return;
+      if (draft.trim().replace(/ {2,}/g, ' ') === standing) { setDrafts(({ [key]: _gone, ...rest }) => rest); return; }
+      const result = await write(key, draft);
+      if (result) setDrafts(({ [key]: _gone, ...rest }) => rest);
+    };
+    return (
+      <textarea className="tp-line-edit" rows={1} value={draft ?? standing} maxLength={bound} aria-labelledby={labelId} disabled={working}
+        onChange={(e) => { const v = e.target.value.replace(/[\r\n]+/g, ' '); setDrafts((d) => ({ ...d, [key]: v })); }}
+        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } }}
+        onBlur={commit} />
+    );
+  };
+  /** One part: its line (the tie: who stands now), then each option to pick, then Reroll. */
+  const roll = (key, sub, labelId) => {
+    const listed = lists[key];
+    const words = (option) => (key === 'tie' ? nameOf(option) : option);
+    // what stands now: the goal through the one door, the secret on the maker's page alone, the rest as the lister reads it
+    const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
+    const shown = goalPart ? (listed && card ? String(npcGoalShownOf(town, card).goal?.[goalPart] || '') || null : null)
+      : key === 'secret' ? (listed && card ? secretWordsOf(card) || null : null)
+      : listed ? listed.current : null;
+    const standing = shown ? String(words(shown)) : '';
+    const held = picked[key] && shown === picked[key].option && !(listed?.options || []).includes(shown) ? picked[key] : null;
+    const rows = listed && Array.isArray(listed.rows) ? (held ? [held.row, ...listed.rows] : listed.rows) : null;
+    const options = listed ? (held ? [held.option, ...listed.options] : listed.options) : [];
+    const ownId = sub ? `tp-part-${key}` : labelId;
+    const bound = key === 'name' ? domain?.nameMax : domain?.bound(LINE_OF[key], listed ? listed.options : []);
+    // the chosen blot: the option the line holds, its words unchanged
+    const chosen = (option) => key === 'tie' ? !!shown && option === shown : drafts[key] === undefined && !!shown && option === shown;
+    return (
+      <div key={key} className="tp-part" data-town-part={key}>
+        {sub && <p className="tp-changes__label" id={ownId}>{sub}</p>}
+        {key === 'tie' ? (standing && <p className="tp-name tp-current">{standing}</p>) : line(key, ownId, standing, bound)}
+        {key !== 'name' && options.length > 0 && (
+          <ul className="tp-roll" data-blot-set="">
+            {options.map((option, i) => {
+              const r = rows ? rows[i] : null;
+              return (
+                <li key={option} className="tp-item" data-town-choice={option}>
+                  <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={chosen(option)} disabled={working} onClick={() => pick(key, option)}>{words(option)}</Button>
+                  {key === 'presentation' && r?.disposition && <p className="tp-note">{`${W.disposition}: ${r.disposition}`}</p>}
+                  {key === 'presentation' && r?.behaviour && <p className="tp-note">{`${W.dealing}: ${r.behaviour}`}</p>}
+                  {key === 'secret' && r?.stakes && <p className="tp-note">{r.stakes}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {listed && (key === 'name' || options.length > 0) && (
+          <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => reroll(key)}>{W.reroll}</Button></p>
+        )}
+      </div>
+    );
+  };
+  const section = (id, words, body) => (
+    <section key={id} id={`tp-person-${id}`} data-lk-mark={words} className="tp-class">
+      <h3 className="tp-class__head" id={`tp-person-${id}-head`}>{words}</h3>
+      {body}
+    </section>
+  );
+  // THE CONSTRAINT (the twenty-third chair, (A)): the field the quill opened, a link to the kit's editing page as before; only while
+  // no step waits, so a step is never thrown away by leaving for that page
+  const constraintSection = card && field && field.lead && !count && kit.owner && kit.hasPart(address) ? section('constraint', field.lead, (
+    <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{editPartLine(field.lead)}</Button></p>
+  )) : null;
+  const institutions = Array.isArray(base?.institutions) ? base.institutions.filter((i) => i && i.name) : [];
+
+  return (
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
+      <div className="ek-page__top">
+        <h2 className="ek-page__heading">{heading}</h2>
+        {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
+      </div>
+      {blocked ? (
+        <>
+          <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p>
+          {/* A TOWN THE DOOR REFUSES (the twenty-third chair, 12:11 UTC, (3)): the constraint is still reached, as the quill reached it */}
+          {REFUSED_TOWN.has(blocked) && constraintSection && <div className="tp-list">{constraintSection}</div>}
+        </>
+      ) : (
+        <div className="tp-body">
+          <div className="tp-list">
+            {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{(domain?.roles || []).includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || '')}</p> : (
+              <div className="tp-part" data-town-part="role">
+                <textarea className="tp-line-edit" rows={1} value={role} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
+                  onChange={(e) => setRole(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+                <ul className="tp-roll tp-roll--roles" data-blot-set="">
+                  {(domain?.roles || []).filter((r) => !role.trim() || roleWords(r).toLowerCase().includes(role.trim().toLowerCase())).map((r) => (
+                    <li key={r} className="tp-item" data-town-choice={r}>
+                      <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={roleWords(r) === role} disabled={working} onClick={() => setRole(roleWords(r))}>{roleWords(r)}</Button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {fresh && section('institution', W.institution, card ? <p className="tp-name tp-current">{institution ? instName(institution) : W.none}</p> : (
+              <select className="lk-search" aria-label={W.institution} value={institution} disabled={working} onChange={(e) => setInstitution(e.target.value)}>
+                <option value="">{W.none}</option>
+                {institutions.map((i) => <option key={i.name} value={i.name}>{instName(i.name)}</option>)}
+              </select>
+            ))}
+            {fresh && !card && section('name', W.name, (
+              <>
+                <div className="tp-part" data-town-part="name">
+                  <textarea className="tp-line-edit" rows={1} value={typed} maxLength={domain?.nameMax} aria-labelledby="tp-person-name-head" disabled={working}
+                    onChange={(e) => setTyped(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+                </div>
+                <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !role.trim() || !domain} onClick={add}>{W.add}</Button></p>
+              </>
+            ))}
+            {card && SECTIONS.map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
+            {card && engine && section('standing', W.standing, engine.standing ? <p className="tp-current">{engine.standing}</p> : null)}
+            {card && engine && section('title', W.title, engine.title ? <p className="tp-current">{engine.title}</p> : null)}
+            {constraintSection}
+          </div>
+          <aside className="tp-pick" aria-live="polite">
+            {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
+            {shown && (
+              <div className="tp-changes">
+                {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
+                <p className="tp-changes__head">{W.changes}</p>
+                {[[W.added, shown.added], [W.changed, shown.changed], [W.removed, shown.removed], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
+                  <div key={label} className="tp-changes__part">
+                    <p className="tp-changes__label">{label}</p>
+                    <ul className="tp-changes__list">{list.map((w) => <li key={w}>{w}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
+      <ConfirmDialog open={!!asking} tone="warning" title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
+        onCancel={() => setAsking(null)}
+        onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />
+    </Surface>
+  );
+}

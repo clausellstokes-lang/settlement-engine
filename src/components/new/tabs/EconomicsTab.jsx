@@ -146,6 +146,7 @@ function LedgerTrade({ v, s, eco, posture }) {
   const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(eco.tradeLinks) : [];
   return (
     <>
+      <AddMark kind="trade" label={TOWN_PAGE_WORDS.addTrade} />{/* TOWN PAGES 3: the trade goods' plus, the maker's alone (AddMark's one reading) */}
       <div className="lk-ledger-lists">
         <div>
           {v.shownExports.length > 0 ? <Roll label="Exports" items={exports} /> : (
@@ -325,7 +326,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       )}
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />
 
-      {(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && (
+      {!(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && <TradeMarkFold head={LEDGER_HEADS['economics-trade']} id="economics-trade" />}{(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && ( /* TOWN PAGES 3: the Trade Profile for the maker alone where there is none */
         <SectionFold head={LEDGER_HEADS['economics-trade']} id="economics-trade">
           <LedgerTrade v={v} s={s} eco={eco}
             posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />
@@ -430,3 +431,4 @@ export const FLOW_STATUS = {
   magically_sustained: {label:'✦ Magically Sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
   operational:         {label:'○ Operational',        color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},
 };
+import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves

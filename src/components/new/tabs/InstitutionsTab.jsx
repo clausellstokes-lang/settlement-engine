@@ -79,6 +79,18 @@ export function institutionDescription(inst, settlement = null, options = {}) {
   return houseDescriptionLine(inst, settlement, { audience: options.audience, line: 'description' });
 }
 
+/**
+ * (PC) THE PEOPLE AFTER THE FACE on the connection row (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19), each as the face
+ * is named (connectionOf: the title's honorific, the name), with its link's id; a card with no name is left out.
+ * @param {any[]} connections @param {any} settlement @returns {{ id: string, name: string, tail: string }[]}
+ */
+function connectionsOf(connections, settlement) {
+  return (Array.isArray(connections) ? connections : []).filter((c) => c && c.name).map((c) => {
+    const shown = connectionOf(c, settlement, false);
+    return { id: entityIdFor('npc', c, String(c.name)), name: shown.name, tail: shown.tail };
+  });
+}
+
 /** A run's own address: the category word its first house prints. @param {string} category */
 export const runAddressOf = (category) => `institutions-run-${slugify(category)}`;
 
@@ -120,7 +132,7 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
 
 /** One house (InstitutionsTab :: InstitutionCard) as an entry. */
 function House({ entry, ctx, kind, runAddress }) {
-  const { inst, label, services, backs = [], authored = false, face = null, fabric = false } = entry;
+  const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
   const { settlement, sets, marks, audience, canAuthor, powers, roster } = ctx;
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
   const selfId = entityIdFor('institution', inst);
@@ -140,9 +152,13 @@ function House({ entry, ctx, kind, runAddress }) {
   // THE CONTACT ROW (E-5 point 6): its label as the live card prints it today, "Connection:" in the row's own words, not
   // a capitals label; it keeps its one colon, as the owner ruled (E-124 point 4 (b) names "Connection", his own word of
   // 2026-11-09, among the labels that end in one colon); so it closes the entry's body.
+  // (PC) (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19): after the face, every person the maker gives the house, each a
+  // link, in the order added; "Connections:" from two
+  const others = connectionsOf(connections, settlement);
   const contact = face && face.name ? (
-    <p className="lk-houses-contact" data-testid="institution-face"><span data-testid="institution-face-label">Connection:</span>{' '}
-      <EntityLink id={entityIdFor('npc', face, String(face.name))} type="npc" fallback={card.connection.name} verbatim style={LOOK_LINK_STYLE} />{card.connection.tail}</p>
+    <p className="lk-houses-contact" data-testid="institution-face"><span data-testid="institution-face-label">{others.length ? 'Connections:' : 'Connection:'}</span>{' '}
+      <EntityLink id={entityIdFor('npc', face, String(face.name))} type="npc" fallback={card.connection.name} verbatim style={LOOK_LINK_STYLE} />{card.connection.tail}
+      {others.map((o) => <React.Fragment key={o.id}>{', '}<EntityLink id={o.id} type="npc" fallback={o.name} verbatim style={LOOK_LINK_STYLE} />{o.tail}</React.Fragment>)}</p>
   ) : null;
   const lines = [];
   if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
@@ -218,7 +234,7 @@ export function InstitutionsTab({ settlement, canAuthor = false, publicDossier =
   const ctx = { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', canAuthor, powers, roster };
   return (
     <Surface as="article" className="lk-page lk-houses-page">
-      <div className="lk-houses-head"><InfoPill text={SECTION_HELP.institutions} /></div>
+      <div className="lk-houses-head"><InfoPill text={SECTION_HELP.institutions} /><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>
       {marks.ordinaryLine && <p className="lk-houses-line lk-i">{marks.ordinaryLine}</p>}
       <Roll entries={houses} ctx={ctx} />
       {fabric.length > 0 && (
@@ -266,7 +282,7 @@ function BacksEditor({ label, powers, selected, authored, onDone, onRevert, onCl
  * is the house's list from `houseBacksShownOf`; `canAuthor` and `index` arm the editor. `fabric` (X-46
  * car 3) marks the place rather than a house: no Backs line and no editor.
  */
-export function InstitutionCard({ inst, category, label, services, sets, backs = [], authored = false, canAuthor = false, index = -1, powers = [], fabric = false, face = null, seatFaced: seatFacedRow = false, settlement = null, crisisMark = null, serviceStoppedBy = null, serviceShortBy = null, audience = undefined }) {
+export function InstitutionCard({ inst, category, label, services, sets, backs = [], authored = false, canAuthor = false, index = -1, powers = [], fabric = false, face = null, connections = [], seatFaced: seatFacedRow = false, settlement = null, crisisMark = null, serviceStoppedBy = null, serviceShortBy = null, audience = undefined }) {
   const mobile = useIsMobile();
   // COHERENCE-POWERS: a face that is not this house's own (the seat's house, faced by the dual-hat leader)
   const seatFaced = seatFacedRow && !!face && !!cardOfficeOf(face);
@@ -316,10 +332,12 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
           OWNER-WORDS-DOSSIER item 1), outside the door, so the link's name stays the face's alone. */}
       {face && face.name && (
         <div data-testid="institution-face" style={{ marginTop: 4, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3 }}>
-          <span data-testid="institution-face-label">Connection:</span>{' '}
+          <span data-testid="institution-face-label">{connectionsOf(connections, settlement).length ? 'Connections:' : 'Connection:'}</span>{' '}
           {/* COHERENCE-POWERS: the seat's house faced by the dual-hat leader names both hats: "Reeve Egilbert Neumann, the miller" */}
           <EntityLink id={entityIdFor('npc', face, String(face.name))} type="npc" fallback={connection.name} verbatim style={{ color: swatch.inkMag, fontWeight: 600 }} />
           {connection.tail}
+          {/* (PC): after the face, every person the maker gives the house, in the order added */}
+          {connectionsOf(connections, settlement).map((o) => <React.Fragment key={o.id}>{', '}<EntityLink id={o.id} type="npc" fallback={o.name} verbatim style={{ color: swatch.inkMag, fontWeight: 600 }} />{o.tail}</React.Fragment>)}
         </div>
       )}
       {/* THE BACKS LINE (X-40, X-45): who the house contributes to, each name a door to the Power
@@ -376,3 +394,4 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
 
 export default React.memo(InstitutionsTab);
 import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 2, unit (6): each house's eye through the kit; at the end of the file, so no cited line moves
+import AddMark from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 1: the plus that opens the institutions' adding page (Edit mode, the maker's own page alone); at the end of the file, so no cited line moves

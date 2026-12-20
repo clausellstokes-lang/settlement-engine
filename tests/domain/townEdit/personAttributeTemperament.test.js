@@ -1,0 +1,104 @@
+/**
+ * (P3) A PERSON'S TEMPERAMENT AND FLAW, ANOTHER OPTION (TOWN PEOPLE 6): `personAttributeOptions(settlement, id,
+ * 'temperament', { part })`, the part 'temperament' (the card's `personality.dominant`, printed "Temperament") or 'flaw'
+ * (printed "Flaw"); the modifier is printed nowhere and is not offered. The temperament's options are the birth's pool
+ * (`NPC_PERSONALITY_TRAITS.positive`) less any the simulator would make yield (to the flaw, to the secret); the flaw's
+ * the birth's pool (`.negative`), any of them (the temperament yields to it). On the fourteen towns, every fifth
+ * person: listed drawing nothing (twice the same), the person's own left out; a chosen option and an ask change the
+ * personality and what follows only (R1); after a flaw, the temperament admits it; a goal of the personality's family
+ * stands under the person's new cluster or is dealt again; a "How they deal" line keyed to the traits follows them;
+ * the same ask twice the same; history and the tick untouched (TC-6).
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+
+const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
+const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
+const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
+const { personAttributeOptions } = await import('../../../src/domain/townEdit/personAttribute.js');
+const { NPC_PERSONALITY_TRAITS, FLAWS_DENIED_BY_TEMPERAMENT, temperamentYieldsToSecret } = await import('../../../src/data/npcData.js');
+const { PERSONALITY_CLUSTER_OF } = await import('../../../src/data/people/goalFamilies.js');
+
+/** @param {any} p */
+const clusterOf = (p) => [p?.flaw, p?.dominant, p?.modifier].map((w) => PERSONALITY_CLUSTER_OF[String(w ?? '').toLowerCase()]).find(Boolean) ?? null;
+/** @param {string | null} t @param {string | null} flaw */
+const deniesFlaw = (t, flaw) => !!(t && flaw && (FLAWS_DENIED_BY_TEMPERAMENT[t] || []).includes(flaw));
+
+/** @type {any[]} */
+let towns;
+beforeAll(() => { towns = forgeTowns(); }, 120_000);
+
+describe('town editor: a person\'s temperament and flaw, another option', () => {
+  test('the modifier, the looks, the tell and the speech are never parts of it', () => {
+    const s = towns[0].settlement;
+    const id = s.npcs[0].id;
+    expect(personAttributeOptions(s, id, 'temperament', { part: 'modifier' })).toEqual({ ok: false, code: 'unknown_part' });
+    expect(personAttributeOptions(s, id, 'temperament', { part: 'tell' })).toEqual({ ok: false, code: 'unknown_part' });
+    expect(applyTownChange(frozenSave(s), { kind: 'set-person-attribute', id, attribute: 'temperament', part: 'speech' })).toEqual({ ok: false, code: 'unknown_part' });
+  });
+
+  test('listed drawing nothing; a chosen option and an ask change the personality and what follows only', () => {
+    let offered = 0; let yielded = 0; let goals = 0; let dealing = 0;
+    for (const town of towns) {
+      const save = frozenSave(town.settlement);
+      const s = save.settlement;
+      s.npcs.forEach((/** @type {any} */ card, /** @type {number} */ k) => {
+        if (k % 5) return;
+        const p = card.personality || {};
+        for (const part of ['temperament', 'flaw']) {
+          const label = `${town.label} ${card.id} ${part}`;
+          const first = personAttributeOptions(s, card.id, 'temperament', { part });
+          expect(first.ok, `${label}: ${first.code}`).toBe(true);
+          expect(personAttributeOptions(s, card.id, 'temperament', { part }), label).toEqual(first);
+          const key = part === 'flaw' ? 'flaw' : 'dominant';
+          expect(first.current, label).toBe(p[key] ?? null);
+          const pool = part === 'flaw' ? NPC_PERSONALITY_TRAITS.negative : NPC_PERSONALITY_TRAITS.positive;
+          for (const option of first.options) {
+            expect(pool, label).toContain(option);
+            expect(option, `${label}: the person's own`).not.toBe(first.current);
+            if (part === 'temperament') {
+              expect(deniesFlaw(option, p.flaw ?? null), `${label}: ${option} denies the flaw`).toBe(false);
+              const scratch = { personality: { dominant: option, flaw: p.flaw ?? null }, secret: card.secret ?? null };
+              expect(temperamentYieldsToSecret(scratch).personality.dominant, `${label}: ${option} yields to the secret`).toBe(option);
+            }
+          }
+          if (part === 'flaw') expect(first.options.length, label).toBe(pool.filter((f) => f !== first.current).length);
+          if (!first.options.length) continue;
+          offered += 1;
+          for (const change of [{ value: first.options[first.options.length - 1] }, { ask: 3 }]) {
+            const out = applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'temperament', part, ...change });
+            expect(out.ok, `${label}: ${out.code}`).toBe(true);
+            const a = out.town.settlement;
+            const after = a.npcs.find((/** @type {any} */ q) => q.id === card.id);
+            expect(first.options, label).toContain(after.personality[key]);
+            if ('value' in change) expect(after.personality[key], label).toBe(change.value);
+            expect(out.delta[0], label).toEqual({ op: 'change', thing: { kind: 'person', id: card.id }, field: 'personality', cause: 'attribute_set' });
+            for (const line of out.delta) expect(line.thing, label).toEqual({ kind: 'person', id: card.id });
+            expect(after.personality.modifier ?? null, `${label}: the modifier kept`).toBe(p.modifier ?? null);
+            expect(after.personality.tell ?? null, `${label}: the tell kept`).toBe(p.tell ?? null);
+            expect(after.personality.speech ?? null, `${label}: the speech kept`).toBe(p.speech ?? null);
+            if (part === 'flaw') {
+              expect(deniesFlaw(after.personality.dominant ?? null, after.personality.flaw), `${label}: the temperament admits the flaw`).toBe(false);
+              if ((after.personality.dominant ?? null) !== (p.dominant ?? null)) { yielded += 1; expect(out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_yields'), label).toBe(true); }
+            } else expect(after.personality.flaw ?? null, label).toBe(p.flaw ?? null);
+            // a goal of the personality's family stands under the new cluster, else it was dealt again, else it is listed
+            const cluster = clusterOf(after.personality);
+            for (const gp of ['short', 'long']) {
+              const it = after.goal?.intent?.[gp];
+              if (it?.family === 'PERSONALITY' && it.kind !== cluster) expect(out.left.some((/** @type {any} */ l) => l.cause === 'goal_unfit'), `${label}: ${gp} left unfit`).toBe(true);
+            }
+            if (out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_goal_redealt')) goals += 1;
+            if (out.delta.some((/** @type {any} */ l) => l.cause === 'temperament_dealing_redealt')) { dealing += 1; expect(after.presentation.behaviour, label).not.toBe(card.presentation.behaviour); }
+            expect(a.history, `${label}: history held`).toEqual(s.history);
+            expect(unlistedDifferences(s, a, out.delta), label).toEqual([]);
+          }
+          expect(applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'temperament', part, ask: 3 }), label)
+            .toEqual(applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'temperament', part, ask: 3 }));
+        }
+      });
+    }
+    expect(offered, 'some person is offered another temperament or flaw').toBeGreaterThan(40);
+    expect(yielded, 'some temperament yields to a new flaw').toBeGreaterThan(0);
+    expect(goals, 'some goal of the personality is dealt again').toBeGreaterThan(0);
+    expect(dealing, 'some "How they deal" line follows the traits').toBeGreaterThan(0);
+  }, 600_000);
+});

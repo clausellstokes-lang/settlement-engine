@@ -100,6 +100,7 @@
  * R | l | chains          | direct  | src/components/ServicesTogglePanel.jsx
  * R | l | identity+chains | surface | src/components/settlement/EventComposer.jsx
  * R | l | chains          | direct  | src/components/TradeDynamicsPanel.jsx
+ * R | l | identity        | surface | src/copy/townFit.js
  * R | l | chains          | direct  | src/domain/compendium/institutionFacts.js
  * R | l | none            | member  | src/domain/display/chainHouses.js
  * R | l | none            | member  | src/domain/display/crisisStoppedRow.js
@@ -112,6 +113,10 @@
  * R | l | identity        | direct  | src/domain/facts/registeredWords.js
  * R | l | identity        | surface | src/domain/resourceSites.js
  * R | l | none            | member  | src/domain/supply/supplyTownInputs.js
+ * R | l | none            | member  | src/domain/townEdit/addPerson.js
+ * R | l | identity+chains | surface | src/domain/townEdit/goodFit.js
+ * R | l | none            | member  | src/domain/townEdit/importFit.js
+ * R | l | identity        | surface | src/domain/townEdit/tradeGoodsHeld.js
  * R | l | none            | member  | src/domain/undercity/monotoneComponents.js
  * R | l | identity+chains | surface | src/domain/worldPulse/institutionLifecycle.js
  * R | l | chains          | surface | src/domain/worldPulse/magicSubstitutionReagents.js
