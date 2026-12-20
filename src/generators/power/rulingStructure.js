@@ -766,7 +766,7 @@ export const generatePowerStructure = (
     // type); a transfer of power (domain/rulingPower.js) keeps both in step
     // while previousGovernments records what the seat used to be.
     government: (factions.find((f) => f.isGoverning) || {}).faction || null,
-    stability: /^Stable(;|$)/.test(String(stability)) && publicLegitimacy?.label === 'Legitimacy Crisis' ? String(stability).replace(/^Stable/, "Tense (the seat has lost the people's trust)") : stability, // TAIL-POWERS-3 P16 (G2): no bare "Stable" beside a Legitimacy Crisis (the stability is written before the legitimacy)
+    stability: stabilityUnderLegitimacy(stability, publicLegitimacy), // TAIL-POWERS-3 P16 (G2): no bare "Stable" beside a Legitimacy Crisis (the stability is written before the legitimacy)
     recentConflict: boycottReadsRelation(recentConflict, factionRelationships, governingFaction), // BAR3-POWERS (C27440): the boycott reads the pair's relation row
     publicLegitimacy,
     factionRelationships,
@@ -794,3 +794,15 @@ export function captureClimateOf(settlement) {
 /** The sets this step can answer (R-Q): every set whose atoms are settled before the power step. */
 const FACTION_DESC_SIBLINGS_SETTLED = Object.freeze(Object.fromEntries(Object.entries(FACTION_DESC_SIBLINGS)
   .filter(([, set]) => !set.some((l) => [...(/** @type {any} */ (l).needs || []), ...(/** @type {any} */ (l).excludes || [])].includes('militia')))));
+
+/**
+ * THE STABILITY UNDER A LEGITIMACY CRISIS (TAIL-POWERS-3 P16 (G2), lifted out of the power step's return for the tail of
+ * the ruler's place, the chair's ruling of 15:34 UTC on 2026-12-20, point 4 (b); the same rule): no bare "Stable" beside
+ * a Legitimacy Crisis. Draw-free and idempotent (the rewritten word no longer matches). At the END of the file so no
+ * cited line moves.
+ * @param {unknown} stability @param {{ label?: unknown } | null | undefined} publicLegitimacy @returns {any}
+ */
+export function stabilityUnderLegitimacy(stability, publicLegitimacy) {
+  return /^Stable(;|$)/.test(String(stability)) && publicLegitimacy?.label === 'Legitimacy Crisis'
+    ? String(stability).replace(/^Stable/, "Tense (the seat has lost the people's trust)") : stability;
+}

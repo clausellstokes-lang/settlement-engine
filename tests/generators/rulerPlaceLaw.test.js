@@ -42,8 +42,8 @@ describe('the law of the ruler\'s place on the settled record', () => {
   test('the pass is called once, after the last write of a share and the settle steps, and before the relation rows are read', () => {
     const src = readFileSync(new URL('../../src/generators/generateSettlementPipeline.js', import.meta.url), 'utf8');
     const body = src.slice(src.indexOf('weighFinalRecord(finalCtx.settlement'));
-    const call = body.indexOf('withRulerPlaceCut(');
-    expect(src.split('withRulerPlaceCut(').length - 1).toBe(1);
+    const call = body.indexOf('settleRulerPlace(');
+    expect(src.split('settleRulerPlace(').length - 1).toBe(1); // the pass with its tail (point 4 (b)), called once
     for (const step of ['keepOneDominant(', 'settleClergyToFinalRoster(', 'settleArcaneToPractitioners(', 'settleSeatHolderToRecord(']) {
       expect(body.indexOf(step)).toBeGreaterThan(-1);
       expect(body.indexOf(step)).toBeLessThan(call);
@@ -52,8 +52,8 @@ describe('the law of the ruler\'s place on the settled record', () => {
     expect(body.indexOf('withConflictRelations(')).toBeGreaterThan(call);
     // after the call the powers are written once more, by the relation rows alone; no share is written
     const after = body.slice(body.lastIndexOf('\n', call), body.indexOf('return finalCtx.settlement;'));
-    expect(after.split('powerStructure =').length - 1).toBe(2);
-    expect(after).toMatch(/powerStructure = withRulerPlaceCut\(/);
+    expect(after.split('powerStructure =').length - 1).toBe(1);
+    expect(after).toMatch(/finalCtx\.settlement = settleRulerPlace\(/);
     expect(after).toMatch(/powerStructure = withConflictRelations\(/);
     expect(after).not.toMatch(/\.power\s*=|factions\s*=/);
   });

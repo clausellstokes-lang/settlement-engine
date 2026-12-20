@@ -72,3 +72,42 @@ export function withRulerPlaceCut(settlement) {
   };
   return /** @type {T} */ ({ ...settlement, powerStructure: { ...ps, publicLegitimacy } });
 }
+
+/**
+ * @typedef {Record<string, any>} PlaceBag
+ * @typedef {{
+ *   recapture: (ps: PlaceBag, state: unknown) => PlaceBag,
+ *   restand: (ps: PlaceBag, previous: unknown, record: PlaceBag) => PlaceBag,
+ *   reseat: (ps: PlaceBag) => PlaceBag,
+ *   restability: (ps: PlaceBag) => PlaceBag,
+ *   retension: (tensions: any[], ps: PlaceBag) => any[],
+ * }} PlaceSeams the making's draw-free, idempotent word-writers that read the band, handed in (a domain file may not
+ *   import a generator): the seat-criminal and criminal-military rows (`withCaptureRelations`), the standing sentences
+ *   (`settleStandingToLegitimacy`), the seat's line under a crisis, the stability under a crisis, and the legitimacy
+ *   tension's twins (`legitimacyHeldTensions`)
+ */
+
+/**
+ * THE PASS WITH ITS TAIL (the chair's ruling of 15:34 UTC on 2026-12-20, point 4 (b)): the cut laid by
+ * `withRulerPlaceCut`; where, and only where, it moved the WORD, each seam is re-run on the moved record, as the merits'
+ * tail re-runs its own. A writer that draws is not a seam and is not re-run. Where the word does not move, the record is
+ * the pass's own, equal to the byte. Pure: a new record where anything changes; the same object where nothing does.
+ * @template {PlaceBag} T
+ * @param {T} settlement @param {PlaceSeams} seams @returns {T}
+ */
+export function settleRulerPlace(settlement, seams) {
+  const before = settlement?.powerStructure?.publicLegitimacy;
+  const cut = withRulerPlaceCut(settlement);
+  if (cut === settlement) return settlement;
+  const after = cut.powerStructure.publicLegitimacy;
+  if (!before || after.label === before.label) return cut;
+  let ps = seams.recapture(cut.powerStructure, cut.powerStructure.criminalCaptureState);
+  ps = seams.restand(ps, before, cut);
+  ps = seams.reseat(ps);
+  ps = seams.restability(ps);
+  const tensions = cut.history?.currentTensions;
+  const history = Array.isArray(tensions)
+    ? { ...cut.history, currentTensions: seams.retension(tensions, ps) }
+    : cut.history;
+  return /** @type {T} */ ({ ...cut, powerStructure: ps, ...(history !== undefined ? { history } : {}) });
+}
