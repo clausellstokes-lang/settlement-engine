@@ -537,7 +537,18 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - THE RUNS: the projection's cases, the town pages' four security cases, `houseBacksHiddenTie`, `houseBacks`, `backsFeed`, the backs page
   and sliders, `townPagesChanged`, `goalPrintSites` and `ruinFilterRoster` walkers (14 files): green but `powerKindNameReads`, red as on
   the tip (five unlisted files, none of this unit's).
-- NOT BUILT YET: part (b), the drawing on the page; part (c)'s browser case; part (d)'s full set by name and the first paint after (b).
+- PART (a) READ WHOLE BY THE CHAIR at `9224b12b` (17:45 UTC): IT STANDS. THE THREE TOWNS: this lane's cases make `ts5-<size>-0` with
+  culture 'germanic' and monsterThreat 'moderate' (village Farmland, town Town hall, city Mint); the chair's 17:23 UTC figures were made
+  by size alone under the same seeds, so they are other towns. Both sets stand; nothing to chase.
+- PART (b), THE DRAWING ON THE PAGE: BUILT AND HELD AS A PATCH, NOT IN SRC: `unit5-part-b.patch` beside this file (`git apply` it at the
+  tip). It draws "What changes" in the backs page's aside as point 4b (b) lays out (the pure door's answer for the held split while a
+  slider has moved; the saved town to the working town after a step; nothing before a change), with its case
+  `tests/ui/townBacksProjectionPage.test.jsx` (1), red on the tip, two plants red (drawn before a change; the two records swapped),
+  sha256 equal. IT MEETS A HELD CASE: `tests/ui/townBacksPage.test.jsx` guard (a) watches the door and asserts it is called by nothing
+  before Save ("nothing is written until Save"); the preview's pure call of the door reds it (1 case). Re-aiming that assertion, or
+  drawing the preview by another road, is the chair's to rule: STOPPED there, sent by message. With the patch applied the set by name
+  (69 files) is red only there and in `powerKindNameReads` (red on the tip).
+- NOT BUILT: part (c)'s browser case; the first paint after (b) (the patch adds one import of the door to the lazy page).
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -645,8 +656,9 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 
 ## RESUME PLAN
 
-TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT (section TOWN SECOND 6 above). NEXT: part (b), then (c) and (d), exactly
-as point 4b below lays them out; the pure module and its cases stand. The chair's ruling of 16:27 UTC and its reading of unit 4 (17:23
+TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) HELD AS
+`unit5-part-b.patch` beside this STATE, STOPPED on the guard (a) meeting (section TOWN SECOND 6). NEXT, on the chair's ruling of that
+meeting: apply the patch (or the ruled road), the ruled re-aim, then (c) and (d), exactly as point 4b below lays them out; the pure module and its cases stand. The chair's ruling of 16:27 UTC and its reading of unit 4 (17:23
 UTC) come to the seat by message; until a successor holds them, point 4b and the TOWN SECOND 5 section are what of them is on the record.
 
 TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
