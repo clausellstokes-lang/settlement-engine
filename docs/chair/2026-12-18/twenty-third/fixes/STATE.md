@@ -525,6 +525,21 @@ THE COMMITS: (BB) `f02352aace5f95b26959bda0d8a5b6f2bd7c505e`, (GB) `54f0903daf84
 
 FOR STRIKING (FIXES 6): see CHOICES MADE, FOR STRIKING (FIXES 6) below.
 
+## UNIT (BK4), FIXES 6: THE BOOKMARK'S CURRENT SECTION IN THE NAMES' INK, BOLD AGAIN (the twenty-fourth chair's ruling of 00:48 UTC on 2026-12-20, AA-4 point 5, ordered after the four parts' push and before (M21))
+
+THE RULING: the owner's word was "no bookmark ink blots at all"; (BK3) also took out the current section link's one mark (the names'
+ink, bold), a choice of the twenty-third chair's the owner did not ask for. The bold comes back exactly as merge 20 draws it; no ink
+blot comes back; nothing else of (BK3) moves; the phone's row is as it is. THE CURE: `src/components/organic/sectionList.css` takes
+back merge 20's rule `.lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }`, with a comment naming the ruling
+(merge 20's rule letter for letter; `styles/blot.css` untouched, so no press inside the bookmark draws a blot). THE CASES:
+`e2e/bookmark-no-blot.spec.js` re-aimed in its one arm (the current link in the names' ink, bold, read against the list's own
+`--_ink`; another link not bold, the positive control; the blots read as before): red on the lane's tip (1 of 3, the draft's
+desk), green on the cure (3 of 3); PLANT: the rule taken out of `sectionList.css`: red (1 of 3); the file's sha256 equal after.
+`tests/ui/sectionListLive.test.jsx` re-aimed in R4 (the sheet's one rule naming the current entry is merge 20's, and nothing
+more): red on the tip, green on the cure. Green by name with it: `blotCurrentSectionLink`, `organicSectionList`, `blotGrey`,
+`dossierRailLive`; `sectionListLive`'s R5 and R8 are red on the lane's tip too (not this unit's). Picture:
+`pictures/bb/bk4-bookmark-1440-x2-old-new.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
@@ -640,6 +655,9 @@ marks; SPELLING 2 moves no word there. `src/styles/organicOverview.css`: the hea
 `src/styles/organicDevices.css` (FIXES 6, (TB)): `.lk-tabs__groups`'s rule (its padding, margin and gradient), the chosen tab's
 shadow, the forced-colours line.
 
+`src/components/organic/sectionList.css` (FIXES 6, (BK4)): merge 20's rule for the current entry comes back in place of (BK3)'s
+comment; the merge takes this lane's side (the combined copy at merge 21 holds (BK3)'s comment).
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
@@ -676,7 +694,7 @@ shadow, the forced-colours line.
 6. FIXES 6 (the twenty-fourth chair; its seating message under `docs/chair/2026-12-19/twenty-fourth/seats/` on the record, and
    COMMON-TWENTY-FOURTH.md beside the four older COMMON files): UNIT (BB) (GB) (T7) (TB) BUILT (section of that name), four
    commits, one push: (BB) `f02352aace5f`, (GB) `54f0903daf84`, (T7) `dde7da6a2cbb`, (TB) `09da9e24dbb1`, then this STATE with the
-   pictures. NEXT, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
+   pictures, pushed at `6d36f5232ea1`. Then (BK4) (AA-4 point 5; section UNIT (BK4)) BUILT, pushed with this STATE. NEXT, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
    chair names for merge 21 (by message, or by an AA entry of `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md`
    that names FIXES); never a tip. A file that meets where this unit changed it (FOR THE MERGER, FIXES 6): settle it keeping both
    sides and send the file with both sides and the settled lines; any other file that meets: STOP and send it. The merge is pushed
@@ -684,7 +702,7 @@ shadow, the forced-colours line.
    `tests/ui/overviewHeadRows.test.jsx`, the re-aimed `dossierBarLive`, `savedHeadStripInTheBar`, `lookPanelsPageHead`,
    `generalDeskTabFlow`), `galleryVisitorGuarantee`, `dossierFrameSwitch`, `dossierBookmarks`, every file of `tests/design/`; on an
    e2e build, one at a time, the new `e2e/dossier-bar-one-row`, `overview-head-folds`, `chosen-tab-no-rule` and `saved-head-strip`,
-   `saved-bar-name-first`, `dossier-bar-scrolls`, `dossier-sheet-head`, `dossier-ground`, `dossier-bookmarks-box` (their shared and
+   `saved-bar-name-first`, `dossier-bar-scrolls`, `dossier-sheet-head`, `dossier-ground`, `dossier-bookmarks-box`, `bookmark-no-blot` (their shared and
    party cases need a configured dev server on :5174: `VITE_SUPABASE_URL=https://mock.supabase.co
    VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false npx vite --mode e2e --port 5174 --strictPort`); the pictures
    and the measure at 1440, 1024 and 390 again (one saved town copied into each copy's origin; the bar's box; the sheet head's name's

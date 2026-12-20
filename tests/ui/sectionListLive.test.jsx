@@ -365,7 +365,7 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
   // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all", and the
   // twenty-third chair's order: "The current section gets NO visible mark"): the current entry is still marked as the reader scrolls
   // (`aria-current`, the select's value), and the sheet draws nothing for it; it was the names' ink, bold
-  test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), and the sheet draws no visible mark for it', async () => {
+  test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), in the names\' ink, bold (FIXES 6, (BK4))', async () => {
     places(LONG);
     const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={5} /></div></SectionList>);
     await scrollTo(0);
@@ -381,8 +381,11 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
       await scrollTo(0);
       expect(current(), `the fifth head at ${top}`).toEqual([want]);
     }
-    expect(CSS, 'no rule of the sheet names the current entry').not.toMatch(/a\[aria-current\]/);
-    // anchored: the sheet is read whole; no mark for the current entry (asserted on the line above)
+    // RE-AIMED BY FIXES 6, (BK4) (the twenty-fourth chair's ruling of 00:48 UTC on 2026-12-20: the bold comes back exactly as merge 20
+    // draws it, no ink blot with it): the sheet's one rule for the current entry is the names' ink, bold, and nothing more
+    expect(CSS.match(/a\[aria-current\][^{]*\{[^}]*\}/g), 'the one rule of the sheet that names the current entry')
+      .toEqual(['a[aria-current] { color: var(--_ink); font-weight: 700; }']);
+    // anchored: the sheet is read whole; the current entry's one rule (asserted on the line above)
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|box-shadow: (?!none)|border-radius: (?!0)/i);
   });
 
