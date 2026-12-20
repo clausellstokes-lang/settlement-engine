@@ -5,7 +5,9 @@
  * and under its 73 px head room, so on both pages (the visitor's, a gone page's) the picture was a card of 366 px from (12, 73) whose
  * top and sides read as straight edges. Now the box runs from 0 to the window's width, from the top of the page under the site's header.
  * At 390 by 844 on both pages: left 0, right the window's width, top at the page's head (the painted wrapper's own top); the height
- * stays 75vw. Above 600 px nothing moves (held by the crops of the unit's message, and by tests/build/paperEdge.test.js's reading of the sheet).
+ * stays 75vw. ON THE GONE PAGE the dissolve is the page's paper, drawn from the wash's box 12 px in from each side (main's padding), so the
+ * picture's outer 12 px stayed unveiled and met the paper's side as a straight line: the paper's opaque part now begins at the window's edge
+ * (the case reads main's padding at run time and compares; it copies no number). Above 600 px nothing moves (held by the crops of the unit's message, and by tests/build/paperEdge.test.js's reading of the sheet).
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, prepare, settle } from './support/pageProof.js';
@@ -40,3 +42,32 @@ for (const face of FACES) {
     expect(g.h, 'sized to the screen\'s width (75vw as before)').toBeCloseTo(g.w * 0.75, 0);
   });
 }
+
+test('gone page at 390: the paper over the picture is opaque from the window\'s edge to its edge, its tear outside the window', async ({ browser }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile-safari', 'the window is set by the case itself');
+  test.setTimeout(120_000);
+  const face = FACES[0];
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  const st = await makeSettlement(process.cwd());
+  await prepare(page, face, st, 'gv-paper@gone');
+  await page.goto(face.path, { waitUntil: 'load', timeout: 60_000 });
+  await settle(page);
+  await page.locator('.gv-gone__wash').waitFor({ state: 'attached', timeout: 30_000 });
+  const g = await page.evaluate(() => {
+    const wash = document.querySelector('.gv-gone__wash'); const r = wash.getBoundingClientRect();
+    const main = getComputedStyle(document.querySelector('main.app-route-main'));
+    const cs = getComputedStyle(wash, '::before'); const px = (v) => parseFloat(v);
+    const dl = px(getComputedStyle(wash).getPropertyValue('--gone-dl')), dr = px(getComputedStyle(wash).getPropertyValue('--gone-dr'));
+    // the layer's box in the window: its left edge is `left` from the wash's, its width `width`; the fade band is dl wide at its left, dr at its right
+    const layerL = r.left + px(cs.left), layerR = layerL + px(cs.width);
+    const box = document.querySelector('.sg.gv-gone').getBoundingClientRect();
+    return { boxL: box.left, boxR: box.right, washL: r.left, washR: r.right, padL: px(main.paddingLeft), padR: px(main.paddingRight), opaqueFrom: layerL + dl, opaqueTo: layerR - dr, w: innerWidth };
+  });
+  expect(g.boxL, 'the page\'s box, which clips the paper\'s side bands, stands at the window\'s left edge').toBeCloseTo(0, 0);
+  expect(g.boxR, 'and its right').toBeCloseTo(g.w, 0);
+  expect(g.washL, 'presence control: the paper\'s box stands at main\'s padding (read at run time)').toBeCloseTo(g.padL, 0);
+  expect(g.w - g.washR).toBeCloseTo(g.padR, 0);
+  expect(g.opaqueFrom, 'the paper is opaque from the window\'s left edge').toBeLessThanOrEqual(0.5);
+  expect(g.opaqueTo, 'to the window\'s right edge').toBeGreaterThanOrEqual(g.w - 0.5);
+});
