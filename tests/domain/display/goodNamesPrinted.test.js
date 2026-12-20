@@ -34,6 +34,7 @@ const STORING_FILES = [
 const IMPORTERS = [
   'src/components/EntityPicker.jsx',
   'src/components/TradeDynamicsPanel.jsx',
+  'src/foundry/journalPages.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
   'src/pdf/sections/Overview.jsx',

@@ -40,6 +40,7 @@ import { powerSentenceName } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
 import { houseLabelsInTextShownIn, institutionHouseLabelShownIn, institutionStoredNameShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
+import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
 import { foodwaysLineOf } from '../domain/foodways.js';
 import { tradePillWord } from '../domain/display/tradePillWord.js'; // SURFACES-3 item 2 (r3): the tab's pill word
@@ -409,15 +410,15 @@ function resourcesPage(vm) {
     kv('Strategic value', typeof r.strategicValue === 'object' ? (r.strategicValue?.label ?? r.strategicValue?.value) : r.strategicValue),
     // LEFT-PDF L19: the grounds the houses prove print under the list's own title, as the Resources tab prints them (the
     // view row's `nearbyProven`; a ground used up is in `nearbyDepleted`)
-    kv('Nearby resources', [...(r.nearbyAbundant || []), ...(r.nearbyProven || [])].map(nearbyResourceName).join(', ')),
-    kv('Depleted', (r.nearbyDepleted || []).map(nearbyResourceName).join(', ')),
+    kv('Nearby resources', [...(r.nearbyAbundant || []), ...(r.nearbyProven || [])].map((x) => goodNamePrinted(nearbyResourceName(x))).join(', ')),
+    kv('Depleted', (r.nearbyDepleted || []).map((x) => goodNamePrinted(nearbyResourceName(x))).join(', ')),
     (r.chainRows || []).length ? md('', '## Exploitation',
       '| Resource | Status | Processing | Output |',
       '| --- | --- | --- | --- |',
       // E1 (TAIL-EXPORTS-JOURNAL batch 2): the resource by the name the Resources tab's card prints, through the tab's own
       // leaf (ResourcesTab.jsx :: ResourceChainCard: plainGoodName(resourceDisplayName(rawResource))), not a humanize of
       // the journal's own ("gold/silver ore", "Oasis Water" beside the tab's "Gold and silver ore", "Oasis and water rights").
-      r.chainRows.map(c => `| ${esc(plainGoodName(resourceDisplayName(c.resource)))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output || '—')} |`)) : null,
+      r.chainRows.map(c => `| ${esc(goodNamePrinted(plainGoodName(resourceDisplayName(c.resource))))} | ${esc(c.status)} | ${esc(c.processing || '—')} | ${esc(c.output ? String(c.output).split(', ').map(goodNamePrinted).join(', ') : '—')} |`)) : null, // SPELLING 5 (E): the printed names read the table at the print site
   );
 }
 
