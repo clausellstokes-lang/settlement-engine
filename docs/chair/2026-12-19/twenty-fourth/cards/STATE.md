@@ -10,7 +10,8 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    `CHAIR-HANDOFF-TWENTY-FOURTH.md` from AA-9 on, for every entry that names CARDS. THE CHAIR'S RULING OF 06:56 UTC
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
 2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
-   point 5, this push). CLOSED AT THE CONTEXT LINE (two thirds) after this push.
+   point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
+   of that time) built point 4's three small things, each its own commit (see "CARDS 2" below); NEXT is point 3 (b).
 3. NEXT, in the ruling's order, one kind or one page a commit, red first, pictures old beside new where a browser
    reaches it:
    - (b) the questions; (c) the warnings; (d) the notices; (e) the asides and the three records that are not the
@@ -31,7 +32,7 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    - EDIT MODE IN A BROWSER (ruling point 6): `e2e/edit-mode-verbs-in-the-box.spec.js` enters it through the dev
      server's store seam; walk Edit mode the same way. A state no browser reaches is a component case with the state
      forced, named in STATE as not walked.
-4. THE CHAIR'S RULING OF 07:21 UTC (by message, after this seat's close; it binds the successor): STEP 3 (a) and the pin
+4. (DONE by CARDS 2: (i) `2ebccbd08`, (ii) `8e21be859`, (iii) `74f7ce016`.) THE CHAIR'S RULING OF 07:21 UTC (by message, after this seat's close; it binds the successor): STEP 3 (a) and the pin
    STAND; GO ON WITH (b). Three small things, EACH IN A COMMIT OF ITS OWN:
    - (i) `tests/design/contrast.test.js` GAINS TWO ROWS (a strengthening): the alert's red ink (`RED`) on the paper,
      and the question's danger ink (`swatch.danger`) on the paper.
@@ -266,3 +267,35 @@ THE CHAIR'S POINT 7 SETTLED: behind closed doors, 54 lines (28, 22, 2, 2). The 4
 mis-sorted list and is withdrawn. At the base the same pattern matched 129 lines (this seat's own count at seating); this lane took
 out three (DeleteConfirmation, DestroySettlementControl, `.ms-ask`), so 126. The 118 of M-CARDS came from the helper's
 row-by-row reading and is withdrawn with the 43; the list above replaces both.
+
+## CARDS 2 (seated 07:28 UTC on 2026-12-20; the chair's word of that time)
+
+NEWER THAN THE PLAN ABOVE, by the chair's word of 07:28 UTC: `.tp-warn` is the town lane's; THE COMBINED COPY MOVES SOON
+(when the chair sends the sha of the later merge's first part, merge it at a step's boundary: `git fetch --unshallow
+origin` first, `git merge-base --all HEAD <sha>` must print `9ba59548ee643c7d70ff034a61b32255bb25b89f` alone, a plain
+merge of its own; any meeting outside a file this lane changed is a STOP; after it, every word a person reads is spelt the
+British way); the second answer's word ("Keep" on two questions, "Cancel" on the third) is for the one pass: change
+nothing there. ORDER after the three small things: (b) questions, (c) warnings (the plan of the bar's width added to the
+left padding STANDS for striking), (d) notices, (e) asides and the three records, then the edit-mode walk (ruling point
+6), then (f) last, each file its own commit, style only, each sha said to the chair by name; `PurchaseModal.jsx`: say
+first whether any road reaches it while purchases are closed.
+
+THE THREE SMALL THINGS (done):
+- (i) `2ebccbd08`: `tests/design/contrast.test.js` gains two rows, RED and `swatch.danger`, each on PARCH_100, PARCH
+  and CARD at 4.5 to 1. 96 cases before, 98 after, green. PLANT: RED swapped for GOLD reds the row (1 of 98); taken out,
+  sha256 equal.
+- (ii) `8e21be859`: `DestroySettlementControl.jsx`'s two fields take the Library search's ruled line (no ground, no box,
+  one `BORDER` hairline beneath, the house's keyboard ring at focus from a11y.css). Case
+  `e2e/destroy-question-fields-ruled.spec.js` (390, 1440): RED 2 of 2 on the base (a white ground), GREEN 2 of 2 after;
+  PLANT: the white ground put back reds both; taken out, sha256 equal. `library-questions-on-paper` still 4 of 4. The
+  places' cases by name (`librarySettlementDestroy`, `libraryLivingSurface`, `libraryMobile`, `deepCraftKillList`,
+  `boxedPanels`): 43 cases, 40 green, the same 3 red as on the base (deepCraftKillList borderRadius and boxShadow;
+  libraryLivingSurface "canManageCampaigns=false ..."). PICTURE: `pictures/6-destroy-fields-1440-old-beside-new.png`
+  (OLD left, NEW right; the Cause field holds focus to show the ring), FOR THE OWNER'S STRIKING.
+- (iii) `74f7ce016`: the comment above `.ms-ask` says the question is on the paper with no rule at its left. A comment.
+
+CHOICES, FOR STRIKING (CARDS 2):
+- The fields' rule is the Library search's own hairline (`BORDER`), not the danger red the old box wore.
+- The fields keep the old box's height: 7 px above, 6 px and the 1 px rule below. The text starts 2 px in, as the
+  Library search's does (old: 10 px inside a box).
+- The fields' typed ink is left to the browser's default, as before (unchanged).
