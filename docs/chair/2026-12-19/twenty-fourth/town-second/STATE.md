@@ -1,6 +1,6 @@
 # TOWN SECOND: STATE (TOWN SECOND 1, TOWN SECOND 2, then TOWN SECOND 3)
 
-TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, about 10:45 UTC); a successor starts at the RESUME PLAN's NEXT.
+TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, at 10:29 UTC); a successor starts at the RESUME PLAN's NEXT.
 
 The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 point 9; start file
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on `lane/chair-2026-11-08` at `60ba965f`, sha256
