@@ -6,6 +6,11 @@
    ----------------------------------------------------------------------------- */
 
 .tp-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 2.5rem; padding-top: 1.5rem; align-items: start; }
+/* (T3, STEP 5) with nothing picked the list takes the sheet's width, as the dossier's own lists do; a pick stands beside it */
+.tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr); }
+.tp-body > .tp-pick:empty { display: none; }
+/* (T1, STEP 5) the title stands on the page's own paper, as every page's title does: no ground of its own, so not held at the top */
+.tp-page .ek-page__top { position: static; background-color: transparent; }
 .tp-line { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 1rem 0 0; }
 
 /* THE FILTER BY SIZE: one row of the house's blots over the list */
@@ -21,8 +26,7 @@
 .tp-rollhead + .tp-item { border-top: 1px solid var(--_hairline); }
 .tp-fold > summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: 0.5rem 0; min-height: 44px; color: var(--_ink); }
 .tp-fold > summary::-webkit-details-marker { display: none; }
-.tp-fold > summary::after { content: '\25B4'; flex: 0 0 1.5rem; margin-left: auto; text-align: right; font-family: var(--_sans); font-size: 14px; color: var(--_ink-secondary); }
-.tp-fold[open] > summary::after { content: '\25BE'; }
+/* (T2, STEP 5) a row carries no small triangle: the row opens as it did, by its name */
 .tp-row { display: flex; flex: 1 1 auto; min-width: 0; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .tp-name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); }
 .tp-core { margin-left: 0.6em; font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); }

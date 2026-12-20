@@ -137,7 +137,7 @@ export function House({ entry, ctx, kind, runAddress }) {
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
   const selfId = entityIdFor('institution', inst);
   const { ref: focusRef } = useEntityFocus(selfId);
-  const editMode = useStore((s) => s.editMode);
+  const backsQuill = useBacksQuillShown(); // TOWN SECOND 4, STEP 6: the Backs line's quill stands where the town's door does, wider than a phone
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
   const [editingBacks, setEditingBacks] = useState(false);
@@ -147,7 +147,7 @@ export function House({ entry, ctx, kind, runAddress }) {
   const houseAddress = cardPartAddress('institution', inst);
   const houseMarks = houseAddress ? <PartMarks address={houseAddress} label={label} eye /> : null;
   const index = fabric ? -1 : roster.indexOf(inst);
-  const mayEditBacks = !fabric && canAuthor && editMode && index >= 0 && powers.length > 0;
+  const mayEditBacks = !fabric && canAuthor && editing && backsQuill && index >= 0 && powers.length > 0; // TOWN SECOND 4, STEP 6: armed by today's Edit mode
   const title = card.isCustom ? 'Your custom content' : card.badge.title;
   // THE CONTACT ROW (E-5 point 6): its label as the live card prints it today, "Connection:" in the row's own words, not
   // a capitals label; it keeps its one colon, as the owner ruled (E-124 point 4 (b) names "Connection", his own word of
@@ -167,7 +167,7 @@ export function House({ entry, ctx, kind, runAddress }) {
         {backs.map((back, i) => <React.Fragment key={back.faction}>{i > 0 && ' '}<span className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span></React.Fragment>)}
         {backs.length === 0 && <em>nobody</em>}
         {authored && <span className="lk-houses-mark" title="Named by you">✎ YOU</span>}
-        {mayEditBacks && !editingBacks && <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={() => setEditingBacks(true)} aria-label={`Edit who ${label} backs`}>✎ Edit</Button>}
+        {mayEditBacks && !editingBacks && <BacksQuill label={label} house={inst} />}
       </span>
     ) });
   }
@@ -197,7 +197,7 @@ export function House({ entry, ctx, kind, runAddress }) {
       </Entry>
       {mayEditBacks && editingBacks && (
         <RollBacksEditor label={label} powers={powers} selected={backs.map((b) => b.faction)} authored={authored}
-          onDone={(names) => { applyUserEditAction?.('institution', index, 'backs', formatBacksValue(names)); setEditingBacks(false); }}
+          onDone={(names) => { if (!backsLineHoldsHidden(useStore.getState().settlement, formatBacksValue(names))) applyUserEditAction?.('institution', index, 'backs', formatBacksValue(names)); setEditingBacks(false); }}
           onRevert={() => { revertUserEditAction?.('institution', index, 'backs'); setEditingBacks(false); }}
           onClose={() => setEditingBacks(false)} />
       )}
@@ -380,7 +380,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
           powers={powers}
           selected={backs.map((b) => b.faction)}
           authored={authored}
-          onDone={(names) => { applyUserEditAction?.('institution', index, 'backs', formatBacksValue(names)); setEditingBacks(false); }}
+          onDone={(names) => { if (!backsLineHoldsHidden(useStore.getState().settlement, formatBacksValue(names))) applyUserEditAction?.('institution', index, 'backs', formatBacksValue(names)); setEditingBacks(false); }}
           onRevert={() => { revertUserEditAction?.('institution', index, 'backs'); setEditingBacks(false); }}
           onClose={() => setEditingBacks(false)}
         />
@@ -413,3 +413,5 @@ export default React.memo(InstitutionsTab);
 import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 2, unit (6): each house's eye through the kit; at the end of the file, so no cited line moves
 import AddMark from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 1: the plus that opens the institutions' adding page (Edit mode, the maker's own page alone); at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
+import BacksQuill, { useBacksQuillShown } from '../../townPages/BacksQuill.jsx'; // TOWN SECOND 4, STEP 6: the Backs line's quill opens the house's page through the town's door; at the end of the file, so no cited line moves
+import { backsLineHoldsHidden } from '../../../domain/dossier/powerSupport.js'; // TOWN SECOND 4, STEP 6: the old inline editors' write passes the hidden powers' refusal; at the end of the file, so no cited line moves

@@ -24,7 +24,9 @@ import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
 import TownPersonPage from './TownPersonPage.jsx';
+import TownBacksPage from './TownBacksPage.jsx';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
+import { sentenceCase } from '../../design/organic/deviceChoices.js';
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -46,7 +48,8 @@ const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').sli
 /** An institution's name as the dossier prints it for this town (the label seam read through the door). */
 const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
 /** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
-const crisisName = (type) => String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || '');
+// (T6, STEP 5) a crisis's name in sentence case, as the page's other labels; the stored label is not changed
+const crisisName = (type) => sentenceCase(String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || ''));
 /** The store's own reader and writer, as the working copy takes them (immer drafts). */
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
@@ -180,6 +183,7 @@ function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
  */
 export default function TownAddingPage(props) {
   const kind = String(props.kind || '');
+  if (kind.startsWith('backs:')) return <TownBacksPage {...props} />; // TOWN SECOND 4, STEP 6: who a house backs, from the quill on its Backs line
   return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
 }
 
@@ -341,7 +345,7 @@ function AddingPage({ kind, saveId, onClose }) {
                   return (
                     <li key={choice.type} className={picked === choice.type ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.type}>
                       <details className="tp-fold">
-                        <summary aria-label={choice.label}><span className="tp-row"><span className="tp-name">{choice.label}</span></span></summary>
+                        <summary aria-label={sentenceCase(choice.label)}><span className="tp-row"><span className="tp-name">{sentenceCase(choice.label)}</span></span></summary>
                         <div className="tp-detail">
                           {choice.note && <p>{choice.note}</p>}
                           {choice.hook && <p>{W.atTable} {choice.hook}</p>}
