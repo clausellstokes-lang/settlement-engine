@@ -168,3 +168,26 @@ by itself; the next chair rules on each step.
    SHOWN FROM THE COMBINED SITE, with two things named for striking (point 10). EIGHT of ten seats are filled (point
    14). NEXT is point 15.
 
+19. AT AA-14 (written 11:13 UTC on 2026-12-20): (1) THE SECOND PART OF THE LATER MERGE IS ORDERED (10:37 UTC) AND NOT
+   YET PUSHED: upon the first part `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c`, in this order, the search lane at
+   `0e4b0252c498b73a45606828b4268855954db02a` (THE SHA THE CHAIR NAMED), the town editor's at
+   `48d3a842507613d499cd8d66ddc46b1390831f43`, the phone's at `b658e4cfba5d4a2046f0145fd22648f7f079a5a7`, the cards'
+   at `4e17ffd06945e4e051ba56763d89dfb5eee519d1`, the fixes' rest at `03edbdf712acfab3643cff676bd0f412b661e4cd`; one
+   meeting, in `src/components/OutputContainer.jsx`; then the held rows' one list in a commit of its own; one security
+   run before its push. The whole suite of the first part was not awaited; it is kept for today's last merge (AA-14
+   point 3). (2) TODAY'S LAST MERGE is meant for about 14:00 UTC and takes what is pushed AND READ WHOLE BY THE CHAIR
+   by then; the town editor's lane joins it at `0ff12f411e24bbd90e0b843ca46d165a04cc2c8b` and nothing after it (points
+   3 (e) and 7 (d)). (3) THREE BUILDERS CLOSED AT THEIR CONTEXT LINES AND THREE SUCCESSORS ARE SEATED: SEARCH 6 (the
+   Services page's own field leaves; two measures by message), TOWN SECOND 4 (who an institution backs), CARDS 4
+   (group (f) alone, one file a commit, style only, each sha read whole by the chair) (points 5, 6, 8). (4) WHO AN
+   INSTITUTION BACKS IS MEASURED AND RULED: several powers may be chosen; the plan's gate on the line stays; ITS
+   SECURITY PART IS RULED BY MESSAGE AND THE BUILD JOINS NO MERGE UNTIL THE CHAIR NAMES THE SHA OF THAT CURE OR RULES
+   THAT NONE IS NEEDED (point 7). (5) EVERY POP-UP OUTSIDE THE SIGN-IN WEARS THE PAPER (ruled, for striking); the
+   shared frame's step is read and stands at desk width; A FAULT OLDER THAN THE STEP cuts a question off when it is
+   opened from the bookmark's menu below the side rail's width, and its cure is ordered before the other steps (point
+   9). (6) THE SPELLING LANE: group (E) is ruled; groups (C), (G) and (L) are read; one red found by the chair's
+   reading and a sweep ordered before every push (point 10). (7) A message for a builder inside a long turn is sent to
+   interrupt (point 4). (8) The list to fix afterwards, the notes for the one pass and the owner's one list each
+   gained (points 11 and 13); pictures 51 to 63 were shown (point 12); three slips of the chair are written down
+   (point 14). EIGHT of ten seats are filled (point 16). NEXT is point 17.
+
