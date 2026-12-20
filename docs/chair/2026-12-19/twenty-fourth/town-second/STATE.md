@@ -556,7 +556,16 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   `tests/domain/townEdit/*` (with `houseBacksHiddenTie`), `institutionsInverted`, the two walkers, `powerKindNameReads`): 823 of 824,
   red only in `powerKindNameReads`, as on the tip. THE FIRST PAINT: 1,349,656 beside 1,349,656 (the entry 513,561, the first style sheet
   22,963): EQUAL. The lazy adding page's chunk is 147,783 (not measured before; it is not first paint).
-- NOT BUILT: part (c)'s browser case at 1440 and 820 with its plant (`e2e/`, a scratch config, as RESUME PLAN point 2).
+- PART (b) READ WHOLE AND RUN BY THE CHAIR at `2a68dae7` (18:08 UTC): IT STANDS.
+- THE CHAIR'S MEASURE (17:54 UTC), on the e2e fixture village (Ashford: Elder Council 58, rules; Military Party 42; legitimacy 38,
+  Contested): the house Farmland, its whole share moved to the Military Party, before Save, draws five lines: "Elder Council: influence
+  58 to 41, now strong"; "Military Party: influence 42 to 59, now dominant"; "Most influence: Military Party"; "Military Party now
+  outranks the ruler"; "Legitimacy falls". The store is unchanged after the move. THIS IS THE CHAIR'S MEASURE, not this seat's.
+- PART (c), THE BROWSER CASE: BUILT. `e2e/town-backs-projection.spec.js` (2: at 1440 by 900 and at 820 by 1180): a forged town kept
+  by the maker, its Institutions page, the first Backs line's quill; nothing under "What changes" before a move; a slider moved draws
+  it, its head "What changes", at least one line, none with "leads"; the browser's saved towns equal before and after the move. Run
+  through a scratch config outside the tree (`/opt/pw-browsers/chromium` by the installed Playwright, traces off, one dev server on
+  5173, `--mode e2e`): 2 passed. PLANT: the drawing taken out (`false &&`): 2 red; sha256 equal.
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -665,7 +674,9 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 ## RESUME PLAN
 
 TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) BUILT AND
-PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run. NEXT: part (c)'s browser case, as point 4b below lays it out; the pure module and its cases stand. The chair's ruling of 16:27 UTC and its reading of unit 4 (17:23
+PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run; part (c), the browser case, BUILT AND PUSHED. UNIT 5 IS WHOLE. NEXT: nothing of unit 5; the
+sliders' build joins a merge only at a sha the chair names. Named and not built stays as listed (the rule of weight's reading of a
+pushed house, the living world's passes, the chair's two named items of 17:23 UTC). For history: the pure module and its cases stand. The chair's ruling of 16:27 UTC and its reading of unit 4 (17:23
 UTC) come to the seat by message; until a successor holds them, point 4b and the TOWN SECOND 5 section are what of them is on the record.
 
 TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
