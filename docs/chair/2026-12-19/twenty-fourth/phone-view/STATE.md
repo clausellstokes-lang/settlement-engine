@@ -73,13 +73,40 @@ one `!phone` on `npcAuthoringAllowed`.
 - FOUND, NOT BUILT: the pin is drawn on no page of the base (the draft hands OutputContainer no `saveId`). The deity panel
   draws nothing at any width (its door, custom content, is closed).
 
-## FOR THE MERGER
-- `e2e/phone-reads.spec.js`, the line `export const LET_OFF_AT_390 = ['Summary / Crisis'];`: at the merge with TOWN SECOND 2
-  (which lists the Crisis page for the maker at every width with its one line) it becomes `export const LET_OFF_AT_390 = [];`,
-  in a commit of its own. SIGNED BY THE CHAIR (06:52 UTC on 2026-12-20). The case is red BY DESIGN until then.
-- The general rule is keyed to the hook `data-town-add`: the bookmark's adding actions and the die, when they land, turn the
-  case red at 390 if they are drawn there. The merger proves it by running `e2e/phone-reads.spec.js` on the merged tree.
-- `src/components/OutputContainer.jsx` lines 29 and 510 are this lane's; `NPCsTab.jsx` and `HistoryTab.jsx` are not touched.
+## FOR THE MERGER (made current at 08:29 UTC, after the merge of the town editor's second round on this lane)
+- THIS LANE NOW HOLDS `lane/town-second-2026-12-20` at `a539461000637367df939a02acecfe9a6068c64c` (merged here by the chair's
+  order of 08:10 UTC; ancestor checked after `git fetch --unshallow`: exactly `9ba59548`; no file met).
+- `LET_OFF_AT_390` is ALREADY `[]` (its own commit, signed by the chair at 08:10 UTC): the Crisis page of a town with no crisis
+  is listed at 390 with its one line, as every other tab.
+- `src/components/OutputContainer.jsx`, this lane's lines: line 29 (the hook's import, in the import chain); line 245 (`const
+  phone = useIsMobile(601);` before `townDoor`, and `townDoor && !phone` on `addingKind`); line 510 (`&& !phone` on
+  `npcAuthoringAllowed`); the bookmark's `adding={addingKind || phone ? null : ...}`. The door itself stays at every width,
+  because the town lane lists the Crisis tab by it.
+- The merger still runs both browser files on the combined tree (`e2e/phone-reads.spec.js`, `e2e/phone-reads-pages.spec.js`).
+  The general rule (the hook `data-town-add`, the kit's marks, the adding and editing pages, a changing first word) turns red at
+  390 on any adding action, die ("Reroll", "Regenerate", "Roll") or editor drawn there.
+- NOT HERE YET: the town lane's die (a person's page, the People page's head, History's head) arrives at the next merge; the
+  rule already names its words.
+
+## THE MERGE STEP (the chair's order of 08:10 UTC)
+- (1) THE MERGE: `2af9c2d2`, a plain merge of `a5394610`; no meeting (OutputContainer.jsx merged by lines apart).
+- (2) RED FIRST on the merged tree (`2af9c2d2`): "an adding page open at 601 draws the town's own page at 390" RED (re-aimed to
+  open the adding page by the bookmark's `[data-town-add]` action, the plus having left the page: its note in the case); the
+  saved town's 390 case RED on its let-off list (the Crisis tab now listed) and, with the list emptied, GREEN: the bookmark's
+  adding action ("Add NPC") stood in the page at 390 with no size, drawn to no one.
+- (3) THE CURE, `9f6bb97e`, FOR STRIKING: not the chair's pick. Nulling the door at its source took the Crisis tab away at 390
+  again (red: "no tab leaves but those let off" received "Summary / Crisis"), since the town lane lists that tab by the door.
+  The cure stands one step lower, in two lines of the hot file: the adding page (`addingKind`) and the bookmark's adding action
+  (`adding`) are not drawn at a phone's width; `phone` moved up to line 245; nothing of the town lane's own files changes.
+- (4) `LET_OFF_AT_390 = []`, `4176ddc0`.
+- (5) PROOF: both browser files 22 of 22 green at 390, 601 and 1440; the 48 crops at 820 and 1440 taken on the merged tree
+  before the cure and after it: EQUAL byte for byte. The unit cases: see THE UNIT CASES AFTER THE MERGE.
+- (6) THE PICTURES, `pictures/merged-0810/`: `390-Crisis.jpg` (its tab and its one line), `390-People.jpg` (no adding action;
+  with none left the bookmark draws no Actions), `390-beside-601-People.jpg` (at 601 the adding action "Add NPC" stands).
+
+## THE UNIT CASES AFTER THE MERGE (`4176ddc0`): the same 57 files by name: 19 red, every one among the 29 red on the base
+`9ba59548` by name; none new. Ten of the base's reds pass here (the two of `townPagesTradeMark` and the eight `r2r-`/`r2s-`
+births of `governmentNameTwinPage127` / the house-name walks), by the town lane's own changes.
 
 ## STEP 3, THE PAGES THE SWITCH DOES NOT REACH
 - THE SHARING PAGE (`src/components/gallery/MakerSharing.jsx`): at a phone's width each label with what is chosen under it,
@@ -175,6 +202,5 @@ the Forge page signed in. Each old beside new at 390 by 844, scale 2, with its l
 2. `npm ci`; a dev server `npm run dev -- --mode e2e --port 5173`; a scratch Playwright config outside the tree pointing at
    the container's chromium, traces off.
 3. A second dev server of the base on port 5176 from a worktree at `9ba59548` for every red-first run.
-4. CLOSED at the chair's word of 08:04 UTC. Nothing is left of the start file. A successor reads FOR THE MERGER first:
-   at the merge with TOWN SECOND 2, `LET_OFF_AT_390` becomes `[]` in a commit of its own, and both browser files are run on
-   the merged tree (`e2e/phone-reads.spec.js`, `e2e/phone-reads-pages.spec.js`) with the scratch config of step 2.
+4. CLOSED after the merge step of the chair's order of 08:10 UTC. Nothing is left of the start file or the order. A successor
+   reads FOR THE MERGER first; the lane already holds the town editor's second round at `a5394610`.
