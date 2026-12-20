@@ -153,3 +153,15 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
 function row(common, own) {
   return Object.freeze({ common: Object.freeze(common), own: Object.freeze(own) });
 }
+
+/**
+ * THE HELD ROWS, ONE LIST IN SOURCE (the twenty-fourth chair's S4b): the rows of the criminal class that take no common word,
+ * by their catalogue ids and by the two house names that carry them. Read by any search that must hold them; no behaviour of
+ * the dossier's search changes by it.
+ *
+ * @enforced-by tests/security/dossierSearchWords.test.js
+ */
+export const SEARCH_HELD_ROWS = Object.freeze({
+  ids: Object.freeze(['slave_market', 'slave_market_district', 'enslaved_people']),
+  houseNames: Object.freeze(['Kidnapping ring', 'Human trafficking network']),
+});
