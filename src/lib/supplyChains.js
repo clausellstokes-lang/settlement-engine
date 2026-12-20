@@ -38,7 +38,7 @@ export const CHAIN_DEFS = [
     color: '#7a3a5a',
     resources: ['wool', 'flax', 'silk', 'hides'],
     consumers: ['tailor', 'tanner', 'weaver'],
-    description: 'Fiber and hide production to finished goods',
+    description: 'Fibre and hide production to finished goods',
   },
   {
     id: 'stone',

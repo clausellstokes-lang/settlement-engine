@@ -100,7 +100,8 @@ describe('Missing custom-content links — explain the failure, keep ids private
   // each row rendered alone (cleanup between rows) and named in every failure message.
   const MISSING_LINK_ROWS = [
     ['custom:local_7a9f', 'Deleted custom item'],
-    ['prebuilt:resources:iron_deposits', 'Missing catalog item'],
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    ['prebuilt:resources:iron_deposits', 'Missing catalogue item'],
     ['legacy.opaque_ref_44', 'Missing linked item'],
   ];
 
@@ -132,7 +133,7 @@ describe('Missing custom-content links — explain the failure, keep ids private
       />,
     );
 
-    expect(container.textContent).toContain('Missing catalog item');
+    expect(container.textContent).toContain('Missing catalogue item');
     expect(container.textContent).toContain('1 linked item could not be found');
     expect(container.textContent).not.toContain(refId);
     expect(container.textContent).not.toMatch(/dangling reference/i);

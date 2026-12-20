@@ -145,7 +145,9 @@ describe('THE COMPOSITION: the list stands in the grammar', () => {
       }).map(el => `${el.tagName.toLowerCase()}.${el.className}: ${el.getAttribute('style')}`);
       expect(offenders).toEqual([]);
       expect(root.querySelector('#gallery-search')).not.toBeNull();
-      expect(within(root).getByRole('group', { name: 'Gallery view' })).toBeTruthy();
+      // RE-AIMED (CURES AFTER 18, unit (GT); the owner's word of about 17:17 UTC on 2026-12-19 and the chair's ruling of 18:06
+      // UTC): while the switch hides Maps and Campaigns (the build as it is) the Gallery draws no tab row.
+      expect(within(root).queryByRole('group', { name: 'Gallery view' })).toBeNull();
       const status = root.querySelector('[role="status"][aria-live="polite"]');
       expect(status?.textContent).toBe('2 settlements'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D58
     });

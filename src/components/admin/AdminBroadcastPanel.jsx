@@ -167,7 +167,7 @@ export default function AdminBroadcastPanel() {
             });
             setTwoKey(null);
             const count = data?.audienceCount ?? data?.audience_count;
-            setStatus(`Broadcast queued${Number.isFinite(Number(count)) ? ` for ${count} accounts` : ''}. It can be canceled for five minutes.`);
+            setStatus(`Broadcast queued${Number.isFinite(Number(count)) ? ` for ${count} accounts` : ''}. It can be cancelled for five minutes.`);
             setBody('');
             await refresh();
           } catch (err) {
@@ -235,7 +235,7 @@ export default function AdminBroadcastPanel() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 700 }}>{row.subject || 'Broadcast'}</div>
                 <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
-                  {canceled ? 'Canceled' : remaining > 0 ? `Cancel window ${formatCountdown(remaining)}` : 'Delivery eligible'}
+                  {canceled ? 'Cancelled' : remaining > 0 ? `Cancel window ${formatCountdown(remaining)}` : 'Delivery eligible'}
                 </div>
               </div>
               {!canceled && remaining > 0 && <Button variant="secondary" size="sm" disabled={busy} onClick={() => cancel(id)}>Cancel</Button>}

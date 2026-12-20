@@ -220,8 +220,11 @@ describe('the parchment, on trial', () => {
 // page and the pop-ups that showed a straight run (the census in STATE) each take an edge of their own: the strips of P2,
 // placed by each paper's own number, so no two alike; the pop-ups' strips come in a file of their own (they stand outside
 // every page's wash), written by the generator and checked with its files.
-// the sign-in dialog joined by the chair's word of 09:56 UTC (unit (4b)), drawing only
-const POPS = ['feedback', 'go-to', 'how-it-was-made', 'sign-in'];
+// the sign-in dialog joined by the chair's word of 09:56 UTC (unit (4b)), drawing only; MOVED BY FIXES 5, unit (SG) (the
+// owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to its boxes and regular buttons. That is the
+// only place it's allowed to be geometric"): the sign-in dialog left again, it wears no paper (held below), and the three
+// pop-ups keep their own edges
+const POPS = ['feedback', 'go-to', 'how-it-was-made'];
 describe('the papers inside pages, each its own edge', () => {
   const readPop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
   it('each pop-up is placed by its own number, and no two papers share a placing', () => {
@@ -256,12 +259,20 @@ describe('the papers inside pages, each its own edge', () => {
     }
   });
   it('each pop-up wears the mark, its line laid aside, and loads the sheet in its own module', () => {
-    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx', 'sign-in': 'AuthModal.jsx' };
+    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
     for (const [name, f] of Object.entries(files)) {
       const src = readFileSync(join(OUT_DIR, '..', '..', 'components', f), 'utf8');
       expect(src, f).toMatch(new RegExp(`className="paper-pop" data-paper-pop="${name}"`));
       expect(src, f).toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
     }
+  });
+  // MOVED BY FIXES 5, unit (SG): the sign-in dialog, once the fourth pop-up above, wears no mark, loads no paper sheet and draws
+  // its own hairline frame again
+  it('the sign-in dialog wears no paper: no mark, no paper sheet, its own hairline frame', () => {
+    const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
+    expect(src).not.toMatch(/className="paper-pop"|data-paper-pop=/);
+    expect(src).not.toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
+    expect(src).toMatch(/aria-labelledby="auth-modal-title"[\s\S]*?border: `1px solid \$\{BORDER\}`/);
   });
   it('the gone page draws its sides over the long fade and cuts its paper by the four strips', () => {
     const gone = readFileSync(join(OUT_DIR, '..', '..', 'components', 'gallery', 'galleryVisit.css'), 'utf8');
@@ -273,32 +284,20 @@ describe('the papers inside pages, each its own edge', () => {
 // PAPER 4, (4c): THE SIGN-IN DIALOG'S DARK HEAD BAND (the twenty-third chair's word of 10:24 UTC on 2026-12-19): its sides and
 // its top torn by drawing alone, by a number of its own; the dialog's first child is the band (so the rule takes the band
 // and nothing else), and no line of the sign-in family's file changes for it.
-describe('the sign-in dialog\'s head band, its own torn edge', () => {
+// MOVED BY FIXES 5, unit (SG) (the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to its boxes
+// and regular buttons. That is the only place it's allowed to be geometric"): the band is flat again; no rule of the pop-ups'
+// sheet names the sign-in dialog or its band, and the band is still the dialog's first element, its ground and words where
+// they stood.
+describe('the sign-in dialog\'s head band, flat again (FIXES 5)', () => {
   const pop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
-  const HEAD = '.paper-pop[data-paper-pop="sign-in"] > div:first-child';
-  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  it('the band is placed by its own number, unlike every other paper\'s', () => {
-    const m = new RegExp(`${esc(HEAD)} \\{[^}]*--head-ol: (\\d+)px; --head-or: (\\d+)px; --head-ot: (\\d+)px;`).exec(pop());
-    expect(m, 'the band: its own placing').not.toBeNull();
-    const o = paperOffsets('pop:sign-in:head');
-    expect([m[1], m[2], m[3]].map(Number)).toEqual([o.l, o.r, o.t]);
-    const others = [...POPS.map((n) => `pop:${n}`), '/gallery#gone'].map((k) => { const x = paperOffsets(k); return [x.l, x.r, x.t].join(':'); });
-    expect(others).not.toContain([o.l, o.r, o.t].join(':'));
-  });
-  it('a layer of the band\'s own ground runs past its top and sides, cut by the strips, deep enough to tear, no filter', () => {
-    const body = new RegExp(`${esc(HEAD)}::before \\{([^}]*)\\}`).exec(pop())?.[1] || '';
-    expect(body).toMatch(/background: inherit;/);
-    expect(body).toMatch(/z-index: -1;/);
-    expect(body).toMatch(/top: calc\(0px - var\(--head-d\)\);[^}]*bottom: 0;[^}]*left: calc\(0px - var\(--head-ds\)\);[^}]*right: calc\(0px - var\(--head-ds\)\);/s);
-    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\);/);
-    expect(body).toMatch(/mask-composite: subtract, add, add;/);
-    const d = Number(/--head-d: (\d+)px;/.exec(pop())?.[1]);
-    expect(d, 'the torn band at least 24 px deep').toBeGreaterThanOrEqual(24);
+  it('no rule of the pop-ups\' sheet names the sign-in dialog or its band: no number, no torn layer', () => {
+    expect(pop()).not.toMatch(/data-paper-pop="sign-in"/);
+    expect(pop()).not.toMatch(/--head-(d|ds|len|ol|or|ot):/);
     expect(pop()).not.toMatch(/filter\s*:/);
   });
   it('the dialog\'s first child is the dark head band, its ground and words where they stood', () => {
     const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
-    const m = /data-paper-pop="sign-in"[\s\S]*?>\s*\{\/\* Header \*\/\}\s*<div style=\{\{([\s\S]*?)\}\}>\s*<h2 id="auth-modal-title"/.exec(src);
+    const m = /aria-labelledby="auth-modal-title"[\s\S]*?>\s*\{\/\* Header \*\/\}\s*<div style=\{\{([\s\S]*?)\}\}>\s*<h2 id="auth-modal-title"/.exec(src);
     expect(m, 'the band is the dialog\'s first element').not.toBeNull();
     expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{INK\}, \$\{INK_DEEP\}\)`/);
   });
@@ -421,5 +420,38 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const oc = readFileSync(join(OUT_DIR, '..', '..', 'components', 'OutputContainer.jsx'), 'utf8');
     expect(oc.match(/background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)'/g), 'the card\'s and the tab area\'s grounds').toHaveLength(2);
     expect(oc).not.toMatch(/background: 'var\(--sem-page-bg\)'/);
+  });
+
+  // PAPER 7, (3c) (the twenty-third chair's order of 17:54 UTC on 2026-12-19): the "Jump to" row, where it stands (a phone, a desk
+  // under 80rem), sat on a flat band of the page tone with straight edges and a hairline under it. Its own ground and its hairline
+  // give way (the hairline's width kept: no box moves); a layer of its own carries the page's paper with its grain, placed apart
+  // from the page's, cut by the strips on all four sides: the sides inward over bands narrower than the row's padding, the top over
+  // 12 px, half past the row and half inside it (shallower reads straight; wholly past it pales the sub tabs' blot; wholly inside
+  // it lets the column's words show through under the header when docked), the foot past it.
+  it('the "Jump to" row takes the page\'s own paper, cut by the strips on every side, its flat ground and hairline gone', () => {
+    const u = unit();
+    const j = u.slice(u.indexOf('PAPER 7, (3c)'));
+    expect(u.indexOf('PAPER 7, (3c)'), 'presence control: the row\'s block').toBeGreaterThan(0);
+    const row = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump \{([^}]*)\}/.exec(j)?.[1] || '';
+    expect(row).toMatch(/background-color: transparent;/);
+    expect(row).toMatch(/border-bottom-color: transparent;/);
+    expect(row, 'the hairline\'s width kept').not.toMatch(/border-bottom(-width)?:\s*0/);
+    const ds = Number(/--jump-ds: (\d+)px;/.exec(row)?.[1]), dt = Number(/--jump-dt: (\d+)px;/.exec(row)?.[1]);
+    const db = Number(/--jump-db: (\d+)px;/.exec(row)?.[1]);
+    expect([ds > 0 && ds < 16, dt >= 12 && dt / 2 < 8, db >= 12], 'the side bands narrower than the row\'s least padding (1rem); the top deep enough to tear, half of it past the row; the foot deep enough to tear').toEqual([true, true, true]);
+    // the layer's rules, read together (its grain in a rule of its own, by the parchment's law: no parchment rule lays a gradient)
+    const layer = [...j.matchAll(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump::before \{([^}]*)\}/g)].map((m) => m[1]).join('');
+    expect(layer).toMatch(/position: absolute;/);
+    expect(layer).toMatch(/z-index: -1;/);
+    expect(layer).toMatch(/top: calc\(0px - var\(--jump-dt\) \/ 2\);/);
+    expect(layer).toMatch(/bottom: calc\(0px - var\(--jump-db\)\);/);
+    expect(layer).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\)\) calc\(2048px - var\(--paper-ol, 0px\)\)/);
+    expect(layer).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
+    expect(layer).toMatch(/var\(--sem-page-bg\);/);
+    expect(layer).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(layer).toMatch(/mask-size: 100% 100%, var\(--jump-ds\) 128px, var\(--jump-ds\) 128px, 128px var\(--jump-dt\), 128px var\(--jump-db\);/);
+    expect(layer).toMatch(/calc\(2048px - var\(--paper-ol\)\)/);
+    expect(layer).toMatch(/mask-composite: subtract, add, add, add, add;/);
+    expect(j).not.toMatch(/filter\s*:/);
   });
 });

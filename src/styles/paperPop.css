@@ -20,7 +20,6 @@
 .paper-pop[data-paper-pop="feedback"] { --paper-ol: 380px; --paper-or: 1577px; --paper-ot: 586px; --paper-ob: 1797px; }
 .paper-pop[data-paper-pop="go-to"] { --paper-ol: 1893px; --paper-or: 67px; --paper-ot: 1950px; --paper-ob: 1688px; position: relative; }
 .paper-pop[data-paper-pop="how-it-was-made"] { --paper-ol: 1006px; --paper-or: 491px; --paper-ot: 286px; --paper-ob: 27px; }
-.paper-pop[data-paper-pop="sign-in"] { --paper-ol: 1813px; --paper-or: 1446px; --paper-ot: 255px; --paper-ob: 65px; position: relative; }
 
 .paper-pop::before {
   content: '';
@@ -41,41 +40,11 @@
   mask-composite: subtract, add, add, add, add;
 }
 
-/* THE SIGN-IN DIALOG'S DARK HEAD BAND (PAPER 4, (4c); the twenty-third chair's word of 10:24 UTC on 2026-12-19): its two
-   sides and its top torn, by drawing alone. The band (the dialog's first child, its own inline ground) keeps its box, its
-   words, its Close and every behaviour; a layer of its own (::before, the band's own ground inherited) lies under it, full
-   inside the box, and runs on past its top and sides across a band of 32 px, cut by the pages' strips (left, right, top)
-   drawn 768 px long and placed by the band's own number, paperOffsets('pop:sign-in:head'). The words stand on the band's own
-   ground as before. At a phone the sides' band is 16 px (the dialog stands about 20 px from the window's edges). */
-.paper-pop[data-paper-pop="sign-in"] > div:first-child {
-  position: relative;
-  --head-d: 32px;
-  --head-ds: 32px;
-  --head-len: 768px;
-  --head-ol: 828px; --head-or: 378px; --head-ot: 378px;
-}
-.paper-pop[data-paper-pop="sign-in"] > div:first-child::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  top: calc(0px - var(--head-d));
-  bottom: 0;
-  left: calc(0px - var(--head-ds));
-  right: calc(0px - var(--head-ds));
-  background: inherit;
-  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t);
-  mask-size: 100% 100%, var(--head-ds) var(--head-len), var(--head-ds) var(--head-len), var(--head-len) var(--head-d);
-  mask-position: 0 0, left 0 top calc(0px - var(--head-ol)), right 0 top calc(0px - var(--head-or)),
-    left calc(0px - var(--head-ot)) top 0;
-  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x;
-  mask-composite: subtract, add, add;
-}
-
-@media (max-width: 600px) {
-  .paper-pop[data-paper-pop="sign-in"] > div:first-child { --head-ds: 16px; }
-}
+/* THE SIGN-IN POP-UP WEARS NO PAPER (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the
+   sign in back to its boxes and regular buttons. That is the only place it's allowed to be geometric"): it carries no mark of
+   this sheet, so neither its paper past its box nor its dark band's torn edge (PAPER 3 (4b), PAPER 4 (4c)) is drawn; its own
+   number and its band's rules are taken out with it. Every other pop-up as it is. */
 
 @media print {
-  .paper-pop::before, .paper-pop[data-paper-pop="sign-in"] > div:first-child::before { content: none; }
+  .paper-pop::before { content: none; }
 }

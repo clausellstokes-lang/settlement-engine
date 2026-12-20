@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 8: (P45), (R1s), (M19), (A11), (MC1) DONE; (TW) next)
+# EDIT TABS: STATE (EDIT TABS 8 CLOSING at its line: (P45), (R1s), (M19), (A11), (MC1), (TW) cure DONE; (TW) agreement row owed)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1088,6 +1088,10 @@ for striking.
 
 ## FOR THE MERGER
 
+- (EDIT TABS 8, (TW)) `src/domain/display/galleryVeil.js`: `dropVeiledPublicProse` takes `heldHouses` (its JSDoc, its one call in
+  `applyVeil` handing `hiddenHouses`) and calls `dropHeldHouseLines`; one import at the file's end. New
+  `src/domain/display/veilHeldHouseLines.js`, new `tests/security/editTabsPageTwin.test.jsx`.
+
 - (EDIT TABS 8, unit (R1s)) `e2e/bookmarks-one-spot.spec.js`: `press` and one assertion with its note in the first case.
 - (EDIT TABS 8, unit (P45)) `src/components/organic/dossierRail.css`: one rule and its two-line note after `.lk-dr-row__ctl::after`.
   New `e2e/sharing-jump-field-phone.spec.js`.
@@ -1245,10 +1249,20 @@ alone, red first, a plant each; at each push one line to the chair (full sha, co
       drop of prose, or one helper beside it); `publicProseCompose.js` and `saves.js` are NOT touched; `src/lib/gallery.js` only if
       the drop needs one more argument, named here. Red first after (MC1), a plant, one agreement row. Its particulars are in the
       chair's message only: a successor on another account asks the chair for them before building.
-  (MC1) DONE (this push): one plain merge of `lane/edit-mode-2026-12-17` at `19cb25f6f5de832390cff6f1af3d1cac7925a0c7` (the server
+  (MC1) DONE (`4950aa9cc171`): one plain merge of `lane/edit-mode-2026-12-17` at `19cb25f6f5de832390cff6f1af3d1cac7925a0c7` (the server
       half's unit read and standing), no file met. By name after: `editModeSharedCopy.pglite`, `galleryMapMemberCount.pglite`, and the
       two agreement cases: 4 files, 176 of 176 green.
-  CONTEXT: EDIT TABS 8 passed two thirds of its line at (MC1); this plan is current for a successor.
+  (TW) THE CURE DONE (this push): "the page twin of a finding sent by message, cured under the line rule's guarantee". The drop of
+      prose in `src/domain/display/galleryVeil.js` takes one argument more and calls one helper, which stands in a NEW FILE beside it,
+      `src/domain/display/veilHeldHouseLines.js` (FOR STRIKING: the file's size ceiling, 798 of 800 lines on the base and never
+      raised, left room for two lines alone: the call and its import). `publicProseCompose.js`, `saves.js` and `src/lib/gallery.js`
+      untouched. NEW CASE `tests/security/editTabsPageTwin.test.jsx` (2): red first on this lane after (MC1) (its first case), its
+      positive control green; green after; PLANT (the helper's cut taken off) red; sha256 of the helper equal after. Strict types and
+      lint clean on the files touched. By name after: every `editPage*`, `editTabs*`, `editKit*` file with the veil's and the ledger's
+      security files and `doorFormsWithheld`: 66 files, 705 of 705 green. NOT BUILT, OWED: the one agreement row (the server's answer and the page agree on the rung,
+      letter for letter, under the migration chain), left at EDIT TABS 8's line; the at-rest copies stay as they are, as ruled.
+  CONTEXT: EDIT TABS 8 CLOSED at its line after the (TW) cure. NEXT FOR A SUCCESSOR: the (TW) agreement row named above, in
+      `tests/security/editTabsPageTwin.test.jsx` or the agreement case, on the chair's word; its particulars from the chair by message.
 
 EDIT TABS 7 CLOSED AT ITS LINE (about 260,000 of 300,000) at this push. Its seating order is built and pushed: (d) `6cecf5370352`,
 (e) `3bb6b09e1d1c`, (c2) `3ff5bffeb27b`, (f) measured and sent (`8ef017752fde`), the pictures (`feaa470b85ae`). The chair has read

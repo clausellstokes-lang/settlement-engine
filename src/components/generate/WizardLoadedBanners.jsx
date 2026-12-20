@@ -37,9 +37,9 @@ export function WizardLoadedBanners({
 
       {importedNeighbour && (
         <ClerkNote
-          rubric="Neighbor active"
+          rubric="Neighbour active"
           actions={
-            <IconButton glyph="×" label="Clear neighbor" tone="ghost" size="md" onClick={clearNeighbour} />
+            <IconButton glyph="×" label="Clear neighbour" tone="ghost" size="md" onClick={clearNeighbour} />
           }
         >
           <ClerkNoteStrong>{importedNeighbour.name}</ClerkNoteStrong>

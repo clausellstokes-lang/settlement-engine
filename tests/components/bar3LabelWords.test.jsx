@@ -99,8 +99,9 @@ const FOUNDATIONS = [
   // r2r metropolis of the census bands Contained without its crime wave; the first metropolis of the census's order that
   // does is r2s-politically_fractured-metropolis-0 (A JUDGEMENT: the other arm, the same size).
   ['r2s-politically_fractured-metropolis-0', 'Criminal opportunityContained', 'Criminal opportunityElevated'],
-  ['r2s-wartime-city-0', 'Labor capacityAdequate', 'Labor capacityStrained'],
-  ['r2s-wartime-metropolis-1', 'Labor capacityAdequate', 'Labor capacityStrained'],
+  // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+  ['r2s-wartime-city-0', 'Labour capacityAdequate', 'Labour capacityStrained'],
+  ['r2s-wartime-metropolis-1', 'Labour capacityAdequate', 'Labour capacityStrained'],
 ];
 const FOUNDATIONS_KEEP = [
   ['r2r-village-0', 'Healing capacityAdequate'], // a healer or clergy kept

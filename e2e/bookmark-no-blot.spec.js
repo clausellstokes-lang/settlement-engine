@@ -1,0 +1,130 @@
+/**
+ * NOTHING INSIDE THE BOOKMARK DRAWS AN INK BLOT (FIXES 4, unit (BK3); the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark
+ * ink blots at all", and the twenty-third chair's order of that hour). Inside the bookmark (its desk box `aside.lk-dr` and its phone
+ * row `.lk-dr-frame .lk-sl-jump`) no element draws an ink blot: not at rest, not as the current section, not under the pointer (each
+ * section link, "Pages" and each action pointed at in turn), at 1440 and on a phone; on a made draft, a saved page and its Sharing
+ * page; and the current section link is drawn as any other (no visible mark: its weight and ink are another link's). A press
+ * outside the bookmark keeps its blot under the pointer (a sub tab not chosen turns black, as before).
+ * An ink blot here: a layer before or after an element, masked by an outline and painted in a colour (the papers of the box and of
+ * the phone's menu are the bookmark's own grounds, not presses, and are not read).
+ * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), as e2e/bookmarks-one-spot.spec.js
+ * reaches a draft and a saved page; the Sharing page by its own address (`?share=open`).
+ */
+import { test, expect } from '@playwright/test';
+
+const BLACK = 'rgb(27, 20, 8)';
+const MOCK_FREE_AUTH = {
+  user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
+  session: { access_token: 'mock-token' },
+  tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
+};
+const ROOTS = 'aside.lk-dr, .lk-dr-frame .lk-sl-jump';
+const PRESSES = 'a[href], button, summary, [role="tab"], [role="button"]';
+
+/** Every ink blot drawn inside the bookmark, by its element's words. */
+const blots = (page) => page.evaluate(({ roots }) => {
+  const found = [];
+  for (const root of document.querySelectorAll(roots)) {
+    for (const el of root.querySelectorAll('*')) {
+      if (el.matches('.lk-dr-row__menu')) continue; // the phone menu's own paper
+      for (const at of ['::before', '::after']) {
+        const s = getComputedStyle(el, at);
+        if (s.content === 'none' || s.content === 'normal') continue;
+        const masked = (s.maskImage || s.webkitMaskImage || 'none') !== 'none';
+        const painted = !(s.backgroundColor === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(s.backgroundColor)) || s.backgroundImage !== 'none';
+        if (masked && painted) found.push(`${(el.textContent || '').trim().slice(0, 24)} ${at}`);
+      }
+    }
+  }
+  return found;
+}, { roots: ROOTS });
+
+/** At rest, then each visible press inside the bookmark under the pointer in turn: no blot anywhere inside it. */
+async function noBlotInside(page, where) {
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(400);
+  expect(await page.locator(`:is(${ROOTS}) a[aria-current]`).count(), `${where}: positive control: a current section link`).toBeGreaterThan(0);
+  expect(await blots(page), `${where}: at rest`).toEqual([]);
+  // the current section gets no visible mark: drawn as another section link is (its weight and its ink)
+  const look = await page.evaluate((roots) => {
+    const list = document.querySelector(`:is(${roots}) .lk-sl-list`);
+    const of = (a) => { const s = getComputedStyle(a); return `${s.fontWeight} ${s.color}`; };
+    return { current: of(list.querySelector('a[aria-current]')), other: of(list.querySelector('li:not(.lk-sl-list__top) a:not([aria-current])')) };
+  }, ROOTS);
+  expect(look.current, `${where}: the current section link drawn as another`).toBe(look.other);
+  const presses = page.locator(`:is(${ROOTS}) :is(${PRESSES})`).filter({ visible: true });
+  const n = await presses.count();
+  expect(n, `${where}: positive control: presses in the bookmark`).toBeGreaterThan(2);
+  for (let i = 0; i < n; i++) {
+    const press = presses.nth(i);
+    const words = ((await press.textContent()) || '').trim().slice(0, 24);
+    await press.hover();
+    await page.waitForTimeout(300); // past the ink's fade
+    expect(await press.evaluate((el) => el.matches(':hover')), `${where}: "${words}" under the pointer`).toBe(true);
+    expect(await blots(page), `${where}: the pointer on "${words}"`).toEqual([]);
+  }
+  await page.mouse.move(2, 2);
+}
+
+async function madeDraft(page) {
+  await page.addInitScript((auth) => {
+    try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
+  }, MOCK_FREE_AUTH);
+  await page.goto('/create');
+  await page.getByRole('button', { name: /^Forge a town/ }).click();
+  await expect(page.locator('.lk-dr__verbs--draft').first()).toBeAttached({ timeout: 40_000 });
+  await page.waitForTimeout(800);
+}
+
+test.describe('nothing inside the bookmark draws an ink blot', () => {
+  test.beforeEach(({ page: _page }, testInfo) => { test.skip(testInfo.project.name === 'mobile-safari', 'the window is set by the case itself'); });
+
+  test('at 1440: a made draft, its saved page and the Sharing page', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await madeDraft(page);
+    await noBlotInside(page, 'the draft');
+    await page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]').length), { timeout: 10_000 }).toBe(1);
+    const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves'))[0].id));
+    await page.goto(`/settlements/${encodeURIComponent(id)}`);
+    await expect(page.locator('aside.lk-dr a[aria-current]')).toHaveCount(1, { timeout: 30_000 });
+    await page.waitForTimeout(800);
+    await noBlotInside(page, 'the saved page');
+    await page.goto(`/settlements/${encodeURIComponent(id)}?share=open`);
+    await expect(page.locator('[data-sharing-form]')).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(800);
+    await noBlotInside(page, 'the Sharing page');
+  });
+
+  test('on a phone: a made draft, its actions menu open', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await madeDraft(page);
+    await page.locator('.lk-dr-row__more > summary').click();
+    await page.waitForTimeout(400);
+    await expect(page.locator('.lk-dr-row__menu .lk-act__press').first(), 'positive control: the menu\'s actions shown').toBeVisible();
+    // the section link the field names is current inside the box, which a phone does not draw; the row's presses are read
+    expect(await blots(page), 'the phone: at rest').toEqual([]);
+    const presses = page.locator('.lk-dr-frame .lk-sl-jump').locator(PRESSES).filter({ visible: true });
+    const n = await presses.count();
+    expect(n, 'positive control: presses in the phone row').toBeGreaterThan(2);
+    for (let i = 0; i < n; i++) {
+      const press = presses.nth(i);
+      const words = ((await press.textContent()) || '').trim().slice(0, 24);
+      await press.hover();
+      await page.waitForTimeout(300);
+      expect(await blots(page), `the phone: the pointer on "${words}"`).toEqual([]);
+    }
+  });
+
+  test('a press outside the bookmark keeps its blot under the pointer', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await madeDraft(page);
+    const tab = page.locator('.lk-tabs__sub:not(.is-on)').filter({ visible: true }).first();
+    await tab.hover();
+    await page.waitForTimeout(400);
+    expect(await tab.evaluate((el) => getComputedStyle(el, '::before').backgroundColor), 'a sub tab not chosen turns black').toBe(BLACK);
+  });
+});

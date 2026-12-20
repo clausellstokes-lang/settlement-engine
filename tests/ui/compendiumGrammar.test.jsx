@@ -728,7 +728,8 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     expect(secs).toHaveLength(2);
     expect(secs[0].id).toBe('neighbours');
     expect(root.querySelectorAll('[id="neighbours"]')).toHaveLength(1);
-    expect(secs[0].querySelector(':scope > p').textContent).toBe("Before a settlement is forged, each neighbor's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.");
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(secs[0].querySelector(':scope > p').textContent).toBe("Before a settlement is forged, each neighbour's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.");
     expect(pairs(secs[0])).toEqual(REL.map((r) => [r.label, r.effect]));
     expect([...root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Between linked settlements']);
     expect(secs[1].querySelector(':scope > h2').textContent).toBe('Between linked settlements');

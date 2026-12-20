@@ -94,7 +94,8 @@ describe('the generation receipt lives on the Versions tab (UX consolidation, T2
 
     const versions = render(<VersionsTab save={{ id: 'save-1', settlement }} />);
     expect(screen.getByText(
-      'Formal judgments: 1/2 supported · 1 needs review',
+      // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+      'Formal judgements: 1/2 supported · 1 needs review',
     )).toBeTruthy();
     // THE BLOCK LAW (X-16 rung 5, BUILD-W2-BLOCKLAW U6): the receipt is reference, so it
     // follows the page's own body (the timeline, or its gate) and is never its first block.
@@ -110,7 +111,7 @@ describe('the generation receipt lives on the Versions tab (UX consolidation, T2
     const { container } = render(<ViabilityTab settlement={settlement} />);
     expect(container.textContent).toContain('Judged at the first survey.');
     expect(container.textContent).not.toContain('Generation receipt'); // anchored: toContain the vintage label on this render
-    expect(container.textContent).not.toContain('Formal judgments'); // anchored: same render
+    expect(container.textContent).not.toContain('Formal judgements'); // anchored: same render
   });
 });
 

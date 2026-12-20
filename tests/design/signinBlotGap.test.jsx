@@ -46,8 +46,11 @@ const marginFor = (selector) => {
   return m ? Number(m[1]) : null;
 };
 
-describe('the sign-in form: stacked blots stand apart', () => {
-  it('the actions the rule reaches are drawn as blots', () => {
+describe('the sign-in form: its actions boxes; stacked blots stand apart', () => {
+  // MOVED BY FIXES 5, unit (SG) (the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to its boxes
+  // and regular buttons. That is the only place it's allowed to be geometric"): the sheet's actions are the house's boxes again,
+  // no blot among them, so the rule below reaches none of them; it stays for any blots a page of the family stacks.
+  it('the sheet\'s actions are drawn as boxes, none a blot, so the rule reaches none of them', () => {
     const { container } = render(
       <div>
         <SheetButton onClick={() => {}}>Sign in</SheetButton>
@@ -57,7 +60,11 @@ describe('the sign-in form: stacked blots stand apart', () => {
     );
     const buttons = [...container.querySelectorAll('button')];
     expect(buttons).toHaveLength(3);
-    for (const b of buttons) expect(b.className, b.textContent).toContain('sf-blot');
+    for (const b of buttons) {
+      expect(b.className, b.textContent).not.toContain('sf-blot');
+      expect(b.style.border, `${b.textContent}: its own line`).toMatch(/^1px solid /);
+      expect(b.style.border, `${b.textContent}: a line that shows`).not.toMatch(/transparent/);
+    }
   });
 
   it('two stacked actions stand 12 px or more further apart, in the form and in the other ways in, at every width', () => {
