@@ -53,6 +53,7 @@ import Button from '../primitives/Button.jsx';
 import { BODY, BORDER, FS, SP, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { proseFontSize, chromeFontSize } from '../../design/proseScale.js';
+import './destroySettlementControl.css';
 
 // THE HOUSE'S FIELD FORM (CARDS 2; the chair's word of 07:21 UTC, point (ii)): a ruled line to write on, as the Library's
 // search field is drawn (LIBRARY SHEET 1, L6). No ground, no box; no outline of its own, so the house's keyboard ring
@@ -116,6 +117,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
           onChange={e => setTyped(e.target.value)}
           aria-label="Type its exact name"
           placeholder={expected}
+          className="lib-destroy-field"
           style={RULED_FIELD}
         />
         </div>
@@ -125,6 +127,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
           value={cause}
           onChange={e => setCause(e.target.value)}
           aria-label="Cause (optional)"
+          className="lib-destroy-field"
           style={RULED_FIELD}
         />
         </div>

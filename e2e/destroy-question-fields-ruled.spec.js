@@ -8,7 +8,9 @@ import { test, expect } from '@playwright/test';
  *
  * THE PIN, at 390 by 844 and at 1440 by 900, read from the computed style: each field draws no ground and no border at its
  * top, its right or its left, and one rule of at least 1 px beneath; while it holds the keyboard's focus the house's ring
- * (a11y.css, 3 px) is drawn round it; its spoken name stands as it did.
+ * (a11y.css, 3 px) is drawn round it; its spoken name stands as it did. THE TEMPORARY TEXT (the chair's word of 07:42 UTC): the
+ * name the act demands, shown in "Type its exact name" before anything is typed, reads at least 4.5 to 1 on the paper beneath
+ * it (the contrast pin's formula), as the house's other fields print theirs in the second ink.
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -55,7 +57,34 @@ function readField(el) {
   };
 }
 
+/** The temporary text's colour and the paper's, read from the computed style: the first ground up the tree, else the page's. */
+function readPlaceholder(el) {
+  const ph = getComputedStyle(el, '::placeholder');
+  const rgb = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s || ''); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { c: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 }; };
+  let ground = null;
+  for (let n = el; n && !ground; n = n.parentElement) { const g = rgb(getComputedStyle(n).backgroundColor); if (g && g.a > 0) ground = g.c; }
+  const ink = rgb(ph.color);
+  return { ink: ink ? ink.c : null, inkAlpha: (ink ? ink.a : 0) * (parseFloat(ph.opacity) || 0), ground: ground || [255, 255, 255] };
+}
+function ratio(a, b) {
+  const L = (c) => { const [r, g, bl] = c.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+  const [hi, lo] = [L(a), L(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`${width}: the name field's temporary text reads on the paper`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await seat(page, [canonSave('canon-1', 'Ashford')]);
+    await page.getByRole('button', { name: 'Actions for Ashford' }).click();
+    await page.getByRole('button', { name: 'Record its destruction' }).click();
+    const field = page.getByRole('textbox', { name: 'Type its exact name', exact: true });
+    await expect(field).toHaveAttribute('placeholder', 'Ashford');
+    const read = await field.evaluate(readPlaceholder);
+    expect(read.inkAlpha, `${width}: drawn at full strength`).toBe(1);
+    expect(ratio(read.ink, read.ground), `${width}: at least 4.5 to 1 on the paper`).toBeGreaterThanOrEqual(4.5);
+  });
+
   test(`${width}: the destruction question's two fields are ruled lines to write on`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [canonSave('canon-1', 'Ashford')]);
