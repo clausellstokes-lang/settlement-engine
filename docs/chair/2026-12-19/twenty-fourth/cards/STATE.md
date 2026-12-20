@@ -796,3 +796,10 @@ browser opens without the server is the question before an account's deletion (D
   borderRadius and boxShadow, as on the base file. NOT WALKED (a server's refusal). LISTED, NOT BUILT (no side bar): the key's
   status row, a 1 px box and a ground (`CARD_ALT`) around its health pill and the tier's label; the fields' boxes (not inside a
   question).
+- `AccountAutoReloadPanel.jsx` (it prints credits and dollar figures, the founder's auto-reload): the open reload's line and the
+  save error's alert (two lines); one import name (`SECOND`, unused once the bar left) taken out. Cases by name
+  (`launchLock.account`, `launchControlsHidden.account`, `accountSeatTransferPanelNote`, `accountAutoReload`,
+  `accountRuled8Reads`, `launchPillHostWrap.walker`, `guidanceRegistry.walker`, `wordsBuildC.pins`, `deepCraftKillList`,
+  `contrast`): 405, red only `deepCraftKillList` borderRadius and boxShadow, as on the base file. NOT WALKED (a server's state).
+  CHOICE, FOR STRIKING: the open reload's bar was red when the card needs confirming and grey otherwise; with the bar gone its
+  words alone say which (they did already).

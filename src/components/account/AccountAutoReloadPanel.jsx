@@ -13,7 +13,7 @@ import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { AUTO_RELOAD_DEFAULTS, AUTO_RELOAD_LIMITS } from '../../lib/autoReloadClient.js';
 
 const clampInt = (v, min, max, dflt) => {
@@ -166,7 +166,7 @@ export default function AccountAutoReloadPanel({ auth }) {
           <div style={{ fontSize: FS['14'], color: MUTED, marginTop: SP.sm, lineHeight: 1.6 }}>
             <div>This month so far: ${(status.thisMonthSpentCents / 100).toFixed(2)} of ${form.capDollars}.00</div>
             {status.openAttempt && (
-              <div style={{ paddingLeft: SP.md, borderLeft: `3px solid ${status.openAttempt.state === 'requires_action' ? swatch.danger : SECOND}`, marginTop: SP.xs }}>
+              <div style={{ paddingLeft: SP.md + 3, marginTop: SP.xs }}>
                 {status.openAttempt.state === 'requires_action'
                   ? `A reload of ${status.openAttempt.creditsDelta} credits needs your card confirmed. Buy that pack yourself to finish it.`
                   : `A reload of ${status.openAttempt.creditsDelta} credits is in progress.`}
@@ -175,7 +175,7 @@ export default function AccountAutoReloadPanel({ auth }) {
           </div>
 
           {error && (
-            <div role="alert" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger, marginTop: SP.sm, lineHeight: 1.5 }}>
+            <div role="alert" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.danger, marginTop: SP.sm, lineHeight: 1.5 }}>
               {error}
             </div>
           )}
