@@ -92,11 +92,22 @@ describe('the Backs line\'s quill and the house\'s page', () => {
     const offered = [...page.querySelectorAll('[data-town-choice] input[type="range"]')].map((s) => s.getAttribute('aria-label'));
     expect(offered).toEqual(['Merchant Council', 'Town Council']);
     expect(page.textContent).not.toContain('The Quiet Hand'); // anchored: the two open powers are asserted offered on the line above
+    const savedBefore = JSON.stringify(useStore.getState().savedSettlements[0].settlement);
     fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '40' } });
-    expect(watch.calls).toEqual([]); // nothing is written until Save
+    // nothing is written until Save
+    // RE-AIMED (TOWN SECOND 6, signed by the chair at 17:52 UTC): the projection asks the pure door for its answer, so calls are no
+    // longer counted, writes are: no call carries `at`, the saved row is untouched, and every call is this page's preview alone
+    expect(watch.calls.filter((c) => 'at' in c)).toEqual([]);
+    expect(JSON.stringify(useStore.getState().savedSettlements[0].settlement)).toBe(savedBefore);
+    expect(useStore.getState().savedSettlements[0].settlement.institutions.find((i) => i.name === 'Granary')._userEdits).toBeUndefined();
+    for (const c of watch.calls) {
+      expect(c.kind).toBe('set-backs');
+      expect(c.house).toBe('Granary');
+      expect(c.split.map(([n]) => n)).toEqual(['Merchant Council', 'Town Council']);
+    }
     fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
     await waitFor(() => expect(container.querySelector('[data-town-page="backs"]')).toBeNull());
-    expect(watch.calls).toEqual([{ kind: 'set-backs', house: 'Granary', split: [['Merchant Council', 60], ['Town Council', 40]], at: expect.any(String) }]);
+    expect(watch.calls.filter((c) => 'at' in c)).toEqual([{ kind: 'set-backs', house: 'Granary', split: [['Merchant Council', 60], ['Town Council', 40]], at: expect.any(String) }]);
   });
 
   test('at a desk and a tablet the quill stands; at a phone\'s width it is not drawn', () => {

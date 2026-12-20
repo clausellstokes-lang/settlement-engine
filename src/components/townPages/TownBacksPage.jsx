@@ -8,6 +8,8 @@ import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { houseBackPointsOf } from '../../domain/dossier/powerSupport.js';
 import { moveShare } from './backsSliders.js';
+import { backsProjection } from './backsProjection.js';
+import { applyTownChange } from '../../domain/townEdit/door.js';
 import { getEditRecord } from '../../domain/userEdits.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
@@ -62,6 +64,17 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   const shown = draft && draft.at === town ? draft.points : read ? read.split : [];
   const moved = !!read && shown.some((v, i) => v !== read.split[i]);
   const authored = !!(house && getEditRecord(house, 'backs'));
+  // THE PROJECTION (TOWN SECOND 6, unit 5): what Save would change among the town's powers. While a slider has moved, from the working
+  // town to the pure door's answer for the held split (nothing stored, nothing sent); after a step (As recorded), from the saved town to
+  // the working town. Nothing before a change.
+  const projected = useMemo(() => {
+    if (!town || !row) return null;
+    if (moved) {
+      const answer = applyTownChange({ ...row, settlement: town }, { kind: 'set-backs', house: name, split: offered.map((n, i) => [n, shown[i]]) });
+      return answer.ok ? backsProjection(town, answer.town.settlement) : null;
+    }
+    return count && base ? backsProjection(base, town) : null;
+  }, [town, row, moved, name, offered, shown, count, base]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -150,6 +163,12 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
           </div>
           <aside className="tp-pick" aria-live="polite">
             {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, townName)}</p>}
+            {projected && (
+              <div className="tp-changes" data-town-projection="">
+                <p className="tp-changes__head">{W.changes}</p>
+                <ul className="tp-changes__list">{projected.map((w) => <li key={w}>{w}</li>)}</ul>
+              </div>
+            )}
           </aside>
         </div>
       )}
