@@ -155,7 +155,7 @@ export default function AboutManifesto() {
           economy, people with reasons and a history for each, all remembered when the party doubles
           back a year later. Every settlement you forge is yours. Name it. Forge again if it does not
           fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add your own
-          institutions and gods, and link your settlements as neighbors.
+          institutions and gods, and link your settlements as neighbours.
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
@@ -196,12 +196,12 @@ export default function AboutManifesto() {
         </p>
         <Mechanism title="What you set">
           Your priorities, trade route, terrain, stresses, the institutions you force or exclude and
-          your neighbors are all conditions. Change one and you get a different settlement.
+          your neighbours are all conditions. Change one and you get a different settlement.
         </Mechanism>
         <Mechanism title="Priorities and supply chains">
           The five priorities make an institution more or less likely; they guarantee none. They also
           interact, so high Religion with low Magic tips a settlement toward heresy suppression.
-          Production runs in a chain: a tannery needs hides, a leatherworker needs leather, an armorer
+          Production runs in a chain: a tannery needs hides, a leatherworker needs leather, an armourer
           needs leather and metal. Break one link and everything after it fails.
         </Mechanism>
         <Mechanism title="Magic can stand in for a broken supply chain">
