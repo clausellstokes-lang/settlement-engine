@@ -4,7 +4,14 @@ Seat: EDITOR OUT 1, a builder of the twenty-fourth chair. Base: `1fd415e073a80ff
 tip). Start file: `docs/chair/2026-12-19/twenty-fourth/prompts/START-EDITOR-OUT-1.txt` on the record at `c58bbe48ba`, sha256
 `6d603400...ef44a`, matched.
 
-## WHERE IT STANDS (14:55 UTC, 2026-12-20)
+## WHERE IT STANDS (15:13 UTC, 2026-12-20): CLOSED
+
+THE LANE IS NAMED by the chair at `918bfb8d1bf45a041483ac733a8fcbeb25defab9` (its message of 15:11 UTC): read whole, it stands; every
+re-aim SIGNED BY THE CHAIR, the four beyond (e) included. It is not in the day's last merge; it joins the next one unless the owner
+strikes it. The owner has been told what leaves and shown the town picture at 1440, old beside new. THE OWNER'S ORDER CAME AT 13:15
+UTC (some notes say 13:18; no file is changed for it). Build nothing more.
+
+### Earlier (14:55 UTC)
 
 STEP 1 (M-OUT) pushed at `49665baecd` and RULED by the chair at 14:02 UTC (its message: (g) 1 and 2 as written; S5's button
 LEAVES and does not navigate; every red case re-aimed with a one-line note; none deleted; the merge rule of its point 9).
@@ -121,6 +128,7 @@ and mounted by `SettlementDetail.jsx` in read mode: it stays).
 | export | ANOTHER DOOR STANDS | the bookmark's "Export dossier" in read mode; `ExportSheet` stays mounted |
 | coherence checks, the settlement's state bar, provenance, waiting intentions | LEAVE THE SITE WITH THE EDITOR | no other mount (state bar: its read twin is unmounted) |
 | the successor question after a pillar's death | LEAVES WITH THE EDITOR | set only by an event applied in the composer |
+| remove a narrative ("Revert to Raw") | LEAVES THE SITE WITH THE EDITOR (added by the chair, 15:11 UTC; (c) missed it) | its one door is `organic/editModeVerbs.jsx:30`, handed only while the flag is on (`settlementDetail/SettlementDossierHero.jsx:75`); the store's action and the page's handler stay, dead to a person |
 
 ### (d) THE OTHER READERS of the flag under `src/components` (stage two's list; each stays, dead to a person)
 
@@ -207,10 +215,13 @@ and `settlement/PhaseBadge.jsx:92-93,130-132` stay as they are. No printed word 
 
 ## RESUME PLAN
 
-1. The build and the pictures are pushed (the commit after `49665baecd` on this lane). Nothing is owed by the lane but the chair's
-   reading: fetch the record and read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries naming EDITOR OUT.
-2. To re-run: `npx vitest run tests/components/editorOut.test.jsx` and the re-aimed files by name; the browser files through a scratch
-   config pointing at `/opt/pw-browsers/chromium` (never committed). The census and the pictures were scratch scripts (not
-   committed): two dev servers (`npx vite --mode e2e --port 5173` here, `--port 5176` in a worktree at `1fd415e`), the seed 424242,
-   the clock `FIXED_TIME` of `e2e/support/pageProof.js`.
-3. Build nothing further without a ruling. Stage two is not this lane's.
+1. The lane is closed at `918bfb8d1b` (the build) plus this STATE push. Nothing is owed. A successor starts by fetching the record and
+   reading the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries naming EDITOR OUT; with none, it builds nothing.
+2. STAGE TWO IS NOT THIS LANE'S unless a ruling makes it so: the dead constant, props and locals (CHOICES 2), the three inline
+   editors and list (d) stay as they are. Stage two waits for the owner's word on what, if anything, gets a new door (the abilities
+   that leave in (c): neighbour links, power renames, events, canon marking, the chronicle, the archive, the "what changed" slip,
+   removing a narrative).
+3. To re-run the proof: `npx vitest run tests/components/editorOut.test.jsx` and the re-aimed files by name; the browser files
+   through a scratch config pointing at `/opt/pw-browsers/chromium` (never committed). The census and the pictures were scratch
+   scripts (not committed): two dev servers (`npx vite --mode e2e --port 5173` here, `--port 5176` in a worktree at `1fd415e`), the
+   seed 424242, the clock `FIXED_TIME` of `e2e/support/pageProof.js`.
