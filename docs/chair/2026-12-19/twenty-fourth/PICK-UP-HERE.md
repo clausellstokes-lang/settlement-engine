@@ -213,3 +213,26 @@ by itself; the next chair rules on each step.
    (point 15). NEXT is point 16: the second part's check; today's last merge at about 14:00 UTC; then the owner's one
    list.
 
+21. AT AA-16 (written 15:42 UTC on 2026-12-20): (1) THE OWNER WROTE TWENTY-ONE TIMES BETWEEN 12:52 AND 14:40:55 UTC;
+   every word is in AA-16 point 2, letter for letter, and each order's standing in points 3 to 8. THE STEER: nothing
+   is added that is not in the owner's words; a builder's own idea goes on a list and is not built. (2) THE SECOND
+   PART IS PUSHED at `f90cbcf1a588e59155eb4640359b3afcbcd346d4` (each tree equal to the chair's trial; one security
+   run, three old reds by name, no new). TODAY'S LAST MERGE IS ORDERED (15:08 UTC) AND NOT YET PUSHED: the search lane
+   first at `1f6e5120198ddb573c61c5b4b80c3a964df48db6`, the cards lane at `ff6cd5aef8695c9f3f65f359e8edd63a79ce1b57`,
+   the spelling lane at `c592f04995ce532c808d823ab3f3ba028e3c3281`, the town editor's lane at
+   `1fd415e073a80ff941e3089d3186f7af121e3dc7`. AT ITS PUSH THE CHAIR: checks each tree against its own trial; sends
+   the merged sha to CURES AFTER 20 (with the list of AA-16 point 12) and to CENSUS 2; takes the owner's pictures from
+   the combined copy (the People page without its filter, old above new; whom an institution backs). (3) FOR THE NEXT
+   MERGE, each read whole and named: the old paid editor's removal at `918bfb8d1bf45a041483ac733a8fcbeb25defab9`
+   (unless the owner strikes it; three short words were offered, AA-16 point 5 (f)); the spelling lane's tip
+   `9c717e3230e5c01ee28957a3dbd112dbfa54bde9`. THE PAPER LANE JOINS NOTHING above
+   `f7459a296e13495565510036e7d2686702baa07d`. (4) THE POWER ORDERS AND THE INCOME LINES are at work on three lanes
+   (POWER LAW 1: the pass is read and its call in the making is ruled, AA-16 point 7 (d); TOWN SECOND 5: the sliders
+   as a push on a base, and the feed; INCOME SHARES 1: a measure first). NONE OF THE THREE JOINS A MERGE before the
+   owner has seen three towns old beside new and signed the counts; what a reader is sent goes by message alone. The
+   chair reads every push whole. (5) THE POP-UPS: the sign-in is the one the site keeps; the plan of nine lines is
+   told (AA-16 point 4 (c)); its builder is NOT seated; money pop-ups move last, word for word, each shown first. (6)
+   THE SPELLING'S SUCCESSOR is NOT seated: the tab with the price list, a town's own prose (measured first), the
+   pictures, the town editor's sweep. (7) THEN the owner's one list for the one signing (AA-16 point 12 adds to it),
+   old beside new; then N-145 in the owner's order.
+

@@ -3021,3 +3021,347 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
       money files and consent drawer; the spelling's leaf.
     - (d) THEN the owner's one list for the one signing, old beside new.
 
+- **AA-16 THE OWNER'S ORDERS OF 2026-12-20 FROM 12:52 UTC ON: NOTHING IS ADDED THAT IS NOT IN THE OWNER'S WORDS; THE
+  TORN POP-UPS ARE STRUCK AND THE SIGN-IN IS THE ONE POP-UP THE SITE KEEPS; THE OLD PAID EDITOR LEAVES; WHOM AN
+  INSTITUTION BACKS IS SET BY SLIDERS THAT FEED INFLUENCE; THE RULER'S PLACE CUTS LEGITIMACY, AT A TOWN'S MAKING TOO;
+  THE INCOME LINES ARE REBUILT; THE SECOND PART IS PUSHED AND TODAY'S LAST MERGE IS ORDERED (written 15:42 UTC on
+  2026-12-20)**
+  - 1. THE RECORD stood pushed at `513fd8e5b41fb8f76cd50849924638035985af2c` before this entry: AA-15 at
+    `4a81890499820da1bb30637fccaa9e7e96432fd0`, then four start files alone (`prompts/START-EDITOR-OUT-1.txt`,
+    `START-POWER-LAW-1.txt`, `START-TOWN-SECOND-5.txt`, `START-INCOME-SHARES-1.txt`). THE LANES, each read by name at
+    15:36 UTC on 2026-12-20: THE COMBINED COPY `1a95f0e6372b09d46b37f5c5cf48cddd9ad93164` (the merger's STATE upon the
+    second part `f90cbcf1a588e59155eb4640359b3afcbcd346d4`; point 9); the search lane
+    `1f6e5120198ddb573c61c5b4b80c3a964df48db6`; the cards lane `ff6cd5aef8695c9f3f65f359e8edd63a79ce1b57`; the
+    spelling lane `9c717e3230e5c01ee28957a3dbd112dbfa54bde9`; the town editor's lane
+    `1fd415e073a80ff941e3089d3186f7af121e3dc7`; NEW TODAY: `lane/editor-out-2026-12-20` at
+    `db33419bb6e87360e4b9b5da92f8709f9b8c0914`, `lane/power-law-2026-12-20` at
+    `c5fcbb98047d36347ca357f4435de64e2867c226`, `lane/income-shares-2026-12-20` at
+    `534a3ac447cd968cf4601b63b89403ce1400c370`; the list to fix afterwards `2055506c7b3c8162a816e8ead80253da4bed30d8`;
+    the census `965b3c18c58f83b4c6162944ccffd8a3fae323b0`; the paper lane `60c68dc2fb78b6a25959ec04133fa5042d574616`,
+    CLOSED, and struck above `f7459a296e13495565510036e7d2686702baa07d` (point 4).
+  - 2. THE OWNER'S WORDS OF THIS STRETCH, LETTER FOR LETTER, each with its time (UTC, 2026-12-20). A figure the owner
+    wrote with a percent mark is written here with the word "percent"; a bullet mark is written as a hyphen; nothing
+    else is changed, the owner's spelling included. Where the owner quotes a line of the chair's, the quoted line is
+    the chair's own.
+    - (a) 12:52:28: "So you've added a lot of things but necessarily requested. That also goes against the quiet and
+      simplicity of tve design. Can you review what you've done and list them out in layman's terms"
+    - (b) 13:00:43, with a picture of a saved town at 1440 wide (the rows "LAST EXPORT", "CAMPAIGN", "Link a
+      Neighbouring Settlement" and "Edit Names" above the black bar, "Stop Editing" in the bookmark): "Why are those
+      things or boxes above the dossier? I want none of those"
+    - (c) 13:01:52: "So the only pop up in the whole site is now just the sign in:" then the chair's own line quoted
+      ("Every pop-up got the torn-paper edge: the glossary note, an institution's profile, the purchase pop-up, the
+      Founders' drawer and six more. You refused boxed cards; I stretched that to pop-ups. With it went two drop
+      shadows, the pale band behind three titles, and the drawer's gold edge.") then: "The rest of them are to be
+      removed. None if them in the redesign were requested. Do you agree on the idea how we we're designing them?"
+    - (d) 13:13:07: "So here's what we're going to do. The edit page for the institution is going to take a very
+      similar format to the other edit pages. What the edit page only allows to change who the institution backs
+      amongst the political powers (which can be multiple) with sliders for each if multiple that cumulatively add up
+      to 100 percent. As in of the total influence by that institution, how much is allocated to each backed power." /
+      "In fact I would go as far as to say that every power is listed by default and anything over 0 percent gets
+      backed and anything 0 is not backed." / "There should also be a projection that says if anything is changed at
+      all amongst the power situation because of this." / "What are your thoughts?"
+    - (e) 13:15:09: "Remove the old paid editor"
+    - (f) 13:24:45: "This:" then the chair's own line quoted ("Large: backing feeds the powers' strength. Then a
+      slider can change who leads, and the projection means it. It touches how every town is reckoned, so it is a
+      careful build and yours to order.")
+    - (g) 13:28:58: "It doesn't necessarily change who leads but it changes who has the most influence. Read how we
+      have powers and legitimacy side by side to remember that who leads is related but separate to who rules. Abd all
+      things related in the repository to the power section for context"
+    - (h) 13:39:48: "I also think that if the disparity between the ruling power and its actual ranking is too vast it
+      begins to affect legitimacy as well. Just see if that's already in there and if not, add it in."
+    - (i) 13:42:24: "It gradually has a penalty as soon as it's not the top with appropriate increasing severity the
+      more it loses ranking."
+    - (j) 13:42:52: "And yes to town's creation as well."
+    - (k) 13:45:01: "Make 100-10000 settlements of varying tiers to adjust the calculations to reasonable and
+      appropriate after these amendments to creation."
+    - (l) 13:45:28: "But tell me with the coherence of a town, do you agree with this?"
+    - (m) 13:49:59: "And remember that some powers that an institution may back up are conditional or temporary. Such
+      as during a plague how that would boost some supper to religious authorities and thd likes while that crises is
+      up. In the case of town creation with a monarchy, all institutions are to give some form of support to the
+      ruling power it no matter how meager or variable, whereas a democracy institutions give to those who represent
+      them better. What do you think and how would you refine and expand to be exhaustive with our system?"
+    - (n) 14:00:55: the chair's own line quoted ("- Your sliders. They are final for that institution") then: "I would
+      say that there will always be a base that changes with the situation. The sliders influence but not necessarily
+      remain final for the base. As in a change in sliders can still be impacted by the next crises or change in
+      government. What are your thoughts?"
+    - (o) 14:03:52: "Tell me more about what you envision:" then a shown summary of the chair's answer quoted ("I
+      agree your version is better, since mine left out the crisis-driven shifts, so I'll rebuild the sliders as
+      pushes on a base that is worked out fresh each time. I'll carry on with the ruling for the old editor's builder
+      and then the corpus figures.")
+    - (p) 14:10:27: "And, as we said before, only those institutions that are operating can contribute influence"
+    - (q) 14:18:15: "Or they contribute in a greatly diminished form"
+    - (r) 14:20:55: "By the way, how are the economic percentages of an economy determined in detail and layman's?"
+    - (s) 14:25:44: "Economic percentages should also be derived or integrated from the institutions that are running
+      and their goods and services and trade? Are they not?"
+    - (t) 14:34:08: "So I would integrate maybe even consider rebuilding it so that it keeps all the current buckets,
+      but the percentages are derived from the currently contributing pool of institutions, they also get an
+      appropriate amplifier based upon the relevant counterpart(s) power's ranking or if it's a ruling power. Stronger
+      economic strength for that percentage also based off of how complete the supply chain is from extraction of
+      local resources to goods and services with appropriate combinations of floors and ceilings of at all. Where
+      trade is involved to both sell end use items or complete or supplement supply chains they go to trade or market
+      place" / "Regarding:" then five lines of the chair's own answer quoted ("3. How big each line is: no." / "The
+      size is still a set figure for the kind of line: district markets 45, port duties 35 and so on." / "It is not
+      counted from how many houses there are, what goods they make, what services they sell, or how much trade
+      passes." / "Goods, services and trade decide whether a line exists. They do not decide how large it is." / "One
+      exception: a house too big for its town adds weight to its line.") then: "Anyways these are my initial thoughts
+      how would you refine it?"
+    - (u) 14:40:55: "Build it."
+    - (v) No word of the owner's has come since (u) at this writing.
+  - 3. THE STEER OF 12:52 (point 2 (a)). The chair listed for the owner, in plain words, each thing it had built or
+    let a builder build that no word of the owner's had asked for. THE RULE FROM NOW ON, for the chair and every
+    builder: NOTHING IS ADDED THAT IS NOT IN THE OWNER'S WORDS. Where an order leaves a gap it is closed by the
+    smallest thing and told to the owner in one line that can be struck (the opening order's own rule). A builder's
+    own idea is not built: it goes on a list in its STATE under the heading "CHOICES NOT BUILT". A large change the
+    owner raises as a question is NOT started: the chair states the design and the short word that starts it, and the
+    owner orders it or does not (so it was with point 2 (t) and (u)).
+  - 4. THE POP-UPS (point 2 (c)).
+    - (a) STRUCK BY THE OWNER: the torn-paper edge the chair had spread over the site's pop-ups (the paper lane's last
+      unit). It had been built by PAPER 10, read whole by the chair and shown to the owner in five pictures between
+      12:26 and 12:38 UTC; no word of the owner's had asked for it. THE PAPER LANE JOINS NO MERGE ABOVE
+      `f7459a296e13495565510036e7d2686702baa07d`, which the combined copy already holds. PAPER 10 is CLOSED at
+      `60c68dc2fb78b6a25959ec04133fa5042d574616`; nothing of it above the named commit is merged.
+    - (b) THREE REPAIRS RODE ON THE STRUCK UNIT AND WAIT, each read whole by the chair and standing by itself: the
+      cascade sheet cured at the body (`5ebafaf47cebbbad166734f6bc6d694de5d2890e`); the shared dialog's question drawn
+      through a portal (`071a3c4e2e9d2aca90d172da4128c458facd5e5f`); the purchase pop-up's Close reachable under key
+      focus (`db277141eb8eef08ea940f385a0ce9590a9b1d67`). They are owed as cures of their own, without the torn edge,
+      where the thing they repair still stands after (c).
+    - (c) THE OWNER'S ORDER: THE SIGN-IN IS THE ONE POP-UP THE SITE KEEPS; the others are removed. THE PLAN, told to
+      the owner at 15:17 UTC as nine lines, each one strikeable; NOTHING OF IT IS BUILT YET, and its builder is seated
+      after today's last merge with a measure first (it counts every pop-up; the counts below are a helper's and
+      unchecked): (1) the sign-in stays, geometric, untouched; (2) a question before an act (about 25): the line
+      pressed becomes the question in its place with its two answers; (3) a note (a glossary word, "How it was made",
+      an import's notes, a chronicle entry) unfolds in place; (4) an institution's profile opens as a page, the way
+      back in the bookmark; (5) a tool (Feedback, the export sheet, the preview of a change, the undo history) becomes
+      a page or a row that unfolds; (6) "Go to" leaves and the search bar does its work (the owner's short word "keep
+      Go to" keeps it as a second exception); (7) a small slip that confirms an act: the control says it in place; (8)
+      MONEY (the purchase pop-up, the Founders' drawer, "Available at launch", the export's unlock): the owner's,
+      moved LAST, word for word, each shown to the owner before it joins; (9) left alone: the map's own pop-ups (the
+      map is tabled), those shown to staff alone, those behind a flag that is off. The torn edge an earlier chair's
+      build put on three of them (Feedback, "Go to", "How it was made") comes off when each moves.
+  - 5. THE OLD PAID EDITOR LEAVES (point 2 (b) and (e)).
+    - (a) WHAT THE PICTURE WAS. The rows above a town's page were the old paid editor's. The chair's picture script
+      had set the store's bit by force; on a draft town no control opened it, its "Full editor" line having been
+      hidden since 2026-12-19 (`FULL_EDITOR_LINE_SHOWN = false`); one live door was left ("Apply your first event", on
+      a town marked canon). The chair told the owner so.
+    - (b) THE SITE HAS THREE THINGS CALLED AN EDIT MODE. (1) The store's `editMode`: the old paid full editor, which
+      the owner has now ordered out. (2) The edit kit's `editing`: today's Edit mode (the quills, the bookmark's
+      adding actions, `src/components/townPages/`, the steps of `src/domain/townEdit/`): IT STAYS and is the site's
+      one editor. (3) `editorMode`, set from the Library card and shown to staff alone: left as it is; the owner's
+      short word "Remove it too" removes it.
+    - (c) EDITOR OUT 1 was seated at 13:41 UTC on a new lane, `lane/editor-out-2026-12-20`, cut from the town editor's
+      tip; its measure was ruled at 14:02. STAGE ONE, `918bfb8d1bf45a041483ac733a8fcbeb25defab9` (one commit, 26
+      files), READ WHOLE BY THE CHAIR, STANDS, AND IS NAMED; the lane's tip adds STATE alone. In
+      `src/components/SettlementDetail.jsx` the whole stack drawn only in that mode leaves with its imports, and
+      `editMode` becomes a constant that is false; `useNextActionRailHandlers.js` hands the rail no "Apply an event"
+      and no "Full editor"; the workbench's "Edit NPC details" button leaves. NEW CASES:
+      `tests/components/editorOut.test.jsx` (5) and `e2e/editor-out.spec.js` (6: paid and free, three widths, every
+      tab, the store's bit set by force, then a canon town). TWELVE CASE FILES ARE RE-AIMED TO THE ABSENCE, each with
+      a note, none deleted, skipped or loosened, SIGNED BY THE CHAIR (listed in the lane's STATE). ITS MEASURES: the
+      read face of 144 tabs and 15,816 rows is equal to the base; 96 tab pictures are equal byte for byte; the first
+      paint falls by 1,527 raw bytes. Its reds are red on its base too and are named in its STATE.
+    - (d) WHAT LEAVES THE SITE WITH IT, having had no other door, as told to the owner at 15:11 UTC with a picture
+      (old beside new, from the lane, not from the combined copy, and said so): (1) linking a town to a neighbour, and
+      unlinking; (2) renaming a power; (3) applying an event to a town, and the successor question after a death; (4)
+      marking a town canon, and resetting it to draft; (5) removing a narrative ("Revert to Raw": THE BUILDER'S
+      MEASURE MISSED IT AND THE CHAIR FOUND IT READING THE CODE: its one door is
+      `src/components/organic/editModeVerbs.jsx`, handed over only while the old flag is on); (6) three reading panels
+      (the AI chronicle, the narrative archive, the slip of what changed); (7) four maker's panels (the settlement's
+      state, the coherence checks, the provenance, the waiting intentions). WHAT KEEPS A DOOR: narrating, renaming a
+      person, renaming the town, export, session mode; what neighbours send (the Library's campaign folder); the
+      timeline (the Chronicle tab and the printed dossier).
+    - (e) PRINTED LINES NOW PROMISE WHAT HAS NO DOOR. They are lines of plans and of the Guide, so THEY ARE THE
+      OWNER'S and no builder changed one: `src/components/HowToUse.jsx` lines 279 to 285, 289, 293, 345 and 443;
+      `src/components/howto/AboutManifesto.jsx` lines 157 and 158; `src/copy/en.js` lines 1407, 1434 and 1476;
+      `src/components/compendium/CatalogTabs.jsx` line 374; and the lines on a canon town in
+      `src/components/settlementDetail/SettlementDossierHero.jsx` (107 and 108) and
+      `src/components/settlement/PhaseBadge.jsx` (92, 93, 130 to 132). The chair read seven of them to the owner word
+      for word (the Guide's, the About page's, the plans' and the Compendium's).
+    - (f) THE CHAIR'S DECISION, strikeable: the removal stands as ordered and JOINS THE NEXT MERGE (not today's);
+      nothing is built in its place. THREE SHORT WORDS were offered to the owner: "Keep linking" (linking a neighbour
+      and renaming a power move into today's Edit mode before the old editor leaves); "Hold the editor" (it stays out
+      of the merge); "Remove it too" ((b) (3)). STAGE TWO (the dead props and locals, three inline editors, the list
+      (d) of the lane's STATE) waits for the owner's word. A SLIP TO NOTE: the builder's comments and case heads say
+      the order came at about 13:18; it came at 13:15:09.
+  - 6. THE POWER ORDERS (point 2 (d), (f) to (q)). THE DESIGN the chair told the owner, which the owner amended and
+    which the two start files hold in full (`prompts/START-POWER-LAW-1.txt`, `prompts/START-TOWN-SECOND-5.txt`):
+    - (a) THREE SEPARATE THINGS. INFLUENCE is a power's share among the powers. WHO RULES is the governing power.
+      LEGITIMACY is how far the town accepts that rule. A slider moves influence; it does not move who rules.
+    - (b) THE PAGE OF WHOM AN INSTITUTION BACKS takes the form of the other edit pages: every power the page may show
+      is listed, each with a slider and a figure; the figures add up to 100; above nought a power is backed, at nought
+      it is not; under the sliders a projection says what the change does among the powers (who gains influence,
+      whether the top changes, whether legitimacy moves), or that nothing changes. THE TOGGLE FORM, built this morning
+      by TOWN SECOND 4 from the owner's word of 03:41 UTC (the lane's tip `1fd415e073a80ff941e3089d3186f7af121e3dc7`,
+      READ WHOLE by the chair at 12:46 UTC, standing, NAMED; its STEP 6 (iii) measured and ruled by message; its one
+      sentence of guarantee: a maker's list of whom a house backs never holds a power the town keeps hidden, and the
+      town's own hidden ties stay as the town made them), is in today's last merge and is REPLACED by the sliders at
+      the next. TOWN SECOND 4 closed at that tip.
+    - (c) A BASE AND A PUSH (the owner's (n)). An institution's support has a BASE that is worked out afresh each time
+      and never stored: its nature (the catalogue); the form of rule; the crises standing now. The maker's sliders are
+      stored as a PUSH on that base, so a later crisis or a change of rule still moves what the page shows, and the
+      push rides on it. Taking the push back returns the institution to its base.
+    - (d) THE FORM OF RULE, three families that cover every form the engine names (the owner's (m)): RULE FROM ABOVE
+      (every lawful institution gives the seat a part, meagre far from the seat, larger near it); RULE BY ONE KIND
+      (institutions of that kind back the seat; the others give it a meagre part); RULE BY REPRESENTATION (nothing is
+      owed; each institution backs the power that speaks for its kind). The chair's ruling of 15:14: "Town Mayor" is
+      rule by representation.
+    - (e) A CRISIS LEANS SUPPORT ONLY WHILE IT STANDS (the owner's (m)): the lean is read from the crises on the town
+      each time and nothing is stored to undo. The making already moves influence in a crisis; no second lift is
+      added.
+    - (f) ONLY AN OPERATING INSTITUTION CONTRIBUTES, OR IT CONTRIBUTES GREATLY DIMINISHED (the owner's (p) and (q)).
+      The rule of weight of 2026-12-18 already gives each house its working (whole, a half, nought) and the state leaf
+      reads that. THE CHAIR FIRST WROTE A FIGURE OF ITS OWN (one tenth) AND WITHDREW IT at 14:29 UTC; the first push
+      of the leaves carried it (`7d7bde9ffa7bb89f6e5e5755a8a2304fd7fb6b78`) and is never taken alone. The state
+      changes no list and no split: it is read only where a house's support is summed.
+    - (g) THE RULER'S PLACE CUTS LEGITIMACY (the owner's (h) to (j)): nothing for the first place; 3 for the second, 6
+      for the third, 10 for the fourth, 15 for the fifth, 21 for the sixth or lower; a lead of 3 points or less over
+      the ruler is a tie. The ranking is among the powers that stand openly, as the place leaf reads them. IT IS LAID
+      AT A TOWN'S MAKING AND AT THE EDIT PAGE. The shares are not multiplied again for it, so there is no circle.
+    - (h) THE OWNER'S QUESTION ON COHERENCE ((l)) was answered yes, in chat, with conditions that became the measures
+      below: the support the institutions give adds up to the influence the powers hold; a town whose crisis is lifted
+      lands near the same town made without it; no form of rule is pushed as a class toward the lowest word.
+  - 7. THE POWER ORDERS, WHAT IS BUILT.
+    - (a) POWER LAW 1 was seated at 14:25 UTC on a new lane, `lane/power-law-2026-12-20`, cut from the town editor's
+      tip. UNIT 1, `0b8f7b1d46105d06aeef1d012c28db5373818a4e`, READ WHOLE, STANDS: the place leaf
+      (`src/domain/factions/rulerPlace.js`) and the state leaf (`src/domain/institutions/houseState.js`), pure, read
+      by nothing yet. UNIT 2, `695a5f3fd2846f0f5a60eddf0f8da00d630d056a`: the corpus tool
+      (`scripts/power-law-corpus.mjs`, not read line by line by the chair) and THE MEASURE M-LAW (the owner's (k)):
+      6,000 towns as made, 1,000 a size; 1,740 pairs of one seed with and without a crisis; 522 lifts and adds in Edit
+      mode; none failed. Its tables stand on the lane
+      (`docs/chair/2026-12-19/twenty-fourth/power-law/M-LAW-TABLES.txt`).
+    - (b) WHAT THE CORPUS SHOWS, as told to the owner at 15:14 UTC. The lowest word stands on 16 towns in 100 today
+      and on 18 with the rule. In peace the ruler is first in 99 or 100 of 100 thorps, towns, cities and metropolises,
+      and in 92 of 100 hamlets. IN 7 OF 10 PEACEFUL VILLAGES ANOTHER POWER OUTWEIGHS THE ELDERS, most often the faith:
+      they take the smallest cut, and one village in 100 newly drops to the lowest word (the owner's short word "spare
+      the villages" exempts them; the chair kept them as made). Under a crisis the lowest word rises where the ruler
+      is displaced: an occupied town from 14 to 43 in 100, a void succession from 18 to 45, a political fracture from
+      48 to 63; siege and famine do not move. Lifting a crisis in Edit mode returns the shares to the town made
+      without it; adding one moves them as the making does. OF THE 525 STORED TEST TOWNS OF THE GOLDEN MASTER 73
+      CHANGE THEIR FIGURE AND 13 THEIR WORD: THE OWNER'S TO SIGN, after three towns are shown old beside new. Nothing
+      is re-recorded before that.
+    - (c) THE CHAIR'S RULING ON M-LAW (15:14 UTC): the table and the tie of 3 stand; the breakdown takes one new row,
+      `place`, its last, only where the cut is not nought; the score is the fares less the cut, never under nought;
+      the word, the flags and the multiplier fields are read again from the band; THE CUT IS LAID BY ONE PURE,
+      IDEMPOTENT FUNCTION: in the making called once after the last write of a share; in Edit mode called by the town
+      editor's builder, where A STEP'S END HAS ONE ORDER: the seam of weight; the feed of the sliders; the pass; then
+      the income lines' reckoner. Three defects the measure named are NOT built and go on the list to fix afterwards
+      (point 12).
+    - (d) THE PASS, `c5fcbb98047d36347ca357f4435de64e2867c226` (`withRulerPlaceCut` in
+      `src/domain/factions/legitimacyPlace.js`, six cases), READ WHOLE, STANDS as a function, and is named to the town
+      editor's builder. THE CHAIR'S RULING OF 15:34 UTC binds its call in the making, each to be measured on the
+      corpus first: (1) the head comment says the generator's band function returns the leaf's, which is not so (two
+      spellings, pinned equal by a case): to be said truly; (2) THE SUM INVARIANT of a record
+      (`src/domain/edit/recordInvariants.js`) clamps the sum of every row, while the pass cuts after the clamp, so a
+      town whose fares pass the ceiling and whose ruler is below first would be denied: the invariant is to model the
+      producer exactly, in its own commit, with cases on both sides and no tolerance widened; (3) THE MERITS OF RULE
+      (`src/domain/fortune/fortuneMerits.js`): their eligibility reads the birth's own score, which is now the score
+      less the merits AND less the place row, so the page's reason and the stored row cannot disagree; (4) THE
+      WORD-WRITERS OF THE MAKING: the pass moves a town's word in about one town in forty, after words were stored for
+      the earlier word; every draw-free, idempotent writer is re-run by the tail where the word moved (as the merits'
+      tail already does with its own), each with a case; a writer that draws is NOT re-run, and a stored line the new
+      word denies is a STOP for that writer, told to the chair by message; (5) the pass is the only writer of the
+      `place` row, and a step that derives the score afresh writes the breakdown afresh; (6) the printed dossier lists
+      every row of the breakdown, so the new row must not print by its raw key: THE CHAIR'S SMALLEST CLOSING, FOR THE
+      OWNER TO STRIKE: the label "Ruler's rank"; the standing sentence on the page is not changed by one word; (7) the
+      play-time passes (the world's pulse, an applied event, a coup) do not lay the cut: not ordered, named only.
+    - (e) TOWN SECOND 5 was seated at 14:46 UTC on the town editor's lane at
+      `1fd415e073a80ff941e3089d3186f7af121e3dc7`: the sliders' page as a push on a base, and the feed (a maker's push
+      alone moves influence: support now, less support as the town was made). ITS MESSAGE ONE WAS RULED AT 14:57 (the
+      stored form of a push is accepted with one hardening; the state changes no list and no split; what a reader is
+      sent: measured and ruled by message). One plain line for the owner's release note came of it: the edge bundle's
+      reading of a backs line is older than its source; it is rebuilt at deploy (the owner's). Nothing of it is pushed
+      yet at this writing.
+    - (f) THE MERGE RULES. The sliders join a merge only at a sha the chair has read whole and named. THE FEED AND THE
+      RULE OF LEGITIMACY JOIN NO MERGE BEFORE THE OWNER HAS SEEN THREE TOWNS OLD BESIDE NEW (a village in peace with
+      the faith above its elders; an occupied town whose word changes; a city in a political fracture) and has signed
+      the counts. What a shared copy or a player's page is sent of a share, of legitimacy and its breakdown, of a
+      stored push and of a lean goes BY MESSAGE alone; in a builder's STATE only "measured, by message".
+  - 8. THE INCOME LINES (point 2 (r) to (u)). The chair told the owner how the figures are made today: which lines
+    exist is decided by the town's houses, goods, services and trade; how large each line is has been a set figure for
+    the kind of line. THE OWNER'S ORDER "Build it." (14:40:55 UTC) orders the design the chair had laid out from the
+    owner's (t), which `prompts/START-INCOME-SHARES-1.txt` holds in full: every bucket is kept and today's figure is
+    its full strength; (1) THE POOL: the working houses that make the line, by their state and size; (2) THE CHAIN:
+    how complete the line's supply chain is from the ground to the good, a link filled by import giving a part to
+    trade; (3) TRADE; (4) THE LEAN of the power that stands with the line, the smallest of the four; (5) the whole
+    scaled to 100, the shadow economy keeping its own figure; floors and ceilings; three guards (the lean is the
+    smallest; no circle; nothing counted twice). THE COST, told to the owner: every town's income figures and the
+    stored test towns move, and that is the owner's to sign. INCOME SHARES 1 was seated at 14:58 UTC on a new lane,
+    `lane/income-shares-2026-12-20`, cut from the push of the two leaves: a measure first (M-INC), nothing under
+    `src/` changed before the chair's ruling. Its first push, `534a3ac447cd968cf4601b63b89403ce1400c370`, is STATE,
+    its own corpus runner, a prototype and first tables; NOT YET READ by the chair. Its reckoner is the last call of a
+    step's end (point 7 (c)); it joins no merge before the owner has seen three towns and signed the counts. TWO SLIPS
+    OF THE CHAIR, cured: it told three builders the order came at 14:42 (the start file and the seating carry
+    14:40:55); the start file says the lane is cut at the town editor's tip, and the seating's point 5 (1) governs
+    (two commits beyond).
+  - 9. THE COMBINED COPY.
+    - (a) THE SECOND PART OF THE LATER MERGE IS PUSHED (the merger's word read at 13:59 UTC): tip
+      `f90cbcf1a588e59155eb4640359b3afcbcd346d4`. Five merges, each its own commit: the search lane
+      `909adb94a7c3bfdbdc042a6292b62996d5c2c46d`, the town editor's lane `f14000640cbb4c88444478776700e74295ad1a13`,
+      the phone lane `6999202877741140b1d6a5e26f4137442ec2dd3c` (one meeting, in `OutputContainer.jsx`, settled by the
+      chair's rule: the head line the combined copy's, the first body line the phone lane's), the cards lane
+      `a395a8b0861f1a1d802f154a2306ce2e09489095`, the fixes lane `1fd389442696206eaa26ff2e3af75f587d74d412`; then the
+      held rows' commit, the tip. THE CHAIR CHECKED: each merge's tree is equal to the chair's own trial; the held
+      rows' commit is READ WHOLE and stands (the adding pages' search and its case read the search lane's one exported
+      list; no row added or taken out, no word changed).
+    - (b) THE ONE SECURITY RUN ON THAT TIP: 296 files; 3,694 cases; 3 red, ALL THREE OLD AND KNOWN BY NAME
+      (`playerFilesAtRest` (f), the pin of `houseDescReadCensus`, LL-12 of `ledgerLeakCriminalIncome`); no new red.
+      The chair's own run of `tests/security` on its trial of the five merges showed the same three by name and no
+      other (one worker was lost for want of memory, so one file did not report).
+    - (c) AFTER THE PUSH, the merger's STATE (`1a95f0e6372b09d46b37f5c5cf48cddd9ad93164`). BROWSER FILES, one at a
+      time: `phone-reads-pages` 17 of 17; `search-results-as-page` 4 of 4; `phone-reads` 4 of 6 (one red old, red on
+      the phone lane's own tip; ONE NEW, at 1440); `town-adding-actions` 7 of 8 (ONE NEW, at 390 by 844). Both new
+      reds stand where the phone lane meets the town editor's lane; neither is cured. THE FOUR DIRECTORIES
+      (`tests/lint`, `tests/design`, `tests/build`, `tests/copy`): SEVEN CASES NEWLY RED, every other red being red on
+      the town merge too: the per-file debt of `voiceMechanics` and a struck phrase of `styleLaw.walker` (both in
+      `veilHeldHouseFormerLines.js`); ARM 1 of `presumedThings.walker` (that file and `institutionDisplayName.js`);
+      `defencePrinted` (a printed word not found); `boxedPanels` (its list may shrink by one);
+      `noLegacyFactionReaders.walker` (`CascadePreviewPanel.jsx` line 290); T3 of `worldPulseFateTotality.walker` (not
+      placed by a file). THE FIRST PAINT against the town merge: 984 raw bytes more, 370 gzip, 30 Brotli: FOR THE
+      OWNER'S SIGNING. The first part's whole suite had 68 red files when it was stopped; those outside the four
+      directories are NOT PLACED old or new, and the whole suite is kept for the last merge. Migration 225 is
+      unchanged in the merged tree (sha256 `8c5b1f7313cbaecc2f7610e120a86ed2adf5d039c08804d5b41fc2052c7b812e`, 245,606
+      bytes).
+    - (d) TODAY'S LAST MERGE WAS ORDERED AT 15:08 UTC and is NOT YET PUSHED at this writing. Upon the combined copy's
+      tip, four plain merges, each its own commit, in this order: (1) THE SEARCH LANE at
+      `1f6e5120198ddb573c61c5b4b80c3a964df48db6` (security class; it joins first, as the merge rule of AA-10 point 2
+      (f) asks; every push of it read whole by the chair); (2) the cards lane at
+      `ff6cd5aef8695c9f3f65f359e8edd63a79ce1b57`; (3) the spelling lane at `c592f04995ce532c808d823ab3f3ba028e3c3281`;
+      (4) the town editor's lane at `1fd415e073a80ff941e3089d3186f7af121e3dc7` (the toggle form of whom an institution
+      backs; this sha and never the lane's tip, which TOWN SECOND 5 now moves). NOT IN IT: the paper lane, the
+      editor-out lane, the power-law lane, the income-shares lane. THE CHAIR'S TRIAL at those shas: no step meets.
+      BEFORE THE PUSH: the one security run (a new red by name is a STOP) and five cases by name; AFTER IT: the first
+      paint, the four directories, the whole suite, the four browser files. The merger is past two thirds of its
+      context and has a resume plan for a successor.
+  - 10. THE SEARCH LANE. SEARCH 6's last build, `bc5a3744102dce30690375e5bb31825acab44ac4` (the People page's own
+    filter leaves: the one search bar of the owner's word), is READ WHOLE and stands; its two re-aimed cases
+    (`tests/ui/dossierSectionLinksPages.test.jsx`, `tests/ui/peopleRollProves.test.jsx`) are SIGNED BY THE CHAIR; THE
+    LANE IS NAMED AT `1f6e5120198ddb573c61c5b4b80c3a964df48db6`; SEARCH 6 is closed. OWED TO THE OWNER: the People
+    page old above new, taken from the combined copy after today's merge.
+  - 11. THE SPELLING LANE. It took the second part by a plain merge of its own
+    (`a9f4e9cbba2eedd8363b683dd62a092cd9a20904`, the tree checked by the chair). READ WHOLE, EACH STANDING:
+    `d643fd9267e5292c2a401f0cfe8164553a65e6c8` (the Create pages print a good's name through the leaf's table; a key
+    or a match keeps the stored name; a custom entry is never re-spelt); `2403ad8dfbfa391d759b74cca169b2e7988b067c`
+    (the printed dossier's print sites, with two expected sides re-aimed, SIGNED BY THE CHAIR);
+    `9c717e3230e5c01ee28957a3dbd112dbfa54bde9` (the journal's print sites). SPELLING 5 CLOSED at its context line.
+    Today's merge takes the lane at `c592f04995ce532c808d823ab3f3ba028e3c3281`; THE TIP
+    `9c717e3230e5c01ee28957a3dbd112dbfa54bde9` IS NAMED FOR THE NEXT. NOT BUILT, for a successor from the resume plan
+    in the lane's STATE (`docs/chair/2026-12-18/twenty-third/fixes-2/STATE.md`): the tab with the price list and the
+    trade pill (one commit; until it, the two new cases set the pill's columns aside by name); a town's own prose
+    (step (P), measured first); the pictures; the town editor's sweep. Z-31 point 11 stands.
+  - 12. FOR THE OWNER'S ONE SIGNING, added in this stretch: the golden master under the rule of legitimacy (73 figures
+    and 13 words of 525) and every case file red by a made town's legitimacy; what the income rebuild moves (the
+    counts come with its measure); the first paint's rise of point 9 (c); the eight "act" rows of
+    `tests/components/createAdvancedCensus.expected.json` (the spelling lane); twelve words per People cell of
+    `tests/ui/dossierWordsHold.test.jsx` (the search lane); the label "Ruler's rank". SIGNED BY THE CHAIR in this
+    stretch, each a re-aim with every assertion kept: SEARCH 6's two; EDITOR OUT 1's twelve files; SPELLING 5's two
+    expected sides. THE LIST TO FIX AFTERWARDS gains: the seven newly red cases and the two browser reds of point 9
+    (c); the three defects M-LAW named (`rulingPowerCoup.js` counts the governing multiplier a second time; the rule
+    of weight raises prosperity after legitimacy was read, so the breakdown is stale; the making reads the raw roster
+    in `rulingStructure.js`, `rulerKin.js` and `stressFactions.js`); stage two of the old editor's removal; the three
+    repairs of point 4 (b); a house in ruins still listed among a power's backers; the browser case of whom an
+    institution backs at 1440 and 820.
+  - 13. THE SEATS. FILED WITH THIS ENTRY, each as sent: `seats/SEAT-EDITOR-OUT-1.txt`, `seats/SEAT-POWER-LAW-1.txt`,
+    `seats/SEAT-TOWN-SECOND-5.txt`, `seats/SEAT-INCOME-SHARES-1.txt`. AT WORK at this writing: FIFTH JOIN 19 (today's
+    last merge), POWER LAW 1, TOWN SECOND 5, INCOME SHARES 1. RESTING until the last merge's sha: CURES AFTER 20,
+    CENSUS 2. CLOSED in this stretch: PAPER 10, TOWN SECOND 4, SEARCH 6, SPELLING 5, EDITOR OUT 1. NOT SEATED YET: a
+    successor for the spelling; a builder for the pop-ups (point 4 (c)).
+
