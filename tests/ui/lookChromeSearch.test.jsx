@@ -67,9 +67,9 @@ describe.each(FACES)('the search on $name', (face) => {
     const { field } = await mount(face);
     expect(field.classList.contains('lk-search')).toBe(true);
     expect(field.hasAttribute('style')).toBe(false);
-    // RE-AIMED (SEARCH 3; the owner's word of about 05:29 UTC on 2026-12-20, AA-9 point 3): the field shows the chair's ruled
-    // example words until the reader types; which of the two by width is held by tests/ui/dossierSearchExampleWords.test.jsx.
-    expect(field.getAttribute('placeholder')).toMatch(/^Search this dossier, e\.g\. forger(, Eugene Glassglow)?$/);
+    // RE-AIMED (SEARCH 3; the owner's words of about 05:29 and 05:38 UTC on 2026-12-20, AA-9 point 3): one example until the
+    // reader types, at every width.
+    expect(field.getAttribute('placeholder')).toBe('Search this dossier, e.g. forger');
     const region = field.closest('[role="search"]');
     expect(region).not.toBeNull();
     expect(region.classList.contains('lk-page')).toBe(true);

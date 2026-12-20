@@ -13,12 +13,12 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
   `tests/security/searchResultsAsPage.test.jsx` "person, for the maker's player view", and `tests/ui/dossier.smoke.test.jsx`
   "X-20 (c)" (an exactly typed name landing expanded; the page's own entry holds no such state). Build nothing on them
   before the chair rules. `dossier.smoke`'s player-view case was re-aimed to open the entry's fold; it is green.
-- AA-9 POINT 3, THE EXAMPLE WORDS, BUILT at `8fada00e8`: `DossierSearchBar.jsx`'s one placeholder by width (`useIsMobile(601)`,
-  the query `(max-width: 600px)`); `tests/ui/dossierSearchExampleWords.test.jsx` red 3 of 4 first, cure 4 of 4;
-  `tests/ui/lookChromeSearch.test.jsx`'s pinned sentence re-aimed to the ruled words (SIGNED BY THE SEAT, N-96 (a): old "Search
-  this dossier", new either ruled sentence, the width held by the new case). The look sample (`LookOverview.jsx`) is bound
-  by no case and stays. NOT DONE: the contrast ratio of the temporary text against the paper, and the pictures old beside new
-  at 1440 by 900 and 390 by 844 (scale 2).
+- AA-9 POINT 3, THE EXAMPLE WORDS: built at `8fada00e8` by width, then CORRECTED by the chair's message of 06:10 UTC to ONE
+  example at every width, `placeholder="Search this dossier, e.g. forger"`, no width switch (the commit above this STATE's).
+  `tests/ui/dossierSearchExampleWords.test.jsx`: the words at 1440 and 390, the spoken name unchanged, and the truth case
+  ("forger" a common word by the search's own reader); `tests/ui/lookChromeSearch.test.jsx` line 70 re-aimed to the new
+  string (SIGNED BY THE SEAT, N-96 (a): old "Search this dossier", new "Search this dossier, e.g. forger"). The look sample
+  is bound by no case and stays. NOT DONE: the contrast ratio of the temporary text, the pictures old beside new.
 - AA-9 POINT 2 (the phone reads and does not edit): nothing to build here; a fault on a control the phone no longer draws is
   dropped, not built.
 
