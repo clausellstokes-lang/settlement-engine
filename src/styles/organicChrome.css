@@ -17,12 +17,24 @@
 .lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
 .lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
+/* While the search's results show, the index of tabs fades away and its room closes, so the results stand under the
+   field (the owner's word of about 01:53 UTC on 2026-12-20). Keyed to the results' region, which a later sibling of the
+   index holds; unseen once faded, so out of the focus order and out of reading; back at once when the results leave. */
+.lk-page.lk-chrome-index:has(~ * .lk-chrome-results) { opacity: 0; visibility: hidden; height: 0; overflow: hidden; interpolate-size: allow-keywords; transition: opacity 0.2s ease, height 0.2s ease, visibility 0s linear 0.2s; }
+@media (prefers-reduced-motion: reduce) { .lk-page.lk-chrome-index:has(~ * .lk-chrome-results) { transition: none; } }
 
 /* The search's results (dossier/DossierSearchResults.jsx): a page of the kit in the tab's place; each found group a block
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
 .lk-chrome-results .lk-chrome-found { display: flex; flex-direction: column; gap: 0.4rem; }
+/* A found thing drawn by its page's own entry (the results without boxes, the owner's word of about 02:08 UTC on
+   2026-12-20) stands in a holder of its own, so the page's rule that leaves the first entry of a list unruled would leave
+   every result unruled: the page's own hairline is drawn between results as the page draws it between entries. */
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-entry:not(.lk-entry--crisis),
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-services-at > .lk-entry,
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-houses-at > .lk-entry { border-top: 1px solid var(--_hairline); }
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-power-at { border-top: 1px solid var(--_hairline); }
 .lk-chrome-results .lk-chrome-more { margin: 0.6rem 0 0; }
 .lk-chrome-results .lk-chrome-none { color: var(--_ink-secondary); }
 .lk-chrome-results .lk-chrome-prose { color: var(--_ink-body); }

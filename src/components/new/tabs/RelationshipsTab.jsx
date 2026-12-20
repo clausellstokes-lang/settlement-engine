@@ -78,7 +78,7 @@ const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, just
  * lead stays the open control rather than a self-link. A link to the neighbour (its id the index's `neighbourIdFor`) opens
  * it and brings it into view; a reader's press shuts it again. The local person of a connection links to their card.
  */
-function NeighbourEntry({ link, settlement }) {
+export function NeighbourEntry({ link, settlement }) {
   const [open, setOpen] = useState(false);
   const { index } = useDossierEntities();
   const { label } = neighbourWordsOf(link);
@@ -148,7 +148,7 @@ function NeighbourEntry({ link, settlement }) {
  * the names sit above the open control; the role line is the control. `data-sf-chrome` declares the role line's class to
  * the phone floor's test, as the card does.
  */
-function TieEntry({ rel, settlement, reader }) {
+export function TieEntry({ rel, settlement, reader }) {
   const [open, setOpen] = useState(false);
   const hasBody = tieHasBody(rel);
   const roleLine = tieRoleLineOf(rel, settlement, reader);
@@ -188,7 +188,7 @@ function TieEntry({ rel, settlement, reader }) {
  * carries the issue; a record with no issue still shows its description. The conflict's plot hooks live on the Plot
  * Hooks page (X-2).
  */
-function ConflictEntry({ conflict: c }) {
+export function ConflictEntry({ conflict: c }) {
   // THE CONFLICT'S PART (EDIT TABS 1): an eye by the veil's own address (`card:conflict:<veil id>`), no quill: its stakes are a word
   // the engine picks, its sentence is printed elsewhere and not here, its parties and issue are its identity.
   const address = cardPartAddress('conflict', c);
@@ -200,6 +200,17 @@ function ConflictEntry({ conflict: c }) {
       {c.stakes && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <MentionText text={c.stakes}/></p>}
     </Entry>
   );
+}
+
+/**
+ * WHAT THE PAGE HANDS ITS NEIGHBOURS', TIES' AND CONFLICTS' ENTRIES, for one record: the desk's two lists through their one
+ * assembler, and the page's lists over them. The one function the page and the dossier search's results both call, so that
+ * a thing found by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
+ * @param {any} r
+ */
+export function relationshipsEntriesOf(r) {
+  const lists = relationshipsDeskLists(r);
+  return { lists, page: r ? relationshipsPageOf(r, lists.neighbours) : null };
 }
 
 export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, publicDossier=false }) {
@@ -236,13 +247,14 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
   // and the cards cannot describe two different sets. STILL ABOVE THE `!r` EARLY RETURN (ARCH §4.1,
   // X-F9): the assembler takes `!r` itself and answers the frozen silent lists. DS-REL-1
   // (`relationships.network`) is a GLANCE row by chair ruling (2026-10-30): the desk has no sentence here.
-  const relLists = useMemo(() => relationshipsDeskLists(r), [r]);
+  const entries = useMemo(() => relationshipsEntriesOf(r), [r]);
+  const relLists = entries.lists;
   const crossConflicts = relLists.crossEngagements;
   const neighbours = relLists.neighbours;
 
   if (!r) return null;
 
-  const { rels, npcContacts, conflicts, flagDriven, allSettlements, npcSettlement, hasAny, conflictsElsewhere } = relationshipsPageOf(r, neighbours);
+  const { rels, npcContacts, conflicts, flagDriven, allSettlements, npcSettlement, hasAny, conflictsElsewhere } = entries.page;
   const filteredRels = filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter);
   const reader = playerView || publicDossier;
 

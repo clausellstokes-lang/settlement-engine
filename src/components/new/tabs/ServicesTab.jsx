@@ -97,7 +97,7 @@ function BillLines({ mount, rungs, settlementName, tier }) {
  * crisis stops it), whether it is criminal, the chain sets, the record (for the provider's link), its impact plan and the
  * audience. `kind` is the result's category word on the search's list (the live tab's span under the row), else none.
  */
-function Service({ svc, isCriminal, sets, settlement, impactShown, audience, kind }) {
+export function Service({ svc, isCriminal, sets, settlement, impactShown, audience, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
   const { displayName, desc, provider, isCustom, status, need } = rowOf(svc, sets, impactShown, settlement);
@@ -120,17 +120,33 @@ function Service({ svc, isCriminal, sets, settlement, impactShown, audience, kin
 }
 
 /**
+ * WHAT THE PAGE HANDS ITS SERVICES' ENTRIES, for one record and one audience: the rows this audience is handed, the bill's
+ * reads and the chain sets. The one function the page and the dossier search's results both call, so that a service found
+ * by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
+ * @param {any} settlement @param {'owner'|'player'} audience @param {any} [storedServices] the rows as the dossier hands the page
+ */
+export function serviceEntriesOf(settlement, audience, storedServices = settlement?.availableServices) {
+  const services = servicesOf(settlement, storedServices, audience);
+  const hasServices = !!services && Object.values(services).some((v) => v?.length > 0);
+  if (!hasServices) return { services, hasServices, b: null, sets: null };
+  const b = billOf(settlement, services);
+  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons };
+  return { services, hasServices, b, sets };
+}
+
+/**
  * The page. The live tab's props, and the live tab's reads in its order.
  * @param {{ services: any, settlement: any, narrativeNote?: any, publicDossier?: boolean, playerView?: boolean }} props
  */
 export function ServicesTab({ services: storedServices, settlement, narrativeNote, publicDossier = false, playerView = false }) {
   const audience = publicDossier || playerView ? 'player' : 'owner';
-  const services = useMemo(() => servicesOf(settlement, storedServices, audience), [storedServices, settlement, audience]);
+  const entries = useMemo(() => serviceEntriesOf(settlement, audience, storedServices), [storedServices, settlement, audience]);
+  const services = entries.services;
   const [search, setSearch] = useState('');
   const [closed, setClosed] = useState(() => new Set());
   const mobile = useIsMobile(); // the field's placeholder only, as the live tab words it by width
   const root = useRef(null);
-  const hasServices = services && Object.values(services).some((v) => v?.length > 0);
+  const { hasServices } = entries;
   // A FOLD'S STATE, READ FROM THE PAGE: each category is a <details>; its toggle (which does not bubble) is caught on the
   // way down, so the impact plan below reads the open categories as the live tab's `isOpen` does.
   useEffect(() => {
@@ -161,8 +177,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   }), [services]);
   if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">Forge a settlement to see available services.</p></Surface>;
 
-  const b = billOf(settlement, services);
-  const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons };
+  const { b, sets } = entries;
   const query = search.trim().toLowerCase();
   const results = query ? b.allServices.filter((s) => s.text.includes(query)) : null;
   const rowAudience = publicDossier ? 'reader' : 'owner';
