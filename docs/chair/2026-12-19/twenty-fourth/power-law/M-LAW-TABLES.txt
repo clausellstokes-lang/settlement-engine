@@ -1,0 +1,221 @@
+M-LAW TABLES (POWER LAW 1, unit 2). Printed by: node scripts/power-law-corpus.mjs report --out <dir>, after
+node scripts/power-law-corpus.mjs run --out <dir> --natural 1000 --pairs 20 --edits 3 --jobs 4 (409 s on 4 cores) at lane tip 0b8f7b1d4.
+Golden master probe (525 rows): ruler first 440, second 72, third 13; score moves 73 rows under each table; word moves 13 under each.
+
+POWER LAW 1 CORPUS: 6000 natural towns, 1740 same-seed pairs, 0 failed
+
+THE RULER'S PLACE (near tie 3), natural towns, by size (percent of row)
+                             n  1st  2nd  3rd  4th+  none
+thorp                      1000  77   16    6    1     0
+hamlet                     1000  74   16    7    2     0
+village                    1000  20   58   12    9     0
+town                       1000  79    9    6    6     0
+city                       1000  91    6    1    2     0
+metropolis                 1000  92    5    3    0     0
+
+by size, NO CRISIS
+                             n  1st  2nd  3rd  4th+  none
+thorp                       654  99    1    0    0     0
+hamlet                      661  92    8    0    0     0
+village                     671  28   71    1    0     0
+town                        719  99    1    0    0     0
+city                        713 100    0    0    0     0
+metropolis                  714 100    0    0    0     0
+
+by first crisis (natural towns)
+                             n  1st  2nd  3rd  4th+  none
+famine                      101  13   62   24    1     0
+indebted                    159  61   28    9    1     0
+infiltrated                 118  92    5    3    0     0
+insurgency                  157  34   29   22   15     0
+mass_migration              152  70   29    1    0     0
+monster_pressure            126  52   37    9    2     0
+none                       4132  87   13    0    0     0
+occupied                     76  14   70   14    1     0
+plague_onset                117  26   72    2    1     0
+politically_fractured       168   0    1   48   52     0
+recently_betrayed           128  61   20   15    5     0
+religious_conversion         60  68    8   23    0     0
+succession_void             180  28    9   28   36     0
+under_siege                 127  47   39    6    8     0
+wartime                     199  16   43   35    6     0
+
+by crisis, towns made WITH the crisis (pairs)
+                             n  1st  2nd  3rd  4th+  none
+famine                      120   4   73   22    2     0
+indebted                    120  57   27   14    3     0
+infiltrated                 120  96    3    2    0     0
+insurgency                  120  33   31   25   11     0
+mass_migration              120  69   31    0    0     0
+monster_pressure            120  64   28    8    1     0
+occupied                    120  33   55   12    0     0
+plague_onset                120  31   67    3    0     0
+politically_fractured       120   0    0   47   53     0
+recently_betrayed           120  58   20   19    3     0
+religious_conversion        120  72    9   19    0     0
+slave_revolt                 60   2    7   48   43     0
+succession_void             120  22   11   32   36     0
+under_siege                 120  43   45    5    7     0
+wartime                     120  17   49   24   10     0
+
+by family of rule (natural towns)
+                             n  1st  2nd  3rd  4th+  none
+above                      1105  78   14    5    3     0
+one-kind                    975  89    5    3    3     0
+representation             3564  65   25    7    3     0
+UNPLACED                    356  79   11    6    5     0
+
+GOVERNING NAMES (natural and pairs) with family
+    569  representation  City Council
+    189  representation  City-State Council
+    153  representation  Democratic assembly
+    228  above           Ducal Governorship
+   2822  representation  Elder Council
+    234  representation  Elected Reeve
+    124  above           Feudal Appointee
+    432  above           Feudal Stewardship
+    342  representation  Free Elder Council
+    511  representation  Grand Council
+    239  one-kind        Grand Guild Consortium
+    270  one-kind        Grand Merchant Oligarchy
+    316  one-kind        Guild Council
+    483  above           Headman's Authority
+    367  representation  Household Council
+    283  one-kind        Merchant Guild Council
+    447  one-kind        Merchant oligarchy
+    217  above           Noble Governorship
+    221  above           Royal Authority
+    457  representation  Town Council
+    576  UNPLACED        Town Mayor
+
+score equal to 50 + breakdown, clamped: 6000 of 6000 (off: 0)
+
+THE FIVE WORDS, natural towns (percent): Legitimacy Crisis / Contested / Tolerated / Approved / Endorsed; then towns newly at the lowest word
+  today           16   20   36   10   19   newly lowest   0%
+  gentle tie 3    18   19   35    9   19   newly lowest   1%
+  gentle tie 0    18   19   35    9   19   newly lowest   2%
+  chair tie 3     18   18   35    9   19   newly lowest   2%
+  chair tie 0     20   18   35    9   19   newly lowest   3%
+  steep tie 3     19   17   35    9   19   newly lowest   3%
+  steep tie 0     22   16   35    8   19   newly lowest   5%
+
+NEWLY AT THE LOWEST WORD, by size (percent of the size): gentle3 chair3 steep3 chair0
+  thorp       today lowest  21    0    3    5    3
+  hamlet      today lowest  30    2    3    4    3
+  village     today lowest  32    1    1    2    6
+  town        today lowest   9    4    5    8    7
+  city        today lowest   3    0    0    0    0
+  metropolis  today lowest   2    0    0    0    0
+
+LOWEST WORD by crisis, towns made with it (percent): today, gentle3, chair3, steep3, chair0
+  famine                  120  100  100  100  100  100
+  indebted                120   53   53   53   53   53
+  infiltrated             120    0    0    0    0    0
+  insurgency              120   59   63   63   64   64
+  mass_migration          120   50   50   50   50   50
+  monster_pressure        120   58   58   58   59   59
+  occupied                120   14   30   43   53   44
+  plague_onset            120   66   66   66   66   66
+  politically_fractured   120   48   62   63   66   64
+  recently_betrayed       120   34   39   39   42   41
+  religious_conversion    120   28   29   29   29   29
+  slave_revolt             60   43   43   43   65   55
+  succession_void         120   18   32   45   52   53
+  under_siege             120  100  100  100  100  100
+  wartime                 120   48   49   51   57   53
+
+LOWEST WORD by family (natural, percent): today, chair3
+  above             1105   18   20
+  one-kind           975    3    5
+  representation    3564   20   22
+  UNPLACED           356   13   18
+
+VILLAGES (1000): powers above the governing body (count of villages)
+    685  Religious Authorities
+    176  Merchant Guilds
+     37  War Council
+     33  The Independent Bloc
+     33  Third Bloc (Neutrals)
+     32  The Highborn Circle
+     32  The Peerage
+     25  People's Council
+  mean share: governing 28.2, religious 35.5
+
+holder apart from the form (seat law): 0 of 6000
+
+(h) HOUSES BY STATE over natural towns and pair towns made with a crisis: {"live":293115}
+    by the working factor: {"whole":288827,"half":2702,"nought":1586,"gone":0}
+
+(f) THE BALANCE LEDGER TODAY, by family (natural)
+  above                   1105  gap  29.0  rank 0.28
+  one-kind                 975  gap  26.8  rank 0.40
+  representation          3564  gap  25.6  rank 0.42
+  UNPLACED                 356  gap  25.4  rank 0.47
+    by crisis (made with it) and its pair made without
+  famine with              120  gap  36.8  rank 0.20
+  famine without           120  gap  19.6  rank 0.42
+  indebted with            120  gap  35.8  rank 0.30
+  indebted without         120  gap  19.1  rank 0.47
+  infiltrated with         120  gap  31.0  rank 0.60
+  infiltrated without      120  gap  19.4  rank 0.52
+  insurgency with          120  gap  42.2  rank 0.05
+  insurgency without       120  gap  19.8  rank 0.49
+  mass_migration with      120  gap  36.0  rank 0.45
+  mass_migration without   120  gap  18.8  rank 0.51
+  monster_pressure with    120  gap  35.9  rank 0.53
+  monster_pressure without   120  gap  19.3  rank 0.49
+  occupied with            120  gap  44.4  rank 0.39
+  occupied without         120  gap  20.4  rank 0.43
+  plague_onset with        120  gap  43.4  rank 0.13
+  plague_onset without     120  gap  19.4  rank 0.51
+  politically_fractured with   120  gap  56.2  rank -0.34
+  politically_fractured without   120  gap  19.0  rank 0.49
+  recently_betrayed with   120  gap  35.0  rank 0.48
+  recently_betrayed without   120  gap  18.8  rank 0.53
+  religious_conversion with   120  gap  31.0  rank 0.42
+  religious_conversion without   120  gap  19.7  rank 0.50
+  slave_revolt with         60  gap  45.8  rank -0.06
+  slave_revolt without      60  gap  24.1  rank 0.40
+  succession_void with     120  gap  39.5  rank 0.02
+  succession_void without   120  gap  19.6  rank 0.48
+  under_siege with         120  gap  45.2  rank -0.05
+  under_siege without      120  gap  19.6  rank 0.45
+  wartime with             120  gap  50.7  rank 0.16
+  wartime without          120  gap  18.7  rank 0.44
+
+(f) SHARE BY KIND, mean points, made WITH minus WITHOUT the crisis (kinds that move 1 point or more)
+  famine                 merchant +18.5, religious +5.0, criminal +3.5, military -1.6, noble -1.7, SEAT -23.4
+  indebted               other +22.3, criminal +2.2, noble -1.2, military -1.6, religious -3.1, SEAT -17.7
+  infiltrated            other +17.1, military -1.7, merchant -1.7, religious -2.6, SEAT -10.1
+  insurgency             government +24.4, criminal +3.4, other +1.6, religious +1.3, noble -2.2, merchant -2.2, military -2.5, SEAT -23.9
+  mass_migration         other +17.9, religious +3.6, criminal +1.5, noble -1.7, merchant -4.1, SEAT -16.5
+  monster_pressure       military +21.1, religious -1.5, merchant -1.7, SEAT -17.2
+  occupied               military +33.3, arcane +1.0, criminal -1.6, noble -4.6, religious -4.9, SEAT -22.3
+  plague_onset           government +19.2, religious +11.4, criminal +1.5, military -1.8, noble -2.3, merchant -6.6, SEAT -21.3
+  politically_fractured  other +41.2, noble +1.2, military -1.8, religious -2.0, merchant -2.8, SEAT -36.1
+  recently_betrayed      other +19.4, religious +1.3, military -1.1, noble -2.0, SEAT -19.7
+  religious_conversion   religious +20.0, criminal +3.1, military -1.6, merchant -1.7, noble -1.9, SEAT -17.9
+  slave_revolt           other +15.2, military +8.0, criminal +4.1, religious +3.5, merchant -12.2, SEAT -17.9
+  succession_void        noble +37.3, merchant -1.9, military -6.5, SEAT -29.6
+  under_siege            military +30.6, religious -1.1, noble -2.6, merchant -9.1, SEAT -18.1
+  wartime                military +27.1, other +9.3, merchant -7.5, SEAT -27.6
+
+(f) EDIT MODE over the edited pairs: mean share distance (points of 100)
+  crisis                   n  removed vs with  removed vs without  |  n  added vs without  added vs with  refusals
+  famine                  18   34.2              0.1         |  18   34.2             0.1   
+  indebted                18   24.0              0.0         |  18   24.0             0.0   
+  infiltrated             18   18.4              0.0         |  18   18.4             0.0   
+  insurgency              18   26.9              0.0         |  18   26.9             0.0   
+  mass_migration          18   23.8              0.0         |  18   23.8             0.0   
+  monster_pressure        18   20.6              0.3         |  18   20.8             0.0   
+  occupied                18   41.1              0.3         |  18   41.0             0.0   
+  plague_onset            18   31.7              0.0         |  18   31.7             0.0   
+  politically_fractured   18   42.1              0.0         |  18   42.1             0.0   
+  recently_betrayed       18   23.3              0.1         |  18   23.3             0.1   
+  religious_conversion    18   25.9              0.1         |  18   26.0             0.1   
+  slave_revolt             9   30.7              0.0         |   9   30.7             0.0   
+  succession_void         18   37.7              0.0         |  18   37.7             0.0   
+  under_siege             18   34.3              0.1         |  18   34.3             0.1   
+  wartime                 18   40.0              0.0         |  18   40.0             0.0   
+
+time a natural town (ms): mean 166

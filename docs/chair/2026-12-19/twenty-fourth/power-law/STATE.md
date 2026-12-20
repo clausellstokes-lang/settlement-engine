@@ -10,8 +10,8 @@ is newer than the start file and binds beside it.
 
 | Unit | What | State |
 |---|---|---|
-| 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | built, pushed (sha in the chair's message) |
-| 2 | the corpus tool and THE MEASURE M-LAW (a) to (h), one message, then the turn ends | next |
+| 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
+| 2 | the corpus tool and THE MEASURE M-LAW (a) to (h), one message, then the turn ends | built; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
 | 3 | the pass of (L1) in the making, with the law's case | after the chair's ruling on unit 2 |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
@@ -33,6 +33,34 @@ is newer than the start file and binds beside it.
   six plants, each reds its own case. The state leaf: red against the pushed withdrawn leaf (3 cases), one plant per
   case, five plants, each reds its own case. Both leaves restored and shown equal by sha256.
 
+### Unit 2, the measure M-LAW (the figures are in `M-LAW-TABLES.txt` beside this file)
+
+- The tool: `scripts/power-law-corpus.mjs` (`run` writes rows OUTSIDE the tree, refusing an `--out` inside it;
+  `report` prints the tables). The corpus: 6,000 natural towns (1,000 a size, seeds `c24-<size>-<n>`) and 1,740
+  same-seed pairs (20 a size for each crisis a size can hold), 54 of them per crisis lifted and added by the edit
+  mode. 0 failed.
+- (a) The making's order: legitimacy is written at `power/rulingStructure.js:726` and its multipliers at `:733`. The
+  power step is replayed at `steps/powerEconomyReconcilePass.js:34` and at `steps/assembleSettlement.js:267`. The
+  shares are then written again with no new legitimacy at `assembleSettlement.js:304` (the density law, and the fold
+  of the ruler's kin at `rulerKin.js:108`), at `:339` (conserveSeatPower), and last at
+  `generateSettlementPipeline.js:206` (`weighFinalRecord`; under fortune law 2, `settleMeritsTail` re-bands before
+  it at `assembleSettlement.js:526`). The pass of (L1) must stand after line 206. No step after it reads the shares
+  back into legitimacy, so there is no loop. A finding beside it, which is not built: `weighFinalRecord` can raise
+  prosperity after legitimacy was read, and the breakdown keeps the older prosperity.
+- (b) Every reader is listed in the message. What a shared copy is sent: measured, by message.
+- (c) and (f): see the tables. Holder apart from the form: 0 of 6,000. The governing name "Town Mayor" (576 towns)
+  is placed by none of the three families: a STOP, sent.
+- (e) Golden master: 85 of 525 rows have a ruler below first; their score moves on 73 rows and their word on 13,
+  under any of the three tables. Fifty test files generate a town and read legitimacy; which of them go red is
+  counted when unit 3 is built, and none is re-recorded.
+- (f) Edit mode: lifting a crisis returns the shares to the town made without it (mean distance 0.0 to 0.3 points),
+  and adding one moves them to the town made with it. So (N5) stands: a crisis moves influence once, by the
+  simulator, and the base's crisis layer is a reading alone.
+- (h) Houses in a state that is not working at a town's making: 0 of 293,115 (all live). By the working factor:
+  2,702 at a half and 1,586 at nought. The making reckons the powers from the raw roster
+  (`rulingStructure.js:47`, `:67`, `:73`; `rulerKin.js:45`, `:91`; `stressFactions.js:218`, `:306`, `:310`). It does
+  not use the live filter. Named only; nothing is changed there.
+
 ## CHOICES MADE, FOR STRIKING
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
@@ -42,7 +70,8 @@ is newer than the start file and binds beside it.
 
 ## CHOICES NOT BUILT
 
-(none yet)
+- `rulingPowerCoup.js` multiplies the incumbent's stored share by `govMultiplier`, which the share already holds (a second count, before this lane). Named, not built: not this lane's file.
+- `weighFinalRecord` raises prosperity after legitimacy was read (the breakdown is stale). Named, not built.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -61,6 +90,8 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
 1. Fetch the lane and the record; read COMMON (twentieth, with the twenty-first to twenty-fourth beside it), the start
    file, the seating message (filed under `seats/` on the record), then the chair's file's entries newer than
    14:24 UTC 2026-12-20 that name POWER LAW or this lane.
-2. Unit 1 is pushed. Next is unit 2: build the corpus tool (a script under `scripts/`, rows written outside the tree,
-   tables printed), run it over 1,000 natural towns a size and the fifteen crises' same-seed pairs, and send the measure
-   M-LAW (a) to (h) to the chair in one message; end the turn. Nothing of the making changes before the chair's ruling.
+2. Units 1 and 2 are pushed, and M-LAW is sent. WAIT for the chair's ruling (on the record, or by message) on the
+   table, the breakdown key, the STOP of the shared copy (by message) and the STOP of "Town Mayor". Then build unit 3
+   (the pass after `generateSettlementPipeline.js:206`) and unit 4. Unit 5 waits for TOWN SECOND 5's reading sha. To
+   re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs 20
+   --edits 3 --jobs 4`, then `report`.
