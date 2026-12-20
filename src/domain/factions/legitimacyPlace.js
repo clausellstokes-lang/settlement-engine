@@ -14,6 +14,10 @@
  * given back) and gives the same record again. A record whose ruler is first, and which carries no such row, is
  * returned as it was, the same object.
  *
+ * THE ONE PRECONDITION (the chair's ruling of 15:34 UTC on 2026-12-20, point 5): this pass is the ONLY writer of the
+ * `place` row, and any writer that derives the score AFRESH writes the breakdown afresh with it (no `place` row carried
+ * over). A record whose score was derived afresh while an old row stayed would be given back a cut it never took.
+ *
  * `legitimacyBandAt` is the band tuple of a score, spelled here beside `generators/factionDynamics.js ::
  * legitimacyBandFor`: a domain file may not import a generator, and that file is keyed by line by a census, so it does
  * not delegate. There are two spellings, and a case pins them equal at every score from 0 to 100. Pure: no draw, no
