@@ -72,7 +72,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
+import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown, addingActOf } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 
@@ -242,7 +242,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null, barWord = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && editKit.editing ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page in Edit mode alone
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -997,7 +997,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
           <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
-            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost}>
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar

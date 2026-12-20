@@ -313,7 +313,7 @@ export function addDrawnPerson(settlement, change) {
 
   // 5. THE TIE, the newcomer its one source
   const cast = [...people, card];
-  const ties = list(drawTies(cast, { config, institutions, tier, government: powerStructure.government ?? null }, stream.fork('ties'), { sources: new Set([id]) }));
+  const ties = list(drawTies(cast, { config, institutions: liveInstitutions({ institutions }), tier, government: powerStructure.government ?? null }, stream.fork('ties'), { sources: new Set([id]) })); // T9: the standing houses alone
   const relationships = [...list(settlement.relationships), ...ties];
 
   // 6. THE GOAL, every other person kept
@@ -443,3 +443,4 @@ function landMemberships(settlement, card, house, houseName, people, tier) {
 }
 
 export default { kind: ADD_PERSON, apply };
+import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves

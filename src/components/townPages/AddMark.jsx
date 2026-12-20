@@ -1,30 +1,16 @@
-import Button from '../primitives/Button.jsx';
 import { useEditKit } from '../editKit/EditKitContext.jsx';
 import { useTownPagesOpen } from './townPagesOpen.js';
 import { useStore } from '../../store/index.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
-import '../../styles/editKit.css';
-
-/** The button's own look cleared, so the kit's mark sheet draws it, as the kit's own marks are drawn (PartMarks.jsx). */
-const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
-  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
-  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
-  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
-
-/** The plus: one outline drawing on the kit's 24 grid at the kit's stroke, in the ink of the words around it. */
-function Plus() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false" data-mark="plus">
-      <path d="M12 5v14" />
-      <path d="M5 12h14" />
-    </svg>
-  );
-}
+import { TOWN_PAGE_WORDS } from '../../copy/townPages.js';
+import './addingActions.css'; // R1 (d): no adding action at a phone's width
 
 /**
- * THE PLUS MARK'S ONE READING (TOWN PAGES 3): whether a plus mark is drawn, given the adding pages' door: the edit kit says
- * the maker owns the page and Edit mode is on, the door stands, and the saved row is held and not canon. The mark reads it
- * through its door's context; the dossier reads the same with the door it provides (the Crisis page listed for the maker).
+ * THE ADDING ACTIONS' ONE READING (TOWN PAGES 3; TOWN SECOND 2, R1 (b)): whether an adding action is drawn, given the adding
+ * pages' door: the edit kit says the maker owns the page, the door stands, and the saved row is held and not canon. WITH OR
+ * WITHOUT EDIT MODE (the owner's words of about 05:38 UTC on 2026-12-20: the quill edits what is there; adding is apart from it):
+ * what is drawn changes, never what is allowed; the door and every check stay. The dossier reads it with the door it provides
+ * (the bookmark's adding action; the Crisis page listed for the maker).
  * @param {import('./townPagesOpen.js').TownPagesDoor | null} door
  * @returns {boolean}
  */
@@ -36,25 +22,42 @@ export function useAddMarkShown(door) {
     const row = saveId == null ? null : rows.find((r) => r && String(r.id) === String(saveId));
     return row ? isCanonSave(row) : true;
   });
-  return !!(kit.owner && kit.editing && door && !canon);
+  return !!(kit.owner && door && !canon);
+}
+
+/** The page each adding action stands on, its kind and its words (R1: on that page and on no other). */
+const ADDING_OF = Object.freeze({
+  institutions: ['institution', TOWN_PAGE_WORDS.actInstitution],
+  npcs: ['person', TOWN_PAGE_WORDS.actPerson],
+  crisis: ['crisis', TOWN_PAGE_WORDS.actCrisis],
+  economics: ['trade', TOWN_PAGE_WORDS.actTrade],
+});
+
+/**
+ * THE ADDING ACTION OF A PAGE, FOR THE BOOKMARK (TOWN SECOND 2, R1; the owner's words of about 05:38 UTC on 2026-12-20: "remove
+ * them and then add in the bookmark in the appropriate tab abd subtabs actions"): one more line of the bookmark's "Actions",
+ * drawn as every other action (organic/DossierRail.jsx `adding`), last and a little apart, carrying the hook `data-town-add`
+ * with its kind; pressed, it opens that kind's adding page. Null on any other page, or where no door is handed (the dossier
+ * hands one only where the reading above holds).
+ * @param {string} tab the page's id
+ * @param {import('./townPagesOpen.js').TownPagesDoor | null} door
+ */
+export function addingActOf(tab, door) {
+  const of = door ? ADDING_OF[tab] : null;
+  if (!of) return null;
+  const [kind, words] = of;
+  return { id: `town-add-${kind}`, words, onAction: () => door.open(kind), apart: true, townAdd: kind };
 }
 
 /**
- * townPages/AddMark.jsx: THE PLUS MARK that opens an adding page (TOWN PAGES 1; the owner's words: "In the institution tab,
- * somewhere appropriate, they can have a (+) symbol"). Drawn on the maker's own saved page alone, with Edit mode on, on a town
- * that is not canon (the door refuses a canon town), and only where the dossier provides the adding pages' door. Anywhere else
- * it draws nothing: no mark, no word, no name.
- * @param {{ kind: string, label: string }} props
+ * townPages/AddMark.jsx: THE PLUS MARK, WHICH DRAWS NOTHING NOW (TOWN SECOND 2, R1 (a); the owner's words of about 05:38 UTC on
+ * 2026-12-20: "I have an issue with the + buttons just sitting at the top of pages in the dossier ... remove them"). Every plus
+ * left the pages; the adding actions stand in the bookmark (`addingActOf`). The calls that stand in the tabs' files are dead
+ * and listed for the merger (FOR THE LIST TO FIX AFTERWARDS, the lane's STATE).
+ * @param {{ kind: string, label: string }} _props
  */
-export default function AddMark({ kind, label }) {
-  const door = useTownPagesOpen();
-  if (!useAddMarkShown(door)) return null;
-  return (
-    <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--add" aria-label={label} title={label} data-town-add={kind}
-      onClick={() => door.open(kind)}>
-      <Plus />
-    </Button>
-  );
+export default function AddMark(_props) {
+  return null;
 }
 
 /** The adding pages' door, for a readers' page that asks it beside the plus with one import (TOWN PAGES 4: NPCsTab.jsx). */

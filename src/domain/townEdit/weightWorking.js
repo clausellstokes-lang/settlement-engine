@@ -18,6 +18,7 @@ import { TRADE_DEPENDENCY_NEEDS } from '../../data/economicData.js';
 import { catalogIdForName, familyOfInstitution, isLawEnforcementInstitution } from '../../data/institutionalCatalog.js';
 import { hasLocalAgriculturalSupply } from '../../generators/economy/localSupplyEvidence.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** Institutions that live on people passing through and carry no mark of a traded good (W0's proposal). */
 export const LIVES_ON_PASSERS = Object.freeze([
@@ -78,7 +79,7 @@ export function conditionsOf(town) {
     occupied: stressList.includes('occupied'),
     roadPoor: isTradeRouteDisconnected(config.tradeRouteAccess || 'road'),
     resources: Array.isArray(resources) ? resources : [],
-    institutions: Array.isArray(town?.institutions) ? town.institutions : [],
+    institutions: liveInstitutions(town), // a ruined house does not count (CURES AFTER 20, R6)
   };
 }
 

@@ -162,7 +162,10 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       // a made draft's page: what Create hands its draft's three controls (DRAFT ACTIONS 1, T-35 point 2 (c); signed by the seat)
       'draft',
       // a Gallery visitor's page: the visitor's lines and the list's last entry (GALLERY VISITOR 1, X-5 point 2 (b); signed by the seat, N-96)
-      'visit']);
+      'visit',
+      // RE-AIMED (TOWN SECOND 2, R1 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the page's adding action, one more
+      // line of "Actions", added last and never in place of the others (signed by the seat, N-96 (a))
+      'adding']);
     // its rungs are the live function's, imported from the live file: no ladder of its own
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);

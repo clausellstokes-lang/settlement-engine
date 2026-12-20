@@ -9,7 +9,7 @@
  */
 import { SIZE_LABEL } from '../config/tierFacts.js';
 import { formatCount } from '../domain/formatNumber.js';
-import { institutionDisplayName } from '../domain/display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../domain/display/institutionDisplayNameShown.js';
 import { COMPENDIUM_DATA } from '../domain/compendium/generated/compendiumData.generated.js';
 import { RESOURCE_DATA } from '../data/goods/identity.js';
 
@@ -18,7 +18,9 @@ const sizeWord = (size) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (si
 /** @param {string} size @returns {string} the size's word in a sentence */
 const sizeLower = (size) => sizeWord(size).toLowerCase();
 /** @param {string} name a catalogue name @returns {string} the institution as the catalogue prints it */
-const inst = (name) => institutionDisplayName(String(name || '')) || String(name || '');
+// A house's name as THIS town prints it: through the door (the culture's name where its table holds a cell, else the seam's display
+// name as before; a context with no record prints the seam's name). CURES AFTER 20, row 8 (the chair's ruling of 2026-12-20).
+const inst = (name, record) => institutionDisplayNameShownIn(String(name || ''), record) || String(name || '');
 
 /**
  * "A", "A and B", "A, B and C" (or with "or" where any one serves).
@@ -75,8 +77,8 @@ function isFor(f) {
 }
 
 /**
- * @typedef {{ townName: string, townSize: string, population: number | null, institution: string, needs?: number | null }} SentenceContext
- *   `institution` the catalogue name the reason is about; `needs` the population the row asks, where it asks one
+ * @typedef {{ townName: string, townSize: string, population: number | null, institution: string, needs?: number | null, record?: Record<string, any> | null }} SentenceContext
+ *   `institution` the catalogue name the reason is about; `needs` the population the row asks, where it asks one; `record` the town's record, for the door that prints a house's name
  */
 
 /** @param {SentenceContext} ctx @returns {string} "{Town} is a town of 3,200." */
@@ -92,7 +94,7 @@ function townIs(ctx) {
  * @returns {string}
  */
 export function reasonSentence(reason, ctx) {
-  const name = inst(ctx.institution);
+  const name = inst(ctx.institution, ctx.record);
   switch (reason.code) {
     case 'size-above': {
       const people = typeof ctx.needs === 'number' ? ctx.needs : sizeFloor(reason.smallest);
@@ -101,7 +103,7 @@ export function reasonSentence(reason, ctx) {
     }
     case 'size-below': return `${name} ${isFor(reason)}. ${townIs(ctx)}`;
     case 'population': return `${name} needs ${formatCount(reason.needs)} people. ${ctx.townName} has ${formatCount(reason.population)}.`;
-    case 'needs-institution': return `Needs ${joinWords(reason.anyOf.map(inst), 'or')} in ${ctx.townName}.`;
+    case 'needs-institution': return `Needs ${joinWords(reason.anyOf.map((n) => inst(n, ctx.record)), 'or')} in ${ctx.townName}.`;
     case 'route-needed': {
       const routes = `Needs a ${joinWords(reason.anyOf.map(routeWord), 'or')} route`;
       const land = Array.isArray(reason.orTerrain) && reason.orTerrain.length ? `, or ${joinWords(reason.orTerrain.map(terrainWord), 'or')} land` : '';
@@ -113,8 +115,8 @@ export function reasonSentence(reason, ctx) {
       const list = reason.resources.map(resourceWord);
       return `${joinWords(list)} nearby ${list.length > 1 ? 'rule' : 'rules'} it out.`;
     }
-    case 'excluded-by': return `Cannot stand beside ${joinWords(reason.institutions.map(inst), 'or')}.`;
-    case 'group-seat-held': return `Only one of its kind stands in a settlement, and ${ctx.townName} has ${inst(reason.holder)}.`;
+    case 'excluded-by': return `Cannot stand beside ${joinWords(reason.institutions.map((n) => inst(n, ctx.record)), 'or')}.`;
+    case 'group-seat-held': return `Only one of its kind stands in a settlement, and ${ctx.townName} has ${inst(reason.holder, ctx.record)}.`;
     case 'magic-absent': return 'Magic does not work in this world.';
     case 'sea-needed': return 'Needs the sea.';
     case 'theme': return `Outside ${ctx.townName}'s themes.`;
@@ -124,7 +126,7 @@ export function reasonSentence(reason, ctx) {
     case 'land-withholds': return 'The land here cannot support it.';
     case 'deposit-withholds': return 'Needs a deposit the land lacks.';
     case 'planar-needs-circle': return 'Needs a teleportation circle.';
-    case 'absorbed-by': return `${ctx.townName} already has its larger form, ${joinWords(reason.larger.map(inst))}.`;
+    case 'absorbed-by': return `${ctx.townName} already has its larger form, ${joinWords(reason.larger.map((n) => inst(n, ctx.record)))}.`;
     case 'not-in-catalogue': return `${name} is not in the Compendium.`;
     default: return '';
   }
@@ -140,9 +142,9 @@ export function sizeNote(steps, townSize) {
   return steps > 0 ? `Larger than a ${sizeLower(townSize)}.` : `Smaller than a ${sizeLower(townSize)}.`;
 }
 
-/** WHAT IT WOULD TAKE IN (as drawn). @param {ReadonlyArray<string>} names @returns {string | null} */
-export function takesInSentence(names) {
-  return names.length ? `Takes in ${joinWords(names.map(inst))}.` : null;
+/** WHAT IT WOULD TAKE IN (as drawn). @param {ReadonlyArray<string>} names @param {Record<string, any> | null} [record] the town's record, for the door @returns {string | null} */
+export function takesInSentence(names, record) {
+  return names.length ? `Takes in ${joinWords(names.map((n) => inst(n, record)))}.` : null;
 }
 
 /** THE PRESS beside the warning (the pages' builder's; named here so the words agree). */

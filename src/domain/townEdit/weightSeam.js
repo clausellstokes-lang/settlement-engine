@@ -39,7 +39,7 @@ const laid = (f) => f.own === true && typeof f.institution === 'string';
  * @param {Rec} settlement
  */
 export function simulatorsFigures(settlement) {
-  const worked = rec(workTown(settlement, list(settlement.institutions)));
+  const worked = rec(workTown(settlement, list(settlement.institutions), { unweighed: true })); // TOWN SECOND 1: the simulator's own figures, its pass of weight not run
   const workedPower = new Map(list(rec(worked.powerStructure).factions).map((f) => [String(f.faction), f.power]));
   const factions = list(rec(settlement.powerStructure).factions).filter((f) => !laid(f))
     .map((f) => (workedPower.has(String(f.faction)) ? { ...f, power: workedPower.get(String(f.faction)) } : f));
@@ -67,7 +67,7 @@ export function weightSeam(result, wasFactions = []) {
   const heavy = first.institutions.filter((r) => r.powerWeight > 0).map((r) => r.name);
   // the one step of prosperity from the town worked without its too-big institutions
   const without = heavy.length
-    ? rec(rec(workTown(settlement, list(settlement.institutions).filter((i) => !heavy.includes(String(i.name))))).economicState).prosperity ?? null
+    ? rec(rec(workTown(settlement, list(settlement.institutions).filter((i) => !heavy.includes(String(i.name))), { unweighed: true })).economicState).prosperity ?? null
     : null;
   const w = heavy.length ? weighTown(base, {}, { prosperityWithout: without }) : first;
 

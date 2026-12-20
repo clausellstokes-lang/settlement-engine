@@ -23,6 +23,7 @@ import { depositWithholdsHouse } from '../supply/depositWithholding.js';
 import { nativeSemanticResourceKeys } from '../content/customContentSemanticAuthority.js';
 import { GATE_FEATURES } from '../../data/spatialData.js';
 import { institutionSizes, sizeSteps } from './institutionSizes.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /**
  * @typedef {{ code: string } & Record<string, unknown>} FitReason
@@ -47,7 +48,7 @@ export function townFacts(town) {
   const tier = String(town?.tier || config.tier || '');
   const tradeRoute = String(config.tradeRouteAccess || config.tradeRoute || 'road').toLowerCase();
   const terrainType = String(config.terrainType || config.terrainOverride || '').toLowerCase();
-  const institutions = Array.isArray(town?.institutions) ? town.institutions : [];
+  const institutions = liveInstitutions(town); // a ruined house does not count (CURES AFTER 20, R6)
   return {
     config,
     tier,
