@@ -3888,3 +3888,199 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     stored figure that moves go to the owner's signing, re-recorded by no one before it. NOTHING IS BUILT before that
     reading and the chair's ruling.
 
+- **AA-19 THE OWNER SIGNS EVERYTHING; THE MADE TOWN'S ACTIONS LOSE FIVE LINES AND THE TOP BAR'S FORGE TAKES THEIR ROAD
+  BACK; THE POP-UPS ARE RULED AND BUILDING; THE RANK RULE'S FOUR REDS ARE RESTATED AND ITS BASE OF WHO A HOUSE BACKS
+  IS BUILT AND CALLED; RENAMING A TOWN'S POWERS IS BUILT AS A KIND; THE OWNER ORDERS EVERY NAME WRITTEN IN ITS OWN
+  LANGUAGE AND ONE PEOPLE KEPT TO A TOWN, AND THE EARLIER NAMES WORK IS FOUND, SHOWN AND NAMED FOR A MERGE OF ITS OWN;
+  FOUR SEATS FILED (written 20:39 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `4585ec9b74a5bb773532090ed0e4618caba0ddd5` (AA-18) before this entry. THE LANES,
+    each read by name at 20:34:55 UTC on 2026-12-20: the merger's lane `lane/fifth-join-2026-12-13` at
+    `1658498e0d2da085bc1149a57f785071ed2b4f67` (unmoved: its merge is made and under its one security run, point 7);
+    the town editor's lane `lane/town-second-2026-12-20` at `58226d5cdee970637faa1fb7b6f32ed9710609bb` (point 6);
+    `lane/power-law-2026-12-20` at `b30142d491121afc714eca058afc6dd0aa7d5638` (point 4);
+    `lane/income-shares-2026-12-20` at `be2f686dade8e684e9ba42ca11dae003de717a63` (point 5); `lane/pop-ups-2026-12-20`
+    at `62b846923952d211b7450f559c3425acc9249d5b` (point 3); `lane/editor-out-2026-12-20` at
+    `db33419bb6e87360e4b9b5da92f8709f9b8c0914`, its STATE's close above `918bfb8d1bf45a041483ac733a8fcbeb25defab9`,
+    which stays the sha named for the merge. THE COMBINED COPY is still `423a5ad83139913a15e21a9d7e52449c5321759e`.
+  - 2. THE OWNER'S WORDS since AA-18, letter for letter, each at its time UTC on 2026-12-20 (read from the chat's own
+    record; times the chair wrote earlier from memory are corrected here).
+    - (a) 19:04:12: "What's left after this?" Answered in chat, by the one list.
+    - (b) 19:25:19, an interrupt: "What's taking the rest of the work so long? Are they built? If not why not?"
+      Answered in chat in plain lines: what is built and in the combined copy, what is built and not joined, what is
+      not built, and why the work is slow (the checks run one after another by the chair's own order, the merges one
+      at a time, the deep orders measured on thousands of towns, a restart of the chair's machine at about 18:33 UTC).
+    - (c) 19:28:49: "I pre-sign everything and sign everything now". THE CHAIR'S READING, told to the owner at about
+      19:30 UTC: every item of the one signing list is signed as of 19:28:49; what comes later of the same classes is
+      signed in advance (a figure that moves by a rule the owner ordered, a golden row, a re-aimed test, a rise of the
+      first paint), each named by the chair (the file and why) and made in a commit of its own that changes it alone.
+      THE FIXED RULES STAND: no test deleted, skipped or weakened; nothing deployed; no migration applied; the
+      release's merge is the owner's. The golden master is re-recorded once, on the combined copy, after the rank
+      rule, the income rule and the names have joined (point 9 (f)).
+    - (d) 19:39:16: "So what do you think about the full free experience now? And compared to our peers. Walk me
+      through it narratively as though you were a human user with TVs relevant assumed attention span and attention to
+      detail as a regular human, with a TTRPG hobby". Answered in chat after a walk of the combined copy, signed out,
+      at 1366 by 768. What of the walk orders work is point 8.
+    - (e) 19:43:58, with a picture of a signed-out visitor's new town, its Actions reading "Save to Library ?, Edit,
+      How it was made, Sign in to forge again ?, Start over ?": "Why is edit, start over, and forge again in the
+      action those should be removed entirely". 19:48:48: "And remove how it was made." (point 3 (b)).
+    - (f) 19:57:55: "Yes:" above the chair's line, quoted whole: "That left one gap. Right now the top bar's "Forge"
+      does nothing while a new town is on screen, so without Start over you'd have no way back. The fix: the top bar's
+      Forge takes you back to the form. If the town isn't saved, it asks first, whether you're signed in or not."
+    - (g) 19:59:25: "Fix the spell breakers" (the chair's three, named in its answer: two people in one town both
+      named "Underworld Queen", the search field's example "forger" finding nothing, two samples on the Forge page
+      showing one painting) (point 8).
+    - (h) 20:04:01, an interrupt: "This is fine:" above the chair's lines, quoted: "The repeated painting: the Forge
+      page samples look like they show one painting per size. If so, two samples of the same size show the same
+      picture." and "Plan: no painting twice on one screen. The paintings themselves stay untouched." (point 8 (c)).
+    - (i) 20:04:55: "Why isn't it written in Mayan language (English letters)" above the chair's line, quoted: "The
+      two "Underworld Queens": "Underworld Queen" isn't a title. It's a first name in a list of Maya-style names given
+      by their English meaning, next to "Rain Goddess" and "Sky Woman", and two people in that town happened to draw
+      it." 20:07:14: "Do it for all counterparts in other cultures as well and making sure subculture stay with
+      subcultures" (point 9).
+  - 3. THE POP-UPS (the owner's order of 13:01:52 UTC, AA-16 point 4) AND THE MADE TOWN'S ACTIONS.
+    - (a) THE MEASURE (M-POP), POP-UPS 1, pushed alone at `305d7028ec8bf98167cceaac4d3ae68a74e048c7` (its STATE, at
+      the base `423a5ad8`): every thing drawn in a layer above the page counted by its own reading. THE CHAIR'S RULING
+      of 19:43 UTC (by message, set down in the lane's STATE): (A) by the owner's signing, a case that pins a pop-up's
+      presence is re-aimed by the seat in the unit's own commit and listed, and read by the chair before the lane
+      joins; (B) three questions in the town editor's pages are that lane's; menus and drop lists are controls and
+      stay (the owner told in one line, for striking); the sync, stale-deploy and signed-out notices become a line in
+      the page's flow at the top of the main column; the two Filters sheets become a row that unfolds under the
+      Filters control at a phone's width; the undo history is left alone; none of the paper lane's three repairs is
+      taken; (C) the dark ones are left as they stand, on the list to fix afterwards; (D) build first in files the
+      next merge does not change, and take the plain merge of the combined copy's next tip at the sha the chair names
+      before the first commit that touches a file it changes; (E) the order (2), (3), (7), (5), (4), (6), and MONEY
+      (8) LAST, each money line shown to the owner by the chair before it joins.
+    - (b) THE MADE TOWN'S ACTIONS (the owner's words in point 2 (e) and (f)). PROVEN by the chair on the combined
+      copy: the top bar's Forge pressed while a made town is shown does nothing, and a reload keeps the town. THE
+      CHAIR'S RULING (19:57, 20:01 and 20:09 UTC, by message, set down in the lane's STATE, M-ACT): (1) out of a made
+      town's Actions, for every visitor and tier, desk, tablet and phone, nothing in their place: "Edit" (the
+      signed-out line that opens the sign-in), "Forge again" and "Sign in to forge again", "Start over", "How it was
+      made", and "Change settings" (the chair's addition, FOR STRIKING); the save, Share, the purchase (switched off)
+      and the export stay; (2) "How it was made" leaves every page: the made town's Actions, the Gallery visitor's
+      line and the shared and players' pages (the owner's word "remove" read as leaving, not moving); its files stay
+      undrawn on the list to fix afterwards; (3) THE GAP: the top bar's Forge, pressed while a made town is shown,
+      takes Start over's road back to the form, its question first wherever an unsaved town would be lost, signed in
+      or out, the question's words letter for letter as they stand ("Leave this draft?", "This draft is not saved and
+      will be lost.", "Discard and start new", Cancel); MEASURE FIRST that a signed-in maker's chosen settings survive
+      that road, and if not, a STOP. `tests/security/` is never written: a red there is a STOP.
+    - (c) BUILT ON THE LANE: unit (2)'s first part at `5125390a9efcd3bd462eef6d41421e1b1c85e3b1` (the bookmark's
+      "Regenerate the narrative?" and the editing page's "Leave this edit?" asked in the pressed line's place; two
+      re-aims; a second reading of it runs) and unit (3)'s first note at `c929794def10f5eee78f1439e94faf34cb3972c8` (a
+      glossary word unfolds its note in place; browser cases at 1440 and 820; three re-aims listed). One file of the
+      first part is changed by the old paid editor's removal too (`libraryDetailNoApplyRegenerate`): a small breach of
+      ruling (D), settled at the merge with every assertion of both sides kept. POP-UPS 1 CLOSED at its line at
+      `62b846923952d211b7450f559c3425acc9249d5b`, M-ACT read and set down in its RESUME PLAN, nothing of it built.
+    - (d) POP-UPS 2 SEATED (20:33 UTC, `seats/SEAT-POP-UPS-2.txt`): M-ACT (1) and (2)'s Gallery line first, in one
+      commit; then, at the merge's sha the chair names, the plain merge, the wizard's question, M-ACT (2)'s
+      shared-page mount with (3), the two "?" tips, and the units in the ruling's order, money last. The torn edge's
+      pop-up work on `lane/paper-2026-12-19` stays struck.
+  - 4. THE RANK RULE AND THE BASE OF WHO A HOUSE BACKS (the owner's words of 13:39 to 14:18 UTC, AA-16 point 2). POWER
+    LAW 3 SEATED 19:35 UTC (`seats/SEAT-POWER-LAW-3.txt`) at `1bfe7f645f4c0d44279cd816fdfa2f9988c5d887`; CLOSED at its
+    line at `b30142d491121afc714eca058afc6dd0aa7d5638` with a RESUME PLAN.
+    - (a) THE FOUR REDS RESTATED (the chair's ruling at seating: the rank rule gives way to neither law): the cases'
+      titles restated at `162422c414cb54532fb7220f5939aafbb44b7ac5`, 111 of 111 green, with two plants (four and seven
+      cases red); the titles for the owner's striking stand in the lane's STATE. A second reading of it runs.
+    - (b) THE COMMENT LAID BACK, pushed alone at `36a1b286eac8910340db3745779176f8884e3e24`. THE LEGACY ANNOTATIONS
+      the tail does not re-run, MEASURED, nothing built: on the moved record 145 towns of the corpus would change (the
+      sentence in 145, the event in 83, the severity in 70, the count in 34). THE CHAIR'S RULING (about 20:16 UTC):
+      SIGNED by the owner's word of 19:28:49; the re-run is the lane's, after the base joins, named in its STATE.
+    - (c) THE BASE LEAF (`src/data/backingBase.js` and `src/domain/institutions/backingBase.js`, new): STOPPED at the
+      draft because the eight names of the captured seat (a hall bought by the criminal power, the government family
+      that holds a corrupt council or a shadow senate) were placed under no form of rule; none of the 7,740 towns of
+      the corpus holds one. THE CHAIR'S RULING (about 20:16 UTC; the message is stamped "20:24 UTC" IN ERROR): they
+      are filed under REPRESENTATION by their outward form (a bought hall is a council in what every house sees),
+      written in the table; no figure moves, since the draft's reading of an unplaced name was representation's. BUILT
+      at `8600d460b51a01fdfe052cc91c9169cef5358e3f` with seven cases red first and seven plants (the captured seat
+      under rule from above among them). THE LEDGER, measured: every family and every crisis of the corpus stands
+      closer by distance; rank agreement falls in two crises, mass migration (from 45 to 28 hundredths) and a betrayal
+      (from 48 to 26 hundredths), because the lean lands the risen power at its own share and is taken from every
+      house in proportion, so the powers already backed below their share fall a little further; no fault in the lean;
+      no cure built.
+    - (d) THE CALL (`powerSupport.js` reads the base, one line), with a yardstick case on a sample of every size and
+      crisis, at `87ba717004b5e7b6f5fbda2deae53437572fca0f`: FIVE cases elsewhere go red with the call and not on the
+      base, NONE RE-AIMED; two of them not yet read by the seat (a floor under a maximal push, and a count of towns
+      where a card broke the rule). They wait for the chair's naming, after the two are read: a floor or a law that
+      truly breaks is a fault of the base, told before anything.
+    - (e) THE BASE POWERS' SIMPLER NAMES (the owner's words of 18:46:03 UTC, AA-18 point 9): MEASURED (1,911 lines in
+      the tree carry a power's name; no town of the corpus would hold two powers of one new name). A STOP stands on
+      the guarded paths, which carry the names too. THE CHAIR'S RULING: RENAME NOTHING until the chair's word; the
+      full list of readers goes to the chair by message, and a second reading of the same question runs. The seat
+      closed before sending it: its successor's first act after (d).
+  - 5. THE INCOME LINES (the owner's words of 14:34:08 UTC, AA-16 point 2 (t)). INCOME SHARES 2 SEATED 19:36 UTC
+    (`seats/SEAT-INCOME-SHARES-2.txt`) at `873d17b539976398802f711226aeddb95b0b80d5`. (a) THE HISTORY COUNT, pushed at
+    `c360db521106f739d079122bac34889193ecfb91`: of 3,000 towns, 86 hold a lead and none is denied; a second reading
+    re-ran it and it stands. (b) UNIT 3, the reckoner's one call in a town's making, last inside the record's final
+    weighing, with its cases, pushed at `be2f686dade8e684e9ba42ca11dae003de717a63`: NOT YET READ by the chair.
+  - 6. RENAMING A TOWN'S POWERS (the owner's words of 18:41:35 and 18:44:06 UTC, AA-18 point 9). TOWN SECOND 7
+    (`seats/SEAT-TOWN-SECOND-7.txt`, filed with AA-18). (a) THE KIND `rename-powers` through the one door, pushed
+    alone at `9899eb4f0a64b55946c052560560c4eea48925f8`, READ WHOLE by the chair: eight cases red first, eight plants;
+    on 18 made towns, renaming every power moves nothing else. (b) THE PAGE AND THE QUILL are built and held unpushed;
+    the chair allowed them pushed beside the STATE as a patch that nothing builds or runs. (c) THE STEP'S END reads
+    the record before a step through the step's own renames, pushed alone at
+    `58226d5cdee970637faa1fb7b6f32ed9710609bb` (three cases red first, three plants). (d) A READING OF THE SECURITY
+    CLASS RAN on the rename; its findings went by message, and so did the chair's rulings on them (19:24 and 19:41
+    UTC). THE PAGE'S SAVE JOINS ONLY IN ONE COMMIT WITH WHAT THOSE RULINGS NAME, read by the chair and by a second
+    reader before it joins. The server's own part goes to a seat of the security class (point 10). Six new lines of
+    words, each for the owner's striking, stand in the lane's STATE.
+  - 7. THE NEXT MERGE (FIFTH JOIN 20, seated 18:55 UTC, `seats/SEAT-FIFTH-JOIN-20.txt`): the old paid editor's removal
+    (`918bfb8d`) and the spelling lane (`9c717e32`) on `1658498e`, the clash settled as the chair ruled; the chair's
+    own trial of the same merge ends at the tree `ea05b3a8`. ITS ONE SECURITY RUN, in three shards: shard 1 the
+    merger's; shards 2 and 3 run by the chair on its trial's tree (shard 2: 98 files of 99 green and 1,119 cases of
+    1,120, the one red a stored count of a census that the change moves, known and on the signing list; shard 3: 97
+    files of 98 green and one skipped, 1,397 cases and one skipped, as on the combined copy); the merger ran shard 2
+    again itself, with the same one red, and shard 3 runs. The merge is pushed only after its tree is found equal to
+    the chair's trial and its counts are read; then the chair names its sha to every lane that waits on it (points 3
+    (d) and 6).
+  - 8. THE SPELL BREAKERS (point 2 (g)). (a) THE TWO "UNDERWORLD QUEEN"S: the names order of point 9 cures them. (b)
+    THE SEARCH FIELD'S EXAMPLE: "Search this dossier, e.g. forger" finds nothing in a town with no forger. THE CHAIR'S
+    CURE, designed, not built: the example drawn from the town's own words (a service, a house or a person the town
+    holds), the same for the same town, in the drawing alone; no stored shape. (c) THE REPEATED PAINTING: the owner's
+    "This is fine:" (point 2 (h)) READ AS the samples' one painting per size standing as it is; the cure of not
+    showing a painting twice is DROPPED. The owner was told the reading in one line, for striking. The two readings
+    differ (the other: the plan is fine, build it); the chair takes the first because the owner writes "Yes:" above
+    what it approves (point 2 (f)).
+  - 9. NAMES IN THEIR OWN LANGUAGES, ONE PEOPLE A TOWN (point 2 (i)).
+    - (a) THE CHAIR'S ANSWER, in chat: there was no good reason; every name given by its English meaning is to be
+      written in its language from sources, and every culture checked the same way.
+    - (b) FOUND: THE EARLIER NAMES WORK of the nineteenth and twentieth chairs, which the twenty-first to twenty-third
+      chairs never named. Its rulings stand: N-15 (name forms by culture and standing); N-19 point 8 (blocks, one
+      block a town read from what the town already stores, its seed first, nothing new stored; the one-name guard);
+      N-20 point 3 (d) (no people's, dynasty's, state's or one famous person's name in a pool); N-141 point 4 (b) and
+      T-18 point 6 (the chair rules the rows and the owner is shown them before a builder wires them); N-145 point 8
+      (b) (one town, one people; recall may propose and only search admits). ITS LANES ARE NOT IN THE COMBINED COPY:
+      `lane/name-forms-build-2026-12-13` at `744cf00b38d0739761c01f541b58da51751287d2` (built and closed, its
+      condition proved; the B, C and D lanes of 2026-12-14 are inside it); the research lanes
+      `lane/names-research-2026-12-14` at `f2be71d8a5702df8d8abbeccc88bd86e54036575` and
+      `lane/names-research-b-2026-12-14` at `abec4726e0a1de3e0a3dfef18c8ff2d93fd37e78` (its Maya rows stopped short).
+    - (c) SHOWN TO THE OWNER, OLD BESIDE NEW, about 20:31 UTC: eleven cultures, the same seeds, the combined copy
+      against a local trial of the combined copy with the name forms lane (never pushed). What the lane does: each
+      town's people drawn from one people of its culture, sourced given names with no English meanings and no gods,
+      the right forms for women (an Arab woman "bint", not "ibn"). What it leaves: the East-Asian-inspired culture (no
+      row: a Chinese given name still takes a Japanese family name); a day name and a byname printed in English ("Five
+      Water", "the Brown", "the Wise", "the Younger"); no Maya-inspired people (its share of the towns goes to the
+      Nahua-inspired one); a town's own name still mixing Maya and Nahuatl parts.
+    - (d) MEASURED by the chair: the lane meets the next merge's tree (`ea05b3a8`) with ONE clash, in a test,
+      `tests/store/personRenameGuardWide.test.js` (the combined copy's words "this settlement's text" against the
+      lane's new card name): the union keeps both. With people's names hidden, a town made on both copies is the same
+      to the byte but for the lines that carry a person's name (a Mesoamerican-inspired town, a Germanic-inspired city
+      and a Slavic-inspired city): NO FIGURE, HOUSE OR POWER MOVES; only names do.
+    - (e) THE CHAIR'S RULE, told to the owner FOR STRIKING: every word of a name is in its own language, written in
+      English letters (a given name, a family name, a byname, a day name); the joining words ("son of", "daughter of",
+      "of") and a person's trade stay in English, so they read easily. By the owner's word this strikes N-19 point 8
+      (e) (a day name in plain English); by the chair's reading it strikes too the rows' bynames printed in plain
+      English, FOR STRIKING.
+    - (f) THE ORDER: (1) the name forms lane joins in a merge of its own after FIFTH JOIN 20's, the clash settled as
+      in (d), the whole suite and one security run on the merged copy; (2) then one seat, NAMES 1, from sources: the
+      Maya-inspired people (from the research lane's rows and new search), day names and bynames in the language, the
+      East-Asian-inspired culture split by its peoples, a town's own name from the same people as its townsfolk, and
+      every name given by an English meaning taken out of every list still drawn; (3) the rows shown to the owner
+      before they are wired; (4) the names join before the golden master is re-recorded, which is done once.
+  - 10. SEATS. FILED with this entry, each as sent: `seats/SEAT-POP-UPS-1.txt`, `seats/SEAT-POWER-LAW-3.txt`,
+    `seats/SEAT-INCOME-SHARES-2.txt`, `seats/SEAT-POP-UPS-2.txt`. SEATS NOW: FIFTH JOIN 20, TOWN SECOND 7, INCOME
+    SHARES 2 and POP-UPS 2 (four of ten); POP-UPS 1 and POWER LAW 3 closed at their lines with RESUME PLANS. Two
+    readings seated earlier (the record before its push; the security class of the rename) answered and ended; their
+    seating messages are not filed. THE SEATS STILL OWED, in order: the merge of the name forms lane; POWER LAW 4 (the
+    five reds of the call, then the list of readers for the simpler names); NAMES 1; a seat of the security class for
+    the server's part of the rename; the rest as AA-17 point 8 and AA-18 point 7 name them.
+  - 11. If a later entry follows this one, it governs.
+

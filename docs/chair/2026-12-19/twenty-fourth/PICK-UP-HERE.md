@@ -279,3 +279,18 @@ by itself; the next chair rules on each step.
    powers' simpler names, measured, not built (AA-18 point 9). (8) WHAT THE CHAIR SEATS NEXT is AA-18 point 7. (9) If
    a later entry follows this one, it governs.
 
+24. AT AA-19 (written 20:39 UTC on 2026-12-20): (1) THE OWNER SIGNED EVERYTHING at 19:28:49 UTC (AA-19 point 2 (c)): a
+   re-aimed test, a moved figure, a golden row or a rise of the first paint is signed, each named by the chair and
+   made in a commit of its own; the fixed rules stand. (2) THE COMBINED COPY is still
+   `423a5ad83139913a15e21a9d7e52449c5321759e`. THE NEXT MERGE (FIFTH JOIN 20) is made and under its one security run;
+   it is pushed only once its tree equals the chair's trial (`ea05b3a8`) and its counts are read; then its sha goes to
+   every lane that waits on it. (3) THE MADE TOWN'S ACTIONS lose Edit, Forge again, Start over and How it was made
+   (and Change settings, for striking), and the top bar's Forge takes Start over's road back to the form (AA-19 point
+   3 (b)): POP-UPS 2 builds it first, then the pop-ups by the ruling of 19:43 UTC. (4) THE RANK RULE'S BASE of who a
+   house backs is built and called on its lane; five reds of the call wait for the chair's naming, two of them unread;
+   the simpler base names are measured and HELD: rename nothing (AA-19 point 4). (5) THE INCOME LINES' unit 3 is
+   pushed and not yet read (AA-19 point 5). (6) RENAMING A TOWN'S POWERS: the kind and the step's end are pushed; the
+   page's Save joins only with what the rulings of the security class name, by message (AA-19 point 6). (7) THE NAMES:
+   the earlier name forms lane (`744cf00b38d0739761c01f541b58da51751287d2`) joins in a merge of its own after FIFTH
+   JOIN 20's, then NAMES 1 builds what it leaves, the rows shown to the owner before they are wired, all before the
+   golden master's one re-record (AA-19 point 9). (8) If a later entry follows this one, it governs.
