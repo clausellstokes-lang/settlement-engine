@@ -42,6 +42,16 @@ function rederivePowers(factions, finalLeg, tier) {
   return m;
 }
 
+// The same re-derivation read from the FINAL object, the cut left in (the old reading, to the letter).
+function rederivePowersFromFinal(factions, publicLeg, tier) {
+  const clone = factions.map((f) => ({ ...f }));
+  for (const f of clone) if (typeof f.rawPower === 'number') f.power = f.rawPower;
+  applyLegitimacyMultipliers(clone, publicLeg, tier);
+  const m = {};
+  for (const f of clone) m[f.faction] = f.power;
+  return m;
+}
+
 describe('[generators-pipeline-6] faction powers agree with the patched legitimacy multipliers', () => {
   const CASES = [];
   // No neighbour bound (the corpus shape): factions are the base roster, all
@@ -64,6 +74,22 @@ describe('[generators-pipeline-6] faction powers agree with the patched legitima
     expect(checked).toBeGreaterThan(0); // non-vacuous
     expectNoSeedFailures(failures, 'every settlement is self-consistent with its final legitimacy multipliers');
   }, 120_000); // its own budget, carrying the measured figure (CI-FIT-3, CLOSE-5, 2026-11-23): 8.3 s lit in the final census at c1128c8f6; about 15.2 s on a CI runner (the measured factor), over three quarters of the default 20 s
+
+  // POWER LAW (the chair's ruling of 17:10 UTC on 2026-12-20, point 3): a seed of this file whose breakdown holds a
+  // `place` row and whose word the cut did not move re-derives equal from the FINAL object too: the two readings agree
+  // wherever the band is one. The seeds: p6-thorp-0, p6-thorp-1, p6-village-0, p6-village-1, p6-village-4,
+  // p6-village-5, p6-town-5 (each cut, none moved across a band).
+  test('a seed with a place row whose word did not move re-derives equal from the final object too', () => {
+    let checked = 0;
+    for (const { tier, seed } of CASES) {
+      const s = gen({ settType: tier, culture: 'germanic', terrainOverride: 'plains', tradeRouteAccess: 'road' }, seed);
+      const L = s.powerStructure?.publicLegitimacy;
+      if (typeof L?.breakdown?.place !== 'number' || legitimacyBandAt(L.score - L.breakdown.place).label !== L.label) continue;
+      checked++;
+      expect(rederivePowersFromFinal(s.powerStructure.factions, L, s.config.tier), seed).toEqual(rederivePowers(s.powerStructure.factions, L, s.config.tier));
+    }
+    expect(checked).toBeGreaterThan(0); // non-vacuous
+  }, 120_000);
 
   // Non-corpus terrains/routes with weaker defense readiness (isolated/none) are
   // the ones most likely to cross a band — exercise them too.

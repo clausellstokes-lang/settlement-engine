@@ -180,8 +180,10 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
   `tests/domain/voices/voicePlan.test.js` "a Critical seat counts as doubted, where no legitimacy flag says so": its
   fixture dp-town-108 now carries a doubting flag; RULED: move the fixture to a made town that still meets the premise,
   found by the corpus tool and named in the note; the premise is not loosened. Not found before the stop.
-- NOT YET CASED (the chair's ruling of 17:10, point 3): a seed of `legitimacyDefenseReconcile.test.js` with a `place` row
-  whose word did not move, re-deriving equal from the final object too.
+- CASED (the chair's ruling of 17:10, point 3; POWER LAW 2's last commit): in `legitimacyDefenseReconcile.test.js`, "a
+  seed with a place row whose word did not move re-derives equal from the final object too" (seven of the file's seeds:
+  p6-thorp-0, p6-thorp-1, p6-village-0, p6-village-1, p6-village-4, p6-village-5, p6-town-5); green; a plant (the final
+  reading shifted a band down) reds it; restored equal.
 - NAMED, NOT BUILT (the chair's ruling of 17:10 UTC): where the cut moves the word (290 of 7,740), the legitimacy object
   is whole by its new band, its two multipliers included, while the shares carry the earlier band's scaling. Whether a
   ruler that has lost rank should lose share by it as well is a loop nobody ordered.
@@ -342,10 +344,8 @@ which holds none of this account's messages, starts here alone.
    - RULED, NOT DONE: `voicePlan.test.js` "a Critical seat counts as doubted, where no legitimacy flag says so": move
      the fixture from dp-town-108 (a flag now doubts its seat) to a made town that still meets the premise, found by the
      corpus tool and named in the note; the premise is not loosened.
-5. NOT CASED: in `legitimacyDefenseReconcile.test.js`, a seed with a `place` row whose word did not move, re-deriving
-   equal from the final object too (the chair's point 3 of 17:10); if none of the file's seeds is such a town, say so.
-6. THE ORDER OF WHAT IS LEFT: (a) the voicePlan fixture; (b) the sort of the four reds of 4; (c) the case of 5;
-   (d) unit 4 of the start file, the base leaf (every governing name placed, "Town Mayor" by representation; a walker
+5. CASED at the last push: the seed with a `place` row whose word did not move (see unit 4's section).
+6. THE ORDER OF WHAT IS LEFT: (a) the voicePlan fixture; (b) the sort of the four reds of 4; (c) done; (d) unit 4 of the start file, the base leaf (every governing name placed, "Town Mayor" by representation; a walker
    over the making's names; the crisis leans among the open powers alone); (e) unit 5, the one call in `houseBacksOf`,
    after TOWN SECOND 5's reading sha (`da887fa8e6bb194df7d2d2b0c925864c6901c27a`, merged into this lane first; a
    meeting is a STOP). On the list to fix afterwards, measure first: the two writers that draw (above), the legacy
