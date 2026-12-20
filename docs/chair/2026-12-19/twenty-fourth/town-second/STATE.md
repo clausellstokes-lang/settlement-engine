@@ -1,4 +1,4 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, then TOWN SECOND 2)
+# TOWN SECOND: STATE (TOWN SECOND 1, TOWN SECOND 2, then TOWN SECOND 3)
 
 The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 point 9; start file
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on `lane/chair-2026-11-08` at `60ba965f`, sha256
@@ -6,7 +6,9 @@ The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 
 combined copy: the town merge with its STATE). Seated 2026-12-20 at about 04:42 UTC. TOWN SECOND 1 closed at
 `5f4af360abc7e4feb1c85fcb0b5b6171d6ea9275`. TOWN SECOND 2 seated at about 06:08 UTC on the same lane at that tip, by the
 twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7, summed below), start file
-`START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, equal) with its predecessor's.
+`START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, equal) with its predecessor's. TOWN SECOND 2 closed at its context line at
+`8f812e5632b4db21e46184372bb7f679cc2d129a`. TOWN SECOND 3 seated at about 08:52 UTC on that tip (equal, read by name), by the chair's
+seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN point 4); `START-SUCCESSOR.txt` sha256 equal.
 
 ## Pushes
 
@@ -24,7 +26,9 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 | TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | page `7e0c78b1aea7be04638ffb8c126d4c13e51e6db4`, security `fb92b5463cc5ab67f6572afb1d3c4e28b230d2b4` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374391e27908a169a940702a2500d6e03a` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 4 (i): the die on a person's page | `dee0c2a445c8f64bdd138afc0b254b70c0df5d25` | PUSHED |
-| TOWN SECOND 2, the chair's note of 06:57 UTC (AA-11 point 4 (e)): `.tp-warn` loses its side bar and indent, style only | the commit before this STATE's | PUSHED (this push) |
+| TOWN SECOND 2, the chair's note of 06:57 UTC (AA-11 point 4 (e)): `.tp-warn` loses its side bar and indent, style only | `d4a20432ad3f3cdab1d0134f7f06eecfd079f93a` | PUSHED; READ BY THE CHAIR: IT STANDS |
+| TOWN SECOND 3, (1) the warning's case and picture | `4e78ddb11` | PUSHED (this push) |
+| TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb0` | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -264,6 +268,20 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - THE SET BY NAME (59 files): 759 of 759 green.
 - NOT YET: parts (ii) and (iii) (`NPCsTab.jsx` line 255, `HistoryTab.jsx` line 234) in a commit of their own; T8.
 
+## TOWN SECOND 3, (1) THE WARNING'S CASE AND PICTURE; (2) THE LABELS: BUILT
+
+- (1) NEW CASE in `e2e/town-adding-actions.spec.js` (a browser case: "at 1440 by 900 an adding page's warning draws no border on
+  any side and no ground"): on "Add an institution", the first row that carries a warning opened, `.tp-warn`'s computed style read.
+  RED on `dee0c2a44`'s sheet (received: a border on the left), GREEN on the tip; the sheet's sha256 equal after (`eb16e81b...37ed`).
+  A jsdom form (the sheet laid as a style in `townPagesWeightWarn.test.jsx`) was tried first and was green on both trees: jsdom drops a
+  border shorthand that holds `var()`, so it could not show the old bar; not kept.
+- (1) PICTURE, old beside new: `pictures/warn/institution-warning-1440-{old,new}.jpg` (the same town and row; old: `dee0c2a44`'s sheet).
+- (2) `src/copy/townPages.js`: `findInstitution` "Find an institution" to "Search institutions"; `findTrade` "Find a trade good" to
+  "Search trade goods" (keys kept). `tests/ui/townPagesAddingSearch.test.jsx`: its two expectations; 5 of 5. Temporary texts unchanged.
+- (2) PICTURES at 1440 by 900, scale 2, old beside new: `pictures/labels/institution-empty-1440-{old,new}.jpg`,
+  `institution-forger-1440-{old,new}.jpg` ("forger" typed: one row, Village scribe), `trade-empty-1440-{old,new}.jpg`.
+- NEW WORDS (old beside new): "Find an institution" beside "Search institutions"; "Find a trade good" beside "Search trade goods".
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -308,7 +326,7 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - (STEP 3) the die on a new person's name writes the next free name of the simulator's pool (both given-name lists: the person has
   no gender before the add); presses walk the pool in order.
 - (STEP 3) a house the catalogue gives no face offers every role.
-- (STEP 2) the labels "Find an institution" and "Find a trade good"; the line "Nothing found." where no row is found.
+- (STEP 2) the line "Nothing found." where no row is found. (The labels are the chair's words since TOWN SECOND 3's (2).)
 - (STEP 2) with words typed, the institutions stand as one list in order of relevance without their category heads; the size
   buttons stay and still narrow the list.
 - (STEP 2) while the field has the keyboard's focus the site's own focus ring (a gold rounded outline) stands round it, as on
@@ -317,6 +335,9 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - (R2) the line's element `p.lk-crisis-prose` (the page's own prose class), its words in `src/copy/townPages.js` (`noCrisis`).
 - (R2 (c)) "one held back" in the pin's case is a crisis town drawn under a kit that answers every part hidden (the Crisis page
   holds no kit mark; no other road holds a crisis back that the case could stand up).
+- (TOWN SECOND 3, (1)) the warning's case is a browser case (jsdom cannot read the old bar), on "Add an institution", the first row
+  with a warning.
+- (TOWN SECOND 3, (2)) the copy keys `findInstitution` and `findTrade` keep their names.
 - (R1 (f)) "another reader" is held in jsdom alone (a kit that is not the maker's): in the dev server's local mode every signed-in
   face on the same browser storage opens the town as its maker.
 
@@ -331,45 +352,39 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 
 ## RESUME PLAN
 
-TOWN SECOND 2 (seated about 06:08 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
-1. Read COMMON-TWENTIETH.md and the four later COMMON files, `START-SUCCESSOR.txt` and `START-TOWN-SECOND-1.txt`, the chair's
-   file `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-7 point 5, AA-8 point 9, AA-9 and every later
-   entry naming TOWN SECOND), all on `lane/chair-2026-11-08`; then this STATE whole. The chair's seating message of 06:05 UTC
-   (rulings R1 to R7) is summed above, "THE CHAIR'S RULINGS OF 06:05 UTC".
+TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
+1. Read COMMON-TWENTIETH.md and the four later COMMON files, `START-SUCCESSOR.txt` and `START-TOWN-SECOND-1.txt`, the filed seating
+   messages `seats/SEAT-TOWN-SECOND-2.txt` (R1 to R7) and, when filed, TOWN SECOND 3's, the chair's file
+   `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-9 points 3, 5 and 6, AA-11 point 4, every later entry
+   naming TOWN SECOND), all on `lane/chair-2026-11-08`; then this STATE whole.
 2. `git fetch origin lane/town-second-2026-12-20`, stand at its tip, `npm ci` (the hook: `git config core.hooksPath` reads
    `.husky/_`). Push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`. Never force, never `--no-verify`,
    never a pull request, never master. One heavy run at a time (vitest `--maxWorkers=3`); browser cases through a scratch
-   config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one server on 5173).
-3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5 (this STATE's
-   sections).
-4. FIRST, THE CHAIR'S MESSAGES THAT REACHED TOWN SECOND 2 ONLY AFTER ITS CLOSE (06:57, 07:52 and 07:55 UTC), IN THIS ORDER:
-   (a) `.tp-warn` (06:57): the style is already pushed (`d4a20432a`, no side bar, no indent) WITHOUT its case and picture: OWED,
-   one assertion in a case of the lane's that reads the computed style of `.tp-warn` (no border on any side, no ground), shown red
-   on `dee0c2a44` (the tree before the style), and one picture of an adding page's warning old beside new.
-   (b) THE LABELS (07:52 point 1), a commit of its own: `findInstitution`/`findTrade` in `src/copy/townPages.js` become "Search
-   institutions" and "Search trade goods" (keys renamed to match if wished), and the two expectations of
-   `tests/ui/townPagesAddingSearch.test.jsx`; the temporary texts stay. WITH IT (07:55): at 1440 by 900, scale 2, old beside new,
-   THREE pictures: "Add an institution" with the field EMPTY; the same with "forger" typed; "Add a trade good" with the field
-   empty. Send the chair the paths in one line.
-   (c) Points 2 and 3 of 07:52 are DONE in this STATE (FOR THE MERGER; the held rows' wording). "Nothing found." is noted for the
-   one pass: change nothing.
-   THEN, IN THE CHAIR'S ORDER (R7): (4) STEP 4 WITH T8: PART (i) BUILT AND PUSHED (its section above); (ii), (iii) and T8 NOT
-   STARTED. THEN `.tp-warn` IS DONE (the chair's note of 06:57 UTC, pushed); THEN T8; THEN who an institution backs (STEP 6, by
-   message). THE MEASURE (TOWN SECOND 2, at 07:50 UTC): the rolling
-   control stands in THREE places on a settlement's pages: (i) `src/components/townPages/TownPersonPage.jsx` line 342, inside
-   `roll(...)`: a "Reroll" button (`W.reroll`) under each part with options (name, temperament, flaw, goal-short, goal-long,
-   secret, presentation, hook, tie): it becomes `DieMark` (`src/components/townPages/DieMark.jsx`, built in STEP 3) standing in
-   the same row as that part's line, spoken "Regenerate <the part's heading in lower case>" (e.g. "Regenerate temperament"; the
-   name's is "Regenerate name"), its press `reroll(key)` as today; then `W.reroll` and its copy entry go. (ii)
-   `src/components/new/tabs/NPCsTab.jsx` line 255: `{onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}` in the People
-   page's head row. (iii) `src/components/new/tabs/HistoryTab.jsx` line 234: `controls={onReroll && <Verb onAction={onReroll}>
-   Regenerate</Verb>}` in the sheet head. In (ii) and (iii) ONLY those lines (and one import line each, at the file's end) change,
-   IN A COMMIT OF THEIR OWN; the die there is spoken "Regenerate NPCs" and "Regenerate history" (FOR STRIKING); their cases that
-   look for the word "Reroll"/"Regenerate" by text are re-aimed to the spoken name with a note. "Reroll" is then printed nowhere.
-   T8: at desk width, in the People page's list, the eye mark sits on the end of a long line; the line ends before the marks from
-   768 px up; a browser case red first (cure in the People page's sheet, whose owner is another lane: if the cure needs a file not
-   mine, STOP and say which). (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is
-   DROPPED and named); (6) STEP 6 by message alone. Desk and tablet only.
-5. STEP 3 is built and pushed (its section above); TOWN SECOND 1's unpushed build is superseded.
-6. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
+   config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one dev server on 5173, `--mode e2e`).
+3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
+   `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture and (2) the labels (sections above).
+4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
+   (3) STEP 4 (ii) AND (iii), A COMMIT OF THEIR OWN: the die (`src/components/townPages/DieMark.jsx`) in place of
+   `src/components/new/tabs/NPCsTab.jsx` line 255 (`{onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}`, the People page's
+   head row) and `src/components/new/tabs/HistoryTab.jsx` line 234 (`controls={onReroll && <Verb onAction={onReroll}>Regenerate</Verb>}`,
+   the sheet head): only those lines and one import line each (files other lanes meet: the fewest lines, none moved); spoken
+   "Regenerate NPCs" and "Regenerate history" (FOR STRIKING); cases that look for the printed word re-aimed to the spoken name with a
+   note. Pictures old beside new at 1440 of both heads. WITH IT, a comment only: the second header comment of
+   `tests/ui/townPagesPersonDice.test.jsx` (it describes the "Add a person" case, not this file) goes.
+   (4) T8: at desk width, in the People page's list, the eye mark sits on the end of a long line; the line ends before the marks from
+   768 px up; a browser case red first (if the cure needs a file not this lane's, STOP and say which).
+   (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
+   (6) STEP 6, who an institution backs: A MEASURE BY MESSAGE ALONE, NO BUILD (START-TOWN-SECOND-1.txt STEP 6 and R7); end the turn.
+   DESK AND TABLET ONLY. Push each commit when green and say its full sha.
+   NEWER THAN THE STATE, from the 08:49 message: (A) the phone lane merges this lane at `a539461000637367df939a02acecfe9a6068c64c` and
+   cures `addingKind` in `OutputContainer.jsx` (`&& !phone`); change nothing for it; if a step must touch that function's first body
+   line or the `<DossierRail` call's `adding=` attribute, STOP first. (B) the search lane's export of the held rows
+   (`eb14ecb0d910496eaa885abd50d9f8b93027f352`, pin `8568b034cd63618e6f6ae9a86eb049e4fb3dbac0`) is imported by the merger at the later
+   merge's second part (FOR THE MERGER above); change no line for it now. (C) this lane joins no merge before the search lane's named
+   sha. (D) WHEN THE CHAIR SENDS THE FIRST PART'S SHA: merge it at the next step's boundary (`git fetch --unshallow origin` first if
+   shallow); `git merge-base --all HEAD <sha>` must print `2055506c7b3c8162a816e8ead80253da4bed30d8` alone; a plain merge, its own
+   commit; a file this lane changed that meets: keep both sides' intent and name it here; any other meeting is a STOP. After it every
+   word a person reads is spelt the British way. (E) noted for the one pass, change nothing: "Nothing found."; an adding action's
+   words against its page's heading; "NPC" against "person". (F) the dead calls of R1 (a) and Q1 are the chair's to carry.
+5. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
    `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.
