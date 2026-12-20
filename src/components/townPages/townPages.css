@@ -35,7 +35,9 @@
 .tp-facts dt { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--_ink-secondary); }
 .tp-facts dd { margin: 0; }
 .tp-note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); }
-.tp-warn { border-left: 2px solid var(--_rubric); padding-left: 0.75rem; margin: 0.25rem 0 0; }
+/* NO SIDE BAR AND NO INDENT (the twenty-fourth chair's note of about 06:57 UTC on 2026-12-20, AA-11 point 4 (e); the owner's refusal of
+   boxed cards, AA-9 point 4): the warning's words stand on the paper in the danger ink, flush with the page's other lines. */
+.tp-warn { margin: 0.25rem 0 0; }
 .tp-reason { font-family: var(--_sans); font-size: var(--lk-t4); }
 .tp-warning { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
 .tp-act { margin: 0.5rem 0 0; }
