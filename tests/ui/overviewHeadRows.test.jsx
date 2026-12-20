@@ -16,6 +16,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
+import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 
@@ -78,6 +79,16 @@ describe('(T7) (b) THE CHARACTER IN CURLY MARKS', () => {
     const T = variant((t) => { t.history = { ...(t.history || {}), historicalCharacter: 'It has come through the Purge and simply continued' }; });
     const { container } = render(<OverviewTab settlement={T} />);
     const q = [...container.querySelectorAll('.lk-head .lk-head__line.lk-i')].find((p) => p.textContent.includes('Purge'));
+    expect(q, 'positive control: the character\'s line').toBeTruthy();
+    expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued\u201D');
+    expect(q.textContent).not.toContain('"');
+  });
+  // (T7b) (the twenty-fourth chair's order of 01:36 UTC on 2026-12-20, by the owner's word "Do fix 7"): the History tab's character
+  // line takes the same marks
+  test('the History tab\'s character line: the opening and the closing curly mark, no straight mark', () => {
+    const T = variant((t) => { t.history = { ...(t.history || {}), historicalCharacter: 'It has come through the Purge and simply continued' }; });
+    const { container } = render(<HistoryTab settlement={T} />);
+    const q = container.querySelector('.lk-history-character');
     expect(q, 'positive control: the character\'s line').toBeTruthy();
     expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued\u201D');
     expect(q.textContent).not.toContain('"');

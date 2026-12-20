@@ -518,7 +518,8 @@ THE LISTS (for the chair's table; nothing of them changed):
   (`.lk-people-parts`, `NPCsTab.jsx`). The kit's own rule `.lk-head__part + .lk-head__part::before { content: ' · ' }`
   (`organicDevices.css`) breaks before its dot wherever a sheet head with two particulars or more folds (only the Overview's does
   today: History's has one; the session view's is closed).
-- (T7) (b) STRAIGHT MARKS elsewhere on a settlement's page at 390: World / History, the character's line (`.lk-history-character`).
+- (T7) (b) STRAIGHT MARKS elsewhere on a settlement's page at 390: World / History, the character's line (`.lk-history-character`):
+  CURED by (T7b). The People parts line above: CURED by (T7b); the "Wants" line's dots in a person's fold remain (listed).
 
 THE COMMITS: (BB) `f02352aace5f95b26959bda0d8a5b6f2bd7c505e`, (GB) `54f0903daf84f28d3356492a373ff4b88794dd05`, (T7)
 `dde7da6a2cbb9d14f016f276eb63d782ce541be4`, (TB) `09da9e24dbb1ba717bbecd5011fadc3844597cab`; this STATE and the pictures after them.
@@ -539,6 +540,25 @@ desk), green on the cure (3 of 3); PLANT: the rule taken out of `sectionList.css
 more): red on the tip, green on the cure. Green by name with it: `blotCurrentSectionLink`, `organicSectionList`, `blotGrey`,
 `dossierRailLive`; `sectionListLive`'s R5 and R8 are red on the lane's tip too (not this unit's). Picture:
 `pictures/bb/bk4-bookmark-1440-x2-old-new.jpg`.
+
+## UNIT (T7b), FIXES 6: THE TWO TYPE FAULTS WHEREVER THE PAGE PRINTS THEM (the twenty-fourth chair's order of 01:36 UTC on 2026-12-20, by the owner's word "Do fix 7")
+
+(a) World / History, the town's character line (`HistoryTab.jsx`, `.lk-history-character`): `\u201C` ... `\u201D` round the words in
+place of the straight marks, the words letter for letter. (b) World / People, a person's parts line (`.lk-people-parts`): its opening
+dot (`organicPeopleRoll.css`, `::before`) is `'\00A0\00B7\0020'` (was `' \00B7\0020'`), held to the word before it; its own dots
+(`NPCsTab.jsx`, three places) are `PARTS_DOT`, a run `' ·'` held by `.lk-people-dot { white-space: nowrap }` and a plain space, the
+same cure as (T7) (a); the words read as before. Nothing else of those pages moves (the "Wants" line's dots in a person's fold are
+not touched: listed for the chair). THE CASES, arms in the files already written: `e2e/overview-head-folds.spec.js` (a new arm at
+390 and 320: no parts line begins with a dot, opening or inner, glyph by glyph; the History line in curly marks): red on the lane's
+tip (2 of 2), green on the cure (2 of 2); PLANT (the three sites back): red (2 of 2). `tests/ui/overviewHeadRows.test.jsx` (a History
+arm) and `tests/design/organicPeopleRollSheet.test.js` (re-aimed with a note: a no-break space, the point, a space): red on the tip,
+green on the cure, red with the plant; every planted file's sha256 equal after. `peopleRollProves` "each count at or below" is red
+on the lane's tip too, with the same rows (not this unit's). Pictures: `pictures/bb/t7b-history-390-x2-old-new.jpg`,
+`pictures/bb/t7b-people-390-x2-old-new.jpg`.
+
+(BK4), THE CHAIR'S QUESTION ON `sectionListLive`: R5 stays red (it looks for an "Actions" control in the rail's row, which the rail no
+longer draws there); R8 stays red (`components/HowToUse.jsx` also imports the section list now). Neither reads the current link's
+mark, so (BK4) cannot turn them green; neither is re-aimed.
 
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
@@ -658,6 +678,10 @@ shadow, the forced-colours line.
 `src/components/organic/sectionList.css` (FIXES 6, (BK4)): merge 20's rule for the current entry comes back in place of (BK3)'s
 comment; the merge takes this lane's side (the combined copy at merge 21 holds (BK3)'s comment).
 
+`src/components/new/tabs/NPCsTab.jsx`, `src/components/new/tabs/HistoryTab.jsx`, `src/styles/organicPeopleRoll.css` (FIXES 6, (T7b)):
+`PARTS_DOT` and its three uses in the parts line; the character line's marks; the parts' opening dot and `.lk-people-dot`. The town
+lanes touch the People tab: keep both sides wherever they meet.
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
@@ -694,7 +718,8 @@ comment; the merge takes this lane's side (the combined copy at merge 21 holds (
 6. FIXES 6 (the twenty-fourth chair; its seating message under `docs/chair/2026-12-19/twenty-fourth/seats/` on the record, and
    COMMON-TWENTY-FOURTH.md beside the four older COMMON files): UNIT (BB) (GB) (T7) (TB) BUILT (section of that name), four
    commits, one push: (BB) `f02352aace5f`, (GB) `54f0903daf84`, (T7) `dde7da6a2cbb`, (TB) `09da9e24dbb1`, then this STATE with the
-   pictures, pushed at `6d36f5232ea1`. Then (BK4) (AA-4 point 5; section UNIT (BK4)) BUILT, pushed with this STATE. NEXT, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
+   pictures, pushed at `6d36f5232ea1`. Then (BK4) (AA-4 point 5; section UNIT (BK4)) BUILT, pushed at `3aed95f02d5b`; then (T7b)
+   (the chair's order of 01:36 UTC; section UNIT (T7b)) BUILT, pushed with this STATE. NEXT, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
    chair names for merge 21 (by message, or by an AA entry of `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md`
    that names FIXES); never a tip. A file that meets where this unit changed it (FOR THE MERGER, FIXES 6): settle it keeping both
    sides and send the file with both sides and the settled lines; any other file that meets: STOP and send it. The merge is pushed

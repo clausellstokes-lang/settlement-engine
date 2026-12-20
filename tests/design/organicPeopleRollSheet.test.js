@@ -32,7 +32,10 @@ describe('the People row\'s generated point', () => {
     expect(cssStringValue("' \\00B7\\0020'")).toBe(' · ');
     expect(cssStringValue("' · '")).toBe(' · ');
   });
-  test('the point before a person\'s line stands between two spaces', () => {
-    expect(contentOf('.lk-people-parts::before')).toBe(' · ');
+  // RE-AIMED BY FIXES 6, (T7b) (the owner's word of 2026-12-19, "Do fix 7", and the twenty-fourth chair's order of 01:36 UTC on
+  // 2026-12-20: no line begins with the separating dot): the space before the point is a no-break space, so the point is held to the
+  // word before it and a line folds only after the plain space that follows it; it still reads as a space, the point, a space
+  test('the point before a person\'s line stands between a no-break space and a space', () => {
+    expect(contentOf('.lk-people-parts::before')).toBe('\u00A0· ');
   });
 });

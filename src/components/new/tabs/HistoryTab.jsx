@@ -230,7 +230,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
       {/* ── THE HEAD: the town's name, its age, its character. The "Keep this history" padlock is gone (owner order
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
       <SheetHead name={r.name} particulars={[`${age} years old`]}
-        lines={historicalCharacter&&<p className="lk-head__line lk-i lk-history-character">"<HistoryMentions text={historicalCharacter}/>"</p>}
+        lines={historicalCharacter&&<p className="lk-head__line lk-i lk-history-character">{'\u201C'}<HistoryMentions text={historicalCharacter}/>{'\u201D'}</p>}
         controls={onReroll && <Verb onAction={onReroll}>Regenerate</Verb>} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}

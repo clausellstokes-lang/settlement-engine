@@ -81,3 +81,62 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     for (const d of m.dots) expect(d.glyphLeft, 'the dot never begins a line of the governing row').toBeGreaterThan(4);
   });
 }
+
+/**
+ * (T7b) (the twenty-fourth chair's order of 01:36 UTC on 2026-12-20, by the owner's word "Do fix 7"): the same two faults wherever the
+ * page prints them. World / People: in each person's parts line (`.lk-people-parts`, "Name, role · house · standing") no line
+ * begins with a separating dot, its own (the line's opening `::before`) or the parts' (each read glyph by glyph, against the glyph
+ * before it). World / History: the town's character in curly marks. At 390 and 320. Positive controls: the people's lines are read,
+ * and at 320 a parts line folds.
+ */
+const peopleRead = (page) => page.evaluate(() => {
+  const out = { lines: 0, folds: 0, dotFirst: [] };
+  for (const parts of document.querySelectorAll('.lk-people-parts')) {
+    if (!parts.offsetParent) continue;
+    out.lines++;
+    const rects = parts.getClientRects();
+    if (rects.length > 1) out.folds++;
+    const lead = parts.closest('.lk-people-line');
+    // the opening dot: where the parts begin a line of their own, it ended the line above only if their first fragment there holds it
+    const before = lead && [...lead.childNodes].filter((n) => n !== parts && (n.nodeType === 3 || n.nodeType === 1) && parts.compareDocumentPosition(n) & 2).pop();
+    const prevTop = before ? (() => { const r = (before.nodeType === 1 ? before.getClientRects() : (() => { const g = document.createRange(); g.selectNodeContents(before); return g.getClientRects(); })()); return r.length ? r[r.length - 1].top : null; })() : null;
+    // a first fragment of a space alone (some 0 px, hanging at the line's end) leaves the dot to begin the line below; else the
+    // dot begins a line where the parts' first fragment stands below the words before them
+    const first = rects[0];
+    if (first && ((rects.length > 1 && first.width <= 3) || (prevTop != null && first.top > prevTop + 2))) out.dotFirst.push(`opening: ${parts.textContent.slice(0, 40)}`);
+    // the parts' own dots, glyph by glyph
+    const w = document.createTreeWalker(parts, NodeFilter.SHOW_TEXT);
+    let last = null;
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      for (let i = 0; i < n.length; i++) {
+        if (/\s/.test(n.nodeValue[i])) continue;
+        const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const b = g.getBoundingClientRect();
+        if (!b.width) continue;
+        if (n.nodeValue[i] === '\u00B7' && last && b.top > last.top + 2) out.dotFirst.push(`inner: ${parts.textContent.slice(0, 40)}`);
+        last = b;
+      }
+    }
+  }
+  return out;
+});
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 700 }]) {
+  test(`at ${viewport.width}: World / People, no parts line begins with the dot; World / History, the character in curly marks`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize(viewport);
+    await savedPage(page);
+    await page.locator('.lk-tabs__groups > .lk-tabs__group', { hasText: /^World$/i }).click();
+    await page.locator('.lk-tabs__subs > .lk-tabs__sub', { hasText: /^(NPCs|People)$/ }).first().click();
+    await expect(page.locator('.lk-people-parts').first()).toBeVisible({ timeout: 15_000 });
+    const m = await peopleRead(page);
+    expect(m.lines, 'positive control: the people\'s parts lines are read').toBeGreaterThan(2);
+    if (viewport.width === 320) expect(m.folds, 'positive control: a parts line folds at 320').toBeGreaterThan(0);
+    expect(m.dotFirst, 'a parts line that begins with the dot').toEqual([]);
+    await page.locator('.lk-tabs__subs > .lk-tabs__sub', { hasText: /^History$/ }).first().click();
+    const ch = page.locator('.lk-history-character');
+    await expect(ch, 'positive control: the character\'s line').toBeVisible({ timeout: 15_000 });
+    const words = (await ch.textContent()) || '';
+    expect(words.startsWith('\u201C') && words.endsWith('\u201D'), `curly marks: ${words.slice(0, 30)}`).toBe(true);
+    expect(words).not.toContain('"');
+  });
+}
