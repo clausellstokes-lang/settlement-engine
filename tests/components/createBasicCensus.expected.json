@@ -98,8 +98,8 @@
   },
   {
    "kind": "button",
-   "name": "Monster hunters' lodge",
-   "text": "Monster hunters' lodge",
+   "name": "Monster hunters’ lodge",
+   "text": "Monster hunters’ lodge",
    "pressed": "false"
   },
   {
@@ -366,8 +366,8 @@
   },
   {
    "kind": "button",
-   "name": "Monster hunters' lodge",
-   "text": "Monster hunters' lodge",
+   "name": "Monster hunters’ lodge",
+   "text": "Monster hunters’ lodge",
    "pressed": "false"
   },
   {
@@ -502,7 +502,7 @@
   },
   {
    "kind": "input:checkbox",
-   "name": "Allow slavery and forced labor",
+   "name": "Allow slavery and forced labour",
    "checked": false
   },
   {
