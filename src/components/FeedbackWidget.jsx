@@ -224,7 +224,7 @@ export default function FeedbackWidget({ visible = true }) {
               submitters send with just their email and no account id. */}
           {signedIn && (
             <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              Sent with your account's ID and email address.
+              Sent with your account’s ID and email address.
             </div>
           )}
 
