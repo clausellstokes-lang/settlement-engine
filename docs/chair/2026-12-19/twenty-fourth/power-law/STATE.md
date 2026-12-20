@@ -17,7 +17,7 @@ sha256 matched) builds the chair's order of 15:34 UTC. The seating message is fi
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
-| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (this push); the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
+| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (`2c56fb504`); 4 THE CALL pushed (this push); the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -152,6 +152,39 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
   merits' tail, then the pass) laid twice equals once; the page's `meritsOf` agrees with the stored row. Red on the base
   (2 of 3); green cured; restored equal by sha256. `tests/generators/fortuneLawMerits.test.js` green with it (no call).
 
+### 4, THE CALL IN THE MAKING (POWER LAW 2; the rulings of 15:14 and 15:34 UTC, point 4 (d))
+
+- `src/generators/generateSettlementPipeline.js`: one line, after `settleSeatHolderToRecord(` and before
+  `withConflictRelations(` (the comment line of TAIL-POWERS-B-2 carries the call, so no line below it moves), and the
+  import on the line of `takeAllegianceReceipts`: `withRulerPlaceCut` laid on every record the function returns, weighed
+  or not. No share is written after it; `withConflictRelations` writes the relation rows alone.
+- THE LAW'S CASE: `tests/generators/rulerPlaceLaw.test.js` (3; from `rulerPlaceLaw.test.js.txt`, its third test re-aimed:
+  `withConflictRelations(` AFTER the call, and after the call `powerStructure =` is written twice, by the call and by the
+  relation rows, with no share written). Red on the base (3 of 3); a plant laying the call after
+  `withConflictRelations(` reds the order test; restored equal by sha256.
+- RE-AIMED, SIGNED BY THE CHAIR (17:10 UTC), every assertion and every seed kept:
+  `tests/generators/legitimacyDefenseReconcile.test.js` (the helper re-derives from the band before the cut where a
+  `place` row stands, else the final object itself; the titles gain "before the cut of the ruler's rank"; the first test
+  green; the second, "band-prone", is red on the base and stays red: it stops at its first failing town, so it names
+  no seed list); `tests/generators/fortuneLawStanding.test.js` (the sum models the producer: the clamp, then `place`;
+  green); `tests/generators/powerEconomyFreshness.test.js` (the re-derivation lays the pass by calling
+  `withRulerPlaceCut`; green; A4 and A5 stay red, red on the base).
+- 3b CURES three of the four reds of `tests/generators/fortuneLawMerits.test.js` with the call laid (run by name).
+- LEFT RED, NOT SORTED (the chair's ruling of 17:10, point 8), each named for a successor:
+  `tests/generators/fortuneLawMerits.test.js` "every stored legitimacy is the band of its score; `merits` is the rule's
+  points for the merits named": hxd-metropolis-91, merited on its birth's score but stored at 43 after the cut, under the
+  Tolerated cut (45) the case asks of a merited town (before the cut it stood at 53).
+  `tests/generators/fortuneLawSafety.test.js` "(d) FS4's ARM ... the score never falls": u5s-dials-village-0,
+  u5s-dials-village-1, u5s-town-1 (the first: 18 expected, 15 held; the cut of the ruler's rank is in the law-2 score).
+  `tests/domain/voices/voicePlan.test.js` "a Critical seat counts as doubted, where no legitimacy flag says so": its
+  fixture dp-town-108 now carries a doubting flag; RULED: move the fixture to a made town that still meets the premise,
+  found by the corpus tool and named in the note; the premise is not loosened. Not found before the stop.
+- NOT YET CASED (the chair's ruling of 17:10, point 3): a seed of `legitimacyDefenseReconcile.test.js` with a `place` row
+  whose word did not move, re-deriving equal from the final object too.
+- NAMED, NOT BUILT (the chair's ruling of 17:10 UTC): where the cut moves the word (290 of 7,740), the legitimacy object
+  is whole by its new band, its two multipliers included, while the shares carry the earlier band's scaling. Whether a
+  ruler that has lost rank should lose share by it as well is a loop nobody ordered.
+
 ## CHOICES MADE, FOR STRIKING
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
@@ -190,6 +223,19 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
 - On the list to fix afterwards (15:14 UTC, point 8), each the owner's to order: the second count in
   `rulingPowerCoup.js`; the breakdown left stale where the rule of weight raises prosperity; the making's reading of
   the raw roster.
+
+## ON THE LIST TO FIX AFTERWARDS: THE TWO WRITERS THAT DRAW (the chair's ruling of 17:10 UTC: written plainly; not re-run; the cure is a successor's, measure first)
+
+- THE PRESSURE SENTENCE (`narrativeGenerator.js :: generatePressureSentence`, a drawn row): 2 towns keep the row the
+  pool itself refuses under a legitimacy crisis, "The settlement is loyal.": c24-town-168 (natural) and
+  pl-wartime-town-1, both Contested 36 to Legitimacy Crisis 26. A third (c24-town-961) keeps a row that has the
+  governing body report the settlement loyal, which is a report and not the pool's refused row.
+- THE CRISIS CAST (`domain/crisis/crisisCast.js`, step `resolveCrisisCast`; it draws when it mints): of the towns the
+  pass carries from Tolerated to Contested, 7 keep the absence "legitimacy is not contested" (for one, c24-town-772) and
+  23 keep the seat's reason "holds the seat" where the twin "holds the seat, and the right to it is already in dispute"
+  is now true (for one, c24-city-124).
+- THE PEOPLE'S CONDITIONS (`npcStructure.js`): draw-free but not idempotent; 134 moved towns keep an earlier condition key;
+  none keeps a calm line. Not re-run.
 
 ## THE CALL IN THE MAKING: WHAT WAS TRIED (not pushed)
 
@@ -230,9 +276,7 @@ POWER LAW 2 holds the lane. A successor on another account starts here alone.
    the STOPs it met (two writers that draw; and the call's reds that are not a stored figure of legitimacy: in
    `legitimacyDefenseReconcile.test.js` and `voicePlan.test.js`). Read the chair's ruling on them in its file before
    the call is built.
-4. DONE: 3a (`65f7857ae`) and 3b. NEXT, one commit each, in this order: (4) the call in the making: one line in `generateSettlementPipeline.js` after
-   `settleSeatHolderToRecord(` and before `withConflictRelations(`, with the law's case from `rulerPlaceLaw.test.js.txt`
-   (its third test re-aimed: `withConflictRelations(` AFTER the call); then the tail re-running the draw-free writers
+4. DONE: 3a (`65f7857ae`), 3b (`2c56fb504`), 4 (the call). NEXT, one commit each: the tail re-running the draw-free writers
    of the census (#2, #3, #4's twin, #6, #7 lifted to a function, #8, #9) where the word moved, handed in as seams so
    that TOWN SECOND 5 can call the same seam in Edit mode, one case each; (5) the precondition's case; (6) the printed
    row's label "Ruler's rank" in `src/pdf/lib/viewModel.js`. Pictures and goldens are listed for the owner, never

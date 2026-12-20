@@ -55,7 +55,7 @@ import { withRecordTroubleLaw } from '../domain/trouble/troubleLaw.js'; // K4-JO
 
 // Side-effect: registers all pipeline steps
 import './steps/index.js';
-import { takeAllegianceReceipts } from '../domain/people/allegiance.js';
+import { takeAllegianceReceipts } from '../domain/people/allegiance.js'; import { withRulerPlaceCut } from '../domain/factions/legitimacyPlace.js'; // POWER LAW (unit 3): the ruler's place cuts legitimacy once, after the last write of a share
 import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20) and E13b (G39): the regen's bound card lines and dealing lines
 
 /**
@@ -208,7 +208,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
-  // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
+  if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withRulerPlaceCut(finalCtx.settlement).powerStructure; // POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withConflictRelations(finalCtx.settlement.powerStructure, finalCtx.settlement.conflicts);
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
