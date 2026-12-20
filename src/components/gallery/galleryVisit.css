@@ -62,7 +62,7 @@
 .gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }
 .gv-comments__head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .gv-comments__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
-.gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
+.gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; /* FIXES 7, i-29: 14 px on a phone too (it was 13.6; 14 from 640 already) */ font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
 /* The owner's floors (Z-7 point 5 (c)): 14 px on a desk, from the house's line where the chrome's sizes turn. */
 @media (min-width: 640px) { .gv-comments__count { font-size: 0.875rem; } }
 .gv-comments__head .lk-act { margin-left: 0.6rem; }

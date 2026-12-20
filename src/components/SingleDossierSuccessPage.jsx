@@ -271,7 +271,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         {/* The page prints its own line by state, never an error's raw text (the strict pass, unit B, rows 186, 190). */}
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 420,
-          fontSize: FS.md, color: BODY, lineHeight: 1.55,
+          fontSize: FS['16'], color: BODY, lineHeight: 1.55,
         }}>
           Send support the session ID from your payment receipt.
         </p>

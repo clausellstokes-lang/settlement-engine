@@ -255,12 +255,17 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     <>
       {/* DS-POP-3 at `overview.populationDirection`: the direction of the roll, silent until the ring carries two readings. */}
       {populationLine&&<p className="lk-head__line lk-i">{populationLine}</p>}
-      {/* X-5 / T1-1: the culture scope phrase and who governs (governing name · stability). */}
-      {(scopeLine||governs)&&<p data-testid="overview-identity-line" className="lk-head__line">
-        {scopeLine}{scopeLine&&governs?' ':''}{governs&&<><span className="lk-head__label">{labelWords('Governed by')}</span>{governs}</>}
+      {/* X-5 / T1-1: the culture scope phrase and who governs (governing name · stability). "GOVERNED BY" ON A ROW OF ITS OWN
+          (FIXES 6, (GB); the owner's word of 2026-12-19, "Governed by should be in its own row"): the culture's sentence keeps its
+          row, and the governing line stands under it in the head's own line; drawing alone, the words as served. Its separating
+          dot ends the line before a fold and never begins one (FIXES 6, (T7)): the dot is held to the word before it. */}
+      {scopeLine&&<p data-testid="overview-identity-line" className="lk-head__line">{scopeLine}</p>}
+      {governs&&<p data-testid="overview-identity-governs" className="lk-head__line">
+        <span className="lk-head__label">{labelWords('Governed by')}</span>{governs.split(' · ').map((w, i) => <React.Fragment key={i}>{i > 0 && <><span className="lk-overview-dot">{' ·'}</span>{' '}</>}{w}</React.Fragment>)}
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
-      {hist.historicalCharacter&&<p className="lk-head__line lk-i">"{hist.historicalCharacter}"</p>}
+      {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
+      {hist.historicalCharacter&&<p className="lk-head__line lk-i">{`\u201C${hist.historicalCharacter}\u201D`}</p>}
       {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
     </>
   );

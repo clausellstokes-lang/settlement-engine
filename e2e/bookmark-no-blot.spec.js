@@ -3,7 +3,8 @@
  * ink blots at all", and the twenty-third chair's order of that hour). Inside the bookmark (its desk box `aside.lk-dr` and its phone
  * row `.lk-dr-frame .lk-sl-jump`) no element draws an ink blot: not at rest, not as the current section, not under the pointer (each
  * section link, "Pages" and each action pointed at in turn), at 1440 and on a phone; on a made draft, a saved page and its Sharing
- * page; and the current section link is drawn as any other (no visible mark: its weight and ink are another link's). A press
+ * page; and the current section link is in the names' ink, bold, as merge 20 draws it (FIXES 6, (BK4), the twenty-fourth chair's ruling
+ * of 00:48 UTC on 2026-12-20; it drew no visible mark under (BK3)), with no blot. A press
  * outside the bookmark keeps its blot under the pointer (a sub tab not chosen turns black, as before).
  * An ink blot here: a layer before or after an element, masked by an outline and painted in a colour (the papers of the box and of
  * the phone's menu are the bookmark's own grounds, not presses, and are not read).
@@ -45,13 +46,18 @@ async function noBlotInside(page, where) {
   await page.waitForTimeout(400);
   expect(await page.locator(`:is(${ROOTS}) a[aria-current]`).count(), `${where}: positive control: a current section link`).toBeGreaterThan(0);
   expect(await blots(page), `${where}: at rest`).toEqual([]);
-  // the current section gets no visible mark: drawn as another section link is (its weight and its ink)
+  // RE-AIMED BY FIXES 6, (BK4) (the twenty-fourth chair's ruling of 00:48 UTC on 2026-12-20): the current section link is in the names'
+  // ink, bold, as merge 20 draws it, and draws no blot (the blots are read above and under the pointer below); another link is not bold
   const look = await page.evaluate((roots) => {
     const list = document.querySelector(`:is(${roots}) .lk-sl-list`);
-    const of = (a) => { const s = getComputedStyle(a); return `${s.fontWeight} ${s.color}`; };
-    return { current: of(list.querySelector('a[aria-current]')), other: of(list.querySelector('li:not(.lk-sl-list__top) a:not([aria-current])')) };
+    const ink = getComputedStyle(list).getPropertyValue('--_ink').trim();
+    const probe = document.createElement('span'); probe.style.color = ink; list.appendChild(probe);
+    const names = getComputedStyle(probe).color; probe.remove();
+    const of = (a) => { const s = getComputedStyle(a); return { weight: s.fontWeight, color: s.color }; };
+    return { names, current: of(list.querySelector('a[aria-current]')), other: of(list.querySelector('li:not(.lk-sl-list__top) a:not([aria-current])')) };
   }, ROOTS);
-  expect(look.current, `${where}: the current section link drawn as another`).toBe(look.other);
+  expect(look.current, `${where}: the current section link in the names' ink, bold`).toEqual({ weight: '700', color: look.names });
+  expect(look.other.weight, `${where}: another section link is not bold (positive control)`).not.toBe('700');
   const presses = page.locator(`:is(${ROOTS}) :is(${PRESSES})`).filter({ visible: true });
   const n = await presses.count();
   expect(n, `${where}: positive control: presses in the bookmark`).toBeGreaterThan(2);

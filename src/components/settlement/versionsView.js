@@ -52,10 +52,10 @@ export function receiptLinesOf(settlement) {
   const review = judgments.filter(j => j?.status === 'needs_review');
   const needsReview = receipt.status === 'needs_review';
   const title = needsReview
-    ? 'Generation receipt: needs review'
+    ? 'Forge receipt: needs review'
     : receipt.status === 'coherent_with_authored_tensions'
-      ? 'Generation receipt: coherent, with authored tensions'
-      : 'Generation receipt: coherent';
+      ? 'Forge receipt: coherent, with authored tensions'
+      : 'Forge receipt: coherent';
   // The record stores the profile KEY; the settlement's identity carries its label.
   const profile = `culture ${settlement.culturalIdentity?.label || tokenCase(receipt.cultureProfile)} · themes ${tokenCase(receipt.contentProfile)}`;
   const counts = `${(receipt.checks || []).filter(item => item.status === 'pass').length}/${(receipt.checks || []).length} checks passed`

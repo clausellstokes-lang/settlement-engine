@@ -551,12 +551,12 @@
   },
   {
    "id": "ladder-legitimacy",
-   "term": "Public Legitimacy",
+   "term": "Public legitimacy",
    "section": "powers"
   },
   {
    "id": "ladder-capture",
-   "term": "Criminal Capture",
+   "term": "Criminal capture",
    "section": "powers"
   },
   {
@@ -566,12 +566,12 @@
   },
   {
    "id": "ladder-magic-level",
-   "term": "Magic Level",
+   "term": "Magic level",
    "section": "magic-and-religion"
   },
   {
    "id": "ladder-magic-legality",
-   "term": "Magic Legality",
+   "term": "Magic legality",
    "section": "magic-and-religion"
   },
   {

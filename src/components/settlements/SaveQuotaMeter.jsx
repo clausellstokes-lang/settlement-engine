@@ -96,11 +96,11 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
             Save up to {FREE_SAVE_LIMIT} settlements with <strong style={{ color: INK }}>a free account</strong>.
           </span>
         ) : isPremium ? (
-          <span data-testid="quota-label" style={{ color: BODY }}>
+          <span data-testid="quota-label" style={{ color: BODY, fontSize: FS['14'] }}>
             <strong style={{ color: INK }}>Unlimited saved settlements</strong>{!livingWorldWithheld && ' · the living world is unlocked.'}
           </span>
         ) : (
-          <span data-testid="quota-label" style={{ color: BODY }}>
+          <span data-testid="quota-label" style={{ color: BODY, fontSize: FS['14'] }}>
             {roomLine(used, max, tier, (w) => <strong key="room" style={{ color: INK }}>{w}</strong>)}
           </span>
         )}

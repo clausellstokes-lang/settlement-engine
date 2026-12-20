@@ -46,11 +46,19 @@ import './dossierBar.css';
  * that tab by the host's `openTab`)
  * and `maker` (unit (53): `{ name, mark }`, the maker's public name and the host's picture, at the right end over `end`).
  * Every other host hands none, and the bar is as it was.
+ * THE BAR SIMPLIFIED AND SHORTENED (FIXES 6, (BB); the owner's words of 2026-12-19, "keep the black on the phone and desktop just
+ * simplify it shorten it", "Remove the raw in the black", "In the black have a "last updated""): on every page but a Gallery
+ * visitor's (which keeps its words, its rows and its height) the bar is ONE ROW: the name and the seal (drawn at 30 px, from 38),
+ * then the threat's and the stress's clerk's words, and on the maker's own page the narrative's state where it stands ("Narrated";
+ * "Raw" is printed no more), the phase's chip and the count of hand edits; the choice of view at the row's right on a narrated
+ * town. The kind, the population and the route are the sheet head's, under the bar. On the maker's own saved page alone (the
+ * band's gate, no visitor's facts, no preview's word) the row's right end prints "Last updated" and the day the host hands as
+ * words (`updated`, the Library card's date in the Gallery's form, galleryUtils.js :: formatDate); no other page prints it.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0, chip = null, visit = null, word = null }) {
+  narrated = null, editedCount = 0, chip = null, visit = null, word = null, updated = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -92,13 +100,14 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           : <a key={key} className="lk-db__endlink" href={`#sf-panel-${e.tab}`} onClick={(ev) => { ev.preventDefault(); visit?.openTab?.(e.tab); }}>{e.words}</a>];
     })}</span>
   );
-  const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />;
+  const row = !visit; // THE ONE ROW (FIXES 6, (BB)): every bar but a Gallery visitor's
+  const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: row ? 30 : 38 }) }} />;
   // THE NAME FIRST ON THE DARK, THE SEAL AT ITS RIGHT (the owner's words of 2026-12-15; X-2 point 3 (a)): where no name is printed
   // the seal stands where it stood, first.
   return (
     <div className="lk-db" data-dark-bar="">
       {!named && seal}
-      <div className={choice ? 'lk-db__id lk-db__id--wide' : 'lk-db__id'}>
+      <div className={['lk-db__id', choice && 'lk-db__id--wide', row && 'lk-db__id--row'].filter(Boolean).join(' ')}>
         {(named || choice) && (
           <div className="lk-db__nameline">
             {named && <div className="lk-db__name">{name}</div>}
@@ -113,20 +122,20 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           </div>
         )}
         <div className="lk-db__facts">
-          <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>
-          {settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
+          {/* the kind, the population and the route: a Gallery visitor's bar alone (FIXES 6, (BB): the sheet head prints them) */}
+          {!row && <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>}
+          {!row && settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
           {dot(route && seen.pop)}
           {/* A GALLERY VISITOR'S BAR (the chair's order of 09:32 UTC on 2026-12-16): one line in one face and one case, in the sheet's
               own words: the road as the sheet names it, then the host's facts (the terrain), then the war's words, in the line's case */}
-          {route && <span>{visit ? sheetWord(route.replace(/_/g, ' ')) : displayLabel('tradeRouteAccess', route)}</span>}
+          {!row && route && <span>{visit ? sheetWord(route.replace(/_/g, ' ')) : displayLabel('tradeRouteAccess', route)}</span>}
           {visit && visit.facts?.map((f, i) => [dot(i > 0 || seen.pop || route, `d-${f}`), <span key={f}>{f}</span>])}
           {dot(seen.threat && (seen.pop || route || (visit && visit.facts?.length > 0)))}
           {seen.threat && (visit ? <span>{sheetWord(threatDisplay(threat)?.label || threat)}</span> : <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>)}
           {dot(stressObj && (seen.pop || route || seen.threat || (visit && visit.facts?.length > 0)))}
           {stressObj && (visit ? <span>{sheetWord(stressObj.label)}</span> : <ClerksWord>{stressObj.label}</ClerksWord>)}
-          {band && !choice && narrated != null && (
-            <span title={narrated ? 'Narrative added' : 'No narrative'}>{t(`state.badges.${narrated ? 'narrated' : 'raw'}`)}</span>
-          )}
+          {/* the narrative's state where it stands; "Raw" is printed no more (the owner's word: "Remove the raw in the black") */}
+          {band && !choice && narrated && <span title="Narrative added">{t('state.badges.narrated')}</span>}
           {band && chip}
           {band && editedCount > 0 && (
             <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
@@ -140,6 +149,9 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {ends.length > 0 && endLine}
         </div>
       ) : (ends.length > 0 && endLine)}
+      {/* LAST UPDATED (FIXES 6, (BB)): the maker's own saved page alone, at the row's right end in the visitor's end's letters; on a
+          phone, where the row cannot hold it, it folds whole under the row at its left (a flex item at its own width: never cut) */}
+      {row && band && !word && updated && <span className="lk-db__end lk-db__updated">{`Last updated ${updated}`}</span>}
       {/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word, in the name's letters and the bar's ink; a word and no control */}
       {word && <span className="lk-db__word">{word}</span>}
     </div>

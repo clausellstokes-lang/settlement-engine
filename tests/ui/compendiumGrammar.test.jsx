@@ -520,7 +520,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const L = (id) => CD.bandLadders.find((l) => l.id === id);
   const CARDS = ['Magic as Economic Buffer', 'Magic Suppression', 'Arcane-Criminal Ecosystem', 'Religion & Governance', 'Magic & Faith Unified'];
-  const CLASSES = ['Deity axes', 'Pantheon Rank', 'Magic', 'Magic Level', 'Magic Legality', 'Cultures'];
+  const CLASSES = ['Deity axes', 'Pantheon Rank', 'Magic', 'Magic level', 'Magic legality', 'Cultures'];
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
   const names = (h) => rowsUnder(h).map((li) => li.querySelector('.cx-name').textContent);
 

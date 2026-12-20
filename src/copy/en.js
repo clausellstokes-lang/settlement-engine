@@ -992,7 +992,7 @@ export const en = Object.freeze({
   notFound: {
     title:     'Page not found',
     body:      'The page you’re looking for can’t be found. Check the address and try again.',
-    toHome:    'Go to Home',
+    toHome:    'Go to home',
     toGallery: 'Browse the Gallery',
   },
 

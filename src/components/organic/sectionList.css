@@ -33,9 +33,10 @@
   color: var(--_ink-body); text-decoration: none;
 }
 .lk-sl-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
-/* R4 · the current entry carries `aria-current` and draws NO visible mark (FIXES 4, unit (BK3); the owner's word of about 18:02 UTC on
-   2026-12-19, "no bookmark ink blots at all", and the twenty-third chair's order: "The current section gets NO visible mark"); it was
-   the names' ink, bold. */
+/* R4 · the current entry: the names' ink, bold, as merge 20 draws it (FIXES 6, (BK4); the twenty-fourth chair's ruling of 00:48 UTC on
+   2026-12-20: the owner's word "no bookmark ink blots at all" asked no blot, and the mark of where the reader is comes back; no blot
+   comes back with it (styles/blot.css keeps every press inside the bookmark without one). */
+.lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
 /* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
 .lk-sl-jump {

@@ -57,6 +57,7 @@ import { TOWNS } from '../../src/components/organic/samples/look/townWords.js';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { TIER_LABELS } from '../../src/components/new/design.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
+import { displayLabel } from '../../src/domain/display/humanizeEngineTokens.js';
 import { FACE_STATES, pagesOf, figuresOf, figureOrderFaults, carriedBy, attributeFaults, trackReads, readFaults, supabaseStub } from './lookPatternGuard.js';
 
 /** The build the stub stands for: a configured one (its `isConfigured`), as every visitor's face is served. */
@@ -183,17 +184,48 @@ const controlsOf = (c) => [...c.querySelectorAll(CONTROL)].map((el) => el.outerH
  *  - THE CHIPS AS CLERK'S WORDS (E-40 point 3; E-54 point 4 (c)): the threat and the stress are the kit's clerk's word;
  *    the words are the live chips' own, so no word moves: a departure of drawing only, held by the attributes' constants.
  * THE SEAL is drawn wherever the live row draws it (E-54 point 4 (b)) and is no departure.
+ *  - THE BAR SIMPLIFIED (FIXES 6, (BB); the owner's words of 2026-12-19, "keep the black on the phone and desktop just simplify it
+ *    shorten it"): on every bar but a Gallery visitor's the kind (with the dot after it), the population (its words and its figure)
+ *    and the route are not printed, the sheet head under the bar printing them. RE-AIMED with this note: the live row's words for
+ *    them are taken out of what the part is read against, and every other word, figure, attribute and read is held as before; the
+ *    positive side (they are not in the bar, the name and the chip are) is tests/ui/dossierBarOneRow.test.jsx. The seal is drawn
+ *    at 30 px there (from 38, to hold the row's height): its two sizes are the bar's own constants.
  */
 const nameHidden = (rec, hostTitle) => hostTitle != null && hostTitle === rec.name;
 const NAME_ONCE = { what: 'the name by the words', ruling: 'E-40 point 3 (c); E-54 point 4 (a)',
   apply: (f, ctx) => (ctx.hidden ? f.slice((String(ctx.name ?? '').match(/\d(?:[\d,.]*\d)?/g) || []).length) : f) };
+const FIGURES = (s) => String(s ?? '').match(/\d(?:[\d,.]*\d)?/g) || [];
+const tierWord = (rec) => TIER_LABELS[rec.tier] || rec.tier;
+/** The live row's words the simplified bar does not print (each taken out once, the kind with its dot after it). */
+const barShort = (live, rec) => {
+  const drop = [tierWord(rec), rec.population != null ? 'population ' + formatCount(rec.population) : null,
+    rec.config?.tradeRouteAccess ? displayLabel('tradeRouteAccess', rec.config.tradeRouteAccess) : null].filter((w) => w != null);
+  const out = [];
+  for (let i = 0; i < live.length; i++) {
+    const at = drop.indexOf(live[i]);
+    if (at < 0) { out.push(live[i]); continue; }
+    if (at === 0 && live[i + 1] === '·') i++;
+    drop[at] = null;
+  }
+  return out;
+};
+/** The population's figure, taken out once after the name's own figures (where the name is printed). */
+const BAR_SHORT = { what: 'the bar simplified', ruling: 'FIXES 6, (BB); the owner\'s words of 2026-12-19',
+  apply: (f, ctx) => {
+    const pop = ctx.pop == null ? [] : FIGURES(formatCount(ctx.pop));
+    let want = [...f];
+    for (const fig of pop) { const at = want.indexOf(fig, ctx.hidden ? 0 : FIGURES(ctx.name).length); if (at >= 0) want = [...want.slice(0, at), ...want.slice(at + 1)]; }
+    return want;
+  } };
 const pendingWords = (live, rec, hostTitle) => {
   if (!nameHidden(rec, hostTitle)) return live;
   const at = live.indexOf(String(rec.name).replace(/\s+/g, ' ').trim());
   return at === 0 ? live.slice(1) : live; // the name is the row's first words; elsewhere it is not the pending line's
 };
 /** The part's own constants: its class names (the kit's prefix). Every other attribute is read against the live row. */
-const constant = (name, value) => name === 'class' && value.split(' ').every((c) => c.startsWith('lk-'));
+const constant = (name, value, tag) => (name === 'class' && value.split(' ').every((c) => c.startsWith('lk-')))
+  // THE SEAL AT 30 PX IN THE ONE ROW (FIXES 6, (BB) (d)): its drawing's size, the bar's own (the live row draws it at 38)
+  || (/^svg$/i.test(String(tag)) && (name === 'width' || name === 'height') && value === '30');
 /**
  * THE PENDING LIST, THE OWNER'S FACE (the measure's lines, LOOK FRAME 4's STATE, unit C2; E-51 point 3 (d); E-58 point 4
  * (c); E-70 point 4 (b)), nothing else:
@@ -207,7 +239,7 @@ const constant = (name, value) => name === 'class' && value.split(' ').every((c)
  */
 /** The kit's verb draws through the app's own button (Devices.jsx :: Verb), which carries its two classes of its own. */
 const VERB_CLASSES = new Set(['oc-m-press', 'sf-btn']);
-const ownerConstant = (name, value, tag) => constant(name, value)
+const ownerConstant = (name, value, tag) => constant(name, value, tag)
   || (name === 'class' && tag === 'BUTTON' && value.split(' ').every((c) => c.startsWith('lk-') || VERB_CLASSES.has(c)))
   || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
   || (name === 'role' && value === 'group') || (name === 'aria-label' && CHOICE_WORDS.includes(value)); // its one group, named by the view shown
@@ -250,10 +282,10 @@ async function faultsOf(rec, hostTitle, playerView = true) {
   const pt = trackReads(rec);
   const part = (await mount(visitorPart(P, pt.record, hostTitle, playerView))).container;
   const faults = [];
-  const want = pendingWords(wordsOf(live), rec, hostTitle);
+  const want = barShort(pendingWords(wordsOf(live), rec, hostTitle), rec);
   const got = wordsOf(part);
   if (JSON.stringify(want) !== JSON.stringify(got)) faults.push(`words: live ${JSON.stringify(want)}, part ${JSON.stringify(got)}`);
-  faults.push(...figureOrderFaults(figuresOf(live, false), figuresOf(part, false), [NAME_ONCE], { hidden: nameHidden(rec, hostTitle), name: rec.name }));
+  faults.push(...figureOrderFaults(figuresOf(live, false), figuresOf(part, false), [NAME_ONCE, BAR_SHORT], { hidden: nameHidden(rec, hostTitle), name: rec.name, pop: rec.population }));
   faults.push(...attributeFaults(carriedBy(live), part, constant));
   faults.push(...readFaults(lt.fields, pt.fields));
   const liveControls = controlsOf(live);
@@ -300,14 +332,14 @@ async function ownerFaults(rec, over = {}) {
     'the five steps': [band ? wordsOf(band.querySelector('ol')) : [], flat([...part.querySelectorAll('ol')])],
     'the current step': [band ? flat([...band.querySelectorAll('[aria-current="step"]')]) : [], flat([...part.querySelectorAll('[aria-current="step"]')])],
     'the choice': [toggled ? CHOICE_WORDS : [], flat([...part.querySelectorAll('.lk-db__choice')])],
-    'the bar': [wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
+    'the bar': [barShort(wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])), rec), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
   };
   for (const [run, [want, got]] of Object.entries(runs)) if (JSON.stringify(want) !== JSON.stringify(got)) faults.push(`${run}: live ${JSON.stringify(want)}, part ${JSON.stringify(got)}`);
   const all = wordsOf(part);
   for (const w of slotWords.filter((x) => !TOGGLE_WORDS.includes(x))) if (all.includes(w)) faults.push(`the rail's words in the bar: "${w}"`);
   const liveFigures = [...figuresOf(less(live, ['[data-live-band]', '[data-live-slot]']), false), ...(band ? figuresOf(band.querySelector('ol'), false) : [])];
   const partFigures = [...figuresOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']), false), ...[...part.querySelectorAll('ol')].flatMap((e) => figuresOf(e, false))];
-  faults.push(...figureOrderFaults(liveFigures, partFigures));
+  faults.push(...figureOrderFaults(liveFigures, partFigures, [BAR_SHORT], { hidden: false, name: rec.name, pop: rec.population }));
   faults.push(...attributeFaults(carriedBy(live), part, ownerConstant));
   faults.push(...readFaults(lt.fields, pt.fields));
   const controls = controlsOf(part).length;
@@ -334,7 +366,9 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       // a Gallery visitor's page: the listing's facts its card printed (GALLERY VISITOR 1, X-5 point 2 (b); signed by the seat, N-96)
       'visit',
       // the maker's preview: its one word (EDIT PAGE 6, unit (V3); signed by the seat, N-96)
-      'word']);
+      'word',
+      // the maker's own saved page: the day of "Last updated", handed as words (FIXES 6, (BB); signed by the seat, N-96)
+      'updated']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
     expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, editedCount = 0, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);

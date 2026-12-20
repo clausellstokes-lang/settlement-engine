@@ -121,7 +121,7 @@ export default function NotesTab({ saveId, notes, section }) {
             labelledBy="notes-ai"
             value={aiGuidance}
             onChange={e => setAiGuidance(e.target.value)}
-            placeholder="How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt..."
+            placeholder="How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt…"
             grow
             maxLength={AI_GUIDANCE_MAX}
           />

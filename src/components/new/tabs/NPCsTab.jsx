@@ -28,6 +28,8 @@ import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf, uniqueIndexOf
 import PartMarks, { FieldWords, SecretEye, useFieldStands } from '../../editKit/PartMarks.jsx';
 import { galleryMemberKey } from '../../../domain/display/publicSafe.js';
 import { cardPartAddress } from '../../../domain/editKit/partFields.js';
+/** The separating dot of a person's parts line, held to the word before it (FIXES 6, (T7b)): it reads ' · ' as before. */
+const PARTS_DOT = <><span className="lk-people-dot">{' ·'}</span>{' '}</>;
 
 /**
  * NPCsTab.jsx: THE PEOPLE TAB, REBUILT IN THE ORGANIC KIT (LOOK PEOPLE 2, 2026-12-12; switched in place by TABS SWITCH A 1 on
@@ -145,10 +147,12 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
         {c.cardLineTail || ownWords ? (
           <span className="lk-people-parts">
             {c.nativeRole}
-            {c.showRoleArchetype ? `${c.nativeRole ? ' · ' : ''}${c.roleArchetype} archetype` : ''}
-            {c.cardLineTail && ownWords ? ' · ' : ''}
+            {/* NO LINE BEGINS WITH THE SEPARATING DOT (FIXES 6, (T7b); the owner's word of 2026-12-19, "Do fix 7"): each dot is a run of its
+                own held to the word before it (PARTS_DOT), the line folding after the plain space that follows it; the words as before */}
+            {c.showRoleArchetype ? <>{c.nativeRole ? PARTS_DOT : ''}{`${c.roleArchetype} archetype`}</> : ''}
+            {c.cardLineTail && ownWords ? PARTS_DOT : ''}
             {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} /></span>}
-            {c.cardDoor && c.cardPowerTail ? ' · ' : ''}
+            {c.cardDoor && c.cardPowerTail ? PARTS_DOT : ''}
             {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail}</span>}
           </span>
         ) : null}
