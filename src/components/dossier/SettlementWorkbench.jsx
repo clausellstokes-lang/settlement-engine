@@ -229,7 +229,6 @@ function EntityInspector({ readOnly = false }) {
   const mobile = useIsMobile();
   const focusedEntity = useStore(state => state.focusedEntity);
   const clearFocusedEntity = useStore(state => state.clearFocusedEntity);
-  const setEditMode = useStore(state => state.setEditMode);
   const { index, navigateToEntity } = useDossierEntities();
   const entry = focusedEntity?.id ? index?.resolve?.(focusedEntity.id) : null;
   const why = useMemo(() => recordedWhy(entry), [entry]);
@@ -252,10 +251,6 @@ function EntityInspector({ readOnly = false }) {
 
   const label = entry.currentName || entry.label || 'Selected item';
   const interactive = entry?.identity?.interactive !== false;
-  const beginAuthoring = () => {
-    setEditMode?.(true);
-    navigateToEntity?.(entry.id);
-  };
   // The × and Escape now take the same road: clear the focused entity, and let the
   // shared hook hand focus back to whatever opened the inspector.
   const closeInspector = () => { clearFocusedEntity?.(); };
@@ -397,11 +392,8 @@ function EntityInspector({ readOnly = false }) {
               <Button variant="secondary" size="sm" onClick={() => navigateToEntity?.(entry.id)}>
                 Show in dossier
               </Button>
-              {!readOnly && !mobile && entry.type === 'npc' && (
-                <Button variant="primary" size="sm" onClick={beginAuthoring}>
-                  Edit NPC details
-                </Button>
-              )}
+              {/* "Edit NPC details" LEFT WITH THE OLD PAID EDITOR (EDITOR OUT 1; the chair's ruling of 14:02 UTC on 2026-12-20): it
+                  turned that editor on; no road is built in its place. */}
             </div>
           ) : (
             <p

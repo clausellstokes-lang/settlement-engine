@@ -109,7 +109,9 @@ export function useNextActionRailHandlers({
 
   const railHandlers = {
     onCanonize: (canEdit && phase !== 'canon') ? requestCanonize : undefined,
-    onApplyEvent: canEdit ? enterEditAndComposeEvent : undefined,
+    // THE OLD PAID EDITOR LEFT THE SITE (EDITOR OUT 1; the chair's ruling of 14:02 UTC on 2026-12-20): no rung enters it, so a town
+    // marked canon draws no "Apply an event" and no line "Full editor" is handed a press.
+    onApplyEvent: undefined,
     // Narration (first-narrate + regenerate) rides `canNarrate`, NOT `canEdit`:
     // it is a paid, edit-mode-free action, so a signed-in free owner sees it too
     // (the runNarrate pricing moment handles credits / the purchase prompt).
@@ -123,7 +125,7 @@ export function useNextActionRailHandlers({
     onPlaceOnMap: doorClosed(DOOR.REALM) ? undefined : () => navigate('realm'),
     // Edit: premium → toggle edit mode; free → the upgrade prompt (the rung shows
     // "Edit (Premium)" via NextActionRail's canEdit branch).
-    onEdit: canEdit ? toggleEditMode : (setPurchaseModalOpen ? () => setPurchaseModalOpen(true) : undefined),
+    onEdit: undefined,
     // Relocated header verbs — Session Mode / Export Image / Share to Gallery.
     onSessionMode: openSessionMode || undefined,
     onExportImage: exportImage || undefined,

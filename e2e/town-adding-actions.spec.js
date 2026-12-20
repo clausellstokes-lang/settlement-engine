@@ -78,7 +78,10 @@ for (const viewport of [DESK, TABLET]) {
       await open(page, id);
       if (editMode) {
         await page.evaluate(() => window.__store.getState().setEditMode(true));
-        await expect((await actions(page)).getByRole('button', { name: /^Stop Editing$/ }), 'positive control: Edit mode on').toBeVisible({ timeout: 10_000 });
+        await expect.poll(() => page.evaluate(() => window.__store.getState().editMode), 'positive control: the bit is set by force').toBe(true);
+        // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
+        // EDITOR OUT 1): old, the bit on drew the old editor's Stop Editing; new, it draws none.
+        await expect(page.getByRole('button', { name: /^Stop Editing$/ }), 'no Stop Editing').toHaveCount(0);
       }
       for (const [group, tabId, kind, words, heading] of PAGES) {
         expect(await openTab(page, group, tabId), `${tabId} listed`).toBe(true);
@@ -88,8 +91,10 @@ for (const viewport of [DESK, TABLET]) {
         // the line is added to the actions that stand there: in Edit mode its verbs stand above it (Stop Editing first); in read mode,
         // while purchases are closed, every rung is hidden (DossierRail.jsx :: hideNotYetUsable) and the line stands alone
         if (editMode) {
-          expect(count, `${tabId}: the line is added to the actions that stand there`).toBeGreaterThan(1);
-          await expect(lines.first().locator('.lk-act__press')).toHaveText('Stop Editing');
+        // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
+        // EDITOR OUT 1): old, in the old editor its verbs stood above the line (Stop Editing first);
+          // new, the bit set by force, the line stands as on the read face: no Stop Editing among the actions.
+          await expect(box.getByRole('button', { name: /^Stop Editing$/ }), `${tabId}: no Stop Editing`).toHaveCount(0);
         }
         const last = lines.nth(count - 1);
         await expect(last.locator(`[data-town-add="${kind}"]`), `${tabId}: last among the actions`).toBeVisible();

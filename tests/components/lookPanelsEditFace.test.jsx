@@ -85,37 +85,25 @@ async function mountEditFace({ linking = false, network = [NEIGHBOUR] } = {}) {
 }
 
 describe("the neighbour's link and the neighbour network on the edit face, in the new look", () => {
-  test('the link is a verb of the kit on a page of the kit; its words kept; a press toggles it', async () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
+  // old, with the store's bit on the link stood as a verb of the kit on a page of the kit and a press toggled it; new, with the bit set
+  // by force the page draws no link at all and nothing calls the toggle.
+  test('the link is drawn no more, the store\'s bit set by force', async () => {
     const { view, props } = await mountEditFace();
-    // RE-AIMED (CURES AFTER 14, the merger's item (26), by the one list's rule: the site's spelling is the Compendium's
-    // title's, "Neighbors"; the control's label and the Guide's quote of it changed together): was /Link a Neighbouring Settlement/.
-    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    const toggle = view.getByRole('button', { name: /Link a Neighbouring Settlement/ });
-    expect(toggle.getAttribute('aria-pressed')).toBe('false');
-    expect(toggle.textContent).toContain('Connect to another saved settlement');
-    expect(toggle.classList.contains('lk-verb'), 'a verb of the kit').toBe(true);
-    const page = toggle.closest('.lk-page');
-    expect(page, 'on a page of the kit').not.toBeNull();
-    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
-    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
-    fireEvent.click(toggle);
-    expect(props.setLinking).toHaveBeenCalled();
+    expect(view.queryByRole('button', { name: /Link a Neighbouring Settlement/ })).toBeNull();
+    expect(view.container.textContent).not.toMatch(/Connect to another saved settlement/);
+    expect(props.setLinking).not.toHaveBeenCalled();
   });
 
-  test("the network: the kit's section head, each neighbour its name and relationship, the remove a verb in words", async () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
+  // old, the network stood under its section head, each neighbour named, with "Remove"; new, with the bit set by force the page draws
+  // no network, no neighbour's name and no "Remove".
+  test("the network is drawn no more, the store's bit set by force", async () => {
     const { view, props } = await mountEditFace();
-    const head = [...view.container.querySelectorAll('h2.lk-sechead__text')].find((h) => /Neighbour network/.test(h.textContent));
-    expect(head && head.textContent).toBe('Neighbour network (1)');
-    const page = head.closest('.lk-page');
-    expect(page.textContent).toContain('Hillcrest');
-    expect(page.textContent).toContain('trade partner');
-    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
-    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
-    expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
-    const remove = within(page).getByRole('button', { name: 'Remove link' });
-    expect(remove.textContent.trim(), 'the shortest plain word its spoken name begins with (T-42 point 4 (c))').toBe('Remove');
-    fireEvent.click(remove);
-    expect(props.removeNeighbour).toHaveBeenCalledWith(0);
+    expect([...view.container.querySelectorAll('h2.lk-sechead__text')].filter((h) => /Neighbour network/i.test(h.textContent))).toEqual([]);
+    expect(view.container.textContent).not.toMatch(/Hillcrest/);
+    expect(view.queryByRole('button', { name: 'Remove link' })).toBeNull();
+    expect(props.removeNeighbour).not.toHaveBeenCalled();
   });
 });
 
@@ -166,6 +154,9 @@ describe("the slip of a printed file's error on the saved page, in the new look"
         expect(line.classList.contains('lk-edit-alert'), 'the rubric ink, by class').toBe(true);
         expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
         expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
+        // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20, EDITOR OUT 1): old, on the edit
+        // face the slip stood among the stack; new, the bit set by force, the slip stands alone and nothing of the stack is drawn.
+        expect(view.container.textContent).not.toMatch(/Link a Neighbouring Settlement|Neighbour network/i);
       } finally { exportRun.on = false; storeState.editMode = true; delete storeState.canExport; }
     });
   }
