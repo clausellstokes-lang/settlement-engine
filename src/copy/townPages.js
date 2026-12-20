@@ -76,7 +76,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   goalShortPart: 'Goal, this season',
   goalLongPart: 'Goal, in life',
-  reroll: 'Reroll',
+  regenerate: 'Regenerate', // the die's spoken name begins with the house word (TOWN SECOND 2, STEP 4)
 });
 
 /** The dossier page a part of the record is shown on, by the part's name and the page's own name on the bookmark; a part with

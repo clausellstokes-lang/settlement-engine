@@ -22,7 +22,8 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 | STEP 3 (TP-P) | none | STOPPED by TOWN SECOND 1; RULED (R3: way (a)); built again by TOWN SECOND 2 after R1 and R2 |
 | TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | `6c8999da271513a3381a80c7915933708190d378`, STATE `02c5f675495c7f8657c321fdf7936db87b887514` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | page `7e0c78b1aea7be04638ffb8c126d4c13e51e6db4`, security `fb92b5463cc5ab67f6572afb1d3c4e28b230d2b4` | PUSHED; sent to the chair |
-| TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374` | PUSHED |
+| TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374391e27908a169a940702a2500d6e03a` | PUSHED; sent to the chair |
+| TOWN SECOND 2, STEP 4 (i): the die on a person's page | see the STEP 4 section | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -253,6 +254,16 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - NEW WORDS: "Find an institution", "Find a trade good" (labels); "Search institutions, e.g. blacksmith", "Search trade goods, e.g.
   salt" (temporary text); "Nothing found.".
 
+## TOWN SECOND 2, STEP 4 (TD), PART (i): THE DIE ON A PERSON'S PAGE, BUILT
+
+- `TownPersonPage.jsx :: roll(...)`: the button "Reroll" under each rolling part is gone; `DieMark` stands in the same row as the
+  part's line (`.tp-namerow`), spoken "Regenerate" and the part's heading in lower case ("Regenerate name", "Regenerate
+  temperament", "Regenerate flaw", ...), its press `reroll(key)` as the button's. `W.reroll` left the copy; `W.regenerate` added.
+- NEW `tests/ui/townPagesPersonDice.test.jsx` (1): RED FIRST on `a5394610` (the word "Reroll" printed). GREEN. PLANT: the die's
+  press emptied reds it; sha256 equal.
+- THE SET BY NAME (59 files): 759 of 759 green.
+- NOT YET: parts (ii) and (iii) (`NPCsTab.jsx` line 255, `HistoryTab.jsx` line 234) in a commit of their own; T8.
+
 ## FOR THE LIST TO FIX AFTERWARDS (R6; TOWN SECOND 2 repairs neither)
 
 - The weight's guard Q1 (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken
@@ -315,7 +326,8 @@ TOWN SECOND 2 (seated about 06:08 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one server on 5173).
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5 (this STATE's
    sections).
-4. NEXT, IN THE CHAIR'S ORDER (R7): (4) STEP 4 WITH T8, NOT STARTED. THE MEASURE (TOWN SECOND 2, at 07:50 UTC): the rolling
+4. NEXT, IN THE CHAIR'S ORDER (R7): (4) STEP 4 WITH T8: PART (i) BUILT AND PUSHED (its section above); (ii), (iii) and T8 NOT
+   STARTED. THE MEASURE (TOWN SECOND 2, at 07:50 UTC): the rolling
    control stands in THREE places on a settlement's pages: (i) `src/components/townPages/TownPersonPage.jsx` line 342, inside
    `roll(...)`: a "Reroll" button (`W.reroll`) under each part with options (name, temperament, flaw, goal-short, goal-long,
    secret, presentation, hook, tie): it becomes `DieMark` (`src/components/townPages/DieMark.jsx`, built in STEP 3) standing in

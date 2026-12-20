@@ -302,7 +302,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
         onBlur={commit} />
     );
   };
-  /** One part: its line (the tie: who stands now), then each option to pick, then Reroll. */
+  /** One part: its line (the tie: who stands now) with its die in the same row, then each option to pick. */
   const roll = (key, sub, labelId) => {
     const listed = lists[key];
     const words = (option) => (key === 'tie' ? nameOf(option) : option);
@@ -322,7 +322,15 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     return (
       <div key={key} className="tp-part" data-town-part={key}>
         {sub && <p className="tp-changes__label" id={ownId}>{sub}</p>}
-        {key === 'tie' ? (standing && <p className="tp-name tp-current">{standing}</p>) : line(key, ownId, standing, bound)}
+        {/* THE DIE IN THE PART'S OWN ROW (TOWN SECOND 2, STEP 4; the owner's order of 03:29 UTC on 2026-12-20): in place of the button
+            "Reroll" under the part; spoken "Regenerate" and the part's heading; a press asks the part again, as the button did */}
+        <div className="tp-namerow">
+          {key === 'tie' ? (standing && <p className="tp-name tp-current">{standing}</p>) : line(key, ownId, standing, bound)}
+          {listed && (key === 'name' || options.length > 0) && (
+            <DieMark label={`${W.regenerate} ${String(PART_HEAD[partOf(key)[2] ? `${partOf(key)[1]}:${partOf(key)[2]}` : partOf(key)[1]] || '').toLowerCase()}`}
+              onPress={() => reroll(key)} disabled={working} />
+          )}
+        </div>
         {key !== 'name' && options.length > 0 && (
           <ul className="tp-roll" data-blot-set="">
             {options.map((option, i) => {
@@ -337,9 +345,6 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
               );
             })}
           </ul>
-        )}
-        {listed && (key === 'name' || options.length > 0) && (
-          <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => reroll(key)}>{W.reroll}</Button></p>
         )}
       </div>
     );
