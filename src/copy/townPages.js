@@ -61,6 +61,11 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   chooseRole: 'Choose a role',
   institution: 'Institution',
   none: 'None',
+  // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
+  // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
+  affiliation: 'Affiliation',
+  unaffiliated: 'Unaffiliated',
+  regenerateName: 'Regenerate name',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   goalShortPart: 'Goal, this season',
   goalLongPart: 'Goal, in life',

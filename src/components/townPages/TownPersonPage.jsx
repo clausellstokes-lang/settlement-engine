@@ -14,6 +14,11 @@ import { institutionDisplayNameShownIn } from '../../domain/display/institutionD
 import { personOf } from '../new/tabs/peopleView.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
+import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
+import { tokenCase } from '../../domain/display/labelCase.js';
+import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
+import { faceOfInstitution } from '../../data/institutionalCatalog.js';
+import DieMark from './DieMark.jsx';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -27,9 +32,13 @@ import './townPages.css';
  *
  * ONE PAGE, SEVERAL STEPS, ONE SAVE: each pick or ask is its own step through the working copy's door (nothing is stepped back
  * before a pick here); "What changes" shows every step's change; Save writes them all; Cancel throws them all away. A NEW
- * PERSON is the same page: Role and Institution (and the name, typed or asked) first, the add its first step, the attributes
- * after. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, Presentation, Hook, Tie,
- * Standing, Title (the last two read-only: the engine's working); a new person's Role and Institution join them; where the
+ * PERSON is the same page, IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name,
+ * typed or rolled by the die beside it; the affiliation, a pick alone, "Unaffiliated" first, then the town's standing houses
+ * grouped as the Institutions page groups them; the role, filtered to the house picked (its own face; every role unaffiliated)
+ * and further as one types, or typed; then the add, its first step, and the traits after it. A role a person already holds is
+ * offered as any other: the door takes a second holder (measured: no refusal for it), and the page never refuses what the door
+ * allows. The sections, by name only, are the bookmark's links: Name, Temperament, Goal, Secret, Presentation, Hook, Tie,
+ * Standing, Title (the last two read-only: the engine's working); a new person's Affiliation and Role join them; where the
  * person holds a constraint, its section links to the kit's editing page for that field, as the quill did, drawn only while no
  * step waits. The looks, the tell and the speech are never offered. Codes are never printed (copy/townPages.js).
  */
@@ -88,7 +97,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const fresh = kind === 'person';
   const [personKey, setPersonKey] = useState(/** @type {string | null} */ (fresh ? null : String(kind).slice('person:'.length)));
-  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number }} */ (null));
+  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number, names: (town: any, card: any) => string[] }} */ (null));
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
@@ -127,8 +136,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     let live = true;
     import('../../domain/density/densityCreateBoundary.js')
       .then((boundary) => boundary.loadGenerationLawPayloads())
-      .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js')]))
-      .then(([attributes, adding]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound }); })
+      .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js'), import('../../domain/townEdit/typedWords.js')]))
+      .then(([attributes, adding, words]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound, names: words.namePoolOf }); })
       .catch(() => { if (live) setOpenFault('door_unavailable'); });
     return () => { live = false; };
   }, []);
@@ -187,11 +196,21 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     setAsks((a) => ({ ...a, [key]: n + 1 }));
     return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(part ? { part } : {}), ask: n });
   };
-  /** The role's line as the change carries it: a role of the simulator's by its words, else the maker's own words. */
+  /** The role's line as the change carries it: a role of the simulator's (or the house's own face) by its words, else the maker's own words. */
   const roleChange = () => {
     const plain = role.trim().replace(/ {2,}/g, ' ');
-    const known = (domain?.roles || []).find((r) => r === plain || roleWords(r).toLowerCase() === plain.toLowerCase());
+    const known = [...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].find((r) => r === plain || roleWords(r).toLowerCase() === plain.toLowerCase());
     return known ? { role: known } : { role, roleTyped: true };
+  };
+  /** THE NAME'S DIE (a new person): the next of the town's free names (the simulator's pool, less the names the town carries). */
+  const [nameAsks, setNameAsks] = useState(0);
+  const rollName = () => {
+    if (!domain || !town) return;
+    const carried = new Set((Array.isArray(town.npcs) ? town.npcs : []).map((p) => p && p.name).filter(Boolean));
+    const free = domain.names(town, {}).filter((n) => !carried.has(n));
+    if (!free.length) return;
+    setTyped(free[nameAsks % free.length]);
+    setNameAsks(nameAsks + 1);
   };
   const add = async () => {
     const name = typed.trim();
@@ -336,7 +355,25 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const constraintSection = card && field && field.lead && !count && kit.owner && kit.hasPart(address) ? section('constraint', field.lead, (
     <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{editPartLine(field.lead)}</Button></p>
   )) : null;
-  const institutions = Array.isArray(base?.institutions) ? base.institutions.filter((i) => i && i.name) : [];
+  // THE AFFILIATION'S PICK: the town's standing houses, grouped as the Institutions page groups them (houses, then the fabric; each
+  // run by its printed category), "Unaffiliated" first
+  const houseGroups = useMemo(() => {
+    if (!base) return [];
+    const { houses, fabric } = housesAndFabricOf(base, 'owner');
+    /** @type {{ group: string, entries: any[] }[]} */
+    const out = [];
+    for (const entry of [...houses, ...fabric]) {
+      if (!entry?.inst?.name || !isLiveInstitution(entry.inst)) continue;
+      const group = entry.category ? tokenCase(entry.category) : '';
+      const last = out[out.length - 1];
+      if (last && last.group === group) last.entries.push(entry); else out.push({ group, entries: [entry] });
+    }
+    return out;
+  }, [base]);
+  // THE ROLE, FILTERED TO THE HOUSE PICKED: the house's own face where the catalogue gives it one; unaffiliated, every role
+  const house = institution && base ? (Array.isArray(base.institutions) ? base.institutions : []).find((i) => i && i.name === institution) || null : null;
+  const houseFace = house ? faceOfInstitution(house) : null;
+  const roleOptions = houseFace ? [houseFace] : (domain?.roles || []);
 
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
@@ -353,35 +390,43 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       ) : (
         <div className="tp-body">
           <div className="tp-list">
-            {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{(domain?.roles || []).includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || '')}</p> : (
-              <div className="tp-part" data-town-part="role">
-                <textarea className="tp-line-edit" rows={1} value={role} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
-                  onChange={(e) => setRole(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
-                <ul className="tp-roll tp-roll--roles" data-blot-set="">
-                  {(domain?.roles || []).filter((r) => !role.trim() || roleWords(r).toLowerCase().includes(role.trim().toLowerCase())).map((r) => (
-                    <li key={r} className="tp-item" data-town-choice={r}>
-                      <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={roleWords(r) === role} disabled={working} onClick={() => setRole(roleWords(r))}>{roleWords(r)}</Button>
-                    </li>
-                  ))}
-                </ul>
+            {/* A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3): the name with its die, the affiliation, the role, then Add */}
+            {fresh && !card && section('name', W.name, (
+              <div className="tp-part tp-namerow" data-town-part="name">
+                <textarea className="tp-line-edit" rows={1} value={typed} maxLength={domain?.nameMax} aria-labelledby="tp-person-name-head" disabled={working}
+                  onChange={(e) => setTyped(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+                <DieMark label={W.regenerateName} onPress={rollName} disabled={working || !domain} />
               </div>
             ))}
-            {fresh && section('institution', W.institution, card ? <p className="tp-name tp-current">{institution ? instName(institution) : W.none}</p> : (
-              <select className="lk-search" aria-label={W.institution} value={institution} disabled={working} onChange={(e) => setInstitution(e.target.value)}>
-                <option value="">{W.none}</option>
-                {institutions.map((i) => <option key={i.name} value={i.name}>{instName(i.name)}</option>)}
+            {card && SECTIONS.filter(([id]) => id === 'name').map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
+            {fresh && section('affiliation', W.affiliation, card ? <p className="tp-name tp-current">{institution ? instName(institution) : W.unaffiliated}</p> : (
+              <select className="lk-search" aria-labelledby="tp-person-affiliation-head" value={institution} disabled={working}
+                onChange={(e) => { setInstitution(e.target.value); setRole(''); }}>
+                <option value="">{W.unaffiliated}</option>
+                {houseGroups.map(({ group, entries }) => (
+                  <optgroup key={group || '-'} label={group}>
+                    {entries.map((entry) => <option key={entry.inst.name} value={entry.inst.name}>{entry.label || instName(entry.inst.name)}</option>)}
+                  </optgroup>
+                ))}
               </select>
             ))}
-            {fresh && !card && section('name', W.name, (
+            {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{[...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || '')}</p> : (
               <>
-                <div className="tp-part" data-town-part="name">
-                  <textarea className="tp-line-edit" rows={1} value={typed} maxLength={domain?.nameMax} aria-labelledby="tp-person-name-head" disabled={working}
-                    onChange={(e) => setTyped(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+                <div className="tp-part" data-town-part="role">
+                  <textarea className="tp-line-edit" rows={1} value={role} maxLength={domain?.bound('role', domain?.roles.map(roleWords))} aria-labelledby="tp-person-role-head" disabled={working || !domain}
+                    onChange={(e) => setRole(e.target.value.replace(/[\r\n]+/g, ' '))} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+                  <ul className="tp-roll tp-roll--roles" data-blot-set="">
+                    {roleOptions.filter((r) => !role.trim() || roleWords(r).toLowerCase().includes(role.trim().toLowerCase())).map((r) => (
+                      <li key={r} className="tp-item" data-town-choice={r}>
+                        <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={roleWords(r) === role} disabled={working} onClick={() => setRole(roleWords(r))}>{roleWords(r)}</Button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
                 <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !role.trim() || !domain} onClick={add}>{W.add}</Button></p>
               </>
             ))}
-            {card && SECTIONS.map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
+            {card && SECTIONS.filter(([id]) => id !== 'name').map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub, `tp-person-${id}-head`))))}
             {card && engine && section('standing', W.standing, engine.standing ? <p className="tp-current">{engine.standing}</p> : null)}
             {card && engine && section('title', W.title, engine.title ? <p className="tp-current">{engine.title}</p> : null)}
             {constraintSection}

@@ -149,7 +149,8 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     fireEvent.click(pluses()[0]);
     const page = await waitFor(() => { const p = document.querySelector('[data-town-page="new-person"]'); expect(p).not.toBeNull(); return p; }, { timeout: 30_000 });
     expect(page.querySelector('.ek-page__heading').textContent).toBe('Add a person');
-    expect([...page.querySelectorAll('[id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Role', 'Institution', 'Name']);
+    // RE-AIMED (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20, R3 and R4): was ['Role', 'Institution', 'Name']
+    expect([...page.querySelectorAll('[id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Name', 'Affiliation', 'Role']);
   }, 60_000);
   test('(D) the old overlay editor is not drawn on the maker\'s saved page where the door stands', async () => {
     mocks.storeState.editMode = true;

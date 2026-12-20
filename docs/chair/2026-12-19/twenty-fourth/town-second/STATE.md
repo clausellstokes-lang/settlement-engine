@@ -20,7 +20,8 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 | The chair's point 5: one plain merge of `lane/cures-after-2026-12-17` at `2055506c7b3c8162a816e8ead80253da4bed30d8` | `1e85df22e14f0677e103bd0bb550772c6f3f9a53`, tree `8db2980cc16a38d2dde2b26e3b9519a733448352` | PUSHED |
 | T9, a ruined house does not count for a new person | `cb26af812` | PUSHED; READ BY THE CHAIR: IT STANDS |
 | STEP 3 (TP-P) | none | STOPPED by TOWN SECOND 1; RULED (R3: way (a)); built again by TOWN SECOND 2 after R1 and R2 |
-| TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | see the R1 section | PUSHED (this push) |
+| TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | `6c8999da271513a3381a80c7915933708190d378`, STATE `02c5f675495c7f8657c321fdf7936db87b887514` | PUSHED; sent to the chair |
+| TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | see the STEP 3 section | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -196,6 +197,35 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 the new), the dev server of each tree (old: the lane's tip `5f4af360`; new: this push). At 820 the docked row's "Actions" is
 shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis line is not in these pictures; the cases hold it.
 
+## TOWN SECOND 2, STEP 3 (TP-P) BY R3 AND R4: BUILT
+
+- `src/components/townPages/TownPersonPage.jsx`, a new person in the owner's order: (1) NAME, its line with THE DIE in the same
+  row (new `src/components/townPages/DieMark.jsx`: an outline on the kit's 24 grid, stroke 2, `fill="none"`, five pips, the kit's
+  mark class `ek-mark` and so its 2.75rem target; spoken and titled "Regenerate name"); a press writes the next of the town's free
+  names (`typedWords.js :: namePoolOf(town, {})` less the names the town carries) into the line; (2) AFFILIATION, a `select`
+  (never typed), "Unaffiliated" first, then the standing houses (`isLiveInstitution`) grouped as the Institutions page groups them
+  (`institutionsView.js :: housesAndFabricOf`, houses then fabric, an `optgroup` per printed category, `tokenCase`); a change
+  clears the role; (3) ROLE, its line and its options filtered to the house picked (the house's own face, `faceOfInstitution`;
+  every role unaffiliated or where the catalogue gives the house no face), further as one types; "Add" under it. After the add:
+  Name (the card's own roll), Affiliation, Role, then the traits in the page's order. Row style: `.tp-namerow` in `townPages.css`.
+- R4 (a): NO line under the role, no `typedRoleRank` word. R4 (b), MEASURED: neither `addPerson.js` nor `door.js` holds a refusal
+  for a second person in one role of one house; a domain case proves two adds of one house's face both pass. So a held role is
+  offered as any other and nothing is said ("Held by" NOT built).
+- NEW WORDS (old beside new): "Institution" beside "Affiliation"; "None" beside "Unaffiliated"; "Reroll" (not on the new form
+  before) beside the die's spoken name "Regenerate name"; the line "A typed role still takes its rank from the affiliation."
+  (TOWN SECOND 1's, never pushed) not printed.
+- NEW `tests/ui/townPagesNewPersonOrder.test.jsx` (5): RED FIRST on `02c5f675` 4 of 5 (the domain measure green on both, as a
+  measure). GREEN 5 of 5. PLANTS: the role's filter taken out reds its case; the die's write taken out reds its case; sha256 equal.
+- RE-AIMED: `tests/ui/townPagesPersonQuill.test.jsx` (mine), the new page's sections, old ['Role', 'Institution', 'Name'], new
+  ['Name', 'Affiliation', 'Role'], with a note.
+- R3, ITS OWN COMMIT (after the page's): `tests/security/townPagesPersonOneDoor.test.jsx`, the case under "a new person is the
+  same page": its two lists of sections (['Name', 'Affiliation', 'Role'], and the same three before the traits), its steps in the
+  new order (the name typed, then the role chosen), its title; every other assertion letter for letter. Its sha is in the message.
+- THE SET BY NAME (`tests/ui/townPages*`, `tests/security/townPages*`, `tests/domain/townEdit/*`,
+  `tests/lint/ruinFilterRoster.walker.test.js`; 57 files): 753 of 753 green.
+- PICTURES, old beside new: `pictures/step3/add-person-{1440,820}-{old,new}.jpg` (the same town as R1's; opened from the bookmark's
+  "Add NPC").
+
 ## FOR THE LIST TO FIX AFTERWARDS (R6; TOWN SECOND 2 repairs neither)
 
 - The weight's guard Q1 (`docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`), its first arm broken
@@ -219,6 +249,11 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - (R1 (d)) the phone's rule in a sheet of my own, `townPages/addingActions.css`, not in `dossierRail.css` (its one-width law).
 - (R1) `useAddMarkShown` no longer asks `kit.editing`, and the adding page's opening (`addingKind`) no longer asks it: old, drawn
   and opened with the kit's Edit mode on; new, with or without it (on a maker's page the two are equal today).
+- (STEP 3) the die is the kit's mark (`ek-mark`, its 1.25rem drawing in a 2.75rem target) beside the name's line; its pips are
+  stroked dots (no fill anywhere).
+- (STEP 3) the die on a new person's name writes the next free name of the simulator's pool (both given-name lists: the person has
+  no gender before the add); presses walk the pool in order.
+- (STEP 3) a house the catalogue gives no face offers every role.
 - (R2) the line's element `p.lk-crisis-prose` (the page's own prose class), its words in `src/copy/townPages.js` (`noCrisis`).
 - (R2 (c)) "one held back" in the pin's case is a crisis town drawn under a kit that answers every part hidden (the Crisis page
   holds no kit mark; no other road holds a crisis back that the case could stand up).
@@ -245,29 +280,12 @@ TOWN SECOND 2 (seated about 06:08 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    `.husky/_`). Push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`. Never force, never `--no-verify`,
    never a pull request, never master. One heavy run at a time (vitest `--maxWorkers=3`); browser cases through a scratch
    config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one server on 5173).
-3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2 (this STATE's section).
-4. NEXT, IN THE CHAIR'S ORDER (R7): (2) STEP 3 by R3 and R4: the page's commit, then the security file's own commit
-   (`tests/security/townPagesPersonOneDoor.test.jsx`, the case under "a new person is the same page": its two lists of sections
-   ['Name', 'Affiliation', 'Role'] and the same three before the traits, its steps in the new order, its title; EVERY OTHER
-   ASSERTION LETTER FOR LETTER), pushed together, one message with the security commit's full sha; (3) STEP 2 with R5; (4)
+3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4 (this STATE's sections).
+4. NEXT, IN THE CHAIR'S ORDER (R7): (3) STEP 2 with R5; (4)
    STEP 4 (the die wherever "Reroll" or "Regenerate" rolls today; in `NPCsTab.jsx` and `HistoryTab.jsx` the control's own lines
    alone, a commit of their own) with T8 (at desk width the People page's eye mark on the end of a long line: the line ends
    before the marks from 768 px up; a browser case red first); (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on
    a page the phone no longer draws is DROPPED and named); (6) STEP 6 by message alone. Desk and tablet only.
-5. STEP 3 AS TOWN SECOND 1 BUILT IT IN ITS OWN TREE, NOT PUSHED (rebuild it, WITH R4's two changes: NO line "A typed role
-   still takes its rank from the affiliation." and no `typedRoleRank` word; "Held by {name}" only if the door refuses a
-   second holder of the same role in the same house, measured first): in `TownPersonPage.jsx` the new person's form in the
-   owner's order: (1) NAME, its line with the die beside it (`DieMark`, new `src/components/townPages/DieMark.jsx` and
-   `dieMark.css`: a square outline with five pips on the 24 grid, stroke 2, no fill, 2.75rem target, spoken name
-   "Regenerate name"); a press writes the next of the town's free names (`namePoolOf(town, {})` less the names carried) into
-   the line; (2) AFFILIATION, a `select`, "Unaffiliated" first, then the standing houses (`isLiveInstitution`) grouped as the
-   Institutions page groups them (`institutionsView.js :: housesAndFabricOf`, each run by `tokenCase(category)`, an `optgroup`
-   each), a change clearing the role; (3) ROLE, its line and, filtered to the affiliation, the house's own face
-   (`faceOfInstitution`, the catalogue gives each house one) or every role when unaffiliated, filtered further as one types; a
-   face a person of the town holds (same role, same house) shows "Held by {name}" and is disabled; under the line "A typed
-   role still takes its rank from the affiliation." (true: `addPerson.js :: landMemberships` takes the rank from the house
-   alone); then "Add"; after the add, the name's section is the card's own (with its roll) and the traits follow in the
-   page's order. Words in `src/copy/townPages.js`: affiliation, unaffiliated, typedRoleRank, regenerateName, heldByLine. The
-   ui case `tests/ui/townPagesPersonQuill.test.jsx` line 143 (mine) is re-aimed to ['Name', 'Affiliation', 'Role'].
+5. STEP 3 is built and pushed (its section above); TOWN SECOND 1's unpushed build is superseded.
 6. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
    `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.
