@@ -37,6 +37,7 @@ import { buildNeighbourBackLink } from '../../src/domain/relationships/neighbour
 import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { plainGoodName } from '../../src/domain/display/tradeListDisplay.js';
+import { nameOnlyCardsOf, nameOnlyOf } from '../../src/domain/display/nameOnlyCard.js';
 
 /** A born town linked to another born town as the app links a neighbour on save (neighbourBackLink.js), so it holds one. */
 const linked = (town, other) => {
@@ -107,6 +108,16 @@ const withHiddenPowerNamed = (town) => {
     npcs: (hiddenTown.npcs || []).map((n) => (n?.id === tie.from ? { ...n, role: `${name} agent` } : n)),
     relationships: hiddenTown.relationships.map((r) => (r === tie ? { ...r, npc1Role: `${name} agent` } : r)),
   };
+};
+/**
+ * (S2) The same town with its first houses' descriptions empty, where the maker's page and a reader's print those houses'
+ * entries differently (the maker's page prints the house's identity line where it has no description; a reader's prints
+ * none): the house's plant's witness.
+ */
+const withHousesUndescribed = (town) => {
+  const houses = (town.institutions || []).slice(0, 4);
+  if (!houses.length) return null;
+  return { ...town, institutions: town.institutions.map((i) => (houses.includes(i) ? { ...i, desc: '' } : i)) };
 };
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
@@ -261,6 +272,8 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     // a town whose services name a power the town does not rule (its houses carry the power's name), that power hidden
     const named = withHiddenPower(linked(born('C', 'dp-city-1'), born('V', 'dp-city-104')));
     if (named) CASES.push({ label: 'C:dp-city-1, powers hidden', town: named });
+    const undescribed = withHousesUndescribed(CASES[0].town);
+    if (undescribed) CASES.push({ label: `${CASES[0].label}, houses undescribed`, town: undescribed });
     for (const c of CASES.slice(0, TOWN_ROWS.length)) { const words = withHiddenPowerNamed(c.town); if (words) CASES.push({ label: `${c.label}, a hidden power named in its words`, town: words }); }
   }, 240000);
 
@@ -283,8 +296,36 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         if (reader === 'the maker') expect(drawn, `NOT VACUOUS: the towns hold some ${kind} the maker's page draws`).toBeGreaterThan(0);
         if (kind === 'tie') expect(CASES.some((c) => /seat empty/.test(c.label)), 'the plant\'s witness: a town with its seat empty').toBe(true);
         if (kind === 'power') expect(CASES.some((c) => /a power veiled/.test(c.label)), 'the plant\'s witness: a town with a power veiled').toBe(true);
+        if (kind === 'house') expect(CASES.some((c) => /houses undescribed/.test(c.label)), 'the plant\'s witness: a town with houses undescribed').toBe(true);
       }, 240000);
     }
+  }
+
+  // (S1) A PERSON SERVED BY THE NAME ALONE IS NOT LEFT OUT: where the People page draws a person by the name alone
+  // (NameOnlyCard.jsx, an entry of the page's own set), that person's name finds it among the results, drawn by the same piece
+  // with the same words.
+  /** A reader's copy with its second person cut as the server's cut sends a closed card: by its name and its own id. */
+  const cutOne = (f) => {
+    const cut = (rec) => ({ ...rec, npcs: (rec.npcs || []).map((n, i) => (i === 1 && n?.name ? { id: n.id, name: n.name } : n)) });
+    const record = cut(f.record);
+    return { ...f, record, page: f.page === f.record ? record : searchedCopyOf(record, f.publicDossier, f.playerView) };
+  };
+  for (const reader of Object.keys(READERS).filter((r) => r !== 'the maker')) {
+    test(`a person drawn by the name alone, for ${reader}`, () => {
+      let seen = 0;
+      for (const c of CASES) {
+        const f = cutOne(READERS[reader](c.town));
+        const onlyNames = nameOnlyCardsOf('npc', f.page.npcs).map((n) => nameOnlyOf('npc', n));
+        for (const name of onlyNames.slice(0, 3)) {
+          const results = resultsOf(f, [name], 'npc');
+          expect(results, `${c.label}: "${name}", drawn by the name alone on its page, is drawn among the results`).toContain(name);
+          const page = new Set(KINDS.person.page(f));
+          for (const text of results) expect(page.has(text), `${c.label}: a person result printed what no entry of its page prints:\n${text}`).toBe(true);
+          seen += 1;
+        }
+      }
+      expect(seen, 'NOT VACUOUS: the towns hold a person a reader\'s page draws by the name alone').toBeGreaterThan(0);
+    }, 240000);
   }
 
   // THE WITNESSES (S0): for each kind, a thing whose entry the page draws differently from the whole record and from the copy
