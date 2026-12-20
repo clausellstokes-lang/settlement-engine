@@ -354,6 +354,33 @@ context passed two thirds of its line, and the unit is handed on whole. The chai
    dossier").
 10. One commit, one push; its full sha to the chair in one line with the choices FOR STRIKING; then "SEARCH 1: DONE".
 
+## (SO) THE ONE SEARCH: THE CHAIR'S MESSAGE OF 02:24 UTC ON 2026-12-20, AS IT READS (it reached this seat at 03:58 UTC, after the push of (SF) and (SB1))
+
+THE OWNER'S WORD of about 02:22 UTC, letter for letter: "Also the search bar at the top should now be the only search bar
+in the entire dossier". MEASURED by the chair on merge 21: inside the dossier's pages two other fields stand, the Services
+page's field (`src/components/new/tabs/ServicesTab.jsx`, "Search services") and the People page's filter
+(`src/components/new/tabs/NPCsTab.jsx`, "Filter by name, role, or power"). THE RULING, FOR STRIKING: BOTH GO. The page
+then shows what it shows today with its field empty. Nothing else of the page moves.
+
+1. Check the list against the tree first: any other field a person types into to find or to narrow things inside the
+   dossier's pages, for any of the three readers: name it and take it too. Edit mode's own fields and the town editor's
+   adding pages are not search fields.
+2. THE OWNER LOSES NOTHING: before a field goes, one case proves that what it found, the top search finds. For the
+   Services field: each word its own hint names, and the words its narrowing reads (name, description, category, house:
+   read its code), typed into the top search on the same born towns, finds at least the services the page's field found.
+   A word that finds fewer: STOP and send it with the count; the chair rules before the field goes.
+3. WHAT GOES with a field: the field, its state, its narrowing, its clear control, and a line that speaks only of the
+   field's result (say which). No other word of the page is touched.
+4. WHEN: the Services field with (SB1), in its own commit. The People filter with (SB2), after the town merge's sha (the
+   town merge and FIXES 6 both change `NPCsTab.jsx`).
+5. CASES: a case that proved a field is re-aimed to prove the field is absent and the whole list stands, with a note naming
+   the owner's word: re-aimed, not weakened. A browser case at 390 and at 1440: on every page of the dossier, for each of
+   the three readers, exactly one searchbox stands, the top one.
+6. The look's sample pages under `src/components/organic/samples/look/` show such fields too: not changed unless a case
+   binds a page to its sample; then the sample follows, and say so.
+7. PICTURES, old beside new, of the Services page at 390 and at 1440.
+8. One push and one message; then end the turn.
+
 ## RESUME PLAN (for a builder on another account, cold; written 03:50 UTC on 2026-12-20 by SEARCH 2)
 
 0. Read COMMON (the twentieth's file and its four companions on the chair's record `lane/chair-2026-11-08`), the start
@@ -371,7 +398,7 @@ context passed two thirds of its line, and the unit is handed on whole. The chai
    undefined, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, a dev server already up by `npm run dev --
    --mode e2e`): `e2e/search-tabs-fade.spec.js` (4), `e2e/search-results-as-page.spec.js` (2).
 3. NEXT, IN ORDER. FIRST (SO), the one search field, as AA-6 point 6 of the chair's file and the chair's message of
-   about 02:23 UTC give it (ask the chair for that message's text if it is not filed under `seats/`): the list of fields
+   about 02:23 UTC give it (its text stands above, under "(SO) THE ONE SEARCH"): the list of fields
    checked again first; a case that the search at the top finds what each field found (fewer is a STOP with the count);
    the Services page's field "Search services" out in its own commit, with what goes with it named (its clear control,
    its "Not available" and count lines, the `kind` word of `Service`, which then reads the page's folds), the found
