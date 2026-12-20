@@ -230,3 +230,45 @@ describe('the question\'s title and type (cures 6 and 15)', () => {
     expect(css).toMatch(/\.lk-question \{[^}]*font-family: var\(--_sans\b/);
   });
 });
+
+/** THE CHAIR'S CURES 9 AND 10 (money): "Regenerate the narrative?" does not come back unasked when a page that handed its own
+ *  actions closes, and is put away when the narration turns busy (its progress words show; no press into a no-op). */
+describe('the regenerate question is put away (cures 9 and 10)', () => {
+  const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
+  const SAVE = { id: 'q-save', name: 'Dunham', aiData: {} };
+  const settle = () => useStore.setState({ phase: 'draft', eventLog: [], aiSettlement: { narrated: true }, aiDailyLife: null, aiLoading: false,
+    aiRegenerating: false, isElevated: () => false, canExport: () => true, dossierEntitlements: {} });
+  function Handing({ on }) {
+    const acts = React.useMemo(() => (on ? [{ id: 'p-save', words: 'Save', onAction: () => {} }] : null), [on]);
+    useHandRailActions(acts);
+    return <div className="lk-page" />;
+  }
+  const draw = (h, on, busy = false) => <DossierRail name="Hand" settlement={TOWN} save={SAVE} handlers={h} canEdit aiLoading={busy} aiRegenerating={busy}><Handing on={on} /></DossierRail>;
+  const ask = async () => {
+    const line = within(rail()).getAllByRole('button').find((b) => /^Narrate again/.test(b.textContent));
+    await act(async () => { fireEvent.click(line); });
+    expect(rail().querySelector('[data-question]'), 'asked').toBeTruthy();
+  };
+  test('9: a page hands its actions and closes: the question does not come back', async () => {
+    settle();
+    const h = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
+    const { rerender } = await mount(draw(h, false));
+    await ask();
+    await act(async () => { rerender(draw(h, true)); });
+    expect(within(rail()).getByRole('button', { name: 'Save' }), 'the handed actions stand').toBeTruthy();
+    await act(async () => { rerender(draw(h, false)); });
+    expect(rail().querySelector('[data-question]'), 'not asked again unasked').toBeNull();
+    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+  });
+  test('10: the narration turns busy: the question is put away', async () => {
+    settle();
+    const h = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
+    const { rerender } = await mount(draw(h, false));
+    await ask();
+    await act(async () => { rerender(draw(h, false, true)); });
+    expect(rail().querySelector('[data-question]'), 'put away while busy').toBeNull();
+    await act(async () => { rerender(draw(h, false, false)); });
+    expect(rail().querySelector('[data-question]'), 'not back after').toBeNull();
+    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+  });
+});

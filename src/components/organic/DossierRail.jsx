@@ -408,6 +408,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
   const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
   if (handed) acts = handed;
+  // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
+  // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)
+  if (confirmRegen && (handed || aiLoading || aiRegenerating)) setConfirmRegen(false);
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
   const drafted = !owner && !!draft && !handed;

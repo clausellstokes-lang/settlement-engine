@@ -10,7 +10,19 @@ combined copy).
 THE CHAIR'S ORDER OF 21:36 UTC (by message): cures 1 to 3 with their pins (DONE, `67a8e417`, money lines sent); the plain merge of
 the combined tip `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21 of `lane/fifth-join-2026-12-13`) (DONE, `200ceca8`, no other
 change; the shared test file merged cleanly, both sides' cases kept, green); M-ACT (3) (DONE in the commit after it, with Q1,
-below); then cures 4 to 17 (4, 5, 6, 7, 8 and 15 done; LEFT: 9 to 14, 16, 17, the RESUME PLAN).
+below); then cures 4 to 17 (4 to 10 and 15 done; LEFT: 11 to 14, 16, 17, the RESUME PLAN).
+
+### CURES 9 AND 10 (MONEY): WHAT WAS BUILT
+
+- `organic/DossierRail.jsx`, one line after the handed actions are read: "Regenerate the narrative?" is put away when a page's
+  handed actions replace the rail's own (so it cannot come back unasked and take the mark when that page closes), and when the
+  narration turns busy (`aiLoading` or `aiRegenerating`, the rail's props), so its progress words show and "Regenerate" cannot be
+  pressed into a no-op that still raises the pricing moment.
+- RED FIRST: `tests/ui/questionsInPlace.test.jsx` "the regenerate question is put away (cures 9 and 10)": 2 of 2 red on the tip
+  (`251a7806`), green after; PLANTS, each half of the condition taken out: each reds its own case; restored, sha256 equal. Run by
+  name, green: questionsInPlace (12), dossierRailLive, libraryDetailNoApplyRegenerate, editKitPage, dossier.smoke,
+  security/editTabsBookmarkActions (71 cases).
+- The exact diff lines sent to the chair after the push (hazard (ii)).
 
 ### CURES 5, 6 AND 15: WHAT WAS BUILT
 
@@ -166,7 +178,7 @@ stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.
 at the merge, every assertion of both kept.
 
 THE ORDER NOW (the chair's message of 21:36 UTC): cures 1 to 3 DONE; the merge of `2f669b08` DONE; M-ACT (3) DONE (with Q1);
-THEN THE SECOND READ'S CURES 4 TO 17 (4, 5, 6, 8 and 15 DONE). LEFT, in this order: 9, 10, 11, 12, 13, 14, 16, 17 (each as
+THEN THE SECOND READ'S CURES 4 TO 17 (4, 5, 6, 8, 9, 10 and 15 DONE). LEFT, in this order: 11, 12, 13, 14, 16, 17 (each as
 written here; DONE ones kept for the record): 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820
 fail rather than fall back to the box, and assert the question's ancestor is `.lk-dr-row__menu`; STATE says below 80rem the
 question is drawn in that menu and the "no dialog + centre point" check passes there, R2); 6 (`src/styles/inPlaceQuestion.css:4`:
