@@ -13,17 +13,18 @@
  * THE STATES: every state of the module's table (FACE_STATES), each distinct input mounted once a side through the
  * module's tracked reads, with the app's own providers and the app's own store in these states beside it (E-83): on the
  * owner's face the store holds the page's own record; on every players' face the store is EMPTY, and again holds THE
- * OWNER'S RECORD of the same town. On every page, both sides, first paint, every fold open and the search typed (a hit
- * and a miss):
+ * OWNER'S RECORD of the same town. On every page, both sides, first paint and every fold open (the page's own filter, typed
+ * here for a hit and a miss, left on the owner's word of 02:22 UTC on 2026-12-20, AA-8 point 6: what it narrowed is read on
+ * the page whole, and each side is read to draw no field of its own):
  * (a) THE WORDS: the multiset of the characters other than white space, in text and in the five reader attributes, EQUAL
  *     to the live page's after the PENDING list (E-70 point 7 (g), each line with its ruling); on a page that is not the
  *     owner's the roll prints no character more than the live page; the same count of digits.
  * (b) THE ORDER: the groups A to Z by label, the two catch-alls last, the cards A to Z by the printed name inside a group,
  *     both by the look's one helper (src/design/organic/lookOrder.js), read from the live groups and cards, each card
- *     matched by its address; the search's hits in that order; inside a card, the ties the person holds by the kind's word
+ *     matched by its address; inside a card, the ties the person holds by the kind's word
  *     A to Z (the fallback "Tie" last), then by the other's name, and the power tail by rank with equal ranks A to Z by name
  *     (E-83 ruling 3); every other list inside a card in the live order; every figure in the page's order.
- * (c) EVERY ATTRIBUTE on every page that is not the owner's, at rest with every fold open and with the search typed, less
+ * (c) EVERY ATTRIBUTE on every page that is not the owner's, at rest with every fold open, less
  *     the roll's constants, each named below.
  * (d) THE TRACKED READS: the roll reads no field of the page's record that the live tab does not read in the same state.
  * (e) A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE; A CARD'S TIES ARE READ FROM THE PAGE'S OWN TOWN AND
@@ -57,6 +58,7 @@ import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js
 import { NO_POWER_GROUP, UNRANKED_GROUP, RANK_WORD, UNRANKED_WORD } from '../../src/domain/people/cardPowers.js';
 import { graduateNpc } from '../../src/domain/worldPulse/npcLedger.js';
 import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
+import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import PeopleRoll, { groupAddressOf } from '../../src/components/new/tabs/NPCsTab.jsx';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
@@ -80,9 +82,6 @@ const CORPUS_PER_SIZE = 10;
  */
 const TABLE_BIRTHS = process.env.LOOK_PATTERN_LONG === '1' ? CORPUS_PER_SIZE : 3;
 const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
-/** The search typed on every page: a query every town with a person answers, and one none answers. */
-const TYPED = ['a', 'zzqx'];
-const SEARCH = 'input[aria-label="Filter by name, role, or power"]';
 const born = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
 
 /**
@@ -362,13 +361,7 @@ function rollConstant(name, value, tag) {
   return false;
 }
 
-/** Type into the search field of a mounted page (a page with no person prints no field, on either side). */
-async function typeSearch(c, text) {
-  const field = c.querySelector(SEARCH);
-  if (field) await act(async () => { fireEvent.change(field, { target: { value: text } }); });
-}
-
-/** One side of one page in one store state, read at first paint, every fold open and the search typed. */
+/** One side of one page in one store state, read at first paint and every fold open, with the fields it draws of its own. */
 async function readSide(side, p, host, store, mountOf) {
   const El = side === 'live' ? NPCsTab : PeopleRoll;
   const tr = trackReads(p.record);
@@ -387,9 +380,7 @@ async function readSide(side, p, host, store, mountOf) {
   };
   out.states['every fold open'] = read();
   if (side === 'roll') out.links = c.querySelectorAll('button[data-entity-type]').length;
-  for (const q of TYPED) { await typeSearch(c, q); out.states[`the search "${q}"`] = read(); out.states[`the search "${q}"`].el = c.cloneNode(true); }
-  await typeSearch(c, '');
-  await openEverything(c);
+  out.ownFields = c.querySelectorAll('input, textarea, .lk-people-clear').length; // the page's own filter left (02:22 UTC)
   out.openEl = c.cloneNode(true);
   out.fields = tr.fields; out.storeFields = st ? st.fields : new Set();
   out.pins = host.pins;
@@ -415,6 +406,7 @@ async function tablePage(p, T, mountOf = {}) {
     const L = against(s); const R = roll[s];
     const at = p.players ? `${s}: ` : '';
     if (!R.shut) faults.push(`${at}a card stands open at first paint`);
+    if (L.ownFields || R.ownFields) faults.push(`${at}the page draws a field of its own: live ${L.ownFields}, roll ${R.ownFields}`);
     const pins = [['visible', L.first.visible, R.first.visible], ...Object.keys(L.states).map((k) => [k, L.states[k].all, R.states[k].all])];
     for (const [pin, a, b] of pins) {
       if (p.players) for (const d of more(a, b)) faults.push(`${at}${pin}: the players' roll prints more: ${d}`);
@@ -750,15 +742,24 @@ describe('(i) THE LINK\'S FORM: every link the roll draws reads the look\'s link
         const view = await mount(page(PeopleRoll, p.record, p.props, hostOf(p.props).host), p.record, p.props, p.voices, { town: p.players ? null : structuredClone(T) });
         await openEverything(view.container);
         const open = offForm(view.container);
-        await typeSearch(view.container, 'a');
-        const typed = offForm(view.container);
-        now[`${t.seed} / ${p.state}`] = { links: open.links + typed.links, off: [...open.off, ...typed.off] };
         unmount();
+        // the search typed: the links of the people the one search finds, for the page's first twelve names (the page's own
+        // filter left on the owner's word of 02:22 UTC; a found person is drawn by the page's own piece among the results)
+        const typed = { links: 0, off: [] };
+        for (const q of [...new Set((p.record.npcs || []).map((n) => n?.name).filter(Boolean))].slice(0, 12)) {
+          const found = await mount(<DossierSearchResults settlement={p.record} query={q} tabs={[{ id: 'npcs', label: 'People' }]} publicDossier={p.props.publicDossier} playerView={p.props.playerView} onOpenTab={() => {}} />,
+            p.record, p.props, p.voices, { town: p.players ? null : structuredClone(T) });
+          for (const more of [...found.container.querySelectorAll('.lk-chrome-more button')]) await act(async () => { fireEvent.click(more); });
+          const o = offForm(found.container); typed.links += o.links; typed.off.push(...o.off);
+          unmount();
+        }
+        now[`${t.seed} / ${p.state}`] = { links: open.links + typed.links, typedLinks: typed.links, off: [...open.off, ...typed.off] };
       }
     }
   }, 600000);
   test('each link in the colour and weight of its words, with the hairline underline', () => {
     expect(now['look-city / the owner\'s page'].links, 'NON-VACUITY: the city\'s doors and ties draw links').toBeGreaterThan(100);
+    expect(now['look-city / the owner\'s page'].typedLinks, 'NON-VACUITY: the found people draw links').toBeGreaterThan(0);
     expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
   });
 });

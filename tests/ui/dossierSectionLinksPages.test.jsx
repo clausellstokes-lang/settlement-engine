@@ -6,7 +6,7 @@
  * a private link's reader's page and a Gallery settlement's page: Institutions lists one entry a category run, by the word the page
  * prints on the run's first card; NPCs one entry a group, by its printed label (its count not drawn, unit (d)); a page that draws no heading (Outlook)
  * lists "Pages" alone. The list names nothing the page does not draw: every entry is a run or a group that very page draws, and a
- * group the page stops drawing (the filter) takes its entry with it.
+ * group the page stops drawing (the town's people changed under the open page) takes its entry with it.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { act } from 'react';
@@ -26,6 +26,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { TOP_LABEL } from '../../src/components/organic/SectionList.jsx';
+import { entityAnchor } from '../../src/domain/dossier/entityLinks.js';
 import TOWNS from '../fixtures/surveyFinalTowns.json';
 
 function store(town) {
@@ -54,10 +55,12 @@ const FACES = {
   link: (t) => <OutputContainer settlement={t} readOnly playerView />,
   gallery: (t) => <OutputContainer settlement={t} readOnly playerView rail={{ visit: { acts: [] } }} />,
 };
+let mounted = null; // the last page mounted, to draw it again (the town's people changed under it)
 async function open(seed, face, group, tab) {
   const t = town(seed, face !== 'maker');
   mocks.store = store(t);
-  const { container } = render(FACES[face](t));
+  mounted = render(FACES[face](t));
+  const { container } = mounted;
   await waitFor(() => { if (!container.querySelector(`#sf-group-${group}`)) throw new Error('no group'); });
   fireEvent.click(container.querySelector(`#sf-group-${group}`));
   await waitFor(() => { if (!container.querySelector(`#sf-tab-${tab}`)) throw new Error('no tab'); });
@@ -100,16 +103,25 @@ describe('J6: THE LIST ON THE PAGES THAT HAD NONE', () => {
       }, 120000);
     }
   }
-  test('a group the page stops drawing takes its entry with it (the filter)', async () => {
+  // RE-AIMED (the owner's word of 02:22 UTC on 2026-12-20, AA-8 point 6: the People page's own filter left; the chair's ruling
+  // of 12:15 UTC): the guarantee is the list's, not the filter's. The road that remains is the town's people changing under the
+  // open page (a reroll, an edit): the same mounted page drawn again with the town's people cut to those of one group.
+  test('a group the page stops drawing takes its entry with it (the town\'s people cut to one group under the open page)', async () => {
     const c = await open('dp-metropolis-4', 'link', 'world', 'npcs');
     const before = listOf(c);
     expect(before.length).toBeGreaterThan(3);
-    const first = column(c).querySelector('h3.lk-group').closest('.lk-people-group').querySelector('.lk-entry, section, [id]');
-    expect(first).toBeTruthy();
-    fireEvent.change(c.querySelector('.lk-people-search input'), { target: { value: 'zzqx-no-one' } });
+    const kept = column(c).querySelector('h3.lk-group').closest('.lk-people-group');
+    const label = kept.querySelector('.lk-group__text [id]');
+    const ids = new Set([...kept.querySelectorAll('[id^="dossier-npc-"]')].map((el) => el.id));
+    const t = town('dp-metropolis-4', true);
+    const cut = { ...t, npcs: (t.npcs || []).filter((n) => ids.has(entityAnchor('npc', n))) };
+    expect(cut.npcs.length, 'the one group\'s people').toBeGreaterThan(0);
+    mocks.store = store(cut);
+    mounted.rerender(FACES.link(cut));
     await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
-    expect(column(c).querySelectorAll('h3.lk-group')).toHaveLength(0);
-    expect(listOf(c)).toEqual([['#top', TOP_LABEL]]);
+    const groups = [...column(c).querySelectorAll('h3.lk-group')];
+    expect(groups.map((g) => g.querySelector('.lk-group__text [id]').id), 'the one group left is drawn').toEqual([label.id]);
+    expect(listOf(c)).toEqual([['#top', TOP_LABEL], [`#${label.id}`, label.textContent]]);
   }, 120000);
   test('Outlook, a page that draws no heading, lists "Pages" alone, on the maker\'s page and a reader\'s', async () => {
     for (const face of ['maker', 'link']) {

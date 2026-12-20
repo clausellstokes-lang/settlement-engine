@@ -10,7 +10,7 @@
  * tab's copy of each mirrored derivation left with it, and this file holds the one copy. The mirrored derivations, each named by the live
  * symbol it mirrors in src/components/new/npcComponents.jsx (NPCCategoryGroup, NPCInlineCard) and
  * src/components/new/tabs/NPCsTab.jsx:
- *   1. the groups (groupCardsByFirstPower, called) and the search's filter: groupsOf, matchesSearch;
+ *   1. the groups (groupCardsByFirstPower, called): groupsOf;
  *   2. npcPinKey, durableNpcId and uniqueNpcIndex: pinKeyOf, durableIdOf, uniqueIndexOf;
  *   3. NPCInlineCard's reads, the card's line and its opened lines: personOf.
  *
@@ -37,7 +37,7 @@ import { cardFirstOfWeights } from '../../../domain/display/cardStandingRead.js'
 import { whereaboutsLine, whereaboutsBadge } from '../../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines } from '../../../domain/relationships/cardTies.js';
 import {
-  cardPowerParts, cardPowerNames, cardHouseOf, governingNameOf, cardOfficeOf, caretakerFormOf, groupCardsByFirstPower,
+  cardPowerParts, governingNameOf, cardOfficeOf, caretakerFormOf, groupCardsByFirstPower,
   UNRANKED_GROUP, NO_POWER_GROUP,
 } from '../../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
@@ -45,7 +45,6 @@ import { seatKeeperOf } from '../../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
 import { officeAsHeld } from '../../../data/officeHolderForms.js';
-import { roleSearchWordsOf } from '../../../data/copiedRoleAsHeld.js';
 import { NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf } from '../../../domain/npc/npcBank.js';
 import { humanizeNpcFacet } from '../NpcLifecycleControls.jsx';
 import { dealingShown, houseMarkShown } from '../npcComponents.jsx';
@@ -90,15 +89,6 @@ export function uniqueIndexOf(npcs, npcId) {
     match = index;
   }
   return match;
-}
-
-/** NPCCategoryGroup's filter, unchanged: the name, the role as printed and as stored, the powers, the house. */
-export function matchesSearch(npc, q) {
-  if (!q) return true;
-  return (npc.name || '').toLowerCase().includes(q)
-    || roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q))
-    || cardPowerNames(npc).some((p) => p.toLowerCase().includes(q))
-    || (cardHouseOf(npc) || '').toLowerCase().includes(q);
 }
 
 /**
