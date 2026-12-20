@@ -26,6 +26,7 @@ import { weighTown } from '../domain/townEdit/townWeight.js';
 import { reckonIncomeShares } from './economy/incomeShares.js';
 import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLineSiblings.js';
 import { deriveEconomicComplexity } from './economy/prosperity.js';
+import { settleTheocraticFlag } from './safetyLineTruth.js';
 import { chooseOrPin } from './pipeline.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
@@ -94,6 +95,8 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
   if (settlement.economicState.incomeSources !== entry) {
     settleTithesLine(settlement);
     settleComplexityLabel(settlement, entry);
+    const theocratic = settleTheocraticFlag(settlement.economicState, settlement.powerStructure?.factions); // the third settler: one way, true to false alone
+    if (theocratic !== settlement.economicState) settlement.economicState = theocratic;
   }
   return settlement;
 }

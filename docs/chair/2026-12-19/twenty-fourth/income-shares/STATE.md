@@ -27,6 +27,8 @@ The golden master is NOT re-recorded on this lane (once, on the combined copy). 
   (2) THE COMPLEXITY LABEL (`settleComplexityLabel`): `deriveEconomicComplexity` asked again with the final rows, its
   other inputs read from the record (tier, the exports' count, a market house on the roster, the food record); written
   only where those inputs with the rows the reckoner was handed give the stored label back (else left as made).
+  (3) THE THEOCRATIC FLAG (`settleTheocraticFlag` of `safetyLineTruth.js`, called, not changed): asked again with the
+  final rows and the final powers; one way, true to false alone. No settler's call stands in a file of POWER LAW 3's.
 
 
 Seat: INCOME SHARES 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane

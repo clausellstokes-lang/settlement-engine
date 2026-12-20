@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { settleComplexityLabel, settleTithesLine } from '../../src/generators/weightPass.js';
+import { settleComplexityLabel, settleTithesLine, weighFinalRecord } from '../../src/generators/weightPass.js';
 import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from '../../src/generators/economy/incomeLineSiblings.js';
 
 const made = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-0', customContent: {} });
@@ -53,5 +53,35 @@ describe('INCOME SHARES: the settlers', () => {
     const was = JSON.stringify(foreign);
     settleComplexityLabel(foreign, entry);
     expect(JSON.stringify(foreign)).toBe(was);
+  });
+
+  it('the theocratic flag falls where the final rows no longer give the tithes the lead, and only that way', () => {
+    const seats = [{ faction: 'Temple', category: 'religious', powerLabel: 'Strong', power: 40 }];
+    const flagged = (/** @type {any[]} */ rows, /** @type {boolean} */ flag) => {
+      const t = withRows(rows);
+      t.powerStructure = { ...clone(made.powerStructure), factions: seats };
+      t.economicState.safetyProfile = { ...clone(made.economicState.safetyProfile || {}), flags: { ...(made.economicState.safetyProfile?.flags || {}), theocraticEconomy: flag } };
+      return t;
+    };
+    const rows = [
+      { source: 'Market Taxes', percentage: 45, desc: 'x', weight: 45 },
+      { source: 'Church Tithes & Rents', percentage: 40, desc: TITHES_RENTS_PLAIN_LINE, weight: 40 },
+      { source: 'Guild Fees', percentage: 15, desc: 'y', weight: 15 },
+    ];
+    // the reckoner lays other shares on these rows, and the settler reads the final rows
+    const fell = flagged(rows, true);
+    weighFinalRecord(fell, () => null);
+    const final = fell.economicState.incomeSources;
+    expect(final.map((/** @type {any} */ r) => r.percentage)).not.toEqual(rows.map((r) => r.percentage));
+    expect(final[0].source).not.toMatch(/^Church Tithes/);
+    expect(fell.economicState.safetyProfile.flags.theocraticEconomy).toBe(false);
+    // one way: a flag the making left false is never raised
+    const low = flagged([{ ...rows[1], percentage: 60 }, { ...rows[0], percentage: 40 }], false);
+    weighFinalRecord(low, () => null);
+    expect(low.economicState.safetyProfile.flags.theocraticEconomy).toBe(false);
+    // not moved: a made town is equal to the byte
+    const town = clone(made);
+    weighFinalRecord(town, () => null);
+    expect(JSON.stringify(town)).toBe(JSON.stringify(made));
   });
 });
