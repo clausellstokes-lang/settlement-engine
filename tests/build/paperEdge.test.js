@@ -455,4 +455,25 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(layer).toMatch(/mask-composite: subtract, add, add, add, add;/);
     expect(j).not.toMatch(/filter\s*:/);
   });
+
+  // PAPER 7, (3d) (the twenty-third chair's word of 18:59 UTC on 2026-12-19): docked, the column's words showed through the inner half
+  // of the row's top fade (measured: up to 196 levels at 1024 against none on the tip before (3c)). Under that half, between the side
+  // bands, a backing of the row's own paper (the same tiles, laid in step with its layer's) covers them; its top meets the fade at the
+  // row's top, its sides and foot lie where the layer is whole. The layer's own bands are unchanged, so the sub tabs' blot is too.
+  it('the row\'s top fade is backed inside the row by its own paper, in step with its layer, so no word shows through it docked', () => {
+    const u = unit();
+    const j = u.slice(u.indexOf('PAPER 7, (3d)'));
+    expect(u.indexOf('PAPER 7, (3d)'), 'presence control: the backing\'s block').toBeGreaterThan(0);
+    const back = [...j.matchAll(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump::after \{([^}]*)\}/g)].map((m) => m[1]).join('');
+    expect(back).toMatch(/position: absolute;/);
+    expect(back).toMatch(/z-index: -1;/);
+    expect(back).toMatch(/top: 0;/);
+    expect(back).toMatch(/left: var\(--jump-ds\);/);
+    expect(back).toMatch(/right: var\(--jump-ds\);/);
+    expect(back, 'over the inner half of the top band').toMatch(/height: calc\(var\(--jump-dt\) \/ 2\);/);
+    expect(back).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2\)/);
+    expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2\)/);
+    expect(back).toMatch(/var\(--sem-page-bg\);/);
+    expect(back).not.toMatch(/mask|gradient\(|filter/);
+  });
 });

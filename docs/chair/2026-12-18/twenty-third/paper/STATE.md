@@ -1,4 +1,4 @@
-# PAPER 1 TO PAPER 7: STATE
+# PAPER 1 TO PAPER 8: STATE
 
 Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` (the combined copy, the thirteenth
 merge's third round). Seated by the twenty-third chair; start file
@@ -29,6 +29,10 @@ PAPER 4 seated on 2026-12-19 at about 11:26 UTC at `bfa8f0d0aa83` (its seating m
 `f3ae7b029160` (after merge 16, Edit mode's one branch): no file met; the merge commit's tree equals `git merge-tree` of
 the two parents (`b069e55d4987`). Green by name after: `tests/build/paperEdge.test.js`, `tests/design/paperEdgeLaw.test.js`,
 `tests/build/washOutlines.test.js` (88 of 88); `generate-wash-outlines.mjs --check` OK.
+
+PAPER 8 seated on 2026-12-19 at about 23:32 UTC by the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), at
+`cc248aa77e00` (read by name, equal); its seating message's point 5 is its order: (3d), then (5), then one plain merge of the
+combined copy at the sha the chair names, then the four look cases; see RESUME PLAN point 000000. (3d) pushed (this push).
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -868,6 +872,34 @@ at 1440 and 1920): 249,243,228 on every pixel.
 - Picture: `pictures/paper6-sheet/CONTACT-SHEET-EVERY-PAPER.jpg` (28 papers, old left and new right, each run on its label, a red
   label at or over 200 px). The directory's name is the one the RESUME PLAN gave.
 
+### PAPER 8, (3d): THE ROW'S TOP FADE BACKED BY ITS OWN PAPER (the twenty-fourth chair's word of 23:32 UTC; PAPER 7's diff)
+
+- BUILT: PAPER 7's diff of RESUME PLAN point 00000 applied as it stands: `src/styles/siteWash.css` one block "PAPER 7, (3d)" after
+  the block of (3c), before the print block (`.lk-sl-jump::after`: the row's own paper, the same tiles in step with its layer's,
+  under the inner half of the top band, between the side bands); `tests/build/paperEdge.test.js` one case at the file's end.
+- RED FIRST: the case alone, red on `cc248aa77e00` (1 of 32: the presence control). With the block: 32 of 32. PLANT: the backing's
+  `height` line taken out: red ("over the inner half of the top band"); put back, `src/styles/siteWash.css` sha256
+  `81b3664fa7c22399d400ef15070fd47b9c9c2254e9b5c11b2a4223f40c5f7e63`, equal (and equal to PAPER 7's).
+- BY NAME: every file of `tests/design/` (`siteGrammarSheet` among them): 52 files green, 6 red with 12 cases, THE SAME 12 RED on
+  the untouched base `cc248aa77e00` in a worktree (`deepCraftKillList` three ceilings, `foundersHallGrammar` (c) three,
+  `organicHousesTowns` two, `organicPeopleTowns` two, `organicSamples` drift, `routeSheetFloors`): not this unit's.
+- THE MEASURE, REPEATED ON THE BUILT SITE (e2e builds served by `vite preview`; a made draft forged at 1440, the window set to W,
+  81 scrolls from 600 to 1,800 px, the row docked at every one; the row's region shot as is, then with the column's words, rules
+  and marks hidden (every element of the card but the row and its ancestors); the largest darkening by the column, luma levels):
+
+| tree | inside the row's top 6 px, 390 | inside, 1024 | above the row's top, 390 | above, 1024 |
+|---|---|---|---|---|
+| `c170c9409a1b` (before (3c)) | 0 | 0 | 210 | 222 |
+| `cc248aa77e00` ((3c), the base) | 184 | 193 | 180 | 209 |
+| (3d), this push | **0** | **0** | 180 | 209 |
+
+  The base's figure is the tool's positive control (PAPER 7 read 131 and 196 there). Above the row the same order on every tree
+  (each load forges its own town): it stays for the list to fix afterwards, as Z-34 point 8 rules.
+- LOOK CASES BY NAME on the (3d) build (scratch config, traces off): `dossier-ground` "one paper" 2 of 2; `section-list-top` 2 of 2;
+  `dossier-bookmarks` 3 of 3.
+- Picture: `pictures/paper8-jump-top/CONTACT-SHEET-JUMP-TOP.jpg` (390 and 1024, docked at two scrolls; left `c170c9409a1b`, right
+  (3d); each load forges its own town).
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -930,6 +962,9 @@ at 1440 and 1920): 249,243,228 on every pixel.
    tear under the docked row, as under the dark bar's foot; (d) the row's grain placed 2,048 px from the page's, so at rest it meets the
    page's grain only through the torn bands (the two cannot be laid in step by a sheet: the row's place in the card is the page's own).
 
+16. PAPER 8, (3d), FOR STRIKING: (e) the backing of the row's own paper under the top band's inner half (PAPER 7's choice, built
+   as it left it): its top meets the fade at the row's top, a step of about half a level a row, unseen at four times the size.
+
 ## FOR THE MERGER
 
 - PAPER 6, (3): `src/components/OutputContainer.jsx` TWO LINES: 886 (the card's inline `background`) and 944 (the tab area's inline
@@ -986,6 +1021,10 @@ at 1440 and 1920): 249,243,228 on every pixel.
   `readOnePaper`, one style line in `madePage`), `e2e/dossier-bookmarks-box.spec.js` (two consts after `NEAR`, `offPaper` rewritten).
   No product file.
 
+- PAPER 8, (3d): `src/styles/siteWash.css` one block "PAPER 7, (3d)" after the block of (3c), before its print block (two rules);
+  `tests/build/paperEdge.test.js` one case at the file's end. Meets FIXES' (BK3) at merge 21 nowhere by file; the docked row is to be
+  pictured on the merged tree (this lane's unit (6)).
+
 - PAPER 7, (3c): `src/styles/siteWash.css` one block "PAPER 7, (3c)" after PAPER 6's block, before its print block (three rules); no
   line of `src/components/organic/sectionList.css` or of any tab file; `tests/build/paperEdge.test.js` one case at the file's end.
 
@@ -994,6 +1033,33 @@ at 1440 and 1920): 249,243,228 on every pixel.
 Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+000000. PAPER 8'S ORDER (the twenty-fourth chair's word of 23:32 UTC on 2026-12-19, newer than point 00000; the chair is
+   session_01ACmDYWor3EuP2bx3xG75fL; its file `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on the record).
+   Each unit pushed alone, fast track, red first, a plant, no ceiling raised, no box moved, no word changed, pictures from the BUILT
+   site. The sign-in pop-up is not this lane's and takes no torn edge (Z-34): leave it out of every unit and every table.
+   (3d) DONE (PAPER 8, (3d) above).
+   (5) NEXT: THREE PAPERS STILL READ STRAIGHT (Z-34 point 8): the landing's sheets 1 and 4 at their foot (224 and 257 px) and the
+   Guide's page sheet at its head (234 px), each brought under 200 px with a wander of its own (the long fade the base, the tear a
+   soft accent inside it, never a hard cut; no two alike; words never on thinned paper; every contrast floor held, its figure
+   beside the old). NO OTHER PAPER MOVES: the inker's table of every paper's longest run (PAPER 7, (4)), before and after, every
+   other row equal (the sign-in pop-up's rows left out). Red first (a straightness case holds each of the three under 200), a plant,
+   pictures of the three old beside new at 1440 and 390. One message with the full sha, the three figures and the table's verdict.
+   (6) THEN one plain merge of the combined copy (merge 21) at the full sha the chair names by message or by an entry naming PAPER;
+   if none is named when (5) is pushed, (5)'s message ends the turn. A file that meets: stop, send the file and both sides. Then on
+   the merged tree's e2e build the four look cases by name: `dossier-sheet-head` (d1) made and saved at 1440 and 1920;
+   `dossier-ground` "one paper" made at 1440; `dossier-bookmarks-box` "a made draft on Create"; `dossier-sheet-head` saved at 390,
+   (d), red since merge 20, THIS LANE'S TO CURE (measure which change turned it red; the paper's own: cure at its root, red first, a
+   plant, the assertion unmoved; another lane's file: send the measure and stop). Picture the docked "Jump to" row at 390 and 1024
+   on that tree. Then one line "DONE" with the tip.
+   PAPER 8's TOOLS (scratch; rebuild): e2e builds per tree (`node --max-old-space-size=4096 node_modules/vite/bin/vite.js build
+   --mode e2e --outDir <dir>` in a detached worktree with `node_modules` linked), each served by `vite preview --outDir <dir>
+   --port <n> --strictPort`; `pw.scratch.config.cjs` (testDir the repo's `e2e`, `BASE` env as baseURL, `executablePath`
+   `/opt/pw-browsers/chromium`, traces off, one worker, outputDir in scratch); `tools/dock.cjs` (the measure of the table above: a
+   made draft from "Forge this exact village" on `/home` at 1440, the window set to W, 81 scrolls; THE COLUMN is every element of
+   `.dossier-ground` that is neither the row's ancestor nor inside the row, its color, border colour, text decoration and text
+   shadow made transparent and its pictures hidden; a narrower column (outside `.lk-sl`) reads 0 everywhere and is blind: the
+   base's 184/193 is the control); `tools/pics.cjs` (old beside new, docked, at deviceScaleFactor 2, by sharp).
 
 00000. STOPPED BY THE OWNER'S ORDER (the chair's word of 19:45 UTC on 2026-12-19: stop everything; another account takes over).
    PAPER 7 pushed (3b) `c170c9409a1b`, (3c) `324565f1b09f` and (4) `d3bcc87b780c` (all READ AND STANDING but (4), sent at 19:1x).

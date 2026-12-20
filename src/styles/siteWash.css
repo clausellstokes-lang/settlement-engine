@@ -512,6 +512,28 @@
     url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px)) calc(2048px - var(--paper-or, 0px)) / 768px 768px repeat,
     var(--sem-page-bg);
 }
+/* ── PAPER 7, (3d): THE ROW'S TOP FADE BACKED BY ITS OWN PAPER ─────────────────────────────────────────────────────────
+   (the twenty-third chair's word of 18:59 UTC on 2026-12-19). Docked under the site's header, the column's words showed through
+   the inner half of the row's top fade (measured by the same reading on the built site: up to 196 levels at 1024 and 131 at 390,
+   none on the tip before (3c)). Under that half, between the side bands, a backing of the row's own paper (the same tiles, laid in
+   step with its layer's) covers them: its top meets the fade at the row's own top, its sides and its foot lie where the layer is
+   whole. The layer's bands are unchanged, so the sub tabs' blot at rest is too. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  left: var(--jump-ds);
+  right: var(--jump-ds);
+  height: calc(var(--jump-dt) / 2);
+}
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
+  background:
+    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2) / 768px 768px repeat,
+    var(--sem-page-bg);
+}
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }

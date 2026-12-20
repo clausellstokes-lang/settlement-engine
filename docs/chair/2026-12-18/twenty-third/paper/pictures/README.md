@@ -56,3 +56,8 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
   gone page, four pop-ups and the sign-in band, the "Jump to" row at 390 and 1024, a settlement's page and the bookmark's box), each
   inked black on white; left old (merge 19, `50766d2305f3`), right new (this lane at `324565f1b09f`); each label carries the longest
   straight run (STATE: THE MEASURE OF STRAIGHTNESS), red at or over 200 px.
+
+## paper8-jump-top/ : the row's top fade backed by its own paper (PAPER 8, (3d))
+
+- `CONTACT-SHEET-JUMP-TOP.jpg`: at 390 and 1024 wide, the "Jump to" row docked under the site's header at two scrolls (900 and
+  1,395 px down); left the lane before (3c) (`c170c9409a1b`), right (3d). Each load forges its own town.
