@@ -1,5 +1,7 @@
 # TOWN SECOND: STATE (TOWN SECOND 1, TOWN SECOND 2, then TOWN SECOND 3)
 
+TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, about 10:45 UTC); a successor starts at the RESUME PLAN's NEXT.
+
 The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 point 9; start file
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on `lane/chair-2026-11-08` at `60ba965f`, sha256
 `b77ecef6...d434`, equal). Lane `lane/town-second-2026-12-20`, made at `9ba59548ee643c7d70ff034a61b32255bb25b89f` (the
@@ -33,7 +35,9 @@ seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN po
 | TOWN SECOND 3, the merge of the later merge's first part `a2c8ea8b7c12` (the chair's 09:35 and 09:47 UTC) | `ff16bc164e3f99d26af8ea219b0d5c724d5188ce` | PUSHED; sent to the chair |
 | TOWN SECOND 3, the search field draws no label (the chair's 09:13 UTC) | `0615439098272d28a883cc01d507463e33182de9` | PUSHED; sent to the chair |
 | TOWN SECOND 3, (4) T8, way (a) granted at 09:47 UTC | `007ebb15b2af35b1ce348279f4fb9168a9909d22` | PUSHED; sent to the chair |
-| TOWN SECOND 3, the die's outline at the edge (the chair's 09:47 UTC, point 4) | `0fe9c50caa473afe4a3367ce2a12a3bf93a89bee` | PUSHED (this push) |
+| TOWN SECOND 3, the die's outline at the edge (the chair's 09:47 UTC, point 4) | `0fe9c50caa473afe4a3367ce2a12a3bf93a89bee` | PUSHED; sent to the chair |
+| TOWN SECOND 3, STEP 5 (T1, T2, T3), style | `97c56972ff45393f17ddeea193303a18af7d5a68` | PUSHED (this push) |
+| TOWN SECOND 3, STEP 5 (T6), words | `f4631bbe48a1ba6ec6a9edb529e87946d97b4853` | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -344,6 +348,22 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   and existing sheets): OWED if the chair asks.
 - Pictures: `pictures/heads-edge/{people,history}-head-1440-{old,new}.jpg` (one town, the merged copy, a made draft).
 
+## TOWN SECOND 3, STEP 5 (T1, T2, T3, T6): BUILT
+
+- MEASURED: (T1) the pale straight band behind an adding page's title is the kit's sticky strip `.ek-page__top` with its own ground
+  (`src/styles/editKitPage.css`, the kit's); (T2) the small triangle on a row is the row's fold mark (`.tp-fold > summary::after`,
+  this lane's sheet), which says nothing; (T3) the list used the left part of the sheet because the side panel `.tp-pick` kept its 20rem
+  column and gap while empty (nothing picked); (T6) the crises' names are the stored labels of `STRESS_TYPE_MAP`, in title case.
+- BUILT, in this lane's files only: `townPages.css` (T1: `.tp-page .ek-page__top { position: static; background-color: transparent; }`;
+  T2: the mark's two rules leave; T3: `.tp-body:has(> .tp-pick:empty)` one column, the empty panel not drawn); `TownAddingPage.jsx` (T6:
+  `sentenceCase` of `deviceChoices.js` at the page's print sites: `crisisName`, the row and its spoken name).
+- RED FIRST: a browser case (1440 by 900, "Add an institution"): red before on T1; PLANTS: T3's rule out red (815 of 1175), T2's mark
+  back red; sha256 equal. T6 is words (COMMON 16 (c)): `townPagesChanged` "Under Siege" to "Under siege".
+- NO FAULT ONLY AT A PHONE'S WIDTH: none dropped. THE SET BY NAME: 843 of 843; the browser spec 9 of 9.
+- NEW WORDS (old beside new): the fourteen crisis names, e.g. "Under Siege" beside "Under siege", "Beast & Raider Threat" beside
+  "Beast & raider threat", "Indebted to Outside Power" beside "Indebted to outside power".
+- Pictures: `pictures/step5/{institution,crisis}-1440-{old,new}.jpg` (one town, the merged copy).
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -405,6 +425,10 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   head's row of controls under the town's lines (not beside its name: that would take lines of the shared head part). Its 2.75rem
   target makes the People head about 5 px taller and sets History's drawing about 12 px in from the text's edge.
 - (TOWN SECOND 3, (3)) spoken "Regenerate NPCs" and "Regenerate history" (the chair's words), written in the tab files, not the copy file.
+- (STEP 5, T1) the title strip is no longer held at the top while the list scrolls (it had a ground so it could be); old: sticky on a
+  pale band, new: on the paper, scrolling with the page.
+- (STEP 5, T2) the triangle goes (the other choice was a word saying what it does; the owner's steer leaves people to explore).
+- (STEP 5, T3) when a row is picked the side panel returns and the list narrows beside it, as before.
 - (TOWN SECOND 3, the die at the edge) the edge is the outline's ink (the stroke's outer edge), not the drawing's empty box.
 - (TOWN SECOND 3, (2)) the copy keys `findInstitution` and `findTrade` keep their names.
 - (R1 (f)) "another reader" is held in jsdom alone (a kit that is not the maker's): in the dev server's local mode every signed-in
@@ -433,9 +457,13 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
    `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
-   DONE SINCE: the merge of the first part, the label step, T8, the die at the edge (sections above). NEXT:
-   (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
-   (6) STEP 6, who an institution backs: A MEASURE BY MESSAGE ALONE, NO BUILD (START-TOWN-SECOND-1.txt STEP 6 and R7); end the turn.
+   DONE SINCE: the merge of the first part, the label step, T8, the die at the edge, STEP 5 (sections above).
+   NEXT AND LAST: (6) STEP 6, WHO AN INSTITUTION BACKS (TB, AA-7 point 5 (g)): A MEASURE BY MESSAGE ALONE, NO BUILD, NOTHING OF PART (3)
+   IN A PUSHED FILE (START-TOWN-SECOND-1.txt STEP 6): (1) why the editor of an institution's "Backs" line (it exists in
+   `src/components/new/tabs/InstitutionsTab.jsx`) shows on no page today: the switch that arms it, and what today's Edit mode sets;
+   (2) whether the Power page follows a maker's change (`src/domain/dossier/powerSupport.js` and what reads it); (3) what a shared copy
+   and a player's page are sent of a maker's choice, on each road, from the code and one fixture: BY MESSAGE ALONE; (4) the smallest
+   build, as AA-7 plans it. Send it to the chair and END THE TURN: the chair rules on it.
    DESK AND TABLET ONLY. Push each commit when green and say its full sha.
    NEWER THAN THE STATE, from the 08:49 message: (A) the phone lane merges this lane at `a539461000637367df939a02acecfe9a6068c64c` and
    cures `addingKind` in `OutputContainer.jsx` (`&& !phone`); change nothing for it; if a step must touch that function's first body
