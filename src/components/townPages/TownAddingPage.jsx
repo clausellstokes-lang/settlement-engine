@@ -226,7 +226,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const searchField = kind === 'institution' || kind === 'trade' ? (
     <div className="tp-find">
       <label className="tp-find__field" htmlFor={`tp-find-${kind}`}>
-        <span className="tp-find__label" id={`tp-find-${kind}-label`}>{kind === 'trade' ? W.findTrade : W.findInstitution}</span>
+        <span className="tp-find__label sr-only" id={`tp-find-${kind}-label`}>{kind === 'trade' ? W.findTrade : W.findInstitution}</span>
         <input id={`tp-find-${kind}`} aria-labelledby={`tp-find-${kind}-label`} className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query}
           placeholder={kind === 'trade' ? W.searchTrade : W.searchInstitutions} onChange={(e) => setQuery(e.target.value)} />
       </label>

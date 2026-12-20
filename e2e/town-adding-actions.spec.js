@@ -190,3 +190,18 @@ test('at 1440 by 900 an adding page\'s warning draws no border on any side and n
   });
   expect(look, 'no border on any side, no ground').toEqual({ borders: [], ground: false });
 });
+
+// THE SEARCH FIELD'S LABEL IS SPOKEN, NOT DRAWN (the twenty-fourth chair's word of 09:13 UTC on 2026-12-20): on "Add an institution"
+// the label's box is no larger than 1 px by 1 px; the field keeps its name.
+test('at 1440 by 900 the adding page\'s search field draws no label', async ({ page }) => {
+  test.setTimeout(240_000);
+  await forge(page, DESK);
+  const id = await save(page);
+  await open(page, id);
+  expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
+  await (await actions(page)).locator('[data-town-add="institution"]').click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('searchbox', { name: 'Search institutions' }), 'the field keeps its name').toBeVisible();
+  const box = await page.locator('.tp-find__label').boundingBox();
+  expect(box && box.width <= 1 && box.height <= 1, `the label's box ${JSON.stringify(box)}`).toBe(true);
+});

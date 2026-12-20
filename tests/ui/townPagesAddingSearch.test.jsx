@@ -55,12 +55,16 @@ const names = (c) => rows(c).map((li) => li.getAttribute('data-town-choice'));
 const type = (c, words) => fireEvent.change(field(c), { target: { value: words } });
 
 describe('"Add an institution": the field', () => {
-  test('one field at the head of the list, its label printed, its temporary text; the example finds a row', async () => {
+  test('one field at the head of the list, its label spoken and not drawn, its temporary text; the example finds a row', async () => {
     const { container } = draw(forge(), 'institution');
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(10));
     expect(container.querySelectorAll('.tp-find input').length).toBe(1);
     expect(container.querySelector('.tp-list').firstElementChild.classList.contains('tp-find')).toBe(true);
     expect(container.querySelector('.tp-find__label').textContent).toBe('Search institutions');
+    // THE LABEL IS SPOKEN, NOT DRAWN (the twenty-fourth chair's word of 09:13 UTC on 2026-12-20): as the dossier's own field, the
+    // field is named by its label and shows its temporary text alone
+    expect(container.querySelector('.tp-find__label').classList.contains('sr-only'), 'the label is not drawn').toBe(true);
+    expect(field(container).getAttribute('aria-labelledby')).toBe(container.querySelector('.tp-find__label').id);
     expect(field(container).getAttribute('placeholder')).toBe('Search institutions, e.g. blacksmith');
     type(container, 'blacksmith');
     expect(names(container).length).toBeGreaterThan(0);
@@ -93,10 +97,14 @@ describe('"Add an institution": the field', () => {
 });
 
 describe('"Add a trade good": the field', () => {
-  test('its label printed, its temporary text; the example finds a row', async () => {
+  test('its label spoken and not drawn, its temporary text; the example finds a row', async () => {
     const { container } = draw(forge(), 'trade');
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(3));
     expect(container.querySelector('.tp-find__label').textContent).toBe('Search trade goods');
+    // THE LABEL IS SPOKEN, NOT DRAWN (the twenty-fourth chair's word of 09:13 UTC on 2026-12-20): as the dossier's own field, the
+    // field is named by its label and shows its temporary text alone
+    expect(container.querySelector('.tp-find__label').classList.contains('sr-only'), 'the label is not drawn').toBe(true);
+    expect(field(container).getAttribute('aria-labelledby')).toBe(container.querySelector('.tp-find__label').id);
     expect(field(container).getAttribute('placeholder')).toBe('Search trade goods, e.g. salt');
     type(container, 'salt');
     expect(names(container).length).toBeGreaterThan(0);
