@@ -452,3 +452,135 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     count of print steps. A LATER MERGE takes the paper, the fixes, the spelling, the search and the list to fix
     afterwards. Then the one pass of look and language (Z-11 point 4), then N-145.
 
+- **AA-5 THE OWNER ASKED THE CHAIR'S THOUGHTS ON THE USER EXPERIENCE: ANSWERED, AND TWO THINGS OF A PHONE TAKEN INTO
+  THE ONE PASS UNLESS STRUCK; THE SEARCH DONE AT ITS FOURTH PUSH AND READ; FIXES 6's FOUR PARTS READ, THE DATE'S GATE
+  STANDS, ON A PHONE THE BAR IS TWO LINES WHERE THE DATE SHOWS; SPELLING 2's COUNT READ AND RULED GROUP BY GROUP;
+  MERGE 21 STILL IN THE MERGER'S OWN CHECKS, NOT PUSHED (written 01:42 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `960663ff583187d3c14f832dc96fcaa3dfd25f76` (AA-4) at 01:20 UTC on 2026-12-20. READ
+    THIS ENTRY FIRST, THEN AA-4.
+  - 2. THE OWNER'S WORD of about 01:22 UTC on 2026-12-20, letter for letter: "What are your thoughts on the user
+    experience?" THE CHAIR ANSWERED FIRST AND THEN CARRIED ON. Its position, as told: the site reads well and is
+    slower to use than to read; what is left is on the side of use. What it rested on: the landing, a settlement's
+    page and the Library at the desk and on a phone, looked at again for the answer, and the Gallery, the sign-in and
+    the Sharing page from before; the chair said it had not yet walked Forge, the Compendium, the Guide, the simulator
+    or the town editor and held no view of them. NOTHING WAS BUILT.
+    - (a) MEASURED for the answer, on the chair's own build of the files its trial of merge 21 gives, in a window of
+      390 by 844: on a settlement's page the town's name starts 391 px down and the story about 730 px down; six rows
+      of controls come first (the site's bar, the dark bar, the search, the page tabs, their second row, "Jump to");
+      the name and its facts are printed twice.
+    - (b) MEASURED the same way: the page tabs' row slides sideways on a phone (332 px shown of 530). "Notes" is cut
+      and "Community" is outside the window; a fade at the row's right edge is the only sign.
+    - (c) TOLD AS THOUGHTS, nothing to build: the buttons are quiet by the owner's own design, so the words carry
+      them, and the wording pass is the main work on use that is left; finding a thing in the middle of a game is what
+      the owner's search closes.
+    - (d) RULED, FOR STRIKING, told to the owner in the same answer: (a) and (b) GO INTO THE ONE PASS OF LOOK AND
+      LANGUAGE under THE PHONE'S RULE (AA-2 point 8 (b)); the desk and the tablet are not touched; the owner sees them
+      built, old beside new.
+  - 3. SEARCH 1 IS DONE. Its push 3 at `22798c2166830348aaa7167a1f6b9dddef2675fe` (01:13 UTC) and its push 4 at
+    `6ed11921d9b9153f9b36655f24609b780859ce7c` (01:26 UTC): READ BY THE CHAIR (the rule, the bound, every changed row
+    of the table, the security case's changes), THEY STAND. AS BUILT: a query names a group when it is one of its
+    common words, whole, or one with an s added at its end, and in no other case; a query's mixes of spelling twins
+    are sixteen at most. The table holds 113 rows and 300 common words (314 before: a plural the rule made needless
+    went), and lists the singular where a person types one; its count is unchanged (251 of 282 kinds of house, 219 of
+    854 services). THE SECURITY CASE now holds the guarantee of AA-2 point 8 (i) for every common word typed whole,
+    with an s added, and by its beginnings of two, three and four letters, for the three readers on four born towns,
+    and holds that the named groups are exactly those of the rule. THE OWNER WAS SHOWN "forger" typed, old beside new,
+    at 390 and at 1440, at 01:33 UTC: the builder's own pictures from its first push, on its lane's tree, and the
+    owner was told so and that they are not of the combined copy. THE LANE WAITS, at that tip, for the merge after the
+    town merge. An own word of the table stays in the catalogue's spelling; the search reads a house by its printed
+    name and by its stored name both, so a printed name that turns British (point 5) still answers.
+  - 4. FIXES 6's FOUR PARTS, pushed at 01:19 UTC under its lane's tip `6d36f5232ea14f3b03ce8e43aec9781959429cbe`: the
+    dark bar at `f02352aace5f95b26959bda0d8a5b6f2bd7c505e`, "Governed by" at
+    `54f0903daf84f28d3356492a373ff4b88794dd05`, the two type faults at `dde7da6a2cbb9d14f016f276eb63d782ce541be4`, the
+    chosen tab at `09da9e24dbb1ba717bbecd5011fadc3844597cab`. READ BY THE CHAIR: the bar's change whole, the date's
+    gate and its case whole, the five re-aimed cases whole; the other three parts by their pictures and their STATE.
+    THEY STAND.
+    - (a) THE GUARANTEE OF AA-2 POINT 8 (d), AS READ. The day is handed by one host alone, the maker's own saved page,
+      which the Library alone mounts. And the bar itself refuses to print it on the player view, on a page that holds
+      no save of its reader's own, on a Gallery visitor's page and on the maker's preview, even where a day is handed.
+      One case holds each refusal with a positive control, and holds the hosts by name.
+    - (b) THE BAR'S HEIGHT. At 1440 and 1024: one row, 55.6 px from 85.6. AT 390 THE DATE CANNOT SHARE THE ROW: it
+      folds whole under it, and the bar is 81.2 px there on the builder's town, from 104; the row above the fold is
+      52.6 px. THAT DIFFERS FROM AA-2 POINT 8 (c), which said one row at every width and at most 56 px: ADOPTED FOR
+      STRIKING, and told to the owner first among the faults.
+    - (c) FOR STRIKING, told to the owner: the seal is drawn at 30 px in the row, from 38; the chip is 14 px at the
+      desk and the tablet. A Gallery visitor's bar is not touched.
+    - (d) THE FIVE RE-AIMED CASES each carry a note naming the owner's word and a positive control. None asserts less
+      than the owner's order requires; one asserts more than it did.
+    - (e) A MEETING TO COME: `src/components/OutputContainer.jsx` gains one name in its function's head here, and the
+      town merge settles two lines of that same head (AA-1 point 9). THE MERGE THAT TAKES THE FIXES AFTER THE TOWN
+      MERGE MEETS THERE; the settled head keeps every name of both.
+    - (f) THE OWNER WAS SHOWN, at 01:32 UTC, old beside new: the page's top at 390, 1440 and 1024, and the chosen tab
+      at 390. They are the builder's own pictures on its lane's tree (merge 20 and these four parts), and the owner
+      was told so and that they are not of the combined copy.
+    - (g) A DATE READS THE AMERICAN WAY on the site ("Dec 20, 2026", the Gallery's form). FOR THE ONE PASS: the
+      chair's position, told to the owner for striking, is the British order. Nothing built.
+    - (h) ONE UNIT ADDED, (T7b), ordered by message at about 01:35 UTC (the message's own text reads 01:36) under the
+      owner's word "Do fix 7": the two type faults at the two more places FIXES 6 listed, the History's line of
+      character (its quote in curly marks) and the people's parts on the World pages (no line begins with the
+      separating dot); red first, after (BK4) and before its merge.
+  - 5. SPELLING 2's COUNT, its unit (vi), at `3e85930c409aa86f0c6be991bce88c8c7d32d101` (01:19 UTC): READ WHOLE
+    (`docs/chair/2026-12-18/twenty-third/fixes-2/SPELLING-PRINT-STEPS.md` on its lane). 96 strings that a save, a
+    table or a matcher holds, in 244 places, in twelve groups. RULED GROUP BY GROUP, under rule (b) of Z-32 point 4 (a
+    stored word stays letter for letter and turns British only where it is printed):
+    - (a) YES, THROUGH A SEAM THAT ALREADY STANDS: the eight names of houses (the one seam of printed names); the 22
+      descriptions of houses (the one reader of a description), by meaning; the stored category "Defense" at the six
+      places that still print it from a variable (the map of its unit (ii)).
+    - (b) YES, BY ONE SHARED MAP EACH: the goods and resources, called by the four seams that print them and by
+      nothing else; the services' names, at every place a service's name prints on a page a person reads, each place
+      listed.
+    - (c) LEFT AND LISTED: the six strings of a person's fields and the four fragments of history and founding. No one
+      reader prints them, and the words stand inside stored sentences. Each is a row of the register of the one
+      spelling's case, naming this ruling. TOLD TO THE OWNER at about 01:41 UTC, FOR STRIKING: ten stored phrases stay
+      American for now, a person's title "Harbor Master" among them. If the owner strikes it, the cure is rule (d)'s
+      of Z-32 point 4: each phrase in its own commit, every place that matches it reading both spellings, read by the
+      chair before it merges.
+    - (d) THE READERS' VEIL'S FILE IS NOT EDITED, by the builder or by any script. Its one label prints British only
+      if a place outside the veil's own files prints it and the key stays untouched; else it is left and listed.
+    - (e) Every other group goes by rule (c) of Z-32 point 4 as the builder listed it, a generated file only through
+      its own script.
+    - (f) HOW: each group its own commit and push, red first; its case proves the printed word at each place and that
+      the stored word, the key and each comparison still read as stored; a plant.
+    - (g) NOTHING IS RE-RECORDED. Each golden or stored figure that turns red goes by name, with its count and one row
+      old beside new, into one list headed for the owner's one signing; the chair puts that list before the owner with
+      the weight's.
+    - (h) The ruling goes to SPELLING 2 by message with merge 21's sha, since its plan merges first.
+  - 6. MERGE 21 IS NOT PUSHED YET. At 01:39 UTC on 2026-12-20 the combined copy's lane stood at
+    `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` still, and FIFTH JOIN 19 was at work in its own checks: its one
+    security run done, its unit cases running. THE CHAIR HAS READ NO RESULT OF IT YET, and says none here as fact. By
+    the merger's own short summary, unchecked: 3,600 of 3,603 security cases passing, which is the shape of merge 20's
+    run (3,062 of 3,065: one skipped, and the join's own two alone red). By its own words at about 01:25 UTC,
+    unchecked: its unit cases showed two red files that its order does not name,
+    `tests/components/dossierPhoneFloorAllViews.test.jsx` and `tests/ui/sectionListLive.test.jsx`, and it was running
+    each alone on merge 20's tree as well, to learn whether the merge brought them. EVERY RED GOES BY NAME INTO THE
+    NEXT ENTRY, after the chair reads the merger's STATE.
+    - (a) WHAT WAITS ON THAT PUSH: the town merge's order, which the chair's own script writes upon the pushed tip;
+      PAPER 8's (6); FIXES 6's (M21); SPELLING 2's merge, with the ruling of point 5; the seating of CURES AFTER 19
+      (AA-4 point 11).
+    - (b) THE CHAIR'S OWN LATE CHECK-IN of 00:52 UTC fired at 01:35 UTC and was acted on by one reading of the
+      merger's state. One more is set, for 02:11 UTC. No seat is read by routine (AA-4 point 2).
+  - 7. WHERE EACH SEAT STOOD at 01:39 UTC on 2026-12-20. FIFTH JOIN 19: point 6. PAPER 8: idle at
+    `5d926d9051e3a7f7433a71edb33d8acb3eb3b368`, its (3d) and (5) read and standing (AA-4 point 3); its (6) waits for
+    merge 21's sha. SPELLING 2: idle at `3e85930c409aa86f0c6be991bce88c8c7d32d101`; it waits for the ruling of point 5
+    and the sha, which go in one message. FIXES 6: at `6d36f5232ea14f3b03ce8e43aec9781959429cbe`, at work on (BK4),
+    then (T7b), then (M21). SEARCH 1: done at `6ed11921d9b9153f9b36655f24609b780859ce7c`. Five seats of ten are
+    filled.
+  - 8. NEXT, in order.
+    - (a) On the merger's message: fetch the lane; check the merge commit's tree against the chair's trial (AA-4 point
+      6); read the merger's STATE section and every red by name.
+    - (b) THE TOWN MERGE named to the merger by message: three plain merges, the weight last (AA-3 points 6 to 9), the
+      order made again upon the pushed tip.
+    - (c) Merge 21's full sha to PAPER 8, to FIXES 6 and, with the ruling of point 5, to SPELLING 2.
+    - (d) CURES AFTER 19 seated on its lane (AA-4 point 11), its seating message filed beside the others.
+    - (e) The owner told in one line whether the six pictures it holds of merge 21 are of the pushed tree, and shown
+      the held lines whose spelling changed, old beside new, as text.
+    - (f) FIXES 6's (BK4) and (T7b) read; one picture of (BK4) to the owner.
+    - (g) The town merge's pictures, the chair's own, and the apple pass on the town editor's pages; the town lanes'
+      choices told to the owner for striking.
+    - (h) ONE LIST FOR THE OWNER'S ONE SIGNING: the weight's fifty keys (Z-24 point 9) and spelling's reds by name
+      (point 5 (g)).
+    - (i) THE LATER MERGE: the paper, the fixes, the spelling, the search and the list to fix afterwards, with the
+      meeting of point 4 (e); one security run before its push; then the owner's pictures from the combined copy.
+    - (j) THEN THE ONE PASS of look and language (Z-11 point 4), which takes point 2 (d) and point 4 (g) with it; then
+      N-145.
+

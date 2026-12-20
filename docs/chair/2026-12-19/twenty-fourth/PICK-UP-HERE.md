@@ -44,3 +44,10 @@ by itself; the next chair rules on each step.
    saying more of those pictures. THE LIST TO FIX AFTERWARDS and its next seat's order stand in AA-4 points 10 and 11.
    AA-3 point 11 holds one wrong reference, corrected in AA-4 point 10.
 
+10. AT AA-5 (written 01:42 UTC on 2026-12-20): MERGE 21 WAS STILL NOT PUSHED, in the merger's own checks; what waits
+   on it is in AA-5 point 6. THE OWNER ASKED THE CHAIR'S THOUGHTS ON THE USER EXPERIENCE and was answered (AA-5 point
+   2): two things of a phone go into the one pass unless the owner strikes them. SEARCH 1 IS DONE and read (AA-5 point
+   3). FIXES 6's four parts are read and stand; on a phone the dark bar is two lines where the date shows, adopted for
+   striking (AA-5 point 4); (BK4) and (T7b) are to come. SPELLING 2's count is ruled group by group (AA-5 point 5);
+   the ruling goes to it with merge 21's sha. NEXT is AA-5 point 8.
+
