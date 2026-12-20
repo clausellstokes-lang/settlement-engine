@@ -1,8 +1,9 @@
 {
- "about": "THE ONE SPELLING'S REGISTER (SPELLING 4, (S4)), shrink-only: each row is [American form, the string's sha256 head, count, keeper] of a string in src/ that still holds the American form. Read by tests/lint/oneSpelling.walker.test.js through oneSpelling.scan.mjs. A cured string leaves; nothing joins.",
+ "about": "THE ONE SPELLING'S REGISTER (SPELLING 4, (S4)), shrink-only: each row is [American form, the string's sha256 head, count, keeper] of a string in src/ that still holds the American form. Read by tests/lint/oneSpelling.walker.test.js through oneSpelling.scan.mjs. A cured string leaves; a row joins only by the rule of growth in the head of the walker test.",
  "keepers": {
   "town-voice": "the town's own voice (generated prose, its pools and tables), not the app's: by the seating of SPELLING 4 a settlement's forged prose is not the spelling lane's; it may also be stored or matched",
-  "unread": "not yet read one by one: a stored word, a key or a matched string (left by rule (b) or (d)), or a printed word still owed; the one spelling's debt"
+  "unread": "not yet read one by one: a stored word, a key or a matched string (left by rule (b) or (d)), or a printed word still owed; the one spelling's debt",
+  "stored-or-matched": "a stored name, a key or a matched string, kept letter for letter by rule (b) or (d); it never prints as it stands, or it prints British through a print step the lane's cases hold"
  },
  "rows": {
   "src/components/HowToUse.jsx": [
@@ -3765,6 +3766,44 @@
     "cb71a96ff5c10e17",
     1,
     "unread"
+   ]
+  ],
+  "src/domain/display/goodNamesPrinted.js": [
+   [
+    "armor",
+    "64f4602747c79233",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "armor",
+    "1251f10b43efe481",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "jewelry",
+    "47b5e608240698e0",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "sulfur",
+    "ddf0afb8af997a37",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "sulfur",
+    "e627fa0d7d8bdf3f",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "woolen",
+    "490a6eb41273404c",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/domain/display/heraldJoinMolds.js": [

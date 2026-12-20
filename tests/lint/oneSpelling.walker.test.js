@@ -1,7 +1,11 @@
 // SPELLING 4, (S4): THE CASE OF THE ONE SPELLING (the owner's word of about 17:00 UTC on 2026-12-19; the chair's
 // rulings Z-31 point 11, Z-32, Z-33; SPELLING 1's plan (vii)). The walk is `oneSpelling.scan.mjs` beside this file.
 // Every American form a person could read in `src/` stands only with its row in `oneSpelling.register.json`, which
-// only shrinks: a cured string leaves it, and no new string joins it. Each row names its keeper.
+// only shrinks: a cured string leaves it, and no new string joins it but by the rule of growth below. Each row names
+// its keeper.
+// THE REGISTER'S RULE OF GROWTH (the chair's ruling A (iii) of the seating of SPELLING 5, 2026-12-20): a row joins only
+// as a key of a frozen table from a stored name to its printed form, only under the keeper "stored-or-matched", and
+// only on the chair's word, named in the commit's message; every other row only leaves.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
