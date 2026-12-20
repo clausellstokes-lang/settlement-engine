@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 10: A15 and the guard BUILT; the town merge MADE; unit 4's measure sent by message; waiting on the chair's ruling)
+# EDIT TABS: STATE (EDIT TABS 10 CLOSED at its line: A15 and the guard BUILT; the town merge MADE; unit 4 accepted; nothing owed on this lane)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1297,8 +1297,11 @@ whatever size word the settlement speaks and whenever its words were stored; the
       `editModeSharedCopy.pglite` 163 of 163. NOT THIS LANE'S on the merged tree, cured by none here: the town editor's two cases of
       `tests/domain/townEdit/weightSeam.test.js` and two of `tests/ui/townPagesTradeMark.test.jsx`, and the three security reds held
       for the owner's one signing.
-  UNIT 4 MEASURED, NOTHING BUILT (with the chair's row (5), a born corpus of 264 settlements, seeds fixed and named in the message):
-      its table by message alone. NEXT: the chair's ruling, by message.
+  UNIT 4, a measure sent by message: nothing found, nothing built; accepted by the chair at 04:48 UTC on 2026-12-20.
+  MIGRATION 225 IS FINAL (the chair's ruling of 04:48 UTC on 2026-12-20) at sha256
+      `8c5b1f7313cbaecc2f7610e120a86ed2adf5d039c08804d5b41fc2052c7b812e` (245,606 bytes): applied nowhere, the owner's to apply (after
+      224, before the site that reads it). No builder regenerates it without a new word of the chair.
+  RESUME PLAN NOW: NOTHING IS OWED ON THIS LANE. It joins the later merge at its tip. A successor is seated only on a new finding.
   UNIT 3 ONLY ON THE CHAIR'S MESSAGE naming the town merge's sha and its ancestors: `git merge-base --all HEAD <sha>` must print
       exactly those ancestors (else `git fetch --unshallow origin` and begin again); one plain merge, pushed alone; a file that meets
       is a STOP (never settled under `supabase/`, `tests/security/` or `src/components/auth`); UNIT 1's files by name on the merged
