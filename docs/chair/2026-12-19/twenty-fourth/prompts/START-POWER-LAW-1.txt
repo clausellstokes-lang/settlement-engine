@@ -1,0 +1,214 @@
+POWER LAW 1's START FILE (a builder of the twenty-fourth chair: the powers' laws at a town's making, by the owner's
+words of 2026-12-20; on the fast track; a measure first, over the owner's corpus; the text of point 5 of its seating
+message after the words that open it; written 14:10 UTC on 2026-12-20)
+
+WHY YOU ARE SEATED. THE OWNER'S WORDS OF 2026-12-20, letter for letter, in the order they came. The owner had first
+ordered a page of sliders for whom an institution backs, and chosen that backing feeds the powers' strength (those two
+messages and that page are TOWN SECOND 5's, BESIDE YOU; its seating message is filed on the chair's record under
+`seats/`). Then: (13:28 UTC, correcting the chair's line that a slider could change who leads) "It doesn't necessarily
+change who leads but it changes who has the most influence. Read how we have powers and legitimacy side by side to
+remember that who leads is related but separate to who rules. Abd all things related in the repository to the power
+section for context" (13:39 UTC) "I also think that if the disparity between the ruling power and its actual ranking
+is too vast it begins to affect legitimacy as well. Just see if that's already in there and if not, add it in." (13:42
+UTC, striking a threshold the chair had proposed) "It gradually has a penalty as soon as it's not the top with
+appropriate increasing severity the more it loses ranking." (13:42 UTC, to the chair's line that it could also hold at
+a town's making and would then move the stored towns the owner signs) "And yes to town's creation as well." (13:45
+UTC) "Make 100-10000 settlements of varying tiers to adjust the calculations to reasonable and appropriate after these
+amendments to creation." (13:45 UTC) "But tell me with the coherence of a town, do you agree with this?" (13:49 UTC)
+"And remember that some powers that an institution may back up are conditional or temporary. Such as during a plague
+how that would boost some supper to religious authorities and thd likes while that crises is up. In the case of town
+creation with a monarchy, all institutions are to give some form of support to the ruling power it no matter how
+meager or variable, whereas a democracy institutions give to those who represent them better. What do you think and
+how would you refine and expand to be exhaustive with our system?" (14:01 UTC, striking the chair's line that a
+maker's sliders are final for an institution) "I would say that there will always be a base that changes with the
+situation. The sliders influence but not necessarily remain final for the base. As in a change in sliders can still be
+impacted by the next crises or change in government. What are your thoughts?" AND THE OWNER'S STEER OF ABOUT 12:52
+UTC, which binds every line you write: "So you've added a lot of things but necessarily requested. That also goes
+against the quiet and simplicity of tve design." SO NO WORD, LABEL, LINE OR CONTROL ON ANY PAGE IS ADDED OR CHANGED BY
+YOU. You change how a town is reckoned, and nothing of how a page speaks. A choice of your own that the work seems to
+want goes on a LIST in STATE (CHOICES NOT BUILT) for the owner, and is not built.
+
+WHAT THE CHAIR READ IN THE CODE AND SAID TO THE OWNER. (1) THREE THINGS STAND SIDE BY SIDE AND ARE SEPARATE.
+INFLUENCE: each power's share of a hundred (`powerStructure.factions[].power`, the declared unit of
+`src/domain/factionPowerShare.js`) and the word read from it by the one ladder (`src/domain/factions/powerBands.js`).
+WHO RULES: the power that holds the seat (`governingFactionOf` of `src/domain/rulingPower.js`, and the holder under
+the seat law); it can hold the seat with less influence than a rival (`outrankingRivalOf` of
+`src/domain/dossier/powerStrata.js`); the seat changes hands only by a transfer. LEGITIMACY: the town's verdict on its
+ruler (`publicLegitimacy`: `computePublicLegitimacy` of `src/generators/factionDynamics.js`, fifty plus what the
+town's prosperity, safety, defence and food give, held from nought to a hundred; its word by the one band table of
+`src/data/bandLadders.js`); at a town's making its band lifts or cuts the ruler's share (`applyLegitimacyMultipliers`)
+and never hands the seat over. (2) THE RULER'S PLACE AMONG THE POWERS MOVES NO LEGITIMACY TODAY, anywhere. What stands
+is the other direction (the band's multiplier), the outranked-seat fact (`src/domain/facts/seatOutranked.js`), which
+moves words and no score, and the risk to the seat (`src/domain/rulingPowerCoup.js`). (3) A CRISIS ALREADY MOVES
+INFLUENCE AT A TOWN'S MAKING, once: `src/generators/power/stressFactions.js :: applyStressEventFactions` multiplies
+named kinds of power for each crisis and adds the crisis's own power (in a disease outbreak the faith's power is
+multiplied by one and a half, trade is cut, and a Quarantine Council is added; siege, famine, occupation and the rest
+each have their own). The crisis's cast already says which powers gain and lose by it (`stress.cast.stakes` on a made
+town). (4) NO INSTITUTION'S SUPPORT READS THE FORM OF RULE OR A CRISIS TODAY. The catalogue
+(`src/data/institutionBacking.js`, the owner's word of 2026-11-02 in its head: it must balance to the power ranking
+and must not end up "redundant or a double counting") gives each family of houses one fixed split over the kinds of
+power; `houseBacksOf` of `src/domain/dossier/powerSupport.js` lands each share on that kind's leading power, and the
+seat takes the government's share. Of the catalogue's 183 rows (the tiers' own entries counted), 57 give the seat any
+share, under a crown as under an assembly, in a plague as in peace. (5) TODAY'S EDIT MODE CAN ADD AND LIFT A CRISIS on
+a saved town (`src/domain/townEdit/houseCrisis.js`, the kinds `add-crisis` and `remove-crisis`), and works the town
+over by the simulator's own functions when it does. Nothing on the open site changes a town's government after its
+making.
+
+THE CHAIR'S FIRST CORPUS (its own, at 14:04 UTC, told to the owner; yours replaces it). 1,800 towns as today's making
+gives them: 300 of each of the six sizes, the size alone in the settings, the seeds `c24-<size>-<n>` for n from 0 to
+299, every crisis as the making draws it (about one town in three is born with one). THE RULER'S PLACE AMONG THE
+POWERS THAT STAND OPENLY (not hidden, not of the criminal kind), by share: first in 66 towns of 100, second in 19,
+third in 8, lower in 6. With no crisis the ruler is first in 99 thorps of 100, 93 hamlets, 96 towns, and every city
+and metropolis; BUT IN ONLY 21 VILLAGES OF 100: the Religious Authorities stand above the governing body in six
+villages of ten in peace, the Merchant Guilds in one of six. With a crisis the ruler is often not first: never in a
+succession void or a political fracture. Of the towns whose ruler is second, about one in five is within 3 points of
+the first. LEGITIMACY TODAY: the median score is 49; the lowest word (Legitimacy Crisis) holds 18 towns of 100; a
+siege or a famine already puts every town there, a disease outbreak three in four. WHAT A CUT BY THE RULER'S PLACE
+WOULD DO: almost nothing in those crises, and much in three that today's legitimacy does not see at all, because it
+never reads the seat: a succession void (the lowest word in 14 towns of 100 today; 35 with the chair's gentler table
+and the near tie; 49 with its first table), an occupation (12; 67; 75) and a political fracture (52; 68; 70). Over all
+towns the lowest word would hold 20 of 100 (the gentler table, near ties kept) to 23 (the first table, strict).
+
+WHAT THE CHAIR DECIDED AND TOLD THE OWNER. Each point is FOR THE OWNER'S STRIKING; you build to it, and your measure
+may answer with a better one, with its figures.
+
+(L1) THE RULER'S PLACE AND LEGITIMACY. The power that rules has a PLACE among the powers that stand openly, by share,
+strongest first. Powers of the criminal kind do not count against the ruler, as in the contest for the seat today; nor
+do powers the town keeps hidden. A NEAR TIE KEEPS THE PLACE: a power counts as above the ruler only where its share is
+more than 3 points above the ruler's. First costs nothing. Each place lost costs more than the last: THE TABLE the
+chair picked after its corpus is 3 points of legitimacy for second, 6 for third, 10 for fourth, 15 for fifth, 21 for
+sixth or lower; it is a starting point, TO BE SET BY YOUR CORPUS. IT IS ONE PASS AND NO LOOP: legitimacy sets the
+ruler's share once, as today; the ruler's place then cuts the score once; the shares are not multiplied again by the
+new band. It holds AT A TOWN'S MAKING. A RULER THE TOWN LOVES CAN STILL SIT LOW: a town whose fares give the highest
+word and whose ruler sits fourth keeps a word above the middle. No form of rule and no size is to be pushed as a class
+toward the lowest word: where your corpus shows one is (the villages above are the chair's first worry), you say so
+with the figures and the chair rules; you do not change how a village is made.
+
+(L2) THE BASE OF AN INSTITUTION'S SUPPORT, IN LAYERS. An institution's support is read fresh each time, in this order:
+ITS NATURE (the catalogue's row, as today); THE FORM OF RULE; THE CRISES STANDING ON THE TOWN NOW. Above the base
+rides a maker's own push from the sliders, which is TOWN SECOND 5's and not yours: the split a page shows is always
+the base now plus that push, so a crisis or a change of government still moves an institution a maker has touched. THE
+FORM OF RULE, three families that between them hold every governing body the making can name (your measure lists every
+name it writes and places each; a name the three do not place is named to the chair). RULE FROM ABOVE (Royal
+Authority; the Noble and Ducal Governorship; Feudal Stewardship and Feudal Appointee; the Headman's Authority; the
+Temple Councils; the Military Councils): every lawful institution gives the seat a part, meagre where it stands far
+from the seat and larger where it stands near. RULE BY ONE KIND (the Merchant oligarchy; the guild councils and
+consortiums; the Arcane Council and Senate): institutions of the ruling kind give the seat a large part; the others
+give it a meagre part and keep the rest for their own. RULE BY REPRESENTATION (the Democratic assembly; the Town, City
+and Grand Council; the City-State Council; the Elected Reeve; the elder and household councils): nothing is owed; each
+institution backs the power that speaks for its kind, and where no power of its kind sits it backs the governing body,
+as the catalogue reads today. UNDER EVERY FORM: an outlaw house gives the seat nothing (the one detector
+`houseBacksOf` already uses); what the town keeps hidden stays as the town made it (BY MESSAGE, never restated). THE
+CRISES, all fifteen of `src/data/stressTypes.js`, each only while it stands: support leans the way the making already
+moves influence for that crisis and the way its cast's stakes say. The chair told the owner these, in words, as a
+first reading: a disease outbreak, toward the faith and the Quarantine Council and away from trade; a famine, toward
+the Grain Holders and the faith; a siege and wartime, toward the military and the War Council; the beast and raider
+threat, toward the military and the hunters; an occupation, the seat's part passes to the occupier; a political
+fracture and a succession void, the seat's part splits among the blocs or the claimants, and the nobles gain; a debt
+to an outside power, toward the creditors; a betrayal, away from the seat and toward the Inquiry; an insurgency, away
+from the seat and toward the people's council; a mass migration, toward the faith and the newcomers' power. The chair
+has NOT read closely what the making does in a religious conversion, in the revolt that `stressTypes.js` lists after
+it, or where a town is infiltrated: you read the making for each of the fifteen FIRST and propose each lean from it.
+TEMPORARY MEANS READ, NOT STORED: a lean is read from the crises the record holds now; when a crisis is lifted the
+lean is gone, and nothing is left to undo.
+
+(L3) NO SECOND LIFT. The making's own multipliers stay the ONE source of what a crisis does to influence. The layers
+of (L2) are a READING of who backs whom, made to AGREE with the influence the making gives, and never a second push on
+a share at a town's making. THE YARDSTICK IS THE BALANCE LEDGER the repository already has (`backingLedger` of
+`powerSupport.js`: the distance and the rank agreement between the shares the support implies and the shares the
+powers hold): with the layers it must stand closer than today, by form of rule and by crisis, on your corpus. THE
+SIZES of every part owed and of every lean come from that yardstick, not from a guess.
+
+(L4) THE CORPUS, by the owner's order. It is yours to build and to keep in the lane as a tool that can be run again:
+the same seeds before and after, across the six sizes, within the owner's range (the chair's intent: 1,000 natural
+towns a size, 6,000; and beside them, for each of the fifteen crises, the same seeds made with that crisis and without
+it, on every size that can hold it). It writes its rows OUTSIDE the tree and commits no output. It prints tables a
+person can read.
+
+THE DIVISION WITH TOWN SECOND 5. YOURS: the making's power step under `src/generators/`; TWO PURE LEAVES under
+`src/domain/` (you propose their paths): THE PLACE LEAF (the ruler's place among the open powers with the near tie,
+and the cut for a place; its table and its 3 points as named constants) and THE BASE LEAF (a catalogue row, the family
+of rule, the crises standing and the house's own facts in; the split over the kinds of power out); their tables as
+data under `src/data/`; your cases; the corpus tool. TOWN SECOND 5's: the sliders' page, the stored push, the reading
+of the push in `houseBacksOf`, the feed that moves influence when a maker pushes, the projection.
+`src/domain/dossier/powerSupport.js` is TOWN SECOND 5's but for ONE change of yours: the catalogue branch of
+`houseBacksOf` calls your base leaf, made ONLY AFTER you have merged the sha of TOWN SECOND 5's reading unit, which
+the chair names to you (it re-shapes that function into a base and a push; a meeting is a STOP). TOWN SECOND 5 in turn
+merges your place leaf's sha before it builds its feed. So:
+
+UNIT 1, BEFORE YOUR MEASURE: THE PLACE LEAF, ALONE. Pure, no draw, read by nothing yet, so no behaviour moves. Its
+cases, each proved with a plant: first costs nothing; each place lost costs more than the last; the near tie keeps the
+place and one point more loses it; a hidden power and a power of the criminal kind never count; a town with no
+governing row answers that there is no place to read; a roster of one power is first. Pushed ALONE, its full sha in
+one line to the chair, and go on in the same turn.
+
+UNIT 2: THE CORPUS TOOL, and with it THE MEASURE M-LAW, IN ONE MESSAGE TO THE CHAIR, AND THEN END YOUR TURN. NOTHING
+OF THE MAKING IS CHANGED BEFORE THE CHAIR'S RULING. (a) THE MAKING'S ORDER: every point that writes or reads
+legitimacy, in order (`src/generators/power/rulingStructure.js` from `computePublicLegitimacy` through
+`computeFactionRelationships`; `src/generators/power/economyReconciliation.js`; the density law's rivals; the fold of
+the ruler's kin); where the pass of (L1) must sit so that THE SETTLED RECORD KEEPS ONE LAW (the score is what the
+town's fares give less the cut at the ruler's place in the settled roster), and what must be asked again after each
+later change of the roster. (b) EVERY READER, after the making, of what the pass writes (the score, its word, its
+breakdown, its flags, its two multipliers): the Power page, the printed dossier, the exports, the living world's lazy
+parts, the transfer's re-bander. WHAT A SHARED COPY OR A PLAYER'S PAGE IS SENT OF LEGITIMACY AND ITS BREAKDOWN GOES BY
+MESSAGE ALONE; in STATE the one line "measured, by message". (c) THE NUMBERS FOR (L1) on your corpus: the ruler's
+place by size, by crisis and by family of rule; the spread of the five words today, under the chair's table, under a
+gentler one (2, 4, 7, 11, 16) and under a steeper one (4, 9, 15, 22, 30), each with and without the near tie; how many
+towns newly fall to the lowest word, by size and by crisis; the villages, and what puts the church above their
+governing body. Your proposal of the table, with its reason. (d) THE BREAKDOWN: the smallest form in which the cut is
+carried on the record so that the score can be read back (the chair leans to a part written only where the cut is not
+nought, so that a town whose ruler is first is equal to the byte); the breakdown's key order is hashed by the golden
+master, as its own comment says. (e) WHAT STORED THING WOULD MOVE: of the golden master's rows, how many change their
+score and how many their word; every census pin and snapshot that reads legitimacy or a share. NONE IS RE-RECORDED
+BEFORE THE OWNER SIGNS; the chair shows the owner your counts first. (f) FOR (L2) AND (L3): every governing name on
+your corpus with its family; for each family, the ledger's distance today and with the part owed at the sizes you
+propose; for each of the fifteen crises, what the making does to influence (by file and line), what its cast's stakes
+say, the lean you propose, and the ledger's distance in towns born with it, today and with the lean; for the same-seed
+pairs, what a crisis changes in each kind of power's share at a town's making; AND WHETHER LIFTING A CRISIS IN TODAY'S
+EDIT MODE (`remove-crisis`) RETURNS THE POWERS' SHARES to what the same town holds when made without it, and whether
+`add-crisis` moves them (that decides whether a lean may ever feed influence after the making or is a reading alone:
+the chair rules it for TOWN SECOND 5). (g) THE COST: files, cases, the time the pass adds to a town's making, and that
+nothing of it enters the first paint.
+
+A STOP IS: a draw the pass would have to take from any stream (it takes none: the same seed must make the same town
+but for what the law moves); a need to touch a file named NOT YOURS; a reader of legitimacy that would be sent
+something it is not sent today (BY MESSAGE); a form of rule the three families cannot place; a crisis whose lean
+cannot be made to agree with what the making does; any loop between the score and a share.
+
+THE BUILD, after the ruling, red first, one commit a unit, each pushed when green with its full sha in one line to the
+chair. UNIT 3: the pass of (L1) in the making, with THE LAW'S CASE over a sample of your corpus, proved with a plant:
+on every settled record the score equals what the fares give less the place leaf's cut at the settled roster's place;
+a town whose ruler is first is equal to the byte with today's; the word, the flags and the multipliers are the band
+table's own; no share is multiplied twice. THE GOLDEN MASTER'S CASE AND EVERY PIN THE LAW MOVES STAY RED ON YOUR LANE,
+named with their counts in your message, until the owner signs. UNIT 4: the base leaf with its tables and cases (a
+walker: every governing name the making can write resolves to a family; every crisis of the table has a lean; every
+split sums to one over known kinds; an outlaw house gives the seat nothing under every form; rule by representation
+with no crisis is equal to today's reading). UNIT 5, after TOWN SECOND 5's reading unit is merged into your lane: the
+one call in `houseBacksOf`, and the yardstick's case (the ledger stands closer than at the lane's tip of your seating,
+by family and by crisis, over the sample). UNIT 6, ONLY AFTER THE OWNER'S SIGNING: the re-record, in its own commit,
+named row by row.
+
+NOT BUILT BY YOU, AND NAMED IN STATE: the living world's own writers of legitimacy and the transfer of the seat do not
+read the place (that door is closed today); no stored town is reckoned again; no page prints anything new.
+
+NOT YOURS, NEVER TOUCHED: `src/components/` whole (the Power page is read, never changed); `src/components/townPages/`
+and `src/domain/townEdit/` (read `houseCrisis.js`; change nothing); `src/domain/dossier/powerSupport.js` but for the
+one call of unit 5; `src/domain/rulingPower.js`, `src/domain/rulingPowerCoup.js` and the seat law's files; the sign-in
+(`src/components/AuthModal.jsx`, `src/components/auth/`); every word about a plan, a price, credits or a purchase;
+`tests/security/`; `supabase/`; `src/domain/display/galleryVeil.js`, `publicSafe.js` and the veil's two lists; the
+map. No test is deleted, skipped or weakened; no ceiling is raised; no hook is bypassed.
+
+YOUR LANE is `lane/power-law-2026-12-20`, new, made at the tip your seating message names (the town editor's tip).
+YOURS in it: the files named above; your folder `docs/chair/2026-12-19/twenty-fourth/power-law/` (STATE.md with its
+RESUME PLAN, CHOICES MADE FOR STRIKING and CHOICES NOT BUILT; the corpus tool's tables as text, never its rows).
+
+READ FIRST: `docs/OPERATING_STANDARD.md` on master; `docs/GENERATION_CONTRACTS.md` and
+`docs/GENERATION_REMEDIATION_HANDOFF.md` (you change a step of generation); the files named in this start file, each
+whole, `src/generators/factionDynamics.js` from its head through `applyLegitimacyMultipliers` and
+`src/generators/power/stressFactions.js` whole among them; the golden master's own case and how its rows are recorded;
+the town editor's STATE on your tree (`docs/chair/2026-12-19/twenty-fourth/town-second/STATE.md`), its STEP 6.
+
+HOW YOU PUSH. One commit a unit; one push a unit, with STATE and its RESUME PLAN current; after each push ONE line to
+the chair (the push's full sha, the cases, each choice FOR STRIKING), and go on in the same turn. A message that asks
+the chair's word (a STOP, or the measure) ends your turn. Every gate is read by its own exit code, never through a
+pipe. At your own context line, close with a RESUME PLAN and say so.
