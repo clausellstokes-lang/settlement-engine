@@ -17,6 +17,11 @@
 .lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
 .lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
+/* While the search's results show, the index of tabs fades away and its room closes, so the results stand under the
+   field (the owner's word of about 01:53 UTC on 2026-12-20). Keyed to the results' region, which a later sibling of the
+   index holds; unseen once faded, so out of the focus order and out of reading; back at once when the results leave. */
+.lk-page.lk-chrome-index:has(~ * .lk-chrome-results) { opacity: 0; visibility: hidden; height: 0; overflow: hidden; interpolate-size: allow-keywords; transition: opacity 0.2s ease, height 0.2s ease, visibility 0s linear 0.2s; }
+@media (prefers-reduced-motion: reduce) { .lk-page.lk-chrome-index:has(~ * .lk-chrome-results) { transition: none; } }
 
 /* The search's results (dossier/DossierSearchResults.jsx): a page of the kit in the tab's place; each found group a block
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
