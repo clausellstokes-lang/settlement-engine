@@ -63,7 +63,9 @@ const openEconomics = async (container) => {
   const group = [...container.querySelectorAll('[role="tab"]')].find((t) => /Systems/i.test(t.textContent || ''));
   if (group) { fireEvent.click(group); await new Promise((r) => setTimeout(r, 0)); }
   const tab = container.querySelector('#sf-tab-economics');
-  if (tab) { fireEvent.click(tab); await waitFor(() => expect(container.querySelector('.lk-ledger-page')).not.toBeNull()); }
+  // RE-AIMED (TOWN SECOND 1, M-MARK): the Economics page is a lazy part; on a cold run its first load outlasts the default
+  // second of `waitFor` (measured: red at this line once in four runs, green in the three after). The same wait, given time.
+  if (tab) { fireEvent.click(tab); await waitFor(() => expect(container.querySelector('.lk-ledger-page')).not.toBeNull(), { timeout: 15_000 }); }
   return tab;
 };
 
@@ -72,7 +74,9 @@ describe('the trade goods\' plus on the maker\'s own saved page', () => {
     const { container } = await draw(goodsTown(), { kit: 'maker', props: { readOnly: true, saveId: 's1' } });
     expect(await openEconomics(container)).not.toBeNull();
     const head = await screen.findByRole('heading', { name: /Trade Profile/i });
-    const fold = head.closest('details');
+    // RE-AIMED (TOWN SECOND 1, M-MARK): a settlement's sections no longer fold (CURES AFTER 12, C7, bc20ce693): the section is
+    // the `.lk-secfold` block, no longer a `details`; the mark is looked for in the same section, nothing else changed.
+    const fold = head.closest('.lk-secfold');
     const marks = fold.querySelectorAll('[data-town-add]');
     expect(marks.length).toBe(1);
     expect(marks[0].getAttribute('data-town-add')).toBe('trade');
@@ -88,7 +92,7 @@ describe('the trade goods\' plus on the maker\'s own saved page', () => {
     expect(await openEconomics(container)).not.toBeNull();
     const head = document.getElementById('economics-trade');
     expect(head).not.toBeNull();
-    const body = head.closest('details').querySelector('.lk-secfold__body');
+    const body = head.closest('.lk-secfold').querySelector('.lk-secfold__body'); // RE-AIMED as above: the section, no longer a `details`
     expect([...body.querySelectorAll('[data-town-add]')].map((m) => m.getAttribute('data-town-add'))).toEqual(['trade']);
     expect(body.textContent).toBe('');
   });
