@@ -3,7 +3,7 @@
  * THE COMPENDIUM'S TWO SEARCH FIELDS SHOW EXAMPLE WORDS UNTIL THE READER TYPES (the owner, about 05:29 UTC on 2026-12-20:
  * "Should have the temporary text in there in an appropriate font color"; the chair's rule, told to the owner: "e.g. " and one
  * or two things the field finds, in the site's second ink, the label above kept, the spoken names unchanged).
- *  (C1) the Compendium's own search: "e.g. blacksmith, plague", and each example finds at least one entry through the field's own function;
+ *  (C1) the Compendium's own search: "Search the Compendium, e.g. blacksmith, plague", and each example finds at least one entry through the field's own function;
  *  (C2) a section's search: "e.g. " and the term of the first entry the section prints, as printed, in two sections.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -17,10 +17,10 @@ import { compendiumGlobalSearchIndex } from '../../src/components/compendium/ins
 afterEach(() => cleanup());
 
 describe('(C1) the Compendium\'s own search', () => {
-  it('shows "e.g. blacksmith, plague", with its label printed above and its spoken name kept', () => {
+  it('shows "Search the Compendium, e.g. blacksmith, plague", with its label printed above and its spoken name kept', () => {
     const { container } = render(<CompendiumGlobalSearch onSelect={() => {}} />);
     const input = container.querySelector('#cx-global-search');
-    expect(input.getAttribute('placeholder')).toBe('e.g. blacksmith, plague');
+    expect(input.getAttribute('placeholder')).toBe('Search the Compendium, e.g. blacksmith, plague');
     expect(container.querySelector('#cx-global-search-label').textContent).toBe('Search the Compendium');
     expect(input.getAttribute('aria-labelledby')).toBe('cx-global-search-label');
   });
@@ -38,7 +38,7 @@ describe('(C2) a section\'s search', () => {
       const input = container.querySelector('#cx-section-search');
       const first = container.querySelector('[data-compendium-filter-root] .cx-name')?.textContent.trim();
       expect(first, 'the section prints an entry').toBeTruthy();
-      expect(input.getAttribute('placeholder')).toBe(`e.g. ${first}`);
+      expect(input.getAttribute('placeholder')).toBe(`Search this section, e.g. ${first}`);
       expect(container.querySelector('#cx-section-search-label').textContent).toBe('Search this section');
     });
   }

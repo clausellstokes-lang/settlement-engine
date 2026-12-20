@@ -251,7 +251,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // case-insensitive, plain substring — is hidden; clearing the box shows everything again.
   // The sections that already filtered by their own search prop keep doing so underneath.
   const filterRoot = useRef(null);
-  // THE SECTION FIELD'S TEMPORARY WORDS (the owner, 2026-12-20): "e.g. " and the term of the first entry the section prints, as printed.
+  // THE SECTION FIELD'S TEMPORARY WORDS (the owner, 2026-12-20): "Search this section, e.g. " and the term of the first entry the section prints, as printed.
   // Read from the page itself once it is drawn (never a second list); a section with no entry draws none.
   const [firstTerm, setFirstTerm] = useState('');
   useEffect(() => {
@@ -405,7 +405,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     <>
       <span id="cx-section-search-label" className="sg-label cx-field-label">{label}</span>
       <div className="cx-hubsearch cx-field">
-        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `e.g. ${firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)}/>
+        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `Search this section, e.g. ${firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)}/>
         {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">×</Button></span>}
       </div>
     </>

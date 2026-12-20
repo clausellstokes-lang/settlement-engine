@@ -50,7 +50,7 @@ export function matchCompendium(query, index) {
 }
 
 /** The temporary words: an example of what THIS field finds (the owner, 2026-12-20; held by tests/ui/compendiumSearchExamples.test.jsx). */
-export const GLOBAL_SEARCH_EXAMPLE = 'e.g. blacksmith, plague';
+export const GLOBAL_SEARCH_EXAMPLE = 'Search the Compendium, e.g. blacksmith, plague';
 
 export default function CompendiumGlobalSearch({ onSelect }) {
   const [query, setQuery] = useState('');
