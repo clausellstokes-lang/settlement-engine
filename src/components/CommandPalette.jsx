@@ -31,6 +31,7 @@ import { chromeFontSize } from '../design/proseScale.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 // its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
 import '../styles/paperPop.css';
+import '../styles/searchTempText.css';
 
 // Routes surfaced as jump targets: the primary nav plus a few deep pages a DM
 // reaches often. Elevated-only (admin) is withheld; navigation's own guards still
@@ -193,6 +194,7 @@ export default function CommandPalette({ onClose }) {
             autoFocus
             onChange={(e) => { setQuery(e.target.value); setActive(0); }}
             onKeyDown={onKeyDown}
+            className="sf-temp-text"
             placeholder={t('palette.placeholder')}
             aria-label={t('palette.inputLabel')}
             role="combobox"
