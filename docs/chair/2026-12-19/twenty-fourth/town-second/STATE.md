@@ -31,8 +31,9 @@ seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN po
 | TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb096928ba75a5e8b2c3dd6f48ae35c29e` | PUSHED; sent to the chair |
 | TOWN SECOND 3, (3) STEP 4 (ii) and (iii): the die in the People page's head row and History's sheet head | `d50802d30804c065827077cf1763418f0e57dd15` | PUSHED; sent to the chair |
 | TOWN SECOND 3, the merge of the later merge's first part `a2c8ea8b7c12` (the chair's 09:35 and 09:47 UTC) | `ff16bc164e3f99d26af8ea219b0d5c724d5188ce` | PUSHED; sent to the chair |
-| TOWN SECOND 3, the search field draws no label (the chair's 09:13 UTC) | `0615439098272d28a883cc01d507463e33182de9` | PUSHED (this push) |
-| TOWN SECOND 3, (4) T8, way (a) granted at 09:47 UTC | `007ebb15b2af35b1ce348279f4fb9168a9909d22` | PUSHED (this push) |
+| TOWN SECOND 3, the search field draws no label (the chair's 09:13 UTC) | `0615439098272d28a883cc01d507463e33182de9` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (4) T8, way (a) granted at 09:47 UTC | `007ebb15b2af35b1ce348279f4fb9168a9909d22` | PUSHED; sent to the chair |
+| TOWN SECOND 3, the die's outline at the edge (the chair's 09:47 UTC, point 4) | `0fe9c50caa473afe4a3367ce2a12a3bf93a89bee` | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -331,6 +332,18 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   the row's right padding 0 px; PLANT the line put back: red; sha256 equal. `peopleRollProves` (g) red as on the base, figures equal
   with and without the line. Pictures at 768: `pictures/t8/people-rows-768-{old,new}.jpg`.
 
+## TOWN SECOND 3, THE DIE AT THE EDGE (the chair's 09:47 UTC, point 4): BUILT
+
+- New `src/components/townPages/dieMark.css` (imported by `DieMark.jsx`, one line): History's die overhangs left, the People head's die
+  overhangs right, each by `calc(-0.75rem - 1.25rem * 2.5 / 24)` (the target's inset plus the outline's own inset), so the drawn
+  outline (the stroke's outer edge) meets the name's left edge and the head row's end. The target keeps 2.75rem.
+- RED FIRST: browser case on a made draft at 1440 (outline within 1 px; target 44 by 44): red before (14 px in), green after. PLANT: the
+  import taken out: red; sha256 equal. `townPagesPersonDice`, `townPagesNewPersonOrder`, `npcRowLockToggle`: 13 of 13.
+- THE FIRST PAINT (raw bytes of the js and css files `dist/index.html` names, 9 files): this step 1,349,656 before and after; STEP 4
+  (ii)/(iii) measured likewise, 1,348,829 before and after. Not measured for the label step or T8 (style and attribute lines in lazy
+  and existing sheets): OWED if the chair asks.
+- Pictures: `pictures/heads-edge/{people,history}-head-1440-{old,new}.jpg` (one town, the merged copy, a made draft).
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -392,6 +405,7 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   head's row of controls under the town's lines (not beside its name: that would take lines of the shared head part). Its 2.75rem
   target makes the People head about 5 px taller and sets History's drawing about 12 px in from the text's edge.
 - (TOWN SECOND 3, (3)) spoken "Regenerate NPCs" and "Regenerate history" (the chair's words), written in the tab files, not the copy file.
+- (TOWN SECOND 3, the die at the edge) the edge is the outline's ink (the stroke's outer edge), not the drawing's empty box.
 - (TOWN SECOND 3, (2)) the copy keys `findInstitution` and `findTrade` keep their names.
 - (R1 (f)) "another reader" is held in jsdom alone (a kit that is not the maker's): in the dev server's local mode every signed-in
   face on the same browser storage opens the town as its maker.
@@ -419,12 +433,7 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
    `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
-   DONE SINCE: the merge of the first part, the label step, T8 (sections above). NEXT, the chair's word of 09:47 UTC, point 4, A COMMIT
-   OF ITS OWN, FOR THE OWNER'S STRIKING: THE DIE'S DRAWING STANDS AT THE EDGE WHERE THE OLD WORD STOOD: on History flush with the text's
-   left edge, on the People page flush with the row's right end (each about 12 px in now); the target keeps its size and may overhang
-   by that inset; one rule in this lane's own sheet for each place, no line of the shared head part; a browser check at 1440 (the
-   drawing's edge within 1 px of the text's edge, and of the row's end); the two heads' pictures retaken old beside new on one town, on
-   the merged copy. Every picture from now on is taken on the merged copy, both halves on one town.
+   DONE SINCE: the merge of the first part, the label step, T8, the die at the edge (sections above). NEXT:
    (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
    (6) STEP 6, who an institution backs: A MEASURE BY MESSAGE ALONE, NO BUILD (START-TOWN-SECOND-1.txt STEP 6 and R7); end the turn.
    DESK AND TABLET ONLY. Push each commit when green and say its full sha.
