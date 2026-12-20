@@ -142,7 +142,9 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
     const turn = await open(page, { width: 390, height: 844 }, '/settlements/proof-save-1');
     await page.setViewportSize({ width: 601, height: 900 });
     await tab(page, 'World', 'NPCs');
-    await page.getByRole('button', { name: /^Add a person$/ }).first().click();
+    // RE-AIMED at the merge with the town editor's second round (the chair's order of 08:10 UTC): the plus left the page and the
+    // adding action stands in the bookmark's Actions (opened with every fold by `tab`), keeping its hook `data-town-add`
+    await page.locator('[data-town-add]').filter({ visible: true }).first().click();
     await expect(page.locator('[data-town-page]'), 'positive control: the adding page is open').toBeVisible({ timeout: 10_000 });
     await turn();
     await expect(page.locator('[data-town-page]')).toHaveCount(0);

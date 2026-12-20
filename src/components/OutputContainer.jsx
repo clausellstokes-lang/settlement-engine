@@ -242,7 +242,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null, barWord = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -507,7 +507,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // Workbench gate leaves without a review surface no longer hold live
   // queueEdit levers here (docs/CAPABILITY_REMEDIATION_PLAN.md, Deferred #26 —
   // the full cure still rides G-2b promotion). Veto = drop `viewerMayAuthor &&`.
-  const phone = useIsMobile(601); const npcAuthoringAllowed = !publicDossier && !playerView && viewerMayAuthor && (!readOnly || (canAuthorNpc && saveId != null)) && !phone; // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no part is rolled again or authored
+  const npcAuthoringAllowed = !publicDossier && !playerView && viewerMayAuthor && (!readOnly || (canAuthorNpc && saveId != null)) && !phone; // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no part is rolled again or authored
   const compassSource = hasCompass(aiSettlement)
     ? aiSettlement
     : (publicDossier && hasCompass(rawSettlement) ? rawSettlement : null);
@@ -997,7 +997,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
           <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
-            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar
