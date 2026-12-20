@@ -35,9 +35,13 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   list still drawn that is ANOTHER PEOPLE'S name, and every English (or other foreign) town-name half, each replacement
   of the block's own people, admitted by the seat's own fetch and a quoted line; Brittonic halves for a Brittonic block
   only, Gaelic for the Gaelic only. The census's leads are leads only. The two Zapotec kings' names stay refused.
-  East-Asian stays as ruled at 21:24. IN HAND at 21:40 UTC: research of the halves (Celtic Gaelic and Welsh, Norse,
-  German, Slavic, Greek; Arabic, Latin, Steppe, South-Asian, Mesoamerican) and of the other peoples' names (Irish,
-  Norse, German, Latin, Byzantine; Arabic, Slavic, Steppe). NOT YET WRITTEN.
+  East-Asian stays as ruled at 21:24. WRITTEN AND PUSHED (22:2x UTC): 299 replaced (both kinds, every culture but the
+  East-Asian), 10 kept (found to be the block's own), 16 ALREADY HELD and 2 NOT FOUND (each such entry leaves with nothing
+  in its place); counts by culture at the head of ROWS-1b. Each block WHOLE. FOR THE CHAIR: the Gaelic halves are given
+  in Irish spelling with the anglicized form beside it (which prints is the chair's); the Welsh halves are a list for a
+  Brittonic block that does not yet exist (the Celtic-inspired row has no blocks); the Latin "augusta" and "iulii" carry
+  an emperor's and a famous family's name; the Steppe clan names stand on one encyclopaedia page tagged for original
+  research.
 - THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b, then in the units the chair names.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
