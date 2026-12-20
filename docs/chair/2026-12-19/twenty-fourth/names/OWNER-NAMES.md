@@ -225,6 +225,150 @@ chair's rulings of 21:57: 248 replaced, 10 kept as the
 block's own, 27 leave with nothing in their place,
 32 Steppe clan names proposed and not yet admitted.
 
+## Unit 3 for you: other peoples' names and foreign town-name halves
+
+For the owner to strike, before anything is wired. The sources are in ROWS-1b.md.
+A town's name: "now" is drawn by the generator on this lane; "would print" puts
+the replacement halves in its place, by hand. A person's name: an entry of the
+lists a made town draws from when you add or rename a person.
+Accents are dropped in this file only. Arabic second words print after a space.
+
+## Unit 3: Celtic-inspired, the Gaelic block, towns
+
+      now                           would print
+      Strathglen                    Strathglas
+      Pengarth                      Pentobar
+      Drumhurst                     Drumloch
+      Dunshaw                       Dunbui
+      Inverholme                    Invertraigh
+
+The Irish spelling prints (the chair's ruling); the English endings all leave.
+Counts: 30 of 30 second halves replaced.
+
+## Unit 3: Celtic-inspired, the Welsh block, towns (new)
+
+No Welsh town ending exists today. The new block's endings, for example:
+      Llanfawr, Aberwen, Caerddu, Penhir, Trenewydd
+Counts: 15 Welsh endings.
+
+## Unit 3: Celtic-inspired, names
+
+      now                           would print
+      Gareth                        Cathal
+      Hugh                          Aed
+      Ian                           Conall
+      Hector                        Cellach
+      Haken                         Cerball
+
+Counts: 51 replaced (21 men, 9 women, 21 family names).
+
+## Unit 3: Norse-inspired
+
+      now                           would print
+      Eisli                         Isli
+      Ravennes                      Hrafnnes
+      Frostvoll                     Svartvoll
+      Stormdal                      Breiddal
+      Eisthorpe                     Isthorp
+
+People: Conan -> Thord; Cormac -> KEEP as "Kormak"; Oswald -> Thorgeir; Wiglaf -> Grim; Amleth -> Einar.
+Counts: 6 halves (Frost and Storm not found: Svart and Breid stand in), 11 names; Cormac kept as Kormak.
+
+## Unit 3: Germanic-inspired
+
+      now                           would print
+      Flachgate                     Flachrode
+      Kaltengate                    Kaltenrode
+      Warmgate                      Warmrode
+      Dunkelgate                    Dunkelrode
+      Spitzgate                     Spitzrode
+
+People: Xavier -> Hermann; Yohan -> (leaves the list); Oskar -> Wigand; Xantippa -> Gerhild; Yolanda -> Hildeburg.
+Counts: 1 half, 14 names; 1 leaves.
+
+## Unit 3: Latin-inspired
+
+      now                           would print
+      Fortecolonia                  Castracolonia
+      Lidofossae                    Litusfossae
+      Castelmunicipium              Castellummunicipium
+      Roccaplenum                   Arxplenum
+      Ventoporta                    Silvaporta
+
+People: Hadrian -> KEEP as "Hadrianus"; Tertullian -> KEEP as "Tertullianus"; Incitatus -> Agrippa; Walpurga -> Calpurnia; Xenia -> Scribonia.
+Counts: 18 first halves replaced; "augusta" and "iulii" leave; 10 names; 3 kept.
+
+## Unit 3: Slavic-inspired
+
+      now                           would print
+      Vysokovich                    Vysokosad
+      Svetoburg                     Svetoluki
+      Malonick                      Malogora
+      Milonick                      Milogora
+      Raventsy                      Crnatsy
+
+People: Timur -> Yaropolk; Guido -> Davyd; Xeno -> Vasilko; Wenceslas -> (leaves the list); Ezechiel -> Volodar.
+Counts: 7 halves, 14 names; 7 leave.
+
+## Unit 3: Greek-inspired
+
+      now                           would print
+      Athenaburg                    Athenaoros
+      Achilburg                     Achiloros
+      Panteburg                     Panteoros
+      Gerasburg                     Gerasoros
+      Palaioburg                    Palaiooros
+
+Family names: Kalojan -> Kamateros; Raoul -> KEEP; Zoe -> Maleinos; Alexios -> Kourkouas; Niketas -> Gabras.
+Counts: 1 half, 11 family names; Raoul kept.
+
+## Unit 3: Arabic-inspired
+
+      now                           would print
+      Khannagar                     Khan al-Hayr
+      Nahrbazaar                    Nahr al-Khaimah
+      Shattkala                     Shatt al-Qamar
+      Hadithahaven                  Haditha al-Qura
+      Ribatganj                     Ribat al-Hawa
+
+People: Akhtar -> Hisham; Ghulam -> (leaves the list); Kausar -> Ulayya; Tabassum -> Abbasa; Vidha -> Nafisa.
+Counts: 16 second halves replaced, 9 leave (the chair's ruling); 8 names, 3 leave.
+
+## Unit 3: Steppe-inspired
+
+      now                           would print
+      Zoltanserai                   Tsagaantolgoi
+      Yurtserai                     Yurttolgoi
+      Subeteiger                    Altanger
+      Ogedeiobo                     Bagaobo
+      Jalalhiid                     Khokhhiid
+
+People: Rashid -> (leaves the list); Abu Said -> Toqto'a; Samarkand -> (leaves the list); Naiman -> Buqa; Yuan -> Taghachar. The 32 clan names wait for a second source.
+Counts: 16 halves, 10 names; 32 clans proposed, not admitted.
+
+## Unit 3: South-Asian-inspired
+
+      now                           would print
+      Purimangalam                  Puridurga
+      Padmapalli                    Padmaprastha
+      Shripuram                     Shristhana
+      Vishnupalli                   Vishnuprastha
+      Purivalli                     Puriagrahara
+
+Counts: 6 second halves replaced.
+
+## Unit 3: Mesoamerican-inspired
+
+      now                           would print
+      Naranjoitza                   Ekitza
+      Mayantzal                     Oxtzal
+      Naranjopan                    Ekpan
+      Naranjohuacan                 Ekhuacan
+      Mayanbalam                    Oxbalam
+
+A Maya first half still meets a Nahua second half ("Ekhuacan"); a town's name from its own block is part of the wiring.
+Counts: 3 first halves replaced.
+
 ## The chair's six rulings, one line each
 
 1. Maya: "Ah Kom Pech", "Ix Kukil Xiu", the lord "Napot Xiu";
