@@ -352,5 +352,9 @@ which holds none of this account's messages, starts here alone.
    annotations (not re-run by the tail), the stale multipliers beside the shares (named, not built).
 7. THE EDIT MODE'S SEAM: TOWN SECOND 5 calls `settleRulerPlace(record, PLACE_SEAMS)` at a step's end (after the seam
    of weight and the feed, before the income lines' reckoner). The chair names the sha.
-8. To re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs
+8. THE CHAIR'S RULING OF 16:05 UTC: INCOME SHARES 1 adds the one word `export` to the declaration of `countsOpenly` in
+   `src/domain/factions/rulerPlace.js`, on its own lane, in a commit that changes that line alone. Do not otherwise
+   change that declaration line (its name, its one argument); if this lane needs the export, write the same one word,
+   so the two lanes merge clean.
+9. To re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs
    20 --edits 3 --jobs 4`, then `report --out <dir>`. Read the rows only after every shard has written its end.
