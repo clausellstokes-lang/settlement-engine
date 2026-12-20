@@ -30,7 +30,9 @@ seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN po
 | TOWN SECOND 3, (1) the warning's case and picture | `4e78ddb116038f96d86980890cfe4a6ddeba8bb0` | PUSHED; sent to the chair |
 | TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb096928ba75a5e8b2c3dd6f48ae35c29e` | PUSHED; sent to the chair |
 | TOWN SECOND 3, (3) STEP 4 (ii) and (iii): the die in the People page's head row and History's sheet head | `d50802d30804c065827077cf1763418f0e57dd15` | PUSHED; sent to the chair |
-| TOWN SECOND 3, (4) T8 | none | MEASURED; STOPPED (the cure is in a file not this lane's); sent to the chair |
+| TOWN SECOND 3, the merge of the later merge's first part `a2c8ea8b7c12` (the chair's 09:35 and 09:47 UTC) | `ff16bc164e3f99d26af8ea219b0d5c724d5188ce` | PUSHED; sent to the chair |
+| TOWN SECOND 3, the search field draws no label (the chair's 09:13 UTC) | `0615439098272d28a883cc01d507463e33182de9` | PUSHED (this push) |
+| TOWN SECOND 3, (4) T8, way (a) granted at 09:47 UTC | `007ebb15b2af35b1ce348279f4fb9168a9909d22` | PUSHED (this push) |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -313,6 +315,22 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
   right padding (and its own phone rule) stand: at 1440, 1024 and 768 the right padding computes to 104 px and no row's words reach the
   marks. NOT BUILT: `organicPeopleRoll.css` is not this lane's; the chair's word decides (the stop names the file and two ways).
 
+## TOWN SECOND 3: THE MERGE, THE LABEL, T8: BUILT
+
+- THE MERGE (`ff16bc164e`): merge base `2055506c` alone; two files met, settled by the chair's one rule (the side that differs from the
+  base is kept, line by line): `src/components/OutputContainer.jsx` (head line the first part's, first body line this lane's), sha256
+  `28bc22a3...9245`; `src/components/new/tabs/HistoryTab.jsx` (`lines=` the first part's, `controls=` this lane's), sha256
+  `dc7b67f9...f2e4`; both equal the chair's trial. Lock file the same. ESLint 0 errors (the one warning named). The named set (66 files:
+  the lane's cases, the bookmark's, the three re-aimed, `dossier.smoke`): 843 of 843. `e2e/town-adding-actions.spec.js`: 5 of 5.
+- THE LABEL (`0615439098`): `.tp-find__label` keeps its words, id and the input's aria-labelledby, takes `sr-only`; its rule left
+  `townPages.css`. RED FIRST: `townPagesAddingSearch` 2 red then 5 of 5; browser case (the label's box no larger than 1 by 1 px) red
+  before (551 by 22 px), green after; PLANT `sr-only` out: 2 red, sha256 equal. Pictures: `pictures/labels-unlabelled/` (merged copy,
+  one town).
+- T8 (`007ebb15b2`): `src/styles/organicPeopleRoll.css` line 26 alone (granted): `{ padding-block: 0; padding-left: 0; }`. RED FIRST:
+  browser case at 1440 and 768 on the maker's saved town (rows ran 21 to 51 px under the marks at 1440), and on a reader's page (kit off)
+  the row's right padding 0 px; PLANT the line put back: red; sha256 equal. `peopleRollProves` (g) red as on the base, figures equal
+  with and without the line. Pictures at 768: `pictures/t8/people-rows-768-{old,new}.jpg`.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -401,27 +419,12 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
    `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
-   (4) T8: MEASURED AND STOPPED (its section above): the cure is one line of `src/styles/organicPeopleRoll.css`, not this lane's.
-   WAIT FOR THE CHAIR'S WORD; if it grants the file, build: a browser case red first (at 1440 and 768 on the maker's saved town, every
-   People row's words end before the marks), the line, a plant; pictures old beside new. If the chair names another way, build that.
-   NEWER, THE CHAIR'S MESSAGES OF 09:13 AND 09:35 UTC (read at 09:42 UTC), IN THIS ORDER BEFORE T8:
-   (i) 09:35, THE MERGE OF THE LATER MERGE'S FIRST PART at `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` (`lane/fifth-join-2026-12-13`),
-   a commit and a push of its own: merge-base must print `2055506c7b3c8162a816e8ead80253da4bed30d8` alone (it did). OutputContainer.jsx
-   meets in one block of two lines: the function's head line is the first part's (it carries `, barUpdated = null`), the first body
-   line is this lane's (ending `const addingKind = townDoor ? townAdding : null;`); say its sha256 (the chair's figure, for a file
-   unchanged since `f32644901`: `28bc22a3...9245`). ANY OTHER FILE THAT MEETS IS A STOP. TRIED AT ABOUT 09:44 UTC: HistoryTab.jsx ALSO
-   MET (their `lines=` line with curly quotes beside this lane's `controls=` die line, from STEP 4 (iii)): ABORTED, STOP SENT; asked to
-   settle it with their `lines=` line and this lane's `controls=` line. WAIT FOR THE CHAIR'S WORD. After the merge: ESLint on the
-   file; `tests/ui/dossier.smoke.test.jsx`; the lane's own cases; `e2e/town-adding-actions.spec.js`; reds compared by name with the
-   base's; push; one line with the merge's full sha. If a case reads an address from a printed category word ("Defence"), the cure
-   reads the stored word behind it (`storedGroupingOfPrinted`, `src/data/categoryVocabulary.js`). Re-record nothing. From then on
-   every picture is taken on that copy, both halves of a pair on ONE town.
-   (ii) 09:13, THE ADDING PAGES' SEARCH FIELD DRAWS NO LABEL, a commit of its own: in `TownAddingPage.jsx` (about lines 227 to 231)
-   the span `.tp-find__label` keeps its words, its id and the input's aria-labelledby, and takes the class `sr-only` (used in the same
-   file); the rule `.tp-find__label` leaves `townPages.css`; no word of the copy moves. RED FIRST: `tests/ui/townPagesAddingSearch.test.jsx`,
-   the two label expectations gain that the label holds `sr-only` and the input's aria-labelledby names it; a browser check beside the
-   warning's case: at 1440 by 900 on "Add an institution" the label's box is no larger than 1 px by 1 px. PICTURES on one town, 1440
-   by 900, scale 2: institution empty, institution with "forger", trade empty; old is the tip before the commit. Say its full sha.
+   DONE SINCE: the merge of the first part, the label step, T8 (sections above). NEXT, the chair's word of 09:47 UTC, point 4, A COMMIT
+   OF ITS OWN, FOR THE OWNER'S STRIKING: THE DIE'S DRAWING STANDS AT THE EDGE WHERE THE OLD WORD STOOD: on History flush with the text's
+   left edge, on the People page flush with the row's right end (each about 12 px in now); the target keeps its size and may overhang
+   by that inset; one rule in this lane's own sheet for each place, no line of the shared head part; a browser check at 1440 (the
+   drawing's edge within 1 px of the text's edge, and of the row's end); the two heads' pictures retaken old beside new on one town, on
+   the merged copy. Every picture from now on is taken on the merged copy, both halves on one town.
    (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
    (6) STEP 6, who an institution backs: A MEASURE BY MESSAGE ALONE, NO BUILD (START-TOWN-SECOND-1.txt STEP 6 and R7); end the turn.
    DESK AND TABLET ONLY. Push each commit when green and say its full sha.
