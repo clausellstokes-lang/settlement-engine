@@ -60,3 +60,17 @@ by itself; the next chair rules on each step.
    EDIT TABS 9 is ruled by message under one label and one sentence of guarantee (AA-6 point 8): its one push is read
    whole by the chair before anything of it merges. Five builders are at work (AA-6 point 14). NEXT is AA-6 point 15.
 
+12. AT AA-7 (written 03:58 UTC on 2026-12-20): THE TOWN MERGE IS MADE BUT NOT PUSHED: its three trees equal the
+   chair's trials, and its security run found one stored figure, held for the owner's one signing (AA-7 point 2). THE
+   OWNER SPOKE AGAIN, and every word stands letter for letter in AA-7 points 3 to 5 with the chair's reading: the
+   phone's "Jump to" row has its line back (built, read, shown; a standing rule: the phone may take the plain form,
+   the desk and the tablet never move by it); the town editor's adding pages get search fields, "Add a person" gets a
+   new order, and the Reroll control becomes the outline of a die (none built yet: ONE seat after the town merge); OF
+   POWER A MAKER CHANGES ONE THING ALONE, who each institution backs: the legitimacy, people's ranks and the powers'
+   order stay derived (the owner struck the rest in two steps; a measure comes first). THE AGREEMENT ROWS are security
+   class and go by label alone (AA-7 point 6): two are read whole and stand, a third is with EDIT TABS 10, and
+   MIGRATION 225 IS STILL CHANGING, so the owner is told when it is final. THE LIST TO FIX AFTERWARDS and THE CENSUS'S
+   TABLE are ruled row by row (AA-7 points 8 and 9); one walk measures nothing and is measured before anything of it
+   moves. THE ONE LIST FOR THE OWNER'S ONE SIGNING has grown (AA-7 point 11). Five builders are at work and one waits
+   (AA-7 point 13). NEXT is AA-7 point 14.
+
