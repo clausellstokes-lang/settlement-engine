@@ -183,7 +183,7 @@ export default function AccountAiKeysSection() {
         </p>
 
         {error && (
-          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger }}>{error}</div>
+          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>{error}</div>
         )}
 
         {/* ── Provider + key + verify ─────────────────────────────────────────── */}

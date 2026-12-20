@@ -782,3 +782,17 @@ of its top). One import. Not one word.
 NEXT (CARDS 4's order): the six account files (`AccountAiKeysSection.jsx`, `AccountAutoReloadPanel.jsx`,
 `AccountDataPrivacySection.jsx`, `AccountRecoveryQuestionsSection.jsx`, `AccountSeatTransferPanel.jsx`, `AccountShareTakeDown.jsx`),
 pictures at 1440 by 900 and 390 by 844 by the mock sign-in; then `surveyorPanelKit.jsx`'s refusal note.
+
+(3) THE ACCOUNT'S PAGES, ONE FILE A COMMIT, ONE SHAPE: each side bar (3 px) and each pale ground (`#FAF8F4`) of a notice, warning
+or question leaves; the bar's 3 px join the left padding, so the words keep their place; inks, roles, live regions, words,
+answers, conditions and handlers unchanged. THE CASE: `tests/design/accountPagesOnPaper.test.js` (a row per file, added as the
+file is built; a side bar or the pale ground put back reds it) with the pin. Each file: red first (the row added and the pin
+lowered: 2 red), green after, PLANT (the base file put back: 2 red), sha256 equal after; its own cases by name on the base file
+and on the cure. A WALK of the account's pages (a premium maker and a founder by the mock sign-in, 1440 by 900; the sections
+security, subscription, data, ai) DREW NO SIDE BAR: every one is an error, a server's reply or an opened question; the only one a
+browser opens without the server is the question before an account's deletion (Data), walked and pictured.
+- `AccountAiKeysSection.jsx` (it prints the tier's label, a plan's name, and the credits): the key error's alert (one line).
+  Cases by name (`accountAiKeysSection`, `wordsBuildC.pins`, `deepCraftKillList`, `contrast`): 352, red only `deepCraftKillList`
+  borderRadius and boxShadow, as on the base file. NOT WALKED (a server's refusal). LISTED, NOT BUILT (no side bar): the key's
+  status row, a 1 px box and a ground (`CARD_ALT`) around its health pill and the tier's label; the fields' boxes (not inside a
+  question).
