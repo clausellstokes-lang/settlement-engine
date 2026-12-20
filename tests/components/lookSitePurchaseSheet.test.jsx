@@ -50,6 +50,9 @@ function expectSheetVerb(close) {
   expect(close.style.textDecorationLine || close.style.textDecoration, 'the verb is underlined').toContain('underline');
   expect(close.style.fontWeight, 'the verb\'s weight').toBe('700');
   expect(close.style.color, 'the band\'s own gold').toBe(asDrawn(GOLD));
+  // THE CLOSE UNDER THE KEY FOCUS (PAPER 10, the chair's ruling of 12:32 UTC): the house's focus sign takes `color: var(--sf-link-ink)
+  // !important` (a11y.css), which is the page's dark ink unless the control names its own; the word's own gold stands there too.
+  expect(asDrawn(close.style.getPropertyValue('--sf-link-ink')), 'the focus sign reads the band\'s gold, as the word does at rest').toBe(close.style.color);
   expect(Number.parseFloat(close.style.minHeight), 'the target floor kept').toBeGreaterThanOrEqual(40);
 }
 
