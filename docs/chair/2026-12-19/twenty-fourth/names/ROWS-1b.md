@@ -8,6 +8,7 @@ NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block onl
 2. The 15 Welsh halves go to the Brittonic block of the Celtic split (the chair's ruling of 21:36 UTC), built with the wiring.
 3. "augusta" and "iulii" LEAVE (N-20 point 3 (d) reaches a list of town-name halves); nothing stands in for them.
 4. The 32 Steppe clan names stand as PROPOSED, NOT ADMITTED: at the wiring each needs a second, independent source with its own quoted line; a name without one leaves, and the block may be short.
+6. (22:07 UTC) "Hadrianus" LEAVES the Latin list: an emperor's own name, as "Wenceslas" was a king's; nothing stands in.
 5. The 9 Arabic second halves that stood on a glossary alone LEAVE the second-half list; one may return as a first half only where a fetched real place shows it first, with a quoted line (none is so admitted here).
 
 ## THE COUNTS, BY CULTURE
@@ -20,7 +21,7 @@ NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block onl
 | slavic | 21 | 0 | 7 | 0 | 0 | 0 |
 | greek | 12 | 1 | 0 | 0 | 0 | 0 |
 | arabic | 24 | 0 | 3 | 0 | 9 | 0 |
-| latin | 28 | 3 | 0 | 0 | 2 | 0 |
+| latin | 28 | 2 | 0 | 0 | 3 | 0 |
 | steppe | 26 | 5 | 3 | 0 | 0 | 32 |
 | south_asian | 6 | 0 | 0 | 0 | 0 | 0 |
 | mesoamerican | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -246,7 +247,7 @@ NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block onl
 | GERMAN | women | Zita | Italian saint (Lucca, 13th c.) (recall; BtN page gave no ... | Hildegund | https://s-gabriel.org/names/talan/bahlow/bahlowFem.html | "Hildegund 1 1361" |
 | GERMAN | women | Devota | Latin, Corsican/Roman saint (recall) | Bertrade | https://s-gabriel.org/names/talan/bahlow/bahlowFem.html | "Bertrâdis 1 1315 Bertrôd 1 1345" |
 | GERMAN | family | Deutsch | a people's name ("German") (recall; BtN page gave no text) | Biber | https://www.s-gabriel.org/names/talan/Early_German_Bynames.html | "BIBER : 'a beaver'. Wernhere Piber 1149 Wernherus Biber 1226" |
-| LATIN | men | Hadrian | English form of Roman Hadrianus | KEEP as "Hadrianus" | https://en.wikipedia.org/wiki/Publius_Aelius_Hadrianus_Afer | "Publius Aelius Hadrianus Afer was a distinguished and wealthy Roman senator and soldier" |
+| LATIN | men | Hadrian | English form of Roman Hadrianus | LEAVES by the chair's ruling of 22:07 (an emperor's own name; kings' names refused); nothing stands in | https://en.wikipedia.org/wiki/Publius_Aelius_Hadrianus_Afer | "Publius Aelius Hadrianus Afer was a distinguished and wealthy Roman senator and soldier" |
 | LATIN | men | Tertullian | English form of Roman Tertullianus (c.200 AD, a bit late ... | KEEP as "Tertullianus" | https://en.wikipedia.org/wiki/Tertullian | "the jurist Tertullianus, who is quoted in the Pandects" |
 | LATIN | men | Incitatus | Caligula's horse (recall) | Agrippa | https://en.wikipedia.org/wiki/Agrippa | "Marcus Vipsanius Agrippa (63-12 BC), Roman statesman and general" |
 | LATIN | women | Walpurga | Anglo-Saxon/German saint Walburga https://www.behindthena... | Calpurnia | https://en.wikipedia.org/wiki/Calpurnia | "Calpurnia (wife of Caesar), last wife of Roman dictator Julius Caesar" |

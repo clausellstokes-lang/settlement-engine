@@ -221,8 +221,8 @@ Japanese and the Korean wait for a later search.
 Unit 3 (ROWS-1b) replaces other peoples' names and
 English town-name halves; its rows come to you the
 same way, before any wiring. Its counts, after the
-chair's rulings of 21:57: 248 replaced, 10 kept as the
-block's own, 27 leave with nothing in their place,
+chair's rulings of 21:57: 248 replaced, 9 kept as the
+block's own, 28 leave with nothing in their place,
 32 Steppe clan names proposed and not yet admitted.
 
 ## Unit 3 for you: other peoples' names and foreign town-name halves
@@ -295,8 +295,8 @@ Counts: 1 half, 14 names; 1 leaves.
       Roccaplenum                   Arxplenum
       Ventoporta                    Silvaporta
 
-People: Hadrian -> KEEP as "Hadrianus"; Tertullian -> KEEP as "Tertullianus"; Incitatus -> Agrippa; Walpurga -> Calpurnia; Xenia -> Scribonia.
-Counts: 18 first halves replaced; "augusta" and "iulii" leave; 10 names; 3 kept.
+People: Hadrian -> (leaves the list); Tertullian -> KEEP as "Tertullianus"; Incitatus -> Agrippa; Walpurga -> Calpurnia; Xenia -> Scribonia.
+Counts: 18 first halves replaced; "augusta" and "iulii" leave; 10 names; 2 kept; "Hadrianus" leaves (an emperor's name).
 
 ## Unit 3: Slavic-inspired
 

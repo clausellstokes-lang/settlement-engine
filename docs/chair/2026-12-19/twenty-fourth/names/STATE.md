@@ -36,8 +36,8 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   of the block's own people, admitted by the seat's own fetch and a quoted line; Brittonic halves for a Brittonic block
   only, Gaelic for the Gaelic only. The census's leads are leads only. The two Zapotec kings' names stay refused.
   East-Asian stays as ruled at 21:24. WRITTEN AND PUSHED (0bf54aaa6), then brought to the chair's rulings of 21:57 UTC:
-  248 replaced, 10 kept (found to be the block's own), 14 ALREADY HELD and 2 NOT FOUND (each such entry leaves with
-  nothing in its place), 11 LEAVE by the ruling, 32 PROPOSED, NOT ADMITTED (the Steppe clans). The seat's first count
+  248 replaced, 9 kept (found to be the block's own), 14 ALREADY HELD and 2 NOT FOUND (each such entry leaves with
+  nothing in its place), 12 LEAVE by the ruling (with "Hadrianus", 22:07 UTC), 32 PROPOSED, NOT ADMITTED (the Steppe clans). The seat's first count
   of 16 ALREADY HELD, sent at 21:5x, was its own slip: 14 is right.
 - THE CHAIR'S RULINGS OF 21:57 UTC on ROWS-1b (each the owner's to strike):
   1. THE IRISH SPELLING PRINTS ("mor", accents as the rows keep them); the anglicized form is a note only.
@@ -45,6 +45,7 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   3. "augusta" and "iulii" LEAVE the Latin halves (N-20 point 3 (d) reaches them); nothing stands in.
   4. The 32 Steppe clan names STAND AS PROPOSED, NOT ADMITTED: at the wiring each needs a second, independent source
      with its own quoted line; a name without one leaves; the block may be short; nothing invented.
+  6. (22:07 UTC) "Hadrianus" LEAVES the Latin list: an emperor's own name; nothing stands in.
   5. The 9 Arabic second halves that stood on a glossary alone LEAVE the second-half list; one may stand as a first half
      only where a fetched real place shows it first, with a quoted line.
 - THE CHAIR'S RULING OF 21:36 UTC: THE CELTIC POOL IS SPLIT into a Gaelic block and a Brittonic (Welsh) block, one
