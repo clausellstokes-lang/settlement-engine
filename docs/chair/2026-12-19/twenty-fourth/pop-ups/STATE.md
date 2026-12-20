@@ -1,0 +1,190 @@
+# POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
+
+Seat: POP-UPS 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Seating message: point 5
+of it is the start file (filed by the chair as `seats/SEAT-POP-UPS-1.txt`). Base:
+`423a5ad83139913a15e21a9d7e52449c5321759e` (the combined copy), checked clean at seating.
+
+## WHERE IT STANDS (written 19:30 UTC on 2026-12-20)
+
+UNIT 0, THE MEASURE (M-POP), is below and pushed alone. NOTHING IS BUILT. The turn ended with one message to the
+chair; the next step is the chair's ruling, which reads this table against its own.
+
+## RESUME PLAN (for a successor on another account)
+
+1. Fetch `lane/pop-ups-2026-12-20`; its tip must be the commit that carries this file. Read COMMON (twentieth, then
+   twenty-first to twenty-fourth), the seat file `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-POP-UPS-1.txt` on the
+   record, then the chair's file `CHAIR-HANDOFF-TWENTY-FOURTH.md` for entries newer than AA-18 that name POP-UPS.
+2. If no ruling on M-POP stands there: wait for it (build nothing).
+3. If it stands: plain merge of the combined copy at the sha the ruling names, then the units in the ruling's order
+   (the plan's order otherwise: (2), (3), (7), (5), (4), (6), (8) last), each red first, browser case at 1440x900 and
+   820x1180 finding no layer above the page, `tests/ui/dossier.smoke.test.jsx` run by name before each push that
+   changes the dossier, each pushed alone with its sha told to the chair in one line.
+
+## M-POP: THE MEASURE
+
+Read at `423a5ad8` by the seat's own reading of the code (five read-only readers, one per group, each claim of
+reach spot-checked by the seat: the Chronicle panel's single mount, the unused Section help, the unmounted rail
+confirm, the hidden Surveyor tab, the dead drawer mount in the action band). A pop-up here is a thing drawn in a
+layer above the page: fixed or absolute over the page, a top-layer popover, or `role="dialog"`.
+
+`918bfb8d` (EDITOR OUT 1, stage one) is NOT an ancestor of the base; "LEAVES" is read from that commit's own tree.
+
+Widths: D = desk 1440, T = tablet 820, P = phone 600 and under. Shared = a page a visitor or a player sees (gallery
+detail, the party link, a public dossier view). DOORS CLOSED today (`src/lib/underDevelopment.js`): the Realm and the
+map, custom content, the gallery's Maps and Campaigns tabs and a campaign's party link.
+
+### COUNTS BY KIND (live = drawn in a default build at this base)
+
+| line | kind | live | dark (orphan, switch off, door closed) | leaves with the editor |
+|---|---|---|---|---|
+| (1) | the sign-in | 1 | 0 | 0 |
+| (2) | a question before an act | 3 mine + 3 in `townPages/` (not mine) | 6 | 5 |
+| (3) | a note | 6 | 1 | 1 |
+| (4) | an institution's profile | 1 | 0 | 0 |
+| (5) | a tool | 5 | 0 | 0 |
+| (6) | "Go to" | 1 | 0 | 0 |
+| (7) | a slip or a notice | 4 | 1 | 0 |
+| (8) | MONEY | 4 | 6 | 0 |
+| (9) | left alone: map / staff / switch off / dev | 0 to move | 17 map, 6 staff, 6 switch off, 2 dev | 0 |
+| ? | menus and drop lists (no line of the nine) | 6 | 0 | 0 |
+
+### THE TABLE
+
+Columns: id; layer file:line; what; opener and page; D/T/P; money; gate; shared; leaves; smallest move; tests that
+pin it (unit file::case, then browser cases).
+
+#### (2) QUESTIONS
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| Q1 | `GenerateWizard.jsx:635` (ConfirmDialog) | "Leave this draft?" | New / Back / mode picker on an unsaved signed-in draft; create page | D T P (New only at P) | none | no | no | (2) in place | `tests/ui/createModeAsksBeforeDiscard.test.jsx` (4 cases); e2e `draft-verbs-box.spec.js` (2), `change-settings-line.spec.js` |
+| Q14 | `organic/DossierRail.jsx:496` (ConfirmDialog) | "Regenerate the narrative?" | Regenerate line of a saved town's bookmark | D T P | none (spends credits; no price line) | no | no | (2) in place (bookmark file: fewest lines) | `dossierRailLive.test.jsx` THE CONFIRM (E-84 point 3), EACH ACTS AS LIVE |
+| Q15 | `editKit/EditingPage.jsx:270` (ConfirmDialog) | "Leave this edit?" | Cancel / navigation with a changed field on the editing page | D T | none | no | no | (2) in place | `editKitPage.test.jsx` (2 cases) |
+| Q22 | `townPages/TownAddingPage.jsx:441` | "Leave this edit?" | Cancel on an adding page | D T | none | no | no | STOP: `src/components/townPages/` is another lane's | none open it |
+| Q23 | `townPages/TownBacksPage.jsx:148` | "Leave this edit?" | Cancel on a backs page | D T | none | no | no | STOP: same | none |
+| Q24 | `townPages/TownPersonPage.jsx:456` | "Leave this edit?" | Cancel on a person page | D T | none | no | no | STOP: same | `tests/security/townPagesPersonOneDoor.test.jsx` Cancel throws every step away |
+| Q9 | `dossier/DossierAiConfirms.jsx:31` | "Send campaign context?" | no live opener found (the action band is drawn only on the made draft, where it is embedded) | - | none | mounted closed in the public view | no | dark: none, or (2) with Q10 if the chair holds it live | `publicChronicleTab.test.jsx` the pre-narration confirm speaks Campaign Context |
+| Q10 | `dossier/DossierAiConfirms.jsx:43` | "Regenerate the Narrative Layer?" | as Q9 | - | none | as Q9 | no | as Q9 | none found |
+| Q11 | `settlement/NextActionRail.jsx:110` | "Regenerate the narrative?" | the component is mounted nowhere | - | orphan | no | no | none | none open it |
+| Q21 | `settlementDetail/SettlementDossierHero.jsx:104` | "Mark settlement as canon?" | Canonize line, switched off (`config/bookmarkLines.js` CANONIZE_LINE_SHOWN=false) | - | switch off | no | no | none | none |
+| Q3 | `SettlementDetail.jsx:734` | "Revert to raw view?" | old paid editor's Revert line | D T | paid editor | no | LEAVES | none | `editModeVerbsInTheBox.test.jsx` (line only) |
+| Q12 | `settlement/PhaseBadge.jsx:89` | "Mark settlement as canon?" | old editor's verbs | D T | paid editor | no | LEAVES | none | `editModeVerbsInTheBox.test.jsx` a draft: Mark Canon |
+| Q13 | `settlement/PhaseBadge.jsx:98` | "Reset to draft?" | old editor's verbs | D T | paid editor | no | LEAVES | none | `editModeVerbsInTheBox.test.jsx` canon, not clock-bound |
+| Q25 | `StaleNarrativeModal.jsx:69` | "The narrative is now out of date." | after an applied event (EventComposer) | D T | paid editor | no | LEAVES | none | `eventComposerApplyFlow.test.jsx` (3), `a11y.audit.test.jsx` |
+| Q26 | `settlement/SuccessorPrompt.jsx:120` | "A leader is gone." | after a pillar's death (old editor) | D T | paid editor | no | LEAVES | none | `successorPromptNoPricingMoment.test.jsx`, `hamperInstitutionWord.test.jsx` (2) |
+
+The shared ConfirmDialog (`primitives/Dialog.jsx:41-60`) is inline, not portalled.
+
+#### (3) NOTES
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| N1 | `guidance/SurveyorGlossary.jsx:63` (modal) | a glossary word: term, definition, Compendium link | the health word on a Library card | D T P | none | no | no | (3) unfold in place | `surveyorGlossary.test.jsx` (2), `lookSiteLibraryList.test.jsx` (+3) |
+| N2 | `organic/Devices.jsx:152` (`.lk-pill__tip`, top layer) | a section's "?" line ("What this shows") | 9 section heads in 8 dossier tabs | D T P | none | YES (public dossier views) | no | (3) unfold in place | `organicInfoPill.test.jsx` (1)-(3), `servicesTabHeader.test.jsx`, +14 files read `lk-pill` |
+| N3 | `organic/ActionLine.jsx:126` (same tip) | an action line's hint ("About ...") | lines with a hint in the draft box and the bookmark | D T P | none | no | no | (3) unfold in place | `draftActionsInTheBox.test.jsx`, `editModeVerbsInTheBox.test.jsx`, `dossierRailLive.test.jsx`; e2e `box-action-lines.spec.js`, `change-settings-line.spec.js`, `draft-share-line.spec.js` (assert the tip's words) |
+| N4 | `compendium/HelpPopover.jsx:89` (tooltip) | a config field's Compendium help | "?" beside 8 config labels, create page | D T P? | flag `compendiumInlineHelp` ON | no | no | (3) unfold in place | `helpPopoverName.test.jsx`, `createFormFrame.test.jsx` (16), `compendiumWorldInputs.test.jsx` |
+| N5 | `dossier/SimulationDrawer.jsx:118` (drawer, TORN EDGE) | "How it was made" | made draft's box; gallery detail line; public dossier band | D T P | none | YES (gallery detail, public views) | no | (3) unfold in place; torn edge off | `simulationDrawerPresentation.test.jsx`, `galleryVisitorGuarantee.test.jsx`, `draftActionsInTheBox.test.jsx`, `wizardOutputToolbar.test.jsx` (+5); e2e `draft-verbs-box.spec.js` (2) opens it, `phone-horizontal-overflow.spec.js` SIM-FOCUS |
+| N6 | `settlements/CampaignImportPanel.jsx:191` (modal) | "Import notes" | the campaign folder's Import notes, Library | D T (hidden at P) | none | no | no | (3) or (5): a row that unfolds | `campaignImportPanel.test.jsx` (6), `launchControlsHidden.library.test.jsx`; e2e `phone-reads-pages.spec.js` (absence at P) |
+| N7 | `ChroniclePanel.jsx:189` (modal) | "Chronicle entry details" | an entry of the Chronicle panel (old editor only) | D T | paid editor | no | LEAVES | none | `chronicleSnapshotShape.test.jsx` (+12), `chronicleEditGate.test.js` |
+| N8 | `primitives/InfoPill.jsx:77` | "What this shows" | no caller passes `help` | - | orphan | no | no | none | `infoPill.test.jsx` (2), `doorsCuresSectionHelp.test.jsx` (3) |
+
+#### (4) THE PROFILE
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| P1 | `primitives/InstitutionCard.jsx:94`, opened by `InstitutionLink.jsx:126` | "(name) (institution profile)" | an institution's name on Services, Power (twice) and PowerStrata | D T P | none | YES (public dossier, `audience` prop) | no | (4) a page, the way back in the bookmark; the bookmark's files meet several lanes | `institutionLink.test.jsx` (7), `servicesInstitutionCardNesting.test.jsx`, `institutionLinkBlockContainer.test.jsx` (+13 files) |
+
+#### (5) TOOLS
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| K1 | `FeedbackWidget.jsx:133` (corner panel, TORN EDGE) | "Feedback & support" | the footer link, every page | D T P | none | YES (every page) | no | (5) a page; torn edge off | `feedbackWidget.test.jsx` (4 named, +17 files lint/footer); no browser case opens it |
+| K2 | `settlement/ExportSheet.jsx:108` (modal) | "Export dossier" | saved town's Export line; the made draft's Export | D T P | before launch: staff only (`exportLaunchGate.js`) | no | the edit face's mount (`SettlementDetail.jsx:583`) leaves, `:680` stays | (5) a row that unfolds | `lookPanelsExportSheet.test.jsx`, `exportSheetStrandedPick.test.jsx`, `actionsPanelRelocation.test.jsx`, `exportDraftButton.test.jsx` (+23 files); e2e `flow-d-export.spec.js` (2) |
+| K3 | `dossier/CascadePreviewPanel.jsx:163` (side dialog) | "Cascade preview" | "Preview cascade" in the pending-changes bar | D T (not P) | flag `inlineEdit` ON | no | no | (5) a row that unfolds | `cascadePreviewHonesty.test.jsx`, `cascadePreviewLinkedSaves.test.jsx`, `cascadePreviewOnPaper.test.jsx`, `dossierMobileGate.test.jsx` (+6) |
+| K4 | `primitives/BottomSheet.jsx:118` from `library/LibraryToolbar.jsx:391` | "Filters" (Library) | the Filters button | P only | none | no | no | (5) a row that unfolds: AT P ONLY, the chair's ruling | `mobilePrimitives.test.jsx`, `libraryMobile.test.jsx`, `lookPanelsBottomSheet.test.jsx` |
+| K5 | same, from `gallery/GalleryFilterShell.jsx:98` | "Filters" (Gallery list) | the Filters button | P only | none | YES (gallery list) | no | as K4 | `editorHalo.test.jsx` A2a (byte-identical gallery sheet), as K4 |
+| K6 | `gallery/GalleryReportDialog.jsx:102` (modal) | "Report settlement" | Report on gallery detail (signed in); party link footer (door closed) | D T P | signed in | YES | no | (5) a row that unfolds | `uiMiscHardening.test.jsx`, `partyLinkView.test.jsx`, `launchLock.upsells.test.jsx`, `galleryDetailRestore.test.jsx` (+7) |
+
+The undo history the plan names in (5) is drawn ONLY from the map's toolbar (`map/WorldMapToolbar.jsx:510`): it
+stands under (9).
+
+#### (6) "GO TO"
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| G1 | `CommandPalette.jsx:176` (TORN EDGE), host `CommandPaletteHost.jsx` | "Go to" | Ctrl/Cmd-K, every page | D T (keyboard) | none | YES (every page) | no | (6) leaves, unless the owner's word keeps it | `CommandPalette.test.jsx`, `CommandPaletteHost.test.jsx`, `paletteSignedOutContract.test.jsx` (+3 files); e2e `search-temp-text-fits.spec.js` the command palette's text fits whole, `signin-escape-and-new-password.spec.js` (Ctrl+K under the sign-in) |
+
+#### (7) SLIPS AND NOTICES
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | `App.jsx:993` (fixed) | "Saved to the Library as (name)." | a save fulfilled after sign-up | D T P | none | no | no | (7) said in place by the control | `onboardingNudge.test.js` (5) |
+| S2 | `CampaignSyncBanner.jsx:67` (fixed) | "Saving your changes..." / "Some changes could not be saved to your account." + Retry | writes in flight or failed, any page | D T P | none | YES (app-wide) | no | (7) said in place: CHAIR TO RULE where (it has no single control) | `campaignSyncChip.test.jsx` (6) |
+| S3 | `StaleDeployNotice.jsx:64` (fixed, TORN EDGE) | "SettlementForge was updated. Save what you want to keep, then reload." | a failed chunk after a deploy | D T P | none | YES | no | CHAIR TO RULE: a notice of the site, not a slip for an act | `staleDeployNotice.test.jsx` (8) |
+| S4 | `SessionEvictedBanner.jsx:33` (fixed) | "You were signed out: your account signed in on another device..." | eviction | D T P | none | YES | no | CHAIR TO RULE as S3 (it speaks of the sign-in; not under `auth/`) | `sessionEvictedBannerOneSentence.test.jsx`, `evictedSaveRenewalOrder.test.jsx` |
+| S5 | `primitives/Toast.jsx:44` | a toast | no user in `src` | - | orphan | - | no | none | `toastLiveRegion.test.jsx`, `a11y.audit.test.jsx` (2) |
+
+#### (8) MONEY (moved last, word for word)
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | pins |
+|---|---|---|---|---|---|---|---|---|
+| $1 | `PurchaseModal.jsx:143` (mount `App.jsx:897`) | "Buy credits" / "Credit packs" | Narrate, canonize, short credits, a locked destination, a Library tier refusal | D T | packs launch-locked | no | two openers leave (the free owner's "Full editor", the old editor's first AI use); the mount stays | `purchaseModal.test.jsx`, `pricingMomentRouting.test.jsx`, `actionsPanelRelocation.test.jsx`, `purchaseReferralRedeem` (5) (+6) |
+| $2 | `founders/ChairDrawer.jsx:69` | "Chair (n)" | a chair plate on /founders | D T P | none | no | no | `foundersHallPage.test.jsx` (3) |
+| $3 | `primitives/AvailableAtLaunchDialog.jsx:65` via `LaunchGatedExport.jsx:98` | "Available at launch" / "Exports open at launch. Your saved work stays in your Library." | live only from the made draft's Export (`generate/ExportDraftButton.jsx:96`); 13 other sites hidden while launch controls are hidden, one on the map | D T P | non-staff, purchases closed | no | no | `launchGatedExport.test.jsx` (+10), `launchControlsHidden.test.jsx`; e2e `flow-d-export.spec.js` |
+| $4 | `primitives/LaunchGatedExport.jsx:89` (tooltip pill) | "Available at launch" | hover or focus on a gated control | D T | as $3 | no | no | `launchGatedExport.test.jsx` (2) |
+| $5 | `App.jsx:939` (fixed) | checkout notices ("Confirming your purchase...", "Credits added." and four more) | the return from checkout | D T P | purchases closed | no | no | `checkoutTitleContract.test.jsx` (2); e2e `flow-e-checkout-reconcile.spec.js` (3) |
+| $6-$10 DARK | `dossier/ExportUnlockDialog.jsx:60` (two mounts), `dossier/DossierLadderModal.jsx:118`, `BuyThisDossier.jsx:257` caption, `App.jsx:973` claim slip | "Unlock all exports for this settlement · $2.99"; "How would you like your dossier?"; "One-time, no account needed."; "This settlement's PDF is yours..." | purchases closed (`VITE_PURCHASES_OPEN`) and `BUY_THIS_DOSSIER_ON=false` | - | switch off | no | no | `launchLock.dossier.test.jsx`, `actionsPanelRelocation.test.jsx`, `dossierLadderModal.test.jsx`, `dossierRetroClaim.test.jsx` |
+| $11 DARK | `pricing/PricingMomentCard.jsx:147` | a pricing moment | mounted nowhere | - | orphan | no | no | `pricingMomentRouting.test.jsx`, `launchControlsHidden.pricing.test.jsx` |
+
+#### (9) LEFT ALONE
+
+- MAP, all behind the closed Realm door (17): `MapOverlay.jsx:363`; `map/CausalityPopup.jsx:123`; `map/WorldMapOverlays.jsx:94` (toasts), `:125`, `:135`, `:184`, `:194`, `:218`; `map/WorldMapToolbar.jsx:139` (More menu); `UndoHistoryPanel.jsx:215`; `map/AutoplacementConsent.jsx:200`; `map/GatheredAdjudication.jsx:125`; `map/MapShareEditorOverlay.jsx:87`; `map/SimulationRulesDialog.jsx:341`; `map/WorldMapTour.jsx:82`; `map/IconButton.jsx:23` (launch pill); `instant/InstantWorldEntry.jsx:250` (ChoiceDialog).
+- STAFF ALONE (6): `admin/AdminTwoKeyDialog.jsx:66`, `admin/AdminDirectMessageDialog.jsx:93`, `admin/SupportQueuePanel.jsx:164`, `admin/AdminUsersPanel.jsx:251`; the card editor `edit/CardEditorDialog.jsx:514` (BottomSheet) and `:526` (PortablePopup).
+- SWITCH OFF (6): `TableView.jsx:127` (SESSION_VIEW_SHOWN=false); `session/SessionMode.jsx:237` (same); `dossier/SettlementWorkbench.jsx:272/282` (flag `settlementWorkbench` off); the Surveyor door's panel (`surveyor/SurveyorTextIntentShell.jsx:210`), `InterviewPanel.jsx:205`, `surveyor/SurveyorWorkshop.jsx:276` (tab hidden unless the build sets VITE_SURVEYOR_BUTTON_SHOWN; money).
+- DEV BUILD ONLY (2): `dev/DevEmailBanner.jsx:72`, `dev/DevFlagPanel.jsx:83`.
+
+#### ? MENUS AND DROP LISTS (no line of the nine: FOR THE CHAIR'S RULING)
+
+| id | layer | what | D/T/P | shared | pins |
+|---|---|---|---|---|---|
+| U1 | `AccountMenu.jsx:442` (role=menu) | the account plate's menu (Plan & credits, Upgrade, Sign out: money lines inside) | D T P | YES (header) | `accountMenuRows.test.jsx` (+17 files); e2e `arrow-header.spec.js` (2) |
+| U2 | `settlements/CampaignFolder.jsx:287` | "Books and export" (staff only before launch) | D T | no | `launchControlsHidden.library.test.jsx` |
+| U3 | `settlements/BulkActionBar.jsx:110` | "Add to campaign" | D T | no | `phoneLibraryBulk.test.jsx` (+9) |
+| U4 | `settlements/SettlementCard.jsx:644` (fixed) | "Actions for (name)" | D T | no | `libraryCardEmptyMenu.test.jsx` (+6); e2e `library-card-menu.spec.js` (3) |
+| U5 | `compendium/CompendiumGlobalSearch.jsx:150` | the Compendium search's results | D T P | public page | `compendiumGlobalSearch.test.jsx` (2) (+2) |
+| U6 | `gallery/GalleryCommentLine.jsx:79` | "People you can mention" | D T P | YES (gallery detail) | `galleryCommentThreads.test.jsx` |
+
+NOT POP-UPS, counted out: `App.jsx:861` (the corner's Back to top and Jump to bottom, fixed controls),
+`App.jsx:662` (the phone's bottom bar), `generate/PipelineReveal.jsx:217` (the forging screen, the page's own state),
+`EntityPicker.jsx:247` (in the page's flow), `InstitutionalGrid.jsx:325` (an inline row), the `sf-door-tab`.
+
+### THE PAPER LANE'S THREE REPAIRS (AA-16 point 4 (b)), against this plan
+
+- `5ebafaf4` (the cascade sheet drawn at the body, over the header): MOOT if K3 becomes a row in place.
+- `071a3c4e` (the shared ConfirmDialog drawn through a portal, cut by the bookmark's Actions mask below 1280): MOOT
+  for Q1, Q14, Q15 once they ask in place; STILL OWED where ConfirmDialog stays (Q22 to Q24 in `townPages/`, the map,
+  staff) if any of them is drawn under that mask: the chair's call.
+- `db277141` (the purchase pop-up's Close under key focus): OWED until $1 moves, as a cure of its own.
+
+### FOR THE CHAIR TO RULE (from the measure)
+
+1. Q22 to Q24 live in `src/components/townPages/` (another lane's): STOP for them; moved by that lane or by a
+   later grant.
+2. The menus and drop lists (U1 to U6): pop-ups or controls?
+3. S2 to S4: notices of the site, not slips for an act: which line?
+4. K4, K5: drawn at the phone's width alone; the seat's rule says the phone's read is unchanged unless ruled.
+5. The undo history the plan names is map-only: left alone under (9)?
+6. Dark items with no live opener (Q9, Q10, Q11, Q21, N8, S5, $11, the action band's drawer mount): left as they
+   stand, built over by nothing.
+
+## SIGNED BY THE SEAT (N-96)
+
+None.
+
+## CHOICES MADE, FOR STRIKING
+
+None.
+
+## FOR THE OWNER'S SIGNING
+
+None.
