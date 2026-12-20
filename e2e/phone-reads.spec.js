@@ -39,7 +39,7 @@ export const LET_OFF_BY_NAME = ['Stop sharing'];
  * must print no word a person reads at 601 AND be absent at 390; the list equals exactly what is absent. FOR THE MERGER: when the
  * town lane lists the Crisis page for the maker at every width with its one line, this list becomes empty (signed by the chair).
  */
-export const LET_OFF_AT_390 = ['Summary / Crisis'];
+export const LET_OFF_AT_390 = [];
 const CONTROL = /^\s*- (button|link|menuitem|switch|checkbox|radio)\s+"([^"]*)"/;
 
 async function savedTown(page, vp) {
