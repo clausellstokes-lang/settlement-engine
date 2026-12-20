@@ -11,7 +11,7 @@ is newer than the start file and binds beside it.
 | Unit | What | State |
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
-| 2 | the corpus tool and THE MEASURE M-LAW (a) to (h), one message, then the turn ends | built; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
+| 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
 | 3 | the pass of (L1) in the making, with the law's case | after the chair's ruling on unit 2 |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
@@ -35,7 +35,8 @@ is newer than the start file and binds beside it.
 
 ### Unit 2, the measure M-LAW (the figures are in `M-LAW-TABLES.txt` beside this file)
 
-- The tool: `scripts/power-law-corpus.mjs` (`run` writes rows OUTSIDE the tree, refusing an `--out` inside it;
+- The tool: `scripts/power-law-corpus.mjs` (a second reader, INCOME SHARES 1, may run it and read its rows: one JSON
+  line a job in `rows-<shard>.jsonl` under `--out`) (`run` writes rows OUTSIDE the tree, refusing an `--out` inside it;
   `report` prints the tables). The corpus: 6,000 natural towns (1,000 a size, seeds `c24-<size>-<n>`) and 1,740
   same-seed pairs (20 a size for each crisis a size can hold), 54 of them per crisis lifted and added by the edit
   mode. 0 failed.
@@ -44,10 +45,11 @@ is newer than the start file and binds beside it.
   shares are then written again with no new legitimacy at `assembleSettlement.js:304` (the density law, and the fold
   of the ruler's kin at `rulerKin.js:108`), at `:339` (conserveSeatPower), and last at
   `generateSettlementPipeline.js:206` (`weighFinalRecord`; under fortune law 2, `settleMeritsTail` re-bands before
-  it at `assembleSettlement.js:526`). The pass of (L1) must stand after line 206. No step after it reads the shares
+  it at `assembleSettlement.js:526`). The income lines are LAST written in the same pass (`weightPass.js:73`, called
+  at `generateSettlementPipeline.js:206`). The pass of (L1) must stand after line 206. No step after it reads the shares
   back into legitimacy, so there is no loop. A finding beside it, which is not built: `weighFinalRecord` can raise
   prosperity after legitimacy was read, and the breakdown keeps the older prosperity.
-- (b) Every reader is listed in the message. What a shared copy is sent: measured, by message.
+- (b), (i) and (j): who stands openly, and what a reader is sent: measured, by message.
 - (c) and (f): see the tables. Holder apart from the form: 0 of 6,000. The governing name "Town Mayor" (576 towns)
   is placed by none of the three families: a STOP, sent.
 - (e) Golden master: 85 of 525 rows have a ruler below first; their score moves on 73 rows and their word on 13,
