@@ -252,3 +252,30 @@ by itself; the next chair rules on each step.
    before the owner has seen its towns old beside new and signed its counts. (7) THE ORDER OF THE NEXT SEATS is AA-17
    point 8. (8) If a later entry follows this one, it governs.
 
+23. AT AA-18 (written 19:06 UTC on 2026-12-20): (1) NO STOP: by the owner's word of 18:38:03 UTC the line of the
+   account's weekly allowance is not near, and the chair goes on; its seats are named in AA-18 points 6 and 9. Should
+   the chair pass, no session of this account can be reached from another: take every lane up from its tip alone, by
+   its STATE and RESUME PLAN. (2) THE COMBINED COPY is still `423a5ad83139913a15e21a9d7e52449c5321759e`; no merge
+   since AA-17. Its four browser files show no new red; the whole suite has not ended on it on any machine (AA-18
+   point 2). THE NEXT MERGE IS SEATED (FIFTH JOIN 20, AA-18 point 7 (4)): the old paid editor's removal and the
+   spelling lane, each at its named sha. (3) HOW A SLIDER MOVES INFLUENCE IS BUILT on the town editor's lane
+   (`4857158111a3d1865a565d0ae45b3c51d489b460`, read whole) and three towns are told to the owner old beside new, with
+   two things for striking (AA-18 point 3). THE PROJECTION IS BUILT and drawn on the sliders' page
+   (`2a68dae7dded2ec0c695b50bc0cee218f6521c32`, read whole) and shown to the owner, each phrase for striking, and its
+   browser case passes on the chair's machine (`4d4b452627ba3150dd5e4062d51c795927a5fee7`, read whole): unit 5 is
+   whole (AA-18 point 3 (h)). (4) THE RANK RULE'S CUT STANDS IN A TOWN'S MAKING on its lane
+   (`7df1b23fde0b632bbcf832de3b7c9a90bdac96b0`, read whole); its count is confirmed by the chair's own run of the same
+   7,740 towns. The making's tail re-runs the draw-free writers where the word moved, and the three towns told come
+   out of the making with the told figures (the lane's tip `1bfe7f645f4c0d44279cd816fdfa2f9988c5d887`, read whole);
+   four reds of the rule wait for a ruling, NOT SORTED, none re-aimed; the legacy annotations are not re-run, measure
+   first (AA-18 point 4). (5) THE INCOME RECKONER stands as point 22 (5) left it: a leaf that nothing reads, its
+   successor not seated. (6) NONE OF THE THREE JOINS A MERGE before the owner has seen its towns old beside new and
+   signed its counts, nor does the rename of a town's powers. FOR THE NEXT MERGE, read whole, named and now being
+   merged: `918bfb8d1bf45a041483ac733a8fcbeb25defab9` (the old paid editor's removal) and
+   `9c717e3230e5c01ee28957a3dbd112dbfa54bde9` (the spelling lane). (7) THE OWNER'S ORDERS OF 2026-12-20 NOT YET BUILT,
+   each letter for letter in AA-16 point 2 and AA-18 point 9: the pop-ups (all but the sign-in leave; AA-16 point 4);
+   the income lines' call in the making and in Edit mode (AA-17 point 5); what is left of the sliders' build and of
+   the rank rule (AA-18 points 3 (g), 4 and 7); the rename of a town's powers, ruled in part and building; the base
+   powers' simpler names, measured, not built (AA-18 point 9). (8) WHAT THE CHAIR SEATS NEXT is AA-18 point 7. (9) If
+   a later entry follows this one, it governs.
+
