@@ -658,8 +658,34 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    others give way in proportion by the largest remainder, a power at nought never moves by itself, the lone backer cannot be lowered
    by itself, nothing written until a move and Save); then MESSAGE TWO ((e) to (l) of the start file, with the chair's B3 and B5 asks)
    and END THE TURN; units 4 (the feed, with E5 and the state factor in its two sums) and 5 (the projection) only on the chair's ruling.
-   AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent; RULED 16:27 UTC; unit 4 BUILT (above), pushed alone, its sha to
-   the chair in one line; NEXT unit 5, the projection (below). NEXT, ON THAT RULING: unit 4,
+   AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent; RULED 16:27 UTC. UNIT 4 PUSHED at
+   `4857158111a3d1865a565d0ae45b3c51d489b460`, its sha sent. TOWN SECOND 5 CLOSED AT ITS CONTEXT LINE after it (about 17:35 UTC).
+   NEXT, UNIT 5, THE PROJECTION (the chair's ruling of 16:27 UTC, point 7; start file (F)), NOT BEGUN:
+   (a) A pure module `src/components/townPages/backsProjection.js`: `backsProjection(before, after)` returns the lines, each a DIFFERENCE OF
+       THE POWER PAGE'S OWN READINGS of the two records, naming only the powers the page lists (`listedPowersOf`): from `derivePowerStrata`
+       (`src/domain/dossier/powerStrata.js`: the roster's `power` and `powerLabel`; the `powers` with `role` 'contender' and `bound`), from
+       `rulerRiskOf` (`src/components/new/tabs/power/PowerStrata.jsx`, its `label`) and `outrankingRivalOf` (powerStrata.js), and from
+       `powerStructure.publicLegitimacy` (`score`, `label`). THE PHRASES, each FOR STRIKING, the words in `src/copy/townPages.js`:
+       (1) "{power}: influence {a} to {b}", with ", now {word}" where the word changes; (2) "Most influence: {power}" where that changes;
+       (3) "{power} now contends for the seat" / "{power} could now contend for the seat" (bound) / "{power} no longer contends for the seat";
+       (4) "Risk to the seat: {word}" where the page prints one and it changes; (5) "{power} now outranks the ruler" where that changes;
+       (6) "Legitimacy rises" / "Legitimacy falls", with ", now {word}" where the word changes; (7) where nothing changes, ONE line:
+       "Nothing changes in the town's powers." Never "leads"; never a figure the Power page prints nowhere; the words in lower case
+       after "now" (a choice FOR STRIKING).
+   (b) Drawn on `TownBacksPage.jsx` where and as `TownAddingPage.jsx` draws "What changes" (lines 425 to 433: `.tp-changes`, its head
+       `W.changes`, a list), in the page's aside: while a slider has moved, from the working town to the pure door's answer for the held
+       split (`applyTownChange({ ...row, settlement: town }, { kind: 'set-backs', house, split })`, nothing stored, nothing sent); after
+       "As recorded", from the saved town to the working town. Nothing drawn before a change.
+   (c) CASES, red first, each with a plant: each phrase on the three towns of message two (`ts5-village-0`, `ts5-town-0`, `ts5-city-0`,
+       the ruler's weightiest house's whole share moved to the strongest rival: helper `pushRulerHouse` in
+       `tests/domain/townEdit/backsFeed.test.js`); the one line where nothing changes; each line equal to the difference of the page's own
+       readings; silence about a power the page does not list. The village shows the most lines (shares, most influence, the rival
+       outranking, legitimacy falls): say so in the push line, the chair takes the pictures.
+   (d) Before the push: `houseBacksHiddenTie`, the town pages' four security cases and the set by name (the list is
+       every file that reads `powerSupport.js`, `userEditLines.js`, the rename or the backs pages, plus `tests/domain/townEdit/*`,
+       `tests/ui/townPages*`, `tests/ui/townBacks*`, `tests/security/townPages*`), red only where the tip is red; the first paint
+       (the js and css `dist/index.html` names: 1,349,656, the page 7,257) does not rise.
+   THEN the close line to the chair. The sliders' build joins a merge only at a sha the chair names. NEXT, ON THAT RULING: unit 4,
    the feed (one new file under `src/domain/townEdit/`, its call in `door.js` after a kind succeeds, in the ruled order; the base read
    once for the town; `houseStateFactor` in the two sums alone; the transfer's word ladder, `rulingPower.js` 645 to 656; the pass called,
    never re-spelt); then unit 5, the projection. The sliders' build joins a merge only at a sha the chair names.
