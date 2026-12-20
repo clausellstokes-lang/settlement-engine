@@ -192,12 +192,16 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
 export default function CrisisTab({ settlement, canAuthor = false }) {
   const sections = useMemo(() => composeCrisisPage(settlement), [settlement]);
   const roster = useMemo(() => castRosterOf(settlement), [settlement]);
-  if (!sections.length) return null;
+  const markShown = useAddMarkShown(useTownPagesOpen()); // TOWN PAGES 3: the crises' plus, the maker's alone (AddMark's one reading)
+  if (!sections.length && !markShown) return null;
   return (
     <Surface as="article" className="lk-page lk-crisis-page" data-testid="crisis-tab">
+      <AddMark kind="crisis" label={TOWN_PAGE_WORDS.addCrisis} />
       {sections.map((section) => <CrisisSection key={section.id} section={section} canAuthor={canAuthor} roster={roster} settlement={settlement} />)}
     </Surface>
   );
 }
 // Sort 3 (N-105 point 5): a role row opens with a capital, as a label with its value; at the end of the file, so no cited line moves.
 function capFirst(w) { return typeof w === 'string' && w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
+// TOWN PAGES 3: the crises' plus (the twenty-third chair's ruling of 08:15 UTC on 2026-12-19); at the end of the file, so no cited line moves.
+import AddMark, { useAddMarkShown } from '../../townPages/AddMark.jsx'; import { useTownPagesOpen } from '../../townPages/townPagesOpen.js'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
