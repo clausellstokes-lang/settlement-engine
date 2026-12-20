@@ -624,3 +624,21 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
     expect(ratio(house, INK)).toBeLessThan(AA_TEXT);
   });
 });
+
+// THE BOXED CARDS LEFT THE PAPER (CARDS, 2026-12-20): a question or a warning is now written straight on the paper
+// with no ground of its own beneath it, so its red ink owes the text floor on the paper itself. Two rows: the
+// alert's red ink (RED, the bulk bar's export error) and the question's danger ink (swatch.danger, the question
+// that Delete asks), each on the darkest paper tone a glyph sits on (PARCH_100) and on the two lighter grounds.
+describe('THE QUESTIONS AND WARNINGS ON THE PAPER: their red inks clear AA (WCAG 4.5:1)', () => {
+  const rows = [
+    ['the alert\'s red ink (RED)', RED],
+    ['the question\'s danger ink (swatch.danger)', swatch.danger],
+  ];
+  for (const [name, ink] of rows) {
+    test(`${name} ${ink} on the paper >= ${AA_TEXT}:1`, () => {
+      expect(ratio(ink, PARCH_100)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
+});
