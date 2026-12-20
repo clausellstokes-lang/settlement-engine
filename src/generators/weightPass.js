@@ -24,6 +24,7 @@
  */
 import { weighTown } from '../domain/townEdit/townWeight.js';
 import { reckonIncomeShares } from './economy/incomeShares.js';
+import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLineSiblings.js';
 import { chooseOrPin } from './pipeline.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
@@ -87,7 +88,31 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
     if (prosperityMoves) next.prosperity = w.prosperity.after;
     settlement.economicState = next;
   }
+  const entry = settlement.economicState.incomeSources;
   layIncomeShares(settlement);
+  if (settlement.economicState.incomeSources !== entry) settleTithesLine(settlement);
+  return settlement;
+}
+
+/**
+ * THE TITHES LINE'S SENTENCE, SETTLED ON THE FINAL ROWS (INCOME SHARES, the first settler; the chair's ruling of 16:04
+ * UTC): the church's tithes-and-rents row says it dominates the economy only where it is the first row, as the making's
+ * own `trueIncomeDesc` words it (`top`); elsewhere its plain twin. Only the two sentences are read and written; any
+ * other sentence is left as it stands. Draw-free; where nothing moves, nothing is written.
+ * @param {any} settlement
+ */
+export function settleTithesLine(settlement) {
+  const eco = settlement?.economicState;
+  const rows = /** @type {any[]} */ (eco?.incomeSources || []);
+  let moved = false;
+  const next = rows.map((r, i) => {
+    if (r?.desc !== TITHES_RENTS_LINE && r?.desc !== TITHES_RENTS_PLAIN_LINE) return r;
+    const want = i === 0 ? TITHES_RENTS_LINE : TITHES_RENTS_PLAIN_LINE;
+    if (r.desc === want) return r;
+    moved = true;
+    return { ...r, desc: want };
+  });
+  if (moved) settlement.economicState = { ...eco, incomeSources: next };
   return settlement;
 }
 

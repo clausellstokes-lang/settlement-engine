@@ -20,6 +20,10 @@ The golden master is NOT re-recorded on this lane (once, on the combined copy). 
   `unweighed` (the town editor's kinds): that is unit 4. Cases `tests/generators/incomeSharesCall.test.js` (6, over 10
   towns: the six sizes and the four forced crises): red on the base (3 of 6), green with the call; a plant (the
   stored weight written too) reds 3, taken out, the file's sha256 equal after. THE RED LIST, SORTED: see below.
+- (c) THE SETTLERS, each its own commit, each called in `weighFinalRecord` only where the reckoner moved the rows, cases
+  in `tests/generators/incomeSettlers.test.js` (red on the base, green with the settler, a plant red, the sha equal):
+  (1) THE TITHES LINE (`settleTithesLine`): the church's tithes-and-rents row says it dominates only where it is the
+  first final row, else its plain twin; only those two sentences are read and written.
 
 
 Seat: INCOME SHARES 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
