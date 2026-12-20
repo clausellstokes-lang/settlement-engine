@@ -736,7 +736,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           its own frame + confirm/cancel controls. */}
       {deleteId === s.id && (
         <tr>
-          <td colSpan={colCount} style={{ padding:0 }}>
+          <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
               details={(s.settlement?.neighbourNetwork||[]).length > 1
