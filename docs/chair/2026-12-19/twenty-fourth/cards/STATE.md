@@ -844,6 +844,22 @@ A code comment made true. Not one word.
   the same four and a third time-out ("commits a settlement through the existing save path"): load, not this change.
 - NOT WALKED: both states need the AI service.
 
+THE CHAIR'S WORD OF 11:42 UTC (by message; it interrupted the turn): (1) every push to `8c4574cec` read whole and standing; (2) the
+auto-reload's open reload line: the bar was the only sign a person must act, so ITS MEANING MOVES TO THE INK; (3) every bar taken
+out on this lane whose colour alone told one state from another, by message, no cure without the chair's word; (4) the analyst's
+and the interview's pictures by a network mock, only if under half an hour; (5) then `surveyorPanelKit.jsx` (done, `dc023c2d8`).
+- (2) DONE (this push): `AccountAutoReloadPanel.jsx`, the open reload's line takes `swatch.danger` in the "requires_action" state
+  and keeps the paragraph's ink otherwise; one style spread, no word, condition or handler. CASE
+  `tests/ui/autoReloadAttemptInk.test.jsx` (the client mocked; the state forced, not walked): RED on the old file (the line in
+  the paragraph's grey), GREEN after; PLANT: the old file put back reds it; sha256 equal after. Cases by name (with the account
+  panel's own, `accountPagesOnPaper`, the pin, `contrast`, `wordsBuildC.pins`): 377 green. The danger ink on the paper is
+  already pinned at 4.5 to 1 by `contrast.test.js`.
+- (3) SENT: of the bars this lane took out whose colour changed with state, only that line's colour stood alone; the seat
+  transfer's note, the admin errors' line, the cascade's rows, the chronicle's entry and the interview's conjecture carry their
+  tone in their ink, a chip or a label.
+- (4) NOT DONE, SAID TO THE CHAIR: the local build is not configured, so both transports return their sign-in refusal before any
+  network call; a network mock cannot reach them without a configured build (more than half an hour).
+
 ## CARDS 4 CLOSE
 
 GROUP (f) IS DONE. BUILT, each its own commit, each pushed and its full sha sent to the chair: `PipelineRail.jsx`

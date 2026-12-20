@@ -166,7 +166,8 @@ export default function AccountAutoReloadPanel({ auth }) {
           <div style={{ fontSize: FS['14'], color: MUTED, marginTop: SP.sm, lineHeight: 1.6 }}>
             <div>This month so far: ${(status.thisMonthSpentCents / 100).toFixed(2)} of ${form.capDollars}.00</div>
             {status.openAttempt && (
-              <div style={{ paddingLeft: SP.md + 3, marginTop: SP.xs }}>
+              // The old side bar's meaning moves to the ink (CARDS 4; the chair's word of 11:42 UTC): the danger ink when a person must act.
+              <div style={{ paddingLeft: SP.md + 3, marginTop: SP.xs, ...(status.openAttempt.state === 'requires_action' ? { color: swatch.danger } : null) }}>
                 {status.openAttempt.state === 'requires_action'
                   ? `A reload of ${status.openAttempt.creditsDelta} credits needs your card confirmed. Buy that pack yourself to finish it.`
                   : `A reload of ${status.openAttempt.creditsDelta} credits is in progress.`}
