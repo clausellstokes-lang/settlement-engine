@@ -22,12 +22,12 @@
 -- listed nowhere. The copy keeps the maker's hides as stored, the retiring frozen page of X-24 ($veil.snapshot, its time and
 -- its mode) included: a row in that mode is served as it was served before 225 until the maker's Sharing writes the mode away.
 -- WHAT ACTS AT ONCE (section 3): a thing is sent only if the last press sent it and its eye is open now.
--- An edit is served only where the thing it replaces is served, unchanged, by the same read (_served_edits): a part
--- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
+-- (5b) (EDIT MODE 17) a finding sent by message, cured under the guarantee of the server's held unit (B): the copy keeps the
+-- maker's edits as they stood at the press, and the maker's own read holds them, as the chair ruled by message.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._default_veil, public._page_house_forms, public._closed_strings_cut, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._default_veil, public._page_house_forms, public._closed_strings_cut, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -1096,6 +1096,7 @@ declare
   sforms text[];
   fx text[];
   blk text;
+  wdrop boolean := false;
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return case when jsonb_typeof(served) = 'object' then served - 'goneInstitutions' else served end; -- (5) (EDIT MODE 16) sent on no road
@@ -1191,6 +1192,36 @@ begin
     out := jsonb_set(out, p, keep || coalesce((select jsonb_agg(x.v -> 'c' order by (x.v ->> 'k') collate "C", (x.v ->> 'n')::integer)
                                                  from jsonb_array_elements(tail) as x(v)), '[]'::jsonb));
   end loop;
+  -- (7) (EDIT MODE 17) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS: for a house the cut holds back whole, the power
+  -- entry that names it (its own power, its person included) is not sent, and the power rule below engages as for a closed power's
+  -- card; the income line written for it is not sent, as a held house's forged income line is not. (7b) (EDIT MODE 17) a small
+  -- widening of (7), by message: every form the line rule holds a house by (its name and its other spellings)
+  if cardinality(hname) > 0 or cardinality(hspell) > 0 then
+    foreach k in array array['powerStructure.factions', 'factions'] loop
+      hp := string_to_array(k, '.');
+      continue when jsonb_typeof(out #> hp) is distinct from 'array';
+      if exists (select 1 from jsonb_array_elements(out #> hp) as f(v)
+                  where jsonb_typeof(f.v) = 'object'
+                    and (lower(btrim(case when jsonb_typeof(f.v -> 'faction') = 'string' then f.v ->> 'faction' else '' end)) = any(hname || hspell)
+                         or lower(btrim(case when jsonb_typeof(f.v -> 'institution') = 'string' then f.v ->> 'institution' else '' end)) = any(hname || hspell))) then
+        wdrop := true;
+        out := jsonb_set(out, hp, (
+          select coalesce(jsonb_agg(f.v order by f.n), '[]'::jsonb)
+            from jsonb_array_elements(out #> hp) with ordinality as f(v, n)
+           where not (jsonb_typeof(f.v) = 'object'
+                      and (lower(btrim(case when jsonb_typeof(f.v -> 'faction') = 'string' then f.v ->> 'faction' else '' end)) = any(hname || hspell)
+                           or lower(btrim(case when jsonb_typeof(f.v -> 'institution') = 'string' then f.v ->> 'institution' else '' end)) = any(hname || hspell)))));
+      end if;
+    end loop;
+    if jsonb_typeof(out #> '{economicState,incomeSources}') = 'array' then
+      out := jsonb_set(out, '{economicState,incomeSources}', (
+        select coalesce(jsonb_agg(r.v order by r.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> '{economicState,incomeSources}') with ordinality as r(v, n)
+         where not coalesce(jsonb_typeof(r.v) = 'object'
+                            and (lower(btrim(case when jsonb_typeof(r.v -> 'institution') = 'string' then r.v ->> 'institution' else '' end)) = any(hname || hspell)
+                                 or lower(btrim(case when jsonb_typeof(r.v -> 'source') = 'string' then r.v ->> 'source' else '' end)) = any(hname || hspell)), false)));
+    end if;
+  end if;
   -- (B) (EDIT MODE 15) a service a house cut whole offers (its row names the house by its stored name) leaves whole, as the page's
   -- services eye takes it (galleryVeil.js :: applyVeil, servicesOf)
   if jsonb_typeof(out -> 'availableServices') = 'object' and exists (select 1 from unnest(closed) as x where x like 'whole:%') then
@@ -1307,7 +1338,7 @@ begin
   end if;
   -- (F2-B, F2-B2) while any power's card is closed, the read sends no power's share and no power's standing word, and the
   -- powers stand A to Z
-  if placed and exists (select 1 from unnest(closed) as x where x like 'faction:%') then
+  if placed and (wdrop or exists (select 1 from unnest(closed) as x where x like 'faction:%')) then -- (7) (EDIT MODE 17) wdrop
     foreach k in array array['powerStructure.factions', 'factions'] loop
       hp := string_to_array(k, '.');
       continue when jsonb_typeof(out #> hp) is distinct from 'array';
@@ -2121,23 +2152,6 @@ create trigger trg_dossier_carry_people
   before update on public.settlements
   for each row execute function public._dossier_people_kept();
 
--- An edit is served only where its part is in the record and in what the read serves, found by its own address in each, and
--- the read serves the words it replaces unchanged. (`overrides` is kept for the reads' calls.)
-create or replace function public._served_edits(edits jsonb, raw jsonb, served jsonb, overrides jsonb)
-returns jsonb
-language sql
-stable
-set search_path = public, pg_temp
-as $$
-  select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
-    from jsonb_array_elements(case when jsonb_typeof(edits) = 'array' then edits else '[]'::jsonb end)
-         with ordinality as e(v, n)
-   cross join lateral (select public._edit_field_path(raw, e.v ->> 'part', e.v -> 'field') as r,
-                              public._edit_field_path(served, e.v ->> 'part', e.v -> 'field') as s) as at
-   where jsonb_typeof(e.v) = 'object' and at.r is not null and at.s is not null
-     and (served #> at.s) = (raw #> at.r);
-$$;
-revoke all on function public._served_edits(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ── 4. the press: Update shared page (and the first Share) ───────────────────────────────────────────
 -- THE PRESS OPENS NOTHING (the chair's message of 17:12 UTC on 2026-12-18): the press writes the retiring frozen page (X-24:
