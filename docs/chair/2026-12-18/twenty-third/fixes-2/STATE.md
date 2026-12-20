@@ -13,7 +13,8 @@ record at `f69e97a9757f` (AA-1 to AA-5, nothing newer naming this seat). THE ORD
 | group | sha | what |
 |---|---|---|
 | (B) | `43329a1f9`, typed at `d5739b7aa` and `cea2b570e74d33b5103123a9fe445fb72389a13b` (the hook's two type gates) | A HOUSE'S DESCRIPTION PRINTS BRITISH, BY MEANING, AT THE ONE READER. New leaf `src/domain/display/institutionDescBritish.js` (`descPrintedBritish`, `isKnownDescLine`); `src/domain/display/institutionDescShown.js` calls it on its two engine returns alone, and on the `!set` return only where the stored line is one the catalogue's tables know (the catalogue's descs, the variants, both sibling tables, the church twins' pools). A DM's own words, a custom house's words and the fail-closed road (no audience) print as stored. By meaning: "Multi-story" to "Multi-storey"; "draft horses", "draft work" and a boat's "shallow draft" / "in the draft" to "draught"; a tale's "story", the noun "practice" and the verb "checks" stay; -ise to -ize (organised, monopolise, recognise, specialise and kin); "toward" to "towards"; defence, speciality, travellers, theatres, centre, labour, parlours, armourers, jewellers, fuelled, neighbourhood. THE PLACES (every caller of the one reader): the Institutions tab and its search cards, the Defence tab's force cards, the house popover (`houseDescriptionLine`), and the whole-document surfaces through `printRecord` (the PDF, the Foundry journal), owner's and readers' pages alike. THE CASE `tests/copy/houseDescBritish.test.js`: red first on `f4eca528` (four arms; the fifth, the keys, green before and after), green after; the plant (the map and the by-meaning rules emptied) reds four arms, the keys' arm stays green; sha256 equal after. The walk covers every line the tables hold against `tests/lint/oneSpelling.table.json`; the born towns (six tiers, both audiences) prove the record equal before and after printing and the stored lines still American. NAMED CASES, before and after: `tests/security/institutionDescSharedPage.test.js`, `tests/security/dmEditDefenseCopies.test.jsx`, `tests/security/dmEditDefenseCopyByName.test.jsx`, `tests/domain/display/institutionDescShown.test.js`: 43 of 43 green both times. THE 27 OTHER FILES THAT CALL THE READER, before and after: the same five reds (`playerFilesAtRest` (f), `finalLinesPrintGate` ARM 4, `ruinFilterRoster` two, `houseDescReadCensus` the pinned total) but two that the print moved. MOVED, each with a note naming the ruling, re-aimed through the print step and not weakened: `tests/components/bar3ServicesRows.test.jsx` (KEEP_FIELD, the tab's line), `tests/domain/display/institutionDescChurchTwins.test.js` (the reader prints the twin, printed), `tests/components/crisisStoppedRows.test.jsx` (the births table's Institutions rows). Thirteen more files that render or pin a moved line, run on the base worktree and after: THE SAME REDS by name. |
-| (J) | (this push) | THE STORED CATEGORY "Defense" PRINTS "Defence" WHEREVER A PAGE PRINTS IT FROM A VARIABLE, through SPELLING 2's one map (`printedGroupingOf`), ONE LINE A PLACE: Create's group head (`src/components/InstitutionalGrid.jsx`); the Compendium's class index and headings (`src/components/compendium/CatalogTabs.jsx`, two lines; the anchor id keeps the stored word); the catalogue picker's filters and chips (`src/components/settlement/CatalogPicker.jsx`, two lines; the filter compares the stored word); the category select's built-in options (`src/components/primitives/CategorySelect.jsx`, the label alone; the option's value stays); the Summary's groups of houses (`src/components/new/SummaryTab.jsx`); the Institutions tab's group head and card tag (`src/components/new/tabs/InstitutionsTab.jsx`, two lines; the run address is built from the stored word). Each import at the file's end. THE CASE `tests/copy/defenceGroupsPrinted.test.jsx`: red 6 of 6 on `f4eca528`, green after; the plant (the map emptied) reds 6 of 6; sha256 equal after. 28 case files that render these places and name "Defense" run on the base worktree (`f4eca528`) and after: THE SAME NINE REDS BY NAME (`dossierPhoneFloorAllViews` two, `houseDescReadCensus` the pinned total, `dossierWordsHold` 1,208 rows both times, `lookChromeIndexTabs` arm (1) four times, `safetyReaderBytes` 3,300 rows both times). "casual labor": met in source alone (`supplyChainState.js`, `threatProfile.js`), not printed by a category map: left for (S3) by rule (c). |
+| (J) | `9911519da80f8a202f3306562fef7bf4294c1f4f` | THE STORED CATEGORY "Defense" PRINTS "Defence" WHEREVER A PAGE PRINTS IT FROM A VARIABLE, through SPELLING 2's one map (`printedGroupingOf`), ONE LINE A PLACE: Create's group head (`src/components/InstitutionalGrid.jsx`); the Compendium's class index and headings (`src/components/compendium/CatalogTabs.jsx`, two lines; the anchor id keeps the stored word); the catalogue picker's filters and chips (`src/components/settlement/CatalogPicker.jsx`, two lines; the filter compares the stored word); the category select's built-in options (`src/components/primitives/CategorySelect.jsx`, the label alone; the option's value stays); the Summary's groups of houses (`src/components/new/SummaryTab.jsx`); the Institutions tab's group head and card tag (`src/components/new/tabs/InstitutionsTab.jsx`, two lines; the run address is built from the stored word). Each import at the file's end. THE CASE `tests/copy/defenceGroupsPrinted.test.jsx`: red 6 of 6 on `f4eca528`, green after; the plant (the map emptied) reds 6 of 6; sha256 equal after. 28 case files that render these places and name "Defense" run on the base worktree (`f4eca528`) and after: THE SAME NINE REDS BY NAME (`dossierPhoneFloorAllViews` two, `houseDescReadCensus` the pinned total, `dossierWordsHold` 1,208 rows both times, `lookChromeIndexTabs` arm (1) four times, `safetyReaderBytes` 3,300 rows both times). "casual labor": met in source alone (`supplyChainState.js`, `threatProfile.js`), not printed by a category map: left for (S3) by rule (c). |
+| (K) | (this push) | THE LABELS THAT ONLY PRINT TURN BRITISH: the PDF's chapter title and its contents line "Defence & Security" (`src/pdf/SettlementPDF.jsx`, `src/pdf/sections/DefenseSecurity.jsx`); the PDF cover's line "Defence: " (`src/pdf/sections/Cover.jsx`); the PDF's rumours chapter "Rumours in <town>", as the maker's tab already heads it (`src/pdf/SettlementPDF.jsx`); the share's choice of what is hidden prints the veil's section "Rumours & News" (`src/components/gallery/CurateMode.jsx`, a one-entry print step at the file's end; the veil's file is not edited; its label, id and addresses stay). THE CASE `tests/copy/sectionLabelsBritish.test.jsx`: red 2 of 3 on `f4eca528` (the third, the Foundry page's name kept, green both), green after; the plant (the step to identity, the head back) reds 2; sha256 equal after. MOVED with a note: `tests/pdf/printedCardLinesAndRumors.test.jsx` (the chapter's head). 112 case files that read the PDF, the Foundry pages, the share or these labels, run on the base worktree (`f4eca528`, before (B) and (J) too) and after: THE SAME 33 REDS BY NAME in 20 files. |
 
 ## SPELLING 3: FOR STRIKING
 
@@ -23,6 +24,11 @@ record at `f69e97a9757f` (AA-1 to AA-5, nothing newer naming this seat). THE ORD
 
 ## SPELLING 3: LEFT AND LISTED
 
+- (K) The Foundry journal's page "Defense & Security" (matched by name, the readers' security cases among the
+  matchers); `src/generators/aiLayer.js` "Defense: " (sent to the AI); the supply chain's need labels "Defense &
+  Security" (it also prints in the PDF as a chain's need, "NEED Defense & Security") and "Performance & Theater" (data
+  the engine bundle holds); "Draft Brief" stays (the ruling). "Has neighbours" and "Link a Neighbouring Settlement"
+  were British already.
 - (J) The Compendium's "Priority" fact prints a house's stored priority ("defense", cased): another stored value, not
   the category; the (S3) sweep's.
 - (B) A catalogue description printed by a page that does not go through the one reader (the Compendium's own rows, the
@@ -32,15 +38,28 @@ record at `f69e97a9757f` (AA-1 to AA-5, nothing newer naming this seat). THE ORD
 ## SPELLING 3's RESUME PLAN (it governs; SPELLING 2's below is history where they differ)
 
 1. Read COMMON-TWENTIETH.md with the four later COMMON files, the chair's file `CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1 and
-   after), this STATE's head down to SPELLING 1's part, and `SPELLING-PRINT-STEPS.md`. Base figures: SPELLING 3's pushes
-   above. The base worktree for before-runs: `git worktree add --detach <scratch>/base <sha>` outside the tree, with
-   `node_modules` linked.
-2. DONE: (B), (J). ORDER TAKEN, FOR STRIKING: (J) and (K) before (E) and (D), which wait on the chair (a STOP sent with (K)'s push). NEXT: (E) the goods and resources, ONE shared map called by the four seams
-   (`tradeListDisplay`, `priceListNames`, `resourceDisplayName`, `chainPrintName`) and nothing else; (D) the services'
-   printed names; (J) `printedGroupingOf` at the six places that print the stored category from a variable; (K) the
-   section and page labels as the ruling gives each. Each its own commit and push, red first, a plant, sha256 equal.
-3. AFTER (K): STATE whole, this plan current for (C) (F) (G) (L) (Z), (iv) with (S3) and (S4) and the pictures; one
-   message to the chair; "SPELLING 3: THE PRINT STEPS DONE".
+   after; AA-6 point 12 (e): a matched string is named in a pushed file as "a matched string, left by rule (d)" and a
+   count, no more), this STATE's head down to SPELLING 1's part, and `SPELLING-PRINT-STEPS.md`. Base figures: SPELLING
+   3's pushes above. A base worktree for before-runs: `git worktree add --detach <scratch>/base <sha>` outside the tree,
+   `node_modules` linked; a run of a hundred page files takes about thirty minutes a side.
+2. DONE: (B), (J), (K). ORDER TAKEN, FOR STRIKING: (J) and (K) before (E) and (D).
+3. (K): DONE, see the pushes.
+4. (D), MEASURED, NOT BUILT: extend the one seam of printed names (`src/domain/display/institutionDisplayName.js`,
+   INSTITUTION_DISPLAY_NAMES) with four service names: "Theater" to "Theatre", "Dream Parlor" to "Dream Parlour",
+   "Gray market goods" to "Grey market goods", "Apprenticeship programs" to "Apprenticeship programmes". No house of
+   the catalogue bears any of the four names, so the generators that read the seam with house keys (viability,
+   resourceGenerator, goals' houseFill) store nothing new; the search reads the printed and the stored name both. The
+   service tables keep their keys. The Services tab (`servicesView.js`, `serviceComponents.jsx`), the PDF's Services and
+   Institutions sections, the Foundry journal and the Compendium print through the seam; a case renders them on born
+   towns that hold the services (find them first; a metropolis or a city), proves the British word, the stored name and
+   the table keys, and a plant (the four rows out). A place that prints a service's name raw: left and listed.
+5. (E), A STOP SENT TO THE CHAIR (not built): the four seams the ruling names are not print-only. `chainPrintName`
+   feeds the births (NPC goals, `generateEconomy`, `generationCoherence`), the world pulse and the AI's grounding
+   (`aiGrounding.js`, `aiLayer.js`); `importsAsPrinted` feeds NPC goals; `resourceDisplayName` feeds the gallery's
+   listing facts (`galleryListingFacts.js`, `ShareToGallery.jsx`, sent) and the search. A map inside the seams would
+   move births and what is sent. Build (E) only as the chair rules it.
+6. AFTER (K) and (D): STATE whole, this plan current for (C) (F) (G) (L) (Z), (iv) with (S3) and (S4) and the pictures;
+   one message to the chair; "SPELLING 3: THE PRINT STEPS DONE".
 
 # SPELLING 2: STATE (a builder of the twenty-fourth chair, successor of SPELLING 1 on this lane)
 
