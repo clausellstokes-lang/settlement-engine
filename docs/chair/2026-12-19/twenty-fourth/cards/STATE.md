@@ -11,7 +11,7 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
 2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
-   of that time) built point 4's three small things, each its own commit (see "CARDS 2" below); NEXT is point 3 (b).
+   of that time) built point 4's three small things, each its own commit, and (b) (see "CARDS 2" below); NEXT is point 3 (c).
 3. NEXT, in the ruling's order, one kind or one page a commit, red first, pictures old beside new where a browser
    reaches it:
    - (b) the questions; (c) the warnings; (d) the notices; (e) the asides and the three records that are not the
@@ -299,3 +299,26 @@ CHOICES, FOR STRIKING (CARDS 2):
 - The fields keep the old box's height: 7 px above, 6 px and the 1 px rule below. The text starts 2 px in, as the
   Library search's does (old: 10 px inside a box).
 - The fields' typed ink is left to the browser's default, as before (unchanged).
+
+STEP 3 (b), THE QUESTIONS (done, `acb508749`):
+- HOW THE KIND WAS READ (FOR STRIKING): of the live side-bar lines left on the pin, ONE is a question before an act: the
+  cascade preview (`CascadePreviewPanel.jsx`'s `ImpactRow`, the side sheet Edit mode opens before Apply; desk and tablet).
+  The rest were read as: WARNINGS `ClerkNote`, `FeedbackWidget`, `GalleryReportDialog`, `GalleryModerationPanel`,
+  `AdminClientErrorsPanel`; NOTICES `PendingChangesBar`, `DossierActionBand`, `DossierNarrativeBanner`, `ChroniclePanel:219`,
+  `MarketPricesSection`, `DeityAssignmentPanel`; ASIDES `AiAnalystPanel` (2), `InterviewPanel` (2), `ChairDrawer`,
+  `ChairPlate`; RECORDS `ChroniclePanel:321`, `PipelineRail`, `UnaffiliatesSection`. M-CARDS's per-line table was lost with
+  CARDS 1's scratch; this reading replaces it. Modal dialogs (`ConfirmDialog` of the phase badge) are pop-ups, not set on
+  the paper, and draw no side bar: not touched.
+- THE CHANGE: the impact line's 3 px side bar goes and its 3 px join the left padding, so the words keep their place;
+  the ledger's hairline beneath stays.
+- CASES: the pin (CascadePreviewPanel left `boxedPanels.base.json`, red first) and `tests/ui/cascadePreviewOnPaper.test.jsx`
+  (red first; green after); PLANT: the bar put back reds both; taken out, sha256 equal. The places' cases by name
+  (`cascadePreviewHonesty`, `cascadePreviewLinkedSaves`, `pendingChangesBarRefusal`, `pendingChangesBarScope`,
+  `pendingEditSingleRevert`, `dossierMobileGate`, `settlementWorkbenchMount`, `deepCraftKillList`): red only as on the base:
+  `deepCraftKillList` borderRadius and boxShadow, and `settlementWorkbenchMount` "M1 an entitled viewer on a readOnly
+  dossier ..." (RED ON THE BASE TOO, run with the old file put back; not this lane's).
+- WALKED in a browser by the store seam (`setEditMode(true)`, then `queueEdit('rename-settlement', ...)`, then "Preview
+  cascade"). PICTURE: `pictures/7-cascade-preview-1440-old-beside-new.png` (two forged towns, so the counts differ).
+- SEEN ON THE BASE, NOT BUILT (for the chair): at 1440 the header's painted arrow is drawn over the sheet's top (its title
+  and "Close" half hidden), and a dark painted band covers the sheet's foot where Apply and Cancel stand.
+- THE PIN NOW: live, to build: 20 lines in 17 files.
