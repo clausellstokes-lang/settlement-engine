@@ -165,3 +165,28 @@ test('at 390 by 844 no adding action is drawn on any of the four pages', async (
     expect(await drawnPlus(page), `${tabId}: no plus`).toBe(0);
   }
 });
+
+// THE WARNING STANDS ON THE PAPER (the twenty-fourth chair's note of about 06:57 UTC on 2026-12-20, AA-11 point 4 (e); the owner's
+// refusal of boxed cards, AA-9 point 4): on "Add an institution", the warning of a row that does not fit draws no border on any side and
+// no ground. Red on the tree before the style (`dee0c2a44`), where `.tp-warn` drew a side bar.
+test('at 1440 by 900 an adding page\'s warning draws no border on any side and no ground', async ({ page }) => {
+  test.setTimeout(240_000);
+  await forge(page, DESK);
+  const id = await save(page);
+  await open(page, id);
+  expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
+  await (await actions(page)).locator('[data-town-add="institution"]').click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
+  const row = page.locator('[data-town-choice]').filter({ has: page.locator('.tp-warn') }).first();
+  await row.locator('summary').click();
+  const warn = row.locator('.tp-warn');
+  await expect(warn, 'positive control: a warning is drawn').toBeVisible();
+  const look = await warn.evaluate((e) => {
+    const s = getComputedStyle(e);
+    return {
+      borders: ['top', 'right', 'bottom', 'left'].filter((side) => s.getPropertyValue(`border-${side}-style`) !== 'none' && parseFloat(s.getPropertyValue(`border-${side}-width`)) > 0),
+      ground: s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none',
+    };
+  });
+  expect(look, 'no border on any side, no ground').toEqual({ borders: [], ground: false });
+});
