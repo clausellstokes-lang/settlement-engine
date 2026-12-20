@@ -598,6 +598,8 @@ const OWN_PLATES = [
   { file: 'settlements/CampaignImportPanel.jsx', name: 'import-notes', helper: true },
   { file: 'ChroniclePanel.jsx', name: 'chronicle-entry', helper: true },
   { file: 'founders/ChairDrawer.jsx', name: 'founders-drawer', helper: true },
+  { file: 'PurchaseModal.jsx', name: 'purchase', helper: true },
+  { file: 'primitives/AvailableAtLaunchDialog.jsx', name: 'available-at-launch', helper: true },
 ];
 describe('the pop-ups with a plate of their own, each its own edge (PAPER 10, unit (11))', () => {
   const comps = join(OUT_DIR, '..', '..', 'components');
