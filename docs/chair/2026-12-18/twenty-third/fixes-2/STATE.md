@@ -22,7 +22,8 @@ the later merge's second part stands: the sweep of the town editor's words. Unti
 | (L) | `de6234ce36` | THE ALLIED CONTACT SENTENCE, "mutual defence and policy", both its places together (`src/domain/relationships/neighbourBackLink.js`, `src/components/SettlementDetail.jsx`); the print-only re-composition still meets it. CASE `tests/copy/contactDescBritish.test.js`; plant red 2 of 2, sha256 equal after; `contactOneWord127`, `saves.neighbourLink` green. LEFT, matched: the lower-case house vocabulary (arcane vocabulary, world pulse, NPC goals, ladders, cause houses: they match the stored catalogue names); the pulse's lean token "toward answering in kind" (compared, never printed); "this story" (a tale). |
 | (Z) | none | NO CHANGE: "One per neighborhood." is a catalogue description that prints British already through (B)'s one reader; its raw print on Create's catalogue rows goes with (S3) (SPELLING 3's list). |
 | (S3) | `c6933b7c17` | THE SITE'S OWN WORDS ON A SETTLEMENT'S PAGE, by the seating's rule ("a settlement's forged prose is not yours: only what the site itself prints"): the naval row's label "Naval Defence" (`src/domain/display/defenseDisplay.js`), the PDF's force head "ARCANE DEFENCE" (`src/pdf/sections/DefenseSecurity.jsx`), "in its catalogue" (`src/domain/display/institutionProfile.js`), "Unnamed judgement" (`src/pdf/lib/generationContracts.js`), "Broadcast cancelled" (`src/components/admin/AdminBroadcastPanel.jsx`). CASE `tests/copy/siteLabelsBritish.test.js`. MOVED with the label, re-aimed (SIGNED BY THE SEAT): the three cases that find the naval row by its printed label (`tests/ui/defenseTabFlow.test.js` 4 places, `tests/domain/display/navalRowStandsOnTheSea.test.js` 1, `tests/domain/defenseStateProseDesk.test.js` 1). 19 case files before and after: the same 2 reds by name, their counts equal (`dossierWordsHold` 1,208 rows, `safetyReaderBytes` 3,300 rows both times); every other case green both times. |
-| (S4) | (this push) | THE CASE OF THE ONE SPELLING: `tests/lint/oneSpelling.walker.test.js` with its walk `tests/lint/oneSpelling.scan.mjs` and its shrink-only register `tests/lint/oneSpelling.register.json` (883 rows in 224 files: 617 kept as the town's own voice by the seating's rule, 266 "unread", the one spelling's debt: a stored, keyed or matched word left by rule (b) or (d), or a printed word still owed). The walk reads the table's `forms` over string literals, templates and JSX text of `src/` outside the map and the sample pages; out of reach by rule: a key-shaped string, a word joined to code (including a word hyphen-joined to a lower-case word, `border-color`, `lk-defense-page`), CSS or markup. Arms: every hit banked; no stale row; every keeper defined; the table keeps -ize; THE PLANT in memory. A real plant ("Naval Defense" put back) red 2 arms, sha256 equal after. Built on the tip, so no red first on a base (the guarantee is the ratchet from here). |
+| (S4) | `7f38a2b198` | THE CASE OF THE ONE SPELLING: `tests/lint/oneSpelling.walker.test.js` with its walk `tests/lint/oneSpelling.scan.mjs` and its shrink-only register `tests/lint/oneSpelling.register.json` (883 rows in 224 files: 617 kept as the town's own voice by the seating's rule, 266 "unread", the one spelling's debt: a stored, keyed or matched word left by rule (b) or (d), or a printed word still owed). The walk reads the table's `forms` over string literals, templates and JSX text of `src/` outside the map and the sample pages; out of reach by rule: a key-shaped string, a word joined to code (including a word hyphen-joined to a lower-case word, `border-color`, `lk-defense-page`), CSS or markup. Arms: every hit banked; no stale row; every keeper defined; the table keeps -ize; THE PLANT in memory. A real plant ("Naval Defense" put back) red 2 arms, sha256 equal after. Built on the tip, so no red first on a base (the guarantee is the ratchet from here). |
+| (C) cure | `4cf0ccfd12` | THE CURE THE CHAIR FOUND BY READING (AA-13 point 10 (b)): `tests/generators/w2FixDataHistoryItems.test.js` line 186, its LARGE pattern's two literals follow the lines ("civic center" to "civic centre", "organized neighborhoods" to "organized neighbourhoods"), SIGNED BY THE CHAIR; the count and every assertion stay; 33 of 33 green. THE SWEEP (point 3 (a) of the chair's word of 11:35 UTC) for every word (C), (G), (L), (S3) changed, over `tests/` and `scripts/`: no other find (a test's title "the Defense Readiness badges" stays: a title; "neighborhood shrines organize sacred life" in two registers is another line, not changed). |
 
 ## SPELLING 4: FOR STRIKING
 
@@ -36,10 +37,12 @@ the later merge's second part stands: the sweep of the town editor's words. Unti
 - (S4) The register's keepers are two: "town-voice" by directory (src/data, src/generators, the world pulse, NPC, events,
   the cause-conjunction pools, the state prose, news, threat, war and daily-life lines) and "unread" for the rest; no
   row was read one by one. A word hyphen-joined to a lower-case word is out of reach (CSS, class names).
-- (S3) Read narrowly: the cause-conjunction pools, the dossier's state prose, the news and threat lines, the daily-life
-  lines, the people's lines are the town's voice and are LEFT; only the site's own labels moved.
+- (S3) Read narrowly by the seating's line; THAT LINE IS STRUCK by the chair (11:35 UTC): the town's own voice is OWED
+  as step (P), after (E), on the chair's ruling of its measure. (S3) as built stands.
 
 ## SPELLING 4: LEFT AND LISTED
+
+- (L): a sentence stored by an earlier tree prints as it stands (an old save keeps "mutual defense").
 
 - (E): the measure sent by message (every print site, marked print-only, raw, matched or sent); BUILT ONLY AS THE CHAIR
   RULES (AA-9 point 14 (c)).
@@ -47,21 +50,108 @@ the later merge's second part stands: the sweep of the town editor's words. Unti
 - The engine bundle, the AI bundles and the frozen sample records keep their stored words (FOR THE OWNER: no bundle rebuilt).
 - "Defense & Security" (Foundry page, matched), "Defense readiness", "Labor capacity" (causal rows in server bundles).
 
+## SPELLING 4: FOR THE CHAIR'S READING
+
+- A LIMIT, NAMED BY THE CHAIR, NOT STRUCK (the theatre row, `fd61199da2`): the house families of
+  `src/domain/facts/registeredWords.js` read the catalogue's stored name alone, so a line in British spelling is
+  outside their sight. The row's leaving stands as the guard demands, but the line's presumption is not answered.
+  `registeredWords.js` is not touched. The chair carries it to the list of cures afterwards.
+- SIGNED BY THE CHAIR: the docks row of `tests/lint/presumedThings.register.json` re-keyed to the British line; the two
+  literals of `w2FixDataHistoryItems.test.js`. Accepted as signed by the seat: the entry census's one term.
+
+## SPELLING 4: FOR THE MERGER
+
+- After (E), the dossier search's words of a good are owed the printed form in the tree where both lanes stand
+  (`src/domain/dossier/dossierSearch.js` is not this lane's). The chair carries it.
+- `tests/lint/oneSpelling.walker.test.js` is a ratchet over all of `src/`: a string another lane adds with an American
+  form of the table reds it in the joined tree (write it British, or bring it to the chair).
+
+## FOR THE OWNER'S RELEASE LIST
+
+- The engine bundle (`supabase/functions/_shared/engineBundle.js` and the AI bundles beside it) is rebuilt by
+  `scripts/build-edge-shared.mjs` (no package script names it directly; run as `node scripts/build-edge-shared.mjs`). Not
+  run by this lane: the bundles keep the stored American lines of (C), (G) and the catalogue.
+
 ## SPELLING 4's RESUME PLAN (it governs; SPELLING 3's below is history where they differ)
 
-1. Read COMMON-TWENTIETH.md with the four later COMMON files and the seating message of SPELLING 4
-   (`docs/chair/2026-12-19/twenty-fourth/seats/SEAT-SPELLING-4.txt` on `lane/chair-2026-11-08`), the chair's file
-   `CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-9 point 14, AA-11 point 9, AA-12 point 9, every later entry naming SPELLING), this
-   STATE's head and `SPELLING-PRINT-STEPS.md`. Base figures: the pushes above (COMMON point 16 (d)).
-2. DONE: (1), (2), (C), (F), (G), (L), (Z), (S3), (S4) as above. A string a later step cures leaves
-   `tests/lint/oneSpelling.register.json` in the same commit (the case's stale arm demands it).
-3. (E): read the chair's ruling on the measure (by message or on the record); build it as ruled, at the print sites
-   only, one leaf map (stored to printed) and a case that proves each print site British and each sent or matched
-   value unchanged; a plant; one commit.
-4. (S4): DONE.
-5. Pictures (SPELLING 1's plan (viii)), the combined copy `a2c8ea8b7c12` beside the tip.
-6. LAST, only on the chair's word that the later merge's second part stands: the town editor's sweep (SPELLING 3's
-   plan step 7 (b)), on that copy.
+SPELLING 4 CLOSED AT ITS CONTEXT LINE at the tip this STATE is pushed with. A successor (on any account) starts here.
+
+1. READ: COMMON-TWENTIETH.md with the four later COMMON files; the seating message of SPELLING 4
+   (`docs/chair/2026-12-19/twenty-fourth/seats/SEAT-SPELLING-4.txt` on `lane/chair-2026-11-08`); the chair's file
+   `CHAIR-HANDOFF-TWENTY-FOURTH.md`, AA-9 point 14, AA-11 point 9, AA-12 point 9, AA-13 point 10 and every later entry
+   naming SPELLING; this STATE's head; `SPELLING-PRINT-STEPS.md`. THE CHAIR'S WORD OF 11:35 UTC ON 2026-12-20 (by
+   message to SPELLING 4; its points 4 to 6 are copied letter for letter below) governs this plan's order. Base figures:
+   the pushes above (COMMON point 16 (d)).
+2. DONE: (1), (2), (C) and its cure, (F), (G), (L), (Z), (S3), (S4). All read whole by the chair and standing.
+3. A STOP SENT TO THE CHAIR AT THE CLOSE, NOT BUILT: (E)'s leaf. The ruling (point 2 of the chair's word, AA-13 point
+   10 (a)) asks one leaf in `src/domain/display/` holding a frozen table from the stored name to the printed one. Its
+   keys are the stored American names, so `tests/lint/oneSpelling.walker.test.js` reds with six unbanked rows
+   (armor twice, jewelry, sulfur twice, woolen) in a shrink-only register. RULE BEFORE BUILDING: may those rows join the
+   register under the keeper "stored-or-matched", or is the table written another way? The leaf as drafted (not pushed):
+   `GOOD_NAMES_PRINTED` = { 'Advanced weapons and armor': 'Advanced weapons and armour', 'advanced weapons and armor':
+   'advanced weapons and armour', 'Fine metalwork and jewelry': 'Fine metalwork and jewellery', 'Draft horses':
+   'Draught horses', 'Draft animals': 'Draught animals', 'Draft camels': 'Draught camels', Sulfur: 'Sulphur', 'Sulfur
+   and alum': 'Sulphur and alum', 'Sulfur and brimstone': 'Sulphur and brimstone', 'woolen cloth': 'woollen cloth' }
+   ("Divine favor" is not in it, by the ruling); `goodNamePrinted(name)` returns the table's word for an exact key,
+   every other value as given. MEASURED: with `tradePillWord` reading it, `tests/domain/display/priceListNames.test.js`
+   arm (e) reds (52 of 600: the players' price list prints the stored name beside the British pill), so the pill and
+   the price list (`MarketPricesSection.jsx`, its labels) go in ONE commit, the tab's.
+4. THEN (E) BY THE RULING (the chair's word of 11:35 UTC, point 2, held in AA-13 point 10 (a)): the leaf with its cases
+   first; one commit a surface (the tab with the price list; the PDF; the journal; Create and the pickers; the prose
+   last, `economyStateProse.js` 1087, 1268, 1335 and `settlementQuickGuide.js` 1021); `plainGoodName` and
+   `chainOutputsOnCard` stay outside the table (the map applied to what `neededNamesShown` returns at
+   `economicsView.js` 169; at `SupplyChainFlow.jsx` the label reads the map and the EXPORT match keeps the stored word);
+   a filter a person types compares both forms; a case pinning `tradePillWord`'s four importers by name and a closed
+   list of the leaf's importers; re-aimed, SIGNED BY THE CHAIR, the word alone: `leftChainCards` (1), `bar6SeamEcon`
+   (3); the 24 goodsToggles keys of `createAdvancedCensus.expected.json` stay. The (E) measure (every print site) is in
+   the message SPELLING 4 sent at about 09:55 UTC; the chair holds it. The sweep (point 3 (a)) before each push.
+5. THEN point 3 (f) of the chair's word, a commit of its own: the blurbs of `src/domain/compendium/bandLadders.js` line
+   245 ("the five defense arms", "overall defense") and line 247 ("safety, defense, and food") turn British by rule (c),
+   the data through `npm run gen:compendium-data`, a guard's rows re-keyed by identity (signed by the chair); and the
+   rows of `tests/lint/oneSpelling.register.json` those strings held leave in the same commit.
+6. OWED BY MESSAGE (point 3 (d)): at the tip, `tests/property/generatorGoldenMaster.test.js` and every case that reads a
+   stored sample or a born town's culture lines: green, or the same reds as on `a2c8ea8b7c12`? Name the files run (a
+   base worktree at `a2c8ea8b7c12`, `node_modules` linked). NOT RUN BY SPELLING 4.
+7. THE PICTURES (SPELLING 1's plan (viii)), `a2c8ea8b7c12` beside the tip.
+8. THEN (P1), the measure of (P), as the chair's points 4 to 6 below give it.
+9. LAST, only on the chair's word that the later merge's second part stands: the town editor's sweep (SPELLING 3's plan
+   step 7 (b)), on that copy.
+
+THE CHAIR'S WORD OF 11:35 UTC, POINTS 4 TO 6, LETTER FOR LETTER:
+
+4. MY OWN LINE IS STRUCK. Your seating said: "A settlement's forged prose is not yours: only what the site itself
+prints." That was narrower than the owner's word, which the record holds at Z-31 point 11: "Do British spelling
+everywhere", ruled there as "one spelling, the British one, in every word a person reads on every page, a settlement's
+page included". A town's own words are words a person reads. So: (S3) as you built it stands, and THE TOWN'S OWN VOICE IS
+NOT LEFT: IT IS OWED, as step (P), AFTER (E). NOTHING OF (P) IS BUILT BEFORE MY RULING ON ITS MEASURE.
+
+5. (P1) THE MEASURE OF (P), by message, after (E)'s last push. If your context is past two thirds by then, write the
+RESUME PLAN with points 4 to 6 of this message letter for letter, say so, and close: a successor takes (P).
+(a) Read every row of tests/lint/oneSpelling.register.json ONE BY ONE against its source line and give it a true keeper;
+the two coarse keepers leave. Three keepers: "stored-or-matched" (a stored name, a key or a matched string, kept letter
+for letter by rule (b) or (d); it never prints as it stands, or it prints British through a print step the lane's cases
+hold); "owed" (a line or a label a person reads with the American form in it); "no-person-reads" (a string no page, PDF,
+export or message shows a person). A row that fits none: name it to me. Push the re-kept register alone (the same rows,
+keepers alone), one commit.
+(b) Send ONE table by family (a file or a pool): rows owed, rows stored-or-matched, rows no-person-reads. For each family
+with owed rows say: (i) is the line DERIVED AT PRINT from the source (it turns for every town at once) or FORGED AT
+BIRTH or in a campaign AND STORED (it turns for new births; a saved town keeps its words, rule (b))? (ii) which guards
+key the line by its text or its hash (each register and stored figure by file name, with its count of rows that would
+move)? (iii) is it in a generated file, and which script and corpus write it?
+(c) RULE (d) STANDS: a line that a readers' page or the server matches stays letter for letter.
+src/domain/display/galleryVeil.js, publicSafe.js, veilHeldHouseLines.js and veilHeldHouseFormerLines.js are read, never
+edited. In the table give ONE count: the owed rows that stand in a pool or a list one of those four files reads. By my
+own count at your tip the pools that veilHeldHouseLines.js reads hold no form of the table; confirm or correct that, and
+count the other three files' lists yourself. In a pushed file such a row is "a matched string, left by rule (d)" and a
+count, no more.
+
+6. (P2), HOW (P) WILL BE BUILT, so that the measure is cut to it. DO NOT START IT. By family, one commit each, red first.
+The printed VALUE turns; a key keeps the stored name. A generated file only through its own script, from its corpus. A
+guard's row keyed by a line's text is re-keyed by identity (the same line, the same debt), each named to me, with a proof
+in the commit message that the old text and the new differ by the table's forms alone. The sweep of point 3 (a) before
+each push. Nothing is re-recorded: a golden or a stored figure that moves is named with its measured difference for the
+owner's one list. Before the push of any commit that changes a prose pool or its corpus: tests/security by directory,
+compared by name with the base.
 
 # SPELLING 3: STATE (a builder of the twenty-fourth chair, successor of SPELLING 2 on this lane)
 
