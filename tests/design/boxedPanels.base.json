@@ -97,7 +97,7 @@
  },
  "components/dossier/WelcomeCreditCard.jsx": {
   "count": 1,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+  "reason": "dead (CARDS 4: the saved page mounts the dossier read-only, which skips the card, and the Create page hands the dossier no saveId prop, so the card's own gate stops it)"
  },
  "components/founders/ChairDrawer.jsx": {
   "count": 1,
