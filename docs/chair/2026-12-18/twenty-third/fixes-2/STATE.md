@@ -21,7 +21,23 @@ differ: units (i), (ii), (iii), (v), then (vi) BY ITS COUNT ALONE, sent by messa
 ## SPELLING 2's RESUME PLAN (it governs; SPELLING 1's plan below is history where they differ)
 
 1. Read as SPELLING 1's plan step 1 says, with `COMMON-TWENTY-FOURTH.md`, AA-1 and every later AA entry naming SPELLING.
-2. DONE: (i), (ii), (iii) on the site (a settlement's page's -ise forms go with (S3)), (v), (vi) the count, (A). NEXT: THE CHAIR'S RULING ON THE COUNT below: (B), then (E), (D), (C) (F) (G) (L) (Z); read the chair's file (AA-4 and later) for anything newer.
+2. DONE: (i), (ii), (iii) on the site (a settlement's page's -ise forms go with (S3)), (v), (vi) the count, (A).
+   SPELLING 2 CLOSED AT ITS LINE after (A) (its budget would not hold (B) whole; no arm is left without its cure).
+   NEXT, for a successor: THE CHAIR'S RULING ON THE COUNT below, in its order: (B), then (E), (D), (C) (F) (G) (L) (Z),
+   then (J) and (K) after merge 21's sha.
+   (B), MEASURED, NOT BUILT: the one reader is `src/domain/display/institutionDescShown.js` :: `institutionDescShown`
+   (183 lines). Its returns: a DM's own words (`dmWordsOf`, never reworded); no audience stated (prints AS STORED, the
+   fail-closed road: leave it); a description no sibling set knows (`!set`, which also covers a CUSTOM house, never to be
+   reworded); and the re-answered line. Both engine returns pass `churchLineShown(cultureWordsOf(...))`. The smallest
+   cure: one by-meaning British print step applied to those engine returns only, and only to a description the
+   catalogue's tables know (the stored desc found in `DESC_VARIANT_SIBLINGS` or in the catalogue's own descs), so a
+   custom house and a DM's words stay as typed. By meaning: "License" the verb stays; "Multi-story" to "Multi-storey"; a
+   tale's "story" stays; "draft horses" to "draught horses" (choice (f)); -ise to -ize. Places: about 87 lines with an
+   American form in `src/data/institutionDescVariants.js` (44), `institutionDescColour.js` (5),
+   `institutionalCatalog.js` (38). Readers' pages print through the same reader: run `tests/security/institutionDescSharedPage.test.js`
+   and the `tests/security/dmEdit*` cases by name before and after (green before and after, or the same reds). The five
+   `institutionServices.js` service descriptions of group B print as services, not through this reader: take them with (D).
+   THEN as the chair's ruling below gives the rest; read the chair's file (AA-4 and later) for anything newer.
 3. After the chair's word: one plain merge of the combined copy at the named sha; then (iv) with (S3), (S4), pictures,
    DONE, as SPELLING 1's plan (iv) to (ix) give them.
 
