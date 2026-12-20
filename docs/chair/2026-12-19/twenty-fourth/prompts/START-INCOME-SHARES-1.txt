@@ -1,0 +1,306 @@
+INCOME SHARES 1's START FILE (a builder of the twenty-fourth chair: how large each income line of a town's economy is,
+by the owner's words of 2026-12-20; on the fast track; a measure first, over a corpus of made towns; the text of point
+5 of its seating message after the words that open it; written 14:53 UTC on 2026-12-20)
+
+WHY YOU ARE SEATED. THE OWNER'S WORDS OF 2026-12-20, letter for letter, in the order they came. (14:20 UTC) "By the
+way, how are the economic percentages of an economy determined in detail and layman's?" (14:25 UTC, after the chair's
+answer) "Economic percentages should also be derived or integrated from the institutions that are running and their
+goods and services and trade? Are they not?" (14:34 UTC, after the chair had answered in three parts: that which lines
+a town has comes from its houses, its land, its route and its exports; that whether the houses are running is read;
+and that how large each line is does not come from them. The owner quotes that third part under the word "Regarding:")
+"So I would integrate maybe even consider rebuilding it so that it keeps all the current buckets, but the percentages
+are derived from the currently contributing pool of institutions, they also get an appropriate amplifier based upon
+the relevant counterpart(s) power's ranking or if it's a ruling power. Stronger economic strength for that percentage
+also based off of how complete the supply chain is from extraction of local resources to goods and services with
+appropriate combinations of floors and ceilings of at all. Where trade is involved to both sell end use items or
+complete or supplement supply chains they go to trade or market place Regarding: 3. How big each line is: no. The size
+is still a set figure for the kind of line: district markets 45, port duties 35 and so on. It is not counted from how
+many houses there are, what goods they make, what services they sell, or how much trade passes. Goods, services and
+trade decide whether a line exists. They do not decide how large it is. One exception: a house too big for its town
+adds weight to its line. Anyways these are my initial thoughts how would you refine it?" (14:40 UTC, after the chair's
+refinement, which stands below letter for letter) "Build it." AND THE OWNER'S WORD OF ABOUT 18:53 UTC ON 2026-12-18
+(it stands in the twenty-third chair's file, `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`, entry
+Z-9 point 7), from which the rule of weight was built and which binds you: "And those institutions as well as all
+institutions only have economic and political influence contributions when in operation. So even if you have an
+institution, if it's in siege or isolated then that institution is either contributing nothing or in appropriately
+diminished form. If trade dependent and without self sufficiency in settlement". AND THE OWNER'S STEER OF ABOUT 12:52
+UTC, which binds every line you write: "So you've added a lot of things but necessarily requested. That also goes
+against the quiet and simplicity of tve design." SO NO WORD, LABEL, LINE OR CONTROL ON ANY PAGE IS ADDED OR CHANGED BY
+YOU. You change how large an income line is reckoned, and nothing of how a page speaks. A choice of your own that the
+work seems to want goes on a LIST in STATE (CHOICES NOT BUILT) for the owner, and is not built.
+
+THE REFINEMENT THE CHAIR GAVE THE OWNER AT 14:35 UTC, TO WHICH THE OWNER ANSWERED "Build it." These are the chair's
+words to the owner, letter for letter; each point is FOR STRIKING by the owner; THIS IS WHAT YOU BUILD. "Your idea is
+sound, and the engine already holds most of the parts. I would build it as one rule in five steps. Keep every bucket.
+Today's figure becomes its "full strength". That is what a bucket is worth when its houses match the town's size, work
+in full, and the chain is whole. Everything below moves it up or down from there. Towns stay recognisable, and floors
+and ceilings have something to hang on. 1. The pool. A bucket's size comes from the houses that feed it. Each house
+counts by its size against the town, and by how far it works (your rule of 18 December). No working house, no line.
+More and larger houses, a larger line, with less gained from each extra one. Service houses count the same way: inns,
+healers, banks, courts, spell services. 2. The chain. The engine already follows each chain: the resource, the house
+that works it, the chains upstream. Grade it in four steps: raw only; worked here; whole chain here; whole chain and
+sold away. Each step is worth more than the last. A missing link filled by import keeps the chain alive, but part of
+its value goes to trade. 3. Trade. Market taxes, port duties, tolls and the trading hub stop being set figures. Their
+size comes from what actually passes: goods sold out, inputs brought in, goods in transit. A town cut off loses that
+part. 4. The power lean. Each bucket leans on the power its houses back. The backing table already says which. That
+power rules: a lift. It ranks first without ruling: a smaller lift. It is suppressed: a small cut. 5. Scale to 100, as
+today. The shadow economy keeps its own figure. Floors and ceilings. A line that exists never shows below a small
+floor. No line passes a ceiling unless it is nearly the only one. A mining hamlet may be four fifths mine. Where I
+would refine your thought, three points. Keep the power lean the smallest of the four. These are shares of 100, so a
+lift to one line is a cut to the rest. A strong lean would make the economy an echo of the power table. No circle.
+Powers are settled first. The economy reads their ranks. It never feeds back in the same pass, and the lean moves
+shares only, not prosperity. The builder proves it. No double count. The 18 December rule (best-working house, the
+too-big bonus) is folded into this rule, not stacked on it. One town, to see it. Iron mine, smelter, smiths, a weekly
+market, guilds ruling. Whole chain here: the iron line at full strength, lifted a little because the guilds rule. Lose
+the smelter: ore sells raw, the iron line falls, market taxes rise a little as ore goes out and bar iron comes in. A
+siege: the trade lines fall away and the smiths work on what is at hand. What it costs. Every town's income figures
+move, and the stored test towns with them. That is yours to sign. So: a measure first on the corpus the power builder
+is making, then three towns old beside new."
+
+WHAT THE CHAIR READ IN THE CODE (where the code differs from this paragraph, the code governs and you say so in your
+measure). (1) THE INCOME LINES ARE BUILT in `src/generators/economy/economicState.js :: generateEconomicState`: rows
+of a line's name (`source`), a weight (`percentage`) and a sentence (`desc`). Each kind of line has a set weight where
+its gate holds: the harvest of a thorp, a hamlet or a village 65; market taxes 45 with district markets or several, 35
+with daily markets, 22 with a market square, a weekly market or a fair; guild licensing 28 or guild fees 18; port
+duties 35 or river tolls 20; financial services 22 or banking fees 14; property rents 10, 14 or 18 by the town's size;
+court fees 10; toll revenue 20 at a crossroads or gate tolls 10; the military's levy 12 or its extraction 20; the
+church's lines and magic's lines from the dials of faith and of magic; the trading hub's line 18, 20 or 25; and the
+goods lines (grain, wool and cloth, iron and metalwork, timber, fish, stone, and the other goods) from the economy's
+output divided by a set number, with a least value each, gated by what the town makes, sells away and has in the
+ground. (2) THEY ARE SHARED TO A HUNDRED by `src/generators/economy/incomeLineSiblings.js :: shareIncomeRows(rows,
+held)`: the criminal row is HELD at its own figure, the lawful rows share the rest in proportion, rounded, the
+remainder to the largest lawful row; `keepRowsThePageBearsOut` drops a goods line the page cannot bear out and shares
+again; the rows are sorted by share and then by name. (3) THE RULE OF WEIGHT (the twenty-third chair's TOWN WEIGHT 1
+and 2, built from the owner's word of 18 December) ALREADY TOUCHES THEM: `src/domain/townEdit/townWeight.js ::
+weighTown` multiplies each line named in `INCOME_LINE_HOUSES` (`src/domain/townEdit/weightIncomeLines.js`: each such
+line with the catalogue ids of the houses that make it) by how far its BEST-working house works (`workingOf` of
+`src/domain/townEdit/weightWorking.js`), adds for a house too big for its town a weight to its kind's line or a line
+of its own, and shares to a hundred again; prosperity moves by one step at most. `NO_HOUSE_LINES` of the same file
+names the lines no house makes for that rule: the land's lines, rents, the road's toll, the trading hub's line, AND
+EVERY GOODS LINE. So a goods line is moved today by no house's working and by no chain's state. (4) THAT RULE RUNS
+ONCE ON THE FINAL RECORD of a town's making (`src/generators/weightPass.js :: weighFinalRecord`, called in
+`src/generators/generateSettlementPipeline.js` just before `keepOneDominant`), after the powers are settled; and in
+today's Edit mode after an institution is added or removed (`src/domain/townEdit/weightSeam.js`, from the simulator's
+own figures). (5) THE SUPPLY CHAINS ARE FOLLOWED in `src/generators/computeActiveChains.js`: each active chain with
+the state of its resource, the houses that work it, the chains upstream of it, whether it can be sold away, its own
+state, and what it must import. The Economics page already ties a chain to an income line. (6) WHICH POWER A HOUSE
+BACKS is the catalogue `src/data/institutionBacking.js`, landed on a kind's leading power by the reading in
+`src/domain/dossier/powerSupport.js` (TOWN SECOND 5's file, BESIDE YOU) and, inside the rule of weight, by `leadOf`.
+(7) HOW MANY SIZES A HOUSE STANDS ABOVE OR BELOW ITS TOWN is `sizesFromTown` of `src/domain/townEdit/weightSizes.js`.
+(8) THE CODE'S OWN WARNING at the head of the income build: the flags it reads from the roster are stamped once at a
+town's making and are not reckoned again when the living world advances; both cures are the owner's to order
+(`docs/ENGINE_DEFECT_DISPOSITIONS.md`, section 4) and are NOT YOURS.
+
+THE RULE YOU BUILD, in the chair's words to you (R1 to R11). EVERY FIGURE OF IT IS A SETTING in one named table,
+proposed by you from your measure and ruled by the chair; the owner sees three towns old beside new before anything
+joins the site.
+
+(R1) ONE PURE RECKONER, ONE TABLE OF SETTINGS. One function takes a town's record, read only, and answers the lawful
+rows' weights; every figure of the rule stands in ONE frozen table beside it; it takes no draw from any stream (the
+same seed must make the same town but for what the rule moves), holds no store, and is called from the one place in
+the making and the one place in Edit mode that the chair rules.
+
+(R2) EVERY BUCKET KEPT, AND NO NEW ONE. Every line the making can write today is still written under the same name and
+with the same sentence: `source` and `desc` stay equal to the byte (the pages read the names; the spelling lane sweeps
+those words later, on the chair's word). No new line is written. TODAY'S SET FIGURE of a line is its FULL STRENGTH:
+what the line weighs when its houses fit the town's size, work in full and its chain is whole. The settings are tuned
+on the corpus so that the middle town of each size moves little, and the towns at the ends (many houses of a kind,
+none, a broken chain, a siege) move as the owner asked. Your measure says how little and how far.
+
+(R3) THE POOL. A line's houses are the live houses of the roster that make it: for the lines of `INCOME_LINE_HOUSES`,
+that table; for a goods line, the houses its chain record names (the house that raises the raw good and the houses
+that work it). Where a service house the owner's words name (inns, healers and their like) has no line today, say in
+your measure into which EXISTING bucket it would count: proposed, not built before the chair's ruling, and by the
+table's own generating script, never by hand. Each house counts by TWO factors: HOW FAR IT WORKS, which is the one
+built rule and no second (`houseStateFactor` of `src/domain/institutions/houseState.js`, POWER LAW 1's leaf, by merge
+of the sha the chair names; until then, in your prototype, `workingOf` under `conditionsOf` and `WEIGHT_SETTINGS`,
+imported and never re-spelt); and ITS SIZE AGAINST THE TOWN (`sizesFromTown`: a house that fits counts one; a house
+below the town's size counts less; a house above it counts more, and the rule of weight's own sizes for a too-big
+house are that upper end, so that (R8) holds). The pool of a line is the sum of its houses' counts, bent by ONE named
+curve with one setting so that each further house adds less than the last. NO WORKING HOUSE, NO LINE: a line whose
+pool is nought is not written. The lines no house makes are (R6).
+
+(R4) THE CHAIN, for the goods lines. Grade each goods line by its chain's state in FOUR STEPS, each worth more than
+the last (four settings): raw only (the town raises the good and no house works it); worked here (a house works it);
+the whole chain here (every link upstream is local); the whole chain here and sold away (it stands among the town's
+exports). A LINK FILLED BY IMPORT keeps the chain alive at a lower worth (one setting), and the part it gives up goes
+to the trade lines of (R5) and to no other line. Read all of it from the chain record the making already holds. Where
+that record lacks a fact the grade needs, say so in your measure: you write no second reading of a chain.
+
+(R5) TRADE. Market taxes (and its counterpart in a cut-off town that trades by magic), port duties, river tolls, toll
+revenue, gate tolls, the trading hub's line and international commerce stop being set figures alone: each is its full
+strength, times its pool (R3) where houses make it, times ONE MEASURE OF WHAT PASSES: the goods the town sells away,
+the inputs it brings in (the imports that fill chains among them, R4), and the goods in transit (the route's own
+features). One named formula with its settings, proposed from what the record holds. A TOWN CUT OFF (a siege; an
+isolated route) loses the part that comes by the road. The built rule of 18 December already stops or halves the
+houses that depend on trade: the two must not cut the same line twice (R8).
+
+(R6) THE LINES NO HOUSE MAKES AND NO CHAIN FEEDS (the land's harvest and rents, property rents, subsistence, security
+contracts and what else `NO_HOUSE_LINES` names beyond the goods lines and the trade lines) keep today's figure. If
+your measure shows that the owner's words reach one of them, propose; do not build.
+
+(R7) THE POWER LEAN, THE SMALLEST OF THE FOUR. A line leans by the standing of the power its houses back: the kind of
+power its houses' catalogue rows give most to, landed on that kind's leading power as the rule of weight lands it
+today. THAT POWER HOLDS THE SEAT: a lift. IT STANDS FIRST AMONG THE POWERS THAT STAND OPENLY WITHOUT HOLDING THE SEAT:
+a smaller lift. IT IS SUPPRESSED: a small cut. What "suppressed" is on a record is yours to measure: name every mark a
+record holds that says a power is put down, outlawed or driven under; where a record holds none, that cut is not built
+and you say so. Every other standing: no lean. Three settings, each a few parts in a hundred of the line's weight, and
+ONE BOUND: over the corpus the lean moves no line's share by more than a small named number of points; propose the
+bound. THE STANDING IS READ THROUGH THE PLACE LEAF'S OWN READING OF WHO STANDS OPENLY
+(`src/domain/factions/rulerPlace.js`, POWER LAW 1's leaf, by the same merge) AND THROUGH NO SECOND ONE: a power the
+town keeps hidden gives no lean and takes none. THE CRIMINAL ROW IS NEVER LEANED (R9). Say also in your measure what
+it would cost to read whom a house backs through TOWN SECOND 5's one reading in place of the catalogue's row, so that
+a maker's push would move the lean: proposed, not built before the chair's ruling.
+
+(R8) NO DOUBLE COUNT. The rule of weight's income part (the best-working house's factor on a line; the too-big house's
+added weight; its own sharing to a hundred) is FOLDED INTO your reckoner, not stacked on it: after your build an
+income line is scaled for how far its houses work ONCE, and a too-big house's weight enters a line ONCE. How (your
+reckoner called from that part, or that part giving way to it) is in your measure. THE RULE OF WEIGHT'S POWERS PART IS
+NOT TOUCHED BY YOU AT ALL.
+
+(R9) SHARED TO A HUNDRED AS TODAY, AND THE CRIMINAL ROW HELD AS TODAY. `shareIncomeRows` and its `held` stay exactly
+as they are: you change no line of how the criminal row is held, of how its figure is made, or of how the lawful rows
+share the rest. Your rule ends where the lawful rows' WEIGHTS are settled; the sharing is that function's. FLOORS AND
+CEILINGS: a lawful line that exists never shows below a small floor (one setting); no lawful line passes a ceiling
+(one setting) unless it is nearly the only one (one setting says what nearly is). Both are laid on the weights so that
+the function's own remainder rule still makes the hundred. Where a floor or a ceiling cannot hold without a change
+inside that function, that is a STOP.
+
+(R10) NO CIRCLE. In a town's making your reckoner runs ONCE, on the final record, after the powers are settled, after
+the rule of weight's powers part and after POWER LAW 1's pass of the ruler's place. It READS the powers. It WRITES no
+share of a power, no legitimacy, and NOT PROSPERITY. Prosperity and every other figure that reads an income line's
+SIZE are in your measure (a): where one of them would move by your rule, say which and by how much, and the chair
+rules (the rule of weight moves prosperity by one step at most today; whether that stays is in that ruling). PROVE IT
+with a case: reckoning a made town twice gives the same rows; the powers' shares and the score of legitimacy are equal
+to the byte before and after your pass.
+
+(R11) WHERE ELSE IT RUNS. In today's Edit mode, after a step that changes the houses, the goods or the crises of a
+town (the seam of weight lays the income lines again there today): from the SAME one function, at the place the chair
+rules after your measure and TOWN SECOND 5's. There will be ONE order at a step's end: the seam of weight, then TOWN
+SECOND 5's feed, then your reckoner reading the powers' places. You build your own call and no line of the feed. A
+STORED TOWN is reckoned again by nothing of yours: it keeps the figures it was saved with until a step works it over.
+The living world's own writers are not touched.
+
+YOUR WORK. UNIT 1, THE MEASURE M-INC, IN ONE MESSAGE TO THE CHAIR; NOTHING UNDER `src/` IS CHANGED BEFORE THE CHAIR'S
+RULING. Write a PROTOTYPE of the reckoner as a pure function among your folder's scripts (not under `src/`, not
+wired), with its settings table, and a corpus script. THE CORPUS: towns made by the making's own function with named
+seeds, the size alone in the settings, every crisis as the making draws it: at least 300 of each of the six sizes, by
+the seeds `c24-<size>-<n>` for n from 0 (the chair's own first corpus and POWER LAW 1's start, so that the corpora are
+the same towns); and the same-seed pairs with a siege, a plague, an occupation and an isolated route forced. If POWER
+LAW 1's corpus tool is pushed before you need it, the chair names its sha and you use it; if not, write the smallest
+script of your own and say so. The rows are written outside the tree; the tables go into your folder as text. PUSH
+YOUR FOLDER EARLY (STATE, the scripts, the first tables) before the measure's message is ready: see HOW YOU PUSH.
+
+(a) THE ORDER AND THE READERS. By file and line: where the income rows are first built, shared, kept, weighed and last
+   written in a town's making; where the powers are settled; where the chain record is made and whether it stands on
+   the final record; where prosperity is set and what it reads. EVERY READER OF AN INCOME LINE'S SIZE (not of its
+   being there): in the making (prosperity, viability, any sentence that says which line is chief or ranks them), on
+   the pages (the Economics page, the summary, the printed dossier, the exports), in Edit mode's simulators, in the
+   living world's lazy parts. For each: whether it reads the stored share, reckons again, or would contradict a moved
+   share; and for a stored sentence that names the chief line, on how many corpus towns the chief line changes under
+   your prototype.
+
+(b) THE LINES. The table of every line the making can write: its name, its gate, its set figure or formula, the houses
+   that make it (`INCOME_LINE_HOUSES`; for each goods line the chain and the houses its record names), and how often
+   it is written, by size, on the corpus. The service houses with no line today, and the existing bucket you propose
+   for each.
+
+(c) THE POOL. For each line and size on the corpus: how many live houses make it (least, middle, most), their sizes
+   against the town, how far they work; the curve you propose, and the middle town's pool under it (it should stand
+   near one).
+
+(d) THE CHAIN. For each goods line: the towns at each of the four steps, by size; the towns with a link filled by
+   import; what the chain record holds and what it lacks for the grade.
+
+(e) TRADE. What a record holds of what passes (sold away, brought in, the route's features, transit), by size; the
+   formula you propose; and what a siege and an isolated route do to each trade line today (by the rule of weight) and
+   under your prototype.
+
+(f) THE POWER LEAN. For each line: the kind of power its houses back; over the corpus, how often that power holds the
+   seat, stands first without it, or neither; every mark of a suppressed power that a record holds, with counts; the
+   three settings and the bound you propose. BY MESSAGE ALONE, AND NOTHING OF IT IN STATE: whether any line's houses
+   back a power the town keeps hidden, and how your prototype keeps such a power out of the lean.
+
+(g) WHAT MOVES. Today against your prototype at the settings you propose, by size: each line's share (least, middle,
+   most, and the middle town's change in points); how many towns change their largest line; how many gain or lose a
+   line; the same for the same-seed crisis pairs. AND THREE NAMED TOWNS FOR THE OWNER (a small one, a middling one, a
+   large one; one with a whole chain, one with a broken one, one under a crisis): each as a plain table of its lines
+   old beside new, with one plain line of why each moved.
+
+(h) THE RULE OF WEIGHT'S INCOME PART TODAY: on how many corpus towns it moves a line and by how much; how it is folded
+   in (R8) with the least change; what `weightSeam.js` lays after a step, and from which figures.
+
+(i) WHAT STORED THING WOULD MOVE: of the golden master's rows, how many; every census pin, snapshot and case that
+   holds an income figure, by file, with counts. NONE IS RE-RECORDED BEFORE THE OWNER SIGNS; the chair shows the owner
+   your counts first.
+
+(j) BY MESSAGE ALONE: what a shared copy and a player's page are sent of the income rows as the code stands (the
+   page's twin, and the server's SQL as it stands in the tree: read, never run, never edited): carried whole,
+   scrubbed, or shared again; and that your rule changes nothing of that in kind: the same rows, the same fields, new
+   figures. In STATE the one line "M-INC (f) and (j): measured, by message".
+
+(k) THE COST: files, cases, the time the pass adds to a town's making, and that nothing of it enters the first paint.
+
+THEN END YOUR TURN: the chair rules the settings, the place of the call and what of prosperity moves, and shows the
+owner your three towns.
+
+A STOP IS: a draw the reckoner would have to take from any stream; a need to change `shareIncomeRows`, its `held`, or
+how the criminal row's figure is made; a need to touch a file named NOT YOURS; a loop between an income line and a
+power's share, legitimacy or prosperity; a line the making writes that the rule cannot place in (R3) to (R7); a reader
+that would be sent something of a kind it is not sent today (BY MESSAGE); a stored sentence the rule would make untrue
+that no existing function words again.
+
+THE BUILD, after the chair's ruling, red first, one commit a unit, each pushed when green with its full sha in one
+line to the chair. UNIT 2: the reckoner as a pure leaf under `src/generators/economy/` with its settings table and its
+cases, not yet wired, equal to your prototype on a corpus sample. UNIT 3: wired in a town's making at the one place
+the chair rules, the rule of weight's income part folded in (R8), with THE RULE'S CASES over a corpus sample, each
+proved with a plant: every line's name and sentence equal to the byte with today's; the criminal row's share equal to
+the byte with today's on every town; the lawful rows add up to what they added up to; no working house, no line; a
+second house adds less than the first; each step of a chain is worth more than the last; a siege cuts the trade lines,
+and not twice; the lean stays within its bound and reads only powers that stand openly; reckoning twice changes
+nothing; the powers' shares and legitimacy (and prosperity, as ruled) are equal to the byte before and after. THE
+GOLDEN MASTER'S CASE AND EVERY PIN THE RULE MOVES STAY RED ON YOUR LANE, named with their counts in your message,
+until the owner signs. UNIT 4: your call at a step's end in Edit mode, at the place the chair rules. UNIT 5, THE THREE
+TOWNS FOR THE OWNER: the Economics page of your three named towns, OLD ABOVE NEW (the lane's base against your build),
+at 1440 by 900, scale 2, in your `pictures/` folder, with one line under each that says what is stale. UNIT 6, ONLY
+AFTER THE OWNER'S SIGNING: the re-record, in its own commit, named row by row.
+
+THE MERGE RULE: your lane joins no merge before the owner has seen the three towns and signed the counts, and then
+only at a sha the chair has read whole and named.
+
+NOT BUILT BY YOU, AND NAMED IN STATE: no page prints anything new and no word of a page changes; no stored town is
+reckoned again; the living world's writers and the flags stamped at a town's making are not cured; how much a town
+makes in all (its prosperity and its output) is not your subject: you move how a hundred is shared.
+
+NOT YOURS, NEVER TOUCHED: `src/components/` whole (the Economics page is read, never changed);
+`src/generators/power/`, `src/generators/factionDynamics.js` and `src/domain/factions/` (POWER LAW 1's: its leaves
+come to you by merge alone); `src/domain/dossier/powerSupport.js`, `src/components/townPages/` and every file of
+`src/domain/townEdit/` (TOWN SECOND 5's) but the income part of `townWeight.js`, `weightIncomeLines.js` and your one
+call of unit 4, and those three only on the chair's ruling; `src/generators/safetyProfile.js`;
+`src/domain/rulingPower.js` and the seat law's files; the sign-in (`src/components/AuthModal.jsx`,
+`src/components/auth/`); every word about a plan, a price, credits or a purchase; `tests/security/`; `supabase/`;
+`src/domain/display/galleryVeil.js`, `publicSafe.js` and the veil's two lists; the map. No test is deleted, skipped or
+weakened; no ceiling is raised; no hook is bypassed.
+
+YOUR LANE is `lane/income-shares-2026-12-20`, new, made at the tip your seating message names (the town editor's tip,
+which is POWER LAW 1's base too). YOURS in it, after the chair's ruling: `src/generators/economy/economicState.js` and
+`incomeLineSiblings.js` (but for `shareIncomeRows` and its `held`), the new leaf with its table,
+`src/generators/weightPass.js` and the income part of the rule of weight. YOURS from the first minute: your folder
+`docs/chair/2026-12-19/twenty-fourth/income-shares/` (STATE.md with its RESUME PLAN, CHOICES MADE FOR STRIKING and
+CHOICES NOT BUILT; your scripts; the tables as text, never the rows; your pictures).
+
+READ FIRST: `docs/OPERATING_STANDARD.md` on master; `docs/GENERATION_CONTRACTS.md` and
+`docs/GENERATION_REMEDIATION_HANDOFF.md` (you change a step of generation); `docs/ENGINE_DEFECT_DISPOSITIONS.md`, its
+section 4; the files named in this start file, each whole (the income build of `economicState.js` and
+`incomeLineSiblings.js` above all; `townWeight.js`, `weightWorking.js`, `weightIncomeLines.js`, `weightSizes.js`,
+`weightSeam.js`, `weightPass.js`; `computeActiveChains.js` for what a chain record holds); the Economics page
+(`src/components/new/tabs/EconomicsTab.jsx`) for what is printed; the golden master's own case and how its rows are
+recorded; the twenty-third chair's entry Z-9, points 7 to 9, for the rule of weight as the owner ordered it.
+
+HOW YOU PUSH. One commit a unit; one push a unit, with STATE and its RESUME PLAN current; after each push ONE line to
+the chair (the push's full sha, the cases, each choice FOR STRIKING), and go on in the same turn. A message that asks
+the chair's word (a STOP, or the measure) ends your turn. Every gate is read by its own exit code, never through a
+pipe. THE WEEK IS SHORT: this account's allowance may end today, and then every seat is stopped. So PUSH YOUR FOLDER
+EARLY AND OFTEN: a first push of STATE and the corpus script as soon as the script runs, the prototype as soon as it
+answers, each table as it is made; a successor on another account must be able to run your corpus and finish the
+measure from your RESUME PLAN alone. At your own context line, close with a RESUME PLAN and say so.
