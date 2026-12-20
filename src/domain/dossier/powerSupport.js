@@ -53,7 +53,8 @@ import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { walkUserEdits } from '../userEdits.js';
 import { isCriminalInstitution } from '../corruption.js';
 import { editedValueOf } from '../servedEditRecords.js';
-import { BACKS_SEPARATOR, formatBacksValue, parseBacksValue } from '../userEditLines.js';
+import { BACKS_SEPARATOR, backsNamesOf, formatBacksValue, parseBacksPush, parseBacksValue } from '../userEditLines.js';
+import { orderByName } from '../../design/organic/lookOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
@@ -203,10 +204,109 @@ function powerIndex(settlement) {
  * on this settlement's roster, the exact mark, the DM's own list. Keyed by the house's raw
  * roster name, in the roster's order, each list strongest share first. A list is empty only
  * for a house the DM cleared, or in a settlement with no ruling power to answer to.
+ *
+ * A MAKER'S PUSH (TOWN SECOND 5): a house whose line carries a push (userEditLines.js :: parseBacksPush) reads its BASE, the
+ * town's own reckoning of it with every push set aside (`houseBaseOf`), and lays the push on it (`houseBackPointsOf`): each
+ * power the editing page lists at its split's points of a hundred, the basis `authored`; a tie the town gives it to a power it
+ * keeps hidden stands beside that hundred as the base has it, and the listed parts take the rest of the house, never more. A
+ * town that holds no push reads exactly as the base does.
  * @param {SupportSettlement} settlement
  * @returns {Map<string, HouseBack[]>}
  */
 export function houseBacksOf(settlement) {
+  return readBacks(settlement, true);
+}
+
+/**
+ * THE BASE (TOWN SECOND 5): `houseBacksOf` with every maker's push set aside, so the town's own reckoning of each house; an old
+ * line of names alone stands as it does there. Never stored: read fresh, so it changes with the situation.
+ * @param {SupportSettlement} settlement
+ * @returns {Map<string, HouseBack[]>}
+ */
+export function houseBaseOf(settlement) {
+  return readBacks(settlement, false);
+}
+
+/**
+ * WHOLE POINTS OF A HUNDRED by the largest remainder, ties by the order handed: all nought where nothing is above nought.
+ * @param {readonly number[]} values each at nought or above @returns {number[]}
+ */
+export function wholePoints(values) {
+  const total = values.reduce((acc, v) => acc + Math.max(0, v), 0);
+  if (!(total > 0)) return values.map(() => 0);
+  const exact = values.map((v) => (Math.max(0, v) / total) * 100);
+  const out = exact.map(Math.floor);
+  let left = 100 - out.reduce((acc, v) => acc + v, 0);
+  const order = exact.map((v, i) => ({ i, r: v - Math.floor(v) })).sort((x, y) => y.r - x.r || x.i - y.i);
+  for (const { i } of order) { if (left <= 0) break; out[i] += 1; left -= 1; }
+  return out;
+}
+
+/**
+ * THE SPLIT: each power's base points plus its push, held at nought or above, brought to one hundred by the largest remainder.
+ * @param {readonly number[]} base @param {readonly number[]} push @returns {number[]}
+ */
+export function splitPoints(base, push) {
+  return wholePoints(base.map((v, i) => Math.max(0, v + (push[i] || 0))));
+}
+
+/**
+ * The powers the editing page lists, A to Z as it prints them: the roster's, a power stamped hidden left out.
+ * @param {SupportSettlement} settlement @returns {string[]}
+ */
+export function listedPowersOf(settlement) {
+  const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  return orderByName([...new Set(factions.filter((f) => f && /** @type {{ hidden?: unknown }} */ (f).hidden !== true && nameOf(f)).map((f) => /** @type {string} */ (nameOf(f))))], (n) => n);
+}
+
+/**
+ * A house's base points from its base list, over the listed powers: the base's shares on them, scaled to a hundred; a house that
+ * answers to the ruling power at no weight has that power at a hundred.
+ * @param {HouseBack[]} baseList @param {string[]} listed @returns {number[]}
+ */
+function basePointsFrom(baseList, listed) {
+  const shares = listed.map((n) => baseList.filter((b) => b.faction === n).reduce((acc, b) => acc + b.share, 0));
+  if (shares.some((v) => v > 0)) return wholePoints(shares);
+  const owed = baseList.find((b) => b.basis === 'default');
+  return listed.map((n) => (owed && owed.faction === n ? 100 : 0));
+}
+
+/**
+ * ONE HOUSE'S POINTS (TOWN SECOND 5): the powers the page lists, the base points, the push the house's line carries (nought
+ * where it carries none) and the split, each in the page's order. Null where the town has no such house.
+ * @param {SupportSettlement} settlement @param {string} house the house's raw roster name
+ * @returns {{ listed: string[], base: number[], push: number[], split: number[] } | null}
+ */
+export function houseBackPointsOf(settlement, house) {
+  const institutions = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
+  const index = institutions.findIndex((i) => String(i?.name || '') === house);
+  if (index < 0) return null;
+  const listed = listedPowersOf(settlement);
+  const base = basePointsFrom(houseBaseOf(settlement).get(house) || [], listed);
+  const push = listed.map((n) => pushOfHouse(settlement, index)?.get(n.toLowerCase()) || 0);
+  return { listed, base, push, split: splitPoints(base, push) };
+}
+
+/**
+ * The push a house's line carries, keyed by the power's name folded to lower case, or null.
+ * @param {SupportSettlement} settlement @param {number} index
+ */
+function pushOfHouse(settlement, index) {
+  for (const edit of walkUserEdits(/** @type {import('../userEdits.js').EditableEntity} */ (settlement))) {
+    if (edit.kind !== 'institution' || edit.path !== 'backs' || !edit.record || edit.entityIndex !== index) continue;
+    const { roster } = powerIndex(settlement);
+    const push = parseBacksPush(editedValueOf(edit.entity, edit.path), (n) => roster.has(n.toLowerCase()));
+    return push ? new Map([...push].map(([n, v]) => [n.toLowerCase(), v])) : null;
+  }
+  return null;
+}
+
+/**
+ * @param {SupportSettlement} settlement
+ * @param {boolean} withPush false: every maker's push set aside (the base)
+ * @returns {Map<string, HouseBack[]>}
+ */
+function readBacks(settlement, withPush) {
   /** @type {Map<string, HouseBack[]>} */
   const byHouse = new Map();
   const factions = settlement?.powerStructure?.factions;
@@ -225,6 +325,8 @@ export function houseBacksOf(settlement) {
   // the makers' lists, where a house the maker spoke for is tied to a hidden power
   const hidden = hiddenPowerFolds(settlement);
   const townTies = hidden.size && authoredBacks.size ? houseBacksOf(withoutBacksEdits(settlement)) : null;
+  /** @type {Map<string, HouseBack[]> | null} the base, read once where a house carries a push */
+  let base = null;
 
   for (let index = 0; index < institutions.length; index += 1) {
     const inst = institutions[index];
@@ -244,9 +346,25 @@ export function houseBacksOf(settlement) {
       else list.push({ faction: spelled, basis, why, share, weight });
       return true;
     };
+    // A MAKER'S PUSH (TOWN SECOND 5) is laid on the house's base; with the pushes set aside the house reads as one no maker touched
+    const push = authoredBacks.has(index) ? parseBacksPush(authoredBacks.get(index), (n) => roster.has(n.toLowerCase())) : null;
+    if (push && withPush) {
+      base = base || houseBaseOf(settlement);
+      const baseList = base.get(key) || [];
+      const listed = listedPowersOf(settlement);
+      const folded = new Map([...push].map(([n, v]) => [n.toLowerCase(), v]));
+      const split = splitPoints(basePointsFrom(baseList, listed), listed.map((n) => folded.get(n.toLowerCase()) || 0));
+      const tied = baseList.filter((b) => hidden.has(b.faction.toLowerCase()));
+      const rest = Math.max(0, 1 - tied.reduce((acc, b) => acc + b.share, 0));
+      listed.forEach((n, i) => { if (split[i] > 0) list.push({ faction: n, basis: 'authored', why: AUTHORED_BASIS, share: (split[i] / 100) * rest, weight }); });
+      for (const b of tied) list.push({ ...b });
+      list.sort((x, y) => y.share - x.share || BASIS_RANK[x.basis] - BASIS_RANK[y.basis]);
+      byHouse.set(key, list);
+      continue;
+    }
     // THE DM'S WORD REPLACES EVERY DERIVED REASON, an empty word included: a house the DM
     // cleared stands behind nobody. The weight splits equally.
-    if (authoredBacks.has(index)) {
+    if (authoredBacks.has(index) && !push) {
       const names = parseBacksValue(authoredBacks.get(index)).filter((n) => roster.has(n.toLowerCase()) && !hidden.has(n.toLowerCase()));
       for (const n of names) add(n, 'authored', AUTHORED_BASIS, 1 / names.length);
       for (const b of (townTies && townTies.get(key)) || []) if (hidden.has(b.faction.toLowerCase()) && !list.some((x) => x.faction === b.faction)) list.push({ ...b });
@@ -315,7 +433,7 @@ export function hiddenPowerFolds(settlement) {
 export function backsLineHoldsHidden(settlement, value) {
   const hidden = hiddenPowerFolds(settlement);
   if (!hidden.size) return false;
-  return parseBacksValue(value).some((n) => hidden.has(n.toLowerCase()) || hidden.has(n.toLowerCase().replaceAll('_', ' ')));
+  return backsNamesOf(value).some((n) => hidden.has(n.toLowerCase()) || hidden.has(n.toLowerCase().replaceAll('_', ' ')));
 }
 
 /** The record with each house's `backs` edit left out (the town's own ties, read beside a maker's list). @param {any} settlement */

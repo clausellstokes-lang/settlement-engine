@@ -1,4 +1,8 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4)
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5)
+
+TOWN SECOND 5 SEATED at about 14:46 UTC on 2026-12-20 on the tip `1fd415e073a80ff941e3089d3186f7af121e3dc7` (equal, read by name), by
+the chair's seating message stamped 14:45 UTC; start file `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-5.txt` on the
+record at `ad09aa35`, sha256 `b45061a0...ab20`, equal. TOWN SECOND 4 closed at its context line at that tip.
 
 TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, at 10:29 UTC). TOWN SECOND 4 SEATED at about 10:35 UTC on the tip
 `0e378fc33903b5e716d17c30ce37466eb55d3cb8` (equal, read by name), by the chair's seating message (filed on the record when the chair files it);
@@ -413,6 +417,31 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - NOT YET: the pictures (point 2 (f) of the 11:01 ruling) and a browser case at 1440 and 820: owed, RESUME PLAN.
 
 
+## TOWN SECOND 5: THE SLIDERS, THE PUSH, THE FEED (the owner's words of 2026-12-20, 13:14 to 14:18 UTC, in the start file)
+
+- S1 measured, by message (message one, 14:51 UTC); ruled by the chair at 14:57 UTC.
+- The edge bundle's reading of a backs line is older than its source; it is rebuilt at deploy (the owner's).
+- THE CHAIR'S RULINGS OF 14:57 UTC, IN SHORT: the state factor (`houseStateFactor`) changes no list and no split; it is read in the feed's
+  two sums alone, for every house alike (unit 4). The stored form "Merchant Council -40 · Town Council +40" is accepted; a line whose every
+  part is a name the roster holds is an old line, whatever its names end in. The slider is the Create page's own markup
+  (`PrioritySliders.jsx`) with its four rules repeated in `townPages.css`. The reading is one internal reading with a flag.
+- UNIT 1, THE READING AS A BASE AND A PUSH: BUILT. `userEditLines.js`: `parseBacksPush` (names whole first, then the signed points),
+  `formatBacksPush`, `backsNamesOf` (every name a line could be read to name, for the refusal), `rekeyBacksLine` keeps a pushed part's
+  points with its power. `powerSupport.js`: `houseBacksOf` and `houseBaseOf` are one reading (`readBacks`) with the pushes laid or set
+  aside; `houseBackPointsOf` (listed, base, push, split, in the page's order); `wholePoints` (the largest remainder, ties by order);
+  `splitPoints`; `listedPowersOf` (the roster, a power stamped hidden left out, A to Z as the page prints them, by the look's own
+  `orderByName`). A pushed house reads each listed power at its split's points, basis `authored`; a tie the base gives it to a power the
+  town keeps hidden stands beside the hundred and the listed parts take the rest of the house. `backsLineHoldsHidden` reads both forms.
+- CASES: `tests/domain/dossier/houseBacksPush.test.js` (12), RED FIRST on the tip (12 red: the functions absent). PLANTS, each red and
+  restored with sha256 equal: the names-whole hardening (1 red); the base reading the push (5 red); the refusal on the old parser alone
+  (1 red); the rename dropping a push (1 red); the hidden tie inside the hundred (1 red). One plant was green by construction (the clamp
+  in `splitPoints` is also in `wholePoints`).
+- A TOWN WITH NO PUSH READS EQUAL TO THE BYTE: the reading, the shown reading, the Power page's web and the balance ledger, hashed on 18
+  made towns (three of each size, seeds `ts5-<size>-<n>`), equal before and after.
+- THE SET BY NAME (every case file that reads `powerSupport.js`, `userEditLines.js`, the rename or the backs pages, 82 files, with the
+  three domain ratchets): red only where the tip `1fd415e0` is red, file for file (the same 12 files, run on the tip by name) and case for
+  case, after the one re-pin below. `domainAnyCastBaseline` stands red as at the tip: `powerSupport.js` holds the tip's own casts, none added.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -490,6 +519,9 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 
 ## SIGNED BY THE SEAT (N-96)
 
+- TOWN SECOND 5: `tests/architecture/powerKindNameReads.test.js`, the row of `src/domain/dossier/powerSupport.js`: count 6 to 7, its reason
+  extended; cause: the base's tie to a hidden power kept beside a maker's push is one more identity read of the hidden set.
+
 - (TOWN SECOND 4) `tests/architecture/powerKindNameReads.test.js`, the row of `src/domain/dossier/powerSupport.js`: old `count: 5`, new
   `count: 6`, its reason gaining the one read: the town's own tie to a power it keeps hidden, kept beside a maker's list by the
   hidden rows' folded names (the reading of the chair's ruling of 11:19 UTC, 4 (c)). Exactly the one row this change adds.
@@ -540,5 +572,15 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    commit; a file this lane changed that meets: keep both sides' intent and name it here; any other meeting is a STOP. After it every
    word a person reads is spelt the British way. (E) noted for the one pass, change nothing: "Nothing found."; an adding action's
    words against its page's heading; "NPC" against "person". (F) the dead calls of R1 (a) and Q1 are the chair's to carry.
+4b. TOWN SECOND 5 (seated about 14:46 UTC; start file `prompts/START-TOWN-SECOND-5.txt` on the record, and the chair's rulings of 14:57
+   UTC summed in the TOWN SECOND 5 section above; read the chair's file for AA entries after AA-15 that name TOWN SECOND). ORDER: (S1)
+   message one DONE and ruled; (S2) unit 1 THE READING: BUILT (section above), pushed alone, its full sha to the chair; THEN merge POWER
+   LAW 1's two leaves at `0b8f7b1d46105d06aeef1d012c28db5373818a4e` (plain merge, no squash; a meeting is a STOP; call the leaves, re-spell
+   nothing of them); unit 2 THE STEP (`set-backs` takes `split`, a share of each listed power summing to one hundred; stores the push =
+   split less the base points at that save, nothing where it equals the base; refuses a share not whole in 0..100 or a sum not 100 by
+   `bad_change`; every refusal of today stands); unit 3 THE PAGE (one slider per listed power, the Create page's `cr-slider` markup, the
+   others give way in proportion by the largest remainder, a power at nought never moves by itself, the lone backer cannot be lowered
+   by itself, nothing written until a move and Save); then MESSAGE TWO ((e) to (l) of the start file, with the chair's B3 and B5 asks)
+   and END THE TURN; units 4 (the feed, with E5 and the state factor in its two sums) and 5 (the projection) only on the chair's ruling.
 5. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
    `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.
