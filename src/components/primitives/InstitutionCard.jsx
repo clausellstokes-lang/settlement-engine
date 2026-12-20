@@ -17,7 +17,7 @@ import { Landmark, X } from 'lucide-react';
 import {
   // ELEV and R are gone with the lift and the rounding — the plate is flat and
   // rule-framed now, so the elevation ramp and the radius scale have no reader here.
-  BODY, BORDER, CARD, CARD_ALT, FS, GOLD, INK, MUTED, SP, sans,
+  BODY, BORDER, CARD, FS, GOLD, INK, MUTED, SP, sans,
 } from '../theme.js';
 import IconButton from './IconButton.jsx';
 import { useIconsOn } from './IconsContext.js';
@@ -103,16 +103,17 @@ export default function InstitutionCard({ open, institution, settlement, audienc
         // THE INSTRUMENT PLATE, not a lifted card. The dialog adopts the idiom
         // PortablePopup already carries for this exact element class: a square,
         // rule-framed plate on the scrim. The R.lg rounding and the ELEV[3]
-        // z-axis lift are both struck (the StaleNarrativeModal cure, C4c-f), and
-        // the zero radius stays DECLARED so the flatness is enforced rather than
-        // merely absent. (Naming the property longhand here would spend a unit of
-        // the kill-list ratchet — its detector is a source match, LANE PW.)
+        // z-axis lift are both struck (the StaleNarrativeModal cure, C4c-f). Since
+        // PAPER 10 the wrapper above carries the box and its line is laid aside for
+        // the paper, so no radius is declared on the plate: the flatness is the
+        // absence of one, as nothing here rounds. (Declaring the property would spend
+        // a unit of the kill-list ratchet: its detector is a source match, LANE PW.)
         style={PAPER.plate}
       >
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
           padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
-          borderBottom: `1px solid ${BORDER}`, background: CARD_ALT,
+          borderBottom: `1px solid ${BORDER}`,
         }}>
           {/* Icons-off (IconsContext): the decorative Landmark medallion goes,
               and its 32px box goes WITH it — leaving the box would keep an

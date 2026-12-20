@@ -25,7 +25,7 @@ import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import { paperPlate } from '../primitives/paperPlate.js';
-import { BODY, BORDER, CARD, CARD_ALT, FS, GOLD, INK, SP, sans, swatch } from '../theme.js';
+import { BODY, BORDER, CARD, FS, GOLD, INK, SP, sans, swatch } from '../theme.js';
 import { glossaryEntryFor } from '../../domain/display/glossary.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -74,7 +74,7 @@ function GlossaryCard({ open, entry, onClose }) {
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
           padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`,
-          borderBottom: `1px solid ${BORDER}`, background: CARD_ALT,
+          borderBottom: `1px solid ${BORDER}`,
         }}>
           <span aria-hidden="true" style={{ fontSize: FS.lg, color: swatch['#7A4F0F'], flexShrink: 0, marginTop: 2 }}>{'✦'}</span>
           <div style={{ flex: 1, minWidth: 0 }}>
