@@ -12,10 +12,12 @@ THE MEASURES
 - Point 3 (a), the merits: 0 of 7,740 records are lit under the fortune law's second version, so no made town carries
   a `merits` row. Built as ruled: 3b.
 - Point 4 (a), words moved by the pass: 290 of 7,740 (about 1 in 27). Contested to Legitimacy Crisis 227; Tolerated to
-  Contested 50; Approved to Tolerated 13; none across 75. By size: thorp 66, hamlet 61, village 23, town 92, city 41,
-  metropolis 1. By crisis (towns made with one): succession_void 101, occupied 77, politically_fractured 58,
-  recently_betrayed 16, insurgency 15, plague_onset 6, wartime 5, religious_conversion 4, monster_pressure 1,
-  infiltrated 1.
+  Contested 50; Approved to Tolerated 13; none across 75. By size: thorp 66, hamlet 61, village 23, town 96, city 41,
+  metropolis 3. By crisis: succession_void 101, occupied 77, politically_fractured 58, recently_betrayed 16,
+  insurgency 15, wartime 11, plague_onset 6, religious_conversion 4, monster_pressure 1, infiltrated 1 (sum 290).
+  Of the 6,000 towns made by size alone, 154 move the word, and every one of them holds a crisis; of the 1,740 made
+  with a chosen crisis, 136. (CORRECTED at POWER LAW 2's last push: the first rows by size and by crisis were read
+  before the corpus's four shards had ended and summed to 284; the chair's own run found the slip.)
 - Point 4 (c), the writers that draw: the pressure sentence (crisis boundary) and the crisis cast (the 45 and 30
   boundaries; it draws when it mints). Each has stored lines that the new word denies, so each is a STOP for that writer
   alone; the counts and examples were sent to the chair by message. The people's conditions (npcStructure.js) do not
