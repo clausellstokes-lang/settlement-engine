@@ -11,6 +11,7 @@
   background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0;
 }
 .sg .gx-input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sg .gx-input:placeholder-shown { text-overflow: ellipsis; }
 .sg .gx-input:disabled { cursor: not-allowed; color: var(--oc-ink-secondary); }
 
 /* the head: title and tagline at the left, the one gold action at the right */

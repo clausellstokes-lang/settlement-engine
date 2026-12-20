@@ -99,6 +99,9 @@ function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange
 // SITE-PAGE CREATE S, cure (m): how long the text stands unchanged before the region says the folds' lines.
 const REST_MS = 500;
 
+// The one search's example (FIXES 8): typed as it stands, the folds' own filters find rows (held by tests/ui/searchFieldExamples.test.jsx).
+export const DESIGNER_SEARCH_EXAMPLE = 'blacksmith';
+
 // The words a fold's line says while the section's search holds a text (the owner's ruled words, 2026-12-09).
 function matchWords(n) {
   return n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`;
@@ -195,7 +198,7 @@ function ConstraintFolds() {
   return (
     <>
       <div className="cr-search" ref={wrapRef}>
-        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" />
+        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" example={DESIGNER_SEARCH_EXAMPLE} />
       </div>
       <div className="cr-folds" ref={foldsRef}>
         {DEEP_SECTIONS.map((s) => (

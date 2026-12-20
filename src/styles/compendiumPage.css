@@ -28,7 +28,8 @@
 .sg .cx-field-label { display: block; margin: 0 0 var(--space-2); }
 /* the field with its clear control and (on the front page) its drop list */
 .sg .cx-field { position: relative; max-width: 34.5rem; }
-.sg .cx-field .cx-search { padding-right: var(--space-9); }
+.sg .cx-field .cx-search:not(:placeholder-shown) { padding-right: var(--space-9); } /* the room for the clear control is taken only while it is drawn */
+.sg .cx-search:placeholder-shown { text-overflow: ellipsis; } /* temporary text that does not fit ends in an ellipsis, never a hard cut */
 .sg .cx-clear { position: absolute; top: 0; right: var(--space-1); height: 44px; display: flex; align-items: center; }
 .sg .cx-drop { position: absolute; left: 0; right: 0; top: 100%; z-index: 50; margin: 0; padding: 0;
   background: var(--sem-page-bg); border: 1px solid var(--oc-ink-hairline); border-top: 0; overflow-y: auto; }
