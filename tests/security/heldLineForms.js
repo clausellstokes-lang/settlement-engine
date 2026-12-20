@@ -58,3 +58,78 @@ export async function bornSpokenWitness() {
   }
   throw new Error('no born witness found');
 }
+
+// ── (EDIT TABS 10) the third agreement row of a finding sent by message, cured under the line rule's guarantee ─────────────
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
+import { THEFT_NETWORK_DESC, smugglingHookUnderSiege } from '../../src/generators/safetyLineTruth.js';
+import { HELD_KIND_CUT_FORMER_LINES } from '../../src/domain/display/veilHeldHouseFormerLines.js';
+
+const REWORDED = 'a source sentence was reworded: move the old text to HELD_KIND_CUT_FORMER_LINES in src/domain/display/veilHeldHouseFormerLines.js (add, never replace), write the new one into the kinds cut in docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql, then run gen225.py';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..'); // a plain path: a page's environment has its own URL
+const source = (path) => readFileSync(join(ROOT, 'src', path), 'utf8');
+/** One string constant of a source file, by its name (a scan, where the source does not export it). */
+function constOf(text, name, where) {
+  const m = text.match(new RegExp(`const ${name} =\\s*(['"])((?:\\\\.|(?!\\1).)*)\\1;`));
+  expect(m, `${where} :: ${name} is found (${REWORDED})`).toBeTruthy();
+  return m[2].replace(/\\(['"\\])/g, '$1');
+}
+/** One template of a source file, by its two pieces around the slot (a scan). */
+function templateOf(text, before, after, where) {
+  expect(text.includes(`${before}\${crimeRef}${after}`), `${where}: the template "${before}...${after}" is found (${REWORDED})`).toBe(true);
+  return [before, after];
+}
+/**
+ * The texts the kinds cut matches, AS THEIR SOURCES WRITE THEM TODAY, by role: by import where the source exports one, else by a
+ * scan of the source file. A rewording of a source sentence turns the caller red with the instruction above.
+ */
+export function cutPresentTexts() {
+  const sp = source('generators/safetyProfile.js');
+  const lt = source('generators/safetyLineTruth.js');
+  const guildRef = "The thieves' guild";
+  expect(sp.includes(`const crimeRef = inst.hasThievesGuild ? "${guildRef}" : 'Organized crime';`), `safetyProfile.js: the guild's subject is found (${REWORDED})`).toBe(true);
+  expect(sp.includes("const crimeRef = inst.hasThievesGuild ? 'the guild' : crimeTurf;"), `safetyProfile.js: the hook's guild is found (${REWORDED})`).toBe(true);
+  const [hookA, hookB] = templateOf(sp, 'plotHooks.push(`Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is ', '.`);', 'safetyProfile.js');
+  const [, vacuumTail] = templateOf(sp, 'desc: `', ' has filled the power vacuum left by absent or failed civil authority. It provides a form of order and extracts a price for it.`,', 'safetyProfile.js');
+  const vacuum = constOf(lt, 'VACUUM', 'safetyLineTruth.js');
+  expect(vacuumTail.startsWith(vacuum.slice(0, -1)), `safetyProfile.js and safetyLineTruth.js write one vacuum line (${REWORDED})`).toBe(true);
+  const desperation = constOf(sp, 'DESPERATION_THEFT_DESC', 'safetyProfile.js');
+  const clause = constOf(sp, 'ENFORCEMENT_STRUGGLES', 'safetyProfile.js');
+  const hooksAt = sp.indexOf('const SMUGGLING_HOOKS = Object.freeze([');
+  expect(hooksAt, `safetyProfile.js :: SMUGGLING_HOOKS is found (${REWORDED})`).toBeGreaterThan(0);
+  const smuggling = [...sp.slice(hooksAt, sp.indexOf('].map(', hooksAt)).matchAll(/'((?:\\.|[^'\\])*)'/g)].map((m) => m[1].replace(/\\(['"\\])/g, '$1'));
+  expect(smuggling.length, `safetyProfile.js :: SMUGGLING_HOOKS holds its tellings (${REWORDED})`).toBeGreaterThanOrEqual(4);
+  return {
+    lead: [criminalGovernanceLead(true)],
+    vacuum: [guildRef + vacuum, guildRef + constOf(lt, 'VACUUM_TWIN', 'safetyLineTruth.js')],
+    hook: [`${hookA.slice('plotHooks.push(`'.length)}the guild${hookB.slice(0, -'`);'.length)}`],
+    nets: [desperation, desperation.slice(0, -clause.length), THEFT_NETWORK_DESC, THEFT_NETWORK_DESC.slice(0, -clause.length)],
+    smuggling: [...smuggling, ...smuggling.map((h) => smugglingHookUnderSiege(h, true)).filter((t, i) => t !== smuggling[i])],
+  };
+}
+/** Every present and former text of the cut, by role: `[role, [{ text, at }]]`. */
+export function cutTexts() {
+  const present = cutPresentTexts();
+  return Object.entries(present).map(([role, ts]) => [role, [...ts.map((text, at) => ({ text, at })),
+    ...(HELD_KIND_CUT_FORMER_LINES[role] || []).map((text, i) => ({ text, at: `former ${i}` }))]]);
+}
+/** The kinds cut as 225 writes it: its texts by role and its gate's markers. */
+export function cutOf() {
+  const sql = readFileSync(join(ROOT, 'supabase/migrations/225_edit_mode_shared_copy.sql'), 'utf8');
+  const at = sql.lastIndexOf('create or replace function public._closed_kinds_cut(');
+  expect(at, 'the cut is found').toBeGreaterThan(0);
+  const body = sql.slice(at, sql.indexOf('\n$$;', at)).replace(/' \|\| chr\(8212\) \|\| '/g, '\u2014');
+  const lits = (s) => [...s.matchAll(/'((?:[^']|'')*)'/g)].map((m) => m[1].replace(/''/g, "'"));
+  const decl = (name) => { const m = body.match(new RegExp(`\\n  ${name} text(?:\\[\\])? := ([\\s\\S]*?);\\n`)); expect(m, `the cut's ${name} is found`).toBeTruthy(); return lits(m[1]); };
+  const inList = body.match(/\(x\.v #>> '\{\}'\) in \(([\s\S]*?)\)\)\);/);
+  expect(inList, 'the cut\'s smuggling list is found').toBeTruthy();
+  return {
+    texts: { lead: decl('lead'), vacuum: decl('vacuums'), hook: decl('hooks'), nets: decl('nets'), smuggling: lits(inList[1]) },
+    marks: { guild: decl('guild_marks'), smuggling: decl('smug_marks'), nets: decl('net_marks') },
+  };
+}
+/** What the cut does with a role's text: a prefix (lead, vacuum) or the text exactly. */
+export const CUT_BY_PREFIX = ['lead', 'vacuum'];
+export const CUT_GATE = { lead: 'guild', vacuum: 'guild', hook: 'guild', nets: 'nets', smuggling: 'smuggling' };

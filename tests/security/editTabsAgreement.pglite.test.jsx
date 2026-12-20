@@ -9,6 +9,7 @@
  */
 // (EDIT TABS 9) A13: the agreement row of a finding sent by message, cured under the line rule's guarantee.
 // (EDIT TABS 9) A14: the second agreement row of a finding sent by message, cured under the line rule's guarantee.
+// (EDIT TABS 10) A15: the third agreement row of a finding sent by message, cured under the line rule's guarantee.
 import React from 'react';
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { render } from '@testing-library/react';
@@ -20,7 +21,7 @@ import { closedCardAddresses, overridesAfterEye, switchDrawn, secretEyeState, ov
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { PUBLIC_PROSE_VERSION, PUBLIC_PROSE_LAW } from '../../src/domain/display/publicProse.js';
-import { SITE, BLOCK, linesOf, said, bornSpokenWitness } from './heldLineForms.js';
+import { SITE, BLOCK, linesOf, said, bornSpokenWitness, cutTexts } from './heldLineForms.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
@@ -196,6 +197,63 @@ async function agreeOn(label, id, rec, houses, open, { closedName = false, only 
       expect(sends(p.record, forms), `${label} ${road} (P)`).toEqual([]);
       for (const f of forms) expect(text.includes(f), `${label} ${road} (P) drawn`).toBe(false);
       if (!closedName && rec.publicProse.blocks[SITE].structure.sentence.startsWith(SPINE(rec.name))) expect(text.includes(SPINE(rec.name)), `${label} ${road} (P) the rest drawn`).toBe(true);
+    }
+  }
+}
+
+/** A15's help. The lines the server's kinds cut matches, every one stored in one copy, present or former (`only`). */
+const CUT_TAIL = 'It settles quarrels by its own law.';
+const cutLines = (only) => Object.fromEntries(cutTexts().map(([role, vs]) => [role,
+  vs.filter((v) => (only === 'former') === String(v.at).startsWith('former')).map((v) => v.text)]));
+/** The lines a value carries, as its text writes them (the lead by its prefix, the rest whole). */
+const carries = (v, lines) => Object.values(lines).flat().filter((t) => JSON.stringify(v ?? null).includes(JSON.stringify(t).slice(1, -1)));
+/** The positive control's crime power: where one is sent, the network's lines stand. */
+const NIGHT = { faction: 'Night Ring', category: 'criminal', power: 10, rawPower: 9, powerLabel: 'Minor', desc: 'NIGHT WORDS' };
+const kindsTown = (name, houses, lines, open) => ({ ...TOWN, name, institutions: [...HOUSES.filter((h) => h.category !== 'criminal'), ...houses],
+  powerStructure: { ...TOWN.powerStructure, factions: [...TOWN.powerStructure.factions, ...(open ? [NIGHT] : [])] },
+  economicState: { compound: { inst: { hasCriminalInst: true, hasThievesGuild: true, hasSmuggling: true, names: ["thieves' guild chapter", 'smuggling network'] } },
+    safetyProfile: { safetyDesc: lines.lead.map((l) => l + CUT_TAIL).join(' ') || CUT_TAIL,
+      crimeTypes: [...lines.vacuum.map((desc) => ({ type: 'Criminal governance', desc })), ...lines.nets.map((desc) => ({ type: 'Survival crime', desc }))],
+      plotHooks: [...lines.hook, ...lines.smuggling, 'A ferryman owes a debt he cannot pay.'] } } });
+/** Shared both ways, the secrets switch at No, the criminal block and the hooks' tab open, `close` closed by its eyes; pressed, or
+ * (`before`) a copy from before the new rules, which holds back nothing to start with. */
+async function sharedKinds(id, rec, close, before) {
+  await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, $4, $5::jsonb, true)
+             on conflict (id) do update set data = excluded.data, name = excluded.name`, [id, OWNER, rec.name, rec.tier, JSON.stringify(rec)]);
+  await w.owner('select public.share_settlement_unlisted($1)', [id]);
+  await w.owner('select public.publish_settlement($1)', [id]);
+  await w.owner('update public.settlements set gallery_share_dm = true where id = $1', [id]);
+  const ov = writeShareVeil({}, [{ address: BLOCK, hidden: false }, { address: 'tab:plot_hooks', hidden: false },
+    ...close.map((h) => ({ address: card('institution', h), hidden: true }))]);
+  await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [id, JSON.stringify(ov)]);
+  await w.owner('select public.update_shared_page($1)', [id]);
+  if (!before) return;
+  await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+  try { await w.q("update public.settlements set shared_copy = (shared_copy - 'pressed') || '{\"before_225\": true}'::jsonb where id = $1", [id]); } finally { await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard'); }
+}
+/** (R) and (P) for one copy. Held back (`open` false: the houses closed), no such line is sent on any road nor kept by the readers'
+ * page. Kept (`open` true: the same kinds of a class the share does not hold back, and a crime power), every line stays on the
+ * listed road, the fullest (the positive control); a pressed copy holds back the criminal block's rows to start with, so there every
+ * line outside them. The page draws what the read sends for these lines. */
+async function agreeKinds(label, id, only, open, before) {
+  const lines = cutLines(only);
+  const count = Object.values(lines).flat().length;
+  expect(count, `${label}: the lines are read`).toBeGreaterThan(only === 'former' ? 2 : 10);
+  const reach = before ? lines : { ...lines, vacuum: [], nets: [] };
+  const houses = open ? [GUILD, WHARF].map((h) => ({ ...h, category: 'economy' })) : [GUILD, WHARF];
+  await sharedKinds(id, kindsTown('Agree Ford', houses, lines, open), open ? [] : houses, before);
+  const all = await reads({ id });
+  for (const [road, x] of Object.entries(all)) {
+    const sent = dataOf(road, x);
+    if (!open) expect(carries(sent, lines), `${label} ${road} (R)`).toEqual([]);
+    expect(JSON.stringify(sent), `${label} ${road} (R) the rest is sent`).toContain(CUT_TAIL);
+  }
+  if (open) expect(carries(dataOf('listed', all.listed), lines), `${label} listed (R) positive control: every line kept`).toEqual(Object.values(reach).flat());
+  for (const [road, p] of Object.entries(await pages(all))) {
+    if (open && road === 'listed') expect(carries(p.record, lines), `${label} ${road} (P) positive control: kept`).toEqual(Object.values(reach).flat());
+    if (!open) {
+      expect(carries(p.record, lines), `${label} ${road} (P)`).toEqual([]);
+      expect(Object.values(lines).flat().filter((t) => p.text.includes(t)), `${label} ${road} (P) drawn`).toEqual([]);
     }
   }
 }
@@ -379,6 +437,15 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     await agreeOn('A14 held', '00000000-0000-0000-0000-0000000a9e18', tableTown('Agree Ford', KIND_HOUSES, 'former'), KIND_HOUSES, false, { only: 'former' });
     await agreeOn('A14 kept', '00000000-0000-0000-0000-0000000a9e19', tableTown('Agree Ford', OPEN_HOUSES, 'former'), OPEN_HOUSES, true, { only: 'former' });
   }, 300_000);
+
+  it('A15: where a house is held back whole, no line the closed houses alone decide is sent or kept by the page, whenever its words were stored', async () => {
+    // (EDIT TABS 10) the third agreement row of a finding sent by message, cured under the line rule's guarantee: a stored copy
+    // holding every former text, and one holding every present text, held and then kept
+    let n = 0x20;
+    for (const before of [true, false]) for (const only of ['former', 'present']) for (const open of [false, true]) {
+      await agreeKinds(`A15 ${before ? 'from before' : 'pressed'} ${only} ${open ? 'kept' : 'held'}`, `00000000-0000-0000-0000-0000000a9e${(n++).toString(16)}`, only, open, before);
+    }
+  }, 600_000);
 
   it('A13: a born settlement, end to end', async () => {
     const { rec } = await bornSpokenWitness();

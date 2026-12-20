@@ -151,6 +151,12 @@ head = swap(head, '/*@KIND_LINES@*/', fixl)
 spok = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/kindLines.mjs', '--spoken'], capture_output=True, text=True, check=True).stdout
 assert spok.startswith('array['), 'the spoken words are read'
 head = swap(head, '/*@KIND_SPOKEN@*/', spok)
+# (EDIT TABS 10) the kinds cut's former texts and the gate's markers, from the one list
+import json
+cut = json.loads(subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/kindLines.mjs', '--cut'], capture_output=True, text=True, check=True).stdout)
+assert len(cut) == 6, 'the cut\'s placeholders are read'
+for k, v in cut.items():
+    head = swap(head, k, v)
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
 out += "\n-- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────\n"
