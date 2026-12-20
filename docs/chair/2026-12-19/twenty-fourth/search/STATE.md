@@ -59,8 +59,31 @@ cure on it) and AA-13 point 6.
 - STEP (2) MEASURED, by message (12:00 UTC): with "Show N more", a group's heading never stands over nothing, and the page
   never shows neither a result nor the "Nothing in this dossier matches" line (three towns, four readers, the measure's
   words). Nothing to build.
-- S6 MEASURED, by message (the People page's filter against the one search): sent to the chair; NOTHING OF S6 IS BUILT until
-  the chair rules.
+- S6 MEASURED, by message (the People page's filter against the one search); RULED by the chair at 12:15 UTC: build it.
+- S6 BUILT (`bc5a3744102dce30690375e5bb31825acab44ac4`, source, sheet and cases in one commit; the guarantee's file does not
+  read the filter and is unchanged): `NPCsTab.jsx` loses the filter's own lines (its state, query, field with "Clear filter",
+  the filter on each group's members, the name-only cards' `keep`, `AS_WORDS` and the `Button` import); `peopleView.js`
+  loses `matchesSearch` (no other reader) and the imports only it read; `organicPeopleRoll.css` loses the field's two lines.
+  AddMark, the rolling control and `NameOnlyCard.jsx` untouched; no word added. Re-aimed, none dropped (each named in the
+  commit's message, before and now):
+  - `tests/ui/peopleRollProves.test.jsx` the table (a) to (c): the filter typed for a hit and a miss only narrowed the page;
+    read now on the page whole, each side read to draw no field of its own. (i): the typed links are now the links of the
+    people the one search finds for the page's first twelve names, with a presence check.
+  - `tests/ui/dossierSectionLinksPages.test.jsx`: "a group the page stops drawing takes its entry with it" is re-aimed to
+    the town's people cut to one group under the same mounted page, drawn again (four new harness lines); the head follows.
+  - RUNS: the two re-aimed files with `dossier.smoke` and the guarantee's file: 93 of 94, the one red (`peopleRollProves`
+    (g), "boxes 0 -> 63" on the city's owner page, "0 -> 1" on the thorp's) RED THE SAME on `b9262be05`, not this lane's.
+    THE RING (33 files that read `NPCsTab`, `peopleView` or the roll's sheet): 275 green, 23 red; THE SAME 23 RED BY NAME on
+    `b9262be05`. `tests/ui/dossierWordsHold.test.jsx` (already red on the tip): each People cell moves 12 words further
+    (the filter's spoken name, 6, and its placeholder, 6), nothing else. FOR THE OWNER'S SIGNING; not re-recorded.
+  - THE FIRST PAINT, RAW BYTES EQUAL (`b9262be05` and `bc5a37441`): 8,210; 22,963; 1,325,924 over 8 files.
+  - THE PICTURES, old (`b9262be05`) beside new (`bc5a37441`), the proof village's People page, scale 2:
+    `pictures/s6-people-{old,new}-{1440,390}.png`. STALE IN THEM: the "+" adding mark (the town editor's lane takes it away);
+    a pin's eye over a long card line at 1440, the same in the old picture.
+- LEFT OPEN (the chair's list for this seat is done; waiting for its word): the look sample
+  `src/components/organic/samples/look/LookPeople.jsx` still draws a read-only filter field (the chair carries it on the
+  list to fix afterwards); `DossierSearchResults.jsx`'s comment on the service result still speaks of "that page's own
+  search" (a comment only, not changed); UNIT T's rule in the bill's sheet (for striking, above).
 
 ### SEARCH 6's CHOICES, FOR STRIKING
 - UNIT T's rule (`.lk-services-search + .lk-services-cat > .lk-secfold`) stays in the bill's sheet with the case that reads it,
@@ -241,7 +264,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    searchShowMore, e2e/search-results-as-page.spec.js. Say the first paint's raw bytes after commit 2. Pictures of the
    Services page old beside new at 390 and 1440 (the seating of SEARCH 3's (SO) point 7).
    DONE (SEARCH 6): the first paint (raw bytes equal), the pictures; one message sent; the measure below (NEVER, sent);
-   S6's measure sent. NEXT: THE CHAIR'S RULING ON S6 (read the chair's file for it), then build as ruled. WAS, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
+   S6's measure sent, ruled, BUILT (`bc5a37441`). NEXT: NOTHING ORDERED; wait for the chair's word (read its file). WAS, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
    "Nothing in this dossier matches" line? Count over the three towns and the measure's words, three readers. If it ever
    happens: say so and wait. If never: go on to S6's measure (the People filter, as (SO) part one was measured).
 
