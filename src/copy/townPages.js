@@ -12,6 +12,13 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
   addCrisis: 'Add a crisis',
   addTrade: 'Add a trade good',
+  // THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1): one line each, on its own page; the page each opens keeps its heading
+  actInstitution: 'Add institution',
+  actPerson: 'Add NPC',
+  actCrisis: 'Add crisis',
+  actTrade: 'Add trade good',
+  // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
+  noCrisis: 'No crisis at present.',
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',

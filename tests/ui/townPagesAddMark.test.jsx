@@ -5,7 +5,7 @@
  * that is not canon; anywhere else nothing at all (no mark, no name). Pressed, it opens its kind's adding page.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({ store: {} }));
 vi.mock('../../src/store/index.js', () => {
@@ -33,11 +33,14 @@ function draw({ kit = KIT_ON, door = { saveId: 's1', open: vi.fn() }, rows = [ro
 }
 
 describe('the plus mark', () => {
-  test('on the maker\'s own page in Edit mode it is drawn, named, and opens its kind\'s page', () => {
-    const { getByRole, door } = draw();
-    const plus = getByRole('button', { name: 'Add an institution' });
-    fireEvent.click(plus);
-    expect(door.open).toHaveBeenCalledWith('institution');
+  // RE-AIMED (TOWN SECOND 2, R1 (a) of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20: every plus leaves the pages, by
+  // AddMark drawing nothing): was "on the maker's own page in Edit mode it is drawn, named, and opens its kind's page". The
+  // opening is now the bookmark's adding action's (tests/ui/townPagesAddingActions.test.jsx), and here the plus draws nothing
+  // and opens nothing even where it stood.
+  test('on the maker\'s own page in Edit mode it draws nothing and opens nothing', () => {
+    const { container, door } = draw();
+    expect(container.innerHTML).toBe('');
+    expect(door.open).not.toHaveBeenCalled();
   });
   test.each([
     ['a reader\'s page (the inert kit)', { kit: INERT_KIT }],
