@@ -14,8 +14,10 @@
  * given back) and gives the same record again. A record whose ruler is first, and which carries no such row, is
  * returned as it was, the same object.
  *
- * `legitimacyBandAt` is THE ONE DERIVATION of the band tuple from a score; `generators/factionDynamics.js ::
- * legitimacyBandFor` returns it, so the making and this pass read one band. Pure: no draw, no store, no clock.
+ * `legitimacyBandAt` is the band tuple of a score, spelled here beside `generators/factionDynamics.js ::
+ * legitimacyBandFor`: a domain file may not import a generator, and that file is keyed by line by a census, so it does
+ * not delegate. There are two spellings, and a case pins them equal at every score from 0 to 100. Pure: no draw, no
+ * store, no clock.
  */
 
 import { LEGITIMACY_CUTS, legitimacyBandOf } from '../../data/bandLadders.js';

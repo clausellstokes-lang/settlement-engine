@@ -12,7 +12,7 @@ is newer than the start file and binds beside it.
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
-| 3 | the pass of (L1): first the pure pass alone (`src/domain/factions/legitimacyPlace.js`), then its call in the making with the red list | RULED 15:14 UTC; the pass pushed alone; the call next |
+| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); THE CALL IS NOT PUSHED: see RESUME PLAN |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -100,13 +100,57 @@ is newer than the start file and binds beside it.
 
 Unit 1 adds four new files and touches no existing one. The state leaf imports `src/domain/townEdit/weightWorking.js` and `townWeight.js` (TOWN SECOND 5's files), reading only.
 
+## NOT BUILT, NAMED (the chair's ruling of 15:34 UTC, point 7)
+
+- The play-time passes (the world pulse, an applied event, a coup) move the score and the shares and do not lay the
+  cut. The owner ordered the law for a town's making and for the edit page.
+- On the list to fix afterwards (15:14 UTC, point 8), each the owner's to order: the second count in
+  `rulingPowerCoup.js`; the breakdown left stale where the rule of weight raises prosperity; the making's reading of
+  the raw roster.
+
+## THE CALL IN THE MAKING: WHAT WAS TRIED (not pushed)
+
+- `unit3-call.patch.txt` beside this file: the import and the one call, laid after `withConflictRelations` (line 213
+  then). The chair's ruling of 15:34 UTC, point 4 (d), moves it: AFTER the last write of a share and BEFORE
+  `withConflictRelations`. `rulerPlaceLaw.test.js.txt` beside this file is the law's case (three tests: the score is
+  the fares less the cut; the making is a fixed point of the pass; the call's order by source). Its third test names
+  `withConflictRelations(` among the steps BEFORE the call and must be changed to the new order. Both reds were proved
+  with that placement: no call reds all three; a call laid before the rule of weight reds the order test.
+- THE RED LIST with that call laid, over 95 test files named by `grep` (every test that makes a town and reads
+  legitimacy, plus the golden master and the known pins; `tests/security/` left out): 16 files red, 37 tests. NOT YET
+  SORTED against the base, so none of them is classified. Two of them may be red only because the call moved line
+  numbers of `generateSettlementPipeline.js` (the two prose walkers), and some may be red on the base:
+  `tests/build/vendorPdfLazy.test.js`, `tests/lint/proseWiringCensus.walker.test.js` (9),
+  `tests/lint/proseComposed.walker.test.js`, `tests/property/espionageDormancyFence.test.js`,
+  `tests/property/generatorGoldenMaster.test.js` (expected: the owner signs), `tests/domain/voices/voicePlan.test.js`
+  (2), `tests/domain/townCartographyCalibration.test.js` (2), `tests/generators/tailNarrativeRows.test.js`,
+  `tests/generators/powerEconomyFreshness.test.js` (3), `tests/generators/fortuneLawMerits.test.js` (4),
+  `tests/generators/fortuneLawSafety.test.js` (3), `tests/generators/fortuneLawStanding.test.js`,
+  `tests/generators/people/npcConstraintPools.test.js`, `tests/property/editCorpusRatchet.test.js` (4; the sum
+  invariant, point 2 of the 15:34 ruling), `tests/generators/legitimacyDefenseReconcile.test.js` (2),
+  `tests/generators/powerWordBandOfStoredShare.test.js`.
+- `THREE-TOWNS.txt` beside this file: the three towns of point 7 of the 15:14 ruling, old beside new, figured from the
+  corpus. The Power tab pictures at 1440 by 900 are NOT made.
+
 ## RESUME PLAN
 
-1. Fetch the lane and the record; read COMMON (twentieth, with the twenty-first to twenty-fourth beside it), the start
-   file, the seating message (filed under `seats/` on the record), then the chair's file's entries newer than
-   14:24 UTC 2026-12-20 that name POWER LAW or this lane.
-2. Units 1 and 2 are pushed, and M-LAW is sent. WAIT for the chair's ruling (on the record, or by message) on the
-   table, the breakdown key, the STOP of the shared copy (by message) and the STOP of "Town Mayor". Then build unit 3
-   (the pass after `generateSettlementPipeline.js:206`) and unit 4. Unit 5 waits for TOWN SECOND 5's reading sha. To
-   re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs 20
-   --edits 3 --jobs 4`, then `report`.
+The seat closed at its context line at the lane tip that carries this STATE (pushed after `c5fcbb980`). A successor on
+another account starts here alone.
+
+1. Fetch the lane and the record. Read COMMON (the twentieth, with the twenty-first to twenty-fourth beside it), the
+   start file, the seating message (filed under `seats/` on the record), and the chair's file's entries since
+   14:24 UTC 2026-12-20 that name POWER LAW or this lane. The chair's messages of 14:29, 14:48, 15:14 and 15:34 UTC on
+   2026-12-20 bind and are summarised in the chair's own file. Ask the chair for any of them that is not entered there.
+2. `npm ci`. Run `tests/domain/rulerPlace.test.js`, `tests/domain/houseState.test.js` and
+   `tests/domain/legitimacyPlace.test.js` by name: all green at this tip.
+3. THE NEXT WORK, in the chair's order of 15:34 UTC: measure points 2 (a), 3 (a) and 4 (a) and (c) on the corpus
+   (re-run the corpus tool; it writes outside the tree), then run the 16 red files above by name on THIS tip (no
+   call) to sort base reds from the call's. Send the measures and the sorted red list in ONE message. Then build, one
+   commit each: the invariant (2 (b)); the merits' eligibility (3 (b)); the call placed per 4 (d), with the law's
+   case from `rulerPlaceLaw.test.js.txt`; the tail re-running the draw-free, idempotent word-writers through seams
+   (4 (b)); the precondition case (5); the printed row's label "Ruler's rank" (6). Pictures and goldens are listed for
+   the owner, never re-recorded.
+4. Then unit 4 (the base leaf: every governing name placed, "Town Mayor" by representation; a walker over the
+   making's names), then unit 5 after TOWN SECOND 5's reading sha.
+5. To re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs
+   20 --edits 3 --jobs 4`, then `report --out <dir>`.
