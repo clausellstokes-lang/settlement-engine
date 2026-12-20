@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 10: A15 BUILT with its cure; the guard of a measure sent by message BUILT; no merge until the chair sends the town merge sha)
+# EDIT TABS: STATE (EDIT TABS 10: A15 and the guard BUILT; the town merge MADE; unit 4's measure sent by message; waiting on the chair's ruling)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1289,8 +1289,16 @@ whatever size word the settlement speaks and whenever its words were stored; the
       exact text with a reason of three words or fewer) and an arm that asserts, by the export's name, that each of the catalogues'
       own pools gives the nets a name. 4 of 4 green. PLANT, in place and restored (sha256 equal after): one name of a pool that the
       net by shape alone reaches, given the plant's words: the case red on that arm alone.
-  NEXT: one message to the chair with this push's sha, the counts and a reconciliation; the turn ends; UNIT 3 comes by the chair's
-      message. UNIT 4 GAINS A ROW by the chair's word (a born corpus), its particulars by message alone.
+      PUSHED at `9bbd5891b06a`, its message sent.
+  UNIT 3 DONE: the town merge, `9ba59548ee64` of `lane/fifth-join-2026-12-13`, by the chair's message of 04:20 UTC naming it and its
+      two ancestors (`850f548f0e78`, `d42f91851b3c`; `git merge-base --all` printed exactly those). One plain merge, no file met,
+      `89a8be01dca2`, merged tree `d0b5b985abd8`, pushed alone. BY NAME ON THE MERGED TREE: the agreement case 14 of 14, the guard 6
+      of 6, the names guard 4 of 4 (its counts unchanged by the merge), `editTabsPageTwin` 2 of 2, `closeHead214` 12 of 12,
+      `editModeSharedCopy.pglite` 163 of 163. NOT THIS LANE'S on the merged tree, cured by none here: the town editor's two cases of
+      `tests/domain/townEdit/weightSeam.test.js` and two of `tests/ui/townPagesTradeMark.test.jsx`, and the three security reds held
+      for the owner's one signing.
+  UNIT 4 MEASURED, NOTHING BUILT (with the chair's row (5), a born corpus of 264 settlements, seeds fixed and named in the message):
+      its table by message alone. NEXT: the chair's ruling, by message.
   UNIT 3 ONLY ON THE CHAIR'S MESSAGE naming the town merge's sha and its ancestors: `git merge-base --all HEAD <sha>` must print
       exactly those ancestors (else `git fetch --unshallow origin` and begin again); one plain merge, pushed alone; a file that meets
       is a STOP (never settled under `supabase/`, `tests/security/` or `src/components/auth`); UNIT 1's files by name on the merged
