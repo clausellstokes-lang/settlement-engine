@@ -24,9 +24,12 @@ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from './primitives/Availab
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
+import { paperPlate } from './primitives/paperPlate.js';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+
+const PAPER = paperPlate('purchase', { width: '90%', maxWidth: 520, maxHeight: 'min(90vh, 680px)', background: CARD });
 
 // THE SHEET'S OWN CLOSE IS A VERB (LOOK SITE 3, F4): the form the export sheet's close took on the panels' lane, a word
 // underlined with no box, in the band's own gold so it reads on the dark band; the shared button keeps its target floor.
@@ -134,6 +137,9 @@ export default function PurchaseModal({ onClose }) {
         backdropFilter: 'blur(4px)',
       }}
     >
+      {/* ON THE PAPER (PAPER 10, unit (11)): the wrapper carries the mark, the plate's box and ground and its line laid aside; the plate
+          (its handlers, roles and scroll, untouched) sits inside it */}
+      <div {...PAPER.wrap}>
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- handlers only stop propagation to the backdrop, not real interactivity */}
       <div
         ref={dialogRef}
@@ -143,16 +149,8 @@ export default function PurchaseModal({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="purchase-modal-title"
-        style={{
-          background: CARD,
-          border: `1px solid ${BORDER}`,
-          width: '90%', maxWidth: 520,
-          // Bound to the viewport and scroll inside, matching the Dialog Shell
-          // primitive (H13). The old `overflow: hidden` with no height cap
-          // clipped the lower form fields and the close button on short
-          // (landscape-phone) viewports, leaving them unreachable.
-          maxHeight: 'min(90vh, 680px)', overflowY: 'auto',
-        }}
+        // Bound to the viewport and scroll inside, matching the Dialog Shell primitive (H13): the wrapper holds the cap, this plate scrolls.
+        style={PAPER.plate}
       >
         {/* Header */}
         <div style={{
@@ -375,6 +373,7 @@ export default function PurchaseModal({ onClose }) {
             <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: MUTED, textDecoration: 'underline' }}>{t('footer.privacy')}</a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
