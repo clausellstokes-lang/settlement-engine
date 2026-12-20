@@ -7,7 +7,8 @@
  * the hairline between entries: it is read where a result follows another result, against an entry of its page that
  * follows another entry of the same list (a first result stands under its group's heading, as the page's first entry under
  * a heading does); at least two kinds are read so. The case holds no figure of its
- * own: it compares the result with the page. (SB1): a service, a neighbour, a tie, a conflict, a resource chain. Each kind
+ * own: it compares the result with the page. (SB1): a service, a neighbour, a tie, a conflict, a resource chain. (SP): a
+ * power, its row as the Power page's roster draws it (the hairline between powers is the row's own, `.lk-power-at`). Each kind
  * carries its presence control (the result found, the page's entry found).
  */
 import { test, expect } from '@playwright/test';
@@ -37,6 +38,8 @@ const KINDS = [
     query: (t) => (t.relationships || []).map((r) => r?.npc1Name).find(Boolean) },
   { kind: 'conflict', tab: 'Relationships', page: '.lk-relationships-conflict', body: '.lk-entry__desc',
     query: (t) => (t.conflicts || []).map((c) => c?.parties?.[0]).find((p) => typeof p === 'string' && p) },
+  { kind: 'faction', tab: 'Power', page: '.lk-power-roster .lk-power-at', body: '.lk-power-members',
+    query: (t) => (t.powerStructure?.factions || []).map((p) => p?.faction || p?.name).find((n) => typeof n === 'string' && n) },
   { kind: 'resource', tab: 'Resources', page: '.lk-secfold:has(#resources-exploitation) .lk-secfold__body > .lk-entry', body: '.lk-entry__desc',
     query: (t) => { const ex = t.resourceAnalysis?.exploitation || {}; return [...(ex.unexploited || []), ...(ex.partiallyExploited || []), ...(ex.fullyExploited || [])].map((c) => c?.rawResource).find(Boolean); } },
 ];
@@ -49,13 +52,15 @@ function lookOf(root, { body, list }) {
   const side = (s) => `${e[`border${s}Width`]} ${e[`border${s}Style`]} ${e[`border${s}Color`]}`;
   const name = cs(entry.querySelector('.lk-entry__name'));
   const text = cs(entry.querySelector(body));
-  const holder = entry.parentElement?.classList.contains('lk-services-at') ? entry.parentElement : null;
+  const holder = entry.parentElement?.classList.contains('lk-services-at') ? entry.parentElement : entry.closest('.lk-power-at');
   const item = list === 'result' ? entry.closest('[data-search-object]') : (holder || entry);
   const prev = item.previousElementSibling;
-  const afterOne = list === 'result' ? !!prev?.matches('[data-search-object]') : !!prev?.matches('.lk-entry, .lk-services-at');
+  const afterOne = list === 'result' ? !!prev?.matches('[data-search-object]') : !!prev?.matches('.lk-entry, .lk-services-at, .lk-power-at');
+  // a power's hairline is its row's (`.lk-power-at`), the entry's own top border on every other kind
+  const ruled = holder?.classList.contains('lk-power-at') ? cs(holder) : e;
   return {
     ground: e.backgroundColor, holderGround: holder ? cs(holder).backgroundColor : null,
-    right: side('Right'), bottom: side('Bottom'), left: side('Left'), top: side('Top'),
+    right: side('Right'), bottom: side('Bottom'), left: side('Left'), top: `${ruled.borderTopWidth} ${ruled.borderTopStyle} ${ruled.borderTopColor}`,
     afterOne,
     nameSize: name?.fontSize ?? null, nameFace: name?.fontFamily ?? null, bodySize: text?.fontSize ?? null, bodyFace: text?.fontFamily ?? null,
   };
@@ -101,7 +106,7 @@ for (const width of [1440, 390]) {
         // the hairline between entries: against an entry of the page that follows another entry of the same list
         const ruled = await entries.evaluateAll((els) => els.findIndex((el) => {
           const item = el.parentElement?.classList.contains('lk-services-at') ? el.parentElement : el;
-          return !!item.previousElementSibling?.matches('.lk-entry, .lk-services-at');
+          return !!item.previousElementSibling?.matches('.lk-entry, .lk-services-at, .lk-power-at');
         }));
         expect(ruled, `${k.kind}: the page lists an entry after another`).toBeGreaterThanOrEqual(0);
         const same = await entries.nth(ruled).evaluate(lookOf, { body: k.body, list: 'page' });

@@ -8,7 +8,9 @@
  * one of the page's own entries prints there. A service is compared with the row the Services page's own search draws for
  * the same words (the form the result takes); the other kinds with the page's entries as the page opens. Each kind and
  * reader carries its presence control (results found, and the page drawing entries).
- * (SB1): services, neighbours, ties, conflicts, resource chains. (The powers' row and SB2's houses and people are not here.)
+ * (SB1): services, neighbours, ties, conflicts, resource chains. (SP): the powers, each result against the Power page's own
+ * rows (PowerTab.jsx :: PowerRow, the roster) for that reader, so a found power prints no share, number, member or word the
+ * roster does not print for that reader. (SB2's houses and people are not here.)
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
@@ -24,6 +26,7 @@ import { useStore } from '../../src/store/index.js';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { RelationshipsTab, relationshipsEntriesOf } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
+import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import { enumerateDossierObjects, rankDossierObjects } from '../../src/domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
@@ -54,6 +57,17 @@ const withEmptySeat = (town) => {
     powerStructure: { ...ps, factions: (ps.factions || []).map((f) => (f === gov ? { ...f, modifiers: [...(f.modifiers || []), 'vacant'] } : f)) },
   };
 };
+/**
+ * (SP) The same town with one power, not the ruling one, filed under a kind the veil classes as veiled, where the maker's
+ * page and a reader's print that power's roster row differently: the power's plant's witness.
+ */
+const withVeiledPower = (town) => {
+  const gov = governingFactionOf(town);
+  const ps = town.powerStructure || {};
+  const other = (ps.factions || []).find((f) => f !== gov && typeof f?.faction === 'string');
+  if (!other) return null;
+  return { ...town, powerStructure: { ...ps, factions: ps.factions.map((f) => (f === other ? { ...f, category: 'criminal' } : f)) } };
+};
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
   const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
@@ -67,7 +81,7 @@ const READERS = {
   "the maker's player view": (t) => ({ record: recordWithRoleTitlesFollowed(t), publicDossier: false, playerView: true }),
 };
 const TOWN_ROWS = [['C', 'dp-town-36', 'C', 'dp-town-0'], ['V', 'dp-city-104', 'C', 'dp-city-1'], ['C', 'dp-village-0', 'C', 'dp-thorp-2']];
-const TABS = [{ id: 'services', label: 'Services' }, { id: 'relationships', label: 'Relationships' }, { id: 'resources', label: 'Resources' }];
+const TABS = [{ id: 'services', label: 'Services' }, { id: 'relationships', label: 'Relationships' }, { id: 'resources', label: 'Resources' }, { id: 'power', label: 'Power' }];
 const STORE_EMPTY = { settlement: null, savedSettlements: [], campaigns: [], editMode: false };
 const texts = (root, selector) => [...root.querySelectorAll(selector)].map((el) => el.textContent);
 
@@ -117,6 +131,12 @@ const KINDS = {
     queries: (rec) => (rec.conflicts || []).map((c) => c?.parties?.[0]).filter((p) => typeof p === 'string' && p).slice(0, 4),
     page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.record} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-conflict'); unmount(); return t; },
   },
+  // (SP): a power is found by its name; the page's own rows are the roster's (each row, or a power served by its name alone)
+  power: {
+    type: 'faction',
+    queries: (rec) => (rec.powerStructure?.factions || []).map((p) => p?.faction || p?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
+    page: (f) => { const { container, unmount } = render(<PowerTab powerStructure={f.record.powerStructure} settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const fold = container.querySelector('#power-roster')?.closest('.lk-secfold'); const t = fold ? texts(fold, '.lk-secfold__body > *') : []; unmount(); return t; },
+  },
   resource: {
     queries: (rec) => {
       const ex = rec.resourceAnalysis?.exploitation || {};
@@ -137,6 +157,8 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     for (const [p, s, op, os] of TOWN_ROWS) CASES.push({ label: `${p}:${s}`, town: linked(born(p, s), born(op, os)) });
     const seat = withEmptySeat(CASES[0].town);
     if (seat) CASES.push({ label: `${CASES[0].label}, its seat empty`, town: seat });
+    const veiled = withVeiledPower(CASES[0].town);
+    if (veiled) CASES.push({ label: `${CASES[0].label}, a power veiled`, town: veiled });
   }, 240000);
 
   for (const [kind, k] of Object.entries(KINDS)) {
@@ -147,7 +169,7 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         for (const c of CASES) {
           const f = face(c.town);
           const queries = k.queries(f.record);
-          const results = queries.length ? resultsOf(f, queries, kind) : [];
+          const results = queries.length ? resultsOf(f, queries, k.type || kind) : [];
           const page = new Set(k.page(f, queries));
           drawn += page.size;
           for (const text of results) expect(page.has(text), `${c.label}: a ${kind} result printed what no entry of its page prints:\n${text}`).toBe(true);
@@ -157,6 +179,7 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         expect(found > 0, `some ${kind} found for ${reader} (the page drew ${drawn})`).toBe(drawn > 0);
         if (reader === 'the maker') expect(drawn, `NOT VACUOUS: the towns hold some ${kind} the maker's page draws`).toBeGreaterThan(0);
         if (kind === 'tie') expect(CASES.some((c) => /seat empty/.test(c.label)), 'the plant\'s witness: a town with its seat empty').toBe(true);
+        if (kind === 'power') expect(CASES.some((c) => /a power veiled/.test(c.label)), 'the plant\'s witness: a town with a power veiled').toBe(true);
       }, 240000);
     }
   }

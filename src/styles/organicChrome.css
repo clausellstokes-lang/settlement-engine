@@ -33,6 +33,7 @@
    every result unruled: the page's own hairline is drawn between results as the page draws it between entries. */
 .lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-entry:not(.lk-entry--crisis),
 .lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-services-at > .lk-entry { border-top: 1px solid var(--_hairline); }
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-power-at { border-top: 1px solid var(--_hairline); }
 .lk-chrome-results .lk-chrome-more { margin: 0.6rem 0 0; }
 .lk-chrome-results .lk-chrome-none { color: var(--_ink-secondary); }
 .lk-chrome-results .lk-chrome-prose { color: var(--_ink-body); }

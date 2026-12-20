@@ -37,7 +37,7 @@ import { Ts } from '../new/tabConstants.js';
 import { NPCInlineCard } from '../new/npcComponents.jsx';
 import { InstitutionCard, institutionsWithServices } from '../new/tabs/InstitutionsTab.jsx';
 import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
-import { FactionRow } from '../new/tabs/power/PowerStrata.jsx';
+import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
@@ -51,8 +51,7 @@ const GROUP_CAP = 12;
 /**
  * What a tab computes once per page and hands every card: the chain-status sets (Services and
  * Institutions), the chain depths (Services), the houses with their service rows
- * (Institutions), the roster and the relational faction groups (Power), the history (the
- * event card's still-relevant mark).
+ * (Institutions), the history (the event card's still-relevant mark).
  * @param {Record<string, any>} settlement
  */
 function renderContext(settlement) {
@@ -61,7 +60,6 @@ function renderContext(settlement) {
     sets: computeChainSets(settlement),
     chainDepth: serviceChainDepthMap(settlement),
     houses: new Map(institutionsWithServices(settlement).map((house) => [house.inst, house])),
-    roster: derivePowerStrata(settlement).roster,
     history: settlement?.history || {},
   };
 }
@@ -74,13 +72,16 @@ function renderContext(settlement) {
  * @param {{ publicDossier: boolean, playerView: boolean }} viewer
  */
 function pageContext(record, { publicDossier, playerView }) {
+  const { roster } = derivePowerStrata(record);
+  const noShare = noShareOf(roster, publicDossier || playerView);
   return {
     record,
     services: serviceEntriesOf(record, publicDossier || playerView ? 'player' : 'owner'),
-    serviceAudience: publicDossier ? 'reader' : 'owner',
+    audience: publicDossier ? 'reader' : 'owner',
     relationships: relationshipsEntriesOf(record),
     reader: publicDossier || playerView,
     ledger: ledgerEntriesOf(record),
+    power: { rows: rosterRowsOf(roster, record, noShare), noShare },
   };
 }
 
@@ -122,20 +123,21 @@ const RENDERERS = Object.freeze({
       const { b, sets } = ctx.page.services;
       const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
       if (!row) return null;
-      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, audience: ctx.page.serviceAudience, kind: Ts[row.cat]?.label };
+      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, audience: ctx.page.audience, kind: Ts[row.cat]?.label };
     },
   },
+  // THE RESULTS WITHOUT BOXES (SP): the Power page's own row (PowerTab.jsx :: PowerRow), found among the rows the roster
+  // lists for this reader and handed what the roster hands it, under the page's own class. No ref of the roster's: a result
+  // is no row of the page's roster, so the roster's focus and its one-row-open rule do not reach it, and it opens by itself.
+  // Its jump verb goes to the power on its page, as the old card's did (the power's card is not drawn among the results).
   faction: {
-    Component: FactionRow,
-    props: (o, ctx, ui) => {
-      const i = ctx.roster.findIndex((r) => r.faction === o.raw);
-      if (i < 0) return null;
-      const r = ctx.roster[i];
+    Component: PowerRow, page: 'lk-power-page',
+    props: (o, ctx) => {
+      const shown = ctx.page.power.rows.find(({ row }) => factionIdFromName(row.faction?.faction || row.faction?.name || row.name) === o.id);
+      if (!shown) return null;
       return {
-        settlement: ctx.settlement, r, i, last: true,
-        isExp: ui.open, onToggle: ui.toggle,
-        onJumpToPower: (name) => ctx.navigateToEntity(factionIdFromName(name)),
-        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
+        settlement: ctx.page.record, row: shown.row, i: shown.at, reader: ctx.page.reader, audience: ctx.page.audience,
+        noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
       };
     },
   },
