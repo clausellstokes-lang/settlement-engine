@@ -177,3 +177,101 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     weight's lane tried first; the readings owed (the spelling's pushes, the held lines' commit, the search's table);
     then the one pass of look and language (Z-11 point 4), which the phone's rule of point 8 (b) now governs.
 
+- **AA-3 SEARCH 1 SEATED AND ITS MEASURE RULED: THE HELD ROWS, THE ORDER CORRECTED SO THAT A PERSON IS FOUND BY ROLE,
+  WHOLE WORDS ONLY, THREE LETTERS, EITHER SPELLING FINDS BOTH; SPELLING 2's (i) AND PAPER 8's (3d) READ, BOTH STAND;
+  TWO REDS FOUND ON MERGE 20 FOR THE LIST TO FIX AFTERWARDS; THE TOWN MERGE TRIED BY THE CHAIR AND ITS GUARDED PARTS
+  READ: THEY STAND (written 00:16 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `77ac83bbe7c009fd625537e1dbf3e8ac6afeb2da` (AA-2) at 00:03 UTC on 2026-12-20. SEARCH
+    1 SEATED at 00:05 UTC on the new lane `lane/search-words-2026-12-19`, made from the combined copy's tip
+    `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4`; its seating message is filed under `seats/` beside this file, and the
+    text sent was checked letter for letter against it. FIXES 6 said the order (h) of AA-2 point 8 back (the fourth
+    part of its unit, in the same push). THE COUNT: five of ten.
+  - 2. SEARCH 1's MEASURE (00:09 UTC), in short: the search has one matcher; both sides are folded; a query of several
+    words is matched whole, as one string; the order is the whole name, the name's beginning, a word's beginning in
+    the name, anywhere in the name, anywhere in the text; the view opens by itself only a thing whose name the query
+    equals. THE SEARCH FINDS ONLY THE SPELLING TYPED, in a name and in the text alike, and the data holds both
+    spellings in places, so that one word in its two spellings finds two sets with nothing in common. Its shape: one
+    module of rows, each a set of common words and a set of own words; a thing found through a row never counts as the
+    whole name, so it never opens by itself. THE SHAPE STANDS.
+  - 3. THE CHAIR'S SIX RULINGS ON IT, sent by message at 00:16 UTC, each newer than SEARCH 1's start file where they
+    differ, each told to the owner, who strikes what is not wanted:
+    - (a) THE HELD ROWS: the three rows about slavery that the start file names by catalogue id, and two more rows of
+      the criminal class, named to the builder by message alone. Held with each: every service that only held houses
+      give, derived from the catalogue. WHAT "TAKES NO COMMON WORD" MEANS: no row's own words hold a held house's name
+      or a held service's name; no common word of the table is a word for any of them; and THE CASE, on a town that
+      holds them: for every common word of the table, what the row adds beyond what the typed word finds by itself
+      today holds no held house and no held service. What the typed letters find today stays as it is. In the code and
+      its case the held rows are named as the catalogue names them and no more; in STATE, in a picture, in a case's
+      title and in a filed message they are "two more rows of the criminal class"; no example uses them.
+    - (b) THE ORDER OF RELEVANCE, CORRECTED (a person's role stands in the search's text and not in its name, and the
+      owner's own example must hold). From the top: the typed word in a NAME, by today's steps; then a row's own word
+      in a NAME, or, for a PERSON, in the person's role, title or office as the search already reads them, from the
+      object the reader's own page holds and no other; then the typed word in the text, as today; then a row's own
+      word anywhere else in the text. THE INVARIANT, with a case: THE THINGS THE TYPED WORD FINDS TODAY KEEP THEIR
+      ORDER AMONG THEMSELVES; a row only adds things between and below them.
+    - (c) AN OWN WORD COUNTS ONLY AS WHOLE WORDS: through the one matcher first, on which the guarantee stands, and
+      then kept only where it stands as a run of whole words, folded, a plural's s allowed on either side; never
+      inside a longer word. So a row lists what it means.
+    - (d) A QUERY THAT ONLY BEGINS A COMMON WORD counts from three typed letters; a query equal to a common word
+      always counts.
+    - (e) EITHER SPELLING FINDS BOTH (W4), the smallest cure for what the measure found, since the owner's order of
+      British spelling makes a page print a spelling that the data may not hold: a closed list of spelling pairs
+      beside the table, each a word that the search's names or text can hold in a British or an American spelling; a
+      query is also matched with each of its words replaced by its twin, AS THE QUERY ITSELF, by the same matcher, the
+      same steps and the same rank. Its guarantee: A TWIN FINDS ONLY WHAT THE TWIN, TYPED, FINDS THERE. A walking case
+      reds on a pair of which neither side occurs. No spelling of the site's own files moves by it. It goes in the
+      first push.
+    - (f) THE FIRST TEN ROWS were read by the chair, each word: they stand for the first push. The table prints
+      nothing, and that stays so.
+  - 4. READ BY THE CHAIR. SPELLING 2's (i) at `1ad57c4c60d28babaaed9d4c5d1e3aa6724dc01d`: the one list's rule on
+    British spelling keeps its -ise arm alone; by the chair's own comparison of the register before and after, exactly
+    thirty rows left it, every one of that rule, and none came; its ceiling fell from 143 to 113. IT STANDS, by the
+    owner's order. PAPER 8's (3d) at `bffb04d987d4a174267bc31d7f2d8345cb1cfe7a`: the stylesheet's block read whole (a
+    backing of the row's own paper under the inner half of the row's top fade), and its picture looked at, the "Jump
+    to" row docked at 390 and at 1024, old beside new: the row stands on the page's paper with no box and no straight
+    rule, and the words passing under its top fade out. IT STANDS, and the owner strikes it from the combined copy's
+    picture. What its measure found ABOVE the row is of the same order on every tree and goes to the list to fix
+    afterwards (Z-34 point 8).
+  - 5. TWO REDS ON MERGE 20, found by the chair's own run of the two files at the combined copy's tip, named first by
+    PAPER 8 as red on its base; neither stands in the combined copy's STATE as a known red. (R1)
+    `tests/design/foundersHallGrammar.test.jsx`, its case (c) in three states: an ink blot's own outline stands as a
+    style on the page's own link, since the blots' own outlines joined. (R2) `tests/design/routeSheetFloors.test.js`:
+    in `src/styles/editKitPage.css` the editing page's state word reads 12 px at 1440, under the desk's floor of 14.
+    BOTH GO TO THE LIST TO FIX AFTERWARDS: (R1) the case re-aimed with a note naming the owner's word (every blot its
+    own outline): the kit's own outline property passes on a blot and nothing else, beside a positive control; (R2) 14
+    px at desk and tablet widths, the phone as now.
+  - 6. THE TOWN MERGE, TRIED BY THE CHAIR upon its own trial of merge 21 (objects alone, no branch, nothing pushed).
+    The house's lane at `792a7dd090e4ec72bb2a290b2ce35a997b1ee56f` meets nothing. The pages' lane at
+    `f55417f997917629eddf7aabc0226f0a44555d44` meets in TWO FILES, the two that Z-30 point 5 names, each settled by
+    keeping both sides: the function head of `src/components/OutputContainer.jsx` (its first line as the combined copy
+    has it, which holds the dark bar's newer property; its second line as the pages' lane has it, which holds the
+    combined copy's line whole and adds the adding pages' state), and the section list's line of
+    `src/components/organic/DossierRail.jsx` (the combined copy's line, which holds the pages' word and the place
+    beside it). The weight's lane at `b958f360e5ebd61e8b77d6a506b9676e0602a9c7`, LAST, meets nothing. THE DOUBT OF
+    Z-32 point 9 IS SETTLED: the larger count was of red case files in a wide run on an older base, not of files that
+    meet.
+  - 7. UNDER THE GUARDED PATHS of the town merge, against the trial of merge 21: six files, all under
+    `tests/security`, nothing under `supabase` and nothing of the sign-in family: one row each in two censuses
+    (`editTabsNpcsSecretEye`, `houseDescReadCensus`) and four case files (`townPagesOneDoor`,
+    `townPagesPersonOneDoor`, `townPagesConnectionsReaders.pglite`, `townPagesSecretLineReaders.pglite`).
+  - 8. THE CHAIR'S OWN READING OF THE TOWN MERGE, before it is named (security class by guarantee), each file whole:
+    the one door of every town change (`src/domain/townEdit/door.js`); the working copy and its Save
+    (`src/store/townEditSession.js`); the guard of the maker's typed words (`src/domain/townEdit/typedWords.js`);
+    where the adding pages' door stands and who is handed it (`src/components/OutputContainer.jsx`,
+    `src/components/townPages/townPagesOpen.js`, `src/components/townPages/AddMark.jsx`); the readers' files of the
+    Connection row (`src/components/new/tabs/InstitutionsTab.jsx`, `src/components/new/tabs/institutionsHelpers.js`);
+    and the six files of point 7. THEY STAND, under the two guarantees: WHAT AN ADDING PAGE WRITES IS ONE CHANGE TO
+    THE MAKER'S OWN SAVE THROUGH THE ONE DOOR; A THING ADDED IS HELD BACK FROM READERS EXACTLY AS THE SAME THING
+    FORGED IS HELD BACK. The working copy lives in memory alone; Save writes once, by the saved row's own writer, and
+    a canon town is refused; the readers' cases are built from the real answer of the readers' doors through migration
+    225, each with a positive control.
+  - 9. THE TOWN MERGE IS NAMED TO THE MERGER WHEN MERGE 21 IS PUSHED, upon its tip, with the settled lines and the
+    trees the chair's trial gives on that tip, by message. KNOWN FOR THE MERGER, unchanged: the golden case red by
+    name at the weight's step alone, its rows held for the owner's one signing (Z-24 point 9, Z-25 point 3); the first
+    paint's rise for the owner's signing; nothing re-recorded. One security run on the merged copy before its push.
+  - 10. THE MERGER: merge 21 is made on FIFTH JOIN 19's machine and is in its one security run at this writing; it is
+    not yet pushed.
+  - 11. NEXT: as AA-2 point 11. Beside it: the search's first push read whole by the chair (the match, the order, the
+    pairs, the rows) before anything of it merges; a successor for the list to fix afterwards once merge 21 is pushed,
+    with (R1), (R2) and the rows of Z-34 point 8; FIXES 6's unit read, the guarantee of AA-2 point 8 (d) first.
+

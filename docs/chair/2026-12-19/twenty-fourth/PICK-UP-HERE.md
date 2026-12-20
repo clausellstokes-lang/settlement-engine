@@ -30,3 +30,8 @@ by itself; the next chair rules on each step.
    of a settlement is touched. Four things of a list are CLOSED AS NO WORRY and are never raised again (point 8 (a)).
    THE PHONE'S RULE (point 8 (b)) governs the one pass of look and language.
 
+8. AT AA-3 (written 00:16 UTC on 2026-12-20): five builders are at work: FIFTH JOIN 19 (merge 21, in its security
+   run), PAPER 8, SPELLING 2, FIXES 6 and SEARCH 1. THE SEARCH'S RULINGS stand in AA-3 point 3: read them before the
+   search is touched. THE TOWN MERGE is tried and read by the chair (AA-3 points 6 to 9) and is named to the merger
+   when merge 21 is pushed. TWO REDS of merge 20 wait for the list to fix afterwards (AA-3 point 5).
+
