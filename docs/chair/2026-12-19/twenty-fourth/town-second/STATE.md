@@ -501,6 +501,11 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   the making writes from the word, are not set again by the feed. (2) The rule of weight still reads the catalogue's rows where a maker
   has pushed a house (`townWeight.js`; 0 of 18 made towns, after an edit only); nothing is changed in `townWeight.js`, `weightWorking.js`,
   `weightSizes.js` or `weightSeam.js`. (3) The living world's passes re-lay neither the feed nor the cut.
+  (4) NAMED BY THE CHAIR (17:23 UTC), NOT BUILT: a town made before the making lays the cut takes it at its first step that moves power,
+  and keeps it after the push is taken back (told to the owner as strikeable). (5) NAMED BY THE CHAIR, NOT BUILT: `freshShares` sees a
+  re-lay only by a moved share, so a re-lay that lands on the same figures keeps the carried shift; rare; a successor measures it first.
+- UNIT 4 READ WHOLE BY THE CHAIR at `48571581` (17:23 UTC): it stands; the re-aims of `houseBacks.test.js` are signed by the chair. The
+  chair's own three towns at that sha are told to the owner, the coupling for striking.
 - THE RE-AIMS OF UNIT 3 (the owner's words: the blots became sliders, the list became a push; none dropped, none weakened):
   `townBacksPage.test.jsx` case 1: the offered powers read from the sliders' spoken names; the press is a move, nothing is written before
   Save, and the step at Save carries the split. `institutionsInverted.test.jsx` section 7 case 2: the chips' pressed states became the
@@ -660,7 +665,8 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    and END THE TURN; units 4 (the feed, with E5 and the state factor in its two sums) and 5 (the projection) only on the chair's ruling.
    AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent; RULED 16:27 UTC. UNIT 4 PUSHED at
    `4857158111a3d1865a565d0ae45b3c51d489b460`, its sha sent. TOWN SECOND 5 CLOSED AT ITS CONTEXT LINE after it (about 17:35 UTC).
-   NEXT, UNIT 5, THE PROJECTION (the chair's ruling of 16:27 UTC, point 7; start file (F)), NOT BEGUN:
+   NEXT, UNIT 5, THE PROJECTION (the chair's ruling of 16:27 UTC, point 7, and 17:23 UTC: it states what Save would change and no more,
+   no line that explains; push it as soon as its cases pass, before its browser case), NOT BEGUN:
    (a) A pure module `src/components/townPages/backsProjection.js`: `backsProjection(before, after)` returns the lines, each a DIFFERENCE OF
        THE POWER PAGE'S OWN READINGS of the two records, naming only the powers the page lists (`listedPowersOf`): from `derivePowerStrata`
        (`src/domain/dossier/powerStrata.js`: the roster's `power` and `powerLabel`; the `powers` with `role` 'contender' and `bound`), from
