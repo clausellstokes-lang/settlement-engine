@@ -16,11 +16,22 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   head. Parts (ii) to (vi) WHOLE; part (i) NOT WHOLE: the Maya-inspired women's given names stand at 12 against the
   Nahua-inspired block's 16 (Roys, Personal Names of the Maya of Yucatan, 1940, reached in no digital copy, is the one
   work that could fill them). The seat's message to the chair with the counts and the sha ENDS THE TURN.
-- OPEN FOR THE CHAIR'S RULING, named in ROWS-1: the Maya-inspired block's forms ("Ah Kom Pech", "Ix Kukil Xiu", a lord
-  "Napot Xiu"); the Nahuatl day name's printed form (two words, "Macuilli Atl"); the Zapotec-inspired block's day names in
-  Zapotec, drawn only from Cordova's twenty whole day names; the Greek-inspired kindreds in "-idai"; the East-Asian-inspired
-  culture's blocks (the Chinese near the bar, the Japanese and the Korean not).
-- UNIT 2 ONWARD, THE WIRING: waits for the chair's ruling on ROWS-1 and the owner's sight of it.
+- THE CHAIR'S RULINGS ON ROWS-1 (by message, 21:24 UTC on 2026-12-20; each the owner's to strike):
+  1. MAYA: the forms stand ("Ah Kom Pech", "Ix Kukil Xiu", the lord "Napot Xiu"); the women stay at 12; the 19 derived
+     from the lords' Na- names stay out; nothing derived, nothing invented.
+  2. NAHUATL: a drawn calendar name prints as two words, the numeral and the sign ("Macuilli Atl"); no elision invented;
+     a person of the age drawn by name keeps the one word written then ("Omacatl").
+  3. ZAPOTEC: day names only from Cordova's 20 whole names; the other days' prefixes stay out.
+  4. GREEK KINDREDS: "-idai" stands ("of the Sostratidai"), with the sourced grammar line cited in ROWS-1.
+  5. EAST-ASIAN: Chinese wired only when its women reach the bar by search; Japanese and Korean stay as now until
+     searched in a later unit. Nothing is wired short.
+  6. "THE YOUNGER": a block with no native form found draws no such byname; "Xocoyotzin" is not used.
+- UNIT 2 (docs only): `OWNER-NAMES.md` beside ROWS-1, for the owner to strike before any wiring: per block, five names
+  now beside five as they would print, the two "Underworld Queen"s first, counts, the six rulings. "Now" names come
+  from towns made on this lane with the seeds `names1-<culture>-<n>` (settType town for seeds 1 to 6, city for 7 on),
+  by a scratch script that is not committed. FOUND ON THE WAY, told the chair: the Celtic-inspired row has no blocks;
+  its one pool mixes Gaelic and Welsh names, so one town holds both peoples (seed names1-celtic-7).
+- UNIT 3 ONWARD, THE WIRING: HELD for the owner's word on OWNER-NAMES.md, then in the units the chair names.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
 
