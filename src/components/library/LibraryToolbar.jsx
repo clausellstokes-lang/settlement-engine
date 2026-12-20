@@ -191,11 +191,24 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   return out;
 }
 
+/**
+ * The Library search's temporary text (FIXES 8, (L)): "Search your", the count as it is printed, and ONE example, the name of the first
+ * row the list prints (the field finds it by its own rule: a row's name). The face that also searches people and powers says so after the
+ * count. With none saved the field says only what it searches, and no example.
+ * @param {{ totalCount: number, example?: string, withPeople?: boolean }} p
+ */
+export function libraryFieldWords({ totalCount, example = '', withPeople = false }) {
+  if (!totalCount) return 'Search your Library';
+  const words = `Search your ${totalCount} settlement${totalCount === 1 ? '' : 's'}${withPeople ? ', NPCs and powers' : ''}`;
+  return example ? `${words}, e.g. ${example}` : words;
+}
+
 export default function LibraryToolbar({
   query, setQuery,
   sort, setSort,
   filters, setFilters,
   totalCount,
+  example = '',
   visibleCount,
   selectMode = false,
   onToggleSelectMode,
@@ -299,7 +312,7 @@ export default function LibraryToolbar({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-labelledby={searchLabelId}
-            placeholder={`${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
+            placeholder={libraryFieldWords({ totalCount, example })}
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
@@ -339,7 +352,7 @@ export default function LibraryToolbar({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-labelledby={searchLabelId}
-            placeholder={`${totalCount} settlement${totalCount === 1 ? '' : 's'}…`}
+            placeholder={libraryFieldWords({ totalCount, example })}
             style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontFamily: sans, fontSize: FS.sm, color: INK }}
           />
           {query && (
@@ -443,7 +456,7 @@ export default function LibraryToolbar({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-labelledby={searchLabelId}
-          placeholder={`${totalCount} settlement${totalCount === 1 ? '' : 's'}, NPCs and powers…`}
+          placeholder={libraryFieldWords({ totalCount, example, withPeople: true })}
           style={{
             flex: 1, border: 'none', outline: 'none',
             background: 'transparent', fontFamily: sans,
