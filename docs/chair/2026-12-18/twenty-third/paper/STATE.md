@@ -1261,6 +1261,16 @@ FIRST PAINT: `galleryVisit.css` 14,635 to 16,423 bytes in the source (+1,788, mo
 PICTURES, `docs/chair/2026-12-18/twenty-third/paper/pictures/paper9-gv-ground/`: `gone-390-before-after.png`, `visitor-390-before-after.png` (390 by 844, scale 2; before = the tip `64a2c86f9d`).
 FOR STRIKING: (1) on the visitor's page the picture now shows vivid across the clear band between the header and the dark bar, full width, as the rule says; before, the card was veiled at the sides. (2) the gone page's box margins and padding are derived from main's side padding by percentages and `100vw` (phones have no scrollbar to subtract). (3) the picture's box moved 73 px up with its top, so its foot (and the dissolve) lie 73 px higher in the window; its height, 75vw, and the words are unmoved.
 
+### PAPER 9, M-GONE: THE PAGE OF A SETTLEMENT THAT DOES NOT OPEN, EACH CAUSE (the chair's word of 05:46 UTC on 2026-12-20; a measure and named cases, no product line changed)
+
+`tests/ui/galleryGoneRoads.test.jsx` (new; read-only against `supabase/`): the real `GalleryPage` and `useGalleryPageState` and `lib/gallery.js`, the server doubled by a state machine that follows the SQL of migrations 222 and 225
+(read, never run). Eight causes, each with the old address: (i) stop sharing a public page; (ii) stop sharing a link-only page; (iii) public to link-only, the old public address; (iv) link-only to public, the old link;
+(v) a new link, the old link; (vi) the save deleted while public, and while link-only; (vii) an address that never existed. Under both door states (both share doors closed, today; both open): presence controls (a settlement still
+shared opens at its own address, public and by link); each cause shows the ONE page (same title, same two presses, the Gallery's own painting, no dark bar, no name, picture or fact, the shared-link line only while the doors are closed), and the eight pages are equal word for word.
+RESULT: every road shows the one page (20 of 20 cases green). THE DOCUMENT'S HEAD, after a settlement's page was open in the same window: the title, descriptions and card image are reset to the generic gallery head (equal to a fresh load), BUT THE OPEN SETTLEMENT'S STRUCTURED DATA
+(`ld-gallery-item`, a CreativeWork carrying its name, its facts and its address) STAYS when the next address is another gallery item (`src/lib/seo.js`, `applyDocumentHead`'s last line clears it only when the route is not a gallery item). Held as a known road (`test.fails`), sent to the chair, NOT CURED.
+The server's rows after each act: sent by message.
+
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
 0000000000. UNIT (10) IS BUILT AND PUSHED (see PAPER 9, UNIT (10)): the gallery visit's picture spans the window at 600 px and under on both pages. Nothing of PAPER 9's order is left on this lane; a successor waits for the chair's next order. Tools (scratch): `tools/g10.mjs` (heading tops, crops), `tools/r10.mjs` (straight runs), `pw.gv.config.cjs` (the scratch config for the new spec against dev servers on 5173 and 5174).
