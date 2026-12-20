@@ -39,7 +39,7 @@ function apply(settlement, change) {
   // a ruined house is not the maker's to rearrange (T9's rule: a ruined house does not count): the live roster alone is searched
   const house = liveInstitutions(settlement).find((i) => i.name === name);
   if (!house) return { ok: false, code: 'unknown_house' };
-  const delta = (cause) => [{ op: 'change', thing: { kind: 'institution', name }, field: 'backs', cause }];
+  const delta = (/** @type {string} */ cause) => [{ op: 'change', thing: { kind: 'institution', name }, field: 'backs', cause }];
   if (change.recorded === true) {
     if (!getEditRecord(house, 'backs')) return { ok: false, code: 'nothing_to_change' };
     revertUserEdit(house, 'backs');

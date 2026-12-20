@@ -320,7 +320,7 @@ export function backsLineHoldsHidden(settlement, value) {
 
 /** The record with each house's `backs` edit left out (the town's own ties, read beside a maker's list). @param {any} settlement */
 function withoutBacksEdits(settlement) {
-  return { ...settlement, institutions: settlement.institutions.map((inst) => {
+  return { ...settlement, institutions: settlement.institutions.map((/** @type {any} */ inst) => {
     if (!inst || typeof inst !== 'object' || !inst._userEdits || !('backs' in inst._userEdits)) return inst;
     const { backs: _gone, ...rest } = inst._userEdits;
     const { _userEdits: _all, ...bare } = inst;
