@@ -1,4 +1,4 @@
-# POWER LAW: STATE (POWER LAW 1, then POWER LAW 2)
+# POWER LAW: STATE (POWER LAW 1, then POWER LAW 2, then POWER LAW 3)
 
 Seat: POWER LAW 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
 `lane/power-law-2026-12-20`, made at `1fd415e073a80ff941e3089d3186f7af121e3dc7` (the town editor's tip). Start file:
@@ -11,6 +11,14 @@ POWER LAW 2 (the successor, seated 15:56 UTC on 2026-12-20 at `b09b400bc1bcb16c6
 sha256 matched) builds the chair's order of 15:34 UTC. The seating message is filed on the record under `seats/`
 (`SEAT-POWER-LAW-2.txt` when the chair files it); the chair's four messages to POWER LAW 1 were re-sent to it whole.
 
+POWER LAW 3 (the successor, seated 19:34 UTC on 2026-12-20 at `1bfe7f645f4c0d44279cd816fdfa2f9988c5d887`; start file
+`prompts/START-SUCCESSOR.txt` at the record's `c4e153df07bb2768fe69355ebf1c5697e140bd43`, sha256 matched) builds its
+seating message's point 5, (3) to (5). THE OWNER SIGNED EVERYTHING at 19:28:49 UTC on 2026-12-20 ("I pre-sign
+everything and sign everything now"): a test re-aimed, or a stored figure, pin or count that moves because of a rule the
+owner ordered, is signed, each in a commit of its own that changes it alone, and only after the chair has named it (the
+file and why). The golden master is NOT re-recorded on this lane: once, on the combined copy, after the rank rule and
+the income rule have both joined.
+
 ## UNITS
 
 | Unit | What | State |
@@ -18,6 +26,7 @@ sha256 matched) builds the chair's order of 15:34 UTC. The seating message is fi
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
 | 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (`2c56fb504`); 4 THE CALL pushed (`7df1b23fd`); 4b THE TAIL (`7b88642e9`), 5 THE PRECONDITION (`f3c2dd69a`) and 6 THE LABEL (`dab4f3932`) pushed together, one commit each, with this STATE in the last push; the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
+| 3c | THE FOUR REDS RESTATED (POWER LAW 3; the chair's ruling at seating, point 5 (3)) | pushed, see its section |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -190,6 +199,21 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
   is whole by its new band, its two multipliers included, while the shares carry the earlier band's scaling. Whether a
   ruler that has lost rank should lose share by it as well is a loop nobody ordered.
 
+### 3c, THE FOUR REDS RESTATED (POWER LAW 3; the chair's ruling at seating, point 5 (3): the rank rule gives way to neither law)
+
+- `tests/generators/fortuneLawSafety.test.js`, (d) FS4's arm: every check the arm makes reads the score BEFORE the cut
+  (the stored score with its `place` row given back) and the band of that score; added, at every town of the arm (25):
+  the stored score is that score less the cut the place leaf asks at the town's settled place, exactly, and where the
+  ruler stands first there is no cut and no `place` row.
+- `tests/generators/fortuneLawMerits.test.js`: the band of the stored score asserted whole, as it stands; "a merited town
+  stands at Tolerated or above" read on the score before the cut; added, over every merited town of the arm: the stored
+  score is that score less the cut, exactly.
+- Red on the base: 4 (u5s-dials-village-0, u5s-dials-village-1, u5s-town-1, hxd-metropolis-91). Cured: 111 of 111, run
+  by name. PLANT A (the cut turned off in `withRulerPlaceCut`): reds the added assertion at the four towns (4 tests; at a
+  town whose ruler stands first, turning the cut off cannot red it). PLANT B (the stored score put where the score before
+  the cut stands): reds the restated assertions at the four towns, and the safety arm's added ones there (7 tests). Both
+  restored, sha256 equal. Of the 25 towns of the safety arm, only those three carry a cut.
+
 ### 4b, THE TAIL (POWER LAW 2; the ruling of 15:34 UTC, point 4 (b))
 
 - `src/domain/factions/legitimacyPlace.js :: settleRulerPlace(settlement, seams)`: the cut by `withRulerPlaceCut`; where,
@@ -258,6 +282,23 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
 
 (none yet)
 
+## FOR THE OWNER'S STRIKING (the restated case titles, letter for letter; POWER LAW 3, 3c)
+
+- `tests/generators/fortuneLawSafety.test.js`, the block: "(d) FS4's ARM, born forced: under law 2 no score before the
+  cut of the ruler's rank falls and no band of it is lower" (was: "(d) FS4's ARM, born forced: under law 2 no score falls
+  and no band is lower").
+- the same file, one a town: "`${seed}`: the safety term is the rule on the town's own label, never below its law-1 term;
+  the score before the cut of the ruler's rank never falls" (was: "... never below its law-1 term; the score never
+  falls").
+- the same file, ADDED, one a town: "`${seed}`: the stored score is the score before the cut of the ruler's rank less the
+  cut, exactly; no cut where the ruler stands first".
+- `tests/generators/fortuneLawMerits.test.js`: "every stored legitimacy is the band of its score; `merits` is the rule's
+  points for the merits named; a merited town stands at Tolerated or above before the cut of the ruler's rank" (was:
+  "every stored legitimacy is the band of its score; `merits` is the rule's points for the merits named").
+- the same file, ADDED: "every merited town: the stored score is the score before the cut of the ruler's rank less the
+  cut, exactly".
+- The head comment of each file gains one paragraph saying the restatement.
+
 ## SIGNED BY THE SEAT (N-96)
 
 (none yet)
@@ -313,46 +354,54 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
 
 ## RESUME PLAN
 
-POWER LAW 2 closed at the chair's stop of 2026-12-20; the lane's tip carries this STATE. A successor on another account,
-which holds none of this account's messages, starts here alone.
+POWER LAW 3 works the lane; this plan is current at every push. A successor on another account, which holds none of this
+account's messages, starts here alone.
 
 1. READ. COMMON (the twentieth, with the twenty-first to twenty-fourth beside it) on the record
-   (`lane/chair-2026-11-08`), `prompts/START-SUCCESSOR.txt`, POWER LAW 1's start file and seating message
-   (`prompts/START-POWER-LAW-1.txt`, `seats/SEAT-POWER-LAW-1.txt`), entry AA-16 of the chair's file (points 2, 6, 7)
-   and every later entry that names POWER LAW or this lane. The chair's rulings of 14:29, 14:48, 15:14, 15:34 and
-   17:10 UTC on 2026-12-20 bind: their substance stands in this file (units 3 to 6, the lists below); the parts that are
-   security class are not in any file: ask the chair by message for "who stands openly, and what a reader is sent".
+   (`lane/chair-2026-11-08`), `prompts/START-SUCCESSOR.txt`, POWER LAW 1's start file and the three seating messages
+   (`prompts/START-POWER-LAW-1.txt`, `seats/SEAT-POWER-LAW-1.txt`, `-2.txt`, and `-3.txt` once filed), entry AA-16 of the
+   chair's file (points 2, 6, 7), AA-18 points 4, 7 (2) and 9 (c) whole, and every later entry that names POWER LAW or
+   this lane. The parts that are security class are in no file: ask the chair by message for "who stands openly, and
+   what a reader is sent".
 2. SET UP. `npm ci`. Run by name, all green at the tip: `tests/domain/rulerPlace.test.js`,
    `tests/domain/houseState.test.js`, `tests/domain/legitimacyPlace.test.js`, `tests/domain/legitimacySumPlace.test.js`,
    `tests/domain/meritsPlace.test.js`, `tests/domain/legitimacyPlacePrecondition.test.js`,
    `tests/generators/rulerPlaceLaw.test.js`, `tests/generators/rulerPlaceTail.test.js`,
-   `tests/pdf/legitimacyPlaceLabel.test.js`, `tests/generators/fortuneLawStanding.test.js`.
+   `tests/pdf/legitimacyPlaceLabel.test.js`, `tests/generators/fortuneLawStanding.test.js`,
+   `tests/generators/fortuneLawSafety.test.js`, `tests/generators/fortuneLawMerits.test.js`.
 3. WHAT IS BUILT AND PUSHED: units 1 (leaves), 2 (corpus tool, M-LAW), 3 (the pass), 3a (the invariant), 3b (the
-   merits), 4 (the call, after `settleSeatHolderToRecord(`, before `withConflictRelations(`), 4b (the tail through
-   `PLACE_SEAMS`), 5 (the precondition), 6 (the label "Ruler's rank", for the owner to strike). Read the chair's file for
-   whether 4b, 5 and 6 were read whole.
-4. WHAT IS RED AND WHY (with the call and the tail; the sort and its counts are in `M-PLACE-MEASURES.txt`):
+   merits), 4 (the call), 4b (the tail through `PLACE_SEAMS`), 5 (the precondition), 6 (the label "Ruler's rank", for
+   the owner to strike), 3c (the four reds restated, POWER LAW 3). Each of 3a to 6 read whole by the chair (AA-18 point 4).
+4. WHAT IS RED AND WHY (with the call and the tail):
    - RED ON THE BASE, not this lane's: vendorPdfLazy 1, proseWiringCensus.walker 9, proseComposed.walker 1,
      espionageDormancyFence 1, townCartographyCalibration 2, tailNarrativeRows 1, powerEconomyFreshness A4 and A5,
      npcConstraintPools 1, editCorpusRatchet 4, legitimacyDefenseReconcile "band-prone" (stops at its first town),
      powerWordBandOfStoredShare 1, voicePlan 1 (the liar line), generatorGoldenMaster 1.
-   - THE GOLDEN MASTER: red on the base already; under the law 85 of 525 rows have a ruler below first, 73 scores and 13
-     words move (POWER LAW 1's count). FOR THE OWNER'S SIGNING; never re-recorded.
-   - NOT SORTED, each red by the cut (the chair's ruling of 17:10: no re-aim without a sort):
-     `fortuneLawMerits.test.js` "every stored legitimacy is the band of its score; `merits` is the rule's points": town
-     hxd-metropolis-91 (merited on its birth's score; stored 43 after the cut, 53 before; the case asks a merited town
-     to stand at Tolerated, 45, or above). `fortuneLawSafety.test.js` "(d) FS4's ARM ... the score never falls":
-     u5s-dials-village-0 (expects 18, holds 15), u5s-dials-village-1, u5s-town-1.
-   - DONE at the last push: `voicePlan.test.js`'s fixture moved from dp-town-108 to dp-town-405 (the premise kept).
-5. CASED at the last push: the seed with a `place` row whose word did not move (see unit 4's section).
-6. THE ORDER OF WHAT IS LEFT: (a) done; (b) the sort of the four reds of 4; (c) done; (d) unit 4 of the start file, the base leaf (every governing name placed, "Town Mayor" by representation; a walker
-   over the making's names; the crisis leans among the open powers alone); (e) unit 5, the one call in `houseBacksOf`,
-   after TOWN SECOND 5's reading sha (`da887fa8e6bb194df7d2d2b0c925864c6901c27a`, merged into this lane first; a
-   meeting is a STOP). On the list to fix afterwards, measure first: the two writers that draw (above), the legacy
-   annotations (not re-run by the tail), the stale multipliers beside the shares (named, not built).
-7. THE EDIT MODE'S SEAM: TOWN SECOND 5 calls `settleRulerPlace(record, PLACE_SEAMS)` at a step's end (after the seam
-   of weight and the feed, before the income lines' reckoner). The chair names the sha.
-8. THE CHAIR'S RULING OF 16:05 UTC: INCOME SHARES 1 adds the one word `export` to the declaration of `countsOpenly` in
+   - THE GOLDEN MASTER: under the law 85 of 525 rows have a ruler below first, 73 scores and 13 words move. NOT
+     re-recorded by this lane: it is re-recorded once, on the combined copy, after the rank rule and the income rule have
+     both joined (the seating of POWER LAW 3, point 5 (2)).
+   - THE FOUR REDS OF THE CUT: restated and green (3c).
+5. THE ORDER OF WHAT IS LEFT (the seating of POWER LAW 3, point 5 (4) and (5)), one commit each, each pushed as it
+   passes, STATE current in the same push:
+   (d) unit 4 of the start file, THE BASE LEAF (every governing name placed, "Town Mayor" by representation; a walker
+   over the making's names; the crisis leans among the open powers alone);
+   (e) unit 5, the one call in `houseBacksOf`, after a plain merge of `da887fa8e6bb194df7d2d2b0c925864c6901c27a` into this
+   lane (a meeting is a STOP);
+   (f) THE COMMENT LAID BACK (AA-18 point 4 (g)): in `src/generators/generateSettlementPipeline.js`, on a line of its own
+   directly above the line that calls `withConflictRelations(finalCtx.settlement.powerStructure,
+   finalCtx.settlement.conflicts)`, with two spaces before it: `// TAIL-POWERS-B-2 (P19): a pair the conflicts hold at
+   HIGH, called symbiotic or dependent, names the quarrel (draw-free)`; the call's own comment ends at `(point 4 (b))`;
+   nothing else in that file moves;
+   (g) MEASURE ONLY, written here, no build: the legacy annotations the tail does not re-run (how many towns of the
+   corpus, which keys);
+   then THE BASE POWERS' SIMPLER NAMES (AA-18 point 9 (c)): first the measure M-NAMES, BY MESSAGE ALONE (written here
+   only as "measured, by message"); a match under `supabase/` or `tests/security/`, or a reader that keeps a thing from a
+   player, a shared page or a picture by a power's name, is a STOP; then, AT THE CHAIR'S WORD ONLY, the first road.
+6. On the list to fix afterwards, measure first: the two writers that draw (above), the stale multipliers beside the
+   shares (named, not built).
+7. THE EDIT MODE'S SEAM: TOWN SECOND's builder calls `settleRulerPlace(record, PLACE_SEAMS)` at a step's end (after the
+   seam of weight and the feed, before the income lines' reckoner). The chair names the sha.
+8. THE CHAIR'S RULING OF 16:05 UTC: INCOME SHARES adds the one word `export` to the declaration of `countsOpenly` in
    `src/domain/factions/rulerPlace.js`, on its own lane, in a commit that changes that line alone. Do not otherwise
    change that declaration line (its name, its one argument); if this lane needs the export, write the same one word,
    so the two lanes merge clean.
