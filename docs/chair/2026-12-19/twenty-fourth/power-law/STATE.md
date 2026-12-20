@@ -27,7 +27,9 @@ the income rule have both joined.
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
 | 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (`2c56fb504`); 4 THE CALL pushed (`7df1b23fd`); 4b THE TAIL (`7b88642e9`), 5 THE PRECONDITION (`f3c2dd69a`) and 6 THE LABEL (`dab4f3932`) pushed together, one commit each, with this STATE in the last push; the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
 | 3c | THE FOUR REDS RESTATED (POWER LAW 3; the chair's ruling at seating, point 5 (3)) | pushed, see its section |
-| 4 | the base leaf with its tables and cases | after the ruling |
+| 4 | the base leaf with its tables and cases | DRAFTED AND MEASURED, NOT COMMITTED: a STOP sent (the captured seat's names); the draft is `unit4-base-leaf.patch.txt` beside this file |
+| 4f | the comment of TAIL-POWERS-B-2 laid back (AA-18 point 4 (g)) | pushed, `36a1b286e` |
+| 4g | MEASURE ONLY: the legacy annotations the tail does not re-run | measured, see its section |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
 
@@ -214,6 +216,78 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
   the cut stands): reds the restated assertions at the four towns, and the safety arm's added ones there (7 tests). Both
   restored, sha256 equal. Of the 25 towns of the safety arm, only those three carry a cut.
 
+### 4f, THE COMMENT LAID BACK (POWER LAW 3)
+
+- `src/generators/generateSettlementPipeline.js`: `// TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or
+  dependent, names the quarrel (draw-free)` on a line of its own, two spaces before it, between the call's line and the
+  `withConflictRelations` line, as the combined copy has it; the call's comment ends at `(point 4 (b))`. The lines below
+  stand one lower. Run by name: `rulerPlaceLaw` green; the two prose walkers red 9 and 1, as on the base.
+
+### 4g, THE LEGACY ANNOTATIONS THE TAIL DOES NOT RE-RUN (POWER LAW 3; MEASURE ONLY, nothing built)
+
+Over a corpus re-made at `36a1b286e` (the 6,000 towns of M-LAW, 1,000 a size, seeds `c24-<size>-<n>`; the 1,740 towns
+made with a chosen crisis, seeds `pl-<crisis>-<size>-<n>`; 0 failed). `deriveLegacyAnnotations` re-run on the final
+record twice, the step's own shape (the power structure, the economy, the size, the houses), once with legitimacy as the
+pass leaves it and once with the score before the cut and its band; everything else the same.
+
+- Towns carrying the cut: 2,598 of 7,740; the word moved in 290.
+- THE ANNOTATIONS WOULD CHANGE IN 145 TOWNS (80 made by size alone, 65 made with a chosen crisis), every one of them a town
+  whose word moved, none where it did not. THE KEYS: the annotation's sentence in all 145; the event chosen (its type,
+  name and years ago) in 83; its severity in 70; the count of annotations in 34.
+- Beside it: in 2,554 of the 2,598 the stored annotations equal the re-run before the cut; in 44 they differ already,
+  because the step reads an earlier economy than the final record (named before, not this lane's).
+
+### 4, THE BASE LEAF (POWER LAW 3; DRAFTED, MEASURED, NOT COMMITTED: a STOP)
+
+- THE DRAFT (`unit4-base-leaf.patch.txt` beside this file, two new files, nothing existing changed):
+  `src/data/backingBase.js` (the tables) and `src/domain/institutions/backingBase.js` (the leaf: `ruleFormOf(name)`,
+  `baseContextOf(settlement, archetypeOf)`, `baseSplitOf(shares, ctx, house)`, and `baseRowOf(row, settlement, inst,
+  archetypeOf)`, the one call unit 5 lays in `houseBacksOf` in place of `backingRowFor(key)`).
+- THE FORM OF RULE is read from the engine's own filing of every governing name (`cultureOfficeTitles.js ::
+  GOVERNMENT_FAMILY`, 58 names): appointed, faith and military are rule from above; merchant (kind merchant), guild (kind
+  craft) and arcane (kind arcane) are rule by one kind; council, assembly and elders are rule by representation; of the
+  headman family, the Headman's Authority is from above, the Town Mayor and the Elected Reeve by representation.
+  UNPLACED: the eight names of the captured seat (`underboss`: Corrupt Council, Corrupt City Council, Shadow Senate,
+  Council of Notables, Council of Syndics, Senate, Corrupt Oligarchy, Shadowed Council). THE MAKING CAN WRITE THEM (the
+  bought hall), though no town of the corpus holds one: A STOP BY THE START FILE, sent. The draft reads them as owing
+  nothing (today's reading, plus the crises' leans).
+- THE PART OWED, laid over the row (the row's own split kept in proportion on the rest): from above, 0.2 where the row
+  already gives the government a share, 0.05 where it does not; by one kind, 0.3 for a house whose row's largest share is
+  the ruling kind, 0.1 for the others. Set on the ledger: in peace, from above 0.3 and over moves it away (22.6 today; 21.7
+  at 0.3/0.1, 24.1 at 0.5/0.2), and 0.2/0.05 is the closest tried (20.9).
+- THE CRISIS LEANS: toward the kinds whose share among the open powers the making raises in that crisis, by the rise
+  itself (M-LAW (f), made with minus made without), over the kinds whose leading power stands openly; never the government
+  kind (its share lands on the seat, which every crisis weakens), never the criminal kind, never a hidden power (so an
+  infiltration leans nowhere). An outlaw house owes nothing and leans nowhere, under every form. Rule by representation
+  with no crisis returns the same row object.
+- THE YARDSTICK (the balance ledger, `backingLedger`, mean distance and rank agreement; the scratch scripts in
+  `m-base-scripts.mjs.txt`), today and with the draft:
+
+| Group | n | today | with the base |
+|---|---|---|---|
+| above | 1105 | 29.0 r0.28 | 25.2 r0.38 |
+| one-kind | 975 | 26.8 r0.40 | 24.2 r0.47 |
+| representation | 3920 | 25.5 r0.43 | 21.9 r0.47 |
+| famine | 120 | 36.8 r0.20 | 33.0 r0.34 |
+| indebted | 120 | 35.8 r0.30 | 24.8 r0.33 |
+| infiltrated | 120 | 31.0 r0.60 | 30.8 r0.62 |
+| insurgency | 120 | 42.2 r0.05 | 42.1 r0.09 |
+| mass_migration | 120 | 36.0 r0.45 | 26.6 r0.28 |
+| monster_pressure | 120 | 35.9 r0.53 | 24.6 r0.70 |
+| occupied | 120 | 44.4 r0.39 | 28.0 r0.71 |
+| plague_onset | 120 | 43.4 r0.13 | 38.1 r0.32 |
+| politically_fractured | 120 | 56.2 r-0.34 | 41.7 r-0.08 |
+| recently_betrayed | 120 | 35.0 r0.48 | 26.0 r0.26 |
+| religious_conversion | 120 | 31.0 r0.42 | 26.3 r0.53 |
+| slave_revolt | 60 | 45.8 r-0.06 | 32.7 r0.11 |
+| succession_void | 120 | 39.5 r0.02 | 38.7 r0.29 |
+| under_siege | 120 | 45.2 r-0.05 | 29.2 r0.24 |
+| wartime | 120 | 50.7 r0.16 | 31.5 r0.30 |
+
+  Every family and every crisis stands closer by distance. The rank agreement falls in two crises (mass migration 0.45 to
+  0.28, a betrayal 0.48 to 0.26). Insurgency barely moves: the power it raises is of the government kind, which lands on
+  the seat. Rule by representation in peace is unchanged (17.3), as it must be.
+
 ### 4b, THE TAIL (POWER LAW 2; the ruling of 15:34 UTC, point 4 (b))
 
 - `src/domain/factions/legitimacyPlace.js :: settleRulerPlace(settlement, seams)`: the cut by `withRulerPlaceCut`; where,
@@ -383,17 +457,16 @@ account's messages, starts here alone.
    - THE FOUR REDS OF THE CUT: restated and green (3c).
 5. THE ORDER OF WHAT IS LEFT (the seating of POWER LAW 3, point 5 (4) and (5)), one commit each, each pushed as it
    passes, STATE current in the same push:
-   (d) unit 4 of the start file, THE BASE LEAF (every governing name placed, "Town Mayor" by representation; a walker
-   over the making's names; the crisis leans among the open powers alone);
-   (e) unit 5, the one call in `houseBacksOf`, after a plain merge of `da887fa8e6bb194df7d2d2b0c925864c6901c27a` into this
-   lane (a meeting is a STOP);
-   (f) THE COMMENT LAID BACK (AA-18 point 4 (g)): in `src/generators/generateSettlementPipeline.js`, on a line of its own
-   directly above the line that calls `withConflictRelations(finalCtx.settlement.powerStructure,
-   finalCtx.settlement.conflicts)`, with two spaces before it: `// TAIL-POWERS-B-2 (P19): a pair the conflicts hold at
-   HIGH, called symbiotic or dependent, names the quarrel (draw-free)`; the call's own comment ends at `(point 4 (b))`;
-   nothing else in that file moves;
-   (g) MEASURE ONLY, written here, no build: the legacy annotations the tail does not re-run (how many towns of the
-   corpus, which keys);
+   (d) unit 4 of the start file, THE BASE LEAF: DRAFTED AND MEASURED (its section above; the draft in
+   `unit4-base-leaf.patch.txt`, applied by `git apply`); WAITING ON THE CHAIR'S RULING on the captured seat's eight names
+   (a STOP sent) and on the draft's figures. Then: its cases (a walker over GOVERNMENT_FAMILY: every name placed; every
+   crisis of `STRESS_TYPE_MAP` has a lean row; every split sums to one over known kinds; an outlaw house owes the seat
+   nothing under every form; representation with no crisis is the same row), red first and planted, in one commit;
+   (e) unit 5, the one call in `houseBacksOf` (`const row = baseRowOf(backingRowFor(key), settlement, inst,
+   backingArchetypeOf);`), after a plain merge of `da887fa8e6bb194df7d2d2b0c925864c6901c27a` into this lane (a meeting is
+   a STOP), with the yardstick's case;
+   (e) note: `git merge-tree` finds the merge of `da887fa8e` into the tip clean (19:57 UTC);
+   (f) DONE (`36a1b286e`); (g) DONE (its section above);
    then THE BASE POWERS' SIMPLER NAMES (AA-18 point 9 (c)): first the measure M-NAMES, BY MESSAGE ALONE (written here
    only as "measured, by message"); a match under `supabase/` or `tests/security/`, or a reader that keeps a thing from a
    player, a shared page or a picture by a power's name, is a STOP; then, AT THE CHAIR'S WORD ONLY, the first road.
