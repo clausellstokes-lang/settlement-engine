@@ -53,15 +53,19 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
   flags) reds the house for the gallery visitor, the page handed a whole record with the player flag, and the shared page as
   the Gallery mounts it; the maker green; sha256 equal after. The security file: 52 cases; with
   `liveCardReadsItsPage` and `editPageNameOnly`, 99 of 99.
-- THE CONTRAST (S7): a STOP with the chair (4.24 to 1). Built nothing.
+- THE CONTRAST (S7), BUILT by the chair's ruling of 07:40 UTC: two lines in `src/styles/organicDevices.css` under `.lk-search`
+  (`::placeholder` the second ink at full strength; `:placeholder-shown` an ellipsis), the look's, ruled by the chair; a
+  meeting there at the later merge keeps both intents. `tests/ui/dossierSearchFieldInk.test.js` red 2 of 3 first, 3 of 3
+  after. As built: #6B5340 on the paper behind the field (#FBF5E6) 6.57 to 1; on the token #F7F0E4 6.31. The two NEW pictures
+  of S7 retaken after the cure (`pictures/s7-field-new-{1440,390}.png`); the old kept.
+- NOTED FOR THE ONE PASS: in this field the typed text and the temporary text share one ink, while on the Compendium, the
+  Gallery, the Library and the Create page the typed text is the strong ink.
 
 ## RESUME PLAN (SEARCH 4's, current at its latest push; it supersedes SEARCH 3's below)
 
 1. Read COMMON (five files on the chair's record), the two start files, the chair's file's AA entries naming SEARCH, the
    chair's rulings in this STATE, then this note. Stand at the lane's tip; `npm ci`.
-2. NEXT, IN ORDER: (i) the chair's word on the contrast of the search field's temporary text (the proposed cure, a look
-   line `.lk-search::placeholder { color: var(--_ink-secondary); opacity: 1; }` in `src/styles/organicDevices.css`, not the
-   search's file; build only on the word). (ii) S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
+2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
    person and the person drawn by the name alone (`House`'s holder `.lk-houses-at`; a person's root `section.lk-people-person`),
    red first, a plant; the first paint before (`e411cb4ce`'s parent tree) and after (`npm run build`, then `VERIFY_DIST=1` on
    `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; a rise of RAW bytes is a STOP, a move of the
