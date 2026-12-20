@@ -60,7 +60,7 @@ describe('"Add an institution": the field', () => {
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(10));
     expect(container.querySelectorAll('.tp-find input').length).toBe(1);
     expect(container.querySelector('.tp-list').firstElementChild.classList.contains('tp-find')).toBe(true);
-    expect(container.querySelector('.tp-find__label').textContent).toBe('Find an institution');
+    expect(container.querySelector('.tp-find__label').textContent).toBe('Search institutions');
     expect(field(container).getAttribute('placeholder')).toBe('Search institutions, e.g. blacksmith');
     type(container, 'blacksmith');
     expect(names(container).length).toBeGreaterThan(0);
@@ -96,7 +96,7 @@ describe('"Add a trade good": the field', () => {
   test('its label printed, its temporary text; the example finds a row', async () => {
     const { container } = draw(forge(), 'trade');
     await waitFor(() => expect(rows(container).length).toBeGreaterThan(3));
-    expect(container.querySelector('.tp-find__label').textContent).toBe('Find a trade good');
+    expect(container.querySelector('.tp-find__label').textContent).toBe('Search trade goods');
     expect(field(container).getAttribute('placeholder')).toBe('Search trade goods, e.g. salt');
     type(container, 'salt');
     expect(names(container).length).toBeGreaterThan(0);
