@@ -74,3 +74,19 @@ by itself; the next chair rules on each step.
    moves. THE ONE LIST FOR THE OWNER'S ONE SIGNING has grown (AA-7 point 11). Five builders are at work and one waits
    (AA-7 point 13). NEXT is AA-7 point 14.
 
+13. AT AA-8 (written 04:38 UTC on 2026-12-20): THE TOWN MERGE IS PUSHED, so THE TOWN EDITOR IS IN THE COMBINED COPY
+   (`lane/fifth-join-2026-12-13`, the sha in AA-8 point 2); its three trees equal the chair's trials, and its one
+   security run found nothing new (three reds, each known or ruled, each on the one list). Its sha went to four
+   builders with its ancestors, each merge tried first by the chair (AA-8 point 3): two have merged and their trees
+   equal the trials; the spelling's merge has ONE meeting, ruled. THE TOWN EDITOR'S SECOND ROUND has its start file
+   (`prompts/START-TOWN-SECOND-1.txt`): one seat on a new lane measures two red case files first, then builds the
+   search fields, "Add a person" in the owner's order and the die, and measures last who an institution backs. ONE
+   CORRECTION OF THE CHAIR'S OWN stands in AA-8 point 9 (c): a trait left empty stays blank, by the owner's word of
+   2026-12-19. THE SEARCH's fade and its plain results are read and stand; a third seat lifts the powers' row and
+   takes away the Services page's own field (AA-8 point 6). A RULE LEARNED THERE: a message sent with no priority
+   waits for the end of a builder's turn. THE PAPER's cure of the strip above the docked row stands but reaches one
+   browser engine alone, and the owner's phone has none: its second half waits for the later merge (AA-8 point 7). THE
+   WALK that measures nothing is ruled (AA-8 point 5 (d)) and is built after the later merge. MIGRATION 225 is still
+   not final. THE ONE LIST has grown (AA-8 point 10). Eight seats, a ninth to come (AA-8 point 12). NEXT is AA-8 point
+   13.
+

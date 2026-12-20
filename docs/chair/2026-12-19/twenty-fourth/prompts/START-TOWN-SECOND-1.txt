@@ -1,0 +1,130 @@
+TOWN SECOND 1's START FILE (a builder of the twenty-fourth chair: the town editor's second round, look work and a
+small new piece, on the fast track; the text of point 5 of its seating message after the words that open it; written
+04:34 UTC on 2026-12-20)
+
+WHY YOU ARE SEATED. The town editor (the owner's order of 2026-12-18 and 2026-12-19: on a canon settlement a maker
+adds or removes institutions, crises, trade goods and people, through adding pages and a person's page) joined the
+combined copy at the town merge. On 2026-12-20 the owner spoke on it again. THE OWNER'S WORDS STAND LETTER FOR LETTER,
+EACH WITH THE CHAIR'S READING, IN AA-7 POINT 5 of the chair's file
+(`docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on the chair's record): (a) the search fields,
+called (TP-S) here; (b) the order of "Add a person", (TP-P); (h) the die, (TD); (g) who an institution backs, (TB).
+READ THAT POINT WHOLE, AND THE CHAIR'S NEWEST ENTRY: they bind you. YOU MEASURE TWO THINGS FIRST, YOU BUILD (TP-S),
+(TP-P), (TD) AND FOUR SMALL FAULTS, AND YOU MEASURE (TB) LAST. NOTHING BESIDE THEM. The owner's rule, to this chair on
+2026-12-19: "Build nothing I did not ask for: where my order leaves a gap, close it with the smallest thing and tell
+me in one line." Where this file leaves a gap, the smallest thing closes it, and you name it FOR STRIKING in STATE and
+in your message.
+
+ONE CORRECTION OF THE CHAIR'S OWN, NEWER THAN AA-7: the fourth of the chair's five refinements of (TP-P) said that the
+town fills a trait left empty. THAT WAS WRONG AND IS WITHDRAWN. The owner's word of about 16:58 UTC on 2026-12-19 (the
+twenty-third chair's file, entry Z-31 point 12; built as (PB) on the town pages' lane) stands: "anything not filled in
+are simply blank". A trait left empty stays blank and prints nothing, as built today.
+
+YOUR LANE is `lane/town-second-2026-12-20`, new, made from the combined copy of the site at the tip your seating
+message names (the town merge with its STATE). YOURS: the files under `src/components/townPages/` (the adding page, a
+person's page, their sheet), `src/copy/townPages.js`, a file under `src/domain/townEdit/` only where a step below
+names it, the die's own drawing and its sheet, the town pages' cases, your STATE
+(`docs/chair/2026-12-19/twenty-fourth/town-second/STATE.md`), and, in `src/components/new/tabs/NPCsTab.jsx` and
+`src/components/new/tabs/HistoryTab.jsx`, THE ROLLING CONTROL'S OWN LINES ALONE. NOT YOURS: the search's files (you
+read its table, its matcher and its field; you change none of them: if the field or the matcher cannot be used as it
+is, STOP and send two smallest ways); `src/components/new/tabs/InstitutionsTab.jsx` (two other lanes are in it);
+everything under `supabase/`; every file under `tests/security/` except a NEW case that a step below orders; the
+paintings; a town's own prose; every other lane.
+
+READ FIRST, each by its RESUME PLAN and its CHOICES: the town lanes' STATE files on your own tree
+(`docs/chair/2026-12-19/town-chair/town-pages/STATE.md`; `docs/chair/2026-12-18/twenty-third/town-house/STATE.md`,
+`town-people/STATE.md` and `town-weight/STATE.md` beside it); the merger's STATE
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`), its sections on the town merge and "FOR THE LIST TO FIX
+AFTERWARDS"; then the files you change.
+
+STEP 0, THE SEARCH JOINS YOUR LANE, pushed alone: one plain merge of `lane/search-words-2026-12-19` AT THE SHA
+`fa5a342b435534b360e58d67730cb85ba01298ea` (never its tip by name: another builder writes there). Why: (TP-S) uses the
+search's own table of common words, its matcher and its field's look, which the combined copy does not hold yet; the
+chair has read that lane whole to that sha. BEFORE THE MERGE, `git merge-base --all HEAD
+fa5a342b435534b360e58d67730cb85ba01298ea` must print exactly one line, `c8a56b8eba371f1ec128360069815f864297a644`; if
+it prints anything else your clone is short of history: `git fetch --unshallow origin`, and begin again. By the
+chair's own trial no file meets. Push the merge alone, before any other commit, and send the chair one line: its sha
+and the merged tree's (`git rev-parse HEAD^{tree}`). The chair checks that tree against its own trial; go on with STEP
+1 meanwhile, and if the chair says the trees differ, STOP.
+
+STEP 1, TWO MEASURES BEFORE ANYTHING IS BUILT; one message to the chair with both; then GO ON without waiting (the
+chair's word reaches you when your turn ends and corrects by message).
+(M-SEAM) `tests/domain/townEdit/weightSeam.test.js`: two cases, green before the weight's step of the town merge and
+red after it (line 72: the delta holds no weighed add of the institution's own power; line 101: 18 expected, 20
+received). The seam (`src/domain/townEdit/weightSeam.js`) was written against the weight's first rule; the weight as
+merged is the later one (`townWeight.js`; the rulings stand in the weight's STATE). For each case: what the seam hands
+the rule, what the rule as merged answers, and which of the three is wrong by the weight's STATE: the seam, the case,
+or the rule.
+(M-MARK) `tests/ui/townPagesTradeMark.test.jsx`: two cases, red alike before and after the weight's step (a null where
+the Trade Profile is looked for, lines 76 and 91; the pages' STATE calls the case not steady). Why the Trade Profile
+is not found: the page not drawn for that maker, a lazy part not awaited, a fold shut. And whether the built page is
+at fault: look for the plus in a browser, on the sample town, as a maker.
+THE RULE FOR BOTH. The case is at fault and the product right: re-aim the case with a note that says why, never weaken
+it, in its own commit. The product is at fault: cure it, red first, in its own commit. Neither, or a cure would move a
+town's power or income on any stored golden: STOP that one and send two smallest ways.
+
+STEP 2, (TP-S), THE SEARCH FIELDS: on "Add an institution" and on "Add a trade good" (the kinds `institution` and
+`trade` of `TownAddingPage.jsx`), ONE field at the head of the page's list, in the look of the dossier's own search
+field. Its label says what it searches, in two or three words, sentence case: propose it, FOR STRIKING. Typing narrows
+the list, and what is left stands in the search's own order of relevance: (1) by the name a row prints; (2) by the
+common words a person at the table would type, through the search's own table and its one matcher ("forger" finds the
+scriveners); (3) an institution also by the services it brings, from the catalogue's own list. With nothing typed the
+page is as it is today. THE FIELD CHANGES WHAT IS LISTED, NEVER WHAT MAY BE ADDED: a row that a rule of fit refuses is
+still refused and still says why. Nothing found: one line in the page's own voice; propose it, FOR STRIKING. The rows
+the search's table holds back from common words are held back here too; a case proves that the field finds them by
+their own name alone and names none of them in its title. "Add a crisis" gets no field, and no page adds a service
+(the chair's closings, told to the owner FOR STRIKING). On a phone the field is finger-sized.
+
+STEP 3, (TP-P), "ADD A PERSON" IN THE OWNER'S ORDER (the new person's form of `TownPersonPage.jsx`). Today's form asks
+the role, then the institution, then the name. THE OWNER'S ORDER: (1) THE NAME, typed or rolled (the die of STEP 4
+stands beside it); the door's own limit on a typed name stays. (2) THE AFFILIATION: a pick, never typed;
+"Unaffiliated" first, then the town's institutions, grouped as the Institutions page groups them. (3) THE ROLE,
+filtered to the institution picked, and filtering further as one types; a role that is held shows its holder and
+cannot be picked twice, IF the form or the door already knows who holds it (measure; if neither knows, say so and
+build nothing for it); the maker may type a role of their own, as today's form already lets them ((PT) of the pages'
+STATE): what a typed role does to rank and power stays as built, and one line under the field says it truly. (4) THE
+PERSONALITY TRAITS, in the order the person's page prints them: each picked, typed or rolled; A TRAIT LEFT EMPTY STAYS
+BLANK. Everything but the affiliation may be typed. THE DOOR IS NOT WIDENED: every change still passes through the one
+door (`src/domain/townEdit/door.js`) with its limits and its kinds; if the order needs a kind or a limit the door does
+not hold, STOP and send what the door takes, with two smallest ways. THE READERS: what a shared page or a player's
+page is sent of a person changes by nothing; the four security cases of the town pages (`townPagesOneDoor`,
+`townPagesPersonOneDoor`, `townPagesConnectionsReaders.pglite`, `townPagesSecretLineReaders.pglite`) stay green AND
+UNTOUCHED. Run them by name before and after and say the counts.
+
+STEP 4, (TD), THE DIE. The control that rolls again (today: the button "Reroll" under each of seven parts of a
+person's page; "Reroll" on the People page, `NPCsTab.jsx`; "Regenerate" on the History page, `HistoryTab.jsx`; look
+for any other on a settlement's page and name it) becomes THE OUTLINE OF A DIE: drawn by hand as the quill is drawn
+(read how the quill is drawn and held, its part and its sheet, and do as it does: one drawing in the page's ink, no
+fill, no box, no rounded tile behind it), standing IN THE SAME ROW AS THE NAME OR THE HEAD of what it rolls. Its
+spoken name (what a screen reader says and what shows on pointing) is the house word with the thing: "Regenerate
+name", "Regenerate temperament", and so on. A press does exactly what the button does today. On a phone its target is
+finger-sized (44 px). The word "Reroll" is printed nowhere after this. In `NPCsTab.jsx` and `HistoryTab.jsx` change
+the control's own lines and nothing else, IN ONE COMMIT OF THEIR OWN, and name the lines in your message: two other
+lanes have changed those files.
+
+STEP 5, FOUR SMALL FAULTS OF THE PAGES, named to the owner with their pictures (AA-7 point 5 (i)): (T1) each adding
+page's title stands on a pale, straight-edged band: the title stands on the page's own paper, as every page's title
+does; (T2) a small triangle on a row says nothing: measure what it is; it goes, or it says what it does (FOR
+STRIKING); (T3) at a desk's width the lists use the left half of the sheet: they use the sheet's width as the
+dossier's own lists do; (T6) the crises' names stand in title case: sentence case, as the page's other labels. (T4) is
+the spelling builder's; (T5) and "Reroll" are cured by STEPS 3 and 4.
+
+STEP 6, LAST, A MEASURE, NOTHING BUILT, BY MESSAGE ALONE: (TB) of AA-7 point 5 (g). (1) Why the editor of an
+institution's "Backs" line (it exists in `InstitutionsTab.jsx`) shows on no page today: the switch that arms it, and
+what today's Edit mode sets. (2) Whether the Power page follows a maker's change (`src/domain/dossier/powerSupport.js`
+and what reads it). (3) What a shared copy and a player's page are sent of a maker's choice, on each road: read it
+from the code and from one fixture; THIS PART GOES BY MESSAGE ALONE, and nothing of it into a pushed file. (4) The
+smallest build, as AA-7 plans it. Then end your turn.
+
+THE PROOF OF EACH STEP. Each case red first, with a plant (the file's sha256 equal after). The town pages' cases by
+name before and after, with their counts. No case is deleted, skipped, weakened or quarantined; no ceiling is raised;
+no golden, snapshot, stored picture or stored figure is re-recorded: where a step would need one of those, STOP and
+send it. THE FIRST PAINT DOES NOT RISE (the town pages ride their own lazy part): measure it before and after each
+step that adds code; by one byte, a STOP with both figures. PICTURES, old beside new, at 390 and at 1440, device scale
+2: each adding page with a word typed; "Add a person" at each of its four steps; a person's page with its dice; the
+People page and the History page with the die. Each picture is of the page as your lane builds it: say with it what is
+not yet on the combined copy.
+
+HOW YOU PUSH. One commit a unit; one push a step, with STATE and its RESUME PLAN current; after each push ONE line to
+the chair (the push's sha, the cases, each choice FOR STRIKING), and go on in the same turn. A message that asks the
+chair's word (a STOP) ends your turn. THE OWNER READS ON A PHONE AND STRIKES WHAT IS NOT WANTED: every word you print
+on a page is plain, short, in sentence case and in British spelling, and you list each new word in your message.

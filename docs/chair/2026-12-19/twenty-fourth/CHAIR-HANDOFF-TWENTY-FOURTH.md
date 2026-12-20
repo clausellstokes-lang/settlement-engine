@@ -1016,3 +1016,218 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     - (k) THE ONE LIST of point 11 put before the owner, old beside new.
     - (l) THEN THE ONE PASS of look and language (Z-11 point 4); then N-145.
 
+- **AA-8 THE TOWN MERGE IS PUSHED AND ITS TREES EQUAL THE CHAIR'S TRIALS; ITS SHA WENT TO FOUR BUILDERS WITH ITS
+  ANCESTORS AND THE CHAIR'S TRIAL OF EACH; THE THIRD AGREEMENT ROW READ AND STANDING, ITS GUARD WIDENED AFTER THE
+  CHAIR'S OWN SCAN; THE WALK'S MEASURE RULED; THE SEARCH'S FADE AND ITS PLAIN RESULTS READ AND STANDING, SEARCH 3
+  SEATED; THE PAPER'S STRIP AND ITS CENSUS ROWS RULED; THE TOWN EDITOR'S SECOND ROUND HAS ITS START FILE; ONE
+  CORRECTION OF THE CHAIR'S OWN (written 04:38 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `ad043c21972724a04b791d6106edc62754d1c606` (AA-7) at 04:03 UTC on 2026-12-20. READ
+    THIS ENTRY FIRST, THEN AA-7.
+  - 2. THE TOWN MERGE IS PUSHED. The combined copy, `lane/fifth-join-2026-12-13`, stands at
+    `9ba59548ee643c7d70ff034a61b32255bb25b89f` (about 04:14 UTC), upon merge 21
+    (`c8a56b8eba371f1ec128360069815f864297a644`): three steps and a STATE. THE TOWN EDITOR IS IN THE COMBINED COPY.
+    - (a) THE STEPS: the house, `e62b7c84afd93c7313d93fa4c4fe69057c011a3e`; the pages,
+      `4a37d8e982f0f916dcb099fa06a5d3a70409e361` (two meetings, settled by the chair's lines with both sides kept: the
+      head of the function of `OutputContainer.jsx` and one line of `DossierRail.jsx`); the weight,
+      `afa7f4c78a4a6974bdfbd506ed356b62dc6aa73e`. THE THREE TREES EQUAL THE CHAIR'S TRIALS, made on full history.
+    - (b) ITS ONE SECURITY RUN, in three parts, one at a time, 02:10 to 03:55 UTC: 292 files, 3,616 cases, 3,612
+      green, 1 skipped, 3 red, EACH KNOWN OR RULED: `tests/security/playerFilesAtRest.test.js` (its census's count,
+      known before this chair); `tests/security/houseDescReadCensus.test.js` (its pinned total, known; the town merge
+      adds one reader more); `tests/security/ledgerLeakCriminalIncome.test.js` (LL-12's stored figure, AA-7 point 2).
+      All three stand on the one list (point 10). THE GUARDED PATHS against merge 21: exactly six files, all under
+      `tests/security`: one census row each in two census cases, and four new case files of the town pages (the one
+      door, a person's one door, the connections' readers, the secret line's readers).
+    - (c) THE TOWN LANES' OWN CASES outside `tests/security`: 52 case files, 430 cases, 426 green, 4 red in two files.
+      `tests/domain/townEdit/weightSeam.test.js`: 2 red, green before the weight's step and red after it (at its line
+      72 no weighed add of the institution's own power; at its line 101, 18 expected and 20 received).
+      `tests/ui/townPagesTradeMark.test.jsx`: 2 red, alike before and after the weight's step (a null where the Trade
+      Profile is looked for, at its lines 76 and 91). RULED at 04:05 UTC: THE FAST TRACK HOLDS. Neither is cured in
+      the merge and no case is changed; both go by name on the list to fix afterwards, and both are MEASURED FIRST by
+      the town editor's second seat (point 9).
+    - (d) `npm run lint` exit 0 and `npm run build` exit 0, by the merger's STATE. THE FIRST PAINT: 1,348,683 raw
+      bytes at merge 21 and 1,348,829 at the town merge: 146 MORE, for the one list (it replaces the smaller figure
+      noted for the weight's step alone). The golden master's 50 rows of the weight's step were not run and nothing
+      was re-recorded; they stand on the one list since AA-7.
+    - (e) THE MERGER (FIFTH JOIN 19) waits. By its own word its context is not past two thirds: IT TAKES THE LATER
+      MERGE.
+  - 3. THE TOWN MERGE'S SHA WENT TO FOUR BUILDERS at 04:20 UTC, each WITH ITS ANCESTORS (AA-6 point 3 (c)) and after
+    the chair's own trial of that merge on full history.
+    - (a) `lane/edit-tabs-2026-12-18`: TWO ancestors, `850f548f0e78cbef43a2d567f19f2dea3e3d03e0` and
+      `d42f91851b3c8c027862cbe4540d9159d66ca3f0`; no file meets. MERGED by EDIT TABS 10 and pushed alone at
+      `89a8be01dca23b1cd79a60cea90c7d354ad49865` (04:26 UTC). ITS TREE EQUALS THE CHAIR'S TRIAL.
+    - (b) `lane/cures-after-2026-12-17`: one ancestor, merge 21; no file meets. MERGED by CURES AFTER 20 and pushed
+      alone at `af8b6998fd64fcece8a290c9a7e97e40d74279fa` (04:25 UTC). ITS TREE EQUALS THE CHAIR'S TRIAL.
+    - (c) `lane/fixes-2-2026-12-19` (the spelling): one ancestor, merge 21; ONE MEETING, in
+      `src/components/new/tabs/InstitutionsTab.jsx`, where each side added import lines at the file's end. RULED: both
+      are kept, the town merge's lines first. Sent to SPELLING 3 with the ruling; its merge follows its current unit,
+      and the chair checks its tree.
+    - (d) `lane/search-words-2026-12-19`: one ancestor, merge 21; no file meets. It is SEARCH 3's third step (point 6
+      (h)).
+    - (e) NOT YET UPON THE TOWN MERGE: the paper's lane and the fixes' lane. Both stand upon merge 21 and join at the
+      later merge.
+  - 4. THE AGREEMENT ROWS (EDIT TABS 10), SECURITY CLASS, by label alone (AA-7 point 6).
+    - (a) UNIT 1, "the third agreement row of a finding sent by message, cured under the line rule's guarantee":
+      pushed at `19acc23dd622361e822d0bbf102b3d95effdcc7c`, one commit, red first, three plants, the lane's hook
+      passed. READ WHOLE BY THE CHAIR at about 04:15 UTC: IT STANDS, and the one more wording of AA-7 point 6 (f)
+      stands with it as the row's own. THE GUARANTEE OF AA-7 POINT 6 (c) READS AS IT DID.
+    - (b) UNIT 2, "a guard of a measure sent by message", test only: pushed at
+      `348c9783fdc68e3a3f672d8a5c36a3cd83cc25c2`. READ WHOLE: sound, BUT THE CHAIR'S OWN SCAN OF THE TREE FOUND ITS
+      NET NARROWER THAN ITS CLAIM. Nothing that the net missed fails today. ORDERED at 04:17 UTC: the net widened,
+      test only. PUSHED at `9bbd5891b06ad6901a9f6f11646ca0300f4a88ea` (04:23 UTC), READ WHOLE: IT STANDS (its case 4
+      of 4 green; its plant red in the new arm alone; the hook's gates passed). One figure of EDIT TABS 9's measure
+      could not be made again, its script being lost; the wider net covers more than that figure counted, and the
+      chair accepts the answer.
+    - (c) UNIT 3 is the merge of point 3 (a). It now runs units 1 and 2 by name on the merged tree. UNIT 4 follows: a
+      measure by message alone, which gained one row by the chair's word.
+    - (d) MIGRATION 225 WAS WRITTEN AGAIN by unit 1 (it is generated). IT IS APPLIED NOWHERE, and unit 4's ruling may
+      change it once more. The owner is told when it is final.
+  - 5. THE LIST TO FIX AFTERWARDS (the cures-after lane).
+    - (a) CURES AFTER 20 SEATED at 04:03 UTC on `lane/cures-after-2026-12-17` at
+      `383f6e7328e74d6648bfc2f9d64040bf62a107aa`; its seat is filed with this entry. STEP A: the two small things of
+      AA-7 point 8 (d), and R4. STEP B: the walk's measure. STEP C on the chair's message.
+    - (b) STEP A PUSHED at `feb9418f5dcff7604c65bbd729b7d32e720b6e94`, three commits, READ WHOLE BY THE CHAIR: IT
+      STANDS. At `533f041180e7b0b1b81f2a25832931404eaefd26`, in `tests/ui/sectionListLive.test.jsx`, the re-aim's note
+      moved to R5 and R9's arm with actions hands a standing action; R9 stayed green. At
+      `66ddddc8ee3ce7d409c0a16f4cfa32946529eeef` the `war` row's comment names AA-7 point 8 (d). At
+      `b91cf167b7330f4ad078ffc3ebfe5adf1a11c7d2`, R4: `src/domain/coherence/pageCensusFindings.js` reads the status
+      row as one drawn line, in either spelling; red first, its plant made again, a positive control.
+    - (c) STEP B, THE WALK'S MEASURE (`tests/components/dossierPhoneFloorAllViews.test.jsx`), nothing built. WHY IT
+      MEASURES NOTHING: the walk finds its lines, but since the look moved the sizes into style sheets, the test's
+      page gives every computed size as a keyword and not as a number, and the walk drops each such line; so no view
+      gives a measured line. WHY 19 VIEWS AND NOT 20: the view "Notes/Chronicle" left a public dossier that has no
+      entries, by the owner's order of 2026-12-16 (`bb91aad1c13821b927ed1195f0d85023b18fa674`), and the walk's record
+      has none. Both stored lists hold 20 keys, last recorded on 2026-12-05. The floors themselves are held by style
+      sheet elsewhere (`tests/design/routeSheetFloors.test.js`).
+    - (d) RULED at 04:20 UTC, TO BE BUILT AFTER THE LATER MERGE, letter for letter in its STATE. (W1) The walk's
+      record gains chronicle entries, so the Chronicle view stands and 20 views are visited; the floor of 20 views is
+      not lowered. (W2) The walk keeps its arm of structure; its arm of sizes goes to ONE browser case, at 390 and at
+      1440, that reads true computed sizes and holds the floors themselves (12 px on a phone, 14 px on a desk): a line
+      under a floor is red by view and selector, and no count is stored. (W3) THE STORED COUNTS' RETIREMENT goes by
+      name on the one list (point 10).
+    - (e) A FIND OF ITS OWN: the eight grid cases of `pageCensus.walker.test.jsx` are red, each expecting the finding
+      P17 and receiving none, on the base too. RULED by a closed rule: measure what P17 reads and which commit changed
+      it; if the product was cured, the cases are re-aimed with that commit named and a positive control; if the
+      finding went blind, its reader is cured, red first; if neither, a STOP with two ways.
+    - (f) STEP C ORDERED with the town merge's sha: the merge (point 3 (b)); then its rows 4, 5 and 8, R6, the files
+      the town merge added to them, and (e). One push, one message.
+    - (g) NEW ON THE LIST by this entry: the two red case files of point 2 (c); (R3b) and (R3c) of point 7 (b).
+  - 6. THE SEARCH (the search's lane; security class by its guarantee).
+    - (a) SEARCH 2's ONE PUSH is the lane's tip, `fa5a342b435534b360e58d67730cb85ba01298ea`: two commits upon its
+      merge of merge 21 (`a5c2d6c9e7615c9870a6e068f48e23f8734a8249`). READ WHOLE BY THE CHAIR at about 04:00 UTC: BOTH
+      STAND.
+    - (b) (SF), `efc743596ebeec821b429c607db24f0700ae50c7`: THE TABS FADE WHILE RESULTS SHOW (the owner's word of
+      about 01:53 UTC, AA-6). One rule of the sheet (`src/styles/organicChrome.css`): while the results' region
+      stands, the two rows of tabs are unseen, out of the focus order and out of reading, their room closed, faded
+      over a fifth of a second (at once under reduced motion); they are back at once when the results leave. No script
+      of the product is touched. Cases, red first, with a plant: `tests/ui/searchTabsFade.test.jsx` (10) and
+      `e2e/search-tabs-fade.spec.js` (4: at 1440 and at 390, with and without reduced motion).
+    - (c) (SB1), `895263a030908f6c7bfc3c6af5be319a5c37e9c2`: THE RESULTS WITHOUT BOXES (the owner's word of about
+      02:08 UTC, AA-6), for FIVE kinds: a service, a neighbour, a tie, a conflict, a resource chain. Each found thing
+      is drawn BY ITS OWN PAGE'S ENTRY, imported and never copied (five entries exported by one word each; three
+      functions lifted, one for a page, called by the page and by the search), with the page's own hairline between
+      found things. Four kinds already drew as their pages do: an event, a tension, a tradition, a hook.
+    - (d) THE READERS' GUARANTEE, which may be said: EVERY RESULT PRINTS, LETTER FOR LETTER, WHAT ITS PAGE'S OWN ENTRY
+      PRINTS FOR THAT READER; WHERE A PAGE DRAWS NONE FOR A READER, NONE IS FOUND. Its case:
+      `tests/security/searchResultsAsPage.test.jsx`, 15 cases (five kinds by three readers: the maker, a gallery
+      visitor, the maker's player view), red first 12 of 15, cured 15 of 15, its plant red. The look's case:
+      `e2e/search-results-as-page.spec.js` (2). THE FIRST PAINT DOES NOT RISE (1,325,720 raw bytes before and after,
+      on its lane). Nothing of it is for the owner's signing.
+    - (e) ITS CHOICES stand in its STATE under "SEARCH 2's CHOICES", FOR STRIKING. The chair told the owner those that
+      change what is seen; none is struck.
+    - (f) ITS STOP: the Power page draws a power's row inline and has no entry to import. RULED at 04:00 UTC: LIFT IT,
+      as one exported component of the page's own file, the Power page drawn pixel for pixel as before.
+    - (g) (SO), THE ONE SEARCH (the owner's word of about 02:22 UTC, AA-6 point 6), WAS NOT BUILT by SEARCH 2: the
+      chair's message of 02:23 UTC reached it only at 03:58 UTC. THE LESSON, A RULE FROM NOW: A MESSAGE SENT WITH NO
+      PRIORITY WAITS FOR THE END OF THE BUILDER'S TURN. What must be built in the running turn is sent to join that
+      turn.
+    - (h) SEARCH 2 CLOSED at its line (its context past two thirds). SEARCH 3 SEATED at 04:12 UTC on the lane at
+      `fa5a342b435534b360e58d67730cb85ba01298ea`; its seat is filed with this entry. STEP 1: the powers' row lifted
+      and drawn in the results as its page draws it (the guarantee gains the power kind; the Power page equal pixel
+      for pixel; the first paint not to rise). STEP 2, (SO) part one: the Services page's own search field goes, the
+      guarantee's service side re-aimed and never weakened. One push, one message. STEP 3, on the chair's message
+      (sent at 04:20 UTC with point 3 (d)): the merge of the town merge; then houses and people drawn as their pages
+      draw them; then the People page's filter goes.
+    - (i) SHOWN TO THE OWNER at about 04:07 UTC: two pictures, old beside new, at a phone's width: the results without
+      boxes. Said first: they are taken on the search's own lane, not on the combined copy.
+  - 7. THE PAPER (PAPER 9, the same seat; its units (8) and (9) were given by message at about 04:02 UTC).
+    - (a) UNIT (8), item R3, THE STRIP ABOVE THE DOCKED "JUMP TO" ROW: pushed at
+      `20eeab5945c5513487b2a1246cb44962bea64947`. READ WHOLE BY THE CHAIR: IT STANDS. One block in
+      `src/styles/siteWash.css`: while the row is held at its dock, and only then, the row's own paper runs on 10 px
+      upward under the site's header. At rest not one pixel moves (as it measured: crops equal at 390, 768 and 1024).
+      One case in `tests/build/paperEdge.test.js`, red first, four plants.
+    - (b) ITS LIMIT, THE CHAIR'S OWN FINDING: the rule rests on a query that one browser engine alone holds today. THE
+      OWNER'S PHONE HAS NONE, so there the strip stays as it was. A cure for every browser needs a mark on the row,
+      set by the section list's own script, and that file is another lane's until the later merge: ON THE LIST TO FIX
+      AFTERWARDS as (R3b). A second place it measured and did not build, the window's top 4 px under the header's own
+      top edge, goes on the list as (R3c). The owner is told in one line.
+    - (c) UNIT (9), the census's rows vi-1 to vi-19 (AA-7 point 9 (e)), A MEASURE: pushed at
+      `27ce5fb55da373d0d188ca3228b2a46b76143748`, its table in its STATE. RULED ROW BY ROW at 04:33 UTC. Sixteen rows
+      are grounds that fill the window edge to edge at 390 and at 1440, at rest and at the page's end: NOT A FIX. Row
+      vi-2 is no paper at all (a drawing of rings): NOT A FIX. ROW vi-5 IS A FIX, AT A PHONE'S WIDTH ALONE: on a
+      gallery visit the painted panel meets the page's paper along a straight top and two straight sides.
+    - (d) UNIT (10) ORDERED. First a measure: which commit made the panel a box at a phone's width, and whether an
+      order of the owner's stands behind the box; if one does, a STOP. Else the panel's top and its sides take the
+      paper's own wandering edge, worn as a mask, at those widths alone; the painting's file is not touched; above
+      those widths not one declaration and not one pixel moves. One commit, one push, pictures old beside new at 390.
+    - (e) ITS MESSAGES DO NOT REACH THE CHAIR (none since unit (7)). The chair reads its lane's STATE instead and has
+      asked it why.
+  - 8. THE SPELLING (SPELLING 3). Its (K), the section and page labels: pushed at
+    `26887ec1eeba1992c0fdc2c1b73a1b1f4946663e`. READ WHOLE BY THE CHAIR at about 04:00 UTC: IT STANDS. It is print
+    alone: the curation's list (`CurateMode.jsx`) and the printed dossier (`src/pdf/SettlementPDF.jsx` and two of its
+    sections) print the British word where the stored word is American; the stored word, the keys and the comparisons
+    are not touched. A new case, `tests/copy/sectionLabelsBritish.test.jsx`; one case of the printed dossier re-aimed
+    to the British word. ITS ORDER FROM HERE: its merge of the town merge (point 3 (c)); its sweep of the town
+    editor's words, "Defense" on "Add an institution" among them; then (E) and (D), brought as ONE STOP before either
+    is built.
+  - 9. THE TOWN EDITOR'S SECOND ROUND (AA-7 point 5 and point 14 (b), (c)).
+    - (a) ITS START FILE IS FILED WITH THIS ENTRY: `prompts/START-TOWN-SECOND-1.txt`. ONE SEAT, TOWN SECOND 1, on a
+      NEW lane, `lane/town-second-2026-12-20`, made at the town merge's tip. It is seated after this entry's push; its
+      seat is filed with the next entry.
+    - (b) ITS STEPS. 0: one plain merge of the search's lane at `fa5a342b435534b360e58d67730cb85ba01298ea`, pushed
+      alone, its tree checked by the chair (the adding pages' search uses the search's own table of common words, its
+      matcher and its field). 1: TWO MEASURES FIRST, the two red case files of point 2 (c), by a closed rule: the case
+      at fault, re-aimed with a note; the product at fault, cured red first; neither, or a stored golden would move, a
+      STOP with two ways. 2: (TP-S), the search fields on "Add an institution" and "Add a trade good". 3: (TP-P), "Add
+      a person" in the owner's order. 4: (TD), the die. 5: four small faults of the pages (T1, T2, T3, T6 of AA-7
+      point 5 (i)). 6, LAST: the measure of (TB), by message alone, nothing built.
+    - (c) ONE CORRECTION OF THE CHAIR'S OWN. Of the chair's five refinements of (TP-P) in AA-7 point 5 (b), THE FOURTH
+      IS WITHDRAWN where it said that the town fills what is left empty. The owner's word of about 16:58 UTC on
+      2026-12-19 stands against it (the twenty-third chair's file, entry Z-31 point 12): "anything not filled in are
+      simply blank". A TRAIT LEFT EMPTY STAYS BLANK, as built. The start file says so, and the owner is told in one
+      line.
+  - 10. THE ONE LIST FOR THE OWNER'S ONE SIGNING, as it now stands. Nothing on it is re-recorded or moved by a
+    builder.
+    - (a) to (f) of AA-7 point 11 stand: the weight's fifty keys; the golden master's 525 rows; the Privacy page's
+      pin; LL-12's stored figure; `organicSamples`; `proseCorpusBytes`.
+    - (g) THE FIRST PAINT'S RISE at the town merge: 146 raw bytes (point 2 (d)).
+    - (h) `tests/security/playerFilesAtRest.test.js`, its census's count;
+      `tests/security/houseDescReadCensus.test.js`, its pinned total (point 2 (b)).
+    - (i) WHEN (W2) IS BUILT: the retirement of the phone-floor walk's stored counts of sizes (point 5 (d)).
+    - (j) `aiMediaProvenance` is the paintings' and stays the owner's alone.
+  - 11. THE CHAIR'S OWN CHECKS in this stretch: the town merge's pushed trees against its trials, and the merger's
+    STATE read (point 2); a trial of the town merge into each of four lanes on full history, and two pushed merges
+    checked against them (point 3); a scan of the tree against a guard's claim (point 4 (b)); the pushes read whole
+    that points 4 to 8 name; a look in the open literature for which browsers hold the query of point 7 (b). THE CHAIR
+    RAN NO WHOLE GATE AND NO SECURITY RUN ITSELF in this stretch.
+  - 12. SEATS at this writing, of the ten allowed: EIGHT. At work: EDIT TABS 10, SPELLING 3, FIXES 7, CURES AFTER 20,
+    PAPER 9, SEARCH 3. Waiting: FIFTH JOIN 19 (for the later merge), CENSUS 2 (for the later merge's sha). TOWN SECOND
+    1 will be the ninth. CLOSED in this stretch: SEARCH 2. FILED with this entry under `seats/`:
+    `SEAT-CURES-AFTER-20.txt`, `SEAT-SEARCH-3.txt`; under `prompts/`: `START-TOWN-SECOND-1.txt`.
+  - 13. NEXT, in order.
+    - (a) TOWN SECOND 1 seated at the town merge's tip; its merge's tree checked; its two measures ruled.
+    - (b) EDIT TABS 10's cases on the merged tree read; its measure (unit 4) ruled; then the owner told that migration
+      225 is final, or what still moves it.
+    - (c) SEARCH 3's push READ WHOLE BY THE CHAIR FIRST (security class); the owner shown the powers' row old beside
+      new; its merge's tree checked.
+    - (d) SPELLING 3's merge checked against the chair's settled trial; its one STOP on (E) and (D) ruled.
+    - (e) CURES AFTER 20's push read; the P17 measure ruled.
+    - (f) PAPER 9's unit (10) read; the owner shown old beside new.
+    - (g) FIXES 7's pushes read; row (iv)-37's commit read by the chair itself.
+    - (h) THE LATER MERGE, upon the town merge, by FIFTH JOIN 19: the paper, the fixes, the spelling, the search, the
+      agreement rows, the list to fix afterwards and the town editor's second round; the meetings known: the
+      spelling's two import lines (point 3 (c)), and likely the People page and the Institutions page; ONE security
+      run before its push; then the owner's pictures from the combined copy, and the census's one take.
+    - (i) AFTER IT: the walk's cure (point 5 (d)); (R3b) and (R3c); the smallest build of (TB).
+    - (j) THE ONE LIST of point 10 put before the owner, old beside new.
+    - (k) THEN THE ONE PASS of look and language (Z-11 point 4); then N-145.
+
