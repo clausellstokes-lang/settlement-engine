@@ -114,10 +114,12 @@ const RENDERERS = Object.freeze({
   npc: {
     Component: Person, page: 'lk-people-page',
     props: (o, ctx) => {
-      const npc = ctx.page.people.groups.flatMap((g) => g.members).find((n) => entityIdFor('npc', n, n?.name) === o.id);
-      if (!npc) return null;
+      // the person the search found, from the reader's own copy (a player view's is the public projection), drawn only where
+      // the page draws that person
+      const drawn = ctx.page.people.groups.flatMap((g) => g.members).some((n) => entityIdFor('npc', n, n?.name) === o.id);
+      if (!drawn) return null;
       const { town, reader, names } = ctx.page.people;
-      return { npc, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
+      return { npc: o.raw, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
     },
   },
   // THE RESULTS WITHOUT BOXES (SB2): the Institutions page's own entry (InstitutionsTab.jsx :: House), found among the

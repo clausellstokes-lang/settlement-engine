@@ -285,7 +285,9 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     fireEvent.change(field, { target: { value: 'Mara Voss' } });
     const results = await findByRole('region', { name: 'Search results for Mara Voss' }, { timeout: 15000 });
     const card = results.querySelector('[data-search-object="npc"]');
-    fireEvent.click(within(card).getAllByRole('button')[0]); // open the person's card
+    // RE-AIMED (SEARCH 3, (SB2); the owner's word of about 02:08 UTC on 2026-12-20): a found person is the People page's own
+    // entry, a fold; it is opened by its fold, as the old card was by its button.
+    card.querySelectorAll('details').forEach((d) => { d.open = true; }); // open the person's card
     expect(card.textContent).toMatch(/Reeve/);
     // anchored: the line above proves the opened card's live text is read, so the absent secret cannot be vacuous
     expect(container.textContent).not.toMatch(/tithe ledger/);
