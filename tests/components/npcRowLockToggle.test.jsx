@@ -137,13 +137,14 @@ describe('NPCS — the section lock is gone and the Reroll stays', () => {
       useStore.setState({ locks });
       const { container, props } = mountNpcs();
       const words = controlWords(container);
-      // THE ANCHOR: the Reroll the section control used to wrap (its word "Reroll" and the head's case, E-70 point 7 (a))
-      expect(words).toContain('Reroll');
+      // THE ANCHOR: the Reroll the section control used to wrap (E-70 point 7 (a)); RE-AIMED (TOWN SECOND 3, STEP 4 (ii)): it is the
+      // die, a mark with no printed word, found by its spoken name
+      expect(words).toContain(NPC_REROLL);
       for (const retired of RETIRED_LOCK_WORDS) {
-        expectAbsentWithAnchor(words, retired, 'Reroll', `NPCs tab under ${JSON.stringify(locks)}`);
+        expectAbsentWithAnchor(words, retired, NPC_REROLL, `NPCs tab under ${JSON.stringify(locks)}`);
         expectAbsentWithAnchor(container.textContent, retired, 'key NPCs', `NPCs tab text under ${JSON.stringify(locks)}`);
       }
-      const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Reroll');
+      const reroll = [...container.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === NPC_REROLL);
       expect(reroll.disabled, `a stored ${JSON.stringify(locks)} still disarmed the Reroll`).toBe(false);
       fireEvent.click(reroll);
       expect(props.onRerollNPCs).toHaveBeenCalledTimes(1);
@@ -152,9 +153,12 @@ describe('NPCS — the section lock is gone and the Reroll stays', () => {
   });
 });
 
-// THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): its Reroll is the kit's verb, its words alone, and the
-// "↺" before them leaves with the look's law (no icon that is not a logo); the same control, the same press.
-const HISTORY_REROLL = 'Regenerate';
+// THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): its Reroll was the kit's verb, its words alone, and the
+// "↺" before them left with the look's law (no icon that is not a logo); the same control, the same press. RE-AIMED (TOWN SECOND 3,
+// STEP 4 (ii) and (iii); the owner's order of 03:29 UTC on 2026-12-20): each tab's Reroll is now the die, an outline with no printed
+// word, found by its spoken name.
+const HISTORY_REROLL = 'Regenerate history';
+const NPC_REROLL = 'Regenerate NPCs';
 
 describe('HISTORY — "Keep this history" is gone and the Reroll stays', () => {
   test('no lock control or sentence renders over a stored history lock', () => {
@@ -167,7 +171,7 @@ describe('HISTORY — "Keep this history" is gone and the Reroll stays', () => {
       expectAbsentWithAnchor(words, retired, HISTORY_REROLL, 'History tab controls');
       expectAbsentWithAnchor(container.textContent, retired, 'Testford', 'History tab text');
     }
-    const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === HISTORY_REROLL);
+    const reroll = [...container.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === HISTORY_REROLL);
     expect(reroll.disabled).toBe(false);
     fireEvent.click(reroll);
     expect(onReroll).toHaveBeenCalledTimes(1);
@@ -180,6 +184,7 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     const npcs = mountNpcs({ onRerollNPCs: null, canAuthorNpc: false });
     const npcText = npcs.container.textContent;
     expectAbsentWithAnchor(npcText, 'Reroll', 'key NPCs', 'NPCs tab without a reroll handler');
+    expect(controlWords(npcs.container), 'no die for a viewer who may not roll').not.toContain(NPC_REROLL);
     for (const retired of RETIRED_LOCK_WORDS) {
       expectAbsentWithAnchor(npcText, retired, 'key NPCs', 'NPCs tab lock copy without a reroll handler');
     }
@@ -187,6 +192,7 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     const history = render(<HistoryTab settlement={townOf(roster())} onReroll={null} />);
     const historyText = history.container.textContent;
     expectAbsentWithAnchor(historyText, HISTORY_REROLL, 'Testford', 'History tab without a reroll handler');
+    expect(controlWords(history.container), 'no die for a viewer who may not roll').not.toContain(HISTORY_REROLL);
     for (const retired of RETIRED_LOCK_WORDS) {
       expectAbsentWithAnchor(historyText, retired, 'Testford', 'History tab lock copy without a reroll handler');
     }

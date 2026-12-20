@@ -252,7 +252,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
         <div className="lk-people-head">
           <SectionHead pill={SECTION_HELP.npcs}>{`${npcs.length} Key NPCs`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
           {pinnedCount > 0 && <span className="lk-people-tally" title={TALLY_TITLE}><ClerksWord>{pinnedCount} pinned</ClerksWord></span>}
-          {onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}
+          {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
         </div>
         <div className="lk-people-search">
           <input className="lk-search" value={search} onChange={(e) => setSearch(e.target.value)}
@@ -282,3 +282,4 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
 export default React.memo(NPCsTab);
 import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 4: the plus and the adding pages' door; at the end of the file, so no cited line moves
+import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves

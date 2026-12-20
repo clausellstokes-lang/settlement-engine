@@ -6,17 +6,6 @@
  * spoken "Regenerate" and the part's heading; its press asks the part again, one step through the door, as the button "Reroll" did;
  * "Reroll" is printed nowhere on the page.
  */
-/**
- * "ADD A PERSON" IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20: "Add a person should
- * first start off with name, affiliation (as in institution with an unaffiliated option, no typing an entry), followed by
- * filtered to that institution role, then to personality traits. For everything other than affiliation they can optionally
- * type."; the twenty-fourth chair's R3 and R4 of 06:05 UTC). HELD: the sections stand Name, Affiliation, Role; the name's line
- * has the die in its row (an outline, no fill, spoken "Regenerate name"), and a press writes a name the town does not carry;
- * the affiliation is a pick alone, "Unaffiliated" first, then the standing houses grouped by their printed category; the role is
- * filtered to the house picked (its own face) and every role unaffiliated, and a change of house clears it; no explaining line
- * stands under the role; a role a person holds is offered as any other (the door takes a second holder: the domain case
- * below); after Add, Name, Affiliation and Role stand before the traits.
- */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 

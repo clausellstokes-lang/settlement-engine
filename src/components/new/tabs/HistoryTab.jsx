@@ -231,7 +231,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
       <SheetHead name={r.name} particulars={[`${age} years old`]}
         lines={historicalCharacter&&<p className="lk-head__line lk-i lk-history-character">"<HistoryMentions text={historicalCharacter}/>"</p>}
-        controls={onReroll && <Verb onAction={onReroll}>Regenerate</Verb>} />
+        controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>
@@ -269,3 +269,4 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 export default React.memo(HistoryTab);
 import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves
 import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
+import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
