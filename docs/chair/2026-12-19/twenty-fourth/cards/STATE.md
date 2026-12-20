@@ -31,7 +31,20 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    - EDIT MODE IN A BROWSER (ruling point 6): `e2e/edit-mode-verbs-in-the-box.spec.js` enters it through the dev
      server's store seam; walk Edit mode the same way. A state no browser reaches is a component case with the state
      forced, named in STATE as not walked.
-4. TOOLS (scratch, outside the repository; lost with the container, rebuilt in minutes): a browser config pointing the
+4. THE CHAIR'S RULING OF 07:21 UTC (by message, after this seat's close; it binds the successor): STEP 3 (a) and the pin
+   STAND; GO ON WITH (b). Three small things, EACH IN A COMMIT OF ITS OWN:
+   - (i) `tests/design/contrast.test.js` GAINS TWO ROWS (a strengthening): the alert's red ink (`RED`) on the paper,
+     and the question's danger ink (`swatch.danger`) on the paper.
+   - (ii) THE TWO FIELDS INSIDE THE DESTRUCTION QUESTION (`DestroySettlementControl.jsx`, "Type its exact name" and
+     "Cause (optional)", white boxes with a red border) take the house's own field form: a ruled line to write on, as
+     the Library's search field is drawn (no ground, no box, the keyboard ring kept); labels, spoken names, the
+     exact-name rule and every word unchanged. Red first by the computed style; a picture at 1440 old beside new; FOR
+     THE OWNER'S STRIKING. The same rule for any boxed field inside a later question or warning, each named in STATE.
+   - (iii) the comment above `.ms-ask` in `src/components/gallery/makerSharing.css` still speaks of a rule at its left:
+     make the comment true (a comment only).
+   NOTED, NOT OURS, CHANGE NOTHING: the second answer reads "Keep" (a blot) on two questions and a plain "Cancel" on
+   the third (the locked share's): wording and form for the one pass over the whole site.
+5. TOOLS (scratch, outside the repository; lost with the container, rebuilt in minutes): a browser config pointing the
    runner at `/opt/pw-browsers/chromium`, traces off, one worker; a dev server `npx vite --mode e2e --port 5173`; picture
    scripts that seed saves in localStorage, open the question, shoot at scale 2 and compare pixels above and below it.
 
