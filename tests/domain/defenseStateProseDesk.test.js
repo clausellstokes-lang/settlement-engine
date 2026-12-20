@@ -1636,7 +1636,7 @@ describe('DS-DEF-6 — the two lenses that may speak, bound to their producer', 
       expect(caps.map((c) => c.label), `${label}: the Medical Readiness row still renders`).toContain('Medical Readiness');
       expect(defenseSupportingProse(settlement, { seed: 'def6', audience: 'dm' }).logistics, `${label}: no logistics lens`).toBeNull();
       // The naval row exists exactly when the desk has a naval key, both ways.
-      const navalRow = caps.find((c) => c.label === 'Naval Defense') || null;
+      const navalRow = caps.find((c) => c.label === 'Naval Defence') || null;
       const navalKey = navalDefensePoolKey(inst.hasNavy === true, inst.hasPort === true, false);
       expect(Boolean(navalRow), `${label}: naval row presence`).toBe(navalKey !== null);
       if (navalRow) expect(navalKey).toBe(`Naval Defense: ${navalRow.status}`);

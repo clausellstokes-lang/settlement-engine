@@ -144,7 +144,7 @@ const CROSS_SETTLEMENT_ENTRIES = [
   ['Bidirectional Cascade', 'rename npc faction power propagates linked partner'],
   ['Delink Cleanup', 'removing link removes contacts conflicts'],
 ].map(([term, kw]) => ({
-  id: `xset-${slug(term)}`, term, category: 'Neighbors', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
+  id: `xset-${slug(term)}`, term, category: 'Neighbours', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
 }));
 
 // The Living World tab (aboutLiving.systems) — the premium living-simulation systems

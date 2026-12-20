@@ -1,0 +1,34 @@
+// SPELLING 4, group (G) of the count of print steps (rule (c) of the chair's ruling on the measure): the Compendium's
+// own words print British, the generated data rebuilt by its own script (`npm run gen:compendium-data`). The ladder's
+// id, the search entries' tab and anchor, and every key stay as stored.
+import { describe, it, expect } from 'vitest';
+import { buildBandLadders } from '../../src/domain/compendium/bandLadders.js';
+import { COMPENDIUM_DATA } from '../../src/domain/compendium/generated/compendiumData.generated.js';
+import { COMPENDIUM_INDEX } from '../../src/domain/compendium/searchIndex.js';
+
+const readings = (ladders, id) => ladders.find((l) => l.id === id).levels.map((v) => v.reading);
+
+describe('SPELLING 4 (G): the Compendium prints British', () => {
+  for (const [name, ladders] of [['the source', buildBandLadders()], ['the generated data', COMPENDIUM_DATA.bandLadders]]) {
+    it(`${name}: the readiness ladder prints "Defence Readiness" and keeps its id`, () => {
+      const l = ladders.find((x) => x.id === 'defense-readiness');
+      expect(l.concept).toBe('Defence Readiness');
+    });
+    it(`${name}: magic's legality reads "practising" and "honoured"`, () => {
+      const r = readings(ladders, 'magic-legality');
+      expect(r).toContain('Magic is outlawed; practising it is a crime.');
+      expect(r).toContain('Magic is embraced and openly honoured.');
+      expect(r.join(' ')).not.toMatch(/practicing|honored/);
+    });
+  }
+  it('the neighbours entries are grouped under "Neighbours", their tab and anchor unchanged', () => {
+    const rows = COMPENDIUM_INDEX.filter((e) => String(e.id).startsWith('xset-'));
+    expect(rows.length).toBeGreaterThan(0);
+    for (const e of rows) {
+      expect(e.category).toBe('Neighbours');
+      expect(e.tab).toBe('neighbour');
+      expect(e.anchor).toBe('neighbours');
+    }
+    expect(COMPENDIUM_INDEX.some((e) => e.category === 'Neighbors')).toBe(false);
+  });
+});

@@ -2737,7 +2737,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.builtForm[1]",
-     "text": "A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.",
+     "text": "A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.",
      "needs": [
       "market",
       "tier: ≥ town"

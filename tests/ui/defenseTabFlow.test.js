@@ -103,8 +103,8 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     expect(container.textContent).toContain(expected);
     // The producer's own capability rows are UNTOUCHED beside it, less the stored-food row.
     const caps = deriveSupportingCapabilities(port);
-    expectAbsentWithAnchor(caps.map((c) => c.label), 'Logistics & Supply', 'Naval Defense', 'the producer rows less the stored-food row');
-    expect(container.textContent).toContain(caps.find((c) => c.label === 'Naval Defense').note);
+    expectAbsentWithAnchor(caps.map((c) => c.label), 'Logistics & Supply', 'Naval Defence', 'the producer rows less the stored-food row');
+    expect(container.textContent).toContain(caps.find((c) => c.label === 'Naval Defence').note);
     expect(container.textContent).toContain('Legal Infrastructure');
     // UX consolidation (T2-23): Economic Backing left the rows; Economic Survival owns it.
     expect(container.textContent).not.toContain('Economic Backing'); // anchored: toContain('Legal Infrastructure') on this render
@@ -145,8 +145,8 @@ describe('DS-DEF-6 at defense.supportingCapabilities — a real draw, not a lite
     // The gate removes ONLY the corpus prose — the producer's rows and notes still render
     // for the anonymous viewer, which is what makes it a gate and not a blank.
     const caps = deriveSupportingCapabilities(port);
-    expect(pubText).toContain(caps.find((c) => c.label === 'Naval Defense').note);
-    expect(pubText).toContain('Naval Defense');
+    expect(pubText).toContain(caps.find((c) => c.label === 'Naval Defence').note);
+    expect(pubText).toContain('Naval Defence');
   });
 });
 

@@ -413,7 +413,7 @@ export function deriveSupportingCapabilities(settlement) {
     const blockaded = !!(sp && sp.blockaded);
     const bypass = (sp && sp.blockadeBypass) || null;
     caps.push({
-      label: 'Naval Defense',
+      label: 'Naval Defence',
       status: blockaded ? 'Under blockade' : f.hasNavy ? 'Naval force' : 'Port only',
       color: blockaded ? '#8b1a1a' : f.hasNavy ? '#1a3a6a' : '#3a5a7a', score: null,
       note: blockaded

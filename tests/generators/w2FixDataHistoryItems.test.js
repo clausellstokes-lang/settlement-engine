@@ -183,7 +183,7 @@ describe('W2-FIX-DATA-HISTORY item L: the lead says what the town lives on by it
 
 describe('W2-FIX-DATA-HISTORY item D: a culture detail of a larger place does not print in a small one', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const LARGE = /older wards|principal square|civic center|market streets|merchant quarter|successive stages of expansion|ward gates, shop fronts|administrative precinct|organized neighborhoods|workshop lanes layer|occupational quarters|busiest civic ground|approaches to the agora/;
+  const LARGE = /older wards|principal square|civic centre|market streets|merchant quarter|successive stages of expansion|ward gates, shop fronts|administrative precinct|organized neighbourhoods|workshop lanes layer|occupational quarters|busiest civic ground|approaches to the agora/;
 
   it('each of the thirteen declares its size and has a twin for the smaller places', () => {
     const mine = Object.entries(CULTURE_LINE_SIBLINGS).filter(([k]) => LARGE.test(k));
