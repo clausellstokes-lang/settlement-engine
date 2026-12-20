@@ -24,7 +24,8 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { galleryPayloadFor } from '../../src/domain/display/galleryVeil.js';
 import { recordWithRoleTitlesFollowed } from '../../src/domain/display/publicSafe.js';
 import { useStore } from '../../src/store/index.js';
-import { ServicesTab, serviceEntriesOf } from '../../src/components/new/tabs/ServicesTab.jsx';
+import { ServicesTab, Service, serviceEntriesOf } from '../../src/components/new/tabs/ServicesTab.jsx';
+import { Ts } from '../../src/components/new/tabConstants.js';
 import { RelationshipsTab, relationshipsEntriesOf } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
@@ -163,6 +164,37 @@ function resultsOf(f, queries, kind) {
     for (const more of [...container.querySelectorAll('.lk-chrome-more button, .lk-chrome-more [role="button"]')]) act(() => { fireEvent.click(more); });
     out.push(...texts(container, `[data-search-object="${kind}"]`));
     unmount();
+  }
+  return out;
+}
+
+/** The services the dossier's search finds for the queries, by their own stored names (the index, to learn which were found). */
+function foundServiceNames(f, queries) {
+  const view = f.publicDossier ? f.record : printRecordOf(f.record, { audience: 'owner' });
+  const enumeration = enumerateDossierObjects(view, { publicDossier: f.publicDossier, playerView: f.playerView }, { customTraditions: [] });
+  const names = new Set();
+  for (const q of queries) for (const g of rankDossierObjects(enumeration, q, { tabs: TABS.map((t) => t.id) }).groups) {
+    for (const o of g.objects) if (o.type === 'service') names.add(typeof o.raw === 'string' ? o.raw : o.raw?.name);
+  }
+  return names;
+}
+/**
+ * (S5 (D), the chair's ruling of 10:03 UTC on 2026-12-20) THE SERVICES PAGE'S OWN ROWS, FOR THE WORDS: the rows the page lists
+ * for the reader's page copy (`serviceEntriesOf` on `f.page`, never the record), matched by the rule the page's field used
+ * (a row's name, description and house, lower case, anywhere), each drawn by the page's own `Service` piece with what the
+ * page's search view handed it. Built without the search's results and without their renderers.
+ */
+function pageServiceRows(f, names) {
+  const { b, sets } = serviceEntriesOf(f.page, f.publicDossier || f.playerView ? 'player' : 'owner');
+  if (!b) return [];
+  const out = [];
+  for (const name of names) {
+    const q = String(name).trim().toLowerCase();
+    for (const r of b.allServices.filter((s) => s.text.includes(q))) {
+      const { container, unmount } = render(<Service svc={b.shown(r.svc)} isCriminal={r.cat === 'criminal'} sets={sets} settlement={f.page} impactShown={false} audience={f.publicDossier ? 'reader' : 'owner'} kind={Ts[r.cat]?.label} />);
+      out.push(...texts(container, '[data-testid="service-row"]'));
+      unmount();
+    }
   }
   return out;
 }
@@ -370,6 +402,51 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
       }
       expect(seen, 'NOT VACUOUS: the towns derive rows for this reader').toBeGreaterThan(0);
       if (reader !== 'the maker') expect(witnessed, 'the witness: a derived row the maker\'s page lists and this reader\'s does not').toBe(true);
+    }, 240000);
+  }
+
+  // (S5 (D), the chair's ruling of 10:03 UTC on 2026-12-20) THE TWO SERVICE READERS ARE ONE: the page's own rows drawn by its
+  // own piece (pageServiceRows) equal, letter for letter and in number, the rows the page's search view draws for the same
+  // words, and every service result is one of them. And for the page whole: every impact sentence a service result prints,
+  // and every category word beside one, the page whole prints for that reader.
+  /** The Services page whole for a reader: its impact sentences and its categories' headings. */
+  const servicesWhole = (f) => {
+    const { container, unmount } = render(<ServicesTab services={f.page.availableServices} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />);
+    for (const d of container.querySelectorAll('details')) d.open = true;
+    const impacts = new Set(texts(container, '[data-testid="service-need-impact"]'));
+    const heads = new Set([...container.querySelectorAll('[data-cat] .lk-secfold__summary')].map((el) => el.textContent.replace(/\s*\(\d+\).*$/s, '').trim().toLowerCase()));
+    unmount();
+    return { impacts, heads };
+  };
+  for (const reader of Object.keys(READERS)) {
+    test(`the service reader by the page's own piece is the page's search view, for ${reader}`, () => {
+      let rows = 0;
+      let results = 0;
+      for (const c of CASES) {
+        const f = READERS[reader](c.town);
+        const queries = queriesOf(KINDS.service, f);
+        if (!queries.length) continue;
+        const names = foundServiceNames(f, queries);
+        const viaField = KINDS.service.page(f, queries);
+        const viaPiece = pageServiceRows(f, names);
+        expect(viaPiece, `${c.label}: the page's own piece draws the rows its search view drew, letter for letter and in number`).toEqual(viaField);
+        rows += viaPiece.length;
+        const pieces = new Set(viaPiece);
+        const { impacts, heads } = servicesWhole(f);
+        for (const q of queries) {
+          const { container, unmount } = render(<DossierSearchResults settlement={f.record} query={q} tabs={TABS} publicDossier={f.publicDossier} playerView={f.playerView} onOpenTab={() => {}} />);
+          for (const more of [...container.querySelectorAll('.lk-chrome-more button')]) act(() => { fireEvent.click(more); });
+          for (const el of container.querySelectorAll('[data-search-object="service"]')) {
+            for (const s of texts(el, '[data-testid="service-need-impact"]')) expect(impacts.has(s), `${c.label}: an impact sentence the page whole prints: ${s}`).toBe(true);
+            for (const k of texts(el, '.lk-entry__key')) expect(heads.has(k.trim().toLowerCase()), `${c.label}: a category word the page whole heads: ${k}`).toBe(true);
+            expect(pieces.has(el.textContent), `${c.label}: a service result is one of the page's own rows:\n${el.textContent}`).toBe(true);
+            results += 1;
+          }
+          unmount();
+        }
+      }
+      expect(rows, 'NOT VACUOUS: rows compared').toBeGreaterThan(0);
+      expect(results, 'NOT VACUOUS: service results read').toBeGreaterThan(0);
     }, 240000);
   }
 
