@@ -76,6 +76,7 @@ case.
 |---|---|---|---|---|---|---|
 | 1 of 8 (21:25 to 22:08 UTC) | 589 | 32 | 6,431 | 60 | 4 | NONE (60 of 60 red there too) |
 | 2 of 8 (22:18 to 22:58 UTC) | 589 | 29 | 6,640 | 51 | 26 | NONE (51 of 51 red there too) |
+| 3 of 8 (23:09 to 23:47 UTC) | 589 | 25 | 6,512 | 37 | 3 | NONE (37 of 37 red there too) |
 
 Shard 1's red files, all old: `engineBundleReplay` (3), `createFirstScreen.guards` (4), `institutionsFabricGroup`,
 `npcAuthoringScope` (16), `overviewIdentityRow`, `shareToGalleryReloadSeed`, `tailHouses5ExportsTerrain`, `w2FixData3Mine`,
@@ -94,6 +95,13 @@ Shard 2's red files, all old: `bootSmoke`, `domainGeneratorsBoundary` (2), `land
 `observedShapeReaders.walker` (6), `sovereigntyLightingContract.walker` (2), `styleLaw.walker`, `editCorpusRatchet` (4),
 `soakProseRepetition`, `dossierFrameSwitch` (2). No unhandled error.
 
+Shard 3's red files, all old: `powerKindNameReads`, `createAdvancedCensus` (2), `createBasicCensus` (4), `crisisStoppedRows` (2),
+`pdfCureIncomeMixServed` (2), `editorHalo` (2), `boxedPanels`, `crisisRenameCascade`, `storedTitleHonorific127` (2),
+`inlandScopePhrases`, `conflictRelationsTwin`, `hookThemeDraws`, `legitimacyDefenseReconcile`, `nameHeldThroughAssembly`,
+`handlerPoolAdmits`, `holderTitleForms`, `tailTies4Batch2`, `clampPrimitiveBaseline`, `netCurrentExtractorAnchor.walker`,
+`seedLoopTotality.walker`, `tradeListWriters.walker`, `tuningRegister.walker` (5), `ledgerLeakCriminalIncome` (the known LL-12),
+`editModeVerbsInTheBox`, `neighbourMirrorLine`. No unhandled error.
+
 ## RESUME PLAN (FIFTH JOIN 20; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A FULL clone (`git rev-parse --is-shallow-repository` prints false; else `git fetch --unshallow origin`), `npm ci`. Read the
@@ -104,7 +112,7 @@ Shard 2's red files, all old: `bootSmoke`, `domainGeneratorsBoundary` (2), `land
 3. OWED, at the chair's word (given at 21:24 UTC): THE WHOLE SUITE on the merged tree, `npx vitest run --shard=k/8`, k from 1
    to 8, one shard at a time, each through `sh scripts/gate-tail.sh`; each shard's reds sorted by name against the combined
    copy `423a5ad83139` (red there too: old; else new, for the list, cured by no one in this seat), written here shard by
-   shard, under THE WHOLE SUITE below. RUN SO FAR: shards 1 and 2. NEXT: shard 3 of 8. Known by the chair's own trial as red on `423a5ad83139` already:
+   shard, under THE WHOLE SUITE below. RUN SO FAR: shards 1 to 3. NEXT: shard 4 of 8. Known by the chair's own trial as red on `423a5ad83139` already:
    `voiceMechanics`, `defencePrinted`, `terrainReaderRouting` (2), `lifecycleRoundTrip` (2), `personRenameHeldForms`,
    `titleKeyDoor127`.
 4. THE METHOD: as FIFTH JOIN 19's RESUME PLAN point 6; push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`,
