@@ -98,7 +98,13 @@ one `!phone` on `npcAuthoringAllowed`.
   again (red: "no tab leaves but those let off" received "Summary / Crisis"), since the town lane lists that tab by the door.
   The cure stands one step lower, in two lines of the hot file: the adding page (`addingKind`) and the bookmark's adding action
   (`adding`) are not drawn at a phone's width; `phone` moved up to line 245; nothing of the town lane's own files changes.
+  THE CHAIR'S CORRECTION OF 08:41 UTC names this same cure (the door stays; `addingKind` and `adding` follow `phone`): built so
+  before it arrived.
 - (4) `LET_OFF_AT_390 = []`, `4176ddc0`.
+- (4b) THE CASE MORE (the chair's word of 08:41 UTC), `e2e/phone-reads-pages.spec.js`: at 390 the bookmark draws no "Actions"
+  that holds nothing (Overview, Crisis, NPCs, Institutions, Economics). RED on the merged tree before the cure ("Summary /
+  Crisis: an "Actions" with nothing in it": the town lane's sheet hid the line, the part stood), GREEN after; the hot file's
+  sha256 equal after the cure was laid back.
 - (5) PROOF: both browser files 22 of 22 green at 390, 601 and 1440; the 48 crops at 820 and 1440 taken on the merged tree
   before the cure and after it: EQUAL byte for byte. The unit cases: see THE UNIT CASES AFTER THE MERGE.
 - (6) THE PICTURES, `pictures/merged-0810/`: `390-Crisis.jpg` (its tab and its one line), `390-People.jpg` (no adding action;

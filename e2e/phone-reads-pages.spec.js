@@ -138,6 +138,21 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
     });
   }
 
+  test('at 390 the bookmark draws no "Actions" that holds nothing (the chair\'s word of 08:41 UTC)', async ({ page }) => {
+    const turn = await open(page, { width: 390, height: 844 }, '/settlements/proof-save-1');
+    await turn();
+    for (const [sec, name] of [['Summary', 'Overview'], ['Summary', 'Crisis'], ['World', 'NPCs'], ['Systems', 'Institutions'], ['Systems', 'Economics']]) {
+      await tab(page, sec, name);
+      const empty = await page.locator('.lk-dr-row__more').evaluateAll((els) => els.filter((d) => {
+        const r = d.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0)) return false;
+        const acts = Array.from(d.querySelectorAll('button, a')).filter((b) => !b.closest('summary') && b.getBoundingClientRect().height > 0);
+        return acts.length === 0;
+      }).length);
+      expect(empty, `${sec} / ${name}: an "Actions" with nothing in it`).toBe(0);
+    }
+  });
+
   test('an adding page open at 601 draws the town\'s own page at 390', async ({ page }) => {
     const turn = await open(page, { width: 390, height: 844 }, '/settlements/proof-save-1');
     await page.setViewportSize({ width: 601, height: 900 });
