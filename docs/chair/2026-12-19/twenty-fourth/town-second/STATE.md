@@ -614,6 +614,27 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   `factionRename`, the four town pages security cases, the walkers and the lazy build case, 56 files, 782): red only in
   `powerKindNameReads`, the same five unlisted files as on the tip.
 
+- THE KIND PUSHED at `9899eb4f0a64b55946c052560560c4eea48925f8`, its sha sent to the chair.
+- THE PAGE AND THE QUILL, BUILT AND HELD IN THE SEAT'S CHECKOUT, NOT PUSHED (the chair's ruling of 19:03 UTC, point 2: the page's Save is
+  pushed only in one commit with the hides' carry). The files: `src/components/townPages/TownPowersPage.jsx` (new: every power of the
+  roster, the hidden one too, A to Z, each in its own field as written, `maxLength` 60; Save is one `rename-powers` step with the changed
+  fields together, then the save; Cancel; the leave question once; a refusal said in the aside), `src/components/townPages/PowersQuill.jsx`
+  (new: the kit's quill, spoken "Rename the powers", drawn where the Backs line's quill is), one route line and one import in
+  `TownAddingPage.jsx`, one line and one import in `PowerTab.jsx` (the first child of the roster's fold), and in `src/copy/townPages.js`
+  the page's head and four refusal lines. CASES: `tests/ui/townPowersPage.test.jsx` (3); PLANTS, each red, sha256 equal: no quill on the
+  tab (3 red), the phone draws it (1), the hidden power left out (1), Save without the step (2), the page not routed (2). THE SET BY NAME
+  (every case file that reads `PowerTab`, the town pages or their copy, with the town pages' and `editTabsPower` security cases: 86 files,
+  1,158): red only where the tip is red, case for case (16 cases in 9 files, the same on the tip `9899eb4f` run by name). THE BROWSER CASE
+  `e2e/town-powers-rename.spec.js` (2: 1440 by 900, 820 by 1180; a forged town kept by the maker, the Power tab's one quill, every power in
+  a field, nothing saved by typing, Save renames, the tab and the saved town carry the new name; at 820 the bookmark's fold is opened
+  first): 2 passed through a scratch config outside the tree; PLANT (the quill not drawn) 2 red, sha256 equal.
+- THE WORDS, FOR STRIKING (old: none; new): the quill's spoken name "Rename the powers"; the page's head "The Powers" (the Power tab's own
+  head); "Another power in {town} already has this name."; "Someone in {town} already has this name." (a person's own line, again);
+  "This name is already used in {town}. Pick another."; "This power is no longer in {town}.".
+- CHOICES, FOR STRIKING: the page lists the powers A to Z (the edit pages' order since TOWN SECOND 5), not the Power tab's order by share;
+  the quill stands as the first line inside the roster's fold, not in its head (a head is a string the fold cases); an empty field and
+  a field equal to the name are `not_an_option` (a person's code).
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -721,8 +742,9 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 ## RESUME PLAN
 
 TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
-RULED 19:03 UTC (section TOWN SECOND 7). THE KIND IS BUILT AND PUSHED. NEXT: the page and the quill, built and NOT pushed until the chair's word
-on the hides' carry comes (then one commit, the Save with the carry); the cure of `powerMoved` on the same word. A successor reads the chair's file for an AA entry newer than AA-17
+RULED 19:03 UTC (section TOWN SECOND 7). THE KIND IS BUILT AND PUSHED (`9899eb4f`). THE PAGE, THE QUILL, THEIR CASES AND THE BROWSER CASE ARE BUILT
+AND HELD UNPUSHED in the seat's checkout (listed in section TOWN SECOND 7, file by file, so a successor can build them again from it). NEXT, ON
+THE CHAIR'S WORD (SECURITY READ 1's reading): the hides' carry with the page's Save in ONE commit; the cure of `powerMoved` as ruled. A successor reads the chair's file for an AA entry newer than AA-17
 that names TOWN SECOND; the ruling may reach it by message alone. THEN, AS RULED: the step kind through the one door
 (`src/domain/townEdit/door.js`), pushed alone first with its cases, red on the tip and green after, with plants; then the page and the
 one quill (desk and tablet); then the browser case at 1440 and 820 through a scratch config outside the tree. STOP if the rename needs
