@@ -173,9 +173,9 @@ export default function PendingChangesBar() {
           margin: `${SP.sm}px auto`,
           maxWidth: 720,
           // ON THE PAPER (CARDS 2, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the
-          // second ink under the kit's hairline; no ground, no box, no side bar. The old border's and bar's width join
-          // the padding, so the words keep their place.
-          padding: `${SP.sm}px ${SP.md + 1}px ${SP.sm + 1}px ${SP.md + 4}px`,
+          // second ink under the kit's hairline; no ground, no box, no side bar. The old border's width joins the padding
+          // (the old 3 px bar stood in place of the left border, so 3 px at the left), and the words keep their place.
+          padding: `${SP.sm}px ${SP.md + 1}px ${SP.sm + 1}px ${SP.md + 3}px`,
           borderTop: `1px solid ${OINK.hairline}`,
           display: 'flex', alignItems: 'center', gap: SP.sm,
           fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,

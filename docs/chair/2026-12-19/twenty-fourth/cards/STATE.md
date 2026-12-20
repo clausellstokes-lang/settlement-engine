@@ -12,7 +12,9 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
 2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
    of that time) built point 4's three small things, each its own commit, then (b), (c) and the first notice of (d) (see "CARDS 2"
-   below), and the chair's word of 07:42 UTC (`9ae35a2f2`). CARDS 2 CLOSED AT ITS CONTEXT LINE. NEXT is the rest of (d).
+   below), and the chair's word of 07:42 UTC (`9ae35a2f2`). CARDS 2 CLOSED AT ITS CONTEXT LINE. CARDS 3 (seated by the
+   chair's word of 08:49 UTC on 2026-12-20; see "CARDS 3" at the foot) made the notice's padding correction first. NEXT is
+   the rest of (d).
    THE CHAIR'S WORDS AFTER CARDS 2's CLOSE, BINDING (by message, 07:42, about 07:54 and 08:04 UTC):
    - DONE: the name field's temporary text on the paper (`9ae35a2f2`; see "CARDS 2" below).
    - THE KINDS: CARDS 2's reading of the 20 live lines (under (b) below) STANDS. ONE RULE OVER IT: a file that prints a
@@ -403,3 +405,26 @@ the paper. One class (`lib-destroy-field`) on the two fields and one rule in a s
 `e2e/destroy-question-fields-ruled.spec.js` gains two tests (390, 1440): the placeholder's computed colour against the ground
 beneath, at least 4.5 to 1, at full strength; red 2 of 2 on `8e21be85`, green after (8 of 8 with `library-questions-on-paper`);
 PLANT: the rule's selector broken reds both; taken out, sha256 equal. Picture 6's NEW half retaken (OLD kept).
+
+## CARDS 3 (seated by the chair's word of 08:49 UTC on 2026-12-20, at `0cc1b0859`)
+
+THE CHAIR'S WORD OF 08:49 UTC, IN SHORT (it governs where older lines differ): (1) the notice's padding correction, a commit
+of its own, first; (2) the rest of (d), one file a commit, red first against the pin, a picture old beside new at 1440 by
+900, scale 2, wherever a browser reaches it; say in STATE how each file is read before it is touched; a file that prints a
+price of the site's, a credit, a plan's name or what a page withholds is of group (f) (the town's own market prices are
+not the site's money); (3) (e); (4) the edit-mode walk with the pop-ups' measure, A MEASURE, NO BUILD, ONE message with
+pictures, then END THE TURN; (5) (f) last, each file its own commit, style only, each full sha said. `PurchaseModal.jsx`:
+first say whether any road reaches it while purchases are closed. WHEN THE CHAIR SENDS THE FIRST PART'S SHA, merge it at
+the next step's boundary (merge-base must be `9ba59548ee643c7d70ff034a61b32255bb25b89f` alone; any meeting outside a file
+this lane changed is a STOP); British spelling after it. At a phone's width a town is read, not changed: Edit mode's notices
+are drawn at the desk and the tablet; keep every `data-` attribute, role and spoken name letter for letter. No explaining
+line, hint or label that was not ordered.
+
+THE NOTICE'S PADDING CORRECTION (done): `PendingChangesBar.jsx` left padding `SP.md + 4` -> `SP.md + 3` (16 -> 15 px). The
+old box drew its 3 px bar IN PLACE OF its 1 px left border (`borderLeft` after `border`), so its words stood at 12 + 3.
+`tests/ui/pendingNoticeOnPaper.test.jsx` re-aimed 16 -> 15 px: red on the `+ 4` source (expected '16px' to be '15px'), green
+after; the `+ 4` source is the plant; the cured file's sha256 equal after the browser runs swapped it (`f6287df9...`).
+MEASURED IN A BROWSER AT 1440 by 900 (a saved town, Edit mode by the store seam, one rename queued), the left edge of the
+lead's first letter, in px: OLD (`968d89e14^`, the amber box) 375; `968d89e14` (`+ 4`) 376; NEW 375. The letter stands 17 px
+below the notice's top in all three. Cases: `pendingNoticeOnPaper`, `boxedPanels`, `pendingChangesBarRefusal`,
+`pendingChangesBarScope`, `pendingEditSingleRevert`: 13 green.

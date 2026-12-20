@@ -39,7 +39,7 @@ describe('the notice of unsaved changes is written on the paper', () => {
     expect(s.borderLeft || '', 'no side bar').toBe('');
     expect(s.border || '', 'no box').toBe('');
     expect(s.borderTop, 'the kit\'s hairline above').toMatch(/^1px solid/);
-    expect(s.paddingLeft, 'the words keep their place').toBe('16px');
+    expect(s.paddingLeft, 'the words keep their place (the old 3 px bar stood in place of the left border, so SP.md + 3)').toBe('15px');
     const toRgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
     expect(lead.style.color, 'its lead in the second ink').toBe(toRgb(SECOND));
   });
