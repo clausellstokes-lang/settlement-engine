@@ -165,14 +165,18 @@ context passed two thirds of its line, and the unit is handed on whole. The chai
    with the tab then open chosen; the tab state is never touched by the fade.
 4. WHILE AWAY: no focus, not read out, not pressable (`inert`); STATE says what a screen reader hears of the panel.
 5. MOTION: about 0.2 s; at once under reduced motion.
-6. WHERE: do NOT edit `src/components/dossier/DossierTabStrip.jsx` or its stylesheet (FIXES 6's ground). One wrapper
-   with one attribute where `src/components/OutputContainer.jsx` mounts the strip (today lines 941 and 942, just under
-   the `DossierSearchBar` line, inside the same parent; `searchQuery` is the state there), touching those lines alone
-   (three other lanes change that file's head and the dark bar's call). The rule goes in the search's own part of
-   `src/styles/organicChrome.css` (its head, lines 13 to 18, `.lk-chrome-search`). `isSearchActive` is exported by
-   `src/domain/dossier/dossierSearch.js`, which is lazy: importing it into OutputContainer would pull the search into
-   first paint; use a small test of the query's own (the folded length above one, as `isSearchActive` reads) or keep
-   the import lazy, and measure the first paint (1,325,724 bytes in 8 files must not move).
+6. WHERE, AS CORRECTED BY THE CHAIR AT 02:00 UTC (it governs over the 01:55 text): DO NOT EDIT
+   `src/components/OutputContainer.jsx` AT ALL, nor any other JavaScript file of the product (the town merge rewrites
+   the strip's mount lines), nor `DossierTabStrip.jsx` or its stylesheet. THE FADE IS A RULE OF THE SHEET ALONE, in the
+   search's own part of `src/styles/organicChrome.css` (its head, `.lk-chrome-search`), keyed to the results' presence:
+   the strip's own root (`.lk-chrome-index`, the Surface `DossierTabStrip` draws) where a later sibling holds the
+   results' region (`.lk-chrome-results`), by `:has()` (the kit's sheets already use it). Unseen, out of the focus
+   order and out of reading by `visibility`; its room closed; the fade and reduced motion as points 4 and 5. Read the
+   built page first for the real shape (one root or two) and write the rule to it. The unit case reads the sheet's rule
+   (as the kit's sheet cases do) and renders the page to prove the results' region stands where the rule looks; the
+   browser case proves the rest at 390 and 1440 (unseen, no room, not focusable by Tab, back on clear). IF A RULE ALONE
+   CANNOT GIVE ONE OF THE POINTS: STOP, say which, and build nothing in JavaScript; the chair names the lines after the
+   town merge. With no JavaScript changed, the first paint cannot move by the lazy import (the old trap is void).
 7. No new word; no switch between "this tab" and "the whole dossier".
 8. CASES, red first, a plant each, sha256 equal after: a unit case (rows present with no query and a short one; away,
    inert and unseen with results, three readers; back with the same tab on clear and on Escape; back with the pressed
