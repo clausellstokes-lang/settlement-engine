@@ -117,7 +117,7 @@ cover image's label, which go with their fields; every heading and paragraph sta
 | the Crisis tab of a town with no crisis (its page held the plus alone; back at the merge) | 1 |
 | the paid editor (Apply an event, Stop Editing, Mark Canon, Reset, Revert to Raw, neighbours, Edit Names) | 0 here |
 | the fresh town's rolls ("Reroll", "Regenerate") | 1 here |
-| Sharing: Public, Private, Yes, No, title, summary, description and its 8 tools, cover image, New link, Share, Stop sharing | 17 here |
+| Sharing: Public, Private, Yes, No, title, summary, description and its 8 tools, cover image, New link, Share, Update shared page ("Stop sharing" STAYS in the Actions, with its question, by the chair's ruling of 07:51) | 17 here |
 | Versions: Name this moment, Take a snapshot, Revert to this snapshot | 2 here, and one a snapshot |
 | Forge: Designer mode | 1 |
 | Library: a card's Edit and Actions; New campaign; a campaign's Rename and Delete; Import notes; bulk Add to campaign, Canonize | 1 each |
@@ -152,9 +152,14 @@ this tree, are EQUAL byte for byte.
 (96 more). The rises come only from the content-hash names of the changed lazy chunks, which the entry names: with every hash
 name normalized the 9 files are equal letter for letter. No raw byte rises (the chair's rule of 07:51: a raw rise is a stop).
 
-## THE PICTURES THE CHAIR ASKED AT 07:51, `pictures/asked-0751/`: a settlement's Overview; the Sharing page of a shared town
+## THE PICTURES THE CHAIR ASKED AT 07:51, `pictures/asked-0751/` (the Sharing pair retaken at 08:04 with "Gone:" in its line, a town shared by its private link): a settlement's Overview; the Sharing page of a shared town
 with its Actions open ("Stop sharing" among them); Versions; the Library (a card, a locked shared town, a campaign's head);
 the Forge page signed in. Each old beside new at 390 by 844, scale 2, with its line of what left.
+
+## FOR THE OWNER'S ONE SIGNING (the chair's word of 08:04 UTC; the seat signs nothing)
+- THE FIRST PAINT, compressed (the 9 files `dist/index.html` names; raw EQUAL at 1,348,829): gzip -9 421,277 on the base,
+  421,285 at `8685fd19` (8 more; 421,295 at `a321db7e`, 18 more); Brotli 11 353,165 on the base, 353,261 at `8685fd19`
+  (96 more). The cause is the content-hash names of the changed lazy chunks alone. No cure owed (the chair, 08:04 UTC).
 
 ## CHOICES MADE, FOR STRIKING
 - The paid maker is the census's maker (the widest set of controls).
@@ -170,4 +175,6 @@ the Forge page signed in. Each old beside new at 390 by 844, scale 2, with its l
 2. `npm ci`; a dev server `npm run dev -- --mode e2e --port 5173`; a scratch Playwright config outside the tree pointing at
    the container's chromium, traces off.
 3. A second dev server of the base on port 5176 from a worktree at `9ba59548` for every red-first run.
-4. LEFT: the chair's reading of the push of the 07:51 ruling; then the close.
+4. CLOSED at the chair's word of 08:04 UTC. Nothing is left of the start file. A successor reads FOR THE MERGER first:
+   at the merge with TOWN SECOND 2, `LET_OFF_AT_390` becomes `[]` in a commit of its own, and both browser files are run on
+   the merged tree (`e2e/phone-reads.spec.js`, `e2e/phone-reads-pages.spec.js`) with the scratch config of step 2.
