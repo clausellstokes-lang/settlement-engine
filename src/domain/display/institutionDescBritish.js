@@ -39,6 +39,7 @@ export const DESC_BRITISH_WORDS = Object.freeze({
 });
 
 /** The by-meaning phrases: a floor's storey and a beast's or a hull's draught. The tale's story and a written draft stay. */
+/** @type {ReadonlyArray<readonly [RegExp, string]>} */
 const BY_MEANING = Object.freeze([
   [/\b(multi|one|two|three|four|five|six)-story\b/gi, '$1-storey'],
   [/\bdraft (horses|animals|oxen|work)\b/gi, 'draught $1'],
