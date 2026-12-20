@@ -428,3 +428,34 @@ MEASURED IN A BROWSER AT 1440 by 900 (a saved town, Edit mode by the store seam,
 lead's first letter, in px: OLD (`968d89e14^`, the amber box) 375; `968d89e14` (`+ 4`) 376; NEW 375. The letter stands 17 px
 below the notice's top in all three. Cases: `pendingNoticeOnPaper`, `boxedPanels`, `pendingChangesBarRefusal`,
 `pendingChangesBarScope`, `pendingEditSingleRevert`: 13 green.
+
+HOW THE REST OF (d) IS READ, BEFORE ANY FILE IS TOUCHED (the chair's word of 08:49 UTC; each file read whole; sent to the
+chair at 09:10 UTC):
+- `DossierActionBand.jsx` MOVES TO (f): its violet panel wraps the narrative buttons (AI, credits) and `BuyThisDossier` (a
+  price).
+- `DeityAssignmentPanel.jsx` MOVES TO (f): it prints the upgrade line (`assign.upsellCta`). It is also a control panel, not
+  a notice.
+- `DossierNarrativeBanner.jsx` MOVES TO (e), an aside: the narrative's thesis or per-tab note under "Narrative Layer"; the
+  kit's Quotation.
+- `MarketPricesSection.jsx:106` MOVES TO (e), an aside: the crier's quoted line (the town's own prices, not the site's
+  money); the kit's Quotation.
+- `ChroniclePanel.jsx:219` ("Triggered by:", inside the entry's pop-up) STAYS IN (d). The file prints no price, credit,
+  plan name or withheld thing ("free-tier" stands in a comment only). Its line 321 (the entry's card) is (e), a record.
+- `SettlementCard.jsx`'s "Frozen" line STAYS IN (d). The file prints no price, credit or plan name (`TIER_LABELS` is the
+  town's size), but it prints "Upgrade" toward the pricing page: its commit is style only and its full sha is named.
+
+(d) CHRONICLE'S TRIGGER LINE (done, this push): `ChroniclePanel.jsx`, the "Triggered by:" line in a chronicle entry's full
+read loses its ground (`#FAF8F4`), its box and its side bar; the kit's hairline above; the second ink (old: the AI violet,
+`swatch.ai`); padding `6px 11px 7px 13px` (the old border's 1 px joins it; the 3 px bar stood in place of the left border),
+so the words keep their place. Words unchanged.
+- CASES: the pin (ChroniclePanel 2 -> 1, red first) and `tests/ui/chronicleTriggerNoticeOnPaper.test.jsx` (red first: a
+  ground); green after. PLANT: the side bar put back reds both; taken out, sha256 equal. The places' cases by name
+  (`chronicleSnapshotShape`, `chronicleLookMount`, `contrast`, `deepCraftKillList`, `boxedPanels`): 125, red only
+  `deepCraftKillList` borderRadius and boxShadow, as on the base.
+- WALKED: the chronicle is drawn only in Edit mode (`SettlementDetail.jsx`'s edit gate). A saved town, a chronicle entry put
+  on its save in the store's own record by the page's storage, Edit mode by the store seam, "Narrative Chronicles", "Read
+  full". The first letter of "Triggered by:" stands at x 396, 98 px below the pop-up's top, OLD and NEW alike. PICTURE:
+  `pictures/9-chronicle-trigger-1440-old-beside-new.png` (the pop-up, scale 2).
+- SEEN ON THE BASE, FOR THE LIST TO FIX AFTERWARDS: the entry pop-up's "Close" is drawn dark on its dark head, nearly unseen.
+- CHOICE, FOR STRIKING: the line takes the second ink, not the AI violet.
+- THE PIN NOW: live, to build: 13 lines in 11 files (four of them now read as (e) or (f) above).

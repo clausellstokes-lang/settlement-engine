@@ -17,7 +17,8 @@
  */
 
 import { useState } from 'react';
-import { FS, swatch } from './theme.js';
+import { FS, swatch, SECOND } from './theme.js';
+import { INK as OINK } from '../design/organic/ink.js';
 import { BookOpen, History, RotateCcw, Sparkles, Zap, X } from 'lucide-react';
 import Button from './primitives/Button.jsx';
 import EmptyState from './primitives/EmptyState.jsx';
@@ -216,7 +217,10 @@ function FullEntryModal({ entry, onClose }) {
         {/* Body */}
         <div style={{ padding: '16px 22px', overflowY: 'auto', flex: 1 }}>
           {entry.triggeredBy && (
-            <div style={{ marginBottom: 12, padding: '6px 10px', background: swatch['#FAF8F4'], border: `1px solid ${BORDER}`, borderLeft: '3px solid #5A6E82', fontSize: chromeFontSize(FS.xs, mobile), color: swatch.ai, fontFamily: 'Nunito, sans-serif' }}>
+            // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
+            // ink under the kit's hairline; no ground, no box, no side bar. The old border's width joins the padding (the old
+            // 3 px bar stood in place of the left border), so the words keep their place.
+            <div style={{ marginBottom: 12, padding: '6px 11px 7px 13px', borderTop: `1px solid ${OINK.hairline}`, fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: 'Nunito, sans-serif' }}>
               <strong>Triggered by:</strong> {entry.triggeredBy}
             </div>
           )}
