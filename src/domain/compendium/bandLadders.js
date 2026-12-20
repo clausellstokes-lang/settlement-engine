@@ -147,11 +147,11 @@ const MAGIC_LEVEL_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_LEGALITY_LEVELS = Object.freeze([
-  { name: 'Forbidden',  reading: 'Magic is outlawed; practicing it is a crime.' },
+  { name: 'Forbidden',  reading: 'Magic is outlawed; practising it is a crime.' },
   { name: 'Restricted', reading: 'Magic is tightly controlled, permitted only in narrow licensed forms.' },
   { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practice and how.' },
   { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
-  { name: 'Celebrated', reading: 'Magic is embraced and openly honored.' },
+  { name: 'Celebrated', reading: 'Magic is embraced and openly honoured.' },
 ]);
 
 /**
@@ -241,7 +241,7 @@ const LADDER_META = Object.freeze([
     blurb: 'How much an ally gives when it sends relief.' },
   { id: 'safety', concept: 'Safety', tab: 'stress', anchor: 'stress', levels: SAFETY_LEVELS,
     blurb: 'How safe daily life is, read from enforcement against criminal presence. A crisis stress can override the label with a compound form, such as Tense under an active siege.' },
-  { id: 'defense-readiness', concept: 'Defense Readiness', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
+  { id: 'defense-readiness', concept: 'Defence Readiness', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
     blurb: 'Each of the five defense arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement\'s overall defense reads from well defended down to undefended.' },
   { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
     blurb: 'How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defense, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.' },
