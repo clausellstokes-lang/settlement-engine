@@ -26,7 +26,29 @@ equal. Its seating message is filed on the chair's record beside SEARCH 4's (`se
   `tests/build/firstPaintNonJs.test.js`: the same 6 cases red on the tip's build and on this one (S4's guards, by name), 58 green.
 - THE PICTURES, old (the tip) beside new, the word "guild" (7 houses, 12 people), scale 2:
   `pictures/s3-guild-{old,new}-{1440,390}.png`.
-- S5 measured, by message.
+- S5 measured, by message; ruled by the chair at 09:00 UTC on 2026-12-20: the reading of AA-3 point 3 (a) stands; nothing is built for it.
+- S3 READ WHOLE BY THE CHAIR (09:00 UTC): it stands, with both choices for striking.
+- S5 (A) BUILT, two commits: THE SECURITY FILES (a commit of their own) and THE INDEX (`src/domain/dossier/dossierSearch.js`
+  alone, a commit of its own). The search's index lists the service rows the Services page lists for that reader, derived rows
+  with them, by the page's own function's road (`serviceEntriesOf` calls `servicesOf`, which is `servicesShownOf` of
+  `townOffers.js`; the index calls `servicesShownOf` with the same arguments, from the copy it searches; a component file is not
+  imported into the domain). One line changed in place and one import at the file's end; no export's name or meaning changes.
+  - `tests/security/dossierSearchWords.test.js` case (c): it now states, for each reader, that the index it reads holds as many
+    derived rows as the page's own function (`serviceEntriesOf`) lists for that reader's copy, and that there are some. Red
+    first (0 against the page's count); green after. THE PLANT (a derived row planted in the index at a held house) reds it;
+    the source's sha256 equal after.
+  - `tests/security/searchResultsAsPage.test.jsx`, "the rows the Services page derives, for <reader>" (four readers): the index
+    holds exactly the derived rows the page lists for the copy the search searched; each is found by its name and drawn as an
+    entry of that copy's page (as its own search draws the row); a derived row the maker's page lists and a reader's does not is
+    never drawn for that reader. THE WITNESS: a town with the stored rows of a house that bears a derived row taken out. Red
+    first 4 of 4; green 4 of 4; THE PLANT (the index derived for the maker whatever the reader) reds the three readers that
+    are not the maker; the source's sha256 equal after. The file: 55 of 55.
+  - The 26 files that read the search, with `tests/ui/dossier.smoke.test.jsx`: 880 green, 4 red, the same 4 red on the tip
+    before (A): `tests/ui/safetyReaderBytes.test.jsx` (1), `tests/lint/ruinFilterRoster.walker.test.js` (2),
+    `tests/lint/finalLinesPrintGate.walker.test.js` (1). None of them this lane's.
+  - THE FIRST PAINT after (A): raw bytes equal (8,210; 22,963; 1,325,924).
+- CHOICE FOR STRIKING: the index calls the function the page's own function calls (`servicesShownOf`), not the component's
+  `serviceEntriesOf`, so that the domain imports no component file; the rows are the same by construction.
 
 ### SEARCH 5's CHOICES, FOR STRIKING
 - The person drawn by the name alone is read on the players' link (the configured server), the one face of the case where a page
@@ -96,7 +118,7 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
 
 1. Read COMMON (five files on the chair's record), the two start files, the chair's file's AA entries naming SEARCH, the
    chair's rulings in this STATE, then this note. Stand at the lane's tip; `npm ci`.
-2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3: BUILT BY SEARCH 5 (its note above). WAS: S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
+2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3: BUILT BY SEARCH 5 (its note above). (iii) the measure before S5: RULED; S5 (A) BUILT (above). NEXT: the chair's measure by message of where the first paint's 204 raw bytes came (SEARCH 3's 1,325,720 against 1,325,924), then S5 (B), (C), (D), then S6. WAS: S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
    person and the person drawn by the name alone (`House`'s holder `.lk-houses-at`; a person's root `section.lk-people-person`),
    red first, a plant; the first paint before (`e411cb4ce`'s parent tree) and after (`npm run build`, then `VERIFY_DIST=1` on
    `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; a rise of RAW bytes is a STOP, a move of the
