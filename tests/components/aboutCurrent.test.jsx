@@ -21,6 +21,7 @@ import { NAV } from '../../src/lib/routes.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import HowToUse, { NAV_DESCRIPTIONS, DOSSIER_TAB_GROUPS, SHARE_ENTRY_SENTENCES } from '../../src/components/HowToUse.jsx';
 import { TAB_GROUPS } from '../../src/components/OutputContainer.jsx';
+import { printedGroupingOf, storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js';
 
 afterEach(cleanup);
 
@@ -78,8 +79,14 @@ describe('ABOUT-CURRENT — the dossier tab list is the dossier', () => {
     for (const g of DOSSIER_TAB_GROUPS) {
       for (const [id, label] of g.tabs) {
         const esc = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(`id:\\s*'${id}',\\s*label:\\s*'${esc}'`);
+        // RE-AIMED (SPELLING 2, unit (ii); the owner's word of 2026-12-19, ruled at 18:08 UTC, Z-33 point 9): a label the
+        // dossier prints through the one print-step map stands in its source as printedGroupingOf('<stored word>'); the
+        // map must print exactly the Guide's label from that stored word.
+        const stored = storedGroupingOfPrinted(label);
+        const storedEsc = stored.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`id:\\s*'${id}',\\s*label:\\s*(?:'${esc}'|printedGroupingOf\\('${storedEsc}'\\))`);
         expect(re.test(src), `${id} → '${label}' is not the dossier's label`).toBe(true);
+        expect(printedGroupingOf(stored), `${id}: the map prints the Guide's label`).toBe(label);
       }
     }
   });

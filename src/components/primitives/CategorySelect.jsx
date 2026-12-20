@@ -39,7 +39,7 @@ export default function CategorySelect({
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState('');
   const raw = options || categoryOptions(type, customContent);
-  const asPair = (b) => (typeof b === 'string' ? { value: b, label: b } : b);
+  const asPair = (b) => (typeof b === 'string' ? { value: b, label: printedGroupingOf(b) } : b);
   const builtins = (raw.builtins || []).map(asPair);
   const customs = (raw.customs || []).map((c) => (typeof c === 'string' ? c : c.value));
 
@@ -93,3 +93,4 @@ export default function CategorySelect({
     </select>
   );
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

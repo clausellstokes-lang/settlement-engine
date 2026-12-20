@@ -23,7 +23,13 @@
 }
 /* AT A PHONE the picture is set whole across the head of the page, sized to the screen's width, dissolving down into the paper;
    it never rests on a background pinned to the screen (the style guide's section 4). */
+/* PAPER 9, unit (10) (the twenty-fourth chair's word of 04:48 UTC on 2026-12-20): the picture's box was resolved against `.gv-page`,
+   which stands inside main's side padding and under its head room, so it was a card of 366 px from (12, 73) whose top and sides read
+   as straight edges, and not what this note says. The page takes no box of its own here, so the picture resolves against the painted
+   wrapper, which spans the window from the top of the page: the picture runs from 0 to the window's width, begins at the page's head
+   under the site's header (which covers its top edge), and keeps its 75vw and its dissolve. No number is copied from another file. */
 @media (max-width: 600px) {
+  .gv-page { position: static; }
   .gv-ground { position: absolute; inset: 0 0 auto 0; height: 75vw; background-size: 100% auto; background-position: center top; }
   .gv-ground::after { background: linear-gradient(to bottom, transparent 0, transparent 35%, var(--oc-page-ground, #fbf5e6) 100%); }
 }
@@ -56,7 +62,7 @@
 .gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }
 .gv-comments__head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .gv-comments__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
-.gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
+.gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; /* FIXES 7, i-29: 14 px on a phone too (it was 13.6; 14 from 640 already) */ font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
 /* The owner's floors (Z-7 point 5 (c)): 14 px on a desk, from the house's line where the chrome's sizes turn. */
 @media (min-width: 640px) { .gv-comments__count { font-size: 0.875rem; } }
 .gv-comments__head .lk-act { margin-left: 0.6rem; }
@@ -164,8 +170,19 @@
 @media (min-width: 601px) {
   .gv-gone__wash { --gone-dl: calc(var(--wash-dl) + 240px); --gone-dr: calc(var(--wash-dr) + 240px); }
 }
+/* PAPER 9, unit (10): at a phone's width the picture spans the window, and the paper that dissolves it stood 12 px in from each side (main's
+   side padding), so the picture's outer 12 px stayed unveiled and met the paper's side as a straight line. The paper's layer goes
+   outward by what lies between its box and the window's edge (derived, not copied: half of the window's width less the box's), its
+   fade bands with it, so its opaque part begins at the window's edge and its tear stands outside the window. */
+@media (max-width: 600px) {
+  .gv-gone__wash { --gone-dx: calc((100vw - 100%) / 2); }
+  /* the page's own box (which clips the paper's side bands, siteGrammar.css `.sg.gv-gone`) stood inside main's side padding, so it clipped
+     the paper at 12 px in from each side: it spans the window now, its padding holding every word where it stood (both derived from the
+     width main's content leaves, copying no number) */
+  .sg.gv-gone { margin-inline: calc((100% - 100vw) / 2); padding-inline: calc((100vw - 100%) / 2); }
+}
 .gv-gone__wash::before {
-  left: calc(0px - var(--gone-dl)); right: calc(0px - var(--gone-dr));
+  left: calc(0px - var(--gone-dl) - var(--gone-dx, 0px)); right: calc(0px - var(--gone-dr) - var(--gone-dx, 0px));
   -webkit-mask: none;
           mask: none;
   mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);

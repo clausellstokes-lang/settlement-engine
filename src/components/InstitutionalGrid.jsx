@@ -310,7 +310,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
           aria-expanded, never by a ground. */}
       <Button variant="ghost" fullWidth aria-expanded={!isCollapsed} onClick={onHeader} style={GROUP_HEAD}>
         <span className="cr-goods-title">
-          <span className="cr-group-name">{category}</span>
+          <span className="cr-group-name">{printedGroupingOf(category)}</span>
         </span>
         {forceCount > 0 && <span className="cr-goods-strong">{forceCount} forced</span>}
         {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
@@ -530,3 +530,4 @@ export function useInstitutionsMatchCount(query, filterMode = 'all') {
   return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
     .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
 }
+import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

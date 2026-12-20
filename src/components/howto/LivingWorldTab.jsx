@@ -185,7 +185,7 @@ export default function LivingWorldTab() {
         <div className="sg-plate-ring">
           <img
             src="/backgrounds/settlement-progression.jpg"
-            alt="Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet adds basic services and a local trade and farming focus; a village has densely clustered homes, a church or chapel, a market, and some defenses; a town is walled with diverse districts, markets and guilds, and a regional trade hub; a city has strong fortifications, many districts, extensive services, and major trade and industry; a metropolis has grand fortifications, advanced infrastructure, international trade, and complex governance. Each settlement grows through population, security, infrastructure, governance, and economy."
+            alt="Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defences; a hamlet adds basic services and a local trade and farming focus; a village has densely clustered homes, a church or chapel, a market, and some defences; a town is walled with diverse districts, markets and guilds, and a regional trade hub; a city has strong fortifications, many districts, extensive services, and major trade and industry; a metropolis has grand fortifications, advanced infrastructure, international trade, and complex governance. Each settlement grows through population, security, infrastructure, governance, and economy."
             loading="lazy"
           />
         </div>

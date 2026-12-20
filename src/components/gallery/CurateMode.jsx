@@ -97,8 +97,8 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
   const [open, setOpen] = useState(false);
   if (!section.groupings.length && !section.switches.length && !section.cards.length) return null;
   return (
-    <section aria-label={section.label} style={{ display: 'grid', gap: SP.xs, paddingTop: SP.sm, borderTop: `1px solid ${BORDER2}` }}>
-      <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile), fontWeight: 900 }}>{section.label}</h4>
+    <section aria-label={sectionPrinted(section.label)} style={{ display: 'grid', gap: SP.xs, paddingTop: SP.sm, borderTop: `1px solid ${BORDER2}` }}>
+      <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile), fontWeight: 900 }}>{sectionPrinted(section.label)}</h4>
       {section.groupings.map(g => (
         <Row key={g.address} eye={g} title={g.label} text="" preview={preview} onToggle={onToggle} mobile={mobile} />
       ))}
@@ -160,3 +160,6 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
     </div>
   );
 }
+/** SPELLING 3 (K), the chair's ruling on the count (01:49 UTC on 2026-12-20): the readers' veil's section label prints British
+ * here, outside the veil's own file; the veil's label, its id and every address stay. @param {string} label @returns {string} */
+function sectionPrinted(label) { return label === 'Rumors & News' ? 'Rumours & News' : label; }

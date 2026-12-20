@@ -168,7 +168,7 @@ export function SettlementPDF({
   // group-order move (BUILD-W2-BLOCKLAW) the eyebrows themselves run 01..20 in that order.
   // THE TOWN'S OWN RUMORS: the chapter's head is the page's own label, and the contents' row the same words
   const showRumors = inc('rumors') && Array.isArray(townRumors) && townRumors.length > 0;
-  const rumorsHead = `Rumors in ${safe.name || 'this settlement'}`;
+  const rumorsHead = `Rumours in ${safe.name || 'this settlement'}`; // SPELLING 3 (K): the tab's own head
   const tocEntries = [
     inc('overview')            && { no: '01', title: 'Overview', note: useAi ? 'with narrative' : 'at a glance' },
     inc('tonightAtTheTable')   && { no: '02', title: TONIGHT_COPY.title, note: 'quick prep' },
@@ -179,7 +179,7 @@ export function SettlementPDF({
     inc('economicsTrade')      && { no: '07', title: 'Economics & Trade' },
     inc('resourcesProduction') && { no: '08', title: 'Resources & Production' },
     inc('powerStructure')      && { no: '09', title: 'Power Structure' },
-    inc('defenseSecurity')     && { no: '10', title: 'Defense & Security' },
+    inc('defenseSecurity')     && { no: '10', title: 'Defence & Security' }, // SPELLING 3 (K)
     inc('viabilityAssessment') && { no: '11', title: 'Viability Assessment' },
     inc('npcQuickRef')         && { no: '12', title: 'NPC Quick Reference', note: 'index' },
     inc('notableNpcs')         && { no: '13', title: 'Notable NPCs', note: 'detailed sheets' },

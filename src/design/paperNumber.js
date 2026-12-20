@@ -10,9 +10,17 @@ export function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x >>
 /** The length of a strip of edge, px (src/design/paperEdge.js draws the strips at it). */
 export const STRIP_LENGTH = 2048;
 
+/** A SIDE DEALT AGAIN (PAPER 8, (5); the twenty-third chair's Z-34 point 8): where the stretch of strip an address's number
+ *  gives one side still reads as a straight line on what the browser paints (200 px or more by the paper lane's measure of
+ *  straightness), that side alone takes the n-th deal of a number of its own, the first that reads under it; the page's
+ *  other sides, and every other address, keep their numbers. The Guide's head read 234 px; its second deal reads 148. */
+export const PAPER_DEALT_AGAIN = Object.freeze({ '/about/guide': Object.freeze({ t: 2 }) });
+
 /** A page's four strip offsets from its address: px along each strip. */
 export function paperOffsets(address) {
   const r = rng(fnv(`${address}:paper`)), L = STRIP_LENGTH;
-  return { l: Math.floor(r() * L), r: Math.floor(r() * L), t: Math.floor(r() * L), b: Math.floor(r() * L) };
+  const o = { l: Math.floor(r() * L), r: Math.floor(r() * L), t: Math.floor(r() * L), b: Math.floor(r() * L) };
+  for (const [side, n] of Object.entries(PAPER_DEALT_AGAIN[address] || {})) o[side] = Math.floor(rng(fnv(`${address}:paper:${side}:${n}`))() * L);
+  return o;
 }
 

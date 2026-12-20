@@ -49,6 +49,9 @@ export function matchCompendium(query, index) {
   return hits.map((h) => h.e);
 }
 
+/** The temporary words: an example of what THIS field finds (the owner, 2026-12-20; held by tests/ui/compendiumSearchExamples.test.jsx). */
+export const GLOBAL_SEARCH_EXAMPLE = 'Search the Compendium, e.g. blacksmith, plague';
+
 export default function CompendiumGlobalSearch({ onSelect }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -120,6 +123,7 @@ export default function CompendiumGlobalSearch({ onSelect }) {
         id="cx-global-search"
         aria-labelledby="cx-global-search-label"
         className="cx-search"
+        placeholder={GLOBAL_SEARCH_EXAMPLE}
         value={query}
         onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
         onFocus={() => setOpen(true)}

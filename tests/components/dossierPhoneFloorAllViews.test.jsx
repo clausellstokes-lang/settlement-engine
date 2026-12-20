@@ -480,7 +480,7 @@ async function walkEveryView(container) {
         else expect(text.length).toBeGreaterThan(PANEL_MIN_CHARS);
       }, { timeout: 10_000 });
       const panel = container.querySelector(`#sf-panel-${tabId}`);
-      const view = `${groupName}/${tabName}`;
+      const view = `${groupName}/${storedGroupingOfPrinted(tabName)}`;
       visited.push(view);
 
       perView[view] = { prose: 0, chrome: 0, sub14: 0, sub12: 0 };
@@ -751,7 +751,7 @@ const DESKTOP_BASELINE = Object.freeze({
   // fca95c197, "no food grievance where the page prints the place fed"; green at its parent, red at it, by run): one line, a
   // false food grievance on this fed city (the commoner-resentments slot), is no longer printed. No token moved; no other view moved.
   "World/Daily Life":    { measured: 8, sub14: 8 },
-  "World/Rumours & News": { measured: 1, sub14: 1 }, // X-7a launch teaser (BUILD-T1 registers it always)
+  "World/Rumours & news": { measured: 1, sub14: 1 }, // X-7a launch teaser (BUILD-T1 registers it always)
   "World/War":           { measured: 1, sub14: 1 }, // X-7a launch teaser, same
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions measured/sub14 5 -> 7. CAUSE: the founding traditions key on the
   // town's id (genesis.js, a 0.10.0 birth): this fixed seed's town founds another set, with two more rites; nothing else moved.
@@ -944,7 +944,7 @@ const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, R24o (1)): prose 9 -> 8. The cause is R24h (fca95c197): the false food grievance
   // leaves the commoner-resentments slot; sub14 0 and sub12 0 hold; no other view moved.
   "World/Daily Life":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
-  "World/Rumours & News": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Rumours & news": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   "World/War":           { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions prose 5 -> 7, sub14 and sub12 still 0. CAUSE: as DESKTOP_BASELINE's.
   "World/Traditions":    { prose: 7, chrome: 0, sub14: 0, sub12: 0 },
@@ -1044,3 +1044,4 @@ describe('THE PHONE FLOORS — every dossier view', () => {
 
 // CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
 test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase());
+import { storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the view keeps its stored key ('Systems/Defense')

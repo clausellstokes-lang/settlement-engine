@@ -105,12 +105,12 @@ describe('the generation receipt lives on the Versions tab (UX consolidation, T2
     expect(screen.getByText(
       /Cross-system semantic agreement: Faction power is not conserved/,
     )).toBeTruthy();
-    expect(screen.getByText('Generation receipt: needs review')).toBeTruthy();
+    expect(screen.getByText('Forge receipt: needs review')).toBeTruthy();
     cleanup();
 
     const { container } = render(<ViabilityTab settlement={settlement} />);
     expect(container.textContent).toContain('Judged at the first survey.');
-    expect(container.textContent).not.toContain('Generation receipt'); // anchored: toContain the vintage label on this render
+    expect(container.textContent).not.toContain('Forge receipt'); // anchored: toContain the vintage label on this render
     expect(container.textContent).not.toContain('Formal judgements'); // anchored: same render
   });
 });

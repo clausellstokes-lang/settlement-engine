@@ -65,7 +65,7 @@ describe('the one home: institutionHouseLabel', () => {
     const TABLE = [
       ['Merchant guilds (15-40)', 'Merchant guilds'],
       ['Craft guilds (100-150+)', 'Craft guilds'],
-      ['Dream parlors (high magic)', 'Dream parlors'],
+      ['Dream parlors (high magic)', 'Dream parlours'], // MOVED (SPELLING 2, group (A); the owner's word of 2026-12-19, ruled at 01:49 UTC on 2026-12-20): the house prints British; its key stays.
       ['Cathedral (10,000+ only)', 'Great temple'], // CULTURE-TRUE 127 (B3): the condition stripped, and the one-faith word
       ['Parish churches (2-5)', 'Houses of worship'],
       ['Bowyers & fletchers (guild)', 'Bowyers & fletchers (guild)'],
@@ -78,7 +78,7 @@ describe('the one home: institutionHouseLabel', () => {
 
 describe('the NPC card names its house without the catalogue\'s count or gate', () => {
   test('resolved links: the guild\'s count and the parlour\'s gate leave the card line', () => {
-    for (const [npc, label, machinery] of [[GUILDSMAN, 'Merchant guilds', /\(15-40\)/], [DREAMER, 'Dream parlors', /high magic/]]) {
+    for (const [npc, label, machinery] of [[GUILDSMAN, 'Merchant guilds', /\(15-40\)/], [DREAMER, 'Dream parlours', /high magic/]]) { // MOVED (SPELLING 2, group (A); the owner's word of 2026-12-19, ruled at 01:49 UTC on 2026-12-20): the house prints British; its key stays.
       const { getByTestId } = render(<Dossier settlement={SETTLEMENT}><NPCInlineCard npc={npc} settlement={SETTLEMENT} /></Dossier>);
       const door = getByTestId('npc-institution-door');
       expect(door.textContent).toBe(label);

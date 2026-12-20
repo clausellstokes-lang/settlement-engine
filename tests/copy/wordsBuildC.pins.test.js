@@ -21,7 +21,8 @@ export const ROWS = [
   ['RULED-9', 'AM6', 'src/components/AccountMenu.jsx', '{creditBalance} credits</span>', "{creditBalance === 1 ? 'credit' : 'credits'}"],
   ['RULED-9', 'FW2', 'src/components/FeedbackWidget.jsx', 'Feedback, questions, comments, concerns, or troubleshooting. It goes straight to the team.', null],
   ['RULED-9', 'FW3', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note reached the team.', 'Message sent.'],
-  ['RULED-9', 'FW8', 'src/components/FeedbackWidget.jsx', 'Sent from your account, so we can follow up.', "Sent with your account's ID and email address."],
+  // FIXES 7, iv-37 (the chair's word of 2026-12-20): the one apostrophe of this line is the curly one; no other word moved.
+  ['RULED-9', 'FW8', 'src/components/FeedbackWidget.jsx', 'Sent from your account, so we can follow up.', "Sent with your account’s ID and email address."],
   ['RULED-9', 'RB2', 'src/App.jsx', 'Reload to pull the latest, or try again.', null], // cut by STRICT J 1, row 38 (the unit's file (b))
   ['RULED-9', 'FE1', 'src/components/FeatureErrorBoundary.jsx', "'This page would not open.'", "'This could not be shown.'"],
   ['RULED-9', 'FE2', 'src/components/FeatureErrorBoundary.jsx', 'The rest of the realm stands. Try again, or turn elsewhere.', null],

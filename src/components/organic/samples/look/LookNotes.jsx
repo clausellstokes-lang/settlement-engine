@@ -15,7 +15,7 @@ import { TOWNS, hasFlag } from './townWords.js';
 // The two fields' placeholders, verbatim from src/components/new/tabs/NotesTab.jsx (attributes, so not in the runs).
 const PLACEHOLDER = {
   dm: 'Private prep, table rulings, secrets, reminders.',
-  ai: 'How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt...',
+  ai: 'How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt…',
 };
 
 /** The three sub-tabs' runs, read into what each prints. */

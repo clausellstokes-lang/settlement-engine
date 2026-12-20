@@ -24,6 +24,17 @@ FIXES 5 (seated by the chair's word of 18:47 UTC on 2026-12-19, from FIXES 4's c
 file, the seating messages of FIXES 1, 3 and 4, Z-31 to Z-33 and the chair's word of 18:47 UTC bind it. Its unit (SG) is the
 section below of that name; then (M20) when the chair sends merge 20's sha.
 
+FIXES 6 (seated by the twenty-fourth chair's word of 23:54 UTC on 2026-12-19, from FIXES 5's tip `ac6c19a2ba83`; start file
+`START-SUCCESSOR.txt` at `4049abba1631`, sha256 `53f5e946...47f2`, matched; the chair is session_01ACmDYWor3EuP2bx3xG75fL) is the
+lane's one writer now. Its seating message (filed under `docs/chair/2026-12-19/twenty-fourth/seats/` on the record), AA-1 and AA-2
+point 8 (c) to (h), Z-33 to Z-35 and the chair's message of 23:58 UTC ((TB)) bind it. Its unit is the section below named UNIT
+(BB) (GB) (T7) (TB); then (M21), a plain merge of the combined copy at the sha the chair names.
+
+FIXES 7 (seated by the twenty-fourth chair's word of 03:40 UTC on 2026-12-20, from FIXES 6's closing tip `c2c8bc3e75ae`; start file
+`START-SUCCESSOR.txt`, sha256 `53f5e946...47f2`, matched; the chair is session_01ACmDYWor3EuP2bx3xG75fL) is the lane's one writer now,
+on ROWS OF THE CENSUS'S TABLE OF FIXES (`FIXES.md` on `lane/census-2026-12-19` at `965b3c18c58f`): (A) the words, then (B) the floors.
+Its unit is the section below named UNIT FIXES 7.
+
 ## THE INTAKE (the measure first)
 
 The census's own `fixes.mjs`, run in scratch with one line added to write each row's elements, gives the same TAKEN
@@ -410,6 +421,252 @@ commits (`19e4cf33de`, `f1336fd2b3`) drawing only, no word, behaviour, field, ch
 `1fe46c553e` and the pictures. Close's 1 px gold line at rest: FOR STRIKING, ADOPTED. `e2e/signin-one-container.spec.js`, not
 run here, goes FOR THE MERGER by name.
 
+## UNIT (BB) (GB) (T7) (TB), FIXES 6: THE DARK BAR ONE ROW; "GOVERNED BY" ON ITS OWN ROW; THE TWO TYPE FAULTS; NO LINE UNDER THE CHOSEN TAB (the owner's words of 2026-12-19 at 23:39, 23:46 and 23:57 UTC; the chair's word of 23:54 and 23:58 UTC)
+
+THE OWNER'S WORDS, letter for letter: "In the black have a "last updated"", "Remove the raw in the black.", "Governed by should be in
+its own row"; "For the phone, simplify designs but do not touch the desktop or tablet versions."; of the black band, "keep the black
+on the phone and desktop just simplify it shorten it. I'll let you refine the idea."; "Do fix 7"; and "In the picture you I just
+showed summary shouldn't have a line underneath it".
+
+THE MEASURE FIRST (two copies built, the lane's tip `ac6c19a2` and the combined copy `e0eddeb6`, served side by side; one saved town
+copied into each origin). The bar's box 85.6 px at 1440, 1024 and 390 on both (the chair's 86), the sheet head's name at 403 of 900,
+434 of 768 and 391 of 844 (the chair's figures), on the same town. The bar's dark is its `::before` (styles/siteWash.css 6), a
+border image whose top band takes the box's height less its 32 px foot: a box of any height holds it (no STOP). THE TAB'S RULE: the
+chosen main tab stands one pixel over the row's border and covers it with its ground; drawn at x1 and x2 nothing shows at a desk,
+but drawn at x1.25 or x1.5 (a desk at 125 % or 150 %) the two edges fall apart and a grey line shows under it (the darkest pixel 567
+of 765 at x1.5 on both trees); at 390 the five-tab row scrolls sideways and clips the tab inside its own border, so the whole rule
+shows at every scale.
+
+THE CURE.
+- (BB) `organic/DossierBar.jsx`, `organic/dossierBar.css`: every bar but a Gallery visitor's (`visit`) is ONE ROW: the name's line
+  laid open into the row (`.lk-db__id--row`, the name line `display: contents`), the name and the seal (drawn at 30 px, from 38),
+  then the threat's and the stress's clerk's words, and on the maker's own page "Narrated" where a narrative stands and no choice is
+  drawn, the phase's chip and "Edited · N"; the choice of view at the row's right end as before. Not printed in it: the kind, the
+  population, the route and "Raw" with its hint (the copy's key stays; the choice's two verbs untouched). "Last updated" + the day
+  at the bar's right end in `.lk-db__end`'s letters (`.lk-db__updated`, a flex item at its own width: never cut, never on two lines;
+  on a phone, where the row cannot hold it, it wraps whole under the row at its left), printed only where the band's gate holds,
+  no visitor's facts and no preview's word, and a day is handed. THE DAY: `SettlementDetail.jsx` hands
+  `formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null` (the Library card's own expression; galleryUtils's
+  form, "Dec 6, 2026"; '' for none or no parse) as `updated` to `SettlementDossierHero.jsx`, which hands it as `barUpdated` to
+  `OutputContainer.jsx` (a new prop at its function head), which hands it as `updated` to the bar. No reader's host hands it.
+  (e) `settlement/PhaseBadge.jsx`: a prop `deskSize`, the chip's size where the window is not a phone's (useIsMobile, 640); the
+  saved page's host hands 14; on a phone the chip keeps chromeFontSize's 12. Size only.
+- (GB) `new/tabs/OverviewTab.jsx`: the culture's sentence alone in `overview-identity-line`; "Governed by:" and the governing line
+  in a `<p className="lk-head__line">` of its own (`overview-identity-governs`) under it; either alone is one row. Nothing under
+  `src/domain/display/`, no composer of the public prose and nothing under `supabase/` touched.
+- (T7) (a) `styles/organicOverview.css`: the particulars' dot `'\00a0\00b7\0020'` (was `' \00b7\00a0'`): held to the fact before it,
+  the line breaking after the plain space after it (the escape's own space is eaten by a hex escape, hence `\0020`); the governing
+  row's dot is a run of its own (`.lk-overview-dot`, ` ·`, nowrap) followed by a plain space. (b) the character's line in
+  `\u201C`...`\u201D`, the History tab's own quotation form (`HistoryTab.jsx` prints `“${quote.text}”`; the kit has no quotation
+  device for a line in the head).
+- (TB) `styles/organicDevices.css`: `.lk-tabs__groups` draws its rule as its own 1 px line one pixel above its box's foot
+  (`padding-bottom: 2px; margin-bottom: -1px`, a gradient at `left bottom 1px`; the border taken off: the box is one pixel taller
+  and gives it back below, so nothing under it moves and the rule stands where it stood), and the chosen tab's own ground reaches
+  one pixel past it (`box-shadow: 0 1px 0 0 var(--_ground)`), inside the row's box, so a scrolling row does not clip it. Forced
+  colours keep a border line (no shadow, as before). Measured after, x1, x1.25, x1.5 and x2 at 1440, 1024 and 390, both tabs: no
+  pixel under the chosen tab darker than 726 of 765 (the tab's ground); outside the chosen tab the row is EQUAL TO THE PIXEL at x1
+  and x2 (at x1.25 and x1.5 the rule's own antialiasing moves by a shade on its one row, a phone's fading row's mask by a shade).
+
+THE MEASURE AFTER (the same town, x1, the first window): the bar's box 85.6 to 55.6 px at 1440 and 1024; at 390, 104 to 81.2 on this
+town, where "Last updated" folds (the row above it 52.6 of 56); the sheet head's name from 403 to 373 of 900 at 1440, 434 to 404 of
+768 at 1024, 410 to 387 of 844 at 390 (on this town; the chair's town read 391 at 390 before). The chip 12 to 14 px at 1440 and 1024,
+12 at 390. AT 1440 AND 1024 THE LINE OF PARTICULARS AND THE ROW OF TABS ARE EQUAL TO THE PIXEL before and after; what moves there is
+the bar (its row and its height, by the owner's order) and the "Governed by" row; everything under them stands 30 px higher.
+Pictures: `pictures/bb/bb-first-window-<1440|1024|390>-old-new.jpg` (the lane's tip beside the cure) and
+`pictures/bb/tb-tabs-<1440|1024|390>-tab<1|2>-x1_5-old-new.jpg`.
+
+THE CASES (each red on the lane's tip, green on the cure; a plant reds each and the file's sha256 is equal after):
+- (BB) `tests/ui/dossierBarOneRow.test.jsx` (new): 4 of 8 red on the tip; plant: the population back in the row: red (1 of 8).
+  `e2e/dossier-bar-one-row.spec.js` (new): 1440, 1024, 390: the box at most 56 px (at 390 the row above a fold), the seal 28 px or
+  more, no kind, population, route or "Raw", "Last updated <day>" one line, never cut, at the row's right end (folded at the left),
+  the chip 14 px at desk and tablet; Create's draft prints no "Last updated". Red 3 of 3 on the tip; plant: the seal at 38: red 3.
+- (GB) `tests/ui/overviewHeadRows.test.jsx` (new, with (T7) (b)): red 4 of 4 on the tip; `tests/ui/generalDeskTabFlow.test.js`
+  re-aimed (below). Plant: the governing line back in the culture's row: red.
+- (T7) `e2e/overview-head-folds.spec.js` (new): 1440, 1024, 390, 320: the two rows; no line of particulars and no line of the
+  governing row begins with the dot (each part's fragments read; a positive control that the line folds at 320). Red 4 of 4 on the
+  tip; plant: the old `::before`: red at 390 and 320, green at 1440 and 1024. Unit plants: the governing dot unheld: red (2);
+  straight marks: red (1).
+- (TB) `e2e/chosen-tab-no-rule.spec.js` (new): 1440, 1024, 390 at x1.5, the first tab chosen and the second: no dark pixel under
+  the chosen tab between its side lines; the rule under a tab not chosen. Red on the tip at 1440 and 390 (1024 at x1.5 happens to
+  fall on whole pixels there: green on the tip too); plant: the shadow taken out: red at 1440 and 390.
+
+RE-AIMED, each with a note naming the owner's word, beside a positive control (no case deleted, skipped or weakened):
+`tests/ui/dossierBarLive.test.jsx` (the pending list takes "the bar simplified": the live row's kind with its dot, population and
+route words and the population's figure are taken out of what the part is read against; the seal's 30 px is the bar's own
+constant; its signature list takes `updated`; every other word, figure, attribute and read held as before);
+`tests/ui/savedHeadStripInTheBar.test.jsx` (no "Raw", no "No narrative"; "Edited · 2" its control); `tests/components/
+lookPanelsPageHead.test.jsx` (no "Raw" in the facts; the phase mark and the edited mark its controls); `e2e/saved-head-strip.spec.js`
+(no "Raw" in the bar; the chip its control); `tests/ui/generalDeskTabFlow.test.js` (both rows, exact; the guard against a name held
+on one line kept over both rows).
+
+RUN BY NAME on the cure: the cases above; `galleryVisitorGuarantee`, `dossierBookmarks`, `editPagePreview`, `evictedSaveLibraryAcross`
+green; every file of `tests/design/` (61): 12 red, THE SAME 12 RED ON THE LANE'S TIP with the same messages (deepCraftKillList 3,
+foundersHallGrammar 3, organicHousesTowns 2, organicPeopleTowns 2, organicSamples 1, routeSheetFloors 1), `siteGrammarSheet` green.
+RED ON THE TIP AND THE COMBINED COPY ALIKE, not this unit's: `tests/ui/dossierFrameSwitch.test.jsx` (2: the owner's verbs counted 1),
+`tests/ui/dossierBarLive.test.jsx` (2: "narrated, showing the raw", the choice's verbs' own blot outlines carried by no live
+attribute; and "MOUNTED BY THE PAGE ALONE", `WizardOutputToolbar.jsx` naming `dossierBar.css`). THE BROWSER CASES, EACH BEFORE (the
+tip) AND AFTER, the shared and party pages with a configured dev server on :5174: `saved-head-strip` 2 red (re-aimed) / 2 green;
+`saved-bar-name-first` 3 / 3 green; `dossier-bar-scrolls` 9 / 9 green; `dossier-sheet-head` 9 / 9 green; `dossier-ground` 9 of 11
+green both (the same two red on both: "made at 390", the left heights read 0 of 3; "saved city at 1440", the image's fixed size);
+`dossier-bookmarks-box` 8 of 9 both (the same one red: "the right side, mirrored", "Notable connection under div.lk-dr__actions", its
+offsets 30 px less after). No look case turned red by this unit.
+
+THE LISTS (for the chair's table; nothing of them changed):
+- (e) THE PHASE BADGE ELSEWHERE: its chip stands in the dark bar alone (`SettlementDetail.jsx`, `chipOnly`); edit mode's bookmark draws
+  its verbs alone ("Mark Canon", "Reset", `organic/editModeVerbs.jsx`, no chip). Its "Clock-bound" mark (a canon town on the
+  world's clock) stands beside the chip in the bar at 12 px: not the chip; not changed.
+- (GB) THE TWO AS ONE LINE ELSEWHERE: none in an export, a card or a sheet: the print's identity page prints the culture's line
+  (`pdf/sections/IdentityDailyLife.jsx`) and the government on the Power page; the share image and the Gallery's facts print the
+  government alone. Only the look samples' frozen Overview (`organic/samples/look/LookOverview.jsx`, reading a frozen town) draws the
+  old one line.
+- (T7) (a) A LINE THAT BEGINS WITH THE DOT at 390 elsewhere on a settlement's page: World / NPCs, a person's parts line
+  (`.lk-people-parts`, `NPCsTab.jsx`). The kit's own rule `.lk-head__part + .lk-head__part::before { content: ' · ' }`
+  (`organicDevices.css`) breaks before its dot wherever a sheet head with two particulars or more folds (only the Overview's does
+  today: History's has one; the session view's is closed).
+- (T7) (b) STRAIGHT MARKS elsewhere on a settlement's page at 390: World / History, the character's line (`.lk-history-character`):
+  CURED by (T7b). The People parts line above: CURED by (T7b); the "Wants" line's dots in a person's fold remain (listed).
+
+THE COMMITS: (BB) `f02352aace5f95b26959bda0d8a5b6f2bd7c505e`, (GB) `54f0903daf84f28d3356492a373ff4b88794dd05`, (T7)
+`dde7da6a2cbb9d14f016f276eb63d782ce541be4`, (TB) `09da9e24dbb1ba717bbecd5011fadc3844597cab`; this STATE and the pictures after them.
+
+FOR STRIKING (FIXES 6): see CHOICES MADE, FOR STRIKING (FIXES 6) below.
+
+## UNIT (BK4), FIXES 6: THE BOOKMARK'S CURRENT SECTION IN THE NAMES' INK, BOLD AGAIN (the twenty-fourth chair's ruling of 00:48 UTC on 2026-12-20, AA-4 point 5, ordered after the four parts' push and before (M21))
+
+THE RULING: the owner's word was "no bookmark ink blots at all"; (BK3) also took out the current section link's one mark (the names'
+ink, bold), a choice of the twenty-third chair's the owner did not ask for. The bold comes back exactly as merge 20 draws it; no ink
+blot comes back; nothing else of (BK3) moves; the phone's row is as it is. THE CURE: `src/components/organic/sectionList.css` takes
+back merge 20's rule `.lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }`, with a comment naming the ruling
+(merge 20's rule letter for letter; `styles/blot.css` untouched, so no press inside the bookmark draws a blot). THE CASES:
+`e2e/bookmark-no-blot.spec.js` re-aimed in its one arm (the current link in the names' ink, bold, read against the list's own
+`--_ink`; another link not bold, the positive control; the blots read as before): red on the lane's tip (1 of 3, the draft's
+desk), green on the cure (3 of 3); PLANT: the rule taken out of `sectionList.css`: red (1 of 3); the file's sha256 equal after.
+`tests/ui/sectionListLive.test.jsx` re-aimed in R4 (the sheet's one rule naming the current entry is merge 20's, and nothing
+more): red on the tip, green on the cure. Green by name with it: `blotCurrentSectionLink`, `organicSectionList`, `blotGrey`,
+`dossierRailLive`; `sectionListLive`'s R5 and R8 are red on the lane's tip too (not this unit's). Picture:
+`pictures/bb/bk4-bookmark-1440-x2-old-new.jpg`.
+
+## UNIT (T7b), FIXES 6: THE TWO TYPE FAULTS WHEREVER THE PAGE PRINTS THEM (the twenty-fourth chair's order of 01:36 UTC on 2026-12-20, by the owner's word "Do fix 7")
+
+(a) World / History, the town's character line (`HistoryTab.jsx`, `.lk-history-character`): `\u201C` ... `\u201D` round the words in
+place of the straight marks, the words letter for letter. (b) World / People, a person's parts line (`.lk-people-parts`): its opening
+dot (`organicPeopleRoll.css`, `::before`) is `'\00A0\00B7\0020'` (was `' \00B7\0020'`), held to the word before it; its own dots
+(`NPCsTab.jsx`, three places) are `PARTS_DOT`, a run `' ·'` held by `.lk-people-dot { white-space: nowrap }` and a plain space, the
+same cure as (T7) (a); the words read as before. Nothing else of those pages moves (the "Wants" line's dots in a person's fold are
+not touched: listed for the chair). THE CASES, arms in the files already written: `e2e/overview-head-folds.spec.js` (a new arm at
+390 and 320: no parts line begins with a dot, opening or inner, glyph by glyph; the History line in curly marks): red on the lane's
+tip (2 of 2), green on the cure (2 of 2); PLANT (the three sites back): red (2 of 2). `tests/ui/overviewHeadRows.test.jsx` (a History
+arm) and `tests/design/organicPeopleRollSheet.test.js` (re-aimed with a note: a no-break space, the point, a space): red on the tip,
+green on the cure, red with the plant; every planted file's sha256 equal after. `peopleRollProves` "each count at or below" is red
+on the lane's tip too, with the same rows (not this unit's). Pictures: `pictures/bb/t7b-history-390-x2-old-new.jpg`,
+`pictures/bb/t7b-people-390-x2-old-new.jpg`.
+
+(BK4), THE CHAIR'S QUESTION ON `sectionListLive`: R5 stays red (it looks for an "Actions" control in the rail's row, which the rail no
+longer draws there); R8 stays red (`components/HowToUse.jsx` also imports the section list now). Neither reads the current link's
+mark, so (BK4) cannot turn them green; neither is re-aimed.
+
+## UNIT FIXES 7: ROWS OF THE CENSUS'S TABLE (the chair's word of 03:40 UTC on 2026-12-20): (A) WORDS, (B) FLOORS
+
+The measure: the census's own `census.mjs build` and `take` (copied from `lane/census-2026-12-19` into a scratch worktree of this
+tree, never committed), at 1440 and 390, on this lane's tree BEFORE the rows (with (A) built) and AFTER; the old take and the new take
+read by one script that matches each element by its state, kind, component chain and words. Container short of memory: one heavy run at
+a time, vitest `--maxWorkers=3`.
+
+### (A) THE WORDS: 14 rows: 13 built, 1 cured by the lane, 0 not as measured
+
+| row | disposition | what stands |
+|---|---|---|
+| ii-1 | BUILT | `Forge receipt: needs review / coherent / coherent, with authored tensions` (`src/components/settlement/versionsView.js`). |
+| iii-1 | BUILT | "Exit customization": the button is in the map's own page `public/map/index.html` (line 2480), not under `src/`; the two tips that name it in `public/map/modules/ui/heightmap-editor.js` (lines 59, 1455) say the same word. (The census's candidate files named none of them: the true source was found by the words.) |
+| iii-2 | BUILT | `src/copy/en.js` `notFound.toHome`: "Go to home" (printed and spoken, one string). |
+| iii-6, 7, 8, 9 | BUILT | the four terms' `concept` in `src/domain/compendium/bandLadders.js` (sentence case: Criminal capture, Magic legality, Magic level, Public legitimacy); `src/domain/compendium/generated/compendiumData.generated.js` regenerated by its own script (`node scripts/generate-compendium-data.mjs`: eight lines, those four words). Ids and anchors stored: unchanged. Left alone: the PDF's banner "Public Legitimacy" (`src/pdf/primitives/StateProse.jsx`), another surface, not a row. |
+| iii-10 | BUILT | the tab's label in `src/components/OutputContainer.jsx` and its line in `src/components/HowToUse.jsx`: "Rumours & news" (the tab's id `rumors` stored, unchanged). |
+| iii-41 | BUILT | `src/components/primitives/EntityLink.jsx`: the door's spoken name is "Go to" and the words it prints (`label`, the same value the button prints). It differed only where the door prints other words than the entity's name: an honorific ("Master Miller Edda Marl" printed, "Go to Edda Marl" spoken) and a pronoun. |
+| iv-31 | BUILT | the ellipsis in the Notes placeholder (`NotesTab.jsx` and the look sample's copy `LookNotes.jsx`). |
+| iv-33 | CURED BY THE LANE | the History's line is printed with `\u201C`/`\u201D` (FIXES 6, T7b) in `HistoryTab.jsx` and `OverviewTab.jsx`; no straight mark stands. |
+| iv-34 | BUILT | `src/components/generate/characterPresets.js` `name`: "Monster hunters’ lodge" (the preset's key `monster_hunters` stored, unchanged). |
+| iv-37 | BUILT, ITS OWN COMMIT (`722bcc47d`, for the chair's reading) | `src/components/FeedbackWidget.jsx`: "Sent with your account’s ID and email address." ONE MARK (the apostrophe); its two pins re-aimed by name (`feedbackWidget.test.jsx`, `wordsBuildC.pins.test.js`, row FW8, note naming the ruling). |
+| iv-38 | BUILT | `src/components/primitives/InstitutionLink.jsx`: the hover note's apostrophe is curly at the print (`.replace(/'/g, "’")`); the stored name is untouched. |
+
+Cases re-aimed by name (each with a note naming this ruling; none weakened, none deleted): `viabilityTabAdjudication`, `versionsLookMount`
+(Forge receipt); `notFoundPage` (Go to home); `compendiumGrammar`, `compendiumPower` (the terms); `law2`, `law6`, `law7` (the page-law
+helpers' tab path "World/Rumours & news") and `dossierPhoneFloorAllViews` (its two tables' key); `dossierEntityLink` (a pronoun door is now
+"Go to they" / "Go to she": the two doors of the one case are still both found and counted), `people6InstitutionFaceLinks` (the honorific
+doors); `notesTabLook` (the placeholder). The cases of the files touched, run by name before and after: green, but for what stands in the
+list below.
+
+STORED PINS THAT MOVE, NOT RE-RECORDED, FOR THE OWNER'S SIGNING: `tests/components/createBasicCensus.expected.json` (the preset's name,
+twice: its four cases, "free/premium, desk/phone: every control, its kind, name, order and choices", are red until it is re-signed);
+`tests/ui/compendiumEntryCensus.base.json` (the four terms' names; its case "reaches the same entries as the base, by id and name" is red
+until re-signed).
+
+PICTURES, one of each changed word in place (1440, device scale 1; a crop of the build's own page): `pictures/fixes7/words/` (`ii-1`,
+`iii-1` (the map's button, in its own page; the pane is shown by a one-line script, since the button stands only in the map's heightmap
+edit mode), `iii-2`, `iii-6-9-powers`, `iii-9`, `iii-7`, `iii-8`, `iii-10`, `iv-31`, `iv-34`, `iv-37`). A spoken name (iii-41) and a hover note
+(iv-38) are not drawn: no picture.
+
+### (B) THE FLOORS: 33 rows (i-1 to 21, i-25 to 36): 18 built, 0 cured by the lane, 15 not as measured
+
+THE MEASURE TABLE (one table; the census's reader, this lane's tree before and after, at 1440 and 390; "elements" counts the elements the row
+answers; the contrast is the census's). i-1 stands at 14 px at 390 already (the phone's floor); i-5, i-14... read as printed.
+
+| row | width | elements | old size, ink (contrast) | new size, ink (contrast) |
+|---|---|---|---|---|
+| i-1 | 1440 | 6 | 12.5 px #4a3b22 (9.95 to 1) | 14 px #4a3b22 (9.95 to 1) |
+| i-4 | 1440 | 1 | 22 px #c9a24c (2.2 to 1) | 22 px #6b5340 (6.57 to 1) |
+| i-4 | 390 | 1 | 22 px #c9a24c (2.2 to 1) | 22 px #6b5340 (6.57 to 1) |
+| i-5 | 1440 | 1 | 14 px #9c8068 (3.39 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-5 | 390 | 1 | 14 px #9c8068 (3.39 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-6 | 390 | 1 | 13 px #4a3b22 (9.95 to 1) | 16 px #4a3b22 (9.95 to 1) |
+| i-6 | 1440 | 1 | 13 px #4a3b22 (9.95 to 1) | 16 px #4a3b22 (9.95 to 1) |
+| i-14 | 390 | 6 | 12 px #6b5340 (6.57 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-14 | 1440 | 6 | 12 px #6b5340 (6.57 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-15 | 390 | 5 | 12 px #1b1408 (16.78 to 1) | 14 px #1b1408 (16.78 to 1) |
+| i-15 | 1440 | 5 | 12 px #1b1408 (16.78 to 1) | 14 px #1b1408 (16.78 to 1) |
+| i-21 (and i-35 at 390: the same line) | 390 | 1 | 14 px #9c8068 (3.57 to 1) | 14 px #6b5340 (6.94 to 1) |
+| i-20 (and i-35: the same widget, "This note includes..." 14 px #6b5340 6.94 to 1; its old take, 11 px #9c8068 3.57, is the census table's: that pop-up state is not in this tree's old take) | 1440 | 1 | 11 px #9c8068 (3.57 to 1) | 14 px #6b5340 (6.94 to 1) |
+| i-25 | 1440 | 595 | 12 px #f4ead0 (None to 1) | 14 px #f4ead0 (None to 1) |
+| i-26 | 390 | 10 | 12.0167 px #6b5340 (6.31 to 1) | 14.03 px #6b5340 (6.31 to 1) |
+| i-27 | 390 | 2 | 12 px #9c8068 (3.25 to 1) | 14 px #6b5340 (6.31 to 1) |
+| i-27 | 1440 | 2 | 12 px #9c8068 (3.25 to 1) | 14 px #6b5340 (6.31 to 1) |
+| i-28 | 390 | 3 | 12.0167 px #435463 (6.9 to 1) | 14 px #435463 (6.9 to 1) |
+| i-29 | 390 | 3 | 13.6 px #6b5340 (6.31 to 1) | 14 px #6b5340 (6.31 to 1) |
+| i-30 | 1440 | 4 | 11 px #1c1409 (17.17 to 1) | 12 px #1c1409 (17.17 to 1) |
+| i-31 | 1440 | 4 | 11 px #1c1409 (17.17 to 1) | 12 px #1c1409 (17.17 to 1) |
+| i-32 | 1440 | 4 | 11 px #6b5340 (6.74 to 1) | 12 px #6b5340 (6.74 to 1) |
+| i-33 | 390 | 2 | 12.0167 px #6b5340 (6.31 to 1) | 14 px #6b5340 (6.31 to 1) |
+
+WHY THE "STILL THERE" ROWS HELD (point 4): the earlier take (FIXES 1, a table with other ids) lifted these elements for a phone alone
+(`proseFontSize`/`chromeFontSize` lift 12.5 and 12 to 14 at a phone only: the Library's samples teaser and facts), left the plan's name in the
+gold (`GOLD`), left "No purchases." as a money page ("Not moved: ... OUT", FIXES 1's list; the chair now rules a money page's LOOK in:
+ink alone), and never touched the checkout page's 13 px line (`FS.md`).
+
+BUILT, by the row's "new" cell and nothing more (true sources found; the table's candidate files were often not them):
+- i-1, i-14: `settlements/SampleCard.jsx` the teaser and the facts at `FS['14']` at every width (the tags line beside them already was).
+- i-4: `account/AccountSubscriptionSection.jsx` the plan's name (free tier) in `#6B5340`; the two other tiers' inks unchanged.
+- i-5: `account/AccountPurchaseHistoryPanel.jsx` the two lines of one style ("Loading your purchases…", "No purchases.") in `#6B5340`; words held.
+- i-6: `SingleDossierSuccessPage.jsx` the support line at 16 px.
+- i-15: `settlements/SaveQuotaMeter.jsx` the room line and the premium line (one `data-testid=quota-label` element) at 14 px.
+- i-20, i-21, i-35: `FeedbackWidget.jsx` its two small lines (one style) at 14 px, `#6B5340` (the census named other files; this is the widget).
+- i-25: `footer/LegalRibbonRow.jsx` the separator mark between two links at the links' 14 px. FIXES 1 had kept it at 12 as "a mark"; the table proposes 14 (PROPOSED again), built so. It stands wherever the separator does (640 and wider), so 768 moves too: that band is the only pixel that moves there.
+- i-26: `organicDevices.css` `.lk-timeline .lk-comma` in the sheet's phone block (`max-width: 39.99rem`) at `--lk-t4` (14.03 px at 390); the sheet's own guard allows only the five sizes.
+- i-27: `gallery/GalleryComments.jsx` the "n/2000" counter at 14 px, `#6B5340`.
+- i-28: `organicNotes.css`, i-33: `organicVersions.css`: `font-size: max(var(--lk-t5), 0.875rem)`: 14 px at a phone; the token is 14 px from 640, so wider widths read the same value.
+- i-29: `galleryVisit.css` `.gv-comments__count` 0.875rem (14 px) from the base rule (it was 13.6 at a phone; 14 from 640 already).
+- i-30, i-31, i-32: `primitives/EntityLink.jsx` `fontSize: max(1em, 12px)`: a door inside a line smaller than 12 stands at 12; where the line is 12 or more it is as it was.
+Phone's-alone proof (i-26, 28, 29, 33): a full-page picture of every state of a draft, an edited, a saved and a reader's page, at 768 and 1440, before and after, compared pixel by pixel: no pixel of these rows' places differs; the one band that differs at both widths is the ribbon's separator (i-25's own); a few 1440 states differ over the whole page (the same states at 768 do not): capture noise (a state caught mid-animation), not these rows'.
+
+NOT AS MEASURED, NOT TOUCHED (what stands there):
+- i-2, i-3, i-7, i-16, i-17, i-19 (the "screen" page): `/screen` is redirected to `/settlements` (`redirectForView`, `src/lib/routes.js`); the page the census read as "The DM Screen" is titled "Library · SettlementForge": the Library itself, the same elements as library-anon's, classed "narrow" (a read page: 16) by the census. The Library's rows (i-1, i-14, i-15) give the same elements 14, the floor the chair ruled for them (the tags line's own comment: "a plain line, at 14 px at every width"); one element cannot hold both. Left at 14.
+- i-8 to i-13 (the map's loader: "SettlementForge", "Map", "LOADING"): `public/map/index.html`, drawn on the sea (`#466eab` under a compass rose), not on `#ffffff` as read; `#6B5340` on that blue is 1.4 to 1, worse than the gold's 2.2. Not the row's cell; for the chair to rule (a light ink on the sea).
+- i-18: the Privacy switch "AI-prose research" (`PrivacySettings.jsx` Toggle): a track and a knob with no printed words, disabled at half opacity; there is no text ink to change (the 1.94 is the disabled opacity).
+- i-34: the button the census sets in `party-link-view` is in the dark bar (`#1B1408`), not on `#faf8f4`; `PartyLinkView.jsx` draws no such button; `#6B5340` on the dark bar is dark on dark. Its fellow rows are held by FIXES 6's own files.
+- i-36: the element is the "?" mark inside the help circle (`.lk-pill__q`, a 1.25 rem circle): a mark, not a sentence; a 14 px "?" would not fit the circle. Built in scratch, no pixel changed, taken out.
+
+Choices for the chair: (1) iii-41 is applied whole, so a pronoun door's spoken name is "Go to they"; the chair may carve pronouns out. (2) EntityLink's 12 px floor reaches every door in a line under 12 (only the institution cards measure so). (3) the premium quota line and the second FeedbackWidget line took their fellow's size and ink (one style each).
+
+Reds, run by name on the tip before and after, are the same files: `vendorPdfLazy`, `launchLock.upsells`, `organicSamples`, `terrainReaderRouting` (2), `proseNumerics`, `dossierBarLive` (2), `galleryCommentsTombstone`, `libraryLivingSurface`, `partyLinkView`, `peopleRollProves`, `verbLineTarget`, and the same 11 of `tests/design/`; plus the two stored pins above. 94 files of the touched components and sheets; the design directory 62 files.
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
@@ -431,6 +688,24 @@ run here, goes FOR THE MERGER by name.
   4 px, seen only on the keyboard's ring.
 - The pages for a new password and for verifying an email keep the site's look: nothing of them moved.
 
+## CHOICES MADE, FOR STRIKING (FIXES 6)
+
+- A GALLERY VISITOR'S BAR is not touched: its words, rows, seal (38 px) and height as they were (the chair's word, for striking).
+- The seal in the one row is drawn at 30 px (from 38; never under 28): the smallest change that holds the box at 56 px with the
+  bar's padding kept (55.6 px).
+- The day is handed as words (`updated`), formatted by the host with galleryUtils's `formatDate`; the bar imports nothing new.
+- At a phone's width "Last updated" folds whole under the row at its left only where the row cannot hold it (a flex wrap), not
+  always.
+- On a phone, where the row's own words cannot share one line (a long name with both standing's words and the chip), they wrap
+  rather than cut (the name was never cut); typical towns hold one row at 390.
+- The chip's 14 px is a prop of the badge (`deskSize`) handed by the saved page's host: its inline size cannot be met by the bar's
+  sheet without `!important`, which the sheet's guard forbids.
+- (TB) the rule is covered, not cut: the chosen tab's own ground (the flat ground it has always had) reaches one pixel past the rule
+  inside the row's box. The tab's three lines, words, size and place do not move; at x1 and x2 nothing outside the chosen tab moves.
+- (T7) (b) the curly marks are the History tab's own form (`\u201C`, `\u201D` in the line); the kit has no quotation device for a head
+  line.
+- (TB) at every width and on every page that draws the main tabs' row (the row is one drawing).
+
 ## SIGNED BY THE SEAT (N-96)
 
 - FIXES 3: `tests/components/navFlowArrows.test.jsx`, the seats' attribute pin: the current seat's attributes back to
@@ -443,6 +718,9 @@ run here, goes FOR THE MERGER by name.
 - (b) Choices: the Account AI form's one label style carries the new ink for every label it draws, "Paste your key"
   and "Replace key" with them (the chair's word of 13:12 kept their words; their ink was not named). The plans'
   sizes on Forge at the cap are size only; no word of a plan or a price moved.
+
+- FIXES 6: `tests/ui/dossierBarLive.test.jsx`, the part's signature list: `updated` added after `word` (the day of "Last updated",
+  FIXES 6 (BB)).
 
 ## WHAT FAILS ON THE BASE TOO (run by name on a worktree of `e194d5ee`)
 
@@ -484,6 +762,33 @@ before it merges. `tests/build/paperEdge.test.js`, `e2e/paper-edge-straightness.
 `e2e/signin-one-container.spec.js` (FIXES 5, (SG); the chair's word of 19:15 UTC): not run in this lane's container (it needs the
 configured dev server with its dummy sign-in service); run it by name on the joined tree.
 
+`src/components/OutputContainer.jsx` (FIXES 6, (BB)): THE FUNCTION HEAD, where the town merge meets. This lane's line reads
+`export default function OutputContainer({ ... barVisit = null, barWord = null, barUpdated = null }) {` (` barUpdated = null` added
+at its end); KEEP BOTH SIDES: the town pages' additions and ` barUpdated = null`. And the bar's mount: `... visit={barVisitLive}
+word={barWord} updated={barUpdated} />` (` updated={barUpdated}` added at its end).
+
+`src/components/settlementDetail/SettlementDossierHero.jsx` (FIXES 6): its head takes `updated = null` after `chip = null`, and its
+OutputContainer mount `barUpdated={updated}` after `chip={chip}`. `src/components/SettlementDetail.jsx`: one import line
+(`formatDate` from `./gallery/galleryUtils.js`) and, at the hero's mount, `chip={<PhaseBadge chipOnly deskSize={14} />}` with the
+`updated={...}` line under it. `src/components/settlement/PhaseBadge.jsx`: the prop `deskSize` in its head and the chip's
+`fontSize` line.
+
+`src/components/organic/DossierBar.jsx`, `src/components/organic/dossierBar.css` (FIXES 6): the row (`row`, `.lk-db__id--row`), the
+facts' three lines gated on `!row`, "Narrated" alone, the seal's size, `.lk-db__updated`, the signature's `updated = null`.
+
+`src/components/new/tabs/OverviewTab.jsx` (FIXES 6, (GB), (T7)): the identity line split into two rows and the character's line's
+marks; SPELLING 2 moves no word there. `src/styles/organicOverview.css`: the head's dot rule and `.lk-overview-dot`.
+
+`src/styles/organicDevices.css` (FIXES 6, (TB)): `.lk-tabs__groups`'s rule (its padding, margin and gradient), the chosen tab's
+shadow, the forced-colours line.
+
+`src/components/organic/sectionList.css` (FIXES 6, (BK4)): merge 20's rule for the current entry comes back in place of (BK3)'s
+comment; the merge takes this lane's side (the combined copy at merge 21 holds (BK3)'s comment).
+
+`src/components/new/tabs/NPCsTab.jsx`, `src/components/new/tabs/HistoryTab.jsx`, `src/styles/organicPeopleRoll.css` (FIXES 6, (T7b)):
+`PARTS_DOT` and its three uses in the parts line; the character line's marks; the parts' opening dot and `.lk-people-dot`. The town
+lanes touch the People tab: keep both sides wherever they meet.
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
@@ -499,11 +804,12 @@ configured dev server with its dummy sign-in service); run it by name on the joi
    WITHDRAWN by the owner's word of about 18:16 UTC and nothing of either was built. (GT) MOVED TO CURES AFTER 18 by the chair's
    message of 18:06 UTC. (LD) WAS NOT MOVED: it is this lane's own at `ed4980b03763` and STANDS (Z-33 point 8; the chair's word of
    18:47 UTC); CURES AFTER 18's copy of it was taken back. (BK2), ordered at 17:55 UTC, was superseded by (BK3).
-   NEXT: build nothing until the chair sends merge 20's sha by message; then (M20): a plain merge of it into this lane (no rebase, no rewrite), pushed
-   alone, then (SG)'s cases by name again on that tree: `e2e/signin-boxes.spec.js`, the band case of
-   `e2e/paper-edge-straightness.spec.js` (`-g "head band"`), and the unit files `tests/build/paperEdge.test.js`,
-   `tests/design/signinBlotGap.test.jsx`, `tests/components/lookSiteIconWords.test.jsx`, `tests/design/signinSheet.test.jsx`,
-   `tests/design/blotGrey.test.js`. Then one line "DONE" with the tip. Nothing else is ordered.
+   (M20) WITHDRAWN by the chair at 19:41 UTC on 2026-12-19: merge 21 takes this lane at `be16a742e3a2` directly. Before the
+   withdrawal reached it, FIXES 5 made a plain merge of merge 20 (`2c3cd4a4ba7e`) locally, clean, NEVER PUSHED, and ran (SG)'s
+   cases by name on it, all green: the five unit files (paperEdge, signinBlotGap, lookSiteIconWords, signinSheet, blotGrey) 62
+   of 62, `e2e/signin-boxes.spec.js` 2 of 2, the band case of `e2e/paper-edge-straightness.spec.js` 2 of 2; the local merge was
+   then thrown away. THE CHAIR STOPPED EVERY SEAT at 19:45 UTC by the owner's order (another account takes over). FIXES 5
+   STOPPED with this STATE: nothing is owed on this lane; a successor starts from a seating message of the next chair.
 4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
    Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
@@ -516,3 +822,71 @@ configured dev server with its dummy sign-in service); run it by name on the joi
    patch alone.
 5. The measure of the census: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same
    path, `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take --only <pages>`. Never committed.
+6. FIXES 6 (the twenty-fourth chair; its seating message under `docs/chair/2026-12-19/twenty-fourth/seats/` on the record, and
+   COMMON-TWENTY-FOURTH.md beside the four older COMMON files): UNIT (BB) (GB) (T7) (TB) BUILT (section of that name), four
+   commits, one push: (BB) `f02352aace5f`, (GB) `54f0903daf84`, (T7) `dde7da6a2cbb`, (TB) `09da9e24dbb1`, then this STATE with the
+   pictures, pushed at `6d36f5232ea1`. Then (BK4) (AA-4 point 5; section UNIT (BK4)) BUILT, pushed at `3aed95f02d5b`; then (T7b)
+   (the chair's order of 01:36 UTC; section UNIT (T7b)) BUILT, pushed at `2e9e223f833d`. (M21) MADE: merge 21
+   (`c8a56b8eba371f1ec128360069815f864297a644`, the chair's message of 01:58 UTC) merged plainly, no file met, pushed alone at
+   `31e6674265502d2b3c80f27eeaff8fe621d5a64c`. ON THE MERGED TREE, by name: the unit's unit cases green; the reds are the ones red on
+   the lane's tip before (dossierFrameSwitch 2, dossierBarLive 2, sectionListLive R5 and R8, peopleRollProves 1) and, in
+   `tests/design/` (10 of 558), the same as before less deepCraftKillList's three (green now) plus `legalLinkInk` "Privacy: not one
+   character of the legal text changes", which is red on the combined copy at `c8a56b8e` itself (not this lane's). The browser
+   cases on the merged e2e build (the shared ones with a configured dev server on :5174): dossier-bar-one-row 3/3,
+   overview-head-folds 6/6, chosen-tab-no-rule 3/3, bookmark-no-blot 3/3, saved-head-strip 2/2, saved-bar-name-first 3/3,
+   dossier-bar-scrolls 9/9, dossier-sheet-head 9/9, dossier-ground 10/11 (the old red "saved city at 1440"; "made at 390" green
+   now), dossier-bookmarks-box 8/9 (the old red "the right side, mirrored"). The merged tree builds and serves (`vite build --mode
+   e2e`, `vite preview`). The measure on it is equal to the lane's (the same town, Evangechorion, a free maker's save copied into
+   each origin; 1440 by 900, 1024 by 768, 390 by 844, x1): the bar 55.6, 55.6, 81.2; the name's top 373, 404, 387. Pictures:
+   `pictures/bb/m21-first-window-<w>-old-merged.jpg`. THE UNIT IS DONE: a successor waits for the chair's next order.
+   WAS, (M21): ONE PLAIN MERGE of the combined copy (`lane/fifth-join-2026-12-13`) into this lane at the full sha the
+   chair names for merge 21 (by message, or by an AA entry of `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md`
+   that names FIXES); never a tip. A file that meets where this unit changed it (FOR THE MERGER, FIXES 6): settle it keeping both
+   sides and send the file with both sides and the settled lines; any other file that meets: STOP and send it. The merge is pushed
+   alone. Then, on the merged tree, by name: the unit's cases (the new `tests/ui/dossierBarOneRow.test.jsx`,
+   `tests/ui/overviewHeadRows.test.jsx`, the re-aimed `dossierBarLive`, `savedHeadStripInTheBar`, `lookPanelsPageHead`,
+   `generalDeskTabFlow`), `galleryVisitorGuarantee`, `dossierFrameSwitch`, `dossierBookmarks`, every file of `tests/design/`; on an
+   e2e build, one at a time, the new `e2e/dossier-bar-one-row`, `overview-head-folds`, `chosen-tab-no-rule` and `saved-head-strip`,
+   `saved-bar-name-first`, `dossier-bar-scrolls`, `dossier-sheet-head`, `dossier-ground`, `dossier-bookmarks-box`, `bookmark-no-blot` (their shared and
+   party cases need a configured dev server on :5174: `VITE_SUPABASE_URL=https://mock.supabase.co
+   VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false npx vite --mode e2e --port 5174 --strictPort`); the pictures
+   and the measure at 1440, 1024 and 390 again (one saved town copied into each copy's origin; the bar's box; the sheet head's name's
+   top); then one line "DONE" with the tip. THE CONTAINER IS SHORT OF MEMORY: vitest `--maxWorkers=3`, one heavy run at a time.
+7. FIXES 7 (the twenty-fourth chair's word of 03:40 UTC on 2026-12-20; section UNIT FIXES 7): rows of the census's table, (A) the words
+   in one push, then (B) the floors. A successor reads the section, takes the rows it names as not yet built, measures first with the
+   census's `census.mjs` (copied from `lane/census-2026-12-19` at `965b3c18c58f`, `build` then `take --only <pages> --widths 1440,390`,
+   scratch only), and builds the row's "new" cell and nothing more. A patched copy of `census.mjs` that also writes a full-page picture
+   of each state (`SHOTS=<dir>`) serves the proof that a phone's-alone row moves nothing at 768 and 1440 (before and after, pixel by pixel).
+8. THE TOWN MERGE JOINED THIS LANE (the chair's order of 04:58 UTC on 2026-12-20): one plain merge of `9ba59548ee643c7d70ff034a61b32255bb25b89f`,
+   merge-base the one line `c8a56b8e`; only `src/components/OutputContainer.jsx` met, in the head of `OutputContainer` (props line: this
+   lane's, with `barUpdated = null`; second line: the town merge's, with `townAdding`); `NPCsTab.jsx` merged by itself. Merge commit
+   `0ce0b4f3b0ef4e7feef337dc13d313377385bb64`, tree `623f30930dc8a7312a87e541e62f0a1fae64fe7e`, pushed alone. CASES BY NAME ON THE MERGED TREE: 156 files
+   (the 94 touched-file cases of (A) and (B), FIXES 6's dark bar and Overview head cases, `tests/design/`): 137 files green, 19 files red
+   (30 cases; 1812 pass, 32 skipped). The 30 reds are the SAME 30, name for name, on the town merge's own tree (`9ba59548`): vendorPdfLazy,
+   launchLock.upsells, terrainReaderRouting, proseNumerics, dossierBarLive, dossierFrameSwitch, galleryCommentsTombstone,
+   libraryLivingSurface, partyLinkView, peopleRollProves, sectionListLive, verbLineTarget, and in `tests/design/`: deepCraftKillList,
+   foundersHallGrammar, legalLinkInk, organicHousesTowns, organicPeopleTowns, organicSamples, routeSheetFloors. None is this lane's; nothing was cured.
+   The two stored pins of FIXES 7 (`createBasicCensus.expected.json`, `compendiumEntryCensus.base.json`) are on the owner's one list. FIXES 7 IS DONE.
+
+## UNIT FIXES 7, THE SEARCH FIELDS' EXAMPLE WORDS (the owner's word of about 05:29 UTC on 2026-12-20; the chair's order of 05:35 UTC)
+
+MEASURED FIRST. (m1) (G) THE GALLERY'S SETTLEMENTS SEARCH: STOPPED, NOT BUILT. The site calls `fetchPublicGalleryViaRpc` (`src/lib/gallery.js`) -> `list_gallery_dossiers`
+(`supabase/migrations/147_...sql` lines 260 to 268, read only): the typed phrase, whole, matches `name`, `gallery_description` or any one of `gallery_tags` by
+`ilike '%phrase%'`. A comma does not part words, so "frontier, high magic" is ONE phrase and matches nothing that is not so written; each half alone could. "high magic"
+CAN match: the default tags (`suggestedTagsFor`, `src/lib/galleryListingFacts.js`) include `${magicLevel} magic`. "frontier" CANNOT by any default tag (tier, terrain, magic,
+culture, government, first resource hold no such word); only a maker's own tag or words could carry it. WORDS IT CAN MATCH: "village", "town", "city" (the tier tag), "high magic",
+"low magic". Suggested temporary text, for the chair's word: "e.g. village, high magic". Nothing of the Gallery's page was changed.
+(m2) (C1): "blacksmith" and "plague" each find at least one entry through `matchCompendium` over `compendiumGlobalSearchIndex()` (held by the new case, with a made-up word as the plant that finds none).
+(m3) (C2): in every section that draws a field the first printed entry exists (institutions: Subsistence farming; economy: Subsistence; powers: Merchant Republic; magic-and-religion: Alignment; stress: Under Siege;
+calamity: Great Flood; neighbours: Trade Partner; living-world: Food security; operations: Apply an event; a-z: Add a settlement to a campaign); the Custom content section draws no search field. So no section goes without.
+(m4) the ink: both sheets draw `::placeholder` in `--oc-ink-secondary` (#6B5340) at opacity 1: on the page's paper `#FBF5E6` that is 6.57 to 1, over the text floor (4.5; `tests/design/contrast.test.js` green). NO STYLE LINE CHANGED; a case pins the two rules.
+BUILT: (C1) `CompendiumGlobalSearch.jsx` placeholder "e.g. blacksmith, plague" (exported constant); (C2) `CompendiumPanel.jsx` the section field's placeholder is "e.g. " and the text of the first `.cx-name` of the drawn page (read after it is drawn, only while the field is empty).
+Cases: `tests/ui/compendiumSearchExamples.test.jsx` (5; two sections for C2); the 31 files of the Compendium's cases, siteGrammarSheet and contrast: green; no stored list moved.
+PICTURES, old beside new, 390 by 844 and 1440 by 900, scale 2, the Compendium's hub and a section (Powers), fields empty: `pictures/fixes7/search/` (`hub-*`, `section-*`, `-old`/`-new`). The Gallery's: none (not built).
+
+CORRECTION OF THE RULE (the owner's word of about 05:38 UTC, the chair's message of 05:41 UTC): every search field's temporary text says what it searches, then the example:
+"Search <what it is>, e.g. <one or two things it finds>" (comma, no colon, no brackets); the label stays; spoken names unchanged; ink as ordered. BUILT SO: (C1) "Search the Compendium, e.g. blacksmith, plague"; (C2) "Search this section, e.g. <first printed entry>" (their case re-aimed).
+NOT BUILT, FOR A SUCCESSOR (this seat is at its line): (G) the Gallery's field, "Search the Gallery, e.g. frontier, high magic": the m1 finding above stands (the phrase is matched whole by `ilike` on name, description or one tag; "frontier" is no default tag): the chair's word decides the example
+(suggested "e.g. village, high magic"); (L) the Library's fields (`src/components/library/LibraryToolbar.jsx`, three faces): "Search your N settlements, e.g. <the first row's name as printed>" and "Search your N settlements, NPCs and powers, e.g. <name>", "1 settlement" singular, with nothing saved: measure whether the field is drawn, then "Search your Library" and no example;
+(R) every other reachable search field outside a settlement's page, the adding pages and the admin's: a TABLE IN STATE (file, line, page, today's words, new words): the Realm's ("Search this realm, e.g. Ashford", fixed), the map palette, the Forge Designer ("Search institutions, services and goods, e.g. blacksmith"), the command palette, the custom-content pickers; find the rest by grep for `placeholder=` on `type="search"` and `aria-label="Search`. An example is drawn from data only in (C2) and (L). Red first, a case per field, one commit per page, pictures old beside new at 390x844 and 1440x900 scale 2; the method of the pictures: `npx vite build --mode e2e --outDir <d>` in a scratch worktree for old and new, `vite preview` each, Playwright at deviceScaleFactor 2 (see `pictures/fixes7/search/`).
+

@@ -35,7 +35,7 @@ afterEach(() => { cleanup(); vi.useRealTimers(); });
 const HEADS = { dm: 'DM Notes', ai: 'Campaign Context' };
 const PLACEHOLDER = {
   dm: 'Private prep, table rulings, secrets, reminders.',
-  ai: 'How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt...',
+  ai: 'How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt…',
 };
 
 /** Every element under `root` that draws a box of its own by an inline style (a border, a ground, a padding). */

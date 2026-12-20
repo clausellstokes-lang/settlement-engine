@@ -6,7 +6,7 @@
 //   { law: 'L7', rule, town, tab, i, line, against: { tab, line }, why }
 import { sentencesOfPage, lineMarked, MARK_LEAD } from './pageC.mjs';
 
-const OWN_FACT_TABS = /^(Summary\/Plot Hooks|World\/Rumours & News|World\/History|Notes\/)/;
+const OWN_FACT_TABS = /^(Summary\/Plot Hooks|World\/Rumours & news|World\/History|Notes\/)/;
 const SELF_AWARE = /\b(siege|besieg\w*|famine|hunger|war\b|the army|armies|occupi\w*|before the|used to|no longer|until the\b|cut off|stopped|ration|short of|go short|goes short|shortage)\b/i;
 const inst = (rule, town, x, against, why) => ({ law: 'L7', rule, town, tab: x.tab, i: x.i, line: x.s, against, why });
 

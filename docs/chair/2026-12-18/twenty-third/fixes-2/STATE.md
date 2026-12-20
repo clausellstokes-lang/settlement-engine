@@ -1,3 +1,207 @@
+# SPELLING 3: STATE (a builder of the twenty-fourth chair, successor of SPELLING 2 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 02:24 UTC on 2026-12-20 (session
+session_01ACmDYWor3EuP2bx3xG75fL). Read in: the lane at `f4eca528257d` as named; START-SUCCESSOR.txt sha256 matched; the
+record at `f69e97a9757f` (AA-1 to AA-5, nothing newer naming this seat). THE ORDER: THE PRINT STEPS AND NO MORE, groups
+(B), (E), (D), (J), (K) of the chair's ruling on the count below, in that order; (C) (F) (G) (L) (Z), (iv) with (S3) and
+(S4), and the pictures are a later seat's. Rule (d): a matched string stays letter for letter; in a pushed file it is
+"a matched string, left by rule (d)" and a count, no more (AA-6 point 12 (e)). `galleryVeil.js` and
+`veilHeldHouseLines.js` are not edited.
+
+## SPELLING 3's PUSHES
+
+| group | sha | what |
+|---|---|---|
+| (B) | `43329a1f9`, typed at `d5739b7aa` and `cea2b570e74d33b5103123a9fe445fb72389a13b` (the hook's two type gates) | A HOUSE'S DESCRIPTION PRINTS BRITISH, BY MEANING, AT THE ONE READER. New leaf `src/domain/display/institutionDescBritish.js` (`descPrintedBritish`, `isKnownDescLine`); `src/domain/display/institutionDescShown.js` calls it on its two engine returns alone, and on the `!set` return only where the stored line is one the catalogue's tables know (the catalogue's descs, the variants, both sibling tables, the church twins' pools). A DM's own words, a custom house's words and the fail-closed road (no audience) print as stored. By meaning: "Multi-story" to "Multi-storey"; "draft horses", "draft work" and a boat's "shallow draft" / "in the draft" to "draught"; a tale's "story", the noun "practice" and the verb "checks" stay; -ise to -ize (organised, monopolise, recognise, specialise and kin); "toward" to "towards"; defence, speciality, travellers, theatres, centre, labour, parlours, armourers, jewellers, fuelled, neighbourhood. THE PLACES (every caller of the one reader): the Institutions tab and its search cards, the Defence tab's force cards, the house popover (`houseDescriptionLine`), and the whole-document surfaces through `printRecord` (the PDF, the Foundry journal), owner's and readers' pages alike. THE CASE `tests/copy/houseDescBritish.test.js`: red first on `f4eca528` (four arms; the fifth, the keys, green before and after), green after; the plant (the map and the by-meaning rules emptied) reds four arms, the keys' arm stays green; sha256 equal after. The walk covers every line the tables hold against `tests/lint/oneSpelling.table.json`; the born towns (six tiers, both audiences) prove the record equal before and after printing and the stored lines still American. NAMED CASES, before and after: `tests/security/institutionDescSharedPage.test.js`, `tests/security/dmEditDefenseCopies.test.jsx`, `tests/security/dmEditDefenseCopyByName.test.jsx`, `tests/domain/display/institutionDescShown.test.js`: 43 of 43 green both times. THE 27 OTHER FILES THAT CALL THE READER, before and after: the same five reds (`playerFilesAtRest` (f), `finalLinesPrintGate` ARM 4, `ruinFilterRoster` two, `houseDescReadCensus` the pinned total) but two that the print moved. MOVED, each with a note naming the ruling, re-aimed through the print step and not weakened: `tests/components/bar3ServicesRows.test.jsx` (KEEP_FIELD, the tab's line), `tests/domain/display/institutionDescChurchTwins.test.js` (the reader prints the twin, printed), `tests/components/crisisStoppedRows.test.jsx` (the births table's Institutions rows). Thirteen more files that render or pin a moved line, run on the base worktree and after: THE SAME REDS by name. |
+| (J) | `9911519da80f8a202f3306562fef7bf4294c1f4f` | THE STORED CATEGORY "Defense" PRINTS "Defence" WHEREVER A PAGE PRINTS IT FROM A VARIABLE, through SPELLING 2's one map (`printedGroupingOf`), ONE LINE A PLACE: Create's group head (`src/components/InstitutionalGrid.jsx`); the Compendium's class index and headings (`src/components/compendium/CatalogTabs.jsx`, two lines; the anchor id keeps the stored word); the catalogue picker's filters and chips (`src/components/settlement/CatalogPicker.jsx`, two lines; the filter compares the stored word); the category select's built-in options (`src/components/primitives/CategorySelect.jsx`, the label alone; the option's value stays); the Summary's groups of houses (`src/components/new/SummaryTab.jsx`); the Institutions tab's group head and card tag (`src/components/new/tabs/InstitutionsTab.jsx`, two lines; the run address is built from the stored word). Each import at the file's end. THE CASE `tests/copy/defenceGroupsPrinted.test.jsx`: red 6 of 6 on `f4eca528`, green after; the plant (the map emptied) reds 6 of 6; sha256 equal after. 28 case files that render these places and name "Defense" run on the base worktree (`f4eca528`) and after: THE SAME NINE REDS BY NAME (`dossierPhoneFloorAllViews` two, `houseDescReadCensus` the pinned total, `dossierWordsHold` 1,208 rows both times, `lookChromeIndexTabs` arm (1) four times, `safetyReaderBytes` 3,300 rows both times). "casual labor": met in source alone (`supplyChainState.js`, `threatProfile.js`), not printed by a category map: left for (S3) by rule (c). |
+| (K) | `26887ec1eeba1992c0fdc2c1b73a1b1f4946663e` | THE LABELS THAT ONLY PRINT TURN BRITISH: the PDF's chapter title and its contents line "Defence & Security" (`src/pdf/SettlementPDF.jsx`, `src/pdf/sections/DefenseSecurity.jsx`); the PDF cover's line "Defence: " (`src/pdf/sections/Cover.jsx`); the PDF's rumours chapter "Rumours in <town>", as the maker's tab already heads it (`src/pdf/SettlementPDF.jsx`); the share's choice of what is hidden prints the veil's section "Rumours & News" (`src/components/gallery/CurateMode.jsx`, a one-entry print step at the file's end; the veil's file is not edited; its label, id and addresses stay). THE CASE `tests/copy/sectionLabelsBritish.test.jsx`: red 2 of 3 on `f4eca528` (the third, the Foundry page's name kept, green both), green after; the plant (the step to identity, the head back) reds 2; sha256 equal after. MOVED with a note: `tests/pdf/printedCardLinesAndRumors.test.jsx` (the chapter's head). 112 case files that read the PDF, the Foundry pages, the share or these labels, run on the base worktree (`f4eca528`, before (B) and (J) too) and after: THE SAME 33 REDS BY NAME in 20 files. |
+| (D) | `775b77dc66f68b6c5a498b36a0a31e2974763f55` | FOUR SERVICES' NAMES PRINT BRITISH through the one seam of printed names their rows already print through, EXTENDED (`src/domain/display/institutionDisplayName.js`, INSTITUTION_DISPLAY_NAMES, four rows): "Theater" to "Theatre", "Dream Parlor" to "Dream Parlour", "Gray market goods" to "Grey market goods", "Apprenticeship programs" to "Apprenticeship programmes" (programme by meaning: not a computer's). No house of the catalogue bears any of the four names, so the generators that read the seam with a house's key (viability, resourceGenerator, goals' houseFill) store nothing new; the search reads the printed and the stored name both; the service tables keep their keys. THE PLACES (each through the seam): the Services tab (`servicesView.js`, `serviceComponents.jsx`), the PDF's Services and Institutions sections, the Compendium, the search's names; the Foundry journal lists the services' kinds and prints neither form. THE CASE `tests/copy/serviceNamesBritish.test.jsx`: red 2 of 3 on the base (the third, the tables' keys, green both), green after; the plant (the four rows out) reds 2; sha256 equal after. Only "Apprenticeship programs" is held by a born town of the survey's cities and metropolises; the other three come with rarer houses and are held at the seam. WIDE: 97 case files that read the seam or the Services pages, on the base worktree at `26887ec1e` and after: THE SAME 29 REDS BY NAME but two, both in the seam's own enumeration case `tests/domain/institutionDisplayName.test.js`, MOVED with a note and not weakened: a mapped key may also be a service name a record can hold (a key of `SERVICE_DEPENDENCE`, the crisis table every service row reads), so the collision arm also grows stricter; the four keys join the pinned list of the seam's keys. |
+
+## SPELLING 3: FOR STRIKING
+
+- THE ORDER: (J) and (K) were built before (D), and (E) is brought as a STOP, not built.
+- (J) The category select's built-in options print through the map for every field that uses it; only "Defense" moves.
+- (K) The share's choice prints "Rumours & News" by a one-entry step in `CurateMode.jsx`, not a shared map.
+- (D) "Apprenticeship programmes" (by meaning, as the one spelling's table rules "program").
+- (B) A boat's "shallow draft" and "in the draft" print "draught" (by meaning; the ruling named "draft horses" alone).
+- (B) "specialty" prints "speciality" (the one spelling's table); "toward" prints "towards" (choice (f)).
+- (B) A stored line of the church twins' pools counts as a line the tables know.
+
+## SPELLING 3: LEFT AND LISTED
+
+- (E) The whole group: a STOP (the RESUME PLAN's step 5).
+- (D) A service's name printed raw, outside the seam: none met on the pages the case reads; a census of every surface
+  was not made (the walker that holds house names on every surface holds no service names).
+- (K) The Foundry journal's page "Defense & Security" (matched by name, the readers' security cases among the
+  matchers); `src/generators/aiLayer.js` "Defense: " (sent to the AI); the supply chain's need labels "Defense &
+  Security" (it also prints in the PDF as a chain's need, "NEED Defense & Security") and "Performance & Theater" (data
+  the engine bundle holds); "Draft Brief" stays (the ruling). "Has neighbours" and "Link a Neighbouring Settlement"
+  were British already.
+- (J) The Compendium's "Priority" fact prints a house's stored priority ("defense", cased): another stored value, not
+  the category; the (S3) sweep's.
+- (B) A catalogue description printed by a page that does not go through the one reader (the Compendium's own rows, the
+  catalogue picker): not this group's; the (S3) sweep's. The five `institutionServices.js` service descriptions of
+  group B print as services: taken with (D).
+
+## FOR THE OWNER'S ONE SIGNING (SPELLING 3)
+
+- None of SPELLING 3's groups turned a golden or a stored figure red by its own change; no case was re-recorded.
+  `tests/property/generatorGoldenMaster.test.js` was not run by this seat: no group of it changes a birth ((D) by the
+  measure above; (B), (J), (K) print only).
+
+## SPELLING 3's RESUME PLAN (it governs; SPELLING 2's below is history where they differ)
+
+1. Read COMMON-TWENTIETH.md with the four later COMMON files, the chair's file `CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1 and
+   after; AA-6 point 12 (e): a matched string is named in a pushed file as "a matched string, left by rule (d)" and a
+   count, no more), this STATE's head down to SPELLING 1's part, and `SPELLING-PRINT-STEPS.md`. Base figures: SPELLING
+   3's pushes above. A base worktree for before-runs: `git worktree add --detach <scratch>/base <sha>` outside the tree,
+   `node_modules` linked; a run of a hundred page files takes about thirty minutes a side.
+2. DONE: (B), (J), (K), (D). ORDER TAKEN, FOR STRIKING: (J) and (K) before (E) and (D).
+3. (K): DONE, see the pushes.
+4. (D): DONE, see the pushes.
+5. (E), A STOP SENT TO THE CHAIR (not built): the four seams the ruling names are not print-only. `chainPrintName`
+   feeds the births (NPC goals, `generateEconomy`, `generationCoherence`), the world pulse and the AI's grounding
+   (`aiGrounding.js`, `aiLayer.js`); `importsAsPrinted` feeds NPC goals; `resourceDisplayName` feeds the gallery's
+   listing facts (`galleryListingFacts.js`, `ShareToGallery.jsx`, sent) and the search. A map inside the seams would
+   move births and what is sent. Build (E) only as the chair rules it.
+6. SPELLING 3 CLOSED AT ITS LINE after (D). A CROSSING, told to the chair: AA-7 point 7 (c) (03:41 UTC) and AA-8 point
+   8 order (E) and (D) brought as ONE STOP before either is built; neither entry was on the record when SPELLING 3
+   fetched it before (D) (the record then stood at `76cadbb63`), and (D) was built and pushed at `775b77dc6`. It stands
+   until the chair rules: if the chair strikes it, revert that one commit (`git revert 775b77dc6`), red first not owed
+   for a revert, the seam's enumeration case going back with it.
+7. NEXT, FOR THE SUCCESSOR, in the order of AA-8 point 8 (read AA-7 and AA-8 whole first, and every later AA entry):
+   (a) ONE PLAIN MERGE of the town merge at `9ba59548ee643c7d70ff034a61b32255bb25b89f` (check that sha against AA-8
+   point 2 and the chair's message), alone, pushed alone. ONE MEETING is known and RULED (AA-8 point 3 (c)): in
+   `src/components/new/tabs/InstitutionsTab.jsx` both sides added import lines at the file's end; KEEP BOTH, THE TOWN
+   MERGE'S LINES FIRST. Any other meeting: STOP and send the files by name. The chair checks the tree.
+   BEFORE IT: `git merge-base --all HEAD 9ba59548ee643c7d70ff034a61b32255bb25b89f` prints exactly
+   `c8a56b8eba371f1ec128360069815f864297a644`, else `git fetch --unshallow origin` and begin again (the chair's message
+   of 04:20 UTC). After the push, send the chair the merge's sha and `git rev-parse HEAD^{tree}`.
+   (a2) THEN, BEFORE THE SWEEP, ONE MORE PLAIN MERGE, pushed alone (the chair's message of 04:53 UTC):
+   `lane/cures-after-2026-12-17` AT THE SHA `372634f44d9ba6e7f030aee7baaba8a39245946e`, never its tip by name. BEFORE IT:
+   `git merge-base --all HEAD 372634f44d9ba6e7f030aee7baaba8a39245946e` prints exactly
+   `9ba59548ee643c7d70ff034a61b32255bb25b89f`. TWO FILES MEET, ONE PLACE EACH, SETTLED BY THE CHAIR: (1)
+   `src/domain/coherence/pageCensusFindings.js`: take the other side whole at the meeting (its comment line "the status
+   row is ONE rendered line ..." and its line reading the verdict by `/^Defen[cs]e:\s*(.+)$/`); then remove the one
+   import line of `printedGroupingOf` at the file's end, used by nothing after it; nothing else. (2)
+   `tests/domain/coherence/pageCensusFindings.test.js`, NEW1's plant, four lines in this order: the other side's
+   comment line with its example spelled British (... the verdict: "Defence:Fortress"); SPELLING 2's two comment lines
+   as they are ("MOVED (SPELLING 2, unit (ii) ..." and the line under it); the plant as ONE line:
+   `NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defence:Fortress'] } },`.
+   Any other meeting, or a second place in these two: STOP and send it. AFTER IT, before any other commit: send the
+   chair the sha and the tree of BOTH merges; then, by name, the cases of `pageCensusFindings.test.js` and of
+   `tests/components/pageCensus.walker.test.jsx` with their counts (12 of 12 green on the other lane for the walker).
+   (b) THE SWEEP of the town editor's words (its pages joined by that merge), "Defense" on "Add an institution" among
+   them (a stored category: through `printedGroupingOf`), its words in `src/copy/townPages.js` and `src/copy/townFit.js`,
+   its adding pages and a person's page; one commit, cases by name, one line to the chair with the sha. The town
+   editor's "Add an institution" page also prints a catalogue's description without the one reader: it goes to the
+   (S3) list (the chair's message of 03:41 UTC). The merged copy's reds are not this lane's: `weightSeam` (2),
+   `townPagesTradeMark` (2), the security reds held for the owner. And the census's rows (iv)-40 and (iv)-41, two American
+   spellings on the About page (AA-7 point 7 (c); `docs/chair/2026-12-18/twenty-third/census/FIXES.md` on
+   `lane/census-2026-12-19` at `965b3c18c58f83b4c6162944ccffd8a3fae323b0`): one in the sentence beginning "The five
+   priorities make an institution more or less likely", and "neighbors" in the sentence beginning "Your priorities,
+   trade route, terrain, stresses". Find each at its true source; name both in the push's line.
+   (c) THEN (E) as the chair rules the STOP. THEN STATE whole, this plan current for (C) (F) (G) (L) (Z), (iv) with
+   (S3) and (S4) and the pictures, and one message to the chair.
+
+# SPELLING 2: STATE (a builder of the twenty-fourth chair, successor of SPELLING 1 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 23:32 UTC on 2026-12-19 (session
+session_01ACmDYWor3EuP2bx3xG75fL). Read in at 23:36 UTC: the lane stood at `1d0eef4b7eea` as named; START-SUCCESSOR.txt
+sha256 matched; the record at `4049abba163c`. THE CHAIR'S WORD OF 23:32 UTC governs SPELLING 1's RESUME PLAN where they
+differ: units (i), (ii), (iii), (v), then (vi) BY ITS COUNT ALONE, sent by message, which ends the turn; (iv), (S3),
+(S4), the pictures and DONE only after the chair's word and one plain merge of the combined copy at the sha it names.
+
+## SPELLING 2's PUSHES
+
+| unit | sha | what |
+|---|---|---|
+| (i) | `1ad57c4c60d28babaaed9d4c5d1e3aa6724dc01d` | THE ONE LIST'S RULE `british` RE-AIMED BY THE OWNER'S ORDER, NOT WEAKENED (Z-33 point 9, the chair's ruling of 18:08 UTC): it keeps the -ise arm alone (`normalis`, `organis`, `recognis`; the -ize ending is kept, the owner may strike that); its 30 rows of the -our and -re forms left `tests/lint/oneList.register.json` with a note naming the owner's word; the ceiling 143 to 113, by exactly those 30 lines (SIGNED BY THE SEAT, N-96); the plant now "organised", red when the arm is taken out, the file's sha256 equal after. The case was red on `1d0eef4b7eea` (two arms: 17 loose British lines, one row grown) and is green after. |
+| (ii) | `49ac6af8b7f786f09ce7da8ddcebf51ea4acacc7` | "Defense" PRINTED "Defence" through ONE print-step map keyed by the stored value: `src/data/categoryVocabulary.js` :: `GROUPING_PRINTED` / `printedGroupingOf` (and `storedGroupingOfPrinted`, its inverse, for the censuses that name a rendered view by its printed tab only). The four places it prints as a label: the dossier's tab (`src/components/OutputContainer.jsx` TABS), the Overview's status row (`src/components/new/tabs/OverviewTab.jsx`), the Summary's tile (`src/components/new/SummaryTab.jsx`), the Guide's list of tabs (`src/components/HowToUse.jsx`). The stored "Defense", the tab id `defense` and every comparison stay letter for letter; the battery's view key 'Systems/Defense' stays, the three walks naming a view by its printed tab reading it back through the map (`tests/components/pageCensusWalk.shared.mjs`, `tests/components/dossierPhoneFloorAllViews.test.jsx`, `scripts/census/sameness-census.render.census.jsx`); the battery's NEW1 reads the Overview's row by the printed word through the map (`src/domain/coherence/pageCensusFindings.js`). Each import added at the file's end, so no line-keyed row moves. THE CASE `tests/copy/defencePrinted.test.jsx`: red first on `1ad57c4c` (five of six arms), green after; the plant (the map emptied) reds all six; sha256 equal after. MOVED with a note naming the ruling: `tests/ui/lookChromeIndexTabs.test.jsx` (the Systems tabs' order), `tests/domain/coherence/pageCensusFindings.test.js` (NEW1's plant). Run by name, red on `1ad57c4c` alike and unchanged by (ii) (the same assertions, read on a base worktree): `tests/ui/lookChromeIndexTabs.test.jsx` arm (1) four times (a tab's inline style); `tests/ui/dossierWordsHold.test.jsx` (1208 rows, identical); `tests/components/dossierPhoneFloorAllViews.test.jsx` two arms; `tests/components/pageCensus.walker.test.jsx` eight births (P17 and the like). Nothing under `supabase/`; no served data prints this label. |
+| (iii) | `722b51650e99058c643327c1cae1159640ad5888` | THE -ise FORMS A PERSON READS, ON THE SITE, BECOME -ize (ruling (e)), measured first by a scratch walker over `src/` and `mcp-server/` (string and JSX lines, comments left; words -ise in every spelling, practise the verb, and analyse and paralyse left out). THE SITE HOLDS ONE: the Custom Content editor's charset button, `src/copy/en.js`:1225 "Normalise" to "Normalize" (its key `normalise` stays). No case pins it; the copy and voice cases run by name, the one red the known `wordsBuildC.pins` DestroySettlementControl hash, red on the base. LEFT, each a code name no person reads: `emphasised` (`AnonTierTeaser.jsx`), `normalisable` (`CustomContentEditor.jsx`). LEFT FOR (S3), A SETTLEMENT'S PAGE, by AA-2 point 4 (nothing of that page is built before the chair rules the print steps): about 300 places, `organised` 136, `recognised` 20, `organisation(s)` 29, `centralised` 18 and the rest, almost all in `src/data`, `src/generators`, `src/domain` and the generated prose; the landing fixture's "recognised" (`src/components/home/landingFixture.js`:94) is a forged word held with the fixture FOR THE OWNER'S SIGNING. |
+| (ii) fix | `2d61986f084e13582506ee5d41654bdec8ec49f6` | THE ONE CASE (ii) MISSED: `tests/components/aboutCurrent.test.jsx` matched the tab label in OutputContainer's source as a literal; it now accepts `printedGroupingOf('<stored>')` and asserts the map prints the Guide's label from the stored word (a note names the ruling). Its other red (the sharing entry) is red on the base. |
+| (v) | `d8c5d3a5cfa9c17284ebb47b964ddac2b67be1f9`, ONE COMMIT OF ITS OWN, FOR THE CHAIR'S READING WHOLE | THE HELD LINES, by spelling alone (AA-2 point 3): `src/components/compendium/CatalogTabs.jsx` "Monsters are rumor." to "rumour."; `src/components/surveyor/CorpusFactoryPanel.jsx` "a harbor-master" to "a harbour-master" (a field's example text); `src/components/howto/LivingWorldTab.jsx` "no formal defenses", "some defenses" to "defences"; `src/components/howto/AboutManifesto.jsx` "as neighbors", "your neighbors" to "neighbours", "an armorer" to "an armourer". THE REGISTER `tests/lint/presumedThings.widened.register.json` RE-KEYED BY IDENTITY: the 7 stale rows shrunk out through `scripts/presumed-things-door.mjs --shrink`; the same lines banked again in the same files and things under ONE new reason `after-base: spelling-2026-12` (its text names the owner's order and says the spelling alone changed): six through the door's `--bank ... --thing`, with `--base` the tree of the staged lines (`git write-tree`, as the precedent `after-base: owner-129-s14` banked at the commit that changed its line); the seventh, CorpusFactoryPanel's `docks` row, by the door's own `bankRow` kept to that file, because `--thing docks` would also bank another lane's fresh line (`src/domain/townEdit/institutionFit.js` "Harbour master's office", red on the base, not this lane's), which stays red. ROWS 4637 BEFORE AND AFTER (7 out, 7 in). `tests/lint/presumedThings.walker.test.js` and `tests/lint/presumptionClasses.walker.test.js` run by name before (at `722b51650`, a base worktree) and after: THE SAME THREE REDS, assertion for assertion. MOVED with a note: `tests/components/doorsGuideAboutManifesto.test.jsx` (the sentence's end). LEFT AS THEY ARE, AND LISTED: the three lines of `src/components/new/dailyLifeLogic.js` ("economic center", "There are defenses", "minimal defenses"): each is keyed by its text in the census ledger `docs/census/declarations/DAILY_LIFE_CONTEXT.json` (`tests/domain/facts/census2eTables.test.js` finds the 'Vulnerable' line by it and goes red), and "There are defenses" also stands by hash in `tests/lint/presumptionClasses.register.json`, whose door banks only lines that stood at its own base and which no other seat edits (BG1); the two DEFENSE_CONTEXT lines print on no page (the file's own note, R-D2). |
+| (vi) | `3e85930c409aa86f0c6be991bce88c8c7d32d101` | THE COUNT ALONE, `SPELLING-PRINT-STEPS.md` beside this file, sent to the chair by message; IT ENDS THE TURN. Nothing of a settlement's page is built until the chair rules the print steps (AA-2 point 4). |
+| (A) | `b9886ff57e731e4251ead44f88e9735efaed1104` | EIGHT HOUSE NAMES PRINT BRITISH through the existing seam `src/domain/display/institutionDisplayName.js` (INSTITUTION_DISPLAY_NAMES): Theatres, Multiple theatres, Travellers' inn, Travelling hedge wizard, Travelling performers, Dream parlours (high magic), International trade centre, Undead labour; keys, saved worlds and matchers keep the stored spelling. THE CASE `tests/copy/houseNamesBritish.test.js` red first, green after; the plant (the eight rows out) reds it; sha256 equal after. MOVED with a note: `tests/components/houseLabelMachinery.test.jsx` (two pins), `tests/domain/institutionDisplayName.test.js` (the seam's enumeration). Red on the base alike: `tests/domain/display/houseNameCallers.scan.test.js`. LEFT AND LISTED (the ruling): a name inside composed prose where `houseLabelsInText` does not run. |
+| (M21) | `8d0fc8ecb39085ec77050ef11b4f245eb3189a7c` | MERGE 21 taken by one plain merge of the combined copy at `c8a56b8eba371f1ec128360069815f864297a644` (the chair's message of 01:58 UTC), alone, pushed alone; it met nowhere. On the merged tree `tests/lint/oneList.walker.test.js`, `tests/copy/defencePrinted.test.jsx` and `tests/copy/houseNamesBritish.test.js` are green by name. THE ONE LIST'S RED named in the merger's STATE (17 British lines and one count since (S1a)) IS CURED BY UNIT (i), `1ad57c4c6`, on this lane: green on the merged tree. |
+
+## SPELLING 2's RESUME PLAN (it governs; SPELLING 1's plan below is history where they differ)
+
+1. Read as SPELLING 1's plan step 1 says, with `COMMON-TWENTY-FOURTH.md`, AA-1 and every later AA entry naming SPELLING.
+2. DONE: (i), (ii), (iii) on the site (a settlement's page's -ise forms go with (S3)), (v), (vi) the count, (A).
+   SPELLING 2 CLOSED AT ITS LINE after (A) (its budget would not hold (B) whole; no arm is left without its cure).
+   NEXT, for a successor: THE CHAIR'S RULING ON THE COUNT below, in its order: (B), then (E), (D), (C) (F) (G) (L) (Z),
+   then (J) and (K): merge 21 is IN (M21), so they no longer wait.
+   (B), MEASURED, NOT BUILT: the one reader is `src/domain/display/institutionDescShown.js` :: `institutionDescShown`
+   (183 lines). Its returns: a DM's own words (`dmWordsOf`, never reworded); no audience stated (prints AS STORED, the
+   fail-closed road: leave it); a description no sibling set knows (`!set`, which also covers a CUSTOM house, never to be
+   reworded); and the re-answered line. Both engine returns pass `churchLineShown(cultureWordsOf(...))`. The smallest
+   cure: one by-meaning British print step applied to those engine returns only, and only to a description the
+   catalogue's tables know (the stored desc found in `DESC_VARIANT_SIBLINGS` or in the catalogue's own descs), so a
+   custom house and a DM's words stay as typed. By meaning: "License" the verb stays; "Multi-story" to "Multi-storey"; a
+   tale's "story" stays; "draft horses" to "draught horses" (choice (f)); -ise to -ize. Places: about 87 lines with an
+   American form in `src/data/institutionDescVariants.js` (44), `institutionDescColour.js` (5),
+   `institutionalCatalog.js` (38). Readers' pages print through the same reader: run `tests/security/institutionDescSharedPage.test.js`
+   and the `tests/security/dmEdit*` cases by name before and after (green before and after, or the same reds). The five
+   `institutionServices.js` service descriptions of group B print as services, not through this reader: take them with (D).
+   THEN as the chair's ruling below gives the rest; read the chair's file (AA-4 and later) for anything newer.
+3. After the chair's word: one plain merge of the combined copy at the named sha; then (iv) with (S3), (S4), pictures,
+   DONE, as SPELLING 1's plan (iv) to (ix) give them.
+
+## THE CHAIR'S RULING ON THE COUNT (01:49 UTC on 2026-12-20, by message; it governs SPELLING 1's plan where they differ)
+
+(v) `d8c5d3a5c` and the (ii) fix `2d61986f0`: READ WHOLE, BOTH STAND (AA-4 point 8). THE GROUPS OF `SPELLING-PRINT-STEPS.md`:
+- (A) YES: the eight house names print British through the existing seam (INSTITUTION_DISPLAY_NAMES,
+  `src/domain/display/institutionDisplayName.js`); stored name, catalogue key and every matcher stay. A name inside
+  composed prose where `houseLabelsInText` does not run: LEFT AND LISTED.
+- (B) YES, at the one reader (`institutionDescShown`): the printed description turns British BY MEANING; the tables'
+  keys and a saved house's desc stay. "License" the verb stays; "Multi-story" to "Multi-storey"; -ise to -ize; "draft
+  horses" by choice (f).
+- (J) YES: every place printing the stored category through `printedGroupingOf` (Create's groups, the Compendium's
+  filters, the catalogue picker, the category select, the Summary's chips, the Institutions tab's groups). "casual
+  labor": rule (c) if met only in the source, else left and listed.
+- (E) YES: ONE shared map (a stored good or resource to its printed word), called by the four seams
+  (`tradeListDisplay`, `priceListNames`, `resourceDisplayName`, `chainPrintName`) and nothing else; stored names and
+  keys stay.
+- (D) YES: one shared map of the services' printed names, called at every place a service's name prints on a page a
+  person reads; where a place already prints through `institutionDisplayName`, extend that seam and say so. Every place
+  listed in STATE; a place needing a file under `supabase/`: LEFT AND LISTED.
+- (H), (I): LEFT AND LISTED; each string a row of (S4)'s register naming this ruling. CANDOR stays (the schema's).
+- (K): `src/domain/display/galleryVeil.js` IS NOT EDITED by anyone or any script. "Rumors & News" may print "Rumours &
+  News" in a component outside the veil's files by a print step leaving the key; else left and listed. A Foundry page's
+  name or a PDF title changes only where nothing matches the old words afterwards; else left and listed. "Draft Brief"
+  stays. "Has neighbors", "Link a Neighboring Settlement": rule (c), every place together.
+- (C) (F) (G) (L) (Z): rule (c) as listed; a generated file only through its own script; "toward" by choice (f).
+HOW: each group its own commit and push, RED FIRST; its case proves the printed word at each print place AND that the
+stored word, key and each comparison read as stored; a plant (the map taken out, red, sha256 equal after). NOT
+RE-RECORDED by anyone: goldens, fixtures, the landing fixture, edge bundles, any stored figure; each red BY NAME with its
+count in the list FOR THE OWNER'S ONE SIGNING below (the case, rows moved, one row old beside new). NOT THIS LANE'S: the
+order of a date. THE ORDER: (A), (B), (E), (D), then (C) (F) (G) (L) (Z). A GROUP OR PLACE TOUCHING ONE OF MERGE 21'S
+SIXTEEN FILES WAITS FOR THE MERGE: `src/App.jsx`, `src/components/AuthModal.jsx`, `src/components/GalleryPage.jsx`,
+`src/components/HowToUse.jsx`, `src/components/OutputContainer.jsx`, `src/components/auth/sheetControls.jsx`,
+`src/components/editKit/EditingField.jsx`, `src/components/editKit/PartMarks.jsx`, `src/components/organic/dossierRail.css`,
+`src/components/organic/sectionList.css`, `src/components/settlements/SettlementCard.jsx`,
+`src/domain/display/galleryVeil.js`, `src/domain/display/veilHeldHouseLines.js`, `src/styles/blot.css`,
+`src/styles/paperPop.css`, `src/styles/siteWash.css` (so (J), (K) and any such place of (D) wait). THE MERGE: when the
+chair sends merge 21's full sha, at the next commit boundary, one plain merge at that sha, alone, pushed alone; if it
+meets, STOP and send the files by name. Then (J), (K) and what waited. Reaching them before the sha: push, say so in one
+line, END THE TURN. AFTER THE GROUPS: (iv) with (S3) and (S4), the pictures, a message with the full sha, the owner's
+list and what is left and listed, then "SPELLING 2: DONE". The town editor's words after the town merge, on the chair's
+word. ECONOMY: no routine message (a push's message is enough).
+
+## FOR THE OWNER'S ONE SIGNING
+
+- `tests/property/generatorGoldenMaster.test.js`: red on all 525 rows on the lane before (A) and after it, the same 525
+  keys; three generators read the house seam into stored sentences (viability, resources, NPC goals), so a new birth
+  that names one of the eight houses there now stores its British label (e.g. "Theaters" to "Theatres"); the test
+  cannot separate that move from the rows already red. Not re-recorded.
+
+## FINDINGS (named, not built)
+
+- The battery's NEW1 (`src/domain/coherence/pageCensusFindings.js`) looks for the Overview's row as a line of its own,
+  but the walk reads the row as one line, label and value together ("Defence:Vulnerable"), so NEW1 meets nothing on a
+  rendered page; it was so before (S1a) as well ("Defense:..."). For the list to fix afterwards.
+
 # SPELLING 1: STATE (a builder of the twenty-third chair, successor of FIXES 2 on this lane)
 
 Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 17:09 UTC on 2026-12-19 (the owner: "Do British spelling

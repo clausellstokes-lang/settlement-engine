@@ -8,11 +8,14 @@
    lk-crisis-line, lk-crisis-name, lk-site, lk-entry__plain), under this tab's prefix.
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): each particular of the head is unbreakable, and the line breaks
-   only before a fact's own dot, so the formula wraps BETWEEN facts and never ends a line on a dangling dot or splits
-   "133 years old" across two. */
+/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): each particular of the head is unbreakable, so the formula wraps
+   BETWEEN facts and never splits "133 years old" across two. NO LINE BEGINS WITH THE DOT (FIXES 6, (T7) (a); the owner's word
+   of 2026-12-19, "Do fix 7"): the dot is held to the fact before it by a no-break space, and the line breaks after the space
+   that follows it, so a folded line ends with the dot and the next begins with the fact. */
 .lk-overview-page .lk-head__part { white-space: nowrap; }
-.lk-overview-page .lk-head__part + .lk-head__part::before { white-space: normal; content: ' \00b7\00a0'; }
+.lk-overview-page .lk-head__part + .lk-head__part::before { white-space: normal; content: '\00a0\00b7\0020'; }
+/* the "Governed by" row's dot (OverviewTab.jsx), held to the word before it the same way */
+.lk-overview-page .lk-overview-dot { white-space: nowrap; }
 
 /* The kind and the road's word are set as the live strip set them: each word opens on a capital. */
 .lk-overview-page .lk-overview-caps { text-transform: capitalize; }

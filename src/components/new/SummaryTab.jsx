@@ -234,7 +234,7 @@ function SummaryTab({ settlement:r }) {
       <div style={{display:'flex',gap:8,marginBottom:14,flexWrap:'wrap'}}>
         <SitTile label="Power" value={stabilityBandOf(powStab) ?? powStab.trim()} color={powColor} sub={allFactions[0]?.faction}/>
         <SitTile label="Economy" value={eco.prosperity||EMPTY_VALUE} color={ecoTileColor} sub={ecoSub||(complexityBandOf(eco.economicComplexity) ?? eco.economicComplexity)}/>
-        <SitTile label="Defense" value={statusCase(dp.readiness?.label)||EMPTY_VALUE} color={defColor} sub={defScore?`Systems average: ${statusCase(scoreBand(defScore))}`:undefined}/>
+        <SitTile label={printedGroupingOf('Defense')} value={statusCase(dp.readiness?.label)||EMPTY_VALUE} color={defColor} sub={defScore?`Systems average: ${statusCase(scoreBand(defScore))}`:undefined}/>
       </div>
 
       {/* ── ECONOMY FRESHNESS (R-3 declaration, R-4 shared leaf) — the honest
@@ -396,7 +396,7 @@ function SummaryTab({ settlement:r }) {
         {instOpen&&<div style={{padding:'10px 14px',borderTop:'1px solid #e0d0b0'}}>
           {catOrder.filter(cat=>instByCat[cat]?.length).map(cat=>(
             <div key={cat} style={{marginBottom:10}}>
-              <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(cat)} ({instByCat[cat].length})</div>
+              <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(printedGroupingOf(cat))} ({instByCat[cat].length})</div>
               <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
                 {/* §934.13 — sorted and printed through the label seam; the anchor id below
                     keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
@@ -423,3 +423,4 @@ import { prosperityInCrisisLine } from '../../domain/display/prosperityInCrisis.
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE MS-1 ROUTES (ruling (A)): the summary's exports are the list the page prints
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b-2 (G68 (P1)): the Defense tile's mean reads the scores as printed; at the end, so no line-keyed row moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves

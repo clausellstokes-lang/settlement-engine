@@ -276,7 +276,19 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
 .lk-tabs .lk-tabs__sub.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 24px; }
 .lk-tabs__groups, .lk-tabs__subs { margin: 0; padding: 0; display: flex; }
-.lk-tabs__groups { gap: 0 0.25rem; border-bottom: 1px solid var(--_ink-strong); }
+/* THE ROW'S RULE (FIXES 6, (TB); the owner's word of 2026-12-19, "summary shouldn't have a line underneath it"). Measured: the
+   chosen main tab stood one pixel over a rule drawn as the row's border and covered it with its ground; where a pixel of the
+   screen is not a whole pixel of the page (a desk at 125 % or 150 %) the cover's edge and the rule's fell apart and a grey line
+   showed under the tab, and where the row scrolls sideways (a phone) the row clipped the tab at the inside of its border, so
+   the whole rule showed. NOW the rule is the row's own line one pixel above the foot of its box (the box one pixel taller, its
+   foot given back below, so nothing under it moves and the rule stands where it stood), and the chosen tab's own ground
+   reaches one pixel past it, inside the row's box: the rule is under its ground at every width and every scale. */
+.lk-tabs__groups {
+  gap: 0 0.25rem; padding-bottom: 2px; margin-bottom: -1px;
+  background: linear-gradient(var(--_ink-strong), var(--_ink-strong)) left bottom 1px / 100% 1px no-repeat;
+}
+.lk-tabs__groups > .lk-tabs__group.is-on { box-shadow: 0 1px 0 0 var(--_ground); }
+@media (forced-colors: active) { .lk-tabs__groups { padding-bottom: 0; margin-bottom: 0; border-bottom: 1px solid CanvasText; } }
 .lk-tabs__group {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; margin-bottom: -1px;
   font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); text-decoration: none;
@@ -427,6 +439,8 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 }
 .lk-timeline__tick::before { content: ''; position: absolute; left: 50%; top: -0.45rem; height: 0.45rem; border-left: 1px solid var(--_ink-strong); }
 .lk-timeline .lk-comma { margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+/* FIXES 7, i-26: a phone's timeline legend at the page's 14 px line (the token is 14 from 640; at 640 and wider not a pixel moves). */
+@media (max-width: 39.99rem) { .lk-timeline .lk-comma { font-size: var(--lk-t4); } }
 
 /* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
  * (20) The sub-tabs' row, where it scrolls sideways, fades into the paper at whichever edge has tabs beyond it (the

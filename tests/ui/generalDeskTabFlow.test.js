@@ -365,15 +365,26 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: true, playerView: false, worldState: null,
     }));
     const line = container.querySelector('[data-testid="overview-identity-line"]')?.textContent || '';
+    // RE-AIMED (FIXES 6, (GB)): the owner's word of 2026-12-19, "Governed by should be in its own row": the culture's sentence keeps
+    // its row, and "Governed by:" with the governing name and the stability stands on a row of its own under it, the words as served.
+    const governsRow = container.querySelector('[data-testid="overview-identity-governs"]');
+    const governs = governsRow?.textContent || '';
     // STYLE-2 FIRST-IMPRESSIONS (A·O2, 2026-11-09): the fixture's seed picks the official frame, and
     // its roster holds no guild, so the line says what the record holds
-    expect(line).toContain('Germanic-inspired: built in timber and stone, and run by its estates.');
-    expect(line).toContain('The Burgher Council · Stable');
+    expect(line).toBe('Germanic-inspired: built in timber and stone, and run by its estates.');
+    expect(governs).toBe('Governed by:The Burgher Council · Stable');
+    expect(governsRow.previousElementSibling, 'the governing row stands under the culture\'s row')
+      .toBe(container.querySelector('[data-testid="overview-identity-line"]'));
+    expect([governsRow.tagName, governsRow.className]).toEqual(['P', 'lk-head__line']); // the head's own line, no new size or colour
     // The governing name is generated text: it wraps like the sentence it closes, never held on
     // one line by a nowrap that would push a long council name past a phone's edge (ODQ §934.23).
-    const held = [...container.querySelectorAll('[data-testid="overview-identity-line"], [data-testid="overview-identity-line"] *')]
-      .filter((el) => el.style.whiteSpace === 'nowrap');
-    expect(held.length, 'the identity line holds the governing name on one line').toBe(0);
+    // Kept over both rows (FIXES 6, (GB)): no element of either row holds the name on one line, by its own style or by a class of the
+    // page's sheet; the one held run is the separating dot, held to the word before it (FIXES 6, (T7)), and it holds no letter.
+    const rows = '[data-testid="overview-identity-line"], [data-testid="overview-identity-line"] *, [data-testid="overview-identity-governs"], [data-testid="overview-identity-governs"] *';
+    const held = [...container.querySelectorAll(rows)].filter((el) => el.style.whiteSpace === 'nowrap'
+      || (el.classList.contains('lk-overview-dot') && /[A-Za-z]/.test(el.textContent)) || (el.className && !/^(lk-head__line|lk-head__label|lk-overview-dot)$/.test(el.className)));
+    expect(held.length, 'the identity rows hold the governing name on one line').toBe(0);
+    expect(governsRow.querySelectorAll('.lk-overview-dot').length, 'positive control: the dot is read').toBe(1);
     cleanup();
     // A culture with no authored phrase takes no fallback: the character line stays the strip's quote only.
     const mixed = { ...town, culturalIdentity: { key: 'mixed', label: 'Germanic-inspired + Latin-inspired' } };

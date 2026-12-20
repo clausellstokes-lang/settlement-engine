@@ -27,7 +27,7 @@ const OutputContainer = lazy(() => import('../OutputContainer'));
 export default function SettlementDossierHero({
   detail,
   settlement = detail?.settlement,
-  editMode, canEdit, saveId, authTier, phase, narrated, editedCount = 0, chip = null,
+  editMode, canEdit, saveId, authTier, phase, narrated, editedCount = 0, chip = null, updated = null,
   canAuthorNpc = false,
   toggleEditMode, openExportSheet, onRenameSettlement,
   // Owner order (2026-07-22) — the header verbs relocate into the Actions rail:
@@ -84,7 +84,7 @@ export default function SettlementDossierHero({
             settlement={settlement} readOnly saveId={saveId}
             canAuthorNpc={canAuthorNpc}
             suppressNarrativeCta={!editMode} onRenameSettlement={onRenameSettlement}
-            mapCanEdit={canEdit} rail={rail} narrated={narrated} editedCount={editedCount} chip={chip}
+            mapCanEdit={canEdit} rail={rail} narrated={narrated} editedCount={editedCount} chip={chip} barUpdated={updated}
           />
         </Suspense>
       </DetailErrorBoundary>

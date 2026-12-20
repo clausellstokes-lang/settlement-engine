@@ -72,7 +72,7 @@ describe('Versions in the kit\'s devices, in each of its states', () => {
     expect(container.querySelectorAll('button:not(.lk-verb)'), 'every action the kit\'s verb').toHaveLength(0);
     const receipt = screen.getByTestId('generation-receipt');
     expect(receipt.matches('.lk-page'), 'the receipt a block of the kit page').toBe(true);
-    expect(receipt.querySelector('section.lk-entry .lk-entry__name')?.textContent).toBe('Generation receipt: needs review');
+    expect(receipt.querySelector('section.lk-entry .lk-entry__name')?.textContent).toBe('Forge receipt: needs review');
     fireEvent.click(screen.getAllByRole('button', { name: /Revert to this snapshot/ })[0]);
     expect([...container.querySelectorAll('button.lk-verb')].map((b) => b.textContent), 'the confirm in verbs')
       .toEqual(['Take a snapshot', 'Revert', 'Cancel', 'Revert to this snapshot', 'Compare']);
