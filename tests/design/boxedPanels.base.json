@@ -107,10 +107,6 @@
   "count": 2,
   "reason": "behind a closed door: CUSTOM_CONTENT"
  },
- "components/dossier/CascadePreviewPanel.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/dossier/DossierActionBand.jsx": {
   "count": 1,
   "reason": "live, to build: CARDS step 3 (c) to (e)"
