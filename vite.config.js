@@ -380,6 +380,10 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/supplyTownInputs.js',
   '/src/domain/supply/supplyLaws.js',
   '/src/domain/supply/supplyAccount.js',
+  '/src/domain/townEdit/townWeight.js', // TOWN WEIGHT 2 (the chair's word of 12:59 UTC on 2026-12-19): the rule of weight, read by the simulator's final pass
+  '/src/domain/townEdit/weightIncomeLines.js', // only, rode EAGER engine-core by the derivation and made the whole engine eager (first paint 1,325,518 -> 4,887,850 B raw);
+  '/src/domain/townEdit/weightSizes.js', // excised AND PINNED to its own `town-weight` chunk below.
+  '/src/domain/townEdit/weightWorking.js',
 ];
 // FIRSTPAINT-2 (LANDING-6, 2026-11-05; the chair's ruling on vendorPdfLazy x4, "a cure, not a rise"). The rung-1
 // window's lanes (CRISIS, the coherence findings of TRUTH / SELF-VOUCH / F1 / F3 / F9 / F10, PLACE-NOT-TIER's sea
@@ -1388,6 +1392,7 @@ export default defineConfig({
           // chunk imports it. ⛔ The pin is the half that is never dropped.
           // @enforced-by tests/build/engineChunkLazy.test.js (KINDS-1 K1).
           if (id.includes('/src/domain/trouble/troubleLaw.js')) return 'trouble-law';
+          if (/\/src\/domain\/townEdit\/(townWeight|weightIncomeLines|weightSizes|weightWorking)\.js$/.test(id)) return 'town-weight'; // TOWN WEIGHT 2: the rule of weight, its own lazy chunk
 
           // ── Engine-core (generator-shared domain vocabulary) ──────
           // This derived grouping prevents Rollup from folding shared domain

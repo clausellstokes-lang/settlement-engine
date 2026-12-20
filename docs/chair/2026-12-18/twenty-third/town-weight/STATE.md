@@ -157,6 +157,18 @@ plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
 
 ## FOR THE MERGER
 
+- TOWN WEIGHT 2, the chair's word of 13:12 UTC: THE 15 BUILD GUARDS RED BEFORE AND AFTER THE STEP (run by name with
+  `VERIFY_DIST=1` on both builds; nothing re-recorded, no row asked): `tests/build/bootSmoke.test.js` (boot-smoke against
+  dist/); `tests/build/firstPaintNonJs.test.js` (render-blocking CSS under 19,800 B); `tests/build/generationWorkerLazy.test.js`
+  (the worker ceiling); `tests/build/vendorPdfLazy.test.js` 5 (the engine chunk large; first paint raw under 1,175,492,
+  gzip under 373,999, Brotli under 313,994; every consumer declared); `tests/lint/chainPrintSites.walker.test.js` 1;
+  `tests/lint/moduleScopeCwdRatchet.test.js` (A4) 1; `tests/lint/proseCorpusBytes.test.js` 2 (raw exact; gzip band);
+  `tests/lint/sovereigntyLightingContract.walker.test.js` 2; `tests/lint/testRatchet.test.js` 1 (an owner-gated row).
+- TOWN WEIGHT 2: `vite.config.js` (not this lane's file) gains 5 lines: four rows at the end of
+  `ENGINE_SHARED_DOMAIN_EXCISIONS` (after `supply/supplyAccount.js`) and one pin line after the trouble law's
+  (`return 'town-weight'`). `src/generators/generateSettlementPipeline.js` gains two marked lines (the import after
+  `settleSeatHolderToRecord`'s, the call before `keepOneDominant`).
+
 - `src/domain/townEdit/` is shared with TOWN PEOPLE 1 and TOWN FIT 1; this lane adds `townWeight.js`,
   `weightSizes.js`, `weightWorking.js` and `tests/domain/townEdit/townWeight.test.js`.
 - `weightSizes.js :: sizesFromTown` reads the count of sizes from the catalogue; it is TOWN FIT 1's to answer, and
@@ -181,28 +193,243 @@ None.
 - "weight undefined" was the print (a renamed field), cured in `w2-tables.mjs`.
 - OWNER.md: 82 lines and the list of the 22 houses of defence and order after them, one a line, as the chair asked.
 
+## TOWN WEIGHT 2 (seated 2026-12-19 by the twenty-third chair, from `5781ffbb15d4`)
+
+The chair's word of 11:26 UTC on 2026-12-19 (in the seating message): the rule stands as built at `5781ffbb15d4`,
+defaults as ruled, nothing struck; the 50 moved golden rows are re-recorded with the build and nothing else stored.
+The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
+
+| Step | State |
+|---|---|
+| (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE, pushed `5bf1541c618b8b01b15d717f8864a2483290f646`: no conflict; 44 cases green by name; Q1 holds |
+| (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
+| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | DONE, pushed `bb7ef25bb3f6625599102b580306a9e33f9a4772`; the chair at 12:12: it stands, and the income line named for its institution is kept as built ((1)); the four choices for striking accepted |
+| (b3) the golden and every other stored figure | DONE by the chair's word (c) of 12:41: no golden on this lane; the 50 keys listed FOR THE OWNER'S SIGNING below; re-recorded nothing, no shift record, no door touched; no other stored figure moves (measured, below) |
+| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | DONE: the size cured, pushed `f70b1e7b0fc4a42ae390587eef1a6b09789479ea`; the pictures pushed `f00721574fd7de16f30949fd1555f977898f0214`; the stop on the Power page's sentence ANSWERED by the chair at 13:27 UTC: the sentence follows the figures (below). UNIT (b) IS DONE; the seat closes |
+
+FOR STRIKING (the smallest thing where the order left a gap):
+- (b2) a held power structure (a re-derive under pins that hold `powerStructure`) keeps its powers as held; only the
+  incomes and the prosperity are weighed, so weight never counts twice (accepted by the chair at 11:49, for striking).
+- (b2) the powers are written in the record's own order with a power of an institution's own after them (as the town
+  editor's seam writes them, `weightSeam.js` on the town lanes), not in `weighTown`'s order by share.
+- (b2) "forced" is an institution the record marks `forcedByToggle`; the town without them is the same config with every
+  toggle's `require` set false (its other settings kept), forged on the same seed and the same custom content.
+- (b2) the pass runs before `keepOneDominant`, so the label of the dominant power reads the weighed shares.
+
+(b2) AS BUILT, by the chair's ruling (B) of 11:49 UTC:
+- `src/generators/weightPass.js` (new): `weighFinalRecord(settlement, forgeWithoutForced, pins)` and
+  `withoutForcedToggles(config)`; its only imports `../domain/townEdit/townWeight.js` and `./pipeline.js`
+  (`chooseOrPin`, for the held power structure). Where the rule moves nothing, nothing is written.
+- `src/generators/generateSettlementPipeline.js`: two lines, its import and its one call beside `keepOneDominant`, both
+  marked "TOWN WEIGHT 2". No registered step: no rail row, no fork-register row.
+- THE SECOND RUN only where a forced institution weighs, once (the town it forges holds no forced institution, so the
+  pass inside it never runs one again); its record gives the prosperity figure alone. TIME on one forced town (a
+  village forced with a banking district, seed `golden-master-v3`), five runs each after two warm runs: before the step
+  46.6, 46.7, 49.1, 49.7, 55.8 ms (median 49.1); after 72.8, 74.9, 78.7, 82.4, 88.5 ms (median 78.7).
+- Q1 AMENDED BY NAME (`scripts/q1-forging-untouched.sh`): only the pass's file and the two marked lines of the call
+  file differ under `src/generators/` and `src/data/`; holds (exit 0); planted by a line in `src/data/economicData.js`
+  (exit 1) and by a third marked line in the call file (exit 1), each taken out, sha256 equal.
+- CASES `tests/generators/weightPass.test.js`, 8: (i) a cut-off forest metropolis carries `weighTown`'s powers, incomes
+  and prosperity on the same record; (ii) an open-road town letter for letter as before; (iii) a village forced with a
+  banking district carries the power named for it with its person, the powers to 100; (iii) the prosperity step from
+  the town without its forced institutions (an opera house in a town) and from the second run's figure alone; (iv) no
+  clock, store, browser or network, imports exactly two; (iv) two runs of one seed equal; (iv) the second run once and
+  never from inside itself, and never on a cut-off town with nothing forced; the held power structure. The pass is
+  switched off in the file by a wrapper of its own module, so one file forges the same town before and after.
+  RED FIRST: on a stub that hands the record back, 6 of 8 red ((ii) and two runs equal hold before, as guards).
+  PLANTS (each file's sha256 equal after, `c02e9dd8...3529`): P31 incomes not written (1 red: (i)); P32 powers written
+  on every road (2: (ii), held); P33 own powers dropped (1: (iii)); P34 the prosperity not counted from the town
+  without (2); P35 a clock read (1: (iv) source); P36 forced toggles kept (4); P37 held ignored (1); P38 a count across
+  calls (3: (i), (iii), two runs equal). `townWeight.test.js` 44 and this file 8: 52 green. Lint clean; the type
+  ratchet 167 of 167.
+
+THE STOP ON POINT 4 (words), after (b2) was built: in a forced town the rule writes AN INCOME LINE NAMED FOR ITS
+INSTITUTION where the town has no line of that kind (the rule as built: "else takes a line of its own"): measured over
+262 towns (a village and a town on the plains, each forced with one row of the metropolis's catalogue, the criminal
+shelf left out), 89 carry such a line. A word on the Economy page beside the power named for its institution. The 50
+golden rows carry none (their 12 moved incomes keep their lines' names). The prosperity word of a forced town moves by
+the order itself. Sent to the chair; (b3) waits for its word.
+
+THE STOP AT (b2), measured on the merged tree before any code, sent to the chair; the step waits for its word:
+1. A NEW REGISTERED STEP NEEDS A ROW OUTSIDE THE TWO ALLOWED CHANGES. `tests/generators/stepMetadataSync.test.js`
+   reds unless every registered step has a row in `STEP_METADATA` and in `STEP_PRESENTATION` of
+   `src/generators/steps/stepMetadata.js` (a third change under `src/generators/`); and `STEP_PRESENTATION` is the
+   label and description `src/components/PipelineRail.jsx` draws for each step of the run (the run's rail): a new step
+   draws a new row, its words or its machine name: A WORD ON A PAGE (seating point 4). Also
+   `tests/lint/generationForkRegistry.contract.test.js` (A2, totality) wants a row for the step in
+   `src/domain/generation/generationForkRegistry.js`.
+2. RIGHT AFTER `powerEconomyReconcilePass` THE STEP WOULD BE UNDONE. `assembleSettlement` calls
+   `reconcilePowerStructure` again (it replays the power generation and asserts the roster unchanged), then resizes
+   and conserves the roster: powers written before it are replayed away, and a power of an institution's own would
+   change the roster it asserts. The step holds only after the record is assembled (after `resolveCrisisCast`),
+   where `weighTown` reads the forged town; the dry run reads that same record.
+3. THE PROSPERITY WITHOUT THE FORCED INSTITUTIONS has no figure in the run: only a second run of the pipeline with the
+   forced toggles taken out (as TOWN WEIGHT 1's tables did) gives it, and only where a forced institution weighs
+   (none of the golden rows).
+THE CHOICES PUT TO THE CHAIR: (A) the registered step as ordered, after `resolveCrisisCast`, with its rows in
+`stepMetadata.js` (words for the rail, the chair's to rule) and in the fork register; or (B) no registered step: one
+call in `src/generators/generateSettlementPipeline.js` beside `keepOneDominant` on the final record, the pass in its own
+file; no rail row, no register row, no word. In both: the second run for (3); under a held power structure (a DM's
+re-derive) powers are left as held and only incomes and prosperity weighed.
+
+THE STOP AT (b3), measured on `bb7ef25bb3f6` against (b1)'s tip `06fff8b1d89a` (the tree before the step), by
+`node docs/chair/2026-12-18/twenty-third/town-weight/scripts/b3-hash-all.mjs <root> <out.json>` (each corpus row forged and hashed as the golden test hashes it):
+- THE STEP MOVES EXACTLY THE 50 ROWS: the 525 hashes before and after the step differ in 50 rows, the same 50 keys as
+  `tables/dry-run-all.md`.
+- BUT THE STORED MANIFEST MATCHES NONE OF THE 525 ROWS ALREADY BEFORE THE STEP (on (b1)'s tip, the combined copy at
+  `f3ae7b029160` merged in; the manifest last written at `8a78c5af1`, fifth join 14). The recording command
+  (`UPDATE_GOLDEN=1 npx vitest run tests/property/generatorGoldenMaster.test.js`) writes the whole manifest, so it
+  would move all 525 rows, not 50.
+- THE SIGNED DOOR (`tests/helpers/goldenRecordDoor.js`): the command writes only with `GOLDEN_SHIFT_SIGNED` naming a
+  shift record under `docs/shift-records/` that carries the owner's words, the owner's date, an ODQ row (a `§` row), the
+  cause and the seat (action `re-record`, signed by the owner; `predictedRows` 525), with a shift-record row in the
+  test's header and an `Owner-Signed: §NNN` trailer on the commit. This seat holds no ODQ row and no owner's words.
+- OTHER STORED FIGURES, measured: the 64 test files that write through the door or read `viewPages.today.json`, the
+  soak receipt, the sample towns or the prose manifest, run on both trees (`--reporter=json`): 206 suites, 799 cases;
+  14 red, the same 14 red with the same messages on both trees (viewPages 1, organicHousesTowns 2, dossierProseManifest
+  3, generatorGoldenMaster 1, generatorGoldenMasterLit 3, heraldKnowledgeDeskGolden 1, townCartographyCalibration 2,
+  worldFactRederive 1); no case changes. So no other stored figure is found to move; re-recorded: nothing. Not measured
+  here: the built sizes (the build is made for (b4)'s pictures) and `e2e/fixtures/` (browser cases, not run).
+- Sent to the chair; (b3)'s golden and (b4) wait for its word.
+
+THE STOP AT (b4), THE BUILT SIZE (kept stop 4, a ceiling that would rise), measured by `npm run build` on (b1)'s tip
+`06fff8b1d89a` (a worktree outside the tree) and on `bb7ef25bb3f6`, the first-paint closure read from `dist/index.html`'s
+module script through every static import (`<scratch>/closure.py`, the vendorPdfLazy method):
+- before the step: 8 files, 1,325,518 B raw, 415,344 gzip (content-identity, data, engine-core, index, kernel and the
+  three vendor chunks);
+- after the step: 24 files, 4,887,850 B raw, 1,432,041 gzip: THE WHOLE ENGINE GOES EAGER (engine, data-lazy,
+  coherence-lazy, engine-core-lazy, custom-registry, custom-schema, the fortune and trouble laws and others).
+- THE CAUSE: `vite.config.js :: computeEngineSharedDomain` files into EAGER engine-core every domain module a generator
+  imports; the pass's import adds exactly this lane's four files (`townWeight.js`, `weightIncomeLines.js`,
+  `weightSizes.js`, `weightWorking.js`), and their imports tie engine-core to the lazy chunks.
+- A CURE TRIED, NOT COMMITTED (`vite.config.js` restored, sha256 equal): the four added to
+  `ENGINE_SHARED_DOMAIN_EXCISIONS` and pinned to a chunk of their own (`town-weight`) beside the trouble law's pin
+  (5 lines): first paint 8 files, 1,326,054 B raw, 415,368 gzip (+536 raw, +24 gzip against before). `vite.config.js` is
+  neither this lane's nor under the two folders; sent to the chair.
+
+THE SIZE CURED (the chair's yes (1) of 12:59 UTC), `vite.config.js`, 5 lines: the four weight files added to
+`ENGINE_SHARED_DOMAIN_EXCISIONS` and pinned by one line to their own lazy chunk `town-weight`, beside the trouble law's
+pin. (The trial above had put the four rows at the end of `FIRSTPAINT2_LAZY_DOMAIN` by mistake, so they rode
+coherence-lazy; the committed cure is the one the chair ruled.) MEASURED, `npm run build`, before the step (`06fff8b1d89a`)
+beside this push, first paint by the vendorPdfLazy method (`scripts/b4-key-figures.cjs`, node's gzip at level 9 and
+brotli at its default):
+| Figure | Before the step | After, with the cure |
+|---|---|---|
+| first paint, files | 8 | 8 (the same chunks) |
+| first paint, raw | 1,325,518 | 1,325,574 (+56) |
+| first paint, gzip | 416,554 | 416,583 (+29) |
+| first paint, brotli | 348,901 | 348,928 (+27) |
+| `engine` (lazy) | 950,002 | 951,655 (+1,653) |
+| `generation.worker` | 2,937,578 | 2,949,017 (+11,439) |
+| `town-weight` (lazy, new) | none | 9,903 |
+| `engine-core`, `coherence-lazy` | 347,044; 343,567 | equal |
+About 40 lazy page chunks grow by 34 to 133 B each (their import lists). THE BUILD GUARDS, run by name with
+`VERIFY_DIST=1` on both builds (41 files under `tests/build/`, `tests/architecture/`, `tests/lint/` that read `dist/`,
+472 cases): 15 red on both, the same 15, no case changes; among them the first-paint budget of `vendorPdfLazy`
+(1,175,492 raw: red on both, 1,325,518 and 1,325,574), the generation worker's ceiling, `bootSmoke` and
+`firstPaintNonJs`, all red before the step. No guard asked for a row; no ceiling raised; no stored size re-recorded.
+
+(b4) THE PICTURES, `pictures/` beside this file (JPEG, quality 82, from 2x captures): Schwarzwalde, the forest city
+of the golden row `city|germanic|forest|isolated|civilized|golden-master-v3`, its settlement page (the window) and its
+Power page (the whole page), at 1440 and 390, OLD from (b1)'s tip `06fff8b1d89a` built, NEW from `f70b1e7b0fc4` built,
+each `vite build --mode e2e` served by `vite preview` (`scripts/b4-record.mjs`, `scripts/b4-pictures.cjs`). The record
+is laid into a saved entry made on Create by the browser. THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY
+(it holds it at `f3ae7b029160`): the pictures are this lane's, not the combined copy's. The Power page's full capture
+draws the fixed foot band over the page part way down (the capture's, not the page's). The criminal class's rows are
+on the Power page as rows among the nine; no picture is framed on them.
+- The settlement page's window: old and new equal byte for byte at both widths; its whole text equal at 1440.
+- The Power page: the shares move (Merchant Guild Council 17 to 11, Merchant Guilds 17 to 18, Military/Guard 13 to 14,
+  Religious Authorities 13 to 14, Craft Guilds 8 to 9, The Independent Bloc 8 to 9, Arcane Orders 6 to 7), and the
+  roster's order moves with them (the governing council from first to fourth). THE STOP: ONE SENTENCE CHANGES (both
+  widths): old "The Guard could now take the hall from the Merchant Guild Council at Schwarzwalde; the Merchant Guild
+  Council keeps it only because the office is still its own." new "Schwarzwalde is waiting. The hall could change
+  hands within the season and the city has already begun arranging itself for both answers." (the page's line read
+  from the shares). Every other word of the page is equal (`pictures/old-1440-power.txt`, `new-1440-power.txt`).
+  Sent to the chair; ANSWERED at 13:27 UTC: THE SENTENCE FOLLOWS THE FIGURES (the step adds no words; every line the
+  page derives from the weighed figures follows them by the page's own rule, with no special case).
+
+## FOR THE OWNER'S SIGNING
+
+- THE DERIVED LINES (the chair's word of 13:27 UTC): in the towns whose shares move, the Power page's derived lines
+  follow the moved shares (for example the line on the hall in Schwarzwalde).
+
+- THE BUILT SIZES (beside the other held first-paint moves): first paint +56 raw, +29 gzip, +27 brotli
+  (1,325,518 to 1,325,574 raw); the generation worker +11,439 raw (2,937,578 to 2,949,017); the lazy `engine` chunk
+  +1,653 raw; a new lazy chunk `town-weight` 9,903 raw. Held by `tests/build/vendorPdfLazy.test.js` and
+  `tests/build/generationWorkerLazy.test.js`, both red before the step.
+
+- THE GOLDEN MASTER (`tests/fixtures/generator-golden-master.json`): red on all 525 rows on the combined copy before
+  this lane's step ("HELD FOR THE ONE SIGNING", the merger's record). THIS LANE'S STEP MOVES EXACTLY THESE 50 ROWS
+  (hashes before at `06fff8b1d89a` and after at `bb7ef25bb3f6`, `scripts/b3-hash-all.mjs`), the same 50 keys as
+  `tables/dry-run-all.md`; they wait for the one signing with the other 475. The chair's word of 12:41 UTC withdrew
+  the earlier word that they be re-recorded on this lane.
+  - `village|germanic|forest|isolated|civilized|golden-master-v3`
+  - `village|latin|forest|isolated|civilized|golden-master-v3`
+  - `village|celtic|forest|isolated|civilized|golden-master-v3`
+  - `village|arabic|forest|isolated|civilized|golden-master-v3`
+  - `village|norse|forest|isolated|civilized|golden-master-v3`
+  - `village|slavic|forest|isolated|civilized|golden-master-v3`
+  - `village|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `village|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `village|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `village|steppe|forest|isolated|civilized|golden-master-v3`
+  - `village|greek|forest|isolated|civilized|golden-master-v3`
+  - `village|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `town|germanic|forest|isolated|civilized|golden-master-v3`
+  - `town|latin|forest|isolated|civilized|golden-master-v3`
+  - `town|celtic|forest|isolated|civilized|golden-master-v3`
+  - `town|arabic|forest|isolated|civilized|golden-master-v3`
+  - `town|norse|forest|isolated|civilized|golden-master-v3`
+  - `town|slavic|forest|isolated|civilized|golden-master-v3`
+  - `town|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `town|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `town|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `town|steppe|forest|isolated|civilized|golden-master-v3`
+  - `town|greek|forest|isolated|civilized|golden-master-v3`
+  - `town|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `city|germanic|forest|isolated|civilized|golden-master-v3`
+  - `city|latin|forest|isolated|civilized|golden-master-v3`
+  - `city|celtic|forest|isolated|civilized|golden-master-v3`
+  - `city|arabic|forest|isolated|civilized|golden-master-v3`
+  - `city|norse|forest|isolated|civilized|golden-master-v3`
+  - `city|slavic|forest|isolated|civilized|golden-master-v3`
+  - `city|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `city|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `city|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `city|steppe|forest|isolated|civilized|golden-master-v3`
+  - `city|greek|forest|isolated|civilized|golden-master-v3`
+  - `city|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|germanic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|latin|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|celtic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|arabic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|norse|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|slavic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|steppe|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|greek|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `town|germanic|plains|isolated|civilized|golden-master-v3`
+  - `town|germanic|plains|none|civilized|golden-master-v3`
+
 ## RESUME PLAN
 
-A successor on another account starts from this file alone; it is seated when the owner has ruled on the tables.
-
-1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD and this seat's start file on the record
-   (`lane/chair-2026-11-08`), then every Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` newer than Z-9 that names TOWN
-   WEIGHT, and the owner's word on `tables/OWNER.md`.
-2. Check out this lane at its tip; run the cases by name:
-   `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js` (44, green), and Q1:
-   `sh docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`.
-3. Apply what the owner strikes as settings first (`WEIGHT_SETTINGS` in `src/domain/townEdit/townWeight.js`), a case
-   each, red first with a plant, and remake the tables: `scripts/w2-tables.mjs <tables>`, then
-   `scripts/w2c-dry-run.mjs <tables>/dry-run.json`, then `scripts/w2c-owner.mjs <tables> <tables>/dry-run.json`.
-4. (W3), ONLY AFTER THE OWNER'S WORD, in two parts, each pushed alone:
-   (a) THE TOWN EDITOR: when the institution builder's change adds or removes an institution, it calls `weighTown` on
-       the working copy and lays the powers, the incomes and the prosperity it returns; with that builder, on its
-       lane, as the chair seats it.
-   (b) THE SIMULATOR: one step after `powerEconomyReconcilePass` that reads the forged town and writes the power
-       shares, the income lines and the prosperity `weighTown` returns, counting the prosperity step from the town
-       without its forced institutions. It moves stored copies: the dry run says 50 of the golden master's 525 rows;
-       count every other stored figure again then. Re-record nothing: list each under FOR THE OWNER'S SIGNING and
-       stop. `src/domain/townEdit/weightIncomeLines.js` would then become the simulator's own list (economicState.js
-       reading it in place of its words): a change under `src/generators/`, the owner's to order.
-5. Keep OWNER.md faults first and under 80 lines, but for the list of the houses of defence and order the chair asked
-   for.
+TOWN WEIGHT 2 CLOSED at its tip (the line of this file's push). The RESUME PLAN's point 4 (b), the simulator, is DONE:
+(b0) to (b4) in the table under "TOWN WEIGHT 2" above. NOTHING IS ORDERED ON THIS LANE NOW. A successor on another
+account starts from this file alone:
+1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD on the record (`lane/chair-2026-11-08`) and every
+   Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` (or a later chair's file) that names TOWN WEIGHT.
+2. Check out this lane at its tip; run by name: `sh scripts/gate-tail.sh npx vitest run
+   tests/domain/townEdit/townWeight.test.js tests/generators/weightPass.test.js --maxWorkers=3` (52, green) and Q1:
+   `sh docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh` (exit 0).
+3. THE JOIN (the chair's to name): the lane joins the combined copy after the look is merged, with or after the server's
+   unit (7) (what the rule of weight writes is held back as the house is). FOR THE MERGER above names the shared lines
+   (`vite.config.js`, `generateSettlementPipeline.js`) and the 15 build guards red before and after.
+4. FOR THE OWNER'S SIGNING above: the 50 golden keys (with the 475 already waiting, the one signing), the built sizes,
+   the derived lines. Re-record nothing on this lane.
+5. HELD FOR THE OWNER, NOT BUILT (the seating message's list): the simulator's late institutions never counted by the
+   economy; services and layout on one stream; a good forced at the forge falling to the cap or folding; the goods
+   table's draw writing no export; incomes counting a hand-added trade good. `economicState.js` keeps its words and
+   `weightIncomeLines.js` is not the simulator's list (both the owner's to order).
