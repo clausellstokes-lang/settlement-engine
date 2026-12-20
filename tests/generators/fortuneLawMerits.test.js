@@ -11,6 +11,12 @@
  *   (f) BORN, forced — births under law 2 whose stored band is `legitimacyBandFor(score)` and play-time `reBand`'s
  *       tuple (reached through `advanceTime`, for every score 0..100); `breakdown.merits` is the rule's points for the
  *       merits `meritsOf` names (absent when 0); no score below the birth's own (the base).
+ *       RESTATED BESIDE THE CUT OF THE RULER'S RANK (POWER LAW; the chair's ruling of 19:34 UTC on 2026-12-20, by the
+ *       owner's signing of 19:28 UTC; every assertion kept): the rank rule cuts the score after the merits' tail
+ *       (`domain/factions/legitimacyPlace.js`), and the merits are earned on the birth's own score before that cut
+ *       (`meritsOf`). The band of the stored score is asserted whole, as it stands; "a merited town stands at Tolerated
+ *       or above" is read on the score before the cut; and for each merited town the stored score is that score less
+ *       the cut the place leaf asks, exactly.
  *   (g) THE CENSUS and condition 3's ARM — on every town the tail moved: W1 (the seat-criminal direction) reads the
  *       stored band, and re-running `withCaptureRelations` changes nothing; W2 (the standing sentences) re-run from the
  *       pre-merit band changes nothing; W3 (the legitimacy tension twins) is the identity at both bands; W4 (the crisis
@@ -66,6 +72,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { legacyConfig } from '../helpers/fortuneLegacyConfig.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { CARD_KINDS, GROUPING_REMOVERS, applyVeil, isHideable } from '../../src/domain/display/galleryVeil.js';
+import { legitimacyCutForPlace, rulerPlaceOf } from '../../src/domain/factions/rulerPlace.js';
+import { PLACE_BREAKDOWN_KEY } from '../../src/domain/factions/legitimacyPlace.js';
 
 const STANDING = /** @type {any} */ (FORTUNE_LAW_TUNING.standing);
 const LIT = SIZE_RELATIVE_FORTUNE_LAW_VERSION;
@@ -112,6 +120,10 @@ beforeAll(async () => {
   LAW2 = SEEDS.map(([seed, dials]) => ({ seed, dials, town: birth(seed, dials, LIT) }));
 }, 120_000);
 const moved = () => LAW2.filter(({ town }) => (town.powerStructure.publicLegitimacy.breakdown?.merits ?? 0) > 0);
+/** The score before the cut of the ruler's rank: the stored score with its `place` row given back. */
+const beforeCutOf = (/** @type {any} */ pl) => pl.score - (pl.breakdown?.[PLACE_BREAKDOWN_KEY] ?? 0);
+/** The cut the place leaf asks at the town's settled place, never past the score before it. */
+const cutOf = (/** @type {any} */ town) => Math.min(legitimacyCutForPlace(rulerPlaceOf(town)), Math.max(0, beforeCutOf(town.powerStructure.publicLegitimacy)));
 
 describe('U5a (a) — DARK: no marker is law 1, and the trace partition and the rail do not move', () => {
   it('no step is added: the runner\'s order is the partition\'s declared order', () => {
@@ -150,7 +162,7 @@ describe('U5a (f) — BORN under law 2: the stored band, the points, never below
     expect(moved().some(({ town }) => town.powerStructure.publicLegitimacy.isEndorsed)).toBe(true);
   });
 
-  it('every stored legitimacy is the band of its score; `merits` is the rule\'s points for the merits named', () => {
+  it('every stored legitimacy is the band of its score; `merits` is the rule\'s points for the merits named; a merited town stands at Tolerated or above before the cut of the ruler\'s rank', () => {
     expectNoSeedFailures(collectSeedFailures(LAW2, ({ seed, town }) => {
       const pl = town.powerStructure.publicLegitimacy;
       expect(tupleOf(pl), seed).toEqual(tupleOf({ ...legitimacyBandFor(pl.score) }));
@@ -163,8 +175,16 @@ describe('U5a (f) — BORN under law 2: the stored band, the points, never below
       expect(pl.breakdown.merits, seed).toBe(want > pre.score ? want - pre.score : undefined);
       expect('merits' in pl.breakdown, seed).toBe(want > pre.score);
       expect(pl.score).toBeGreaterThanOrEqual(pre.score);
-      if (names.length) expect(pre.score).toBeGreaterThanOrEqual(LEGITIMACY_CUTS.tolerated);
+      if (names.length) expect(pre.score - (pl.breakdown[PLACE_BREAKDOWN_KEY] ?? 0)).toBeGreaterThanOrEqual(LEGITIMACY_CUTS.tolerated);
     }), 'every town of the arm');
+  });
+
+  it('every merited town: the stored score is the score before the cut of the ruler\'s rank less the cut, exactly', () => {
+    const merited = LAW2.filter(({ town }) => meritsOf(town).length > 0);
+    expectNoSeedFailures(collectSeedFailures(merited, ({ seed, town }) => {
+      const pl = town.powerStructure.publicLegitimacy;
+      expect(pl.score, seed).toBe(beforeCutOf(pl) - cutOf(town));
+    }), 'every merited town of the arm');
   });
 
   it('play-time `reBand` stamps the same tuple as the birth for every score 0..100 (reached through advanceTime)', () => {

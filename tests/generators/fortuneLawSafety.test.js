@@ -19,6 +19,11 @@
  *   (d) FS4's ARM, born forced — two births a size untouched and two with every dial random
  *       (`instruments/run.sh`'s DIALS), under law 2: the safety term is never below the label's
  *       law-1 term, the score never falls and the band is never lower.
+ *       RESTATED ON THE SCORE BEFORE THE CUT OF THE RULER'S RANK (POWER LAW; the chair's ruling of 19:34 UTC on
+ *       2026-12-20, by the owner's signing of 19:28 UTC; every assertion kept): the rank rule cuts the score after
+ *       the fortune law has spoken (`domain/factions/legitimacyPlace.js`), so the score that "never falls" and its band
+ *       are read with the `place` row given back; and the arm adds, at every town, that the stored score is that score
+ *       less the cut the place leaf asks, exactly, and that there is no cut wherever the ruler stands first.
  *   (e) the same births without the marker are byte-identical to `_fortuneLawVersion: 1`.
  *
  * Every expectation is COMPUTED from `FORTUNE_LAW_TUNING`, the law-1 safety term read through the
@@ -46,6 +51,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { legacyConfig } from '../helpers/fortuneLegacyConfig.js';
+import { legitimacyCutForPlace, rulerPlaceOf } from '../../src/domain/factions/rulerPlace.js';
+import { PLACE_BREAKDOWN_KEY } from '../../src/domain/factions/legitimacyPlace.js';
 
 const STANDING = /** @type {any} */ (FORTUNE_LAW_TUNING.standing);
 const LIT = SIZE_RELATIVE_FORTUNE_LAW_VERSION;
@@ -255,6 +262,10 @@ const birth = (tier, seed, dials, law) => generateSettlementPipeline(
 const bytesWithoutMarker = (/** @type {unknown} */ town) => JSON.stringify(town, (key, value) => (key === FORTUNE_LAW_CONFIG_KEY ? undefined : value));
 /** A band's rank, highest first (`LEGITIMACY_BANDS`): a LOWER rank is a HIGHER band. @param {string} label */
 const rankOf = (label) => LEGITIMACY_BANDS.findIndex((band) => band.label === label);
+/** The score before the cut of the ruler's rank: the stored score with its `place` row given back. @param {any} legitimacy */
+const beforeCutOf = (legitimacy) => legitimacy.score - (legitimacy.breakdown?.[PLACE_BREAKDOWN_KEY] ?? 0);
+/** The cut the place leaf asks at the town's settled place, never past the score before it. @param {any} town */
+const cutOf = (town) => Math.min(legitimacyCutForPlace(rulerPlaceOf(town)), Math.max(0, beforeCutOf(town.powerStructure.publicLegitimacy)));
 
 /** @type {Record<string, { lit: any, one: any, none: any }>} */
 const births = {};
@@ -269,7 +280,7 @@ beforeAll(async () => {
   }
 }, 600_000);
 
-describe('(d) FS4\'s ARM, born forced: under law 2 no score falls and no band is lower', () => {
+describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of the ruler\'s rank falls and no band of it is lower', () => {
   it('two births a size untouched and two with every dial random', () => {
     for (const tier of TIER_ORDER) expect(ARM.filter((s) => s.tier === tier)).toHaveLength(4);
   });
@@ -282,7 +293,7 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score falls and no band is
   });
 
   for (const { tier, seed } of SEEDS) {
-    it(`${seed}: the safety term is the rule on the town's own label, never below its law-1 term; the score never falls`, () => {
+    it(`${seed}: the safety term is the rule on the town's own label, never below its law-1 term; the score before the cut of the ruler's rank never falls`, () => {
       const town = births[seed].lit;
       const legitimacy = town.powerStructure.publicLegitimacy;
       const label = town.economicState?.safetyProfile?.safetyLabel;
@@ -290,11 +301,22 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score falls and no band is
       expect(legitimacy.breakdown.safety, `${seed} at ${label}`).toBe(litSafety(label, tier));
       expect(legitimacy.breakdown.safety, `${seed} at ${label}: below its law-1 term`).toBeGreaterThanOrEqual(todaySafety(label));
       const { prosperity, safety, defense, food, merits = 0 } = legitimacy.breakdown; // FORTUNE U5a: the merits of rule, added after the sum's clamp
-      expect(legitimacy.score - merits).toBe(clamp(50 + prosperity + safety + defense + food, 0, 100));
+      const score = beforeCutOf(legitimacy); // the score before the cut of the ruler's rank
+      expect(score - merits).toBe(clamp(50 + prosperity + safety + defense + food, 0, 100));
       // the same town's score before this unit: the stored score less this unit's term plus the law-1 term
       const before = clamp(50 + prosperity + todaySafety(label) + defense + food, 0, 100);
-      expect(legitimacy.score, `${seed}: the score fell`).toBeGreaterThanOrEqual(before);
-      expect(rankOf(legitimacy.label), `${seed}: the band fell`).toBeLessThanOrEqual(rankOf(legitimacyBandFor(before).label));
+      expect(score, `${seed}: the score before the cut of the ruler's rank fell`).toBeGreaterThanOrEqual(before);
+      expect(rankOf(legitimacyBandFor(score).label), `${seed}: the band before the cut of the ruler's rank fell`).toBeLessThanOrEqual(rankOf(legitimacyBandFor(before).label));
+    });
+
+    it(`${seed}: the stored score is the score before the cut of the ruler's rank less the cut, exactly; no cut where the ruler stands first`, () => {
+      const town = births[seed].lit;
+      const legitimacy = town.powerStructure.publicLegitimacy;
+      expect(legitimacy.score, `${seed}: the stored score is not the score before the cut less the cut`).toBe(beforeCutOf(legitimacy) - cutOf(town));
+      if (rulerPlaceOf(town) === 1) {
+        expect(cutOf(town), `${seed}: the ruler stands first`).toBe(0);
+        expect(Object.hasOwn(legitimacy.breakdown, PLACE_BREAKDOWN_KEY), `${seed}: a cut row where the ruler stands first`).toBe(false);
+      }
     });
   }
 });
