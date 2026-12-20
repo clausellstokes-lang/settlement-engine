@@ -596,6 +596,24 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   over the stored one): only ROAD 1 leaves a town reading one name everywhere; its files are the power law's lane's, none of this lane's
   but `weightIncomeLines.js`. By letters, "Religion" and "Nobility" match no keyword of `inferFactionCategory`. Nothing built.
 
+- THE CHAIR'S RULING OF 19:03 UTC (by message), IN SHORT: (1) the kind as proposed, built now, pushed alone; (2) the quill (one line and
+  one import in `PowerTab.jsx`) and the page, built now, BUT THE PAGE'S SAVE IS PUSHED ONLY TOGETHER WITH THE HIDES' CARRY, in one commit;
+  (3) the hides and the cure of `powerMoved` HELD for the chair's security reading: nothing changed in `backsFeed.js`, no carry written
+  until its word; (4) G-T2 and `renameConsolidation` unchanged; (5) (f) is not this lane's.
+- THE KIND, BUILT: `src/domain/townEdit/powerRename.js`, `rename-powers`, `renames` a list of `[from, to]` pairs, one line in
+  `kindTable.js`. Each pair is the cascade on the door's copy with `storeKind` and `keepFormer`, in order, the guard asked of the town as
+  the earlier pairs left it. Refusals: `bad_change`, `unknown_power`, `bad_name`, `name_too_long` (60), `name_refused`, `not_an_option`
+  (nothing left, or the name it has; the person's code for the same), `name_held_<kind>`. Delta: one line a power renamed (cause
+  `power_renamed`), one a part the cascade moved (`name_followed`). Left: where the record still names an old name outside the former
+  names (a person rename's codes), the neighbour links (`neighbour_links_name_old`), the narrative copy (`leftOnRow`, `ai_copy_name_old`).
+  CASES: `tests/domain/townEdit/powerRename.test.js` (8, new), RED FIRST on the tip (the module absent); on the 18 made towns, plain and
+  pushed, every power renamed so the A to Z order reverses: no share, word, carried shift, seat or stamp moves, and a push keeps its
+  points; the kind's own result equal to the store's cascade and its legitimacy unmoved. The door-level legitimacy is NOT asserted: it
+  waits for the ruling on `powerMoved`. PLANTS, each red, sha256 equal: kind not stored, former name not kept, guard off, length off,
+  civility off, the first pair alone (4 red), not trimmed (2 red), a power twice. THE SET BY NAME (the town editor's cases, the session's,
+  `factionRename`, the four town pages security cases, the walkers and the lazy build case, 56 files, 782): red only in
+  `powerKindNameReads`, the same five unlisted files as on the tip.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -703,7 +721,8 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 ## RESUME PLAN
 
 TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
-THE MEASURE (a) TO (e) AND ITS PART (f) ARE SENT AND AWAIT THE CHAIR'S RULING; NOTHING IS BUILT. A successor reads the chair's file for an AA entry newer than AA-17
+RULED 19:03 UTC (section TOWN SECOND 7). THE KIND IS BUILT AND PUSHED. NEXT: the page and the quill, built and NOT pushed until the chair's word
+on the hides' carry comes (then one commit, the Save with the carry); the cure of `powerMoved` on the same word. A successor reads the chair's file for an AA entry newer than AA-17
 that names TOWN SECOND; the ruling may reach it by message alone. THEN, AS RULED: the step kind through the one door
 (`src/domain/townEdit/door.js`), pushed alone first with its cases, red on the tip and green after, with plants; then the page and the
 one quill (desk and tablet); then the browser case at 1440 and 820 through a scratch config outside the tree. STOP if the rename needs
