@@ -51,6 +51,26 @@ The switch is one place for a settlement's pages, but two groups of changing con
 the fresh town's rolls (paid makers) and the Library's changing controls other than Delete. Two smallest ways sent by
 message.
 
+## THE CHAIR'S RULING OF 06:32 UTC: WAY 2, WIDENED BY ONE RULE (stays if it reads, finds, opens, forges by the one button,
+saves to the Library, deletes a town, writes the DM's notes, signs in, is the account's or buys; not drawn if it changes a
+town that exists, a town's standing or the Library's order). Leave granted in `OutputContainer.jsx`: one call of the hook and
+one `!phone` on `npcAuthoringAllowed`.
+
+## STEP 2, IN HAND (committed locally, not pushed: its case is red by the STOP below)
+- `src/components/SettlementDetail.jsx`: `phone = useIsMobile(601)`; Edit mode's kit drawn off; the paid editor drawn off
+  (`editMode && !phone`); the hero handed `canEdit && !phone`, `canAuthorNpc && !phone`, no rename.
+- `src/components/OutputContainer.jsx`: the hook's one call and `&& !phone` on `npcAuthoringAllowed` (line 29's import
+  chain carries the hook's import; line 510 carries the call), no other line.
+- `e2e/phone-reads.spec.js`: red on the base (106 changing controls at 390; a roll on the fresh town at 390), green after but
+  for "no tab leaves" (below).
+- FOUND, NOT BUILT: the pin is drawn on no page of the base (the draft hands OutputContainer no `saveId`); the deity panel
+  draws nothing at any width (its door, custom content, is closed). Neither is hidden: nothing to hide.
+
+## STOP (06:39 UTC): A PAGE WITH NO WORDS
+On this base the Crisis page of a town with no crisis holds the plus alone (at 601: no word at all). Its tab is listed by the
+plus's own reading (`OutputContainer.jsx:568`, `useAddMarkShown`), so with Edit mode drawn off at 390 the tab leaves. Sent to
+the chair with the two smallest ways.
+
 ## CHOICES MADE, FOR STRIKING
 - The paid maker is the census's maker (the widest set of controls).
 
@@ -58,4 +78,4 @@ message.
 1. Read COMMON (the five files), the start file, AA-9 and every later entry naming PHONE VIEW on the record.
 2. `npm ci`; a dev server `npm run dev -- --mode e2e --port 5173`; a scratch Playwright config outside the tree pointing at
    the container's chromium, traces off.
-3. The chair's ruling on the STOP above decides STEP 2's reach; then STEP 2 to 4 as the start file gives them.
+3. The chair's ruling of 06:32 UTC (above) and the ruling on the STOP of 06:39 UTC decide what is left; then STEP 2 to 4.

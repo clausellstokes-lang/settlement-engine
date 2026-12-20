@@ -1,0 +1,147 @@
+/**
+ * AT A PHONE'S WIDTH A TOWN IS READ AND NOT CHANGED (PHONE VIEW 1; the owner's order of 2026-12-20, AA-9 point 2, and the
+ * chair's ruling of 06:32 UTC on M-VIEW). A phone's width is `(max-width: 600px)`, the width the sheets turn at.
+ *
+ * THE RULE THIS CASE HOLDS, by a list AND by a general rule that also catches a control built later: at 390 by 844, on every tab
+ * and second-row tab of the maker's own saved town (a paid maker, the sample town of e2e/support/pageProof.js), with every fold
+ * open, NO control is drawn that changes the town or what readers see of it:
+ *   - THE LIST: the eye, the secret's eye, the quill, the plus (`data-town-add`), the town's renaming;
+ *   - THE GENERAL RULE: no element that carries the adding hook `[data-town-add]` (wherever it is drawn: on a page or among the
+ *     bookmark's actions), no mark of the edit kit (`button.ek-mark`), no adding or editing page (`[data-town-page]`,
+ *     `[data-edit-kit-page]`), and no button, link, menu item, switch, box or radio whose spoken name starts with a word that
+ *     changes a town (CHANGING below), "Reroll" and a die's "Roll" among them.
+ * THE READING STAYS WHOLE: on every tab the headings and paragraphs at 390 are those at 601, word for word apart from the
+ * controls' own names; no tab leaves.
+ * THE TABLET AND THE DESK DO NOT CHANGE: at 601 and at 1440 the eye, the secret's eye, the quill, the plus and the renaming are
+ * drawn on the tabs that drew them.
+ * THE FRESH TOWN: a paid maker's town just forged draws no roll ("Reroll", "Regenerate") at 390; at 601 and at 1440 it draws
+ * them. (The pin is drawn on no page of the base: the draft hands no `saveId`.) The one button that forges and "Save to Library" stay at every width.
+ * WHAT IS DRAWN, NEVER WHAT IS ALLOWED: this case reads the page alone.
+ */
+import { test, expect } from '@playwright/test';
+import { makeSettlement, prepare, settle } from './support/pageProof.js';
+
+const TREE = process.cwd();
+const PHONE = { width: 390, height: 844 };
+const TABLET_EDGE = { width: 601, height: 900 };
+const DESK = { width: 1440, height: 900 };
+
+/** The words a changing control's spoken name starts with. */
+export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Regenerate|Pin|Pinned|Unpin|Rename|Remove|Delete|Mark Canon|Canonize|Reset|Revert|Stop Editing|Apply|Take a snapshot|Move|Record|Import|Discard|Commit)\b/;
+const CONTROL = /^\s*- (button|link|menuitem|switch|checkbox|radio)\s+"([^"]*)"/;
+
+async function savedTown(page, vp) {
+  const st = await makeSettlement(TREE);
+  await page.setViewportSize(vp);
+  await prepare(page, { who: 'paid', seed: ['save'] }, st, 'phone-reads');
+  await page.goto('/settlements/proof-save-1');
+  await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+  await settle(page);
+}
+
+/** Every tab and second-row tab, every fold open: fn(name, snapshot). */
+async function walk(page, fn) {
+  const sections = await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab').allTextContents();
+  expect(sections.length, 'positive control: the sections are listed').toBeGreaterThan(3);
+  for (const sec of sections) {
+    await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
+    await page.waitForTimeout(250);
+    const tabs = await page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab').allTextContents().catch(() => []);
+    for (const tab of (tabs.length ? tabs : [null])) {
+      if (tab) await page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab', { name: tab, exact: true }).click();
+      await page.waitForTimeout(300);
+      await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
+      await page.waitForTimeout(120);
+      const read = await page.evaluate(() => Array.from(document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6, p)'))
+        .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+        .map((e) => { const c = e.cloneNode(true); c.querySelectorAll('button, [role="button"], svg').forEach((x) => x.remove()); return `${e.tagName} ${c.textContent.replace(/\s+/g, ' ').trim()}`; }));
+      await fn(`${sec} / ${tab || sec}`, await page.locator('body').ariaSnapshot(), read);
+    }
+  }
+}
+
+/** The changing controls drawn: by the general rule's marks and by name. */
+async function changing(page, snap) {
+  const marks = await page.locator('[data-town-add], button.ek-mark, [data-town-page], [data-edit-kit-page]').evaluateAll(
+    (els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+      .map((e) => e.getAttribute('data-town-add') ? `data-town-add=${e.getAttribute('data-town-add')}` : (e.getAttribute('aria-label') || e.className)));
+  const named = snap.split('\n').map((l) => CONTROL.exec(l)).filter(Boolean).map((m) => m[2]).filter((n) => CHANGING.test(n));
+  return [...marks, ...named];
+}
+
+test.describe('at a phone\'s width a saved town is read and not changed', () => {
+  test.setTimeout(240_000);
+
+  test('at 390 no tab draws a changing control, and the reading equals 601\'s', async ({ page }) => {
+    await savedTown(page, TABLET_EDGE);
+    const wide = new Map();
+    const names = new Set();
+    await walk(page, async (tab, snap, read) => {
+      wide.set(tab, read);
+      for (const n of await changing(page, snap)) names.add(n);
+    });
+    expect(names.size, 'positive control: the tablet draws changing controls').toBeGreaterThan(10);
+    await page.setViewportSize(PHONE); // turned without a reload: the page redraws
+    await settle(page);
+    const found = [];
+    let tabs = 0;
+    await walk(page, async (tab, snap, read) => {
+      tabs += 1;
+      for (const n of await changing(page, snap)) found.push(`${tab}: ${n}`);
+      const at601 = wide.get(tab);
+      expect(at601, `${tab} is a tab at 601 too`).toBeTruthy();
+      expect(read, `${tab}: the headings and paragraphs, the controls' words apart`).toEqual(at601);
+    });
+    expect(tabs, 'no tab leaves').toBe(wide.size);
+    expect(found, 'changing controls at 390').toEqual([]);
+  });
+
+  for (const vp of [TABLET_EDGE, DESK]) {
+    test(`at ${vp.width} the eye, the secret's eye, the quill, the plus and the renaming are drawn`, async ({ page }) => {
+      await savedTown(page, vp);
+      const seen = { eye: 0, secret: 0, quill: 0, plus: 0, rename: 0 };
+      await walk(page, async (_tab, snap) => {
+        for (const n of await changing(page, snap)) {
+          if (/^data-town-add=/.test(n)) seen.plus += 1;
+          else if (/'s secret$/.test(n)) seen.secret += 1;
+          else if (n === 'Edit settlement name') seen.rename += 1;
+          else if (/^(Hide|Show) /.test(n)) seen.eye += 1;
+          else if (/^Edit /.test(n)) seen.quill += 1;
+        }
+      });
+      for (const [k, v] of Object.entries(seen)) expect(v, `${k} drawn at ${vp.width}`).toBeGreaterThan(0);
+    });
+  }
+});
+
+test.describe('at a phone\'s width a fresh town is not rolled again', () => {
+  test.setTimeout(120_000);
+  for (const vp of [PHONE, TABLET_EDGE, DESK]) {
+    test(`a paid maker's fresh town at ${vp.width}`, async ({ page }) => {
+      const st = await makeSettlement(TREE);
+      await page.setViewportSize(vp);
+      await prepare(page, { who: 'paid' }, st, 'phone-reads-fresh');
+      await page.goto('/create');
+      await page.getByRole('button', { name: /^Forge a town/ }).click();
+      await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
+      // "Save to Library" stays at every width, and the rolls are read after it as before it
+      const more = page.locator('.lk-dr-row__more');
+      if (await more.isVisible()) await more.locator('summary').click();
+      await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
+      await expect(page.getByRole('button', { name: /Saved to Library/ }).first()).toBeAttached({ timeout: 15_000 });
+      const drawn = async (sec, tab, name) => {
+        await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
+        await page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab', { name: tab, exact: true }).click();
+        await page.waitForTimeout(300);
+        await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
+        return page.getByRole('button', { name, exact: true }).count();
+      };
+      const rolls = (await drawn('World', 'NPCs', 'Reroll')) + (await drawn('World', 'History', 'Regenerate'));
+      if (vp.width <= 600) {
+        expect(rolls, 'no roll at a phone\'s width').toBe(0);
+      } else {
+        expect(rolls, 'the rolls drawn above a phone\'s width').toBeGreaterThan(0);
+      }
+    });
+  }
+});
