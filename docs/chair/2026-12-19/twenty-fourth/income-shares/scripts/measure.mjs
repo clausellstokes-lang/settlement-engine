@@ -93,7 +93,10 @@ for (const t of base) for (const f of t.powerStructure.factions) for (const key 
 L.push('Marks a power row holds that might say it is put down (field=value: rows over the corpus):', '', Object.entries(marks).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `- ${k}: ${v}`).join('\n'), '');
 let leanMax = 0;
 for (const x of baseRuns) { const z = R.rowsAfter(x.t, { ...given, leanSeat: 0, leanFirst: 0, leanSuppressed: 0 }).rows; for (const r of x.after) { const o = z.find((y) => y.source === r.source); if (o) leanMax = Math.max(leanMax, Math.abs(o.percentage - r.percentage)); } }
-L.push(`The lean's largest move of one line's share over the corpus: ${leanMax} points (bound ${S.leanBound}).`, '');
+let leanPre = 0;
+for (const x of baseRuns) { const z = R.reckonIncome(x.t, { ...given, leanSeat: 0, leanFirst: 0, leanSuppressed: 0 }); const zt = z.lines.reduce((a, o) => a + o.w, 0) || 1; const at = x.rr.lines.reduce((a, o) => a + o.w, 0) || 1;
+  for (const o of x.rr.lines) { const p = z.lines.find((y) => y.source === o.source); if (p) leanPre = Math.max(leanPre, Math.abs(o.w / at - p.w / zt) * (100 - x.rr.held)); } }
+L.push(`The lean's largest move of one line's share over the corpus, before the sharer: ${r1(leanPre)} points; as printed, after the sharer's own rounding (its remainder to the largest lawful row, unchanged): ${leanMax} points (bound ${S.leanBound}).`, '');
 
 // (g) what moves
 L.push('## (g) What moves: each line\'s share today and under the prototype, by size (least/middle/most; the middle town\'s change)');

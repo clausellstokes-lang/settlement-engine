@@ -8,7 +8,11 @@ editor's tip plus the place leaf and the state leaf). Start file
 
 ## WHERE IT STANDS
 
-UNIT 1, THE MEASURE M-INC: under way. NOTHING UNDER `src/` IS CHANGED, and nothing is until the chair rules.
+UNIT 1, THE MEASURE M-INC: MEASURED; the message went to the chair (16:00 UTC on 2026-12-20, about). WAITING FOR THE
+CHAIR'S RULING. NOTHING UNDER `src/` IS CHANGED, and nothing is until the chair rules.
+
+The tables: `tables/M-INC-TABLES.md` ((b) to (h)), `tables/M-INC-READERS.md` ((a)), `tables/M-INC-THREE-TOWNS.md`
+((g), the three towns for the owner). The golden master's count ((i)): `scripts/golden-count.mjs`.
 
 - `scripts/corpus.mjs`: the corpus (seeds `c24-<size>-<n>`, the size alone, 300 a size; then the first 50 seeds of
   each size with a siege, a plague, an occupation and an isolated route forced). POWER LAW 1's corpus tool was not
@@ -18,6 +22,7 @@ UNIT 1, THE MEASURE M-INC: under way. NOTHING UNDER `src/` IS CHANGED, and nothi
   can; two private readings it needs are not exported by their files and are spelt in the prototype ALONE (see FOR THE
   CHAIR).
 - `scripts/measure.mjs`: the measure's tables (b) to (h) from the corpus, written as text to `tables/`.
+- `scripts/three-towns.mjs`: the three towns for the owner; `scripts/golden-count.mjs`: the golden rows that would move.
 
 M-INC (f) and (j): measured, by message.
 
@@ -43,7 +48,11 @@ M-INC (f) and (j): measured, by message.
 
 ## CHOICES MADE, FOR STRIKING
 
-- (none built; the prototype's settings are proposals in the measure)
+- (none built; the prototype's settings are proposals in the measure, `INCOME_SHARE_SETTINGS` in `scripts/reckoner.mjs`)
+- The ceiling holds back only what the rule adds (a line never passes the larger of the ceiling and its own
+  full-strength share): the plain reading made a cliff at "nearly the only one" (a village's harvest at 80 against 79).
+- The lean is bounded in points of share before the sharer; the sharer's own remainder rule (unchanged) can add a
+  point or two to the printed share.
 
 ## CHOICES NOT BUILT (for the owner)
 
@@ -55,7 +64,8 @@ M-INC (f) and (j): measured, by message.
 
 ## FOR THE OWNER'S SIGNING
 
-- (counts follow in the measure, (i))
+- The golden master: 357 of its 525 rows would move (none changes its largest line). Every other stored pin that holds
+  an income figure is counted when unit 3 runs.
 
 ## NOT BUILT BY THIS SEAT
 

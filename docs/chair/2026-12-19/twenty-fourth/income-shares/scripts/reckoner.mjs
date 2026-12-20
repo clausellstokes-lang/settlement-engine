@@ -25,13 +25,13 @@ export const INCOME_SHARE_SETTINGS = Object.freeze({
   belowStep: 0.5,
   aboveCount: Object.freeze([1, 2, 3, 4]),
   // (R3) the pool's one curve: x up to 1 counts as x; past 1, 1 + poolBend * ln(x) (each further house adds less)
-  poolBend: 0.3,
+  poolBend: 0.2,
   // (R4) the four steps of a chain, and a link filled by import
   chainSteps: Object.freeze({ raw: 0.55, worked: 0.8, whole: 1.0, sold: 1.2 }),
   importLink: 0.85,
   // (R5) what passes: (passing / the size's middle) ^ tradeBend, held between tradeLow and tradeHigh
   tradeBend: 0.5, tradeLow: 0.6, tradeHigh: 1.4,
-  tradeMiddle: Object.freeze({ thorp: 4, hamlet: 6, village: 10, town: 16, city: 22, metropolis: 26 }),
+  tradeMiddle: Object.freeze({ thorp: 4, hamlet: 7, village: 9, town: 19, city: 28, metropolis: 31 }), // the corpus's middle town
   transitWeight: 2,
   // (R5) a town cut off: the road's part of a trade line keeps this much (the lower of this and its houses' working)
   cutOff: 0.3,
@@ -201,14 +201,16 @@ export function reckonIncome(town, given = {}) {
   const trades = out.filter((o) => TRADE_LINES.includes(o.source) && o.w > 0);
   const tw = trades.reduce((a, o) => a + o.w, 0);
   if (tw > 0) for (const o of trades) o.w += givenToTrade * (o.w / tw);
-  // R7: the lean, the smallest of the four, applied last, then bounded in points of share
+  // R7: the lean, the smallest of the four, applied last in points of the lawful share, each line's move held within
+  // the bound (one point of it kept for the sharer's rounding, so the printed share moves by `leanBound` at most)
+  const H = 100 - held;
   const preTotal = out.reduce((a, o) => a + o.w, 0) || 1;
-  for (const o of out) o.pre = o.w;
-  for (const o of out) o.w *= 1 + o.f.lean;
-  const postTotal = out.reduce((a, o) => a + o.w, 0) || 1;
+  const leaned = out.reduce((a, o) => a + o.w * (1 + o.f.lean), 0) || 1;
+  const inner = s.leanBound - 1;
   for (const o of out) {
-    const before = (o.pre / preTotal) * (100 - held); const after = (o.w / postTotal) * (100 - held);
-    if (Math.abs(after - before) > s.leanBound) o.w = ((before + Math.sign(after - before) * s.leanBound) / (100 - held)) * postTotal;
+    const before = (o.w / preTotal) * H;
+    const after = ((o.w * (1 + o.f.lean)) / leaned) * H;
+    o.w = before + Math.max(-inner, Math.min(inner, after - before));
   }
   // R3: no working house, no line (only where its houses stand and none works)
   for (const o of out) if (o.f.houses > 0 && o.w <= 0) o.gone = true;
@@ -221,7 +223,9 @@ export function reckonIncome(town, given = {}) {
     for (const o of kept) {
       const share = (o.w / tot) * lawfulHundred;
       if (share < s.floor) { o.w = (s.floor / lawfulHundred) * tot * 1.02; changed = true; }
-      else if (share > s.ceiling && share < s.nearlyOnly) { o.w = (s.ceiling / lawfulHundred) * tot; changed = true; }
+      // the ceiling holds back only what the rule ADDS: a line never passes the larger of the ceiling and its own
+      // full-strength share; a line already at `nearlyOnly` or more at full strength is nearly the only one and rises freely
+      else if (o.full < s.nearlyOnly && share > Math.max(s.ceiling, o.full) + 1e-9) { o.w = (Math.max(s.ceiling, o.full) / lawfulHundred) * tot; changed = true; }
     }
     if (!changed) break;
   }
