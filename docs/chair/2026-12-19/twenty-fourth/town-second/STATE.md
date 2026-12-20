@@ -29,7 +29,8 @@ seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN po
 | TOWN SECOND 2, the chair's note of 06:57 UTC (AA-11 point 4 (e)): `.tp-warn` loses its side bar and indent, style only | `d4a20432ad3f3cdab1d0134f7f06eecfd079f93a` | PUSHED; READ BY THE CHAIR: IT STANDS |
 | TOWN SECOND 3, (1) the warning's case and picture | `4e78ddb116038f96d86980890cfe4a6ddeba8bb0` | PUSHED; sent to the chair |
 | TOWN SECOND 3, (2) the labels "Search institutions", "Search trade goods", with three pictures | `45825bcb096928ba75a5e8b2c3dd6f48ae35c29e` | PUSHED; sent to the chair |
-| TOWN SECOND 3, (3) STEP 4 (ii) and (iii): the die in the People page's head row and History's sheet head | `d50802d30804c065827077cf1763418f0e57dd15` | PUSHED (this push) |
+| TOWN SECOND 3, (3) STEP 4 (ii) and (iii): the die in the People page's head row and History's sheet head | `d50802d30804c065827077cf1763418f0e57dd15` | PUSHED; sent to the chair |
+| TOWN SECOND 3, (4) T8 | none | MEASURED; STOPPED (the cure is in a file not this lane's); sent to the chair |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -300,6 +301,18 @@ shown opened. The town holds a crisis (Wartime), so the Crisis page's no-crisis 
 - PICTURES, old beside new, 1440 by 900, scale 2, on a made draft (the roll is drawn there; a saved town's page holds none for its
   maker, before and after): `pictures/heads/{people,history}-head-1440-{old,new}.jpg`.
 
+## TOWN SECOND 3, (4) T8: MEASURED, STOPPED
+
+- On the maker's saved town (the kit's Edit mode on, `data-edit-kit="on"`), the People page's marks stand absolutely at the row's right
+  (`.ek-marks--edit`, `src/styles/editKit.css`), and the kit keeps words off them by `[data-edit-kit="on"] .lk-entry { padding-right:
+  6.5rem }`. The People page's sheet sets `.lk-people-page .lk-people-person { padding: 0; }` (`src/styles/organicPeopleRoll.css` line
+  26), of the same weight and later: the row's right padding computes to 0 and a long line runs under the marks.
+- MEASURED (a town forged and saved as the maker): at 1440, 1 row of 20 with its words 4 px under the eye; at 1024, none; at 768, 6
+  rows, up to 77 px under.
+- THE SMALLEST CURE, TRIED AND TAKEN OUT (sha256 equal after): line 26 becomes `{ padding-block: 0; padding-left: 0; }`, so the kit's
+  right padding (and its own phone rule) stand: at 1440, 1024 and 768 the right padding computes to 104 px and no row's words reach the
+  marks. NOT BUILT: `organicPeopleRoll.css` is not this lane's; the chair's word decides (the stop names the file and two ways).
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -388,8 +401,9 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5; STEP 4 (i);
    `.tp-warn`'s style; TOWN SECOND 3's (1) the warning's case and picture, (2) the labels, (3) STEP 4 (ii) and (iii) (sections above).
 4. LEFT, IN THE CHAIR'S ORDER (its seating message of 08:49 UTC):
-   (4) T8: at desk width, in the People page's list, the eye mark sits on the end of a long line; the line ends before the marks from
-   768 px up; a browser case red first (if the cure needs a file not this lane's, STOP and say which).
+   (4) T8: MEASURED AND STOPPED (its section above): the cure is one line of `src/styles/organicPeopleRoll.css`, not this lane's.
+   WAIT FOR THE CHAIR'S WORD; if it grants the file, build: a browser case red first (at 1440 and 768 on the maker's saved town, every
+   People row's words end before the marks), the line, a plant; pictures old beside new. If the chair names another way, build that.
    (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
    (6) STEP 6, who an institution backs: A MEASURE BY MESSAGE ALONE, NO BUILD (START-TOWN-SECOND-1.txt STEP 6 and R7); end the turn.
    DESK AND TABLET ONLY. Push each commit when green and say its full sha.
