@@ -1,8 +1,8 @@
 # THE CENSUS OF THE SITE'S LOOK AND WORDS (CENSUS 2, the later merge)
 
-The built site at `1658498e0d2da085bc1149a57f785071ed2b4f67` (a tip of the combined copy `lane/fifth-join-2026-12-13`: merge 21), two production builds in mode e2e served locally, read by `census.mjs` beside this file from 2026-12-20T21:11:28.439Z to 2026-12-20T21:20:14.556Z (UTC). Parts in this report: all. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.
+The built site at `2f669b080f5314cfabc5b0c053f389409bec07a0` (a tip of the combined copy `lane/fifth-join-2026-12-13`: merge 21), two production builds in mode e2e served locally, read by `census.mjs` beside this file from 2026-12-20T21:42:41.157Z to 2026-12-20T21:51:30.649Z (UTC). Parts in this report: all. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.
 
-STATES 389 (pages 83, at 1440 and 390). ELEMENTS 52267 over all states (18000 once each, a row repeated on the states of one page at one width counted once: R1 to R5 count these): written 34886; counted and never written: the town's 4769 (29251 words), the catalogue's 4223 (28310 words), unsure and held on a settlement's page or the landing 8389 (32065 words). Unreached: 16 (R6).
+STATES 387 (pages 83, at 1440 and 390). ELEMENTS 51865 over all states (17988 once each, a row repeated on the states of one page at one width counted once: R1 to R5 count these): written 34619; counted and never written: the town's 4732 (28650 words), the catalogue's 4223 (28310 words), unsure and held on a settlement's page or the landing 8291 (31784 words). Unreached: 16 (R6).
 
 HOW TO READ IT. A place is `state@width`; the states are listed in R6. THE RULES SINCE CENSUS 1 stand in `rules.mjs` and are read here: (N1) a printed word of the app's own in the American spelling is a row (R4 e), a stored word never; (N2) a straight quote or apostrophe in a line a person reads is a row (R4 d); (N3) a settlement's page is in, for the app's own words, and the town's own prose is counted and never listed; (N4) a row at 390 alone is a phone's alone; since 02:42 UTC: (N7) the sign-in is the only pop-up the site keeps, every other is HELD for its lane; (N8) a hint or instruction that says what the label or layout already shows is a row, its fix is to cut it; (N9) every search field shows example text in the form "Search this <thing>, e.g. <example>"; (N10) an editing control or edit instruction at 390 is a row, the phone's alone; (N11) a fix never adds a line; (N12) the base powers' simpler names are HELD for POWER LAW (these are read by `fixes.mjs`). The column "Moved by" of the CENSUS 1 report is left empty: which open lane holds a row is read by `fixes.mjs` from each lane's changed files (FIXES.md, HELD). The source of a string (app, unsure) is told by where the string stands in the tree (census.mjs head). The JSON beside this file (`data/<page>.json`) holds every row with its style.
 
@@ -48,7 +48,7 @@ Each word counted where it stands as a whole word in the app's own written rows 
 | the act of making | Forge | 224 | action 199, prose 16, spoken name 3, hint 2, section link 2, heading 2 | about, account-ai, account-data, account-menu, account-messages, account-preferences +76 |
 | the act of making | Create | 21 | action 17, heading 4 | auth-modal, forge-anon-cap, reader-report, register, signin-next, signin |
 | the act of making | Make | 29 | spoken name 24, heading 5 | account-menu, auth-modal, feedback, forge-advanced, forge-anon-cap, forge-chrome +11 |
-| the thing made | settlement | 442 | prose 217, heading 82, spoken name 32, action 27, section link 26, label 22, hint 17, fiel | about, account-data, account-menu, account-support, auth-modal, compendium-a-z +52 |
+| the thing made | settlement | 441 | prose 216, heading 82, spoken name 32, action 27, section link 26, label 22, hint 17, fiel | about, account-data, account-menu, account-support, auth-modal, compendium-a-z +52 |
 | the thing made | town | 305 | action 220, prose 58, link 6, hover note 6, spoken name 6, label 4, heading 2, field 2, se | about, account-menu, auth-modal, compendium-a-z, compendium-institutions, compendium-power |
 | the thing made | dossier | 91 | spoken name 61, prose 26, heading 4 | about, account-preferences, draft-member, draft, edit-town, edit +13 |
 | the thing made | world | 93 | section link 30, prose 21, heading 20, spoken name 10, link 8, hint 2, label 1, field 1 | about, compendium-custom, compendium-living-world, compendium-operations, compendium, draf |
@@ -66,7 +66,7 @@ Each word counted where it stands as a whole word in the app's own written rows 
 | opening | Go to | 67 | spoken name 61, action 2, field 2, field placeholder 2 | draft-search, draft, edit-town, edit, not-found, palette +2 |
 | again | Try again | 10 | error 6, action 4 | account-messages, account-preferences, sharing |
 | again | Reload | 2 | action 2 | account-support |
-| leaving a dialog | Close | 61 | action 24, spoken name 24, hover note 13 | auth-modal, feedback, forge-chrome, library-chrome, library, palette +6 |
+| leaving a dialog | Close | 58 | action 23, spoken name 23, hover note 12 | auth-modal, feedback, forge-chrome, library-chrome, library, palette +5 |
 | leaving a dialog | Cancel | 4 | action 2, prose 2 | edit-town, edit, pricing |
 | leaving a dialog | Dismiss | 6 | action 2, hover note 2, spoken name 2 | gallery-empty |
 | leaving a dialog | Back | 36 | action 22, hover note 7, link 6, spoken name 1 | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry, compendium-inst |
@@ -173,7 +173,7 @@ Each word counted where it stands as a whole word in the app's own written rows 
 
 75 sets of words stand in more than one case.
 
-Spoken names that differ from the printed words of their own control: 225 rows; that differ in case alone: 0 rows.
+Spoken names that differ from the printed words of their own control: 224 rows; that differ in case alone: 0 rows.
 
 | printed | spoken | component | places |
 |---|---|---|---|
@@ -208,7 +208,7 @@ Spoken names that differ from the printed words of their own control: 225 rows; 
 | A | Small | button.oc-m-press.sf-btn[data-sf-words] | edit |
 | A | Body | button.oc-m-press.sf-btn.sf-blot[data-blot-hit] | edit |
 | A | Large | button.oc-m-press.sf-btn[data-sf-words] | edit |
-| Close | Close feedback | button | feedback, forge-chrome, library-chrome, saved-openers |
+| Close | Close feedback | button | feedback, forge-chrome, library-chrome |
 | Forge | Back to Forge | button.oc-m-press.sf-btn[data-sf-words] | forge-basic |
 | Random name | Name | input | forge-basic |
 | ? | Help: Size | button.oc-m-press.sf-btn | forge-basic |
@@ -525,7 +525,7 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 
 ### A settlement's page (maker, reader, Edit mode, preview)
 
-**action**: 86 looks over 1631 elements.
+**action**: 85 looks over 1629 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
@@ -554,7 +554,7 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Nunito 14px 700 sentence sp normal #c9a24c | 14 | Forge | button | draft-member, draft-search, draft, edit-town, edit +9 |
 | Lora 12px 400 italic sentence sp normal #6b5340 | 14 | Mine | button.oc-m-press.sf-btn | draft, reader-party, reader-public, saved |
 | Lora 18px 400 sentence sp normal #6b5340 | 13 | Mine | button | draft-search, draft, edit, saved-search, saved |
-| 61 more looks, 235 elements, in the JSON | | | | |
+| 60 more looks, 233 elements, in the JSON | | | | |
 
 **empty state**: 3 looks over 14 elements.
 
@@ -579,7 +579,7 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Lora 16px 400 sentence sp normal #435463 | 5 | How does this settlement fit your campaign? e.g. an orc warband hold with a militarized cu | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
 | Lora 16px 400 sentence sp normal #4a3b22 | 5 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
 
-**field**: 9 looks over 78 elements.
+**field**: 8 looks over 77 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
@@ -591,7 +591,6 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Lora 16px 400 title sp normal #4a3b22 | 5 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
 | Nunito 15px 400 sentence sp normal #1b1408 | 3 | Description | div.ms-desc__area | edit, saved, sharing |
 | Lora 18px 400 sentence sp normal #4a3b22 | 1 | Description | div.ek-field__words.ek-font-lora.ek-size-body | edit |
-| Nunito 16px 400 sentence sp normal #000000 | 1 | Message | textarea | saved-openers |
 
 **heading**: 19 looks over 592 elements.
 
@@ -617,7 +616,7 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Lora 27px 700 sentence sp normal #c06060 | 1 | Criminal services ( 2 ) | h2.lk-sechead__text | draft |
 | Lora 21px 700 sentence sp normal #c06060 | 1 | Criminal services ( 2 ) | h2.lk-sechead__text | draft |
 
-**hint**: 12 looks over 122 elements.
+**hint**: 12 looks over 121 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
@@ -627,14 +626,14 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Lora 15px 400 sentence sp normal #4a3b22 | 8 | Surplus from local harvest sold to nearby settlements and passing merchants: steady income | p.lk-foundations-note span.lk-account__note | draft, edit, reader-party, reader-public, saved |
 | Lora 14px 400 sentence sp normal #4a3b22 | 7 | Surplus from local harvest sold to nearby settlements and passing merchants: steady income | p.lk-foundations-note span.lk-account__note | draft, reader-party, reader-public, saved |
 | Nunito 15px 400 sentence sp normal #6b5340 | 7 | Disposition: transactional | p.tp-note | edit-town |
-| Nunito 14px 800 sentence sp normal #6b5340 | 2 | (not written) | span.lk-pill.lk-pill--running.lk-pill--open | saved-openers |
 | Lora 15px 400 italic sentence sp normal #6b5340 | 1 | Notes are kept when the settlement is saved. | p.lk-notes-hint | draft |
 | Lora 14px 400 italic sentence sp normal #6b5340 | 1 | Notes are kept when the settlement is saved. | p.lk-notes-hint | draft |
 | Lora 15px 400 italic sentence sp normal #4a3b22 | 1 | (not written) | td.lk-situation__note | draft |
 | Lora 14px 400 italic sentence sp normal #4a3b22 | 1 | (not written) | td.lk-situation__note | draft |
+| Nunito 14px 800 sentence sp normal #6b5340 | 1 | (not written) | span.lk-pill.lk-pill--running.lk-pill--open | saved-openers |
 | Nunito 12px 800 sentence sp normal #6b5340 | 1 | (not written) | span.lk-pill.lk-pill--running.lk-pill--open | saved-openers |
 
-**label**: 23 looks over 619 elements.
+**label**: 22 looks over 618 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
@@ -660,7 +659,6 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Nunito 12px 700 lower sp normal #6b5340 | 4 | (not written) | th.lk-account__unit | draft, reader-party, reader-public, saved |
 | Nunito 14px 700 upper sp 0.56px #6b5340 | 3 | Backing | dt | edit-town |
 | Lora 18px 400 sentence sp normal #4a3b22 | 2 | Search institutions | label.tp-find__field | edit-town |
-| Nunito 14px 400 sentence sp normal #1b1408 | 1 | Message | label | saved-openers |
 
 **link**: 1 looks over 130 elements.
 
@@ -668,7 +666,7 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 |---|---|---|---|---|
 | Nunito 14px 500 sentence sp 0.56px #f4ead0 | 130 | Pricing | a.sf-btn | draft-member, draft-search, draft, edit-town, edit +9 |
 
-**prose**: 122 looks over 2084 elements.
+**prose**: 121 looks over 2083 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
@@ -697,14 +695,14 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 | Nunito 12px 800 upper sp 1.20167px #8b2e2e | 25 | High | span.lk-word span.lk-entry__name | draft-member, draft, reader-party, reader-public, saved |
 | Lora 18px 700 title sp normal #1b1408 | 24 | Economic Disparity | span.lk-entry__name span.lk-account__name p.tp-name.tp-current | draft-member, draft, edit-town, edit, reader-party +2 |
 | Nunito 14px 700 upper sp 1.12px #6b5340 | 24 | Crafts | span div.lk-entry__key | draft, edit, reader-party, reader-public, saved |
-| 97 more looks, 503 elements, in the JSON | | | | |
+| 96 more looks, 502 elements, in the JSON | | | | |
 
-**section link (link)**: 5 looks over 295 elements.
+**section link (link)**: 5 looks over 294 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
 | Nunito 15px 400 sentence sp normal #4a3b22 | 210 | Pages | a | draft-member, draft-search, draft, edit-town, edit +7 |
-| Nunito 15px 700 sentence sp normal #1b1408 | 75 | The settlement | a | draft-member, draft-search, draft, edit-town, edit +6 |
+| Nunito 15px 700 sentence sp normal #1b1408 | 74 | The settlement | a | draft-member, draft-search, draft, edit-town, edit +6 |
 | Nunito 15px 700 title sp normal #1b1408 | 8 | (not written) | a | draft, edit, reader-party, reader-public, saved |
 | Nunito 14px 400 lower sp normal #f3e7c6 | 1 | 0 comments | a.lk-db__endlink | reader-public |
 | Nunito 12px 400 lower sp normal #f3e7c6 | 1 | 0 comments | a.lk-db__endlink | reader-public |
@@ -771,7 +769,7 @@ A sentence at 14 px or larger, and on a page that is read (a narrow page, Z-14 p
 | prose | span.lk-db__tier | contrast 1.92 | #c0ae8a on #f7f0e4 | Village · | 1 | reader-report@1440 |  |
 | prose | div.lk-db__name | contrast 1.72 | #d9b566 on #f7f0e4 | (not written) | 1 | reader-report@1440 |  |
 
-### A settlement's page, listed apart: 126 elements under a floor, in 24 groups
+### A settlement's page, listed apart: 128 elements under a floor, in 25 groups
 
 | kind | component | under the floor | ink on ground | example (app's words) | elements | where (first four) | moved by |
 |---|---|---|---|---|---|---|---|
@@ -793,6 +791,7 @@ A sentence at 14 px or larger, and on a page that is read (a narrow page, Z-14 p
 | prose | span | a sentence under 14 (12); contrast 1.92 | #c0ae8a on #f7f0e4 | Road | 3 | reader-public@390 |  |
 | prose | span.lk-history-open | a sentence under 14 (12) | #1b1408 on #f7f0e4 | (not written) | 2 | draft@390, saved@390 |  |
 | action | button.oc-m-press.sf-btn | contrast 3.47 | #9c8068 on #faf8f4 | (not written) | 2 | reader-party@1440, reader-party@390 |  |
+| prose | div | contrast 3.25 | #9c8068 on #f7f0e4 | Loading... | 2 | saved-openers@1440, saved-openers@390 |  |
 | prose | span.lk-account__name | a sentence under 14 (12) | #8b2e2e on #f7f0e4 | (not written) | 1 | draft@390 |  |
 | prose | span.lk-db__tier | contrast 1.92 | #c0ae8a on #f7f0e4 | (not written) | 1 | reader-public@1440 |  |
 | prose | span.lk-db__dot | contrast 1.92 | #c0ae8a on #f7f0e4 | (not written) | 1 | reader-public@1440 |  |
@@ -810,7 +809,7 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 |---|---|---|---|---|---|---|
 | heading | 548 | 27 | 64 | 0 | 10 | "Sign in" (auth-modal); "Defence Readiness" (compendium-stress); "The First Hundred" (firs |
 | action | 988 | 375 | 3 | 0 | 372 | "Sign in" (about); "Download JSON" (account-data); "Link Google" (account-security); "Link |
-| section link | 226 | 2 | 0 | 0 | 0 | "Defence Readiness" (compendium-stress) |
+| section link | 225 | 2 | 0 | 0 | 0 | "Defence Readiness" (compendium-stress) |
 | link | 250 | 52 | 0 | 0 | 12 | "Sign in" (auth-modal); "Arcane Academy" (compendium-a-z); "Besieged Holdout" (compendium- |
 | label | 129 | 6 | 255 | 0 | 0 | "Pause the Surveyor" (account-ai); "Sort by" (gallery-empty) |
 | field | 89 | 14 | 0 | 0 | 0 | "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Search the Compendium" (comp |
@@ -818,7 +817,7 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | error | 10 | 0 | 2 | 0 | 0 |  |
 | empty state | 5 | 0 | 0 | 0 | 0 |  |
 | page title | 34 | 89 | 0 | 0 | 0 | "About · SettlementForge" (about); "Messages · Account · SettlementForge" (account-message |
-| spoken name | 796 | 145 | 66 | 0 | 0 | "Sign in" (about); "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Go to Tem |
+| spoken name | 793 | 145 | 66 | 0 | 0 | "Sign in" (about); "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Go to Tem |
 
 ### (b) Full stops and colons
 
@@ -870,7 +869,11 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 
 ### (c) The ellipsis
 
-**Three dots**: 0 rows, 0 distinct.
+**Three dots**: 2 rows, 1 distinct.
+
+| row | pages |
+|---|---|
+| prose: "Loading..." | saved-openers |
 
 **The ellipsis mark**: 7 rows, 2 distinct.
 
@@ -947,7 +950,7 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | action: "Guild's master" | edit-town |
 | 1 more in the JSON | |
 
-**Curly quotes or apostrophes (the form that stands)**: 161 rows, 73 distinct.
+**Curly quotes or apostrophes (the form that stands)**: 160 rows, 73 distinct.
 
 | row | pages |
 |---|---|
@@ -1006,7 +1009,7 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | prose: "Choose your “ AI model ” , then press “ Save ” ." | guide |
 | prose: "A key that does not start with sk-ant- can still be saved. “ Save and " | guide |
 | spoken name: "Vulnerable, what is “Vulnerable”?" | library-chrome, library |
-| prose: "Sent with your account’s ID and email address." | library-chrome, saved-openers |
+| prose: "Sent with your account’s ID and email address." | library-chrome |
 | prose: "The page you’re looking for can’t be found. Check the address and try " | not-found |
 | action: "The Founders’ Hall page" | palette |
 | spoken name: "The Founders’ Hall page, go to The Founders’ Hall" | palette |
@@ -1091,13 +1094,13 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 
 (a) every control not drawn as an ink blot, by component, with what it shows (a line, a shadow, a fill); (b) every box still drawn around a control; (c) every paper layer whose edge wears no mask (a candidate for a straight edge: the mask is the site's way to dissolve an edge; the pixel measure of the paper's own case is not run here); (d) every page's width at 1440 against the rule of narrow and wide pages (Z-14 point 5; the style guide: reading 666 px, working 1040 px). A tab of a settlement's page keeps its three-sided box of lines (the style guide, Controls, TABS): it is listed and marked so.
 
-### (a) and (b) Controls: 4612 (blots 1099; boxes 232; bare words 3281), the header's painted controls left out
+### (a) and (b) Controls: 4609 (blots 1098; boxes 232; bare words 3279), the header's painted controls left out
 
 | component | drawn as | elements | example (app's words) | pages (first four) | moved by |
 |---|---|---|---|---|---|
 | summary | bare words | 1354 | minor | compendium-calamity, compendium-economy, compendium-entry, compendium-institutions +9 |  |
-| button | bare words | 528 | Forge | about, account-ai, account-data, account-menu +77 |  |
-| a | bare words | 458 | A | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry +19 |  |
+| button | bare words | 527 | Forge | about, account-ai, account-data, account-menu +77 |  |
+| a | bare words | 457 | A | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry +19 |  |
 | button.oc-m-press.sf-btn | bare words | 330 | (no printed words) | about, account-ai, account-data, account-menu +78 |  |
 | summary.lk-fold__summary | bare words | 139 | Beasts & MonstersAdequate | draft-search, draft, edit-town, edit +4 |  |
 | button.oc-m-press.sf-btn.lk-tabs__sub | bare words | 90 | Foundations | draft-member, draft, edit-town, edit +7 |  |
@@ -1133,13 +1136,13 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | button | box (line TRBL, fill #efefef) | 2 | Exit customization | map |  |
 | button.oc-m-press.sf-btn.ek-tool | bare words | 1 | (no printed words) | edit |  |
 
-Blots: 1099; distinct outlines 452; outlines from the generated set (not a control's own) 0, of which seen on more than one state 0.
+Blots: 1098; distinct outlines 452; outlines from the generated set (not a control's own) 0, of which seen on more than one state 0.
 
-### (c) Paper layers: 760 seen (200 by 120 px or larger); with no mask at the edge 569, in 22 components
+### (c) Paper layers: 758 seen (200 by 120 px or larger); with no mask at the edge 567, in 22 components
 
 | paper layer | times | where (first five) | moved by |
 |---|---|---|---|
-| div.parchment-bg.page-painted.scrim-busy[data-wash=dossier] | 176 | edit-town@1440, edit-town@390, edit@1440, edit@390, reader-party@1440 +16 | PAPER 5 |
+| div.parchment-bg.page-painted.scrim-busy[data-wash=dossier] | 174 | edit-town@1440, edit-town@390, edit@1440, edit@390, reader-party@1440 +16 | PAPER 5 |
 | div.sg-plate-ring | 152 | about@1440, about@390, account-menu@1440, account-menu@390, auth-modal@1440 +29 | PAPER 5 |
 | div.parchment-bg.page-bg.is-flow[data-wash=dossier] | 48 | draft-member@1440, draft-member@390, draft-search@1440, draft-search@390, draft@1440 +3 | PAPER 5 |
 | div.parchment-bg.page-painted.scrim-dark[data-wash=compendium] | 44 | compendium-a-z@1440, compendium-a-z@390, compendium-calamity@1440, compendium-calamity@390 +23 | PAPER 5 |
@@ -1256,20 +1259,20 @@ Once each (as R1 to R5 count).
 
 | kind | P1 | P2 | P3 | all |
 |---|---|---|---|---|
-| action | 2824 | 767 | 890 | 4481 |
+| action | 2824 | 765 | 890 | 4479 |
 | empty state | 0 | 12 | 2 | 14 |
 | error | 12 | 0 | 2 | 14 |
-| field | 169 | 50 | 32 | 251 |
+| field | 169 | 49 | 32 | 250 |
 | field placeholder | 53 | 33 | 13 | 99 |
 | heading | 645 | 500 | 98 | 1243 |
-| hint | 33 | 93 | 30 | 156 |
-| hover note | 81 | 125 | 69 | 275 |
-| label | 320 | 534 | 95 | 949 |
+| hint | 33 | 92 | 30 | 155 |
+| hover note | 81 | 124 | 69 | 274 |
+| label | 320 | 533 | 95 | 948 |
 | link | 1228 | 126 | 36 | 1390 |
 | page title | 135 | 21 | 6 | 162 |
-| prose | 3154 | 1839 | 271 | 5264 |
-| section link | 160 | 622 | 171 | 953 |
-| spoken name | 1442 | 724 | 563 | 2729 |
+| prose | 3154 | 1838 | 271 | 5263 |
+| section link | 160 | 621 | 171 | 952 |
+| spoken name | 1442 | 720 | 563 | 2725 |
 | state line | 9 | 7 | 4 | 20 |
 
 ### By page and state
@@ -1589,10 +1592,8 @@ Once each (as R1 to R5 count).
 | saved-openers~open-1 | 390 | free | 99 | 61 | 12 (200) | 1 (1) | 25 (79) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
 | saved-openers~open-2 | 1440 | free | 145 | 99 | 12 (200) | 0 (0) | 34 (98) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
 | saved-openers~open-2 | 390 | free | 96 | 57 | 12 (200) | 1 (1) | 26 (89) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
-| saved-openers~open-3 | 1440 | free | 145 | 99 | 12 (200) | 0 (0) | 34 (97) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
-| saved-openers~open-4 | 1440 | free | 156 | 111 | 12 (200) | 0 (0) | 33 (88) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
-| saved-openers | 1440 | free | 146 | 101 | 12 (200) | 0 (0) | 33 (88) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
-| saved-openers | 390 | free | 47 | 40 | 1 (1) | 1 (1) | 5 (10) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
+| saved-openers | 1440 | free | 62 | 56 | 0 (0) | 0 (0) | 6 (1) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
+| saved-openers | 390 | free | 30 | 28 | 0 (0) | 1 (1) | 1 (1) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
 | saved-search-none | 1440 | free | 79 | 63 | 1 (1) | 0 (0) | 15 (33) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
 | saved-search-none | 390 | free | 43 | 32 | 1 (1) | 1 (1) | 9 (30) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |
 | saved-search | 1440 | free | 108 | 79 | 7 (16) | 0 (0) | 22 (61) | EDIT TABS 7, PAPER 5, CURES AFTER 16 |

@@ -94,6 +94,13 @@ that has not joined merge 21 is read against its own merge base, so a file it ha
 - NEW FILE: `OWNER-SHEET.md`, the PROPOSED and STILL THERE rows that are neither HELD nor OUT, grouped by page, one short line each.
 - RESUME PLAN (replaces the earlier one's steps 3 to 6 where they differ): worktree of the new tip, `npm ci` inside it, the `node_modules` link from the checkout; `census.mjs build`, `take` for P1, P2, P3 (about 9 minutes in all), `refinish`, `report.mjs`, `fixes.mjs --tree <worktree> --base <the tip's first 12 characters> --old <the sha of the last pushed table>`; check no word of a town or a secret stands in `data/`, CENSUS.md, FIXES.md or OWNER-SHEET.md (the sample record's names, the Gallery stub's names, and every property a name could ride in: placeholder, label, hint, alt); commit by explicit paths; push; send the chair the full sha.
 
+## CENSUS 2, THE THIRD TAKE (the chair's word of 21:39 UTC on 2026-12-20)
+
+- TIP TAKEN: `2f669b080f5314cfabc5b0c053f389409bec07a0` on `lane/fifth-join-2026-12-13` (merge 21 of the day, FIFTH JOIN 20's), named by the chair. 387 states, 83 page files. FIXES.md compares with the table of `2d319fe797`; `OWNER-SHEET.md` is v2 (marks applied, what changed since take 2 at its top).
+- THE TOOL FIXED: (1) a text of the dark bar is read on its true ground `#1B1408` (`.lk-db`, `--dark-bar-paint`, `--lk-db-ground`), not on the paper (`DARK_BAR` in `fixes.mjs`: a general fix of the ground for other painted grounds is still to build: `collect.js` reads the nearest opaque background by computed style and cannot see a gradient or a variable-painted layer); (2) the example text of N9 applies to search inputs only (a select or a textarea is none); (3) every read-aloud proposal is one whole label.
+- THE CHAIR'S MARKS (each in the table's state with its reason): the black band's brown rows dropped; the map loading screen HELD (true ground to measure first); the phone's [x] rows HELD; the sign-in buttons' boxes NOT A FIX; three read-aloud rows rewritten; the Guide's two lines and the three names kept, no row; two non-search fields dropped; "Exit customisation" added.
+- A FINDING ABOUT REACH: the walk does not reach the editor or Edit mode at 390 by 844. It opens the maker's saved page by its route (`/settlements/proof-save-1`, signed in by the mock) and looks for the bookmark's "Edit" (in its menu at a phone); none stands there, so `edit@390` is the saved page with Edit mode NOT entered and `edit-town@390` finds no adding action. The [x] rows are the saved page's own controls and lines at 390.
+
 ## FINDINGS SENT BY MESSAGE
 
 None. (The forging screen prints the new town's name; it is held as a town's word, not written.)

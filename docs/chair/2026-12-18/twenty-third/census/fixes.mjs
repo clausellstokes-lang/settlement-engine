@@ -28,8 +28,8 @@ import { americanIn, hasStraight, toBritish, toCurly } from './rules.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > -1 ? process.argv[i + 1] : d; };
 const TREE = resolve(arg('tree', join(HERE, '../../../../..')));
-const BASE = arg('base', '1658498e0d2d');
-const OLD_REF = arg('old', '965b3c18c58f83b4c6162944ccffd8a3fae323b0');
+const BASE = arg('base', '2f669b080f53');
+const OLD_REF = arg('old', '2d319fe797b4e0ee6cd0c4b9e672cf6c5ea01416');
 const REPO = execSync('git rev-parse --show-toplevel', { cwd: HERE }).toString().trim();
 const WRITTEN = new Set(['app', 'unsure']);
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').slice(0, 110);
@@ -71,7 +71,7 @@ const lanesFor = (files) => LANES.filter((l) => files.some((f) => l.files.has(f)
 const OLD = new Map(); // `${cls}|${key}` -> { state, cells, id }
 const oldRows = [];
 for (const l of execSync(`git show ${OLD_REF}:docs/chair/2026-12-18/twenty-third/census/FIXES.md`, { cwd: REPO, maxBuffer: 1 << 26 }).toString().split('\n')) {
-  const m = /^\| (i|ii|iii|iv|v|vi)-(\d+) \|/.exec(l); if (!m) continue;
+  const m = /^\| (viii|vii|ix|x|iii|ii|iv|vi|v|i)-(\d+) \|/.exec(l); if (!m) continue;
   const c = cellsOf(l); const cls = m[1]; const state = c[c.length - 1];
   if (c.length <= 3) continue; // a proof row of a CURED section, not a row of the table
   let key;
@@ -79,6 +79,8 @@ for (const l of execSync(`git show ${OLD_REF}:docs/chair/2026-12-18/twenty-third
   else if (cls === 'ii' || cls === 'iii') key = c[3];
   else if (cls === 'iv') key = c[2];
   else if (cls === 'v') key = c.length === 6 ? c[2].split('; "')[0] : c[1];
+  else if (cls === 'viii') key = String(c[2]).replace(/^"|"$/g, '');
+  else if (cls === 'vii' || cls === 'ix' || cls === 'x') key = `${cls}|${c[1]}|${c[2]}`;
   else key = c[1];
   const row = { cls, key, state, cells: c, id: `${cls}-${m[2]}` };
   OLD.set(`${cls}|${key}`, row); oldRows.push(row);
@@ -113,6 +115,10 @@ const lookOut = ({ st, r }) => {
   if (/^compendium-/.test(st.page) && r.region === 'main' && !(r.kind === 'heading' && (r.level || 9) <= 2) && r.kind !== 'field' && r.kind !== 'page title') return 'the catalogue\'s listing rows';
   return null;
 };
+// THE CHAIR'S MARK 1 (21:39 UTC): the dark bar is painted #1B1408 (src/components/organic/dossierBar.css, .lk-db: background-color: var(--dark-bar-paint, var(--lk-db-ground))): its text is read on THAT ground, not on the page's paper
+const DARK_BAR = '#1b1408';
+{ const lumOf = (h) => { const n = parseInt(h.slice(1), 16); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255); };
+  for (const x of all) if (/lk-db(\b|__)|data-dark-bar/.test(x.r.comp) && /^#[0-9a-f]{6}$/.test(x.r.ink || '')) { const a = lumOf(x.r.ink); const b = lumOf(DARK_BAR); x.r = { ...x.r, ground: DARK_BAR, contrast: Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100 }; } }
 const outCounts = new Map(); const live = []; const lookRows = [];
 for (const x of all) { const o = wordsOut(x); if (o) outCounts.set(o, (outCounts.get(o) || 0) + 1); else live.push(x); }
 for (const x of all) { if (!lookOut(x)) lookRows.push(x); }
@@ -190,6 +196,7 @@ function addRow(s, o) {
   let state;
   if (o.fixed && /^(NOT A FIX|OUT)/.test(o.fixed)) state = o.fixed;
   else if (o.fixed && /^NO FIX PROPOSED/.test(o.fixed)) state = o.fixed;
+  else if (o.fixed && /^HELD/.test(o.fixed)) state = o.fixed;
   else if (who) state = `STILL THERE (taken by ${who}${lanes.length ? `; the file is also changed on ${lanes.join(', ')}` : ''})`;
   else if (lanes.length) state = `HELD (${lanes.join(', ')})`;
   else state = old && /^NOT NOW/.test(old.state) ? 'PROPOSED (again: the old table marked it NOT NOW)' : 'PROPOSED';
@@ -200,13 +207,16 @@ function addRow(s, o) {
 }
 
 // ───────── THE TWENTY-FOURTH CHAIR'S RULINGS OF 2026-12-20 on the rows with no fix proposed (its message after the push 965b3c18) ─────────
-const RULE = "the twenty-fourth chair's ruling of 2026-12-20";
+const RULE = "the twenty-fourth chair's ruling of 2026-12-20"; const RULE2 = "the chair's mark of 21:39 UTC";
 function ruling(cls, key, o) {
   if (cls === 'ii' && /Mark Canon/.test(key)) return { fixed: `NO FIX PROPOSED (as ruled on 2026-12-19, kept by ${RULE}: the control is hidden, its Guide step waits)` };
   if (cls === 'iii') {
     if (/^State, never fate/.test(key)) return { fixed: `NOT A FIX (${RULE}: a motto is not a label of the pass)` };
     if (/^(Aa|A) \/ (Lora|Nunito|Body|Large|Small)/.test(key)) return { fixed: `NOT A FIX (${RULE}: a specimen is drawn, not said)` };
     if (/^(Gallery title Left blank|Go to a page, a settlement or an NPC|Random name \/ Name|Vulnerable \?)/.test(key)) return { fixed: `NOT A FIX (${RULE}: a hint, a placeholder or a question mark beside a spoken name that begins with the label's own words)` };
+    if (/^Like \/ Sign in to like/.test(key)) return { fixed: null, cells: (c) => [c[0], `${c[1]} (${RULE2}: REWRITTEN as one whole label)`, c[2], 'Like, sign in to like (0 likes)', c[4]] };
+    if (/^Forge \/ Back to Forge/.test(key)) return { fixed: null, cells: (c) => [c[0], `${c[1]} (${RULE2}: REWRITTEN as one whole label)`, c[2], 'Forge, back to Forge', c[4]] };
+    if (/^Contested \/ Coup risk/.test(key)) return { fixed: null, cells: (c) => [c[0], `${c[1]} (${RULE2}: REWRITTEN as one whole label)`, c[2], 'Contested, coup risk', c[4]] };
     if (/^No cap \//.test(key)) return { fixed: `OUT (the Account AI lines, ruled at 13:12 UTC on 2026-12-19, kept by ${RULE})` };
     if (/^Plan & credits/.test(key)) return { fixed: `NOT A FIX (${RULE}: and a held word: untouched)` };
     if (/^Search services/.test(key)) return { fixed: `NOT A FIX (${RULE}: the field leaves the page by the owner's order of 2026-12-20, one search bar in the dossier)` };
@@ -243,7 +253,7 @@ for (const [k, e] of fl) {
   const ex = WRITTEN.has(e.r.source) ? `"${cell(e.r.text).slice(0, 50)}"` : '(words not written)';
   const nw = [e.size ? `${e.size} px` : '', e.ink ? `ink ${e.ink}${/^#/.test(e.ink) ? ` (${ratio(e.ink, e.r.ground).toFixed(2)} to 1)` : ''}` : ''].filter(Boolean).join('; ');
   const files = filesFor(e.r.comp);
-  addRow(s, { key, files, places: e.places, n: e.n, dossier: isDossier(e.st), cells: [`${e.n} el.: ${placesCell(e.places)}`, e.why, `${key}; ${ex}`, nw, filesCell(files)] });
+  addRow(s, { key, files, places: e.places, n: e.n, dossier: isDossier(e.st), fixed: [...e.places].every((p) => /^map@/.test(p)) ? "HELD (the chair's mark: the map's loading screen; measure the true ground first)" : undefined, cells: [`${e.n} el.: ${placesCell(e.places)}`, e.why, `${key}; ${ex}`, nw, filesCell(files)] });
 }
 
 // ───────── (ii) ONE WORD FOR ONE THING ─────────
@@ -281,6 +291,7 @@ const tc = new Map();
 for (const { st, r } of live) {
   if (!/^(heading|action|section link|link|label|field|state line|empty state|error)$/.test(r.kind) || !r.text || r.drawn === 'upper' || r.drawn === 'small-caps' || r.text.length > 80) continue;
   if (!isTitle(r.text)) continue;
+  if (/^The (First Hundred|Founders.? (Covenant|Hall))$/.test(r.text)) continue; // the chair's mark 7: names keep their capitals
   if (!tc.has(r.text)) tc.set(r.text, { st, r, places: new Set(), kinds: new Set() });
   tc.get(r.text).places.add(`${st.page}@${st.width}`); tc.get(r.text).kinds.add(r.kind);
 }
@@ -337,6 +348,12 @@ marks('iv-colon', 'A colon after a label', ['The rule: a label is the name of a 
 }
 marks('iv-spelling', 'An American spelling printed (N1)', ['THE RULE (N1, the owner\'s word of 2026-12-19, turning over R4\'s spelling rule): one spelling, the British one, for every word a person reads, the -ize forms kept. A STORED word (a key, a saved town\'s own word, a string compared or matched) is never a row: only its print is, and the fix is at the PRINT STEP (a map from the stored word to the printed one, as SPELLING 2 built `printedGroupingOf` for "Defense"), never in the stored word. SPELLING 3 is seated on this class at `lane/fixes-2-2026-12-19`: a row whose file that lane has changed is HELD.'], (r) => americanIn(r.text).length > 0, toBritish, ' (at the print step; the stored word stays letter for letter)');
 
+{ // THE CHAIR'S ADD (21:39 UTC): the map's "Exit customization" becomes "Exit customisation" (British spelling)
+  const hit = live.find(({ r }) => /^Exit [Cc]ustomi[sz]ation$/.test(r.text || ''));
+  const sx = SECTIONS.find((x) => x.id === 'iv-spelling');
+  if (hit && /ustomization/i.test(hit.r.text)) addRow(sx, { key: cell(hit.r.text), files: printFiles(hit.r.text), places: new Set([`${hit.st.page}@${hit.st.width}`]), cells: [`${hit.r.kind}: ${hit.st.page}@${hit.st.width}`, cell(hit.r.text), `Exit customisation (${RULE2}: ADDED, British spelling)`, filesCell(printFiles(hit.r.text))] });
+}
+
 // ───────── (v) CONTROLS DRAWN AS BOXES ─────────
 const SV = sec('v', 'v-boxes', 'Controls drawn as boxes (R5 a and b)', ['The owner\'s rule (Z-14 point 1 and point 3 (f)): no button shows its box; the area that turns black is the area that reacts. NEW: the control drawn by the site\'s own blot (`sf-blot` on the shared Button), its line and its fill taken off; nothing moves. A tab of a settlement\'s page keeps its three-sided box of lines (the style guide, TABS) and is listed NOT A FIX; so is a field (an underline is the field\'s own rule). THE SIGN-IN POP-UP IS THE ONE PLACE ALLOWED TO BE GEOMETRIC, with boxes and regular buttons by the owner\'s word (N5, Z-34): its boxes are NOT A FIX.'], ['row', 'answers (R5, where)', 'old (component, what it shows; example)', 'new', 'files', 'state']);
 const bx = new Map();
@@ -351,7 +368,8 @@ for (const { st, r } of lookRows) {
 }
 for (const [, e] of [...bx.entries()].sort((a, b) => b[1].n - a[1].n)) {
   const tab = /lk-tabs__group/.test(e.comp); const skip = /skip-link/.test(e.comp);
-  const fixed = tab ? 'NOT A FIX' : skip ? 'NOT A FIX' : e.popup ? 'NOT A FIX' : null;
+  const authFiles = filesFor(e.r.comp).some((p) => /components\/auth\/|AuthModal|signinSheet/.test(p));
+  const fixed = tab ? 'NOT A FIX' : skip ? 'NOT A FIX' : e.popup ? 'NOT A FIX' : authFiles ? "NOT A FIX (the chair's mark: the sign-in keeps its boxes and regular buttons by the owner's ruling)" : null;
   const nw = tab ? 'NOT A FIX: a tab\'s three-sided box of lines (the style guide, TABS)' : skip ? 'NOT A FIX: the keyboard\'s skip link, shown on focus alone' : e.popup ? 'NOT A FIX: the sign-in pop-up is the one place allowed to be geometric (N5, Z-34)' : 'drawn as a blot; line and fill off';
   const files = filesFor(e.r.comp);
   addRow(SV, { key: `\`${cell(e.comp)}\`, ${e.shows}`, files, places: e.places, n: e.n, dossier: isDossier(e.st), fixed, cells: [`${e.n} el.: ${placesCell(e.places)}`, `\`${cell(e.comp)}\`, ${e.shows}; "${cell(e.ex || '(words not written)').slice(0, 40)}"`, nw, filesCell(files)] });
@@ -503,6 +521,7 @@ const S8 = sec('viii', 'viii', 'No hand-holding (N8, the owner\'s word of 05:19 
     hh.get(r.text).places.add(`${st.page}@${st.width}`);
   }
   for (const [t, e] of [...hh.entries()].sort()) {
+    if ([...e.places].every((p) => /^guide@/.test(p))) continue; // the chair's mark 6: the Guide's two instruction lines are KEPT, no row
     const echo = /\b(click|tap|press|select|above|below|here|button|tab|drag|menu|list|field|form|this page|this screen)\b/i.test(t);
     const files = printFiles(t).length ? printFiles(t) : filesFor(e.r.comp);
     addRow(S8, { key: cell(t), files, places: e.places, dossier: isDossier(e.st), fixed: echo ? null : 'NO FIX PROPOSED (does the line state what the user cannot see, what a choice changes or what is lost? the chair rules)', cells: [`${e.r.kind}: ${placesCell(e.places)}`, `"${cell(t)}"`, echo ? 'cut' : '(none by the rule)', filesCell(files)] });
@@ -516,7 +535,7 @@ const S9 = sec('ix', 'ix', 'A search field shows example text in a lighter ink (
   for (const { st, r } of lookRows) {
     if (!/^(field|field placeholder)$/.test(r.kind)) continue;
     const blob = `${r.placeholder || ''} ${r.fieldLabel || ''} ${r.text || ''}`;
-    const isSearch = r.type === 'search' || /search|filter|find/i.test(blob) || /lk-search|lk-services-search|lk-people-search|gx-find|lk-chrome-search|-search\b/.test(r.comp);
+    const isSearch = !/^(select|textarea)/.test(r.comp) && (r.type === 'search' || r.role === 'searchbox' || /lk-search|lk-services-search|lk-people-search|gx-find|lk-chrome-search|-search\b/.test(r.comp));
     if (!isSearch || st.page === 'landing' || behindSignin({ st, r })) continue;
     const comp = r.comp.split(' < ')[0].replace(/\[.*$/, '');
     const ph = WRITTEN.has(r.source) && !wordsOut({ st, r }) ? (r.placeholder || r.text || '') : '';
@@ -535,6 +554,7 @@ const S9 = sec('ix', 'ix', 'A search field shows example text in a lighter ink (
 
 // ───────── (x) THE PHONE IS FOR READING (N10) ─────────
 const S10 = sec('x', 'x', 'The phone is for reading (N10, the owner at 05:19): an editing control or edit instruction at a phone\'s width', ['THE RULE: an editing control or an edit instruction at a phone\'s width is a row, and it is the phone\'s alone: its fix cuts it at 390 and touches no other width. The census reads every control and line of Edit mode\'s pages, the adding pages, a person\'s page and the bookmark\'s Edit at 390.'], ['row', 'answers (where)', 'the control or line now', 'new', 'files', 'state']);
+S10.intro.push('HOW THE WALK REACHED THE EDITOR AT 390 BY 844 (a finding about reach, not words): it did NOT reach Edit mode or the editor. It opens the maker\'s saved page by its route (`/settlements/proof-save-1`, signed in by the mock as a Wanderer) and looks for the bookmark\'s "Edit" (in the bookmark\'s menu at a phone); none stands there, so the state `edit@390` reads the saved page with Edit mode NOT entered, and `edit-town@390` finds no adding action. The [x] rows are therefore the saved page\'s own controls and lines at 390, not an editing page: every one is HELD by the chair\'s mark.');
 {
   const ed = new Map();
   for (const { st, r } of lookRows) {
@@ -550,7 +570,7 @@ const S10 = sec('x', 'x', 'The phone is for reading (N10, the owner at 05:19): a
   }
   for (const [, e] of ed) {
     const files = printFiles(e.r.text).length ? printFiles(e.r.text) : filesFor(e.r.comp);
-    addRow(S10, { key: `phone edit ${e.r.kind}|${e.r.text}`, files, places: e.places, dossier: true, cells: [`${e.r.kind}: ${placesCell(e.places)}`, `"${cell(e.r.text)}"`, 'cut at the phone\'s width (390 alone)', filesCell(files)] });
+    addRow(S10, { key: `phone edit ${e.r.kind}|${e.r.text}`, files, places: e.places, dossier: true, fixed: "HELD (the chair's mark: the owner ruled that the phone views and does not edit; how the walk reached the editor at 390 is a finding about reach, in STATE)", cells: [`${e.r.kind}: ${placesCell(e.places)}`, `"${cell(e.r.text)}"`, 'cut at the phone\'s width (390 alone)', filesCell(files)] });
   }
 }
 
@@ -564,7 +584,7 @@ const CLASSES = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 
 // the cured rows of the old table: a row of the old table not matched by a row of the take
 const newKeys = new Set(ROWS.map((r) => `${r.cls}|${r.key}`));
-const CURED = oldRows.filter((o) => !newKeys.has(`${o.cls}|${o.key}`) && !/^(NOT A FIX|NO FIX|OUT)/.test(o.state));
+const CURED = oldRows.filter((o) => !newKeys.has(`${o.cls}|${o.key}`) && !/^(NOT A FIX|NO FIX|OUT)/.test(o.state) && !/^(vii|ix|x)$/.test(o.cls)); // classes vii, ix, x carry no stable key: not compared
 // proof by the page's own element
 const pagesOf = (o) => [...new Set([...o.cells.join(' ').matchAll(/([a-z][a-z0-9~-]*)@(\d+)/g)].map((m) => m[1]))];
 const findNow = (pred, pages) => all.filter(({ st, r }) => (!pages.length || pages.includes(st.page)) && pred(r, st));
@@ -798,6 +818,12 @@ P('');
   for (const r of live2) { const f = [...famsOfRow(r)][0]; if (!byFam.has(f)) byFam.set(f, []); byFam.get(f).push(r); }
   Q('# THE OWNER\'S SHEET (CENSUS 2)'); Q('');
   Q(`The take: \`${HEAD}\`, a tip of \`lane/fifth-join-2026-12-13\`. These are the rows PROPOSED or STILL THERE that are neither HELD nor OUT: ${live2.length} of ${ROWS.length} rows now. Each line: the page, the words now, the words proposed (or "cut"). The app\'s own words only; a town\'s words and anything a reader\'s page withholds are never here. The full table, with files and reasons, is FIXES.md.`);
+  Q('');
+  const oldAll = (execSync(`git show ${OLD_REF}:docs/chair/2026-12-18/twenty-third/census/FIXES.md`, { cwd: REPO, maxBuffer: 1 << 26 }).toString().split('\n').filter((l) => /^\| all \|/.test(l)).pop() || '').split('|').map((x) => x.trim());
+  const nowK = (k) => ROWS.filter((r) => stKey(r.state) === k).length;
+  Q(`WHAT CHANGED SINCE TAKE 2 (\`${OLD_REF.slice(0, 8)}\`, tip \`1658498e\`): the tip is now \`${HEAD.slice(0, 8)}\`; rows ${oldAll[2] || '?'} -> ${ROWS.length}; STILL THERE ${oldAll[3] || '?'} -> ${nowK('STILL THERE')}; PROPOSED ${oldAll[4] || '?'} -> ${nowK('PROPOSED')}; HELD ${oldAll[5] || '?'} -> ${nowK('HELD')}; and the chair's marks of 21:39 UTC below are applied, the tool reading each text on its true ground.`); Q('');
+  Q('THE CHAIR\'S MARKS, each one line (the owner may strike any):'); Q('');
+  for (const m of ['1 DROPPED: the rows that turn the black band\'s gold or pale text brown: the band is painted #1B1408 (`dossierBar.css`), brown reads worse there; the tool now reads that ground.', '2 HELD: the map\'s loading screen gold lines: their true ground is to be measured first.', '3 HELD: the phone rows of Edit mode: the owner ruled that the phone views and does not edit (the walk did not reach the editor at 390; see FIXES.md class x).', '4 DROPPED: the sign-in buttons\' rows: the sign-in keeps its boxes and regular buttons by the owner\'s ruling.', '5 REWRITTEN: three read-aloud labels as whole labels (Like; Forge; Contested).', '6 KEPT, no row: the Guide\'s two instruction lines.', '7 KEPT: "The First Hundred", "The Founders\' Covenant" and "The Founders\' Hall" keep their capitals: they are names.', '8 DROPPED: a select (Affiliation) and a naming field (Manual snapshot) are not search fields; the example text applies to search inputs only.', 'ADDED: the map\'s "Exit customization" becomes "Exit customisation".']) Q(`- ${m}`);
   Q('');
   Q('Counts by state: ' + STATE_KEYS.map((k) => `${k} ${ROWS.filter((r) => stKey(r.state) === k).length}`).join(', ') + '.'); Q('');
   Q('HELD, one line for each open lane (a row in a file the lane has changed, or a thing the lane is taking out):'); Q('');

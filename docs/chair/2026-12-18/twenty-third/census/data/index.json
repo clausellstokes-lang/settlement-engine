@@ -1,6 +1,6 @@
 {
- "startedUtc": "2026-12-20T21:11:28.439Z",
- "head": "1658498e0d2da085bc1149a57f785071ed2b4f67",
+ "startedUtc": "2026-12-20T21:42:41.157Z",
+ "head": "2f669b080f5314cfabc5b0c053f389409bec07a0",
  "states": [
   {
    "state": "landing",
@@ -21,7 +21,7 @@
      "words": 173
     }
    },
-   "ms": 1245
+   "ms": 1292
   },
   {
    "state": "landing",
@@ -42,7 +42,7 @@
      "words": 1
     }
    },
-   "ms": 1015
+   "ms": 1008
   },
   {
    "state": "forge",
@@ -63,7 +63,7 @@
      "words": 33
     }
    },
-   "ms": 1177
+   "ms": 1117
   },
   {
    "state": "forge",
@@ -84,7 +84,7 @@
      "words": 33
     }
    },
-   "ms": 1040
+   "ms": 1097
   },
   {
    "state": "forge-anon-cap",
@@ -105,7 +105,7 @@
      "words": 40
     }
    },
-   "ms": 1402
+   "ms": 1404
   },
   {
    "state": "forge-anon-cap",
@@ -126,7 +126,7 @@
      "words": 40
     }
    },
-   "ms": 1067
+   "ms": 1373
   },
   {
    "state": "forge-member",
@@ -147,7 +147,7 @@
      "words": 33
     }
    },
-   "ms": 911
+   "ms": 1184
   },
   {
    "state": "forge-member",
@@ -168,7 +168,7 @@
      "words": 30
     }
    },
-   "ms": 1079
+   "ms": 816
   },
   {
    "state": "forge-member-back",
@@ -189,7 +189,7 @@
      "words": 33
     }
    },
-   "ms": 1405
+   "ms": 1389
   },
   {
    "state": "forge-member-back",
@@ -210,7 +210,7 @@
      "words": 30
     }
    },
-   "ms": 1108
+   "ms": 1109
   },
   {
    "state": "forge-paid",
@@ -231,7 +231,7 @@
      "words": 33
     }
    },
-   "ms": 1390
+   "ms": 1382
   },
   {
    "state": "forge-paid",
@@ -252,7 +252,7 @@
      "words": 30
     }
    },
-   "ms": 1356
+   "ms": 1339
   },
   {
    "state": "forge-basic",
@@ -273,7 +273,7 @@
      "words": 11
     }
    },
-   "ms": 1644
+   "ms": 1612
   },
   {
    "state": "forge-advanced",
@@ -294,7 +294,7 @@
      "words": 33
     }
    },
-   "ms": 1126
+   "ms": 1124
   },
   {
    "state": "forge-advanced",
@@ -315,7 +315,7 @@
      "words": 30
     }
    },
-   "ms": 1083
+   "ms": 1071
   },
   {
    "state": "forge-forging",
@@ -336,7 +336,7 @@
      "words": 6
     }
    },
-   "ms": 10897
+   "ms": 10666
   },
   {
    "state": "forge-forging",
@@ -357,7 +357,7 @@
      "words": 6
     }
    },
-   "ms": 10372
+   "ms": 10726
   },
   {
    "state": "forge-chrome",
@@ -378,7 +378,7 @@
      "words": 33
     }
    },
-   "ms": 1687
+   "ms": 2148
   },
   {
    "state": "forge-chrome~open-1",
@@ -399,7 +399,7 @@
      "words": 33
     }
    },
-   "ms": 1702
+   "ms": 2165
   },
   {
    "state": "forge-chrome",
@@ -420,7 +420,7 @@
      "words": 33
     }
    },
-   "ms": 1588
+   "ms": 1955
   },
   {
    "state": "forge-chrome~open-1",
@@ -441,7 +441,7 @@
      "words": 33
     }
    },
-   "ms": 1604
+   "ms": 1976
   },
   {
    "state": "library-chrome",
@@ -462,7 +462,7 @@
      "words": 15
     }
    },
-   "ms": 3598
+   "ms": 3674
   },
   {
    "state": "library-chrome~open-1",
@@ -483,7 +483,7 @@
      "words": 15
     }
    },
-   "ms": 3605
+   "ms": 3681
   },
   {
    "state": "library-chrome~open-2",
@@ -504,7 +504,7 @@
      "words": 15
     }
    },
-   "ms": 3614
+   "ms": 3689
   },
   {
    "state": "library-chrome~open-3",
@@ -525,7 +525,7 @@
      "words": 15
     }
    },
-   "ms": 3622
+   "ms": 3697
   },
   {
    "state": "library-chrome",
@@ -546,7 +546,7 @@
      "words": 15
     }
    },
-   "ms": 3486
+   "ms": 3577
   },
   {
    "state": "library-chrome~open-1",
@@ -567,7 +567,7 @@
      "words": 15
     }
    },
-   "ms": 3492
+   "ms": 3585
   },
   {
    "state": "library-chrome~open-2",
@@ -588,7 +588,7 @@
      "words": 15
     }
    },
-   "ms": 3500
+   "ms": 3593
   },
   {
    "state": "library-chrome~open-3",
@@ -609,7 +609,7 @@
      "words": 15
     }
    },
-   "ms": 3507
+   "ms": 3601
   },
   {
    "state": "library-anon",
@@ -630,7 +630,7 @@
      "words": 27
     }
    },
-   "ms": 1331
+   "ms": 1359
   },
   {
    "state": "library-anon",
@@ -651,7 +651,7 @@
      "words": 27
     }
    },
-   "ms": 1363
+   "ms": 1343
   },
   {
    "state": "library-empty",
@@ -672,7 +672,7 @@
      "words": 30
     }
    },
-   "ms": 1364
+   "ms": 1377
   },
   {
    "state": "library-empty",
@@ -693,7 +693,7 @@
      "words": 30
     }
    },
-   "ms": 1339
+   "ms": 1321
   },
   {
    "state": "library",
@@ -714,7 +714,7 @@
      "words": 15
     }
    },
-   "ms": 1934
+   "ms": 1999
   },
   {
    "state": "library~open-1",
@@ -735,7 +735,7 @@
      "words": 15
     }
    },
-   "ms": 1942
+   "ms": 2009
   },
   {
    "state": "library",
@@ -756,7 +756,7 @@
      "words": 15
     }
    },
-   "ms": 1868
+   "ms": 1877
   },
   {
    "state": "library~open-1",
@@ -777,7 +777,7 @@
      "words": 15
     }
    },
-   "ms": 1876
+   "ms": 1887
   },
   {
    "state": "screen",
@@ -798,7 +798,7 @@
      "words": 30
     }
    },
-   "ms": 1423
+   "ms": 1466
   },
   {
    "state": "screen",
@@ -819,7 +819,7 @@
      "words": 30
     }
    },
-   "ms": 1377
+   "ms": 1418
   },
   {
    "state": "realm",
@@ -840,7 +840,7 @@
      "words": 0
     }
    },
-   "ms": 987
+   "ms": 963
   },
   {
    "state": "realm",
@@ -861,7 +861,7 @@
      "words": 0
     }
    },
-   "ms": 951
+   "ms": 970
   },
   {
    "state": "map",
@@ -882,7 +882,7 @@
      "words": 0
     }
    },
-   "ms": 736
+   "ms": 717
   },
   {
    "state": "map",
@@ -903,7 +903,7 @@
      "words": 0
     }
    },
-   "ms": 668
+   "ms": 691
   },
   {
    "state": "workshop",
@@ -924,7 +924,7 @@
      "words": 33
     }
    },
-   "ms": 1157
+   "ms": 1149
   },
   {
    "state": "workshop",
@@ -945,7 +945,7 @@
      "words": 30
     }
    },
-   "ms": 1074
+   "ms": 1095
   },
   {
    "state": "compendium",
@@ -966,7 +966,7 @@
      "words": 0
     }
    },
-   "ms": 1081
+   "ms": 1076
   },
   {
    "state": "compendium",
@@ -987,7 +987,7 @@
      "words": 0
     }
    },
-   "ms": 985
+   "ms": 1080
   },
   {
    "state": "compendium-tiers",
@@ -1008,7 +1008,7 @@
      "words": 15
     }
    },
-   "ms": 998
+   "ms": 970
   },
   {
    "state": "compendium-tiers",
@@ -1029,7 +1029,7 @@
      "words": 15
     }
    },
-   "ms": 749
+   "ms": 771
   },
   {
    "state": "compendium-economy",
@@ -1050,7 +1050,7 @@
      "words": 11
     }
    },
-   "ms": 1759
+   "ms": 1760
   },
   {
    "state": "compendium-economy~folds-open",
@@ -1071,7 +1071,7 @@
      "words": 24
     }
    },
-   "ms": 1799
+   "ms": 1798
   },
   {
    "state": "compendium-economy",
@@ -1092,7 +1092,7 @@
      "words": 11
     }
    },
-   "ms": 1154
+   "ms": 1208
   },
   {
    "state": "compendium-economy~folds-open",
@@ -1113,7 +1113,7 @@
      "words": 24
     }
    },
-   "ms": 1191
+   "ms": 1243
   },
   {
    "state": "compendium-powers",
@@ -1134,7 +1134,7 @@
      "words": 35
     }
    },
-   "ms": 1440
+   "ms": 1529
   },
   {
    "state": "compendium-powers~folds-open",
@@ -1155,7 +1155,7 @@
      "words": 47
     }
    },
-   "ms": 1539
+   "ms": 1639
   },
   {
    "state": "compendium-powers",
@@ -1176,7 +1176,7 @@
      "words": 35
     }
    },
-   "ms": 1278
+   "ms": 1309
   },
   {
    "state": "compendium-powers~folds-open",
@@ -1197,7 +1197,7 @@
      "words": 47
     }
    },
-   "ms": 1361
+   "ms": 1405
   },
   {
    "state": "compendium-institutions",
@@ -1218,7 +1218,7 @@
      "words": 81
     }
    },
-   "ms": 2924
+   "ms": 3272
   },
   {
    "state": "compendium-institutions~folds-open",
@@ -1239,7 +1239,7 @@
      "words": 424
     }
    },
-   "ms": 3592
+   "ms": 3993
   },
   {
    "state": "compendium-institutions",
@@ -1260,7 +1260,7 @@
      "words": 81
     }
    },
-   "ms": 2863
+   "ms": 3243
   },
   {
    "state": "compendium-institutions~folds-open",
@@ -1281,7 +1281,7 @@
      "words": 424
     }
    },
-   "ms": 3545
+   "ms": 4043
   },
   {
    "state": "compendium-magic-and-religion",
@@ -1302,7 +1302,7 @@
      "words": 2
     }
    },
-   "ms": 1415
+   "ms": 1726
   },
   {
    "state": "compendium-magic-and-religion~folds-open",
@@ -1323,7 +1323,7 @@
      "words": 20
     }
    },
-   "ms": 1448
+   "ms": 1764
   },
   {
    "state": "compendium-magic-and-religion",
@@ -1344,7 +1344,7 @@
      "words": 2
     }
    },
-   "ms": 1115
+   "ms": 1153
   },
   {
    "state": "compendium-magic-and-religion~folds-open",
@@ -1365,7 +1365,7 @@
      "words": 20
     }
    },
-   "ms": 1144
+   "ms": 1186
   },
   {
    "state": "compendium-stress",
@@ -1386,7 +1386,7 @@
      "words": 14
     }
    },
-   "ms": 1440
+   "ms": 1759
   },
   {
    "state": "compendium-stress~folds-open",
@@ -1407,7 +1407,7 @@
      "words": 14
     }
    },
-   "ms": 1500
+   "ms": 1817
   },
   {
    "state": "compendium-stress",
@@ -1428,7 +1428,7 @@
      "words": 14
     }
    },
-   "ms": 1187
+   "ms": 1150
   },
   {
    "state": "compendium-stress~folds-open",
@@ -1449,7 +1449,7 @@
      "words": 14
     }
    },
-   "ms": 1245
+   "ms": 1197
   },
   {
    "state": "compendium-calamity",
@@ -1470,7 +1470,7 @@
      "words": 0
     }
    },
-   "ms": 1414
+   "ms": 1491
   },
   {
    "state": "compendium-calamity~folds-open",
@@ -1491,7 +1491,7 @@
      "words": 0
     }
    },
-   "ms": 1428
+   "ms": 1506
   },
   {
    "state": "compendium-calamity",
@@ -1512,7 +1512,7 @@
      "words": 0
     }
    },
-   "ms": 1159
+   "ms": 1113
   },
   {
    "state": "compendium-calamity~folds-open",
@@ -1533,7 +1533,7 @@
      "words": 0
     }
    },
-   "ms": 1173
+   "ms": 1125
   },
   {
    "state": "compendium-neighbours",
@@ -1554,7 +1554,7 @@
      "words": 0
     }
    },
-   "ms": 1237
+   "ms": 1151
   },
   {
    "state": "compendium-neighbours~folds-open",
@@ -1575,7 +1575,7 @@
      "words": 35
     }
    },
-   "ms": 1250
+   "ms": 1165
   },
   {
    "state": "compendium-neighbours",
@@ -1596,7 +1596,7 @@
      "words": 0
     }
    },
-   "ms": 1101
+   "ms": 1083
   },
   {
    "state": "compendium-neighbours~folds-open",
@@ -1617,7 +1617,7 @@
      "words": 35
     }
    },
-   "ms": 1116
+   "ms": 1098
   },
   {
    "state": "compendium-operations",
@@ -1638,7 +1638,7 @@
      "words": 0
     }
    },
-   "ms": 1113
+   "ms": 920
   },
   {
    "state": "compendium-operations",
@@ -1659,7 +1659,7 @@
      "words": 0
     }
    },
-   "ms": 729
+   "ms": 743
   },
   {
    "state": "compendium-living-world",
@@ -1680,7 +1680,7 @@
      "words": 17
     }
    },
-   "ms": 1947
+   "ms": 1792
   },
   {
    "state": "compendium-living-world~folds-open",
@@ -1701,7 +1701,7 @@
      "words": 17
     }
    },
-   "ms": 2057
+   "ms": 1908
   },
   {
    "state": "compendium-living-world",
@@ -1722,7 +1722,7 @@
      "words": 17
     }
    },
-   "ms": 1373
+   "ms": 1326
   },
   {
    "state": "compendium-living-world~folds-open",
@@ -1743,7 +1743,7 @@
      "words": 17
     }
    },
-   "ms": 1489
+   "ms": 1452
   },
   {
    "state": "compendium-a-z",
@@ -1764,7 +1764,7 @@
      "words": 4
     }
    },
-   "ms": 1028
+   "ms": 1371
   },
   {
    "state": "compendium-a-z",
@@ -1785,7 +1785,7 @@
      "words": 4
     }
    },
-   "ms": 871
+   "ms": 830
   },
   {
    "state": "compendium-custom",
@@ -1806,7 +1806,7 @@
      "words": 0
     }
    },
-   "ms": 830
+   "ms": 831
   },
   {
    "state": "compendium-custom",
@@ -1827,7 +1827,7 @@
      "words": 0
     }
    },
-   "ms": 748
+   "ms": 730
   },
   {
    "state": "compendium-entry",
@@ -1848,7 +1848,7 @@
      "words": 35
     }
    },
-   "ms": 1556
+   "ms": 1590
   },
   {
    "state": "compendium-entry",
@@ -1869,7 +1869,7 @@
      "words": 35
     }
    },
-   "ms": 1129
+   "ms": 1104
   },
   {
    "state": "gallery-empty",
@@ -1890,7 +1890,7 @@
      "words": 2
     }
    },
-   "ms": 1352
+   "ms": 1341
   },
   {
    "state": "gallery-empty",
@@ -1911,7 +1911,7 @@
      "words": 2
     }
    },
-   "ms": 1033
+   "ms": 1342
   },
   {
    "state": "gallery",
@@ -1932,7 +1932,7 @@
      "words": 58
     }
    },
-   "ms": 1664
+   "ms": 1631
   },
   {
    "state": "gallery~folds-open",
@@ -1953,7 +1953,7 @@
      "words": 70
     }
    },
-   "ms": 1711
+   "ms": 1688
   },
   {
    "state": "gallery",
@@ -1974,7 +1974,7 @@
      "words": 58
     }
    },
-   "ms": 1304
+   "ms": 1391
   },
   {
    "state": "gallery~folds-open",
@@ -1995,7 +1995,7 @@
      "words": 70
     }
    },
-   "ms": 1347
+   "ms": 1437
   },
   {
    "state": "gallery-hub-war",
@@ -2016,7 +2016,7 @@
      "words": 56
     }
    },
-   "ms": 1487
+   "ms": 1496
   },
   {
    "state": "gallery-hub-war",
@@ -2037,7 +2037,7 @@
      "words": 56
     }
    },
-   "ms": 1128
+   "ms": 1198
   },
   {
    "state": "gallery-hub-terrain",
@@ -2058,7 +2058,7 @@
      "words": 56
     }
    },
-   "ms": 1502
+   "ms": 1545
   },
   {
    "state": "gallery-hub-terrain",
@@ -2079,7 +2079,7 @@
      "words": 56
     }
    },
-   "ms": 1155
+   "ms": 1471
   },
   {
    "state": "gallery-hub-tier",
@@ -2100,7 +2100,7 @@
      "words": 56
     }
    },
-   "ms": 1451
+   "ms": 1520
   },
   {
    "state": "gallery-hub-tier",
@@ -2121,7 +2121,7 @@
      "words": 56
     }
    },
-   "ms": 1136
+   "ms": 1161
   },
   {
    "state": "pricing",
@@ -2142,7 +2142,7 @@
      "words": 19
     }
    },
-   "ms": 1135
+   "ms": 1187
   },
   {
    "state": "pricing",
@@ -2163,7 +2163,7 @@
      "words": 19
     }
    },
-   "ms": 1093
+   "ms": 1120
   },
   {
    "state": "checkout-success",
@@ -2184,7 +2184,7 @@
      "words": 3
     }
    },
-   "ms": 1028
+   "ms": 1044
   },
   {
    "state": "checkout-success",
@@ -2205,7 +2205,7 @@
      "words": 3
     }
    },
-   "ms": 975
+   "ms": 980
   },
   {
    "state": "auth-modal",
@@ -2226,7 +2226,7 @@
      "words": 33
     }
    },
-   "ms": 3461
+   "ms": 3514
   },
   {
    "state": "auth-modal~create-account",
@@ -2247,7 +2247,7 @@
      "words": 33
     }
    },
-   "ms": 3482
+   "ms": 3529
   },
   {
    "state": "auth-modal~forgot",
@@ -2268,7 +2268,7 @@
      "words": 33
     }
    },
-   "ms": 3497
+   "ms": 3545
   },
   {
    "state": "auth-modal",
@@ -2289,7 +2289,7 @@
      "words": 33
     }
    },
-   "ms": 3101
+   "ms": 3141
   },
   {
    "state": "auth-modal~create-account",
@@ -2310,7 +2310,7 @@
      "words": 33
     }
    },
-   "ms": 3114
+   "ms": 3160
   },
   {
    "state": "auth-modal~forgot",
@@ -2331,7 +2331,7 @@
      "words": 33
     }
    },
-   "ms": 3126
+   "ms": 3180
   },
   {
    "state": "signin",
@@ -2373,7 +2373,7 @@
      "words": 0
     }
    },
-   "ms": 999
+   "ms": 1023
   },
   {
    "state": "signin-next",
@@ -2394,7 +2394,7 @@
      "words": 172
     }
    },
-   "ms": 1310
+   "ms": 1266
   },
   {
    "state": "signin-next",
@@ -2415,7 +2415,7 @@
      "words": 0
     }
    },
-   "ms": 1049
+   "ms": 1059
   },
   {
    "state": "register",
@@ -2436,7 +2436,7 @@
      "words": 172
     }
    },
-   "ms": 1205
+   "ms": 1217
   },
   {
    "state": "register",
@@ -2457,7 +2457,7 @@
      "words": 0
     }
    },
-   "ms": 984
+   "ms": 1043
   },
   {
    "state": "reset-password",
@@ -2478,7 +2478,7 @@
      "words": 172
     }
    },
-   "ms": 1163
+   "ms": 1211
   },
   {
    "state": "reset-password",
@@ -2499,7 +2499,7 @@
      "words": 0
     }
    },
-   "ms": 977
+   "ms": 998
   },
   {
    "state": "set-new-password",
@@ -2520,7 +2520,7 @@
      "words": 0
     }
    },
-   "ms": 1009
+   "ms": 1324
   },
   {
    "state": "set-new-password",
@@ -2541,7 +2541,7 @@
      "words": 0
     }
    },
-   "ms": 968
+   "ms": 1019
   },
   {
    "state": "verify-email",
@@ -2562,7 +2562,7 @@
      "words": 0
     }
    },
-   "ms": 1063
+   "ms": 1120
   },
   {
    "state": "verify-email",
@@ -2583,7 +2583,7 @@
      "words": 0
     }
    },
-   "ms": 965
+   "ms": 1001
   },
   {
    "state": "confirm-email",
@@ -2604,7 +2604,7 @@
      "words": 0
     }
    },
-   "ms": 1040
+   "ms": 1079
   },
   {
    "state": "confirm-email",
@@ -2625,7 +2625,7 @@
      "words": 0
     }
    },
-   "ms": 1002
+   "ms": 1030
   },
   {
    "state": "account-menu",
@@ -2646,7 +2646,7 @@
      "words": 33
     }
    },
-   "ms": 1970
+   "ms": 2007
   },
   {
    "state": "account-menu",
@@ -2667,7 +2667,7 @@
      "words": 30
     }
    },
-   "ms": 1862
+   "ms": 1818
   },
   {
    "state": "account-profile",
@@ -2688,7 +2688,7 @@
      "words": 0
     }
    },
-   "ms": 857
+   "ms": 1149
   },
   {
    "state": "account-profile",
@@ -2709,7 +2709,7 @@
      "words": 0
     }
    },
-   "ms": 773
+   "ms": 799
   },
   {
    "state": "account-security",
@@ -2730,7 +2730,7 @@
      "words": 0
     }
    },
-   "ms": 1157
+   "ms": 1204
   },
   {
    "state": "account-security",
@@ -2751,7 +2751,7 @@
      "words": 0
     }
    },
-   "ms": 1066
+   "ms": 1131
   },
   {
    "state": "account-subscription",
@@ -2772,7 +2772,7 @@
      "words": 2
     }
    },
-   "ms": 1138
+   "ms": 1504
   },
   {
    "state": "account-subscription",
@@ -2793,7 +2793,7 @@
      "words": 2
     }
    },
-   "ms": 1064
+   "ms": 1402
   },
   {
    "state": "account-messages",
@@ -2814,7 +2814,7 @@
      "words": 0
     }
    },
-   "ms": 1103
+   "ms": 1150
   },
   {
    "state": "account-messages",
@@ -2835,7 +2835,7 @@
      "words": 0
     }
    },
-   "ms": 1033
+   "ms": 1038
   },
   {
    "state": "account-support",
@@ -2856,7 +2856,7 @@
      "words": 0
     }
    },
-   "ms": 1131
+   "ms": 1235
   },
   {
    "state": "account-support",
@@ -2877,7 +2877,7 @@
      "words": 0
     }
    },
-   "ms": 1065
+   "ms": 1085
   },
   {
    "state": "account-data",
@@ -2898,7 +2898,7 @@
      "words": 0
     }
    },
-   "ms": 1182
+   "ms": 1292
   },
   {
    "state": "account-data",
@@ -2919,7 +2919,7 @@
      "words": 0
     }
    },
-   "ms": 1098
+   "ms": 1124
   },
   {
    "state": "account-preferences",
@@ -2940,7 +2940,7 @@
      "words": 0
     }
    },
-   "ms": 1136
+   "ms": 1445
   },
   {
    "state": "account-preferences",
@@ -2961,7 +2961,7 @@
      "words": 0
     }
    },
-   "ms": 1063
+   "ms": 1067
   },
   {
    "state": "account-ai",
@@ -2982,7 +2982,7 @@
      "words": 0
     }
    },
-   "ms": 1216
+   "ms": 1433
   },
   {
    "state": "account-ai",
@@ -3003,7 +3003,7 @@
      "words": 0
     }
    },
-   "ms": 1118
+   "ms": 1481
   },
   {
    "state": "admin-refusal",
@@ -3024,7 +3024,7 @@
      "words": 18
     }
    },
-   "ms": 1108
+   "ms": 1105
   },
   {
    "state": "admin-refusal",
@@ -3045,7 +3045,7 @@
      "words": 18
     }
    },
-   "ms": 1046
+   "ms": 1039
   },
   {
    "state": "about",
@@ -3066,7 +3066,7 @@
      "words": 86
     }
    },
-   "ms": 1136
+   "ms": 1078
   },
   {
    "state": "about",
@@ -3087,7 +3087,7 @@
      "words": 86
     }
    },
-   "ms": 1050
+   "ms": 1108
   },
   {
    "state": "guide",
@@ -3108,7 +3108,7 @@
      "words": 82
     }
    },
-   "ms": 1055
+   "ms": 1210
   },
   {
    "state": "guide",
@@ -3129,7 +3129,7 @@
      "words": 82
     }
    },
-   "ms": 827
+   "ms": 918
   },
   {
    "state": "founders",
@@ -3150,7 +3150,7 @@
      "words": 0
     }
    },
-   "ms": 1035
+   "ms": 1101
   },
   {
    "state": "founders",
@@ -3171,7 +3171,7 @@
      "words": 0
     }
    },
-   "ms": 987
+   "ms": 996
   },
   {
    "state": "first-hundred",
@@ -3192,7 +3192,7 @@
      "words": 0
     }
    },
-   "ms": 1009
+   "ms": 1136
   },
   {
    "state": "first-hundred",
@@ -3213,7 +3213,7 @@
      "words": 0
     }
    },
-   "ms": 965
+   "ms": 1044
   },
   {
    "state": "roadmap",
@@ -3234,7 +3234,7 @@
      "words": 3
     }
    },
-   "ms": 1041
+   "ms": 1115
   },
   {
    "state": "roadmap",
@@ -3255,7 +3255,7 @@
      "words": 3
     }
    },
-   "ms": 1002
+   "ms": 1045
   },
   {
    "state": "terms",
@@ -3276,7 +3276,7 @@
      "words": 0
     }
    },
-   "ms": 1113
+   "ms": 1244
   },
   {
    "state": "terms",
@@ -3297,7 +3297,7 @@
      "words": 0
     }
    },
-   "ms": 1004
+   "ms": 1111
   },
   {
    "state": "refunds",
@@ -3318,7 +3318,7 @@
      "words": 3
     }
    },
-   "ms": 1331
+   "ms": 1222
   },
   {
    "state": "refunds",
@@ -3339,7 +3339,7 @@
      "words": 0
     }
    },
-   "ms": 1041
+   "ms": 1090
   },
   {
    "state": "privacy",
@@ -3360,7 +3360,7 @@
      "words": 0
     }
    },
-   "ms": 1258
+   "ms": 1072
   },
   {
    "state": "privacy",
@@ -3381,7 +3381,7 @@
      "words": 0
     }
    },
-   "ms": 1083
+   "ms": 1054
   },
   {
    "state": "palette",
@@ -3402,7 +3402,7 @@
      "words": 33
     }
    },
-   "ms": 1819
+   "ms": 1854
   },
   {
    "state": "palette",
@@ -3423,7 +3423,7 @@
      "words": 33
     }
    },
-   "ms": 1771
+   "ms": 1736
   },
   {
    "state": "feedback",
@@ -3444,7 +3444,7 @@
      "words": 33
     }
    },
-   "ms": 1928
+   "ms": 1971
   },
   {
    "state": "feedback",
@@ -3465,7 +3465,7 @@
      "words": 33
     }
    },
-   "ms": 1825
+   "ms": 1879
   },
   {
    "state": "not-found",
@@ -3486,7 +3486,7 @@
      "words": 0
     }
    },
-   "ms": 1032
+   "ms": 1033
   },
   {
    "state": "not-found",
@@ -3507,7 +3507,7 @@
      "words": 0
     }
    },
-   "ms": 977
+   "ms": 1000
   },
   {
    "state": "draft",
@@ -3528,7 +3528,7 @@
      "words": 242
     }
    },
-   "ms": 26348
+   "ms": 27559
   },
   {
    "state": "draft~summary~overview",
@@ -3549,7 +3549,7 @@
      "words": 242
     }
    },
-   "ms": 26382
+   "ms": 27596
   },
   {
    "state": "draft~summary~foundations",
@@ -3570,7 +3570,7 @@
      "words": 65
     }
    },
-   "ms": 26394
+   "ms": 27609
   },
   {
    "state": "draft~summary~plot-hooks",
@@ -3591,7 +3591,7 @@
      "words": 298
     }
    },
-   "ms": 26478
+   "ms": 27693
   },
   {
    "state": "draft~systems~institutions",
@@ -3612,7 +3612,7 @@
      "words": 810
     }
    },
-   "ms": 26643
+   "ms": 27859
   },
   {
    "state": "draft~systems~services",
@@ -3633,7 +3633,7 @@
      "words": 167
     }
    },
-   "ms": 26797
+   "ms": 27992
   },
   {
    "state": "draft~systems~economics",
@@ -3654,7 +3654,7 @@
      "words": 511
     }
    },
-   "ms": 26931
+   "ms": 28097
   },
   {
    "state": "draft~systems~resources",
@@ -3675,7 +3675,7 @@
      "words": 129
     }
    },
-   "ms": 26969
+   "ms": 28129
   },
   {
    "state": "draft~systems~power",
@@ -3696,7 +3696,7 @@
      "words": 459
     }
    },
-   "ms": 27046
+   "ms": 28196
   },
   {
    "state": "draft~systems~defence",
@@ -3717,7 +3717,7 @@
      "words": 475
     }
    },
-   "ms": 27094
+   "ms": 28236
   },
   {
    "state": "draft~systems~magic",
@@ -3738,7 +3738,7 @@
      "words": 97
     }
    },
-   "ms": 27113
+   "ms": 28253
   },
   {
    "state": "draft~systems~outlook",
@@ -3759,7 +3759,7 @@
      "words": 62
     }
    },
-   "ms": 27126
+   "ms": 28265
   },
   {
    "state": "draft~world~npcs",
@@ -3780,7 +3780,7 @@
      "words": 496
     }
    },
-   "ms": 27206
+   "ms": 28333
   },
   {
    "state": "draft~world~relationships",
@@ -3801,7 +3801,7 @@
      "words": 777
     }
    },
-   "ms": 27332
+   "ms": 28441
   },
   {
    "state": "draft~world~daily-life",
@@ -3822,7 +3822,7 @@
      "words": 155
     }
    },
-   "ms": 27354
+   "ms": 28462
   },
   {
    "state": "draft~world~traditions",
@@ -3843,7 +3843,7 @@
      "words": 178
     }
    },
-   "ms": 27377
+   "ms": 28482
   },
   {
    "state": "draft~world~history",
@@ -3864,7 +3864,7 @@
      "words": 218
     }
    },
-   "ms": 27422
+   "ms": 28521
   },
   {
    "state": "draft~world~rumours--news",
@@ -3885,7 +3885,7 @@
      "words": 169
     }
    },
-   "ms": 27444
+   "ms": 28547
   },
   {
    "state": "draft~notes~dm-notes",
@@ -3906,7 +3906,7 @@
      "words": 60
     }
    },
-   "ms": 27456
+   "ms": 28563
   },
   {
    "state": "draft~notes~ai-notes",
@@ -3927,7 +3927,7 @@
      "words": 97
     }
    },
-   "ms": 27468
+   "ms": 28581
   },
   {
    "state": "draft~notes~chronicle",
@@ -3948,7 +3948,7 @@
      "words": 47
     }
    },
-   "ms": 27478
+   "ms": 28597
   },
   {
    "state": "draft",
@@ -3969,7 +3969,7 @@
      "words": 226
     }
    },
-   "ms": 23971
+   "ms": 24491
   },
   {
    "state": "draft~summary~overview",
@@ -3990,7 +3990,7 @@
      "words": 226
     }
    },
-   "ms": 23997
+   "ms": 24514
   },
   {
    "state": "draft~summary~foundations",
@@ -4011,7 +4011,7 @@
      "words": 49
     }
    },
-   "ms": 24002
+   "ms": 24521
   },
   {
    "state": "draft~summary~plot-hooks",
@@ -4032,7 +4032,7 @@
      "words": 278
     }
    },
-   "ms": 24076
+   "ms": 24587
   },
   {
    "state": "draft~systems~institutions",
@@ -4053,7 +4053,7 @@
      "words": 793
     }
    },
-   "ms": 24231
+   "ms": 24730
   },
   {
    "state": "draft~systems~services",
@@ -4074,7 +4074,7 @@
      "words": 147
     }
    },
-   "ms": 24371
+   "ms": 24853
   },
   {
    "state": "draft~systems~economics",
@@ -4095,7 +4095,7 @@
      "words": 493
     }
    },
-   "ms": 24496
+   "ms": 24952
   },
   {
    "state": "draft~systems~resources",
@@ -4116,7 +4116,7 @@
      "words": 113
     }
    },
-   "ms": 24525
+   "ms": 24974
   },
   {
    "state": "draft~systems~power",
@@ -4137,7 +4137,7 @@
      "words": 443
     }
    },
-   "ms": 24599
+   "ms": 25028
   },
   {
    "state": "draft~systems~defence",
@@ -4158,7 +4158,7 @@
      "words": 459
     }
    },
-   "ms": 24631
+   "ms": 25059
   },
   {
    "state": "draft~systems~magic",
@@ -4179,7 +4179,7 @@
      "words": 72
     }
    },
-   "ms": 24640
+   "ms": 25069
   },
   {
    "state": "draft~systems~outlook",
@@ -4200,7 +4200,7 @@
      "words": 46
     }
    },
-   "ms": 24644
+   "ms": 25072
   },
   {
    "state": "draft~world~npcs",
@@ -4221,7 +4221,7 @@
      "words": 480
     }
    },
-   "ms": 24705
+   "ms": 25128
   },
   {
    "state": "draft~world~relationships",
@@ -4242,7 +4242,7 @@
      "words": 761
     }
    },
-   "ms": 24822
+   "ms": 25249
   },
   {
    "state": "draft~world~daily-life",
@@ -4263,7 +4263,7 @@
      "words": 135
     }
    },
-   "ms": 24834
+   "ms": 25266
   },
   {
    "state": "draft~world~traditions",
@@ -4284,7 +4284,7 @@
      "words": 162
     }
    },
-   "ms": 24845
+   "ms": 25281
   },
   {
    "state": "draft~world~history",
@@ -4305,7 +4305,7 @@
      "words": 199
     }
    },
-   "ms": 24876
+   "ms": 25326
   },
   {
    "state": "draft~world~rumours--news",
@@ -4326,7 +4326,7 @@
      "words": 150
     }
    },
-   "ms": 24889
+   "ms": 25342
   },
   {
    "state": "draft~notes~dm-notes",
@@ -4347,7 +4347,7 @@
      "words": 38
     }
    },
-   "ms": 24892
+   "ms": 25346
   },
   {
    "state": "draft~notes~ai-notes",
@@ -4368,7 +4368,7 @@
      "words": 75
     }
    },
-   "ms": 24897
+   "ms": 25351
   },
   {
    "state": "draft~notes~chronicle",
@@ -4389,7 +4389,7 @@
      "words": 31
     }
    },
-   "ms": 24900
+   "ms": 25355
   },
   {
    "state": "draft-member",
@@ -4410,7 +4410,7 @@
      "words": 233
     }
    },
-   "ms": 11350
+   "ms": 11282
   },
   {
    "state": "draft-member",
@@ -4431,7 +4431,7 @@
      "words": 214
     }
    },
-   "ms": 11233
+   "ms": 11125
   },
   {
    "state": "saved",
@@ -4452,7 +4452,7 @@
      "words": 88
     }
    },
-   "ms": 19574
+   "ms": 19069
   },
   {
    "state": "saved~summary~overview",
@@ -4473,7 +4473,7 @@
      "words": 88
     }
    },
-   "ms": 19595
+   "ms": 19089
   },
   {
    "state": "saved~summary~crisis",
@@ -4494,7 +4494,7 @@
      "words": 25
     }
    },
-   "ms": 19601
+   "ms": 19095
   },
   {
    "state": "saved~summary~foundations",
@@ -4515,7 +4515,7 @@
      "words": 45
     }
    },
-   "ms": 19610
+   "ms": 19105
   },
   {
    "state": "saved~summary~plot-hooks",
@@ -4536,7 +4536,7 @@
      "words": 63
     }
    },
-   "ms": 19626
+   "ms": 19125
   },
   {
    "state": "saved~systems~institutions",
@@ -4557,7 +4557,7 @@
      "words": 161
     }
    },
-   "ms": 19671
+   "ms": 19171
   },
   {
    "state": "saved~systems~services",
@@ -4578,7 +4578,7 @@
      "words": 81
     }
    },
-   "ms": 19712
+   "ms": 19214
   },
   {
    "state": "saved~systems~economics",
@@ -4599,7 +4599,7 @@
      "words": 134
     }
    },
-   "ms": 19751
+   "ms": 19251
   },
   {
    "state": "saved~systems~resources",
@@ -4620,7 +4620,7 @@
      "words": 50
     }
    },
-   "ms": 19771
+   "ms": 19272
   },
   {
    "state": "saved~systems~power",
@@ -4641,7 +4641,7 @@
      "words": 110
     }
    },
-   "ms": 19814
+   "ms": 19312
   },
   {
    "state": "saved~systems~defence",
@@ -4662,7 +4662,7 @@
      "words": 111
     }
    },
-   "ms": 19833
+   "ms": 19334
   },
   {
    "state": "saved~systems~magic",
@@ -4683,7 +4683,7 @@
      "words": 61
     }
    },
-   "ms": 19844
+   "ms": 19348
   },
   {
    "state": "saved~systems~outlook",
@@ -4704,7 +4704,7 @@
      "words": 24
     }
    },
-   "ms": 19850
+   "ms": 19356
   },
   {
    "state": "saved~world~npcs",
@@ -4725,7 +4725,7 @@
      "words": 74
     }
    },
-   "ms": 19868
+   "ms": 19374
   },
   {
    "state": "saved~world~relationships",
@@ -4746,7 +4746,7 @@
      "words": 122
     }
    },
-   "ms": 19886
+   "ms": 19394
   },
   {
    "state": "saved~world~daily-life",
@@ -4767,7 +4767,7 @@
      "words": 95
     }
    },
-   "ms": 19899
+   "ms": 19410
   },
   {
    "state": "saved~world~traditions",
@@ -4788,7 +4788,7 @@
      "words": 54
     }
    },
-   "ms": 19911
+   "ms": 19427
   },
   {
    "state": "saved~world~history",
@@ -4809,7 +4809,7 @@
      "words": 102
     }
    },
-   "ms": 19928
+   "ms": 19456
   },
   {
    "state": "saved~world~rumours--news",
@@ -4830,7 +4830,7 @@
      "words": 78
     }
    },
-   "ms": 19939
+   "ms": 19475
   },
   {
    "state": "saved~notes~dm-notes",
@@ -4851,7 +4851,7 @@
      "words": 43
     }
    },
-   "ms": 19945
+   "ms": 19482
   },
   {
    "state": "saved~notes~ai-notes",
@@ -4872,7 +4872,7 @@
      "words": 80
     }
    },
-   "ms": 19951
+   "ms": 19489
   },
   {
    "state": "saved~notes~chronicle",
@@ -4893,7 +4893,7 @@
      "words": 30
     }
    },
-   "ms": 19957
+   "ms": 19496
   },
   {
    "state": "saved~notes~versions",
@@ -4914,7 +4914,7 @@
      "words": 37
     }
    },
-   "ms": 19963
+   "ms": 19503
   },
   {
    "state": "saved~community~sharing",
@@ -4935,7 +4935,7 @@
      "words": 48
     }
    },
-   "ms": 19975
+   "ms": 19515
   },
   {
    "state": "saved~community~comments",
@@ -4956,7 +4956,7 @@
      "words": 23
     }
    },
-   "ms": 19982
+   "ms": 19522
   },
   {
    "state": "saved",
@@ -4977,7 +4977,7 @@
      "words": 79
     }
    },
-   "ms": 17383
+   "ms": 17141
   },
   {
    "state": "saved~summary~overview",
@@ -4998,7 +4998,7 @@
      "words": 79
     }
    },
-   "ms": 17403
+   "ms": 17155
   },
   {
    "state": "saved~summary~crisis",
@@ -5019,7 +5019,7 @@
      "words": 22
     }
    },
-   "ms": 17409
+   "ms": 17158
   },
   {
    "state": "saved~summary~foundations",
@@ -5040,7 +5040,7 @@
      "words": 42
     }
    },
-   "ms": 17419
+   "ms": 17165
   },
   {
    "state": "saved~summary~plot-hooks",
@@ -5061,7 +5061,7 @@
      "words": 56
     }
    },
-   "ms": 17439
+   "ms": 17178
   },
   {
    "state": "saved~systems~institutions",
@@ -5082,7 +5082,7 @@
      "words": 145
     }
    },
-   "ms": 17486
+   "ms": 17210
   },
   {
    "state": "saved~systems~services",
@@ -5103,7 +5103,7 @@
      "words": 75
     }
    },
-   "ms": 17534
+   "ms": 17248
   },
   {
    "state": "saved~systems~economics",
@@ -5124,7 +5124,7 @@
      "words": 129
     }
    },
-   "ms": 17585
+   "ms": 17288
   },
   {
    "state": "saved~systems~resources",
@@ -5145,7 +5145,7 @@
      "words": 47
     }
    },
-   "ms": 17610
+   "ms": 17307
   },
   {
    "state": "saved~systems~power",
@@ -5166,7 +5166,7 @@
      "words": 107
     }
    },
-   "ms": 17661
+   "ms": 17346
   },
   {
    "state": "saved~systems~defence",
@@ -5187,7 +5187,7 @@
      "words": 108
     }
    },
-   "ms": 17683
+   "ms": 17368
   },
   {
    "state": "saved~systems~magic",
@@ -5208,7 +5208,7 @@
      "words": 49
     }
    },
-   "ms": 17692
+   "ms": 17379
   },
   {
    "state": "saved~systems~outlook",
@@ -5229,7 +5229,7 @@
      "words": 21
     }
    },
-   "ms": 17696
+   "ms": 17384
   },
   {
    "state": "saved~world~npcs",
@@ -5250,7 +5250,7 @@
      "words": 53
     }
    },
-   "ms": 17707
+   "ms": 17397
   },
   {
    "state": "saved~world~relationships",
@@ -5271,7 +5271,7 @@
      "words": 83
     }
    },
-   "ms": 17719
+   "ms": 17413
   },
   {
    "state": "saved~world~daily-life",
@@ -5292,7 +5292,7 @@
      "words": 88
     }
    },
-   "ms": 17734
+   "ms": 17429
   },
   {
    "state": "saved~world~traditions",
@@ -5313,7 +5313,7 @@
      "words": 51
     }
    },
-   "ms": 17745
+   "ms": 17440
   },
   {
    "state": "saved~world~history",
@@ -5334,7 +5334,7 @@
      "words": 90
     }
    },
-   "ms": 17757
+   "ms": 17453
   },
   {
    "state": "saved~world~rumours--news",
@@ -5355,7 +5355,7 @@
      "words": 72
     }
    },
-   "ms": 17768
+   "ms": 17464
   },
   {
    "state": "saved~notes~dm-notes",
@@ -5376,7 +5376,7 @@
      "words": 34
     }
    },
-   "ms": 17772
+   "ms": 17469
   },
   {
    "state": "saved~notes~ai-notes",
@@ -5397,7 +5397,7 @@
      "words": 71
     }
    },
-   "ms": 17776
+   "ms": 17475
   },
   {
    "state": "saved~notes~chronicle",
@@ -5418,7 +5418,7 @@
      "words": 27
     }
    },
-   "ms": 17780
+   "ms": 17480
   },
   {
    "state": "saved~notes~versions",
@@ -5439,7 +5439,7 @@
      "words": 34
     }
    },
-   "ms": 17785
+   "ms": 17486
   },
   {
    "state": "saved~community~sharing",
@@ -5460,7 +5460,7 @@
      "words": 20
     }
    },
-   "ms": 17792
+   "ms": 17492
   },
   {
    "state": "saved~community~comments",
@@ -5481,7 +5481,7 @@
      "words": 20
     }
    },
-   "ms": 17797
+   "ms": 17498
   },
   {
    "state": "saved-search",
@@ -5502,7 +5502,7 @@
      "words": 61
     }
    },
-   "ms": 2772
+   "ms": 2529
   },
   {
    "state": "saved-search",
@@ -5523,7 +5523,7 @@
      "words": 58
     }
    },
-   "ms": 2428
+   "ms": 2422
   },
   {
    "state": "saved-search-none",
@@ -5544,7 +5544,7 @@
      "words": 33
     }
    },
-   "ms": 2749
+   "ms": 2557
   },
   {
    "state": "saved-search-none",
@@ -5565,7 +5565,7 @@
      "words": 30
     }
    },
-   "ms": 2527
+   "ms": 2370
   },
   {
    "state": "draft-search",
@@ -5586,7 +5586,7 @@
      "words": 94
     }
    },
-   "ms": 12827
+   "ms": 12232
   },
   {
    "state": "draft-search",
@@ -5607,7 +5607,7 @@
      "words": 78
     }
    },
-   "ms": 12458
+   "ms": 12079
   },
   {
    "state": "saved-docked",
@@ -5628,28 +5628,28 @@
      "words": 79
     }
    },
-   "ms": 2563
+   "ms": 2556
   },
   {
    "state": "saved-openers",
    "page": "saved-openers",
    "width": 1440,
-   "rows": 146,
+   "rows": 62,
    "counted": {
     "town": {
-     "rows": 12,
-     "words": 200
+     "rows": 0,
+     "words": 0
     },
     "catalogue": {
      "rows": 0,
      "words": 0
     },
     "unsureHeld": {
-     "rows": 33,
-     "words": 88
+     "rows": 6,
+     "words": 1
     }
    },
-   "ms": 5220
+   "ms": 2923
   },
   {
    "state": "saved-openers~open-1",
@@ -5670,7 +5670,7 @@
      "words": 88
     }
    },
-   "ms": 5239
+   "ms": 2941
   },
   {
    "state": "saved-openers~open-2",
@@ -5691,70 +5691,28 @@
      "words": 98
     }
    },
-   "ms": 5256
-  },
-  {
-   "state": "saved-openers~open-3",
-   "page": "saved-openers",
-   "width": 1440,
-   "rows": 145,
-   "counted": {
-    "town": {
-     "rows": 12,
-     "words": 200
-    },
-    "catalogue": {
-     "rows": 0,
-     "words": 0
-    },
-    "unsureHeld": {
-     "rows": 34,
-     "words": 97
-    }
-   },
-   "ms": 5274
-  },
-  {
-   "state": "saved-openers~open-4",
-   "page": "saved-openers",
-   "width": 1440,
-   "rows": 156,
-   "counted": {
-    "town": {
-     "rows": 12,
-     "words": 200
-    },
-    "catalogue": {
-     "rows": 0,
-     "words": 0
-    },
-    "unsureHeld": {
-     "rows": 33,
-     "words": 88
-    }
-   },
-   "ms": 5294
+   "ms": 2958
   },
   {
    "state": "saved-openers",
    "page": "saved-openers",
    "width": 390,
-   "rows": 47,
+   "rows": 30,
    "counted": {
     "town": {
-     "rows": 1,
-     "words": 1
+     "rows": 0,
+     "words": 0
     },
     "catalogue": {
      "rows": 1,
      "words": 1
     },
     "unsureHeld": {
-     "rows": 5,
-     "words": 10
+     "rows": 1,
+     "words": 1
     }
    },
-   "ms": 2901
+   "ms": 2822
   },
   {
    "state": "saved-openers~open-1",
@@ -5775,7 +5733,7 @@
      "words": 79
     }
    },
-   "ms": 2917
+   "ms": 2838
   },
   {
    "state": "saved-openers~open-2",
@@ -5796,7 +5754,7 @@
      "words": 89
     }
    },
-   "ms": 2934
+   "ms": 2855
   },
   {
    "state": "saved-menu",
@@ -5817,7 +5775,7 @@
      "words": 79
     }
    },
-   "ms": 1973
+   "ms": 1905
   },
   {
    "state": "reader-public",
@@ -5838,7 +5796,7 @@
      "words": 78
     }
    },
-   "ms": 14349
+   "ms": 14433
   },
   {
    "state": "reader-public~summary~overview",
@@ -5859,7 +5817,7 @@
      "words": 78
     }
    },
-   "ms": 14368
+   "ms": 14453
   },
   {
    "state": "reader-public~summary~foundations",
@@ -5880,7 +5838,7 @@
      "words": 46
     }
    },
-   "ms": 14380
+   "ms": 14464
   },
   {
    "state": "reader-public~systems~institutions",
@@ -5901,7 +5859,7 @@
      "words": 149
     }
    },
-   "ms": 14420
+   "ms": 14499
   },
   {
    "state": "reader-public~systems~services",
@@ -5922,7 +5880,7 @@
      "words": 60
     }
    },
-   "ms": 14464
+   "ms": 14551
   },
   {
    "state": "reader-public~systems~economics",
@@ -5943,7 +5901,7 @@
      "words": 106
     }
    },
-   "ms": 14506
+   "ms": 14585
   },
   {
    "state": "reader-public~systems~resources",
@@ -5964,7 +5922,7 @@
      "words": 53
     }
    },
-   "ms": 14529
+   "ms": 14605
   },
   {
    "state": "reader-public~systems~power",
@@ -5985,7 +5943,7 @@
      "words": 75
     }
    },
-   "ms": 14559
+   "ms": 14631
   },
   {
    "state": "reader-public~systems~defence",
@@ -6006,7 +5964,7 @@
      "words": 99
     }
    },
-   "ms": 14581
+   "ms": 14649
   },
   {
    "state": "reader-public~systems~magic",
@@ -6027,7 +5985,7 @@
      "words": 46
     }
    },
-   "ms": 14597
+   "ms": 14662
   },
   {
    "state": "reader-public~systems~outlook",
@@ -6048,7 +6006,7 @@
      "words": 27
     }
    },
-   "ms": 14606
+   "ms": 14670
   },
   {
    "state": "reader-public~world~npcs",
@@ -6069,7 +6027,7 @@
      "words": 30
     }
    },
-   "ms": 14625
+   "ms": 14685
   },
   {
    "state": "reader-public~world~relationships",
@@ -6090,7 +6048,7 @@
      "words": 89
     }
    },
-   "ms": 14644
+   "ms": 14705
   },
   {
    "state": "reader-public~world~daily-life",
@@ -6111,7 +6069,7 @@
      "words": 85
     }
    },
-   "ms": 14660
+   "ms": 14720
   },
   {
    "state": "reader-public~world~traditions",
@@ -6132,7 +6090,7 @@
      "words": 28
     }
    },
-   "ms": 14669
+   "ms": 14729
   },
   {
    "state": "reader-public~world~history",
@@ -6153,7 +6111,7 @@
      "words": 96
     }
    },
-   "ms": 14687
+   "ms": 14747
   },
   {
    "state": "reader-public~world~rumours--news",
@@ -6174,7 +6132,7 @@
      "words": 28
     }
    },
-   "ms": 14697
+   "ms": 14755
   },
   {
    "state": "reader-public~community~comments",
@@ -6195,7 +6153,7 @@
      "words": 26
     }
    },
-   "ms": 14706
+   "ms": 14764
   },
   {
    "state": "reader-public",
@@ -6216,7 +6174,7 @@
      "words": 74
     }
    },
-   "ms": 12674
+   "ms": 13096
   },
   {
    "state": "reader-public~summary~overview",
@@ -6237,7 +6195,7 @@
      "words": 74
     }
    },
-   "ms": 12695
+   "ms": 13112
   },
   {
    "state": "reader-public~summary~foundations",
@@ -6258,7 +6216,7 @@
      "words": 42
     }
    },
-   "ms": 12703
+   "ms": 13120
   },
   {
    "state": "reader-public~systems~institutions",
@@ -6279,7 +6237,7 @@
      "words": 144
     }
    },
-   "ms": 12736
+   "ms": 13154
   },
   {
    "state": "reader-public~systems~services",
@@ -6300,7 +6258,7 @@
      "words": 53
     }
    },
-   "ms": 12774
+   "ms": 13193
   },
   {
    "state": "reader-public~systems~economics",
@@ -6321,7 +6279,7 @@
      "words": 100
     }
    },
-   "ms": 12805
+   "ms": 13225
   },
   {
    "state": "reader-public~systems~resources",
@@ -6342,7 +6300,7 @@
      "words": 49
     }
    },
-   "ms": 12826
+   "ms": 13245
   },
   {
    "state": "reader-public~systems~power",
@@ -6363,7 +6321,7 @@
      "words": 71
     }
    },
-   "ms": 12847
+   "ms": 13267
   },
   {
    "state": "reader-public~systems~defence",
@@ -6384,7 +6342,7 @@
      "words": 95
     }
    },
-   "ms": 12864
+   "ms": 13285
   },
   {
    "state": "reader-public~systems~magic",
@@ -6405,7 +6363,7 @@
      "words": 42
     }
    },
-   "ms": 12876
+   "ms": 13296
   },
   {
    "state": "reader-public~systems~outlook",
@@ -6426,7 +6384,7 @@
      "words": 23
     }
    },
-   "ms": 12882
+   "ms": 13302
   },
   {
    "state": "reader-public~world~npcs",
@@ -6447,7 +6405,7 @@
      "words": 26
     }
    },
-   "ms": 12893
+   "ms": 13315
   },
   {
    "state": "reader-public~world~relationships",
@@ -6468,7 +6426,7 @@
      "words": 85
     }
    },
-   "ms": 12908
+   "ms": 13331
   },
   {
    "state": "reader-public~world~daily-life",
@@ -6489,7 +6447,7 @@
      "words": 77
     }
    },
-   "ms": 12920
+   "ms": 13345
   },
   {
    "state": "reader-public~world~traditions",
@@ -6510,7 +6468,7 @@
      "words": 24
     }
    },
-   "ms": 12926
+   "ms": 13351
   },
   {
    "state": "reader-public~world~history",
@@ -6531,7 +6489,7 @@
      "words": 89
     }
    },
-   "ms": 12939
+   "ms": 13364
   },
   {
    "state": "reader-public~world~rumours--news",
@@ -6552,7 +6510,7 @@
      "words": 24
     }
    },
-   "ms": 12944
+   "ms": 13370
   },
   {
    "state": "reader-public~community~comments",
@@ -6573,7 +6531,7 @@
      "words": 22
     }
    },
-   "ms": 12952
+   "ms": 13378
   },
   {
    "state": "reader-party",
@@ -6594,7 +6552,7 @@
      "words": 99
     }
    },
-   "ms": 12973
+   "ms": 12737
   },
   {
    "state": "reader-party~summary~overview",
@@ -6615,7 +6573,7 @@
      "words": 99
     }
    },
-   "ms": 12986
+   "ms": 12753
   },
   {
    "state": "reader-party~summary~foundations",
@@ -6636,7 +6594,7 @@
      "words": 67
     }
    },
-   "ms": 12997
+   "ms": 12760
   },
   {
    "state": "reader-party~systems~institutions",
@@ -6657,7 +6615,7 @@
      "words": 170
     }
    },
-   "ms": 13032
+   "ms": 12798
   },
   {
    "state": "reader-party~systems~services",
@@ -6678,7 +6636,7 @@
      "words": 81
     }
    },
-   "ms": 13081
+   "ms": 12832
   },
   {
    "state": "reader-party~systems~economics",
@@ -6699,7 +6657,7 @@
      "words": 127
     }
    },
-   "ms": 13116
+   "ms": 12863
   },
   {
    "state": "reader-party~systems~resources",
@@ -6720,7 +6678,7 @@
      "words": 74
     }
    },
-   "ms": 13136
+   "ms": 12883
   },
   {
    "state": "reader-party~systems~power",
@@ -6741,7 +6699,7 @@
      "words": 96
     }
    },
-   "ms": 13160
+   "ms": 12910
   },
   {
    "state": "reader-party~systems~defence",
@@ -6762,7 +6720,7 @@
      "words": 120
     }
    },
-   "ms": 13178
+   "ms": 12929
   },
   {
    "state": "reader-party~systems~magic",
@@ -6783,7 +6741,7 @@
      "words": 67
     }
    },
-   "ms": 13188
+   "ms": 12940
   },
   {
    "state": "reader-party~systems~outlook",
@@ -6804,7 +6762,7 @@
      "words": 48
     }
    },
-   "ms": 13193
+   "ms": 12946
   },
   {
    "state": "reader-party~world~npcs",
@@ -6825,7 +6783,7 @@
      "words": 51
     }
    },
-   "ms": 13206
+   "ms": 12960
   },
   {
    "state": "reader-party~world~relationships",
@@ -6846,7 +6804,7 @@
      "words": 110
     }
    },
-   "ms": 13224
+   "ms": 12977
   },
   {
    "state": "reader-party~world~daily-life",
@@ -6867,7 +6825,7 @@
      "words": 106
     }
    },
-   "ms": 13238
+   "ms": 12990
   },
   {
    "state": "reader-party~world~traditions",
@@ -6888,7 +6846,7 @@
      "words": 49
     }
    },
-   "ms": 13245
+   "ms": 12996
   },
   {
    "state": "reader-party~world~history",
@@ -6909,7 +6867,7 @@
      "words": 117
     }
    },
-   "ms": 13259
+   "ms": 13009
   },
   {
    "state": "reader-party~world~rumours--news",
@@ -6930,7 +6888,7 @@
      "words": 49
     }
    },
-   "ms": 13264
+   "ms": 13014
   },
   {
    "state": "reader-party",
@@ -6951,7 +6909,7 @@
      "words": 99
     }
    },
-   "ms": 11655
+   "ms": 11535
   },
   {
    "state": "reader-party~summary~overview",
@@ -6972,7 +6930,7 @@
      "words": 99
     }
    },
-   "ms": 11666
+   "ms": 11546
   },
   {
    "state": "reader-party~summary~foundations",
@@ -6993,7 +6951,7 @@
      "words": 67
     }
    },
-   "ms": 11672
+   "ms": 11552
   },
   {
    "state": "reader-party~systems~institutions",
@@ -7014,7 +6972,7 @@
      "words": 169
     }
    },
-   "ms": 11703
+   "ms": 11585
   },
   {
    "state": "reader-party~systems~services",
@@ -7035,7 +6993,7 @@
      "words": 78
     }
    },
-   "ms": 11735
+   "ms": 11618
   },
   {
    "state": "reader-party~systems~economics",
@@ -7056,7 +7014,7 @@
      "words": 125
     }
    },
-   "ms": 11766
+   "ms": 11647
   },
   {
    "state": "reader-party~systems~resources",
@@ -7077,7 +7035,7 @@
      "words": 74
     }
    },
-   "ms": 11781
+   "ms": 11662
   },
   {
    "state": "reader-party~systems~power",
@@ -7098,7 +7056,7 @@
      "words": 96
     }
    },
-   "ms": 11800
+   "ms": 11680
   },
   {
    "state": "reader-party~systems~defence",
@@ -7119,7 +7077,7 @@
      "words": 120
     }
    },
-   "ms": 11814
+   "ms": 11696
   },
   {
    "state": "reader-party~systems~magic",
@@ -7140,7 +7098,7 @@
      "words": 67
     }
    },
-   "ms": 11822
+   "ms": 11704
   },
   {
    "state": "reader-party~systems~outlook",
@@ -7161,7 +7119,7 @@
      "words": 48
     }
    },
-   "ms": 11825
+   "ms": 11708
   },
   {
    "state": "reader-party~world~npcs",
@@ -7182,7 +7140,7 @@
      "words": 51
     }
    },
-   "ms": 11833
+   "ms": 11715
   },
   {
    "state": "reader-party~world~relationships",
@@ -7203,7 +7161,7 @@
      "words": 110
     }
    },
-   "ms": 11846
+   "ms": 11727
   },
   {
    "state": "reader-party~world~daily-life",
@@ -7224,7 +7182,7 @@
      "words": 102
     }
    },
-   "ms": 11856
+   "ms": 11737
   },
   {
    "state": "reader-party~world~traditions",
@@ -7245,7 +7203,7 @@
      "words": 49
     }
    },
-   "ms": 11860
+   "ms": 11741
   },
   {
    "state": "reader-party~world~history",
@@ -7266,7 +7224,7 @@
      "words": 114
     }
    },
-   "ms": 11872
+   "ms": 11752
   },
   {
    "state": "reader-party~world~rumours--news",
@@ -7287,7 +7245,7 @@
      "words": 49
     }
    },
-   "ms": 11875
+   "ms": 11755
   },
   {
    "state": "reader-report",
@@ -7308,7 +7266,7 @@
      "words": 38
     }
    },
-   "ms": 2455
+   "ms": 2472
   },
   {
    "state": "edit",
@@ -7329,7 +7287,7 @@
      "words": 88
     }
    },
-   "ms": 21448
+   "ms": 20988
   },
   {
    "state": "edit~summary~overview",
@@ -7350,7 +7308,7 @@
      "words": 88
     }
    },
-   "ms": 21466
+   "ms": 21004
   },
   {
    "state": "edit~summary~crisis",
@@ -7371,7 +7329,7 @@
      "words": 25
     }
    },
-   "ms": 21473
+   "ms": 21010
   },
   {
    "state": "edit~summary~foundations",
@@ -7392,7 +7350,7 @@
      "words": 45
     }
    },
-   "ms": 21484
+   "ms": 21018
   },
   {
    "state": "edit~summary~plot-hooks",
@@ -7413,7 +7371,7 @@
      "words": 63
     }
    },
-   "ms": 21504
+   "ms": 21036
   },
   {
    "state": "edit~systems~institutions",
@@ -7434,7 +7392,7 @@
      "words": 161
     }
    },
-   "ms": 21567
+   "ms": 21074
   },
   {
    "state": "edit~systems~services",
@@ -7455,7 +7413,7 @@
      "words": 81
     }
    },
-   "ms": 21639
+   "ms": 21123
   },
   {
    "state": "edit~systems~economics",
@@ -7476,7 +7434,7 @@
      "words": 134
     }
    },
-   "ms": 21675
+   "ms": 21158
   },
   {
    "state": "edit~systems~resources",
@@ -7497,7 +7455,7 @@
      "words": 50
     }
    },
-   "ms": 21695
+   "ms": 21178
   },
   {
    "state": "edit~systems~power",
@@ -7518,7 +7476,7 @@
      "words": 110
     }
    },
-   "ms": 21734
+   "ms": 21212
   },
   {
    "state": "edit~systems~defence",
@@ -7539,7 +7497,7 @@
      "words": 111
     }
    },
-   "ms": 21758
+   "ms": 21233
   },
   {
    "state": "edit~systems~magic",
@@ -7560,7 +7518,7 @@
      "words": 61
     }
    },
-   "ms": 21770
+   "ms": 21244
   },
   {
    "state": "edit~systems~outlook",
@@ -7581,7 +7539,7 @@
      "words": 24
     }
    },
-   "ms": 21777
+   "ms": 21249
   },
   {
    "state": "edit~world~npcs",
@@ -7602,7 +7560,7 @@
      "words": 74
     }
    },
-   "ms": 21796
+   "ms": 21264
   },
   {
    "state": "edit~world~relationships",
@@ -7623,7 +7581,7 @@
      "words": 122
     }
    },
-   "ms": 21816
+   "ms": 21281
   },
   {
    "state": "edit~world~daily-life",
@@ -7644,7 +7602,7 @@
      "words": 95
     }
    },
-   "ms": 21832
+   "ms": 21295
   },
   {
    "state": "edit~world~traditions",
@@ -7665,7 +7623,7 @@
      "words": 54
     }
    },
-   "ms": 21845
+   "ms": 21305
   },
   {
    "state": "edit~world~history",
@@ -7686,7 +7644,7 @@
      "words": 102
     }
    },
-   "ms": 21864
+   "ms": 21320
   },
   {
    "state": "edit~world~rumours--news",
@@ -7707,7 +7665,7 @@
      "words": 78
     }
    },
-   "ms": 21876
+   "ms": 21330
   },
   {
    "state": "edit~notes~dm-notes",
@@ -7728,7 +7686,7 @@
      "words": 43
     }
    },
-   "ms": 21883
+   "ms": 21335
   },
   {
    "state": "edit~notes~ai-notes",
@@ -7749,7 +7707,7 @@
      "words": 80
     }
    },
-   "ms": 21892
+   "ms": 21341
   },
   {
    "state": "edit~notes~chronicle",
@@ -7770,7 +7728,7 @@
      "words": 30
     }
    },
-   "ms": 21898
+   "ms": 21346
   },
   {
    "state": "edit~notes~versions",
@@ -7791,7 +7749,7 @@
      "words": 37
     }
    },
-   "ms": 21905
+   "ms": 21352
   },
   {
    "state": "edit~community~sharing",
@@ -7812,7 +7770,7 @@
      "words": 48
     }
    },
-   "ms": 21917
+   "ms": 21362
   },
   {
    "state": "edit~community~comments",
@@ -7833,7 +7791,7 @@
      "words": 23
     }
    },
-   "ms": 21925
+   "ms": 21368
   },
   {
    "state": "edit~editing-page",
@@ -7854,7 +7812,7 @@
      "words": 11
     }
    },
-   "ms": 21932
+   "ms": 21373
   },
   {
    "state": "edit",
@@ -7875,7 +7833,7 @@
      "words": 79
     }
    },
-   "ms": 1382
+   "ms": 1296
   },
   {
    "state": "edit-town~add-institution",
@@ -7896,7 +7854,7 @@
      "words": 1444
     }
    },
-   "ms": 34530
+   "ms": 32884
   },
   {
    "state": "edit-town~add-institution~picked",
@@ -7917,7 +7875,7 @@
      "words": 1464
     }
    },
-   "ms": 34697
+   "ms": 33050
   },
   {
    "state": "edit-town~add-person",
@@ -7938,7 +7896,7 @@
      "words": 119
     }
    },
-   "ms": 34782
+   "ms": 33137
   },
   {
    "state": "edit-town~add-person~picked",
@@ -7959,7 +7917,7 @@
      "words": 119
     }
    },
-   "ms": 34867
+   "ms": 33222
   },
   {
    "state": "edit-town~add-crisis",
@@ -7980,7 +7938,7 @@
      "words": 13
     }
    },
-   "ms": 34873
+   "ms": 33228
   },
   {
    "state": "edit-town~add-crisis~picked",
@@ -8001,7 +7959,7 @@
      "words": 34
     }
    },
-   "ms": 34880
+   "ms": 33238
   },
   {
    "state": "edit-town~add-trade",
@@ -8022,7 +7980,7 @@
      "words": 69
     }
    },
-   "ms": 35321
+   "ms": 33672
   },
   {
    "state": "edit-town~add-trade~picked",
@@ -8043,7 +8001,7 @@
      "words": 77
     }
    },
-   "ms": 35716
+   "ms": 34158
   },
   {
    "state": "edit-town~person",
@@ -8064,7 +8022,7 @@
      "words": 227
     }
    },
-   "ms": 35803
+   "ms": 34259
   },
   {
    "state": "edit-town",
@@ -8085,7 +8043,7 @@
      "words": 53
     }
    },
-   "ms": 9179
+   "ms": 9143
   },
   {
    "state": "sharing",
@@ -8106,7 +8064,7 @@
      "words": 48
     }
    },
-   "ms": 3595
+   "ms": 3468
   },
   {
    "state": "sharing~preview-pressed",
@@ -8127,7 +8085,7 @@
      "words": 48
     }
    },
-   "ms": 3607
+   "ms": 3481
   },
   {
    "state": "sharing",
@@ -8148,7 +8106,7 @@
      "words": 20
     }
    },
-   "ms": 3640
+   "ms": 3557
   },
   {
    "state": "sharing~preview-pressed",
@@ -8169,7 +8127,7 @@
      "words": 20
     }
    },
-   "ms": 3645
+   "ms": 3561
   }
  ],
  "unreached": [
@@ -8258,5 +8216,5 @@
    "width": 390
   }
  ],
- "endedUtc": "2026-12-20T21:20:14.556Z"
+ "endedUtc": "2026-12-20T21:51:30.649Z"
 }
