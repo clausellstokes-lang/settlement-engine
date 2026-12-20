@@ -149,3 +149,22 @@ by itself; the next chair rules on each step.
    (8) Two measures end a turn and wait for the chair's ruling when they come: the pop-ups outside the sign-in (CARDS
    3) and who an institution backs (TOWN SECOND 3). NEXT is point 14.
 
+18. AT AA-13 (written 09:43 UTC on 2026-12-20): (1) THE FIRST PART OF THE LATER MERGE IS PUSHED at
+   `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c`, equal step by step to the chair's trial; ITS ONE SECURITY RUN STANDS
+   (three red, the town merge's own three; no finding); MIGRATION 225 STANDS IN IT and the owner is told (AA-13 point
+   3). Owed by the merger: the whole suite's reds by name, the first paint, STATE. (2) TWO LANES ARE TOLD TO TAKE THE
+   FIRST PART at their next step's boundary, each checking its merge base first: the town editor's (one meeting, in
+   `src/components/OutputContainer.jsx`) and the cards' (nothing meets). The search lane merges nothing; the list to
+   fix afterwards and the census take the second part's sha (point 3 (f)). (3) THE PHONE LANE IS CLOSED at
+   `b658e4cfba5d4a2046f0145fd22648f7f079a5a7`, every push read whole; the merge rule binds it (point 4). (4) THE
+   SECOND PART IS TRIED AGAIN: two meetings, both in the hot file's same two lines, both settled by one rule; its
+   order's form is written and is filled from a fresh trial when it is sent; THE SEARCH LANE JOINS FIRST AND NO SHA OF
+   IT IS NAMED YET (points 5 and 6). (5) THE SEARCH LANE's first step of the one search is read whole and stands; its
+   first paint's raw bytes are placed (point 6). (6) THE TOWN EDITOR'S LANE: the labels and the die in the two heads
+   are read whole; the label above the adding pages' field is ordered spoken and not drawn, for the owner's striking;
+   T8 is in hand (point 7). (7) THE BOXED CARDS: three pushes read whole, one of them of group (f); four files more
+   are of group (f); pictures 8, 9 and 10 are owed from the combined copy (point 8). (8) SPELLING 4 IS SEATED on the
+   first part; its measure of group (E) comes by message and the chair rules (point 9). (9) THE PAGE-TOP CHANGES ARE
+   SHOWN FROM THE COMBINED SITE, with two things named for striking (point 10). EIGHT of ten seats are filled (point
+   14). NEXT is point 15.
+
