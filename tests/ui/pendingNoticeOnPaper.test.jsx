@@ -3,7 +3,8 @@
 /**
  * tests/ui/pendingNoticeOnPaper.test.jsx: CARDS 2, STEP 3 (d), THE NOTICES. Edit mode's notice of unsaved changes
  * (`PendingChangesBar.jsx`, role status) is written on the paper in the notice's form (the chair's ruling of 06:56 UTC):
- * one line in the second ink under the kit's hairline; no ground, no box, no side bar. Its words keep their place (the old
+ * one line in the second ink by the kit's hairline, which stands at its FOOT (it stands right under the dark bar's torn edge;
+ * AA-12 point 8 (e)); no ground, no box, no side bar. Its words keep their place (the old
  * border's and bar's width join the padding). Its role, live region, words, actions and their order stay. STATE FORCED
  * here (the store mocked); the browser walk is the edit-mode walk's.
  */
@@ -24,7 +25,7 @@ import { SECOND } from '../../src/components/theme.js';
 afterEach(() => cleanup());
 
 describe('the notice of unsaved changes is written on the paper', () => {
-  test('no ground, no box, no side bar; the kit\'s hairline above; its lead in the second ink', () => {
+  test('no ground, no box, no side bar; the kit\'s hairline at its foot; its lead in the second ink', () => {
     model.state = {
       settlement: { id: 'town-b', npcs: [{ id: 'npc.ada', name: 'Ada' }] },
       activeSaveId: 'save-b',

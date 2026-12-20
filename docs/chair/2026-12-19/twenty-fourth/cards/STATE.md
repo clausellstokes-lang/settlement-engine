@@ -623,3 +623,11 @@ sides' intent kept. No dependency changed. The lane's own cases on the merged tr
 PICTURES 8, 9 AND 10 RETAKEN ON THE COMBINED COPY (AA-13 point 8 (e)), each pair on one town: 8 on Izamtlan and 9 on Yurtger
 (the old file in the tree at load, the new hot-swapped into the same page; the first letters at x 375 and x 396, old and
 new); 10 on the same seeded saves (x 269 at 1440, x 41 at 390, old and new).
+
+THE CHAIR'S WORDS OF 08:55 AND 09:35 UTC (by message; read at 10:20 UTC, after the work they order was done from the record):
+- `founders/ChairPlate.jsx`'s 3 px ring: LEFT BY THE CHAIR'S WORD (09:35, point 3): a mark on a row, not a card; NOT BUILT.
+- THE CHRONICLE POP-UP'S "Close", dark on its dark head: a fault seen on the base, in the pop-ups' measure; no build.
+- The frozen line and the trigger line keep their hairline at the head (09:35, point 2): as built.
+- `src/components/FeedbackWidget.jsx` after the merge: sha256 `1606c92ccc012b9866bc5eb20dbf07a5f32de3e8b656ed9b9ec275c4ac4c6d17`,
+  equal to the chair's trial.
+- `tests/ui/pendingNoticeOnPaper.test.jsx`: its title and header now say the hairline stands at the foot (words of a test).
