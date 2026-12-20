@@ -272,8 +272,8 @@ function basePointsFrom(baseList, listed) {
 }
 
 /**
- * ONE HOUSE'S POINTS (TOWN SECOND 5): the powers the page lists, the base points, the push the house's line carries (nought
- * where it carries none) and the split, each in the page's order. Null where the town has no such house.
+ * ONE HOUSE'S POINTS (TOWN SECOND 5): the powers the page lists, the base points (the town's own reckoning of the house), the
+ * push the house's line carries (nought where it carries none) and the split as it is read now, each in the page's order. Null where the town has no such house.
  * @param {SupportSettlement} settlement @param {string} house the house's raw roster name
  * @returns {{ listed: string[], base: number[], push: number[], split: number[] } | null}
  */
@@ -282,9 +282,12 @@ export function houseBackPointsOf(settlement, house) {
   const index = institutions.findIndex((i) => String(i?.name || '') === house);
   if (index < 0) return null;
   const listed = listedPowersOf(settlement);
-  const base = basePointsFrom(houseBaseOf(settlement).get(house) || [], listed);
-  const push = listed.map((n) => pushOfHouse(settlement, index)?.get(n.toLowerCase()) || 0);
-  return { listed, base, push, split: splitPoints(base, push) };
+  // the base is the town's own reckoning of the house, as for a house no maker touched (an old line of names is no base)
+  const base = basePointsFrom(houseBaseOf(withoutBacksEdits(settlement)).get(house) || [], listed);
+  const pushed = pushOfHouse(settlement, index);
+  const push = listed.map((n) => pushed?.get(n.toLowerCase()) || 0);
+  // the split as it is read now: base plus push for a pushed house; an old line's equal split, or the base, otherwise
+  return { listed, base, push, split: pushed ? splitPoints(base, push) : basePointsFrom(houseBacksOf(settlement).get(house) || [], listed) };
 }
 
 /**

@@ -438,6 +438,15 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   in `splitPoints` is also in `wholePoints`).
 - A TOWN WITH NO PUSH READS EQUAL TO THE BYTE: the reading, the shown reading, the Power page's web and the balance ledger, hashed on 18
   made towns (three of each size, seeds `ts5-<size>-<n>`), equal before and after.
+- UNIT 1 PUSHED at `da887fa8e6bb194df7d2d2b0c925864c6901c27a`. POWER LAW 1's two leaves MERGED at `0b8f7b1d` (plain, no meeting):
+  `src/domain/factions/rulerPlace.js`, `src/domain/institutions/houseState.js`, their cases and that lane's STATE; merge commit `5402d71b`.
+- UNIT 2, THE STEP: BUILT. `set-backs` takes `split` (`[name, share]` pairs, whole, 0 to 100, adding up to one hundred, a listed power left
+  out at nought) and stores the push: the split less the base points as the base stands at that save (`houseBackPointsOf`, whose base is
+  the town's own reckoning of the house, an old line of names being no base). A split equal to the base stores no push, and a line the
+  house held is let go. Refusals: `bad_change` (a share not whole in 0 to 100, a sum not 100, a name twice, not a list), `unknown_power`,
+  `hidden_power` (a hidden power named at any share, in any letter case). The `powers` change and every refusal of STEP 6 stand.
+  CASES: `tests/domain/townEdit/houseBacks.test.js` +4 (10), red first (4 red), five plants each red, sha256 equal. The town editor's
+  cases, the backs page's and the two leaves' (47 files, 684): green. The 18 towns' hashes: equal.
 - THE SET BY NAME (every case file that reads `powerSupport.js`, `userEditLines.js`, the rename or the backs pages, 82 files, with the
   three domain ratchets): red only where the tip `1fd415e0` is red, file for file (the same 12 files, run on the tip by name) and case for
   case, after the one re-pin below. `domainAnyCastBaseline` stands red as at the tip: `powerSupport.js` holds the tip's own casts, none added.
