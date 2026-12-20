@@ -4,7 +4,7 @@ Seat: POP-UPS 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx
 of it is the start file (filed by the chair as `seats/SEAT-POP-UPS-1.txt`). Base:
 `423a5ad83139913a15e21a9d7e52449c5321759e` (the combined copy), checked clean at seating.
 
-## WHERE IT STANDS (written 19:54 UTC on 2026-12-20)
+## WHERE IT STANDS (written 20:06 UTC on 2026-12-20)
 
 UNIT 0 (M-POP) pushed at `305d7028`. THE CHAIR'S RULING of 19:43 UTC (by message): the owner signed everything at 19:28:49
 UTC ("I pre-sign everything and sign everything now"), so a case that pins a pop-up's presence is re-aimed by the seat in
@@ -15,12 +15,23 @@ the paper lane's three repairs is taken; the dark ones are left as they stand (t
 (5), (4), (6), (8) last. Start before the merge in files that neither `918bfb8d` nor `9c717e32` changes; take the plain
 merge of the combined copy's next tip at the sha the chair names BEFORE the first commit touching any file they change.
 
+UNIT (3), FIRST PART, BUILT: N1 (the glossary word, `guidance/SurveyorGlossary.jsx`) unfolds its note in place (below).
+
 UNIT (2), FIRST PART, BUILT: Q14 (the bookmark's "Regenerate the narrative?") and Q15 (the editing page's "Leave this
 edit?") are asked in the pressed line's place. Q1 (`GenerateWizard.jsx`, changed by `9c717e32`) WAITS FOR THE MERGE.
 
 ## RESUME PLAN (for a successor on another account)
 
-NOW: unit (2)'s first part is pushed (Q14, Q15). NEXT: wait for the chair to name the combined copy's next tip; merge it
+NOW: unit (2)'s first part is pushed (`5125390a`: Q14, Q15); unit (3)'s N1 is pushed after it. OPEN IN UNIT (3), each read in
+the measure's table: N2 and N3 (the "?" tips, `organic/Devices.jsx:152`, `organic/ActionLine.jsx:126`: their placing is in
+`src/styles/organicDevices.css`, which `9c717e32` changes, so AFTER THE MERGE); N4 (`compendium/HelpPopover.jsx`: plan,
+its host `display: contents` so the "?" and the note are items of the label row, the row let wrap by a `:has()` rule in
+a sheet of its own, the note `flex-basis: 100%`, no change to `ConfigurationPanel.jsx`; NOTE that
+`tests/components/helpPopoverName.test.jsx` compares the open markup with a stored copy, `helpPopoverName.base.json`,
+which is never re-recorded: its OPEN half is re-aimed to the note's words and href read from that stored copy, the closed
+half kept byte for byte); N5 (`dossier/SimulationDrawer.jsx`, "How it was made", torn edge off: unfolds in place after
+its line; its sheet `paperPop.css` is free); N6 (`settlements/CampaignImportPanel.jsx`, free; its mount in
+`CampaignFolder.jsx` is changed by `9c717e32`, so the row that unfolds goes in the panel alone or waits). THEN: wait for the chair to name the combined copy's next tip; merge it
 plainly; then Q1 (`src/components/GenerateWizard.jsx:635`, "Leave this draft?") by the same primitive
 (`src/components/primitives/InPlaceQuestion.jsx`), red first in `tests/ui/questionsInPlace.test.jsx`, a browser case in
 `e2e/questions-in-place.spec.js`; then units (3), (7), (5), (4), (6), (8) by the ruling above.
@@ -216,7 +227,28 @@ NOT POP-UPS, counted out: `App.jsx:861` (the corner's Back to top and Jump to bo
   worktree of `423a5ad8`): `tests/components/phoneChromeFloor.census.test.js` (2 cases),
   `tests/ui/dossierFrameSwitch.test.jsx` (2), `tests/ui/editModeVerbsInTheBox.test.jsx` (the host case, 1).
 
+## UNIT (3), N1: WHAT WAS BUILT
+
+- `src/components/guidance/SurveyorGlossary.jsx`: the word's press unfolds the note right after it (`aria-expanded`,
+  `aria-controls`), no layer, no box, no fill, no shadow; its words as the card printed them ("What am I reading?", the
+  term, the definition, "Read more in the Compendium" and its address); pressed again or Escape, it folds, the writing
+  mark on the word; a press inside it is held from the Library card it stands in.
+- RED FIRST: `tests/ui/notesInPlace.test.jsx` (the in-place case red on the base: a dialog stood). PLANT: the hold of a
+  press inside the note taken out, red; restored, sha256 equal. BROWSER: `e2e/notes-in-place.spec.js` green at 1440x900
+  and 820x1180 (the Library's health word). RUN BY NAME, green: `tests/components/surveyorGlossary.test.jsx`,
+  `tests/ui/uiA11yWave5.test.jsx`, `tests/domain/guidanceRegistry.walker.test.js`,
+  `tests/lint/uiA11yContract.walker.test.js`, `tests/lint/dialogExit.walker.test.js`,
+  `tests/components/lookSiteLibraryList.test.jsx`. RED ON THE BASE TOO, NOT THIS UNIT'S: `tests/build/vendorPdfLazy.test.js`
+  (a goods roster row for `src/domain/townEdit/weightWorking.js`, another lane's file).
+
 ## RE-AIMED BY THE SEAT (the owner's signing of 19:28:49 UTC, the chair's ruling (A))
+
+- `tests/components/surveyorGlossary.test.jsx` "opens a dialog with the code-truthful definition and a Compendium
+  deep-link" is now "unfolds its note in place with ..."; "Escape closes the dialog" is now "Escape folds the note". OLD,
+  the dialog by its role. NEW, the note the word controls. KEPT: the definition is the code's, the link's address, Escape
+  takes it away.
+- `tests/ui/uiA11yWave5.test.jsx` M13: OLD, the link read inside the dialog. NEW, inside the note the word controls. KEPT:
+  a parent's re-render leaves the writing mark on the link.
 
 - `tests/ui/dossierRailLive.test.jsx` THE CONFIRM (E-84 point 3) and EACH ACTS AS LIVE: OLD, the question read from a
   dialog (`[role="dialog"], [role="alertdialog"]`), its close door "Close" read with it. NEW, the question read where it
@@ -237,6 +269,8 @@ None.
   and Escape answers as the first.
 - At a phone's width the bookmark's Regenerate line asks in its place in the row's "Actions" menu, as at the tablet (it
   was the dialog there too); nothing else of the phone's page changes.
+- The glossary note drops the card's frame, fill, shadow and its "✦" mark; the note's words keep their sizes and inks.
+  At a phone's width the health word unfolds the same note (it was the dialog there too).
 - The question's look: the title in the strong ink, bold; the body in the body ink; the two answers the house's buttons;
   no box, no edge, no fill (`src/styles/inPlaceQuestion.css`).
 
