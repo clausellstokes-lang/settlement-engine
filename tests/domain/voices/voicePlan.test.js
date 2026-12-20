@@ -768,8 +768,11 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
     });
     expectNoSeedFailures(failures, 'every Contested seat');
   });
-  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-108)', () => {
-    const s = generateBorn('dp-town-108', 'town');
+  // POWER LAW (the chair's ruling of 17:10 UTC on 2026-12-20): the fixture moves from dp-town-108, whose word the cut of
+  // the ruler's rank now moves (a flag doubts its seat), to dp-town-405, a made town that still meets the premise
+  // (Tolerated, 46; the first found by search from dp-town-0 on); the premise and every assertion are kept.
+  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-405)', () => {
+    const s = generateBorn('dp-town-405', 'town');
     const legit = /** @type {any} */ (s.powerStructure).publicLegitimacy || {};
     expect([legit.isContested, legit.isLegitimacyCrisis], 'neither flag doubts the seat').toEqual([false, false]);
     const seats = seatCardsOf(voicePlanOf(s, { audience: OWNER_AUDIENCE }));

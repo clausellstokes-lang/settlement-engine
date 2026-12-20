@@ -178,8 +178,10 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
   `tests/generators/fortuneLawSafety.test.js` "(d) FS4's ARM ... the score never falls": u5s-dials-village-0,
   u5s-dials-village-1, u5s-town-1 (the first: 18 expected, 15 held; the cut of the ruler's rank is in the law-2 score).
   `tests/domain/voices/voicePlan.test.js` "a Critical seat counts as doubted, where no legitimacy flag says so": its
-  fixture dp-town-108 now carries a doubting flag; RULED: move the fixture to a made town that still meets the premise,
-  found by the corpus tool and named in the note; the premise is not loosened. Not found before the stop.
+  fixture dp-town-108 now carries a doubting flag; RULED: move the fixture to a made town that still meets the premise.
+  DONE at POWER LAW 2's last commit: the fixture is dp-town-405 (Tolerated 46; the first made town from dp-town-0 on
+  whose one seat card is Critical, doubted, not silent, with the doubted pool, and no flag doubting the seat;
+  dp-town-25 was tried and has a silent seat). Every assertion kept; green.
 - CASED (the chair's ruling of 17:10, point 3; POWER LAW 2's last commit): in `legitimacyDefenseReconcile.test.js`, "a
   seed with a place row whose word did not move re-derives equal from the final object too" (seven of the file's seeds:
   p6-thorp-0, p6-thorp-1, p6-village-0, p6-village-1, p6-village-4, p6-village-5, p6-town-5); green; a plant (the final
@@ -341,11 +343,9 @@ which holds none of this account's messages, starts here alone.
      hxd-metropolis-91 (merited on its birth's score; stored 43 after the cut, 53 before; the case asks a merited town
      to stand at Tolerated, 45, or above). `fortuneLawSafety.test.js` "(d) FS4's ARM ... the score never falls":
      u5s-dials-village-0 (expects 18, holds 15), u5s-dials-village-1, u5s-town-1.
-   - RULED, NOT DONE: `voicePlan.test.js` "a Critical seat counts as doubted, where no legitimacy flag says so": move
-     the fixture from dp-town-108 (a flag now doubts its seat) to a made town that still meets the premise, found by the
-     corpus tool and named in the note; the premise is not loosened.
+   - DONE at the last push: `voicePlan.test.js`'s fixture moved from dp-town-108 to dp-town-405 (the premise kept).
 5. CASED at the last push: the seed with a `place` row whose word did not move (see unit 4's section).
-6. THE ORDER OF WHAT IS LEFT: (a) the voicePlan fixture; (b) the sort of the four reds of 4; (c) done; (d) unit 4 of the start file, the base leaf (every governing name placed, "Town Mayor" by representation; a walker
+6. THE ORDER OF WHAT IS LEFT: (a) done; (b) the sort of the four reds of 4; (c) done; (d) unit 4 of the start file, the base leaf (every governing name placed, "Town Mayor" by representation; a walker
    over the making's names; the crisis leans among the open powers alone); (e) unit 5, the one call in `houseBacksOf`,
    after TOWN SECOND 5's reading sha (`da887fa8e6bb194df7d2d2b0c925864c6901c27a`, merged into this lane first; a
    meeting is a STOP). On the list to fix afterwards, measure first: the two writers that draw (above), the legacy
