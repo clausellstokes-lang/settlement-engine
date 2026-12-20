@@ -4,7 +4,10 @@ Seat: POP-UPS 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx
 of it is the start file (filed by the chair as `seats/SEAT-POP-UPS-1.txt`). Base:
 `423a5ad83139913a15e21a9d7e52449c5321759e` (the combined copy), checked clean at seating.
 
-## WHERE IT STANDS (written 20:06 UTC on 2026-12-20)
+## WHERE IT STANDS (written 20:14 UTC on 2026-12-20)
+
+POP-UPS 1 CLOSES HERE at its context line (COMMON point 11): M-ACT is read and recorded in the RESUME PLAN, nothing of it
+built; the next seat starts there.
 
 UNIT 0 (M-POP) pushed at `305d7028`. THE CHAIR'S RULING of 19:43 UTC (by message): the owner signed everything at 19:28:49
 UTC ("I pre-sign everything and sign everything now"), so a case that pins a pop-up's presence is re-aimed by the seat in
@@ -21,6 +24,47 @@ UNIT (2), FIRST PART, BUILT: Q14 (the bookmark's "Regenerate the narrative?") an
 edit?") are asked in the pressed line's place. Q1 (`GenerateWizard.jsx`, changed by `9c717e32`) WAITS FOR THE MERGE.
 
 ## RESUME PLAN (for a successor on another account)
+
+M-ACT, A NEW ORDER JOINED TO THIS LANE (the chair's messages of 19:57, 20:01 and 20:09 UTC on 2026-12-20; READ BY POP-UPS 1,
+NOTHING OF IT BUILT). The owner's words, 19:43:58 UTC (with a picture of a signed-out visitor's new town whose Actions read
+"Save to Library ?, Edit, How it was made, Sign in to forge again ?, Start over ?"): "Why is edit, start over, and forge
+again in the action those should be removed entirely"; 19:48:48 UTC: "And remove how it was made." THE CHAIR'S RULING:
+(1) out of a made town's Actions (`src/components/organic/DraftActions.jsx`), every visitor and tier, desk, tablet and
+phone, nothing in their place: "Edit" (the signed-out line that opens the sign-in), "Forge again" and "Sign in to forge
+again", "Start over", "How it was made", and "Change settings" (the chair's addition, strikeable). Stay: the save, Share,
+the purchase (switched off), the export. Exports nothing draws any more (ForgeAgain, NewDraft, SIGN_IN_TO_FORGE,
+CHANGE_SETTINGS and their hints) stay undrawn, listed for the cleanup list; no file deleted. (2) "How it was made"
+LEAVES EVERY PAGE (not moved: it leaves unit (3)'s list, so N5 is void): the made town's Actions; the Gallery visitor's
+line (`gallery/GalleryDetail.jsx`); the shared and players' pages (`OutputContainer.jsx`'s mount of
+`dossier/PublicSimulationBand.jsx`); `DossierActionBand`'s drawer if any live page draws it (the measure's reader found
+none: drawn only where not embedded, and the band stands only on the made draft, embedded). The drawer's files stay
+undrawn on the cleanup list. `tests/security/` is never written: if a case there goes red (`editPagePreview` line 114;
+`simulationRailReadsThePage`), STOP with the case and its output. (3) THE GAP, confirmed by the owner at about 19:58 UTC
+("Yes:" above the chair's line): the top bar's "Forge" (`nav/ArrowHeader.jsx`), pressed while a made town is shown on
+Forge, takes Start over's road (`GenerateWizard.jsx`, `requestExit('new')`), its question first wherever an unsaved town
+would be lost, signed in or out, the question's words letter for letter ("Leave this draft?", "This draft is not saved
+and will be lost.", "Discard and start new", Cancel) in unit (2)'s form (`InPlaceQuestion`). MEASURE FIRST in STATE that a
+signed-in maker's chosen settings survive this road; if not, STOP. Elsewhere the top bar's Forge does what it does
+today. (4) ORDER: now, (1) and (2)'s Gallery line in one commit pushed alone (DraftActions.jsx and GalleryDetail.jsx are
+free of `918bfb8d` and `9c717e32`); after the merge of the tip the chair names: (2)'s shared-page mount and (3), one
+commit (`ArrowHeader.jsx` with (3)). (5) TESTS: re-aims by the seat, each in its own commit, listed; a case pinning a
+line's presence re-aimed to its absence, every other assertion kept; a flow that pressed "Start over" or "Forge again"
+re-aimed to press the top bar's Forge. The chair's grep of readers at `423a5ad8`, a start not the whole list: e2e
+box-action-lines, change-settings-line, draft-actions-box, draft-bar-name-first, draft-share-line, draft-verbs-box,
+flow-a-generate-save-export, phone-horizontal-overflow, sharing-jump-field-phone, signin-one-container; tests
+components/createWorkflowRail, dossierRegenerateRefusal, draftActionsInTheBox, libraryDetailNoApplyRegenerate,
+pdfCureRoutes3, simulationDrawerPresentation; copy/wordsBuildC.pins; design/deepCraftKillList; lib/anonGenCounter;
+lint/bottomAnchoredChrome.walker, refusalNoticeCoverage.walker, presumedThings.widened.register.json;
+store/anonOneForgeADay; ui/a11yNavigationWiring, createModeAsksBeforeDiscard, draftForgeAgainSignedOut,
+galleryVisitorGuarantee, wizardBackOrigin, wizardOutputToolbar; build/paperEdge. `tests/ui/dossier.smoke.test.jsx` by name
+before each push. (6) Browser cases at 1440x900, 820x1180 and 390x844: the made town's Actions hold none of the six
+lines; the Gallery visitor's page and a shared page draw no "How it was made"; the top bar's Forge on a made town returns
+to the form (signed out: after the question). No pictures from the seat. (7) One line to the chair per push. Money (8)
+stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.js` is changed by `918bfb8d` too: settle it
+at the merge, every assertion of both kept.
+
+ORDER FOR A SUCCESSOR: M-ACT (1)+(2 Gallery) first (free now); then at the chair's merge sha: the plain merge, Q1, M-ACT (2
+shared mount)+(3), N2, N3; then N4, N6; then units (7), (5), (4), (6), (8) by the ruling of 19:43.
 
 NOW: unit (2)'s first part is pushed (`5125390a`: Q14, Q15); unit (3)'s N1 is pushed after it. OPEN IN UNIT (3), each read in
 the measure's table: N2 and N3 (the "?" tips, `organic/Devices.jsx:152`, `organic/ActionLine.jsx:126`: their placing is in
