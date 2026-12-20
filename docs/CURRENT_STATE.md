@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 217 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 225 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,7 +76,7 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 217 is 13 migrations ahead
+1. **Migration train.** Working-tree migration head 225 is 21 migrations ahead
    of the live-verified production head 204 (`supabase/applied-head.json`; the
    owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20, and
    204 on 2026-12-02: 204 is master's ledger-leak cure,
