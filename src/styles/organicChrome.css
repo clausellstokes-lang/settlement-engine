@@ -32,7 +32,8 @@
    2026-12-20) stands in a holder of its own, so the page's rule that leaves the first entry of a list unruled would leave
    every result unruled: the page's own hairline is drawn between results as the page draws it between entries. */
 .lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-entry:not(.lk-entry--crisis),
-.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-services-at > .lk-entry { border-top: 1px solid var(--_hairline); }
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-services-at > .lk-entry,
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-houses-at > .lk-entry { border-top: 1px solid var(--_hairline); }
 .lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-power-at { border-top: 1px solid var(--_hairline); }
 .lk-chrome-results .lk-chrome-more { margin: 0.6rem 0 0; }
 .lk-chrome-results .lk-chrome-none { color: var(--_ink-secondary); }

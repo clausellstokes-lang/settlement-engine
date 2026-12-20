@@ -9,12 +9,15 @@
  * a heading does); at least two kinds are read so. The case holds no figure of its
  * own: it compares the result with the page. (SB1): a service, a neighbour, a tie, a conflict, a resource chain. (SP): a
  * power, its row as the Power page's roster draws it (the hairline between powers is the row's own, `.lk-power-at`). Each kind
- * carries its presence control (the result found, the page's entry found).
+ * carries its presence control (the result found, the page's entry found). (S3): a house, its entry as the Institutions
+ * page's roll draws it (its holder `.lk-houses-at`); a person, as the People page draws it; and a person a reader's page
+ * draws by the name alone (the shared page, its town handed two such people), each found among the results.
  */
 import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
-import { makeSettlement, saveRecord, stillInit, seedOf, AUTH, settle } from './support/pageProof.js';
+import { makeSettlement, saveRecord, stillInit, seedOf, AUTH, settle, prepare } from './support/pageProof.js';
+import { CONFIGURED_URL } from '../playwright.config.js';
 
 const TREE = process.cwd();
 
@@ -42,7 +45,18 @@ const KINDS = [
     query: (t) => (t.powerStructure?.factions || []).map((p) => p?.faction || p?.name).find((n) => typeof n === 'string' && n) },
   { kind: 'resource', tab: 'Resources', page: '.lk-secfold:has(#resources-exploitation) .lk-secfold__body > .lk-entry', body: '.lk-entry__desc',
     query: (t) => { const ex = t.resourceAnalysis?.exploitation || {}; return [...(ex.unexploited || []), ...(ex.partiallyExploited || []), ...(ex.fullyExploited || [])].map((c) => c?.rawResource).find(Boolean); } },
+  // (S3) a word that finds more than one of each, so that the hairline between results is read for these kinds too
+  { kind: 'institution', tab: 'Institutions', page: '.lk-houses-page .lk-houses-at', body: '.lk-entry__desc',
+    query: (t) => mostShared((t.institutions || []).map((i) => i?.name)) },
+  { kind: 'npc', tab: 'NPCs', page: '.lk-people-page section.lk-people-person', body: '.lk-entry__lead',
+    query: (t) => mostShared((t.npcs || []).map((n) => n?.name)) },
 ];
+
+/** The first word that begins at least two of the names (a word of three letters or more), else the first name. */
+function mostShared(names) {
+  const words = names.filter((n) => typeof n === 'string').flatMap((n) => n.split(/\s+/).filter((w) => /^[A-Za-z]{3,}$/.test(w)));
+  return words.find((w) => names.filter((n) => typeof n === 'string' && n.split(/\s+/).includes(w)).length >= 2) || names.find(Boolean);
+}
 
 /** The computed look of one entry (its root `.lk-entry`), its holder's ground, and its place in its list. */
 function lookOf(root, { body, list }) {
@@ -52,10 +66,11 @@ function lookOf(root, { body, list }) {
   const side = (s) => `${e[`border${s}Width`]} ${e[`border${s}Style`]} ${e[`border${s}Color`]}`;
   const name = cs(entry.querySelector('.lk-entry__name'));
   const text = cs(entry.querySelector(body));
-  const holder = entry.parentElement?.classList.contains('lk-services-at') ? entry.parentElement : entry.closest('.lk-power-at');
+  const held = entry.parentElement?.classList;
+  const holder = held?.contains('lk-services-at') || held?.contains('lk-houses-at') ? entry.parentElement : entry.closest('.lk-power-at');
   const item = list === 'result' ? entry.closest('[data-search-object]') : (holder || entry);
   const prev = item.previousElementSibling;
-  const afterOne = list === 'result' ? !!prev?.matches('[data-search-object]') : !!prev?.matches('.lk-entry, .lk-services-at, .lk-power-at');
+  const afterOne = list === 'result' ? !!prev?.matches('[data-search-object]') : !!prev?.matches('.lk-entry, .lk-services-at, .lk-power-at, .lk-houses-at');
   // a power's hairline is its row's (`.lk-power-at`), the entry's own top border on every other kind
   const ruled = holder?.classList.contains('lk-power-at') ? cs(holder) : e;
   return {
@@ -106,7 +121,7 @@ for (const width of [1440, 390]) {
         // the hairline between entries: against an entry of the page that follows another entry of the same list
         const ruled = await entries.evaluateAll((els) => els.findIndex((el) => {
           const item = el.parentElement?.classList.contains('lk-services-at') ? el.parentElement : el;
-          return !!item.previousElementSibling?.matches('.lk-entry, .lk-services-at, .lk-power-at');
+          return !!item.previousElementSibling?.matches('.lk-entry, .lk-services-at, .lk-power-at, .lk-houses-at');
         }));
         expect(ruled, `${k.kind}: the page lists an entry after another`).toBeGreaterThanOrEqual(0);
         const same = await entries.nth(ruled).evaluate(lookOf, { body: k.body, list: 'page' });
@@ -116,5 +131,45 @@ for (const width of [1440, 390]) {
       await ctx.close();
     }
     expect(hairlines, 'the hairline between results is read for at least two kinds').toBeGreaterThanOrEqual(2);
+  });
+}
+
+/** (S3) A PERSON DRAWN BY THE NAME ALONE: the players' link (the shared page as the Gallery serves it), its town handed two
+ *  people who share a word, each by the name alone (as a closed card is sent); the word finds both, and the later one is read
+ *  against the later one on the People page (its hairline with it). */
+for (const width of [1440, 390]) {
+  test(`at ${width}: a person drawn by the name alone carries its page's look`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const phone = width < 600;
+    const town = await makeTown();
+    const word = mostShared((town.npcs || []).map((n) => n?.name));
+    const cut = (town.npcs || []).filter((n) => typeof n?.name === 'string' && n.name.split(/\s+/).includes(word)).slice(0, 2);
+    expect(cut.length, `two people share "${word}"`).toBe(2);
+    town.npcs = town.npcs.map((n) => (cut.includes(n) ? { id: n.id, name: n.name } : n));
+    const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
+    const page = await ctx.newPage();
+    await prepare(page, { server: 'configured' }, town, `search-name-alone@${width}`);
+    await page.goto(`${CONFIGURED_URL}/gallery/party-dunham`, { waitUntil: 'load', timeout: 45_000 });
+    await settle(page);
+    const field = page.getByRole('searchbox', { name: 'Search this dossier' });
+    await field.waitFor({ timeout: 30_000 });
+    await field.fill(word);
+    const results = page.locator('.lk-chrome-results');
+    await results.waitFor({ timeout: 30_000 });
+    const alone = results.locator('[data-search-object="npc"] > section.lk-people-person:not(:has(> .lk-fold))');
+    await expect(alone, `both found by "${word}", each by the name alone`).toHaveCount(2);
+    const found = alone.last();
+    const nameText = (await found.locator('.lk-entry__name').textContent()).trim();
+    const result = await found.evaluate(lookOf, { body: '.lk-entry__lead', list: 'result' });
+    await results.getByRole('button', { name: 'NPCs', exact: true }).first().click();
+    await expect(results).toHaveCount(0);
+    const entries = page.locator('.lk-people-page section.lk-people-person:not(:has(> .lk-fold))');
+    await expect(entries, 'the page draws both by the name alone').toHaveCount(2, { timeout: 30_000 });
+    const own = entries.filter({ has: page.locator('.lk-entry__name', { hasText: nameText }) });
+    await expect(own, `"${nameText}" on its page`).toHaveCount(1);
+    const onPage = await own.evaluate(lookOf, { body: '.lk-entry__lead', list: 'page' });
+    expect(result.afterOne && onPage.afterOne, 'each follows another of its list').toBe(true);
+    expect(result, 'ground, sides, the hairline and type').toEqual(onPage);
+    await ctx.close();
   });
 }

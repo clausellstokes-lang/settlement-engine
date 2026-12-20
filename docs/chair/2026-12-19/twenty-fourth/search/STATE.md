@@ -6,6 +6,33 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
+## SEARCH 5: WHERE IT STANDS (seated on the chair's word of 08:22 UTC on 2026-12-20; this note binds a successor first)
+
+SEARCH 5 succeeds SEARCH 4, SECURITY CLASS by its guarantee. Tip at seating `ccc767b31f70002b93cab3a3d08cb7950e000570`, read by name,
+equal. Its seating message is filed on the chair's record beside SEARCH 4's (`seats/`), and the chair's word of 08:22 UTC governs.
+
+- S3 BUILT (the look case's rest). `e2e/search-results-as-page.spec.js` gains the house (its holder `.lk-houses-at`), the person
+  (`section.lk-people-person`), each by a word that finds two or more of its kind, and the person drawn by the name alone (the
+  players' link on the configured server, its town handed two people by the name alone; the later one read against the later one
+  on the People page, its hairline with it). RED FIRST: the house's hairline between results (0px none on the result, 1px solid
+  on the page), at 1440 and 390. THE CURE: one selector in `src/styles/organicChrome.css` (the results' own hairline rule gains
+  `> .lk-houses-at > .lk-entry`, as it held `> .lk-services-at > .lk-entry`). 4 of 4 after. THE PLANT (the hairline between
+  found people taken out, one appended rule) reds the person at both widths and the person drawn by the name alone at both; the
+  sheet's sha256 equal after. `tests/ui/dossier.smoke.test.jsx` with the guarantee's file: 64 of 64.
+- THE FIRST PAINT: RAW BYTES EQUAL on the tip `ccc767b31`, on `e411cb4ce`'s parent and on this tree (index.html 8,210; the
+  render-blocking sheet 22,963; the entry's static closure 1,325,924 over 8 files). The compressed figures move alone, by hash
+  jitter: index.html gzip 3,164 / 3,163 / 3,162; the closure gzip 416,722 / 416,737 / 416,727 (the parent, the tip, this tree).
+  NAMED, NOT A STOP. The new selector lands in lazy sheets only. `VERIFY_DIST=1` on `tests/build/vendorPdfLazy.test.js` and
+  `tests/build/firstPaintNonJs.test.js`: the same 6 cases red on the tip's build and on this one (S4's guards, by name), 58 green.
+- THE PICTURES, old (the tip) beside new, the word "guild" (7 houses, 12 people), scale 2:
+  `pictures/s3-guild-{old,new}-{1440,390}.png`.
+- S5 measured, by message.
+
+### SEARCH 5's CHOICES, FOR STRIKING
+- The person drawn by the name alone is read on the players' link (the configured server), the one face of the case where a page
+  draws such a person; the maker's page is never handed one.
+- The house's hairline between results: the page's own hairline, drawn between found houses as the page draws it between houses.
+
 ## SEARCH 4: WHERE IT STANDS (seated 06:25 UTC on 2026-12-20; this note binds a successor first)
 
 SEARCH 4 succeeds SEARCH 3, SECURITY CLASS by its guarantee. Tip at seating `3947c10c7224b430b6e1dd98d73eca11c3666047` (the
@@ -65,11 +92,11 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
 - NOTED FOR THE ONE PASS: in this field the typed text and the temporary text share one ink, while on the Compendium, the
   Gallery, the Library and the Create page the typed text is the strong ink.
 
-## RESUME PLAN (SEARCH 4's, current at its latest push; it supersedes SEARCH 3's below)
+## RESUME PLAN (SEARCH 4's, current at SEARCH 5's latest push; it supersedes SEARCH 3's below)
 
 1. Read COMMON (five files on the chair's record), the two start files, the chair's file's AA entries naming SEARCH, the
    chair's rulings in this STATE, then this note. Stand at the lane's tip; `npm ci`.
-2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
+2. NEXT, IN ORDER: (i) the contrast: BUILT. (ii) S3: BUILT BY SEARCH 5 (its note above). WAS: S3, (SB2)'s rest: `e2e/search-results-as-page.spec.js` gains the house, the
    person and the person drawn by the name alone (`House`'s holder `.lk-houses-at`; a person's root `section.lk-people-person`),
    red first, a plant; the first paint before (`e411cb4ce`'s parent tree) and after (`npm run build`, then `VERIFY_DIST=1` on
    `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; a rise of RAW bytes is a STOP, a move of the
