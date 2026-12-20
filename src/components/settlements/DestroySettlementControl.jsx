@@ -50,9 +50,17 @@
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
-import { BODY, FS, SP, sans, swatch } from '../theme.js';
+import { BODY, BORDER, FS, SP, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { proseFontSize, chromeFontSize } from '../../design/proseScale.js';
+
+// THE HOUSE'S FIELD FORM (CARDS 2; the chair's word of 07:21 UTC, point (ii)): a ruled line to write on, as the Library's
+// search field is drawn (LIBRARY SHEET 1, L6). No ground, no box; no outline of its own, so the house's keyboard ring
+// (a11y.css, --sf-focus) is drawn while the field holds focus. 7 px above and the 1 px rule below keep the old box's height.
+const RULED_FIELD = {
+  padding: '7px 2px 6px', fontFamily: sans, fontSize: FS.sm, fontWeight: 400,
+  border: 0, borderBottom: `1px solid ${BORDER}`, background: 'transparent', boxSizing: 'border-box',
+};
 
 /**
  * The name the action will demand. Mirrors the helper's own resolution order so
@@ -108,7 +116,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
           onChange={e => setTyped(e.target.value)}
           aria-label="Type its exact name"
           placeholder={expected}
-          style={{ padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, fontWeight: 400, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
+          style={RULED_FIELD}
         />
         </div>
         <div style={{ flex: '1 1 180px', minWidth: 140, display: 'flex', flexDirection: 'column', gap: 2, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: BODY }}>
@@ -117,7 +125,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
           value={cause}
           onChange={e => setCause(e.target.value)}
           aria-label="Cause (optional)"
-          style={{ padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, fontWeight: 400, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
+          style={RULED_FIELD}
         />
         </div>
       </div>
