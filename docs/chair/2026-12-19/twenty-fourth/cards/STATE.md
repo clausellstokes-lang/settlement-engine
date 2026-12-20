@@ -482,3 +482,19 @@ the words keep their place; weight kept. One import line (`INK as OINK`, after `
   chips, not panels).
 - CHOICE, FOR STRIKING: the notice takes the second ink, not the gold; its bold weight is kept.
 - (d) IS DONE BUT FOR THE TWO MOVED TO (f). NEXT: (e).
+
+THE CHAIR'S ORDERS OF 08:55 UTC (AA-12 point 8 (e), read on the record at 09:40 UTC; FOR THE OWNER'S STRIKING): (1) the
+notice of unsaved changes stands right under the dark bar's torn edge, so ITS HAIRLINE MOVES FROM ITS HEAD TO ITS FOOT, the
+words keeping their place; that notice's form alone. (2) A PICTURE'S TWO HALVES ARE TAKEN ON ONE TOWN wherever they can be.
+
+(1) DONE (this push): `PendingChangesBar.jsx` `borderTop` -> `borderBottom` (the kit's hairline); padding
+`SP.sm + 1` above, `SP.sm` below (the old box's 1 px top border joins the padding; the hairline takes its bottom border's
+place). `tests/ui/pendingNoticeOnPaper.test.jsx`: no hairline at its head, the hairline at its foot, padding-top 9 px; red on
+the head's form, green after; PLANT: the hairline put back at the head reds it; taken out, sha256 equal. Cases by name: 13
+green. MEASURED on ONE town (Goldfeld; the old file in the tree when the page loaded, the new one hot-swapped into the same
+page): the lead's first letter at x 375, y 1230.11, old and new. PICTURE 8 RETAKEN that way:
+`pictures/8-pending-notice-1440-old-beside-new.png` (OLD the amber box of `968d89e14^`, NEW the hairline at the foot).
+
+(2) HOW: a scratch spec loads the page with the OLD file in the tree, shoots, copies the NEW file in, waits for the page's
+own hot swap (the computed style changes), and shoots the same clip on the same town. Pictures 9 and 10 are retaken so too
+where they were not one town already (10 was: the same seeded saves).

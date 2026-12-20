@@ -38,7 +38,11 @@ describe('the notice of unsaved changes is written on the paper', () => {
     expect(s.background || s.backgroundColor || '', 'no ground').toBe('');
     expect(s.borderLeft || '', 'no side bar').toBe('');
     expect(s.border || '', 'no box').toBe('');
-    expect(s.borderTop, 'the kit\'s hairline above').toMatch(/^1px solid/);
+    // MOVED (AA-12 point 8 (e), the chair's order of 08:55 UTC, for the owner's striking): this notice stands right under the
+    // dark bar's torn edge, so its hairline stands at its FOOT, not its head; the words keep their place.
+    expect(s.borderTop || '', 'no hairline at its head').toBe('');
+    expect(s.borderBottom, 'the kit\'s hairline at its foot').toMatch(/^1px solid/);
+    expect(s.paddingTop, 'the words keep their place (the old 1 px top border joins the padding)').toBe('9px');
     expect(s.paddingLeft, 'the words keep their place (the old 3 px bar stood in place of the left border, so SP.md + 3)').toBe('15px');
     const toRgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
     expect(lead.style.color, 'its lead in the second ink').toBe(toRgb(SECOND));
