@@ -103,10 +103,6 @@
   "count": 1,
   "reason": "live, to build: CARDS step 3 (c) to (e)"
  },
- "components/dossier/DossierNarrativeBanner.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/dossier/DossierSessionNotices.jsx": {
   "count": 2,
   "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"

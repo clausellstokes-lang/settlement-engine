@@ -498,3 +498,28 @@ page): the lead's first letter at x 375, y 1230.11, old and new. PICTURE 8 RETAK
 (2) HOW: a scratch spec loads the page with the OLD file in the tree, shoots, copies the NEW file in, waits for the page's
 own hot swap (the computed style changes), and shoots the same clip on the same town. Pictures 9 and 10 are retaken so too
 where they were not one town already (10 was: the same seeded saves).
+
+HOW (e) IS READ, each file read whole before it is touched (sent to the chair at about 09:45 UTC):
+- TO BUILD IN (e): `DossierNarrativeBanner.jsx` (aside), `MarketPricesSection.jsx:106` (aside, the crier's line),
+  `ChroniclePanel.jsx:321` (a record, the chronicle's entry card).
+- MOVED TO (f): `AiAnalystPanel.jsx` and `InterviewPanel.jsx` (they print credits: the cost line); `PipelineRail.jsx` (its
+  spine reads the public dossier's served record and names only the exports that page prints); `UnaffiliatesSection.jsx` (it
+  prints the covert half that readers' pages withhold).
+- NOT A CARD, NOT BUILT, FOR THE CHAIR'S WORD: `founders/ChairPlate.jsx` (a staff founder's 3 px ring on a row of the Hall's
+  ruled list, set so by CURES LOOK B 3 unit (60); it carries no message). `founders/ChairDrawer.jsx`'s 2 px gold edge is a
+  side drawer's edge (a pop-up that carries a consent line): to the pop-ups' measure.
+
+(e) THE NARRATIVE'S ASIDE (done, this push): `DossierNarrativeBanner.jsx` loses its violet ground and side bar; its prose
+(the thesis, or a tab's note) stands in the kit's Quotation (`blockquote.lk-quote`: indented 2rem, italic, no rule); the old
+bar's 3 px join the wrapper's left padding, so the eyebrow and its mark keep their place; the paragraphs keep their own
+inline size (the phone prose floor), ink and face. Words unchanged.
+- CASES: the pin (the file left `boxedPanels.base.json`, red first) and `tests/ui/narrativeAsideOnPaper.test.jsx` (red first:
+  no quotation); green after. PLANT: the side bar put back reds both; taken out, sha256 equal. Places' cases by name
+  (`guidanceLook`, `dossier.smoke`, `oneList.walker`, `proseNumerics`, `deepCraftKillList`, `contrast`): red only as on the
+  base file (run with the old file put back): `deepCraftKillList` borderRadius and boxShadow; `oneList.walker` 2 and
+  `proseNumerics` 3, RED ON THE BASE FILE TOO, not this lane's.
+- SIGNED BY THE SEAT (N-96): `deepCraftKillList` `rgbaLiterals` 115 -> 113 (the violet ground's and bar's two rgba lines).
+- WALKED on ONE town (Villavallis; a thesis set on the store's narrative layer by the dev seam, the old file hot-swapped for
+  the new in the same page). The prose's first letter: x 266.9 old, 298.9 new (the Quotation's 2rem). PICTURE:
+  `pictures/11-narrative-aside-1440-old-beside-new.png`.
+- CHOICE, FOR STRIKING: the eyebrow "Narrative Layer" and its mark stay outside the quotation, in their place.
