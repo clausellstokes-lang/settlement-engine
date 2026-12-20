@@ -6,6 +6,8 @@
  * server reads to cut a closed card;
  * the same for a quarrel it is party to; two renames in one Save; the hides are written first and awaited, the record after; a hides
  * write that fails refuses the Save, writes no record and keeps the working copy; an eye moved since the page opened is kept.
+ * THE SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS (the chair's rulings of 20:55,
+ * 21:02 and 21:13 UTC): the keys from the raw record, over every rename step of the working copy, on every press.
  */
 import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -164,19 +166,93 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     expect(shut.has(cardOf(row().settlement.powerStructure.factions.find((f) => nameOf(f) === 'Qx Bloc')))).toBe(true);
   });
 
-  /** @param {HTMLElement} container @param {string} power */
+  /** The refusal said in place: no eye written, no record written, the working copy kept. @param {HTMLElement} container @param {string} power */
   async function refused(container, power) {
     const page = container.querySelector('[data-town-page="powers"]');
-    await waitFor(() => expect(page.querySelector('[data-town-refusal="hidden_details"]')).not.toBeNull());
-    expect(page.querySelector('[data-town-refusal]').textContent).toBe(`Show the hidden details of ${power} before renaming it.`);
-    expect(order.calls).toEqual([]); // no eye write, no record
-    expect(useStore.getState()[TOWN_EDIT_KEY]?.steps?.length ?? 0).toBe(0); // no step taken
+    await waitFor(() => expect(page.querySelector('[data-town-refusal="shared_details"]')).not.toBeNull());
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe(`${power} cannot be renamed yet because of how its details are shared.`);
+    expect(order.calls).toEqual([]);
+    expect(useStore.getState()[TOWN_EDIT_KEY]?.steps?.length ?? 0).toBeGreaterThan(0);
   }
+  const idOf = (name) => CARD_KINDS.faction.idOf({ faction: name });
+  const press = (container) => fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
 
-  test.each(['members', 'goals', 'conflicts', 'description'])('a hide of the power\'s %s field refuses the Save in place: no step, no eye, no record', async (field) => {
+  test.each(['members', 'goals', 'conflicts', 'description', 'capture', 'zzLiteral'])('a writing of the power\'s %s field refuses the Save in place', async (field) => {
     const town = clone(MADE);
     const power = rivals(town)[0];
-    seat(town, writeShareVeil(null, [{ address: `field:faction:${CARD_KINDS.faction.idOf(power)}:${field}`, hidden: true }]));
+    seat(town, writeShareVeil(null, [{ address: `field:faction:${idOf(nameOf(power))}:${field}`, hidden: true }]));
+    const container = draw();
+    const before = JSON.stringify(row().settlement);
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await refused(container, nameOf(power));
+    expect(JSON.stringify(row().settlement)).toBe(before);
+  });
+
+  test.each(['stakes', 'description', 'hooks'])('a writing of the %s field of a quarrel the power is party to refuses the Save', async (field) => {
+    const town = clone(MADE);
+    const [power, other] = rivals(town);
+    const conflict = { parties: [nameOf(power), nameOf(other)], issue: 'the weir', description: 'A quarrel over the weir and its mill.' };
+    town.conflicts = [conflict];
+    seat(town, writeShareVeil(null, [{ address: `field:conflict:${CARD_KINDS.conflict.idOf(conflict)}:${field}`, hidden: true }]));
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await refused(container, nameOf(power));
+  });
+
+  test.each([
+    ['a shown card writing at the old id', (n) => `card:faction:${idOf(n)}`],
+    ['a shown field writing at the old id', (n) => `field:faction:${idOf(n)}:description`],
+    ['a shown card writing at the new id', () => `card:faction:${idOf('Qx Bloc')}`],
+    ['a shown field writing at the new id', () => `field:faction:${idOf('Qx Bloc')}:description`],
+  ])('%s refuses the Save', async (_why, at) => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, writeShareVeil(null, [{ address: at(nameOf(power)), hidden: false }]));
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await refused(container, nameOf(power));
+  });
+
+  test('a hide already at the new address does not refuse: the card hide is carried onto it and reads closed', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, writeShareVeil(null, [{ address: cardOf(power), hidden: true }, { address: `card:faction:${idOf('Qx Bloc')}`, hidden: true }]));
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await waitFor(() => expect(order.calls.some(([k]) => k === 'record')).toBe(true));
+    expect(closedCardAddresses(row().gallery_member_overrides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
+  });
+
+  test('the second press after a refusal refuses again, with nothing typed', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, writeShareVeil(null, [{ address: `field:faction:${idOf(nameOf(power))}:description`, hidden: true }]));
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await refused(container, nameOf(power));
+    press(container);
+    await act(async () => { await new Promise((r) => setTimeout(r, 100)); });
+    await refused(container, nameOf(power));
+  });
+
+  test('a two-step chain in one working copy (A to B, then B to C) refuses on the first step\'s writing', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, writeShareVeil(null, [{ address: `field:faction:${idOf(nameOf(power))}:goals`, hidden: true }]));
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qb Bloc']]);
+    await refused(container, nameOf(power));
+    await renameAndSave(container, [['Qb Bloc', 'Qc Bloc']]);
+    await act(async () => { await new Promise((r) => setTimeout(r, 100)); });
+    await refused(container, nameOf(power));
+    expect(useStore.getState()[TOWN_EDIT_KEY].steps.length).toBe(2);
+  });
+
+  test('a HIDDEN power holding a card hide and a field hide: refused on the field hide, nothing left behind', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    power.hidden = true;
+    seat(town, writeShareVeil(null, [{ address: cardOf(power), hidden: true }, { address: `field:faction:${idOf(nameOf(power))}:members`, hidden: true }]));
     const container = draw();
     const before = JSON.stringify(row());
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
@@ -184,24 +260,23 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     expect(JSON.stringify(row())).toBe(before);
   });
 
-  test('a field hide on a quarrel the power is party to (its id compound of the parties\' names) refuses the Save', async () => {
-    const town = clone(MADE);
-    const [power, other] = rivals(town);
-    const conflict = { parties: [nameOf(power), nameOf(other)], issue: 'the weir', description: 'A quarrel over the weir and its mill.' };
-    town.conflicts = [conflict];
-    seat(town, writeShareVeil(null, [{ address: `field:conflict:${CARD_KINDS.conflict.idOf(conflict)}:description`, hidden: true }]));
-    const container = draw();
-    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
-    await refused(container, nameOf(power));
-  });
-
-  test('a shown exception alone does not refuse (it falls back to the default, which hides more): the Save goes through', async () => {
+  test('A to B, then B to A, on a power with a card hide, SAVES; the hide reads closed at both addresses', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
-    seat(town, writeShareVeil(null, [{ address: `field:faction:${CARD_KINDS.faction.idOf(power)}:description`, hidden: false }]));
+    const A = nameOf(power);
+    seat(town, writeShareVeil(null, [{ address: cardOf(power), hidden: true }]));
     const container = draw();
-    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    order.failEye = true; // the first press takes its step and is refused at the eye: the step stays in the working copy
+    await renameAndSave(container, [[A, 'Qb Bloc']]);
+    const page = container.querySelector('[data-town-page="powers"]');
+    await waitFor(() => expect(page.querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
+    order.failEye = false;
+    order.calls.length = 0;
+    await renameAndSave(container, [['Qb Bloc', A]]);
     await waitFor(() => expect(order.calls.some(([k]) => k === 'record')).toBe(true));
-    expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === 'Qx Bloc')).toBe(true);
+    const shut = closedCardAddresses(row().gallery_member_overrides);
+    expect(shut.has(`card:faction:${idOf(A)}`)).toBe(true);
+    expect(shut.has(`card:faction:${idOf('Qb Bloc')}`)).toBe(true);
+    expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === A)).toBe(true);
   });
 });

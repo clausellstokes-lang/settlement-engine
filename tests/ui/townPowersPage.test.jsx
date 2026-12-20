@@ -101,11 +101,8 @@ describe('the Power tab\'s quill and the town\'s powers page', () => {
     expect(JSON.stringify(saved())).toBe(before);
     fireEvent.click(saveOf(container));
     await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
-    // RE-AIMED (the chair's ruling of 20:55 UTC; signed by the owner's word of 19:28 UTC): the Save asks the pure door first, nothing
-    // stored, so that no hide is left behind; then the one step. OLD: one watched call. NEW: the same one change, asked twice, and the
-    // record renamed once (below)
-    const CHANGE = { kind: 'rename-powers', renames: [['The Quiet Hand', 'The Still Hand'], ['Town Council', '  Burgh   Council ']] };
-    expect(watch.calls).toEqual([CHANGE, CHANGE]);
+    // RE-AIMED BACK (the chair's ruling of 21:13 UTC, point (C): the check runs after the step, no dry run): one watched call again
+    expect(watch.calls).toEqual([{ kind: 'rename-powers', renames: [['The Quiet Hand', 'The Still Hand'], ['Town Council', '  Burgh   Council ']] }]);
     const rows = saved().powerStructure.factions;
     expect(rows.map((f) => f.faction)).toEqual(['Merchant Council', 'Burgh Council', 'The Still Hand']);
     expect(rows[2].hidden).toBe(true);
