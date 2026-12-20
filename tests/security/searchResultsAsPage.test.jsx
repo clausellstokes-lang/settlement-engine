@@ -10,7 +10,8 @@
  * reader carries its presence control (results found, and the page drawing entries).
  * (SB1): services, neighbours, ties, conflicts, resource chains. (SP): the powers, each result against the Power page's own
  * rows (PowerTab.jsx :: PowerRow, the roster) for that reader, so a found power prints no share, number, member or word the
- * roster does not print for that reader. (SB2's houses and people are not here.)
+ * roster does not print for that reader. (SB2): the houses (InstitutionsTab.jsx :: House) and the people (NPCsTab.jsx ::
+ * Person), each result against its page's own entries for that reader.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
@@ -27,6 +28,8 @@ import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { RelationshipsTab, relationshipsEntriesOf } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
+import { InstitutionsTab } from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import { NPCsTab } from '../../src/components/new/tabs/NPCsTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import { enumerateDossierObjects, rankDossierObjects } from '../../src/domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
@@ -81,7 +84,7 @@ const READERS = {
   "the maker's player view": (t) => ({ record: recordWithRoleTitlesFollowed(t), publicDossier: false, playerView: true }),
 };
 const TOWN_ROWS = [['C', 'dp-town-36', 'C', 'dp-town-0'], ['V', 'dp-city-104', 'C', 'dp-city-1'], ['C', 'dp-village-0', 'C', 'dp-thorp-2']];
-const TABS = [{ id: 'services', label: 'Services' }, { id: 'relationships', label: 'Relationships' }, { id: 'resources', label: 'Resources' }, { id: 'power', label: 'Power' }];
+const TABS = [{ id: 'services', label: 'Services' }, { id: 'relationships', label: 'Relationships' }, { id: 'resources', label: 'Resources' }, { id: 'power', label: 'Power' }, { id: 'institutions', label: 'Institutions' }, { id: 'npcs', label: 'People' }];
 const STORE_EMPTY = { settlement: null, savedSettlements: [], campaigns: [], editMode: false };
 const texts = (root, selector) => [...root.querySelectorAll(selector)].map((el) => el.textContent);
 
@@ -136,6 +139,18 @@ const KINDS = {
     type: 'faction',
     queries: (rec) => (rec.powerStructure?.factions || []).map((p) => p?.faction || p?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
     page: (f) => { const { container, unmount } = render(<PowerTab powerStructure={f.record.powerStructure} settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const fold = container.querySelector('#power-roster')?.closest('.lk-secfold'); const t = fold ? texts(fold, '.lk-secfold__body > *') : []; unmount(); return t; },
+  },
+  // (SB2): a house found by its name, against the page's houses (the roll and the fabric's roll)
+  house: {
+    type: 'institution',
+    queries: (rec) => (rec.institutions || []).map((i) => i?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
+    page: (f) => { const { container, unmount } = render(<InstitutionsTab settlement={f.record} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-houses-at'); unmount(); return t; },
+  },
+  // (SB2): a person found by name, against the page's people
+  person: {
+    type: 'npc',
+    queries: (rec) => (rec.npcs || []).map((n) => n?.name).filter((n) => typeof n === 'string' && n).slice(0, 4),
+    page: (f) => { const { container, unmount } = render(<NPCsTab npcs={f.record.npcs} settlement={f.record} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-people-person'); unmount(); return t; },
   },
   resource: {
     queries: (rec) => {

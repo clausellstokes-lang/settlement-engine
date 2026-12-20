@@ -20,7 +20,7 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { galleryPayloadFor, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { useStore } from '../../src/store/index.js';
 import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
-import { NPCsTab } from '../../src/components/new/tabs/NPCsTab.jsx';
+import { NPCsTab, Person } from '../../src/components/new/tabs/NPCsTab.jsx';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import { NPCInlineCard } from '../../src/components/new/npcComponents.jsx';
@@ -195,11 +195,14 @@ describe('the live card reads the record its page is handed and nothing else, on
           act(() => { useStore.setState(STORE_EMPTY); });
           const found = render(<DossierSearchResults settlement={f.record} query={name} tabs={[{ id: 'npcs', label: 'People' }]} publicDossier={f.publicDossier} playerView={f.playerView} onOpenTab={() => {}} />);
           openAll(found.container);
-          const got = [...found.container.querySelectorAll('[data-search-object="npc"] > div')].find((e) => e.id && e.querySelector('button')?.textContent?.includes(name));
+          // RE-AIMED (SEARCH 3, (SB2); the owner's word of about 02:08 UTC on 2026-12-20, "Also it's showing boxed cards for search
+          // results which is against the brand of the dossier"): a found person is the People page's own entry, so the result is
+          // compared with that entry handed no town, as a reader's page hands it. The same equality and the same floor.
+          const got = [...found.container.querySelectorAll('[data-search-object="npc"] > section.lk-people-person')].find((e) => e.textContent.includes(name));
           const gotText = got ? got.textContent : null;
           found.unmount();
           if (gotText == null) continue;
-          const alone = render(<NPCInlineCard npc={npc} reader />);
+          const alone = render(<Person npc={npc} settlement={f.record} town={null} reader placeNames={null} />);
           openAll(alone.container);
           const want = alone.container.firstElementChild.textContent;
           alone.unmount();

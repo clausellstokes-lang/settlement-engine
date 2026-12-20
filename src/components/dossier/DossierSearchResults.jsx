@@ -34,8 +34,8 @@ import { derivePowerStrata } from '../../domain/dossier/powerStrata.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { computeChainSets } from '../new/tabHelpers.js';
 import { Ts } from '../new/tabConstants.js';
-import { NPCInlineCard } from '../new/npcComponents.jsx';
-import { InstitutionCard, institutionsWithServices } from '../new/tabs/InstitutionsTab.jsx';
+import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
+import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
@@ -43,15 +43,14 @@ import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
 import { LedgerCard, ledgerEntriesOf } from '../new/tabs/ResourcesTab.jsx';
-import { neighbourIdFor } from '../../domain/dossier/entityLinks.js';
+import { neighbourIdFor, entityIdFor } from '../../domain/dossier/entityLinks.js';
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
 
 /**
  * What a tab computes once per page and hands every card: the chain-status sets (Services and
- * Institutions), the chain depths (Services), the houses with their service rows
- * (Institutions), the history (the event card's still-relevant mark).
+ * Institutions), the chain depths (Services), the history (the event card's still-relevant mark).
  * @param {Record<string, any>} settlement
  */
 function renderContext(settlement) {
@@ -59,7 +58,6 @@ function renderContext(settlement) {
     settlement,
     sets: computeChainSets(settlement),
     chainDepth: serviceChainDepthMap(settlement),
-    houses: new Map(institutionsWithServices(settlement).map((house) => [house.inst, house])),
     history: settlement?.history || {},
   };
 }
@@ -71,7 +69,7 @@ function renderContext(settlement) {
  * @param {Record<string, any>} record  the record the dossier's pages are handed
  * @param {{ publicDossier: boolean, playerView: boolean }} viewer
  */
-function pageContext(record, { publicDossier, playerView }) {
+function pageContext(record, { publicDossier, playerView, canAuthor = false }) {
   const { roster } = derivePowerStrata(record);
   const noShare = noShareOf(roster, publicDossier || playerView);
   return {
@@ -82,7 +80,14 @@ function pageContext(record, { publicDossier, playerView }) {
     reader: publicDossier || playerView,
     ledger: ledgerEntriesOf(record),
     power: { rows: rosterRowsOf(roster, record, noShare), noShare },
+    houses: houseRollsOf(housesPageOf(record, { publicDossier, playerView, canAuthor })),
+    people: peoplePageOf(record?.npcs, record, { publicDossier, playerView }),
   };
+}
+
+/** The houses' page as its two rolls hand each house (the roll addressed, the fabric's not), with the context each is handed. */
+function houseRollsOf(page) {
+  return { ctx: page.ctx, rolls: [...rollOf(page.houses, true), ...rollOf(page.fabricRoll, false)] };
 }
 
 /** The page's own row of a found service: its category, its name and its house (a string row by its words). */
@@ -104,15 +109,25 @@ const pageConflictOf = (conflicts, found) => (conflicts || []).find((c) =>
  * `ui` is the result's own open state, for the cards whose tab holds that state for them.
  */
 const RENDERERS = Object.freeze({
+  // THE RESULTS WITHOUT BOXES (SB2): the People page's own entry (NPCsTab.jsx :: Person), found among the people the page
+  // draws for this reader and handed what the page hands it (peoplePageOf), under the page's own class.
   npc: {
-    Component: NPCInlineCard,
-    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader, settlement: ctx.reader ? null : ctx.settlement }), // AR-4: a reader's search; N-16: the page's own record on the owner's page
-  },
-  institution: {
-    Component: InstitutionCard,
+    Component: Person, page: 'lk-people-page',
     props: (o, ctx) => {
-      const house = ctx.houses.get(o.raw);
-      return house ? { ...house, sets: ctx.sets, settlement: ctx.settlement, audience: ctx.audience } : null; // SURVEY S-A-4: the page's audience, as the Institutions tab states it
+      const npc = ctx.page.people.groups.flatMap((g) => g.members).find((n) => entityIdFor('npc', n, n?.name) === o.id);
+      if (!npc) return null;
+      const { town, reader, names } = ctx.page.people;
+      return { npc, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
+    },
+  },
+  // THE RESULTS WITHOUT BOXES (SB2): the Institutions page's own entry (InstitutionsTab.jsx :: House), found among the
+  // houses its rolls hand for this reader and handed what the roll hands it (housesPageOf, rollOf), under the page's own
+  // class; no run's address (that address is the page's).
+  institution: {
+    Component: House, page: 'lk-houses-page',
+    props: (o, ctx) => {
+      const found = ctx.page.houses.rolls.find(({ entry }) => entityIdFor('institution', entry.inst) === o.id);
+      return found ? { entry: found.entry, ctx: ctx.page.houses.ctx, kind: found.kind, runAddress: null } : null;
     },
   },
   // THE RESULTS WITHOUT BOXES: the Services page's own entry, handed what that page hands a row its own search finds
@@ -252,7 +267,8 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     [enumeration, query, tabSignature],
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
-  const page = useMemo(() => pageContext(settlement, { publicDossier, playerView }), [settlement, publicDossier, playerView]);
+  const canAuthor = !!npcProps.canAuthorNpc; // the Institutions page is handed the same word (OutputContainer :: npcAuthoringAllowed)
+  const page = useMemo(() => pageContext(settlement, { publicDossier, playerView, canAuthor }), [settlement, publicDossier, playerView, canAuthor]);
   const ctx = { ...baseCtx, page, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
