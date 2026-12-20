@@ -868,3 +868,19 @@ lanes touch the People tab: keep both sides wherever they meet.
    foundersHallGrammar, legalLinkInk, organicHousesTowns, organicPeopleTowns, organicSamples, routeSheetFloors. None is this lane's; nothing was cured.
    The two stored pins of FIXES 7 (`createBasicCensus.expected.json`, `compendiumEntryCensus.base.json`) are on the owner's one list. FIXES 7 IS DONE.
 
+## UNIT FIXES 7, THE SEARCH FIELDS' EXAMPLE WORDS (the owner's word of about 05:29 UTC on 2026-12-20; the chair's order of 05:35 UTC)
+
+MEASURED FIRST. (m1) (G) THE GALLERY'S SETTLEMENTS SEARCH: STOPPED, NOT BUILT. The site calls `fetchPublicGalleryViaRpc` (`src/lib/gallery.js`) -> `list_gallery_dossiers`
+(`supabase/migrations/147_...sql` lines 260 to 268, read only): the typed phrase, whole, matches `name`, `gallery_description` or any one of `gallery_tags` by
+`ilike '%phrase%'`. A comma does not part words, so "frontier, high magic" is ONE phrase and matches nothing that is not so written; each half alone could. "high magic"
+CAN match: the default tags (`suggestedTagsFor`, `src/lib/galleryListingFacts.js`) include `${magicLevel} magic`. "frontier" CANNOT by any default tag (tier, terrain, magic,
+culture, government, first resource hold no such word); only a maker's own tag or words could carry it. WORDS IT CAN MATCH: "village", "town", "city" (the tier tag), "high magic",
+"low magic". Suggested temporary text, for the chair's word: "e.g. village, high magic". Nothing of the Gallery's page was changed.
+(m2) (C1): "blacksmith" and "plague" each find at least one entry through `matchCompendium` over `compendiumGlobalSearchIndex()` (held by the new case, with a made-up word as the plant that finds none).
+(m3) (C2): in every section that draws a field the first printed entry exists (institutions: Subsistence farming; economy: Subsistence; powers: Merchant Republic; magic-and-religion: Alignment; stress: Under Siege;
+calamity: Great Flood; neighbours: Trade Partner; living-world: Food security; operations: Apply an event; a-z: Add a settlement to a campaign); the Custom content section draws no search field. So no section goes without.
+(m4) the ink: both sheets draw `::placeholder` in `--oc-ink-secondary` (#6B5340) at opacity 1: on the page's paper `#FBF5E6` that is 6.57 to 1, over the text floor (4.5; `tests/design/contrast.test.js` green). NO STYLE LINE CHANGED; a case pins the two rules.
+BUILT: (C1) `CompendiumGlobalSearch.jsx` placeholder "e.g. blacksmith, plague" (exported constant); (C2) `CompendiumPanel.jsx` the section field's placeholder is "e.g. " and the text of the first `.cx-name` of the drawn page (read after it is drawn, only while the field is empty).
+Cases: `tests/ui/compendiumSearchExamples.test.jsx` (5; two sections for C2); the 31 files of the Compendium's cases, siteGrammarSheet and contrast: green; no stored list moved.
+PICTURES, old beside new, 390 by 844 and 1440 by 900, scale 2, the Compendium's hub and a section (Powers), fields empty: `pictures/fixes7/search/` (`hub-*`, `section-*`, `-old`/`-new`). The Gallery's: none (not built).
+
