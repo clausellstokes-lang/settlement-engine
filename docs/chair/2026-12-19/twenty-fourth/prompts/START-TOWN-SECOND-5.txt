@@ -1,0 +1,319 @@
+START FILE OF TOWN SECOND 5, a builder's seat of the twenty-fourth chair on the town editor's lane
+(`lane/town-second-2026-12-20`): the edit page of who an institution backs redrawn with sliders, as a maker's push on
+a base that changes with the situation; the reading of support re-shaped; the feed by which a push moves influence;
+the ruler's place and legitimacy in the feed; the projection. The owner's words stand in it letter for letter. THE
+SEATING MESSAGE GOVERNS WHERE THE TWO DIFFER, and names what is newer than this file (BY POINTER from the seating
+message after the words that open it; written 14:33 UTC on 2026-12-20)
+
+YOU SUCCEED TOWN SECOND 4, which closed at its context line; your lane's tip
+`1fd415e073a80ff941e3089d3186f7af121e3dc7` holds its last pushes. By `START-SUCCESSOR.txt` the chain is yours. THE
+LANE'S FIRST START FILE is `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on the chair's
+record: read it whole. The lane's STATE (`docs/chair/2026-12-19/twenty-fourth/town-second/STATE.md` on your lane)
+binds you: its RESUME PLAN first, then its STEP 6 whole (WHO AN INSTITUTION BACKS as built, with the merge rule letter
+for letter). The seating messages of TOWN SECOND 2, 3 and 4 are filed on the chair's record at
+`docs/chair/2026-12-19/twenty-fourth/seats/SEAT-TOWN-SECOND-2.txt`, `SEAT-TOWN-SECOND-3.txt` and
+`SEAT-TOWN-SECOND-4.txt`: R1 to R7 bind you letter for letter. NEWER THAN ALL OF THEM, AND BINDING: this chair's file
+(`docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on the chair's record): AA-7 point 5 (g) (the
+owner's first words on who an institution backs, letter for letter), AA-9 (its points 3, 5 and 6), AA-11 point 4,
+AA-12 point 4 (THE RULE: before a cure is ruled on a value, every reader of that value is read), AA-13 point 7, every
+later entry that names TOWN SECOND; and THE CHAIR'S WORD OF THIS SEATING, which is this message and is newer than
+every file wherever they differ. WHAT THE CHAIR HAS READ, WHOLE, AND EACH STANDS: every source commit of the lane
+through its tip, the build of who an institution backs among them (`aa20bef49ff5f23f8dc22dafc277847d21ec5afe`,
+`2d2d543e8c5c8b78b12ba02e1064c6417db9c3d2`, `1fd415e073a80ff941e3089d3186f7af121e3dc7`). The lane at that tip is NAMED
+for today's last merge.
+
+THE OWNER HAS SEEN THAT PAGE AND REDRAWN IT, AND HAS THEN SHAPED THE DESIGN WITH THE CHAIR THROUGH THE AFTERNOON. THE
+OWNER'S MESSAGES OF 2026-12-20 THAT ORDER IT, each letter for letter (the percent sign spelled out as the record's
+guard asks).
+
+(ONE, about 13:14 UTC) "So here's what we're going to do. The edit page for the institution is going to take a very
+similar format to the other edit pages. What the edit page only allows to change who the institution backs amongst the
+political powers (which can be multiple) with sliders for each if multiple that cumulatively add up to 100 percent. As
+in of the total influence by that institution, how much is allocated to each backed power. In fact I would go as far
+as to say that every power is listed by default and anything over 0 percent gets backed and anything 0 is not backed.
+There should also be a projection that says if anything is changed at all amongst the power situation because of
+this." (TWO, 13:24 UTC, the owner choosing the larger of the two projections the chair had laid out, by quoting the
+chair's own line under the word "This:") "Large: backing feeds the powers' strength. Then a slider can change who
+leads, and the projection means it. It touches how every town is reckoned, so it is a careful build and yours to
+order." (THREE, 13:28 UTC, correcting the chair's line) "It doesn't necessarily change who leads but it changes who
+has the most influence. Read how we have powers and legitimacy side by side to remember that who leads is related but
+separate to who rules. Abd all things related in the repository to the power section for context" (FOUR, 13:39 UTC) "I
+also think that if the disparity between the ruling power and its actual ranking is too vast it begins to affect
+legitimacy as well. Just see if that's already in there and if not, add it in." (FIVE, 13:42 UTC, after the chair had
+proposed a threshold, which this strikes) "It gradually has a penalty as soon as it's not the top with appropriate
+increasing severity the more it loses ranking." (SIX, 13:42 UTC, to the chair's line that it could also hold at a
+town's making and would then move the stored towns the owner signs) "And yes to town's creation as well."
+
+(SEVEN, 13:45 UTC; this one is POWER LAW 1's to carry out) "Make 100-10000 settlements of varying tiers to adjust the
+calculations to reasonable and appropriate after these amendments to creation." (EIGHT, 13:49 UTC) "And remember that
+some powers that an institution may back up are conditional or temporary. Such as during a plague how that would boost
+some supper to religious authorities and thd likes while that crises is up. In the case of town creation with a
+monarchy, all institutions are to give some form of support to the ruling power it no matter how meager or variable,
+whereas a democracy institutions give to those who represent them better. What do you think and how would you refine
+and expand to be exhaustive with our system?" (NINE, 14:01 UTC, striking the chair's line that a maker's sliders are
+final for the institution, which the owner quotes first) "I would say that there will always be a base that changes
+with the situation. The sliders influence but not necessarily remain final for the base. As in a change in sliders can
+still be impacted by the next crises or change in government. What are your thoughts?" (TEN, 14:10 UTC) "And, as we
+said before, only those institutions that are operating can contribute influence" (ELEVEN, 14:18 UTC) "Or they
+contribute in a greatly diminished form"
+
+AND THE OWNER'S WORD OF ABOUT 18:53 UTC ON 2026-12-18, AT WHICH THE TENTH POINTS (it stands in the twenty-third
+chair's file, `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`, entry Z-9 point 7): "And those
+institutions as well as all institutions only have economic and political influence contributions when in operation.
+So even if you have an institution, if it's in siege or isolated then that institution is either contributing nothing
+or in appropriately diminished form. If trade dependent and without self sufficiency in settlement".
+
+AND THE OWNER'S STEER OF ABOUT 12:52 UTC, which binds every line you write: "So you've added a lot of things but
+necessarily requested. That also goes against the quiet and simplicity of tve design." SO NOTHING IS ADDED THAT IS NOT
+IN THE OWNER'S WORDS ABOVE: no hint, no helper line, no number field, no label beyond the powers' names and their
+shares, no new control. A choice of your own that the page seems to want goes on a LIST in STATE (CHOICES NOT BUILT)
+for the owner, and is not built.
+
+HOW THE CHAIR READ THE POWER SECTION AND SAID IT BACK TO THE OWNER (13:33 UTC). Three things stand side by side on the
+Power page and are separate. INFLUENCE: each power's share of a hundred (`powerStructure.factions[].power`, the
+declared unit of `src/domain/factionPowerShare.js`) and the word read from it by the one ladder
+(`src/domain/factions/powerBands.js`: `powerLabelOf`, then `keepOneDominant`). WHO RULES: the power that holds the
+seat (`governingFactionOf`, and the holder under the seat law); it can hold the seat with less influence than a rival,
+and the page already says so (`outrankingRivalOf`, `deciderOf`, `crisisNoteFor` of
+`src/domain/dossier/powerStrata.js`). LEGITIMACY: the town's verdict on its ruler (`publicLegitimacy`: a score and its
+word, worked out from how the town fares); it lifted or cut the ruler's share at the town's making and never hands the
+seat over. The seat changes hands only by a transfer (`src/domain/rulingPower.js`). AND WHAT THE CHAIR FOUND ON THE
+OWNER'S FOURTH MESSAGE (told to the owner at 13:41 UTC): IT IS NOT IN THE CODE. Public legitimacy is worked out from
+how the town fares alone, and the ruler's place among the powers does not touch it. What stands today is the other
+direction (the band's multiplier on the ruler's share at a town's making), the outranked-seat fact
+(`src/domain/facts/seatOutranked.js`), which moves words and no score, and the risk to the seat, which reads the gap.
+So it is added: at a town's making by POWER LAW 1 (BESIDE YOU), and where a maker's sliders move influence by you,
+(E5) below, BY THE SAME ONE RULE. READ THOSE FILES, the Power page (`src/components/new/tabs/PowerTab.jsx`,
+`powerView.js`, `power/PowerStrata.jsx`) and `src/generators/factionDynamics.js` from its head through
+`applyLegitimacyMultipliers`, BEFORE YOUR MEASURE.
+
+THE DESIGN AS THE CHAIR SAID IT BACK TO THE OWNER (each point FOR STRIKING by the owner). IN ONE PARAGRAPH: an
+institution's support is read FRESH EACH TIME, in four layers: its nature (the catalogue's row, as today); the form of
+rule; the crises standing now; and the maker's push. The first three are THE BASE: it changes with the situation and
+is never stored. The fourth is THE PUSH: the maker's, stored, and it rides on the base. The split a page shows and a
+reader reads is always base now plus push. So when a crisis comes or the form of rule changes, the base moves and the
+push rides on it; when the crisis ends the numbers come back to the point; a power a maker set to nought can come back
+while a crisis leans to it. No label says which part is the crisis's. POWER LAW 1 (BESIDE YOU) builds the second and
+third layers as a leaf and lays them into the base by ONE call of its own in `houseBacksOf`; until that call is merged
+the base is the first layer alone, exactly as the function reads today. YOU build: the base's own reading and the push
+in `houseBacksOf`, the stored push, the step, the page with its sliders, the feed that moves influence, the
+projection.
+
+(A) THE PAGE keeps the frame it has: the adding pages' frame; the house's shown name as its heading; the section
+"Backs"; Save and Cancel the bookmark's; the leave question once; "As recorded" where the house holds a maker's
+record. On it EVERY POWER OF THE TOWN'S ROSTER THAT THE PAGE MAY NAME stands on one ruled line, in the order the page
+has today: its name, ONE SLIDER, and its share as a whole number, in the form the site already prints a share of a
+hundred. The rule of STEP 6 stands unchanged and is not restated here: a power the page may not name is never listed.
+The pressed blots leave: the slider is the one control. A share above nought backs; a share of nought does not.
+Nothing is typed.
+
+(B) THE BASE, THE PUSH AND THE SLIDERS' RULE. WHOLE POINTS OF A HUNDRED (no steps of 5; nothing is typed). THE BASE
+POINTS of a house: the base's shares over the powers the page lists, scaled to one hundred and made whole by the
+largest remainder (ties by the page's order). A house that answers to the ruling power at no weight has that power at
+one hundred. THE PUSH: for each listed power a whole number of points, above or below nought, adding up to nought over
+the house. THE SPLIT, shown and read: each listed power's base points plus its push, held at nought or above, then
+brought to one hundred by the largest remainder. So a push that cannot be met in full is met as far as it goes, and is
+met in full again when the base allows it. THE PAGE OPENS WITH THE SPLIT AS IT IS READ NOW. Move one slider, and THE
+OTHERS THAT STAND ABOVE NOUGHT give way or take up IN PROPORTION to their own shares, made whole by the largest
+remainder (then the page's order), so that the sum stays one hundred. A power at nought never moves by itself. Where
+no other power stands above nought, the one that holds the hundred cannot be lowered by itself: it gives way when
+another is raised. THE SUM IS ALWAYS ONE HUNDRED: there is no state in which a house backs no one by the maker's hand.
+The slider is THE SITE'S OWN where it has one (your measure says which, and you invent no second), a native range
+control underneath, moved by the arrow keys a point at a time, its spoken name the power's name and its spoken value
+the share. NOTHING IS WRITTEN until the maker moves a slider and saves.
+
+(C) THE STEP (`set-backs` of `src/domain/townEdit/houseBacks.js`) carries the split the maker set: each listed power
+with its whole share, adding up to one hundred. It works out THE PUSH as that split less the base points AS THE BASE
+STANDS AT THAT SAVE, and stores the push and nothing else: the base is never stored. A split equal to the base stores
+NO push: the house then reads by the town's own reckoning, as a house no maker touched. It refuses, by the code it has
+for a bad change, a share that is not a whole number from nought to one hundred and a split that does not add up to
+one hundred; every refusal it has today stands unchanged, the one of STEP 6 above all. THE STORED LINE carries each
+pushed power's name with its points in the smallest form that every reader of the line still reads, and a power whose
+push is nought is not written. AN OLD LINE (names alone: every record made before you, and what the two old inline
+editors write) IS READ AS TODAY, an equal split with no base under it, until that house is next saved through the
+page; then it holds a push like any other. A power's new name keeps its push with it (the rename's own road re-keys
+the line: your measure reads it).
+
+(D) THE READING (`houseBacksOf` of `src/domain/dossier/powerSupport.js`), RE-SHAPED INTO A BASE AND A PUSH: THIS IS
+YOUR FIRST UNIT, PUSHED EARLY AND ALONE, because POWER LAW 1 waits for its sha. What the function works out today for
+a house no maker touched becomes THE BASE, read by one exported reading of its own (the base of a house over the
+powers, every push set aside); a maker's push is then laid on it as (B) says; an old line reads as today. FOR A TOWN
+THAT HOLDS NO PUSH THE WHOLE READING IS EQUAL TO THE BYTE WITH THE LANE'S TIP: that is a case, proved with a plant.
+NOTHING ELSE of that function changes, and above all not the lines the chair ruled at 11:19 UTC (by message). The
+dossier's own "Backs" line and the Power page's "Backed by" lists follow by themselves, strongest share first as that
+function already sorts; NO SHARE IS PRINTED on them.
+
+HOW FAR A HOUSE WORKS (the owner's tenth and eleventh messages, and the word of 18 December they point at) IS ONE RULE
+THAT IS ALREADY BUILT, AND YOU WRITE NO SECOND: `workingOf` and `conditionsOf` of
+`src/domain/townEdit/weightWorking.js` with the settings of `WEIGHT_SETTINGS` (whole, a half, or not at all; only a
+house that depends on trade and is not supplied by its own town is stopped or halved; a house that is not live counts
+for nothing). POWER LAW 1 wraps exactly that in ONE small leaf (THE STATE LEAF: a house and its town in, its factor
+out) and pushes it first with its place leaf; the chair names that sha to you; you merge it (plain, no squash; a
+meeting is a STOP) and your reading and your feed scale A HOUSE'S WEIGHT by that factor and by nothing else. A house's
+SPLIT is the same however far it works. A house whose factor is nought backs no one while that lasts: the reading
+answers for it as it answers today for a house that backs no one, and its push is kept and counts again when it works
+again. Your measure says what the Backs line and the Backed-by lists then draw; no new word is printed for it; where a
+page would then print something untrue or empty, say so and the chair rules.
+
+(E) THE FEED: A MAKER'S PUSH MOVES INFLUENCE. This is the owner's "large", as the owner corrected it.
+
+(E1) WHAT MOVES: the share of each power the page lists, and the word read from it (the one ladder's two functions, in
+the birth's own order; you write no second ladder). WHAT NEVER MOVES BY IT: the seat (who governs, the holder, the
+form of rule); a person's place; a tie of the web; any stored sentence; the roster's stored order; the share of a
+power the page does not list. PUBLIC LEGITIMACY moves by (E5) alone.
+
+(E2) ONLY A MAKER'S PUSH FEEDS. The base feeds nothing: not the catalogue's row (the owner's word of 2026-11-02, held
+in the head of `powerSupport.js`: it must not end up "redundant or a double counting"), and not the layers of rule and
+of crisis either: a crisis already moves influence ONCE, by the simulator's own functions, at a town's making and in
+today's crisis steps, and the base's lean in a crisis is A READING ALONE (the chair's ruling in advance; POWER LAW 1
+measures whether today's crisis steps do move the shares, and if they do not the chair rules again). So a town no
+maker has pushed keeps every share exactly as it was made, and no golden, no snapshot and no stored figure of such a
+town moves by your work.
+
+(E3) THE RULE, proposed by the chair; your measure tests it and may answer with a better one. Read the town's support
+twice through the one reading: THE BASE AS IT NOW STANDS (every push set aside) and THE SPLIT WITH THE PUSHES. For
+each power the page lists, take its part of all the support the listed powers hold, in points of a hundred (the
+balance ledger's own sum: a share times its house's weight, the weight scaled by the state leaf's factor), under each
+reading. A power's SHIFT is its part with the pushes less its part without, times ONE NAMED CONSTANT (the coupling:
+one whole, so that a house's part of the town's support moves point for point; the owner may say softer or stronger,
+and then that one constant changes and nothing else). THE SHARES ARE: the share each listed power would hold with no
+shift, plus its shift, held at nought or above, and brought back by the largest remainder (the roster's own
+renormaliser's rule) to the total the listed powers held before. THE SHIFT EACH POWER CARRIES IS KEPT AS A WHOLE
+NUMBER ON THE RECORD (you propose the place: one that every road that copies, renames, imports, restores or serves a
+town already carries), so that the next reckoning starts from the share less the shift it carries: the same push saved
+twice changes nothing; every push taken back returns every share to what it was, to the point; and whatever else has
+moved a share in between is kept.
+
+(E4) WHERE IT RUNS. In the `set-backs` step at Save; AND AGAIN, FROM THE SAME ONE FUNCTION, IN EVERY LATER STEP OF THE
+EDIT PAGES THAT CHANGES THE HOUSES, THE POWERS OR THE CRISES OF A TOWN THAT HOLDS A PUSH (the adding and the removing
+of an institution, the adding and the lifting of a crisis: your measure lists them all), because the base moves under
+a push when a crisis comes or a house stops working, and the shift must follow it. THE SEAM OF WEIGHT
+(`weightSeam.js`) lays the powers again from the simulator's own figures after such a step: the feed is laid AFTER it,
+once, from the shares less the shift they carry, so that neither counts twice. In a town that holds no push that
+function does nothing and the step's result is equal to the byte with today's. All of it in the edit pages' own lazy
+part; nothing of it enters the first paint; no page of a reader and no server function runs it.
+
+(E5) THE RULER'S PLACE AND LEGITIMACY (the owner's fourth, fifth and sixth messages). THE RULE IS ONE, AND ITS LEAF IS
+NOT YOURS: the power that rules has a PLACE among the powers that stand openly, by share, strongest first; first costs
+nothing; each place lost costs more than the last; a near tie keeps the place. The table and the near tie are the
+leaf's own named constants (as the chair told the owner after its first corpus: second 3 points of legitimacy, third
+6, fourth 10, fifth 15, sixth or lower 21, a near tie within 3 points; POWER LAW 1's corpus may move them): you write
+no number of it, no second table and no second reading of who stands openly. YOU MERGE THE LEAF'S SHA (the same push
+as the state leaf) BEFORE YOUR FEED and you call it. IN THE FEED: when the shares have moved, the leaf reads the
+ruler's place as it was and as it now is; legitimacy moves by the difference of the two cuts (a place lost costs the
+table's difference; a place regained gives it back, to the point); a change that leaves the ruler's place as it was
+moves no legitimacy. The score is held from nought to a hundred and read through the one band table
+(`src/data/bandLadders.js`, by the domain's own re-bander where one fits: your measure says which), so its word, its
+multipliers and its flags follow by that table and no second one. WHAT THE FEED HAS MOVED OF LEGITIMACY IS KEPT AS A
+WHOLE NUMBER ON THE RECORD beside the shifts, so that every push taken back returns the score to the point. EVERY MARK
+A TOWN'S MAKING WRITES FROM THE BAND (on the governing row and elsewhere: your measure lists them) IS KEPT TRUE OF THE
+NEW BAND, by the making's own functions where they can be called without making the town again; where they cannot,
+that is a STOP. THE SHARES ARE NOT MULTIPLIED AGAIN by the new band: there is no loop. Where the leaf answers that the
+ruler has no place it may read, no legitimacy moves.
+
+(F) THE PROJECTION. Drawn where and as the other edit pages draw "What changes", from the pending step, pure, nothing
+stored, nothing sent. IT IS A DIFFERENCE OF THE POWER PAGE'S OWN READINGS: each line compares what the Power page's
+own helper answers for the town as it stands and for the town as the step would leave it; you write no second
+reckoning of power, so the projection can never disagree with the page. A FINITE set of typed phrases under the lane's
+copy law, each FOR STRIKING, and ONLY WHAT CHANGES IS PRINTED: (1) for each listed power whose share changes, its
+name, its share before and after in the roster's own form, and its word where the word changes; (2) who has the most
+influence, where that changes; (3) who contests the seat, where that changes (the page's own words: contends, could
+contend, no longer contends); (4) the word of the risk to the seat, where the page prints one and it changes; (5)
+which rival outranks the ruler, where the page says the decisions are made elsewhere and that changes; (6) public
+legitimacy, where its score moves: that it rises or that it falls, and its word where the word changes; (7) where
+nothing at all changes, ONE line that says so. IT NEVER SAYS the seat changes hands (it does not), never a figure the
+Power page prints nowhere. THE WORDS ARE THE OWNER'S DISTINCTION: "influence" for the share, "the seat" or "rules" for
+who governs; never "leads". By default it names only powers the page lists; where that would make a line untrue, say
+so in your measure BY MESSAGE and the chair rules. Plain British words; the house by its shown name, a power by its
+name. Propose the exact phrases in your measure.
+
+(G) DESK AND TABLET ONLY, as today. The gate on the quill stays exactly as it is. A town marked canon is refused by
+the door, as today. The page is offered for a live house, as today; a house that is live and stopped by a crisis keeps
+its page.
+
+(H) THE RULE OF WEIGHT IS ALREADY A READER OF WHOM A HOUSE BACKS, AND IT IS IN YOUR FOLDER.
+`src/domain/townEdit/townWeight.js` reads the catalogue's rows directly (`backingRowFor`: the slices a closed road
+takes from the powers, and where a too-big house's weight goes, by `leadOf`), in the making
+(`src/generators/weightPass.js`) and in the seam. It knows no maker's line, no push and no layer of the base. So where
+a maker has pushed a house, that reader would still take a closed road's loss from the power the catalogue names.
+MEASURE IT (message two, (l)) AND PROPOSE; CHANGE NOTHING IN `townWeight.js`, `weightWorking.js`, `weightSizes.js` OR
+`weightSeam.js` BEFORE THE CHAIR'S RULING.
+
+YOUR WORK, UNIT S. (S1) THE MEASURE, IN TWO MESSAGES TO THE CHAIR, NOTHING OF (E) OR (F) BUILT BEFORE THE CHAIR'S
+RULING. MESSAGE ONE, the line, the reading and the page: (a) every reader and writer of a maker's backs line AS A
+VALUE: its format and parser in `src/domain/userEditLines.js`; `houseBacksOf` and its neighbours; the road by which a
+power's new name reaches a maker's line; the two old inline editors; the walk of the edit records; import, restore,
+copy, undo; the printed dossier; any server function that reads the line: for each, what it does with a line that
+carries a push and with one that carries names alone. WHERE THIS TOUCHES WHAT A SHARED COPY OR A PLAYER'S PAGE IS SENT
+IT GOES BY MESSAGE ALONE; in STATE the one line "S1 measured, by message". (b) The stored form you propose for a push.
+(c) The site's own slider, by file and line, or that it has none. (d) How the other edit pages draw "What changes",
+and from what. (d2) How you cut `houseBacksOf` into a base and a push with the least change, and the proof that a town
+with no push reads equal to the byte. AFTER MESSAGE ONE, GO ON WITH UNITS 1 TO 3 OF (S2) IN THE SAME TURN unless it
+found a STOP.
+
+MESSAGE TWO, the feed, as soon as you have it: (e) EVERY READER OF A POWER'S SHARE AND OF ITS WORD, by file, in three
+kinds: read when a page is drawn (follows by itself); written into the record at the town's making from the shares or
+their order (a stored sentence or mark that a moved share could contradict: which, and on how many of a sample of
+towns); read by the lazy parts of the living world. (f) Every writer of a share after the town's making (the seam of
+weight among them), what each keeps true (the total, the word, the order), and THE ONE PLACE from which the feed is
+laid again after each. (g) How a step of the edit pages changes the record itself (the adding steps do), how it is
+saved, undone and served; the place you propose for the carried shift; BY MESSAGE where it touches what a shared copy
+or a player's page is sent. (h) THE NUMBERS, on a sample of made towns across the six sizes (name the sample): the
+balance ledger's distance and rank; a house's part of the town's support (least, middle, most) by size; and for THREE
+NAMED TOWNS (a small one, a middling one, a large one) the roster before and after one whole house is pushed from the
+ruler to its strongest rival, at the coupling of one whole and at a half; the ruler's place on each before and after;
+once you hold the leaf, what (E5) does to legitimacy on the three towns at that push; and on one of them the same push
+before a crisis is added by the lane's own crisis step, while it stands, and after it is lifted. (i) The projection's
+exact phrases, and what it prints for those three towns and for a change that changes nothing. (j) Whether any golden,
+snapshot or stored figure would move (the chair expects none from your work: say so with the proof), and the first
+paint. (k) The cost in files and cases. (l) THE RULE OF WEIGHT AS A READER, as (H) says: in how many towns of your
+sample a closed road or a too-big house makes it read a split, what a push would make untrue there, and the smallest
+change by which it reads the one reading.
+
+A STOP IS: a reader of the line that cannot read the new form without a change outside your files; any road by which a
+line could come to hold what STEP 6 forbids; a need to touch a file named NOT YOURS; a golden, a snapshot or a stored
+figure of a town that holds no push that would move; a share written by the feed that a shared copy or a player's page
+would be sent in a form it is not sent today.
+
+(S2) THE BUILD, red first, one commit a unit, each pushed when green with its full sha in one line to the chair: (1)
+THE READING RE-SHAPED into a base and a push, with the stored form's parser, PUSHED ALONE AND FIRST (the chair names
+its sha to POWER LAW 1); the weight's scaling by the state leaf joins it in a commit of its own as soon as the chair
+has named that leaf's sha to you and you have merged it; (2) the step; (3) the page with its sliders; then, ON THE
+CHAIR'S RULING OF MESSAGE TWO: (4) the feed, with (E5); (5) the projection.
+
+THE CASES: every assertion of `tests/domain/townEdit/houseBacks.test.js`,
+`tests/domain/townEdit/houseBacksHiddenTie.test.jsx` and `tests/ui/townBacksPage.test.jsx` is KEPT, or RE-AIMED with a
+note (the blots became sliders, and the list became a push, by the owner's word); none is dropped, skipped or
+weakened; name each re-aim in the commit message. NEW CASES for the reading and the push: a town with no push reads
+equal to the byte; the split is base plus push, held at nought, summing to one hundred, over a walk of bases and
+pushes; a push that cannot be met is met as far as it goes and in full again when the base returns; a split equal to
+the base stores no push; an old line reads as an equal split; a renamed power keeps its push; a house that does not
+work weighs nothing and keeps its push; a house that half works weighs a half. NEW CASES for the page: the sum holds
+after every move, over a walk of moves; the proportion and its rounding; a power at nought does not move by itself;
+the lone backer cannot be lowered by itself; the arrow keys.
+
+NEW CASES for the feed, each over a sample of made towns and each proved with a plant: a town that holds no push is
+equal to the byte after every step; the listed powers' total is what it was; a power the page does not list keeps its
+share; no share falls below nought; the same push saved twice changes nothing; every push taken back returns every
+share to the point; WHEN THE LANE'S OWN CRISIS STEP ADDS A CRISIS UNDER A PUSH THE SHARES FOLLOW THE BASE, AND WHEN IT
+IS LIFTED EVERY SHARE AND THE SCORE RETURN TO THE POINT; the same when an institution is added and taken out again;
+the seat's row, but for its share, its word and the marks of (E5), is equal before and after; each moved row's word is
+the ladder's own. NEW CASES for (E5), the same way: no legitimacy moves where the ruler's place is unchanged; a place
+lost costs the leaf's own difference; a place regained gives it back to the point; public legitimacy is equal to the
+byte wherever the place is unchanged; its word, multipliers and flags are the band table's own; no share is multiplied
+again. NEW CASES for the projection: each phrase on your three towns; the one line where nothing changes; each line
+equal to the difference of the page's own readings; its silence about a power the page does not list.
+
+(S3) THE PICTURES, at 1440 by 900 and 820 by 1180, scale 2, in your `pictures/` folder, OLD ABOVE NEW against the
+lane's tip of this seating: the page as it opens for a house with one backer; after one move; a three-way split; THE
+SAME HOUSE'S PAGE BEFORE A CRISIS IS ADDED, WHILE IT STANDS AND AFTER IT IS LIFTED; the projection where influence
+changes, where legitimacy moves and where nothing changes; and FOR THE OWNER, the Power page of your three towns
+before and after the push of (h), the roster's rows in view. Say under each what is stale.
+
+(S4) THE RUNS: the lane's ring by name, red only where the lane's tip is red; the cases under `tests/security` that
+read the line or a share, by name; the golden master's own case, as red or as green as at the lane's tip and unmoved
+by you; `tests/ui/dossier.smoke.test.jsx`; the first paint, raw, against the lane's tip: a rise is named with its
+bytes FOR THE OWNER'S SIGNING and is not cured by you.
+
+THE MERGE RULE OF WHO AN INSTITUTION BACKS STANDS: your build joins a merge only at a sha the chair has read whole and
+named; and the feed and (E5) join none before the owner has seen the three towns.
