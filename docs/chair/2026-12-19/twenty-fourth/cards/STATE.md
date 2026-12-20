@@ -16,11 +16,9 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    chair's word of 08:49 UTC on 2026-12-20; see "CARDS 3" at the foot) made the notice's padding correction first. NEXT is
    the rest of (d). CARDS 3 BUILT (d) and (e) and SENT THE EDIT-MODE WALK WITH THE POP-UPS' MEASURE (see "CARDS 3" at the foot,
    its last section "THE MEASURE"); IT ENDED ITS TURN FOR THE CHAIR'S RULING. NEXT, IN ORDER, FOR A SUCCESSOR ALONE:
-   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-12 that name CARDS: the ruling on the
-   measure binds first; (2) WHEN THE CHAIR SENDS THE FIRST PART'S SHA, merge it at the next step's boundary
-   (`git fetch --unshallow origin` if shallow; `git merge-base --all HEAD <sha>` must print
-   `9ba59548ee643c7d70ff034a61b32255bb25b89f` alone; a plain merge, a commit of its own; a meeting outside a file this lane
-   changed is a STOP; British spelling after it); (3) (f) LAST, each file its own commit, style only, no word, price, plan's
+   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-13 that name CARDS: the ruling on the
+   measure binds first; (2) DONE: THE FIRST PART `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` IS MERGED (AA-13 point 3 (f);
+   see "THE FIRST PART MERGED" at the foot): every word written from here is spelt the British way; (3) (f) LAST, each file its own commit, style only, no word, price, plan's
    name, condition or handler changed, each full sha said to the chair: the account's pages, `WelcomeCreditCard.jsx`, the AI
    error notice of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`, and the files read into (f) by CARDS 3:
    `DossierActionBand.jsx`, `DeityAssignmentPanel.jsx`, `AiAnalystPanel.jsx` (2), `InterviewPanel.jsx` (2), `PipelineRail.jsx`,
@@ -611,3 +609,17 @@ THE POP-UPS (every modal outside the sign-in; the source read by a helper, each 
 - PICTURES (`pictures/`, scale 2, the whole window): `13-pop-1440-mark-canon.png`, `13-pop-1440-command-palette.png`,
   `13-pop-390-command-palette.png`, `13-pop-1440-feedback.png`, `13-pop-390-feedback.png`, `13-pop-1440-institution-card.png`,
   `13-pop-390-institution-card.png`, `13-pop-1440-cascade-preview.png`; and picture 9 (a chronicle entry).
+
+## THE FIRST PART MERGED (AA-13 point 3 (f), read on the record at about 10:20 UTC)
+
+The clone unshallowed (`git fetch --unshallow origin`); `git merge-base --all HEAD a2c8ea8b7c12...` printed
+`9ba59548ee643c7d70ff034a61b32255bb25b89f` alone; a plain merge, `9ccd21dff9c5461091d86f7c007912b84cfcad39`. ONE FILE CHANGED ON
+BOTH SIDES, in different lines, as the chair's trial said: `src/components/FeedbackWidget.jsx` (the first part: an import and
+the reference line's size and ink; this lane: the send failure's side bar and ground); merged by git with no conflict, both
+sides' intent kept. No dependency changed. The lane's own cases on the merged tree (`boxedPanels`, `warningsOnPaper`,
+`pendingNoticeOnPaper`, `chronicleTriggerNoticeOnPaper`, `chronicleEntryRecordOnPaper`, `narrativeAsideOnPaper`,
+`crierAsideOnPaper`, `cascadePreviewOnPaper`, `libraryBulkAlertOnPaper`, `deepCraftKillList`): 17, red only
+`deepCraftKillList` borderRadius and boxShadow, as on the base.
+PICTURES 8, 9 AND 10 RETAKEN ON THE COMBINED COPY (AA-13 point 8 (e)), each pair on one town: 8 on Izamtlan and 9 on Yurtger
+(the old file in the tree at load, the new hot-swapped into the same page; the first letters at x 375 and x 396, old and
+new); 10 on the same seeded saves (x 269 at 1440, x 41 at 390, old and new).
