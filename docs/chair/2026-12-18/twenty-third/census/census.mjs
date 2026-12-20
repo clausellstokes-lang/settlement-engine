@@ -317,7 +317,7 @@ function finish(s, p, w, classify) {
     }
     if (r.of && (p.surface === 'dossier' || p.surface === 'landing' || /data-wash=home/.test(r.comp || '')) && !r.of.startsWith('(') && !classify.exact(r.of) && !classify.allInVocab(r.of)) r.of = '(not written: not the app\'s own words)';
     if (r.of && classify(r.of) !== 'app' && (p.surface === 'dossier' || p.surface === 'landing' || classify(r.of) === 'town')) r.of = '(not written: not the app\'s own words)';
-    for (const k of ['fieldLabel', 'fieldHint', 'placeholder']) if (r[k] && classify(r[k]) !== 'app' && p.surface === 'dossier') r[k] = '(not written)';
+    for (const k of ['fieldLabel', 'fieldHint', 'placeholder', 'alt']) if (r[k] && typeof r[k] === 'string' && !r[k].startsWith('(') && ((classify(r[k]) !== 'app' && p.surface === 'dossier') || ['town', 'unsureHeld'].includes(classify(r[k])))) r[k] = '(not written)';
     rows.push(r);
   }
   const titleSource = s.title ? classify(s.title) : 'app';
@@ -465,6 +465,57 @@ export const WALKS = {
       await page.waitForTimeout(400);
       out.push(await read(page, `${p.id}~editing-page`, `${p.name}, the editing page of the first part with a mark`));
     } catch (e) { unreached.push({ name: `${p.name}: the editing page`, reason: `not opened: ${String(e.message).split('\n')[0].slice(0, 120)}` }); }
+    out[out.length - 1].unreached = unreached;
+    return out;
+  },
+  /** the town editor's adding pages and a person's page (CENSUS 2): a saved town of the maker's, Edit mode on, each adding action of the bookmark pressed, then a person's quill */
+  async townPages(page, p, h) {
+    const out = []; const unreached = [];
+    const url = page.url();
+    const ready = async () => { await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 30000 }); await page.waitForTimeout(500); };
+    await ready();
+    await ACTIONS.enterEdit(page).catch(() => {});
+    const slug = (t) => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const openTab = async (name) => {
+      const groups = page.locator('#main-content [role="tablist"][aria-label="Dossier sections"] >> visible=true').first().locator('[role="tab"]');
+      const gn = await groups.count().catch(() => 0);
+      for (let g = 0; g < Math.max(gn, 1); g += 1) {
+        if (gn) { await groups.nth(g).scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await groups.nth(g).click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(300); }
+        const sub = page.locator('#main-content [role="tablist"][aria-label="Dossier tabs"] [role="tab"]').filter({ hasText: new RegExp(`^${name}$`, 'i') }).first();
+        if (await sub.isVisible().catch(() => false)) { await sub.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await sub.click({ timeout: 4000 }); await page.waitForTimeout(500); return true; }
+      }
+      return false;
+    };
+    for (const name of ['Institutions', 'NPCs', 'Crisis', 'Economics']) {
+      try {
+        if (!(await openTab(name))) { unreached.push({ name: `${p.name}: the tab "${name}"`, reason: 'no tab of that name found in the dossier\'s two rows' }); continue; }
+        const add = page.locator('[data-town-add]').first();
+        if (!(await add.isVisible().catch(() => false))) { unreached.push({ name: `${p.name}: the adding action on "${name}"`, reason: 'no adding action is drawn here (a phone draws none: addingActions.css; or the page has none)' }); continue; }
+        const kind = await add.getAttribute('data-town-add');
+        await add.click({ timeout: 4000 });
+        await page.locator('[data-town-page]').first().waitFor({ timeout: 8000 });
+        await page.waitForTimeout(500);
+        out.push(await read(page, `${p.id}~add-${slug(kind)}`, `${p.name}, the adding page "${kind}"`));
+        const choice = page.locator('[data-town-choice] button, [data-town-choice]').first();
+        if (await choice.isVisible().catch(() => false)) { await choice.click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(500); out.push(await read(page, `${p.id}~add-${slug(kind)}~picked`, `${p.name}, the adding page "${kind}" with a choice picked`)); }
+      } catch (e) { unreached.push({ name: `${p.name}: the adding page of "${name}"`, reason: `not opened: ${String(e.message).split('\n')[0].slice(0, 120)}` }); }
+      await page.goto(url, { waitUntil: 'load' }).catch(() => {}); await h.proof.settle(page).catch(() => {}); await ready().catch(() => {});
+      await ACTIONS.enterEdit(page).catch(() => {});
+    }
+    // a person's page: the quill of the first person's card
+    try {
+      if (await openTab('NPCs')) {
+        const marks = page.locator('#main-content [role="tabpanel"] .ek-marks--edit:not(.ek-marks--secret) button:visible, #main-content [role="tabpanel"] .ek-marks--edit:not(.ek-marks--secret) a:visible');
+        const n = Math.min(await marks.count(), 8); let done = false;
+        for (let i = 0; i < n && !done; i += 1) {
+          await marks.nth(i).click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(500);
+          if (await page.locator('[data-town-page]').first().isVisible().catch(() => false)) { out.push(await read(page, `${p.id}~person`, `${p.name}, a person's page`)); done = true; }
+          else { await page.goto(url, { waitUntil: 'load' }).catch(() => {}); await h.proof.settle(page).catch(() => {}); await ready().catch(() => {}); await ACTIONS.enterEdit(page).catch(() => {}); await openTab('NPCs'); }
+        }
+        if (!done) unreached.push({ name: `${p.name}: a person's page`, reason: `none of the first ${n} marks of the People page opened a town page` });
+      } else unreached.push({ name: `${p.name}: a person's page`, reason: 'the People tab was not found' });
+    } catch (e) { unreached.push({ name: `${p.name}: a person's page`, reason: `not opened: ${String(e.message).split('\n')[0].slice(0, 120)}` }); }
+    if (!out.length) out.push(await read(page, p.id, `${p.name}, no town page opened`));
     out[out.length - 1].unreached = unreached;
     return out;
   },

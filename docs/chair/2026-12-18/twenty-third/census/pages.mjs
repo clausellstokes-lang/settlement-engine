@@ -90,6 +90,7 @@ const RAW = [
 
   // ── P3 Edit mode's pages and marks, the Sharing form and the preview ──
   { id: 'edit', name: 'A saved settlement in Edit mode, its maker', path: SAVED, who: 'free', seed: ['save'], walk: 'editMode', part: 'P3', surface: 'dossier', moves: MOVES_EDIT },
+  { id: 'edit-town', name: "A saved settlement in Edit mode, its maker: the town editor's adding pages and a person's page", path: SAVED, who: 'free', seed: ['save'], walk: 'townPages', part: 'P3', surface: 'dossier', moves: MOVES_EDIT },
   { id: 'sharing', name: 'A saved settlement, its maker', path: `${SAVED}?share=open`, who: 'free', seed: ['save'], walk: 'sharing', part: 'P3', surface: 'dossier', moves: MOVES_EDIT },
 ];
 
@@ -98,10 +99,9 @@ export const PAGES = Object.freeze(RAW.map((o) => { const p = P(o); return p; })
 /** What the script does not take, with the reason (each run adds what it failed to reach). */
 export const UNREACHED = Object.freeze([
   { name: 'The routes that only redirect (/about, /how-to, /covenant, /bounty, /compare, /compare/chatgpt, /compare/worldographer, /compare/kanka, /create)', reason: 'each lands on a page the walk holds (about-what-this-is, privacy, forge) and has no frame of its own; CENSUS 2 compared the router (src/lib/routes.js) with this list' },
-  { name: 'The purchase dialog', reason: 'every purchase control is closed until launch in this build, so no visitor or member can open it' },
-  { name: 'The Admin panel', reason: 'staff only; the census takes the refusal a member meets' },
-  { name: 'The session-evicted banner and the campaign-sync banner', reason: 'they rise only on a server\'s word that the local build cannot give without a hook in the product' },
+  { name: 'The purchase dialog', reason: 'every purchase control is closed until launch in this build, so no visitor or member can open it; READ FROM THE COPY\'S SOURCE instead (FIXES.md), counted' },
+  { name: 'The Admin panel', reason: 'staff only, the owner\'s own tool: OUT, counted; the census takes the refusal a member meets' },
+  { name: 'The session-evicted banner and the campaign-sync banner', reason: 'they rise only on a server\'s word that the local build cannot give without a hook in the product; READ FROM THE COPY\'S SOURCE instead (FIXES.md), counted' },
   { name: 'The closed doors\' pages behind their doors (the Realm, the map, custom content, the Gallery\'s Maps and Campaigns)', reason: 'the production build carries no way to open a door (src/lib/underDevelopment.js); the census takes each door as a visitor meets it' },
-  { name: 'The town editor\'s adding pages (institution, crises, trade goods, a person)', reason: 'TOWN PAGES builds them on lane/town-pages-2026-12-19, which is not in merge 21; the script takes them on the tip of the town merge, by the Edit mode walk' },
   { name: 'Every Compendium entry but one', reason: 'the catalogue\'s entries are counted, not listed; one entry stands for the entry page\'s frame' },
 ]);
