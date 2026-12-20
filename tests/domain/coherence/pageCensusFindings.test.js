@@ -71,7 +71,8 @@ const PLANTS = {
   P18: { views: { 'World/NPCs': ['Brother Anselm, Temple (1-3)'] } },
   P19: { views: { 'World/History': ['Tannery operating on stockpiles only: 2 inputs missing (hides, bark)'] } },
   P20: { views: { 'Systems/Defense': ['Under siege the outlying fields are lost first.'] }, record: { economicState: { foodSecurity: { hasSiege: false } } } },
-  NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defense', 'Fortress'] } },
+  // CURES AFTER 20, R4: the plant as the page renders it (the Overview's status row is one line, the label with its colon and the verdict: "Defense:Fortress")
+  NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defense:Fortress'] } },
   NEW2: { views: { 'Systems/Defense': [NO_ARCANE], 'Systems/Economics': [MAGIC] } },
   // R24-A1 (CLOSE-7): H7, the pool's own words, beside a priest who heals on the live roster
   NOHEAL: { views: { 'World/Daily Life': [NO_HEALER_H7] }, record: { institutions: [{ name: 'Priest (resident)' }], availableServices: { healing: [{ name: 'Healing', desc: '', institution: 'Priest (resident)' }] } } },
@@ -112,6 +113,15 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     expect(pageCensusFindings({ tier: 'town', npcs: [OFFICIAL] }, { 'Systems/Defense': RING })).toEqual([]);
     // row 6 re-read: the Imports line printing only what trade brings reads nothing beside the same need
     expect(pageCensusFindings({ tier: 'town', ...NEEDS_CLAY }, { 'Systems/Economics': ['Imports', 'Iron'] })).toEqual([]);
+    // NEW1 (CURES AFTER 20, R4), positive control: either spelling of the label, as the page renders the row, reds; a verdict that agrees with the head, or a head that says nothing of defence, reads nothing
+    const ov = (/** @type {string} */ head, /** @type {string} */ row) => ({ 'Summary/Overview': ['Brindle', head, row] });
+    for (const label of ['Defense', 'Defence']) {
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · underdefended', `${label}:Fortress`)).map((f) => f.row), label).toEqual(['NEW1']);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Vulnerable`)).map((f) => f.row), label).toEqual(['NEW1']);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · underdefended', `${label}:Vulnerable`)), label).toEqual([]);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Fortress`)), label).toEqual([]);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · a quiet place', `${label}:Fortress`)), label).toEqual([]);
+    }
     for (const [row, views] of Object.entries(halves)) expect({ row, found: pageCensusFindings({ tier: 'town' }, views) }).toEqual({ row, found: [] });
     expect(pageCensusFindings({ tier: 'town' }, PLANTS.P14.views)).toEqual([]);
     // R24-A1: beside a birth alone, a rite, or care only by "Access to", no one here tends the sick: the line reads nothing

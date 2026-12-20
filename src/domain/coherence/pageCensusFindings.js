@@ -390,7 +390,8 @@ export function pageCensusFindings(settlement, views) {
     return l && !obj(econ.foodSecurity).hasSiege ? [l.slice(0, 120), 'not besieged'] : null;
   });
   run('NEW1', () => {
-    const head = OV[1] || ''; const at = OV.indexOf('Defense'); const verdict = at >= 0 ? OV[at + 1] || '' : '';
+    // the status row is ONE rendered line, the label with its colon and the verdict after it (either spelling of the label)
+    const head = OV[1] || ''; const verdict = (OV.map((l) => /^Defen[cs]e:\s*(.+)$/.exec(l)).find(Boolean) || [])[1] || '';
     if (/underdefended/.test(head) && /^(Defensible|Well-defended|Fortress)$/.test(verdict)) return [head.slice(head.lastIndexOf('·')), `Defense ${verdict}`];
     if (/strong military presence/.test(head) && /^(Undefended|Lightly defended|Vulnerable)$/.test(verdict)) return [head.slice(head.lastIndexOf('·')), `Defense ${verdict}`];
     return null;
