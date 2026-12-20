@@ -14,7 +14,7 @@
 /* The head and its count of entries on one line. */
 .lk-versions-page .lk-versions-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.6rem; margin: 0 0 0.7rem; }
 .lk-versions-page .lk-versions-head .lk-sechead { margin: 0; }
-.lk-versions-page .lk-versions-count { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-versions-page .lk-versions-count { font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); /* FIXES 7, i-33: 14 px on a phone (the token is 14 from 640) */ color: var(--_ink-secondary); }
 
 /* An error said in the kit's rubric ink. */
 .lk-versions-page .lk-versions-error { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0 0 0.5rem; }

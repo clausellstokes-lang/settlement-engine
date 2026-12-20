@@ -236,8 +236,8 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     const page = <div className="lk-page"><Heads n={0} /></div>;
-    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
-    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
+    // The action handed is a standing one, Session mode: an action that prints nowhere would make this arm the same as the arm without (CURES AFTER 20, A1).
+    const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect([...withActions.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
     expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
     cleanup();
@@ -331,8 +331,10 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
   test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control "Actions" at its right where actions stand, and "Jump to" at its left', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
-    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
-    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
+    // RE-AIMED (CURES LOOK 4, unit (k)): the action handed was Share (was Export, now hidden while exports wait for launch)
+    // RE-AIMED AGAIN (CURES AFTER 19, row 9; the chair's ruling of 2026-12-20): the share line left the page's bookmark (EDIT TABS 6 unit (c),
+    // `e9741f017d`), so the action handed is Session mode, a line that still stands there. The row's shape asserted below is unchanged.
+    const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
     const row = container.querySelector('.lk-sl-jump');
     expect(row.querySelector('.lk-sl-jump__label').textContent).toBe(JUMP_LABEL);
     expect(row.lastElementChild.matches('details') && row.lastElementChild.querySelector('summary').textContent).toBe('Actions');
@@ -365,7 +367,7 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
   // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all", and the
   // twenty-third chair's order: "The current section gets NO visible mark"): the current entry is still marked as the reader scrolls
   // (`aria-current`, the select's value), and the sheet draws nothing for it; it was the names' ink, bold
-  test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), and the sheet draws no visible mark for it', async () => {
+  test('R4 · the current section\'s entry is marked as the reader scrolls (aria-current), in the names\' ink, bold (FIXES 6, (BK4))', async () => {
     places(LONG);
     const { container } = await mount(<SectionList name="Hand"><div className="lk-page"><Heads n={5} /></div></SectionList>);
     await scrollTo(0);
@@ -381,8 +383,11 @@ describe('THE SECTION LIST, LIVE: R4, R6, R13 (the mark and the jump)', () => {
       await scrollTo(0);
       expect(current(), `the fifth head at ${top}`).toEqual([want]);
     }
-    expect(CSS, 'no rule of the sheet names the current entry').not.toMatch(/a\[aria-current\]/);
-    // anchored: the sheet is read whole; no mark for the current entry (asserted on the line above)
+    // RE-AIMED BY FIXES 6, (BK4) (the twenty-fourth chair's ruling of 00:48 UTC on 2026-12-20: the bold comes back exactly as merge 20
+    // draws it, no ink blot with it): the sheet's one rule for the current entry is the names' ink, bold, and nothing more
+    expect(CSS.match(/a\[aria-current\][^{]*\{[^}]*\}/g), 'the one rule of the sheet that names the current entry')
+      .toEqual(['a[aria-current] { color: var(--_ink); font-weight: 700; }']);
+    // anchored: the sheet is read whole; the current entry's one rule (asserted on the line above)
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|box-shadow: (?!none)|border-radius: (?!0)/i);
   });
 
@@ -494,7 +499,14 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     // sample pages, which mount the rail's part (src/components/organic/samples/look/LookRailMount.jsx). That one literal in
     // that one file is set aside; an import of the component or of its sheet, there or anywhere, is still a user.
     const REGISTRY = join('components', 'organic', 'samples', 'look', 'registry.jsx');
-    const textOf = (p) => { const t = readFileSync(p, 'utf-8'); return p.endsWith(REGISTRY) ? t.split("'src/components/organic/sectionList.css'").join('') : t; };
+    // CURES AFTER 19, row 9 (the chair's ruling of 2026-12-20): the Guide's map of what each word of a surface points to names the file as a
+    // path STRING ('Pages' in components/HowToUse.jsx, `1b7e966dc9`); it imports and mounts nothing, so that one literal in that one file is set aside.
+    const GUIDE = join('components', 'HowToUse.jsx');
+    const textOf = (p) => {
+      const t = readFileSync(p, 'utf-8');
+      if (p.endsWith(GUIDE)) return t.split("'src/components/organic/SectionList.jsx'").join('');
+      return p.endsWith(REGISTRY) ? t.split("'src/components/organic/sectionList.css'").join('') : t;
+    };
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'SectionList.jsx')))
       .filter((p) => /organic\/SectionList(\.jsx)?['"]|from '\.\/SectionList(\.jsx)?'|sectionList\.css/.test(textOf(p)));
     // the rail's part (LOOK FRAME 6, unit R1) carries the list, and nothing mounts the rail (tests/ui/dossierRailLive.test.jsx)

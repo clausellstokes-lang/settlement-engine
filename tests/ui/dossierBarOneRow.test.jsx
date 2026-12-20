@@ -1,0 +1,120 @@
+// @vitest-environment jsdom
+/**
+ * THE DARK BAR SIMPLIFIED AND SHORTENED (FIXES 6, (BB); the owner's words of 2026-12-19 to the chair: "keep the black on the phone and
+ * desktop just simplify it shorten it", "Remove the raw in the black.", "In the black have a \"last updated\"").
+ *
+ * On every page that draws the bar but a Gallery visitor's, the bar is one row: the name and the seal, then the town's standing (the
+ * threat's word where it is not calm, the stress's word), and on the maker's own page the narrative's state where it stands, the
+ * phase's chip and the count of hand edits. It prints no kind, no population, no route (the sheet head prints them) and no "Raw".
+ * On the maker's own saved page alone its right end prints "Last updated" and the save's day as its host hands it, in the Gallery's
+ * day form; a draft on Create, the player view, a reader's shared page, a Gallery visitor's page and the maker's preview print none.
+ * A Gallery visitor's bar keeps its words as they were. The browser case (e2e/dossier-bar-one-row.spec.js) holds the height.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
+import DossierBar from '../../src/components/organic/DossierBar.jsx';
+import { formatDate } from '../../src/components/gallery/galleryUtils.js';
+
+const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
+const TOWN = { name: 'Erdenkul', tier: 'village', population: 633, config: { tradeRouteAccess: 'river', monsterThreat: 'plagued' } };
+const STRESS = { type: 'famine', label: 'Famine' };
+const DAY = 'Dec 6, 2026';
+// the maker's own saved page, as SettlementDossierHero hands the bar through OutputContainer
+const MAKER = { settlement: TOWN, stressObj: STRESS, readOnly: true, saveId: 'save-1', stage: 'saved', onBack: () => {},
+  narrated: false, editedCount: 2, chip: <span data-chip="" title="In draft: changes are authorial, no timeline yet.">Saved</span>, updated: DAY };
+const NOT_IN_THE_ROW = ['Village', 'population 633', 'River', 'River route', 'Raw'];
+const leaves = (c) => [...c.querySelectorAll('.lk-db *')].filter((e) => e.children.length === 0).map((e) => e.textContent.trim()).filter(Boolean);
+
+afterEach(() => cleanup());
+
+describe('THE ONE ROW on the maker\'s own page', () => {
+  test('the name, the standing\'s words, the chip and the count; no kind, no population, no route, no "Raw"', () => {
+    const { container } = render(<DossierBar {...MAKER} />);
+    const words = leaves(container);
+    // positive controls: the name, the threat's and the stress's words, the chip and the count are printed
+    expect(container.querySelector('.lk-db__name').textContent).toBe('Erdenkul');
+    expect(words).toEqual(expect.arrayContaining(['Plagued', 'Famine', 'Saved', 'Edited · 2']));
+    for (const w of NOT_IN_THE_ROW) expect(words, w).not.toContain(w);
+    expect(container.textContent).not.toMatch(/population|Raw|\b633\b/);
+    expect(container.querySelector('.lk-db__tier')).toBeNull();
+    // one row: the name's line is laid open into the row that holds the facts
+    const row = container.querySelector('.lk-db__id--row');
+    expect(row).not.toBeNull();
+    expect(row.contains(container.querySelector('.lk-db__name'))).toBe(true);
+    expect(row.contains(container.querySelector('[data-chip]'))).toBe(true);
+  });
+
+  test('a narrated town where no choice is drawn: "Narrated" with its hint stays', () => {
+    const { container } = render(<DossierBar {...MAKER} narrated />);
+    const n = [...container.querySelectorAll('span')].filter((e) => e.textContent === 'Narrated');
+    expect(n).toHaveLength(1);
+    expect(n[0].getAttribute('title')).toBe('Narrative added');
+  });
+
+  test('"Last updated" and the day at the right end, in the visitor\'s end\'s letters, once', () => {
+    const { container } = render(<DossierBar {...MAKER} />);
+    const end = container.querySelectorAll('.lk-db__updated');
+    expect(end).toHaveLength(1);
+    expect(end[0].textContent).toBe(`Last updated ${DAY}`);
+    expect(end[0].classList.contains('lk-db__end')).toBe(true);
+    expect(end[0].parentElement.classList.contains('lk-db')).toBe(true);
+  });
+
+  test('the seal is drawn at 30 px in the row (from 38; never under 28)', () => {
+    const { container } = render(<DossierBar {...MAKER} />);
+    const svg = container.querySelector('.lk-db__seal svg');
+    expect(svg).not.toBeNull();
+    const size = Number(svg.getAttribute('width'));
+    expect(size).toBe(30);
+  });
+});
+
+describe('WHERE "LAST UPDATED" IS NOT PRINTED (no page another person reads prints the date)', () => {
+  const none = (el, what) => {
+    const { container } = render(el);
+    expect(container.querySelector('.lk-db__name'), `${what}: positive control, the bar is drawn`).not.toBeNull();
+    // anchored: the bar's name is asserted drawn on the line above
+    expect(container.textContent, what).not.toContain('Last updated');
+    expect(container.querySelector('.lk-db__updated'), what).toBeNull();
+    cleanup();
+  };
+  test('the player view, a reader\'s shared page, a Gallery visitor\'s page and the maker\'s preview, even if a date were handed', () => {
+    none(<DossierBar {...MAKER} playerView />, 'the player view');
+    none(<DossierBar settlement={TOWN} stressObj={STRESS} readOnly saveId={null} updated={DAY} />, 'a reader\'s shared page');
+    none(<DossierBar settlement={TOWN} stressObj={STRESS} readOnly saveId={null} updated={DAY} visit={{ name: 'Erdenkul', facts: ['Hills'], end: ['Shared Dec 1, 2026', '4 views'] }} />, 'a Gallery visitor\'s page');
+    none(<DossierBar settlement={TOWN} stressObj={STRESS} readOnly saveId={null} updated={DAY} word="Preview" />, 'the maker\'s preview');
+    none(<DossierBar {...MAKER} updated={null} />, 'no save\'s day handed');
+  });
+  test('the hosts: the saved page alone hands the day; Create\'s draft mounts no bar; the readers\' hosts hand none', () => {
+    const oc = read('src/components/OutputContainer.jsx');
+    expect(oc).toContain('barVisit = null, barWord = null, barUpdated = null }) {');
+    expect(oc).toContain('visit={barVisitLive} word={barWord} updated={barUpdated} />');
+    expect(oc).toContain('{hideHeader ? null : ('); // Create's draft is the hideHeader host: no bar
+    const hero = read('src/components/settlementDetail/SettlementDossierHero.jsx');
+    expect(hero).toContain('barUpdated={updated}');
+    const detail = read('src/components/SettlementDetail.jsx');
+    expect(detail).toContain('updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}');
+    for (const p of ['src/components/PublicDossierView.jsx', 'src/components/gallery/ReaderPreview.jsx', 'src/components/gallery/GalleryDetail.jsx',
+      'src/components/generate/WizardOutputToolbar.jsx']) expect(read(p), p).not.toMatch(/barUpdated|updated=\{/);
+  });
+  test('the day\'s form: the Gallery\'s; no save or a date that does not parse gives nothing, never "Invalid Date"', () => {
+    expect(formatDate(Date.UTC(2026, 11, 6, 12))).toBe(DAY);
+    expect(formatDate('2026-12-06T12:00:00Z')).toBe(DAY);
+    for (const bad of [undefined, null, '', 'not a date', NaN]) expect(formatDate(bad), String(bad)).toBe('');
+  });
+});
+
+describe('A GALLERY VISITOR\'S BAR KEEPS ITS WORDS, ITS ROWS AND ITS HEIGHT', () => {
+  test('the kind, the population and the route as they were; the seal at 38 px; no row of the owner\'s', () => {
+    const { container } = render(<DossierBar settlement={TOWN} stressObj={STRESS} readOnly saveId={null}
+      visit={{ name: 'Erdenkul', facts: ['Hills'], end: ['Shared Dec 1, 2026', '4 views'] }} />);
+    const words = leaves(container);
+    expect(container.querySelector('.lk-db__tier').textContent).toBe('Village ·');
+    expect(words).toEqual(expect.arrayContaining(['population 633', 'River', 'Hills', 'Plagued', 'Famine']));
+    expect(container.querySelector('.lk-db__id--row')).toBeNull();
+    expect(Number(container.querySelector('.lk-db__seal svg').getAttribute('width'))).toBe(38);
+  });
+});

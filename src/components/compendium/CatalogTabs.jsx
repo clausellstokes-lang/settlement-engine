@@ -40,7 +40,7 @@ const TIER_META = {
   metropolis: { desc:'15+ institutions. All systems active. Complex power dynamics.' },
 };
 const TRADE_ROUTES = [['Road','Standard land access. Moderate trade volume.'],['Crossroads','Multiple road intersections. Higher institution diversity.'],['Port','Sea or river access. Maritime exports, fishing, naval institutions.'],['River','Inland waterway. Cheaper bulk movement. Mill and granary likely.'],['Mountain Pass','Strategic chokepoint. Toll and garrison institutions likely.'],['Isolated','No trade route. Subsistence by necessity.']];
-const THREATS = [['Safe heartland','Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.'],['Active frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
+const THREATS = [['Safe heartland','Monsters are rumour. Civilian institutions dominate and the militia is law enforcement.'],['Active frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
 // grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
@@ -415,8 +415,10 @@ const catalogText = (i) => i.desc || '';
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
-const spanOf = (inst) => { const s = institutionSizes(inst.name); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };
-const peopleOf = (inst) => { const n = institutionSizes(inst.name)?.population; return typeof n === 'number' ? peopleValue(n) : null; };
+/** The catalogue entry's name as an IDENTITY (a size lookup, a React key), never a printed word: the file's one raw read (the label seam's census). */
+const nameOf = (inst) => inst.name;
+const spanOf = (inst) => { const s = institutionSizes(nameOf(inst)); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };
+const peopleOf = (inst) => { const n = institutionSizes(nameOf(inst))?.population; return typeof n === 'number' ? peopleValue(n) : null; };
 /** The filter's sizes, smallest first; null keeps every size. */
 const FILTER_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 // The text an institution's card printed before the rebuild, in its order and as the browser joined it (no
@@ -533,7 +535,7 @@ export function InstitutionsTab({ _config, search }) {
           : <><strong>{pool.length}</strong> institutions</>}
       </p>
     </div>
-    {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />}
+    {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: printedGroupingOf(k.word), count: k.rows.length }))} />}
     <div className="cx-filters">
       {[null, ...FILTER_SIZES].map((id) => (
         <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id} style={SIZE_OPTION_SIDES}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
@@ -544,10 +546,10 @@ export function InstitutionsTab({ _config, search }) {
       </p>
     ) : (<>
       {classes.map((k) => (
-        <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
+        <RollGroup key={k.id} id={k.id} heading={printedGroupingOf(k.word)} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
-            <RollRow key={inst.name} id={institutionAnchor(inst.name)}
+            <RollRow key={nameOf(inst)} id={institutionAnchor(nameOf(inst))}
               name={institutionDisplayName(inst)}
               core={inst.required ? 'Core' : null}
               coreTitle="Always appears at this size."
@@ -561,3 +563,4 @@ export function InstitutionsTab({ _config, search }) {
     </>)}
   </>;
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

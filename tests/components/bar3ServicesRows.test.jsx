@@ -51,6 +51,7 @@ import { markedOnPage } from '../../src/pdf/lib/crisisMarksOnPage.js';
 import { institutionDescription } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
+import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
@@ -322,7 +323,10 @@ describe('BAR3-SERVICES-3 batch 3 (SV8, SV7b): the land worked under a siege is 
       const want = mark ? `${mark} ${desc}` : desc;
       if (markedOnPage(town(seed), 'house', inst, desc) !== want) failures.push(`${seed}: the PDF does not print "${want}" (${id})`);
       const tab = await institutionsText(seed);
-      if (!tab.includes(want)) failures.push(`${seed}: the Institutions tab does not print "${want}" (${id})`);
+      // SPELLING 3 (B), the chair's ruling on the count (01:49 UTC on 2026-12-20): the tab prints the stored line through the
+      // one spelling's print step at the one reader; the stored line (and the PDF's line above) stays as stored
+      const tabWant = mark ? `${mark} ${descPrintedBritish(desc)}` : descPrintedBritish(desc);
+      if (!tab.includes(tabWant)) failures.push(`${seed}: the Institutions tab does not print "${tabWant}" (${id})`);
       if (!mark && tab.includes(`${CURTAILED} ${desc}`)) failures.push(`${seed}: ${id} reads "${CURTAILED}" with no siege`);
     }
     expect(failures).toEqual([]);

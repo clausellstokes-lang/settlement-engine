@@ -72,7 +72,8 @@ describe('searchCompendium', () => {
     // (Safe Heartland / Active Frontier / Embattled Region); 'Frontier' alone was a
     // phantom-adjacent label. A search for 'frontier' still routes to the real arm.
     const frontier = searchCompendium('frontier').map(r => r.term);
-    expect(frontier).toContain('Active Frontier');
+    // RE-AIMED (CURES AFTER 19, row 7; the chair's ruling of 17:46 UTC on 2026-12-16, strict e 2): the threat names are in Create's words, sentence case.
+    expect(frontier).toContain('Active frontier');
   });
 
   it('matches on keyword text, not just the term', () => {

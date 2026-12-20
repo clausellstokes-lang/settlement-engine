@@ -75,7 +75,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     openPanel();
     await screen.findByRole('dialog');
     // The disclosure microcopy (same voice as the settlement-reference line).
-    expect(screen.getByText("Sent with your account's ID and email address.")).toBeTruthy();
+    expect(screen.getByText("Sent with your account’s ID and email address.")).toBeTruthy();
     // No email field — the account email is used implicitly.
     expect(screen.queryByLabelText('Email')).toBeNull();
     // Submit and confirm the payload carries the account's unique id.

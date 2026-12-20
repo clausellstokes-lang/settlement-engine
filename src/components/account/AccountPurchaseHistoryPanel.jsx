@@ -72,9 +72,9 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
   return (
     <Section title="Past purchases">
       {rows === null ? (
-        <div style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>Loading your purchases…</div>
+        <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], padding: `${SP.sm}px 0` }}>Loading your purchases…</div>
       ) : rows.length === 0 ? (
-        <div style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>
+        <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], padding: `${SP.sm}px 0` }}>
           {failed ? 'Your purchases did not load. Reload the page.' : 'No purchases.'}
         </div>
       ) : (

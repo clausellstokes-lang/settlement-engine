@@ -32,7 +32,7 @@ export const ARCHETYPES = [
   { key: 'crusader_chapter', name: 'Crusader chapter', desc: 'Faith and force unified', threat: 'frontier', e: 32, m: 82, mg: 28, r: 82, c: 18 },
   { key: 'mage_city', name: 'Mage city', desc: 'Magic first, trade second', threat: 'heartland', e: 62, m: 28, mg: 92, r: 22, c: 38 },
   { key: 'arcane_academy', name: 'Arcane academy', desc: 'Magical education above all', threat: 'heartland', e: 52, m: 32, mg: 96, r: 28, c: 35 },
-  { key: 'monster_hunters', name: "Monster hunters' lodge", desc: 'Magic and military against creatures', threat: 'plagued', e: 42, m: 72, mg: 68, r: 38, c: 30 },
+  { key: 'monster_hunters', name: "Monster hunters’ lodge", desc: 'Magic and military against creatures', threat: 'plagued', e: 42, m: 72, mg: 68, r: 38, c: 30 },
   { key: 'lawless_frontier', name: 'Lawless frontier', desc: 'Crime first, arms second, on the frontier', threat: 'frontier', e: 42, m: 58, mg: 30, r: 28, c: 82 },
   { key: 'criminal_haven', name: 'Criminal haven', desc: 'Crime first, trade close behind', threat: 'heartland', e: 72, m: 25, mg: 35, r: 20, c: 90 },
   { key: 'safe_province_capital', name: 'Safe province capital', desc: 'Trade first, in the settled heartland', threat: 'heartland', e: 68, m: 42, mg: 48, r: 55, c: 38 },

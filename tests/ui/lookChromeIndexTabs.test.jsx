@@ -114,7 +114,9 @@ describe.each(FACES)('the index of tabs on $name', (face) => {
     if (face.crisis) expect(summary[1]).toBe('Crisis');
     else expect(summary).not.toContain('Crisis'); // anchored: the Overview is read in this same row
     fireEvent.click(screen.getByRole('tab', { name: 'Systems' }));
-    expect(labels(lists(container).subs[0])).toEqual(['Institutions', 'Services', 'Economics', 'Resources', 'Power', 'Defense', 'Magic', 'Outlook']);
+    // MOVED (SPELLING 2, unit (ii); the owner's word of 2026-12-19, "British spelling everywhere", ruled at 18:08 UTC, Z-33
+    // point 9): the tab prints "Defence" through the one print-step map; its id and the stored word stay "defense"/"Defense".
+    expect(labels(lists(container).subs[0])).toEqual(['Institutions', 'Services', 'Economics', 'Resources', 'Power', 'Defence', 'Magic', 'Outlook']);
   });
 
   test('(4) the marks: crisis and launch by the kit\'s own marks; a live tab carries neither', async () => {

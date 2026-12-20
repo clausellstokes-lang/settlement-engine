@@ -114,6 +114,22 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   // page. The key stays the identifier every table joins on; a saved world renders the new label
   // at read, by this seam's own law (the chair's acceptance of the plan, 05:4x).
   'Multiple criminal factions': 'Rival gangs',
+  // SPELLING 2, group (A) (the owner's word of 2026-12-19, "British spelling everywhere"; the chair's ruling of 01:49 UTC
+  // on 2026-12-20): the British spelling is printed; the key, every saved world and every matcher keep the stored one.
+  'Theaters':                   'Theatres',
+  'Multiple theaters':          'Multiple theatres',
+  "Travelers' inn":             "Travellers' inn",
+  'Traveling hedge wizard':     'Travelling hedge wizard',
+  'Traveling performers':       'Travelling performers',
+  'Dream parlors (high magic)': 'Dream parlours (high magic)',
+  'International trade center': 'International trade centre',
+  'Undead labor':               'Undead labour',
+  // SPELLING 3 (D), the chair's ruling on the count (01:49 UTC on 2026-12-20): four SERVICES' names, printed British through
+  // the seam their rows already print through; no house bears any of the four names, the service tables keep their keys
+  'Theater':                    'Theatre',
+  'Dream Parlor':               'Dream Parlour',
+  'Gray market goods':          'Grey market goods',
+  'Apprenticeship programs':    'Apprenticeship programmes',
 });
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */

@@ -134,7 +134,7 @@ export default function CorpusFactoryPanel({ initialPrompt = '' }) {
 
       {/* Metered AI draft */}
       <textarea value={intent} onChange={(e) => setIntent(e.target.value)} rows={2}
-        aria-label="Describe the corpus prose to draft" placeholder="e.g. three gravelly voice lines for a harbor-master…"
+        aria-label="Describe the corpus prose to draft" placeholder="e.g. three gravelly voice lines for a harbour-master…"
         style={inputStyle} />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>

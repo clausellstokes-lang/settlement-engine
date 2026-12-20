@@ -29,8 +29,9 @@ vi.mock('../../src/store/index.js', () => {
 import AboutManifesto from '../../src/components/howto/AboutManifesto.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
-// The sentence as STRICT H 1 built it, as ruled (`bf97502b5f`).
-const END = 'add your own institutions and gods, and link your settlements as neighbors.';
+// The sentence as STRICT H 1 built it, as ruled (`bf97502b5f`). MOVED (SPELLING 2, unit (v); the owner's word of 2026-12-19,
+// "British spelling everywhere", the held lines ruled at AA-2 point 3): "neighbors" turns "neighbours", by its spelling alone.
+const END = 'add your own institutions and gods, and link your settlements as neighbours.';
 const para = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes('your own institutions and gods'));
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
 // The Realm's marks, one at the end of each of its three paragraphs as STRICT H 1 built them, as ruled (`bf97502b5f`).

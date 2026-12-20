@@ -99,7 +99,7 @@ const ALLOWED_RAW_READS = Object.freeze({
   },
   'src/components/compendium/CatalogTabs.jsx': {
     count: 1,
-    why: 'a React key — an identity, not a word, and it must stay stable when the label changes',
+    why: 'one helper (`nameOf`) for the entry\'s name as an identity: a React key, an anchor and a size lookup, never a printed word, and it must stay stable when the label changes',
   },
   // RE-KEYED AT THE TAB'S SWITCH (TABS SWITCH D 1, T-19 point 2 (b)): the join key moved byte for byte from
   // InstitutionsTab.jsx to its helpers leaf; the React key left with the old stack of cards. 2 -> 1.

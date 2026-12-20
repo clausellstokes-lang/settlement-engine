@@ -40,8 +40,10 @@ const COLORS = {
  * @param {any} [props.verbs=null]  THE VERBS ALONE (a prop of form, the twentieth chair's grant of 16:03 UTC on 2026-12-15, X-2
  *   point 3 (d)): given a control, the badge draws only Mark Canon (a draft) or Reset (canon, not clock-bound) with it, each with its
  *   own confirm, handler, gate and words, and no chip (the dossier's bookmarks hand their line, organic/editModeVerbs.jsx).
+ * @param {number|null} [props.deskSize=null]  THE CHIP'S SIZE AT A DESK AND A TABLET (FIXES 6, (BB) (e); the floor of 14 at a desk,
+ *   Z-7 and Z-8): the dark bar's host hands 14; on a phone the chip keeps its size. Size only.
  */
-export default function PhaseBadge({ chipOnly = false, verbs: Verb = null }) {
+export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskSize = null }) {
   const mobile = useIsMobile();
   const phase     = useStore(s => s.phase);
   const canonize  = useStore(s => s.canonize);
@@ -132,7 +134,7 @@ export default function PhaseBadge({ chipOnly = false, verbs: Verb = null }) {
             display: 'inline-flex', alignItems: 'center', gap: 4,
             padding: '3px 0',
             color: c.fg,
-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans, letterSpacing: '0.04em',
+            fontSize: deskSize && !mobile ? deskSize : chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans, letterSpacing: '0.04em',
           }}
         >
           {/* Rung 3: COLORS already writes 'Draft'/'Canon'; the transform was the shout. */}

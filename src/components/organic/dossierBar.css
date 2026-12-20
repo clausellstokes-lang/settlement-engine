@@ -61,3 +61,11 @@
    the bar's right end on a desk and on its first line on a phone; whole, never cut, never on two lines */
 .lk-db__word { flex: none; margin-left: auto; align-self: center; overflow-wrap: normal; word-break: keep-all; hyphens: none; font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-ink); }
 @media (max-width: 640px) { .lk-db__word { order: -1; flex-basis: 100%; } }
+/* THE ONE ROW (FIXES 6, (BB); the owner's words of 2026-12-19, "just simplify it shorten it"): on every bar but a Gallery
+   visitor's, the name, the seal, the facts' words and the choice of view stand on one row (the name's line is laid open into
+   it; the choice keeps the row's right end); the seal is drawn at 30 px. "Last updated" stands at the bar's right end in the
+   visitor's end's letters, at its own width; where the row cannot hold it (a phone) it folds whole under the row at its left. */
+.lk-db__id--row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; row-gap: 0.3rem; }
+.lk-db__id--row .lk-db__nameline { display: contents; }
+.lk-db__id--row .lk-db__choice { order: 1; }
+.lk-db__updated { flex: none; }

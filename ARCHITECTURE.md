@@ -246,7 +246,7 @@ arbitrary mutation names.
 
 `lib/routes.js` is the single source of truth: a `ROUTES` table mapping internal
 `view` ids ⇄ public paths, plus guards (`auth` / `elevated`). `App.jsx` switches
-on `view`; the **`NAV` is derived from the `ROUTES` table** (Create · Library ·
+on `view`; the **`NAV` is derived from the `ROUTES` table** (Forge · Library ·
 Realm · Compendium · Gallery · About), with Pricing as a secondary
 header link. The home/Welcome route deliberately carries **no `nav` block** —
 OWNER DIRECTIVE, 2026-08-03 (THE FLETCHED RIBBON) — so it is absent from NAV and

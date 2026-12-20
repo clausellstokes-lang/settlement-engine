@@ -56,3 +56,18 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
   gone page, four pop-ups and the sign-in band, the "Jump to" row at 390 and 1024, a settlement's page and the bookmark's box), each
   inked black on white; left old (merge 19, `50766d2305f3`), right new (this lane at `324565f1b09f`); each label carries the longest
   straight run (STATE: THE MEASURE OF STRAIGHTNESS), red at or over 200 px.
+
+## paper8-jump-top/ : the row's top fade backed by its own paper (PAPER 8, (3d))
+
+- `CONTACT-SHEET-JUMP-TOP.jpg`: at 390 and 1024 wide, the "Jump to" row docked under the site's header at two scrolls (900 and
+  1,395 px down); left the lane before (3c) (`c170c9409a1b`), right (3d). Each load forges its own town.
+
+## paper8-three/ : the three papers that still read straight (PAPER 8, (5))
+
+- `CONTACT-SHEET-THREE.jpg`: the landing's first and fourth sheets and the Guide's head at 1440, the Guide's head at 390; left the
+  lane at (3d) (`bffb04d987d4`), right (5). The landing's lower part is not mounted at 390.
+
+## paper8-merged-jump/ : the docked "Jump to" row on the lane after merge 21 (PAPER 8, (6))
+
+- `CONTACT-SHEET-JUMP-MERGED.jpg`: at 390 and 1024 wide, docked at rest (900 px down) and with the pointer on "Actions" (1,395 px
+  down); left merge 20 (`2c3cd4a4ba7e`), right this lane after merge 21 (`560bee404593`). Each load forges its own town.

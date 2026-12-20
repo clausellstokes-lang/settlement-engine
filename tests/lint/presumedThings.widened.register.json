@@ -32,7 +32,8 @@
   "after-base: guide-label-forge": "the Guide's Quick start names the printed label of the app's own control, \"Forge a draft\", letter for letter where the Guide must name it: to forge is the app's own verb for making a settlement (N-105 point 6), and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
   "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
   "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink",
-  "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten"
+  "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten",
+  "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -199,12 +200,6 @@
     "06c27a582f51ce05"
    ],
    [
-    "militia",
-    "root",
-    "Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.",
-    "8223058de497ffc8"
-   ],
-   [
     "garrison",
     "root",
     "A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.",
@@ -251,6 +246,12 @@
     "after-base: site-verb-2026-12",
     "Chosen in Forge under Regional threat, or rolled when a settlement is forged.",
     "be0c2a5111cd318e"
+   ],
+   [
+    "militia",
+    "after-base: spelling-2026-12",
+    "Monsters are rumour. Civilian institutions dominate and the militia is law enforcement.",
+    "93f0ee30aad71299"
    ]
   ],
   "src/components/compendium/CustomContentCommitControls.jsx": [
@@ -601,12 +602,6 @@
     "0726b42036f82a47"
    ],
    [
-    "house: tannery",
-    "after-base: words-2026-12",
-    "The five priorities make an institution more or less likely; they guarantee none. They also interact, so high Religion w",
-    "25f617334c24ffac"
-   ],
-   [
     "famine",
     "after-base: words-2026-12",
     "Famine in a divided settlement becomes a fight among its powers over food, which changes who hoards, who controls the gr",
@@ -627,14 +622,20 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an economy, people with reasons ",
-    "b70a9bb87f55e8a4"
+    "Your conditions and what came before go in; the same start always forges the same settlement.",
+    "ed8c30e5fa884228"
    ],
    [
     "smith",
-    "after-base: site-verb-2026-12",
-    "Your conditions and what came before go in; the same start always forges the same settlement.",
-    "ed8c30e5fa884228"
+    "after-base: spelling-2026-12",
+    "Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an economy, people with reasons ",
+    "6f4d7bb002f9c2c0"
+   ],
+   [
+    "house: tannery",
+    "after-base: spelling-2026-12",
+    "The five priorities make an institution more or less likely; they guarantee none. They also interact, so high Religion w",
+    "8f6d37e1dfd6befd"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -654,21 +655,21 @@
   "src/components/howto/LivingWorldTab.jsx": [
    [
     "market",
-    "after-base: words-2026-12",
-    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "3aec676d09207d2b"
+    "after-base: spelling-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defences; a hamlet add",
+    "ecf33907ef0bdcec"
    ],
    [
     "temple",
-    "after-base: words-2026-12",
-    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "3aec676d09207d2b"
+    "after-base: spelling-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defences; a hamlet add",
+    "ecf33907ef0bdcec"
    ],
    [
     "quarters",
-    "after-base: words-2026-12",
-    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "3aec676d09207d2b"
+    "after-base: spelling-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defences; a hamlet add",
+    "ecf33907ef0bdcec"
    ]
   ],
   "src/components/howto/RoadmapPage.jsx": [
@@ -1370,9 +1371,9 @@
   "src/components/surveyor/CorpusFactoryPanel.jsx": [
    [
     "docks",
-    "root",
-    "e.g. three gravelly voice lines for a harbor-master…",
-    "521685a4d8ce970d"
+    "after-base: spelling-2026-12",
+    "e.g. three gravelly voice lines for a harbour-master…",
+    "6a3ef7e731bc4c19"
    ]
   ],
   "src/components/surveyor/CustomContentPanel.jsx": [

@@ -35,6 +35,7 @@ const NAMED = Object.freeze({
   'src/generators/economy/viability.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/people/goals.js': 'writes a stored sentence at birth (a goal); nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/resourceGenerator.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
+  'src/domain/townEdit/institutionChoices.js': 'the maker\'s pick list: its search looks a catalogue name up (`searchHolds`) and prints no word of it; the page prints each row through the door (CURES AFTER 20, row 8)',
   'src/domain/display/galleryVeil.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
   'src/domain/display/playersFeedAtRest.js': 'lists a house\'s printed forms for a veil (reads `houseNameFormsOf`); prints nothing',
   'src/domain/coherence/pageCensusFindings.js': 'a census finding that tests a display name for a count range; prints no house\'s name',

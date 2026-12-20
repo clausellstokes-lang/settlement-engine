@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { DESC_CHURCH_TWIN_SETS, poolLineOf, twinIdentityOf, twinPresumingNothing } from '../../../src/domain/display/institutionDescChurchTwins.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
+import { descPrintedBritish } from '../../../src/domain/display/institutionDescBritish.js';
 import * as CATALOG from '../../../src/data/institutionalCatalog.js';
 import * as VARIANTS from '../../../src/data/institutionDescVariants.js';
 import { FROZEN_WORD_RE } from '../../helpers/cultureTrueWords.js';
@@ -89,7 +90,7 @@ describe('CL-3a: a house\'s description carries no church word in a town of the 
     for (const id of Object.keys(DESC_CHURCH_TWIN_SETS)) {
       const house = { desc: poolLineOf(id) };
       const reader = institutionDescShown(house, town, { audience: 'reader' });
-      expect(reader, id).toBe(twinPresumingNothing(id));
+      expect(reader, id).toBe(descPrintedBritish(twinPresumingNothing(id))); // SPELLING 3 (B): the twin, printed in the one spelling (the chair's ruling of 01:49 UTC on 2026-12-20)
       if (institutionDescShown(house, town, { audience: 'owner' }) !== reader) drawn += 1;
     }
     expect(drawn, 'anti-vacuity: the owner\'s page draws a declared line the reader\'s does not').toBeGreaterThan(0);

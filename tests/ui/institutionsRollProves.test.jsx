@@ -37,6 +37,7 @@ import { VoicesAudience, loadVoices } from '../../src/components/primitives/Card
 import { entityAnchor, entityIdFor } from '../../src/domain/dossier/entityLinks.js';
 // the roll at the old tab's path since the switch (TABS SWITCH D 1, T-19): the old tab's own tests hold it beside these arms
 import InstitutionsRoll, { runAddressOf } from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import { storedGroupingOfPrinted } from '../../src/data/categoryVocabulary.js'; // RE-AIMED (the chair's signing of 2026-12-20): a run's address is its STORED category word's; the word printed is that word's print step
 import { housesAndFabricOf } from '../../src/components/new/tabs/institutionsView.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
@@ -326,7 +327,7 @@ describe('(e) EVERY NAME A LINK: a link to a house lands on that house\'s own en
         const ids = [...c.querySelectorAll('[id]')].map((el) => el.id);
         const runs = [...c.querySelectorAll('[id^="institutions-run-"]')];
         if (new Set(ids).size !== ids.length) misses.push('an address is held twice');
-        for (const r of runs) if (r.matches('section.lk-entry') || r.id !== runAddressOf(r.textContent)) misses.push(`run ${r.id} is not its category word's own element`);
+        for (const r of runs) if (r.matches('section.lk-entry') || r.id !== runAddressOf(storedGroupingOfPrinted(r.textContent))) misses.push(`run ${r.id} is not its category word's own element`);
         now[`${t.seed} / ${state}`] = { misses, houses: entries.length, runs: runs.length };
         cleanup();
       }
