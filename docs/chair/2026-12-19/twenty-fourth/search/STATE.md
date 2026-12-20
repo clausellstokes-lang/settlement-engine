@@ -25,11 +25,21 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
   - Other cases run on the cure: the five other security files that read the search, green; `tests/ui/dossier.smoke.test.jsx`
     green but X-20 (c) (S0b, below); `tests/ui/safetyReaderBytes.test.jsx` red on this lane's base `3947c10c` as on the cure
     (not this lane's; it mounts no search).
-- NEXT, IN ORDER (the seating message of 06:25 UTC on 2026-12-20, point 5): S0b (an exactly typed name lands with its fold
-  open, for a person, a house and a power; the X-20 (c) case re-aimed to the fold's state, both halves, a note naming the
-  owner's word of about 02:08 UTC; one more case each for a house and a power, red first); S7's rest (the temporary text's
-  contrast against the paper by the repository's own helper, the ratio said; pictures old beside new at 1440 by 900 and 390
-  by 844, scale 2); then ONE MESSAGE with the tip. Then S1 with S2 and S3; then S5 (A) to (D); then S6.
+- S0 PUSHED at `6a970bfa5` (the readers `d626caa24`, the cure `7e2886e8a`), sent to the chair.
+- S0b BUILT at `e0af5a1bd`: a found person or power whose name the reader typed exactly lands with its page entry's fold
+  open; any other lands shut, as on its page. The person by its page's own focus convention (it already landed so); the power
+  by one optional prop `open` on `PowerTab.jsx :: PowerRow` (and its `NamedFold`) that the Power page never hands, so the page
+  draws as before. `tests/ui/dossier.smoke.test.jsx` X-20 (c) re-aimed to the fold's state, both halves (signed by the
+  chair); `tests/ui/searchExactNameLandsOpen.test.jsx` (3): red 1 of 3 first, 3 of 3 after; the plant (the result hands no
+  `open`) reds it, sha256 equal after. THE HOUSE: its page entry is no fold on this tree (every line of a house always
+  stands), so nothing of it is built; sent to the chair as a mismatch. `tests/ui/powerTabSwitch.test.jsx` 3 red on the base
+  `3947c10c` as on this tree (not this lane's).
+- S7's REST: the pictures, old (`9523a0114`, the field before the example) beside new, at 1440 by 900 and 390 by 844, scale
+  2: `pictures/s7-field-{old,new}-{1440,390}.png`. THE CONTRAST: A STOP SENT TO THE CHAIR. The field's temporary text takes
+  the browser's own placeholder colour (#757575; no sheet of the dossier gives `.lk-search::placeholder` a colour), which
+  against the paper behind the field (#FBF5E6, read from the picture; the paper token #F7F0E4) measures 4.24 to 1 (4.07 on
+  the token) by the formula of `tests/design/contrast.test.js`: under 4.5. Nothing built for it until the chair rules.
+- NEXT, IN ORDER: the chair's rulings on the contrast and on the house; then S1 with S2 and S3; then S5 (A) to (D); then S6.
 
 ## SEARCH 3, AFTER ITS CLOSE (the chair's message of 05:35 UTC on 2026-12-20; this note binds a successor first)
 
