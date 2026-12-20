@@ -317,8 +317,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const latest = useRef({ press, openAsk, openPreview });
   useLayoutEffect(() => { latest.current = { press, openAsk, openPreview }; });
   const acts = useMemo(() => (stands ? [
-    ...(phone ? [] : [{ id: SHARE_LINE, words: way === 'none' ? W.share : W.update, onAction: () => latest.current.press(), busy, disabled: !onPrivateNow && hideAll === null },
-    ...(way !== 'none' && asking !== 'stop' ? [{ id: STOP_LINE, words: W.stop, onAction: () => latest.current.openAsk('stop'), disabled: busy }] : [])]),
+    // a share is ended at every width (the chair's ruling of 07:51 UTC: what takes back what others see stays); it is begun and updated above a phone's width
+    ...(phone ? [] : [{ id: SHARE_LINE, words: way === 'none' ? W.share : W.update, onAction: () => latest.current.press(), busy, disabled: !onPrivateNow && hideAll === null }]),
+    ...(way !== 'none' && asking !== 'stop' ? [{ id: STOP_LINE, words: W.stop, onAction: () => latest.current.openAsk('stop'), disabled: busy }] : []),
     { id: PREVIEW_LINE, words: W.preview, onAction: () => latest.current.openPreview(), busy: previewBusy },
   ] : null), [stands, phone, way, busy, onPrivateNow, hideAll, asking, previewBusy]);
   useHandRailActions(acts);
@@ -369,6 +370,10 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     return (
       <div className="ms-form" data-sharing-form="" data-sharing-read="">
         {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
+        {error && <p className="ms-error" role="alert">{error}</p>}
+        {way !== 'none' && asking === 'stop' && (
+          <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+        )}
         <div className="ms-group">
           <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
           {value(onPrivate ? W.private : W.public)}

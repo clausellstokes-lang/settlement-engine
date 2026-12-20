@@ -127,6 +127,19 @@ Measured at 601: "Edit The settlement" opened, words typed, the window narrowed 
 words (its Save in the bookmark's Actions); widened again, the words stand. Nothing built; sent to the chair with the
 smallest ways.
 
+## THE CHAIR'S RULING OF 07:51 UTC: A SHARE IS ENDED AT EVERY WIDTH (a control stays if it takes back what others can see)
+- `MakerSharing.jsx`: "Stop sharing" handed to the bookmark's Actions at a phone's width as at 601 (same words, state and
+  handler); its question drawn in the read form when asked, with both answers, as the form draws it. Share, Update and New
+  link stay off. `SettlementCard.jsx`: the locked town's end of its share drawn at every width again, with its question.
+- `e2e/phone-reads.spec.js`: `CHANGING` now also holds Stop, Share, Update and New link; `LET_OFF_BY_NAME = ['Stop sharing']`
+  beside `LET_OFF_AT_390`, with its one line why.
+- `e2e/phone-reads-pages.spec.js`, 3 cases more (390, 601, 1440): a shared town's Sharing page offers "Stop sharing" and
+  asking it draws its question; no Share, Update or New link at 390; a locked shared town's card offers the end of its share
+  and its question. RED at 390 on `2d17f23a`, green at 601 and 1440; after the change 22 of 22 green (both files).
+
+## THE OPEN EDITOR (the chair's ruling of 07:51 UTC): WAY (a), LEFT AS IT IS. An editor open at 601 stays open, with its words,
+when the window narrows to 390. Nothing built.
+
 ## STEP 4, THE PICTURES (07:47 UTC), `pictures/`: 27 pairs at 390 by 844, scale 2, OLD on the left and NEW on the right,
 each with one line of what left: every tab and second-row tab (24), the Library, the Forge page signed in, a fresh town
 with its menu open. (The small "flags" control is the dev server's own, drawn alike in both.)
@@ -134,13 +147,18 @@ with its menu open. (The small "flags" control is the dev server's own, drawn al
 ## THE PIXELS AT 820 AND 1440: the 48 crops (24 tabs at each width, the viewport at the page's top), taken on the base and on
 this tree, are EQUAL byte for byte.
 
-## THE FIRST PAINT (the js and css files `dist/index.html` names, 9 files): raw 1,348,829 before and after, EQUAL; gzip -9
-421,277 before, 421,295 after: 18 bytes MORE, from the content-hash names of the lazy chunks that changed, which the entry
-names (with every hash name normalized, the 9 files are equal letter for letter). Sent to the chair as a STOP with its bytes.
+## THE FIRST PAINT (the js and css files `dist/index.html` names, 9 files), on the tree with the ruling of 07:51 built: raw
+1,348,829 before and after, EQUAL; gzip -9 421,277 before, 421,285 after (8 more); Brotli 11 353,165 before, 353,261 after
+(96 more). The rises come only from the content-hash names of the changed lazy chunks, which the entry names: with every hash
+name normalized the 9 files are equal letter for letter. No raw byte rises (the chair's rule of 07:51: a raw rise is a stop).
+
+## THE PICTURES THE CHAIR ASKED AT 07:51, `pictures/asked-0751/`: a settlement's Overview; the Sharing page of a shared town
+with its Actions open ("Stop sharing" among them); Versions; the Library (a card, a locked shared town, a campaign's head);
+the Forge page signed in. Each old beside new at 390 by 844, scale 2, with its line of what left.
 
 ## CHOICES MADE, FOR STRIKING
 - The paid maker is the census's maker (the widest set of controls).
-- The end of a locked town's share (`LockedSharePress`, the Library) is not drawn at a phone's width: in doubt by the rule.
+- (Struck by the chair at 07:51 UTC: the end of a locked town's share stays at a phone's width.)
 - The Sharing page drops the cover image's label and the fields' own notes with their fields, and prints the description as
   plain words.
 - A designer asked for by the store at a phone's width draws the plain Forge page; the store's choice is kept and drawn again
@@ -152,4 +170,4 @@ names (with every hash name normalized, the 9 files are equal letter for letter)
 2. `npm ci`; a dev server `npm run dev -- --mode e2e --port 5173`; a scratch Playwright config outside the tree pointing at
    the container's chromium, traces off.
 3. A second dev server of the base on port 5176 from a worktree at `9ba59548` for every red-first run.
-4. LEFT: the chair's word on the first paint's 18 compressed bytes and on the open editor; then the close.
+4. LEFT: the chair's reading of the push of the 07:51 ruling; then the close.

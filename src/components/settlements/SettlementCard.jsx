@@ -425,7 +425,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               </div>
             )}
             {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
-            {!phone && <LockedSharePress door={door} />}
+            <LockedSharePress door={door} />
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
             {exportError && (
               <div role="alert" style={{ fontSize:chromeFontSize(FS.xs, mobile), color:swatch.danger, fontFamily:sans }}>{exportError}</div>

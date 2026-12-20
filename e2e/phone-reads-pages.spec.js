@@ -19,10 +19,11 @@ const TREE = process.cwd();
 const WIDTHS = [{ width: 390, height: 844 }, { width: 601, height: 900 }, { width: 1440, height: 900 }];
 const phone = (vp) => vp.width <= 600;
 
-async function open(page, vp, path, seed = ['save']) {
+async function open(page, vp, path, seed = ['save'], patch = null) {
   const st = await makeSettlement(TREE);
   await page.setViewportSize({ width: 1440, height: 900 });
   await prepare(page, { who: 'paid', seed }, st, 'phone-reads-pages');
+  if (patch) await page.addInitScript(patch); // after the states are laid down
   await page.goto(path);
   await settle(page);
   return async () => { await page.setViewportSize(vp); await settle(page, { loading: true }); };
@@ -104,6 +105,36 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       const plain = await count(page, 'button', /^Forge a /);
       if (phone(vp)) expect(plain, 'the plain Forge page is drawn').toBeGreaterThan(0);
       else await expect(page.locator('[data-create-form]'), 'the designer is drawn above a phone\'s width').toBeVisible();
+    });
+  }
+
+  for (const vp of WIDTHS) {
+    test(`a shared town's Sharing page and a locked shared town's card at ${vp.width}: the share is ended from here`, async ({ page }) => {
+      // two rows laid before any script: the saved town shared by its private link; a second, locked by the plan and shared
+      const patch = () => {
+        if (sessionStorage.getItem('__phone_share')) return;
+        sessionStorage.setItem('__phone_share', '1');
+        const rows = JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]');
+        if (!rows[0]) return;
+        rows[0].unlisted_slug = 'party-proof';
+        rows.push({ ...rows[0], id: 'proof-save-2', name: 'Lockby', settlement: { ...rows[0].settlement, id: 'proof-save-2', name: 'Lockby' }, accessState: 'inactive_plan', unlisted_slug: 'party-lock' });
+        localStorage.setItem('dnd_settlement_saves', JSON.stringify(rows));
+      };
+      const turn = await open(page, vp, '/settlements/proof-save-1', ['save'], patch);
+      await tab(page, 'Community', 'Sharing');
+      await turn();
+      await tab(page, 'Community', 'Sharing');
+      expect(await count(page, 'button', /^Stop sharing$/), '"Stop sharing" among the Actions').toBe(1);
+      if (phone(vp)) expect(await count(page, 'button', /^(Share|Update shared page|New link)$/), 'no share and no new link').toBe(0);
+      await page.getByRole('button', { name: /^Stop sharing$/ }).filter({ visible: true }).first().click();
+      await expect(page.getByRole('button', { name: /^Cancel$/ }).filter({ visible: true }).first(), 'the question, with its Cancel').toBeVisible();
+      expect(await count(page, 'button', /^Stop sharing$/), 'the question\'s own answer').toBeGreaterThan(0);
+      await page.goto('/settlements');
+      await settle(page);
+      const press = page.locator('[data-locked-share-stop] button');
+      await expect(press, 'the locked town\'s card offers the end of its share').toHaveCount(1);
+      await press.click();
+      await expect(page.getByRole('button', { name: /^Cancel$/ }).filter({ visible: true }).first(), 'its question, with its Cancel').toBeVisible();
     });
   }
 

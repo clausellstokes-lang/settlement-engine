@@ -27,7 +27,12 @@ const TABLET_EDGE = { width: 601, height: 900 };
 const DESK = { width: 1440, height: 900 };
 
 /** The words a changing control's spoken name starts with. */
-export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Regenerate|Pin|Pinned|Unpin|Rename|Remove|Delete|Mark Canon|Canonize|Reset|Revert|Stop Editing|Apply|Take a snapshot|Move|Record|Import|Discard|Commit)\b/;
+export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Regenerate|Pin|Pinned|Unpin|Rename|Remove|Delete|Mark Canon|Canonize|Reset|Revert|Stop|Share|Update|New link|Apply|Take a snapshot|Move|Record|Import|Discard|Commit)\b/;
+/**
+ * LET OFF BY NAME (the chair's ruling of 07:51 UTC on 2026-12-20): a control stays at a phone's width if it takes back what others
+ * can see, so the end of a share stays where it stood (the Sharing page's Actions, a locked town's card).
+ */
+export const LET_OFF_BY_NAME = ['Stop sharing'];
 /**
  * THE TABS LET OFF AT 390 (the chair's ruling of 06:52 UTC on 2026-12-20): on this base the Crisis page of a town with no crisis
  * holds the plus alone, its tab listed by the plus's own reading, so with Edit mode drawn off the tab leaves. Each tab named here
@@ -72,7 +77,7 @@ async function changing(page, snap) {
   const marks = await page.locator('[data-town-add], button.ek-mark, [data-town-page], [data-edit-kit-page]').evaluateAll(
     (els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
       .map((e) => e.getAttribute('data-town-add') ? `data-town-add=${e.getAttribute('data-town-add')}` : (e.getAttribute('aria-label') || e.className)));
-  const named = snap.split('\n').map((l) => CONTROL.exec(l)).filter(Boolean).map((m) => m[2]).filter((n) => CHANGING.test(n));
+  const named = snap.split('\n').map((l) => CONTROL.exec(l)).filter(Boolean).map((m) => m[2]).filter((n) => CHANGING.test(n) && !LET_OFF_BY_NAME.includes(n));
   return [...marks, ...named];
 }
 
