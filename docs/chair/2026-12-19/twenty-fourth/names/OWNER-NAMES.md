@@ -220,7 +220,10 @@ Japanese and the Korean wait for a later search.
 
 Unit 3 (ROWS-1b) replaces other peoples' names and
 English town-name halves; its rows come to you the
-same way, before any wiring.
+same way, before any wiring. Its counts, after the
+chair's rulings of 21:57: 248 replaced, 10 kept as the
+block's own, 27 leave with nothing in their place,
+32 Steppe clan names proposed and not yet admitted.
 
 ## The chair's six rulings, one line each
 
