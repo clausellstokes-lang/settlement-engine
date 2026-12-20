@@ -1,0 +1,58 @@
+POWER LAW 2: THE MEASURES OF THE CHAIR'S RULING OF 15:34 UTC ON 2026-12-20, AND THE SIXTEEN RED FILES SORTED
+(taken at lane tip b09b400bc; the corpus of M-LAW re-made: 6,000 natural towns, 1,000 a size, seeds c24-<size>-<n>;
+1,740 towns made with a chosen crisis, 20 a size for each crisis a size can hold, seeds pl-<crisis>-<size>-<n>;
+the pass `withRulerPlaceCut` laid on each record by hand; 0 failed. The census of writers is in STATE.md.)
+
+THE MEASURES
+- Point 1, the head comment: already true at b09b400bc. Nothing to build.
+- Point 2 (a), fares above the ceiling: 0 of 7,740 records (highest unclamped score 75, lowest -2). With the pass
+  laid, recordInvariants finds no new disagreement on any record. tests/domain/recordInvariants.test.js is green with
+  the call laid; tests/property/editCorpusRatchet.test.js is red in the same four tests with and without the call.
+  Built as ruled: 3a, pushed at 65f7857ae.
+- Point 3 (a), the merits: 0 of 7,740 records are lit under the fortune law's second version, so no made town carries
+  a `merits` row. Built as ruled: 3b.
+- Point 4 (a), words moved by the pass: 290 of 7,740 (about 1 in 27). Contested to Legitimacy Crisis 227; Tolerated to
+  Contested 50; Approved to Tolerated 13; none across 75. By size: thorp 66, hamlet 61, village 23, town 92, city 41,
+  metropolis 1. By crisis (towns made with one): succession_void 101, occupied 77, politically_fractured 58,
+  recently_betrayed 16, insurgency 15, plague_onset 6, wartime 5, religious_conversion 4, monster_pressure 1,
+  infiltrated 1.
+- Point 4 (c), the writers that draw: the pressure sentence (crisis boundary) and the crisis cast (the 45 and 30
+  boundaries; it draws when it mints). Each has stored lines that the new word denies, so each is a STOP for that writer
+  alone; the counts and examples were sent to the chair by message. The people's conditions (npcStructure.js) do not
+  draw but are not idempotent: 134 moved records keep an earlier condition key, and no moved record keeps a calm line.
+
+THE SIXTEEN RED FILES (tests by name; "base" = the lane's tip with no call; "call" = the call laid after
+settleSeatHolderToRecord and before withConflictRelations). SORT: BASE = red without the call, not this lane's;
+SIGN = a stored figure of legitimacy, for the owner's signing, never re-recorded; RE-AIM = a case whose law or fixture
+the ruled design changes, the chair's to rule; NOT YET = not sorted.
+
+file                                                   base call  sort of the new reds
+tests/build/vendorPdfLazy.test.js                        1    1   BASE
+tests/lint/proseWiringCensus.walker.test.js              9    9   BASE
+tests/lint/proseComposed.walker.test.js                  1    1   BASE
+tests/property/espionageDormancyFence.test.js            1    1   BASE (its driven golden of 360 towns)
+tests/property/generatorGoldenMaster.test.js             1    1   BASE, red without the call too; with it more rows move:
+                                                                  SIGN (85 rows with a ruler below first; 73 scores, 13 words)
+tests/domain/voices/voicePlan.test.js                    1    2   +1 RE-AIM: the case "a Critical seat counts as doubted,
+                                                                  where no legitimacy flag says so" stands on town
+                                                                  dp-town-108, whose word the cut moves (a flag now doubts)
+tests/domain/townCartographyCalibration.test.js          2    2   BASE
+tests/generators/tailNarrativeRows.test.js               1    1   BASE
+tests/generators/powerEconomyFreshness.test.js           2    3   +1 RE-AIM: "the final fingerprint and legitimacy match
+                                                                  final dossier inputs" re-derives the score from the
+                                                                  fares without the cut (expected 18, holds 15)
+tests/generators/fortuneLawMerits.test.js                0    4   +4, one lit town (hxd-metropolis-91, ruler below first):
+                                                                  each computes the score from the merits rule alone.
+                                                                  NOT YET (3b may cure the arm's re-run; the rest RE-AIM)
+tests/generators/fortuneLawSafety.test.js                0    3   +3 NOT YET: "under law 2 no score falls" (u5s-dials-
+                                                                  village-0, -1, u5s-town-1: 18 to 15)
+tests/generators/fortuneLawStanding.test.js              0    1   +1 RE-AIM: fs2-village-0 "the score is 50 plus the
+                                                                  breakdown" (46 holds 43: the place row is in it)
+tests/generators/people/npcConstraintPools.test.js       1    1   BASE
+tests/property/editCorpusRatchet.test.js                 4    4   BASE (the same four tests)
+tests/generators/legitimacyDefenseReconcile.test.js      1    2   +1 RE-AIM, a law the ruling breaks by design: "powers ==
+                                                                  re-derived from final legitimacy" (p6-town-2, p6-city-0):
+                                                                  the shares are set by the band before the cut and are not
+                                                                  multiplied again. The chair's to rule.
+tests/generators/powerWordBandOfStoredShare.test.js      1    1   BASE
+total                                                  26   37   11 new

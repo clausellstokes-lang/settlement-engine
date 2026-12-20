@@ -17,7 +17,7 @@ sha256 matched) builds the chair's order of 15:34 UTC. The seating message is fi
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
-| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (this push); the rest: see RESUME PLAN |
+| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (`65f7857ae`); 3b THE MERITS pushed (this push); the measures and the sorted list also in `M-PLACE-MEASURES.txt`; the rest: see RESUME PLAN |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -143,6 +143,15 @@ THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.j
 - Cases: `tests/domain/legitimacySumPlace.test.js` (4). Red on the base (the record above the ceiling with a cut); a
   plant (any `place` row read as true) reds the off-row case; the cure restored equal by sha256.
 
+### 3b, THE MERITS' ELIGIBILITY (POWER LAW 2; the ruling of 15:34 UTC, point 3 (b))
+
+- `src/domain/fortune/fortuneMerits.js`: `meritsOf` reads `birthScoreOf` (the score less `merits` and less `place`);
+  `meritedLegitimacy` stays on `baseScoreOf` (the score less `merits` alone). It imports `PLACE_BREAKDOWN_KEY`.
+- Cases: `tests/domain/meritsPlace.test.js` (3): visitor-village-13 under law 2 (born 50, merited to 60); its one open
+  power is raised above the ruler and a second rival row added by hand, so the ruler stands third (cut 6). The pair (the
+  merits' tail, then the pass) laid twice equals once; the page's `meritsOf` agrees with the stored row. Red on the base
+  (2 of 3); green cured; restored equal by sha256. `tests/generators/fortuneLawMerits.test.js` green with it (no call).
+
 ## CHOICES MADE, FOR STRIKING
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
@@ -216,15 +225,12 @@ POWER LAW 2 holds the lane. A successor on another account starts here alone.
    The chair's messages of 14:29, 14:48, 15:14 and 15:34 UTC bind; ask the chair for them by message (they are
    partly security class and are not in any file).
 2. `npm ci`. Run by name: `tests/domain/rulerPlace.test.js`, `tests/domain/houseState.test.js`,
-   `tests/domain/legitimacyPlace.test.js`, `tests/domain/legitimacySumPlace.test.js`: all green at this tip.
+   `tests/domain/legitimacyPlace.test.js`, `tests/domain/legitimacySumPlace.test.js`, `tests/domain/meritsPlace.test.js`: all green at this tip.
 3. DONE: the measures of 15:34 (above) and the sorted red list, sent to the chair in one message by POWER LAW 2 with
    the STOPs it met (two writers that draw; and the call's reds that are not a stored figure of legitimacy: in
    `legitimacyDefenseReconcile.test.js` and `voicePlan.test.js`). Read the chair's ruling on them in its file before
    the call is built.
-4. NEXT, one commit each, in this order: (3b) the merits' eligibility: `fortuneMerits.js` reads `birthScoreOf` (the
-   score less `merits` and less `place`) in `meritsOf` alone, with `tests/domain/meritsPlace.test.js` (visitor-village-13
-   under law 2, two open powers raised by hand: the pair laid twice equals once; the page's `meritsOf` agrees with the
-   stored row); (4) the call in the making: one line in `generateSettlementPipeline.js` after
+4. DONE: 3a (`65f7857ae`) and 3b. NEXT, one commit each, in this order: (4) the call in the making: one line in `generateSettlementPipeline.js` after
    `settleSeatHolderToRecord(` and before `withConflictRelations(`, with the law's case from `rulerPlaceLaw.test.js.txt`
    (its third test re-aimed: `withConflictRelations(` AFTER the call); then the tail re-running the draw-free writers
    of the census (#2, #3, #4's twin, #6, #7 lifted to a function, #8, #9) where the word moved, handed in as seams so
