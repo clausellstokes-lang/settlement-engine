@@ -99,7 +99,11 @@ describe('(i) a reader\'s page and the preview draw no quill, no eye and no plus
     expect(document.querySelector('.lk-people-person'), 'positive control: the people still drawn').not.toBeNull();
     view.again(kit, { readOnly: true, saveId: 's1' });
     await waitFor(() => expect(quills().length).toBeGreaterThan(0));
-    expect(pluses().map((m) => m.getAttribute('data-town-add'))).toEqual(['person']);
+    // RE-AIMED (TOWN SECOND 2, R1 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20: every plus left the pages; "Add NPC"
+    // is a line of the bookmark's actions, drawn in the box and in the docked row's menu): was `toEqual(['person'])` on the one plus
+    // in the page; now every adding mark is of the kind person and stands in the bookmark, none on the page.
+    expect([...new Set(pluses().map((m) => m.getAttribute('data-town-add')))]).toEqual(['person']);
+    expect(pluses().every((m) => m.closest('.lk-dr__verbs') && !m.closest('[role="tabpanel"]'))).toBe(true);
   });
 });
 
@@ -130,17 +134,23 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     fireEvent.click(link);
     expect(openPart).toHaveBeenCalledWith(address);
   }, 60_000);
-  test('the plus in the people\'s head, and alone on a page with no people, opens a new person\'s page', async () => {
+  // RE-AIMED (TOWN SECOND 2, R1 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): was "the plus in the people's head,
+  // and alone on a page with no people" (one plus named "Add a person" in the head; one plus alone); every plus left the pages, so
+  // the head holds none and the bookmark's "Add NPC" stands with people and without; pressed, it opens the same new person's page.
+  test('"Add NPC" in the bookmark, with people and with none (no plus in the people\'s head), opens a new person\'s page', async () => {
     await draw(peopleTown(), { kit: await makerKit(), props: { readOnly: true, saveId: 's1' } });
     const head = document.querySelector('.lk-people-head');
-    expect([...head.querySelectorAll('[data-town-add]')].map((m) => m.getAttribute('aria-label'))).toEqual(['Add a person']);
+    expect(head.querySelectorAll('[data-town-add]').length).toBe(0);
+    expect([...new Set(pluses().map((m) => m.textContent))]).toEqual(['Add NPC']);
     cleanup();
     await draw(emptyTown(), { kit: await makerKit(), props: { readOnly: true, saveId: 's1' } });
-    expect(pluses().map((m) => m.getAttribute('data-town-add'))).toEqual(['person']);
+    expect([...new Set(pluses().map((m) => m.getAttribute('data-town-add')))]).toEqual(['person']);
+    expect(document.querySelector('[role="tabpanel"] [data-town-add]')).toBeNull();
     fireEvent.click(pluses()[0]);
     const page = await waitFor(() => { const p = document.querySelector('[data-town-page="new-person"]'); expect(p).not.toBeNull(); return p; }, { timeout: 30_000 });
     expect(page.querySelector('.ek-page__heading').textContent).toBe('Add a person');
-    expect([...page.querySelectorAll('[id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Role', 'Institution', 'Name']);
+    // RE-AIMED (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20, R3 and R4): was ['Role', 'Institution', 'Name']
+    expect([...page.querySelectorAll('[id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Name', 'Affiliation', 'Role']);
   }, 60_000);
   test('(D) the old overlay editor is not drawn on the maker\'s saved page where the door stands', async () => {
     mocks.storeState.editMode = true;

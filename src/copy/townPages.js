@@ -12,6 +12,13 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
   addCrisis: 'Add a crisis',
   addTrade: 'Add a trade good',
+  // THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1): one line each, on its own page; the page each opens keeps its heading
+  actInstitution: 'Add institution',
+  actPerson: 'Add NPC',
+  actCrisis: 'Add crisis',
+  actTrade: 'Add trade good',
+  // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
+  noCrisis: 'No crisis at present.',
   exports: 'Exports',
   imports: 'Imports',
   atTable: 'At the table:',
@@ -54,10 +61,22 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   chooseRole: 'Choose a role',
   institution: 'Institution',
   none: 'None',
+  // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
+  // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
+  findInstitution: 'Search institutions',
+  findTrade: 'Search trade goods',
+  searchInstitutions: 'Search institutions, e.g. blacksmith',
+  searchTrade: 'Search trade goods, e.g. salt',
+  nothingFound: 'Nothing found.',
+  // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
+  // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
+  affiliation: 'Affiliation',
+  unaffiliated: 'Unaffiliated',
+  regenerateName: 'Regenerate name',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   goalShortPart: 'Goal, this season',
   goalLongPart: 'Goal, in life',
-  reroll: 'Reroll',
+  regenerate: 'Regenerate', // the die's spoken name begins with the house word (TOWN SECOND 2, STEP 4)
 });
 
 /** The dossier page a part of the record is shown on, by the part's name and the page's own name on the bookmark; a part with

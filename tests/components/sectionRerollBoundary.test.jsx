@@ -51,10 +51,14 @@ async function openTab(tier, tabName) {
 afterEach(() => cleanup());
 
 /** Text in the same header row as each tab's ↺ Regenerate. */
-const ANCHOR = { History: /years old/, NPCs: /Key NPCs/ };
-/** Each tab's reroll by its name: History's is the kit's verb, "Regenerate", its arrow glyph left with the old look (LOOK
- * WORLD A 1, 2026-12-14; the chair's T-26 point 5); the NPCs tab's keeps its glyph. */
-const REROLL = { History: /^Regenerate$/, NPCs: /↺ Regenerate/ };
+// RE-AIMED (TOWN SECOND 3): the head prints "key NPCs" in sentence case on the base; the anchor reads it without regard to case.
+const ANCHOR = { History: /years old/, NPCs: /key NPCs/i };
+/** Each tab's reroll by its name: History's was the kit's verb, "Regenerate", its arrow glyph left with the old look (LOOK
+ * WORLD A 1, 2026-12-14; the chair's T-26 point 5). RE-AIMED (TOWN SECOND 3, STEP 4 (ii) and (iii); the owner's order of 03:29 UTC
+ * on 2026-12-20, the die "in all other counterparts on the dossier"): each is now the die, a mark with no printed word, found by its
+ * spoken name, "Regenerate history" and "Regenerate NPCs". The NPCs tab had printed "Reroll" since the glyph left, so its arm was
+ * red on the base; the law (the premium owner holds it, the free owner does not) is unchanged. */
+const REROLL = { History: /^Regenerate history$/, NPCs: /^Regenerate NPCs$/ };
 
 describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
   for (const tabName of ['History', 'NPCs']) {
