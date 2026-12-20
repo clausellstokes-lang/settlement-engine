@@ -26,6 +26,7 @@ import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { twinIdentityOf } from './institutionDescChurchTwins.js';
 
 /** An American form (lower case, a whole word) to the British form printed in its place. */
+/** @type {Readonly<Record<string, string>>} */
 export const DESC_BRITISH_WORDS = Object.freeze({
   defense: 'defence', specialty: 'speciality', specialties: 'specialities',
   traveler: 'traveller', travelers: 'travellers', traveling: 'travelling',
