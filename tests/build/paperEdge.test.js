@@ -591,12 +591,33 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
 // the four variables; no two numbers alike, none like the typed three or the shared dialog's. The list grows with each commit of the unit.
 const OWN_PLATES = [
   { file: 'dossier/CascadePreviewPanel.jsx', name: 'cascade-preview', portal: true },
+  // the form the shared helper `primitives/paperPlate.js` draws (wrapper with the mark, the plate inside it)
+  { file: 'guidance/SurveyorGlossary.jsx', name: 'glossary', helper: true },
+  { file: 'primitives/InstitutionCard.jsx', name: 'institution-card', helper: true },
+  { file: 'settlement/SuccessorPrompt.jsx', name: 'successor-prompt', helper: true },
+  { file: 'settlements/CampaignImportPanel.jsx', name: 'import-notes', helper: true },
+  { file: 'ChroniclePanel.jsx', name: 'chronicle-entry', helper: true },
 ];
 describe('the pop-ups with a plate of their own, each its own edge (PAPER 10, unit (11))', () => {
   const comps = join(OUT_DIR, '..', '..', 'components');
-  for (const { file, name, portal } of OWN_PLATES) {
+  it('the shared helper carries the mark, the sheet and the number worked from the name', () => {
+    const src = readFileSync(join(comps, 'primitives', 'paperPlate.js'), 'utf8');
+    expect(src).toMatch(/import '\.\.\/\.\.\/styles\/paperPop\.css';/);
+    expect(src).toMatch(/className: 'paper-pop'/);
+    expect(src).toMatch(/'data-paper-pop': name/);
+    expect(src).toMatch(/paperOffsets\(`pop:\$\{name\}`\)/);
+    expect(src).toMatch(/border: '1px solid transparent'/);
+    for (const v of ['ol', 'or', 'ot', 'ob']) expect(src).toContain(`'--paper-${v}'`);
+  });
+  for (const { file, name, portal, helper } of OWN_PLATES) {
     it(`${file} wears the mark "${name}", loads the sheet in its own module and is placed by its own number`, () => {
       const src = readFileSync(join(comps, file), 'utf8');
+      if (helper) {
+        expect(src, 'the helper').toMatch(/import \{ paperPlate \} from '[./]+\/(primitives\/)?paperPlate\.js';|import \{ paperPlate \} from '\.\/paperPlate\.js';/);
+        expect(src, 'its name').toMatch(new RegExp(`paperPlate\\('${name}'`));
+        expect(src, 'the wrapper').toMatch(/\{\.\.\.PAPER\.wrap\}|PAPER\.wrap\./);
+        return;
+      }
       expect(src, 'the sheet').toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
       expect(src, 'the mark').toMatch(/className="paper-pop"/);
       expect(src, 'its name').toContain(`'${name}'`);

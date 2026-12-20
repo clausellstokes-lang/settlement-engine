@@ -332,7 +332,7 @@ const CEILINGS = Object.freeze({
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 48,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 47,        // 48->47 by PAPER 10, unit (11) (the glossary plate and the successor prompt sheet lose their shadows with their lines; signed by the seat); print has no z-axis — depth is ink, never elevation
                         // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
                         // base stood at 60, one over its ceiling, from another lane; win locked)
                         // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
@@ -354,7 +354,7 @@ const CEILINGS = Object.freeze({
   // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
   // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
   // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
-  rgbaLiterals: 113,   // 115->113 by CARDS 3, STEP 3 (e) (DossierNarrativeBanner.jsx: the aside's violet ground and side bar, two lines); 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked); 123->122 by CURES LOOK 4 (h1)(a), the narrated card's violet frame; 122->118 by its (g), the closer's plates and frames; 118->115 banked by CURES AFTER 17 (33) after merge 18 (FORGING 1's PipelineReveal -2, PAPER 3's SimulationDrawer -1)    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 112,   // 113->112 by PAPER 10, unit (11) (the successor prompt sheet loses its shadow wash; signed by the seat); 115->113 by CARDS 3, STEP 3 (e) (DossierNarrativeBanner.jsx: the aside's violet ground and side bar, two lines); 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked); 123->122 by CURES LOOK 4 (h1)(a), the narrated card's violet frame; 122->118 by its (g), the closer's plates and frames; 118->115 banked by CURES AFTER 17 (33) after merge 18 (FORGING 1's PipelineReveal -2, PAPER 3's SimulationDrawer -1)    // off-palette translucent washes; ink tones come from the ramp
                         // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)
