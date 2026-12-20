@@ -214,3 +214,70 @@ test('two Compendium pages (one kind, one outline before each page took its numb
   const differ = ca.filter((v, i) => v != null && cb[i] != null && Math.abs(v - cb[i]) > 2).length;
   expect(differ, 'the two left sides part by more than 2 px along a quarter of their first 400 rows').toBeGreaterThan(100);
 });
+
+// THE THREE PAPERS THAT STILL READ STRAIGHT (PAPER 8, (5); the twenty-third chair's Z-34 point 8, ordered again by the
+// twenty-fourth chair on 2026-12-19): by the last contact sheet's inker (PAPER 7, (4)) the landing's first and fourth sheets
+// read 224 and 257 px at their foot and the Guide's page sheet 234 px at its head, on merge 19 and on the lane's tip. Each is
+// read here as that inker reads it: the one paper's layer alone, black on white, at 1,440; per side the contour at 15, 50 and
+// 85 per cent strength from outside, the corners' 12 per cent of the paper's own box left out; every side in the window read.
+const THREE = [
+  { name: 'the landing\'s first sheet', path: '/home', sel: '.sf-home-sheet', nth: 0, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
+  { name: 'the landing\'s fourth sheet', path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
+  // the Guide's sheet runs past a 2,000 px window, its foot below it and its sides' fade past its edges: its head is read
+  { name: 'the Guide\'s page sheet', path: '/about/guide', sel: 'main#main-content .sg:not(.sg .sg)', nth: 0, h: 2000, sides: ['head'] },
+];
+for (const P of THREE) {
+  test(`${P.name} at ${W}: no side read reads as a straight line`, async ({ browser }) => {
+    test.setTimeout(150_000);
+    const ctx = await browser.newContext({ viewport: { width: W, height: P.h }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    const st = await makeSettlement(process.cwd());
+    await prepare(page, { path: P.path, server: 'e2e' }, st, `paper-edge@${P.path}#${P.nth}`);
+    await page.goto(P.path, { waitUntil: 'load', timeout: 45_000 });
+    await settle(page);
+    await page.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length > n, [P.sel, P.nth], { timeout: 30_000 }).catch(() => {});
+    const found = await page.evaluate(([sel, n]) => {
+      const e = document.querySelectorAll(sel)[n];
+      if (!e) return false;
+      e.setAttribute('data-ink-one', '');
+      // a sheet that fits the window is brought to its middle; a taller one is read from the page's top
+      const r = e.getBoundingClientRect();
+      if (r.height < window.innerHeight) window.scrollBy(0, r.top + r.height / 2 - window.innerHeight / 2);
+      return true;
+    }, [P.sel, P.nth]);
+    expect(found, `presence control: ${P.name} is on the page`).toBe(true);
+    await page.waitForTimeout(300);
+    const box = await page.evaluate(() => { const r = document.querySelector('[data-ink-one]').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+    await page.addStyleTag({ content: `
+      html, body { background: #fff !important; background-image: none !important; }
+      body * { visibility: hidden !important; }
+      [data-ink-one]::before { visibility: visible !important; filter: brightness(0) !important; }
+    ` });
+    await page.waitForTimeout(300);
+    const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+    await ctx.close();
+    const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+    const IW = info.width, IH = info.height;
+    const strength = (x, y) => 1 - data[(y * IW + x) * info.channels] / 255;
+    const cx = [Math.max(0, Math.round(box.x + box.w * 0.12)), Math.min(IW - 1, Math.round(box.x + box.w * 0.88))];
+    const cy = [Math.max(0, Math.round(box.y + box.h * 0.12)), Math.min(IH - 1, Math.round(box.y + box.h * 0.88))];
+    const midX = Math.round(box.x + box.w / 2), midY = Math.min(IH - 1, Math.round(box.y + box.h / 2));
+    for (const L of LEVELS) {
+      const c = { head: [], foot: [], left: [], right: [] };
+      for (let x = cx[0]; x <= cx[1]; x++) {
+        let t = null; for (let y = 0; y <= midY; y++) if (strength(x, y) >= L) { t = y; break; }
+        let b = null; for (let y = IH - 1; y >= midY; y--) if (strength(x, y) >= L) { b = y; break; }
+        c.head.push(t === 0 ? null : t); c.foot.push(b === IH - 1 ? null : b);
+      }
+      for (let y = cy[0]; y <= cy[1]; y++) {
+        let l = null; for (let x = 0; x <= midX; x++) if (strength(x, y) >= L) { l = x; break; }
+        let r = null; for (let x = IW - 1; x >= midX; x--) if (strength(x, y) >= L) { r = x; break; }
+        c.left.push(l === 0 ? null : l); c.right.push(r === IW - 1 ? null : r);
+      }
+      for (const side of P.sides) {
+        expect(c[side].filter((v) => v != null).length, `presence control: ${P.name} ${side}@${L} is read along most of its middle`).toBeGreaterThan(c[side].length * 0.9);
+        expect(longestRun(c[side]), `${P.name} ${side}@${L}: longest run inside ${BAND} px`).toBeLessThan(STRAIGHT);
+      }
+    }
+  });
+}

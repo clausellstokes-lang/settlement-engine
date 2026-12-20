@@ -61,3 +61,8 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 
 - `CONTACT-SHEET-JUMP-TOP.jpg`: at 390 and 1024 wide, the "Jump to" row docked under the site's header at two scrolls (900 and
   1,395 px down); left the lane before (3c) (`c170c9409a1b`), right (3d). Each load forges its own town.
+
+## paper8-three/ : the three papers that still read straight (PAPER 8, (5))
+
+- `CONTACT-SHEET-THREE.jpg`: the landing's first and fourth sheets and the Guide's head at 1440, the Guide's head at 390; left the
+  lane at (3d) (`bffb04d987d4`), right (5). The landing's lower part is not mounted at 390.

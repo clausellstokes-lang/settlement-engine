@@ -32,7 +32,8 @@ the two parents (`b069e55d4987`). Green by name after: `tests/build/paperEdge.te
 
 PAPER 8 seated on 2026-12-19 at about 23:32 UTC by the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), at
 `cc248aa77e00` (read by name, equal); its seating message's point 5 is its order: (3d), then (5), then one plain merge of the
-combined copy at the sha the chair names, then the four look cases; see RESUME PLAN point 000000. (3d) pushed (this push).
+combined copy at the sha the chair names, then the four look cases; see RESUME PLAN point 000000. (3d) pushed at `bffb04d987d4`; (5)
+pushed (this push).
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -900,6 +901,66 @@ at 1440 and 1920): 249,243,228 on every pixel.
 - Picture: `pictures/paper8-jump-top/CONTACT-SHEET-JUMP-TOP.jpg` (390 and 1024, docked at two scrolls; left `c170c9409a1b`, right
   (3d); each load forges its own town).
 
+### PAPER 8, (5): THE THREE PAPERS THAT STILL READ STRAIGHT (Z-34 point 8; the twenty-fourth chair's word of 23:32 UTC)
+
+- THE FINDING (PAPER 7, (4)): the landing's first and fourth sheets read 224 and 257 px at their foot (85 per cent), the Guide's
+  page sheet 234 px at its head (15 per cent), on merge 19 and on the lane's tip.
+- BUILT, A WANDER OF ITS OWN FOR EACH, NOTHING ELSE MOVED: (a) the landing's sheets 1 (`forge`) and 4 (`commons`): their outline's
+  key takes the n-th deal (`home:sheet:<scene>:<n>`), the first deal that reads under 200: forge 3 (deals 1 and 2 read 221 and 293),
+  commons 2 (deal 1 read 270); their bands and inward reach keep their own numbers, so the fade's length and where it ends are as
+  before (`scripts/generate-wash-outlines.mjs`, a `dealt` row in `home-paper` and two lines in `sheetVars`; `wash-home.css`
+  regenerated: two lines, `--paper-forge` and `--paper-commons`, the other two sheets byte-equal). (b) the Guide's page sheet: its
+  HEAD alone takes the n-th deal of a number of its own (`src/design/paperNumber.js`, `PAPER_DEALT_AGAIN`, `/about/guide` t 2;
+  deal 1 read 221); its sides and foot, and every other address, keep their numbers. The recipe is the one recipe: the long fade the
+  base, the tear a soft accent inside it, no hard cut.
+- CASES, RED FIRST: `e2e/paper-edge-straightness.spec.js`, three cases at its end ("the landing's first sheet", "... fourth sheet",
+  "the Guide's page sheet"), read as the contact sheet's inker reads (the one layer black on white at 1,440; per side the contour at
+  15, 50 and 85 per cent, the corners' 12 per cent of the paper's own box left out; every side in the window read; the Guide's head
+  only, its sheet running past the window). RED on the (3d) build: 224, 205 (foot@0.15), 234. GREEN on the cure, the whole spec 11 of
+  11. PLANT: every deal set to its first (forge 1, commons 1, the Guide's t 1), regenerated and built: red, 221, 248, 221; the three
+  files put back, sha256 equal (`paperNumber.js`, `generate-wash-outlines.mjs`, `wash-home.css`). By name: `paperEdge`,
+  `paperEdgeLaw`, `washOutlines` 100 of 100; the generator's `--check` OK; every file of `tests/design/` the same 12 red as the base.
+- WORDS NEVER ON THINNED PAPER, CONTRAST: the paper's least strength under the words, read on the inks: the landing's sheets 1 and
+  4 (their content box) 100 per cent old and new; the Guide (every word's own box in the window, 175 boxes) 100 per cent old and
+  new. The Guide's head offset also places its grain's tile: the words' least contrast against the paper's darkest half per cent
+  (paper pixels only): old 6.74, new 6.81 (the lightest ink, rgb 139 46 46; the floor 4.5). The landing's grain is placed by its own
+  numbers, unmoved: its contrast is unchanged.
+- THE INKER'S TABLE, EVERY PAPER (PAPER 7's rows; the sign-in pop-up's two rows left out, by the chair's word: it is not a paper):
+
+| paper | old: (3d) `bffb04d987d4` | new: (5) | |
+|---|---|---|---|
+| `landing-sheet-1` | 224 px (foot@0.85) | 123 px (foot@0.85) | MOVED |
+| `landing-sheet-2` | 189 px (foot@0.85) | 189 px (foot@0.85) | equal |
+| `landing-sheet-3` | 184 px (foot@0.85) | 184 px (foot@0.85) | equal |
+| `landing-sheet-4` | 257 px (foot@0.85) | 173 px (foot@0.15) | MOVED |
+| `page_terms` | 145 px (head@0.15) | 145 px (head@0.15) | equal |
+| `page_privacy` | 187 px (head@0.15) | 187 px (head@0.15) | equal |
+| `page_first-hundred` | 157 px (foot@0.15) | 157 px (foot@0.15) | equal |
+| `page_about` | 180 px (head@0.15) | 180 px (head@0.15) | equal |
+| `page_roadmap` | 151 px (head@0.15) | 151 px (head@0.15) | equal |
+| `page_about_guide` | 234 px (head@0.15) | 148 px (head@0.85) | MOVED |
+| `page_forge` | 183 px (left@0.85) | 183 px (left@0.85) | equal |
+| `page_pricing` | 186 px (head@0.15) | 186 px (head@0.15) | equal |
+| `page_compendium` | 162 px (foot@0.15) | 162 px (foot@0.15) | equal |
+| `page_compendium_economy` | 150 px (head@0.85) | 150 px (head@0.85) | equal |
+| `page_gallery` | 180 px (head@0.15) | 180 px (head@0.15) | equal |
+| `page_settlements` | 156 px (right@0.15) | 156 px (right@0.15) | equal |
+| `page_screen` | 156 px (right@0.15) | 156 px (right@0.15) | equal |
+| `forging-screen` | 174 px (left@0.85) | 174 px (left@0.85) | equal |
+| `gallery-gone` | 180 px (head@0.15) | 180 px (head@0.15) | equal |
+| `pop-feedback` | 152 px (foot@0.15) | 152 px (foot@0.15) | equal |
+| `pop-go-to` | 155 px (foot@0.15) | 155 px (foot@0.15) | equal |
+| `pop-how-it-was-made` | 150 px (left@0.15) | 150 px (left@0.15) | equal |
+| `jump-row-390` | 127 px (head@0.15) | 127 px (head@0.15) | equal |
+| `jump-row-1024` | 127 px (head@0.15) | 127 px (head@0.15) | equal |
+| `dossier-page` | 183 px (left@0.85) | 183 px (left@0.85) | equal |
+| `dossier-box` | 95 px (foot@0.85) | 95 px (foot@0.85) | equal |
+
+  VERDICT: the three moved, each under 200; THE OTHER 23 ROWS EQUAL. The inker reproduces PAPER 7's (4) figures on every row.
+- Picture: `pictures/paper8-three/CONTACT-SHEET-THREE.jpg` (the landing's sheets 1 and 4 and the Guide's head at 1440, the Guide's
+  head at 390, old left, new right). At 390 the landing's lower part is not mounted, so its sheets are not drawn; the Guide's paper
+  runs edge to edge there and its head lies under the bar: it reads as before.
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -965,6 +1026,12 @@ at 1440 and 1920): 249,243,228 on every pixel.
 16. PAPER 8, (3d), FOR STRIKING: (e) the backing of the row's own paper under the top band's inner half (PAPER 7's choice, built
    as it left it): its top meets the fade at the row's top, a step of about half a level a row, unseen at four times the size.
 
+17. PAPER 8, (5), FOR STRIKING: (a) each cure is THE FIRST DEAL THAT READS UNDER 200 by the inker, not a hand-picked one; (b) the
+   Guide's head alone dealt again (its other three sides keep their stretches); (c) the landing's two sheets keep their inward
+   reach's number (only the outline's wander is dealt again); (d) the new cases read the corners as the contact sheet's inker does
+   (12 per cent of the paper's own box), where the older cases of the file leave out the bands; (e) the case reads the Guide's head
+   alone (its foot lies past the window; its side fades past the window's edges at 1,440).
+
 ## FOR THE MERGER
 
 - PAPER 6, (3): `src/components/OutputContainer.jsx` TWO LINES: 886 (the card's inline `background`) and 944 (the tab area's inline
@@ -1021,6 +1088,11 @@ at 1440 and 1920): 249,243,228 on every pixel.
   `readOnePaper`, one style line in `madePage`), `e2e/dossier-bookmarks-box.spec.js` (two consts after `NEAR`, `offPaper` rewritten).
   No product file.
 
+- PAPER 8, (5): `src/design/paperNumber.js` (one table and its comment before `paperOffsets`; two lines inside it);
+  `scripts/generate-wash-outlines.mjs` (a `dealt` row with its comment in `home-paper`; one line added and one changed in
+  `sheetVars`); `src/styles/wash/wash-home.css` generated (regenerate rather than merge by hand); `e2e/paper-edge-straightness.spec.js`
+  one block at its end.
+
 - PAPER 8, (3d): `src/styles/siteWash.css` one block "PAPER 7, (3d)" after the block of (3c), before its print block (two rules);
   `tests/build/paperEdge.test.js` one case at the file's end. Meets FIXES' (BK3) at merge 21 nowhere by file; the docked row is to be
   pictured on the merged tree (this lane's unit (6)).
@@ -1030,7 +1102,12 @@ at 1440 and 1920): 249,243,228 on every pixel.
 
 ## FOR THE OWNER'S SIGNING
 
-Nothing.
+- PAPER 8, (5): the entry's static closure, `tests/build/vendorPdfLazy.test.js` (run by name with `VERIFY_DIST=1` on a production
+  build of each tree), ALREADY RED on the lane before (5) (`bffb04d987d4`) and on the base, by the first paint's rises held for
+  the owner: raw 1,325,561 -> 1,325,717 (+156; budget 1,175,492), gzip 416,571 -> 416,679 (+108; budget 373,999), Brotli 348,887 ->
+  348,933 (+46; budget 313,994). The cause: the Guide's re-dealt head (`PAPER_DEALT_AGAIN` and its line in `paperOffsets`, read
+  by the entry). No budget moved. The other three reds of those two files (render-blocking CSS 22,963, the engine chunk, the
+  consumers' census) read the same on both trees.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
@@ -1039,13 +1116,13 @@ Nothing.
    Each unit pushed alone, fast track, red first, a plant, no ceiling raised, no box moved, no word changed, pictures from the BUILT
    site. The sign-in pop-up is not this lane's and takes no torn edge (Z-34): leave it out of every unit and every table.
    (3d) DONE (PAPER 8, (3d) above).
-   (5) NEXT: THREE PAPERS STILL READ STRAIGHT (Z-34 point 8): the landing's sheets 1 and 4 at their foot (224 and 257 px) and the
+   (5) DONE (PAPER 8, (5) above). WAS: THREE PAPERS STILL READ STRAIGHT (Z-34 point 8): the landing's sheets 1 and 4 at their foot (224 and 257 px) and the
    Guide's page sheet at its head (234 px), each brought under 200 px with a wander of its own (the long fade the base, the tear a
    soft accent inside it, never a hard cut; no two alike; words never on thinned paper; every contrast floor held, its figure
    beside the old). NO OTHER PAPER MOVES: the inker's table of every paper's longest run (PAPER 7, (4)), before and after, every
    other row equal (the sign-in pop-up's rows left out). Red first (a straightness case holds each of the three under 200), a plant,
    pictures of the three old beside new at 1440 and 390. One message with the full sha, the three figures and the table's verdict.
-   (6) THEN one plain merge of the combined copy (merge 21) at the full sha the chair names by message or by an entry naming PAPER;
+   (6) NEXT: one plain merge of the combined copy (merge 21) at the full sha the chair names by message or by an entry naming PAPER;
    if none is named when (5) is pushed, (5)'s message ends the turn. A file that meets: stop, send the file and both sides. Then on
    the merged tree's e2e build the four look cases by name: `dossier-sheet-head` (d1) made and saved at 1440 and 1920;
    `dossier-ground` "one paper" made at 1440; `dossier-bookmarks-box` "a made draft on Create"; `dossier-sheet-head` saved at 390,
@@ -1059,7 +1136,13 @@ Nothing.
    made draft from "Forge this exact village" on `/home` at 1440, the window set to W, 81 scrolls; THE COLUMN is every element of
    `.dossier-ground` that is neither the row's ancestor nor inside the row, its color, border colour, text decoration and text
    shadow made transparent and its pictures hidden; a narrower column (outside `.lk-sl`) reads 0 everywhere and is blind: the
-   base's 184/193 is the control); `tools/pics.cjs` (old beside new, docked, at deviceScaleFactor 2, by sharp).
+   base's 184/193 is the control); `tools/pics.cjs` (old beside new, docked, at deviceScaleFactor 2, by sharp); `tools/ink.cjs` (the
+   contact sheet's inker, every paper of the table above: the one layer's `filter: brightness(0)`, everything else hidden, white
+   ground; THE CORNERS ARE 12 PER CENT OF THE ELEMENT'S OWN BOX from its edges (12 per cent of the inked extent reads longer and
+   does not reproduce PAPER 7's figures); the box's near side not read; forged papers from "Forge this exact village", the pop-ups
+   by `sf:open-feedback`, Control+K and the "How it was made" button, the gone page at `/gallery/no-such-town`, the forging screen
+   caught at the click with its animations paused; `EXTRA` injects a candidate sheet); `tools/sheetcand.mjs` and `tools/deal.mjs`
+   (candidate outlines and offsets by deal); `tools/contrast.cjs`.
 
 00000. STOPPED BY THE OWNER'S ORDER (the chair's word of 19:45 UTC on 2026-12-19: stop everything; another account takes over).
    PAPER 7 pushed (3b) `c170c9409a1b`, (3c) `324565f1b09f` and (4) `d3bcc87b780c` (all READ AND STANDING but (4), sent at 19:1x).
