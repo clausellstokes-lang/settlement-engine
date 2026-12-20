@@ -309,7 +309,7 @@ function finish(s, p, w, classify) {
     // ON A SETTLEMENT'S PAGE AND THE LANDING a line that is not an app literal word for word is written only when every
     // word of it is a word the app's own source writes: a town's name glued into a frame, or a draft whose record the
     // script does not hold, is held
-    if ((p.surface === 'dossier' || p.surface === 'landing' || /data-wash=home/.test(r.comp || '')) && (source === 'app' || source === 'unsure') && r.text && !r.text.startsWith('(') && ((!classify.exact(r.text) && (r.kind === 'prose' || !classify.allInVocab(r.text))) || classify.inRecord(r.text))) source = 'unsureHeld';
+    if ((p.surface === 'dossier' || p.surface === 'landing' || /data-wash=home|data-wash=forging|pr-forge/.test(r.comp || '')) && (source === 'app' || source === 'unsure') && r.text && !r.text.startsWith('(') && ((!classify.exact(r.text) && (r.kind === 'prose' || !classify.allInVocab(r.text))) || classify.inRecord(r.text))) source = 'unsureHeld';
     r.source = source;
     if (source === 'town' || source === 'catalogue' || source === 'unsureHeld') {
       counted[source].rows += 1; counted[source].words += words(r.text);
@@ -350,17 +350,20 @@ export const WALKS = {
   },
   /** the page, then every shut fold opened, then each control in main that says it opens a dialog or a menu */
   async withOpeners(page, p) {
+    const root = p.openersRoot || '#main-content';
+    const maxOpen = p.openersMax || 12;
+    const OPEN = `${root} [aria-haspopup]:visible, ${root} button[aria-expanded="false"]:visible`;
     const out = [await read(page, p.id, p.name)];
-    const opened = await page.evaluate(() => {
+    const opened = await page.evaluate((r) => {
       let n = 0;
-      for (const d of document.querySelectorAll('#main-content details:not([open])')) { d.open = true; n += 1; }
+      for (const d of document.querySelectorAll(`${r} details:not([open])`)) { d.open = true; n += 1; }
       return n;
-    });
+    }, root);
     if (opened) { await page.waitForTimeout(300); out.push(await read(page, `${p.id}~folds-open`, `${p.name}, every fold opened (${opened})`)); }
-    const openers = await page.locator('#main-content [aria-haspopup]:visible, #main-content button[aria-expanded="false"]:visible').count();
+    const openers = await page.locator(OPEN).count();
     const unreached = [];
-    for (let i = 0; i < Math.min(openers, 12); i += 1) {
-      const el = page.locator('#main-content [aria-haspopup]:visible, #main-content button[aria-expanded="false"]:visible').nth(i);
+    for (let i = 0; i < Math.min(openers, maxOpen); i += 1) {
+      const el = page.locator(OPEN).nth(i);
       const label = norm(await el.innerText().catch(() => '') || await el.getAttribute('aria-label').catch(() => '') || '');
       try {
         await el.click({ timeout: 4000 });
@@ -371,6 +374,38 @@ export const WALKS = {
         if (!page.url().endsWith(p.path) && !page.url().includes(p.path)) { await page.goBack().catch(() => {}); await page.waitForTimeout(500); }
       } catch (e) { unreached.push({ name: `${p.name}: the control "${label.slice(0, 40)}"`, reason: `not pressed: ${String(e.message).split('\n')[0].slice(0, 120)}` }); }
     }
+    out[out.length - 1].unreached = unreached;
+    return out;
+  },
+  /** the sign-in dialog: as it opens, then each of its two tabs (buttons, not ARIA tabs), then its forgotten-password step (CENSUS 2, step 1 (d)) */
+  async authTabs(page, p) {
+    await ACTIONS.signInModal(page);
+    const out = [await read(page, p.id, `${p.name}, as it opens (the Sign in tab)`)];
+    const unreached = [];
+    const dlg = page.getByRole('dialog').first();
+    const step = async (id, label, locator) => {
+      try { await locator.click({ timeout: 4000 }); await page.waitForTimeout(600); out.push(await read(page, `${p.id}~${id}`, `${p.name}, ${label}`)); }
+      catch (e) { unreached.push({ name: `${p.name}: ${label}`, reason: `not pressed: ${String(e.message).split('\n')[0].slice(0, 120)}` }); }
+    };
+    await step('create-account', 'the "Create account" tab', dlg.getByRole('button', { name: 'Create account', exact: true }).first());
+    await dlg.getByRole('button', { name: 'Sign in', exact: true }).first().click({ timeout: 4000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    await step('forgot', 'the forgotten-password step', dlg.getByRole('button', { name: /forgot|reset password/i }).or(dlg.getByRole('link', { name: /forgot|reset password/i })).first());
+    out[out.length - 1].unreached = unreached;
+    return out;
+  },
+  /** the forging screen: "Forge a settlement" pressed, read while the button still says "Forging" (CENSUS 2, step 1 (e)) */
+  async forging(page, p) {
+    const out = []; const unreached = [];
+    await page.getByRole('button', { name: /^(Forge|Generate) a / }).first().click({ timeout: 8000 });
+    const seen = await page.locator('[data-wash="forging"]').first().waitFor({ timeout: 8000 }).then(() => true, () => false);
+    if (seen) {
+      await page.waitForTimeout(200);
+      const s = await read(page, p.id, `${p.name}, the forging screen`);
+      out.push(s);
+    } else unreached.push({ name: `${p.name}: the forging screen`, reason: 'the forging screen ([data-wash="forging"]) did not stand within the wait after the forge was pressed' });
+    await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 60000 }).catch(() => {});
+    if (!out.length) out.push(await read(page, p.id, `${p.name}, the made town`));
     out[out.length - 1].unreached = unreached;
     return out;
   },
@@ -476,6 +511,23 @@ export const WALKS = {
 };
 
 export const ACTIONS = {
+  async searchFinds(page) {
+    await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 30000 });
+    const box = page.getByRole('searchbox', { name: 'Search this dossier' }).first();
+    for (const q of ['church', 'caravan', 'priest', 'trade', 'market', 'guild', 'house', 'temple', 'tax', 'town', 'road']) {
+      await box.fill(q); await page.waitForTimeout(800);
+      if (await page.locator('[role="region"][aria-label^="Search results for"] [data-search-object]').first().isVisible().catch(() => false)) return;
+    }
+  },
+  async forgeThenSearch(page) { await ACTIONS.forgeTown(page); await ACTIONS.searchFinds(page); },
+  async searchNone(page) {
+    await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 30000 });
+    await page.getByRole('searchbox', { name: 'Search this dossier' }).first().fill('zzqxjv'); await page.waitForTimeout(800);
+  },
+  async dockedJump(page) {
+    await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 30000 });
+    await page.mouse.move(200, 400); await page.mouse.wheel(0, 1400); await page.waitForTimeout(900);
+  },
   async modeBasic(page) { await page.getByRole('button', { name: /^Designer mode$/ }).first().click({ timeout: 8000 }); },
   async modeAdvanced(page) {
     await ACTIONS.modeBasic(page);

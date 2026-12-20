@@ -10,6 +10,7 @@
  * F 14, the words rules, the style guide, and Z-14 point 5 of the twenty-third chair's file. A town's words and the
  * catalogue's are counted and never written; the run itself already left them out.
  */
+import { americanIn, hasStraight } from './rules.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -25,6 +26,8 @@ const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').sl
 const place = (st, r) => `${st.state}@${st.width}`;
 const isDossier = (st) => st.surface === 'dossier';
 const moved = (st, r) => {
+  return '';
+  // eslint-disable-next-line no-unreachable
   const m = new Set();
   const c = (r && r.comp) || '';
   if (/lk-dr|lk-sl|lk-act|sharing|lk-share/i.test(c) || (isDossier(st) && r && /^(Pages|Preview as reader|Exit preview|Share|Update shared page|Edit)$/.test(r.text || ''))) m.add('EDIT TABS 7');
@@ -50,13 +53,13 @@ const total = raw.length;
 const written = raw.filter(({ r }) => WRITTEN.has(r.source)).length;
 const counted = { town: 0, catalogue: 0, unsureHeld: 0 }; const countedWords = { town: 0, catalogue: 0, unsureHeld: 0 };
 for (const st of states) for (const k of Object.keys(counted)) { counted[k] += st.counted[k].rows; countedWords[k] += st.counted[k].words; }
-P('# THE CENSUS OF THE SITE\'S LOOK AND WORDS (CENSUS 1)');
+P('# THE CENSUS OF THE SITE\'S LOOK AND WORDS (CENSUS 2, merge 21)');
 P('');
-P(`The built site at \`${index.head}\` (a tip of the combined copy \`lane/fifth-join-2026-12-13\`: the sixteenth merge was \`f3ae7b029160\`, the seventeenth \`e194d5ee4a66\`), two production builds in mode e2e served locally, read by \`census.mjs\` beside this file from ${index.startedUtc} to ${index.endedUtc} (UTC). Parts in this report: ${parts ? [...parts].join(', ') : 'all'}. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.`);
+P(`The built site at \`${index.head}\` (a tip of the combined copy \`lane/fifth-join-2026-12-13\`: merge 21), two production builds in mode e2e served locally, read by \`census.mjs\` beside this file from ${index.startedUtc} to ${index.endedUtc} (UTC). Parts in this report: ${parts ? [...parts].join(', ') : 'all'}. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.`);
 P('');
 P(`STATES ${states.length} (pages ${new Set(states.map((s) => s.page)).size}, at 1440 and 390). ELEMENTS ${total} over all states (${all.length} once each, a row repeated on the states of one page at one width counted once: R1 to R5 count these): written ${written}; counted and never written: the town's ${counted.town} (${countedWords.town} words), the catalogue's ${counted.catalogue} (${countedWords.catalogue} words), unsure and held on a settlement's page or the landing ${counted.unsureHeld} (${countedWords.unsureHeld} words). Unreached: ${index.unreached.length} (R6).`);
 P('');
-P('HOW TO READ IT. A place is `state@width`; the states are listed in R6. "Moved by" names the builders at work after the seventeenth merge that move that row or that page (EDIT TABS 7: the bookmark and the Sharing form; PAPER 5: the paper\'s style files; CURES AFTER 16: the Compendium\'s page; the town editor\'s lanes), by the chair\'s word of 13:46 UTC on 2026-12-19: a row so marked may be a thing being built, not a fault. The source of a string (app, unsure) is told by where the string stands in the tree (census.mjs head). The JSON beside this file (`data/<page>.json`) holds every row with its style.');
+P('HOW TO READ IT. A place is `state@width`; the states are listed in R6. THE RULES SINCE CENSUS 1 stand in `rules.mjs` and are read here: (N1) a printed word of the app\'s own in the American spelling is a row (R4 e), a stored word never; (N2) a straight quote or apostrophe in a line a person reads is a row (R4 d); (N3) a settlement\'s page is in, for the app\'s own words, and the town\'s own prose is counted and never listed; (N4) a row at 390 alone is a phone\'s alone. The column "Moved by" of the CENSUS 1 report is left empty: which open lane holds a row is read by `fixes.mjs` from each lane\'s changed files (FIXES.md, HELD). The source of a string (app, unsure) is told by where the string stands in the tree (census.mjs head). The JSON beside this file (`data/<page>.json`) holds every row with its style.');
 P('');
 
 // ───────── R1 ─────────
@@ -221,7 +224,7 @@ for (const side of ['site', 'dossier']) {
 // ───────── R4 ─────────
 P('## R4 CASE AND MARKS');
 P('');
-P('The app\'s own words only. (a) Title Case beside sentence case within one kind; (b) a full stop on a label or an action; a colon after a label; (c) the ellipsis; (d) straight beside curly quotes; (e) a spelling that is not the American one.');
+P('The app\'s own words only. (a) Title Case beside sentence case within one kind; (b) a full stop on a label or an action; a colon after a label; (c) the ellipsis; (d) THE MARKS OF WRITING TAKE THE CURLY FORM (N2, the twenty-third chair\'s Z-28 point 2): a straight quote or apostrophe in a line a person reads is a row; (e) THE BRITISH SPELLING (N1, the owner\'s word of 2026-12-19, R4\'s spelling rule turned over): a printed word of the app\'s own in the American spelling is a row, the -ize forms kept; a STORED word (a key, a saved town\'s own word, a string compared or matched) is never a row, only its print is.');
 P('');
 P('### (a) Case by kind (two or more words; the case as the source writes it and as it is drawn)');
 P('');
@@ -260,12 +263,12 @@ marks('Three dots', (r) => /\.\.\./.test(r.text));
 marks('The ellipsis mark', (r) => /…/.test(r.text));
 P('### (d) Quotes');
 P('');
-marks('Straight quotes or apostrophes', (r) => /["']/.test(r.text) && r.kind !== 'page title');
-marks('Curly quotes or apostrophes', (r) => /[‘’“”]/.test(r.text));
-P('### (e) Spellings that are not the American one');
+marks('Straight quotes or apostrophes (each is a ROW, N2)', (r) => hasStraight(r.text));
+marks('Curly quotes or apostrophes (the form that stands)', (r) => /[‘’“”]/.test(r.text));
+P('### (e) American spellings in a printed line (each is a ROW, N1; British forms are the form that stands)');
 P('');
-const UK = /\b(colour|favour|honour|behaviour|neighbour|centre|theatre|metre|organis|realis|recognis|catalogue|defence|offence|licence|grey|travelled|travelling|cancelled|labelled|modelled|armour|rumour|harbour|fulfil|enrol|programme|analys|judgement|whilst|amongst|apologis|prioritis|customis|summaris|categoris|favourite|jewellery|plough|sceptic|draught|tonne|cheque)/i;
-marks('British forms', (r) => UK.test(r.text));
+marks('American forms printed', (r) => americanIn(r.text).length > 0);
+marks('British forms printed (the form that stands)', (r) => /colour|favour|honour|behaviour|neighbour|centre|theatre|defence|offence|catalogue|\bgrey\b|travelled|cancelled|labelled|armour|rumour|harbour|judgement|ageing|jewellery|plough|sceptic/i.test(r.text));
 
 // ───────── R5 ─────────
 P('## R5 THE PARTS');
