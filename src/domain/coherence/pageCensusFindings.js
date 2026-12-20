@@ -368,7 +368,10 @@ export function pageCensusFindings(settlement, views) {
     return counts.length >= 2 && new Set(counts).size > 1 ? [counts[0], counts[1]] : null;
   });
   run('P17', () => {
-    const at = E.indexOf('Produced locally'); const produced = at >= 0 ? E[at + 1] || '' : '';
+    // the roll prints each good on a line of its own after its label; the list runs to the next label of the page (a roll's or Food security's)
+    const at = E.indexOf('Produced locally'); const items = [];
+    if (at >= 0) for (const l of E.slice(at + 1)) { if (/^(Exports|Imports|Food security)$/.test(l) || l.length > 60 || items.length >= 80) break; items.push(l); }
+    const produced = items.join(', ');
     const named = NOT_A_GOOD.map((x) => s(x).toLowerCase()).filter((x) => produced.toLowerCase().includes(x));
     const access = produced.match(/[a-z ]*access|[A-Z][a-z]+ services/g) || [];
     return named.length || access.length ? [`Produced locally: ${produced}`, [...new Set([...named, ...access])].join(', ')] : null;

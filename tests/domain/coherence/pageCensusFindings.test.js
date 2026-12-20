@@ -67,7 +67,8 @@ const PLANTS = {
   P14: { views: { 'Systems/Economics': ['The urban food supply depends on the carts.'] }, record: { tier: 'hamlet' } },
   P16three: { views: { 'Systems/Power': ['The ruling three of Brindle', 'Head · the Elder', 'Second · the Priest'] } },
   P16powers: { views: { 'Systems/Power': ['The Powers (3)', 'The Powers (5)'] } },
-  P17: { views: { 'Systems/Economics': ['Produced locally', 'Grain, Mill access'] } },
+  // CURES AFTER 20, P17 (the finding went blind when the roll printed each good on a line of its own): the plant as the page renders it
+  P17: { views: { 'Systems/Economics': ['Exports', 'Wool', 'Produced locally', 'Grain', 'Mill access', 'Food security', 'lbs/day'] } },
   P18: { views: { 'World/NPCs': ['Brother Anselm, Temple (1-3)'] } },
   P19: { views: { 'World/History': ['Tannery operating on stockpiles only: 2 inputs missing (hides, bark)'] } },
   P20: { views: { 'Systems/Defense': ['Under siege the outlying fields are lost first.'] }, record: { economicState: { foodSecurity: { hasSiege: false } } } },
@@ -122,6 +123,13 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
       expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Fortress`)), label).toEqual([]);
       expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · a quiet place', `${label}:Fortress`)), label).toEqual([]);
     }
+    // P17 (CURES AFTER 20), positive control: the roll's goods stand one to a line; a service far down the list reds, a list of goods reads nothing,
+    // and a service in the roll BEFORE it (Exports) or the line after its end (Food security) is not read as produced here
+    const prod = (/** @type {string[]} */ ...lines) => ({ 'Systems/Economics': ['Exports', ...lines] });
+    expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Education (basic)', 'Honey', 'Religious services', 'Food security')).map((f) => f.row)).toEqual(['P17']);
+    expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Grain', 'Honey', 'Iron', 'Food security')).map((f) => f.row)).toEqual([]);
+    expect(pageCensusFindings({ tier: 'town' }, { 'Systems/Economics': ['Exports', 'Religious services', 'Produced locally', 'Grain', 'Honey', 'Food security'] }).map((f) => f.row)).toEqual([]);
+    expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Grain', 'Honey', 'Food security', 'Religious services')).map((f) => f.row)).toEqual([]);
     for (const [row, views] of Object.entries(halves)) expect({ row, found: pageCensusFindings({ tier: 'town' }, views) }).toEqual({ row, found: [] });
     expect(pageCensusFindings({ tier: 'town' }, PLANTS.P14.views)).toEqual([]);
     // R24-A1: beside a birth alone, a rite, or care only by "Access to", no one here tends the sick: the line reads nothing
