@@ -208,7 +208,8 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
-  if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); // POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b)); TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
+  if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); // POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
+  // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withConflictRelations(finalCtx.settlement.powerStructure, finalCtx.settlement.conflicts);
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
