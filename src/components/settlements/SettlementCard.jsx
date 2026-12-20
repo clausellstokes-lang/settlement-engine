@@ -36,6 +36,7 @@ import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
+import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -419,7 +420,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Living-world signal row (self-gating — nothing for a peaceful card). */}
             <LivingWorldSignalRow model={signals} />
             {!active && (
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, background:GOLD_BG, padding:'2px 6px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
+              // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
+              // ink under the kit's hairline; no ground. The hairline's 1 px comes out of the top padding, so the words keep their place.
+              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SECOND, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
                 Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
               </div>
             )}

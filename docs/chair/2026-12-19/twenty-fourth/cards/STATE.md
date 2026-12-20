@@ -459,3 +459,26 @@ so the words keep their place. Words unchanged.
 - SEEN ON THE BASE, FOR THE LIST TO FIX AFTERWARDS: the entry pop-up's "Close" is drawn dark on its dark head, nearly unseen.
 - CHOICE, FOR STRIKING: the line takes the second ink, not the AI violet.
 - THE PIN NOW: live, to build: 13 lines in 11 files (four of them now read as (e) or (f) above).
+
+(d) THE LIBRARY ROW'S FROZEN NOTICE (done, this push; style only; ITS FULL SHA IS NAMED TO THE CHAIR, the file printing
+"Upgrade" toward the pricing page): `SettlementCard.jsx`, "Frozen until ...": its gold ground goes; the kit's hairline
+above; the second ink (old: the gold text `GOLD_TXT`); padding `1px 6px 2px` (the hairline's 1 px comes out of the top), so
+the words keep their place; weight kept. One import line (`INK as OINK`, after `TIER_LABELS`). Words unchanged.
+- CASE: `e2e/frozen-notice-on-paper.spec.js` (390, 1440; a frozen save seeded beside a live one): no ground, no box, no
+  side bar, the hairline above, the second ink, the words, the first letter's x. RED 2 of 2 on the base (a ground), GREEN
+  after. PLANT: the gold ground put back reds both; taken out, sha256 equal. Not on the pin (a ground, no side bar).
+- MEASURED, the first letter: x 269, y 607.67 at 1440; x 41, y 581.23 at 390; OLD and NEW alike.
+- THE PLACES' CASES BY NAME: `libraryLivingSurface`, `exportLaunchTeaser`, `launchLock.libraryHeaderLanding`,
+  `libraryLedgerPhone`, `libraryMobile`, `libraryRowDateAndDelete`, `settlementCardSignals`, `boxedPanels`,
+  `deepCraftKillList`, `frozenExportNoLiveRites`, `frozenExportRightsFloor`: 98 cases, red only as on the base
+  (`deepCraftKillList` borderRadius and boxShadow; `libraryLivingSurface` "canManageCampaigns=false ..."). Browser:
+  `frozen-notice-on-paper`, `delete-question-on-paper`, `library-questions-on-paper`, `destroy-question-fields-ruled`: 12 of
+  12.
+- SIGNED BY THE SEAT (N-96): `tests/design/deepCraftKillList.test.js` `tintedCallouts` 127 -> 126, the frozen notice's gold
+  ground (one line); the ratchet demands the lower ceiling.
+- PICTURES: `pictures/10-frozen-notice-1440-old-beside-new.png`, `pictures/10-frozen-notice-390-old-beside-new.png`.
+- LISTED, NOT BUILT (on a page touched, no side bar): the frozen row's own grey wash over the whole row (a locked row's
+  ground, not a message); the regional counts' small tags ("N changes queued", "N applied": a gold and a green ground;
+  chips, not panels).
+- CHOICE, FOR STRIKING: the notice takes the second ink, not the gold; its bold weight is kept.
+- (d) IS DONE BUT FOR THE TWO MOVED TO (f). NEXT: (e).
