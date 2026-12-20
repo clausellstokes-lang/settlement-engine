@@ -195,7 +195,7 @@ const jumpToPower = (name) => {
  * inline row read: the row and its place (`rosterRowsOf`), its place's ref in the roster's focus refs, the jump verb's action, the share rule
  * (`noShare`), the reader and the audience; it reads Edit mode from the kit as the roster did.
  */
-export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump }) {
+export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, open }) { // `open`: handed by the dossier search alone, for a power whose name the reader typed exactly (S0b); the page hands none
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; no quill (rule (m): its name stands everywhere; its description
   // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out).
@@ -235,7 +235,7 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   return (
     <div className="lk-power-at" ref={rowRef}>
       {expandable ? (
-        <NamedFold label={`${r.name} details`} summary={entry}>
+        <NamedFold label={`${r.name} details`} summary={entry} open={open}>
           {desc && <p><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></p>}
           {crisisNote && <p className="lk-i">{crisisNote}</p>}
         </NamedFold>
@@ -281,9 +281,9 @@ function TheWeb({ groups, conflicts = [] }) {
  * spoken name the old tab's toggle carried ("<power> power details" on a card, "<power> details" on a roster row): the
  * old tab's names, carried by the rebuilt rows (T-21 point 6 (b) (ii)).
  */
-function NamedFold({ label, summary, children }) {
+function NamedFold({ label, summary, children, open }) {
   return (
-    <details className="lk-fold">
+    <details className="lk-fold" open={open}>
       <summary className="lk-fold__summary" aria-label={label}>{summary}</summary>
       <div className="lk-fold__body">{children}</div>
     </details>

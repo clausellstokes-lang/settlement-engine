@@ -148,12 +148,13 @@ const RENDERERS = Object.freeze({
   // Its jump verb goes to the power on its page, as the old card's did (the power's card is not drawn among the results).
   faction: {
     Component: PowerRow, page: 'lk-power-page',
-    props: (o, ctx) => {
+    props: (o, ctx, ui) => {
       const shown = ctx.page.power.rows.find(({ row }) => factionIdFromName(row.faction?.faction || row.faction?.name || row.name) === o.id);
       if (!shown) return null;
       return {
         settlement: ctx.page.record, row: shown.row, i: shown.at, reader: ctx.page.reader, audience: ctx.page.audience,
         noShare: ctx.page.power.noShare, onJump: (name) => ctx.navigateToEntity(factionIdFromName(name)),
+        open: ui.open || undefined, // X-20 (c), S0b: an exactly typed name lands with its fold open; any other lands shut, as on its page
       };
     },
   },

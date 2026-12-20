@@ -248,14 +248,18 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     const field = await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
     fireEvent.change(field, { target: { value: 'Odo Penn' } });
     const exact = await findByRole('region', { name: 'Search results for Odo Penn' }, { timeout: 15000 });
+    // RE-AIMED TO THE FOLD'S STATE (the owner's word of about 02:08 UTC on 2026-12-20: a result is drawn as its page draws it,
+    // and the page's entry is a fold, which keeps its words in the page when shut; the twenty-fourth chair's ruling S0b):
+    // for the exact name the entry's fold is open and the line stands inside it; for a part of a name the fold is shut.
     const people = within(exact.querySelector('[data-testid="search-group-npcs"]'));
-    expect(people.getByText('Odo keeps the tally sticks.')).toBeTruthy();
-    // A fresh partial query (the reader cleared the field): the card keeps its tab's collapsed shape.
+    const line = people.getByText('Odo keeps the tally sticks.');
+    expect(line.closest('details.lk-fold')?.open, 'the exact name: the fold open, the line inside it').toBe(true);
+    // A fresh partial query (the reader cleared the field): the entry lands shut, as on its page.
     fireEvent.keyDown(field, { key: 'Escape' });
     await waitFor(() => expect(field.value).toBe(''));
     fireEvent.change(field, { target: { value: 'Odo' } });
     const partial = await findByRole('region', { name: 'Search results for Odo' }, { timeout: 15000 });
-    expect(within(partial).queryByText('Odo keeps the tally sticks.')).toBeNull();
+    expect(within(partial).getByText('Odo keeps the tally sticks.').closest('details.lk-fold')?.open, 'a part of the name: the fold shut').toBe(false);
   });
 
   test('Enter opens the best result\'s owning tab and ends the search; a group header opens its tab', async () => {
