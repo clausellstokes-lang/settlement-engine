@@ -85,6 +85,12 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
   'src/domain/display/playersFeedAtRest.js': 'withholding lookup (RULED EXEMPT BY THE CHAIR, 2026-12-05) — a file made for players is made from the same record as the players\' page at rest: a WITHHOLDING lookup must see every house the owner\'s record holds, ruined or standing, so that a ruined house\'s name is withheld as a standing one\'s is; pinned by tests/security/playerBookFeedAtRest.test.js (the ruined house)',
   'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
+  // ── CURES AFTER 20, R6 (the chair's ruling of 2026-12-20; the town merge's files) ──────────────────────────────────────────────
+  'src/domain/townEdit/importFit.js': 'delegates — reads `w.institutions` from `goodFit.js :: exportWriterInputs`, which routes the roster through liveInstitutions (CURES AFTER 20, R6; the case tests/domain/townEdit/ruinedHouseDoesNotCount.test.js); the file reads no row of its own roster',
+  'src/domain/townEdit/tradeGoodsHeld.js': 'delegates / explains what the record already holds — reads `w.institutions` from `goodFit.js :: exportWriterInputs` (the live roster) to say which house a held good comes from; it counts no provider of its own and draws nothing',
+  'src/domain/townEdit/townWeight.js': 'delegates — weighs the houses of `weightWorking.js :: conditionsOf`, whose roster is routed through liveInstitutions (CURES AFTER 20, R6; the same case); the file reads no raw row',
+  'src/domain/townEdit/institutionAbsorbs.js': 'explains what the record already holds — names the houses of the record\'s OWN roster that a ladder step would take in or be taken in by (a ruined house stands in the record and an add or a removal moves it too), so the maker is told what the change does to the record; it credits no capacity and counts no provider',
+  'src/domain/townEdit/institutionChoices.js': 'name-lookup/affordance — the held names the maker\'s pick list leaves out (a house already in the record, ruined or standing, is not offered again); a SELECTION LIST, never a live-provider aggregation',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -580,7 +586,11 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // PEOPLE VOICES 5, unit 4 (2026-12-14, N-96 (a), SIGNED BY THE SEAT): 121 -> 122, src/domain/rumors/townRumors.js (the town's
     // rumors, joined at merge 21), COMPLIANT (liveInstitutions for every house a rumor names; its limits read the whole roster);
     // src/domain/rumors/rumorWords.js no longer reads the raw roster. Read from this arm's own failure ("expected 122 to be 121").
-    expect(readers.length).toBe(122);
+    // CURES AFTER 20 (2026-12-20, SIGNED BY THE SEAT, N-96 (a); the chair reads): 122 -> 139, the seventeen files the town merge
+    // (9ba59548ee64) brought under src/domain/townEdit (each a reader of the raw roster): addPerson, goodFit, houseAdd, houseCrisis,
+    // houseGoods, houseRemove, houseWorking, importFit, institutionAbsorbs, institutionChoices, institutionFit, personAttribute,
+    // removePerson, townWeight, tradeGoodsHeld, weightSeam, weightWorking. Read from this arm's own failure ("expected 139 to be 122").
+    expect(readers.length).toBe(139);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {
