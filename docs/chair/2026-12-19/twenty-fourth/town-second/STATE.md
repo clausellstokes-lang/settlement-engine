@@ -668,9 +668,7 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   CASE: 2 passed again at 1440 and 820.
   THE SET BY NAME (the 86 files of before with the two new case files, 88 files, 1,176): red only where the tip is red, case for case
   (the same 16 cases in 9 files).
-- NAMED FOR THE CHAIR, NOT BUILT: the eye's door takes a card's address (and a person's secret) alone, so a power's FIELD hide (a
-  `field:faction:` address, which the older curate screen could write) is not carried by the page's Save; the store's old rename carried
-  it by a whole write of the hides. Measured, by message.
+- NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: measured, by message to the chair.
 - THE WORDS, FOR STRIKING, added: "A hidden power could not be kept hidden under its new name. Nothing was saved. Try again."
 - FOR THE OWNER'S STRIKING (signed by the owner's word of 19:28:49 UTC; the chair reads it): the Power tab's rule (m) comment in
   `PowerTab.jsx`. OLD: "no quill (rule (m): its name stands everywhere; ...; its share is worked out)." NEW: "no quill on a power (rule
@@ -696,7 +694,7 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - RE-AIMED, SIGNED BY THE OWNER'S WORD OF 19:28 UTC (the chair reads it), in this commit because the case and the code move together:
   `tests/ui/townPowersPage.test.jsx` case 1. OLD: one watched call of the door, the one step. NEW: the same one change asked twice (the
   pure door's answer first, nothing stored, then the step), and the record renamed once.
-- NAMED FOR A SECURITY SEAT, LATER, NOT BUILT: a server door that carries a power's field hide across a rename.
+- NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: the server's own part of a rename (by message to the chair).
 
 - THE RULE AMENDED: RULED, BY MESSAGE (the chair's 21:02 and 21:13 UTC, replacing points (1) to (3) of 20:55): THE SAVE MOVES NO KEY
   THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS. RED FIRST PUSHED at `e328972635ef096b2210dbe8fc73864ee9ed6c07`
@@ -731,9 +729,7 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   call (no dry run). PLANTS, each red, sha256 equal: the check off (16 red); description only (9); card addresses only (14); this press's
   renames only (2, the chain); old ids only (2, the new-id cases); the check on the moved path only (1, the second press); the keys over
   the public projection (1, the hidden power). With the cases that read the page, the quill, the carry or the copy (20 files, 140): green.
-- NAMED FOR A SECURITY SEAT, LATER, BY WHAT ONLY: a server door that moves every writing of a renamed card whole; and THE SECOND ROAD,
-  the store's older rename (`renameFactionImpl` with `carryShareVeil`, reached from the workbench's power rename), which does not keep
-  this rule.
+- NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: what the chair holds by message.
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -845,7 +841,7 @@ TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seati
 RULED 19:03, 19:24, 19:41, 20:55, 21:02 AND 21:13 UTC (section TOWN SECOND 7). THE KIND (`9899eb4f`), THE FEED'S CURE (`58226d5c`), THE
 PAGE WITH ITS SAVE (`c3c01c0f`), NO HIDE LEFT BEHIND (`808a10f4`, superseded), THE AMENDED RULE'S RED CASES (`e3289726`) AND ITS CURE (the
 commit after it) ARE PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading. Named, not built: a fresh read of the
-server's row at Save; a server door moving every writing whole; the store's older rename road (security seats'); (f) the base names.
+server's row at Save; the server's part of a rename (a seat of the security class, by message); (f) the base names.
 
 TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) BUILT AND
 PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run; part (c), the browser case, BUILT AND PUSHED. UNIT 5 IS WHOLE. NEXT: nothing of unit 5; the
