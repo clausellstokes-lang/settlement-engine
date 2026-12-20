@@ -779,10 +779,6 @@ of its top). One import. Not one word.
 - CHOICES, FOR STRIKING: the AI error keeps its dark red ink (no hairline: a warning); the partial refinement keeps its amber ink
   under the hairline (the notice's form, its own ink kept, as CARDS 2's warnings kept theirs).
 
-NEXT (CARDS 4's order): the six account files (`AccountAiKeysSection.jsx`, `AccountAutoReloadPanel.jsx`,
-`AccountDataPrivacySection.jsx`, `AccountRecoveryQuestionsSection.jsx`, `AccountSeatTransferPanel.jsx`, `AccountShareTakeDown.jsx`),
-pictures at 1440 by 900 and 390 by 844 by the mock sign-in; then `surveyorPanelKit.jsx`'s refusal note.
-
 (3) THE ACCOUNT'S PAGES, ONE FILE A COMMIT, ONE SHAPE: each side bar (3 px) and each pale ground (`#FAF8F4`) of a notice, warning
 or question leaves; the bar's 3 px join the left padding, so the words keep their place; inks, roles, live regions, words,
 answers, conditions and handlers unchanged. THE CASE: `tests/design/accountPagesOnPaper.test.js` (a row per file, added as the
@@ -828,3 +824,13 @@ browser opens without the server is the question before an account's deletion (D
   rest): 305 with the pin, all green after; the full set beside the kill list and contrast, 397, red only `deepCraftKillList`
   borderRadius and boxShadow. ONE FLAKE SEEN ON THE BASE FILE: `accountSeatTransferPanelSilent` "both switches off" red once,
   green twice on re-run, not this file's change. NOT WALKED (a server's reply).
+- `AccountShareTakeDown.jsx` (what the person has shared and its taking down): the question before a listing is removed or a
+  party link is ended (a side bar in the danger ink). Its question, its note and its two answers letter for letter. Cases by name
+  (`accountShareTakeDown`, `accountShareTakeDownImport`, `accountGalleryLazy`, `tests/security/editPageLockedShare` and the
+  security file beside it (run only), `deepCraftKillList`, `contrast`): 133, red only `deepCraftKillList` borderRadius and
+  boxShadow, one skip, as on the base file. NOT WALKED: the section draws only for a person with a share on the server.
+- THE ACCOUNT'S PAGES AT 390 BY 844: the one state a browser reaches (the deletion question) was measured at 390: nothing moved.
+  The others are not walked at any width; their words keep their place by the padding at every width.
+
+NEXT (CARDS 4's order): the Surveyor's refusal note (`surveyorPanelKit.jsx`, 2 side bars), the last of group (f). Then CARDS 4's
+close: STATE whole, the RESUME PLAN current, one line to the chair.

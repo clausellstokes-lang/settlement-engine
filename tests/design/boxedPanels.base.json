@@ -7,10 +7,6 @@
   "count": 2,
   "reason": "behind a closed door: SESSION_VIEW_SHOWN"
  },
- "components/account/AccountShareTakeDown.jsx": {
-  "count": 1,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
  "components/auth/authUI.jsx": {
   "count": 1,
   "reason": "the sign-in's (geometric by the owner's word)"

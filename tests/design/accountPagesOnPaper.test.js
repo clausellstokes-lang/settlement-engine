@@ -17,6 +17,7 @@ const BUILT = [
   'AccountDataPrivacySection.jsx',
   'AccountRecoveryQuestionsSection.jsx',
   'AccountSeatTransferPanel.jsx',
+  'AccountShareTakeDown.jsx',
 ];
 
 describe("the account's pages are written on the paper", () => {
