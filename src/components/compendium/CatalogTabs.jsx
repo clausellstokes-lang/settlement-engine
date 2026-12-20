@@ -533,7 +533,7 @@ export function InstitutionsTab({ _config, search }) {
           : <><strong>{pool.length}</strong> institutions</>}
       </p>
     </div>
-    {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />}
+    {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: printedGroupingOf(k.word), count: k.rows.length }))} />}
     <div className="cx-filters">
       {[null, ...FILTER_SIZES].map((id) => (
         <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id} style={SIZE_OPTION_SIDES}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
@@ -544,7 +544,7 @@ export function InstitutionsTab({ _config, search }) {
       </p>
     ) : (<>
       {classes.map((k) => (
-        <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
+        <RollGroup key={k.id} id={k.id} heading={printedGroupingOf(k.word)} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
             <RollRow key={inst.name} id={institutionAnchor(inst.name)}
@@ -561,3 +561,4 @@ export function InstitutionsTab({ _config, search }) {
     </>)}
   </>;
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

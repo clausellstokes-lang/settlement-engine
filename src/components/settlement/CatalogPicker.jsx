@@ -79,7 +79,7 @@ export default function CatalogPicker({
           {['All', ...categoryFilters].map(c => (
             <Button key={c} variant={catFilter===c ? 'gold' : 'ghost'} size="sm" aria-pressed={catFilter===c} onClick={() => setCatFilter(c)}
               style={{ minHeight:'auto', padding:'1px 7px', fontSize:chromeFontSize(FS.micro, mobile), fontWeight:catFilter===c?700:500, border:`1px solid ${catFilter===c?GOLD:BORDER}`, color:catFilter===c?GOLD:SECOND }}>
-              {c}
+              {printedGroupingOf(c)}
             </Button>
           ))}
         </div>
@@ -101,7 +101,7 @@ export default function CatalogPicker({
               </div>
               {item.desc && <div style={{ fontSize:chromeFontSize(FS.micro, mobile), color:MUTED, lineHeight:1.3, marginTop:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{item.desc}</div>}
             </div>
-            {item.category && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:600, color:SECOND, background:`${SECOND}10`, padding:'1px 5px', flexShrink:0 }}>{item.category}</span>}
+            {item.category && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), fontWeight:600, color:SECOND, background:`${SECOND}10`, padding:'1px 5px', flexShrink:0 }}>{printedGroupingOf(item.category)}</span>}
             {item.alreadyAdded && <span style={{ fontSize:chromeFontSize(FS.micro, mobile), color:MUTED, fontStyle:'italic' }}>Added</span>}
           </button>
         ))}
@@ -110,3 +110,4 @@ export default function CatalogPicker({
     </div>
   );
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay

@@ -396,7 +396,7 @@ function SummaryTab({ settlement:r }) {
         {instOpen&&<div style={{padding:'10px 14px',borderTop:'1px solid #e0d0b0'}}>
           {catOrder.filter(cat=>instByCat[cat]?.length).map(cat=>(
             <div key={cat} style={{marginBottom:10}}>
-              <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(cat)} ({instByCat[cat].length})</div>
+              <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:catColor(cat),marginBottom:5}}>{tokenCase(printedGroupingOf(cat))} ({instByCat[cat].length})</div>
               <div style={{display:'flex',flexWrap:'wrap',gap:4}}>
                 {/* §934.13 — sorted and printed through the label seam; the anchor id below
                     keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
