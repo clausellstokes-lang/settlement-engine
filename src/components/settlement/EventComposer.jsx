@@ -31,7 +31,7 @@ import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { WAR_STRESSOR_TYPES, INFILTRATION_STRESSOR_TYPES } from '../../domain/worldPulse/warStressorTypes.js';
 import StaleNarrativeModal from '../StaleNarrativeModal.jsx';
-import { MUTED, BORDER, CARD, sans, FS, SP } from '../theme.js';
+import { MUTED, BORDER, sans, FS, SP } from '../theme.js'; import { Surface } from '../organic/Manuscript.jsx'; // CARDS 3: the edit panels' own surface
 import EditQueueBanner from './eventComposer/EditQueueBanner.jsx';
 import { PARTY, PARTY_BG, campaignPeerOptions } from './eventComposer/helpers.js';
 import { CLOCK_BOUND_SCOPE_NOTICE, PreviewPanel } from './eventComposer/PreviewPanel.jsx';
@@ -431,7 +431,9 @@ export default function EventComposer({ onLink = null }) {
   }
 
   return (
-    <div data-anchor="event-composer" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: SP.sm, marginTop: SP.sm }}>
+    // ON THE PAPER (CARDS 3; the chair's ruling of 10:31 UTC, point 2): the composer's own box and ground leave; it stands on
+    // the surface the edit panels beside it wear (their class), no new ink and no new device.
+    <Surface data-anchor="event-composer" className="lk-page lk-edit-panel" style={{ marginTop: SP.sm }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 6,
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, fontFamily: sans,
@@ -799,6 +801,6 @@ export default function EventComposer({ onLink = null }) {
           editing that canon changes should not do (the pre-generation
           sliders live on in the Configuration panel). Institutions made the
           same exit earlier: one place to author a change, not two. */}
-    </div>
+    </Surface>
   );
 }

@@ -16,8 +16,10 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    chair's word of 08:49 UTC on 2026-12-20; see "CARDS 3" at the foot) made the notice's padding correction first. NEXT is
    the rest of (d). CARDS 3 BUILT (d) and (e) and SENT THE EDIT-MODE WALK WITH THE POP-UPS' MEASURE (see "CARDS 3" at the foot,
    its last section "THE MEASURE"); IT ENDED ITS TURN FOR THE CHAIR'S RULING. NEXT, IN ORDER, FOR A SUCCESSOR ALONE:
-   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-13 that name CARDS: the ruling on the
-   measure binds first; (2) DONE: THE FIRST PART `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` IS MERGED (AA-13 point 3 (f);
+   (0) THE CHAIR'S RULING ON THE MEASURE (by message, 10:31 UTC; it binds first; copied under "THE RULING OF 10:31" at the
+   foot): BUILD THE EVENT COMPOSER'S CARD FIRST (`EventComposer.jsx`, "Make changes"), then group (f); the pop-ups are PAPER
+   9's, NOT OURS (the files named there are not touched); the purchase pop-up's openers are left;
+   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-13 that name CARDS; (2) DONE: THE FIRST PART `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` IS MERGED (AA-13 point 3 (f);
    see "THE FIRST PART MERGED" at the foot): every word written from here is spelt the British way; (3) (f) LAST, each file its own commit, style only, no word, price, plan's
    name, condition or handler changed, each full sha said to the chair: the account's pages, `WelcomeCreditCard.jsx`, the AI
    error notice of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`, and the files read into (f) by CARDS 3:
@@ -631,3 +633,41 @@ THE CHAIR'S WORDS OF 08:55 AND 09:35 UTC (by message; read at 10:20 UTC, after t
 - `src/components/FeedbackWidget.jsx` after the merge: sha256 `1606c92ccc012b9866bc5eb20dbf07a5f32de3e8b656ed9b9ec275c4ac4c6d17`,
   equal to the chair's trial.
 - `tests/ui/pendingNoticeOnPaper.test.jsx`: its title and header now say the hairline stands at the foot (words of a test).
+
+## THE RULING OF 10:31 UTC (the chair, by message, on the measure; in short, letter for letter where quoted)
+
+All pushes to `4e17ffd06` stand. (1) The edit panels (`oc-surface lk-page lk-edit-panel`, `AIInlineCard` among them): PAPER,
+NOT CARDS; not built. (2) THE EVENT COMPOSER, "Make changes" (`EventComposer.jsx`): A CARD, BUILD IT NOW, FIRST: its own box
+and ground leave; it stands on the surface the edit panels beside it wear (their class; no new ink, no new device); not one
+word, field, label, order, spoken name or keyboard path changes; red first against the pin; old beside new at 1440 on one town
+and one state; a commit of its own; if the file prints a credit, a plan's name, a price of the site's or what a page
+withholds, it is of group (f): say so and name its full sha. The deity field's file is not touched. (3) THE POP-UPS: ruled,
+NOT OURS: every reachable pop-up outside the sign-in takes `.paper-pop`; PAPER 9 builds it from this lane's tip `4e17ffd06`.
+FROM NOW ON THIS LANE DOES NOT TOUCH: `src/components/primitives/Dialog.jsx`, `BottomSheet.jsx`, `PortablePopup.jsx`,
+`InstitutionCard.jsx`, `AvailableAtLaunchDialog.jsx`, `src/styles/paperPop.css`, `src/components/PurchaseModal.jsx`,
+`src/components/ChroniclePanel.jsx`, `src/components/dossier/CascadePreviewPanel.jsx`, `src/components/founders/ChairDrawer.jsx`,
+nor any other pop-up's own plate; a group (f) file that is itself a pop-up's plate is left and named to the chair. (4) THE
+PURCHASE POP-UP'S OPENERS: read by the chair; closed purchases stay closed at the handler and at the checkout call; the
+openers are left. (5) The three choices for striking stand until the owner strikes. (6) THEN GROUP (f): the account's
+pages, the welcome credit's panel, the AI error notice, the Surveyor's refusal note, `AiAnalystPanel`, `InterviewPanel`,
+`PipelineRail`, `UnaffiliatesSection` (and `DossierActionBand`, `DeityAssignmentPanel` by this lane's reading); each file a
+commit of its own, style only, not one word; each full sha named as pushed; go on without waiting. (7) THE LAST MERGE OF
+TODAY takes what is pushed and read by about 14:00 UTC.
+
+THE EVENT COMPOSER (done, this push; the ruling of 10:31, point 2): `EventComposer.jsx`'s wrapper loses its own box and
+ground (`CARD`, `BORDER`) and is drawn by the kit's `Surface` with the edit panels' class (`lk-page lk-edit-panel`), as
+`SettlementDetail.jsx` draws the panels beside it; its 8 px top margin kept; one import, on the theme import's line (the
+file's 600-line ceiling). Not one word, field, label, order, spoken name or keyboard path changed; the deity field's file not
+touched. READ FOR GROUP (f): the file prints no credit, plan's name, site price or withheld thing (it hands the purchase
+opener to the deity field, which prints the upsell; that file is untouched); NOT of group (f); its full sha is named to the
+chair all the same.
+- CASE: `e2e/event-composer-on-paper.spec.js` (1440; a paid maker's saved town, Edit mode by the store seam): the edit
+  panels' class, no box, the panels' own ground, its head. RED on the base (no class), GREEN after. PLANT: a 1 px box put back
+  reds it; taken out, sha256 equal. The pin does not see a box or a ground (side bars only): named. Places' cases
+  (`eventComposerApplyFlow`, `eventComposerAuthorDeityHidden`, `eventComposer.smoke`, `eventComposerDecomp.smoke`,
+  `deepCraftKillList`, `boxedPanels`): 32, red only `deepCraftKillList` borderRadius and boxShadow, as on the base.
+- WALKED on ONE town (Drumglen), hot swap: the head's first letter at x 33 old, 24 new (the panels' own edge, as "Want
+  table-ready prose?" above it). PICTURE: `pictures/14-event-composer-1440-old-beside-new.png`.
+- CHOICE, FOR STRIKING: the composer takes the panels' own padding (old: 8 px inside a box), so its words start at the
+  panels' edge.
+- NEXT: group (f), the RESUME PLAN's (0) and (3).
