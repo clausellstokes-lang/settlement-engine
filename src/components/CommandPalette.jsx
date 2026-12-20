@@ -48,7 +48,7 @@ const LAYER_COMMANDS = [
   ['forests', 'forests'],
   ['labels', 'labels'],
   ['markers', 'markers'],
-  ['travelers', 'the travelers lens'],
+  ['travelers', 'the travellers lens'],
   ['warFaith', 'the war & faith glyphs'],
   ['regionalImpacts', 'regional impacts'],
 ];
@@ -223,7 +223,10 @@ export default function CommandPalette({ onClose }) {
                 option, and a wrapper-div option over a tabbable button made every
                 row a tab stop, breaking the single-tab-stop combobox model. The
                 options rove via aria-activedescendant instead (tabIndex -1; the
-                shared trap skips non-sequentially-focusable elements). */}
+                shared trap skips non-sequentially-focusable elements).
+                THE CHOSEN ROW IS DRAWN AS A BLOT (FIXES 2, census row v-15; the owner's rule, no button shows its
+                box): an option of the shared Button's pick, so the active row wears the chosen blot and the others
+                rest as words; no fill of its own. */}
             {results.map((it, i) => (
               <Button
                 key={it.id}
@@ -231,18 +234,18 @@ export default function CommandPalette({ onClose }) {
                 role="option"
                 aria-selected={i === activeIdx}
                 tabIndex={-1}
-                variant="ghost"
+                variant="secondary"
                 size="sm"
                 fullWidth
                 aria-label={it.page ? t('palette.goTo', { label: it.label }) : it.label}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => choose(it)}
-                style={{ justifyContent: 'flex-start', gap: SP.sm, background: i === activeIdx ? PARCH : 'transparent' }}
+                style={{ justifyContent: 'flex-start', gap: SP.sm }}
               >
-                <span style={{ flex: 1, minWidth: 0, color: INK, fontSize: FS.sm, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ flex: 1, minWidth: 0, color: 'inherit', fontSize: FS.sm, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {it.label}
                 </span>
-                <span style={{ color: it.page ? GOLD : MUTED, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>
+                <span style={{ color: i === activeIdx ? 'inherit' : (it.page ? GOLD : MUTED), fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>
                   {it.page ? t('palette.pageHint') : it.hint}
                 </span>
               </Button>

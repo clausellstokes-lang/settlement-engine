@@ -14,7 +14,7 @@ import { chainDb } from './migrationChainPglite.js';
 import { writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
-import { closedCardAddresses, overridesAfterEye, switchDrawn, secretEyeState, overridesAfterSwitch } from '../../src/components/editKit/editKitState.js';
+import { closedCardAddresses, overridesAfterEye, switchDrawn, secretEyeState, overridesAfterSwitch, cardEyeState } from '../../src/components/editKit/editKitState.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
@@ -246,6 +246,27 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     await w.owner('select public.publish_settlement($1)', [T]);
     await setSwitch(true);
   }, 240_000);
+
+  it('A11: what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back is not drawn', async () => {
+    // (EDIT TABS 8, unit (A11); the table's held row, the chair's word of 16:27 UTC; with the server's unit (B), merge 19)
+    await writeHides(writeShareVeil({}, []));
+    await press();
+    const r = await row();
+    for (const h of [DEN, MARKET]) {
+      expect(cardEyeState({ overrides: r.gallery_member_overrides, record: TOWN, address: card('institution', h) }), `${h.name} (E)`).toEqual({ closed: true, inert: true, why: 'default' });
+    }
+    const all = await reads();
+    for (const [road, x] of Object.entries(all)) {
+      for (const h of [DEN, MARKET]) expect(sends(dataOf(road, x), [h.name, h.description, h.id]), `${road} (R) ${h.id}`).toEqual([]);
+      expect(sends(dataOf(road, x), ['Wool Hall']), `${road} (R) positive control: an open house`).toEqual(['Wool Hall']);
+    }
+    for (const [road, p] of Object.entries(await pages(all))) {
+      for (const h of [DEN, MARKET]) {
+        expect(sends(p.record, [h.name, h.description]), `${road} (P) ${h.id}`).toEqual([]);
+        expect(p.text.includes(h.name), `${road} (P) drawn`).toBe(false);
+      }
+    }
+  }, 180_000);
 
   it('A12: a copy from before the new rules, never pressed on the new site, is served and drawn as before', async () => {
     await writeHides(closeOnly([card('faction', RING)]));

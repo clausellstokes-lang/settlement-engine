@@ -77,7 +77,7 @@ export function CustomItemAttributes({ item, bucket }) {
   }
   if (item.defenseRole) {
     chips.push({
-      label: `Defense · ${enumLabel(bucket, 'defenseRole', item.defenseRole)}`,
+      label: `Defence · ${enumLabel(bucket, 'defenseRole', item.defenseRole)}`,
       color: '#8b1a1a',
     });
   }

@@ -121,8 +121,8 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
 
   test("row 7: the palette offers no map lens command; its Realm page entry stays", () => {
     render(<CommandPalette onClose={() => {}} />);
-    expect(screen.getByRole('option', { name: 'Go to Realm' })).toBeTruthy();
-    for (const q of ['toggle', 'on the map', 'travelers', 'roads']) {
+    expect(screen.getByRole('option', { name: 'Realm page, go to Realm' })).toBeTruthy();
+    for (const q of ['toggle', 'on the map', 'travellers', 'roads']) {
       typeInPalette(q);
       expect(lensOptions(), q).toEqual([]);
     }
@@ -200,8 +200,9 @@ describe('opened by the helper: each returns as before', () => {
     render(<CommandPalette onClose={() => {}} />);
     typeInPalette('toggle');
     expect(lensOptions()).toHaveLength(8);
-    typeInPalette('travelers');
-    fireEvent.click(await screen.findByRole('option', { name: /Toggle the travelers lens on the map/ }));
+    typeInPalette('travellers');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    fireEvent.click(await screen.findByRole('option', { name: /Toggle the travellers lens on the map/ }));
     expect(navigate).toHaveBeenCalledWith('map');
     expect(H.store.toggleLayer).toHaveBeenCalledWith('travelers');
   });

@@ -24,7 +24,7 @@ const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
 });
 const CONTENT_BOUNDARY_OPTIONS=Object.freeze([
   ['human_trafficking','Human trafficking'],
-  ['slavery','Slavery and forced labor'],
+  ['slavery','Slavery and forced labour'],
   ['torture','Torture'],
   ['hard_drugs','Hard-drug trade and use'],
 ]);

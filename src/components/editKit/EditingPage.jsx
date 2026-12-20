@@ -11,6 +11,7 @@ import { setLeaveGuard } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 
@@ -23,7 +24,9 @@ import '../../styles/editKitPage.css';
  * its lead, each on its hairline. One bar of tools acts on the field that holds the writing mark; Font, Size and Color belong
  * to that field. "Save" writes the part's fields through SAVE'S ONE DOOR (the server's function alone, G-P11) and returns to
  * the dossier; "Cancel" returns and stores nothing. With a field changed and not saved, "Cancel", the browser's Back and the
- * site's own navigation ask once. Nothing of this page is drawn where the kit is inert (G-P1): it reads the kit's owner and
+ * site's own navigation ask once. THE PAGE'S ACTIONS ARE THE BOOKMARK'S (EDIT TABS 6, unit (a); the owner's orders of 2026-12-19):
+ * "Save" then "Cancel" are handed to the bookmark (organic/DossierRail.jsx :: useHandRailActions), each a line like every other;
+ * the refusal line stands at the page's head and the leave question on the page. Nothing of this page is drawn where the kit is inert (G-P1): it reads the kit's owner and
  * open address, which no other page has. No eye stands on it.
  */
 
@@ -193,17 +196,24 @@ export default function EditingPage({ address }) {
     </span>
   );
 
-  if (!kit.owner || !frame) return null;
+  // THE PAGE'S ACTIONS, HANDED TO THE BOOKMARK (EDIT TABS 6, unit (a)): "Save", then "Cancel"; their words, states and handlers as
+  // they stood on the page's own row, which is gone. The handlers are read when pressed.
+  const latest = useRef({ onSave, onCancel });
+  useLayoutEffect(() => { latest.current = { onSave, onCancel }; });
+  const stands = !!kit.owner && !!frame;
+  const acts = useMemo(() => (stands ? [
+    { id: 'ek-page-save', words: saving ? PAGE_WORDS.saving : PAGE_WORDS.save, onAction: () => latest.current.onSave(), disabled: saving },
+    { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving },
+  ] : null), [stands, saving]);
+  useHandRailActions(acts);
+
+  if (!stands) return null;
   const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || frame.heading;
   return (
     <Surface ref={pageRef} as="section" className="lk-page ek-page" aria-label={`${PAGE_WORDS.editing} ${partName}`} data-edit-kit-page={address}>
       <div className="ek-page__top">
         <div className="ek-page__row">
           <span className="ek-page__state">{PAGE_WORDS.editing}</span>
-          <span className="ek-page__acts">
-            <Button variant="ghost" onClick={onCancel} disabled={saving}>{PAGE_WORDS.cancel}</Button>
-            <Button variant="primary" onClick={onSave} disabled={saving}>{saving ? PAGE_WORDS.saving : PAGE_WORDS.save}</Button>
-          </span>
         </div>
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         <h2 className="ek-page__heading">{frame.heading}</h2>
@@ -224,7 +234,7 @@ export default function EditingPage({ address }) {
             <span className="ek-tools__rule" aria-hidden="true" />
             {choices('Size', SIZES, SIZE_NAMES, look.size, 'size', (v) => <span className={`ek-size-${v}`}>A</span>)}
             <span className="ek-tools__rule" aria-hidden="true" />
-            {choices('Color', INKS, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
+            {choices('Colour', INKS, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
           </span>
           {linkOpen && (
             <span className="ek-tools__link">

@@ -6,7 +6,7 @@
 //   { law: 'L6', rule, town, tab, i, line, against: { tab, line } , why }
 import { sentencesOfPage, nameStripper, sentences } from './pageC.mjs';
 
-const OWN_FACT_TABS = /^(Summary\/Plot Hooks|World\/Rumors & News|World\/History|Notes\/)/;
+const OWN_FACT_TABS = /^(Summary\/Plot Hooks|World\/Rumours & News|World\/History|Notes\/)/;
 const inst = (rule, town, x, against, why) => ({ law: 'L6', rule, town, tab: x.tab, i: x.i, line: x.s ?? x.line, against, why });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

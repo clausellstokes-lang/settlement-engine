@@ -49,6 +49,7 @@ import NavFlowArrow from '../../src/components/nav/NavFlowArrow.jsx';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { commentsOnly } from '../helpers/codeOnlySource.js';
+import { GOLD } from '../../src/components/theme.js';
 
 const H = vi.hoisted(() => ({
   route: { view: 'generate', params: {}, legacy: false, notFound: false },
@@ -462,7 +463,9 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
     const phone = render(<App />);
     const seats = [...phone.container.querySelectorAll('nav[aria-label="Primary"] > *')];
     expect(seats.map((b) => b.tagName), 'six seats, each a button').toEqual(Array(6).fill('BUTTON'));
-    // the route is /forge: the first seat is the page's own, so it alone carries aria-current
+    // the route is /forge: the first seat is the page's own, so it alone carries aria-current. FIXES 1's row v-3 gave it the
+    // site's blot class; the chair's ruling of 16:01 UTC on 2026-12-19 (FIXES 3, unit (L), (B)) marks the current seat by its
+    // word alone, so the class is gone again and the pin stands as it stood at merge 18; the others are as they always were
     expect(seats.slice(0, 5).map(attrs)).toEqual([
       ['type', 'aria-current', 'style'],
       ['type', 'style'], ['type', 'style'], ['type', 'style'], ['type', 'style'],
@@ -477,5 +480,36 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
     const tabletSeats = [...tablet.container.querySelectorAll('nav[aria-label="Primary"] > *')];
     expect(tabletSeats.map((b) => b.tagName), 'six destinations and no arrow on the tablet').toEqual(Array(6).fill('BUTTON'));
     expect(tabletSeats.map(attrs).slice(1)).toEqual(Array(5).fill(['type', 'style']));
+  });
+
+  // THE CURRENT SEAT IS MARKED BY ITS WORD ALONE. FIXES 1 drew it as the site's gold blot (row v-3) and kept the blot inside its
+  // seat (the chair's word of 15:14 UTC on 2026-12-19); FIXES 3 measured (unit (L), the chair's word of 15:51 UTC) that on the
+  // phone's seats no blot, the tight outline included, carries every letter of the word on its full ink. RE-AIMED BY THE CHAIR'S
+  // RULING OF 16:01 UTC ON 2026-12-19, (B): at every width the bar is drawn, the current seat draws no fill, no box, no straight
+  // rule and no blot; its word stands in the gold ink, bold, as merge 18 drew it; its chevron takes the gold as before.
+  test('the current seat is marked by its gold word alone: no fill, no rule, no blot', () => {
+    const asColour = (c) => { const probe = document.createElement('i'); probe.style.color = c; return probe.style.color; };
+    for (const [isMobile, narrow] of [[true, null], [false, true]]) {
+      H.isMobile = isMobile;
+      H.narrow = narrow;
+      const bar = render(<App />);
+      const seat = bar.container.querySelector('nav[aria-label="Primary"] [aria-current="page"]');
+      expect(seat, 'the page\'s own seat').toBeTruthy();
+      expect(seat.className, 'no blot').not.toMatch(/sf-blot/);
+      expect(seat.style.getPropertyValue('--blot-ink'), 'no blot ink').toBe('');
+      expect(['', 'transparent', 'rgba(0, 0, 0, 0)']).toContain(seat.style.backgroundColor);
+      expect(seat.style.backgroundImage || 'none', 'no fill').toBe('none');
+      for (const side of ['Top', 'Right', 'Bottom']) {
+        const c = seat.style[`border${side}Color`], w = seat.style[`border${side}Style`];
+        expect(c === 'transparent' || w === 'none' || w === '', `no ${side.toLowerCase()} rule`).toBe(true);
+      }
+      expect(seat.style.color, 'the word in the gold ink').toBe(asColour(GOLD));
+      expect(seat.style.fontWeight, 'bold').toBe('700');
+      const chevron = seat.querySelector('[data-testid^="nav-flow-"]');
+      expect(chevron, 'the current seat leaves into its neighbour').toBeTruthy();
+      expect(chevron.style.borderTopColor, 'its chevron in the gold').toBe(asColour(GOLD));
+      bar.unmount();
+    }
+    H.narrow = null;
   });
 });

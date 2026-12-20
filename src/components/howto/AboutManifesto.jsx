@@ -39,6 +39,7 @@ import HouseColophon from '../organic/HouseColophon.jsx';
 import { anchorFor } from '../../lib/aboutMapping.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
+import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // ── Presentational helpers ───────────────────────────────────────────────────
@@ -178,11 +179,15 @@ export default function AboutManifesto() {
         <Plate caption="Your conditions and what came before go in; the same start always forges the same settlement.">
           <TickDiagram />
         </Plate>
+        {/* Drawn only while the Compendium draws its Operations section (lib/compendiumOperationsGate.js; CURES AFTER 16, (32b),
+            the chair's ruling of 14:43 UTC on 2026-12-19): no word moves. */}
+        {compendiumOperationsShown() && (
         <p>
           The Compendium&rsquo;s <A href="/compendium?tab=operations">Operations</A> lists all{' '}
           {shownOperations(CD.operations.entries).length}, each with its class and whether it
           can be undone.
         </p>
+        )}
         <p>
           As time passes, economies, institutions and who holds power change. No named character
           dies of it: that story is yours to tell.
@@ -216,8 +221,8 @@ export default function AboutManifesto() {
           hoards, who controls the grain and where the danger sits. The dossier names the combined
           stress beside its two parts.
         </Mechanism>
-        <Mechanism title="Your neighbor changes the economy">
-          A neighbor shapes a settlement before its institutions are chosen. A trade partner turns
+        <Mechanism title="Your neighbour changes the economy">
+          A neighbour shapes a settlement before its institutions are chosen. A trade partner turns
           production toward exports that complement the partner&rsquo;s; a rival suppresses them; a patron leaves
           the settlement partly dependent on its demands. Otherwise identical conditions make two
           different economies, depending on who is next door.
@@ -230,7 +235,7 @@ export default function AboutManifesto() {
         </Mechanism>
         <Mechanism title="What changes as time passes">
           Once a campaign moves forward, every settlement carries {CD.causal.variableCount} measures,
-          such as food security, public legitimacy, defense readiness and criminal opportunity. Each
+          such as food security, public legitimacy, defence readiness and criminal opportunity. Each
           has a score, a band ({CD.causal.bands.join(' / ')}) and the causes behind it. Over them stand{' '}
           {CD.pressures.count} pressures, each with its reasons, so &ldquo;high external threat&rdquo;
           always names the army or the famine behind it. As time passes they move together: a war

@@ -37,7 +37,8 @@ describe('the Rumors tab: the maker\'s own page', () => {
     const tab = screen.getByTestId('rumors-tab');
     const section = screen.getByTestId('town-rumors');
     expect(tab.firstElementChild).toBe(section);
-    expect(section.querySelector('h2.lk-sechead__text')?.textContent).toBe(`Rumors in ${town.name}`); // the kit's section head (LOOK WORLD B 3)
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(section.querySelector('h2.lk-sechead__text')?.textContent).toBe(`Rumours in ${town.name}`); // the kit's section head (LOOK WORLD B 3)
     const cards = screen.getAllByTestId('town-rumor');
     expect(cards).toHaveLength(words.length);
     cards.forEach((card, i) => {

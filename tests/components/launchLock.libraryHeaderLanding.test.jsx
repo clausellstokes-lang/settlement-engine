@@ -231,7 +231,7 @@ const FREE_A_SLOT = 'Upgrade';
 
 /** Open the header's account plate and return its Upgrade row (still a `header button`). */
 async function headerUpgrade() {
-  fireEvent.click(await screen.findByRole('button', { name: 'Account menu, Wanderer Test' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Wanderer Test, Account menu' }));
   const row = within(screen.getByRole('menu')).getByRole('menuitem', { name: /^Upgrade/ });
   expect(row.closest('header'), 'the menu stays inside the header').toBeTruthy();
   return row;

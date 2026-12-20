@@ -13,6 +13,10 @@ import { useEditKitState } from '../../src/components/editKit/editKitState.js';
 import EditingPage from '../../src/components/editKit/EditingPage.jsx';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { editKitTown } from '../fixtures/editKitTown.js';
+import { InRail, pressOf } from './editTabsInRail.jsx';
+// RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
+// now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
+// assertion letter for letter but where a line below says otherwise.
 
 afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
 const record = editKitTown();
@@ -23,7 +27,7 @@ function Page({ owner, signedIn, onSignIn, saveEdits, setEye }) {
   React.useEffect(() => { if (kit.owner && !kit.editing) kit.toggleEditing(); }, [kit]);
   return (
     <EditKitContext.Provider value={kit}>
-      {kit.openAddress ? <EditingPage address={kit.openAddress} /> : <HistoryTab settlement={record} narrativeNote={null} />}
+      <InRail name="History" settlement={record}>{kit.openAddress ? <EditingPage address={kit.openAddress} /> : <HistoryTab settlement={record} narrativeNote={null} />}</InRail>
     </EditKitContext.Provider>
   );
 }
@@ -40,12 +44,12 @@ describe('a press while signed out', () => {
     // the account signs out under the open page (another window, a session that ends)
     rerender(<Page owner={false} signedIn={false} {...props} />);
     expect(screen.getByRole('textbox', { name: 'Description' }).textContent).toBe('Typed before the sign-out.');
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Save' })); });
+    await act(async () => { fireEvent.click(pressOf('Save')); });
     expect(onSignIn).toHaveBeenCalledTimes(1);
     expect(saveEdits).not.toHaveBeenCalled();
     expect(screen.queryByRole('status')).toBeNull();
     expect(screen.getByRole('textbox', { name: 'Description' }).textContent).toBe('Typed before the sign-out.');
-    expect(screen.getByRole('button', { name: 'Save' }).disabled).toBe(false);
+    expect(pressOf('Save').disabled).toBe(false);
   });
   it('an eye opens the sign-in pop-up, makes no call, and moves nothing', async () => {
     const onSignIn = vi.fn();

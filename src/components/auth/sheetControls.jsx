@@ -18,6 +18,10 @@ import DSButton from '../primitives/Button.jsx';
 import { t } from '../../copy/index.js';
 import { refusalCopy } from '../primitives/RefusalNotice.jsx';
 
+// THE BOXES AGAIN (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to
+// its boxes and regular buttons. That is the only place it's allowed to be geometric"): the corner is asked once more, so
+// the shared Button reads the sheet's actions as a look of their own and draws each as the box it drew before the blots
+// (its fill, its line and its words, the house's variant pairs). These actions stand inside the sign-in pop-up alone.
 const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
 const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeight: 600 });
 

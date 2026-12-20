@@ -10,6 +10,7 @@ import DesktopOnlyGate from './primitives/DesktopOnlyGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { navigate } from '../hooks/useRoute.js';
 import { purchasesOpen, customContentShown } from '../lib/launchGate.js';
+import { compendiumOperationsShown } from '../lib/compendiumOperationsGate.js';
 import { useStore } from '../store/index.js';
 import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
@@ -69,7 +70,7 @@ const SECTION_LOOK = {
   living:       { label:'Living world',     Icon: Globe },
   stress:       { label:'Stress and stability',           Icon: AlertTriangle },
   calamity:     { label:'Calamity',         Icon: AlertTriangle },
-  neighbour:    { label:'Neighbors', Icon: Link2 },
+  neighbour:    { label:'Neighbours', Icon: Link2 },
   az:           { label:'A–Z index',        Icon: List },
   custom:       { label:'Custom content', Icon: Sparkles },
 };
@@ -79,6 +80,9 @@ const SECTION_BY_TAB = Object.freeze(Object.fromEntries(SECTIONS.map((s) => [s.t
 // (lib/launchGate.js customContentShown) the front page draws no Custom content tile, its addresses
 // land on the front page, and the section is no section of the panel's.
 const SECTIONS_WITHOUT_CUSTOM = SECTIONS.filter((s) => s.tab !== 'custom');
+// While the build hides the Operations section (lib/compendiumOperationsGate.js compendiumOperationsShown; CURES AFTER 16, item (32)) the
+// front page draws no Operations tile and its addresses land on the front page, as a section the panel does not have.
+const withoutHiddenOperations = (sections) => (compendiumOperationsShown() ? sections : sections.filter((s) => s.tab !== 'operations'));
 
 // P127 / CP-3 — Anchor → tab map. HelpPopover and external deep-links
 // land at URL hashes like `#trade-routes` or `#magic`. The hash maps
@@ -115,9 +119,10 @@ const ANCHOR_TO_TAB = Object.freeze({
  * @param {string} search  location.search
  * @param {string} hash    location.hash
  * @param {boolean} [customShown] whether the build draws the custom content page (lib/launchGate.js)
+ * @param {boolean} [operationsShown] whether the build draws the Operations section (lib/compendiumOperationsGate.js)
  * @returns {{ section?: string, search: string, hash: string }|null}
  */
-export function legacyCompendiumTarget(search, hash, customShown = customContentShown()) {
+export function legacyCompendiumTarget(search, hash, customShown = customContentShown(), operationsShown = compendiumOperationsShown()) {
   const params = new URLSearchParams(search || '');
   const anchor = String(hash || '').replace(/^#/, '');
   const cat = params.get('cat');
@@ -131,11 +136,12 @@ export function legacyCompendiumTarget(search, hash, customShown = customContent
   if (tab !== null) {
     const slugFor = sectionSlugForTab(tab);
     // A live section keeps its anchor; overview / a removed tab land on the landing.
-    return slugFor && tab !== 'custom'
+    // Hidden, the Operations section is a removed tab too (CURES AFTER 16, item (32)).
+    return slugFor && tab !== 'custom' && (tab !== 'operations' || operationsShown)
       ? { section: slugFor, search: '', hash: anchor ? `#${anchor}` : '' }
       : { search: '', hash: '' };
   }
-  if (anchor && ANCHOR_TO_TAB[anchor]) {
+  if (anchor && ANCHOR_TO_TAB[anchor] && (ANCHOR_TO_TAB[anchor] !== 'operations' || operationsShown)) {
     return { section: sectionSlugForTab(ANCHOR_TO_TAB[anchor]), search: '', hash: `#${anchor}` };
   }
   return null;
@@ -167,9 +173,11 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   const [localTab, setLocalTab] = useState(null);
   const customShown = customContentShown();
   // Hidden, the custom content page's own address is no section: it lands on the front page.
-  const customHiddenRoute = standalone && routeSection === 'custom' && !customShown;
+  const hiddenSectionRoute = (standalone && routeSection === 'custom' && !customShown)
+    // Hidden, the Operations section's address is no section either (CURES AFTER 16, item (32)).
+    || (standalone && routeSection === 'operations' && !compendiumOperationsShown());
   const activeTab = standalone
-    ? (routeSection && !customHiddenRoute ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
+    ? (routeSection && !hiddenSectionRoute ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
     : localTab;
   const section = activeTab ? SECTION_BY_TAB[activeTab] || null : null;
 
@@ -179,9 +187,9 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   }, [standalone, routeEntry, entryFromRoute]);
   // Hidden, `/compendium/custom` is replaced by the front page's address, as an unknown entry's is.
   useEffect(() => {
-    if (!customHiddenRoute) return;
+    if (!hiddenSectionRoute) return;
     navigate('compendium', { replace: true, scroll: false });
-  }, [customHiddenRoute]);
+  }, [hiddenSectionRoute]);
   // OLD LINKS KEEP WORKING (ruling H5). Before the owner's word of 2026-11-10 a
   // section was `/compendium?tab=<id>` (or a bare `#anchor` that ANCHOR_TO_TAB maps to a
   // tab) and custom content was `?mode=custom` (a valid `?cat=` implied it). Each is
@@ -284,7 +292,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // entry page its entry head (the effect after this one).
   useEffect(() => {
     if (!standalone || entryFromRoute) return;
-    if (routeSection && !customHiddenRoute) { setCompendiumSectionMeta(routeSection); return; }
+    if (routeSection && !hiddenSectionRoute) { setCompendiumSectionMeta(routeSection); return; }
     if (activeTab) return;
     document.title = LANDING_META.title;
     let descEl = document.querySelector('meta[name="description"]');
@@ -294,7 +302,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       document.head.appendChild(descEl);
     }
     descEl.setAttribute('content', LANDING_META.desc);
-  }, [standalone, routeSection, entryFromRoute, activeTab, customHiddenRoute]);
+  }, [standalone, routeSection, entryFromRoute, activeTab, hiddenSectionRoute]);
 
   // V-19 long tail: arriving via /compendium/<id> refines the head to THAT entry
   // (so a JS-rendering crawler's DOM matches the prerendered page — bar 14) and
@@ -404,7 +412,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     body = (
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
-          <CompendiumHubGrid sections={customShown ? SECTIONS : SECTIONS_WITHOUT_CUSTOM} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
+          <CompendiumHubGrid sections={withoutHiddenOperations(customShown ? SECTIONS : SECTIONS_WITHOUT_CUSTOM)} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
       </>
     );
   } else if (activeTab !== 'custom') {
@@ -505,12 +513,14 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
             ) : null}
             <h1>{section ? section.label : 'Compendium'}</h1>
             {!section && <p className="sg-deck">How a settlement is forged, what it is made of, and how it runs.</p>}
-            {rebuilt?.deck && <p className="sg-deck">{rebuilt.deck}</p>}
           </header>
           {section ? (
             <>
               {searchField('Search this section')}
               <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
+                {/* C3, ONE ORDER ON EVERY SECTION PAGE (the chair's order; CURES AFTER 14): a section's line leaves the head and
+                    stands first among the opening lines, in the body's size and face, every letter kept. */}
+                {rebuilt?.deck && <div className="sg-prose cx-note"><p>{rebuilt.deck}</p></div>}
                 {renderTab()}
               </div>
             </>

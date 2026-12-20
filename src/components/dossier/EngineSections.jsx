@@ -166,10 +166,10 @@ export function DefenseWarFrontSection({ settlement, warStatus = null, nameFor =
   if (!live && !model.readiness) return null;
 
   return (
-    <SectionShell title="Defense readiness (live)" accent={RED} testid="defense-warfront-section">
+    <SectionShell title="Defence readiness (live)" accent={RED} testid="defense-warfront-section">
       {model.readiness && (
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.sm }}>
-          <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK, flex: 1 }}>Defense readiness</span>
+          <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK, flex: 1 }}>Defence readiness</span>
           <BandPill band={model.readiness.band} />
           <span style={{ fontSize: FS.xs, color: MUTED }}>{model.readiness.score}</span>
         </div>

@@ -128,7 +128,7 @@ export default function NotesTab({ saveId, notes, section }) {
           <Count used={aiGuidance.length} limit={AI_GUIDANCE_MAX} />
           <div className="lk-prose lk-detail lk-notes-text">
             <p>
-              Woven into AI narration as campaign flavor; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.
+              Woven into AI narration as campaign flavour; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included.
             </p>
           </div>
         </section>

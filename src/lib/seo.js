@@ -91,7 +91,7 @@ export const VIEW_DESCRIPTIONS = {
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation.",
+  founders:   'The Founders’ Hall: thirty chairs, given by invitation.',
   terms:      'The SettlementForge terms of service: your account, acceptable use, plans, cancellation and refunds.',
   privacy:    'The SettlementForge privacy policy: what is collected, the research data sent only if you opt in, and how to ask for deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and

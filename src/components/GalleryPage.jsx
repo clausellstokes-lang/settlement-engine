@@ -16,6 +16,7 @@ import GalleryList from './gallery/GalleryList.jsx';
 import GalleryMaps from './gallery/GalleryMaps.jsx';
 import { useGalleryPageState } from '../hooks/useGalleryPageState.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+import { galleryMapsCampaignsShown } from '../lib/launchGate.js';
 import UnderDevelopment from './UnderDevelopment.jsx';
 import Button from './primitives/Button.jsx';
 import Page from './primitives/Page.jsx';
@@ -53,9 +54,15 @@ const TABS = [
  * the primitive Button with its face taken off; the current one in the strong ink over a rubric line, 44 px tall.
  */
 function GalleryTabs({ value, onChange }) {
+  // THE OWNER (2026-12-19): "Oh in the gallery hide the maps and campaigns tab for the time being": while the switch
+  // (lib/launchGate.js galleryMapsCampaignsShown) is off, nothing behind the two is removed. THE OWNER (about 17:17 UTC on
+  // 2026-12-19): "And in the gallery you can hide the settlements label at the top as it is redundant with the rest of the
+  // page": so while the switch is off no tab row is drawn (the chair's ruling of 18:06 UTC); on, the three stand as before.
+  if (!galleryMapsCampaignsShown()) return null;
+  const tabs = TABS;
   return (
     <div className="gx-tabs" role="group" aria-label="Gallery view">
-      {TABS.map(o => {
+      {tabs.map(o => {
         const active = value === o.id;
         return (
           <Button
@@ -66,7 +73,9 @@ function GalleryTabs({ value, onChange }) {
             style={{
               padding: 0,
               border: 0,
-              borderBottom: active ? '2px solid var(--oc-rubric)' : '2px solid transparent',
+              // THE BOXES (FIXES 1, row v-12; the census's table, ruled by the chair at 12:59 UTC and its word of 14:43 UTC on
+              // 2026-12-19): the current tab's line is off; it stays marked by its strong ink and weight. Nothing moves.
+              borderBottom: '2px solid transparent',
               marginBottom: -1,
               minHeight: 44,
               '--sf-btn-bg': 'transparent',

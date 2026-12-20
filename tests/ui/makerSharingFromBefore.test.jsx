@@ -37,10 +37,15 @@ vi.mock('../../src/lib/supabase.js', () => {
 
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
 import { useStore } from '../../src/store/index.js';
+import { InRail, pressOf } from '../security/editTabsInRail.jsx';
+// RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
+// now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
+// assertion letter for letter but where a line below says otherwise.
 
 const PUBLIC_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to No.';
 const PRIVATE_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it.';
-const CHANGES = 'You have changes your shared page doesn’t show yet.';
+// RE-AIMED to the ruled line (row 59 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+const CHANGES = 'Your shared page does not show your latest changes.';
 const UP_TO_DATE = 'Your shared page is up to date.';
 
 const ME = { user: { id: 'zq-maker' } };
@@ -55,7 +60,7 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 async function mount(row) {
   useStore.setState({ savedSettlements: [{ ...row, aiData: null }] });
-  await act(async () => { render(<MakerSharing saveId="zq-save" save={row} settlement={RECORD} auth={ME} />); });
+  await act(async () => { render(<InRail><MakerSharing saveId="zq-save" save={row} settlement={RECORD} auth={ME} /></InRail>); });
   await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 }
 const status = () => document.querySelector('[data-sharing-form] .ms-status')?.textContent ?? null;
@@ -114,7 +119,7 @@ describe('U5-C: the line for a share from before', () => {
     S.afterPress = answer(true, false); // pressed under the new rules; a change since (the form's own line)
     await mount(LISTED);
     expect(status()).toBe(PUBLIC_LINE);
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Update shared page' })); });
+    await act(async () => { fireEvent.click(pressOf('Update shared page')); });
     await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
     expect(S.sent.some((x) => x.rpc === 'update_shared_page'), 'positive control: pressed').toBe(true);
     expect(status()).toBe(CHANGES);

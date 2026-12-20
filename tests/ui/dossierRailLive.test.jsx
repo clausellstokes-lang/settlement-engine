@@ -221,7 +221,9 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
         // RE-AIMED (unit (k)): was `[live.folded, mine.length]` equal to `[true, 6]`; the live panel still folds its sixth, and the box
         // draws every row it shows now (the six less the two that wait: "Narrate with AI" and the export's launch teaser)
-        if (what.startsWith('a premium owner\'s draft')) expect([live.folded, live.rows.length, mine.length], 'the live panel folds its sixth; the rail draws what it shows now').toEqual([true, 6, want.length]);
+        // RE-AIMED (EDIT TABS 6, unit (c); the chair's word of 11:44 UTC on 2026-12-19, (viii)): "Share" left the reading pages; was `[true, 6, want.length]`: the
+        // live panel's five rungs fold nothing now
+        if (what.startsWith('a premium owner\'s draft')) expect([live.folded, live.rows.length, mine.length], 'the live panel folds its sixth; the rail draws what it shows now').toEqual([false, 5, want.length]);
       } catch (e) { failures.push(`${what}: ${e?.message ?? e}`); } finally { cleanup(); vi.unstubAllEnvs(); }
     }
     expect(failures).toEqual([]);
@@ -371,7 +373,12 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     expect(IMPORTS_THE_PART.test("import './organic/dossierRail.css';"), 'the pattern finds the sheet\'s import').toBe(true);
     expect(IMPORTS_THE_PART.test("const L = lazy(() => import('./organic/DossierRail'));"), 'the pattern finds a dynamic import').toBe(true);
     expect(IMPORTS_THE_PART.test("  'Actions': ['src/components/organic/DossierRail.jsx'],"), 'a path named as data is no import').toBe(false);
-    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && IMPORTS_THE_PART.test(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
+    // RE-AIMED (the chair's word of 12:14 UTC): importing the bookmark's hook by name alone is no mount; the part, its sheet and every other name are the page's alone
+    const HOOK_ALONE = /\bimport\s*\{\s*useHandRailActions\s*\}\s*from\s*['"][^'"\n]*\/DossierRail(?:\.jsx)?['"]/g;
+    const importsPart = (src) => IMPORTS_THE_PART.test(src.replace(HOOK_ALONE, ''));
+    expect(importsPart("import { useHandRailActions } from '../organic/DossierRail.jsx';"), 'the named hook alone is no import of the part').toBe(false);
+    expect(importsPart("import DossierRail, { useHandRailActions } from './organic/DossierRail.jsx';"), 'the part with the hook is an import of the part').toBe(true);
+    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && importsPart(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length, 'the part is built').toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);

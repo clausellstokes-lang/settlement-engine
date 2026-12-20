@@ -161,10 +161,13 @@ async function commitBy(view, caller) {
   writes.length = 0;
   await click(control);
 }
+// RE-AIMED (CURES AFTER 18, unit (R18); the chair's ruling of 16:44 UTC on 2026-12-19): the eviction notice is read by
+// its ruled start; its line was reworded from "Signed out because ..." by `2a4e0474ba` (STRICT J 1).
+const NOTICE_START = 'You were signed out';
 async function outcome(view, expectedApplies) {
   const firstWrites = writes.splice(0);
   const result = {
-    said: said(view).filter((t) => !t.startsWith('Signed out')),
+    said: said(view).filter((t) => !t.startsWith(NOTICE_START)),
     commitsInTheSave: appliesIn(storedRow()?.settlement),
     storedIsLive: storedTown() === liveTown(),
     rows: [...new Set(firstWrites.map((w) => w.row))],
@@ -197,7 +200,7 @@ afterEach(() => { cleanup(); forgetEvictedSave(); });
 const OTHER = { id: 'u-order-b', email: 'b@example.invalid' };
 const refresh = (user) => listener('TOKEN_REFRESHED', user, SESSION, 'premium', null, null, false, null, true, null);
 const RENEWALS = [['token renewal', (u) => refresh(u)], ['sign-in event', (u) => signIn(u)]];
-const banner = (view) => (view.container.textContent || '').includes('Signed out');
+const banner = (view) => (view.container.textContent || '').includes(NOTICE_START);
 
 /** Signed in, the save opened on the Library, an entry recorded; then the eviction, with `between`
  *  reaching the store after the eviction's flag is up and before its sign-out (null: no renewal). */

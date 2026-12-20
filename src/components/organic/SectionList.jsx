@@ -13,6 +13,9 @@ import './sectionList.css';
  * nav's name), the heads' own names where the code holds them (`names`, by address), and the page. Nothing else: it reads
  * no record.
  *  R1 an entry is the head's NAME WITHOUT ITS FIGURE: `names[id]` where given, else the printed head; page order; one level.
+ *     UNIT (d) (EDIT TABS 7; the owner's order of 2026-12-19, "Economic flows is section header. Please do this for all
+ *     counterparts accross the dossier", with the chair's line of 09:29 UTC): an entry's words are the name alone (`nameOf`):
+ *     no count or note after it, no tally the head marks as chrome (`data-sf-chrome`), no closing mark. The head keeps its words.
  *  R2 WHAT THE LIST READS IS WHAT THE PAGE PRINTS: the entries are read from the page's own rendered elements after each
  *     render and each change of them, so a section a players' page withholds has no head there, no entry and no address.
  *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): NO MARGIN AND NO
@@ -60,10 +63,34 @@ export const RUN_MIN_CATEGORIES = 4;
 export const RUN_MIN_HOUSES = 12;
 
 const text = (el) => (el ? el.textContent : '');
+/** UNIT (d): a head's printed words without what it marks as chrome (`data-sf-chrome`, a tally beside its name). */
+const headText = (el) => {
+  if (!el) return '';
+  let words = '';
+  const walk = el.ownerDocument.createTreeWalker(el, 4);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const chrome = n.parentElement?.closest('[data-sf-chrome]');
+    if (!chrome || !el.contains(chrome)) words += n.data;
+  }
+  return words;
+};
+/**
+ * UNIT (d): A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE. The words up to a note after a colon (": 22% of trade
+ * unrecorded"), up to a count in brackets and what follows it (" (6 active · 13 disrupted)", " (5) 2 disrupted"), with no closing
+ * mark (". ! ? : ; ,") at the end.
+ */
+export function nameOf(words) {
+  let name = String(words ?? '');
+  const note = name.indexOf(': ');
+  if (note > 0) name = name.slice(0, note);
+  const count = name.search(/\s\(\d/);
+  if (count > 0) name = name.slice(0, count);
+  return name.trim().replace(/[\s.!?:;,]+$/, '');
+}
 
 /** R2 · the section heads the page prints: every head that carries an address, in page order. */
 export function headsIn(page) {
-  return [...page.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => ({ id: h.id, words: text(h) }));
+  return [...page.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => ({ id: h.id, words: headText(h) }));
 }
 
 /**
@@ -72,7 +99,7 @@ export function headsIn(page) {
  */
 export function partsIn(page) {
   return [...page.querySelectorAll('h2.lk-sechead__text[id], [id][data-lk-mark]')]
-    .map((el) => ({ id: el.id, words: el.getAttribute('data-lk-mark') || text(el) }));
+    .map((el) => ({ id: el.id, words: el.getAttribute('data-lk-mark') || headText(el) }));
 }
 
 /** R9 · the group labels the page prints: every group whose label opens an element that carries an address. */
@@ -133,27 +160,25 @@ export function dossierEntriesIn(page, names = null) {
 
 /**
  * J6 (EDIT TABS 3; the chair's order of 04:19 UTC on 2026-12-19, by the owner's words of that night): the group labels whose address
- * stands inside the label (`h3.lk-group .lk-group__text [id]`, as the NPCs page prints its groups), each by its printed label and
- * its printed count, in page order.
+ * stands inside the label (`h3.lk-group .lk-group__text [id]`, as the NPCs page prints its groups), each by its printed label alone
+ * (UNIT (d): its printed count is not drawn in the link), in page order.
  */
 export function labelledGroupsIn(page) {
-  return [...page.querySelectorAll('h3.lk-group .lk-group__text [id]')].map((el) => {
-    const g = el.closest('h3.lk-group');
-    const count = text(g.querySelector('.lk-group__count'));
-    return { id: el.id, words: count ? `${text(el)} ${count}` : text(el) };
-  });
+  return [...page.querySelectorAll('h3.lk-group .lk-group__text [id]')].map((el) => ({ id: el.id, words: text(el) }));
 }
 
 /**
  * J6: the houses' category runs as the Institutions page draws them, in page order: each run that carries a run's address (R12's
  * reading, its words R12's), and each house card that prints its category's word in its margin (`.lk-entry__key`, printed on a
- * run's first card), by that word and the card's own address.
+ * run's first card), by that word and the card's own address. Each name once (UNIT (e)): where two places print one name (the
+ * fabric's roll printing its first card's class again), the link goes to the first.
  */
 export function houseRunsIn(page) {
   const named = new Map(runsIn(page).runs.map((r) => [r.id, r.words]));
   return [...page.querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')]
     .map((card) => ({ id: card.id, words: named.has(card.id) ? named.get(card.id) : text(card.querySelector(':scope > .lk-entry__key')).trim() }))
-    .filter((r) => r.words);
+    // UNIT (e) (EDIT TABS 7; the chair, 10:38 UTC): each name once, the link to the first place that name heads
+    .filter((r, i, all) => r.words && all.findIndex((o) => o.words === r.words) === i);
 }
 
 /**
@@ -174,6 +199,8 @@ export function markOf(y, screen, length, heads, foot, pick) {
   return i;
 }
 
+/** UNIT (d): each entry of the page by its name alone. */
+const named = (entries) => entries.map((e) => ({ id: e.id, words: nameOf(e.words) }));
 const same = (a, b) => a.length === b.length && a.every((e, i) => e.id === b[i].id && e.words === b[i].words);
 /** The element of the page that carries an address, found inside the page only. */
 const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.id === id) ?? null;
@@ -208,7 +235,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   useLayoutEffect(() => {
     const page = pageRef.current;
     if (!page) return undefined;
-    const read = () => setEntries((was) => { const now = few ? partsIn(page) : dossier ? dossierEntriesIn(page, names) : entriesIn(page, names); return same(was, now) ? was : now; });
+    const read = () => setEntries((was) => { const now = named(few ? partsIn(page) : dossier ? dossierEntriesIn(page, names) : entriesIn(page, names)); return same(was, now) ? was : now; });
     read();
     if (typeof MutationObserver === 'undefined') return undefined;
     const watch = new MutationObserver(read);

@@ -1,0 +1,113 @@
+[
+ {
+  "page": "/",
+  "width": 1440,
+  "blots": 18,
+  "atRest": 15,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/",
+  "width": 390,
+  "blots": 1,
+  "atRest": 1,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/forge",
+  "width": 1440,
+  "blots": 7,
+  "atRest": 5,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/forge",
+  "width": 390,
+  "blots": 6,
+  "atRest": 5,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/compendium/institutions",
+  "width": 1440,
+  "blots": 11,
+  "atRest": 3,
+  "rectPairs": 2,
+  "meeting": [],
+  "all": [
+   {
+    "state": "pointer on a",
+    "a": "Thorpe",
+    "b": "All sizes",
+    "rectOverlap": [
+     10,
+     55
+    ],
+    "pixelsBoth": 0
+   },
+   {
+    "state": "pointer on a",
+    "a": "Pricing|Feedback & support|Terms|Privacy",
+    "b": "All sizes",
+    "rectOverlap": [
+     110,
+     1
+    ],
+    "pixelsBoth": 0
+   }
+  ]
+ },
+ {
+  "page": "/compendium/institutions",
+  "width": 390,
+  "blots": 4,
+  "atRest": 3,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/pricing",
+  "width": 1440,
+  "blots": 6,
+  "atRest": 4,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/pricing",
+  "width": 390,
+  "blots": 5,
+  "atRest": 4,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/about",
+  "width": 1440,
+  "blots": 4,
+  "atRest": 2,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ },
+ {
+  "page": "/about",
+  "width": 390,
+  "blots": 3,
+  "atRest": 2,
+  "rectPairs": 0,
+  "meeting": [],
+  "all": []
+ }
+]

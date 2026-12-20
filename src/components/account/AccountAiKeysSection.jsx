@@ -43,7 +43,8 @@ function healthMeta(health) {
 }
 
 const inputStyle = { padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK, background: '#fff', width: '100%', boxSizing: 'border-box' };
-const labelStyle = (_mobile) => ({ fontSize: FS['14'], color: MUTED, fontFamily: sans, marginBottom: 2 });
+// THE FLOORS (FIXES 1, row i-6; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only.
+const labelStyle = (_mobile) => ({ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginBottom: 2 });
 // §69.4: the bare form reads the HOST locale, so the same key showed a different
 // date to a de-DE reader than to an en-US one. Explicit, per the Wave-4h pin.
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString('en-US') : '–');
@@ -313,7 +314,8 @@ export default function AccountAiKeysSection() {
               </span>
             </label>
           </div>
-          <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
+          {/* THE FLOORS (FIXES 1, row i-6): the quiet ink to the house's #6B5340, ink only. */}
+          <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
             Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A
             blank field means no cap.
           </div>

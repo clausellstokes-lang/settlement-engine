@@ -32,7 +32,7 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
@@ -696,11 +696,15 @@ export default function App() {
                     alignItems: 'center', justifyContent: 'center', gap: SP.xs,
                     minHeight: 44,
                     padding: `${SP.sm + 2}px 2px`,
-                    background: active ? GOLD_BG : 'transparent',
+                    // THE CURRENT SEAT IS MARKED BY ITS WORD ALONE (FIXES 1, row v-3, the gold wash and top rule taken off; then the
+                    // chair's ruling of 16:01 UTC on 2026-12-19, FIXES 3, unit (L), (B): on a seat this narrow no blot can carry the
+                    // whole word on its full ink, so the seat draws no fill, no box, no rule and no blot at any width; its word stands
+                    // in the gold ink, bold, as merge 18 drew it). The line is kept transparent, so nothing moves.
+                    background: 'transparent',
                     // LONGHANDS ONLY (design/edgedBox.js's law, ODQ §934.22 item 4a): the
                     // retired `border: 'none'` sat beside a varying `borderTop`, and the
                     // left edge now varies too. Four sides, each written once.
-                    borderTop: active ? `2px solid ${GOLD}` : '2px solid transparent',
+                    borderTop: '2px solid transparent',
                     borderRight: 'none',
                     borderBottom: 'none',
                     borderLeft: opensReference ? BAR_RULE : 'none',

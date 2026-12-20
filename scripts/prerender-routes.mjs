@@ -52,6 +52,7 @@ import { ROUTES } from '../src/lib/routes.js';
 import { headForView, siteGraph } from '../src/lib/seo.js';
 import { compendiumEntryHead, compendiumSectionHead } from '../src/lib/seoCompendium.js';
 import { COMPENDIUM_SECTIONS } from '../src/lib/compendiumSections.js';
+import { compendiumOperationsShown } from '../src/lib/compendiumOperationsGate.js';
 import { COMPENDIUM_INDEX } from '../src/domain/compendium/searchIndex.js';
 import { GALLERY_HUBS } from '../src/lib/galleryHubs.js';
 import { injectGalleryMeta, SITE_NAME } from '../api/_galleryMeta.js';
@@ -238,7 +239,9 @@ function renderSection(baseHtml, slug) {
 }
 
 /** The catalog section pages that are prerendered (My Custom Content is per-reader). */
-const PRERENDERED_SECTION_SLUGS = COMPENDIUM_SECTIONS.filter((s) => s.tab !== 'custom').map((s) => s.slug);
+// The Operations section is prerendered only while the build draws it (lib/compendiumOperationsGate.js; CURES AFTER 16, item (32)).
+const PRERENDERED_SECTION_SLUGS = COMPENDIUM_SECTIONS.filter((s) => s.tab !== 'custom')
+  .filter((s) => s.tab !== 'operations' || compendiumOperationsShown()).map((s) => s.slug);
 
 /**
  * Render a gallery FACET HUB (SB4 — see the header). The head is EXACTLY the

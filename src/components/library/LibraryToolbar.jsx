@@ -20,7 +20,7 @@
  */
 
 import { useState } from 'react';
-import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
+import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, swatch } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
@@ -224,7 +224,8 @@ export default function LibraryToolbar({
   // statement of it (U23, U50), and its face's reach.
   const searchLabelId = mobile ? 'library-search-label-mobile' : 'library-search-label';
   const searchLabel = (
-    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
+    // THE FLOORS (FIXES 1, row i-25; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the label's ink to the house's #6B5340, ink only.
+    <span id={searchLabelId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: swatch['#6B5340'], textTransform: 'uppercase', letterSpacing: '0.06em', flexBasis: '100%' }}>Search</span>
   );
   const activeFilterCount = Object.entries(filters || {})
     .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !withheld.has(k) && !!v).length;
@@ -253,7 +254,7 @@ export default function LibraryToolbar({
     <>
       <Button size="sm" variant={filters?.hasPendingEdits ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasPendingEdits} onClick={() => toggleFilter('hasPendingEdits')}>Pending edits</Button>
       {/* Structure */}
-      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbors</Button>
+      <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')}>Has neighbours</Button>
       {/* Living world */}
       {!withheld.has('atWar') && <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
       {!withheld.has('hasDeity') && <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}

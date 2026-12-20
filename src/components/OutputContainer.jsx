@@ -591,7 +591,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
-    { id:'rumors', label:'Rumors & News' },
+    { id:'rumors', label:'Rumours & News' },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
@@ -891,7 +891,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
             aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} word={barWord} />
-        )} {editingAddress ? <Suspense fallback={null}><EditingPage address={editingAddress} /></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
+        )} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.
             THE ONE BOUNDARY FOR THIS CHUNK, and it NARRATES (the witnessed-wait

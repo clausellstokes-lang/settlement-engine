@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
@@ -13,7 +13,6 @@ import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
-import { useEditKit } from '../editKit/EditKitContext.jsx';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -64,6 +63,23 @@ import './dossierRail.css';
  * pressed form), the entry the list ends with (`tail`, organic/SectionList.jsx) and what follows the tab's page in the column the
  * rail stands beside (`after`: the page's lower sheet, unit (50)). The visitor's page still remembers nothing.
  */
+
+/**
+ * A PAGE'S OWN ACTIONS (TOWN PAGES 2, (B1) to (B3); the owner's order of about 07:30 UTC on 2026-12-19: "all major actions in edit
+ * mode or the dossier should exist in the actions of the bookmark"; the twenty-third chair's rule: THE PAGE HOLDS CHOICES; THE
+ * BOOKMARK HOLDS THE PAGE'S ACTIONS). A page drawn inside the rail hands its actions by `useHandRailActions(acts)`; while it stands,
+ * the bookmark's "Actions" lists EXACTLY those, in the order handed, and nothing else; when it closes, the actions are as before.
+ * One act: `{ id, words, onAction, disabled?, busy? }`, drawn LIKE EVERY OTHER ACTION, one line by the kit's verb, no form of its
+ * own ((B3) as changed by the owner through the town chair, 2026-12-19). A made draft's page hands its controls its own way (`draft`).
+ * @typedef {{ id: string, words: any, onAction?: () => void, disabled?: boolean, busy?: boolean }} HandedAct
+ */
+const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null) => void)} */ (null));
+/** @param {HandedAct[]} acts the page's actions, the one that commits first, the one that leaves last */
+export function useHandRailActions(acts) {
+  const hand = useContext(HandRailActs);
+  useLayoutEffect(() => { hand?.(acts); }, [hand, acts]);
+  useLayoutEffect(() => () => hand?.(null), [hand]);
+}
 
 const ACTIONS = 'Actions';
 const JUMP = 'Jump to';
@@ -306,7 +322,6 @@ function Verbs({ acts, place }) {
  */
 export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
-  const kit = useEditKit();
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
   const aiSettlement = useStore(s => s.aiSettlement);
@@ -362,13 +377,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: busy && displayProgress ? displayProgress : (it.hint ?? null), gate: !!it.exportGate };
     });
-    // EDIT MODE'S LINE (EDIT KIT 1, unit K1; the design's point (1)): on the maker's own saved page, "Edit" turns Edit mode on
-    // and off and is pressed (the shared line's black blot) while on; free, so never "At launch". Before the paid editor's line.
-    if (kit.owner) {
-      const at = acts.findIndex((a) => a.id === 'edit');
-      const line = { id: 'edit-mode', words: 'Edit', onAction: kit.toggleEditing, pressed: kit.editing };
-      acts.splice(at >= 0 ? at : Math.min(1, acts.length), 0, line);
-    }
+    // EDIT MODE'S LINE "Edit" LEFT THE BOOKMARK (EDIT TABS 6, unit (b); the owner's standard (vii)): on the maker's own saved
+    // page Edit mode is always on (editKit/editKitState.js), so no line turns it on or off.
     // THE PAID EDITOR'S LINE, "Full editor", HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)): taken
     // out after "Edit" took its place, so that nothing else moves.
     if (!FULL_EDITOR_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'edit');
@@ -377,9 +387,12 @@ export default function DossierRail({ name, names = null, children, settlement, 
   }
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
+  // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
+  const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
+  if (handed) acts = handed;
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
-  const drafted = !owner && !!draft;
+  const drafted = !owner && !!draft && !handed;
   const has = acts.length > 0 || drafted;
 
   // THE FOLDS AND THE DEVICE'S MEMORY: both parts open by default; a visitor's page remembers nothing.
@@ -471,7 +484,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} ref={frameEl}>
+      <HandRailActs.Provider value={setHanded}>
       <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      </HandRailActs.Provider>
       {owner && (
         <ConfirmDialog
           open={confirmRegen}

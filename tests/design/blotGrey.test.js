@@ -28,8 +28,11 @@ describe('the grey blot, as the late sheet writes it', () => {
   it('(2) black under the pointer: never inert, never chosen, never in a sentence, the painted bars or the sign-in', () => {
     const heads = [...grey.matchAll(/([^{}]+):hover \{\s*--blot-hover-ink: var\(--oc-btn-blotchosen\);/g)].map((m) => m[1]);
     expect(heads).toHaveLength(1);
+    // RE-AIMED (CURES AFTER 15, item (9), the chair's word of 09:54 UTC on 2026-12-19): this read ':not([aria-current]:not(
+    // [aria-current="false"]))', every current one left out; the bookmark's current section link now takes the black (it can be
+    // pressed), every other current one still left out (tests/design/blotCurrentSectionLink.test.js asks the document).
     for (const not of [':not(:disabled)', ':not([aria-disabled="true"])', ':not([aria-pressed="true"])', ':not([aria-checked="true"])',
-      ':not([aria-selected="true"])', ':not([aria-current]:not([aria-current="false"]))', ':not(p *)', ':not([data-sf-arrow-header] *)',
+      ':not([aria-selected="true"])', ':not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"]))', ':not(p *)', ':not([data-sf-arrow-header] *)',
       ':not([data-sf-bottom-nav] *)', ':not(.sg-signin-sheet *)', ':not([aria-labelledby="auth-modal-title"] *)']) {
       expect(heads[0], `black under the pointer must carry ${not}`).toContain(not);
     }

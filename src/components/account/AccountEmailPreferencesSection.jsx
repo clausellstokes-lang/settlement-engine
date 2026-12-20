@@ -185,7 +185,8 @@ export default function AccountEmailPreferencesSection() {
           </div>
         ) : null}
 
-        <p style={{ fontSize: FS['14'], color: MUTED, margin: 0, lineHeight: 1.5 }}>
+        {/* THE FLOORS (FIXES 1, row i-22; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only. */}
+        <p style={{ fontSize: FS['14'], color: swatch['#6B5340'], margin: 0, lineHeight: 1.5 }}>
           Mail about your account is sent whatever these settings say.
         </p>
       </div>

@@ -62,14 +62,14 @@ export function receiptLinesOf(settlement) {
     + ((receipt.repairs || []).length > 0 ? ` · ${(receipt.repairs || []).length} repair${receipt.repairs.length === 1 ? '' : 's'}` : '')
     + ((receipt.authoredTensions || []).length > 0 ? ` · ${(receipt.authoredTensions || []).length} explicit tension${receipt.authoredTensions.length === 1 ? '' : 's'} preserved` : '');
   const formal = judgments.length > 0
-    ? `Formal judgments: ${supported.length}/${judgments.length} supported`
+    ? `Formal judgements: ${supported.length}/${judgments.length} supported`
       + (review.length > 0 ? ` · ${review.length} need${review.length === 1 ? 's' : ''} review` : '')
     : null;
   const fails = (receipt.checks || []).filter(item => item.status === 'fail').map(item => ({
     key: item.id, line: `${item.label}: ${item.findings.length} finding${item.findings.length === 1 ? '' : 's'}`,
   }));
   const reviews = review.map(judgment => ({
-    key: judgment.id, line: `${judgment.label}: ${judgment.summary || 'Formal judgment needs review.'}`,
+    key: judgment.id, line: `${judgment.label}: ${judgment.summary || 'Formal judgement needs review.'}`,
   }));
   return { needsReview, title, profile, counts, formal, fails, reviews };
 }

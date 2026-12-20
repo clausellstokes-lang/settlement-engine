@@ -9,7 +9,7 @@ import Button from '../primitives/Button.jsx';
  * Its words in the dossier's own face and size, on a hairline as wide as the words' column, in the field's own font, size and
  * ink classes (the fixed sets); a writing area the browser edits in place, uncontrolled so the caret never jumps (as the
  * Description's editor), every change cleaned by the Description's cleaner and capped at its visible length before it leaves.
- * Where the field holds the maker's words, the circle arrow stands at the end of its hairline: "Put back the original words".
+ * Where the field holds the maker's words, the circle arrow stands at the end of its hairline: "Put back the original".
  *
  * @typedef {{ html: string, font: string, size: string, ink: string }} FieldState
  * @param {{ id: string, name: string, state: FieldState, seed: number, maker: boolean, onChange: (html: string) => void,
@@ -17,9 +17,9 @@ import Button from '../primitives/Button.jsx';
  */
 export const MAX_VISIBLE = 4000;
 const NO_BOX = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
-  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  minHeight: undefined, padding: undefined, border: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
-  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
+  transition: undefined, whiteSpace: undefined });
 
 const EditingField = forwardRef(function EditingField({ id, name, state, seed, maker, onChange, onFocus, onPutBack }, ref) {
   const area = useRef(/** @type {HTMLDivElement|null} */ (null));
@@ -54,8 +54,8 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
       <div ref={area} id={id} className={cls} contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
         aria-label={name} tabIndex={0} onInput={emit} onBlur={emit} onFocus={onFocus} onKeyUp={keep} onMouseUp={keep} />
       {maker && (
-        <Button variant="ghost" style={NO_BOX} className="ek-mark ek-field__back" aria-label="Put back the original words"
-          title="Put back the original words" onClick={onPutBack}>
+        <Button variant="ghost" style={NO_BOX} className="ek-mark ek-field__back" aria-label="Put back the original"
+          title="Put back the original" onClick={onPutBack}>
           <CircleArrow />
         </Button>
       )}

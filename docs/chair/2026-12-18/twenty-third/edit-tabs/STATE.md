@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 5: READY; Edit mode is one ready branch)
+# EDIT TABS: STATE (EDIT TABS 8 CLOSING at its line: (P45), (R1s), (M19), (A11), (MC1), (TW) cure DONE; (TW) agreement row owed)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -29,6 +29,179 @@ one commit of EDIT TABS 4's STATE beyond the expected `a5ca24391bda`, the except
 on the chair's record at `6e1819c1` (sha256 `53f5e946...47f2`, matched), with the chain before it and the chair's word of 07:26 UTC:
 four units in order, (M2) the server's lane at `fd678155438f` with the text case and the parity import, (C) the census line, (R)
 three reds, (READY). After READY only on the chair's word: (M3), unit P's pictures, the agreement row T2p.
+
+EDIT TABS 6, the successor (security class by guarantee), seated 2026-12-19 at about 11:45 UTC from `043fa3e727d2` (read by name,
+equal), by `START-SUCCESSOR.txt` on the chair's record at `75450085` (sha256 `53f5e946...47f2`, matched), with the chain before it,
+Z-20 and Z-21, and the chair's word of 11:44 UTC (its seating message): unit (0) (item (28) of the merger's list), then (a) to (e)
+in order, each pushed alone; with (a) a measure by message only; with (c) the check (ix) of "Exit preview" on every page of the
+preview; pictures last. THE OWNER'S RULE stands: nothing built beside what is written; a gap closed by the smallest thing, FOR STRIKING.
+
+EDIT TABS 7, the successor (security class by guarantee), seated 2026-12-19 at about 13:02 UTC from `ce6d50f7e9f6` (read by name,
+equal), by `START-SUCCESSOR.txt` on the chair's record at `85f62dc2` (sha256 `53f5e946...47f2`, matched), with the chain before it,
+Z-20 to Z-23, and the chair's word of 13:02 UTC (its seating message): unit (d), then (e), then (c2) (the Guide's one line), then the
+pictures with the check (ix) seen; each pushed alone. None of these units is security class.
+
+EDIT TABS 8, the successor (not security class in its units; security class by guarantee as a seat), seated 2026-12-19 at about 15:46
+UTC from `aa57d7cca5e7` (read by name, equal, no newer commit), by `START-SUCCESSOR.txt` on the chair's record at `371ab33a` (sha256
+`53f5e946...47f2`, matched), with the chain before it, Z-26 to Z-28, and the chair's word of 15:46 UTC (its seating message): (P45),
+then (R1s), each pushed alone, then one line "DONE". The owner's standard of the bookmark (i) to (x) of 2026-12-19 binds it. Merge
+nothing unless the chair names a sha (merge 19 takes this lane at `feaa470b85ae`; what EDIT TABS 8 builds joins a later merge).
+
+## UNIT (P45): THE PHONE'S "Jump to" FIELD ON THE SHARING PAGE (EDIT TABS 8; Z-26 point 6, the owner's picture 45)
+
+THE MEASURE (the built site, a free maker, a town forged and saved, its page at 390 by 844, the Community tab and Sharing pressed,
+"Actions" closed): on this lane at `aa57d7cca5e7` and on merge 17 (`e194d5ee`) the field 93 px of a 364 px row, "Who can see this"
+cut; the closed "Actions" control (`summary.lk-dr-row__ctl.lk-secfold__summary`) 164 px, of which 104 px (6.5rem) is a right padding.
+On merge 16 (`f3ae7b029160`) the field 197 px, the control 60 px. THE CAUSE: Edit mode, always on for the maker since EDIT TABS 6's
+unit (b), gives every section fold's summary `padding-right: 6.5rem` for the marks' column (`src/styles/editKit.css`,
+`[data-edit-kit="on"] .lk-secfold__summary`); the row's "Actions" is a section fold by its two classes and holds no marks; its phone
+rule (`@container lkpage (max-width: 40rem)`) does not reach the row, which stands in the `lksl` and `lkdr` containers alone. The
+mark (the fold's own `::after`) stands old and new. (A visit opened by the address `?share=open` drew the field whole before the cure;
+not measured further.)
+
+AS BUILT: one rule in `src/components/organic/dossierRail.css`, after the control's mark:
+`.lk-dr-row__more > .lk-dr-row__ctl.lk-secfold__summary { padding-right: 0; }` with a two-line note. No word, colour or size of
+letters changes; the open menu as it was; the kit's sheet unchanged.
+
+CASE: NEW `e2e/sharing-jump-field-phone.spec.js` (1): the field shows its chosen words whole (its width at least the words' width
+and its own padding) and the closed "Actions" is no wider than its words and a mark's room (1.5em). RED on this lane's base (field 93
+of 150 needed) and on merge 17 (93); GREEN after; PLANT (the rule taken out, rebuilt) red (93); sha256 of the sheet equal after
+(`dc5aec9d...64ae`). Run on the built site by a scratch config (traces off). BY NAME, GREEN after: every `tests/security/editPage*`,
+`editTabs*`, `editKit*` test file, and the four files that read the sheet (`frameFloatingPanel`, `dossierRailLive`,
+`dossierBookmarks`, `dossierBookmarksSide`): 50 files, 417 of 417.
+
+PICTURES: `pictures/edit-tabs-8/sharing-jump-row-390.jpg`, old (`f3ae7b029160`) beside new, with a README.
+
+## UNIT (R1s): THE BOOKMARK'S ONE-SPOT CASE RE-AIMED (EDIT TABS 8; Z-27 point 5, the chair's form of 14:17 UTC)
+
+`e2e/bookmarks-one-spot.spec.js`, its first case ("one spot at 1,440 by 900 and 1,920 by 1,080: a made draft, then its saved
+page"): RED on this lane at `db163bb0993c` (the press waits for `details[data-part="actions"] > summary` on the saved face, which
+draws no actions part since "Edit" left the bookmark). RE-AIMED by the owner's order of about 07:45 UTC, with its note: `press` presses
+a part's head where it is drawn (the actions part skipped where none stands); the first case pins, on each face before its
+measures, that the made draft draws one actions part and a free maker's saved page draws none. Every other assertion kept letter
+for letter. GREEN after; PLANT (DossierRail.jsx drawing the actions part always, rebuilt) red ("saved: the actions part", 1 for 0);
+sha256 of DossierRail.jsx equal after (`dad4e254...9403`). The whole file on the built site: the first case and the Power tab's case
+green; the short-window case RED, as ruled (Z-27 point 5: red by the owner's strike). Test only; no product file changed.
+BY NAME after: every `tests/security/editPage*`, `editTabs*`, `editKit*` test file, 46 files, 367 of 367 green; the run once reported
+one unhandled error after a test's end (`src/lib/blotReach.js` calling `requestAnimationFrame` after jsdom's teardown, while
+`editTabsNpcsWordsOneWay` ran); that file alone again: green, no error. Not this unit's (no product file changed); named, not chased.
+
+## UNIT (d): A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE (EDIT TABS 7; the owner's order of about 08:15 UTC on 2026-12-19)
+
+The owner's words: "On the bookmark I saw economic flows (3 active) Please remove the 3 active in the bookmark. Economic flows is
+section header. Please do this for all counterparts accross the dossier." With the chair's line of 09:29 UTC: a closing mark of a
+section's name is not drawn in the link either.
+
+### The measure, before any change (on `ce6d50f7e9f6`)
+
+Every tab of the dossier, four stored test towns (`dp-metropolis-4`, `dp-city-1`, `dp-thorp-2`, `dp-town-36`), the maker's page and a
+private link's reader's page, 535 links read (the desk's list; the phone's field named the same on every page). Links whose words
+differed from the head's name, by page (the town's own figure shown as N):
+
+| Page | Link as drawn (examples) | What it carried | Name drawn now |
+|---|---|---|---|
+| Economics | "Economic flows (N active · N disrupted)", "Economic flows (1 active)" | a count | "Economic flows" |
+| Economics | "Shadow economy: N% of trade unrecorded" | a note | "Shadow economy" |
+| Economics (reader) | "Income sources: shares of the income listed" | a note | "Income sources" |
+| Power | "The powers (N)", reader "The powers (N): shares among the powers listed" | a count, a note | "The powers" |
+| Power | "The seat and its contenders (N)", "The web (N)" | a count | "The seat and its contenders", "The web" |
+| Power | "Who runs this settlement?" | a closing mark | "Who runs this settlement" |
+| Defense | "Armed forces & fortifications1 wall  2 forces  1 charter  5 arcane" | the head's tally (marked chrome) | "Armed forces & fortifications" |
+| Services | "Employment (N)", "Food & drink (N) N disrupted", every category | a count, a state | "Employment", "Food & drink", ... |
+| Outlook | "Critical issues (N)", "Active stress effects (N)" | a count | "Critical issues", "Active stress effects" |
+| NPCs | "Arcane Orders (N)", "Unranked members (N)", every group | a count | "Arcane Orders", "Unranked members", ... |
+| Relationships | "NPC relationships (N)", "Active conflicts (N)" | a count | "NPC relationships", "Active conflicts" |
+| History | "Current tensions (N)", "Major historical events (N)" | a count | "Current tensions", "Major historical events" |
+| Crisis | "Under Siege.", "Infiltrated." | a closing mark | "Under Siege", "Infiltrated" |
+
+Links that ENDED IN A MARK: "Who runs this settlement?" (Power), "Under Siege." and "Infiltrated." (Crisis); none other. Pages whose
+links were already the name alone: Overview, Foundations, Plot Hooks, Institutions, Resources, Magic, Rumors, Campaign Context,
+Timeline. By the code, not in the towns measured: Outlook's "Issues (N)", "By-Design Contradictions (N)", "Warnings (N)" and the
+staff's "Generator checks (staff) (N)" (drawn "Generator checks (staff)"); Defense's "Vulnerabilities (N)"; Economics' "Custom supply
+chains (N active · N unavailable)".
+
+### As built
+
+`src/components/organic/SectionList.jsx` alone, where the link's words are read: `nameOf` (the words up to a note after ": ", up to a
+count in brackets and what follows it, no closing mark at the end), applied to every entry of the page in the one place the entries
+are read (`named`); a head's words read without what the head marks as chrome (`data-sf-chrome`, Defense's tally); a group's entry by
+its label alone (`labelledGroupsIn`). The desk's list and the phone's field draw the same entries. The head on the page keeps its words.
+
+### Cases
+
+- NEW `tests/ui/sectionLinkNames.test.jsx` (18): on `dp-town-36`, maker and reader, eight pages: no link carries a count, a note, a
+  tally or a closing mark, the phone's field names the same, each link is the start of its head's words; the owner's own case and its
+  counterparts by name (the head still printing "(N active"); the crisis named without its full stop. RED on `ce6d50f7e9f6`: 18 of 18.
+  GREEN after: 18 of 18. PLANT: `nameOf` returning the words unchanged reds 14 of 18; taken out, sha256 equal
+  (`4bc654b4...9409` before and after).
+- RE-AIMED BY NAME: `tests/ui/dossierSectionLinksPages.test.jsx`, the six NPCs cases ("...by its printed label and count" now
+  "...by its printed label alone (its count not drawn)"), note "RE-AIMED (EDIT TABS 7, unit (d), the owner's order ...)"; each still
+  holds every group the page draws, in order, and now that the page keeps the count. 14 of 14.
+- RUN BY NAME: the 24 files that name the list (`grep -rln "lk-sl-list|lk-sl-select|lk-sl-jump|SectionList|...|Jump to" tests`): 522 of
+  534 before the re-aim; red only the six re-aimed above and the known: `wordsBuildC.pins` 1, `powerTabSwitch` 3, `sectionListLive` 2
+  (R8 "mounted by nothing", and R5 "the row holds one control Actions": BOTH RED ON `ce6d50f7e9f6` WITH THIS FILE AS IT STOOD, run by
+  name; not this unit's). Every `tests/security/editPage*`, `editTabs*` and `editKit*` file: 43 files, 367 of 367. Beside them
+  `displayEconFlowsMagicFood`, `dossierHouseTwins`, `npcRowLockToggle`: 14 of 14. Lint: 0 on the three files.
+
+## UNIT (e): EACH NAME ONCE ON THE INSTITUTIONS PAGE (EDIT TABS 7; the chair, 10:38 UTC)
+
+THE MEASURE (on `6cecf5370352`, the same 535 links): the doubled name is on the Institutions page for the maker AND for the readers,
+in Edit mode and out of it: "Infrastructure" twice on `dp-metropolis-4`, `dp-city-1` and `dp-town-36` (a run's first card printing its
+category, and the roll "The fabric of the settlement" printing its first card's class again), "Religious" twice on `dp-thorp-2`. No
+other page of the dossier names one name twice.
+
+AS BUILT: `houseRunsIn` (SectionList.jsx) keeps the first entry of each name in page order; the link goes to the first place that name
+heads. No word changed; no readers' file changed.
+
+CASES: NEW in `tests/ui/sectionLinkNames.test.jsx`, "UNIT (e)" (4: `dp-town-36` and `dp-thorp-2`, maker and reader): each name once,
+the list equal to the first card printing each category in page order, the phone's field the same. RED on `6cecf5370352`: 4 of 4
+("each name once: expected 5 to be 6"); GREEN after. PLANT (the filter back to words alone) reds 4 of 4; taken out, sha256 equal
+(`f2dd73dd...827e`). RE-AIMED BY NAME: `tests/ui/dossierSectionLinksPages.test.jsx`, the six Institutions cases, note "RE-AIMED (EDIT
+TABS 7, unit (e) ...)": a run whose word the page already printed takes no second entry. RUN BY NAME: the files naming the list, 532 of
+538, red only the known six of unit (d)'s run; every `tests/security/editPage*`, `editTabs*`, `editKit*`: 367 of 367; lint 0.
+The picture of the bookmark at 1440, old beside new, goes in the pictures' sheet.
+
+## UNIT (c2): THE GUIDE'S LINE ON SHARING (EDIT TABS 7; the chair's word of 13:02 UTC; FOR STRIKING)
+
+AS BUILT: `src/components/HowToUse.jsx`, the Guide's entry "Share": "To share a saved settlement, press <Q>Share</Q> on its page."
+became "To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab." No other word of the Guide moved.
+The Guide's map of quoted controls (`GUIDE_CONTROLS`) names for "Share" `src/copy/sharing.js` (was `organic/editModeVerbs.jsx`, which
+prints it no more): the Sharing page's bookmark line is handed by `gallery/MakerSharing.jsx` as `W.share` from that file and drawn by
+the bookmark, so the word stands as a literal there (FOR STRIKING: the copy file, not the page's file, because the page's file holds
+the word by name only).
+
+CASES: `tests/lint/guideControls.guard.test.js` "each word is printed by its file...": on `3bb6b09e1d1c` it named two words, "Share"
+and "Manage gallery"; now one, "Manage gallery" (not this lane's: `ShareToGallery.jsx`; known red). RE-AIMED BY NAME (words, COMMON
+16 (c)): `tests/components/doorsGuideHowToUse.test.jsx`, `SHARE_LEAD` (note "RE-AIMED (EDIT TABS 7, unit (c2) ...)"). RUN BY NAME: the
+24 files naming the Guide and the guard: 188 of 196; red only the eight red on `3bb6b09e1d1c` with the Guide as it stood
+(`aboutCurrent` 1, `deepCraftKillList` 3, `guideControls` 1, `oneList` 1, `sourceCitationIntegrity` 2; the same eight cases, run
+by name on the base; `guideControls`'s one case now names one word where it named two). Lint 0.
+
+## UNIT (f): THE BOOKMARK'S ONE SPOT AT A SHORT WINDOW, A MEASURE BY MESSAGE ONLY (EDIT TABS 7; Z-24 point 5; nothing built)
+
+On the built site (`vite build --mode e2e`, `vite preview`), new (`3ff5bffeb27b`) beside old (`f3ae7b029160`), the repository's
+mock sign-in (a free maker), a made draft then its saved page, at 1440 by 560 and 1440 by 360, scroll 0 and 240, the section links
+folded by their own line. Sent to the chair by message (about 14:10 UTC):
+- THE QUESTION: at 560 every action of the box is inside the window and the topmost element at its centre, on both faces, old and
+  new. At 360 the made draft's last action, "Start over", and its "?" lie under the footer strip (their foot 327, the strip's top
+  306), old and new alike; the five above them hold. The saved page draws no action at all for a free maker on new (its one line,
+  "Edit", left in unit (b)), one on old, whole.
+- THE CASE `e2e/bookmarks-one-spot.spec.js`, run unchanged on new: its short window case (1440 by 360, `scrolls` true) PINS THE
+  STRUCK REFINEMENT (its list scrolling inside the box so that the actions stay whole); red at 360 alone on the made draft (the box
+  overflows; "Start over" and the "?" under the footer). Its first case ("one spot at 1,440 by 900...") is red on new for another
+  reason: on the saved face it presses the actions part's head, and the free maker's saved page now draws no actions part (unit (b)).
+  Its Power case passes. Named to the chair; nothing in the case or the product changed.
+
+## THE PICTURES AND THE CHECK (ix) (EDIT TABS 7)
+
+`pictures/edit-tabs-7/contact-sheet.jpg` with its `README.md`: the built site, old (`f3ae7b029160`) beside new (`3ff5bffeb27b`), a
+paid maker by the mock sign-in: the bookmark on the Economy page at 1440 (unit (d)), on the Institutions page at 1440 (unit (e)), a
+dossier page at 390 with its row and its "Actions", the Sharing page not shared at 1440 and 390 and on Private, the quill's editing
+page at 1440 and 390. LIMITS, said in the README: the e2e build has no server, so "Share" and "Preview as reader" end in their failure
+lines at the page's head (pictured); the shared state and a page of the preview could not be pictured; nothing was staged.
+THE CHECK (ix): SEEN in the preview's own component in the test runner (scratch, not committed): two stored test towns, both ways
+(the Gallery's, the private link's), every tab of every group, 68 pages: the bookmark holds "Exit preview" and nothing else on each.
+ALL HOLD IT; nothing was cured.
 
 ## Where the lane stands
 
@@ -729,7 +902,53 @@ the twenty files that name the rail or the list, the two J5 and J6 files, `maker
 
 Pictures: `pictures/section-links/j6/` with its README and two contact sheets (old is `9e145d683`).
 
+## UNIT (a): THE BOOKMARK HOLDS THE PAGE'S ACTIONS (EDIT TABS 6; the chair's word of 11:44 UTC, the owner's standard (i), (iv) to (vi))
+
+- THE HOOK, LETTER FOR LETTER, from `lane/town-pages-2026-12-19` at `dc4f592dc2b009d0fe33b4ffd9257558dae17df5`, file
+  `src/components/organic/DossierRail.jsx`: the react import with `createContext`, `useContext`; the block "A PAGE'S OWN ACTIONS"
+  with `HandRailActs` and `useHandRailActions`; `const [handed, setHanded]` and `if (handed) acts = handed;` after
+  `hideNotYetUsable`; `&& !handed` on `drafted`; the provider round the `<SectionList ...>` line, which keeps this lane's
+  `place={...}`. `git diff dc4f592dc2b0 -- src/components/organic/DossierRail.jsx` shows that one word alone.
+- THE SHARING FORM (`src/components/gallery/MakerSharing.jsx`): its row of presses is gone; it hands the bookmark "Share" (until the
+  first share) or "Update shared page", then "Stop sharing" (once shared, not drawn while its question stands, as before), then
+  "Preview as reader", each with its words, states and handlers as they stood (busy, disabled). Nothing is handed where the form
+  draws nothing (signed out, no save id). The status line, the failure line and the stop question stand at the form's head.
+  "New link" keeps its own row (a row's own action stays on its row). THE FOCUS: Cancel or Escape on the stop question, and the
+  return from the preview, give the focus to the bookmark's own line ("Stop sharing", "Preview as reader"), the one drawn (the
+  box's, else the row's menu's), after the bookmark has its lines again.
+- THE QUILL'S EDITING PAGE (`src/components/editKit/EditingPage.jsx`): "Save" ("Saving..." while it runs) then "Cancel" handed to the
+  bookmark, both inert while saving, as before; the refusal line stays at the page's head; the leave question stays on the page.
+  `src/components/OutputContainer.jsx` draws the editing page inside the bookmark (the same `DossierRail` call as the tab's, the
+  editing page in place of the tab), since it stood outside it and no bookmark could hold its actions (FOR STRIKING).
+- CASES. NEW, `tests/security/editTabsBookmarkActions.test.jsx` (6): the Sharing page's actions exactly, both states, none on
+  the form, no blot; none handed signed out or with no save id; the failure line and the stop question before the form's first
+  choice, Cancel calling nothing and giving the focus to the bookmark's "Stop sharing"; the editing page's actions exactly
+  "Save", "Cancel", none on the page, "Saving..." while Save runs. RED on `6c6c758528f5` (all 6, the presses still on the pages),
+  green after; plants: the Sharing form handing nothing (4 red), the editing page handing nothing (1 red); sha256 equal after.
+  RE-AIMED BY NAME, each with the note "RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19)", every
+  assertion letter for letter but two: the page mounted inside the bookmark (`tests/security/editTabsInRail.jsx`, `InRail`) and
+  each moved press found by its words in the bookmark's box first (`pressOf`), in `editPageSharing`, `editPageSwitch`,
+  `editPagePreview`, `editKitSignedOut`, `tests/components/editKitPage`, `tests/ui/makerCommunity`, `makerSharingFromBefore`,
+  `makerSharingLive`. THE TWO ASSERTIONS CHANGED BY THE ORDER (FOR STRIKING): in `makerSharingLive`, the stop question "in
+  place: where the at-rest press stood" now "at the form's head" (New link's unchanged); "Stop sharing back at rest" counted in
+  the bookmark's box (the bookmark draws its row's copy too); three label reads scoped to the form (the bookmark's list names the
+  same labels).
+- RUN BY NAME (78 files: every `tests/security/editPage*`, `editTabs*`, `editKit*`, `tests/components/editKit*`, and every file
+  naming the rail, the list, the form or the editing page): 954 of 962. RED: `wordsBuildC.pins` (1), `powerTabSwitch` (3),
+  `sectionListLive` "mounted by nothing" (1), `dossierFrameSwitch` (2): red on `6c6c758528f5` too, not of this unit.
+  `dossierRailLive` "MOUNTED BY THE PAGE ALONE" (1): GREEN on `6c6c758528f5`, RED here: the guard allows one file of the app to
+  import the rail's file, and the two pages now import the hook from it (the town pages' lane at `dc4f592dc2b0` carries the same
+  red through its adding page). Not cured: re-aiming the guard would let files off it (KEPT STOP (5)); moving the hook out of the
+  rail's file departs from "letter for letter, the same lines in the same places". SENT TO THE CHAIR AS A STOP.
+
 ## WORDS, old beside new
+
+- (EDIT TABS 7, unit (c2), FOR STRIKING) The Guide's entry "Share": old "To share a saved settlement, press “Share” on its page.",
+  new "To share a saved settlement, press “Share” on its Sharing page, in the Community tab."
+
+- (EDIT TABS 7, unit (d), the owner's order) The bookmark's section links, on the desk's list and in the phone's field, every page:
+  old "Economic flows (3 active)", new "Economic flows"; and every counterpart in the table of UNIT (d) above (a count, a note after a
+  colon, Defense's tally, a closing mark dropped from the link). The heads on the pages keep their words.
 
 - (J5, the chair's DECIDED of Z-13 point 3, the owner's words of 2026-12-19 "And a common section link called Tabs which shoots it to
   the very top" and "Tabs should be renamed to pages") THE LIST'S FIRST ENTRY, in the box and in the phone's "Jump to" menu: old
@@ -801,6 +1020,34 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT TABS 8, unit (R1s)) The re-aimed first case asserts the actions part's count on each face (1 on the made draft, 0 on the
+  saved page) so that a skipped press can never hide a lost part; the plant for it is a product plant (the part always drawn).
+- (EDIT TABS 8, unit (P45)) The rule names the row's control by its place and both its classes, not Edit mode's attribute, so it holds
+  whether or not the kit is on; the case is a new end-to-end file of its own; it presses the Community tab and Sharing (the road on
+  which the fault shows) as a free maker; "as wide as its words and its mark" is read as no wider than the words plus 1.5em.
+
+- (EDIT TABS 7, unit (d)) A question mark ends a name too: "Who runs this settlement?" is drawn "Who runs this settlement" in the
+  link (the chair's line of 09:29 UTC: "a full stop or other closing mark").
+- (EDIT TABS 7, unit (d)) "Reliance on magic, as judged at the first survey" (Magic) is kept whole: no count, no colon, no mark; its
+  words after the comma are read as the head's name, not a note. A comma is no cut.
+- (EDIT TABS 7, unit (d)) A bracket that opens with no figure stays ("Generator checks (staff)", the staff's alone); a bracket that
+  opens with a figure is cut with all after it.
+- (EDIT TABS 7, unit (d)) The rule reaches every entry the list reads from the page, the Community tab's parts included; the host's
+  `tail` entry is drawn as the host hands it.
+
+- (EDIT TABS 6, unit (b)) `toggleEditing` stays in the kit's shape and turns nothing on or off; `bookmarkLinesSwitch` (A1) opens the
+  paid editor's line so that its anchor has a line to read; (A2) no longer reads "Full editor"'s place beside "Edit".
+
+- (EDIT TABS 6, unit (a)) The quill's editing page is drawn inside the bookmark (OutputContainer.jsx), so that its Save and Cancel
+  can be the bookmark's; before, it stood in place of the bookmark too.
+- (EDIT TABS 6, unit (a)) The focus after the stop question's Cancel, and after the preview, goes to the bookmark's own line
+  that replaced the form's press (the one drawn).
+- (EDIT TABS 6, unit (a)) `makerSharingLive`'s stop question case reads "at the form's head" in place of "where the at-rest press
+  stood"; "Stop sharing back at rest" is counted in the bookmark's box; three label reads are scoped to the form.
+
+- (EDIT TABS 6, unit (0)) `editKitHistory`'s founding case reads `fold.open ?? true` on the section's wrapper in place of `fold.open`
+  on the removed fold: the wrapper has no `open`; a closed fold drawn there still reds it.
+
 - A person's part is found in the town's roster (`npcs`) alone; the powers' rosters hold copies of the same people, so a part found
   there too would be two parts and take no quill.
 - A person whose record holds no constraint takes its eye and no quill (nothing of it the maker may change), as History's tension
@@ -840,6 +1087,30 @@ The Overview at `1adaf12cab8a` is not yet read by the chair: nothing on this lan
 for striking.
 
 ## FOR THE MERGER
+
+- (EDIT TABS 8, (TW)) `src/domain/display/galleryVeil.js`: `dropVeiledPublicProse` takes `heldHouses` (its JSDoc, its one call in
+  `applyVeil` handing `hiddenHouses`) and calls `dropHeldHouseLines`; one import at the file's end. New
+  `src/domain/display/veilHeldHouseLines.js`, new `tests/security/editTabsPageTwin.test.jsx`.
+
+- (EDIT TABS 8, unit (R1s)) `e2e/bookmarks-one-spot.spec.js`: `press` and one assertion with its note in the first case.
+- (EDIT TABS 8, unit (P45)) `src/components/organic/dossierRail.css`: one rule and its two-line note after `.lk-dr-row__ctl::after`.
+  New `e2e/sharing-jump-field-phone.spec.js`.
+
+- (EDIT TABS 7, unit (d)) `src/components/organic/SectionList.jsx`: the R1 note in the header; `headText` and `nameOf` after `text`;
+  `headText` in `headsIn` and `partsIn`; `labelledGroupsIn` by its label alone; `named` before `same`; `named(...)` round the entries
+  in the read. Nothing else in the file. `tests/ui/dossierSectionLinksPages.test.jsx` re-aimed (six NPCs cases); new
+  `tests/ui/sectionLinkNames.test.jsx`.
+
+- (EDIT TABS 6, unit (b); the chair's word of 12:44 UTC) `tests/ui/bookmarkLinesSwitch.test.jsx` is re-aimed here (A1 and A2: "Edit"
+  gone, the paid editor's line opened in A1 as the anchor's line) and by CURES AFTER 15 (`lane/cures-after-2026-12-17`) in another
+  hunk: keep both.
+- (EDIT TABS 6) The chair read unit (a) whole (12:19 UTC) and unit (b) whole (12:44 UTC): both stand.
+
+- (EDIT TABS 6, unit (a)) `src/components/organic/DossierRail.jsx`: the hook `useHandRailActions` and its lines, LETTER FOR LETTER from
+  `lane/town-pages-2026-12-19` at `dc4f592dc2b009d0fe33b4ffd9257558dae17df5` (the same lines in the same places); that lane's
+  SectionList line lacks this lane's `place={...}`: keep this lane's line inside the provider. Beside it, this lane changes
+  `src/components/OutputContainer.jsx` (the editing page's one line), `src/components/gallery/MakerSharing.jsx`,
+  `src/components/editKit/EditingPage.jsx`, and adds `tests/security/editTabsInRail.jsx`.
 
 - (EDIT TABS 4, the chair's word of 07:04 UTC, point 8) `src/components/SettlementDetail.jsx` is changed by this branch and by the fix
   list in the combined copy: the chair's trial shows two places met, both import lines (the Button import; the theme import), and the
@@ -956,6 +1227,152 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT TABS 8 (the chair's word of 15:46 UTC, newer than everything below where they differ). ORDER: (P45), then (R1s), each pushed
+alone, red first, a plant each; at each push one line to the chair (full sha, context used); then one line "DONE" with the tip.
+  (P45) DONE (`db163bb0993c`): see UNIT (P45) above.
+  (R1s) DONE (`b61ae1c57405`): see UNIT (R1s) above. Both READ WHOLE by the chair: EACH STANDS (16:16 and 16:27 UTC).
+  THE CHAIR'S ORDER OF 16:27 AND 16:54 UTC, each its own push with one line to the chair:
+  (M19) DONE (`16278783d24b`): merge 19 (`50766d2305f39dc80220a2dde8e16ba398fc9975`, on `lane/fifth-join-2026-12-13`) taken by one plain
+      merge, no file met. Run by name after: every `tests/security/editPage*`, `editTabs*`, `editKit*` file (the agreement cases among
+      them), `editModeSharedCopy.pglite`, and the merge's changed files of this lane's ground (`tests/components/editKitPage`,
+      `freshSaveSharingPage`, `lookPanelsEditFace`, `tests/design/blotCurrentSectionLink`, `tests/ui/bookmarkLinesSwitch`,
+      `makerSharingFromBefore`, `makerSharingLive`) with the four files that read the rail's sheet: 58 files, 628 of 628 green.
+  (A11) DONE (`af25c1a419a9`, READ WHOLE by the chair, IT STANDS, 17:25 UTC): the agreement case's held row, A11 in `tests/security/editTabsAgreement.pglite.test.jsx`: "what a share
+      holds back to start with is not sent by the server, on any road, exactly as what the page holds back is not drawn". All three
+      arms GREEN on the merged tree (9 of 9). RED FIRST in scratch on this tree with migration 225 as it stood before the server's unit
+      (B) (`fcfc832ca`, the parent of `13796e3dc073`; the chair's example `08caa363e9fe` already holds (B)): the server arm red, the
+      other eight rows green. PLANT in scratch ((B)'s cut taken out of today's 225 by its own diff reversed): the server arm red.
+      Nothing of the tree changed by either; sha256 of 225 and of the case equal after. By name after: every `editPage*`, `editTabs*`,
+      `editKit*` file, 46 files, 368 of 368 green. Test only.
+  (TW) MEASURED and sent by message (17:2x UTC); RULED by the chair by message at 17:25 UTC. Label: "the page twin of a finding sent
+      by message, cured under the line rule's guarantee". The ruling opens `src/domain/display/galleryVeil.js` for this unit alone (one
+      drop of prose, or one helper beside it); `publicProseCompose.js` and `saves.js` are NOT touched; `src/lib/gallery.js` only if
+      the drop needs one more argument, named here. Red first after (MC1), a plant, one agreement row. Its particulars are in the
+      chair's message only: a successor on another account asks the chair for them before building.
+  (MC1) DONE (`4950aa9cc171`): one plain merge of `lane/edit-mode-2026-12-17` at `19cb25f6f5de832390cff6f1af3d1cac7925a0c7` (the server
+      half's unit read and standing), no file met. By name after: `editModeSharedCopy.pglite`, `galleryMapMemberCount.pglite`, and the
+      two agreement cases: 4 files, 176 of 176 green.
+  (TW) THE CURE DONE (this push): "the page twin of a finding sent by message, cured under the line rule's guarantee". The drop of
+      prose in `src/domain/display/galleryVeil.js` takes one argument more and calls one helper, which stands in a NEW FILE beside it,
+      `src/domain/display/veilHeldHouseLines.js` (FOR STRIKING: the file's size ceiling, 798 of 800 lines on the base and never
+      raised, left room for two lines alone: the call and its import). `publicProseCompose.js`, `saves.js` and `src/lib/gallery.js`
+      untouched. NEW CASE `tests/security/editTabsPageTwin.test.jsx` (2): red first on this lane after (MC1) (its first case), its
+      positive control green; green after; PLANT (the helper's cut taken off) red; sha256 of the helper equal after. Strict types and
+      lint clean on the files touched. By name after: every `editPage*`, `editTabs*`, `editKit*` file with the veil's and the ledger's
+      security files and `doorFormsWithheld`: 66 files, 705 of 705 green. NOT BUILT, OWED: the one agreement row (the server's answer and the page agree on the rung,
+      letter for letter, under the migration chain), left at EDIT TABS 8's line; the at-rest copies stay as they are, as ruled.
+  CONTEXT: EDIT TABS 8 CLOSED at its line after the (TW) cure. NEXT FOR A SUCCESSOR: the (TW) agreement row named above, in
+      `tests/security/editTabsPageTwin.test.jsx` or the agreement case, on the chair's word; its particulars from the chair by message.
+
+EDIT TABS 7 CLOSED AT ITS LINE (about 260,000 of 300,000) at this push. Its seating order is built and pushed: (d) `6cecf5370352`,
+(e) `3bb6b09e1d1c`, (c2) `3ff5bffeb27b`, (f) measured and sent (`8ef017752fde`), the pictures (`feaa470b85ae`). The chair has read
+(d), (e) and (c2): EACH STANDS (Z-26 point 9, Z-27 point 4). (f) RULED (Z-27 point 5, 14:16 UTC): the short-window case of
+`e2e/bookmarks-one-spot.spec.js` stays as it is, RED BY THE OWNER'S STRIKE; nothing is built for it.
+NEXT, FOR THE SUCCESSOR, IN THIS ORDER (Z-26 point 9 and Z-27 point 5 of the chair's file; each its own push; none security class;
+fetch the record first and read the entries newer than Z-27 that name EDIT TABS):
+  (P45) PICTURE 45 (Z-26 point 6): on a phone the Sharing page's "Jump to" field cuts its own words short ("Who ca..."), red first on
+      merge 17 (`e194d5ee4a664675130be0dfd1dfc492131a8cfe`, the combined copy) and on this lane. MEASURED HERE on the built site at
+      390 by 844 (a paid maker, a town saved, Community, Sharing), the row's "Actions" CLOSED: the row 364 px; "Jump to"'s row 149,
+      its field 93 and the select 93 wide (its text "Who can see this" cut); the "Actions" control (`.lk-dr-row__more`, flex none)
+      184 wide, of which its summary (`.lk-dr-row__ctl lk-secfold__summary`, inline-flex) is 164 though its words are "Actions" and
+      the mark; its menu is absolute (196 wide) and takes no room. On the Economy page, with no "Actions", the field is 276 wide and
+      "Income sources" whole. THE CHAIR'S OWN MEASURE (its message of 13:52 UTC, read after this seat's close): a free maker's
+      saved town at 390 by 844, merge 16 (`f3ae7b029160`) drew the field 197 px wide, merge 17 (`e194d5ee`) 93 px, both with
+      `.lk-sl-select` and `.lk-sl-jump__field` at flex 0 1 auto: measure old beside new, which rule or prop moved. SO THE CAUSE IS THE CLOSED CONTROL'S SUMMARY TAKING ABOUT TWICE ITS WORDS' WIDTH; read why (the kit's
+      section fold's summary rules in `src/components/organic/organicDevices.css`, `.lk-secfold__summary`, against
+      `src/components/organic/dossierRail.css`, `.lk-dr-row__ctl`) and cure it by the smallest rule in `dossierRail.css` (the
+      row's file) so that the control is as wide as its words and mark; no word, no colour, no size of letters changes. A case red
+      first: a browser case (it needs layout), the field's select as wide as its chosen words at 390 on the Sharing page with
+      "Actions" closed, or a jsdom-free measure; a plant; sha256 equal after. Pictures of the row at 390 old (`f3ae7b029160`) beside
+      new. The road and the probe used here: build `vite build --mode e2e --outDir <scratch>`, `vite preview --port 4601`, a scratch
+      Playwright config outside the tree pointing at `/opt/pw-browsers/chromium`, traces off.
+  (R1s) THE RE-AIM (Z-27 point 5): `e2e/bookmarks-one-spot.spec.js`, its first case ("one spot at 1,440 by 900 and 1,920 by 1,080: a
+      made draft, then its saved page") presses `details[data-part="actions"] > summary` on the saved face, and a free maker's saved
+      page draws no actions part since "Edit" left the bookmark (the owner's order of about 07:45 UTC): re-aim it by that order, as
+      its own small push after (P45), every other assertion kept (the chair, 14:17 UTC: on a face that draws an actions part it presses
+      its head as before; on a free maker's saved page it finds no actions part drawn), with a note "RE-AIMED (EDIT TABS ..., the owner's order of about 07:45 UTC:
+      "Edit" left the bookmark; a free maker's saved page draws no actions part)" (e.g. `press` folds only the parts that stand).
+      Run it on the built site by a scratch config; its short-window case stays red (ruled).
+  THEN one line "DONE" with the tip to the chair.
+EDIT TABS 7 (the chair's word of 13:02 UTC, newer than everything below where they differ). ORDER: (d), (e), (c2), then THE PICTURES
+with the check (ix) seen; each pushed alone; at each push one line to the chair (full sha, context used); after the pictures one line
+"DONE" with the tip. Merge nothing unless the chair names a sha. No word on a screen changes but the Guide's one line of (c2).
+  (d) DONE (`6cecf5370352`): see UNIT (d) above.
+  (e) DONE (`3bb6b09e1d1c`): see UNIT (e) above. As ordered, for the record: on the dossier's own Institutions page (in Edit mode, now always on the maker's saved page) the bookmark names
+      "Infrastructure" twice: `houseRunsIn` (SectionList.jsx) takes a run's first card's margin word, and the roll "The fabric of the
+      settlement" (InstitutionsTab.jsx) prints its first card's class again. The cure in SectionList.jsx: each name once, the link to
+      the first place that name heads. No word changed; no readers' file changed. A case red first (`dossierSectionLinksPages` has the
+      harness: `open(seed, face, 'systems', 'institutions')`), a plant, sha256 equal; one picture of the bookmark at 1440 old beside new
+      (with the pictures' sheet).
+  (c2) DONE (this push): see UNIT (c2) above. As ordered: `src/components/HowToUse.jsx`, "To share a saved settlement, press <Q>Share</Q> on its page." becomes "To share a saved
+      settlement, press <Q>Share</Q> on its Sharing page, in the Community tab."; the Guide's map of quoted controls to their files
+      names the file where the Sharing page's bookmark line is drawn (`src/components/gallery/MakerSharing.jsx` hands it, the line is
+      drawn by `src/components/organic/DossierRail.jsx`), so the guard holding a quoted control equal to its page keeps holding. No
+      other word of the Guide moves. FOR STRIKING.
+  (f) DONE (measured, sent by message; see UNIT (f) above). As ordered: (Z-24 point 5 of the chair's file, 13:14 UTC), A MEASURE BY MESSAGE ONLY, nothing built: the end-to-end case of the
+      bookmark's one spot (`e2e/bookmarks-one-spot.spec.js`) is red at a short window, on the paper's base and tip alike; the owner
+      struck the short screen's scrolling (Z-18 point 12); so (f) asks one thing: with the section links folded, can every action be
+      seen and pressed, and does the case pin the struck refinement (if so, name it; the chair rules; nothing in it changes).
+  PICTURES DONE (this push; see THE PICTURES AND THE CHECK (ix) above). As ordered: (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
+      Library"), old (`f3ae7b029160`) beside new, one contact sheet: the bookmark at 1440 and 390 on a dossier page (the Economy page's
+      links among them), the Sharing page shared and not shared, the quill's editing page, a page of the preview; the check (ix) SEEN on
+      every tab of the preview (a tab lacking "Exit preview": the smallest cure in the pictures' push, FOR STRIKING; all holding it:
+      one line).
+
+EDIT TABS 6 (the chair's word of 11:44 UTC, newer than everything below where they differ). ORDER: (0), (a), (b), (c), (d), (e), each
+pushed alone, red first, a plant each; then the pictures (old `f3ae7b029160` beside new, one contact sheet); then "DONE" to the chair.
+  (0) DONE (this push): `tests/components/editKitHistory.test.jsx`, the founding's quill case: anchor `closest('details')` re-aimed to
+      `closest('.lk-secfold')`, note "RE-AIMED (the chair's word of 11:44 UTC)". Red on `043fa3e727d2` (null `.open`), green after;
+      plant (Devices.jsx's SectionFold wrapper drawn as a closed `details`) reds it; sha256 equal after. ONE CHOICE FOR STRIKING: the
+      two `expect(fold.open).toBe(true)` lines read `expect(fold.open ?? true).toBe(true)`, since the wrapper is no fold and has no
+      `open` (letter for letter could not hold); a section drawn as a closed fold still reds it (the plant).
+  (a) BUILT AND PUSHED (`2428b2abd13d`); its STOP RULED (the chair's word of 12:14 UTC, (1)): `dossierRailLive`'s MOUNTED BY THE
+      PAGE ALONE re-aimed (a file importing the named hook alone is no mount; the part's default, any other name, `import *`, a
+      dynamic import and the sheet stay OutputContainer's alone; two self-test lines; note "RE-AIMED (the chair's word of 12:14
+      UTC)"); green after; plant (MakerSharing.jsx importing the default) reds it, sha256 equal after. PUSHED ALONE (this push).
+      ACCEPTED FOR STRIKING by the chair: the editing page inside the bookmark's frame; the stop question at the form's head.
+      The measure: no finding; on the list TO FIX AFTERWARDS (a save made in this visit draws no Sharing page until the
+      Library's list is read), not this lane's.
+      THE GUARD'S RE-AIM PUSHED ALONE at `a75f2ade24f8`.
+  (b) DONE (this push): "Edit" left the bookmark (organic/DossierRail.jsx: the 'edit-mode' line and the kit read it alone used,
+      gone); the kit's one reading `editing` is the maker's ownership itself (editKit/editKitState.js: on from the first drawing on
+      the maker's own saved page, for no one else; the open part still belongs to one page and one viewer); `toggleEditing` kept
+      in the kit's frozen shape, now turning nothing on or off (it closes an open part and a failed eye's line, as before) (FOR
+      STRIKING). NEW CASE `tests/security/editTabsAlwaysOn.test.jsx` (4): red on `a75f2ade24f8` (3 of 4), green after; plants:
+      `editing` false (2 red), an "Edit" line put back (1 red); sha256 equal after. RE-AIMED BY NAME (note "RE-AIMED (EDIT TABS 6,
+      unit (b) ...)"): `tests/components/editKitBookmarkLine` (its first case: no "Edit" line; "Full editor" stands),
+      `tests/ui/bookmarkLinesSwitch` (A1: "Edit" gone, the paid editor's line opened in that case as the anchor's line; A2: "Edit"
+      gone, "Full editor" drawn as before, its place no longer read beside "Edit"). RUN BY NAME: 90 files, 1063 of 1073; red only
+      the known seven of unit (a) (`wordsBuildC.pins`, `powerTabSwitch` 3, `sectionListLive` 1, `dossierFrameSwitch` 2) and the
+      three cases re-aimed above before their re-aim.
+  (c) DONE (this push): the reading pages' "Share" rung removed from the live panel's rungs (settlement/NextActionRail.jsx ::
+      computeItems; the handler plumbing `onShare` stays), so on every page of the maker's own saved settlement but the Sharing
+      page the bookmark holds no "Share" and no "Update shared page"; on the Sharing page the line stands always, "Share" until
+      shared and "Update shared page" after, pressable when nothing changed (unit (a)'s lines). NEW CASE
+      `tests/security/editTabsShareLine.test.jsx` (2): red on `39c759e5895e`, green after; plant (the rung put back) reds both;
+      sha256 equal after. ADDED to `editTabsBookmarkActions` (1c): the server answering up to date, "Update shared page" in the
+      bookmark can be pressed (green on the base too: it held already). RE-AIMED BY NAME (note "RE-AIMED (EDIT TABS 6, unit (c)
+      ...)"): `tests/components/actionsPanelRelocation` (Share absent, anchored by Session mode and Full editor),
+      `tests/ui/dossierBookmarks` (the owner's page handed Session mode in Share's place, a line that stands),
+      `tests/ui/dossierRailLive` (the premium owner's draft: five rungs, no fold, `[false, 5, n]` for `[true, 6, n]`). RUN BY NAME:
+      116 files, 1342 of 1355; red only the known (`wordsBuildC.pins`, `powerTabSwitch` 3, `sectionListLive` 1,
+      `dossierFrameSwitch` 2, and `shareToGalleryReloadSeed` 1, `safetyReaderBytes` 1, both red on `39c759e5895e` too) and the three
+      re-aimed above before their re-aim. THE CHECK (ix): BY THE CODE, every page of the preview holds "Exit preview": the preview
+      (gallery/ReaderPreview.jsx) hands the dossier's one bookmark `visit.acts` = ["Exit preview"] alone, and the bookmark draws
+      `visit.acts` on every tab (organic/DossierRail.jsx: no owner, no hand-off in the preview, which has no Community group and
+      an inert kit). NOT YET SEEN ON THE BUILT PAGE: owed with the pictures (below). NAMED TO THE CHAIR, nothing changed: the
+      Guide's line "To share a saved settlement, press Share on its page." (src/components/HowToUse.jsx) now names a press that
+      stands only in the Sharing page's bookmark.
+  NEXT: (d) (measure first, with the chair's line of 09:29 UTC: a closing mark of a section's name is not drawn in the link either;
+      the table lists every link ending in a mark beside those carrying a count or a note; the smallest change in
+      organic/SectionList.jsx where the link's words are read; a case red first; the cases pinning a link's words re-aimed by
+      name), then (e) (the doubled "Infrastructure" on the dossier's Institutions page: each name once, the link to the first
+      place that name heads, in SectionList.jsx; a case red first, a plant, one picture at 1440 old beside new), then THE
+      PICTURES from the built site (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge,
+      "Save to Library"): the bookmark at 1440 and 390 on a dossier page, the Sharing page shared and not shared, the quill's
+      editing page and a page of the preview, old (`f3ae7b029160`) beside new, one contact sheet; with them the check (ix) seen on
+      every tab of the preview; then one line "DONE" with the tip to the chair.
+
 EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below where they differ). ALL FOUR UNITS DONE AND PUSHED:
   (M2) the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, (i) `editTabsServerKinds` green, (ii) the parity import green.
   (C) `editPagePreview`'s census line (the jump field a section link), signed. (R) R1 the jump id by the list's place (corrected
@@ -963,6 +1380,26 @@ EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below wh
   THE LANE IS READY FOR THE MERGER: it merges this lane at its tip with FOR THE MERGER in hand.
   (M3) NOT BUILT (the chair's word of 09:09 UTC; merge 16 takes this lane at `22fca51922ae`). Unit P's pictures: the chair's, not this lane's.
   T2p: DONE, no row (the server's S1 case holds it; see T2p above).
+  MERGE 16 LANDED (the chair, 11:30 UTC): `lane/fifth-join-2026-12-13` at `f3ae7b029160` merged into this lane by one plain merge,
+      no file met (EDIT TABS 5). NEXT: (a) to (e) below, in order, each pushed alone, red first.
+  EDIT TABS 5 CLOSED HERE (before (a), at about 200,000 of its 300,000: (a) is one security unit across the files below and would
+  not fit whole with its runs; nothing of (a) was written). THE MEASURE OF (a), FOR THE SUCCESSOR (read only, on `2f8c3d2a87e0`):
+    - The hook: `useHandRailActions` and its lines, letter for letter, from `lane/town-pages-2026-12-19` at `dc4f592dc2b0`, file
+      `src/components/organic/DossierRail.jsx` (the import line of react with `createContext`, `useContext`; the block "A PAGE'S OWN
+      ACTIONS" with `HandRailActs` and the hook after the header comment; `const [handed, setHanded]` and `if (handed) acts = handed;`
+      after `hideNotYetUsable`; `&& !handed` on `drafted`; `<HandRailActs.Provider value={setHanded}>` round the `<SectionList ...>`
+      line). That lane's SectionList line lacks this lane's `place={...}`: keep this lane's line inside the provider.
+    - The Sharing form: `src/components/gallery/MakerSharing.jsx`, its `ms-presses` (the primary press "Share"/"Update shared page",
+      `press`; "Stop sharing", `openAsk('stop')` and its `Ask`; "Preview as reader", `openPreview`), and the status and error lines just
+      above it, which go to the page's head with the stop question. Focus returns by `previewRef` and `stopRef` (lines 110 and 117):
+      with the presses gone those refs are empty; the return of focus needs a target. Order handed: Share or Update, Stop sharing,
+      Preview as reader (the one that leaves last).
+    - The quill's editing page: `src/components/editKit/EditingPage.jsx`, lines 204 and 205 ("Cancel", "Save"/"Saving", `onCancel`,
+      `onSave`, `saving`); order handed: Save, Cancel. Its leave question (`asking`) stays on the page.
+    - Cases that mount these and will be re-aimed by name (none weakened): `tests/ui/makerSharingFromBefore`, `makerSharingLive`,
+      `makerSharingBookmark`, `makerDescriptionPaper`, `makerCommunity`; `tests/security/editPageLockedShare`, `editPageSwitch`,
+      `editPageSharing`, `editPagePreview`; `tests/components/editKitPage`, `tests/security/editKitPage`, `editKitSignedOut`. A case that
+      mounts the form outside the rail sees no presses (the hook hands to nothing there): mount it inside `DossierRail` or the page.
   NEXT, ON THE CHAIR'S WORD OF 09:09 UTC: wait for merge 16's push on `lane/fifth-join-2026-12-13`; when it lands, ONE PLAIN MERGE of
       that tip into this lane (a conflict STOPS: one line to the chair). Then FIRST AFTER THE MERGE (a) to (d) below, in order, each
       pushed alone, red first. (a): the hook `useHandRailActions` taken letter for letter from `lane/town-pages-2026-12-19` at
@@ -996,6 +1433,11 @@ until the chair's word; built after the merge by this seat or its successor):
       the phone's field alike. The head on the page itself keeps its words. MEASURE FIRST: one table, by page of the dossier, of every
       section link whose words differ from its head's name; then the smallest change in src/components/organic/SectionList.jsx, where
       the link's words are read; a case red first; the cases that pin a link's words re-aimed by name, none weakened.
+  (e) (the chair, 10:38 UTC; after (d)) On the dossier's own Institutions page in Edit mode, the bookmark's section links name
+      "Infrastructure" twice: SectionList.jsx takes each card's margin word, and the roll "The fabric of the settlement"
+      (InstitutionsTab.jsx) prints its first card's class again. The cure, in SectionList.jsx: each name once; the link goes to the
+      first place that name heads. No word changed; no readers' file changed. A case red first; a plant; one picture of the bookmark at
+      1440 old beside new.
   (a) and (c) are SECURITY CLASS: the chair reads them before they merge; the Sharing form's guarantees stand as they are, its cases
   are re-aimed and none is weakened.
 
@@ -1021,7 +1463,7 @@ name and why, and the context used; that line ends the turn; STATE and this plan
   (e) L4 (the text under FOR THE SERVER'S NEXT UNIT): stays unpushed until the chair names the server's unit (2); THE CHAIR'S 06:33
       POINT 2: make the case read a home that is the record itself (`rec #> '{}'`) as an empty list, as the kit says it (not one empty
       string); keep the changed text there. If L4 is not read by the chair by about 07:50 UTC, the lane goes to the merger without it.
-  T11: one row of the table is held for the server's held unit (B); it went to the chair by message.
+  T11: one row of the table was held for the server's held unit (B); it went to the chair by message. BUILT as A11 by EDIT TABS 8.
 The order as it stood: Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
 `docs/chair/2026-12-18/twenty-third/seats/SEAT-EDIT-TABS-4.txt` on the chair's record once filed): THIS LANE IS THE ONE BRANCH OF EDIT
 MODE. Build what is ordered and nothing beside it (the owner's rule); a gap is closed by the smallest thing, named FOR STRIKING here.

@@ -420,12 +420,13 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     const liveText = render(e(DefenseTab, { settlement: live, narrativeNote: null })).container.textContent;
     cleanup();
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
-    expectPresentThenAbsent(liveText, container.textContent, 'Arcane defense', 'the arcane force group where magic does not function');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expectPresentThenAbsent(liveText, container.textContent, 'Arcane defence', 'the arcane force group where magic does not function');
     const toggle = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => /Armed forces & fortifications/.test(b.textContent)); // the head's line (C7: no summary)
     expect(toggle.textContent).toContain('Armed forces & fortifications');
     expect(toggle.textContent).not.toMatch(/\d+ arcane/); // anchored: the forces header is on this render
     expect(container.textContent, 'the forces body opens by default').toContain('Standing forces');
-    expect(container.textContent).not.toContain('Arcane defense'); // anchored: the open forces body is on this render
+    expect(container.textContent).not.toContain('Arcane defence'); // anchored: the open forces body is on this render
   });
 
   test('a live-magic world still draws DS-DEF-9 (the gate is the dial, not a blanket silence)', () => {

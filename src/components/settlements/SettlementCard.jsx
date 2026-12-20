@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
+import { lazy, Suspense, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
@@ -76,6 +76,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
+  const menuBoxRef = useRef(null);
+  const [menuPos, setMenuPos] = useState(null);
   // Pre-launch lockout (lib/launchGate.js): the two upgrade routes on this row
   // render disabled and wear the pill until purchases open.
   const purchasesAreOpen = purchasesOpen();
@@ -101,6 +103,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const isCanon = canonPhaseOf(s) === 'canon';
   // A settlement the canon already records as destroyed cannot be destroyed twice.
   const alreadyDestroyed = s.settlement?.status === 'destroyed';
+  // A MENU THAT WOULD HOLD NO LINE DRAWS NO CONTROL (CURES AFTER 15, C8 (a)): its lines below, as the switches stand: Canonize (open
+  // switch) or the canon mark; a campaign to add to or move to; "New campaign"; "Remove from campaign"; and on a canon town its
+  // destruction, which the canon mark already answers.
+  const menuHasLine = isCanon || CANONIZE_LINE_SHOWN || !!currentCampaignId
+    || (campaigns || []).some(c => c.id !== currentCampaignId) || (canManageCampaigns && !(campaigns || []).length);
   const retentionUntil = s.retentionExpiresAt ? ts(s.retentionExpiresAt) : null;
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
@@ -186,10 +193,50 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   useEffect(() => {
     if (!menuOpen) return;
     const onDoc = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuRef.current?.querySelector('button')?.focus();
+    };
+    // C8 (b): the open menu is placed in the window from its button, so a resize or the scroll of any box holding the
+    // button would leave it standing apart: either closes it (scroll does not bubble, so it is heard in the capture phase).
+    const onMove = () => setMenuOpen(false);
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
+    window.addEventListener('resize', onMove);
+    window.addEventListener('scroll', onMove, true);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onMove);
+      window.removeEventListener('scroll', onMove, true);
+    };
+  }, [menuOpen]);
+
+  // C8 (b), A LAYER OF ITS OWN (the chair's ruling of 09:01 UTC on 2026-12-19): the open menu stands fixed in the window,
+  // so the register's scroll wrapper (UnassignedLedger, overflow-x auto) no longer cuts it; it stays in its place in the
+  // document, so its lines keep their order after the button for the keyboard and a screen reader. Placed from the button
+  // before paint: below it where there is room, above it where there is not, right edges aligned, held inside the window.
+  useLayoutEffect(() => {
+    if (!menuOpen) { setMenuPos(null); return; }
+    const button = menuRef.current?.querySelector('button');
+    const box = menuBoxRef.current;
+    if (!button || !box) return;
+    const r = button.getBoundingClientRect();
+    const h = box.offsetHeight;
+    const w = box.offsetWidth;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    // Where the phone's fixed bottom bar stands, the window ends at the bar's top (the chair's ruling of 09:17 UTC).
+    const bar = document.querySelector('[data-sf-bottom-nav]');
+    const barTop = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : Infinity;
+    const vh = Math.min(window.innerHeight, barTop);
+    const GAP = 4;
+    const below = r.bottom + GAP;
+    const top = below + h <= vh - GAP ? below : r.top - GAP - h;
+    setMenuPos({
+      top: Math.max(GAP, Math.min(top, vh - h - GAP)),
+      left: Math.max(GAP, Math.min(r.right - w, vw - w - GAP)),
+    });
   }, [menuOpen]);
 
   // Living-world signal model — REUSES the dossier's read-models (settlementSignals
@@ -345,8 +392,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               the Open button off the right edge (§934.26: every control reachable on the
               phone, no horizontal page scroll). The two facts are NOT dropped, they move here,
               which is the difference between collapsing a ledger and losing a column. */}
+          {/* THE FLOORS (FIXES 1, rows i-23 and i-42; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
           {mobile && (
-            <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS.sm, color:BODY }}>
+            <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
               <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
               <span aria-hidden="true" style={{ color:MUTED }}>·</span>
               {isCanon
@@ -460,8 +508,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Save metadata — the LEAST table-relevant fact, pushed below.
                 Dropped entirely when no parseable timestamp exists, so an absent
                 or malformed date never renders as "Invalid Date" (defect 7b). */}
+            {/* THE FLOORS (FIXES 1, row i-41; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only.
+                ON ONE LINE (FIXES 4, unit (LD); the chair's order of 17:12 UTC): at 14 px the widest date outgrew the phone's name cell
+                and its "AM" or "PM" broke onto a line alone; it no longer breaks, and the table gives the cell the few px it needs. */}
             {savedWhen && (
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, display:'flex', alignItems:'center', gap:6 }}>
+              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
                 {savedWhen}
               </div>
             )}
@@ -471,7 +522,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         {/* ── Tier (desktop; folded into the name cell on a phone) */}
         {!mobile && (
         <td style={LEDGER_CELL}>
-          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
+          {/* THE FLOORS (FIXES 1, row i-23; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
+          <span style={{ fontSize:FS['14'], color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
         </td>
         )}
 
@@ -491,9 +543,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             as before — the guard yields nothing. */}
         {!mobile && (
         <td style={LEDGER_CELL}>
+          {/* THE FLOORS (FIXES 1, row i-42): "Saved" at 14 px, size only. */}
           {isCanon
             ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-            : <span style={{ fontSize:FS.sm, color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
+            : <span style={{ fontSize:FS['14'], color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
           {alreadyDestroyed && (
             <div style={{ ...rubric(mobile), color:swatch.danger, marginTop:2 }}>Destroyed</div>
           )}
@@ -568,7 +621,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
 
               {/* Overflow: campaign / canonize — infrequent, disclosed. */}
-              {active && (
+              {active && menuHasLine && (
                 <div ref={menuRef} style={{ position:'relative' }}>
                   {/* The overflow prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
                   <Button
@@ -584,7 +637,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       MoreMenu popover's ruled treatment (WorldMapToolbar, C5-a·iii).
                       Print has no z-axis; the drop shadow and its rgba went with it. */}
                   {menuOpen && (
-                    <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
+                    <div role="menu" ref={menuBoxRef} style={{ position:'fixed', top:menuPos?.top ?? 0, left:menuPos?.left ?? 0, visibility:menuPos ? undefined : 'hidden', zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
                       {/* Canonize (draft → canon) or a static Canon marker. */}
                       {/* HIDDEN WHILE THE CANONIZE SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A1b)) */}
                       {!isCanon ? (CANONIZE_LINE_SHOWN && (
@@ -595,7 +648,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                         </Button>
                       )) : (
                         <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'6px 8px', fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:GOLD_TXT }}>
-                          <BookMarked size={12}/> Canon. Names locked
+                          <BookMarked size={12}/> Canon: names locked
                         </div>
                       )}
                       {/* Free tier (no campaign management): campaigns
@@ -687,9 +740,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <DeleteConfirmation
               entityName={s.name}
               details={(s.settlement?.neighbourNetwork||[]).length > 1
-                ? `Its ${s.settlement.neighbourNetwork.length} neighbor links go with it. This cannot be undone.`
+                ? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`
                 : (s.settlement?.neighbourNetwork||[]).length === 1
-                  ? 'Its neighbor link goes with it. This cannot be undone.'
+                  ? 'Its neighbour link goes with it. This cannot be undone.'
                   : 'This cannot be undone.'}
               confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}

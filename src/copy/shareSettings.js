@@ -9,14 +9,14 @@ export const SHARE_SETTINGS = Object.freeze({
   saveFirst: 'Save first to share.',
   /** The three choices and the line under each. "Stop sharing" is drawn only while shared. */
   choicePublic: 'Public',
-  choicePublicNote: 'Listed in the Gallery. Anyone can find it.',
+  choicePublicNote: 'Listed in the Gallery, where anyone can find it.',
   choiceLink: 'Private link',
-  choiceLinkNote: 'For your players. Not listed; anyone with the link can open it.',
+  choiceLinkNote: 'Not listed. Anyone with the link can open it.',
   choiceStop: 'Stop sharing',
   choiceStopNote: 'Only you can open it until you share it again.',
   /** The notes on a switch: a private link exists and Public is chosen; Public and Private link is chosen. */
   toPublicNote: 'Your private link will open the public page.',
-  toLinkNote: 'It leaves the Gallery. Its Gallery address stops working.',
+  toLinkNote: 'It leaves the Gallery, and its Gallery address stops working.',
   /** The apply button, by what it will do. */
   applyShare: 'Share',
   applySave: 'Save',
@@ -32,7 +32,7 @@ export const SHARE_SETTINGS = Object.freeze({
   saved: 'Saved',
   /** The fields, each name with its line under it. */
   galleryTitle: 'Gallery title',
-  galleryTitleNote: 'Blank uses the settlement name.',
+  galleryTitleNote: 'Left blank, it takes the settlement’s name.',
   summary: 'Summary',
   summaryNote: 'Shown whole on its Gallery card.',
   description: 'Description',

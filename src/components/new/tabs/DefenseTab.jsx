@@ -581,11 +581,11 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
             {charterForces.map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
           {magicDef.length>0&&<div className="lk-defense-group">
-            <GroupLabel>Arcane defense</GroupLabel>
+            <GroupLabel>Arcane defence</GroupLabel>
             {magicDef.map((w,i)=><ForceCard key={i} inst={w}/>)}
           </div>}
           {!hasAnyForce&&<p className="lk-prose lk-defense-none">
-            <strong className="lk-strong">No organized force.</strong> Defense relies on individual armed citizens. No command structure, no training, no coordinated response.
+            <strong className="lk-strong">No organized force.</strong> Defence relies on individual armed citizens. No command structure, no training, no coordinated response.
           </p>}
           {/* DS-DEF-5: what the town can actually field, in its own voice. Five lenses of
               one block at one position, UNDER the force cards they read (the block law, X-16). */}

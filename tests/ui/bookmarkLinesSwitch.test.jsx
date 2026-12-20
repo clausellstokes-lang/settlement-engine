@@ -53,11 +53,14 @@ describe('the bookmark\'s two switches', () => {
 
   it('(A1) "Canonize for Campaign": closed, drawn in neither the box nor the docked row; opened, drawn first in both, as before', () => {
     for (const canEdit of [true]) {
+      // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere; the paid editor's line is opened in this
+      // case so that the bookmark holds a line to read (it stood beside "Edit" before)
+      BL.fullEditor = true;
       const closed = rail({ canEdit });
       for (const p of PLACES) {
         expect(closed[p].length, `${p}: anchored, the lines are read`).toBeGreaterThan(0);
         expect(closed[p], `${p}: closed`).not.toContain(CANONIZE);
-        expect(closed[p], `${p}: "Edit" stands`).toContain('Edit');
+        expect(closed[p], `${p}: "Edit" gone (RE-AIMED, unit (b))`).not.toContain('Edit');
       }
       cleanup();
       BL.canonize = true;
@@ -77,15 +80,16 @@ describe('the bookmark\'s two switches', () => {
       BL.fullEditor = false;
       const closed = rail({ canEdit });
       for (const p of PLACES) {
-        expect(closed[p], `${p}: "Edit" stands, may edit ${canEdit}`).toContain('Edit');
+        // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere
+        expect(closed[p], `${p}: "Edit" gone, may edit ${canEdit}`).not.toContain('Edit');
         expect(closed[p], `${p}: closed, may edit ${canEdit}, purchases ${purchases}`).not.toContain('Full editor');
       }
       cleanup();
       BL.fullEditor = true;
       const opened = rail({ canEdit });
       for (const p of PLACES) {
-        const at = opened[p].indexOf('Edit');
-        expect(opened[p][at + 1] === 'Full editor', `${p}: opened, after "Edit" as today, may edit ${canEdit}, purchases ${purchases}`).toBe(today);
+        // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere: "Full editor" drawn where it is drawn, as before
+        expect(opened[p].includes('Full editor'), `${p}: opened, as today, may edit ${canEdit}, purchases ${purchases}`).toBe(today);
         expect(opened[p].filter((w) => w !== 'Full editor'), `${p}: nothing else moves`).toEqual(closed[p]);
       }
       cleanup();
@@ -110,28 +114,38 @@ describe('the bookmark\'s two switches', () => {
     const save = (phase) => ({ id: `s-${phase}`, name: 'Greenhollow', tier: 'town', timestamp: Date.now(), campaignState: { phase },
       settlement: { economicState: { prosperity: 'Comfortable' }, config: { monsterThreat: 'safe', tradeRouteAccess: 'road' },
         powerStructure: { factions: [{ faction: 'Council', power: 100 }] } } });
-    const menu = (s, onCanonize) => {
-      render(<SettlementCard s={s} {...props} onCanonize={onCanonize} />);
-      fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19): a card's menu that would hold no line draws
+    // no "Actions" control. This helper pressed the control on every card; it now answers null where none is drawn. Before, the
+    // closed switch's draft (no campaign line) opened an empty menu, and the last comparison was made on that card; it is now made
+    // on a draft that may make a campaign (its menu holds "New campaign" either way).
+    const menu = (s, onCanonize, more = {}) => {
+      render(<SettlementCard s={s} {...props} {...more} onCanonize={onCanonize} />);
+      const press = screen.queryByRole('button', { name: /^Actions for / });
+      if (!press) return null;
+      fireEvent.click(press);
       return [...document.querySelectorAll('[role="menu"] button, [role="menu"] > div')].map((e) => e.textContent.trim());
     };
     for (const open of [false, true]) {
       BL.canonize = open;
       const onCanonize = vi.fn();
       const lines = menu(save('draft'), onCanonize);
-      expect(document.querySelector('[role="menu"]'), 'anchored: the menu is open').not.toBeNull();
-      expect(lines.includes('Canonize'), `a draft, switch ${open}`).toBe(open);
+      if (!open) expect(lines, 'a draft, switch closed, no campaign line: no "Actions" control').toBeNull();
+      else {
+        expect(document.querySelector('[role="menu"]'), 'anchored: the menu is open').not.toBeNull();
+        expect(lines.includes('Canonize'), `a draft, switch ${open}`).toBe(open);
+      }
       if (open) { fireEvent.click(screen.getByText('Canonize', { selector: 'button' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
       cleanup();
       const canon = menu(save('canon'), vi.fn());
-      expect(canon.some((w) => /Canon\. Names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
+      // RE-AIMED to the ruled line (row 118 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+      expect(canon.some((w) => /Canon: names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
       expect(canon.includes('Canonize')).toBe(false);
       cleanup();
     }
     BL.canonize = false;
-    const closed = menu(save('draft'), vi.fn());
+    const closed = menu(save('draft'), vi.fn(), { canManageCampaigns: true });
     cleanup();
     BL.canonize = true;
-    expect(menu(save('draft'), vi.fn()).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
+    expect(menu(save('draft'), vi.fn(), { canManageCampaigns: true }).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
   });
 });

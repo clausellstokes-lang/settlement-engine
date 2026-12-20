@@ -24,3 +24,7 @@
   .sg .sf-schem .sf-schem__desk { display: none; }
   .sg .sf-schem .sf-schem__phone { display: block; }
 }
+/* THE FLOORS (FIXES 1, rows i-33, i-47 and i-48; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): on
+   About, a page read at 16, the plates' captions and the seal's motto at 16 px at every width; size only. */
+.sg .sg-plate.sg-plate--sheet figcaption { font-size: 16px; }
+.sg .sg-prose .oc-colophon__motto { font-size: 16px; }

@@ -192,6 +192,10 @@ for (const width of ['desk', 'phone']) {
       ['D3 share maps', 'Maps', DOOR.SHARE_MAPS, 'maps', 'Sort maps'],
       ['D4 share campaign', 'Campaigns', DOOR.SHARE_CAMPAIGN, 'campaigns', 'Sort campaigns'],
     ])('%s: the tab stays, its body is the two words, its fetcher is not called', async (_label, tabName, door, key, control) => {
+      // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+      // the maps and campaigns tab for the time being"): this case holds the tabs as drawn when the build shows them, its
+      // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+      vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true');
       render(<GalleryPage onNavigate={() => {}} />);
       fireEvent.click(screen.getByRole('button', { name: tabName }));
       const words = screen.getByText(WORDS);
@@ -209,6 +213,10 @@ for (const width of ['desk', 'phone']) {
       ['D3 share maps', 'Maps', DOOR.SHARE_MAPS, 'maps', 'Sort maps'],
       ['D4 share campaign', 'Campaigns', DOOR.SHARE_CAMPAIGN, 'campaigns', 'Sort campaigns'],
     ])('%s opened by the double: the tab mounts what it mounted before', async (_label, tabName, door, key, control) => {
+      // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+      // the maps and campaigns tab for the time being"): this case holds the tabs as drawn when the build shows them, its
+      // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+      vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true');
       H.open = [door];
       render(<GalleryPage onNavigate={() => {}} />);
       fireEvent.click(screen.getByRole('button', { name: tabName }));
