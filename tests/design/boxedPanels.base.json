@@ -7,10 +7,6 @@
   "count": 2,
   "reason": "live, to build: CARDS step 3 (c) to (e)"
  },
- "components/FeedbackWidget.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/InterviewPanel.jsx": {
   "count": 2,
   "reason": "live, to build: CARDS step 3 (c) to (e)"
@@ -50,10 +46,6 @@
  "components/account/AccountShareTakeDown.jsx": {
   "count": 1,
   "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
- "components/admin/AdminClientErrorsPanel.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
  },
  "components/auth/authUI.jsx": {
   "count": 1,
@@ -142,18 +134,6 @@
  "components/gallery/CampaignStatePanel.jsx": {
   "count": 2,
   "reason": "behind a closed door: SHARE_CAMPAIGN"
- },
- "components/gallery/GalleryModerationPanel.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
- "components/gallery/GalleryReportDialog.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
- "components/generate/ClerkNote.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
  },
  "components/home/HomeSampleDossier.jsx": {
   "count": 1,
