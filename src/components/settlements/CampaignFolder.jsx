@@ -114,6 +114,7 @@ export function CampaignFolder({
     return match?.name || match?.settlement?.name || String(id);
   };
   const isMobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a campaign is listed and opened, not changed
   // The faith premium seam at realm scope. The SAME predicate resolveExportSeam
   // threads into the settlement exports (tier premium, or elevated), passed to both
   // realm exporters so a lapsed or downgraded session binds a book with no pantheon
@@ -263,7 +264,7 @@ export function CampaignFolder({
                 works on an empty campaign); the busy label mirrors an in-flight
                 export. The old red variant=danger on PDF is gone with it, so red
                 means destructive-only again on this header (Delete keeps it). */}
-            {menuOfOne ? (
+            {menuOfOne && phone ? null : menuOfOne ? (
               <Button
                 variant="secondary"
                 size="sm"
@@ -310,17 +311,17 @@ export function CampaignFolder({
                         disabled={settlements.length === 0 || pdfBusy}
                         onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
                     </LaunchGatedExport>
-                    <ExportItem
+                    {!phone && <ExportItem
                       Icon={ScrollText}
                       label="Import notes"
                       disabled={false}
-                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />
+                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />}
                   </div>
                 )}
               </div>
             )}
-            <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>
-            <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>
+            {!phone && <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>}
+            {!phone && <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>}
           </div>
         )}
         {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the

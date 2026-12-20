@@ -59,6 +59,7 @@ import { chromeFontSize } from '../design/proseScale.js';
 // ── Main Panel ──────────────────────────────────────────────────────────────
 
 export default function SettlementsPanel({ onNavigate, routeId }) {
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no campaign is made
   const mobile = useIsMobile(); // the title's phone size (LINK REACH 1, unit (34)); the new campaign's label (STRICT F 1)
   const updateConfig = useStore(s => s.updateConfig);
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
@@ -829,7 +830,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           just the library list now. */}
 
       {/* New campaign button */}
-      {canManageCampaigns && (
+      {canManageCampaigns && !phone && (
         <div style={{ display:'flex', gap:8, alignItems:'center' }}>
           {showNewCampaign ? (
             <div style={{ flex:1, display:'flex', gap:6, flexWrap:'wrap', alignItems:'flex-end' }}>

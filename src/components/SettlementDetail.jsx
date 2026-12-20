@@ -182,6 +182,7 @@ export default function SettlementDetail({
   handleLink, removeNeighbour, applyRename,
 }) {
   const mobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1 (AA-9 point 2): at a phone's width, `(max-width: 600px)` as the sheets turn, a town is read and not changed; what is drawn, never what is allowed
   const [editingName, setEditingName] = useState(null);  // {type,id,oldName}
   const [editDraft,   setEditDraft]   = useState('');
   const [renameRefusal, setRenameRefusal] = useState(null); // CUT-3: {id, line} — a person's rename the guard refused
@@ -219,7 +220,7 @@ export default function SettlementDetail({
   // the store so per-tab EditableText components can read it without
   // prop threading. Non-premium users see a greyed-out button that
   // opens the pricing modal on click.
-  const editMode             = useStore(s => s.editMode);
+  const editMode             = useStore(s => s.editMode) && !phone;
   const toggleEditMode       = useStore(s => s.toggleEditMode);
   const isSettlementEdited   = useStore(s => s.isSettlementEdited);
   const countSettlementEdits = useStore(s => s.countSettlementEdits);
@@ -292,7 +293,7 @@ export default function SettlementDetail({
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
     edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
-  const editKit = React.useMemo(() => (editMode && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, editKitState]);
+  const editKit = React.useMemo(() => ((editMode || phone) && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, phone, editKitState]);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -706,8 +707,8 @@ export default function SettlementDetail({
         detail={detail}
         settlement={currentSettlement}
         editMode={editMode}
-        canEdit={canEdit}
-        canAuthorNpc={canAuthorNpc}
+        canEdit={canEdit && !phone}
+        canAuthorNpc={canAuthorNpc && !phone}
         saveId={saveId}
         authTier={authTier}
         phase={phase}
@@ -717,7 +718,7 @@ export default function SettlementDetail({
         updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}
         toggleEditMode={toggleEditMode}
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
-        onRenameSettlement={handleRenameSettlement}
+        onRenameSettlement={phone ? null : handleRenameSettlement}
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
         openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}

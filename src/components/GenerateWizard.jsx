@@ -14,6 +14,7 @@
  */
 import { useCallback, useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { useStore } from '../store/index.js';
+import useIsMobile from '../hooks/useIsMobile.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // UX overhaul Phase 6 — the Create fork (Basic/Advanced ModeSelector + the linear
 // step wizard) collapses into ONE layered ConfigurationPanel. The old per-step
@@ -79,7 +80,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // (No `config` subscription: the retired coach effect was its only reader, and
   // the analytics payload takes config off a fresh useStore.getState() snapshot
   // in handleGenerate. Nothing this component RENDERS depends on config.)
-  const wizardMode    = useStore(s => s.wizardMode);
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) Designer mode is not drawn; the pick of a size and the one button stay
+  const wizardMode    = useStore(s => (phone ? null : s.wizardMode));
   const loadedFromSave = useStore(s => s.loadedFromSave);
   const importedNeighbour = useStore(s => s.importedNeighbour);
   const canSave       = useStore(s => s.canSave());
@@ -339,7 +341,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // mode cards are gated to signed-in users: anonymous visitors get instant
   // generation (hamlet / village / town) only and must sign in (free) to reach
   // Basic and Advanced. Custom Generate was removed entirely.
-  const showModePicker = !wizardMode && !settlement && authTier !== 'anon';
+  const showModePicker = !wizardMode && !settlement && authTier !== 'anon' && !phone;
 
   if (!wizardMode && !settlement) {
     return (

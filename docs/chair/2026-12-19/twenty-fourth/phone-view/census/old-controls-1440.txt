@@ -1,0 +1,182 @@
+button "About"  ||  24 tabs
+button "Add a crisis"  ||  Crisis
+button "Add a person"  ||  NPCs
+button "Add a trade good"  ||  Economics
+button "Add an institution"  ||  Institutions
+button "Add link"  ||  Sharing
+button "Adventurers' charter hall"  ||  Services×3,Power×2
+button "All (3)" [pressed]  ||  Economics,Relationships
+button "Bold"  ||  Sharing
+button "Bulleted list"  ||  Sharing
+button "Caravanserai"  ||  Services×2,Power
+button "Cartographer, Account menu": Cartographer  ||  24 tabs
+button "Choose an image JPEG, PNG, WebP or GIF, up to 8 MB."  ||  Sharing
+button "Clear formatting"  ||  Sharing
+button "Common grazing land"  ||  Services×2,Power
+button "Compendium"  ||  24 tabs
+button "Could contest the seat"  ||  Power
+button "Dwellings"  ||  Services,Power
+button "Edit Acna Hau and Huana Hau"  ||  Relationships
+button "Edit Acna Hau"  ||  NPCs
+button "Edit Founding"  ||  History
+button "Edit Great flood"  ||  Overview,History
+button "Edit Huana Hau and Acna Hau"  ||  Relationships
+button "Edit Huana Hau"  ||  NPCs
+button "Edit Itzel Ixim and Acna Hau"  ||  Relationships
+button "Edit Itzel Ixim"  ||  NPCs
+button "Edit Settlement Origin"  ||  Overview
+button "Edit The Siege"  ||  History
+button "Edit The settlement"  ||  Overview
+button "Edit settlement name": Oxtetzal  ||  24 tabs
+button "Farmland"  ||  Services,Power
+button "Feedback & support"  ||  24 tabs
+button "Forge"  ||  24 tabs
+button "Gallery"  ||  24 tabs
+button "Go to Acna Hau": Acna Hau  ||  Plot Hooks,Power×2,NPCs×4,Relationships×3
+button "Go to Acna Hau": Elder Acna Hau  ||  Institutions
+button "Go to Adventurers' charter hall": Adventurers' charter hall  ||  NPCs
+button "Go to Armed escort": Armed escort  ||  Institutions
+button "Go to Burial": Burial  ||  Institutions
+button "Go to Caravan organization": Caravan organization  ||  Institutions
+button "Go to Caravanserai": Caravanserai  ||  NPCs
+button "Go to Dungeon clearance": Dungeon clearance  ||  Institutions
+button "Go to Elder Council": Elder Council  ||  Institutions×7,Power×4,NPCs
+button "Go to Grain at harvest": Grain at harvest  ||  Institutions
+button "Go to Hospitality": Hospitality  ||  Institutions
+button "Go to House of worship": Temple  ||  NPCs
+button "Go to Huana Hau": Huana Hau  ||  Plot Hooks,NPCs×2,Relationships×2
+button "Go to Huana Hau": Tlamacazqui Huana Hau  ||  Institutions
+button "Go to Itzel Ixim": Chartermaster Itzel Ixim  ||  Institutions
+button "Go to Itzel Ixim": Itzel Ixim  ||  Plot Hooks,Power×3,NPCs,Relationships
+button "Go to Life ceremonies": Life ceremonies  ||  Institutions
+button "Go to Military Party": Military Party  ||  Institutions,Power×3
+button "Go to Monster bounties": Monster bounties  ||  Institutions
+button "Go to Pasturage": Pasturage  ||  Institutions
+button "Go to Religious services": Religious services  ||  Institutions
+button "Go to Route planning": Route planning  ||  Institutions
+button "Go to Stores": household stores  ||  Defense
+button "Graveyard"  ||  Services,Power
+button "Heading"  ||  Sharing
+button "Hide Acna Hau and Huana Hau"  ||  Relationships
+button "Hide Acna Hau"  ||  NPCs
+button "Hide Adventurers' charter hall"  ||  Institutions
+button "Hide Caravanserai"  ||  Institutions
+button "Hide Common grazing land"  ||  Institutions
+button "Hide Dwellings"  ||  Institutions
+button "Hide Elder Council"  ||  Power
+button "Hide Farmland"  ||  Institutions
+button "Hide Graveyard"  ||  Institutions
+button "Hide Great flood"  ||  Overview,History
+button "Hide Huana Hau and Acna Hau"  ||  Relationships
+button "Hide Huana Hau"  ||  NPCs
+button "Hide Itzel Ixim and Acna Hau"  ||  Relationships
+button "Hide Itzel Ixim"  ||  NPCs
+button "Hide Military Party"  ||  Power
+button "Hide Multiple water sources"  ||  Institutions
+button "Hide Priest (resident)"  ||  Institutions
+button "Hide Temple"  ||  Institutions
+button "Hide The Siege"  ||  History
+button "Holds power"  ||  Power
+button "Issues (2)"  ||  Economics
+button "Italic"  ||  Sharing
+button "Library"  ||  24 tabs
+button "No" [disabled]  ||  Sharing
+button "Numbered list"  ||  Sharing
+button "Post comment" [disabled]  ||  Comments
+button "Preview as reader"  ||  Sharing
+button "Priest (resident)"  ||  Power
+button "Private"  ||  Sharing
+button "Productive (1)"  ||  Economics
+button "Public" [pressed]  ||  Sharing
+button "Realm"  ||  24 tabs
+button "Save notes"  ||  DM Notes,AI Notes
+button "SettlementForge home"  ||  24 tabs
+button "Share" [disabled]  ||  Sharing
+button "Show Acna Hau's secret"  ||  NPCs
+button "Show Huana Hau's secret"  ||  NPCs
+button "Show Itzel Ixim's secret"  ||  NPCs
+button "Take a snapshot"  ||  Versions
+button "Temple"  ||  Services×2,Power
+button "Toggle relationship between Acna Hau and Huana Hau": Elder · formal · the priestess▴  ||  Relationships
+button "Toggle relationship between Huana Hau and Acna Hau": the priestess · formal · Elder▴  ||  Relationships
+button "Toggle relationship between Itzel Ixim and Acna Hau": the charter master · formal · Elder  ||  Relationships
+button "Underline"  ||  Sharing
+button "What this shows": "?"  ||  7 tabs
+button "Yes" [disabled]  ||  Sharing
+button "flags"  ||  24 tabs
+link "Adventuring"  ||  Institutions
+link "Armed forces & fortifications"  ||  Defense
+link "Campaign Context"  ||  AI Notes
+link "Comments"  ||  Comments
+link "Cover image"  ||  Sharing
+link "Criminal architecture & public order"  ||  Defense
+link "Current tensions"  ||  History
+link "DM Notes"  ||  DM Notes
+link "Description"  ||  Sharing
+link "Economic flows"  ||  Economics
+link "Economy"  ||  Institutions
+link "Elder Council"  ||  NPCs
+link "Employment"  ||  Services
+link "Export potential"  ||  Resources
+link "Food & drink"  ||  Services
+link "Food security"  ||  Economics
+link "Foundations"  ||  Foundations
+link "Founding"  ||  History
+link "Gallery title"  ||  Sharing
+link "Guide"  ||  24 tabs
+link "Healing"  ||  Services
+link "Hide all secrets"  ||  Sharing
+link "History"  ||  Plot Hooks
+link "In no power"  ||  NPCs
+link "Income sources"  ||  Economics
+link "Information"  ||  Services
+link "Infrastructure"  ||  Institutions
+link "Legal & financial"  ||  Services
+link "Lodging"  ||  Services
+link "Major historical events"  ||  History
+link "Military Party"  ||  NPCs
+link "NPC relationships"  ||  Relationships
+link "NPCs"  ||  Plot Hooks
+link "Nearby resources"  ||  Resources
+link "Outlook"  ||  Plot Hooks
+link "Pages"  ||  24 tabs
+link "Pricing"  ||  24 tabs
+link "Privacy"  ||  24 tabs
+link "Readers say"  ||  Comments
+link "Reliance on magic, as judged at the first survey"  ||  Magic
+link "Religious"  ||  Institutions
+link "Resource exploitation"  ||  Resources
+link "Roadmap"  ||  24 tabs
+link "Roles"  ||  Magic
+link "Rule and succession"  ||  Power
+link "Rumours in Oxtetzal"  ||  Rumours & News
+link "Settlement origin"  ||  Overview
+link "Skip to content"  ||  24 tabs
+link "Standing"  ||  Magic
+link "Summary"  ||  Sharing
+link "Supporting capabilities"  ||  Defense
+link "Systems health"  ||  Overview
+link "Tensions & conflicts"  ||  Overview
+link "Terms"  ||  24 tabs
+link "The powers"  ||  Power
+link "The seat and its contenders"  ||  Power
+link "The settlement"  ||  Overview
+link "The shape of authority"  ||  Power
+link "The web"  ||  Power
+link "Threat assessment"  ||  Defense
+link "Timeline"  ||  Versions
+link "Trade profile"  ||  Economics
+link "Transportation"  ||  Services
+link "Who can see this"  ||  Sharing
+link "Who really runs this village"  ||  Power
+link "Who runs this settlement"  ||  Power
+searchbox "Search this dossier"  ||  24 tabs
+textbox "Add a public comment"  ||  Comments
+textbox "Campaign Context"  ||  AI Notes
+textbox "DM Notes"  ||  DM Notes
+textbox "Description"  ||  Sharing
+textbox "Filter by name, role, or power"  ||  NPCs
+textbox "Gallery title"  ||  Sharing
+textbox "Name this moment (optional)"  ||  Versions
+textbox "Search services"  ||  Services
+textbox "Summary"  ||  Sharing

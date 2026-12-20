@@ -50,6 +50,7 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicVersions.css';
 import { useStore } from '../../store/index.js';
 import { flag } from '../../lib/flags.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import { t } from '../../copy/index.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { SectionHead, Entry, Verb } from '../organic/Devices.jsx';
@@ -208,6 +209,7 @@ function VersionsTimeline({ save }) {
   // there is no `save.versionHistory` for this tab to read back, so offering
   // the button would record into the draft sibling and show the user nothing.
   const canSnapshot = Boolean(save?.id);
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) the versions are read; no snapshot, no revert
 
   const toggleCompare = (entryId) => {
     setCompareIds(prev => (
@@ -276,7 +278,7 @@ function VersionsTimeline({ save }) {
       {/* The manual snapshot lever. recordSnapshot has been registered and armed
           (undoToken revertToSnapshot) since Track K; this is its first
           user-facing caller. */}
-      {canSnapshot ? (
+      {phone ? null : canSnapshot ? (
         <div className="lk-versions-lever">
           <label htmlFor="version-snapshot-label" className="lk-versions-label">
             Name this moment (optional)
@@ -327,7 +329,7 @@ function VersionsTimeline({ save }) {
           {entries.map((e, i) => (
             <Entry key={`${e.id}_${e.ts || i}`} className="lk-versions-moment" margin={momentKeyOf(e)} name={e.label}>
               {e.revertable && (
-                confirmRevert === e.id ? (
+                confirmRevert === e.id && !phone ? (
                   <p className="lk-versions-actions">
                     <span className="lk-versions-confirm">
                       Confirm? Reverting creates a new snapshot first.
@@ -337,7 +339,7 @@ function VersionsTimeline({ save }) {
                   </p>
                 ) : (
                   <p className="lk-versions-actions">
-                    <Verb onAction={() => setConfirmRevert(e.id)}>Revert to this snapshot</Verb>
+                    {!phone && <Verb onAction={() => setConfirmRevert(e.id)}>Revert to this snapshot</Verb>}
                     {e.comparable && (
                       <Verb pressed={compareIds.includes(e.id)} onAction={() => toggleCompare(e.id)}>
                         {compareIds.includes(e.id) ? 'Comparing this' : 'Compare'}

@@ -73,6 +73,7 @@ const plainModeOf = (editor) =>
 // container (jsdom-tolerant; every query is by text/label/testid, not tag).
 export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect }) {
   const mobile = useIsMobile();
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a town is opened and deleted, not changed
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
@@ -612,7 +613,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               {/* Edit mode's door. It sets the editor's transient mode and opens the
                   same dossier the row already opens, so no new prop crosses the three
                   call sites this card has. */}
-              {canEditSettlement && (
+              {canEditSettlement && !phone && (
                 <Button variant="secondary" size="sm" disabled={!active}
                   onClick={() => active && enterEditMode()}
                   aria-label={t('edit.shell.enterNamed', { name: s.name })}>
@@ -621,7 +622,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
 
               {/* Overflow: campaign / canonize — infrequent, disclosed. */}
-              {active && menuHasLine && (
+              {active && menuHasLine && !phone && (
                 <div ref={menuRef} style={{ position:'relative' }}>
                   {/* The overflow prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
                   <Button
