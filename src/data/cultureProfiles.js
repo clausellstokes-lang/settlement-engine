@@ -133,7 +133,7 @@ export const CULTURE_PROFILES = Object.freeze({
     architecturalDetails: [
       { text: 'arcaded market fronts define the principal square', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
       { text: 'warm tile roofs and enclosed courtyards break up the stone streets', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-2 item 4: stone streets are a town's
-      { text: 'fountains, steps, and reused columns give the civic center a layered age', needs: ['tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
+      { text: 'fountains, steps, and reused columns give the civic centre a layered age', needs: ['tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
     institutionBias: {
       categories: { Government: 1.08, Economy: 1.06, Infrastructure: 1.05 },
@@ -401,7 +401,7 @@ export const CULTURE_PROFILES = Object.freeze({
     architecturalDetails: [
       { text: 'a raised ceremonial precinct overlooks a broad and busy open plaza', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-3 (REVIEW-W2A-3 #33): a precinct over a busy plaza is a town's (a thorp of twelve printed it)
       'terraces, plastered platforms, and residential compounds step with the terrain',
-      { text: 'causeways and managed water divide the settlement into organized neighborhoods', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS); BAR6-CULTURE (6a, C209939): neighbourhoods are a town's, was `tier: ≥ village`
+      { text: 'causeways and managed water divide the settlement into organized neighbourhoods', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS); BAR6-CULTURE (6a, C209939): neighbourhoods are a town's, was `tier: ≥ village`
     ],
     institutionBias: {
       categories: { Religious: 1.08, Economy: 1.07, Agriculture: 1.07 },
@@ -442,7 +442,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'Water access, trade standing, ritual service, and credit relationships are everyday political facts.',
     ],
     architecturalDetails: [
-      { text: 'shaded bazaar fronts open toward tanks, wells, and neighborhood shrines', needs: ['market', 'institution: temple', 'tier: ≥ town'] }, // BAR6-CULTURE (6a, B4): neighbourhoods are a town's; its small-place twin in CULTURE_LINE_SIBLINGS
+      { text: 'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines', needs: ['market', 'institution: temple', 'tier: ≥ town'] }, // BAR6-CULTURE (6a, B4): neighbourhoods are a town's; its small-place twin in CULTURE_LINE_SIBLINGS
       { text: 'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space', needs: ['market', 'tier: ≥ village'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
       { text: 'occupational quarters cluster around shared wells and water channels', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
     ],
@@ -504,7 +504,7 @@ export const CULTURE_PROFILES = Object.freeze({
     scope: 'An agora at the centre, civic associations, and houses climbing the hillside.',
     builtForm: [
       { text: 'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
-      { text: 'A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
+      { text: 'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.', needs: ['market', 'tier: ≥ town'] }, // W2-FIX-DATA-2 item 4
     ],
     civicPattern: [
       { text: 'Assemblies, magistrates, councils, patrons, sanctuaries, and civic associations compete through public office.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
@@ -559,9 +559,9 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
     Object.freeze({ text: 'Stone and plaster houses with whitewashed courts stand close together.', twinOf: 'Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.': Object.freeze([
-    Object.freeze({ text: 'A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'Whitewashed stone and plaster houses look out over the fields around them.', twinOf: 'A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.', needs: Object.freeze(['tier: ≤ village']) }),
+  'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.': Object.freeze([
+    Object.freeze({ text: 'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'Whitewashed stone and plaster houses look out over the fields around them.', twinOf: 'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   'warm tile roofs and enclosed courtyards break up the stone streets': Object.freeze([
     Object.freeze({ text: 'warm tile roofs and enclosed courtyards break up the stone streets', needs: Object.freeze(['tier: ≥ town']) }),
@@ -587,9 +587,9 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'arcaded market fronts define the principal square', needs: Object.freeze(['market', 'tier: ≥ village']) }),
     Object.freeze({ text: 'deep eaves shade the open ground between the houses', twinOf: 'arcaded market fronts define the principal square', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
-  'fountains, steps, and reused columns give the civic center a layered age': Object.freeze([
-    Object.freeze({ text: 'fountains, steps, and reused columns give the civic center a layered age', needs: Object.freeze(['tier: ≥ village']) }),
-    Object.freeze({ text: 'a well, worn steps, and an old carved stone give the houses a layered age', twinOf: 'fountains, steps, and reused columns give the civic center a layered age', needs: Object.freeze(['tier: ≤ hamlet']) }),
+  'fountains, steps, and reused columns give the civic centre a layered age': Object.freeze([
+    Object.freeze({ text: 'fountains, steps, and reused columns give the civic centre a layered age', needs: Object.freeze(['tier: ≥ village']) }),
+    Object.freeze({ text: 'a well, worn steps, and an old carved stone give the houses a layered age', twinOf: 'fountains, steps, and reused columns give the civic centre a layered age', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
   'shaded arcades and latticed upper windows soften the market streets': Object.freeze([
     Object.freeze({ text: 'shaded arcades and latticed upper windows soften the market streets', needs: Object.freeze(['market', 'tier: ≥ village']) }),
@@ -613,14 +613,14 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
   ]),
   // BAR6-CULTURE (6a, B4, 2026-11-16): the bazaar's neighbourhood shrines are a town's; the twin names no neighbourhood and
   // presumes no house (the twins' form above: a twin is not held to a row at print). VETOABLE wording (the owner's).
-  'shaded bazaar fronts open toward tanks, wells, and neighborhood shrines': Object.freeze([
-    Object.freeze({ text: 'shaded bazaar fronts open toward tanks, wells, and neighborhood shrines', needs: Object.freeze(['market', 'institution: temple', 'tier: ≥ town']) }),
-    Object.freeze({ text: 'shaded doorways open onto the ground between the houses', twinOf: 'shaded bazaar fronts open toward tanks, wells, and neighborhood shrines', needs: Object.freeze(['tier: ≤ village']) }),
+  'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines': Object.freeze([
+    Object.freeze({ text: 'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines', needs: Object.freeze(['market', 'institution: temple', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'shaded doorways open onto the ground between the houses', twinOf: 'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  'causeways and managed water divide the settlement into organized neighborhoods': Object.freeze([
+  'causeways and managed water divide the settlement into organized neighbourhoods': Object.freeze([
     // BAR6-CULTURE (LAW 6 rule 6a, C209939): neighbourhoods are a town's (the chair's size ruling); was `tier: ≥ village`.
-    Object.freeze({ text: 'causeways and managed water divide the settlement into organized neighborhoods', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'a raised path and a water channel run between the house compounds', twinOf: 'causeways and managed water divide the settlement into organized neighborhoods', needs: Object.freeze(['tier: ≤ village']) }),
+    Object.freeze({ text: 'causeways and managed water divide the settlement into organized neighbourhoods', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'a raised path and a water channel run between the house compounds', twinOf: 'causeways and managed water divide the settlement into organized neighbourhoods', needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space': Object.freeze([
     Object.freeze({ text: 'carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space', needs: Object.freeze(['market', 'tier: ≥ village']) }),

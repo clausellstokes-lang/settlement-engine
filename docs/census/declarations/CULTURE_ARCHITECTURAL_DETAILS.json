@@ -90,7 +90,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.latin.architecturalDetails[2]",
-          "text": "fountains, steps, and reused columns give the civic center a layered age",
+          "text": "fountains, steps, and reused columns give the civic centre a layered age",
           "needs": [
             "tier: ≥ village"
           ],
@@ -383,7 +383,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.mesoamerican.architecturalDetails[2]",
-          "text": "causeways and managed water divide the settlement into organized neighborhoods",
+          "text": "causeways and managed water divide the settlement into organized neighbourhoods",
           "needs": [
             "tier: ≥ town"
           ],
@@ -413,7 +413,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.south_asian.architecturalDetails[0]",
-          "text": "shaded bazaar fronts open toward tanks, wells, and neighborhood shrines",
+          "text": "shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines",
           "needs": [
             "market",
             "institution: temple",

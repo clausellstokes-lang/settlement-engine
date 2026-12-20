@@ -47,7 +47,7 @@
  ],
  "arm1": {
   "src/data/cultureProfiles.js": [
-   ["docks", "after-release", "A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a wor", "23824ee5fefef5bf"],
+   ["docks", "after-release", "A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a wor", "31f4902de265c111"],
    ["temple", "after-release", "Farmsteads and craft yards form compact wards around a hall, church, or fortified manor.", "019aa05a678f5e99"],
    ["temple", "after-release", "Temple tanks and bazaars, with a quarter for each trade and guilds to run them.", "773aec0d2ba649ac"],
    ["temple", "after-release", "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional center.", "b0db3cbc774ffd5b"],
