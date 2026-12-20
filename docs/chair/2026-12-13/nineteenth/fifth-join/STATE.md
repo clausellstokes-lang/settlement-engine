@@ -8,6 +8,87 @@ session_01ACmDYaoJfAhPa92C85wkNW. Seated 2026-12-19 by the chair's order of 23:1
 `prompts/START-SUCCESSOR.txt` on the record at `e0b6f71c882a`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
 track), Z-33 to Z-35 and AA-1. This seat merges and reads; it writes no cure, takes no picture and moves no word.
 
+## THE TWENTY-SECOND MERGE, PART ONE (the chair's order of 07:14 UTC on 2026-12-20): made upon `9ba59548ee643c7d70ff034a61b32255bb25b89f` (the town merge), PUSHED at `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c`
+
+Each `git merge-base --all` printed exactly the chair's one ancestor; each tree EQUAL to the chair's trial. No step brought a
+commit of `lane/search-words`, `lane/town-second`, `lane/phone-view` or `lane/cards` but CURES AFTER's own 16 commits, which
+the town editor's lane had taken in.
+
+| n | lane | sha merged | merge commit | tree | meetings |
+|---|---|---|---|---|---|
+| A (1) | `lane/edit-tabs-2026-12-18` | `78b5ccc02365` | `985717ce4174` | `add29f7bf3b1` | NONE |
+| A (2) | `lane/cures-after-2026-12-17` | `2055506c7b3c` | `2881d136b15f` | `44a71b988224` | NONE |
+| A (3) | `lane/paper-2026-12-19` | `f7459a296e13` | `bdf9c6ea88c0` | `d5c411f03628` | NONE |
+| A (4) | `lane/fixes-2026-12-19` | `8dc5cf80acca` | `6ee34392e4e1` | `bea7d7d2a147` | NONE |
+| A (5) | `lane/fixes-2-2026-12-19` | `f51cc16c7082` | `c9544b9d1799` | `b79f23cc1ea4` | THREE, settled by the chair's lines (AA-9 point 14 (e)); each sha256 equal to the chair's |
+
+THE RE-AIM, SIGNED BY THE CHAIR (N-96), its own commit `a2c8ea8b7c12` (tree `d4ed1b64de4f`, equal):
+`tests/ui/institutionsRollProves.test.jsx`, "each house's address on its own entry ...": OLD `runAddressOf(r.textContent)`;
+NEW `runAddressOf(storedGroupingOfPrinted(r.textContent))`, with one import line. Red first (three misses, all one run's), 7 of
+7 after; PLANT (the old line back): red by the same three misses; sha256 `b8f77b2b...a09a81` equal after.
+
+GUARDED PATHS against the town merge: six files, all the edit-tabs lane's, each equal to its copy on that lane: migration 225
+(sha256 `8c5b1f73...c812e`, 245,606 bytes, as the chair named), and five under `tests/security`.
+
+SECURITY RUN (one shard at a time, one worker): 294 files; 3,631 cases, 3,627 passed, 1 skipped, 3 red, ALL THE TOWN MERGE'S
+(`playerFilesAtRest`, `houseDescReadCensus` 21 against 19, LL-12). One teardown error in shard 3 (a timer after the page was
+torn down, while `editTabsAlwaysOn` ran): no case red; the file alone is green on both trees.
+
+THE WHOLE SUITE outside `tests/security` (two workers): STOPPED by the chair's order at 1 h 25 min, 68 files red so far. The
+four directories below place those of them in `tests/lint`, `tests/design`, `tests/build` and `tests/copy`; the rest are not
+placed (the whole suite is kept for the day's last merge).
+
+## THE TWENTY-SECOND MERGE, PART TWO (the chair's orders of 10:37 and 11:41 UTC on 2026-12-20): made upon `a2c8ea8b7c12`, PUSHED at `f90cbcf1a588e59155eb4640359b3afcbcd346d4`
+
+Made in a worktree of its own while part one's suite ran. Each ancestor as the chair named; each tree EQUAL to its trial.
+Step (1)'s ten commits that the town editor's lane also holds are the search lane's own.
+
+| n | lane | sha merged | merge commit | tree | meetings |
+|---|---|---|---|---|---|
+| B (1) | `lane/search-words-2026-12-19` (SECURITY CLASS) | `0e4b0252c498` | `909adb94a7c3` | `455268939339` | NONE |
+| B (2) | `lane/town-second-2026-12-20` | `48d3a8425076` | `f14000640cbb` | `1f490f1a09b0` | NONE |
+| B (3) | `lane/phone-view-2026-12-20` | `b658e4cfba5d` | `699920287774` | `e2ff157212b2` | ONE, by the chair's rule (the head line ours, the first body line the phone lane's); sha256 `80221abe...8240` |
+| B (4) | `lane/cards-2026-12-20` | `4e17ffd06945` | `a395a8b0861f` | `13a8df949bf7` | NONE |
+| B (5) | `lane/fixes-2026-12-19` | `03edbdf712ac` | `1fd389442696` | `79f9e65b44c9` | NONE |
+
+THE HELD ROWS' ONE LIST (SECURITY CLASS), its own commit `f90cbcf1a588` (tree `3d9e1c6ec320`): the adding pages' search and
+its case read the search lane's export; the file's own two constants go; no row added or taken out, no word changed. The rows:
+the catalogue ids `slave_market`, `slave_market_district`, `enslaved_people`, and two more rows of the criminal class. By name:
+`townPagesAddingSearch` 5 of 5; `dossierSearchWords` 8 of 8.
+
+SECURITY RUN: 296 files; 3,694 cases, 3,690 passed, 1 skipped, 3 red, ALL OLD (the same three). MEMORY: three shards side
+by side lost one file each in shards 2 and 3, and shard 2 on three workers lost one more; shards 2 and 3 were run again whole,
+alone, on one worker, losing nothing; shard 1 reported every file, its one timeout (`printedFiguresOnPlayersPage`, "the twin")
+green alone, 25 of 25. By name: `dossier.smoke`, `searchResultsAsPage` green.
+
+THE BROWSER FILES after the push (one at a time, one worker, the scratch config with both dev servers):
+`phone-reads-pages` 17 of 17; `search-results-as-page` 4 of 4; `phone-reads` 4 of 6; `town-adding-actions` 7 of 8 (below).
+
+THE FIRST PAINT (raw / gzip / Brotli, the js and css files `dist/index.html` names): the town merge 1,348,829 / 421,277 /
+353,165; part two's tip 1,349,813 / 421,647 / 353,195: +984 / +370 / +30, FOR THE OWNER'S ONE SIGNING; no ceiling raised.
+
+THE FOUR DIRECTORIES on part two's tip (`tests/lint`, `tests/design`, `tests/build`, `tests/copy`, two workers): 424 files,
+62 red; 5,431 cases, 118 red, 96 skipped. The 62 files run again on the town merge: 114 of those cases red there too (OLD).
+SEVEN CASES NEW, each by its stored figure and the measured one, NOTHING RE-RECORDED, FOR THE OWNER'S ONE LIST:
+
+| case | step (by the file that moved) | stored | measured |
+|---|---|---|---|
+| `tests/copy/voiceMechanics.test.js` > per-file debt equals the baseline | A (1) edit-tabs (`veilHeldHouseFormerLines.js`) | em 0 | em 1 |
+| `tests/lint/styleLaw.walker.test.js` > no struck phrase rises | A (1) edit-tabs (the same file, line 9) | no rise | one rise |
+| `tests/lint/presumedThings.walker.test.js` > ARM 1 | A (1) and A (5) (`veilHeldHouseFormerLines.js`, `institutionDisplayName.js`) | none undeclared | 53 lines |
+| `tests/copy/defencePrinted.test.jsx` > NEW1 finds the row by its printed word | A (5), with the settled reader | NEW1 found | not found |
+| `tests/design/boxedPanels.test.js` > the list only shrinks | B (4) cards (its case) against B (2) (`townPages.css`) | listed 1 | 0 |
+| `tests/lint/noLegacyFactionReaders.walker.test.js` | B (4) cards (`CascadePreviewPanel.jsx:290`) | 0 reads | 1 |
+| `tests/lint/worldPulseFateTotality.walker.test.js` > T3 | not placed by a file | 14 | 13 |
+
+## FOR THE LIST TO FIX AFTERWARDS (the twenty-second merge)
+
+- The seven cases above.
+- `e2e/phone-reads.spec.js` "a paid maker's fresh town at 1440" ("the rolls drawn above a phone's width", 0 rolls): green on
+  the phone lane's sha, red from step B (3). The same case at 601: red on the phone lane's own sha too (OLD).
+- `e2e/town-adding-actions.spec.js` "at 390 by 844 no adding action is drawn on any of the four pages" ("institutions: the
+  line is in the document, not drawn"): green on the town editor's sha, red from step B (3).
+
 ## THE TOWN MERGE, THREE LANES (the chair's order of 01:57 UTC and its rulings of 02:09 UTC, 02:51 UTC and about 04:05 UTC on 2026-12-20; AA-1 point 9, AA-3 points 6 to 9): made upon `c8a56b8eba371f1ec128360069815f864297a644` (merge 21 with its STATE)
 
 Each lane read by name first; each named sha merged, never a tip; each equal to its lane's tip at reading.
@@ -176,18 +257,18 @@ FOR THE OWNER'S SIGNING: nothing new. The first paint falls by 4 bytes.
 
 ## RESUME PLAN (FIFTH JOIN 19; a successor ON ANOTHER ACCOUNT starts here alone)
 
-1. A FULL clone (never shallow: `git rev-parse --is-shallow-repository` must print false; else `git fetch --unshallow
-   origin`), `npm ci`. Read the five COMMON files and the chair's file
-   `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1 and after) on `lane/chair-2026-11-08`.
-2. PUSHED: merges 15 to 21 and THE TOWN MERGE (three lanes, above), each with its one security run read.
-3. NEXT, at the chair's word by message: the merge it names (the paper, the fixes, the spelling, the search, the agreement
-   rows and the list to fix afterwards, at shas the chair names), with its own security run. Until the message, nothing
-   of any lane is the merger's. The method as FIFTH JOIN 18's RESUME PLAN gives it, with: `git merge-base --all` checked
-   against the chair's ancestors before each merge; each tree checked against the chair's trial; ONE SHARD AT A TIME
-   (about 30 minutes each, 292 files); the browser cases through a scratch config outside the repository that starts both
-   dev servers the repository's config starts (5173 and 5174), run with the tree as the working directory; push by
-   `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the shas to the chair;
-   end the turn.
+1. A FULL clone (`git rev-parse --is-shallow-repository` prints false; else `git fetch --unshallow origin`), `npm ci`. Read
+   the five COMMON files and the chair's file `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` (AA-1
+   and after) on `lane/chair-2026-11-08`.
+2. PUSHED: merges 15 to 21, the town merge, and the twenty-second merge in two parts (above), each with its security run.
+3. NEXT, at the chair's word by message: the day's last merge, at the shas it names, with its own security run and the
+   whole suite (part one's was stopped, 68 files red so far, those outside the four directories not placed). The method: the
+   ancestors checked before each step; each tree against the chair's trial; the security run ONE SHARD AT A TIME ON ONE
+   WORKER (three side by side, or three workers, lose files for memory on this container; clear any worker left over from a
+   stopped run first); the browser files one at a time on one worker, through a scratch config outside the repository that
+   starts both dev servers (5173, and 5174 configured), run with the tree as the working directory; a long run in the
+   background with its own long limit; push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced,
+   no pull request; the shas to the chair.
 
 # FIFTH JOIN 18: STATE (kept current at every push; FIFTH JOIN 17's and earlier sections below are left as they were)
 
