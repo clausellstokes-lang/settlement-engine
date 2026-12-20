@@ -1,0 +1,82 @@
+/**
+ * generators/weightPass.js: THE RULE OF WEIGHT IN THE SIMULATOR'S OWN RUN (TOWN WEIGHT 2; the chair's word of 11:26 UTC
+ * on 2026-12-19 and its ruling (B) of 11:49 UTC). Called once, on the final record, in `generateSettlementPipeline.js`
+ * beside `keepOneDominant`: not a registered step, so it draws no row on the run's rail and holds no row of the fork
+ * register. It asks `weighTown` (`src/domain/townEdit/townWeight.js`, its defaults as ruled) of the forged town and
+ * writes what it returns: each power's share, a power of an institution's own (two sizes or more too big) as the rule
+ * returns it, the income lines (a line the simulator makes keeps its other fields), and the prosperity. Where the rule
+ * moves nothing, nothing is written, so the record is the one forged before this pass letter for letter.
+ *
+ * THE PROSPERITY STEP is counted from the town without its forced institutions. Only where a forced institution weighs,
+ * the caller's second run forges that town (the same config with every forced toggle taken out, the same seed), once:
+ * that town holds no forced institution, so the pass inside it never runs a second run again. Its record gives the
+ * prosperity figure and nothing else.
+ * A HELD POWER STRUCTURE (a re-derive under pins that hold it) keeps its powers as held, so weight never counts twice;
+ * the incomes and the prosperity are weighed. Draws nothing; reads no clock, store, browser or network.
+ */
+import { weighTown } from '../domain/townEdit/townWeight.js';
+import { chooseOrPin } from './pipeline.js';
+
+const NOT_HELD = Symbol('weightPass:not-held');
+/** @param {unknown} a @param {unknown} b */
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * The config with every forced institution toggle taken out (its `require` set false, its other settings kept).
+ * @param {any} config
+ */
+export function withoutForcedToggles(config) {
+  const toggles = config?._institutionToggles;
+  if (!toggles || typeof toggles !== 'object') return config;
+  return {
+    ...config,
+    _institutionToggles: Object.fromEntries(Object.entries(toggles)
+      .map(([key, t]) => [key, t && typeof t === 'object' && t.require ? { ...t, require: false } : t])),
+  };
+}
+
+/**
+ * Lays the rule of weight onto the final record, in place.
+ * @param {any} settlement the final record
+ * @param {() => any} forgeWithoutForced the second run: the same town forged without its forced institutions
+ * @param {?Record<string, unknown>} [pins] the run's pins
+ * @returns {any} the record
+ */
+export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
+  if (!settlement || typeof settlement !== 'object') return settlement;
+  const first = weighTown(settlement);
+  const heavy = new Set(first.institutions.filter((r) => r.powerWeight > 0).map((r) => r.name));
+  const forcedWeighs = (settlement.institutions || []).some((/** @type {any} */ i) => i?.forcedByToggle === true && heavy.has(String(i.name)));
+  const w = forcedWeighs
+    ? weighTown(settlement, {}, { prosperityWithout: forgeWithoutForced()?.economicState?.prosperity ?? null })
+    : first;
+
+  const ps = settlement.powerStructure;
+  const old = /** @type {any[]} */ (ps?.factions || []);
+  const held = chooseOrPin(pins, 'powerStructure', () => NOT_HELD) !== NOT_HELD;
+  if (!held && !same(old.map((f) => [f.faction, f.power]), w.powers.map((p) => [p.faction, p.power]))) {
+    const share = new Map(w.powers.map((p) => [String(p.faction), p.power]));
+    const kept = old.map((f) => (share.has(String(f.faction)) ? { ...f, power: share.get(String(f.faction)) } : f));
+    const own = w.powers.filter((p) => p.own).map((p) => ({ faction: p.faction, power: p.power, own: true, institution: p.institution, person: p.person }));
+    const factions = [...kept, ...own];
+    if (!same(old, factions)) settlement.powerStructure = { ...ps, factions };
+  }
+
+  const eco = settlement.economicState;
+  if (!eco) return settlement;
+  const lines = /** @type {any[]} */ (eco.incomeSources || []);
+  const incomesMove = !same(lines.map((l) => [l.source, l.percentage]), w.incomes.map((l) => [l.source, l.percentage]));
+  const prosperityMoves = w.prosperity.after !== w.prosperity.before;
+  if (incomesMove || prosperityMoves) {
+    const next = { ...eco };
+    if (incomesMove) {
+      next.incomeSources = w.incomes.map((/** @type {any} */ l) => {
+        const kept = lines.find((o) => String(o.source) === l.source && !o.institution);
+        return kept && !l.institution ? { ...kept, percentage: l.percentage } : { ...l };
+      });
+    }
+    if (prosperityMoves) next.prosperity = w.prosperity.after;
+    settlement.economicState = next;
+  }
+  return settlement;
+}

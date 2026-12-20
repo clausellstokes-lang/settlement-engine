@@ -1,6 +1,7 @@
 import { keepOneDominant, withConflictRelations } from './factionDynamics.js'; // RECORD-MEASURE-2 G1; P19
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
 import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
+import { weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
 /**
  * generateSettlementPipeline.js — Pipeline-based settlement generation.
  *
@@ -202,6 +203,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
     }
   }
 
+  weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs
   keepOneDominant(finalCtx.settlement?.powerStructure?.factions); // RECORD-MEASURE-2 G1: on the final roster, the label only
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic

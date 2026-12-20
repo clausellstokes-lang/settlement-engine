@@ -114,7 +114,7 @@ export { generateSiegeCapability };
  * Extract key settlement facts into a structured summary object used by
  * genArrivalDetail, genPressureDetail, and buildPoliticalNarrative.
  */
-const genSettSummary = settlement => {
+export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so the town editor's removal can call the secret's own writer alone; nothing else changes
   const {
     name,
     tier,

@@ -1,0 +1,119 @@
+{
+ "rows": 525,
+ "moved": 50,
+ "powers": 50,
+ "incomes": 12,
+ "prosperity": 0,
+ "why": {
+  "road-poor": 50,
+  "good-road-poor": 37
+ },
+ "byTier": {
+  "thorp": {
+   "rows": 84,
+   "moved": 0
+  },
+  "hamlet": {
+   "rows": 84,
+   "moved": 0
+  },
+  "village": {
+   "rows": 84,
+   "moved": 12
+  },
+  "town": {
+   "rows": 105,
+   "moved": 14
+  },
+  "city": {
+   "rows": 84,
+   "moved": 12
+  },
+  "metropolis": {
+   "rows": 84,
+   "moved": 12
+  }
+ },
+ "examples": [
+  {
+   "key": "village|germanic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|latin|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|celtic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|arabic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|norse|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|slavic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|east_asian|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",48],[\"Grain Holders\",21],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  },
+  {
+   "key": "village|mesoamerican|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "road-poor"
+   ],
+   "powersBefore": "[[\"Religious Authorities\",46],[\"Grain Holders\",25],[\"Elder Council\",19],[\"Military Party\",10]]",
+   "powersAfter": "[[\"Religious Authorities\",49],[\"Grain Holders\",20],[\"Elder Council\",20],[\"Military Party\",11]]",
+   "incomesBefore": "[[\"Harvest\",86],[\"Church Tithes\",14]]",
+   "incomesAfter": "[[\"Harvest\",86],[\"Church Tithes\",14]]"
+  }
+ ]
+}

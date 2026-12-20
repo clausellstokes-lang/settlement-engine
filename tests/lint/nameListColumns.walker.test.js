@@ -261,6 +261,10 @@ const RULED = Object.freeze({
     'inline-run - a house\'s services run inline after its "Services" label on one line, a short run of names.',
   'src/components/new/tabs/InstitutionsTab.jsx :: segments':
     'inline-run - a description\'s own words and its links set in one line of prose, not a list a reader scans down.',
+  // TOWN PAGES 6, (PC) (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19; signed by the twenty-third chair at 18:45 UTC
+  // on 2026-12-19 (TC-17)): the people the maker gives a house, after its face on the connection row
+  'src/components/new/tabs/InstitutionsTab.jsx :: others':
+    'inline-run - the people after a house\'s face run inline on its "Connections:" row, a short run of names.',
   // ── NOT ROWS, OR TOO FEW TO BE ─────────────────────────────────────────────
   'src/components/new/tabs/ResourcesTab.jsx :: chain.finalProducts':
     'inline-run — the chain\'s final products run inline with arrow separators, as one flow.',

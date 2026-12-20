@@ -71,8 +71,8 @@ describe('a sentence for every reason code', () => {
   });
 
   it('the warning (as drawn), and its hard form where the forge itself refuses', () => {
-    expect(forceWarning('Eastwick', false)).toBe('You can add it anyway. The simulator would not place it here, so parts of Eastwick may stop adding up.');
-    expect(forceWarning('Eastwick', true)).toBe('You can add it anyway. The simulator never places it here, even when forced, so parts of Eastwick may stop adding up.');
+    expect(forceWarning('Eastwick', false)).toBe('Eastwick would not be forged with it, so parts of the town may stop adding up.');
+    expect(forceWarning('Eastwick', true)).toBe('Eastwick is never forged with it, even when it is forced, so parts of the town may stop adding up.');
   });
 });
 

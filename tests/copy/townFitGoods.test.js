@@ -35,7 +35,7 @@ describe('a sentence for every reason of a trade good', () => {
 
 describe('a sentence for every fact, none of which stops an add', () => {
   const cases = [
-    [{ code: 'cap', count: 12, most: 12 }, 'Eastwick already exports twelve goods, the most the simulator writes.'],
+    [{ code: 'cap', count: 12, most: 12 }, 'Eastwick already exports twelve goods, the most a settlement is forged with.'],
     [{ code: 'folded', under: 'Grain surplus' }, 'Counted under Grain surplus, which Eastwick already exports.'],
     [{ code: 'by-sea-only', most: 3 }, 'Under siege, Eastwick exports at most three goods, by sea.'],
     [{ code: 'occupied', most: 5 }, 'Under occupation, Eastwick exports at most five goods, taxed.'],
@@ -47,7 +47,7 @@ describe('a sentence for every fact, none of which stops an add', () => {
     expect(goodFactSentence(fact, ctx())).toBe(want);
   });
   it('the warning beside "Add anyway", in the chair\'s form', () => {
-    expect(goodForceWarning('Eastwick')).toBe('You can add it anyway. The simulator would not export this from here, so parts of Eastwick may stop adding up.');
+    expect(goodForceWarning('Eastwick')).toBe('Eastwick would not be forged with exporting this, so parts of the town may stop adding up.');
   });
 });
 
@@ -73,7 +73,7 @@ describe('a sentence for every reason and fact of an import (F7 (d))', () => {
     expect(importFactSentence(fact, ctx())).toBe(want);
   });
   it('the warning beside "Add anyway" for an import, in the chair\'s form', () => {
-    expect(importForceWarning('Eastwick')).toBe('You can add it anyway. The simulator would not import this here, so parts of Eastwick may stop adding up.');
+    expect(importForceWarning('Eastwick')).toBe('Eastwick would not be forged with importing this, so parts of the town may stop adding up.');
   });
 });
 
