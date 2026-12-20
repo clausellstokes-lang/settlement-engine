@@ -62,7 +62,7 @@ function typedName(raw, from) {
 
 /**
  * @param {Rec} settlement the door's copy @param {Rec} change `{ kind, renames: [from, to][] }`
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[], renamed: Array<[string, string]> } | { ok: false, code: string, detail?: number }}
  */
 function apply(settlement, change) {
   const renames = change.renames;
@@ -101,7 +101,8 @@ function apply(settlement, change) {
     }
     if (list(settlement.neighbourNetwork).length || list(settlement.interSettlementRelationships).length) left.push({ thing: { kind: 'power', name: to }, cause: 'neighbour_links_name_old', where: 'neighbourNetwork' });
   }
-  return { ok: true, settlement, delta, left };
+  // the pairs handed to the door, so the step's end reads the record before the step through them (backsFeed.js :: stepEnd)
+  return { ok: true, settlement, delta, left, renamed: named };
 }
 
 /**

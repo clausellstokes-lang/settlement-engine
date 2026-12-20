@@ -129,7 +129,9 @@ export function runTownChange(kinds, save, change) {
   const leftWrong = leftFault(left);
   if (leftWrong) return { ok: false, code: 'bad_left', detail: leftWrong };
   // THE STEP'S END (TOWN SECOND 5; the chair's ruling of 16:27 UTC on 2026-12-20): the feed, the pass where power moved, the income's place
-  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (result.settlement));
+  // TOWN SECOND 7 (the chair's ruling of 19:41 UTC, point 2): a kind that renames hands its pairs, and the step's end reads `before` through them
+  const renamed = Array.isArray(/** @type {any} */ (result).renamed) ? /** @type {any} */ (result).renamed : null;
+  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (result.settlement), renamed);
   const lineKey = (/** @type {{ op: unknown, thing: unknown, field?: unknown }} */ l) => JSON.stringify([l.op, l.thing, l.field ?? null]);
   const listedKeys = new Set(result.delta.map(lineKey));
   const more = stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (result.settlement), settled).filter((l) => !listedKeys.has(lineKey(l)));

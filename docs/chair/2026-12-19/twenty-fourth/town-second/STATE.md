@@ -635,6 +635,20 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   the quill stands as the first line inside the roster's fold, not in its head (a head is a string the fold cases); an empty field and
   a field equal to the name are `not_an_option` (a person's code).
 
+- THE HIDES AND THE FEED: RULED, BY MESSAGE (the chair's 19:24 UTC, amended at 19:41 UTC). THE OWNER SIGNED EVERYTHING at 19:28:49
+  UTC ("I pre-sign everything and sign everything now"): a test re-aimed or a stored figure moved by a rule the owner ordered is signed,
+  each in a commit of its own, listed here old beside new; the chair reads each before the lane joins.
+- THE FEED'S CURE, BUILT (its own commit, before the page's Save): `stepEnd(before, after, renamed)` reads `before` through the step's
+  own renames (a copy with each pair laid by the same cascade, `throughRenames`), so `powerMoved` and `freshShares` compare by name with
+  an old name read as its new one, no field set aside; the kind hands its pairs to the door (`renamed` on its result) and the door
+  hands them to the step's end; a kind that hands none takes the old road, byte for byte. CASES (3 more in `powerRename.test.js`, 11):
+  a rename alone moves no share, word or legitimacy on the four towns where it fell; a rival named in the ruler's description is renamed
+  and the pass does not run; a step with no renames ends equal with and without the empty list. RED FIRST: 2 red on `d856acb8`. PLANTS,
+  each red, sha256 equal: the door hands no renames (2 red), `before` read through another cascade (1 red), `powerMoved` reading the raw
+  `before` (2 red); `freshShares` reading the raw `before` stays green BY CONSTRUCTION (a rename alone moves no share, so nothing is
+  stripped). THE SET BY NAME (the town editor's step cases, the session's, `factionRename`, the backs page, sliders and projection cases,
+  the four town pages security cases, the walkers, 60 files, 801): red only in `powerKindNameReads`, the same five files as on the tip.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =

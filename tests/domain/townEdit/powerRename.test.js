@@ -6,6 +6,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { stepEnd } from '../../../src/domain/townEdit/backsFeed.js';
 import powerRenameKind from '../../../src/domain/townEdit/powerRename.js';
 import { applyFactionRenameToSettlement } from '../../../src/domain/factionRename.js';
 import { houseBackPointsOf } from '../../../src/domain/dossier/powerSupport.js';
@@ -144,5 +145,42 @@ describe('rename-powers: the refusals, the record untouched', () => {
     expect(code([[R, nameOf(other)]])).toBe('name_held_power');
     expect(code([[R, String(town.npcs[0].name)]])).toBe('name_held_person');
     expect(code([[R, 'Qa Bloc'], [nameOf(other), 'Qa Bloc']])).toBe('name_held_power');
+  });
+});
+
+describe('the step\'s end reads the step\'s own renames (the chair\'s ruling of 19:41 UTC, point 2)', () => {
+  // the four made towns where a rename alone laid the pass of the ruler's place (the measure of 18:55 UTC)
+  const FELL = [TOWNS[0], TOWNS[2], TOWNS[4], TOWNS[7]];
+  const whole = (s) => JSON.stringify([hung(s), s.powerStructure.publicLegitimacy]);
+
+  test('a rename alone moves no share, word or legitimacy where it fell', () => {
+    for (const town of FELL) {
+      const r = rename(town, [[nameOf(governingFactionOf(town)), 'Qx Seat Bloc']]);
+      expect(r.ok, r.code).toBe(true);
+      expect(whole(r.town.settlement)).toBe(whole(town));
+      expect(r.delta.some((l) => l.cause === 'ruler_place')).toBe(false);
+    }
+  });
+
+  test('a rival named in the ruler\'s description is renamed, and the pass does not run', () => {
+    for (const made of FELL) {
+      const town = structuredClone(made);
+      const ruler = rows(town).find((f) => f.isGoverning);
+      const rival = rows(town).find((f) => !f.isGoverning && !f.hidden);
+      ruler.desc = `${ruler.desc || ''} Wary of the ${nameOf(rival)}.`.trim();
+      const r = rename(town, [[nameOf(rival), 'Qr Rival Bloc']]);
+      expect(r.ok, r.code).toBe(true);
+      expect(rows(r.town.settlement).find((f) => f.isGoverning).desc).toContain('Qr Rival Bloc');
+      expect(whole(r.town.settlement)).toBe(whole(town));
+    }
+  });
+
+  test('a step that hands no renames ends equal to the byte, read with renames or without', () => {
+    for (const town of TOWNS) {
+      const p = pushed(town);
+      if (!p) continue;
+      const after = structuredClone(p.town);
+      expect(JSON.stringify(stepEnd(town, after, []))).toBe(JSON.stringify(stepEnd(town, after)));
+    }
   });
 });

@@ -28,6 +28,7 @@ import { houseStateFactor } from '../institutions/houseState.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { nameOf } from '../rulingPower.js';
+import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut } from '../factions/legitimacyPlace.js';
 
 /** THE COUPLING: a house's part of the town's support moves the shares point for point. The owner may say softer or stronger. */
@@ -203,17 +204,32 @@ function freshScore(before, after) {
 }
 
 /**
+ * THE RECORD BEFORE A STEP, READ THROUGH THE STEP'S OWN RENAMES (`rename-powers`, its `[from, to]` pairs in order): a copy of it with
+ * each pair laid by the cascade the step ran (`factionRename.js :: applyFactionRenameToSettlement`, the stored kind and the former name).
+ * @param {Rec} before @param {Array<[string, string]>} renamed @returns {Rec}
+ */
+function throughRenames(before, renamed) {
+  const was = structuredClone(before);
+  for (const [from, to] of renamed) applyFactionRenameToSettlement(was, from, to, { storeKind: true, keepFormer: true });
+  return was;
+}
+
+/**
  * THE END OF A STEP IN EDIT MODE, ONE ORDER AT ONE CALL SITE (the chair's ruling of 16:27 UTC on 2026-12-20; the door calls it after a
  * kind succeeds): the kind has run (the seam of weight inside its kinds); THE FEED, always; THE PASS of the ruler's place
  * (`withRulerPlaceCut`) where and only where the step moved a listed power's share, the governing row or public legitimacy; then
  * INCOME SHARES 1's reckoner.
  * @template {Rec} T
  * @param {Rec} before the record at the step's start @param {T} after the record the kind returned
+ * @param {Array<[string, string]> | null} [renamed] the step's own renames, where the kind handed any
  * @returns {T}
  */
-export function stepEnd(before, after) {
-  const fed = feedBacks(freshShares(before, freshScore(before, after)));
-  const passed = powerMoved(before, fed) ? withRulerPlaceCut(fed) : fed;
+export function stepEnd(before, after, renamed = null) {
+  // A STEP'S OWN RENAMES (TOWN SECOND 7; the chair's ruling of 19:41 UTC, point 2): `before` is read through them, by the same cascade
+  // the step ran, so an old name in it reads as its new name and a rename alone moves nothing here; a step with no renames reads `before`
+  const was = Array.isArray(renamed) && renamed.length ? throughRenames(before, renamed) : before;
+  const fed = feedBacks(freshShares(was, freshScore(was, after)));
+  const passed = powerMoved(was, fed) ? withRulerPlaceCut(fed) : fed;
   // INCOME SHARES 1's reckoner, its one pure function, is laid here when it exists (the chair's ruling): no call yet.
   return passed;
 }
