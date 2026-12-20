@@ -49,6 +49,7 @@ export { wayOf };
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
 import './makerSharing.css';
@@ -311,14 +312,15 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // THE PAGE'S ACTIONS, HANDED TO THE BOOKMARK (EDIT TABS 6, unit (a)): the one that commits first, the one that leaves last; their
   // words, states and handlers as they stood on the form's own row of presses, which is gone. The handlers are read when pressed.
   const stands = !!auth?.user && !!saveId;
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) the page is read: what is chosen, as words
   const onPrivateNow = choice === 'private';
   const latest = useRef({ press, openAsk, openPreview });
   useLayoutEffect(() => { latest.current = { press, openAsk, openPreview }; });
   const acts = useMemo(() => (stands ? [
-    { id: SHARE_LINE, words: way === 'none' ? W.share : W.update, onAction: () => latest.current.press(), busy, disabled: !onPrivateNow && hideAll === null },
-    ...(way !== 'none' && asking !== 'stop' ? [{ id: STOP_LINE, words: W.stop, onAction: () => latest.current.openAsk('stop'), disabled: busy }] : []),
+    ...(phone ? [] : [{ id: SHARE_LINE, words: way === 'none' ? W.share : W.update, onAction: () => latest.current.press(), busy, disabled: !onPrivateNow && hideAll === null },
+    ...(way !== 'none' && asking !== 'stop' ? [{ id: STOP_LINE, words: W.stop, onAction: () => latest.current.openAsk('stop'), disabled: busy }] : [])]),
     { id: PREVIEW_LINE, words: W.preview, onAction: () => latest.current.openPreview(), busy: previewBusy },
-  ] : null), [stands, way, busy, onPrivateNow, hideAll, asking, previewBusy]);
+  ] : null), [stands, phone, way, busy, onPrivateNow, hideAll, asking, previewBusy]);
   useHandRailActions(acts);
 
   if (!stands) return null;
@@ -358,6 +360,58 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // a group's label keeps the id its group is named by, and carries the group's mark beside it
   const head = (/** @type {string} */ id, /** @type {string} */ words) => ({ id, 'data-lk-mark': words });
   const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
+
+  // PHONE VIEW 1, AT A PHONE'S WIDTH: the page as it reads, each label with what is chosen under it in the values' own words and
+  // every line the form prints beside it; no switch and no field
+  if (phone) {
+    const shown = (/** @type {string} */ html) => (typeof DOMParser === 'undefined' ? '' : (new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '').trim());
+    const value = (/** @type {string|null} */ v) => (v ? <div className="ms-value">{v}</div> : null);
+    return (
+      <div className="ms-form" data-sharing-form="" data-sharing-read="">
+        {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
+        <div className="ms-group">
+          <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
+          {value(onPrivate ? W.private : W.public)}
+          <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
+          {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
+          {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.chronicleLine}</p>}
+          {address && (
+            <div className="ms-address">
+              <span className="ms-address__text" title={address}>{address}</span>
+              <Button variant="ghost" size="sm" className="ms-copy" onClick={copy} aria-label={copied ? W.copied : W.copyLink} title={copied ? W.copied : W.copyLink}>
+                <CopyMark />
+              </Button>
+            </div>
+          )}
+          {address && onPrivate && <p className="ms-hint" data-sharing-link-caption="">{W.linkCaption}</p>}
+        </div>
+        <div className="ms-group">
+          <span className="ms-label" {...head('ms-hide', W.hideAll)}>{W.hideAll}</span>
+          {value(onPrivate || hideAll === true ? W.yes : (hideAll === false ? W.no : null))}
+          {onPrivate && <p className="ms-hint" data-sharing-private-secrets="">{W.privateNoSecrets}</p>}
+          <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
+          <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
+        </div>
+        {hasNarrative && (
+          <div className="ms-group">
+            <span className="ms-label" {...head('ms-narrated', W.narrated)}>{W.narrated}</span>
+            {value(narrated ? W.yes : W.no)}
+            {narratedLine && <p className="ms-hint" data-sharing-narrated-line="">{narratedLine}</p>}
+          </div>
+        )}
+        <div className="ms-field">
+          <span className="ms-label" {...part('title', choice === 'public' ? W.galleryTitle : W.title)}>{choice === 'public' ? W.galleryTitle : W.title}</span>
+          {value(title)}
+        </div>
+        {choice === 'public' && (
+          <>
+            <div className="ms-field"><span className="ms-label" {...part('summary', W.summary)}>{W.summary}</span>{value(summary)}</div>
+            <div className="ms-field"><span className="ms-label" {...part('description', W.description)}>{W.description}</span>{value(shown(description))}</div>
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="ms-form" data-sharing-form="">

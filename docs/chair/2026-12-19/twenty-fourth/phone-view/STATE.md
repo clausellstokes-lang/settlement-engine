@@ -56,26 +56,91 @@ saves to the Library, deletes a town, writes the DM's notes, signs in, is the ac
 town that exists, a town's standing or the Library's order). Leave granted in `OutputContainer.jsx`: one call of the hook and
 one `!phone` on `npcAuthoringAllowed`.
 
-## STEP 2, IN HAND (committed locally, not pushed: its case is red by the STOP below)
-- `src/components/SettlementDetail.jsx`: `phone = useIsMobile(601)`; Edit mode's kit drawn off; the paid editor drawn off
-  (`editMode && !phone`); the hero handed `canEdit && !phone`, `canAuthorNpc && !phone`, no rename.
-- `src/components/OutputContainer.jsx`: the hook's one call and `&& !phone` on `npcAuthoringAllowed` (line 29's import
-  chain carries the hook's import; line 510 carries the call), no other line.
-- `e2e/phone-reads.spec.js`: red on the base (106 changing controls at 390; a roll on the fresh town at 390), green after but
-  for "no tab leaves" (below).
-- FOUND, NOT BUILT: the pin is drawn on no page of the base (the draft hands OutputContainer no `saveId`); the deity panel
-  draws nothing at any width (its door, custom content, is closed). Neither is hidden: nothing to hide.
+## STEP 2, THE SWITCH (the chair's ruling of 06:52 UTC on the STOP of 06:39: WAY A)
+- `src/components/SettlementDetail.jsx`: `phone = useIsMobile(601)` (asks `(max-width: 600px)`, the sheets' own rule); Edit
+  mode's kit drawn off (the existing line that the paid editor uses); the paid editor drawn off (`editMode && !phone`); the
+  hero handed `canEdit && !phone`, `canAuthorNpc && !phone` and no rename. Redraws on a turn or a widening, no reload.
+- `src/components/OutputContainer.jsx`, by the chair's leave: the hook's import appended to the line-29 import chain and
+  `const phone = useIsMobile(601);` with `&& !phone` on `npcAuthoringAllowed` on line 510. No other line.
+- `e2e/phone-reads.spec.js`: the general rule is the hook `[data-town-add]` wherever drawn, any `button.ek-mark`, any
+  `[data-town-page]` or `[data-edit-kit-page]`, and any control whose spoken name starts with a changing word (`CHANGING`).
+  RED on the base: 106 changing controls at 390; a roll ("Regenerate") on a fresh town at 390. GREEN after: none at 390 on
+  any tab; the headings and paragraphs at 390 equal 601's on every tab; at 601 and 1440 the eye, the secret's eye, the quill,
+  the plus and the renaming are drawn; the fresh town's roll drawn at 601 and 1440. PLANT: a `data-town-add` button planted
+  on the Versions page reds it ("Notes / Versions: data-town-add=plant"); taken out, the file's sha256 equal.
+- THE TABS LET OFF AT 390, `LET_OFF_AT_390 = ['Summary / Crisis']`: the case asserts the list equals exactly the tabs absent
+  at 390 and that each prints no word at 601.
+- FOUND, NOT BUILT: the pin is drawn on no page of the base (the draft hands OutputContainer no `saveId`). The deity panel
+  draws nothing at any width (its door, custom content, is closed).
 
-## STOP (06:39 UTC): A PAGE WITH NO WORDS
-On this base the Crisis page of a town with no crisis holds the plus alone (at 601: no word at all). Its tab is listed by the
-plus's own reading (`OutputContainer.jsx:568`, `useAddMarkShown`), so with Edit mode drawn off at 390 the tab leaves. Sent to
-the chair with the two smallest ways.
+## FOR THE MERGER
+- `e2e/phone-reads.spec.js`, the line `export const LET_OFF_AT_390 = ['Summary / Crisis'];`: at the merge with TOWN SECOND 2
+  (which lists the Crisis page for the maker at every width with its one line) it becomes `export const LET_OFF_AT_390 = [];`,
+  in a commit of its own. SIGNED BY THE CHAIR (06:52 UTC on 2026-12-20). The case is red BY DESIGN until then.
+- The general rule is keyed to the hook `data-town-add`: the bookmark's adding actions and the die, when they land, turn the
+  case red at 390 if they are drawn there. The merger proves it by running `e2e/phone-reads.spec.js` on the merged tree.
+- `src/components/OutputContainer.jsx` lines 29 and 510 are this lane's; `NPCsTab.jsx` and `HistoryTab.jsx` are not touched.
+
+## STEP 3, THE PAGES THE SWITCH DOES NOT REACH
+- THE SHARING PAGE (`src/components/gallery/MakerSharing.jsx`): at a phone's width each label with what is chosen under it,
+  in the values' own words (Public or Private; Yes or No; the title, summary and description as typed), every hint line the
+  form prints beside it; no switch, no field, no "New link"; the bookmark's Share, Update and Stop sharing not handed;
+  "Preview as reader" and the copy of the link stay.
+- THE VERSIONS PAGE (`src/components/settlement/VersionsTab.jsx`): no naming of a moment, no snapshot, no revert; the list
+  and Compare stay.
+- THE FORGE PAGE (`src/components/GenerateWizard.jsx`): no Designer mode; the store's designer drawn as the plain Forge page;
+  the pick of a size and the one button stay.
+- THE LIBRARY: `SettlementCard.jsx` (no Edit, no Actions with its moves and its record of destruction, no end of a locked
+  town's share), `BulkActionBar.jsx` (no Add to campaign, no Canonize; Export, Delete, Done stay), `CampaignFolder.jsx` (no
+  rename, no delete of a campaign, no import of notes; the campaign's exports stay), `SettlementsPanel.jsx` (no New campaign).
+- AN ADDING PAGE open at 601 draws the town's own page at 390 (Edit mode drawn off closes it); there is no address of an
+  adding page or of an editor on this base (both are the page's state).
+- CASES: `e2e/phone-reads-pages.spec.js` (13 cases): on the base RED at 390 for the Library, Sharing, Versions, Forge and the
+  adding page (5 red), its twins at 601 and 1440 green (8); after, 13 green. `tests/ui/phoneLibraryBulk.test.jsx` (3): on the
+  base red at 390, green after.
+- THE UNIT CASES that mock a width, 57 files read by name (each imports a changed component or names a roll): 29 red, the SAME
+  29 red by name on the base (`9ba59548`), none new.
+
+## THE CENSUS AGAIN (07:35 UTC): at 820 and 1440 the 24 tabs' trees EQUAL the old census, tab for tab. At 390 they differ by
+the controls not drawn, the Crisis tab let off, and on the Sharing page by the fields' own notes ("Left blank, it takes the
+settlement's name.", "Shown whole on its Gallery card.", "0 / 160", "Shown in its Community tab.", "0 / 4,000") and the
+cover image's label, which go with their fields; every heading and paragraph stands.
+
+## WHAT IS NOT DRAWN AT A PHONE'S WIDTH, FOR THE OWNER'S STRIKING (counts on the sample town at 390)
+| group | count |
+|---|---|
+| the eye ("Hide X", "Show X") | 20 |
+| a secret's eye ("Show N's secret") | 3 |
+| the quill ("Edit X") and the editing page, the person's page | 12 |
+| the plus marks and the adding pages | 4 |
+| the town's renaming ("Edit settlement name") | 1 a tab |
+| the Crisis tab of a town with no crisis (its page held the plus alone; back at the merge) | 1 |
+| the paid editor (Apply an event, Stop Editing, Mark Canon, Reset, Revert to Raw, neighbours, Edit Names) | 0 here |
+| the fresh town's rolls ("Reroll", "Regenerate") | 1 here |
+| Sharing: Public, Private, Yes, No, title, summary, description and its 8 tools, cover image, New link, Share, Stop sharing | 17 here |
+| Versions: Name this moment, Take a snapshot, Revert to this snapshot | 2 here, and one a snapshot |
+| Forge: Designer mode | 1 |
+| Library: a card's Edit and Actions; New campaign; a campaign's Rename and Delete; Import notes; bulk Add to campaign, Canonize | 1 each |
+
+## STOP NOT RAISED, A FINDING SENT (07:38 UTC): AN EDITOR OPEN WHEN THE WINDOW NARROWS
+Measured at 601: "Edit The settlement" opened, words typed, the window narrowed to 390: the editing page STAYS, with the typed
+words (its Save in the bookmark's Actions); widened again, the words stand. Nothing built; sent to the chair with the
+smallest ways.
 
 ## CHOICES MADE, FOR STRIKING
 - The paid maker is the census's maker (the widest set of controls).
+- The end of a locked town's share (`LockedSharePress`, the Library) is not drawn at a phone's width: in doubt by the rule.
+- The Sharing page drops the cover image's label and the fields' own notes with their fields, and prints the description as
+  plain words.
+- A designer asked for by the store at a phone's width draws the plain Forge page; the store's choice is kept and drawn again
+  above a phone's width.
+- The Library's campaign exports and the bulk Export stay (export is of buying, untouched).
 
 ## RESUME PLAN (a successor ON ANOTHER ACCOUNT starts here alone)
 1. Read COMMON (the five files), the start file, AA-9 and every later entry naming PHONE VIEW on the record.
 2. `npm ci`; a dev server `npm run dev -- --mode e2e --port 5173`; a scratch Playwright config outside the tree pointing at
    the container's chromium, traces off.
-3. The chair's ruling of 06:32 UTC (above) and the ruling on the STOP of 06:39 UTC decide what is left; then STEP 2 to 4.
+3. A second dev server of the base on port 5176 from a worktree at `9ba59548` for every red-first run.
+4. LEFT: STEP 4, the pictures (390 by 844, scale 2, old beside new: every tab, the Library, a fresh town with its menu open,
+   the Sharing page, Versions); the pixel crops at 820 and 1440 before and after (equal); the first paint raw and compressed
+   before and after; the chair's word on the open editor.
