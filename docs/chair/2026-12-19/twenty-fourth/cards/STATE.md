@@ -9,7 +9,9 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    `docs/chair/2026-12-19/twenty-fourth/prompts/START-CARDS-1.txt` on the record, and the chair's file
    `CHAIR-HANDOFF-TWENTY-FOURTH.md` from AA-9 on, for every entry that names CARDS. THE CHAIR'S RULING OF 06:56 UTC
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
-2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
+2. CARDS 4 (seated at `72d198f192e0`, GROUP (f) ALONE): SEE "CARDS 4" AT THE FOOT, ITS LAST LINE "NEXT" FIRST: it says which
+   file of the seating word's order is next. What follows in this point is the history before CARDS 4.
+   DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
    of that time) built point 4's three small things, each its own commit, then (b), (c) and the first notice of (d) (see "CARDS 2"
    below), and the chair's word of 07:42 UTC (`9ae35a2f2`). CARDS 2 CLOSED AT ITS CONTEXT LINE. CARDS 3 (seated by the
@@ -689,3 +691,46 @@ one worker, `actionTimeout` 5000; a second one whose testDir is the repository's
 (`setsid nohup npx vite --mode e2e --port 5173`); a one-town picture spec that loads the page with the OLD file in the tree,
 shoots, copies the NEW file in, waits for the page's hot swap and shoots the same clip (always copy the new file back and check
 its sha256 after); PIL to set OLD beside NEW. The clone is unshallowed.
+
+## CARDS 4 (seated by the chair's word of about 10:45 UTC on 2026-12-20, at `72d198f192e0`)
+
+THE SEATING WORD (it governs; filed on the record as the chair files it): GROUP (f) ALONE, in this order, one file a commit,
+style only, not one word: (1) `DossierActionBand.jsx`, `UnaffiliatesSection.jsx`, `DeityAssignmentPanel.jsx`,
+`PipelineRail.jsx`, `AiAnalystPanel.jsx` (2), `InterviewPanel.jsx` (2); (2) `WelcomeCreditCard.jsx`, then the AI error notice
+of `DossierSessionNotices.jsx` (2); (3) the six account files the pin names; (4) the Surveyor's refusal note
+(`surveyorPanelKit.jsx`). Each: red first against the pin, its own case, the file's cases by name, a picture old beside new at
+1440 by 900 (and 390 by 844 for the account's pages), one short message to the chair with the full sha; go on without waiting.
+A dead row, a closed door's row, another lane's row and a pop-up's plate are left. TODAY'S LAST MERGE takes what is pushed and
+read by about 14:00 UTC.
+
+READ WHOLE, AND WHY EACH IS OF GROUP (f) OR LEFT:
+- `DossierActionBand.jsx` (it holds the narrative's buttons, credits, and the buy press, a price): LEFT, DEAD. No page draws
+  the band: the saved page mounts the dossier read-only (`SettlementDossierHero.jsx`, `readOnly`), which skips it
+  (`OutputContainer.jsx`, `!readOnly &&`), and the Create page's band is embedded with its pitch suppressed (`hideHeader`), so
+  it returns null. The M-CARDS walk saw no side bar there. The pin's reason now says dead.
+- `UnaffiliatesSection.jsx` (it prints the covert half a reader's page withholds): LEFT, BEHIND THE REALM'S DOOR. The card draws
+  only for a campaign whose `npcConsequencesEnabled` is lit; every preset declares it false (`simulationRules.js`) and only the
+  map's rules dialog lights it. The pin's reason now says so.
+- `DeityAssignmentPanel.jsx` (it prints the upgrade line toward a purchase): LEFT, BEHIND THE CUSTOM_CONTENT DOOR. With the door
+  closed the panel returns null unless the town already carries a patron or a cult, which no open road sets; its mounts are the
+  Create page's draft and the map's. The pin's reason now says so.
+- `PipelineRail.jsx` (the spine reads the public dossier's served record and names only the exports that page prints): BUILT.
+
+(1) THE SPINE OF "HOW IT WAS MADE", A RECORD: `PipelineRail.jsx`'s `SimulationSpine` loses its white ground, its box and its gold
+side bar and takes the page's own entry form (the kit's hairline above, the kit's `.lk-entry` padding `0.7rem 0 0.75rem`), as
+the chronicle's entry does; its 14 px below kept. One import. Not one word, row or order changed. THE RAIL'S OWN PLATE (the
+`aside`, a ground and a box inside the pop-up) IS THE POP-UP'S AND IS NOT TOUCHED (PAPER 9's).
+- CASES: the pin (the file left the list, red first) and `tests/ui/spineRecordOnPaper.test.jsx` (red first: a side bar); green
+  after. PLANT: the side bar put back reds both; taken out, sha256 equal. The rail's cases by name (`pipelineRailNoTrace`,
+  `createWorkflowRail`, `pipelineRailSpineProse`, `pdfCureRoutes3`, `simulationDrawerPresentation`, `a11yNavigationWiring`,
+  `wizardOutputToolbar`, `deepCraftKillList`, `oneList.walker`, `stepPresentationEngineFence.walker`,
+  `bottomAnchoredChrome.walker`, `paperEdge`, `tests/security/simulationRailReadsThePage` (run only), `contrast`): 195, the same
+  3 red on the base file and on the cure (`deepCraftKillList` borderRadius and boxShadow; `pdfCureRoutes3` "the players'
+  surface is the one that hands the rail a record").
+- WALKED on ONE draft (the Create page, a premium maker by the dev server's mock sign-in, "How it was made" opened), hot swap.
+  The first label's first letter: x 994.1, y 178 old; x 956, y 179.2 new. PICTURE:
+  `pictures/15-spine-record-1440-old-beside-new.png`.
+- CHOICE, FOR STRIKING: the spine's words start at the rail's own edge (old: 15 px in, inside the box), as the chronicle's entry.
+
+NEXT (CARDS 4's order): `AiAnalystPanel.jsx` (2 side bars), `InterviewPanel.jsx` (2); then `WelcomeCreditCard.jsx`, the AI
+error notice of `DossierSessionNotices.jsx`; then the six account files; then `surveyorPanelKit.jsx`'s refusal note.
