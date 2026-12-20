@@ -1,0 +1,338 @@
+{
+ "components/AiAnalystPanel.jsx": {
+  "count": 2,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/ChroniclePanel.jsx": {
+  "count": 2,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/FeedbackWidget.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/InterviewPanel.jsx": {
+  "count": 2,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/PipelineRail.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/PurchaseModal.jsx": {
+  "count": 1,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/TonightSheet.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: SESSION_VIEW_SHOWN"
+ },
+ "components/account/AccountAiKeysSection.jsx": {
+  "count": 1,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/account/AccountAutoReloadPanel.jsx": {
+  "count": 2,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/account/AccountDataPrivacySection.jsx": {
+  "count": 6,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/account/AccountRecoveryQuestionsSection.jsx": {
+  "count": 2,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/account/AccountSeatTransferPanel.jsx": {
+  "count": 1,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/account/AccountShareTakeDown.jsx": {
+  "count": 1,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/admin/AdminClientErrorsPanel.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/auth/authUI.jsx": {
+  "count": 1,
+  "reason": "the sign-in's (geometric by the owner's word)"
+ },
+ "components/compendium/CustomContent.jsx": {
+  "count": 5,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/compendium/DeityEffectPreview.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/compendium/FactionEventBanner.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/compendium/PantheonActivationStrip.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/compendium/ReadOnlyCustomContentList.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/compendium/SupplyChainsManager.jsx": {
+  "count": 3,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/compendium/primitives.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/contentStudio/ArchivedContentLibrary.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/contentStudio/ContentDefinitionHistory.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/contentStudio/ContentInterpretation.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/contentStudio/ContentSampleReceipt.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/contentStudio/customContentLifecycleSupport.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/dossier/CascadePreviewPanel.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/dossier/DossierActionBand.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/dossier/DossierNarrativeBanner.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/dossier/DossierSessionNotices.jsx": {
+  "count": 2,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/dossier/EngineSections.jsx": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/dossier/PendingChangesBar.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/dossier/WelcomeCreditCard.jsx": {
+  "count": 1,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/founders/ChairDrawer.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/founders/ChairPlate.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/gallery/CampaignStatePanel.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: SHARE_CAMPAIGN"
+ },
+ "components/gallery/GalleryModerationPanel.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/gallery/GalleryReportDialog.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/generate/ClerkNote.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/home/HomeSampleDossier.jsx": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/home/RegionWakeReplay.jsx": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/map/AdvanceReport.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/CausalityPopup.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/CauseWalkPanel.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/ChronicleScrollback.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/ChroniclersLetterPanel.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/HeraldAdjudication.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/HeraldBody.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/HeraldHeadline.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/HeraldRemembrance.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/HeraldSection.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/HeraldWanderers.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/LiveWarStatus.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/NpcTrailSection.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/PantheonPanel.jsx": {
+  "count": 3,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/QuickInspector.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/RealmIntrigue.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/RealmLockedGate.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/RelationshipChronicleSection.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/RoadScenePanel.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/RoutesToolbar.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/WarResolveSection.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/WhileYouWereAway.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/map/WorldMapOverlays.jsx": {
+  "count": 1,
+  "reason": "behind a closed door: REALM"
+ },
+ "components/new/NarrativeNote.jsx": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/new/SummaryTab.jsx": {
+  "count": 7,
+  "reason": "dead: no page draws it"
+ },
+ "components/new/SupplyChainsPanel.jsx": {
+  "count": 2,
+  "reason": "behind a closed door: CUSTOM_CONTENT"
+ },
+ "components/new/neighbourComponents.jsx": {
+  "count": 2,
+  "reason": "another lane's: the search's old cards (DossierSearchResults)"
+ },
+ "components/new/npcComponents.jsx": {
+  "count": 3,
+  "reason": "another lane's: the search's old cards (DossierSearchResults)"
+ },
+ "components/new/serviceComponents.jsx": {
+  "count": 1,
+  "reason": "another lane's: the search's old cards (DossierSearchResults)"
+ },
+ "components/new/tabs/InstitutionsTab.jsx": {
+  "count": 1,
+  "reason": "another lane's: the search's old cards (DossierSearchResults)"
+ },
+ "components/new/tabs/MarketPricesSection.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/new/tabs/ResourcesTab.jsx": {
+  "count": 3,
+  "reason": "another lane's: the search's old cards (DossierSearchResults)"
+ },
+ "components/new/tabs/UnaffiliatesSection.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/new/tabs/WhoRunsThisTownPanel.jsx": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/new/tabs/power/PowerStrata.jsx": {
+  "count": 4,
+  "reason": "two dead (ThePowers, TheWeb) and two the search's old cards (FactionRow)"
+ },
+ "components/organic/samples/look/look.css": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/organic/samples/samples.css": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/pricing/PricingMomentCard.jsx": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ },
+ "components/settlement/DeityAssignmentPanel.jsx": {
+  "count": 1,
+  "reason": "live, to build: CARDS step 3 (c) to (e)"
+ },
+ "components/surveyor/surveyorPanelKit.jsx": {
+  "count": 2,
+  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+ },
+ "components/townPages/townPages.css": {
+  "count": 1,
+  "reason": "another lane's: the town editor (TOWN SECOND)"
+ },
+ "styles/organicDevices.css": {
+  "count": 1,
+  "reason": "dead: no page draws it"
+ }
+}

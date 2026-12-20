@@ -9,7 +9,8 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    `docs/chair/2026-12-19/twenty-fourth/prompts/START-CARDS-1.txt` on the record, and the chair's file
    `CHAIR-HANDOFF-TWENTY-FOURTH.md` from AA-9 on, for every entry that names CARDS. THE CHAIR'S RULING OF 06:56 UTC
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
-2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (this push).
+2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
+   point 5, this push). CLOSED AT THE CONTEXT LINE (two thirds) after this push.
 3. NEXT, in the ruling's order, one kind or one page a commit, red first, pictures old beside new where a browser
    reaches it:
    - (b) the questions; (c) the warnings; (d) the notices; (e) the asides and the three records that are not the
@@ -17,8 +18,16 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    - (f) LAST, each file its own commit, style only: the account's pages, `WelcomeCreditCard.jsx`, the AI error notice
      of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`. `PurchaseModal.jsx`: first say whether any road
      reaches it while purchases are closed;
-   - THE PIN (ruling point 5): one case under `tests/design/`, a stored list of every boxed-panel line that remains, by
-     file and count, under its reason, failing on any line not on it. Only shrinks.
+   - EACH CURE IS RED FIRST AGAINST THE PIN: lower the file's count in `tests/design/boxedPanels.base.json` first
+     (the case reds: "shrank" is not yet true, the source still draws it), then cure (green); a file at 0 leaves the
+     list. When a file's reason changes, say so in STATE.
+   - (c) WARNINGS, READ AT CLOSE AND NOT BUILT (each a side bar; the plan: drop the bar and add its width to the left
+     padding so the words keep their place, as STEP 2 kept the outer size; FOR STRIKING):
+     `generate/ClerkNote.jsx:34` (the shared clerk's note: warning or notice; on the Create page and HomeHero, a visitor
+     sees it; a browser reaches it after a refused forge or as "Last forged"), `FeedbackWidget.jsx:175` (also a ground
+     `#FAF8F4`), `gallery/GalleryReportDialog.jsx:187`, `gallery/GalleryModerationPanel.jsx:121` (admin; the same file
+     draws "No open reports." in a dashed box with a ground: list it), `admin/AdminClientErrorsPanel.jsx:93` (admin).
+     States no browser reaches are component cases with the state forced.
    - EDIT MODE IN A BROWSER (ruling point 6): `e2e/edit-mode-verbs-in-the-box.spec.js` enters it through the dev
      server's store seam; walk Edit mode the same way. A state no browser reaches is a component case with the state
      forced, named in STATE as not walked.
@@ -216,3 +225,31 @@ CHOICES, FOR STRIKING:
 - The Sharing page's two questions lose their side bar in the same stroke, since they are drawn by the same piece.
 - The locked share question keeps its own 1rem inset from its wrapper (`LockedShareStop.jsx`, not changed); the
   destruction question stands at the ledger's 12 px, as Delete's.
+
+## THE PIN (ruling point 5; done)
+
+`tests/design/boxedPanels.test.js` with its stored list `tests/design/boxedPanels.base.json`. It scans `src/` with the
+census's own pattern (a left border of 2 to 4 px) and holds, per file, the count and the reason. It fails on a file the
+list does not name, on a count that grew, and on a count that shrank without the list lowered. GREEN 4 of 4 on this
+lane; PLANT: a side bar line put back in `DeleteConfirmation.jsx` reds it (1 of 4); taken out, sha256 equal. It does not
+see a panel drawn by a ground or a full border alone: those are listed in this STATE as pages are touched.
+
+THE LIST AT THIS PUSH, by reason: 126 lines in 84 files.
+
+| reason | lines | files |
+|---|---|---|
+| behind a closed door: REALM | 28 | 23 |
+| behind a closed door: CUSTOM_CONTENT | 22 | 13 |
+| behind a closed door: SHARE_CAMPAIGN | 2 | 1 |
+| behind a closed door: SESSION_VIEW_SHOWN | 2 | 1 |
+| dead (no page draws it; PowerStrata's two of four with them) | 18 | 11 |
+| the sign-in's | 1 | 1 |
+| another lane's: the search's old cards (with PowerStrata's other two) | 12 | 6 |
+| another lane's: the town editor | 1 | 1 |
+| to build last, style only (money, account): step 3 (f) | 19 | 10 |
+| live, to build: steps (c) to (e) | 21 | 18 |
+
+THE CHAIR'S POINT 7 SETTLED: behind closed doors, 54 lines (28, 22, 2, 2). The 43 of M-CARDS was a subtraction over a
+mis-sorted list and is withdrawn. At the base the same pattern matched 129 lines (this seat's own count at seating); this lane took
+out three (DeleteConfirmation, DestroySettlementControl, `.ms-ask`), so 126. The 118 of M-CARDS came from the helper's
+row-by-row reading and is withdrawn with the 43; the list above replaces both.
