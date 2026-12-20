@@ -4,9 +4,79 @@ Seat: EDITOR OUT 1, a builder of the twenty-fourth chair. Base: `1fd415e073a80ff
 tip). Start file: `docs/chair/2026-12-19/twenty-fourth/prompts/START-EDITOR-OUT-1.txt` on the record at `c58bbe48ba`, sha256
 `6d603400...ef44a`, matched.
 
-## WHERE IT STANDS (13:46 UTC, 2026-12-20)
+## WHERE IT STANDS (14:55 UTC, 2026-12-20)
 
-STEP 1, THE MEASURE (M-OUT), is below and sent to the chair. NOTHING IS BUILT. The next step waits for the chair's ruling.
+STEP 1 (M-OUT) pushed at `49665baecd` and RULED by the chair at 14:02 UTC (its message: (g) 1 and 2 as written; S5's button
+LEAVES and does not navigate; every red case re-aimed with a one-line note; none deleted; the merge rule of its point 9).
+STEP 2 (THE REMOVAL) and STEP 3 (THE PICTURES) are BUILT in one commit, below. The lane joins no merge until the owner has heard
+what leaves with no other door and the chair has read the commit whole and named its sha.
+
+## STEP 2, THE REMOVAL (built)
+
+- `src/components/SettlementDetail.jsx`: the stack's block and the read face's wrapper leave; the export sheet and the slip of a
+  printed file's error stand once, unwrapped; the page reads no flag (`const editMode = false`), so the hero is handed false; the
+  stack's imports leave (and REL_HEX, the kit's SectionHead/ClerksWord/Verb, EditVerb, chromeFontSize, which only the stack used).
+  R1 stays. The CSS imports stay. OutputContainer.jsx and the bookmark's files are not touched.
+- `src/components/settlementDetail/useNextActionRailHandlers.js`: `onApplyEvent` and `onEdit` hand nothing (S4, S1).
+- `src/components/dossier/SettlementWorkbench.jsx`: "Edit NPC details" leaves, with the handler and the store read behind it (S5).
+
+THE NEW CASES:
+- `tests/components/editorOut.test.jsx`, 5 cases: the mounted page (store mocked, every stack panel a marker), a premium and a
+  free maker, a draft and a canon town, the store's bit set by force: no panel of the stack, no link, no network, no Edit Names,
+  the export sheet once, the hero handed false; and the handlers hand no S1 or S4, a canon town draws no "Apply an event" / "Apply
+  your first event" at 0 and 3 events. RED ON THE BASE 5 of 5; GREEN 5 of 5. PLANTS: the base's page put back, 4 red (sha256
+  `199c6a7e...ab5c` equal after); the base's handlers put back, 1 red (sha256 `4951e4ac...f0d6` equal after).
+- `e2e/editor-out.spec.js`, 6 cases: the maker's saved town, paid and free, at 1440, 820 and 390, before the bit and with the bit
+  set by force, every tab of every group walked: no switch's words, no stack's words, no composer; then the town marked canon: no
+  event rung. GREEN 6 of 6 in this container (a scratch config pointing at the container's browser, never committed). PLANTS: the
+  base's page and handlers put back, red at "Stop Editing" on the first tab; the base's handlers alone, red at "canon: Apply your
+  first event". Both files' sha256 equal after.
+
+THE REST OF THE PAGE STAYS (measured by a scratch census, base `1fd415e` beside this tree, the same seeded town, fixed clock): the
+census of controls by role and spoken name, of headings and of paragraphs, on every tab, read face: 144 tabs (2 makers x 3 widths x
+24 tabs), 15,816 rows, EQUAL. Crops of every tab's panel at 1440 and 820: 96, EQUAL byte for byte.
+
+THE FIRST PAINT DOES NOT RISE (the entry's static closure, raw, as `tests/build/vendorPdfLazy.test.js` walks it): base 1,326,693,
+this tree 1,325,166 (-1,527), 8 files each. The Library's chunk: 262,250 to 144,815.
+
+THE RE-AIMS (each with the note "the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20"; none deleted,
+skipped or loosened):
+| file | case(s) | old | new |
+|---|---|---|---|
+| `tests/components/lookPanelsEditFace.test.jsx` | 3 | the link, the network, the slip on the edit face | with the bit set by force: no link, no network, no Remove; the slip alone, nothing of the stack |
+| `tests/components/chronicleEditGate.test.js` | 5 | one render site of ChroniclePanel / NetworkEffectsPanel, inside the gate | no component renders either; no gate |
+| `tests/components/provenanceEditGate.test.js` | 3 | one render site of ProvenanceBlock, inside the gate | no component renders it; no gate |
+| `tests/components/libraryDetailNoApplyRegenerate.test.js` | 1 | the edit block opens on the state bar | no edit block, no state bar |
+| `tests/components/narrativeArchivePanel.test.jsx` | 2 | the page lazy-imports and mounts the archive, its wait narrated | neither import nor mount; no silent boundary in its place |
+| `tests/components/settlementWorkbench.test.jsx` | 1 | "Edit NPC details" sets the flag and navigates | no button; the flag never set; "Show in dossier" navigates |
+| `tests/components/settlementWorkbenchMount.test.jsx` | 1 (M4) | the full surface holds "Edit NPC details" | it holds none |
+| `tests/components/workbenchProseEditor.test.jsx` | 1 | premium keeps "Edit NPC details", free loses it | neither is shown it |
+| `tests/components/actionsPanelRelocation.test.jsx` | 1 | a free owner's Edit opens the purchase modal | no tier is handed an Edit; nothing opens the modal |
+| `tests/components/nextActionRailNarrateGate.test.jsx` | 1 | a premium owner keeps narrate and edit | narrate stays; no Edit, no Apply an event |
+| `e2e/edit-mode-verbs-in-the-box.spec.js` | 1 x 2 widths | the bit on: the box's edit verbs in order, Stop Editing leaves | the bit forced: no Stop Editing, Mark Canon, Reset, Revert to Raw, no stack; the strip absent; the chip once |
+| `e2e/town-adding-actions.spec.js` | 1 x 2 widths (its pass with the bit on) | Stop Editing stood first above the adding line | no Stop Editing; the adding line as on the read face |
+Kind 3 is not touched. `lookPanelsPageHead` and `renameConsolidation` stay green as they read (they assert absences).
+CASES THAT NOW HOLD BY ABSENCE ALONE (green, not changed; FOR THE CHAIR): `settlementWorkbenchMount` M1 and
+`settlementWorkbench` "keeps mobile inspection readable..." and the readOnly case each assert "Edit NPC details" is absent, which
+now holds for every viewer; the mobile case still pins the Workbench's note "authoring remains available ... desktop".
+
+RED ON THE BASE TOO (not this lane's; run on a worktree at `1fd415e`, the same names): `tests/components/npcAuthoringScope.test.jsx`
+(16, timeouts), `tests/build/vendorPdfLazy.test.js` (1, the goods roster lacks `townEdit/weightWorking.js`),
+`tests/lint/loadingNarrationRatchet.test.js` (1, 38 silent boundaries against 36: equal on both trees),
+`tests/ui/dossierBarLive.test.jsx` (2), `tests/ui/dossierFrameSwitch.test.jsx` (2), `tests/ui/editModeVerbsInTheBox.test.jsx` (1),
+`tests/ui/powerTabSwitch.test.jsx` (3), `tests/components/settlementWorkbenchMount.test.jsx` M1, M2 (lazy load timing).
+`tests/ui/dossier.smoke.test.jsx` and `tests/ui/settlementdetail.smoke.test.jsx`: green.
+
+## STEP 3, THE PICTURES (`pictures/`, scale 2; old = the base `1fd415e`, new = this tree; the same seeded town, a paid maker)
+
+- `town-1440-old.png` above `town-1440-new.png`, `town-820-old.png` above `town-820-new.png` (each window tall enough for the
+  stack and the first view of the dossier): what left: the settlement's state, "Want table-ready prose?", "Make changes",
+  Provenance, "Link a Neighbouring Settlement", "Edit Names", and the bookmark's "Stop Editing" and "Mark Canon"; the Community tab,
+  which the old editor withheld, stands.
+- `canon-actions-1440-old.png` above `canon-actions-1440-new.png`, `canon-actions-820-old.png` above `canon-actions-820-new.png`
+  (a town marked canon, the bookmark): what left: "Apply your first event"; with nothing else in Actions, the new page draws no
+  Actions at all (at 820 the new picture is the first view, where no row of Actions stands).
+- The bookmark's Actions on the read face, old and new, were byte-equal and are not kept.
 
 ## M-OUT, THE MEASURE
 
@@ -95,7 +165,7 @@ and `tests/components/settlementWorkbench.test.jsx` (it presses "Edit NPC detail
 | `SettlementDossierHero.jsx:107-108`, `PhaseBadge.jsx:92-93,130-132` | "Future changes will be logged as in-world events with timeline entries."; "In canon: changes are logged as in-world events." / "In draft: changes are authorial, no timeline yet." |
 | `compendium/CatalogTabs.jsx:374` | "Renaming an NPC or power propagates to all linked partner records." (a mechanic; leans to the old tools) |
 
-### (g) THE SMALLEST BUILD OF STAGE ONE (proposed; the chair rules)
+### (g) THE SMALLEST BUILD OF STAGE ONE (as proposed; RULED YES at 14:02 UTC, S5 leaves)
 
 1. `src/components/SettlementDetail.jsx`: the `{editMode && (<>...</>)}` stack leaves; the read face's ExportSheet and slip are mounted
    once, unwrapped; the page reads no flag (it hands `editMode={false}` where it handed the flag, so a stale store bit draws nothing of
@@ -112,10 +182,35 @@ not move; the Library chunk shrinks by the stack's static imports.
 
 ## CHOICES MADE, FOR STRIKING
 
-(none yet)
+1. The page keeps a local `const editMode = false` rather than deleting every use of the name: the fewest lines; stage two clears it.
+2. Left in `SettlementDetail.jsx`, now unused (lint warnings, no errors; stage two): the props `saves`, `linking`, `setLinking`,
+   `editNamesOpen`, `setEditNamesOpen`, `handleLink`, `removeNeighbour`; the locals `mobile`, `editingName`, `editDraft`,
+   `renameRefusal`, `network`, `chronicleEntries`, `handleApplyRename`, `handleRegionalImpactApplied`; in the handlers,
+   `enterEditAndComposeEvent` and the `setPurchaseModalOpen` parameter. Removing them reaches `SettlementsPanel.jsx` (the props).
+3. Three cases beyond (e) were re-aimed because they are the switches' own cases (actionsPanelRelocation, nextActionRailNarrateGate,
+   workbenchProseEditor, settlementWorkbenchMount M4), with the narrativeArchivePanel importer guard (kind 1, missed by (e)).
+4. One test title changed with its re-aim in `e2e/edit-mode-verbs-in-the-box.spec.js` (old title kept in its note).
+
+## CHOICES NOT BUILT (the chair's ruling, point 6)
+
+`settlementDetail/SettlementDossierHero.jsx:107-108` ("Future changes will be logged as in-world events with timeline entries.")
+and `settlement/PhaseBadge.jsx:92-93,130-132` stay as they are. No printed word of (f) is changed by this lane.
+
+## STAGE TWO, THE LIST FOR THE CURES AFTERWARDS
+
+(d) above, with choice 2's dead locals and props, the stack's panel files (they stay in the tree, mounted nowhere), and the store's
+`setEditMode` / `toggleEditMode` with the domain behind the composer, the links and the renames.
+
+## SIGNED BY THE SEAT (N-96)
+
+(none: no count, pin or register moved)
 
 ## RESUME PLAN
 
-1. Fetch the record; read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for the ruling on M-OUT that names EDITOR OUT.
-2. If ruled: build step 2 by the ruling, red first, with the plant; then step 3's pictures in `pictures/`.
-3. If no ruling stands: wait for it; build nothing.
+1. The build and the pictures are pushed (the commit after `49665baecd` on this lane). Nothing is owed by the lane but the chair's
+   reading: fetch the record and read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries naming EDITOR OUT.
+2. To re-run: `npx vitest run tests/components/editorOut.test.jsx` and the re-aimed files by name; the browser files through a scratch
+   config pointing at `/opt/pw-browsers/chromium` (never committed). The census and the pictures were scratch scripts (not
+   committed): two dev servers (`npx vite --mode e2e --port 5173` here, `--port 5176` in a worktree at `1fd415e`), the seed 424242,
+   the clock `FIXED_TIME` of `e2e/support/pageProof.js`.
+3. Build nothing further without a ruling. Stage two is not this lane's.

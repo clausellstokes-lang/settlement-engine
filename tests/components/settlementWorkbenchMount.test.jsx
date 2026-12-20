@@ -159,7 +159,9 @@ describe('the entitled readOnly matrix', () => {
     await settled();
 
     expect(screen.getByRole('heading', { name: 'Change Dock' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Edit NPC details' })).toBeTruthy();
+    // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1): old, the full surface held "Edit NPC details";
+    // new, that button left with the old editor for every viewer.
+    expect(screen.queryByRole('button', { name: 'Edit NPC details' })).toBeNull();
     expect(screen.queryByText(/Editing is closed on this view/i)).toBeNull();
   });
 

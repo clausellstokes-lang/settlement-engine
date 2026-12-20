@@ -45,9 +45,12 @@ describe('NextActionRail narrate gating', () => {
     expect(h.onRegenerateAi).toBeUndefined();
   });
 
-  test('a premium owner keeps both narrate AND edit', () => {
+  // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1): old, a premium owner kept
+  // both narrate and edit; new, narrate stays and no way into the old editor is handed (Edit, Apply an event).
+  test('a premium owner keeps narrate, and is handed no way into the old editor', () => {
     const h = handlers({ canEdit: true, canNarrate: true, narrated: false });
     expect(typeof h.onPolishAi).toBe('function');
-    expect(typeof h.onEdit).toBe('function');
+    expect(h.onEdit).toBeUndefined();
+    expect(h.onApplyEvent).toBeUndefined();
   });
 });

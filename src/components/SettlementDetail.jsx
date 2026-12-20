@@ -30,54 +30,30 @@ const SessionMode = lazy(() => import('./session/SessionMode.jsx'));
 // (still absent from the entry static closure — tests/build/vendorPdfLazy.test.js).
 import SettlementDossierHero from './settlementDetail/SettlementDossierHero.jsx';
 import { renameDetailSettlement, npcRenameRefusalLine } from './settlements/helpers.js';
-import ChroniclePanel from './ChroniclePanel.jsx';
-import WhatChangedPanel from './settlement/WhatChangedPanel.jsx';
-// Wave R-2 (atlas A20): the event-keyed pre-event narrative archive, read side.
-// Lazy leaf — its chunk loads only when a narrated/stamped save opens edit mode.
-const NarrativeArchivePanel = lazy(() => import('./settlement/NarrativeArchivePanel.jsx'));
 // (THE WORLD LOCKS — the "What a new roll keeps" box that sat under the regenerate verb
 // in edit mode — were removed by owner order 2026-09-17, with their lazy import.)
 // Campaign-state engine UI — phase, locks, system state, events,
 // timeline, coherence checks. Each is hidden when not relevant
 // (Timeline only shows in canon, CoherencePanel only in draft).
 import PhaseBadge       from './settlement/PhaseBadge.jsx';
-import SystemStateBar   from './settlement/SystemStateBar.jsx';
-import EventComposer    from './settlement/EventComposer.jsx';
-import Timeline         from './settlement/Timeline.jsx';
-import PendingIntentions from './settlement/PendingIntentions.jsx';
-import CoherencePanel   from './settlement/CoherencePanel.jsx';
 // Wave 2 audit components: contextual AI, action rail, provenance,
 // export sheet picker. Each is small and additive — they replace
 // scattered chrome with consistent surfaces in the right rail.
-import ProvenanceBlock  from './settlement/ProvenanceBlock.jsx';
-import AIInlineCard     from './settlement/AIInlineCard.jsx';
 import ExportSheet      from './settlement/ExportSheet.jsx';
 // PDF-export access seam (owner ruling 2026-07-13: free = per-dossier $2.99,
 // premium = unlimited). resolveExportAccess is the same decision BuyThisDossier
 // uses; the saved-view Export button gates on it and hands non-entitled tiers the
 // purchase rung instead of a free export.
 import { resolveExportAccess } from './BuyThisDossier.jsx';
-// Modal that fires after pillar-tier KILL_NPC commits. Reads
-// pendingSuccession off the slice, shows ranked successors, and
-// pre-fills the EventComposer with ASSIGN_NPC_TO_ROLE on selection.
-import SuccessorPrompt  from './settlement/SuccessorPrompt.jsx';
-import RegionalImpactInbox from './region/RegionalImpactInbox.jsx';
 import { triggerPricingMoment } from '../lib/pricingMoments.js';
 import { downloadShareCard, settlementToShareSummary } from '../lib/shareImage.js';
 import { t } from '../copy/index.js';
 import { ConfirmDialog } from './primitives/Dialog.jsx';
-import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
-import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
-import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { REL_HEX } from '../domain/display/relationshipColors.js';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
 import { Surface } from './organic/Manuscript.jsx';
-import { SectionHead, ClerksWord, Verb } from './organic/Devices.jsx';
-import EditVerb from './settlement/EditVerb.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize } from '../design/proseScale.js';
 import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day form, for the bar's "Last updated" (FIXES 6, (BB))
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
 import { EditKitContext } from './editKit/EditKitContext.jsx';
@@ -219,7 +195,8 @@ export default function SettlementDetail({
   // the store so per-tab EditableText components can read it without
   // prop threading. Non-premium users see a greyed-out button that
   // opens the pricing modal on click.
-  const editMode             = useStore(s => s.editMode);
+  // THE OLD PAID EDITOR LEFT THE SITE (EDITOR OUT 1): the page reads no flag; a stale store bit draws nothing of it here.
+  const editMode             = false;
   const toggleEditMode       = useStore(s => s.toggleEditMode);
   const isSettlementEdited   = useStore(s => s.isSettlementEdited);
   const countSettlementEdits = useStore(s => s.countSettlementEdits);
@@ -513,72 +490,9 @@ export default function SettlementDetail({
         </Suspense>
       )}
 
-      {/* Edit-mode chrome — hidden in the read-only View, revealed by "Edit
-          Dossier". State snapshot, AI polish, event composer, next-action rail,
-          provenance, settlement editor, name editing, neighbour links, network
-          effects, and the chronicle live behind this gate so View opens to a
-          clean dossier. */}
-      {editMode && (<>
-      {/* THE OWNER (2026-12-19): "Remove the regenerate button. Because now they have access to direct edit abd can go back
-          to the create page". The button that loaded the saved settings into the create page, and its line, stood here (CURES
-          AFTER 11, C5). */}
-
-      {/* ── Campaign-state engine ─────────────────────────────────────────
-            SystemStateBar shows the four-dimension health snapshot,
-            AIInlineCard prompts for AI polish when not yet narrated,
-            CoherencePanel surfaces structural warnings in draft mode,
-            the Make Changes panel (EventComposer) applies in-world events
-            (writes to the timeline in canon mode; the Roster & Tune
-            correction editor it once hosted was removed — every change
-            goes through the event catalog now), Timeline displays the
-            canon log. */}
-      <SystemStateBar />
-      <AIInlineCard
-        settlement={currentSettlement}
-        onPolish={() => {
-          // The AI slice's actual handler is `requestNarrative(saveId)` —
-          // there's no `runAiLayer` action. Fixed 2026-04 after the audit
-          // verification revealed the dangling reference. The save id
-          // comes from the currently-open detail save record.
-          const live = useStore.getState();
-          const saveId = detail?.saveData?.id || detail?.id;
-          if (typeof live.requestNarrative === 'function' && saveId) {
-            live.requestNarrative(saveId).catch(e => {
-              console.warn('[AIInlineCard] requestNarrative failed:', e);
-            });
-          }
-          // Fire pricing moment on first AI use (cooldowned per-user).
-          triggerPricingMoment('first_ai_use', () => {
-            live.setPurchaseModalOpen?.(true);
-          }, { tier: live.auth?.tier });
-        }}
-      />
-      <CoherencePanel />
-      <EventComposer />
-      <PendingIntentions />
-      <Timeline />
-      <RegionalImpactInbox
-        saveId={detail?.saveData?.id || detail?.id}
-        onApplied={handleRegionalImpactApplied}
-      />
-
-      {/* Provenance block. The "Next best action" rail was removed: its
-          Canonize / Polish with AI / Export actions are now in the always-
-          visible dossier header, so the rail was pure duplication. */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12, marginBottom: 12 }}>
-        <ProvenanceBlock save={detail.saveData || detail} />
-      </div>
-
-      {/* Successor prompt — modal that appears after a pillar-tier
-          KILL_NPC commits. Reads `pendingSuccession` off the slice;
-          self-hides when the user dismisses or applies. The pendingState
-          is set inside applyEvent() in the slice, so the modal mounts
-          here at the dossier level rather than at App-root. */}
-      <SuccessorPrompt />
-
-      {/* Export variant picker — opened by the Export Dossier button in the
-          header. Closed by Cancel or successful export. PDF always; the
-          Foundry VTT module format appears behind the foundryExport flag. */}
+      {/* THE OLD PAID EDITOR LEFT THE SITE (the owner's order of 13:18 UTC on 2026-12-20, "Remove the old paid editor"; EDITOR OUT 1,
+          the chair's ruling of 14:02 UTC): its stack, which stood here while the store's `editMode` was on, is mounted no more. What
+          the page mounted in both faces stands once: the export's sheet and the slip of a printed file's error (part 2.11). */}
       <ExportSheet
         open={exportSheetOpen}
         exporting={exporting}
@@ -586,116 +500,10 @@ export default function SettlementDetail({
         onExport={handlePdfExport}
         onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
       />
-      {/* The slip of a printed file's error (LOOK PANELS B 2, part 2.11): a line in the rubric ink on a page of the kit, no
-          box; pinned in tests/components/lookPanelsEditFace.test.jsx. */}
       {pdfError && (
         <Surface className="lk-page lk-edit-panel">
           <p className="lk-edit-alert">{pdfError}</p>
         </Surface>
-      )}
-
-      {/* Neighbour links — moved out of the always-visible header into its own
-          card here, under Edit Dossier. The toggle reveals the linking picker;
-          the network list below shows existing links. THE NEW LOOK (LOOK PANELS B 1, part 2): each a page of the kit,
-          the toggle a verb of the kit carrying its state word, the network its section head and one ruled line a
-          neighbour (its name, its relationship as the clerk's word, "Remove", its spoken name "Remove link" kept, T-42
-          point 4 (c)); no box, no icon. Pinned in
-          tests/components/lookPanelsEditFace.test.jsx. */}
-      <Surface className="lk-page lk-edit-panel">
-        <p className="lk-edit-toggle">
-          <Verb onAction={()=>setLinking(v=>!v)} pressed={linking} id="edit-link-neighbour">
-            Link a Neighbouring Settlement <span className="lk-edit-hint">{linking?'Cancel':'Connect to another saved settlement'}</span>
-          </Verb>
-        </p>
-        {linking&&<LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/>}
-      </Surface>
-
-      {network.length>0&&!linking&&<Surface className="lk-page lk-edit-panel">
-        <SectionHead>{`Neighbour Network (${network.length})`}</SectionHead>
-        <ul className="lk-edit-rows">
-          {network.map((n,i)=>{
-            const rel=(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ');
-            return<li key={i} className="lk-edit-row">
-              <span className="lk-edit-row__name">{n.name}</span>
-              <ClerksWord>{rel}</ClerksWord>
-              <EditVerb label="Remove link" onAction={()=>removeNeighbour(i)}>Remove</EditVerb>
-            </li>;
-          })}
-        </ul>
-      </Surface>}
-
-      {/* ── Network Effects (cascading modifiers) ─────────────────────────── */}
-      {detail?.saveData?.id && <NetworkEffectsPanel settlementId={detail.saveData.id} saves={saves} relColors={REL_HEX} />}
-
-      {/* The Settlement Editor (catalog roster + Tune priorities) now lives
-          inside the Make Changes panel above, embedded below the change form.
-          It is no longer a separate panel — institution add/remove is owned by
-          that panel's ADD_INSTITUTION / REMOVE_INSTITUTION events. */}
-
-      {/* ── Full settlement output ──────────────────────────────────────────── */}
-      {/* ── Edit Names ─────────────────────────────────────────────────────── */}
-      <SettlementDetailEditNames
-        settlement={currentSettlement}
-        aiData={liveSaveEntry?.aiData}
-        editNamesOpen={editNamesOpen}
-        setEditNamesOpen={setEditNamesOpen}
-        editingName={editingName}
-        setEditingName={setEditingName}
-        editDraft={editDraft}
-        setEditDraft={setEditDraft}
-        isCanonLocked={isCanonLocked}
-        handleApplyRename={handleApplyRename}
-        renameRefusal={renameRefusal}
-      />
-
-      {/* ── What changed & why: the erratum-slip read of the last world move.
-             Self-gates to null unless the settlement carries a population arc or
-             a prior causal snapshot, so a fresh/never-advanced town shows nothing
-             extra. Sits above the Chronicle annals (the correction slip precedes
-             the log). ── */}
-      <WhatChangedPanel settlement={currentSettlement} />
-
-      {/* ── Chronicle: collapsible history log, only surfaced when a save has entries ── */}
-      {saveId && Array.isArray(chronicleEntries) && chronicleEntries.length > 0 && (
-        <ChroniclePanel entries={chronicleEntries} />
-      )}
-
-      {/* ── Narrative Archive (Wave R-2, atlas A20): the event-keyed stamps of the
-             narrative that stood BEFORE each canon event — the read side of the
-             archive both canon writers fill. Mount condition mirrors the writers'
-             own gate (the save carries a settlement narrative), plus any save
-             already holding stamps, so the honest empty state is reachable the
-             moment stamps become possible. ── */}
-      {saveId && (liveSaveEntry?.aiData?.aiSettlement
-        || (Array.isArray(liveSaveEntry?.aiData?.eventNarrativeSnapshots) && liveSaveEntry.aiData.eventNarrativeSnapshots.length > 0)) && (
-        <Suspense fallback={<span role="status">Opening the narrative archive…</span>}>
-          <NarrativeArchivePanel save={liveSaveEntry} />
-        </Suspense>
-      )}
-      </>)}
-
-      {!editMode && (
-        <>
-          <ExportSheet
-            open={exportSheetOpen}
-            exporting={exporting}
-            onClose={() => setExportSheetOpen(false)}
-            onExport={handlePdfExport}
-            onExportFoundry={foundryEnabled ? handleFoundryExport : undefined}
-          />
-          {/* The same slip on the read face (part 2.11). */}
-          {pdfError && (
-            <Surface className="lk-page lk-edit-panel">
-              <p className="lk-edit-alert">{pdfError}</p>
-            </Surface>
-          )}
-          {/* SystemStateBar (the raw "Settlement State" engine snapshot),
-              the Provenance card (seed / timestamps / campaign link), the
-              Narrative Chronicles log, and the Network Effects panel are
-              edit-only — they render inside the editMode block above. View
-              mode opens to the polished dossier (OutputContainer) with no
-              raw state or bookkeeping. */}
-        </>
       )}
 
       {/* The dossier body + the phase-aware NextActionRail two-column dossier hero
