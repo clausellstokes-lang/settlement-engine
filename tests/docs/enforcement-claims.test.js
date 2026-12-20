@@ -60,6 +60,11 @@ const EXEMPT_DOCS = Object.freeze({
   'CODEBASE_REVIEW.md': 'historical point-in-time review snapshot (quotes claims as findings)',
   'docs/COMPREHENSIVE_REVIEW_2026-07-13.md': 'historical review snapshot (quotes claims as findings)',
   'docs/COMPREHENSIVE_REVIEW_2026-07-15.md': 'historical review snapshot (quotes claims as findings)',
+  'docs/chair/2026-12-05/sixteenth/doors/STATE.md': "a closed seat's record: it quotes a result or a rule and asserts no current state (the twenty-fourth chair's ruling of 2026-12-20)",
+  'docs/chair/2026-12-08/seventeenth/words-build/parts/ABOUT.md': "a closed seat's record: it quotes a result or a rule and asserts no current state (the twenty-fourth chair's ruling of 2026-12-20)",
+  'docs/chair/2026-12-08/seventeenth/words-build/parts/T31.md': "a closed seat's record: it quotes a result or a rule and asserts no current state (the twenty-fourth chair's ruling of 2026-12-20)",
+  'docs/chair/2026-12-13/nineteenth/plain-rest/OLD-NEW.md': "a closed seat's record: it quotes a result or a rule and asserts no current state (the twenty-fourth chair's ruling of 2026-12-20)",
+  'docs/chair/2026-12-14/twentieth/strict/H/TABLE.md': "a closed seat's record: it quotes a result or a rule and asserts no current state (the twenty-fourth chair's ruling of 2026-12-20)",
 });
 
 function walkMd(dir, out = []) {

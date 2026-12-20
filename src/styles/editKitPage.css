@@ -51,8 +51,12 @@
 .ek-field__back { position: absolute; right: -3rem; bottom: 0; }
 
 /* ON A PHONE: the tools in two rows, no room for options, the circle arrow inside the column at the hairline's end. */
-@container lkpage (max-width: 40rem) {
+/* The state line's 12 px is the phone's floor alone: it is keyed to the window (a phone), not to the column, so the desk and
+   the tablet keep the line at the 14 px of the sheet's own rule above (CURES AFTER 19, R2). */
+@media (max-width: 40rem) {
   .ek-page__state { font-size: 0.75rem; }
+}
+@container lkpage (max-width: 40rem) {
   .ek-tools__set { padding-right: 0; border-right: 0; flex-basis: 100%; }
   .ek-tools__look { flex-wrap: wrap; row-gap: 0.25rem; }
   .ek-page__body { grid-template-columns: minmax(0, 1fr); }

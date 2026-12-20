@@ -21,6 +21,7 @@ import { computeFinishedGoodsDemand } from '../../generators/economy/finishedGoo
 import { exactGoodId } from '../region/goodsCatalog.js';
 import { goodsHeldByFoodRecord, ownFoodGoodsHeldByFoodRecord } from '../foodSurplus.js';
 import { ALL_CATALOG_NAMES } from '../institutions/institutionCategory.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** The needs and the resources, indexed by a key read at run time. */
 const NEEDS = /** @type {Record<string, { label?: string, chains?: Array<Record<string, any>> }>} */ (/** @type {unknown} */ (SUPPLY_CHAIN_NEEDS));
@@ -98,7 +99,7 @@ export function goodsUniverse() {
  */
 export function exportWriterInputs(town) {
   const config = (town && typeof town.config === 'object' && town.config) || {};
-  const institutions = Array.isArray(town?.institutions) ? town.institutions : [];
+  const institutions = liveInstitutions(town); // a ruined house does not count (CURES AFTER 20, R6)
   const tradeRoute = String(config.tradeRouteAccess || 'road');
   const { nearbyResources, depletedResources } = resolveNativeEconomicInputs(config, institutions);
   const eco = (town && typeof town.economicState === 'object' && town.economicState) || {};

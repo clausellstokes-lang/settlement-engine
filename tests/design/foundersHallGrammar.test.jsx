@@ -38,6 +38,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import FoundersHallPage from '../../src/components/founders/FoundersHallPage.jsx';
 import * as hall from '../../src/lib/foundersHall.js';
+import { DEALT } from '../../src/lib/blotDeal.js';
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -79,9 +80,24 @@ function wordsOutsideDevices(root) {
 const isRingBand = (el) => el.matches('.sg-roll > li')
   && /^border-left: 3px solid rgb\(\d+, \d+, \d+\);$/.test(el.getAttribute('style'));
 
+// RE-AIMED (CURES AFTER 19, R1; the owner's word of 2026-12-19, "every ink blot wears its own outline", and the chair's ruling AA-4
+// point 11 (b)): an ink blot (a control `blotDeal.js` deals: `DEALT`) carries its own outline as two inline custom properties,
+// `--blot-own-calm` and `--blot-own-tight` (`src/lib/blotDeal.js` writes them; `src/styles/blot.css` reads them). On an ink blot
+// those two properties, and nothing else, pass as an inline style; every other inline style on the page's own elements, an ink
+// blot's included, stays red. The case is not weakened: a positive control below plants one other property on the same link.
+const BLOT_OWN_OUTLINE = Object.freeze(['--blot-own-calm', '--blot-own-tight']);
+
+/** What an element carries as an inline style beyond what it is allowed: on an ink blot, its own outline's two properties pass. */
+function strayStyle(el) {
+  const names = [...el.style];
+  const strays = el.matches(DEALT) ? names.filter((n) => !BLOT_OWN_OUTLINE.includes(n)) : names;
+  return strays;
+}
+
 function styledElements(root) {
   return [root, ...root.querySelectorAll('*')]
     .filter((el) => el.getAttribute('style') && !el.closest('.sf-btn') && !el.matches('.sg-head > img') && !isRingBand(el))
+    .filter((el) => strayStyle(el).length > 0 || !el.style.length)
     .map((el) => `${el.tagName.toLowerCase()}[style="${el.getAttribute('style')}"]`);
 }
 
@@ -123,6 +139,19 @@ describe.each([
     const root = container.querySelector('.sg');
     expect(root.textContent.length).toBeGreaterThan(300);
     expect(wordsOutsideDevices(root)).toEqual([]);
+    expect(styledElements(root)).toEqual([]);
+  });
+
+  test('(c) positive control: an ink blot\'s own outline passes, any other inline style on the same link turns the case red', async () => {
+    const { container } = await renderHall(answer);
+    const root = container.querySelector('.sg');
+    const link = [...root.querySelectorAll('a')].find((a) => a.matches(DEALT));
+    expect(link, 'the page has an ink blot link of its own').toBeTruthy();
+    expect(link.style.getPropertyValue('--blot-own-calm'), 'the blot wears its own outline').not.toBe('');
+    expect(styledElements(root)).toEqual([]);
+    link.style.setProperty('color', 'red'); // the plant
+    expect(styledElements(root).length).toBe(1);
+    link.style.removeProperty('color'); // taken out
     expect(styledElements(root)).toEqual([]);
   });
 

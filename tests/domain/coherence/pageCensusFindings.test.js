@@ -67,11 +67,13 @@ const PLANTS = {
   P14: { views: { 'Systems/Economics': ['The urban food supply depends on the carts.'] }, record: { tier: 'hamlet' } },
   P16three: { views: { 'Systems/Power': ['The ruling three of Brindle', 'Head · the Elder', 'Second · the Priest'] } },
   P16powers: { views: { 'Systems/Power': ['The Powers (3)', 'The Powers (5)'] } },
-  P17: { views: { 'Systems/Economics': ['Produced locally', 'Grain, Mill access'] } },
+  // CURES AFTER 20, P17 (the finding went blind when the roll printed each good on a line of its own): the plant as the page renders it
+  P17: { views: { 'Systems/Economics': ['Exports', 'Wool', 'Produced locally', 'Grain', 'Mill access', 'Food security', 'lbs/day'] } },
   P18: { views: { 'World/NPCs': ['Brother Anselm, Temple (1-3)'] } },
   P19: { views: { 'World/History': ['Tannery operating on stockpiles only: 2 inputs missing (hides, bark)'] } },
   P20: { views: { 'Systems/Defense': ['Under siege the outlying fields are lost first.'] }, record: { economicState: { foodSecurity: { hasSiege: false } } } },
-  NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defense', 'Fortress'] } },
+  // CURES AFTER 20, R4: the plant as the page renders it (the Overview's status row is one line, the label with its colon and the verdict: "Defense:Fortress")
+  NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defense:Fortress'] } },
   NEW2: { views: { 'Systems/Defense': [NO_ARCANE], 'Systems/Economics': [MAGIC] } },
   // R24-A1 (CLOSE-7): H7, the pool's own words, beside a priest who heals on the live roster
   NOHEAL: { views: { 'World/Daily Life': [NO_HEALER_H7] }, record: { institutions: [{ name: 'Priest (resident)' }], availableServices: { healing: [{ name: 'Healing', desc: '', institution: 'Priest (resident)' }] } } },
@@ -112,6 +114,22 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     expect(pageCensusFindings({ tier: 'town', npcs: [OFFICIAL] }, { 'Systems/Defense': RING })).toEqual([]);
     // row 6 re-read: the Imports line printing only what trade brings reads nothing beside the same need
     expect(pageCensusFindings({ tier: 'town', ...NEEDS_CLAY }, { 'Systems/Economics': ['Imports', 'Iron'] })).toEqual([]);
+    // NEW1 (CURES AFTER 20, R4), positive control: either spelling of the label, as the page renders the row, reds; a verdict that agrees with the head, or a head that says nothing of defence, reads nothing
+    const ov = (/** @type {string} */ head, /** @type {string} */ row) => ({ 'Summary/Overview': ['Brindle', head, row] });
+    for (const label of ['Defense', 'Defence']) {
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · underdefended', `${label}:Fortress`)).map((f) => f.row), label).toEqual(['NEW1']);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Vulnerable`)).map((f) => f.row), label).toEqual(['NEW1']);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · underdefended', `${label}:Vulnerable`)), label).toEqual([]);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Fortress`)), label).toEqual([]);
+      expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · a quiet place', `${label}:Fortress`)), label).toEqual([]);
+    }
+    // P17 (CURES AFTER 20), positive control: the roll's goods stand one to a line; a service far down the list reds, a list of goods reads nothing,
+    // and a service in the roll BEFORE it (Exports) or the line after its end (Food security) is not read as produced here
+    const prod = (/** @type {string[]} */ ...lines) => ({ 'Systems/Economics': ['Exports', ...lines] });
+    expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Education (basic)', 'Honey', 'Religious services', 'Food security')).map((f) => f.row)).toEqual(['P17']);
+    expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Grain', 'Honey', 'Iron', 'Food security')).map((f) => f.row)).toEqual([]);
+    expect(pageCensusFindings({ tier: 'town' }, { 'Systems/Economics': ['Exports', 'Religious services', 'Produced locally', 'Grain', 'Honey', 'Food security'] }).map((f) => f.row)).toEqual([]);
+    expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Grain', 'Honey', 'Food security', 'Religious services')).map((f) => f.row)).toEqual([]);
     for (const [row, views] of Object.entries(halves)) expect({ row, found: pageCensusFindings({ tier: 'town' }, views) }).toEqual({ row, found: [] });
     expect(pageCensusFindings({ tier: 'town' }, PLANTS.P14.views)).toEqual([]);
     // R24-A1: beside a birth alone, a rite, or care only by "Access to", no one here tends the sick: the line reads nothing
