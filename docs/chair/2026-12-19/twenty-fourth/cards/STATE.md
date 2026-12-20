@@ -16,9 +16,9 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    chair's word of 08:49 UTC on 2026-12-20; see "CARDS 3" at the foot) made the notice's padding correction first. NEXT is
    the rest of (d). CARDS 3 BUILT (d) and (e) and SENT THE EDIT-MODE WALK WITH THE POP-UPS' MEASURE (see "CARDS 3" at the foot,
    its last section "THE MEASURE"); IT ENDED ITS TURN FOR THE CHAIR'S RULING. NEXT, IN ORDER, FOR A SUCCESSOR ALONE:
-   (0) THE CHAIR'S RULING ON THE MEASURE (by message, 10:31 UTC; it binds first; copied under "THE RULING OF 10:31" at the
-   foot): BUILD THE EVENT COMPOSER'S CARD FIRST (`EventComposer.jsx`, "Make changes"), then group (f); the pop-ups are PAPER
-   9's, NOT OURS (the files named there are not touched); the purchase pop-up's openers are left;
+   (0) THE CHAIR'S RULING ON THE MEASURE (by message, 10:31 UTC; copied under "THE RULING OF 10:31" at the foot): the event
+   composer is DONE (`f0c550e2e`); the pop-ups are PAPER 9's, NOT OURS (the files named there are not touched); the purchase
+   pop-up's openers are left. CARDS 3 CLOSED AT ITS CONTEXT LINE (see "CARDS 3 CLOSE"). NEXT FOR A SUCCESSOR: GROUP (f) ALONE;
    (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-13 that name CARDS; (2) DONE: THE FIRST PART `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` IS MERGED (AA-13 point 3 (f);
    see "THE FIRST PART MERGED" at the foot): every word written from here is spelt the British way; (3) (f) LAST, each file its own commit, style only, no word, price, plan's
    name, condition or handler changed, each full sha said to the chair: the account's pages, `WelcomeCreditCard.jsx`, the AI
@@ -671,3 +671,21 @@ chair all the same.
 - CHOICE, FOR STRIKING: the composer takes the panels' own padding (old: 8 px inside a box), so its words start at the
   panels' edge.
 - NEXT: group (f), the RESUME PLAN's (0) and (3).
+
+## CARDS 3 CLOSE
+
+CARDS 3 CLOSED AT ITS CONTEXT LINE. BUILT, each pushed: the one-pixel correction `e6b7dc7b0`; (d) the chronicle's trigger
+line `c06bc0677`, the frozen line `e64a1c4f9` (group (f) by the rule; read whole by the chair), the unsaved notice's hairline
+at its foot `a7d637867`; (e) the narrative's aside `4956e37b6`, the crier's line `9a47fef33`, the chronicle's entry
+`452808900`; the measure `870df0136`; the first part merged `9ccd21dff`; pictures 8 to 10 retaken `161a50e84`; a test's title
+`4e17ffd06`; the event composer `f0c550e2e`. NOT BUILT: GROUP (f), the RESUME PLAN's point 2 (3), ten files, each a commit of
+its own, style only, not one word, each full sha named to the chair as pushed: the account's pages, `WelcomeCreditCard.jsx`,
+the AI error notice of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`, `AiAnalystPanel.jsx` (2 side bars),
+`InterviewPanel.jsx` (2), `PipelineRail.jsx` (the spine), `UnaffiliatesSection.jsx` (the card), `DossierActionBand.jsx`,
+`DeityAssignmentPanel.jsx`. A group (f) file that is itself a pop-up's plate is left and named to the chair. THE LAST MERGE OF
+TODAY takes what is pushed and read by about 14:00 UTC.
+TOOLS (scratch, lost with the container; rebuilt in minutes): a Playwright config at `/opt/pw-browsers/chromium`, traces off,
+one worker, `actionTimeout` 5000; a second one whose testDir is the repository's `e2e/`; a dev server started detached
+(`setsid nohup npx vite --mode e2e --port 5173`); a one-town picture spec that loads the page with the OLD file in the tree,
+shoots, copies the NEW file in, waits for the page's hot swap and shoots the same clip (always copy the new file back and check
+its sha256 after); PIL to set OLD beside NEW. The clone is unshallowed.
