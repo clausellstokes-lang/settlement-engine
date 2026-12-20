@@ -11,11 +11,10 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
 2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
-   of that time) built point 4's three small things, each its own commit, then (b) and (c) (see "CARDS 2" below). NEXT is point 3 (d), the
-   notices; CARDS 2 passed two thirds of its line at (c)'s push and wrote this plan current there.
-   NEXT IN FULL, for a successor alone: (d) NOTICES, one commit, form "one line in the second ink under the kit's
-   hairline": `PendingChangesBar.jsx:179` (Edit mode's "N unsaved changes" bar: an amber ground, a full amber border and a
-   side bar; role status), `DossierActionBand.jsx:61` and `DossierNarrativeBanner.jsx:46` (violet side bars), `ChroniclePanel.jsx:219`
+   of that time) built point 4's three small things, each its own commit, then (b), (c) and the first notice of (d) (see "CARDS 2"
+   below). CARDS 2 CLOSED AT ITS CONTEXT LINE after (d)'s first notice (`968d89e14`). NEXT is the rest of (d).
+   NEXT IN FULL, for a successor alone: (d) NOTICES, form "one line in the second ink under the kit's hairline"
+   (DONE: `PendingChangesBar.jsx`, `968d89e14`, the pattern to follow); LEFT: `DossierActionBand.jsx:61` and `DossierNarrativeBanner.jsx:46` (violet side bars), `ChroniclePanel.jsx:219`
    (a ground, a border, a side bar), `MarketPricesSection.jsx:106`, `DeityAssignmentPanel.jsx:72` (read each whole first; if one
    reads as an aside or a record, move it to (e) and say so), and the Library row's "Frozen" line (`SettlementCard.jsx`, a
    gold ground; listed at (a)); then (e) asides (`AiAnalystPanel` 2, `InterviewPanel` 2, `ChairDrawer`, `ChairPlate`: the kit's
@@ -354,3 +353,31 @@ STEP 3 (c), THE WARNINGS (done, `181fd1193`):
   "No open reports." (a dashed box with a ground: a notice, admin) and its report entries (a red border and a ground:
   records, admin).
 - THE PIN NOW: live, to build: 15 lines in 12 files.
+
+STEP 3 (d), THE NOTICES, FIRST (done, `968d89e14`):
+- `PendingChangesBar.jsx` (Edit mode's "N unsaved change(s)", role status): its amber ground, amber box and side bar go;
+  the kit's hairline (`OINK.hairline`) above; the old border's and bar's width join the padding (16 px at the left), so
+  the words keep their place; its lead moves from the amber `#D08020` to the second ink (`SECOND`), as the notice's form
+  rules (the amber read below the text floor on the bare paper). Words, role, live region, actions, order unchanged.
+- CASES: the pin (red first) and `tests/ui/pendingNoticeOnPaper.test.jsx` (red first, a ground; STATE FORCED); PLANT: a
+  side bar put back reds both; taken out, sha256 equal. Places' cases by name (`workbenchProseEditor`,
+  `settlementWorkbenchMount`, `npcLifecycleControls`, `factionLockCoupShield`, `dossierMobileGate`,
+  `pendingChangesBarRefusal`, `pendingChangesBarScope`, `settlementWorkbench`, `workbenchFactionRename`,
+  `pendingEditSingleRevert`, `deepCraftKillList`, `boxedPanels`): red only `deepCraftKillList` borderRadius and boxShadow,
+  as on the base. (`settlementWorkbenchMount` "M1", red at (b) on the base and the lane alike, passed in this run: it
+  appears to depend on time; named, not cured.)
+- SIGNED BY THE SEAT (N-96): `tests/design/deepCraftKillList.test.js` `tintedCallouts` 129 -> 127, the two lines of the
+  amber ground and its constant; the ratchet demands the lower ceiling.
+- WALKED by the store seam. PICTURE: `pictures/8-pending-notice-1440-old-beside-new.png` (two forged towns).
+- CHOICE, FOR STRIKING: the lead takes the second ink, not the amber.
+- THE PIN NOW: live, to build: 14 lines in 11 files.
+
+## CARDS 2 CLOSE
+
+CARDS 2 CLOSED at its context line. BUILT: the three small things (i) `2ebccbd08`, (ii) `8e21be859`, (iii) `74f7ce016`;
+(b) `acb508749`; (c) `181fd1193`; (d) first notice `968d89e14`. NOT BUILT: the rest of (d), (e), the edit-mode walk, (f):
+the RESUME PLAN's point 2 gives them in order. FOR THE MERGER, added by CARDS 2: `tests/design/deepCraftKillList.test.js`
+one ceiling line again (tintedCallouts); `src/components/generate/ClerkNote.jsx` and `FeedbackWidget.jsx` style lines.
+TOOLS (scratch, lost with the container): a Playwright config at `/opt/pw-browsers/chromium`, traces off, one worker; picture
+scripts that seed saves or forge and save a town (auth by `settlement_mock_auth`), enter Edit mode by the store seam,
+shoot at scale 2, and set OLD beside NEW with PIL.
