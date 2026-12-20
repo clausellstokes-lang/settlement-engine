@@ -35,3 +35,12 @@ by itself; the next chair rules on each step.
    search is touched. THE TOWN MERGE is tried and read by the chair (AA-3 points 6 to 9) and is named to the merger
    when merge 21 is pushed. TWO REDS of merge 20 wait for the list to fix afterwards (AA-3 point 5).
 
+9. AT AA-4 (written 01:17 UTC on 2026-12-20): THE OWNER'S WORD ON THE MODELS is ruled in AA-4 point 2: read it before
+   a seat is opened; which seat runs on which model is in the chair's private files alone. Five builders are seated:
+   FIFTH JOIN 19 (merge 21 in its security run, NOT PUSHED at this writing), PAPER 8 (waits for merge 21's sha),
+   SPELLING 2 (its held lines read and standing, AA-4 point 8), FIXES 6 (with (BK4), AA-4 point 5) and SEARCH 1
+   (pushes 1 and 2 read and standing; push 3 in the making, AA-4 points 7 and 9). THE OWNER HAS SEEN MERGE 21 old
+   beside new from the chair's own build of its trial (AA-4 point 6): check the pushed tree against the trial before
+   saying more of those pictures. THE LIST TO FIX AFTERWARDS and its next seat's order stand in AA-4 points 10 and 11.
+   AA-3 point 11 holds one wrong reference, corrected in AA-4 point 10.
+

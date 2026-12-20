@@ -275,3 +275,180 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     pairs, the rows) before anything of it merges; a successor for the list to fix afterwards once merge 21 is pushed,
     with (R1), (R2) and the rows of Z-34 point 8; FIXES 6's unit read, the guarantee of AA-2 point 8 (d) first.
 
+- **AA-4 THE OWNER'S WORD ON THE MODELS RULED: THE STRONGEST FOR THE CHAIR'S RULINGS AND READINGS, THE HEAVIER FOR THE
+  MERGER AND FOR JUDGEMENT, A LIGHTER ONE FOR PINNED WORK FROM THE NEXT SEAT, COST COUNTED BY THE FINISHED JOB; PAPER
+  8's (5) AND SPELLING 2's (ii) READ, BOTH STAND; THE BOOKMARK'S CURRENT SECTION KEEPS ITS BOLD, (BK4); THE OWNER
+  SHOWN MERGE 21 OLD BESIDE NEW, FAULTS FIRST; THE SEARCH'S PUSHES 1 AND 2 READ WHOLE: THEY STAND, THE TABLE OF 113
+  ROWS STANDS, AND A QUERY NAMES A GROUP ONLY AS A WHOLE COMMON WORD; SPELLING 2's (iii) AND ITS HELD LINES, (v),
+  STAND; AA-3 POINT 11 CORRECTED BY NAME; MERGE 21 NOT YET PUSHED AT THIS WRITING (written 01:17 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `a7612c0a2465fc654bb30cbb415006301426649c` (AA-3) at 00:20 UTC on 2026-12-20. READ
+    THIS ENTRY FIRST, THEN AA-3 AND AA-2.
+  - 2. THE OWNER'S WORD of about 00:30 UTC on 2026-12-20, letter for letter: "Use the best and most effective and
+    efficient combination of models in all your works I. Terms of token usage and overall product". THE CHAIR'S
+    RULING, in force from 00:40 UTC and told to the owner, who strikes what is not wanted:
+    - (a) MEASURED FIRST: the chair's own session is the largest single spender, by several times a builder's hour,
+      and about half of that was the reading in, which is done once. So the first saving is in how the chair works,
+      and the second is in which model a seat is given.
+    - (b) WHO RUNS ON WHAT. The chair, on the strongest model: rulings, merge orders, and its own readings (security
+      class work, and every line about money, legal text, sign-in and consent). The heavier of the builders' models:
+      the merger, security class work, and work that needs judgement of design or builds a new feature. A LIGHTER
+      MODEL, FROM THE NEXT SEAT ON: a job pinned down by a test or by a closed list (the cures of the list to fix
+      afterwards, sizes and floors, spelling sweeps, the census). The lightest: look-ups and file sweeps, as helpers
+      inside the chair's own session, so that the chair's long conversation is not read again for them.
+    - (c) NO SEATED BUILDER IS RE-SEATED FOR THIS: a cold successor costs more than it saves. The five seated before
+      this ruling stay as they were seated.
+    - (d) COST IS COUNTED BY THE FINISHED JOB, not by the message. A lighter builder whose unit comes back wrong is
+      re-seated on the heavier model. The chair reads every lighter builder's first push whole before anything of it
+      merges. A heavier builder that fails a hard piece twice is succeeded on the strongest. Where judgement is needed
+      inside a lighter builder's job, the builder MEASURES and its turn ends; the chair rules; the builder builds what
+      is ruled.
+    - (e) HOW THE CHAIR WORKS FROM NOW: fewer and larger steps; no routine look at the lanes (a builder's message
+      wakes the chair; one long fallback at most); helpers read what is not the chair's by rule, and the chair reads
+      their findings; a picture is opened once, small, and only when it is to be judged or shown.
+    - (f) NO LEVEL OF EFFORT IS SET ON ANY SEAT: the owner named none. The setting of the chair's own session is the
+      owner's; the chair told the owner its position on it and carries on either way.
+    - (g) NO MODEL'S NAME STANDS IN A PUSHED FILE. Which seat runs on which is in the chair's private files and goes
+      to the next chair in the private hand-over. A new seat's message carries a clause of economy (one step where one
+      step will do; a long run looked at no more than once in five minutes; no file read twice; economy never skips a
+      check).
+  - 3. PAPER 8's (5) at `5d926d9051e3a7f7433a71edb33d8acb3eb3b368` (00:36 UTC): READ WITH ITS CONTACT SHEET, IT
+    STANDS. The three papers that read at or over 200 px are under it: the landing's sheet 1 at its foot (224 to 123),
+    its sheet 4 at its foot (257 to 173), the Guide's page sheet at its head (234 to 148); the other 23 papers are
+    equal by its table. Two lines of `src/styles/wash/wash-home.css`, the outlines' script and
+    `src/design/paperNumber.js`; three cases in `e2e/paper-edge-straightness.spec.js`, red first, a plant. Nothing
+    under a guarded path. ITS FOUR CHOICES ADOPTED, FOR STRIKING: the first deal that reads under 200, not one picked
+    by eye; only the Guide's head dealt again; the new cases read corners as the contact sheet's inker does; the
+    Guide's case reads its head alone. FOR THE OWNER'S SIGNING, named and not moved: the entry closure, red on the
+    lane before (5), rises by 156 raw bytes; no budget moved. PAPER 8's turn ended there: its (6) waits for the sha of
+    merge 21.
+  - 4. SPELLING 2's (ii) at `49ac6af8b7f786f09ce7da8ddcebf51ea4acacc7` (00:35 UTC): READ, IT STANDS. The stored
+    "Defense" is printed "Defence" through one map keyed by the stored value (`src/data/categoryVocabulary.js`,
+    `printedGroupingOf`) in four label places: the dossier's tab, the Overview's status row, the Summary's tile and
+    the Guide's list. The stored word, the tab's id and every comparison stay letter for letter. A new case,
+    `tests/copy/defencePrinted.test.jsx`, red first, a plant; two cases moved, each with a note. Nothing under a
+    guarded path. In `src/components/OutputContainer.jsx` two lines alone, neither of them the function head that the
+    town merge settles. ITS OWN NOTE FOR STRIKING: six more places print the stored category from variables (Create's
+    groups, the Compendium's filters, the catalogue picker, the category select, the Summary's chips, the Institutions
+    tab); they go in its count of print steps, on which the chair rules before (S3). A FINDING for the list to fix
+    afterwards: the page census's finding NEW1 never meets a rendered page, and did not before this lane.
+  - 5. THE BOOKMARK'S CURRENT SECTION, (BK4), RULED at 00:48 UTC and ordered of FIXES 6 by message, after its four
+    parts' push and before its (M21). The owner's word was "no bookmark ink blots at all". (BK3) on the fixes' lane
+    also took out the current section link's one mark (the names' ink, bold): a choice of the twenty-third chair's,
+    named for striking in Z-33. The owner did not ask for it, and the page lost its mark of where the reader is; merge
+    21's pictures show it. THE RULING: the bold comes back exactly as merge 20 draws it; no ink blot comes back;
+    nothing else of (BK3) moves; the phone's row is as it is. The case `e2e/bookmark-no-blot.spec.js` is re-aimed in
+    that one arm (the current link in the names' ink, bold, and no blot), red first, a plant. TOLD TO THE OWNER, FOR
+    STRIKING: "strike it if you want no mark at all".
+  - 6. THE OWNER SHOWN MERGE 21 at 00:50 UTC: six pictures, old beside new, merge 20 at the left. THEY WERE TAKEN ON
+    THE CHAIR'S OWN BUILD of the files that its own trial of merge 21 gives (AA-1 point 6), because the merger's copy
+    was in its one security run and not pushed; the owner was told so with the pictures. WHEN THE MERGE IS PUSHED the
+    chair checks its tree against its trial's: equal, the pictures are of merge 21 as pushed and the owner is told in
+    one line; different by a byte, they are taken again and sent again. THE FAULTS, TOLD FIRST: the bookmark's lost
+    mark (point 5); on a phone a line of the column's words shows through under the docked "Jump to" row (cured by
+    PAPER 8's (3d), which merge 21 does not hold); "Defense" on the Overview's status row (cured by SPELLING 2's (ii),
+    which merge 21 does not hold). WHAT IS RIGHT: no ink blot under the pointer in the bookmark; the sign-in pop-up in
+    boxes and regular buttons, at the desk and on a phone ("Close" in a box of one gold line, adopted for striking);
+    the Library's date on one line on a phone; the Gallery without its lone label; the landing and the Library at the
+    desk are equal to merge 20's, pixel for pixel.
+  - 7. SEARCH 1's PUSH 1 at `ccba81ccc9a83cc6728e9bcf991e9fe5a149a515` (00:44 UTC): READ WHOLE BY THE CHAIR (the
+    change in the ranking, the four new functions, the 175 spelling pairs, the ten rows, the security case and its
+    held rows): IT STANDS, with one ruling changed and one added, sent by message at about 00:56 UTC for a push of
+    their own, red first:
+    - (a) RULING (d) OF AA-3 POINT 3 IS CHANGED. A query names a group ONLY WHEN IT IS a common word of it, WHOLE:
+      equal to it, or equal to it with one s added at its end (a typed plural of a listed word). A QUERY THAT ONLY
+      BEGINS A COMMON WORD NAMES NO GROUP, at any length, and neither does a common word with its last s taken off.
+      THE CHAIR CORRECTED ITS OWN WORDING at 01:14 UTC, before SEARCH 1 pushed the rule: the first wording allowed the
+      s on either side, and that would have let "new" name the row of "news" and "pres" the row of "press". The table
+      lists a singular wherever a person types one. The chair's message of about 00:56 UTC reads "00:58 UTC" in its
+      own text: the clock read 00:56. WHY: "forge" is the site's own word and a house's; typed, it must not bring up
+      the scribes; and a row is a list of words a person types, not of beginnings. The search's own steps for the
+      typed word stay as they are. TOLD TO THE OWNER, FOR STRIKING.
+    - (b) ADDED, a bound on AA-3 point 3 (e): a query's mixes of spelling twins are sixteen at most (its first four
+      words that have a twin).
+    - (c) HOW THE GUARANTEE IS HELD, as read: an own word counts for a thing only where the search's one matcher finds
+      that own word on that thing, over the same list of things for the same reader; the list of things is untouched;
+      a person's role, title or office counts only where the person's own text already holds it. THE CASE
+      (`tests/security/dossierSearchWords.test.js`): every group, every common word and its beginnings, three readers
+      (the maker; a shared page as it is served; the player view), four born towns: what is found lies inside what the
+      typed word and the named groups' own words find today; not vacuous; the held rows in three arms; five plants.
+    - (d) ITS FOUR NOTES ADOPTED, FOR STRIKING, each told to the owner: "forgery" is left out of the owner's row,
+      because a service that only held houses give carries the word ("forger" stays); the tabs of the results run by
+      their best thing; twins that are other words in common use are left out; the held rows' case plants the held
+      houses into a born metropolis.
+    - (e) A RED ON THE BASE, named by SEARCH 1 and confirmed by the chair's own run:
+      `tests/lint/ruinFilterRoster.walker.test.js`, 2 cases. On merges 20 and 21, six files under
+      `src/domain/townEdit/` read the raw roster of houses with neither the ruin filter nor an exemption; on the
+      chair's trial of the town merge, seventeen files. Named in no town lane's STATE. NOT SECURITY CLASS: it is the
+      maker's own editing code, and no reader's page is built by these files. FOR THE LIST TO FIX AFTERWARDS: measured
+      file by file by the next builder of that list, and the chair rules each row. Named to the merger among the known
+      reds.
+  - 8. SPELLING 2's (iii) at `722b51650e99058c643327c1cae1159640ad5888` (00:40 UTC): READ, IT STANDS: one word on the
+    site, the Custom Content editor's button, "Normalise" to "Normalize" (`src/copy/en.js`; its key stays). About 300
+    places of that family on a settlement's page are left for (S3), by AA-2 point 4. It goes on to (v), the held lines
+    in one commit, which the chair reads whole.
+    - (a) ITS (v), THE HELD LINES, at `d8c5d3a5cfa9c17284ebb47b964ddac2b67be1f9` (01:09 UTC; the lane's tip above it
+      is `2b74afdd9fd401ed353f3f5b9a17141bc64d2065`): READ WHOLE BY THE CHAIR, IT STANDS. Seven words in four files,
+      each by its spelling alone: "rumor" to "rumour" (the Compendium's page of tiers and routes); "neighbors" to
+      "neighbours" twice and "armorer" to "armourer" (the About page); "defenses" to "defences" twice (the spoken
+      description of a picture in the Guide); "harbor-master" to "harbour-master" (an example text in the Surveyor's
+      own tool). ONE OF THEM STANDS IN A SENTENCE ABOUT WHAT A PLAN GIVES, the About page's "link your settlements as
+      neighbours": the sentence is letter for letter but that one word, and the owner is shown it old beside new with
+      the four of merge 21. The register `tests/lint/presumedThings.widened.register.json` holds 4,637 rows before and
+      after: the seven rows left it and came back in the same files under one new reason, which names the owner's
+      order. One case moved its pinned sentence, with a note.
+    - (b) ITS (ii)'s ONE MISSED CASE at `2d61986f084e13582506ee5d41654bdec8ec49f6`:
+      `tests/components/aboutCurrent.test.jsx` now takes the tab's label either as a plain word or through the one
+      map, and also asserts that the map prints the Guide's label from the stored word. RE-AIMED, NOT WEAKENED: it
+      asserts more than it did.
+  - 9. SEARCH 1's PUSH 2 at `fbd563a0e3a226ba4030c544d63a51fb7285d23b` (01:07 UTC): READ WHOLE BY THE CHAIR, THE TABLE
+    STANDS. 113 rows and 314 common words (`src/domain/dossier/dossierSearchWords.js`), every row read against the
+    rules of AA-3 point 3: NO ROW GOES. The two cases' changes stand: the security case keeps what a word finds per
+    page and folds its beginnings as the search folds a query; the other pins the count. ITS OWN CASES CAUGHT THREE
+    FAULTS IN THE TABLE before the push, each fixed: six common words that their own words already held; an own word
+    that held the name of a service only a held house gives; an own word that found the held rows' text. FIRST PAINT
+    IS UNCHANGED at 1,325,724 bytes in 8 files; the search's lazy part goes from 9,153 to 27,025 bytes, and no ceiling
+    holds it. THE COUNT: 251 of 282 kinds of house and 219 of 854 services hold at least one common word;
+    `docs/chair/2026-12-19/twenty-fourth/search/TABLE-COVERAGE.md` on the search's lane lists the rest, and names the
+    held rows by their label alone.
+    - (a) ITS THREE NOTES ADOPTED, FOR STRIKING, each told to the owner: no row for the fantastic houses; the
+      brothel's only common word is "courtesan"; the new common words for people are kept plain.
+    - (b) PUSH 2 CROSSED THE CHAIR'S RULINGS OF POINT 7 (a) AND (b): they are not in it, and its "DONE" came before it
+      read them. SEARCH 1 took them up after that and builds them as its push 3, red first, with the correction of
+      point 7 (a) and the singulars listed. THE CHAIR READS PUSH 3 BEFORE ANYTHING OF THE SEARCH MERGES.
+  - 10. A CORRECTION BY NAME. AA-3 point 11 names "the rows of Z-34 point 8" for the list to fix afterwards. THAT IS
+    WRONG: Z-34 point 8 is the paper's point. THE LIST TO FIX AFTERWARDS stands in its own lane's STATE
+    (`docs/chair/2026-12-17/twenty-second/cures-after/STATE.md` on `lane/cures-after-2026-12-17`, tip
+    `45843f8d73d804b0c1ae86ec24a97051665daa62`). AA-3 point 11 stands otherwise.
+  - 11. THE LIST TO FIX AFTERWARDS, MEASURED. A helper read that STATE whole (3,110 lines) for the chair, and the
+    chair read its report; the chair has not read the STATE itself. Its newest plan owes nothing. Every open row is
+    held for the owner or for the chair, or is named and not built. By the helper's count, not checked by the chair,
+    about fifteen choices put for striking were never struck and never accepted in words: they stand as built until
+    the owner strikes one. THE LANE'S NEXT SEAT, CURES AFTER 19, a lighter seat under point 2, is seated when merge 21
+    is pushed, with this order:
+    - (a) ONE PLAIN MERGE of the combined copy's tip, pushed alone.
+    - (b) TWO CURES, RULED. (R1) Case (c) of `tests/design/foundersHallGrammar.test.jsx`, red three times on merge 20
+      (AA-3 point 5), is re-aimed and not weakened: on an ink blot, the kit's own outline properties and nothing else
+      pass as an inline style, because the owner's word of 2026-12-19 (Z-14) gave every blot its own outline; a
+      positive control stays. (R2) The line `.ek-page__state` of `src/styles/editKitPage.css` goes to 14 px at the
+      desk and the tablet; the case `tests/design/routeSheetFloors.test.js` is not touched.
+    - (c) THEN A MEASURE, NOTHING BUILT, which ends its turn: every case that was red with no reason at the lane's
+      last push, one row each (what it asserts, what the tree does, the commit that turned it red, and which of three
+      readings fits), and four more rows: the darkening that the docked "Jump to" row draws above itself; the page
+      census's finding that never meets a rendered page (SPELLING 2's finding); `tests/ui/sectionListLive.test.jsx`,
+      its R5 and R8, against (BK4); and the six files of point 7 (e), file by file. THE CHAIR RULES EACH ROW.
+  - 12. WHERE EACH SEAT STANDS at this writing. FIFTH JOIN 19: merge 21 made in its own checkout and in its one
+    security run; NOT PUSHED; the combined copy's tip is still `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4`. PAPER 8:
+    (3d) and (5) pushed and read, both stand; its turn ended; its (6) waits for merge 21's sha from the chair.
+    SPELLING 2: (i), (ii), (iii) and (v) pushed and read, all stand; at work on its count of print steps, which ends
+    its turn. FIXES 6: at work on its four parts, nothing pushed, its lane at
+    `ac6c19a2ba8340e9a65f2a1224b5b85ff418b91d`; (BK4) follows them. SEARCH 1: pushes 1 and 2 read; push 3 in the
+    making.
+  - 13. NEXT, in order. Merge 21 lands: its tree is checked against the chair's trial, the owner is told in one line,
+    and the four spelling changes in held words are shown to the owner old beside new, as text. THE TOWN MERGE is
+    named to the merger by message: three plain merges, the weight last, as AA-3 points 6 to 9 say; the chair makes
+    that order again on the pushed tip, because the tip holds a commit the trial did not. Merge 21's sha goes to PAPER
+    8 and FIXES 6, and later to SPELLING 2 and the search's lane. CURES AFTER 19 is seated (point 11). The chair
+    reads: the search's push 3; FIXES 6's pushes, the guarantee of AA-2 point 8 (d) first; and it rules SPELLING 2's
+    count of print steps. A LATER MERGE takes the paper, the fixes, the spelling, the search and the list to fix
+    afterwards. Then the one pass of look and language (Z-11 point 4), then N-145.
+
