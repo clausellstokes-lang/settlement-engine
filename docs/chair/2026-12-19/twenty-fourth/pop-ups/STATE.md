@@ -5,13 +5,48 @@ lane, seated at `62b846923952d211b7450f559c3425acc9249d5b` (checked letter for l
 (filed by the chair as `seats/SEAT-POP-UPS-2.txt` when it files it). Base: `423a5ad83139913a15e21a9d7e52449c5321759e` (the
 combined copy).
 
-## WHERE IT STANDS (POP-UPS 2, written 21:30 UTC on 2026-12-20)
+## WHERE IT STANDS (POP-UPS 2, written 21:58 UTC on 2026-12-20)
 
-M-ACT (1) AND (2)'S GALLERY LINE pushed at `a711ffa5`. THEN THE CHAIR'S SECOND READ OF `5125390a` (its message of 21:17 UTC):
-"STANDS WITH CURES", seventeen cures in order, its rulings R1 to R8 below. CURES 1, 2, 3 AND 4 BUILT, AND 8 WITH THEM (cure 1's
-pin cannot pass without it: the question put away by a newer one gave the mark back after the newer one took it), in one
-commit (below, "THE SECOND READ'S CURES"). LEFT: cures 5 to 7 and 9 to 17, in the chair's order (the RESUME PLAN). M-ACT (3)
-still waits for the combined tip the chair names.
+THE CHAIR'S ORDER OF 21:36 UTC (by message): cures 1 to 3 with their pins (DONE, `67a8e417`, money lines sent); the plain merge of
+the combined tip `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21 of `lane/fifth-join-2026-12-13`) (DONE, `200ceca8`, no other
+change; the shared test file merged cleanly, both sides' cases kept, green); M-ACT (3) (DONE in the commit after it, with Q1,
+below); then cures 4 to 17 (4 and 8 done; LEFT: 5, 6, 7, 9 to 17, the RESUME PLAN).
+
+### Q1 AND M-ACT (3): WHAT WAS BUILT (one commit: the two meet in `GenerateWizard.jsx`, a choice for striking)
+
+- R8 MEASURED: a three-dot diff of every open lane (`town-second`, `power-law`, `income-shares`, `cures-after`, `census`)
+  against `2f669b08` leaves `GenerateWizard.jsx`, `App.jsx` and `nav/ArrowHeader.jsx` untouched: Q1 RELEASED.
+- Q1 (`GenerateWizard.jsx`): "Leave this draft?" is asked in place (`primitives/InPlaceQuestion.jsx`): over the made town where it
+  is shown, else under the mode picker where the dialog stood. Words and answers letter for letter ("Leave this draft?", "This
+  draft is not saved and will be lost.", Cancel, "Discard and go back" / "Discard and start new"); each does what it did.
+- M-ACT (3) MEASURE FIRST (in the browser, 1440, a free maker): Designer mode, "Mining colony", size Town, name "Hollowmere",
+  forged; the road `doExit('new')` taken (the store's own moves); Designer mode opened again: "Mining colony" pressed, the size
+  and the name kept. THE SETTINGS SURVIVE THE ROAD: no STOP.
+- M-ACT (3): the site bar's Forge, pressed while Forge is the page and a made town is shown, takes Start over's road: an unsaved
+  town asks "Leave this draft?" in place first, SIGNED IN OR OUT (the old road let a signed-out visitor through unasked; this
+  road asks, as the chair's ruling says); a saved town leaves at once; with no town shown nothing changes; elsewhere the bar's
+  Forge does what it did. NEW `src/lib/forgeFromBar.js` (an event's name and its sender; no stored state); `App.jsx`
+  `handleNavClick` sends it on Forge pressed on Forge (one line and its import); the wizard listens.
+- FOR STRIKING: the chair named `nav/ArrowHeader.jsx`; the press is caught in `App.jsx`'s `handleNavClick` instead, which both
+  the top bar and the phone's bottom bar call, so the phone (which has no top bar) gets the same way back. `ArrowHeader.jsx` is
+  not changed.
+- RED FIRST: `tests/ui/createModeAsksBeforeDiscard.test.jsx`: the re-aimed P39 case red on the old wizard (a dialog stood), and
+  four new cases (M-ACT (3): an unsaved town anon and free, asked in place, Cancel keeps, "Discard and start new" starts new; a
+  saved town leaves at once; no town, nothing): PLANT, the wizard's listener taken out, 3 of 3 red; restored, sha256 equal.
+  BROWSER: `e2e/made-town-actions.spec.js` "THE SITE BAR'S FORGE ON A MADE TOWN" at 1440x900, 820x1180 and 390x844, signed out
+  and in: asked in place (no dialog, the mark on Cancel), Cancel keeps the town, "Discard and start new" back to Forge's first
+  screen: 6 of 6 green (the spec 15 of 15); with the listener planted out, red at 1440.
+- THE FLOW HALVES OWED BY `a711ffa5`, RE-AIMED to press the site bar's Forge, green: `e2e/draft-verbs-box.spec.js` (2) (asked,
+  then a fresh start), `e2e/change-settings-line.spec.js` (asked; confirmed, the form opened again keeps archetype, size and
+  name), `e2e/flow-a-generate-save-export.spec.js` (asked; confirmed, the hero). `tests/components/draftActionsInTheBox.test.jsx`
+  "nothing in the Actions forges" stays an absence: the bar's road is pinned in createModeAsksBeforeDiscard.
+- RE-AIMED BY THE SEAT: `tests/ui/createModeAsksBeforeDiscard.test.jsx` P39 "UNSAVED draft": OLD the question read from
+  `role="dialog"`; NEW no dialog, the question read from `[data-question]`; KEPT every word, answer and act.
+- WORDS: none changed.
+- RUN BY NAME on the merged tree, green: the lane's readers (135 cases) and every non-security unit file naming the wizard, the
+  nav handler or the new module, but eight RED ON THE MERGED COMBINED COPY TOO, the same 24 cases without this commit:
+  createAdvancedCensus, createBasicCensus, createFirstOneControl, createFirstScreen.guards, createFormFrame, deepCraftKillList,
+  presumptionClasses.walker, campaignRuntimeCallerCoverage.
 
 ### THE CHAIR'S RULINGS ON THE SECOND READ (21:17 UTC; strikeable by the owner), set down as the chair's
 
@@ -116,21 +151,26 @@ to the form (signed out: after the question). No pictures from the seat. (7) One
 stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.js` is changed by `918bfb8d` too: settle it
 at the merge, every assertion of both kept.
 
-THE SECOND READ'S CURES (the chair's message of 21:17 UTC, its full text carried by the chair's file when it files it): 1 to 4
-and 8 BUILT. LEFT, in this order: 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820 fail rather than fall back to the box,
-and assert the question's ancestor is `.lk-dr-row__menu`; STATE says below 80rem the question is drawn in that menu and the
-"no dialog + centre point" check passes there, R2); 6 (`src/styles/inPlaceQuestion.css:4`: drop `font-family:
-var(--oc-type-ui)`, set the rail's sans `var(--_sans)` on `.lk-question` itself, R5); 7 (the head comment and STATE say R1:
-DONE with 8); 9 (`DossierRail.jsx`: clear the regenerate question when handed actions replace the rail's own; pin it); 10 (MONEY,
-`DossierRail.jsx`: clear it when the narrate act turns busy, `aiLoading` or `aiRegenerating`; pin it); 11 (questionsInPlace on
-the real editing page: popstate raises "Leave this edit?" in place, Escape answers "Keep editing", where the mark lands: largely
-in A1, finish it); 12, 13, 14 (MEASURE FIRST, cure only if reproduced: the row menu left open at 820 after the answer; the
-bookmark's fade hiding the question at 1440 after scrolling to the end; the quill at 844x390 and 740x360 and "Discard and go
-back" below the screen); 15 (the title a heading, R6); 16 (STATE: the shared file of R4; quote the re-aimed dossierRailLive
-reading word for word and say it passes on the parent's code too, 24 of 24; Q1 per R8); 17 (at the cured head: `npm run
-check:tail` with its own exit code; then questionsInPlace, dossierRailLive, libraryDetailNoApplyRegenerate and editKitPage under
-the load bound; then the browser spec). MONEY (cures 3 and 10): after each push, send the chair the exact diff lines. HAZARD: never
-link another checkout's node_modules whole for the browser spec.
+THE ORDER NOW (the chair's message of 21:36 UTC): cures 1 to 3 DONE; the merge of `2f669b08` DONE; M-ACT (3) DONE (with Q1);
+THEN THE SECOND READ'S CURES 4 TO 17 (4 and 8 DONE). LEFT, in this order: 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820
+fail rather than fall back to the box, and assert the question's ancestor is `.lk-dr-row__menu`; STATE says below 80rem the
+question is drawn in that menu and the "no dialog + centre point" check passes there, R2); 6 (`src/styles/inPlaceQuestion.css:4`:
+drop `font-family: var(--oc-type-ui)`, set the rail's sans `var(--_sans)` on `.lk-question` itself, R5); 7 (the head comment and
+STATE say R1: DONE with 8); 9 (`DossierRail.jsx`: clear the regenerate question when handed actions replace the rail's own; pin
+it); 10 (MONEY, `DossierRail.jsx`: clear it when the narrate act turns busy, `aiLoading` or `aiRegenerating`; pin it; send the
+chair the exact diff lines after the push); 11 (questionsInPlace on the real editing page: popstate raises "Leave this edit?" in
+place, Escape answers "Keep editing", where the mark lands: largely in A1, finish it); 12, 13, 14 (MEASURE FIRST, cure only if
+reproduced: the row menu left open at 820 after the answer; the bookmark's fade hiding the question at 1440 after scrolling to the
+end, cure `.lk-dr:has([data-question]) { animation: none; }` in `inPlaceQuestion.css`; the quill at 844x390 and 740x360 and
+"Discard and go back" below the screen, cure a dvh max-height with `overflow-y: auto` on `.lk-dr-row__menu:has([data-question])`
+in the same file); 15 (the title a heading, R6; `tests/ui/dossierRailLive.test.jsx` reads the title by its words); 16 (STATE: the
+shared file of R4 (named above); quote the re-aimed dossierRailLive reading word for word and say it passes on the parent's code
+too, 24 of 24, so the form is pinned only by questionsInPlace and the browser spec; Q1 per R8 (named above)); 17 (at the cured
+head: `npm run check:tail` with its own exit code; then questionsInPlace, dossierRailLive, libraryDetailNoApplyRegenerate and
+editKitPage under the load bound; then the browser spec). ALSO STILL OPEN FROM THE PLAN: M-ACT (2)'s shared-page mount (the
+public band's "How it was made", `OutputContainer.jsx`'s mount of `dossier/PublicSimulationBand.jsx`; read the STOP rules on that
+file first); then N2, N3, N4, N6 and the units (7), (5), (4), (6), (8) LAST. HAZARD: never link another checkout's node_modules
+whole for the browser spec.
 
 ORDER FOR A SUCCESSOR: M-ACT (1)+(2 Gallery) first (free now): BUILT AND PUSHED BY POP-UPS 2; then at the chair's merge sha: the plain merge, Q1, M-ACT (2
 shared mount)+(3), N2, N3; then N4, N6; then units (7), (5), (4), (6), (8) by the ruling of 19:43.

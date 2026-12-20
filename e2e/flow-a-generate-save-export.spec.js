@@ -165,15 +165,20 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     await expect(page.getByRole('button', { name: /how it was made/i })).toHaveCount(0);
   });
 
-  test('after generation no "Start over"; the top bar\'s Forge stands', async ({ page }) => {
+  test('after generation no "Start over"; the site bar\'s Forge returns to a fresh state', async ({ page }) => {
     await waitForHero(page);
     await primaryHeroCta(page.getByLabel('Make a settlement')).click();
     await waitForDossier(page);
 
     // RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1)): "Start over" leaves a made
-    // town's Actions; the way back is the top bar's Forge, pressed here once M-ACT (3) builds its road.
+    // town's Actions; the way back is the site bar's Forge (M-ACT (3)).
     await expect(page.getByRole('button', { name: /^\s*Start over\s*$/ })).toHaveCount(0);
-    await expect(page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge' }).first(), 'the top bar\'s Forge stands').toBeVisible();
+    const forge = page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first();
+    await expect(forge, 'the top bar\'s Forge stands').toBeVisible();
+    // M-ACT (3): pressed on the made town, it asks first (the visitor's draft would be lost too); confirmed, a fresh state
+    await forge.click();
+    await page.getByRole('button', { name: 'Discard and start new' }).click();
+    await waitForHero(page);
   });
 
   test('anonymous user does NOT see the inline Save button (auth-gated)', async ({ page }) => {

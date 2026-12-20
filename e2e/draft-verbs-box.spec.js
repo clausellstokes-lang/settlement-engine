@@ -10,7 +10,7 @@
  * (3) THE BAR DRAWS NO CONTROL (DRAFT ACTIONS 8, S4, replacing "the bar keeps 'Back' alone", a quiet verb): the name and its line alone.
  * RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 and 19:48 UTC on 2026-12-20; the chair's M-ACT (1)): the three verbs leave a made
  * town's Actions, and nothing stands in their place. (1) reaches the save and finds none of the three; (2) finds none of them and no
- * drawer; its forge and its question come back pressing the top bar's Forge with M-ACT (3), where that road is built.
+ * drawer, then the site bar's Forge asks "Leave this draft?" in place and starts afresh (M-ACT (3)).
  */
 import { test, expect } from '@playwright/test';
 
@@ -85,6 +85,11 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
     await expect(actions.getByRole('button', { name: 'Save to Library', exact: true }), 'positive control: the actions are drawn').toBeVisible();
     for (const words of GONE) await expect(page.getByRole('button', { name: words, exact: true }), `no "${words}" on the page`).toHaveCount(0);
     await expect(page.getByRole('dialog', { name: 'How it was made' })).toHaveCount(0);
+    // THE WAY BACK (M-ACT (3)): the site bar's Forge; an unsaved draft of a signed-in maker asks first; confirmed, Create starts afresh
+    await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
+    await expect(page.locator('[data-question]').getByText('Leave this draft?')).toBeVisible();
+    await page.getByRole('button', { name: 'Discard and start new' }).click();
+    await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 20_000 });
   });
 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {

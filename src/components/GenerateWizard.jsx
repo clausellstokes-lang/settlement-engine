@@ -30,7 +30,8 @@ import { INK, MUTED, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADE
 import { t } from '../copy/index.js';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import { ConfirmDialog } from './primitives/Dialog.jsx';
+import InPlaceQuestion from './primitives/InPlaceQuestion.jsx';
+import { FORGE_FROM_BAR } from '../lib/forgeFromBar.js';
 import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
 import { ModeSelector } from './generate/ModeSelector.jsx';
@@ -277,6 +278,25 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
     if (settlement && !activeSaveId && authTier !== 'anon') { setPendingExit(kind); return; }
     doExit(kind);
   }, [settlement, activeSaveId, authTier, doExit]);
+
+  // THE UNSAVED-DRAFT QUESTION, IN PLACE (Q1): drawn while an exit is pending, its words letter for letter as the dialog's
+  const leaveQuestion = settlement && pendingExit ? (
+    <InPlaceQuestion key={pendingExit} tone="warning" title="Leave this draft?" body="This draft is not saved and will be lost."
+      confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard and start new'}
+      onConfirm={() => doExit(pendingExit)} onCancel={() => setPendingExit(null)} />
+  ) : null;
+
+  // THE SITE BAR'S FORGE ON A MADE TOWN (M-ACT (3)): Start over's road, its question first wherever an unsaved town would be
+  // lost, signed in or out (the visitor's one forge a day is lost too); a saved town leaves at once. Elsewhere nothing changes.
+  useEffect(() => {
+    const onBar = () => {
+      if (!settlement || !showOutput) return;
+      if (!activeSaveId) { setPendingExit('new'); return; }
+      doExit('new');
+    };
+    window.addEventListener(FORGE_FROM_BAR, onBar);
+    return () => window.removeEventListener(FORGE_FROM_BAR, onBar);
+  }, [settlement, showOutput, activeSaveId, doExit]);
 
   /** Back — one step, to the config you generated from (choices intact). */
   const handleBack = useCallback(() => requestExit('back'), [requestExit]);
@@ -549,6 +569,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               the re-roll error line uses; the toolbar's own box is the dark arrow
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
+          {leaveQuestion && <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
 
           <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>{`Laying out ${settlement.name || 'the dossier'}…`}</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
@@ -630,18 +651,9 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
       )}
 
       {/* The unsaved-draft question, shared by New, Back and the mode picker
-          above (P39): one dialog, mounted while a settlement is on the page. */}
-      {settlement && (
-        <ConfirmDialog
-          open={!!pendingExit}
-          tone="warning"
-          title="Leave this draft?"
-          body="This draft is not saved and will be lost."
-          confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard and start new'}
-          onConfirm={() => doExit(pendingExit)}
-          onCancel={() => setPendingExit(null)}
-        />
-      )}
+          above (P39), ASKED IN PLACE (POP-UPS 2, Q1; the owner's order of 13:01 UTC on 2026-12-20, the sign-in the one pop-up):
+          over the made town where it is shown, else here under the mode picker; its words and its answers as the dialog's. */}
+      {settlement && !showOutput && leaveQuestion}
     </div>
   );
 }

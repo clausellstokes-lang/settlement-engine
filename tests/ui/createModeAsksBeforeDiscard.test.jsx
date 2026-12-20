@@ -13,7 +13,7 @@
  */
 
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, within, act } from '@testing-library/react';
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
@@ -131,7 +131,9 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
 
     // The click asks, and discards nothing yet.
     fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
-    const dialog = screen.getByRole('dialog');
+    // RE-AIMED BY POP-UPS 2 (Q1; the owner's order of 13:01 UTC on 2026-12-20): the question is asked in place, no dialog
+    expect(screen.queryByRole('dialog'), 'no dialog').toBeNull();
+    const dialog = document.querySelector('[data-question]');
     expect(within(dialog).getByText('Leave this draft?')).toBeTruthy();
     expect(within(dialog).getByText(
       "This draft is not saved and will be lost.",
@@ -187,5 +189,49 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
     expect(screen.queryByText('Leave this draft?')).toBeNull();
     expect(storeState.clearSettlement).not.toHaveBeenCalled();
     expect(storeState.setWizardMode).toHaveBeenCalledWith('basic');
+  });
+});
+
+/**
+ * M-ACT (3) (POP-UPS 2; the owner's "Yes:" of about 19:58 UTC on 2026-12-20 to the chair's line): THE SITE BAR'S FORGE, PRESSED ON
+ * FORGE WHILE A MADE TOWN IS SHOWN, takes Start over's road: an unsaved town asks "Leave this draft?" first, in place, signed in or
+ * out ("Discard and start new" starts new; "Cancel" changes nothing); a saved town leaves at once; with no town nothing happens.
+ */
+describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the form', () => {
+  beforeEach(resetStore);
+  afterEach(cleanup);
+  const TOWN = { name: 'Hollowmere', tier: 'town', population: 900 };
+  const press = async () => { const { sendForgeFromBar } = await import('../../src/lib/forgeFromBar.js'); await act(async () => { sendForgeFromBar(); }); };
+  for (const tier of ['anon', 'free']) {
+    it(`an unsaved town, ${tier}: asked in place first; Cancel changes nothing; "Discard and start new" starts new`, async () => {
+      Object.assign(storeState, { settlement: TOWN, auth: { tier, role: 'user' } });
+      await renderWizard();
+      await press();
+      expect(screen.queryByRole('dialog'), 'no dialog').toBeNull();
+      const q = document.querySelector('[data-question]');
+      expect(q, 'the question asked').toBeTruthy();
+      expect(within(q).getByText('Leave this draft?')).toBeTruthy();
+      expectNothingDiscarded();
+      fireEvent.click(within(q).getByRole('button', { name: 'Cancel' }));
+      expect(document.querySelector('[data-question]')).toBeNull();
+      expectNothingDiscarded();
+      await press();
+      fireEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+      expectStartedNew(null);
+    });
+  }
+  it('a saved town: it leaves at once, nothing asked', async () => {
+    Object.assign(storeState, { settlement: TOWN, activeSaveId: 'save-1', auth: { tier: 'free', role: 'user' } });
+    await renderWizard();
+    await press();
+    expect(document.querySelector('[data-question]')).toBeNull();
+    expectStartedNew(null);
+  });
+  it('no town on the page: nothing happens', async () => {
+    Object.assign(storeState, { settlement: null, auth: { tier: 'free', role: 'user' } });
+    await renderWizard();
+    await press();
+    expect(document.querySelector('[data-question]')).toBeNull();
+    expectNothingDiscarded();
   });
 });

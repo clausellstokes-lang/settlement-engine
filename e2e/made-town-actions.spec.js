@@ -69,3 +69,42 @@ test.describe('THE GALLERY VISITOR\'S PAGE (M-ACT (2))', () => {
     });
   }
 });
+
+/**
+ * M-ACT (3) (POP-UPS 2; the owner's "Yes:" of about 19:58 UTC on 2026-12-20): THE SITE BAR'S FORGE ON A MADE TOWN is the way back.
+ * At the same three sizes (the bottom bar's Forge on the phone), signed out and signed in: pressed, an unsaved town asks "Leave
+ * this draft?" in place (no dialog), the mark on "Cancel"; "Cancel" keeps the town; pressed again and "Discard and start new",
+ * Forge's first screen stands and the town is gone.
+ */
+test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
+    test.setTimeout(180_000);
+  });
+  for (const viewport of SIZES) {
+    for (const [who, auth] of [['signed out', null], ['signed in', FREE]]) {
+      test(`at ${viewport.width} by ${viewport.height}, ${who}: asked in place, then back to Forge's first screen`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        if (auth) await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, auth);
+        await page.goto('/create');
+        const first = page.getByRole('button', auth ? { name: /^Forge a town/ } : { name: 'Forge a settlement', exact: true });
+        await first.click();
+        await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+        const forge = page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first();
+        await forge.click();
+        const q = page.locator('[data-question]');
+        await expect(q).toBeVisible();
+        await expect(q).toContainText('Leave this draft?');
+        await expect(page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]'), 'no dialog').toHaveCount(0);
+        await expect(q.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
+        await q.getByRole('button', { name: 'Cancel', exact: true }).click();
+        await expect(q).toHaveCount(0);
+        await expect(page.locator('.lk-dr__verbs--draft'), 'Cancel keeps the town').toHaveCount(1);
+        await forge.click();
+        await page.locator('[data-question]').getByRole('button', { name: 'Discard and start new' }).click();
+        await expect(page.locator('.lk-dr__verbs--draft'), 'the town gone').toHaveCount(0, { timeout: 15_000 });
+        await expect(page.getByLabel('Make a settlement'), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
+      });
+    }
+  }
+});

@@ -8,7 +8,7 @@
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), at 1,440 by 900.
  * RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1), "Change settings" its addition): the
  * line, "Forge again" and "Start over" leave a made town's Actions, from either road, and nothing stands in their place. The way back
- * with the settings kept comes back pressing the top bar's Forge with M-ACT (3), where that road is built and measured.
+ * with the settings kept is the site bar's Forge (M-ACT (3)): asked first, then the form, opened again, keeps its settings.
  */
 import { test, expect } from '@playwright/test';
 
@@ -28,7 +28,7 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
   });
 
-  test('a draft made from the form: no "Change settings", no "Forge again", no "Start over"', async ({ page }) => {
+  test('a draft made from the form: no "Change settings", no "Forge again", no "Start over"; the site bar\'s Forge, confirmed, keeps the settings', async ({ page }) => {
     await page.goto('/create');
     // RE-AIMED (CURES BROWSER 3): Create's first screen draws no "Basic" now; its one way to the form is "Designer mode", which opens
     // the form in Basic, the old "Basic" button's act (SITE-PAGE CREATE FIRST 6, unit 1; WizardEmptyState.jsx), as
@@ -46,6 +46,17 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     expect(lines, 'positive control: the draft\'s lines are drawn').toContain('Save to Library');
     for (const w of ['Change settings', 'Forge again', 'Start over']) expect(lines, `no "${w}" (${lines.join(' | ')})`).not.toContain(w);
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-pill__tip', { hasText: HINT })).toHaveCount(0);
+    // THE WAY BACK (M-ACT (3)): the site bar's Forge asks first (an unsaved draft of a signed-in maker); confirmed, the draft is
+    // gone, and the form, opened again, stands with its settings kept
+    await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
+    await expect(page.locator('[data-question]').getByText('Leave this draft?')).toBeVisible();
+    await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Discard and start new' }).click();
+    await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(0, { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Designer mode', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Mining colony', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(size).toHaveValue(sizeValue);
+    await expect(page.getByRole('textbox', { name: /^Name$/ })).toHaveValue('Hollowmere');
   });
 
   test('a draft made by the landing\'s instant forge: no "Change settings" line, and no "Start over"', async ({ page }) => {
