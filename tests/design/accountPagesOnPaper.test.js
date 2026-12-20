@@ -15,6 +15,7 @@ const BUILT = [
   'AccountAiKeysSection.jsx',
   'AccountAutoReloadPanel.jsx',
   'AccountDataPrivacySection.jsx',
+  'AccountRecoveryQuestionsSection.jsx',
 ];
 
 describe("the account's pages are written on the paper", () => {

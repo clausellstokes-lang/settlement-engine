@@ -817,3 +817,7 @@ browser opens without the server is the question before an account's deletion (D
   confirm" at x 519, y 470.1 at 1440 and x 35, y 258.4 at 390, OLD AND NEW ALIKE: NOTHING MOVED AT 390. PICTURES:
   `pictures/16-account-deletion-question-1440-old-beside-new.png`, `pictures/16-account-deletion-question-390-old-beside-new.png`.
   CHOICE, FOR STRIKING: the field's typed text starts 2 px in (old: 12 px inside a box), as the Library's destruction fields.
+- `AccountRecoveryQuestionsSection.jsx` (the sign-in's recovery questions, the account's own): its error's alert and its saved
+  reply (two lines, each a pale ground and a side bar). Cases by name (`recoveryQuestionsLoadFailed`,
+  `accountRecoveryQuestionsSection`, `deepCraftKillList`, `contrast`): 108, red only `deepCraftKillList` borderRadius and
+  boxShadow, as on the base file. NOT WALKED (a server's reply).
