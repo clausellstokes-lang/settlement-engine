@@ -66,3 +66,8 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 
 - `CONTACT-SHEET-THREE.jpg`: the landing's first and fourth sheets and the Guide's head at 1440, the Guide's head at 390; left the
   lane at (3d) (`bffb04d987d4`), right (5). The landing's lower part is not mounted at 390.
+
+## paper8-merged-jump/ : the docked "Jump to" row on the lane after merge 21 (PAPER 8, (6))
+
+- `CONTACT-SHEET-JUMP-MERGED.jpg`: at 390 and 1024 wide, docked at rest (900 px down) and with the pointer on "Actions" (1,395 px
+  down); left merge 20 (`2c3cd4a4ba7e`), right this lane after merge 21 (`560bee404593`). Each load forges its own town.

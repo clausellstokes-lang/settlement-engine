@@ -33,7 +33,8 @@ the two parents (`b069e55d4987`). Green by name after: `tests/build/paperEdge.te
 PAPER 8 seated on 2026-12-19 at about 23:32 UTC by the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), at
 `cc248aa77e00` (read by name, equal); its seating message's point 5 is its order: (3d), then (5), then one plain merge of the
 combined copy at the sha the chair names, then the four look cases; see RESUME PLAN point 000000. (3d) pushed at `bffb04d987d4`; (5)
-pushed (this push).
+at `5d926d9051e3` (both read and standing, AA-3 and AA-4); (6) merge 21 at `560bee404593`, then the four look cases (this push).
+EVERY UNIT OF PAPER 8's ORDER IS BUILT AND PUSHED.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -961,6 +962,24 @@ at 1440 and 1920): 249,243,228 on every pixel.
   head at 390, old left, new right). At 390 the landing's lower part is not mounted, so its sheets are not drawn; the Guide's paper
   runs edge to edge there and its head lies under the bar: it reads as before.
 
+### PAPER 8, (6): MERGE 21 INTO THE LANE, THEN THE FOUR LOOK CASES (the chair's message of 01:58 UTC on 2026-12-20)
+
+- THE MERGE: one plain merge of the combined copy at `c8a56b8eba371f1ec128360069815f864297a644` (merge 21, upon its STATE), pushed
+  alone at `560bee4045935ab7f7d9e45f8434c702c31c478c`. No file met; the merged tree differs from the combined copy only by this
+  lane's own (3d) and (5) files. On it: the generator's `--check` OK; `paperEdge`, `paperEdgeLaw`, `washOutlines` 100 of 100.
+- THE FOUR LOOK CASES, by name, on the merged tree's e2e build (scratch config, traces off; the configured server on :5174 from
+  this tree): `dossier-sheet-head` (d1) made and saved at 1440 and 1920: 4 of 4 GREEN; `dossier-ground` "one paper" made at 1440:
+  GREEN; `dossier-bookmarks-box` "a made draft on Create": GREEN; `dossier-sheet-head` saved at 390, (d): GREEN, three runs of
+  three.
+- (d), MEASURED: red on merge 20 (`2c3cd4a4ba7e`) by its own spec ("one way (back 5.0), no step (largest 43.0 of 213.0)"), green on
+  merge 21 by its own. Crossed: merge 21's spec on merge 20's build GREEN; merge 20's spec on merge 21's build RED. So what turned it
+  red is the paper's grain (PAPER 6's (3), the paper's own), read by the case as a step, and what cures it is the case's own reading of
+  the paper at the same spot, PAPER 7's (3b) (`c170c9409a1b`, the only change to that spec between the two merges; no threshold
+  moved; ruled to stand, Z-33 point 6, its choice (c) adopted), which merge 21 joined. NOTHING MORE IS BUILT FOR IT.
+- Picture: `pictures/paper8-merged-jump/CONTACT-SHEET-JUMP-MERGED.jpg`: the "Jump to" row docked at 390 and 1024, at rest and with
+  the pointer on "Actions", merge 20 left, this lane after merge 21 right: on the page's paper, no hairline, no ink blot inside the
+  bookmark (FIXES' (BK3)), the link underlined under the pointer.
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -1111,6 +1130,11 @@ at 1440 and 1920): 249,243,228 on every pixel.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
+0000000. NOTHING OF PAPER 8's ORDER IS LEFT ON THIS LANE (every unit of point 000000 is built and pushed). A successor waits for the
+   chair's next order and reads the chair's file first (`docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on
+   `lane/chair-2026-11-08`). Open for the list to fix afterwards, not this lane's unless ordered: the words showing faintly in the gap
+   ABOVE the docked row (PAPER 8, (3d): the same order on every tree).
+
 000000. PAPER 8'S ORDER (the twenty-fourth chair's word of 23:32 UTC on 2026-12-19, newer than point 00000; the chair is
    session_01ACmDYWor3EuP2bx3xG75fL; its file `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on the record).
    Each unit pushed alone, fast track, red first, a plant, no ceiling raised, no box moved, no word changed, pictures from the BUILT
@@ -1122,7 +1146,7 @@ at 1440 and 1920): 249,243,228 on every pixel.
    beside the old). NO OTHER PAPER MOVES: the inker's table of every paper's longest run (PAPER 7, (4)), before and after, every
    other row equal (the sign-in pop-up's rows left out). Red first (a straightness case holds each of the three under 200), a plant,
    pictures of the three old beside new at 1440 and 390. One message with the full sha, the three figures and the table's verdict.
-   (6) NEXT: one plain merge of the combined copy (merge 21) at the full sha the chair names by message or by an entry naming PAPER;
+   (6) DONE (PAPER 8, (6) above). WAS: one plain merge of the combined copy (merge 21) at the full sha the chair names by message or by an entry naming PAPER;
    if none is named when (5) is pushed, (5)'s message ends the turn. A file that meets: stop, send the file and both sides. Then on
    the merged tree's e2e build the four look cases by name: `dossier-sheet-head` (d1) made and saved at 1440 and 1920;
    `dossier-ground` "one paper" made at 1440; `dossier-bookmarks-box` "a made draft on Create"; `dossier-sheet-head` saved at 390,
