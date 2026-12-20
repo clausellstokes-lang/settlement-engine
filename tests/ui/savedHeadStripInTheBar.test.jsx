@@ -3,7 +3,7 @@
  * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD STANDS IN THE BAR (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3).
  * The strip (SettlementDetail.jsx) is drawn in edit mode alone now; in read mode the dossier's bar (organic/DossierBar.jsx) prints,
  * on the owner's face, the two states only the strip printed, in the strip's words with its hints, handed by the strip's own names:
- * the narrative's state ("Raw" / "Narrated") where the bar draws no choice of view, and the count of hand edits ("Edited · N")
+ * the narrative's state ("Narrated"; "Raw" no more, FIXES 6 (BB)) where the bar draws no choice of view, and the count of hand edits ("Edited · N")
  * where there are any. A visitor's face prints neither; a town with no edits prints no count. A browser case on a saved page holds
  * the strip's absence and the way back (e2e/saved-head-strip.spec.js); this file holds the count, which a free maker cannot make.
  */
@@ -20,16 +20,17 @@ const byText = (c, words) => [...c.querySelectorAll('span')].filter((e) => e.tex
 afterEach(() => cleanup());
 
 describe('the head strip\'s two states, in the bar', () => {
-  test('the owner\'s face: "Raw" with its hint, and "Edited · 2" with its hint', () => {
+  // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": a town with no narrative prints no
+  // "Raw" and no "No narrative" in the bar; the count of hand edits stays, with its hint (the positive control of the owner's face).
+  test('the owner\'s face: no "Raw" (the owner\'s word), and "Edited · 2" with its hint', () => {
     const { container } = render(<DossierBar {...OWNER} narrated={false} editedCount={2} />);
     // positive control: the bar holds the name; the owner's face (the band) is proved by "Edited · 2" below. No way back is drawn
     // (X-2 point 3 (a); re-aimed, DRAFT ACTIONS 6)
     expect(container.textContent).toContain('Erdenkul');
     // anchored: the bar's name is asserted on the line above
     expect(container.textContent).not.toContain('Library');
-    const raw = byText(container, 'Raw');
-    expect(raw).toHaveLength(1);
-    expect(raw[0].getAttribute('title')).toBe('No narrative');
+    expect(byText(container, 'Raw')).toHaveLength(0);
+    expect(container.querySelector('[title="No narrative"]')).toBeNull();
     const edited = byText(container, 'Edited · 2');
     expect(edited).toHaveLength(1);
     expect(edited[0].getAttribute('title')).toBe(EDITED_HINT);

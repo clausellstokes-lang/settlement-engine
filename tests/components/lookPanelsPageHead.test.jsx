@@ -131,7 +131,9 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(v.container.textContent).toContain('Stoneford');
     const phase = facts.querySelector('span[title="In draft: changes are authorial, no timeline yet."]');
     expect(phase.textContent).toBe('Saved');
-    expect(facts.textContent).toContain('Raw');
+    // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": no "Raw" in the bar's facts; the
+    // phase mark above and the edited mark below are its positive controls
+    expect(facts.textContent).not.toContain('Raw');
     const edited = [...facts.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
     noBox(edited, 'the edited mark');
     expect(edited.textContent.trim()).toBe('Edited · 2');
