@@ -404,6 +404,24 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    (4) T8: MEASURED AND STOPPED (its section above): the cure is one line of `src/styles/organicPeopleRoll.css`, not this lane's.
    WAIT FOR THE CHAIR'S WORD; if it grants the file, build: a browser case red first (at 1440 and 768 on the maker's saved town, every
    People row's words end before the marks), the line, a plant; pictures old beside new. If the chair names another way, build that.
+   NEWER, THE CHAIR'S MESSAGES OF 09:13 AND 09:35 UTC (read at 09:42 UTC), IN THIS ORDER BEFORE T8:
+   (i) 09:35, THE MERGE OF THE LATER MERGE'S FIRST PART at `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` (`lane/fifth-join-2026-12-13`),
+   a commit and a push of its own: merge-base must print `2055506c7b3c8162a816e8ead80253da4bed30d8` alone (it did). OutputContainer.jsx
+   meets in one block of two lines: the function's head line is the first part's (it carries `, barUpdated = null`), the first body
+   line is this lane's (ending `const addingKind = townDoor ? townAdding : null;`); say its sha256 (the chair's figure, for a file
+   unchanged since `f32644901`: `28bc22a3...9245`). ANY OTHER FILE THAT MEETS IS A STOP. TRIED AT ABOUT 09:44 UTC: HistoryTab.jsx ALSO
+   MET (their `lines=` line with curly quotes beside this lane's `controls=` die line, from STEP 4 (iii)): ABORTED, STOP SENT; asked to
+   settle it with their `lines=` line and this lane's `controls=` line. WAIT FOR THE CHAIR'S WORD. After the merge: ESLint on the
+   file; `tests/ui/dossier.smoke.test.jsx`; the lane's own cases; `e2e/town-adding-actions.spec.js`; reds compared by name with the
+   base's; push; one line with the merge's full sha. If a case reads an address from a printed category word ("Defence"), the cure
+   reads the stored word behind it (`storedGroupingOfPrinted`, `src/data/categoryVocabulary.js`). Re-record nothing. From then on
+   every picture is taken on that copy, both halves of a pair on ONE town.
+   (ii) 09:13, THE ADDING PAGES' SEARCH FIELD DRAWS NO LABEL, a commit of its own: in `TownAddingPage.jsx` (about lines 227 to 231)
+   the span `.tp-find__label` keeps its words, its id and the input's aria-labelledby, and takes the class `sr-only` (used in the same
+   file); the rule `.tp-find__label` leaves `townPages.css`; no word of the copy moves. RED FIRST: `tests/ui/townPagesAddingSearch.test.jsx`,
+   the two label expectations gain that the label holds `sr-only` and the input's aria-labelledby names it; a browser check beside the
+   warning's case: at 1440 by 900 on "Add an institution" the label's box is no larger than 1 px by 1 px. PICTURES on one town, 1440
+   by 900, scale 2: institution empty, institution with "forger", trade empty; old is the tip before the commit. Say its full sha.
    (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is DROPPED and named).
    (6) STEP 6, who an institution backs: A MEASURE BY MESSAGE ALONE, NO BUILD (START-TOWN-SECOND-1.txt STEP 6 and R7); end the turn.
    DESK AND TABLET ONLY. Push each commit when green and say its full sha.
