@@ -6,20 +6,22 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
-## WHERE IT STANDS (push 1, written 00:40 UTC on 2026-12-20)
+## WHERE IT STANDS (push 2, written 01:02 UTC on 2026-12-20)
 
-PUSH 1: (W2) the match, (W3) the order, (W4) either spelling, and the table's first ten rows. NOT YET: (W1) the table
-whole (every service and every kind of house, then offices and roles, goods, resources) with its counting case and the
-first paint measured after.
+PUSH 1 (`ccba81ccc9a83cc6728e9bcf991e9fe5a149a515`): (W2) the match, (W3) the order, (W4) either spelling, and the
+first ten rows. PUSH 2 (this one): (W1) THE TABLE WHOLE, 113 rows and 314 common words, with its counting case; the
+first paint measured after, unchanged. THE ORDER IS BUILT WHOLE. What is left is the chair's reading and what it
+rules.
 
 ### The files (all of them this lane's own)
 
 - `src/domain/dossier/dossierSearch.js`: `rankDossierObjects` reads the query's twins and the named groups' own words;
   new below the enumeration (nothing added above line 479, which a walker keys by line): `searchOwnWordsFor`,
   `searchQueryTwins`, `wholeWordsTier`, `personRolesOf`, `ownWordScore`. `enumerateDossierObjects` is unchanged.
-- `src/domain/dossier/dossierSearchWords.js` (new): THE TABLE, rows of `{ common, own }`. Data only.
+- `src/domain/dossier/dossierSearchWords.js` (new): THE TABLE, 113 rows of `{ common, own }`, 314 common words. Data only.
+- `docs/chair/2026-12-19/twenty-fourth/search/TABLE-COVERAGE.md`: the kinds of house and the services no row reaches.
 - `src/domain/dossier/dossierSearchSpellings.js` (new): THE SPELLING PAIRS, 175, `[British, American]`. Data only.
-- `tests/domain/dossier/dossierSearchWords.test.js` (new): 16 cases.
+- `tests/domain/dossier/dossierSearchWords.test.js` (new): 17 cases.
 - `tests/security/dossierSearchWords.test.js` (new): 7 cases.
 - `docs/chair/2026-12-19/twenty-fourth/search/pictures/`: the owner's example, old beside new, 1440 and 390.
 
@@ -39,8 +41,13 @@ first paint measured after.
 
 | file | cure | base |
 |---|---|---|
-| `tests/domain/dossier/dossierSearchWords.test.js` | 16 of 16 | 11 red, 5 green (the walks of the table) |
-| `tests/security/dossierSearchWords.test.js` | 7 of 7 | 5 red, 2 green (the held rows' (a) and (b)) |
+| `tests/domain/dossier/dossierSearchWords.test.js` | 17 of 17 | 11 red, 5 green (the walks of the table) at push 1 |
+| `tests/security/dossierSearchWords.test.js` | 7 of 7 (99 s for both files) | 5 red, 2 green (the held rows' (a) and (b)) |
+
+AT PUSH 2 THE CASES CAUGHT THE TABLE ITSELF, before it was pushed: the walk of common words held by their own words
+(six words dropped); held row (a), an own word that held a held service's name (dropped); held row (c), an own word
+that found the held rows' text as whole words (dropped); and a fault of the guarantee's case itself, a query's
+beginning with a trailing space compared unfolded (the case now folds its queries as the search does).
 
 THE PLANTS, each in `dossierSearch.js` or the table, each reverted, the file's sha256 equal after
 (`dossierSearch.js` `a725c22df6c0...`, the table `c75ea60b7edf...`):
@@ -77,7 +84,10 @@ of any; (c) on a town that holds them, for every common word and every reader, w
 - SPELLING, today: the search finds only the spelling typed; "armour" 2 and "armor" 0 on a latin city; "defence" and
   "defense" two disjoint sets. Cured by W4 for the 175 pairs.
 - FIRST PAINT (the entry's static closure of the production build, by `closure.mjs` in the builder's scratch): BEFORE
-  1,325,724 bytes in 8 files; the search's chunk 9,153. AFTER: to measure at (W1).
+  1,325,724 bytes in 8 files; AFTER (push 2's tree) 1,325,724 bytes in 8 files: UNCHANGED. The search's own lazy chunk
+  `dossierSearch-*.js`: 9,153 bytes before, 27,025 after (the table and the pairs ride in it, as ordered).
+- THE COUNT (W1): 251 of 282 kinds of house and 219 of 854 services hold at least one common word; the rest are listed
+  in `TABLE-COVERAGE.md` (27 kinds of house, 622 services, the held rows left out by design).
 
 ### FOR STRIKING (the owner's; each the smallest thing)
 
@@ -92,10 +102,15 @@ of any; (c) on a town that holds them, for every common word and every reader, w
 - The spelling pairs leave out twins that are other words in common use (story and storey, tire and tyre, check and
   cheque, draft and draught) and twins short enough to sit inside other words (ax, ton).
 - The -ise and -ize forms stand as pairs too, since the data holds both.
+- W1's choices: a row only where a plain word exists that the things' own names do not hold, so 622 services hold none
+  (most are named already by the words a person types: "Grain storage", "Horseshoeing"); no row for the fantastic
+  houses (the dragon, the golems, the planar houses); no row for the brothel's own word, which is already plain; the
+  courtesan's row is the one common word there. "Paper" left out of the parchment row and "Information brokerage" out
+  of the gossip row (the held rows' rule).
 
 ### FOR THE OWNER'S SIGNING
 
-Nothing yet. The first paint is measured at (W1).
+Nothing. The first paint does not move. The search's lazy chunk grows by 17,872 bytes; no ceiling holds it.
 
 ### SIGNED BY THE SEAT (N-96)
 
@@ -113,21 +128,15 @@ the combined copy at merge 20, as stale as that merge is (the dark bar of AA-2 p
 ## RESUME PLAN (for a builder on another account, cold)
 
 0. Read COMMON (the twentieth's file and its four companions on the chair's record), the start file, AA-2 point 8 (i)
-   and AA-3 of the chair's file whole, and this STATE. The chair's two held criminal-class house names stand in the
-   held rows' case (`tests/security/dossierSearchWords.test.js`, `HELD_HOUSE_NAMES`); do not repeat them elsewhere.
+   and AA-3 of the chair's file whole, every later entry naming SEARCH, and this STATE. The two held criminal-class
+   house names stand in the held rows' case (`tests/security/dossierSearchWords.test.js`, `HELD_HOUSE_NAMES`); do not
+   repeat them elsewhere.
 1. `git fetch origin lane/search-words-2026-12-19` and stand at its tip; `npm ci`. Run the two case files by name:
-   16 of 16 and 7 of 7.
-2. (W1) THE TABLE WHOLE, in `src/domain/dossier/dossierSearchWords.js`: every service and every kind of house first,
-   then offices and roles, then goods and resources; a row only where a common word exists that the things' own names
-   do not already hold; own words taken letter for letter from the catalogue, chosen as whole words that mean the
-   thing (an own word counts only as whole words); no row touches the held rows; the walking cases already red on a
-   word no page can print or a held name.
-3. A COUNTING CASE in the domain file: how many services and how many kinds of house hold at least one common word
-   (by whole-word match of a row's own words against each catalogue name); the counts and the list of those that hold
-   none go to the chair with the push.
-4. THE FIRST PAINT AFTER: `npm run build` (the production build), then `node closure.mjs` (the entry's static import
-   closure summed from `dist/index.html`; it must equal 1,325,724 bytes in 8 files, the table riding the search's
-   lazy chunk). If it moves: STOP with the measure.
-5. Push by `git push origin HEAD:refs/heads/lane/search-words-2026-12-19` (hook: the three lane gates), send the chair
-   the sha, the cases, the choices for striking, the counts and the whole table; then the one line "DONE" with the
-   tip, which ends the turn.
+   17 of 17 and 7 of 7 (about 100 s together).
+2. THE ORDER IS BUILT: push 1 and push 2. What remains is what the chair rules on reading the match and the table:
+   a word struck or added is a change to `dossierSearchWords.js`, then the two case files (the counting case's pin
+   moves by the rows changed: a mechanical move, listed under SIGNED BY THE SEAT), then `TABLE-COVERAGE.md` again
+   (the builder's script read `count.mjs`: the catalogue's names against the rows' own words by `wholeWordsTier`).
+3. A merge into this lane only at a sha the chair names: one plain merge, pushed alone; a file that meets is a STOP.
+4. Push by `git push origin HEAD:refs/heads/lane/search-words-2026-12-19` (hook: the three lane gates), the sha sent to
+   the chair at once.

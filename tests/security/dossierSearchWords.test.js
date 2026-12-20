@@ -40,8 +40,14 @@ const pagesOf = (t) => [
   ['the player view', enumerateDossierObjects(t, { playerView: true })],
 ];
 
-/** What a folded word finds TODAY on one enumeration: the one matcher alone, no table. */
-const today = (enumeration, word) => new Set(enumeration.objects.filter((o) => matchScore(o, word) !== MATCH.NONE).map((o) => o.key));
+/** What a folded word finds TODAY on one enumeration: the one matcher alone, no table (kept per page and word). */
+const todayKept = new WeakMap();
+const today = (enumeration, word) => {
+  const kept = todayKept.get(enumeration) || new Map();
+  todayKept.set(enumeration, kept);
+  if (!kept.has(word)) kept.set(word, new Set(enumeration.objects.filter((o) => matchScore(o, word) !== MATCH.NONE).map((o) => o.key)));
+  return kept.get(word);
+};
 
 /** What a folded query finds TODAY, either spelling being the query itself. */
 const todayTyped = (enumeration, q) => new Set(searchQueryTwins(q).flatMap((v) => [...today(enumeration, v)]));
@@ -50,7 +56,7 @@ const todayTyped = (enumeration, q) => new Set(searchQueryTwins(q).flatMap((v) =
  *  the beginnings of two letters, which name no group. */
 const QUERIES = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.common.flatMap((c) => {
   const f = foldSearchText(c);
-  return [f, f.slice(0, 2), f.slice(0, 3), f.slice(0, 4)];
+  return [f, f.slice(0, 2), f.slice(0, 3), f.slice(0, 4)].map(foldSearchText); // folded as the search folds a query
 })))];
 
 describe('SEARCH 1: a common word finds nothing its group\'s own words would not find, for every reader', () => {

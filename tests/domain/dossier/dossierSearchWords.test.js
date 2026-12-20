@@ -224,6 +224,16 @@ describe('SEARCH 1 (W1): the table is measured by the catalogue', () => {
     expect(stray).toEqual([]);
   });
 
+  it('THE COUNT: how many kinds of house and how many services hold at least one common word (an own word of a row stands as whole words in its name)', () => {
+    const own = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.own.map(foldSearchText)))];
+    const holds = (name) => [name, institutionDisplayName(name)].some((n) => own.some((w) => wholeWordsTier(foldSearchText(n), w) !== MATCH.NONE));
+    const houses = new Set();
+    for (const tier of Object.values(institutionalCatalog)) for (const shelf of Object.values(tier)) for (const name of Object.keys(shelf)) houses.add(name);
+    const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((menu) => Object.keys(menu)));
+    expect({ rows: SEARCH_WORD_GROUPS.length, houses: houses.size, housesHeld: [...houses].filter(holds).length, services: services.size, servicesHeld: [...services].filter(holds).length })
+      .toEqual({ rows: 113, houses: 282, housesHeld: 251, services: 854, servicesHeld: 219 });
+  });
+
   it('no common word is one its group\'s own words already hold, and none stands twice', () => {
     const held = SEARCH_WORD_GROUPS.flatMap((g) => g.common.filter((c) => g.own.some((w) => foldSearchText(w).includes(foldSearchText(c)))));
     expect(held).toEqual([]);
