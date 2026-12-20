@@ -585,3 +585,28 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(old.inHost, 'the map\'s form is drawn in place').toBe(true);
   });
 });
+
+// EVERY POP-UP WITH A PLATE OF ITS OWN WEARS THE MARK (PAPER 10, unit (11); the twenty-fourth chair's order of 10:31 UTC on 2026-12-20).
+// Each file below names its pop-up, imports the sheet in its own module, works its number at run time from that name (paperOffsets) and sets
+// the four variables; no two numbers alike, none like the typed three or the shared dialog's. The list grows with each commit of the unit.
+const OWN_PLATES = [
+  { file: 'dossier/CascadePreviewPanel.jsx', name: 'cascade-preview', portal: true },
+];
+describe('the pop-ups with a plate of their own, each its own edge (PAPER 10, unit (11))', () => {
+  const comps = join(OUT_DIR, '..', '..', 'components');
+  for (const { file, name, portal } of OWN_PLATES) {
+    it(`${file} wears the mark "${name}", loads the sheet in its own module and is placed by its own number`, () => {
+      const src = readFileSync(join(comps, file), 'utf8');
+      expect(src, 'the sheet').toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
+      expect(src, 'the mark').toMatch(/className="paper-pop"/);
+      expect(src, 'its name').toContain(`'${name}'`);
+      expect(src, 'its number is worked, not typed').toMatch(/paperOffsets\(`pop:\$\{[A-Za-z_]+\}`\)/);
+      expect(src, 'the four variables').toMatch(/'--paper-ol'[\s\S]*'--paper-or'[\s\S]*'--paper-ot'[\s\S]*'--paper-ob'/);
+      if (portal) expect(src, 'drawn at the body').toMatch(/createPortal\([a-z]+, document\.body\)/);
+    });
+  }
+  it('no two of them, and none of the typed three, share a placing', () => {
+    const keys = [...OWN_PLATES.map((p) => p.name), 'feedback', 'go-to', 'how-it-was-made'].map((n) => { const o = paperOffsets(`pop:${n}`); return [o.l, o.r, o.t, o.b].join(':'); });
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+});

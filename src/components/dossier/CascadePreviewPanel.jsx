@@ -17,6 +17,7 @@
  */
 
 import { useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useStore } from '../../store/index.js';
 import { previewCascade } from '../../domain/pendingEditsPreview.js';
 import {
@@ -31,6 +32,12 @@ import IconButton from '../primitives/IconButton.jsx';
 import useDialogFocusTrap from '../primitives/useDialogFocusTrap.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { paperOffsets } from '../../design/paperNumber.js';
+import '../../styles/paperPop.css';
+
+// THE SHEET'S OWN PAPER (PAPER 10, unit (11) (c)): the mark's name, its number worked at run time from it.
+const PAPER_NAME = 'cascade-preview';
+const PAPER_VARS = (() => { const o = paperOffsets(`pop:${PAPER_NAME}`); return { '--paper-ol': `${o.l}px`, '--paper-or': `${o.r}px`, '--paper-ot': `${o.t}px`, '--paper-ob': `${o.b}px` }; })();
 
 // THE PREVIEW INSTRUMENT PLATE (Deep Craft — the dossier's instrument register):
 // the cascade preview reads as a rule-framed plate of labeled impact lines, not
@@ -142,7 +149,9 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
     warning => warning !== availability.reason,
   );
 
-  return (
+  // DRAWN AT THE BODY (PAPER 10, unit (11); the trap probe): inside the page's route (an isolated stacking context) the sheet lay under the
+  // site's header and footer, so its Close, Apply and Cancel were not on top. At the body nothing it was opened from can cover or cut it.
+  const sheet = (
     <div style={{ position: 'fixed', inset: 0, zIndex: 9100 }}>
       {/* Presentational backdrop — click dismisses; the KEYBOARD dismiss is Escape,
           handled by the shared focus trap (useDialogFocusTrap) on the dialog, so the
@@ -164,11 +173,15 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
         aria-modal="true"
         aria-label="Cascade preview"
         data-preview-class={previewClass}
+        className="paper-pop"
+        data-paper-pop={PAPER_NAME}
         style={{
           position: 'absolute', right: 0, top: 0, bottom: 0,
           width: 'min(400px, 100vw)',
           background: PARCH,
-          borderLeft: `1px solid ${BORDER}`,
+          ...PAPER_VARS,
+          // its line is laid aside (the width kept) for the paper's edge
+          borderLeft: '1px solid transparent',
           display: 'flex', flexDirection: 'column',
           fontFamily: sans,
         }}
@@ -354,4 +367,6 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
       </aside>
     </div>
   );
+  if (typeof document === 'undefined') return null;
+  return createPortal(sheet, document.body);
 }
