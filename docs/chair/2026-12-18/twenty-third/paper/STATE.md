@@ -1241,7 +1241,7 @@ page's height, or fixed over the window): (A), NOT A FIX. Row vi-5 at 390 and ro
 
 NAMED FILES for the two rows that name none: vi-13 and vi-18 are the one wrapper `div.parchment-bg` of `src/App.jsx` (the classes assembled at line 612); a view with no wash (admin, realm) gives it no `data-wash`, its ground is `src/config/pageBackgrounds.js` (the view's entry) and the `.page-bg` / `.page-painted` rules of `src/index.css` and `src/styles`. They are (A): the wrapper fills the window.
 CAVEATS: the dossier's ground (vi-1, vi-3) is `position: relative` over the page's whole height (not fixed), so it fills the window at every scroll; the pages measured are one of each row's named pages (the other pages of a row share the same wrapper and the same box rule: the wrapper is one element, `src/App.jsx`). Rows vi-20 to vi-22 are held and not measured.
-RESULT: 16 rows (A), 1 row (C) (vi-2), 1 row (B) at 390 alone (vi-5), with vi-13/vi-18/vi-14 among the (A). Of nineteen rows, ONE FIX is proposed (vi-5 at a phone's width); the chair rules each.
+RESULT: 17 rows (A) (vi-13, vi-14 and vi-18 among them), 1 row (C) (vi-2), and vi-5 (A at 1440, B at 390 alone): 17 + 1 + 1 = 19. Of nineteen rows, ONE FIX is proposed (vi-5 at a phone's width); the chair rules each.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
