@@ -56,6 +56,12 @@ cure on it) and AA-13 point 6.
   - THE PICTURES, old (`dec005250`) beside new (`0187713dc`), the proof village's Services page, scale 2:
     `pictures/s5d-services-{old,new}-{1440,390}.png` (old: one field on the page; new: none).
 
+- STEP (2) MEASURED, by message (12:00 UTC): with "Show N more", a group's heading never stands over nothing, and the page
+  never shows neither a result nor the "Nothing in this dossier matches" line (three towns, four readers, the measure's
+  words). Nothing to build.
+- S6 MEASURED, by message (the People page's filter against the one search): sent to the chair; NOTHING OF S6 IS BUILT until
+  the chair rules.
+
 ### SEARCH 6's CHOICES, FOR STRIKING
 - UNIT T's rule (`.lk-services-search + .lk-services-cat > .lk-secfold`) stays in the bill's sheet with the case that reads it,
   though no page draws the field now (the cheaper reading; the other: the rule and the case leave together).
@@ -234,7 +240,8 @@ chair's correction of 06:30 UTC: one commit past the seating message's tip, read
    re-worded to say what a service is compared with. Before each push: the guarantee's file, dossier.smoke,
    searchShowMore, e2e/search-results-as-page.spec.js. Say the first paint's raw bytes after commit 2. Pictures of the
    Services page old beside new at 390 and 1440 (the seating of SEARCH 3's (SO) point 7).
-   DONE (SEARCH 6): the first paint (raw bytes equal), the pictures; one message sent. NEXT, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
+   DONE (SEARCH 6): the first paint (raw bytes equal), the pictures; one message sent; the measure below (NEVER, sent);
+   S6's measure sent. NEXT: THE CHAIR'S RULING ON S6 (read the chair's file for it), then build as ruled. WAS, BY MESSAGE: with (C), can a group's heading stand over nothing, and can the page show neither a result nor the
    "Nothing in this dossier matches" line? Count over the three towns and the measure's words, three readers. If it ever
    happens: say so and wait. If never: go on to S6's measure (the People filter, as (SO) part one was measured).
 
