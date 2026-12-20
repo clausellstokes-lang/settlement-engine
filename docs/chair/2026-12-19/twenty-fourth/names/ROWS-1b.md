@@ -2,20 +2,28 @@
 
 NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block only if a source shows that block's people used it; another people's name is replaced by a name of the block's own people; an English or other foreign town-name half by a half in the block's own language (Brittonic halves for a Brittonic block only, Gaelic for the Gaelic only). RECALL MAY PROPOSE AND ONLY SEARCH ADMITS: each replacement stands on a page reached in this sitting, its address and the line that admits it beside it (web content read as data). The chair's census of 21:09 UTC was read as leads only. Every replacement was checked against the whole list it joins: one the list already holds is marked ALREADY HELD, and the entry then leaves with nothing in its place. The East-Asian-inspired lists stay as the chair ruled at 21:24 UTC. Base: `744cf00b38d0739761c01f541b58da51751287d2`.
 
+## THE CHAIR'S RULINGS OF 21:57 UTC, APPLIED
+
+1. THE IRISH SPELLING PRINTS ("mor", accents as the rows keep them); the anglicized form stays here as a note only.
+2. The 15 Welsh halves go to the Brittonic block of the Celtic split (the chair's ruling of 21:36 UTC), built with the wiring.
+3. "augusta" and "iulii" LEAVE (N-20 point 3 (d) reaches a list of town-name halves); nothing stands in for them.
+4. The 32 Steppe clan names stand as PROPOSED, NOT ADMITTED: at the wiring each needs a second, independent source with its own quoted line; a name without one leaves, and the block may be short.
+5. The 9 Arabic second halves that stood on a glossary alone LEAVE the second-half list; one may return as a first half only where a fetched real place shows it first, with a quoted line (none is so admitted here).
+
 ## THE COUNTS, BY CULTURE
 
-| culture | replaced | kept (found to be its own) | ALREADY HELD (leaves) | NOT FOUND (leaves) |
-|---|---|---|---|---|
-| celtic | 96 | 0 | 0 | 0 |
-| norse | 17 | 1 | 0 | 2 |
-| germanic | 15 | 0 | 1 | 0 |
-| slavic | 21 | 0 | 7 | 0 |
-| greek | 12 | 1 | 0 | 0 |
-| arabic | 33 | 0 | 3 | 0 |
-| latin | 30 | 3 | 0 | 0 |
-| steppe | 58 | 5 | 3 | 0 |
-| south_asian | 6 | 0 | 0 | 0 |
-| mesoamerican | 3 | 0 | 0 | 0 |
+| culture | replaced | kept (found to be its own) | ALREADY HELD (leaves) | NOT FOUND (leaves) | LEAVES by the ruling | PROPOSED, NOT ADMITTED |
+|---|---|---|---|---|---|---|
+| celtic | 96 | 0 | 0 | 0 | 0 | 0 |
+| norse | 17 | 1 | 0 | 2 | 0 | 0 |
+| germanic | 15 | 0 | 1 | 0 | 0 | 0 |
+| slavic | 21 | 0 | 7 | 0 | 0 | 0 |
+| greek | 12 | 1 | 0 | 0 | 0 | 0 |
+| arabic | 24 | 0 | 3 | 0 | 9 | 0 |
+| latin | 28 | 3 | 0 | 0 | 2 | 0 |
+| steppe | 26 | 5 | 3 | 0 | 0 | 32 |
+| south_asian | 6 | 0 | 0 | 0 | 0 | 0 |
+| mesoamerican | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ## THE TOWN-NAME HALVES
 
@@ -100,15 +108,15 @@ NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block onl
 | arabic | second | kot | valley; Bab al-Wadi / Bab al-Wad | al-Wadi | https://en.wikipedia.org/wiki/Bab_al-Wad | "Bab al-Wad or Bab al-Wadi in Arabic ... Gate of the Valley" |
 | arabic | second | mandi | figs; Ras al-Tin (Alexandria) | al-Tin | https://en.wikipedia.org/wiki/Ras_el-Tin_Palace | "Fig trees (Arabic - teen) ... inspiring its name Ras Al-Teen" |
 | arabic | second | patan | Bab al-Mandab (Bab-el-Mandeb); meaning 'grief' | al-Mandab | https://en.wikipedia.org/wiki/Bab-el-Mandeb | "Arabic: Bab al-Mandab, lit. 'Gate of Grief'" |
-| arabic | second | serai | sea, large river; glossary term (place e.g. Qal'at al-Bah... | al-Bahr | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Bahr - sea, large river" |
-| arabic | second | zamin | bridge; glossary term; place: Jisr al-Shughur (first posi... | al-Jisr | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Jisr - bridge" |
-| arabic | second | khel | market; glossary term; place: Suq al-Shuyukh (first posit... | al-Suq | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Souk (suq, souq) - market" |
-| arabic | second | deh | well; glossary term | al-Bir | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Bir - well" |
-| arabic | second | karez | tower; glossary term | al-Burj | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Burj - tower, castle" |
-| arabic | second | chowk | palace/castle; glossary term; place Qasr al-Hayr (first p... | al-Qasr | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Qasr (Kasr, Qusur) - palace, castle, or fortress" |
-| arabic | second | mela | caravanserai; glossary term; place Khan al-Ahmar (first p... | al-Khan | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Khan - caravanserai (from Persian)" |
-| arabic | second | nala | mountain; glossary term | al-Jabal | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Jebel (Djebel, Jebal, Jabal) - mountain" |
-| arabic | second | para | farm/hamlet; glossary term | al-Mazra'a | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Mazra'a (Mazra', Al-Mazra'a, Mazraa) - farm; also field or hamlet" |
+| arabic | second | serai | sea, large river; glossary term (place e.g. Qal'at al-Bah... | LEAVES by the chair's ruling of 21:57 (5): al-Bahr; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Bahr - sea, large river" |
+| arabic | second | zamin | bridge; glossary term; place: Jisr al-Shughur (first posi... | LEAVES by the chair's ruling of 21:57 (5): al-Jisr; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Jisr - bridge" |
+| arabic | second | khel | market; glossary term; place: Suq al-Shuyukh (first posit... | LEAVES by the chair's ruling of 21:57 (5): al-Suq; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Souk (suq, souq) - market" |
+| arabic | second | deh | well; glossary term | LEAVES by the chair's ruling of 21:57 (5): al-Bir; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Bir - well" |
+| arabic | second | karez | tower; glossary term | LEAVES by the chair's ruling of 21:57 (5): al-Burj; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Burj - tower, castle" |
+| arabic | second | chowk | palace/castle; glossary term; place Qasr al-Hayr (first p... | LEAVES by the chair's ruling of 21:57 (5): al-Qasr; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Qasr (Kasr, Qusur) - palace, castle, or fortress" |
+| arabic | second | mela | caravanserai; glossary term; place Khan al-Ahmar (first p... | LEAVES by the chair's ruling of 21:57 (5): al-Khan; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Khan - caravanserai (from Persian)" |
+| arabic | second | nala | mountain; glossary term | LEAVES by the chair's ruling of 21:57 (5): al-Jabal; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Jebel (Djebel, Jebal, Jabal) - mountain" |
+| arabic | second | para | farm/hamlet; glossary term | LEAVES by the chair's ruling of 21:57 (5): al-Mazra'a; nothing stands in | https://en.wikipedia.org/wiki/Glossary_of_Arabic_toponyms | "Mazra'a (Mazra', Al-Mazra'a, Mazraa) - farm; also field or hamlet" |
 | latin | first | Monte | Mons Albanus | Mons | https://en.wikipedia.org/wiki/Monte_Cavo | "On the Mons Albanus, between January and March, the 'Latin Festivals' were held" |
 | latin | first | Castel | Castellum Tingitanum (Chlef) | Castellum | https://en.wikipedia.org/wiki/Castellum_Tingitanum | "on the ruins of Roman Castellum Tingitanum" |
 | latin | first | Forte | Castra Regina (Regensburg) | Castra | https://en.wikipedia.org/wiki/Regensburg | "a major new Roman fort, called Castra Regina" |
@@ -127,8 +135,8 @@ NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block onl
 | latin | first | Fonte | Fons Timavi | Fons | https://en.wikipedia.org/wiki/Timavo | "A Roman settlement near the sources was called Fons Timavi" |
 | latin | first | Lido | litus Saxonicum (Saxon Shore) | Litus | https://en.wikipedia.org/wiki/Saxon_Shore | "The Saxon Shore (Latin: litus Saxonicum)" |
 | latin | first | Cerro | Pons Aelius (Newcastle) | Pons | https://en.wikipedia.org/wiki/Pons_Aelius | "Pons Aelius (Latin for 'Aelian Bridge')" |
-| latin | second | polis | Bracara Augusta, Augusta Emerita | augusta | https://en.wikipedia.org/wiki/Braga | "The civitas of Bracara Augusta was founded in 16 BC" |
-| latin | second | monte | Forum Iulii (Frejus); also Colonia Iulia | iulii | https://en.wikipedia.org/wiki/Fr%C3%A9jus | "refounded the city as Forum Julii, 'the forum of Julius'" |
+| latin | second | polis | Bracara Augusta, Augusta Emerita | LEAVES by the chair's ruling of 21:57 (3): augusta; nothing stands in | https://en.wikipedia.org/wiki/Braga | "The civitas of Bracara Augusta was founded in 16 BC" |
+| latin | second | monte | Forum Iulii (Frejus); also Colonia Iulia | LEAVES by the chair's ruling of 21:57 (3): iulii; nothing stands in | https://en.wikipedia.org/wiki/Fr%C3%A9jus | "refounded the city as Forum Julii, 'the forum of Julius'" |
 | steppe | first | Zoltan | white; Tsagaannuur | Tsagaan | https://en.wikipedia.org/wiki/Tsagaannuur,_Kh%C3%B6vsg%C3%B6l | "Tsagaannuur (Mongolian: Tsagaannuur, white lake)" |
 | steppe | first | Jalal | blue; Khökh khot (Hohhot) | Khökh | https://en.wiktionary.org/wiki/%D1%85%D0%BE%D1%82 | "derived terms: Хөх хот (Xöx xot)" |
 | steppe | first | Vatan | yellow; Shar mörön (Xar Moron) | Shar | https://en.wikipedia.org/wiki/Xar_Moron | "Shar mörön ... 'Yellow River'" |
@@ -306,38 +314,38 @@ NO CODE. The chair's YES of 21:25 UTC on 2026-12-20: a name stays in a block onl
 | steppe | men | Barlas | a tribe's name | Kitbuqa | https://en.wikipedia.org/wiki/Kitbuqa | "Kitbuqa Noyan (died 1260) ... was an Eastern Christian of the Naimans, a group that was subservient to the... |
 | steppe | women | Fatima | Arabic name | Bulughan | https://en.wikipedia.org/wiki/Buluqhan_Khatun | "Buluqhan Khatun (... lit. 'Sable'), also Bulughan, Bulukhan ... was a 13th-century Mongol princess" (short... |
 | steppe | women | Liqian | Chinese name | Kököchin | https://en.wikipedia.org/wiki/K%C3%B6k%C3%B6chin | "Kököchin, also Kökejin ... was a 13th-century princess of the Mongol-led Chinese Yuan dynasty, belonging t... |
-| steppe | family | Urgench | a city | Uriangkhai | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''[[Uriankhai/Uriankhat]]''' (Core Mongolic tribes) |
-| steppe | family | Samarkand | a city | Khorilar | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Khorilar''' (Core Mongolic tribes) |
-| steppe | family | Bukhara | a city | Belgunot | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Belgunot''' (Core Mongolic tribes) |
-| steppe | family | Fergana | a region/valley | Bugunot | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Bugunot''' (Core Mongolic tribes) |
-| steppe | family | Merv | a city | Eljigin | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Eljigin''' (Core Mongolic tribes) |
-| steppe | family | Khwarezm | a state/region | Jaruud | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | **'''[[Jaruud]]''' (Core Mongolic tribes) |
-| steppe | family | Chagatai | a khanate (and one famous prince) | Adarkin | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Adargin/Adarkin''' (N) |
-| steppe | family | Ilkhan | a title/state | Chonos | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ****'''[[Chonos tribe/Chonos]]''' (N) |
-| steppe | family | Kipchak | a people | Telenggut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ****'''Telenggut''' |
-| steppe | family | Oirat | a people | Uru'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Uru'ut''' (N) |
-| steppe | family | Nogai | a people | Oronar | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | **'''Oronar''' - among clans whose members join Temüjin after the first victory over the Merkit |
-| steppe | family | Kazakh | a people | Khongkhotan | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Khongkhotan''' |
-| steppe | family | Uzbek | a people | Sunud | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''[[Sunud]]''' |
-| steppe | family | Kyrgyz | a people | Khabturkhas | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Khabturkhas''' |
-| steppe | family | Uighur | a people | Tübegen | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Tumen Tubegun'''; Mongolian: Tümen Tübegün |
-| steppe | family | Cumans | a people | Dongqayit | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Dungkhait'''; Mongolian: Dongoid |
-| steppe | family | Qipchaq | a people | Ubchikh | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Ubchikh''' |
-| steppe | family | Ghurid | a dynasty | Ongchijid | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Ongchijid''' |
-| steppe | family | Seljuk | a dynasty | Airi'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Tatar: '''Airi'ut''', mentioned in connection with Ambakhai's death |
-| steppe | family | Ghaznavid | a dynasty | Buiri'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Tatar: '''Buiri'ut''', mentioned in connection with Ambakhai's death |
-| steppe | family | Timurid | a dynasty | Uduyid | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Merkit: '''Uduyid'''; Mongolian: Uduid Mergid |
-| steppe | family | Shaybanid | a dynasty | Uvas | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Merkit: '''Uvas''', Uvas Mergid |
-| steppe | family | Mughal | a dynasty | Tarkhut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Tarkhut''' - among clans whose members join Temüjin after the first victory over the Merkit |
-| steppe | family | Zunghar | a state/people (17th c.) | Bishi'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Bishi'ut'''; Mongolian: Bishiüd - same group |
-| steppe | family | Dzungar | a state/people (17th c.) | Baya'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''[[Bayads]]''' - same group |
-| steppe | family | Kalmyk | a people (17th c.) | Khinggiyad | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Khinggiadai''' (D), Khinggit, subclan of Olhunoud |
-| steppe | family | Tatar | a people/confederation | Gorlos | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''[[Gorlos Mongols/Gorlos]]''' (D), subclan of Olhunoud |
-| steppe | family | Bashkir | a people | Ikires | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Ikires'''; Mongolian: Ikhires - same group |
-| steppe | family | Kumyk | a people | Sakhait | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Sakhait''' - same group |
-| steppe | family | Karachay | a people | Khorulas | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Khorulas''', clan that joins Chinggis at the Baljun lake |
-| steppe | family | Balkar | a people | Tokhura'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Tokhura'ut''' (Other groups mentioned in Secret History) |
-| steppe | family | Karakalpak | a people | Ebügejin | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Ebugedjin'''; Mongolian: Övögjin - among clans that take part in Sangum's conspiracy |
+| steppe | family | Urgench | a city | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Uriangkhai | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''[[Uriankhai/Uriankhat]]''' (Core Mongolic tribes) |
+| steppe | family | Samarkand | a city | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Khorilar | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Khorilar''' (Core Mongolic tribes) |
+| steppe | family | Bukhara | a city | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Belgunot | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Belgunot''' (Core Mongolic tribes) |
+| steppe | family | Fergana | a region/valley | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Bugunot | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Bugunot''' (Core Mongolic tribes) |
+| steppe | family | Merv | a city | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Eljigin | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | *'''Eljigin''' (Core Mongolic tribes) |
+| steppe | family | Khwarezm | a state/region | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Jaruud | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | **'''[[Jaruud]]''' (Core Mongolic tribes) |
+| steppe | family | Chagatai | a khanate (and one famous prince) | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Adarkin | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Adargin/Adarkin''' (N) |
+| steppe | family | Ilkhan | a title/state | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Chonos | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ****'''[[Chonos tribe/Chonos]]''' (N) |
+| steppe | family | Kipchak | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Telenggut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ****'''Telenggut''' |
+| steppe | family | Oirat | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Uru'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Uru'ut''' (N) |
+| steppe | family | Nogai | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Oronar | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | **'''Oronar''' - among clans whose members join Temüjin after the first victory over the Merkit |
+| steppe | family | Kazakh | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Khongkhotan | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Khongkhotan''' |
+| steppe | family | Uzbek | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Sunud | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''[[Sunud]]''' |
+| steppe | family | Kyrgyz | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Khabturkhas | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | ***'''Khabturkhas''' |
+| steppe | family | Uighur | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Tübegen | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Tumen Tubegun'''; Mongolian: Tümen Tübegün |
+| steppe | family | Cumans | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Dongqayit | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Dungkhait'''; Mongolian: Dongoid |
+| steppe | family | Qipchaq | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Ubchikh | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Ubchikh''' |
+| steppe | family | Ghurid | a dynasty | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Ongchijid | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Keraites: '''Ongchijid''' |
+| steppe | family | Seljuk | a dynasty | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Airi'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Tatar: '''Airi'ut''', mentioned in connection with Ambakhai's death |
+| steppe | family | Ghaznavid | a dynasty | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Buiri'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Tatar: '''Buiri'ut''', mentioned in connection with Ambakhai's death |
+| steppe | family | Timurid | a dynasty | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Uduyid | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Merkit: '''Uduyid'''; Mongolian: Uduid Mergid |
+| steppe | family | Shaybanid | a dynasty | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Uvas | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | Merkit: '''Uvas''', Uvas Mergid |
+| steppe | family | Mughal | a dynasty | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Tarkhut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Tarkhut''' - among clans whose members join Temüjin after the first victory over the Merkit |
+| steppe | family | Zunghar | a state/people (17th c.) | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Bishi'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Bishi'ut'''; Mongolian: Bishiüd - same group |
+| steppe | family | Dzungar | a state/people (17th c.) | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Baya'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''[[Bayads]]''' - same group |
+| steppe | family | Kalmyk | a people (17th c.) | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Khinggiyad | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Khinggiadai''' (D), Khinggit, subclan of Olhunoud |
+| steppe | family | Tatar | a people/confederation | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Gorlos | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''[[Gorlos Mongols/Gorlos]]''' (D), subclan of Olhunoud |
+| steppe | family | Bashkir | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Ikires | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Ikires'''; Mongolian: Ikhires - same group |
+| steppe | family | Kumyk | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Sakhait | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Sakhait''' - same group |
+| steppe | family | Karachay | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Khorulas | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Khorulas''', clan that joins Chinggis at the Baljun lake |
+| steppe | family | Balkar | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Tokhura'ut | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Tokhura'ut''' (Other groups mentioned in Secret History) |
+| steppe | family | Karakalpak | a people | PROPOSED, NOT ADMITTED (the chair's ruling of 21:57 (4)): Ebügejin | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | '''Ebugedjin'''; Mongolian: Övögjin - among clans that take part in Sangum's conspiracy |
 | steppe | family | Naiman (present) | NOTE: a people/khanate (Naiman confederation), not a clan | KEEP-noted | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | "In The Secret History of the Mongols, the Naiman subtribe the 'Güchügüd' are mentioned." |
 | steppe | family | Kereit (present) | NOTE: a people/confederation ('Turco-Mongol Christian nat... | KEEP-noted | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | "The Keraites were a Turco-Mongol Christian (Nestorian) nation." |
 | steppe | family | Merkit (present) | NOTE: a tribe/confederation, not a clan | KEEP-noted | https://en.wikipedia.org/wiki/List_of_medieval_Mongol_tribes_and_clans | "The Merkits was a Mongol tribe or potentially a Mongolised Turkic group" |

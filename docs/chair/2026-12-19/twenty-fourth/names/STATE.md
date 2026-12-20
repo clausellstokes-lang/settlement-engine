@@ -35,16 +35,22 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   list still drawn that is ANOTHER PEOPLE'S name, and every English (or other foreign) town-name half, each replacement
   of the block's own people, admitted by the seat's own fetch and a quoted line; Brittonic halves for a Brittonic block
   only, Gaelic for the Gaelic only. The census's leads are leads only. The two Zapotec kings' names stay refused.
-  East-Asian stays as ruled at 21:24. WRITTEN AND PUSHED (22:2x UTC): 299 replaced (both kinds, every culture but the
-  East-Asian), 10 kept (found to be the block's own), 16 ALREADY HELD and 2 NOT FOUND (each such entry leaves with nothing
-  in its place); counts by culture at the head of ROWS-1b. Each block WHOLE. FOR THE CHAIR: the Gaelic halves are given
-  in Irish spelling with the anglicized form beside it (which prints is the chair's); the Welsh halves are a list for a
-  Brittonic block that does not yet exist (the Celtic-inspired row has no blocks); the Latin "augusta" and "iulii" carry
-  an emperor's and a famous family's name; the Steppe clan names stand on one encyclopaedia page tagged for original
-  research.
+  East-Asian stays as ruled at 21:24. WRITTEN AND PUSHED (0bf54aaa6), then brought to the chair's rulings of 21:57 UTC:
+  248 replaced, 10 kept (found to be the block's own), 14 ALREADY HELD and 2 NOT FOUND (each such entry leaves with
+  nothing in its place), 11 LEAVE by the ruling, 32 PROPOSED, NOT ADMITTED (the Steppe clans). The seat's first count
+  of 16 ALREADY HELD, sent at 21:5x, was its own slip: 14 is right.
+- THE CHAIR'S RULINGS OF 21:57 UTC on ROWS-1b (each the owner's to strike):
+  1. THE IRISH SPELLING PRINTS ("mor", accents as the rows keep them); the anglicized form is a note only.
+  2. The 15 Welsh halves go to the Brittonic block.
+  3. "augusta" and "iulii" LEAVE the Latin halves (N-20 point 3 (d) reaches them); nothing stands in.
+  4. The 32 Steppe clan names STAND AS PROPOSED, NOT ADMITTED: at the wiring each needs a second, independent source
+     with its own quoted line; a name without one leaves; the block may be short; nothing invented.
+  5. The 9 Arabic second halves that stood on a glossary alone LEAVE the second-half list; one may stand as a first half
+     only where a fetched real place shows it first, with a quoted line.
 - THE CHAIR'S RULING OF 21:36 UTC: THE CELTIC POOL IS SPLIT into a Gaelic block and a Brittonic (Welsh) block, one
   people a town, each with its own names and its own town-name halves (ROWS-1b's Gaelic and Welsh halves); built WITH
   THE WIRING, after the owner's word on the lists, not before. Named in OWNER-NAMES.md under the Celtic section.
+- UNIT 4 (docs only): the rows of unit 3 in OWNER-NAMES.md for the owner, five per block, now beside would print.
 - THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b, then in the units the chair names.
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
