@@ -1,4 +1,4 @@
-# POWER LAW 1: STATE
+# POWER LAW: STATE (POWER LAW 1, then POWER LAW 2)
 
 Seat: POWER LAW 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
 `lane/power-law-2026-12-20`, made at `1fd415e073a80ff941e3089d3186f7af121e3dc7` (the town editor's tip). Start file:
@@ -6,13 +6,18 @@ Seat: POWER LAW 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2
 `8b0681ac655a943a40e339d0c95ba7e8978a32fd` (sha256 matched at seating). The seating message's point 5 (N1 to N5)
 is newer than the start file and binds beside it.
 
+POWER LAW 2 (the successor, seated 15:56 UTC on 2026-12-20 at `b09b400bc1bcb16c641e93f137521f81b05bfb33`; start file
+`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` at the record's `c4e153df07bb2768fe69355ebf1c5697e140bd43`,
+sha256 matched) builds the chair's order of 15:34 UTC. The seating message is filed on the record under `seats/`
+(`SEAT-POWER-LAW-2.txt` when the chair files it); the chair's four messages to POWER LAW 1 were re-sent to it whole.
+
 ## UNITS
 
 | Unit | What | State |
 |---|---|---|
 | 1 | THE PLACE LEAF and THE STATE LEAF, pure, read by nothing yet | pushed, `0b8f7b1d46105d06aeef1d012c28db5373818a4e` |
 | 2 | the corpus tool and THE MEASURE M-LAW (a) to (j), one message, then the turn ends | pushed, `695a5f3fd`; tables in `M-LAW-TABLES.txt`; sent; WAITING ON THE CHAIR'S RULING |
-| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); THE CALL IS NOT PUSHED: see RESUME PLAN |
+| 3 | the pass of (L1): the pure pass alone, then its call in the making | the pass pushed (`c5fcbb980`), read whole and standing (15:34 UTC); the measures of 15:34 taken and sent (POWER LAW 2); 3a THE INVARIANT pushed (this push); the rest: see RESUME PLAN |
 | 4 | the base leaf with its tables and cases | after the ruling |
 | 5 | the one call in `houseBacksOf`, after TOWN SECOND 5's reading unit is merged | after the chair names its sha |
 | 6 | the re-record | only after the owner signs |
@@ -71,6 +76,73 @@ is newer than the start file and binds beside it.
 - Cases: `tests/domain/legitimacyPlace.test.js` (6). Red on the base (absent); seven plants, each reds its case;
   restored equal by sha256.
 
+### Unit 3, the measures of the chair's ruling of 15:34 UTC (POWER LAW 2)
+
+Taken at `b09b400bc` over the corpus of M-LAW re-made (6,000 natural towns, 1,000 a size; 1,740 towns made with a
+chosen crisis, 20 a size for each crisis a size can hold), the pass laid on each record by hand. 0 failed.
+
+- Point 1 (the head comment): already true at `b09b400bc` (two spellings, pinned equal by a case). Nothing to build.
+- Point 2 (a): records whose fares pass the ceiling: 0 of 7,740 (the highest unclamped score is 75, the lowest -2). With the pass laid, `recordInvariants` finds no new
+  disagreement on any record. Built all the same, as ruled: 3a below.
+- Point 3 (a): records lit under the fortune law's second version: 0 of 7,740, so no made town carries a `merits` row
+  today. Built all the same, as ruled (one line): 3b below.
+- Point 4 (a): the pass moves the word in 290 of 7,740 records (Contested to Legitimacy Crisis 227; Tolerated to
+  Contested 50; Approved to Tolerated 13; none across 75). By size: thorp 66, hamlet 61, village 23, town 92, city 41,
+  metropolis 1.
+
+THE CENSUS OF THE MAKING'S WRITERS THAT READ LEGITIMACY AND STORE (the cuts: 75, 60, 45, 30; "moved" counts records
+the pass carries across the boundary the writer reads):
+
+| # | Writer (file) | Stores | Reads | Draws | Idempotent | Moved | Tail |
+|---|---|---|---|---|---|---|---|
+| 1 | `factionDynamics.js :: applyLegitimacyMultipliers` | the shares, the seat's crisis note | multipliers, flags | no | no | 290 | NOT re-run (ruled: no share multiplied again) |
+| 2 | `factionDynamics.js :: govCriminalRelation` (through `withCaptureRelations`) | the seat-criminal row's direction | crisis, endorsed | no | yes | 227 | re-run |
+| 3 | `factionDynamics.js :: criminalMilitaryRelation` (same) | the criminal-military row's line and direction | under 45 | no | yes | 50 | re-run |
+| 4 | `power/claimStanding.js :: settleClaimsToLabel` | the seat's opening line takes its crisis twin | crisis | no | yes, one way (the pass moves down only) | 227 | re-run (the twin alone) |
+| 5 | `power/factionStanding.js` standing sentences (`annotateFactionStanding`; `rosterText.js :: settleStandingToRoster`) | each power's standing sentence | the seat's multiplier | no | yes | 290 | re-run through #6 |
+| 6 | `power/rosterText.js :: settleStandingToLegitimacy` | the standing sentence, old band for new | the legitimacy before and after | no | yes | 290 | re-run |
+| 7 | `power/rulingStructure.js` (the power step's return: `stability`) | "Stable" becomes the trust-lost twin | crisis | no | yes | 227 | re-run (lifted to a function) |
+| 8 | `data/historyData.js :: legitimacyHeldTensions` | the legitimacy tension's twins | approved | no | yes | 13 | re-run |
+| 9 | `legacyGenerator.js :: deriveLegacyAnnotations` | the legacy annotations | under 30, under 45 | no (a hash) | yes, as a recompute | 277 | re-run |
+| 10 | `npcStructure.js :: getPrimaryCondition` (through `enrichNPCsWithStructure`) | each person's condition, position, goal, constraint | fractured, contested | no (a hash) | no (overwrites the goal, re-sorts) | 277 | NOT re-run: 134 records keep an earlier condition key; no record keeps a calm line ("people accept it", "no crisis to answer") |
+| 11 | `domain/crisis/crisisCast.js` (step `resolveCrisisCast`) | a crisis's cast, its reasons and its absences | under 45, crisis | YES (minting) | no | 50 | NOT re-run: a STOP, sent by message |
+| 12 | `narrativeGenerator.js :: generatePressureSentence` | the pressure sentence | crisis | YES | no | 227 | NOT re-run: a STOP, sent by message |
+| 13 | `generatePower.js` and `economyReconciliation.js` trace causes | the trace's reason, quoting the score | the score | no | yes | 2,598 (every cut) | named, not re-run (a figure, not a word) |
+| 14 | `fortune/fortuneMerits.js :: settleMeritsOfRule` | the merits row; re-runs #2, #3, #6 on a moved band | score, label | no | yes | 0 lit | 3b below |
+
+Read and not writers in the making: `hookEscalation.js`, `traditions/politics.js` (play time); `seat/seatCircumstances.js`
+(its factors are all 1); `data/foundingSeeds.js` (a static catalogue for a page); the page's readers.
+
+THE SIXTEEN RED FILES SORTED (run by name; `tests/domain/recordInvariants.test.js` beside them, green both ways):
+
+| File | Red on the base (no call) | Red with the call laid at the ruled place | New with the call |
+|---|---|---|---|
+| `tests/build/vendorPdfLazy.test.js` | 1 | 1 | 0 |
+| `tests/lint/proseWiringCensus.walker.test.js` | 9 | 9 | 0 |
+| `tests/lint/proseComposed.walker.test.js` | 1 | 1 | 0 |
+| `tests/property/espionageDormancyFence.test.js` | 1 | 1 | 0 |
+| `tests/property/generatorGoldenMaster.test.js` | 1 | 1 | 0 (red on the base: more rows move with the call) |
+| `tests/domain/voices/voicePlan.test.js` | 1 | 2 | 1 (a fixture town's premise: no flag doubts its seat) |
+| `tests/domain/townCartographyCalibration.test.js` | 2 | 2 | 0 |
+| `tests/generators/tailNarrativeRows.test.js` | 1 | 1 | 0 |
+| `tests/generators/powerEconomyFreshness.test.js` | 2 | 3 | 1 (legitimacy re-derived from the final inputs) |
+| `tests/generators/fortuneLawMerits.test.js` | 0 | 4 | 4 (one lit town, hxd-metropolis-91) |
+| `tests/generators/fortuneLawSafety.test.js` | 0 | 3 | 3 ("the score never falls" under law 2) |
+| `tests/generators/fortuneLawStanding.test.js` | 0 | 1 | 1 ("50 plus the breakdown") |
+| `tests/generators/people/npcConstraintPools.test.js` | 1 | 1 | 0 |
+| `tests/property/editCorpusRatchet.test.js` | 4 | 4 | 0 (the same four tests) |
+| `tests/generators/legitimacyDefenseReconcile.test.js` | 1 | 2 | 1 (the shares re-derived from the final band) |
+| `tests/generators/powerWordBandOfStoredShare.test.js` | 1 | 1 | 0 |
+| total | 26 tests, 13 files | 37 tests, 16 files | 11 |
+
+### 3a, THE INVARIANT (POWER LAW 2; the ruling of 15:34 UTC, point 2 (b))
+
+- `src/domain/edit/recordInvariants.js :: legitimacySum` (V-LEGIT-SUM): the clamp of the base and every row but `place`,
+  then `place`, never under nought; a breakdown with no `place` row reads exactly as before; the one rounding step it
+  always forgave is kept, no tolerance widened; no ratchet or stored list grows. It imports `PLACE_BREAKDOWN_KEY`.
+- Cases: `tests/domain/legitimacySumPlace.test.js` (4). Red on the base (the record above the ceiling with a cut); a
+  plant (any `place` row read as true) reds the off-row case; the cure restored equal by sha256.
+
 ## CHOICES MADE, FOR STRIKING
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
@@ -82,6 +154,8 @@ is newer than the start file and binds beside it.
   by a census, so it is not made to delegate. A case pins the two equal at every score from 0 to 100.
 - Where the cut is larger than the score, the `place` row carries the cut TAKEN (the score down to nought), so the
   pass can give it back exactly.
+- (POWER LAW 2) The invariant's case "the row one off reads false" is written with the row off by 2 and by 2 the other
+  way: the reading forgives one rounding step (`near`), and the ruling widens and narrows no tolerance.
 
 ## CHOICES NOT BUILT
 
@@ -134,23 +208,30 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
 
 ## RESUME PLAN
 
-The seat closed at its context line at the lane tip that carries this STATE (pushed after `c5fcbb980`). A successor on
-another account starts here alone.
+POWER LAW 2 holds the lane. A successor on another account starts here alone.
 
 1. Fetch the lane and the record. Read COMMON (the twentieth, with the twenty-first to twenty-fourth beside it), the
-   start file, the seating message (filed under `seats/` on the record), and the chair's file's entries since
-   14:24 UTC 2026-12-20 that name POWER LAW or this lane. The chair's messages of 14:29, 14:48, 15:14 and 15:34 UTC on
-   2026-12-20 bind and are summarised in the chair's own file. Ask the chair for any of them that is not entered there.
-2. `npm ci`. Run `tests/domain/rulerPlace.test.js`, `tests/domain/houseState.test.js` and
-   `tests/domain/legitimacyPlace.test.js` by name: all green at this tip.
-3. THE NEXT WORK, in the chair's order of 15:34 UTC: measure points 2 (a), 3 (a) and 4 (a) and (c) on the corpus
-   (re-run the corpus tool; it writes outside the tree), then run the 16 red files above by name on THIS tip (no
-   call) to sort base reds from the call's. Send the measures and the sorted red list in ONE message. Then build, one
-   commit each: the invariant (2 (b)); the merits' eligibility (3 (b)); the call placed per 4 (d), with the law's
-   case from `rulerPlaceLaw.test.js.txt`; the tail re-running the draw-free, idempotent word-writers through seams
-   (4 (b)); the precondition case (5); the printed row's label "Ruler's rank" (6). Pictures and goldens are listed for
-   the owner, never re-recorded.
-4. Then unit 4 (the base leaf: every governing name placed, "Town Mayor" by representation; a walker over the
-   making's names), then unit 5 after TOWN SECOND 5's reading sha.
-5. To re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs
+   start file `START-SUCCESSOR.txt`, POWER LAW 1's start file and seating message (under `prompts/` and `seats/` on the
+   record), entry AA-16 of the chair's file (points 2, 6 and 7) and every later entry that names POWER LAW or this lane.
+   The chair's messages of 14:29, 14:48, 15:14 and 15:34 UTC bind; ask the chair for them by message (they are
+   partly security class and are not in any file).
+2. `npm ci`. Run by name: `tests/domain/rulerPlace.test.js`, `tests/domain/houseState.test.js`,
+   `tests/domain/legitimacyPlace.test.js`, `tests/domain/legitimacySumPlace.test.js`: all green at this tip.
+3. DONE: the measures of 15:34 (above) and the sorted red list, sent to the chair in one message by POWER LAW 2 with
+   the STOPs it met (two writers that draw; and the call's reds that are not a stored figure of legitimacy: in
+   `legitimacyDefenseReconcile.test.js` and `voicePlan.test.js`). Read the chair's ruling on them in its file before
+   the call is built.
+4. NEXT, one commit each, in this order: (3b) the merits' eligibility: `fortuneMerits.js` reads `birthScoreOf` (the
+   score less `merits` and less `place`) in `meritsOf` alone, with `tests/domain/meritsPlace.test.js` (visitor-village-13
+   under law 2, two open powers raised by hand: the pair laid twice equals once; the page's `meritsOf` agrees with the
+   stored row); (4) the call in the making: one line in `generateSettlementPipeline.js` after
+   `settleSeatHolderToRecord(` and before `withConflictRelations(`, with the law's case from `rulerPlaceLaw.test.js.txt`
+   (its third test re-aimed: `withConflictRelations(` AFTER the call); then the tail re-running the draw-free writers
+   of the census (#2, #3, #4's twin, #6, #7 lifted to a function, #8, #9) where the word moved, handed in as seams so
+   that TOWN SECOND 5 can call the same seam in Edit mode, one case each; (5) the precondition's case; (6) the printed
+   row's label "Ruler's rank" in `src/pdf/lib/viewModel.js`. Pictures and goldens are listed for the owner, never
+   re-recorded.
+5. Then unit 4 (the base leaf), then unit 5 after TOWN SECOND 5's reading sha (`da887fa8e6bb194df7d2d2b0c925864c6901c27a`
+   by the chair's seating of POWER LAW 2).
+6. To re-run the corpus: `node scripts/power-law-corpus.mjs run --out <dir outside the tree> --natural 1000 --pairs
    20 --edits 3 --jobs 4`, then `report --out <dir>`.

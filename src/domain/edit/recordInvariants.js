@@ -52,6 +52,7 @@ import { foodKindsGapOf } from '../../data/foodKindsTerm.js';
 import { defenceHeldOf } from '../institutions/defenseInstitutionBuckets.js';
 import { FLAGS_EVER_TRUE, FLAG_FIELDS } from './recordInvariantFlags.js';
 import { CHECK_META, CHECK_IDS } from './recordInvariantMeta.js';
+import { PLACE_BREAKDOWN_KEY } from '../factions/legitimacyPlace.js';
 
 export { CHECK_META, CHECK_IDS, CROSS_KEY_CHECKS } from './recordInvariantMeta.js';
 
@@ -289,8 +290,14 @@ const legitimacySum = (/** @type {RecordCard} */ card) => {
   // The producer CLAMPS (src/generators/factionDynamics.js: Math.max(0, Math.min(100, 50 + …))), so the published
   // score is the clamped sum (the ceiling is twice the neutral base: no new numeral in this reading leaf, A4) (2026-10-01: a village whose breakdown sums below zero publishes 0, the urban band's
   // first such row; the unclamped comparison convicted the producer for its own floor).
-  return parts.length === Object.keys(breakdown).length
-    ? near(score, Math.max(0, Math.min(neutralLegitimacyScore + neutralLegitimacyScore, parts.reduce((total, part) => total + part, neutralLegitimacyScore)))) : undefined;
+  if (parts.length !== Object.keys(breakdown).length) return undefined;
+  // THE RULER'S PLACE (POWER LAW, the chair's ruling of 15:34 UTC on 2026-12-20, point 2): the pass of
+  // `domain/factions/legitimacyPlace.js` cuts AFTER the producer's clamp, so its row is laid after the clamp too, never
+  // under nought; a breakdown with no such row reads exactly as before.
+  const place = breakdown[PLACE_BREAKDOWN_KEY];
+  const cut = isNum(place) ? place : 0;
+  const fares = Object.entries(breakdown).filter(([key]) => key !== PLACE_BREAKDOWN_KEY).map(([, part]) => part).filter(isNum);
+  return near(score, Math.max(0, cut + Math.max(0, Math.min(neutralLegitimacyScore + neutralLegitimacyScore, fares.reduce((total, part) => total + part, neutralLegitimacyScore)))));
 };
 
 /** @returns {Reading} The named governing body is one the faction roster actually seats. */
