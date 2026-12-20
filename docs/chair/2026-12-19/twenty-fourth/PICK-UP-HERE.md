@@ -294,3 +294,21 @@ by itself; the next chair rules on each step.
    the earlier name forms lane (`744cf00b38d0739761c01f541b58da51751287d2`) joins in a merge of its own after FIFTH
    JOIN 20's, then NAMES 1 builds what it leaves, the rows shown to the owner before they are wired, all before the
    golden master's one re-record (AA-19 point 9). (8) If a later entry follows this one, it governs.
+
+25. AT AA-20 (written 23:24 UTC on 2026-12-20): THE STOP. (1) This account stopped near the owner's line: every seat was
+   sent "now" and brings its RESUME PLAN to its tip (AA-20 point 13). The next account seats AT MOST FOUR AT ONCE and
+   works THE LEAN WAY (AA-20 point 3): small pieces joined into the combined copy every day, one page of orders a
+   seat, second readers only for sign-in, money, security and legal lines, and for the hand-over at a stop. (2) THE
+   COMBINED COPY is `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21: the old paid editor gone, British spelling
+   in); its whole suite stood at shard 2 of 8 with no new red at the stop (AA-20 point 5). (3) NEXT, IN ORDER (AA-20
+   point 13): the merger's whole suite on merge 21 and its named reds; ONE JOIN of what is built and read, each a
+   small merge of its own (the pop-ups lane with its cures; the rank rule's restated reds; the income call), and the
+   rename page only when its second reading's findings are cured and read; the name forms merge with its six re-picks;
+   the rank rule's next seat (the five reds of its call first, then its orders, then the simpler names); the names
+   wired after the owner strikes the lists; a seat of the security class for what the chair holds by message; the
+   wording pass by surface, the apple pass with it (AA-20 point 8 (b)), after the owner strikes the sheets; the golden
+   master recorded again once, after the rank rule, the income rule and the names have joined; then the rest of entry
+   N-145, in the owner's order. (4) THE OWNER HOLDS two sheets to strike: OWNER-SHEET.md v2 on the census lane (the
+   words) with the apple pass's rows beside it and OWNER-NAMES.md on the names lane (the names); nothing on them is
+   built until the owner has struck. The base powers' simpler names are ruled and told to the owner (AA-20 point 12),
+   and are built by the rank rule's next seat unless struck. (5) If a later entry follows this one, it governs.

@@ -4084,3 +4084,249 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     the server's part of the rename; the rest as AA-17 point 8 and AA-18 point 7 name them.
   - 11. If a later entry follows this one, it governs.
 
+- **AA-20 THE STOP: THIS ACCOUNT'S ALLOWANCE NEARS THE OWNER'S LINE, EVERY SEAT IS STOPPED AT ITS LINE AND THE RECORD
+  IS PUSHED FOR THE NEXT ACCOUNT; THE OWNER ASKS WHY THE SITE COSTS SO MUCH, AND THE LEAN WAY IS DECIDED FOR THE NEXT
+  CHAIR; THE WORDING PASS BEGINS WITH THE OWNER'S SHEET; THE POP-UPS' FIRST QUESTIONS ARE READ AGAIN AND CURED; THE
+  RANK RULE'S FOUR REDS AND THE INCOME COUNT ARE READ AGAIN AND STAND; NAMES 1 IS SEATED, BUILDS FOUR UNITS AND
+  CLOSES; THE RENAME PAGE'S CURE IS READ A SECOND TIME AND KEPT OUT OF THE COMBINED COPY UNTIL ITS RULINGS ARE BUILT
+  (written 23:24 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `bfb7c6d0b8b03216add4fd38faaad7b0e587cb9a` (AA-19) before this entry. THE LANES,
+    each read by name at 23:23:49 UTC on 2026-12-20: the merger's lane `lane/fifth-join-2026-12-13` at
+    `d58c4cbe85b19ec97439e24d1e24f63c6ec79d91` (merge 21, point 5); the town editor's lane
+    `lane/town-second-2026-12-20` at `ba8627b4e0304584f76eb2b935c587805baad0d4` (point 6); the pop-ups lane
+    `lane/pop-ups-2026-12-20` at `0a38e54b837932e15b6e666a5de21b74990e5353` (point 7); the wording census's lane
+    `lane/census-2026-12-19` at `e5f7d2e834a3f946cd8856f76a8853a773d6308a` (point 8); the names lane
+    `lane/names-1-2026-12-20` at `6547b787f50d4e806a0f31ae8074d1698e0627ec` (point 9); the rank rule's lane
+    `lane/power-law-2026-12-20` at `b30142d491121afc714eca058afc6dd0aa7d5638` (closed; point 10); the income lane
+    `lane/income-shares-2026-12-20` at `be2f686dade8e684e9ba42ca11dae003de717a63` (point 11); the name forms lane
+    `lane/name-forms-build-2026-12-13` at `744cf00b38d0739761c01f541b58da51751287d2` (its merge owed; point 9). THE
+    COMBINED COPY is `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21, point 5); the merger's lane holds it, and
+    its later commits change only the merger's STATE.
+  - 2. THE OWNER'S WORDS since AA-19, letter for letter, each at its time UTC on 2026-12-20 (read from the chat's own
+    record).
+    - (a) 20:49:22 (sent while the chair was working; read at 20:51): "Should making this website be this time
+      consuming and expensive?" Answered in chat: no, not this much. Part of the cost is real (a simulator stands
+      under the site, and its rules are measured on thousands of towns), but most of it is the way of working: lanes
+      kept apart for days and then joined in large merges; many seats, each reading the whole rulebook before it
+      starts; a new chair about once a day, each reading itself in; every piece read twice; designs changed after the
+      code exists. THE LEAN WAY, decided for the next chair and strikeable, is point 3.
+    - (b) 21:04:18: "Why don't you get started on the wording pass as well?" Answered in chat: the owner's order of
+      2026-12-15 put the words after the look, and the pages still under open lanes would be reworded twice and clash
+      at their merge; the safe start is a table of fixes for the pages that are settled, old beside new, shown to the
+      owner before any builder changes a word. CENSUS 2 was woken for it at 21:07 (point 8). (c) 21:29:52: "Tell me
+      what those are exhaustively" Answered in chat at 21:34: every row of the sheet in plain words (point 8). (d)
+      22:36:42: "What's are we comprehensively working on now?" Answered in chat, in plain words: the seats at work,
+      what closed, the chair's own reading, what waits on the owner, the allowance, and the order for the next
+      account. (e) 22:45:32: "Show me again: Wording. Every page's words have been surveyed. Your sheet of 91 proposed
+      fixes is ready." The sheet was sent again, with its rows told by kind. (f) 22:46:34: "The wording pass also
+      includes the apple pass taking into account all the lessons researched". RULED AND BEGUN (point 8 (b)). (g)
+      22:58:12: "Make sure you comprehensively read the lessons from the apple research for context before you do the
+      pass" The chair stopped the pass's first run at once, before any table was written, read the researched lessons
+      through, and began the pass again at 23:07 UTC with every reader reading them whole before its table (point 8
+      (b)).
+  - 3. THE LEAN WAY (the chair's answer to point 2 (a), DECIDED and STRIKEABLE by the owner; it binds the next chair's
+    way of working inside docs/OPERATING_STANDARD.md and changes none of the owner's orders): (1) three or four seats
+    at once, not ten; (2) small pieces merged into one combined copy every day, and no lane kept apart for days; (3)
+    one page of orders for each seat, not the common stack; (4) second readers only for lines of sign-in, money,
+    security and legal text, and for the hand-over at a stop; (5) each design settled in words or a drawing with the
+    owner before it is coded; (6) the strongest model for judgement, and a cheaper one for running tests and merging.
+    No new seat was made on this account after NAMES 1 (point 9).
+  - 4. THE STOP. THE STOP. The chair began the hand-over at 23:06 UTC, with this account near the owner's line: each
+    working seat (TOWN SECOND 7, FIFTH JOIN 20, INCOME SHARES 2) was told to push only what passes its gates, bring
+    its RESUME PLAN to its tip, send its tip in one line and end; the order went again at 23:14 UTC to reach each
+    inside the run it was in. CENSUS 2 rested at its line with its RESUME PLAN current at `e5f7d2e8`. The chair's two
+    preview servers were stopped. The apple pass's tables (point 8 (b)) were the last work kept running, by the
+    owner's newest words. What each seat left is in point 13.
+  - 5. THE NEXT MERGE (FIFTH JOIN 20, AA-19 point 7): the old paid editor's removal (`918bfb8d`) and the spelling lane
+    (`9c717e32`) on `1658498e`. The merger verified its merge in its own checkout (sign-in 100 of 100). THE CHAIR'S
+    OWN RUN of the same tree found one case red that is not red on the combined copy,
+    `tests/pdf/tradeListsThreeSurfaces.test.jsx` (one town's trade pill for advanced weapons and armour printed
+    differently on its three surfaces, the spelling lane's change met by a surface it did not reach); it was sent to
+    the merger at 21:11. RULED PUSH at 21:24, with three cases named for the list: the town-adding case at the phone's
+    width (red on `423a5ad8` too); `tradeListsThreeSurfaces` (the Economics tab still prints the American form of the
+    word while the PDF prints the British: a cure owed to the spelling lane's successor, not a re-aim);
+    `pdfCureRoutes3` (red on `423a5ad8` too). MERGE 21 PUSHED at `2f669b080f5314cfabc5b0c053f389409bec07a0` on
+    `lane/fifth-join-2026-12-13`, checked by the chair: its tree is the chair's own trial's with the merger's STATE
+    alone added; lint and build exited 0; the security run's shards 1 to 3 found no new red. Its sha was sent to the
+    pop-ups, income, wording and rename seats, each told where its plain merge falls in its own order. AT THE STOP the
+    merger's whole suite stood at its second shard of eight, both with no new red
+    (`d58c4cbe85b19ec97439e24d1e24f63c6ec79d91`), and the merger was told to stop it where it stood and bring its
+    RESUME PLAN to its tip: the shards left, then the browser files, are its successor's first work.
+  - 6. RENAMING A TOWN'S POWERS (TOWN SECOND 7, AA-19 point 6). (a) UNIT 6 WHOLE at `c3c01c0f`: the page that lists
+    every power as written, from the one quill in the Power tab, its Save that carries every place a power's name is
+    written, the guard, and the quill. (b) A READING OF THE SECURITY CLASS ran on the page's Save; its findings went
+    by message, and so did the chair's rulings on them (20:55 UTC, amended at 21:02 and 21:13 after two second
+    readers). The seat pushed the cases of the first ruling at `808a10f4` (six cases, five of them red first, five
+    plants, one re-aimed case signed), the amended rule's cases red first at `e3289726` (17 red) and their cure at
+    `0e8964fa` (23 cases, seven plants; with the cases that read the page, the quill, the carry or the copy, 20 files
+    and 140 cases, green); its STATE names for a seat of the security class only what the chair holds by message. A
+    SECOND READING of the cure ran on this account (two readers, each running what it found); its findings and the
+    chair's rulings on them went by message at 22:23 UTC. The seat built the first ruling at
+    `ba8627b4e0304584f76eb2b935c587805baad0d4` (ten cases, eight of them red first, three plants; read by the chair:
+    it stands), and was given the other two at 22:40 UTC, since the stop stood further off than judged: at the stop,
+    (b) was built and in its whole security run, its reds being compared with the same files on `ba8627b4`; it is
+    pushed only if whole, and the lane's STATE says which. (c) was not begun. THE PAGE'S SAVE JOINS THE COMBINED COPY
+    ONLY WITH THE SECOND READING'S THREE RULINGS BUILT, each read by the chair and by a second reader. (c) THE
+    SERVER'S OWN PART goes to a seat of the security class on the next account; what it holds is in the chair's
+    private state for the next chair, not here. (d) New lines of words stand in the lane's STATE for the owner's
+    striking.
+  - 7. THE MADE TOWN'S ACTIONS AND THE POP-UPS (POP-UPS 2, AA-19 point 3). (a) M-ACT (1) AND (2)'S GALLERY LINE pushed
+    at `a711ffa5`: a made town's Actions keep the save, Share and the export; Edit (signed out), How it was made,
+    Forge again and Sign in to forge again, Change settings and Start over are gone, and How it was made is gone from
+    a Gallery visitor's page too. Nine re-aimed cases red first, one plant, seven cases of seven red, the browser case
+    of a made town's Actions green at 1440, 820 and 390. THE CHAIR READ ITS LINES OF MONEY AND SIGN-IN FIRST: the
+    purchase line keeps its flag and the Gallery's import keeps its gate; they stand. (b) M-ACT (3) BUILT at
+    `88352a4d`, after the seat's plain merge of merge 21 (`200ceca8`, its tree the chair's own trial's): the top bar's
+    Forge, pressed while a made town is shown, takes the person back to the form; a town not saved asks first, in
+    place ("Leave this draft?"), signed in or out, and a saved town leaves at once. It is caught where the bar's
+    choices are handled, so the phone's bottom bar's Forge does the same: a choice for the owner to strike, told in
+    chat. Read by the chair: it stands. (c) THE SECOND READING of POP-UPS 1's unit (2), first part (`5125390a`,
+    "Regenerate the narrative?" and "Leave this edit?" asked in place): STANDS WITH CURES. Every word, both answers
+    and what each does are kept letter for letter; the defects all come from the question no longer being a layer: a
+    folded Actions part could hide "Leave this edit?" and leave the writing mark in the field; a save still running
+    could close a part opened later and lose its edit; "Regenerate the narrative?" raised on one town could survive a
+    change of town and spend credits on the other; the question drew in the serif because a font token does not exist.
+    THE CHAIR'S RULINGS (21:17, by message, set down in the lane's STATE; each strikeable): (R1) the keyboard: the
+    question is reached and answered by keyboard, the writing mark goes to its first answer every time it appears,
+    Escape inside answers the safe choice, and after "Keep editing" the mark goes back to where the person was; no Tab
+    trap and no Escape from outside, since it is not a layer; (R2) the docked row's Actions menu at a tablet's and a
+    phone's width is a menu, not a pop-up (the owner wanted the phone conventional, 02:48:59 UTC), and a question
+    inside it stands in place; (R3) the dialog's own "Close" is struck; (R4) the one test file shared with the old
+    editor's removal is admitted as the exception to the rule of no shared files (a second, `pdfCureRoutes3`, shared
+    with the spelling lane, merged clean at `200ceca8`), and the merger runs it once merged; (R5) the bookmark's sans,
+    title and body; (R6) the title a heading; (R7) the reader's run choices accepted; (R8) one held question released
+    only on a three-dot diff of every open lane. SEVENTEEN CURES were sent in order, each red first, the two named as
+    money (3 and 10) read by the chair before anything else: cures 1 to 4, 7 and 8 at `67a8e417`; the seat's plain
+    merge of merge 21 at `200ceca8`; Q1 ("Leave this draft?" asked in place) with M-ACT (3) at `88352a4d`; cures 5, 6
+    and 15 at `251a7806`; cures 9 and 10 at `fa72da65`. THE CHAIR'S OWN READING of the money lines of cures 3, 9 and
+    10: they stand; cures 1, 2, 4, 5, 6, 8 and 15 are pushed with their pins for the next chair's reading at the join.
+    A code comment that named the owner with the wrong pronoun was made right at `7fee0b5d3d`. POP-UPS 2 CLOSED at
+    `0a38e54b837932e15b6e666a5de21b74990e5353` with its RESUME PLAN: cures 11 to 14, 16 and 17, then M-ACT (2)'s
+    shared-page mount, N2, N3, N4 and N6, and the units (7), (5), (4) and (6), with (8) last. Found by the seat, for
+    the list: at the desk's width a saved page draws no Actions while purchases are closed.
+  - 8. THE WORDING PASS BEGINS (point 2 (b); the owner's order of 2026-12-15 and its widening of 2026-12-19). CENSUS
+    2, woken at 21:07, takes the newest combined tip and reads its census again under six new rules: (N7) the pop-ups
+    and the Actions are held for the pop-ups lane; (N8) no hand-holding, by the owner's word of 05:17:42 UTC ("many
+    websites simply leave it to the users to explore and find their own way. Too much handholding is typically frowned
+    upon."); (N9) every search field shows "Search this <thing>, e.g. <example>" in a lighter ink; (N10) the phone is
+    for reading; (N11) nothing is added: a fix cuts, shortens or rewords; (N12) the base powers' names are held for
+    the rank rule's lane. A row under any open lane is HELD, found by a three-dot diff against each. NEW:
+    OWNER-SHEET.md beside FIXES.md, three columns (the page, its words now, the words proposed), for the owner to
+    strike before any builder changes a word. CENSUS 2's SECOND TAKE pushed at `2d319fe7` (taken on `1658498e`): 242
+    rows; OWNER-SHEET.md holds 130 of them for the owner, sent to the owner at 21:27 with a plain summary by kind, and
+    every row told in plain words at the owner's asking. THE CHAIR'S MARKS on it, strikeable by the owner, sent to the
+    seat at 21:39: fifteen rows that turn the black band's gold or pale text brown are dropped, and three held rows
+    with them (they were measured on the paper, but the band's ground is dark, where brown reads worse); the map's
+    loading lines are held until their ground is measured; the 19 rows on the editor and Edit mode at the phone's
+    width are held (the phone reads and does not edit: the seat finds how its walk reached them); the sign-in's three
+    buttons are dropped (the sign-in keeps its boxes); the read-aloud rows that came out garbled are rewritten; the
+    Guide's two instruction lines are kept; three names keep their capitals; two held rows that are not search fields
+    are dropped (the third take drops "Affiliation"; "Manual snapshot" still stands in FIXES.md as row ix-7, held
+    under the town editor's lane and counted among the 65 held, though OWNER-SHEET v2 marks it dropped: the next
+    account drops it); one row of spelling is added ("Exit customisation"), which rule N1 (the -ize forms kept)
+    refuses; it is struck from the sheet unless the owner keeps it. The seat's tool is cured (the true ground through
+    the dark bar's paint, the search rule on search fields only, whole read-aloud labels), and it takes merge 21's tip
+    for OWNER-SHEET v2. CENSUS 2's THIRD TAKE pushed at `e5f7d2e8`, taken on merge 21's tip: 387 states of the site
+    walked, 224 rows (by the seat's own marks: STILL 7, PROPOSED 84, HELD 65, NOT A FIX 53, NO FIX 11, OUT 4).
+    OWNER-SHEET.md v2 holds 91 rows, the chair's marks applied and the customisation row added; it was sent to the
+    owner at 21:59 for striking. The walk did not reach the editor at the phone's width, so the 19 rows held there are
+    the saved page's own rows at that width, held on a reason that does not hold; the next account judges them again.
+    One read-aloud label touches the words of sign-in and is read by the chair before any builder changes it. CENSUS 2
+    stands near its line with its RESUME PLAN pushed. (b) THE APPLE PASS, by the owner's word of 22:46:34 (point 2
+    (f)): the wording pass includes it. "The apple pass" is the owner's name for the strict pass of 2026-12-15
+    (`docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt`): every line the app prints, tested word by word
+    against the researched lessons (T-48 and T-49 of the twentieth chair's file, the words research of the sixteenth,
+    the twenty-first chair's style guide), with the owner's newer words: British spelling (2026-12-19); a settlement's
+    page's own app words included, never its forged prose (2026-12-19); no hand-holding and the phone for reading
+    (05:17:42 UTC); the search fields' example text (05:29 and 05:38 UTC); empty pages that say so in the site's voice
+    (05:37 UTC); nothing added (12:52 UTC). THE CHAIR BEGAN ITS TABLES at 22:50 UTC; by the owner's word of 22:58:12
+    (point 2 (g)) that run was stopped before any table was written, and the tables were begun again at 23:07 UTC:
+    seven tables by surface, each reader reading the researched lessons whole before its table, made beside the census
+    and building nothing; the rows go to the owner old beside new, with the census's 91, for striking. AT THE STOP the
+    chair stopped the tables at 23:22 UTC, to keep the hand-over inside the owner's line. Six of the seven stood,
+    whole or as far as each got (about 1,350 lines judged); the seventh, a settlement's page in Edit mode, was not
+    begun. The sheet of them went to the owner at 23:23 UTC: 231 changes old beside new by page, 60 of them held words
+    that are the owner's alone, beside the census's 91. The chair struck one row by rule N1 (an -ize word made -ise)
+    and dropped three held rows that the new words made less exact (a line on tax at checkout, and two lines on what
+    an account shares); two rows carry its note, since they drop "Off by default" from a consent line. The tables are
+    in the chair's private state for the next chair, who finishes the six and makes the seventh. The pass itself is
+    cut into seats by surface on the next account, in small daily merges: each seat builds its surface's struck rows
+    of both sheets.
+  - 9. NAMES IN THEIR OWN LANGUAGES, ONE PEOPLE A TOWN (AA-19 point 9). (a) NAMES 1 SEATED at 20:48:57 UTC from
+    `744cf00b` to `lane/names-1-2026-12-20` (`seats/SEAT-NAMES-1.txt`, filed with this entry, as sent). Its unit 1 is
+    ROWS-1.md alone, parts (i) to (vi), one message ending its turn. A census of the names as they stand (eleven
+    cultures; the subcultures proposed for each, with counts; 147 rows where a name is given by its meaning or by a
+    word of another language) was sent to it by message as leads only: "RECALL MAY PROPOSE AND ONLY SEARCH ADMITS".
+    UNIT 1 PUSHED at `2bd02dfd` (ROWS-1.md). THE CHAIR'S SIX RULINGS, sent at 21:24: the Maya forms stand and the
+    women's names stay at the 12 found, nothing derived; a Nahuatl day name prints as two words, while a person of the
+    age keeps the one word written then; Zapotec takes only the 20 whole day names written in 1578; Greek kindreds
+    take the plural "-idai"; East Asian is wired only at the count, Chinese first; no "the Younger" where no form of
+    the age is found. UNIT 2 PUSHED at `3a7dec35`: OWNER-NAMES.md, each culture's names as a town prints them now
+    beside how they would print, sent to the owner at 21:36 for striking; nothing is wired. Its unit 3 is ROWS-1b
+    (other peoples' names inside a block, and the English or other foreign halves of town names, each replaced by its
+    own fetch and a quoted line), allowed at 21:25 under the owner's order of 20:07:14. FOUND by the seat: the
+    Celtic-inspired pool mixes Gaelic and Welsh names in one town. RULED by the chair at 21:36: split into a Gaelic
+    block and a Brittonic block, one people a town, built with the wiring after the owner's word on the lists. UNIT 3,
+    ROWS-1b, pushed at `0bf54aaa` and `d006a73e`, and the Celtic ruling set down at `ae3c8ef2`. THE CHAIR'S FIVE
+    RULINGS on it, sent at 21:57: the Irish spelling prints; the Welsh halves of town names go to the Brittonic block;
+    "augusta" and "iulii" leave, since the purpose of N-20 point 3 (d) reaches the halves of town names; the 32 steppe
+    clans are proposed, not admitted, and each needs a second source at the wiring; the nine Arabic second halves
+    leave the list of second halves. UNIT 4 pushed at `8ea4f598`: unit 3's rows in OWNER-NAMES.md, whose second
+    version was sent to the owner at 22:07 for striking. Hadrianus leaves (`2ff0b6d3`): the rule that refuses kings'
+    names stands. Counted: 248 names replaced, 9 kept, 28 leave. NAMES 1 CLOSED at `6547b787` with its RESUME PLAN.
+    Found for the wiring: the Arabic joiner needs a space, and a town's own name must be drawn from its own people's
+    block. (b) THE NAME FORMS MERGE (`744cf00b`), owed: the chair's trial of it on the combined copy's side finds six
+    cases red on the names only, the re-picks that merge owes: `powerRenameWritesOnce` (b), `addPersonOverlay`
+    (chained adds), `addPersonPasses` (chained adds), `personAttributeName`, `removePerson` (T1, T4) and
+    `voicesBonds`. The case of `personRenameHeldForms` that names one hamlet's person is red on the combined copy too,
+    so it belongs to the merger's whole suite, not to the names. Two lines of that lane's STATE speak of the owner
+    with the wrong pronoun; they are made right in a commit of their own at that merge.
+  - 10. THE RANK RULE (POWER LAW 3, AA-19 point 4; closed at `b30142d4`). A SECOND READING (three readers and a
+    critic) of its four restated reds (`162422c4`): STANDS. One reader dissented on one point, which the others
+    confirmed and placed: the safety test's arm (d) no longer reads the stored band of a birth, so one planted fault
+    that the old file caught at four towns is caught there no more (another invariant still catches it); this follows
+    from the chair's ruling (i), not from the builder. THE CHAIR'S CALL, under the owner's signing: restore that guard
+    (assert the stored band whole in arm (d)). The next seat of the rank rule takes with its orders: the merits file's
+    header restated on the score before the cut; the safety file's comment on `before`; PLANT B's literal diff and its
+    seven failing cases in STATE; one city's figures checked (place 2, cut 3, stored 53, 56 before the cut); a pinned
+    table of the place row at the three towns that carry it and none at the other twenty-two; the merits case of that
+    city pinned from the fortune terms; and the gated helper given its place row back, sent only with the pinned
+    table.
+  - 11. THE INCOME LINES (INCOME SHARES 2, AA-19 point 5). (a) THE HISTORY COUNT (`c360db52`): a second reading
+    STANDS, with its reach stated: all 86 leads in the corpus are of the form "among", none "mostly" or "largest", so
+    the ruling's two named denials have no case here; thorp and hamlet carry no lead in 1,000 towns; siege carries
+    two. The income seat's next takes with its orders: its STATE states that reach; the count's script keys its leads
+    by their stored form too; a planted control (one lead's trade row dropped, one lead rewritten) shows it counts
+    both; a forced siege run confirms or rules out the one route a reader inferred. (b) UNIT 3 at `be2f686d`: the
+    reckoner's one call in a town's making, last inside the final weighing, with its cases. At the stop the seat was
+    running the suite's last shards again and sorting unit 3's reds; stored figures that move wait for the signing,
+    and nothing is re-recorded. What it left is in its STATE at its tip.
+  - 12. THE BASE POWERS' SIMPLER NAMES (AA-19 point 4 (e); the owner's words of 18:46:03 UTC; the chair's list sent at
+    18:48 to TOWN SECOND 7 to measure, and told to the owner in chat at 22:37 as a choice built unless struck,
+    Artisans in place of the owner's Manufacturers). A READING OF THE SECURITY CLASS ran on the new names; its
+    findings are in the chair's private state for the next chair. M-NAMES IS RULED (21:22 UTC, strikeable): ten names
+    are simplified at a town's birth, every reader taught the new name beside the old: Religious Authorities to
+    Religion; Merchant Guilds to Merchants; Craft Guilds to Artisans; Military/Guard and Military Party to Military;
+    Arcane Orders to Mages; Noble Houses and Noble Families to Nobility; Landed Gentry to Gentry; Manor Household to
+    Manor. Thieves' Guild keeps its name for now; the next account rules it. A saved town keeps the names it was born
+    with. The rename is built by the rank rule's next seat on the next account, with one whole run of the security
+    tests on its build.
+  - 13. SEATS. FILED with this entry, as sent: `seats/SEAT-NAMES-1.txt`. SEATS AT THE STOP, each stopped at its line
+    with its RESUME PLAN pushed: TOWN SECOND 7 (`lane/town-second-2026-12-20`), FIFTH JOIN 20
+    (`lane/fifth-join-2026-12-13`) and INCOME SHARES 2 (`lane/income-shares-2026-12-20`), each closing on the chair's
+    order when this entry was written, at the tips named in point 1; a push any of them makes after this entry is read
+    by name by the next account, with its RESUME PLAN. CENSUS 2 (`lane/census-2026-12-19` at `e5f7d2e8`) rested at its
+    line. Each seat ends with its last push. THE SEATS OWED, in order, at most four at once (point 3): (1) the merger:
+    merge 21's whole suite to its end (point 5), then its named reds; (2) one join of what is built and read since
+    (the pop-ups lane with its cures, the rename with the second reading's three rulings built and read, the rank
+    rule's restatement, the income call), each a small merge of its own, with the successors of TOWN SECOND 7, POP-UPS
+    2 and INCOME SHARES 2 seated from their RESUME PLANs for what is left (points 6 (b), 7 and 11); (3) the name forms
+    merge with its six re-picks and one security run; (4) the rank rule's next seat (first the five cases its call
+    turns red, from its RESUME PLAN, each re-aimed only once the chair names it; then point 10; then the readers of
+    the simpler names, point 12); (5) NAMES 1's successor, from its RESUME PLAN, once the owner has struck
+    OWNER-NAMES.md; (6) a seat of the security class for the server's part of the rename (point 6 (c)); (7) the
+    wording pass by surface, the apple pass with it (point 8 (b)), from the two sheets once the owner has struck them;
+    (8) the golden master recorded again once, on the combined copy, after the rank rule, the income rule and the
+    names have joined; (9) the rest of entry N-145, in the owner's order.
+  - 14. If a later entry follows this one, it governs.
+
