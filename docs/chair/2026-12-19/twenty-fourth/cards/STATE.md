@@ -12,7 +12,22 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
 2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
    of that time) built point 4's three small things, each its own commit, then (b), (c) and the first notice of (d) (see "CARDS 2"
-   below). CARDS 2 CLOSED AT ITS CONTEXT LINE after (d)'s first notice (`968d89e14`). NEXT is the rest of (d).
+   below), and the chair's word of 07:42 UTC (`9ae35a2f2`). CARDS 2 CLOSED AT ITS CONTEXT LINE. NEXT is the rest of (d).
+   THE CHAIR'S WORDS AFTER CARDS 2's CLOSE, BINDING (by message, 07:42, about 07:54 and 08:04 UTC):
+   - DONE: the name field's temporary text on the paper (`9ae35a2f2`; see "CARDS 2" below).
+   - THE KINDS: CARDS 2's reading of the 20 live lines (under (b) below) STANDS. ONE RULE OVER IT: a file that prints a
+     price, a credit, a plan's name, or what a page withholds is of group (f) whatever its kind: its own commit, style only,
+     not one word, named to the chair for its whole reading. Read each file for such a line before touching it; say in
+     STATE which moved to (f).
+   - THE POP-UPS, A MEASURE, NO BUILD, done with the Edit-mode walk, sent by ONE message with pictures: every modal pop-up
+     outside the sign-in (the users of `src/components/primitives/Dialog.jsx` and any pop-up drawn another way): which
+     piece draws it; its ground, a border round it, a corner, a straight edge, a shadow; where it is used; which a browser
+     reaches while purchases are closed; pictures at 1440 and at 390 of three at least (one at 1440 of each one reached).
+     The chair rules on it.
+   - (c)'s picture, if the dev server reaches it with no real account: the clerk's note as the Create page draws it on a
+     failed forging (`GenerateWizard.jsx`, role alert), old beside new at 1440, scale 2; if no road reaches it, say so in
+     one line.
+   - ORDER: the rest of (d), (e), the walk with the measure, (f) last. Push at each commit.
    NEXT IN FULL, for a successor alone: (d) NOTICES, form "one line in the second ink under the kit's hairline"
    (DONE: `PendingChangesBar.jsx`, `968d89e14`, the pattern to follow); LEFT: `DossierActionBand.jsx:61` and `DossierNarrativeBanner.jsx:46` (violet side bars), `ChroniclePanel.jsx:219`
    (a ground, a border, a side bar), `MarketPricesSection.jsx:106`, `DeityAssignmentPanel.jsx:72` (read each whole first; if one
@@ -330,7 +345,7 @@ STEP 3 (b), THE QUESTIONS (done, `acb508749`):
   dossier ..." (RED ON THE BASE TOO, run with the old file put back; not this lane's).
 - WALKED in a browser by the store seam (`setEditMode(true)`, then `queueEdit('rename-settlement', ...)`, then "Preview
   cascade"). PICTURE: `pictures/7-cascade-preview-1440-old-beside-new.png` (two forged towns, so the counts differ).
-- SEEN ON THE BASE, NOT BUILT (for the chair): at 1440 the header's painted arrow is drawn over the sheet's top (its title
+- SEEN ON THE BASE, FOR THE LIST TO FIX AFTERWARDS (the chair carries it there): at 1440 the header's painted arrow is drawn over the sheet's top (its title
   and "Close" half hidden), and a dark painted band covers the sheet's foot where Apply and Cancel stand.
 - THE PIN NOW: live, to build: 20 lines in 17 files.
 
@@ -381,3 +396,10 @@ one ceiling line again (tintedCallouts); `src/components/generate/ClerkNote.jsx`
 TOOLS (scratch, lost with the container): a Playwright config at `/opt/pw-browsers/chromium`, traces off, one worker; picture
 scripts that seed saves or forge and save a town (auth by `settlement_mock_auth`), enter Edit mode by the store seam,
 shoot at scale 2, and set OLD beside NEW with PIL.
+
+THE NAME FIELD'S TEMPORARY TEXT (the chair's word of 07:42 UTC; done, `9ae35a2f2`): the browser's own grey read 4.07 to 1 on
+the paper. One class (`lib-destroy-field`) on the two fields and one rule in a small sheet of their own
+(`src/components/settlements/destroySettlementControl.css`): `::placeholder { color: var(--oc-ink-secondary); opacity: 1; }`.
+`e2e/destroy-question-fields-ruled.spec.js` gains two tests (390, 1440): the placeholder's computed colour against the ground
+beneath, at least 4.5 to 1, at full strength; red 2 of 2 on `8e21be85`, green after (8 of 8 with `library-questions-on-paper`);
+PLANT: the rule's selector broken reds both; taken out, sha256 equal. Picture 6's NEW half retaken (OLD kept).
