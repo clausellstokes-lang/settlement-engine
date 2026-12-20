@@ -167,63 +167,79 @@ function groupSupportByBasis(support) {
 /** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note a fold. */
 function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = false }) {
   const oneOpen = useOneRowOpen();
+  if (!roster.length) return null;
+  return (
+    <div className="lk-power-roster" ref={oneOpen}>
+      <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
+        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i }) => (
+          <PowerRow key={i} settlement={settlement} row={row} i={i} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
+        ))}
+      </SectionFold>
+    </div>
+  );
+}
+
+/** The roster's rows as the page lists them: shown in the page's order, or, where no power carries a share for the reader, as they stand. */
+export const rosterRowsOf = (roster, settlement, noShare) => (noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement));
+/** P (EDIT TABS 4): no power of the readers' roster carries a share. */
+export const noShareOf = (roster, reader) => !!reader && roster.length > 0 && !roster.some(shareKnown);
+/** The roster row's jump: to the power's own card on this page. */
+const jumpToPower = (name) => {
+  const el = typeof document !== 'undefined' ? document.getElementById(cardAnchorOf(name)) : null;
+  el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+};
+
+/**
+ * PowerStrata :: ONE ROW OF THE POWERS, lifted whole out of `TheFactions`'s map (SEARCH 3, the chair's ruling (SP) of 04:11
+ * UTC on 2026-12-20: no result wears a box, so the dossier's search draws a found power by this row). It is handed what the
+ * inline row read: the row and its place (`rosterRowsOf`), its place's ref in the roster's focus refs, the jump verb's action, the share rule
+ * (`noShare`), the reader and the audience; it reads Edit mode from the kit as the roster did.
+ */
+export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump }) {
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; no quill (rule (m): its name stands everywhere; its description
   // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out).
   const { editing } = useEditKit();
-  if (!roster.length) return null;
-  const jumpToPower = (name) => {
-    const el = typeof document !== 'undefined' ? document.getElementById(cardAnchorOf(name)) : null;
-    el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-  };
+  if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard kind="faction" card={row.faction} className="lk-power-row" />;
+  const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
+  const members = membersByRank(settlement?.npcs || [], r.name);
+  const memberCount = members.length;
+  const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
+  const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
+  const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), []);
+  const desc = powerDescShownOf(settlement, f, f.desc); const expandable = !!(desc || crisisNote);
+  const holds = r.powerRole === 'ruler';
+  const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
+  const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
+  const entry = (
+    <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
+      name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /></>}
+      particulars={<>
+        {r.isPower && !(noShare && !holds) && <span className="lk-power-part"><Verb id={`power-jump-${i}`} onAction={() => onJump(r.name)}
+          hint={`${r.name} ${holds ? 'holds power' : r.powerBound ? 'could contest the seat' : 'contests the seat'}, jump to its power card`}>{holds ? 'Holds power' : r.powerBound ? 'Could contest the seat' : 'Contests the seat'}</Verb></span>}
+        <span className="lk-power-part">{archetypeLabelOf(readerChipOf(settlement, r.name, r.archetype, reader))}</span>
+        <span className="lk-power-part lk-power-share">{r.power}</span>
+        {!editing && marks}
+      </>}>
+      {memberCount > 0 && (
+        <p className="lk-power-members">{memberCount} member{memberCount !== 1 ? 's' : ''}
+          {ranked.map(({ npc, rank }) => (
+            <span key={npc.id || npc.name}>{` · ${RANK_WORD[rank]} `}<EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={LOOK_LINK_STYLE} /></span>
+          ))}
+        </p>
+      )}
+      {memberCount === 0 && leaderless && <p className="lk-power-members">{leaderless}</p>}
+      <CardVoice kind="power" id={powerCardId(r.name, settlement)} inset={24} />
+    </Entry>
+  );
   return (
-    <div className="lk-power-roster" ref={oneOpen}>
-      <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
-        {(noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement)).map(({ row, at: i }) => {
-          if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard key={i} kind="faction" card={row.faction} className="lk-power-row" />;
-          const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
-          const members = membersByRank(settlement?.npcs || [], r.name);
-          const memberCount = members.length;
-          const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
-          const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
-          const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), []);
-          const desc = powerDescShownOf(settlement, f, f.desc); const expandable = !!(desc || crisisNote);
-          const holds = r.powerRole === 'ruler';
-          const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
-          const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
-          const entry = (
-            <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
-              name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /></>}
-              particulars={<>
-                {r.isPower && !(noShare && !holds) && <span className="lk-power-part"><Verb id={`power-jump-${i}`} onAction={() => jumpToPower(r.name)}
-                  hint={`${r.name} ${holds ? 'holds power' : r.powerBound ? 'could contest the seat' : 'contests the seat'}, jump to its power card`}>{holds ? 'Holds power' : r.powerBound ? 'Could contest the seat' : 'Contests the seat'}</Verb></span>}
-                <span className="lk-power-part">{archetypeLabelOf(readerChipOf(settlement, r.name, r.archetype, reader))}</span>
-                <span className="lk-power-part lk-power-share">{r.power}</span>
-                {!editing && marks}
-              </>}>
-              {memberCount > 0 && (
-                <p className="lk-power-members">{memberCount} member{memberCount !== 1 ? 's' : ''}
-                  {ranked.map(({ npc, rank }) => (
-                    <span key={npc.id || npc.name}>{` · ${RANK_WORD[rank]} `}<EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={LOOK_LINK_STYLE} /></span>
-                  ))}
-                </p>
-              )}
-              {memberCount === 0 && leaderless && <p className="lk-power-members">{leaderless}</p>}
-              <CardVoice kind="power" id={powerCardId(r.name, settlement)} inset={24} />
-            </Entry>
-          );
-          return (
-            <div key={i} className="lk-power-at" ref={(el) => { rowRefs.current[i] = el; }}>
-              {expandable ? (
-                <NamedFold label={`${r.name} details`} summary={entry}>
-                  {desc && <p><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></p>}
-                  {crisisNote && <p className="lk-i">{crisisNote}</p>}
-                </NamedFold>
-              ) : entry}
-            </div>
-          );
-        })}
-      </SectionFold>
+    <div className="lk-power-at" ref={rowRef}>
+      {expandable ? (
+        <NamedFold label={`${r.name} details`} summary={entry}>
+          {desc && <p><RegisterMentions text={desc} selfId={factionIdFromName(f.faction)} /></p>}
+          {crisisNote && <p className="lk-i">{crisisNote}</p>}
+        </NamedFold>
+      ) : entry}
     </div>
   );
 }
@@ -448,7 +464,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const reader = publicDossier || playerView;
   const audience = publicDossier ? 'reader' : 'owner';
   const { powers, roster } = derivePowerStrata(s);
-  const noShare = !!reader && roster.length > 0 && !roster.some(shareKnown); // P (EDIT TABS 4): no power of the readers' roster carries a share
+  const noShare = noShareOf(roster, reader); // P (EDIT TABS 4): no power of the readers' roster carries a share
   // PowerStrata :: the web's ties, each narrative read through the door as the live tab reads it (SOUTH ASIAN BUILD 1, U1;
   // mirrored by JOIN CURES 11, unit 3).
   const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(t.narrative, s) } : t)));
