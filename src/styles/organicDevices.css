@@ -262,6 +262,8 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   display: block; width: 100%; box-sizing: border-box; padding: 0.55rem 0; margin: 0; border: 0; border-bottom: 1px solid var(--_ink-secondary);
   font-family: var(--_serif); font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); background: transparent;
 }
+.lk-search::placeholder { color: var(--_ink-secondary); opacity: 1; }
+.lk-search:placeholder-shown { text-overflow: ellipsis; }
 .lk-tabs { padding: 0.6rem 0 0; }
 /* The tabs handed a selection (unit K2) are buttons with the same drawing: every mark a button draws of its own undone
    here, before the tabs' own rules; the house's hover fill kept off the drawn grounds. */
