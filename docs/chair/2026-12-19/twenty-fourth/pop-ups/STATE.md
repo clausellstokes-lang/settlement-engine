@@ -12,6 +12,12 @@ the combined tip `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21 of `lane/f
 change; the shared test file merged cleanly, both sides' cases kept, green); M-ACT (3) (DONE in the commit after it, with Q1,
 below); then cures 4 to 17 (4 to 10 and 15 done; LEFT: 11 to 14, 16, 17, the RESUME PLAN).
 
+### THE CHAIR'S ONE CURE OF 22:03 UTC
+
+- `src/lib/forgeFromBar.js` head comment: OLD "and his \"Yes:\""; NEW "and their \"Yes:\"" (the owner is they). No other such word in
+  this lane's added lines (searched). The chair's reads of 21:44 and 22:03 UTC: cure 3's money lines, the merge, Q1 and M-ACT (3)
+  STAND; the press caught in `App.jsx` STANDS for the owner's striking.
+
 ### CURES 9 AND 10 (MONEY): WHAT WAS BUILT
 
 - `organic/DossierRail.jsx`, one line after the handed actions are read: "Regenerate the narrative?" is put away when a page's
