@@ -1,0 +1,34 @@
+THREE TOWNS FOR THE OWNER (POWER LAW 1, unit 3; the chair's ruling of 15:14 UTC, point 7). Old is the making at the lane's seating tip; new is the same town with the pass of the ruler's place. Made by the corpus tool's seeds and settings.
+
+(i) a village in peace whose faith stands above its elders
+seed c24-village-16 · village · the size alone
+who rules: Elder Council
+powers that stand openly (share): Religious Authorities 46, Elder Council [rules] 40, Military Party 14
+                 old                         new
+ruler's place    2                           2
+fares give       34                          34
+cut              0                           3
+score            34                          31
+word             Contested                   Contested
+
+(ii) an occupied town whose word changes
+seed pl-occupied-town-13 · town · made with the crisis occupied
+who rules: Town Council
+powers that stand openly (share): Occupation Authority 24, Town Council [rules] 18, Merchant Guilds 17, Religious Authorities 14, Craft Guilds 13, Resistance Network 9, Military/Guard 5
+                 old                         new
+ruler's place    2                           2
+fares give       31                          31
+cut              0                           3
+score            31                          28
+word             Contested                   Legitimacy Crisis
+
+(iii) a city in a political fracture
+seed pl-politically_fractured-city-0 · city · made with the crisis politically_fractured
+who rules: City Council
+powers that stand openly (share): Noble Families 14, Military/Guard 13, Religious Authorities 12, Merchant Guilds 11, The Independent Bloc 11, City Council [rules] 8, Craft Guilds 8, Arcane Orders 8, Third Bloc (Neutrals) 8, Thieves' Guild 7
+                 old                         new
+ruler's place    4                           4
+fares give       56                          56
+cut              0                           10
+score            56                          46
+word             Tolerated                   Tolerated
