@@ -6,51 +6,75 @@ editor's tip plus the place leaf and the state leaf). Start file
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-INCOME-SHARES-1.txt` on the record at
 `513fd8e5b41fb8f76cd50849924638035985af2c` (sha256 `b94d9227...3dcd`, matched at seating, 15:00 UTC on 2026-12-20).
 
-## WHERE IT STANDS
+## WHERE IT STANDS (closed at the seat's context line, about 16:40 UTC on 2026-12-20)
 
-UNIT 1, THE MEASURE M-INC: MEASURED; the message went to the chair (16:00 UTC on 2026-12-20, about). WAITING FOR THE
-CHAIR'S RULING. NOTHING UNDER `src/` IS CHANGED, and nothing is until the chair rules.
+UNIT 1, M-INC: measured, sent, RULED by the chair at 16:04 UTC with a correction at 16:08 (both by message; the
+ruling's points are carried below so a successor needs neither message).
+POINT 3, the export of `countsOpenly` (`src/domain/factions/rulerPlace.js`, one word): PUSHED, `82fa60f4`.
+UNIT 2, the leaf `src/generators/economy/incomeShares.js` (one pure function `reckonIncomeShares`, the frozen table
+`INCOME_SHARE_SETTINGS`, the data tables `GOODS_LINE_CHAINS`, `TRADE_LINES`, `NO_HOUSE_INCOME_LINES`), READ BY NOTHING,
+with its cases `tests/generators/incomeShares.test.js` (8, green; two plants red each its case, the file's sha equal
+after): PUSHED in the commit that carries this STATE. Over the whole corpus (`scripts/leaf-check.mjs`): laid twice
+equals laid once on all 3,000; the lean's largest printed move 3 points; the middle town of every line and size moves
+3 points or less but timber in towns (-4, as at M-INC, not from the lean: sent to the chair as the ruling's STOP test).
+The prototype (`scripts/reckoner.mjs`) is RETIRED: the leaf is the rule (the lean by `houseBacksOf`, a line going found
+first, an institution's own line kept); the old tables of M-INC stand as measured then.
 
-The tables: `tables/M-INC-TABLES.md` ((b) to (h)), `tables/M-INC-READERS.md` ((a)), `tables/M-INC-THREE-TOWNS.md`
-((g), the three towns for the owner). The golden master's count ((i)): `scripts/golden-count.mjs`.
+M-INC (f) and (j): measured, by message. The lean: among the powers that stand openly; measured, by message.
 
-- `scripts/corpus.mjs`: the corpus (seeds `c24-<size>-<n>`, the size alone, 300 a size; then the first 50 seeds of
-  each size with a siege, a plague, an occupation and an isolated route forced). POWER LAW 1's corpus tool was not
-  pushed; this is the seat's own smallest script, as point 5 (2) of the seating message allows. Rows go outside the tree.
-- `scripts/reckoner.mjs`: THE PROTOTYPE RECKONER (R1 to R9), one pure function and one frozen settings table
-  (`INCOME_SHARE_SETTINGS`), not under `src/`, not wired. It reads the place leaf's and the state leaf's answers where it
-  can; two private readings it needs are not exported by their files and are spelt in the prototype ALONE (see FOR THE
-  CHAIR).
-- `scripts/measure.mjs`: the measure's tables (b) to (h) from the corpus, written as text to `tables/`.
-- `scripts/three-towns.mjs`: the three towns for the owner; `scripts/golden-count.mjs`: the golden rows that would move.
+## THE RULING, AS IT BINDS THE REST (the chair's 16:04 and 16:08 UTC)
 
-M-INC (f) and (j): measured, by message.
+- The settings stand as in the leaf's table. NOT BUILT: the lean of a power put down (no record marks one) and goods in
+  transit (no record holds any; what passes is exports plus imports).
+- The lean reads `houseBacksOf` (`src/domain/dossier/powerSupport.js`, read, never edited): the power the working houses
+  back most (share times size count times working, summed by power, ties by the roster's order), among powers that
+  stand openly; the seat, or the strongest power that does not govern. `leadOf` stays private.
+- ONE RULE FOR A LINE GOING, THE RECKONER'S: a line whose houses stand and none works goes; found first; full strength
+  among the lines that stay; the floor never lifts a gone line. The reckoner writes the share and the order, never weight.
+- UNIT 3: the call inside `weighFinalRecord` (`src/generators/weightPass.js`), after the powers and the weigher's income
+  rows are laid; an institution's own line keeps the weigher's share. Where a run's pin holds the economy's rows
+  (`chooseOrPin`), they stay as held: name the economy's pins in STATE, with a case. Cases over the whole corpus:
+  twice equals once to the byte (forced towns included); the powers' shares and legitimacy equal before and after.
+  Then the red list sorted against the base: a stored income figure goes FOR THE OWNER'S SIGNING by name; any other red
+  is a STOP. Re-record nothing.
+- THE THREE SETTLERS, each its own commit AFTER unit 3: on the final record, where what it reads has moved, the tithes
+  line's sentence (its two constants), the complexity label (`deriveEconomicComplexity`), the theocratic flag
+  (`settleTheocraticFlag`, one way). One case each (moved: the word for the final rows; not moved: equal to the byte).
+- THE HISTORY LINE (`livelihoodLead`) is NOT re-run: count by message the corpus towns whose history line the final rows
+  deny ("runs mostly on" for a line now under a half; "the largest" for a line no longer first), two examples; one or
+  more is a STOP for that writer alone.
+- UNIT 4 (Edit mode) waits for the chair to name TOWN SECOND 5's sha with the one call site: MEASURE FIRST (add-house,
+  remove-house, add-crisis, remove-crisis on the corpus: can a stored weight differ from the unweighed simulator's, is a
+  line laid without its weight; and does a line gone under a siege, and the trade lines, return when the siege is
+  lifted, and the reverse). Only if so, the one change in `weightSeam.js` the ruling names, in a commit of its own.
+- The three towns' pictures are the chair's: keep `scripts/three-towns.mjs` runnable (it reads the retired prototype;
+  point it at the leaf if it is run again).
 
 ## RESUME PLAN (for a successor on another account, from nothing)
 
 1. `git fetch origin lane/income-shares-2026-12-20 && git checkout lane/income-shares-2026-12-20`; `npm ci`.
-2. Make the corpus, outside the tree (about 8 minutes):
-   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/corpus.mjs /tmp/inc/corpus.jsonl 300 50`
-   (3,000 towns; the file is written when the loop ends).
-3. The tables: `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/measure.mjs /tmp/inc/corpus.jsonl
-   docs/chair/2026-12-19/twenty-fourth/income-shares/tables/M-INC-TABLES.md [settings.json]` (a settings file
-   overrides `INCOME_SHARE_SETTINGS`, for tuning).
-4. The readers' census of (a) stands in `tables/M-INC-READERS.md`.
-5. If the measure's message has gone to the chair, wait for its ruling (read the chair's file, AA entries newer than
-   15:00 UTC on 2026-12-20 that name this seat). Then unit 2 (the leaf under `src/generators/economy/`), unit 3 (the
-   wiring), unit 4 (Edit mode), unit 5 (the three towns' pictures), unit 6 only after the owner signs. See the start file.
+2. Read the start file, the COMMON files and this STATE; read the chair's file (AA entries after 16:04 UTC on
+   2026-12-20 that name INCOME SHARES) for anything newer.
+3. Make the corpus outside the tree (about 9 minutes; written when the loop ends):
+   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/corpus.mjs /tmp/inc/corpus.jsonl 300 50`, then
+   `node docs/chair/2026-12-19/twenty-fourth/income-shares/scripts/leaf-check.mjs /tmp/inc/corpus.jsonl`
+   (expect twiceNotOnce 0, leanLargestPrinted 3, middleOver3 only Timber Trade in towns at -4).
+4. Next: the history count (by message), then UNIT 3 as THE RULING above says, then the settlers, then unit 4 when
+   the chair names the sha. Push each alone with this STATE current; one line to the chair after each push.
 
 ## FOR THE CHAIR (asked in the measure's message)
 
-- Two readings the build must import, not re-spell: `leadOf` (`src/domain/townEdit/townWeight.js`, private) and the
-  place leaf's test of who stands openly (`countsOpenly` in `src/domain/factions/rulerPlace.js`, private, POWER LAW
-  1's file). Each would need an export by its own file's owner.
+- `countsOpenly` exported by this seat on the chair's ruling (point 3); the chair tells POWER LAW 2, whose file it is.
+- Asked with unit 2's push: timber in towns moves -4 at the middle (the ruling's 3-point test).
 
 ## CHOICES MADE, FOR STRIKING
 
 - (none built; the prototype's settings are proposals in the measure, `INCOME_SHARE_SETTINGS` in `scripts/reckoner.mjs`)
 - The ceiling holds back only what the rule adds (a line never passes the larger of the ceiling and its own
   full-strength share): the plain reading made a cliff at "nearly the only one" (a village's harvest at 80 against 79).
+- Ties before and after the sharer go by the line's name (codepoint), so laid twice equals once (the stored order's
+  ties went by index, which the first laying re-sorts).
+- A custom good's line ("<good> Trade") is of the kind no house makes.
 - The lean is bounded in points of share before the sharer; the sharer's own remainder rule (unchanged) can add a
   point or two to the printed share.
 
@@ -68,6 +92,8 @@ M-INC (f) and (j): measured, by message.
   an income figure is counted when unit 3 runs.
 
 ## NOT BUILT BY THIS SEAT
+
+The lean of a power put down; goods in transit (the chair's ruling, point 1).
 
 No page prints anything new and no word of a page changes; no stored town is reckoned again; the living world's
 writers and the flags stamped at a town's making are not cured; a town's prosperity and output are not this seat's
