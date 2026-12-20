@@ -24,7 +24,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { galleryPayloadFor } from '../../src/domain/display/galleryVeil.js';
 import { recordWithRoleTitlesFollowed } from '../../src/domain/display/publicSafe.js';
 import { useStore } from '../../src/store/index.js';
-import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
+import { ServicesTab, serviceEntriesOf } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { RelationshipsTab, relationshipsEntriesOf } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { ResourcesTab } from '../../src/components/new/tabs/ResourcesTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
@@ -325,6 +325,49 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
         }
       }
       expect(seen, 'NOT VACUOUS: the towns hold a person a reader\'s page draws by the name alone').toBeGreaterThan(0);
+    }, 240000);
+  }
+
+  // (S5 A) THE ROWS THE SERVICES PAGE DERIVES: for every reader, the search's index holds exactly the derived rows the page's
+  // own function lists for the copy the search searched; each is found by its name and drawn as an entry of that copy's page,
+  // and nothing drawn is an entry of the page's from any other copy. THE WITNESS: a town with the stored rows of a house that
+  // bears a derived row taken out, where the maker's page and a reader's list the derived rows differently.
+  /** The derived rows a page lists, by its own function, for a copy and an audience. */
+  const derivedListed = (rec, audience) => Object.values(serviceEntriesOf(rec, audience).services || {}).flat().filter((r) => r?.derived === true);
+  /** The same town with the stored rows of the first house that bears a derived row for the maker taken out. */
+  const withBearerBare = (town) => {
+    const bearer = derivedListed(town, 'owner').map((r) => r.institution).find(Boolean);
+    if (!bearer) return null;
+    const svc = town.availableServices || {};
+    return { ...town, availableServices: Object.fromEntries(Object.entries(svc).map(([cat, list]) => [cat, (list || []).filter((r) => r?.institution !== bearer)])) };
+  };
+  for (const reader of Object.keys(READERS)) {
+    test(`the rows the Services page derives, for ${reader}`, () => {
+      let seen = 0;
+      let witnessed = false;
+      const towns = [...CASES.slice(0, TOWN_ROWS.length).map((c) => ({ label: c.label, town: c.town }))];
+      const bare = withBearerBare(CASES[0].town);
+      if (bare) towns.push({ label: `${CASES[0].label}, a bearer's own rows taken out`, town: bare });
+      for (const c of towns) {
+        const f = READERS[reader](c.town);
+        const fs = searchedFace(f);
+        const audience = f.publicDossier || f.playerView ? 'player' : 'owner';
+        const listed = derivedListed(fs.page, audience);
+        const enumeration = enumerateDossierObjects(f.publicDossier ? f.record : printRecordOf(f.record, { audience: 'owner' }), { publicDossier: f.publicDossier, playerView: f.playerView }, { customTraditions: [] });
+        const indexed = enumeration.objects.filter((o) => o.type === 'service' && o.raw?.derived === true).map((o) => `${o.raw.name} @ ${o.raw.institution}`).sort();
+        expect(indexed, `${c.label}: the index holds the derived rows the page lists for the searched copy`).toEqual(listed.map((r) => `${r.name} @ ${r.institution}`).sort());
+        const owners = derivedListed(c.town, 'owner').filter((r) => !listed.some((l) => l.name === r.name && l.institution === r.institution));
+        for (const row of [...listed.slice(0, 3), ...owners.slice(0, 2)]) {
+          const results = resultsOf(f, [row.name], 'service');
+          const page = new Set(KINDS.service.page(fs, [row.name])); // the searched copy's page, as its own search draws the row
+          if (listed.includes(row)) expect(results.some((text) => text.includes(row.name)), `${c.label}: "${row.name}" is found and drawn`).toBe(true);
+          for (const text of results) expect(page.has(text), `${c.label}: a service result is not an entry of the searched copy's page:\n${text}`).toBe(true);
+          seen += 1;
+        }
+        if (owners.length && audience === 'player') witnessed = true;
+      }
+      expect(seen, 'NOT VACUOUS: the towns derive rows for this reader').toBeGreaterThan(0);
+      if (reader !== 'the maker') expect(witnessed, 'the witness: a derived row the maker\'s page lists and this reader\'s does not').toBe(true);
     }, 240000);
   }
 

@@ -20,6 +20,7 @@ import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galle
 import { institutionalCatalog, catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 import { SUPPLY_GOODS } from '../../src/data/supplyGoods.js';
+import { serviceEntriesOf } from '../../src/components/new/tabs/ServicesTab.jsx';
 
 const born = (settType, culture, seed) => generateSettlementPipeline(
   { settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' },
@@ -155,6 +156,13 @@ describe('SEARCH 1: the held rows take no common word', () => {
     const isHeld = (o) => (o.type === 'institution' && heldHouses.has(o.raw?.name)) || (o.type === 'service' && heldServices.includes(o.raw?.name));
     const owner = enumerateDossierObjects(t, {});
     expect(owner.objects.filter(isHeld).length).toBeGreaterThanOrEqual(heldHouses.size + heldServices.length); // a service two held houses give stands twice
+    // (S5 A) the index it reads holds the rows the Services page derives, for each reader: as many as the page's own function
+    // lists for that reader on this town, so the case reads them
+    for (const [who, page] of pagesOf(t)) {
+      const listed = Object.values(serviceEntriesOf(page.settlement, who === 'the maker' ? 'owner' : 'player').services || {}).flat().filter((r) => r?.derived === true).length;
+      expect(listed, `NOT VACUOUS: ${who}'s page derives rows on this town`).toBeGreaterThan(0);
+      expect(page.objects.filter((o) => o.type === 'service' && o.raw?.derived === true).length, `${who}: the derived rows in the index`).toBe(listed);
+    }
     const added = [];
     for (const [who, page] of pagesOf(t)) {
       for (const q of SEARCH_WORD_GROUPS.flatMap((g) => g.common.map(foldSearchText))) {
