@@ -24,6 +24,7 @@ import Button from './primitives/Button.jsx';
 import EmptyState from './primitives/EmptyState.jsx';
 import IconButton from './primitives/IconButton.jsx';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
+import { paperPlate } from './primitives/paperPlate.js';
 import { nameOf } from '../domain/rulingPower.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
@@ -190,10 +191,9 @@ function FullEntryModal({ entry, onClose }) {
         aria-modal="true"
         aria-label="Chronicle entry details"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          background: CARD, border: `1px solid ${BORDER}`,
-          width: '100%', maxWidth: 720, maxHeight: '85vh', display: 'flex', flexDirection: 'column',
-        }}
+        // ON THE PAPER (PAPER 10, unit (11)): the plate itself wears the mark (nothing on it clips: the body scrolls inside it); its line is laid aside
+        {...{ className: PAPER.wrap.className, 'data-paper-pop': PAPER.wrap['data-paper-pop'] }}
+        style={{ ...PAPER.wrap.style, maxWidth: 720 }}
       >
         {/* Header */}
         <div style={{
@@ -211,7 +211,7 @@ function FullEntryModal({ entry, onClose }) {
               </span>
             </div>
           </div>
-          <IconButton Icon={X} label="Close" tone="ghost" size="sm" onClick={onClose} />
+          <IconButton Icon={X} label="Close" tone="inverse" size="sm" onClick={onClose} />
         </div>
 
         {/* Body */}
@@ -361,6 +361,8 @@ function EntryCard({ entry, onOpen }) {
 }
 
 // ── Main ────────────────────────────────────────────────────────────────────
+
+const PAPER = paperPlate('chronicle-entry', { width: '100%', maxHeight: '85vh', background: CARD });
 
 export default function ChroniclePanel({ entries }) {
   const mobile = useIsMobile();
