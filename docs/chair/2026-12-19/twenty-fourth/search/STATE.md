@@ -6,6 +6,33 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
+## SEARCH 3, STEP 3: WHERE IT STANDS (written at its close; its context past two thirds of its line)
+
+- THE TOWN MERGE MERGED, PUSHED ALONE: `a637cd1a9cc3984d10e65ecbf94ea5cff8a96cef` (tree
+  `20aeaeda3373134f941e8dc79330a5341669799b`), one plain merge of `9ba59548ee643c7d70ff034a61b32255bb25b89f`;
+  `merge-base --all` printed `c8a56b8eba371f1ec128360069815f864297a644` alone; no file met. Its line sent to the chair.
+- (SB2) PART BUILT, one commit (the commit under this STATE): `House` and `Person` exported by one word each, nothing inside
+  them moved; `housesPageOf` with `rollOf` (`InstitutionsTab.jsx`) and `peoplePageOf` (`NPCsTab.jsx`) lifted, each called by
+  its page; the results' renderers of `institution` and `npc` re-aimed to them under `lk-houses-page` and `lk-people-page`
+  (a house handed its roll's category word and no run's address; a person handed the page's reader, town and place names,
+  and the container's pins and authoring word; `canAuthor` for the houses is the container's `npcAuthoringAllowed`, which the
+  results already hold as `npcProps.canAuthorNpc`). A person served by its name alone (a name-only card) has no `Person` on
+  its page and is left out of the results. `NPCInlineCard` and `InstitutionCard` are mounted by the search no longer (not
+  deleted). THE GUARANTEE: `tests/security/searchResultsAsPage.test.jsx` 24 cases (eight kinds by three readers): red 6 of 6
+  on the old cards; cure 24 of 24; THE PLANT reds the person for a gallery visitor and the player view (and the power and the
+  tie); THE HOUSE IS NOT REDDENED BY THE PLANT: on the case's towns a house's entry prints alike for every audience (a witness
+  town, as the power's, is an optional follow-up for the chair to rule). `tests/security/liveCardReadsItsPage.test.jsx`: its
+  case "a reader's page: the search's person result ..." read the old card's shape and went red; RE-AIMED, NOT WEAKENED, to
+  the People page's entry handed no town (the same equality, the same floor of six); 19 of 19; the plant reds it (4 cases).
+  THE TWO PAGES' OWN CASES, the 85 files under `tests/` naming `InstitutionsTab` or `NPCsTab`, run on the merge tip and on
+  this tree: 46 red on the tip, the same files and cases red here, but for the one case above (green after the re-aim).
+- (SB2) NOT YET BUILT: the look case (`e2e/search-results-as-page.spec.js` gains the house and the person, red first, a
+  plant), THE FIRST PAINT before and after (measure as below; the base for (SB2) is this lane at `a637cd1a9`), and the
+  pictures old beside new (a word that finds a house and a person, 390 and 1440, device scale 2).
+- (SO) PART TWO (the People filter): NOT BUILT. Measure first as part one was measured: the filter's narrowing is
+  `matchesSearch(npc, q)` in `NPCsTab.jsx` (it also narrows the name-only cards); a case that the top search finds at least
+  what the filter found, for the three readers; fewer is a STOP with the count.
+
 ## SEARCH 3: WHERE IT STANDS (written 05:10 UTC on 2026-12-20)
 
 SEARCH 3 succeeds SEARCH 2 on this lane, seated by the twenty-fourth chair's word of 04:11 UTC on 2026-12-20 (SECURITY CLASS
@@ -481,7 +508,7 @@ then shows what it shows today with its field empty. Nothing else of the page mo
 7. PICTURES, old beside new, of the Services page at 390 and at 1440.
 8. One push and one message; then end the turn.
 
-## RESUME PLAN (for a builder on another account, cold; written 05:10 UTC on 2026-12-20 by SEARCH 3)
+## RESUME PLAN (for a builder on another account, cold; written at SEARCH 3's close on 2026-12-20)
 
 0. Read COMMON (the twentieth's file and its four companions on the chair's record `lane/chair-2026-11-08`), the start
    files (`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`,
@@ -498,16 +525,14 @@ then shows what it shows today with its field empty. Nothing else of the page mo
    with `webServer` undefined, `use.baseURL` `http://localhost:5173`, `trace: 'off'`, `launchOptions.executablePath:
    '/opt/pw-browsers/chromium'`, a dev server up by `npm run dev -- --mode e2e`; run with `--project=chromium`):
    `e2e/search-tabs-fade.spec.js` (4), `e2e/search-results-as-page.spec.js` (2).
-3. NEXT, IN ORDER, each only on the chair's word: (i) (SO) PART ONE as the chair rules its STOP (the measure above; the
-   order itself stands in this file under "(SO) THE ONE SEARCH"); (ii) STEP 3: on the chair's message naming the town
-   merge's sha (`9ba59548ee643c7d70ff034a61b32255bb25b89f` by AA-8 point 2, ancestor merge 21
-   `c8a56b8eba371f1ec128360069815f864297a644` by its point 3 (d)): `git merge-base --all HEAD <sha>` must print exactly the
-   ancestors the chair names (else `git fetch --unshallow origin` and begin again); one plain merge, pushed alone; a file
-   that meets is a STOP. Then (SB2), houses and people (`House` in `InstitutionsTab.jsx`, `Person` in `NPCsTab.jsx`
-   exported by one word each, nothing else moved inside them; what the pages build for their entries lifted into one
-   exported function each; the renderers of `institution` and `npc` re-aimed as (SB1)'s; the guarantee and the look case
-   extended, red first, a plant each; the first paint before and after; pictures), and (SO) PART TWO, the People filter, as
-   the order says; one commit each, one push, one message.
+3. NEXT, IN ORDER: (i) (SB2)'s rest: the look case for the house and the person (`House`'s holder is `.lk-houses-at`; a
+   person's root is `section.lk-people-person`; read how each page draws its hairline between entries before extending
+   `lookOf`), red first on `a637cd1a9`'s search file, a plant; the first paint before and after (`npm run build`, then
+   `VERIFY_DIST=1` on `tests/build/vendorPdfLazy.test.js` and `tests/build/firstPaintNonJs.test.js`; build the base in a
+   worktree outside the tree with `node_modules` linked; a rise of one byte is a STOP with both figures); pictures. (ii)
+   (SO) PART TWO, the People filter, as above and as the order under "(SO) THE ONE SEARCH" says. (iii) (SO) PART ONE only
+   as the chair rules its STOP. (iv) The chair's rulings on SEARCH 3's two STOPs and its choices. One commit each, one push,
+   one message to the chair, then end the turn.
 4. A merge into this lane only at a sha the chair names: one plain merge, pushed alone; a file that meets is a STOP.
 5. Push by `git push origin HEAD:refs/heads/lane/search-words-2026-12-19` (the hook runs the lane gates, about four minutes;
    write no file in the tree while it runs), the sha sent to the chair. NO PULL REQUEST, EVER.
