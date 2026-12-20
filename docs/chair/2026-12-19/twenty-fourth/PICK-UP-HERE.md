@@ -131,3 +131,21 @@ by itself; the next chair rules on each step.
    chair in advance (point 5). (7) EIGHT of ten seats are filled (point 13). (8) What is noted for the one pass of
    look and language is point 8. NEXT is point 14.
 
+17. AT AA-12 (written 09:02 UTC on 2026-12-20): (1) THE PHONE READS ARE BUILT, READ WHOLE AND SHOWN (AA-12 point 3):
+   one switch over what is drawn at 600 px and under, not a gate; the rule gained one line (a control stays if it
+   takes back what others can see). (2) THE PHONE LANE IS TAKING THE TOWN EDITOR'S LANE IN AND CURING A MEETING THE
+   CHAIR'S TRIAL FOUND (point 4); the chair's first cure was wrong and was corrected by the chair; that push is not
+   yet read. FROM THAT PUSH THE MERGE RULE BINDS THE PHONE LANE TOO: it joins no merge before the search lane's named
+   sha has joined (point 4 (f)). (3) THE FIRST PART OF THE LATER MERGE IS STILL NOT PUSHED (AA-11 point 9 is the whole
+   order). THE SECOND PART IS TRIED: one textual meeting, in `src/components/OutputContainer.jsx`; the trial is run
+   again at the final tips, and the search lane joins first (point 5). (4) THE SEARCH LANE: the held rows are one list
+   in source; the measure before the one-search step is ruled (the reading of AA-3 point 3 (a) stands); every source
+   and security commit through `9b9e1fb815bd3ed55a00aab1bdae827303dd0ab6` is read by the chair; NO SHA IS NAMED YET
+   (point 6). (5) THE BOXED CARDS: questions, warnings, the first notice and the name field's text are read whole and
+   shown; one notice's line moves to its foot, for the owner's striking (point 8). (6) THE TOWN EDITOR'S LANE: the
+   adding pages' search fields and the die on a person's page are read whole; the labels, three pictures and the die
+   in two heads are owed by its successor (point 7). (7) THREE SUCCESSORS ARE SEATED (SEARCH 5, CARDS 3, TOWN SECOND
+   3); EIGHT of ten seats are filled; a successor on the spelling lane is owed at the first part's push (point 13).
+   (8) Two measures end a turn and wait for the chair's ruling when they come: the pop-ups outside the sign-in (CARDS
+   3) and who an institution backs (TOWN SECOND 3). NEXT is point 14.
+
