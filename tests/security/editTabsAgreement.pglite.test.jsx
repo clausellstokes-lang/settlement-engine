@@ -7,6 +7,7 @@
  * door, `fetchPublicDossier` and `fetchPartyLinkDossier`, and drawn by `PublicDossierView`) say the same thing. The rows are
  * named by label (A1 and after); each holds WHAT agrees, never how a reader could see a withheld thing.
  */
+// (EDIT TABS 9) A13: the agreement row of a finding sent by message, cured under the line rule's guarantee.
 import React from 'react';
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { render } from '@testing-library/react';
@@ -16,6 +17,9 @@ import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { closedCardAddresses, overridesAfterEye, switchDrawn, secretEyeState, overridesAfterSwitch, cardEyeState } from '../../src/components/editKit/editKitState.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
+import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
+import { PUBLIC_PROSE_VERSION, PUBLIC_PROSE_LAW } from '../../src/domain/display/publicProse.js';
+import { SITE, BLOCK, linesOf, said, bornSpokenWitness } from './heldLineForms.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
@@ -68,7 +72,7 @@ async function boot() {
 }
 
 const row = async () => (await w.q('select * from public.settlements where id = $1', [T]))[0];
-const slugs = async () => (await w.q('select public_slug, unlisted_slug from public.settlements where id = $1', [T]))[0];
+const slugs = async (id = T) => (await w.q('select public_slug, unlisted_slug from public.settlements where id = $1', [id]))[0];
 const press = () => w.owner('select public.update_shared_page($1)', [T]);
 const writeHides = (ov) => w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(ov)]);
 const setSwitch = (hideAll) => w.owner('update public.settlements set gallery_share_dm = $2 where id = $1', [T, !hideAll]);
@@ -76,18 +80,18 @@ const closeOnly = (addresses) => writeShareVeil({}, addresses.map((address) => (
 
 /** THE READ, on every road; each road's record handed as the page's door takes it. A town is shared one way at a time: the
  * listed way's reads, then the private link's, then the listed way again, as the server's own case of F2-B reads them. */
-async function reads({ listed = true, players = true, preview = true } = {}) {
+async function reads({ listed = true, players = true, preview = true, id = T } = {}) {
   const out = {};
   if (listed) {
-    out.listed = (await w.anon('select to_jsonb(d) as d from public.get_gallery_dossier($1) d', [(await slugs()).public_slug]))[0]?.d ?? null;
-    out.import = (await w.reader('select to_jsonb(d) as d from public.import_gallery_dossier($1) d', [(await slugs()).public_slug]))[0]?.d ?? null;
-    if (preview) out.previewGallery = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+    out.listed = (await w.anon('select to_jsonb(d) as d from public.get_gallery_dossier($1) d', [(await slugs(id)).public_slug]))[0]?.d ?? null;
+    out.import = (await w.reader('select to_jsonb(d) as d from public.import_gallery_dossier($1) d', [(await slugs(id)).public_slug]))[0]?.d ?? null;
+    if (preview) out.previewGallery = (await w.owner('select public.preview_shared_page($1, $2) as v', [id, 'gallery']))[0].v;
   }
-  if (preview) out.previewLink = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'link']))[0].v;
+  if (preview) out.previewLink = (await w.owner('select public.preview_shared_page($1, $2) as v', [id, 'link']))[0].v;
   if (players) {
-    if (listed) await w.owner('select public.share_settlement_unlisted($1)', [T]);
-    out.players = (await w.anon('select public.get_unlisted_dossier($1) as d', [(await slugs()).unlisted_slug]))[0]?.d ?? null;
-    if (listed) await w.owner('select public.publish_settlement($1)', [T]);
+    if (listed) await w.owner('select public.share_settlement_unlisted($1)', [id]);
+    out.players = (await w.anon('select public.get_unlisted_dossier($1) as d', [(await slugs(id)).unlisted_slug]))[0]?.d ?? null;
+    if (listed) await w.owner('select public.publish_settlement($1)', [id]);
   }
   for (const [road, r] of Object.entries(out)) expect(r, `${road}: the read answers`).toBeTruthy();
   return out;
@@ -121,6 +125,77 @@ function nameAloneEverywhere(all, p) {
     expect(list.slice(list.length - alone.length), `${road}: after the others`).toEqual(alone);
     expect(alone.map((n) => n.name), `${road}: A to Z`).toEqual([...alone.map((n) => n.name)].sort());
     expect(sends(dataOf(road, r), [p.id, galleryMemberKey(p), p.role]), `${road}: nothing else of the card`).toEqual([]);
+  }
+}
+
+/** A13's help. Each settlement shared both ways and pressed with the block open and its houses as `open` leaves them. */
+const SPINE = (n) => `A visitor at ${n} soon has someone quietly explain how things are run here and who runs them.`;
+const NOTE = 'One ring decides what crime is allowed here.';
+const WHARF = { id: 'agh6', name: 'Reed Wharf', category: 'criminal', catalogId: 'smuggling_network', description: 'WHARF WORDS' };
+const CREW = { id: 'agh7', name: 'Crow Boys', category: 'criminal', catalogId: 'street_gang', description: 'CREW WORDS' };
+const GUILD = { id: 'agh8', name: 'Quiet Hands', category: 'criminal', catalogId: 'thieves_guild_chapter', description: 'GUILD WORDS' };
+const KIND_HOUSES = [MARKET, GUILD, WHARF, CREW];
+/** The positive control's houses: the same four kinds, of a class the share does not hold back, so they stand open on every road. */
+const OPEN_HOUSES = KIND_HOUSES.map((h) => ({ ...h, category: 'economy' }));
+/** THE TABLE (a constructed block, so that every variant of every held kind stands in it under every size word at once, beside
+ * words that must stay; the born witness below is not constructed). */
+const tableTown = (name, houses = KIND_HOUSES) => ({ ...TOWN, name, institutions: [...HOUSES.filter((h) => !KIND_HOUSES.includes(h)), ...houses],
+  publicProse: { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: { [SITE]: { structure: { glance: '', sentence: [SPINE(name), ...linesOf({ name })].join(' '), detail: [] }, capture: null, ringNote: NOTE } } } });
+const blockOf = (v) => v?.publicProse?.blocks?.[SITE];
+async function shared(id, rec, houses, open) {
+  await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, $4, $5::jsonb, true)
+             on conflict (id) do update set data = excluded.data, name = excluded.name`, [id, OWNER, rec.name, rec.tier, JSON.stringify(rec)]);
+  await w.owner('select public.share_settlement_unlisted($1)', [id]);
+  await w.owner('select public.publish_settlement($1)', [id]);
+  const ov = writeShareVeil({}, [{ address: BLOCK, hidden: false }, ...(open ? houses.map((h) => ({ address: card('institution', h), hidden: false })) : [])]);
+  await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [id, JSON.stringify(ov)]);
+  await w.owner('select public.update_shared_page($1)', [id]);
+  return (await w.q('select * from public.settlements where id = $1', [id]))[0];
+}
+/** THE PAGE'S OWN DOOR ON THE SAME SAVED COPY, UNCUT: the block it makes for each road's kind of page. */
+async function doorBlocks(rec, r) {
+  const gallery = await fetchPublicDossier(null, { answer: { id: r.id, public_slug: 'x', name: rec.name, tier: rec.tier, data: rec, gallery_member_overrides: r.gallery_member_overrides, pressed: true } });
+  const link = await fetchPartyLinkDossier(null, { answer: { id: r.id, name: rec.name, tier: rec.tier, slug: 'x', dossier: rec, gallery_member_overrides: r.gallery_member_overrides, pressed: true } });
+  return { gallery: blockOf(gallery.settlement), link: blockOf(link.settlement) };
+}
+const doorOf = (road) => ((road === 'players' || road === 'previewLink') ? 'link' : 'gallery');
+/** THE READERS' PAGE'S DRAWING of the block, as the page mounts it for readers. */
+const drawn = (record) => {
+  const { container, unmount } = render(<DefenseTab settlement={record.settlement} narrativeNote={null} publicDossier playerView />);
+  const t = container.textContent;
+  unmount();
+  return t;
+};
+/** (R), (P) and (=) for one settlement, its forms held back (`open` false) or kept (`open` true). */
+async function agreeOn(label, id, rec, houses, open, { closedName = false } = {}) {
+  const r = await shared(id, rec, houses, open);
+  for (const h of houses) {
+    const eye = cardEyeState({ overrides: r.gallery_member_overrides, record: rec, address: card('institution', h) });
+    expect(eye.closed, `${label} ${h.id} (E)`).toBe(!open);
+  }
+  const forms = linesOf(rec);
+  expect(forms.length, `${label}: the forms are read`).toBeGreaterThan(0);
+  const all = await reads({ id });
+  const door = await doorBlocks(rec, r);
+  for (const [road, x] of Object.entries(all)) {
+    const sent = blockOf(dataOf(road, x));
+    expect(sent, `${label} ${road} (=)`).toEqual(door[doorOf(road)]);
+    if (open) expect(said(sent, rec), `${label} ${road} (R) positive control: every form kept`).toEqual(forms);
+    else expect(sends(dataOf(road, x), forms), `${label} ${road} (R)`).toEqual([]);
+    if (!open && closedName) expect(sent, `${label} ${road} (R) read closed`).toBeUndefined();
+    else if (!open && rec.publicProse.blocks[SITE].structure.sentence.startsWith(SPINE(rec.name))) {
+      expect(sent.structure.sentence, `${label} ${road} (R) the rest is sent`).toBe(SPINE(rec.name));
+      expect(sent.ringNote, `${label} ${road} (R) the rest is sent`).toBe(NOTE);
+    }
+  }
+  for (const [road, p] of Object.entries(await pages(all))) {
+    const text = drawn(p.record);
+    if (open) for (const f of forms) expect(text.includes(f), `${label} ${road} (P) positive control: drawn`).toBe(true);
+    else {
+      expect(sends(p.record, forms), `${label} ${road} (P)`).toEqual([]);
+      for (const f of forms) expect(text.includes(f), `${label} ${road} (P) drawn`).toBe(false);
+      if (!closedName && rec.publicProse.blocks[SITE].structure.sentence.startsWith(SPINE(rec.name))) expect(text.includes(SPINE(rec.name)), `${label} ${road} (P) the rest drawn`).toBe(true);
+    }
   }
 }
 
@@ -284,4 +359,36 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     }
     await press();
   }, 120_000);
+
+  it('A13: where a house is held back whole, no line of its kind is sent or drawn, whatever size word the settlement speaks; the server and the page agree', async () => {
+    // (EDIT TABS 9) the agreement row of a finding sent by message, cured under the line rule's guarantee: every variant under every
+    // size word, held and then kept
+    await agreeOn('A13 held', '00000000-0000-0000-0000-0000000a9e13', tableTown('Agree Ford'), KIND_HOUSES, false);
+    await agreeOn('A13 kept', '00000000-0000-0000-0000-0000000a9e14', tableTown('Agree Ford', OPEN_HOUSES), OPEN_HOUSES, true);
+  }, 300_000);
+
+  it('A13: the same for a second name, read closed where it must be by both, and the two agree', async () => {
+    await agreeOn('A13 name held', '00000000-0000-0000-0000-0000000a9e15', tableTown('Under the town'), KIND_HOUSES, false, { closedName: true });
+    await agreeOn('A13 name kept', '00000000-0000-0000-0000-0000000a9e16', tableTown('Under the town', OPEN_HOUSES), OPEN_HOUSES, true);
+  }, 300_000);
+
+  it('A13: a born settlement, end to end', async () => {
+    const { rec } = await bornSpokenWitness();
+    const held = (rec.institutions || []).filter((h) => isHideableHouse(h));
+    expect(said(blockOf(rec), rec).length, 'positive control: the witness\'s saved words carry a held kind\'s line').toBeGreaterThan(0);
+    const id = '00000000-0000-0000-0000-0000000a9e17';
+    const r = await shared(id, rec, held, false);
+    const all = await reads({ id });
+    const door = await doorBlocks(rec, r);
+    for (const [road, x] of Object.entries(all)) {
+      expect(blockOf(dataOf(road, x)), `witness ${road} (=)`).toEqual(door[doorOf(road)]);
+      expect(said(dataOf(road, x), rec), `witness ${road} (R)`).toEqual([]);
+      expect(Object.keys(blockOf(dataOf(road, x)) || {}).length, `witness ${road} (R) the rest is sent`).toBeGreaterThan(0);
+    }
+    for (const [road, p] of Object.entries(await pages(all))) {
+      expect(said(p.record, rec), `witness ${road} (P)`).toEqual([]);
+      const text = drawn(p.record);
+      for (const f of linesOf(rec)) expect(text.includes(f), `witness ${road} (P) drawn`).toBe(false);
+    }
+  }, 900_000);
 });

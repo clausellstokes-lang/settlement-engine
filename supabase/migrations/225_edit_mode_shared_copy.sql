@@ -1416,22 +1416,72 @@ begin
   if jsonb_typeof(out #> array['publicProse', 'blocks', 'defense:criminal']) = 'object' and jsonb_typeof(served -> 'name') = 'string'
      and btrim(served ->> 'name') <> '' then
     select coalesce(array_agg(distinct replace(f.line, '{settlement}', btrim(served ->> 'name'))), '{}'::text[]) into fx
-      from (values ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.'),
-                 ('black market', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
+      from (values ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the thorp loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the hamlet loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the village loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the city loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the metropolis loses the dues on every load of contraband and stolen goods.'),
+                 ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the thorp loses the dues on every load of contraband and stolen goods.'),
+                 ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the hamlet loses the dues on every load of contraband and stolen goods.'),
+                 ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the village loses the dues on every load of contraband and stolen goods.'),
                  ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.'),
+                 ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the city loses the dues on every load of contraband and stolen goods.'),
+                 ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the metropolis loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
                  ('black market bazaar', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
+                 ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the thorp''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the hamlet''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the village''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
                  ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the town''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
-                 ('thieves'' guild chapter', 'The thieves at {settlement} answer to a guild, and the guild decides who works which streets.'),
+                 ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the city''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the metropolis''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the thorp''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the hamlet''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the village''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
                  ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the town''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the city''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the metropolis''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild chapter', 'The thieves at {settlement} answer to a guild, and the guild decides who works which streets.'),
                  ('thieves'' guild (powerful)', 'The thieves at {settlement} answer to a guild, and the guild decides who works which streets.'),
+                 ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the thorp does not collect.'),
+                 ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the hamlet does not collect.'),
+                 ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the village does not collect.'),
                  ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the town does not collect.'),
-                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.'),
+                 ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the city does not collect.'),
+                 ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the metropolis does not collect.'),
+                 ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the thorp does not collect.'),
+                 ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the hamlet does not collect.'),
+                 ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the village does not collect.'),
                  ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the town does not collect.'),
+                 ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the city does not collect.'),
+                 ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the metropolis does not collect.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the thorp never paid a toll.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the hamlet never paid a toll.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the village never paid a toll.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the city never paid a toll.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the metropolis never paid a toll.'),
+                 ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the thorp never paid a toll.'),
+                 ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the hamlet never paid a toll.'),
+                 ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the village never paid a toll.'),
                  ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.'),
+                 ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the city never paid a toll.'),
+                 ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the metropolis never paid a toll.'),
                  ('multiple criminal', 'Criminal gangs keep a footing at {settlement}, through the streets they hold or the businesses they front.'),
-                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.'),
                  ('street gang', 'Criminal gangs keep a footing at {settlement}, through the streets they hold or the businesses they front.'),
-                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.')) as f(pattern, line)
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the thorp is poorer by what they collect.'),
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the hamlet is poorer by what they collect.'),
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the village is poorer by what they collect.'),
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.'),
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the city is poorer by what they collect.'),
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the metropolis is poorer by what they collect.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the thorp is poorer by what they collect.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the hamlet is poorer by what they collect.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the village is poorer by what they collect.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the city is poorer by what they collect.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the metropolis is poorer by what they collect.')) as f(pattern, line)
      where exists (select 1
                      from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
                                                || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) as i(v)
@@ -1439,7 +1489,12 @@ begin
                       and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
                       and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
                       and public._house_runs(i.v, f.pattern, true));
-    if cardinality(fx) > 0 then
+    -- (EDIT TABS 9, the agreement row of a finding sent by message, cured under the line rule's guarantee) where a house is held back whole, no line of its kind
+    -- is sent, whatever size word the settlement speaks (both tables: kindLines.mjs)
+    if cardinality(fx) > 0 and exists (select 1 from unnest(array['town']::text[]) as w(t)
+                                        where position(w.t in lower(btrim(served ->> 'name'))) > 0) then
+      out := out #- array['publicProse', 'blocks', 'defense:criminal'];
+    elsif cardinality(fx) > 0 then
       blk := (out #> array['publicProse', 'blocks', 'defense:criminal'])::text;
       foreach k in array fx loop
         k := substr(to_jsonb(k)::text, 2, char_length(to_jsonb(k)::text) - 2); -- the line as the block's text writes it

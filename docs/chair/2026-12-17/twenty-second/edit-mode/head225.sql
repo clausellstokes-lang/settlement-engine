@@ -1306,7 +1306,12 @@ begin
                       and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
                       and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
                       and public._house_runs(i.v, f.pattern, true));
-    if cardinality(fx) > 0 then
+    -- (EDIT TABS 9, the agreement row of a finding sent by message, cured under the line rule's guarantee) where a house is held back whole, no line of its kind
+    -- is sent, whatever size word the settlement speaks (both tables: kindLines.mjs)
+    if cardinality(fx) > 0 and exists (select 1 from unnest(/*@KIND_SPOKEN@*/) as w(t)
+                                        where position(w.t in lower(btrim(served ->> 'name'))) > 0) then
+      out := out #- array['publicProse', 'blocks', 'defense:criminal'];
+    elsif cardinality(fx) > 0 then
       blk := (out #> array['publicProse', 'blocks', 'defense:criminal'])::text;
       foreach k in array fx loop
         k := substr(to_jsonb(k)::text, 2, char_length(to_jsonb(k)::text) - 2); -- the line as the block's text writes it
