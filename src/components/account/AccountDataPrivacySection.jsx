@@ -461,7 +461,7 @@ export default function AccountDataPrivacySection({
           )}
 
           {importStage === 'preview' && importPreview && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.info}` }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
               <div style={{ fontSize: FS['14'], color: INK }}>
                 This file holds <strong>{importPreview.settlements}</strong> settlement{importPreview.settlements === 1 ? '' : 's'} and{' '}
                 <strong>{importPreview.campaigns}</strong> campaign{importPreview.campaigns === 1 ? '' : 's'}
@@ -502,11 +502,11 @@ export default function AccountDataPrivacySection({
           {importStage === 'result' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
               {importError ? (
-                <div role="alert" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
+                <div role="alert" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.danger, lineHeight: 1.5 }}>
                   {importError}
                 </div>
               ) : (
-                <div role="status" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
+                <div role="status" style={{ paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
                   {importResult?.customContentImported ? ` and ${importResult.customContentImported} custom-content item${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
@@ -611,7 +611,7 @@ export default function AccountDataPrivacySection({
             Delete every saved settlement or every campaign. This cannot be undone.
           </p>
           {confirmWipe ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
               {wipeError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{wipeError}</div>}
               <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
                 Delete all
@@ -641,7 +641,7 @@ export default function AccountDataPrivacySection({
             Delete my account
           </div>
           {deleteQueued ? (
-            <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
+            <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md + 3, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
               Deletion requested. You are being signed out. Write to Support if this was a mistake.
             </div>
           ) : !deleteOpen ? (
@@ -668,7 +668,7 @@ export default function AccountDataPrivacySection({
               </Button>
             </>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm, paddingLeft: SP.md + 3 }}>
               {deleteError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{deleteError}</div>}
               <span id="delete-confirm-label" style={{ fontSize: FS['14'], fontWeight: 700, color: swatch.danger }}>
                 Type {DELETE_PHRASE} to confirm
@@ -681,7 +681,9 @@ export default function AccountDataPrivacySection({
                 value={deletePhrase}
                 onChange={e => setDeletePhrase(e.target.value)}
                 placeholder={DELETE_PHRASE}
-                style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK }}
+                // THE HOUSE'S FIELD FORM (CARDS 4; the chair's word of 07:21 UTC, point (ii), for a boxed field inside a question): a
+                // ruled line to write on, no ground, no box; 9 px above and the 1 px rule below keep the old box's height.
+                style={{ padding: `${SP.sm + 1}px 2px ${SP.sm}px`, border: 0, borderBottom: `1px solid ${BORDER}`, background: 'transparent', fontSize: FS['14'], fontFamily: sans, color: INK }}
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button

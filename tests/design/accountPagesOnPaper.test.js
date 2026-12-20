@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 const BUILT = [
   'AccountAiKeysSection.jsx',
   'AccountAutoReloadPanel.jsx',
+  'AccountDataPrivacySection.jsx',
 ];
 
 describe("the account's pages are written on the paper", () => {

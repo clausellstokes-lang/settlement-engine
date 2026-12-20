@@ -803,3 +803,17 @@ browser opens without the server is the question before an account's deletion (D
   `contrast`): 405, red only `deepCraftKillList` borderRadius and boxShadow, as on the base file. NOT WALKED (a server's state).
   CHOICE, FOR STRIKING: the open reload's bar was red when the card needs confirming and grey otherwise; with the bar gone its
   words alone say which (they did already).
+- `AccountDataPrivacySection.jsx` (what the account holds; its deletion and its content's deletion): six lines, the import
+  preview, the import's error and its reply, the question before every settlement or campaign is deleted, the deletion's reply,
+  and the question before the account's deletion; THE FIELD inside that last question ("Type DELETE to confirm", a white box)
+  takes the house's ruled line by the chair's word of 07:21 UTC, point (ii) (no ground, no box, one `BORDER` rule beneath; 9 px
+  above and the rule keep the old box's height; the text 2 px in). The questions' words and answers ("Delete my account",
+  "Cancel"; the wipe's own) letter for letter. Cases by name (`customContent` door sites, `doorsCuresImportIntro`,
+  `accountShareTakeDown`, `accountPage.deleteAllScrub`, `accountPage.deleteAllSettlements`, `accountPage.deleteAllCampaigns`,
+  `accountW4d`, `accountDataPrivacySection`, `premiumGateSingleSource`, `phantomQuota`, `customContentReaders.walker`,
+  `wordsBuildC.pins`, `deepCraftKillList`, `contrast`): 399, red only `deepCraftKillList` borderRadius and boxShadow, as on the
+  base file. BROWSER: `e2e/account-questions-on-paper.spec.js` (390, 1440; the question opened by "Request account deletion"):
+  RED 2 of 2 on the base file ("no side bar, no box"), GREEN 2 of 2 after. WALKED, ONE PAGE BY HOT SWAP: "Type DELETE to
+  confirm" at x 519, y 470.1 at 1440 and x 35, y 258.4 at 390, OLD AND NEW ALIKE: NOTHING MOVED AT 390. PICTURES:
+  `pictures/16-account-deletion-question-1440-old-beside-new.png`, `pictures/16-account-deletion-question-390-old-beside-new.png`.
+  CHOICE, FOR STRIKING: the field's typed text starts 2 px in (old: 12 px inside a box), as the Library's destruction fields.

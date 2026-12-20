@@ -7,10 +7,6 @@
   "count": 2,
   "reason": "behind a closed door: SESSION_VIEW_SHOWN"
  },
- "components/account/AccountDataPrivacySection.jsx": {
-  "count": 6,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
  "components/account/AccountRecoveryQuestionsSection.jsx": {
   "count": 2,
   "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
