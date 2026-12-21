@@ -102,3 +102,7 @@ by itself; the next chair rules on each step.
    (`lane/lift-2026-12-21`) on new lanes cut from `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`. The security class's
    particulars went to RENAME 2, HIDING 2 and LIFT 1 by message only. Each lane's STATE at its tip is its hand-over.
    THE COMBINED COPY STAYS at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`.
+12. (14:20 UTC on 2026-12-21, AB-9) NINETEEN SEATING MESSAGES since point 11, every seat on its own lane, no join; five
+   seats closed at their context lines and were carried on by successors; the combined copy's built site was blank and
+   is cured on `lane/boot-2026-12-21`; a fresh second reader passed the first held pieces. AB-9 lists what is built,
+   the chair's rulings, the named changes under the owner's signing and what is held for second readers.

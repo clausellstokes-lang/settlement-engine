@@ -1297,3 +1297,101 @@ otherwise.
   - 4. FOR THE NEXT CHAIR. AB-7 point 5 stands, and AB-6 point 9 as changed there. FIRST read each lane's STATE at its
     tip; a lane whose last push left a step half made says so in its RESUME PLAN, or its last commit does. Nothing
     joins until the owner says the building is done. THE PRIVATE HAND-OVER for the next account is with the owner.
+- **AB-9 BUILDING RESUMED ON THE OWNER'S WORD OF 12:41 UTC: EVERY SEAT ON THE CHAIR'S NEW MODEL, EACH ON ITS OWN LANE,
+  NO MERGES; NINETEEN SEATING MESSAGES; THE BUILT SITE'S BLANK PAGE CURED ON ITS OWN LANE; A SECOND READER PASSES THE
+  FIRST HELD PIECES** (written 14:20 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORD. At 12:41 UTC the owner moved this chair to another model on the same account (no usage
+    figure goes on the record). THE CHAIR'S READING, told to the owner, no strike received: the chair carries on in
+    this account; building resumes at once, each seat on its own lane, NO MERGES (AB-7's orders stand); every seat is
+    seated on the chair's own model, because the model of AB-8's seats stands at its line; THE ONE STOP STANDS at
+    the owner's line, read on the allowance that now applies, and the chair begins it a little before that line so
+    that it is whole there. PICK-UP-HERE point 11 said this at 13:00 UTC.
+  - 2. THE SEATS, each page filed under `seats/` on this branch: at 12:48 UTC TIES 3, CRIME 3, POP-UPS 7, RENAME 2
+    on their lanes' tips of AB-8, LOOK 1 and LONG PAGES 1 on new lanes (`lane/look-2026-12-21`,
+    `lane/long-pages-2026-12-21`); at 12:51 HOOKS 3, NAMES 5, BIRTHS 1 (new, `lane/births-2026-12-21`); at 12:54
+    HIDING 2 (`lane/limits-cure-2026-12-21`) and LIFT 1 (new, `lane/lift-2026-12-21`); at 13:11 BOOT 1 (new,
+    `lane/boot-2026-12-21`); at 13:20 POP-UPS 8; at 13:45 FIX 1 (new, `lane/fix-after-2026-12-21`, the reds of the
+    combined copy to fix afterwards); at 13:49 NAME POOLS 2 (`lane/name-pools-2026-12-21`, documents only); at 13:55
+    READER 1 (a fresh second reader, read only); at 13:59 LOOK 2; at 14:03 POP-UPS 9; at 14:11 NAMES 6. Every new lane
+    was cut from join 27 (`9dfdb81e176e7555b9c8b749e53b877ba3c72d84`). CLOSED AT THEIR CONTEXT LINES, each with its
+    STATE and RESUME PLAN current: POP-UPS 7 (`dd6e4167362ea41f87d8b410887922dd7a911ac2`), HOOKS 3, its list whole
+    (`11cfcd6ff1abd32df7e53e6264827d491735fea9`), LOOK 1 (`8bb3a98a1416e16ae501115574ab820cb41ce7ea`), POP-UPS 8
+    (`9d62aaf183f2fa4a6734aacd1fe59dca1a2735cd`, its last commit the chair's rulings written for its successor),
+    NAMES 5 (`a9c0849eb4904e1f7bf82197866e835620aba195`). Each successor's page carries the rulings its predecessor
+    had not built. The security class's particulars go to the seats by message only.
+  - 3. WHAT IS BUILT, by the seats' own lines; THE CHAIR READ THE CODE ONLY WHERE SAID.
+    - (a) THE BUILT SITE WAS BLANK. LOOK 1 found at 13:08 UTC that the combined copy, BUILT, shows a blank page: a
+      cycle among the chunks the build splits (the development server is not touched by it). The first blank copy is
+      `b20888c25e554f8da3efb568a8098ee63a69fd89`; the boot smoke check was red from join 23, while the shell still
+      mounted. BOOT 1 cured it on its own lane (`69f61ece3dbf70ec357d8a3071ab3ddfc641a054`: two modules pinned to the
+      chunk that breaks the cycle, and the smoke harness's gap); the smoke check passes, 633 of 633, and the shell
+      mounts. Its bytes, old to new: first paint raw 4,914,007 to 3,840,526 (budget 1,175,492), gzip 1,442,827 to
+      1,085,828 (budget 373,999), Brotli 1,173,136 to 880,364 (budget 313,994); the engine chunk 962,258 to 961,986
+      (ceiling 909,928); index.html 9,731 to 8,542 (8,600, green). BOOT 1 now brings first paint down, one change a
+      commit, no budget moved (`4228ff74650de44ee4bb3c78375ed7a06db5471b`,
+      `c97bd625877d1dd3d1fcd4712bc86787e8600219`). The guard is the boot smoke case run by the dist check.
+    - (b) POP-UPS 7 and 8: unit (5) whole (K6, K4, K3, K2, K1; K5 dark, its doors closed); G1, "Go to" leaves the bar
+      (`c992de32bbb6699b8d510be3be76cf5030bf7dc0`); the small list's (4) and (5)
+      (`e08020f6b3a121dc3b7806821996f7782efa97f6`, `fd98d6d66abf7bf413a7446e59e420cc5c4cedfe`); its (1), HELD, the
+      sign-in hover title restored letter for letter (`16c25772aff1cabdd636dfeb5753cb9401dd956b`); MONEY $3, the
+      "Available at launch" part drawn in the page's flow (`2fe130a14d42a26783f61a033f1ada575f6a54ea`,
+      `acb00c67f49abc0e7bd78013617e0d3ff1d7403e`), HELD, read by the chair (its words by their constants unchanged,
+      the gate pinned); MONEY $4, the hover pill gone and its words kept (`ff3f05f285b72874a7bc05330e445c261ddefdd6`),
+      HELD. THE SAVE LIMIT IS REFUTED BY MEASURE: a signed-in maker at the Library's limit never meets the sign-in
+      pop-up; the server's refusal prints the Library's existing line. Nothing is built for it; the chair had told the
+      owner at 13:24 UTC that it was a fault and corrected that at 13:38 UTC. POP-UPS 9 takes the money pictures, P1
+      (the profile drawn in the tab's place, ruled yes, with the chair's named re-aim of two cases) and MONEY $2, $1
+      and $5.
+    - (c) HOOKS 3, whole: the census's fourth anchor moved to a hook of V:dp-hamlet-106
+      (`e6b574b517185674a6a42a9dd490c5ed1a488f9c`) with a planted census file (`5f653f1c7eef9da4d068cfb4eec288b33defe4ea`);
+      THE CHAIR'S NAMED RE-AIM of `finalGatesHeld` (`36d2d2a867bf95c545ac4a6f0df988c89216853a`), HELD; a planted case
+      file added under `tests/security` (`4cafa5886fc8a858f5cc1fad98b1a11775eed950`), kept; four rows of the tail
+      ties' check left unwitnessed and named (their words left the source); 33 of 37 witnessed.
+    - (d) TIES 3: kinds K5 to K9; K8 and K9 HELD with a case file added under `tests/security`
+      (`8670770f843cc63fb80d33949fe6e1e7d3c75bc7`, `ef3d244484064b689509f22e743797ed4cb59501`,
+      `dd80dbe707f660653d9b46a24d3d8501929f97d7`); then the witness re-aims, a commit each.
+    - (e) LOOK 1: the five rows (sent to the owner as pictures at about 13:25 UTC); THE ONE PASS on its lane
+      (`ONE-PASS.md`): P1 built (the Library band's word 12 to 14 px, `ff6c7d717df89459fd502af15be9560ae6d210da`); P3
+      HELD (`389fe18c6aa1689d94c9bdb80b2aed63211e2e4c`, nothing printed changes); P2 left; P6 kept. LOOK 2 builds P7
+      and P8 (failure lines, dates, counters), measure first.
+    - (f) LONG PAGES 1: the home page's rows and About's (A1, A3 and A5 HELD); G1 ruled (point 5).
+    - (g) RENAME 2: N1, N2, N3, N5, S2's Cancel case and S4's second part pushed; N4 and S1 (c) ruled (point 5). The
+      page stays closed.
+    - (h) NAMES 5: the Mesoamerican-inspired blocks and a town's name from its own block (Mesoamerican, Slavic);
+      `WELSH.md`; the Zapotec day names held. The gathering of Welsh names, ruled at 13:03 UTC, was not begun; NAMES
+      6 does it first. NO POOL IS YET FOUR TIMES ITS OLD SIZE on this lane; the sourced lists that grow them are on
+      `lane/name-pools-2026-12-21`, for the owner before any wiring.
+    - (i) CRIME 3: the three towns at "as today" first; the constants of R3 (`1e254c6f8360af3be8c339bfb478d3019ba0da58`);
+      step (ii)'s first sub-step (`b7d46edc228b2ad91f14cedfbad4b8f8359f9ecb`).
+    - (j) BIRTHS 1: a town born now holds and writes the base powers' simpler names; a town stored before keeps its
+      own.
+    - (k) LIFT 1: the arm, red first; the lift in a share's veil; the stamp's one site, fail closed; the save reads the
+      row's stored overrides; the press in Sharing's existing eye. The whole lane is HELD.
+    - (l) HIDING 2: R226-3 traced (its cure ruled yes at 13:03 UTC, not yet pushed); the measure running.
+    - (m) FIX 1: its table first, on join 27.
+  - 4. THE SECOND READER. READER 1 read, by probes and mutants of its own on a scratch copy, and reported at 14:09
+    UTC: EVERY PIECE STANDS. TIES K8, K9 and their case (60 full towns probed; the case bites); HOOKS `36d2d2a8` and
+    the named hook (`a9dad8914d33d9426487016e54683eaae756ba4f`); LOOK P3; POP-UPS `16c25772`, `2fe130a1`,
+    `acb00c67`, `ff3f05f2` (44 cases of the launch gate; each mutant bites). One note, no fault: K8 is dealt rarely in
+    full towns. One nit, no cure: a redundant guard in the hooks tab. Red on the base and not caused by these: the
+    launch lock's "Import (premium)" case, already listed. Nothing it read says how a player could see a withheld
+    thing.
+  - 5. THE CHAIR'S RULINGS SINCE AB-8, letter for letter in the seats' pages or their lanes' STATE; each told to the
+    owner for striking unless marked; NO STRIKE RECEIVED: N4's sentence (with one word added); S1 (c), the seat's
+    smallest answer, which hides more, never less (told in one line); the Zapotec day names held; the Welsh
+    gathering and the Welsh rulings (2) to (6) of NAMES 6's page; the name pools' rulings of 13:50 UTC (in NAME POOLS
+    2's page); P1 yes with its named re-aim; the save limit, nothing built; LOOK's P2 left and P6 kept; G1 of the
+    long pages in two commits, the cut and then the re-aims.
+  - 6. THE NAMED CHANGES UNDER THE OWNER'S SIGNING OF 19:28:49 UTC ON 2026-12-20 so far, each in a commit of its own
+    unless said: HOOKS `e6b574b5` (the census anchor), `36d2d2a8` (finalGatesHeld); POP-UPS `cd62154c` (the dialog
+    walker's floor 23 to 22), `6f133803`, `633b66c3`, `60d2775a`, `35c9a404` (following the $3 part); NAMES
+    `e7942f5c` (a count) and, NOT ALONE, the pins of `nameRowsMesoamerican` moved inside the build's commit
+    `3248ec44` to the ruled values (named here; a seat may not do so again); CRIME 3's first sub-step of (ii) (the
+    three shadow figures move with the opening); TIES 3's witness re-aims (by sha in its STATE); RENAME 2's (in its
+    STATE). OWED: LONG PAGES G1's re-aims, POP-UPS P1's re-aim, HIDING 2's two ledger cases ruled at 13:03 UTC. The
+    stored reference towns are not recorded again before the end, by the signed door.
+  - 7. HELD FOR SECOND READERS BEFORE ANY JOIN, beyond point 4: P1 and its re-aim; MONEY $2, $1, $5; RENAME 2's cures,
+    N4 and S1 (c), the lane whole; HIDING 2's 226 and the second chain file; LIFT 1, the lane whole; CRIME 3's steps
+    that change what is served; LONG PAGES 1's held rows; LOOK P3 is read (point 4).
+  - 8. FOR THE NEXT CHAIR: AB-8 point 4 stands. Each lane's STATE at its tip is its hand-over; the combined copy stays
+    at join 27; nothing joins until the owner says the building is done.
