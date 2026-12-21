@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 21:36 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:11 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -16,10 +16,11 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
    config E7 escalating rows 23 -> 21 (471, 476, 481: one tally thrice), escalations 92 -> 84 (480), live rows 27 -> 25 and
    V-DEFENSE-INST 27 -> 25 (482, 483); A7 crisis cast [42, 0, 0] -> [43, 0, 0] (648), ride-along [129, 143] -> [131, 145]
    (679). NOT YET TRACED: a full probe is about 10 min (no early stop), so a move costs about 1.5 h. PROPOSED: the same value
-   bisects on the joined line, after unit 7 (the register guard); sent.
+   bisects on the joined line, now that unit 7 is done; sent. A soft probe per commit: copy the tree's own file with
+   expect -> expect.soft, read each figure by its message, else the tree's pin.
 6. (f) MEASURED (table below), one line sent.
 5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security (but 7).
-7. ADDED BY THE CHAIR (message of about 19:20 UTC), AFTER the bisects: THE REGISTER GUARD,
+7. DONE (d5819be8e8, HELD). ADDED BY THE CHAIR (message of about 19:20 UTC): THE REGISTER GUARD,
    tests/security/hostedDefaultGrants.pglite.test.js: ADD cases, none changed: (1) every register row's class is one of the
    six known; (2) each class's roles checked on the real grants with hosted defaults, anon and authenticated both, as the
    class means them. Red first by four plants (a USER row anon can run; authenticated's grant dropped from an ANYONE
@@ -38,6 +39,13 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
   lowers food security 5 points a kind; b20888c25e Join 27, the ruler's place cuts legitimacy).
 - 3ae2c0072b (e3) RE-AIM: A3 327 -> 330; 8c25b3b6db (e3) RE-AIM: A4 E8 9 -> 10; dc3ec8e148 (e3) RE-AIM: A7 [695, 275, 2179]
   -> [692, 468, 2848]; every move named in each note (the joined line's first parents, value bisects).
+- d5819be8e8 (7) HELD for READER 1: tests/security/hostedDefaultGrants.pglite.test.js, cases ADDED (none changed): the
+  six known classes; each class one case, anon and authenticated, on the real grants under the hosted default (USER: a
+  signed-in user, never a visitor; TRIGGER and KEPT_OPEN: neither role, as the register's header means them). Four plants,
+  each red, each taken out (both files restored, diff checked): a USER row a visitor runs; authenticated dropped from an
+  ANYONE function (no earlier case reds on it); the public revoke dropped from a signed-in-only function; an unknown class.
+  RED ON TODAY'S BASE, NOTHING CHANGED: the USER case (58 rows a visitor can execute) and the TRIGGER case (13 rows open to
+  both roles); the rows are reported to the chair by name, by message only. 58 of 60 cases green; every other class green.
 - d51e178f8e (e3) RE-AIM: A8 factionRename.js src importers 5 -> 8 (unmasked by the line above): the town editor's three
   doors, townEdit/personAttribute.js 12cd8b0fd8, townEdit/powerRename.js 9899eb4f0a, townEdit/backsFeed.js 58226d5cde; none
   reads a NON_CASCADED surface. A8 green alone (run -t A8 on this lane).
