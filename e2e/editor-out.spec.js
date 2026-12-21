@@ -56,7 +56,7 @@ for (const who of ['paid', 'free']) {
       let walked = 0;
       for (const gid of groups.length ? groups : [null]) {
         if (gid && await page.locator(`#${gid}`).isVisible()) await page.locator(`#${gid}`).click();
-        const tabs = await page.locator('[role="tablist"][aria-label="Dossier tabs"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
+        const tabs = await page.locator('[role="tablist"][aria-label="Dossier pages"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
         for (const tid of tabs) {
           const tab = page.locator(`#${tid}`);
           if (!(await tab.isVisible())) continue;

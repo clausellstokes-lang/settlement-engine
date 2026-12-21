@@ -32,7 +32,7 @@ async function open(page, vp, path, seed = ['save'], patch = null) {
 async function tab(page, sec, name) {
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
   await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
-  const second = page.getByRole('tablist', { name: 'Dossier tabs' }).getByRole('tab', { name, exact: true });
+  const second = page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name, exact: true });
   if (await second.count()) await second.click();
   await page.waitForTimeout(400);
   await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; }); // every fold, the bookmark's Actions among them
