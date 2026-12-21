@@ -65,7 +65,8 @@ describe('CascadePreviewPanel preview honesty', () => {
     expect(screen.getByText('Expected effect')).toBeTruthy();
     expect(screen.getByText('Known scope')).toBeTruthy();
     expect(screen.getAllByText('Expected change')).toHaveLength(2);
-    expect(screen.getByRole('dialog').getAttribute('data-preview-class')).toBe('bounded_projection');
+    // RE-AIMED (POP-UPS 7, K3: the preview unfolds in place): here and below, was getByRole('dialog').
+    expect(screen.getByRole('region', { name: 'Cascade preview' }).getAttribute('data-preview-class')).toBe('bounded_projection');
     expect(screen.getByText('Preview. Not yet applied.')).toBeTruthy();
     expect(screen.queryByText(/No structural effect is projected/i)).toBeNull();
   });
@@ -78,7 +79,7 @@ describe('CascadePreviewPanel preview honesty', () => {
     render(<CascadePreviewPanel onClose={() => {}} onCommit={() => {}} />);
 
     expect(screen.getByText('Preview unavailable')).toBeTruthy();
-    expect(screen.getByRole('dialog').getAttribute('data-preview-class')).toBe('unavailable');
+    expect(screen.getByRole('region', { name: 'Cascade preview' }).getAttribute('data-preview-class')).toBe('unavailable');
     expect(screen.getByText(/no effect claim is made/i)).toBeTruthy();
     expect(screen.getAllByText(/settlement is unavailable/i).length).toBeGreaterThan(0);
     expect(screen.queryByText(/No structural effect is projected/i)).toBeNull();
@@ -117,7 +118,7 @@ describe('CascadePreviewPanel preview honesty', () => {
     render(<CascadePreviewPanel onClose={() => {}} onCommit={() => {}} />);
 
     expect(screen.getByText('Partial preview')).toBeTruthy();
-    expect(screen.getByRole('dialog').getAttribute('data-preview-class')).toBe('partial_projection');
+    expect(screen.getByRole('region', { name: 'Cascade preview' }).getAttribute('data-preview-class')).toBe('partial_projection');
     expect(screen.getByText(/typed consequences.*does not simulate/i)).toBeTruthy();
     expect(screen.getByText('Would add institution: New Guild')).toBeTruthy();
     expect(screen.getByText('Would remove institution: Old Abbey')).toBeTruthy();

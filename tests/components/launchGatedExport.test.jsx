@@ -8,7 +8,9 @@
  * click an okay button or the close button to the pop up or outside if the pop up to close it
  * and continue on."
  *
- * LaunchGatedExport wraps one control; AvailableAtLaunchDialog is the one pop-up.
+ * LaunchGatedExport wraps one control; AvailableAtLaunchDialog is what it unfolds.
+ * RE-AIMED (POP-UPS 8, MONEY $3): the pop-up became a part in the page's flow under the control, word for word
+ * (title, sentence, OK); each case that read the dialog reads the part at the same place.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
@@ -43,85 +45,93 @@ describe('LaunchGatedExport - a gated export keeps its label and wears the launc
     expect(button.textContent).toBe('Export PDF');
     expect(button.disabled).toBe(false);
     expect(button.getAttribute('data-skin')).toBe('launch');
-    expect(button.getAttribute('aria-haspopup')).toBe('dialog');
+    // RE-AIMED ($3): aria-haspopup "dialog"; no pop-up, so aria-expanded "false" at rest.
+    expect(button.getAttribute('aria-haspopup')).toBeNull();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('is described by the Available-at-launch pill, shown on hover and hidden on leave', () => {
+  // RE-AIMED (POP-UPS 8, MONEY $4): the pill was shown (display block) on hover and hidden on leave; it is drawn for no eye
+  // on hover and on leave alike (clipped, never a layer), its words still the control's description.
+  it('is described by the Available-at-launch pill, drawn on no hover', () => {
     const { button } = mount();
     const pill = describedPill(button);
     expect(pill?.querySelector('[data-launch-pill]')?.textContent).toBe(PILL);
-    expect(pill.style.display).toBe('none');
+    const undrawn = (el) => el.style.clipPath === 'inset(50%)' && el.style.position !== 'absolute' && el.getAttribute('role') !== 'tooltip';
+    expect(undrawn(pill)).toBe(true);
     fireEvent.mouseEnter(button.parentElement);
-    expect(pill.style.display).toBe('block');
+    expect(undrawn(pill)).toBe(true);
     fireEvent.mouseLeave(button.parentElement);
-    expect(pill.style.display).toBe('none');
+    expect(undrawn(pill)).toBe(true);
   });
 
-  it('shows the pill on keyboard focus too', () => {
+  // RE-AIMED ($4): the pill was shown on keyboard focus too; it is drawn on no focus either.
+  it('draws no pill on keyboard focus either', () => {
     const { button } = mount();
     const pill = describedPill(button);
     fireEvent.focus(button);
+    expect(pill.style.clipPath).toBe('inset(50%)');
     expect(pill.style.display).toBe('block');
     fireEvent.blur(button);
-    expect(pill.style.display).toBe('none');
+    expect(pill.style.clipPath).toBe('inset(50%)');
   });
 
-  it('a click opens the dialog and the control\'s own handler never fires', () => {
+  // RE-AIMED ($3): a dialog named by the pill's words, aria-modal; a region of the page so named, nothing modal.
+  it('a click unfolds the part and the control\'s own handler never fires', () => {
     const { button, onClick } = mount();
     fireEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
-    const dialog = screen.getByRole('dialog', { name: PILL });
-    expect(dialog.getAttribute('aria-modal')).toBe('true');
-    expect(dialog.textContent).toContain(AVAILABLE_AT_LAUNCH_SENTENCE);
+    const part = screen.getByRole('region', { name: PILL });
+    expect(part.getAttribute('aria-modal')).toBeNull();
+    expect(part.textContent).toContain(AVAILABLE_AT_LAUNCH_SENTENCE);
   });
 
-  it('a touch press (no hover first) opens the dialog all the same', () => {
+  it('a touch press (no hover first) unfolds the part all the same', () => {
     const { button, onClick } = mount();
     fireEvent.touchStart(button);
     fireEvent.touchEnd(button);
     fireEvent.click(button);
-    expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
+    expect(screen.getByRole('region', { name: PILL })).toBeTruthy();
     expect(onClick).not.toHaveBeenCalled();
   });
 });
 
-describe('AvailableAtLaunchDialog - the four ways out, and focus home', () => {
-  it('OK closes it and focus returns to the control', () => {
+// RE-AIMED ($3): the four ways out of the dialog (OK, the close mark, a press on the ground, Escape on the window) are the
+// part's two (OK, Escape inside); the close mark and the ground are gone, and a press on the part folds nothing.
+describe('AvailableAtLaunchDialog - the ways out of the part, and focus home', () => {
+  it('OK folds it and focus returns to the control', () => {
     const { button, onClick } = mount();
     button.focus();
     fireEvent.click(button);
     const ok = screen.getByRole('button', { name: 'OK' });
-    expect(document.activeElement && screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
+    expect(document.activeElement && screen.getByRole('region', { name: PILL }).contains(document.activeElement)).toBe(true);
     fireEvent.click(ok);
-    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('region', { name: PILL })).toBeNull();
     expect(document.activeElement).toBe(button);
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('the close mark closes it', () => {
+  it('there is no close mark', () => {
     const { button } = mount();
     fireEvent.click(button);
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
   });
 
-  it('a press on the dimmed ground closes it; a press on the plate does not', () => {
+  it('there is no dimmed ground; a press on the part does not fold it, and the part is marked as the launch part', () => {
     const { button } = mount();
     fireEvent.click(button);
-    const dialog = screen.getByRole('dialog');
-    fireEvent.mouseDown(dialog);
-    expect(screen.getByRole('dialog')).toBeTruthy();
-    const ground = dialog.parentElement;
-    expect(ground.getAttribute('data-launch-dialog')).toBe('');
-    fireEvent.mouseDown(ground);
-    expect(screen.queryByRole('dialog')).toBeNull();
+    const part = screen.getByRole('region', { name: PILL });
+    fireEvent.mouseDown(part);
+    fireEvent.click(part);
+    expect(screen.getByRole('region', { name: PILL })).toBeTruthy();
+    expect(part.getAttribute('data-launch-dialog')).toBe('');
+    expect(document.querySelector('.oc-m-warmdim')).toBeNull();
   });
 
-  it('Escape closes it', () => {
+  it('Escape inside folds it', () => {
     const { button } = mount();
     fireEvent.click(button);
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.keyDown(screen.getByRole('region', { name: PILL }), { key: 'Escape' });
+    expect(screen.queryByRole('region', { name: PILL })).toBeNull();
   });
 });
 
@@ -133,5 +143,6 @@ describe('LaunchGatedExport - an open export renders exactly as given', () => {
     fireEvent.click(button);
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('region', { name: PILL })).toBeNull();
   });
 });

@@ -11,7 +11,7 @@
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import StaleDeployNotice, { STALE_DEPLOY_COPY } from '../../src/components/StaleDeployNotice.jsx';
 import { STALE_DEPLOY_EVENT } from '../../src/lib/staleDeploy.js';
@@ -71,24 +71,28 @@ describe('StaleDeployNotice', () => {
     expect(source.includes('lib/staleDeploy.js'), 'the import scan read the real notice source').toBe(true);
   });
 
-  // NOT FOUND 1, unit (n5): a strip of paper in the same place, its top torn by the site's own seeded mask, "Reload" a
-  // sepia blot (the page under it keeps its one gold); every press, its event and its flag as before (above).
-  it('is a strip of paper whose Reload is the sepia blot', () => {
+  // RE-AIMED (POP-UPS 6, unit (7), S3; the ruling of 19:43 UTC on 2026-12-20): it was a strip of paper fixed at the
+  // window's foot, its top torn by the site's seeded mask. It is a line in the page's flow at the top of the main column
+  // (components/SiteNotices.jsx): no layer of its own, no ground, no strip and no torn edge. "Reload" is still the sepia
+  // blot (the page under it keeps its one gold); every press, its event and its flag as before (above).
+  it('is a line in the page\'s flow whose Reload is the sepia blot', () => {
     render(<StaleDeployNotice isShown={() => true} />);
-    const strip = screen.getByRole('alert');
-    expect(strip.className).toBe('sf-stale-strip');
-    expect(strip.style.position).toBe('fixed');
-    expect(strip.style.bottom).toBe('0px');
-    expect(strip.style.background).toContain('--sem-page-bg');
+    const line = screen.getByRole('alert');
+    expect(line.className).toBe('sf-notice');
+    expect(line.style.position).toBe('');
+    expect(line.style.bottom).toBe('');
+    expect(line.style.zIndex).toBe('');
+    expect(line.style.background).toBe('');
+    expect(line.textContent).toContain(STALE_DEPLOY_COPY.message); // presence control: the line read is the notice
     const reload = screen.getByRole('button', { name: STALE_DEPLOY_COPY.reload });
     expect(reload.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotsepia)');
   });
 
-  it('its torn top is the generator\'s own strip mask, letter for letter (never a new hand-made edge)', async () => {
-    const { outline } = await import('../../scripts/generate-wash-outlines.mjs');
-    const generated = outline('about').css.match(/--wash-strip: url\("[^"]+"\);/)[0];
-    const sheet = readFileSync(join(process.cwd(), 'src/styles/staleDeployNotice.css'), 'utf8');
-    expect(sheet).toContain(generated);
-    expect(sheet).toMatch(/\.sf-stale-strip::before\s*\{[^}]*mask: var\(--wash-strip\)/s);
+  it('draws no strip and no torn edge of its own (the strip\'s sheet left with the strip)', () => {
+    const source = readFileSync(join(process.cwd(), 'src/components/StaleDeployNotice.jsx'), 'utf8');
+    expect(source.includes('STALE_DEPLOY_COPY'), 'the scan read the real notice source').toBe(true);
+    expect(source.includes('sf-stale-strip')).toBe(false);
+    expect(/import\(['"][^'"]*\.css['"]\)/.test(source)).toBe(false);
+    expect(existsSync(join(process.cwd(), 'src/styles/staleDeployNotice.css'))).toBe(false);
   });
 });

@@ -11,6 +11,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { BORDER, GOLD, INK, MUTED, SP, FS, serif_ } from '../theme.js';
+import MakerLink from '../gallery/MakerLink.jsx';
 
 export default function FoundersRoll() {
   const [names, setNames] = useState(null); // null = loading/unknown, [] = none
@@ -42,7 +43,7 @@ export default function FoundersRoll() {
       </p>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: `${SP.xs}px ${SP.lg}px` }}>
         {names.map((n, i) => (
-          <li key={`${n}-${i}`} style={{ fontFamily: serif_, fontSize: FS.sm, color: INK }}>{n}</li>
+          <li key={`${n}-${i}`} style={{ fontFamily: serif_, fontSize: FS.sm, color: INK }}><MakerLink name={n} /></li>
         ))}
       </ul>
     </section>

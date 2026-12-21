@@ -567,3 +567,25 @@
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }
 }
+
+/* ── POP-UPS 6, unit (7) ────────────────────────────────────────────────────────────────────────────────────────────
+   THE SITE'S NOTICES ARE LINES AT THE HEAD OF THE SHEET (the ruling of 19:43 UTC on 2026-12-20: a line in the page's flow
+   at the top of the main column). components/SiteNotices.jsx draws them at the top of main (`.sf-notices`, empty and of no height
+   while none is raised). On a page on the wash, while one is raised: the lines take the sheet's own column and the head room the
+   sheet had, the sheet follows them, and the paper is main's (2 above) so that the lines stand on it, by the same rule and
+   the same seeded mask. A settlement's page keeps main's own room and is as it was. */
+.page-wash:not([data-sheet="dossier"]) main#main-content [data-notices-home] > .sf-notices:not(:empty) {
+  box-sizing: border-box;
+  max-width: calc(var(--frame-max) + 2 * var(--space-6));
+  margin: 0 auto;
+  padding: calc(var(--wash-band) + var(--wash-dt)) calc(var(--space-6) + var(--space-8)) 0;
+}
+.page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty)) .sg:not(.sg .sg) { padding-top: 0; }
+@media (min-width: 601px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty))::before { content: ''; }
+  .page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty)) .sg:not(.sg .sg)::before { content: none; }
+}
+@media (max-width: 600px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content [data-notices-home] > .sf-notices:not(:empty) { padding-left: var(--space-4); padding-right: var(--space-4); }
+}
+@media print { .page-wash .sf-notices { display: none; } }

@@ -15,10 +15,10 @@
  */
 import { X, RefreshCw } from 'lucide-react';
 import { useStore } from '../store/index.js';
-import { RED, AMBER, PARCH, FS, SP, sans, HEADER_H } from './theme.js';
+import { RED, AMBER, FS, SP, sans } from './theme.js';
 import IconButton from './primitives/IconButton.jsx';
 import Button from './primitives/Button.jsx';
-import { edged } from '../design/edgedBox.js';
+import { useNoticeLight } from './SiteNotices.jsx';
 
 export default function CampaignSyncBanner() {
   const error = useStore(s => s.campaignSyncError);
@@ -27,6 +27,7 @@ export default function CampaignSyncBanner() {
   const clear = useStore(s => s.clearCampaignSyncError);
   const retryOutbox = useStore(s => s.retryOutbox);
   const loadCampaigns = useStore(s => s.loadCampaigns);
+  const light = useNoticeLight();
 
   const failed = status.failed || 0;
   const syncing = (status.queued || 0) + (status.inflight || 0);
@@ -66,18 +67,12 @@ export default function CampaignSyncBanner() {
     <div
       role={danger ? 'alert' : 'status'}
       aria-live={danger ? 'assertive' : 'polite'}
+      className="sf-notice"
       style={{
-        // Below the painted header band, so the banner never covers (or blocks) the painted
-        // nav words.
-        position: 'fixed', top: `calc(${HEADER_H} + ${SP.sm}px)`, left: '50%', transform: 'translateX(-50%)',
-        zIndex: 260, maxWidth: 'min(92vw, 560px)',
-        display: 'flex', alignItems: 'center', gap: SP.sm,
-        padding: `${SP.sm}px ${SP.md}px`,
-        // LONGHANDS ONLY: `border` here changes with `danger`, and React both warns
-        // and RESETS the 3px accent beside it on the render where it changes
-        // (tests/lint/styleShorthandLonghand.walker.test.js).
-        ...edged(`1px solid ${danger ? RED : AMBER}`, `3px solid ${danger ? RED : AMBER}`),
-        background: PARCH, color: danger ? RED : AMBER,
+        // A LINE IN THE PAGE'S FLOW (POP-UPS 6, unit (7), S2; the ruling of 19:43 UTC on 2026-12-20): no layer over the
+        // page, no frame and no ground of its own; App.jsx draws it at the top of the main column (styles/siteNotices.css).
+        display: 'flex', alignItems: 'center', gap: SP.sm, padding: `${SP.sm}px 0`, textAlign: 'left',
+        color: `var(--sf-notice-ink, ${danger ? RED : AMBER})`,
         fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
       }}
     >
@@ -100,7 +95,7 @@ export default function CampaignSyncBanner() {
           Icon={X}
           label="Dismiss"
           onClick={clear}
-          tone="danger"
+          tone={light ? 'inverse' : 'danger'}
           size="sm"
         />
       )}

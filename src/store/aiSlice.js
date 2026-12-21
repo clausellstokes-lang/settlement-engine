@@ -303,7 +303,6 @@ export const createAiSlice = (set, get) => ({
     const elevated = get().isElevated();
     if (!elevated && creditBalance < cost) {
       set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
-      get().setPurchaseModalOpen(true);
       track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
       return;
     }
@@ -599,7 +598,6 @@ export const createAiSlice = (set, get) => ({
     const elevated = get().isElevated();
     if (!elevated && creditBalance < cost) {
       set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
-      get().setPurchaseModalOpen(true);
       track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
       return;
     }

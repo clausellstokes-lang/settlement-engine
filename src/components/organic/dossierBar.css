@@ -52,6 +52,7 @@
 .lk-db__side .lk-db__end { align-self: flex-end; justify-content: flex-end; }
 .lk-db__maker { display: flex; align-items: center; gap: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
 .lk-db__makername { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
+.lk-db__maker > a { display: inline-flex; align-items: center; gap: 0.5rem; }
 .lk-db__endlink { color: var(--lk-db-ink); text-decoration: underline; text-decoration-color: var(--lk-db-quiet); text-underline-offset: 3px; }
 @media (max-width: 640px) {
   .lk-db__side { align-items: flex-start; }

@@ -87,7 +87,7 @@ export const COMPENDIUM_DATA = Object.freeze({
   ],
   "operations": {
     "count": 159,
-    "exemptCount": 70,
+    "exemptCount": 69,
     "byKlass": {
       "canon": 6,
       "macro": 46,

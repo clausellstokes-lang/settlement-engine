@@ -217,8 +217,9 @@ describe('the editor halo is an optional prop on two shared primitives', () => {
     expect(filesNaming('editorHalo')).toEqual([SHEET_REL, POPUP_REL, DIALOG_REL].sort());
     // 2026-11-04 (REGISTERS seat, lane hygiene at the composed tip): + AvailableAtLaunchDialog.jsx, the launch teaser
     // whose plate takes the house's darkest warm ground (EXPORT-GATE, X-53 unit 2a, 3fd42c53f); measured, re-keyed by name.
+    // RE-AIMED (POP-UPS 8, MONEY $3): AvailableAtLaunchDialog.jsx left the list with its ground (it unfolds in the page's flow).
     expect(filesNaming('EDITOR_GROUND')).toEqual(
-      [SHEET_REL, POPUP_REL, 'src/components/theme.js', 'src/components/primitives/AvailableAtLaunchDialog.jsx'].sort(),
+      [SHEET_REL, POPUP_REL, 'src/components/theme.js'].sort(),
     );
     expect(filesNaming('houseBloom')).toEqual(
       ['src/components/nav/ArrowControl.jsx', 'src/components/theme.js', SHEET_REL, POPUP_REL].sort(),

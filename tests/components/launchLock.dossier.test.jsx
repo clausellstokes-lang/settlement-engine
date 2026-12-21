@@ -1,4 +1,7 @@
-/** @vitest-environment jsdom */
+/** @vitest-environment jsdom *
+ * RE-AIMED (POP-UPS 8, MONEY $3): "Available at launch" was a dialog; it unfolds as a region of the page under its control,
+ * word for word, so each read of the dialog so named reads the region so named, present and absent alike.
+ */
 /**
  * launchLock.dossier.test.jsx - the pre-launch lockout over the dossier export and
  * edit purchase controls.
@@ -273,7 +276,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     expect(exportRung.getAttribute('data-skin')).toBe('launch');
     fireEvent.click(exportRung);
     expect(handlers.onExport).toHaveBeenCalledTimes(0);
-    expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
+    expect(screen.getByRole('region', { name: PILL })).toBeTruthy();
   });
 
   it('a free owner holding the durable right for this save: Export is the export launch teaser, Edit dossier stays locked', () => {
@@ -286,7 +289,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     expect(exportRung.getAttribute('data-skin')).toBe('launch');
     fireEvent.click(exportRung);
     expect(handlers.onExport).toHaveBeenCalledTimes(0);
-    expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
+    expect(screen.getByRole('region', { name: PILL })).toBeTruthy();
     expectLockedWithPill(screen.getByRole('button', { name: 'Full editor' }));
   });
 });

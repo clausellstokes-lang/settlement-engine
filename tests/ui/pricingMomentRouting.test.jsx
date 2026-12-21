@@ -52,10 +52,13 @@ describe('PricingMomentCard — anon signup/unlock routing (#16)', () => {
     expect(state.setPurchaseModalOpen).not.toHaveBeenCalled();
   });
 
-  test('a SLATE upgrade moment opens the purchase modal, not sign-in', () => {
+  // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+  // OLD a slate moment's press opened the purchase modal; NEW it goes to the pricing page, its words kept.
+  test('a SLATE upgrade moment goes to the pricing page, not sign-in', () => {
     mount('third_save'); // in SLATE_REASONS ⇒ slate/upgrade
+    window.history.replaceState(null, '', '/');
     fireEvent.click(screen.getByRole('button', { name: /See Cartographer/i }));
-    expect(state.setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(window.location.pathname).toBe('/pricing');
     expect(state.setAuthModalOpen).not.toHaveBeenCalled();
   });
 
@@ -107,8 +110,11 @@ describe('PricingMomentCard — a signed-in account is never asked to sign in (P
     const names = screen.getAllByRole('button').map((b) => b.textContent.trim());
     expectAbsentWithAnchor(names, 'Sign in to unlock', 'Not now',
       'a signed-in account was asked to sign in');
+    // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+    // OLD the press opened the purchase modal; NEW it goes to the pricing page.
+    window.history.replaceState(null, '', '/');
     fireEvent.click(screen.getByRole('button', { name: /^See Cartographer$/ }));
-    expect(state.setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(window.location.pathname).toBe('/pricing');
     expect(state.setAuthModalOpen).toHaveBeenCalledTimes(0);
   });
 

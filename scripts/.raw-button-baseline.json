@@ -5,7 +5,6 @@
   "src/components/HomeHero.jsx",
   "src/components/PipelineRail.jsx",
   "src/components/PrivacySettings.jsx",
-  "src/components/PurchaseModal.jsx",
   "src/components/StaleNarrativeModal.jsx",
   "src/components/TradeDynamicsPanel.jsx",
   "src/components/account/AccountSubscriptionSection.jsx",

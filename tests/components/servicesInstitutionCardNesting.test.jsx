@@ -85,7 +85,8 @@ describe('the institution card on the Services tab', () => {
     );
 
     // ── ANTI-VACUITY, asserted before the console is judged ──────────────────
-    const triggers = [...container.querySelectorAll('[aria-haspopup="dialog"]')];
+    // RE-AIMED (POP-UPS 9, P1): a house link is known by its own mark; its profile is a page (below), not a dialog.
+    const triggers = [...container.querySelectorAll('[data-institution-link]')];
     expect(triggers.length, 'the Services tab offered no institution to expand')
       .toBeGreaterThan(0);
 
@@ -103,7 +104,7 @@ describe('the institution card on the Services tab', () => {
 
     fireEvent.click(triggers[0]);
 
-    const dialog = container.querySelector('[role="dialog"]');
+    const dialog = container.querySelector('[data-institution-page]');
     expect(dialog, 'clicking the institution opened no card').toBeTruthy();
     expect(dialog.querySelector('h2'), 'the card opened without its heading — the element the defect is about')
       .toBeTruthy();

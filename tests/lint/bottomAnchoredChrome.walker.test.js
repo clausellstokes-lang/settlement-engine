@@ -69,9 +69,10 @@ const BAR_RE = /\baboveBottomNav\(|\bBOTTOM_NAV_H\b/;
 
 /** Lifted sites per file (they compose aboveFooter or FOOTER_INSET). */
 const LIFTED = Object.freeze({
-  // the scroll-button stack (the owner's square arrow), the dossier-claim toast, the onboarding nudge
-  'src/App.jsx': 3,
-  'src/components/FeedbackWidget.jsx': 1,
+  // the scroll-button stack (the owner's square arrow), the dossier-claim toast. The onboarding nudge LEFT (POP-UPS 6, unit
+  // (7), S1): the save's slip is said under its control, fixed nowhere.
+  'src/App.jsx': 2,
+  // FeedbackWidget.jsx LEFT (POP-UPS 7, unit (5), K1): feedback and support is a page, fixed nowhere.
   'src/components/InterviewPanel.jsx': 1,
   'src/components/map/WorldMapOverlays.jsx': 1,
   'src/components/pricing/PricingMomentCard.jsx': 1,
@@ -86,18 +87,12 @@ const EXEMPT = Object.freeze({
     count: 1,
     reason: 'the bottom nav (rendered below 1024px, where the painted arrow is compact), which is the pinned bottom bar there; the footer is not pinned below 1024px',
   },
-  'src/components/StaleDeployNotice.jsx': {
-    count: 1,
-    reason: 'an interrupting alert (z 1000) that must win the bottom edge over the footer while a stale deploy needs a reload',
-  },
+  // src/components/StaleDeployNotice.jsx LEFT (POP-UPS 6, unit (7), S3): the notice is a line in the page's flow, fixed nowhere.
   'src/components/dossier/SimulationDrawer.jsx': {
     count: 1,
     reason: 'a full-height drawer (top 0 to bottom 0) over its own scrim (z 90/100); a modal layer covers the footer by design',
   },
-  'src/components/founders/ChairDrawer.jsx': {
-    count: 1,
-    reason: 'a full-height drawer (top 0 to bottom 0, z 1000) over its own scrim; a modal layer covers the footer by design',
-  },
+  // src/components/founders/ChairDrawer.jsx LEFT (POP-UPS 9, MONEY $2): the founder's plate unfolds in the Hall's flow, fixed nowhere.
   'src/components/dev/DevFlagPanel.jsx': {
     count: 1,
     reason: 'DEV-build only (App.jsx gates it on import.meta.env.DEV); never ships to production',

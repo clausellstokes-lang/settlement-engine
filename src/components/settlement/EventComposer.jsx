@@ -91,7 +91,6 @@ export default function EventComposer({ onLink = null }) {
   // Faith seam — premium custom-content entitlement gates the deity field; the
   // pricing-moment seam opens the purchase modal for a free/anon upsell.
   const canUseCustom = useStore(s => (typeof s.canUseCustomContent === 'function' ? s.canUseCustomContent() : false));
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // LINK_NEIGHBOUR + OPENED_TRADE_ROUTE campaign-peer targeting read the library.
   const savedSettlements = useStore(s => s.savedSettlements);
   const activeSaveId = useStore(s => s.activeSaveId);
@@ -530,7 +529,6 @@ export default function EventComposer({ onLink = null }) {
             settlement={settlement}
             customContent={customContent}
             canUseCustom={canUseCustom}
-            setPurchaseModalOpen={setPurchaseModalOpen}
             deityRef={deityRef}
             setDeityRef={setDeityRef}
             deityMode={deityMode}

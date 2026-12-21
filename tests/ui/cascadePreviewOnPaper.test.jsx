@@ -40,7 +40,8 @@ describe('the cascade preview is written on the paper', () => {
       expect(s.borderBottom, `${title}: the ledger's hairline beneath`).toMatch(/^1px solid/);
       expect(s.paddingLeft, `${title}: the words keep their place`).toBe('11px');
     }
-    expect(screen.getByRole('dialog', { name: 'Cascade preview' })).toBeTruthy();
+    // RE-AIMED (POP-UPS 7, K3: the preview unfolds in place): was getByRole('dialog', { name: 'Cascade preview' }).
+    expect(screen.getByRole('region', { name: 'Cascade preview' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Apply' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeTruthy();
   });

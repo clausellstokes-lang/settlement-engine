@@ -16,9 +16,10 @@ describe('the report box names who reads a report', () => {
   test('the line stands under the fields, before the actions, in the approved words', () => {
     render(<GalleryReportDialog dossier={{ id: 'd1', name: 'Holdfast' }} auth={{ user: { id: 'u1', email: 'r@example.com' } }} onReport={vi.fn()} />);
     act(() => { fireEvent.click(screen.getByRole('button', { name: /Report/i })); });
-    const dialog = screen.getByRole('dialog', { name: /Report settlement/i });
+    // RE-AIMED (POP-UPS 7, K6: the form unfolds in place): was getByRole('dialog', ...).
+    const dialog = screen.getByRole('form', { name: /Report settlement/i });
     const line = [...dialog.querySelectorAll('div')].find((d) => d.textContent.trim() === "Reports go to the site's team.");
-    expect(line, 'the line is drawn in the dialog').toBeTruthy();
+    expect(line, 'the line is drawn in the form').toBeTruthy();
     // Under the fields: after the last field's label, before the send button.
     const labels = [...dialog.querySelectorAll('label')];
     expect(labels.length).toBeGreaterThan(0);

@@ -4,7 +4,9 @@
  * Renders an institution's name as an inline, text-styled control (built on the
  * Button primitive, so it keeps native <button> semantics, keyboard focus, and
  * the global focus ring — and adds nothing to the raw-<button> budget). Clicking
- * opens the InstitutionCard popover with the institution's derived profile.
+ * opens the institution's derived profile as a PAGE (InstitutionCard.jsx) in the tab's place, through the
+ * nearest InstitutionPageHost.jsx; where no host stands, in the name's own place (POP-UPS 9, UNIT (4) P1: no
+ * pop-up; the trigger claims none, no aria-haspopup).
  *
  * HONESTY GATE: the name becomes an interactive link ONLY when it resolves to a
  * real institution in the settlement that yields at least one derived
@@ -14,6 +16,9 @@
  * Accepts either an `institution` object directly, or a `name` string that is
  * resolved against `settlement.institutions` (tolerating count-suffix / casing
  * drift, e.g. a "Merchant Guilds" faction → "Merchant guilds (15-40)").
+ *
+ * (Before POP-UPS 9, P1, the profile was a pop-up drawn beside the trigger; the notes below are that history. The page
+ * is now drawn by the host, not beside the trigger, so the nesting below no longer arises; the block containers stay.)
  *
  * ⛔ THE TRIGGER IS INLINE; THIS COMPONENT IS NOT. It returns a FRAGMENT — the
  * trigger, and BESIDE IT the `InstitutionCard` dialog, rendered in place rather
@@ -44,9 +49,10 @@
  * @enforced-by tests/components/institutionLinkBlockContainer.test.jsx
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Button from './Button.jsx';
 import InstitutionCard from './InstitutionCard.jsx';
+import { useInstitutionPageDoor } from './InstitutionPageHost.jsx';
 import { GOLD } from '../theme.js';
 import {
   deriveInstitutionProfile, resolveInstitutionByName,
@@ -64,7 +70,16 @@ import { institutionHouseLabelShownIn } from '../../domain/display/institutionDi
  * @param {'owner' | 'reader'} [props.audience] Whose page the link is on, handed to the card (DESC-EYE).
  */
 export default function InstitutionLink({ name, institution, settlement, children, style, audience }) {
-  const [open, setOpen] = useState(false);
+  const door = useInstitutionPageDoor();
+  // Where no host stands: the page drawn in the name's own place, and the mark back to the name on the way back.
+  const [ownPage, setOwnPage] = useState(false);
+  const backToName = useRef(false);
+  const triggerRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  useEffect(() => {
+    if (ownPage || !backToName.current) return;
+    backToName.current = false;
+    triggerRef.current?.focus();
+  }, [ownPage]);
 
   // §934.13 — the seam renders the label; `resolveInstitutionByName` below keeps the RAW
   // name, because it looks the institution up in data that still spells the key the old way.
@@ -87,18 +102,35 @@ export default function InstitutionLink({ name, institution, settlement, childre
 
   // Stop propagation so embedding the trigger inside a clickable row (PowerTab's
   // expandable faction row) opens the card WITHOUT also firing the row's handler.
-  const openCard = (event) => { event?.stopPropagation?.(); setOpen(true); };
+  const openCard = (event) => {
+    event?.stopPropagation?.();
+    if (door) door.open({ institution: inst, settlement, audience }, event?.currentTarget ?? null);
+    else setOwnPage(true);
+  };
   const onKeyDown = (event) => { if (event.key === 'Enter' || event.key === ' ') event.stopPropagation(); };
 
+  if (!door && ownPage) {
+    // In the name's own place the page may stand inside a host that listens (a `role="button"` row): its presses end here, as the
+    // old card's ground ended them, Enter and Space too, the two keys such a row acts on.
+    return (
+      <div
+        role="presentation"
+        onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') event.stopPropagation(); }}
+      >
+        <InstitutionCard institution={inst} settlement={settlement} audience={audience} onClose={() => { backToName.current = true; setOwnPage(false); }} />
+      </div>
+    );
+  }
+
   return (
-    <>
       <Button
+        ref={triggerRef}
+        data-institution-link=""
         variant="ghost"
         size="sm"
         onClick={openCard}
         onKeyDown={onKeyDown}
-        aria-haspopup="dialog"
-        aria-expanded={open}
         aria-label={`Go to ${label}`}
         title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, "’")}
         style={{
@@ -124,7 +156,5 @@ export default function InstitutionLink({ name, institution, settlement, childre
       >
         {label}
       </Button>
-      <InstitutionCard open={open} institution={inst} settlement={settlement} audience={audience} onClose={() => setOpen(false)} />
-    </>
   );
 }

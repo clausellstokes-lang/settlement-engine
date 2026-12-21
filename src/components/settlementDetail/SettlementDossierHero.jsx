@@ -49,7 +49,6 @@ export default function SettlementDossierHero({
   // settlement, decoupled from the premium canEdit gate that governs manual
   // editing / canonize (pinned in nextActionRailNarrateGate.test.jsx).
   const canNarrate = !!saveId && authTier != null && authTier !== 'anon';
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const auth = useStore(s => s.auth);
   const [confirmCanonizeOpen, setConfirmCanonizeOpen] = useState(false);
   // The free-tier export-unlock popup (owner order 2026-07-22) — the rail's Export
@@ -59,7 +58,7 @@ export default function SettlementDossierHero({
   const { railHandlers, confirmCanonize } = useNextActionRailHandlers({
     saveId, phase, canEdit, canNarrate, editMode, narrated,
     toggleEditMode, canonize, setConfirmCanonizeOpen, openExportSheet,
-    setPurchaseModalOpen, exportAllowed,
+    exportAllowed,
     openExportUnlock: () => setExportUnlockOpen(true),
     openSessionMode, exportImage, openShare,
   });

@@ -5,7 +5,7 @@
  * components handle the browsing list, dossier reader, comments, and reports.
  */
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { t as tr } from '../copy/index.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import GalleryCampaigns from './gallery/GalleryCampaigns.jsx';
@@ -13,6 +13,8 @@ import CampaignPlayerView from './gallery/CampaignPlayerView.jsx';
 import GalleryDetail from './gallery/GalleryDetail.jsx';
 import GalleryHubPage from './gallery/GalleryHubPage.jsx';
 import GalleryList from './gallery/GalleryList.jsx';
+// A person's settlements by their public name (MAKERS 1, (c)): its own chunk, fetched when that address is opened.
+const GalleryMakerPage = lazy(() => import('./gallery/GalleryMakerPage.jsx'));
 import GalleryMaps from './gallery/GalleryMaps.jsx';
 import { useGalleryPageState } from '../hooks/useGalleryPageState.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
@@ -93,7 +95,7 @@ function GalleryTabs({ value, onChange }) {
   );
 }
 
-export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = null }) {
+export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = null, routeMaker = null }) {
   const [tab, setTab] = useState('settlements');
   const {
     auth,
@@ -136,6 +138,22 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
   // Facet-hub landing (GALLERY-2 phase 2): /gallery/terrain/:kind etc. A hub
   // is its own crawlable page — it renders INSTEAD of the tabbed index (and a
   // dossier open still wins: /gallery/:slug never carries a hub param).
+  // A person's settlements by their public name (MAKERS 1, (c)): its own page, as a collection is.
+  if (routeMaker && !activeSlug) {
+    return (
+      <FeatureErrorBoundary
+        label="GalleryPage.maker"
+        kind="react.render.gallery"
+        fallbackTitle={tr('errors.galleryCollection')}
+        resetKeys={[routeMaker]}
+      >
+        <Suspense fallback={null}>
+          <GalleryMakerPage routeMaker={routeMaker} />
+        </Suspense>
+      </FeatureErrorBoundary>
+    );
+  }
+
   if (routeHub && !activeSlug) {
     return (
       <FeatureErrorBoundary

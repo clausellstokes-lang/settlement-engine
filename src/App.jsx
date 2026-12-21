@@ -33,8 +33,8 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
-  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
+  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
 import { paperOffsets } from './design/paperNumber.js';
@@ -47,18 +47,18 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
+import { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
 import { AppViews, Loading } from './AppViews.jsx';
-import CommandPaletteHost from './components/CommandPaletteHost.jsx';
 
 // Modals stay in the shell (not view-switched): they overlay whatever view is up.
 const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
-const PurchaseModal = lazy(() => import('./components/PurchaseModal.jsx'));
 // The cloud-sync banner renders null unless a persist actually fails, so it is
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
+import StaleDeployNotice from './components/StaleDeployNotice.jsx';
+import SiteNotices, { NoticeIconButton } from './components/SiteNotices.jsx';
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
@@ -169,8 +169,6 @@ export default function App() {
   const clearOnboardingNudge = useStore(s => s.clearOnboardingNudge);
   // ⛔ A REFUSAL BELONGS TO THE CLICK THAT RAISED IT (see the route effect below).
   const clearRefusal = useStore(s => s.clearRefusal);
-  const purchaseModalOpen = useStore(s => s.purchaseModalOpen);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setCreditBalance = useStore(s => s.setCreditBalance);
   const creditBalance = useStore(s => s.creditBalance);
   const loadCampaigns = useStore(s => s.loadCampaigns);
@@ -609,7 +607,6 @@ export default function App() {
           until focused (.skip-link in index.css), it lets keyboard/SR users jump
           past the header/nav straight to <main id="main-content">. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <Suspense fallback={null}><CampaignSyncBanner /><SessionEvictedBanner /></Suspense>
       <div
         // Painted clean views (home/settlements/gallery/compendium/pricing/account/
         // admin/howto/legal) get `.page-painted scrim-<profile>`: a flat-cream
@@ -786,6 +783,33 @@ export default function App() {
               root and white-screens the whole app. The boundary sits OUTSIDE
               Suspense so it also catches a synchronous render throw from the
               resolved view; resetKeys={[view]} clears the error on navigation. */}
+          {/* THE SITE'S NOTICES, LINES AT THE TOP OF THE MAIN COLUMN (POP-UPS 6, unit (7); components/SiteNotices.jsx): outside
+              the route's boundary, so a page that failed still says them. */}
+          <SiteNotices><Suspense fallback={null}><SessionEvictedBanner /><CampaignSyncBanner /></Suspense><StaleDeployNotice />
+            {/* ── Checkout result notice ── F23: `checkoutToast` is { text, persistent }. A confirmed success leaves by
+                itself; a "still processing" / failed-to-confirm notice is PERSISTENT and dismissible (never a false
+                success), so a lagging or failed webhook cannot leave the user misinformed. MONEY $5 (POP-UPS 9): a line
+                with the site's notices, in the page's flow, word for word (it was a fixed toast on a green or amber
+                gradient over the page). */}
+            {checkoutToast && (
+              <div className="sf-notice" style={{
+                display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
+                color: 'var(--sf-notice-ink, var(--oc-ink-body))',
+                fontSize: FS.md, fontWeight: 700, fontFamily: sans, lineHeight: 1.4,
+              }}>
+                <span>{checkoutToast.text}</span>
+                {checkoutToast.persistent && (
+                  <NoticeIconButton
+                    Icon={X}
+                    label="Dismiss"
+                    tone="ghost"
+                    size="sm"
+                    onClick={() => setCheckoutToast(null)}
+                  />
+                )}
+              </div>
+            )}
+          </SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
             kind="react.render.route"
@@ -893,12 +917,6 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* ── Purchase modal ───────────────────────────────────── */}
-      {purchaseModalOpen && (
-        <Suspense fallback={null}>
-          <PurchaseModal onClose={() => setPurchaseModalOpen(false)} />
-        </Suspense>
-      )}
 
       {/* ── Edit mode (EM-D1) ────────────────────────────────────
           The tome's register while the editor is on. The condition is a BARE
@@ -926,45 +944,9 @@ export default function App() {
       {/* ── Feedback widget (global floating affordance) ─────────
           Off the auth/checkout chrome; self-contained (reads the store, owns its
           open/submit state) so the mount is a one-liner. */}
-      <CommandPaletteHost />
-
       <Suspense fallback={null}>
         <FloatingAffordances visible={allowsFloatingFeedback(view)} />
       </Suspense>
-
-      {/* ── Checkout result notice ────────────────────────────────
-          F23: `checkoutToast` is { text, persistent }. A confirmed success is a
-          brief green auto-dismiss toast; a "still processing" / failed-to-confirm
-          notice is a PERSISTENT, dismissible amber banner (never a false green
-          success) so a lagging/failed webhook can't leave the user misinformed. */}
-      {checkoutToast && (
-        <div style={{
-          position: 'fixed', top: `calc(${HEADER_H} + ${SP.sm}px)`, left: '50%', transform: 'translateX(-50%)',
-          zIndex: 2000, padding: `${SP.md}px ${SP.xl}px`,
-          maxWidth: 'min(92vw, 520px)',
-          background: checkoutToast.persistent
-            ? 'linear-gradient(135deg, #7a5a1a, #9a7a2a)'
-            : 'linear-gradient(135deg, #2a7a2a, #4a8a4a)',
-          color: swatch.white, borderRadius: R.xl,
-          fontSize: FS.md, fontWeight: 700, fontFamily: sans,
-          boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
-          animation: 'fadeIn 0.3s ease-out',
-          display: 'flex', alignItems: 'center', gap: SP.md,
-        }}>
-          <span>{checkoutToast.text}</span>
-          {checkoutToast.persistent && (
-            <span style={{ marginLeft: 'auto', display: 'inline-flex' }}>
-              <IconButton
-                Icon={X}
-                label="Dismiss"
-                tone="inverse"
-                size="sm"
-                onClick={() => setCheckoutToast(null)}
-              />
-            </span>
-          )}
-        </div>
-      )}
 
       {/* ── Dossier retro-claim confirmation ──────────────────────
           A quiet, single confirmation that a durable PDF right silently attached
@@ -988,38 +970,9 @@ export default function App() {
         </div>
       )}
 
-      {/* ── Onboarding nudge toast (post-tour tips + intent toasts) ────
-          This channel is overloaded — authIntents.SAVE_SETTLEMENT uses it to
-          surface "Saved as {name}" after a signup-save flow, so it must survive. */}
-      {onboardingNudge && (
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={clearOnboardingNudge}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearOnboardingNudge(); } }}
-          style={{
-            position: 'fixed',
-            bottom: aboveFooter(isMobile ? 92 : aboveBottomNav(SP.xxl)),
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 2000,
-            maxWidth: 480,
-            padding: `${SP.md}px ${SP.lg}px`,
-            background: 'linear-gradient(135deg, #fef9ee 0%, #fdf3d8 100%)',
-            border: `1.5px solid ${GOLD}`,
-            borderLeft: `5px solid ${GOLD}`,
-            color: INK,
-            borderRadius: R.lg,
-            fontSize: FS.sm,
-            fontFamily: sans,
-            boxShadow: '0 4px 24px rgba(0,0,0,0.35)',
-            cursor: 'pointer',
-            lineHeight: 1.5,
-          }}
-        >
-          {onboardingNudge}
-        </div>
-      )}
+      {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the
+          Save line (generate/SaveToLibraryButton.jsx), in the page's flow; no layer here draws it. The effect above still clears
+          the sentence after eight seconds. */}
 
       {/* DEV-only panels: the feature-flag panel and the send-email
           "unconfigured" banner. DEV-gated so their modules never enter the

@@ -45,7 +45,6 @@ import ExportSheet      from './settlement/ExportSheet.jsx';
 // uses; the saved-view Export button gates on it and hands non-entitled tiers the
 // purchase rung instead of a free export.
 import { resolveExportAccess } from './BuyThisDossier.jsx';
-import { triggerPricingMoment } from '../lib/pricingMoments.js';
 import { downloadShareCard, settlementToShareSummary } from '../lib/shareImage.js';
 import { t } from '../copy/index.js';
 import { ConfirmDialog } from './primitives/Dialog.jsx';
@@ -206,7 +205,6 @@ export default function SettlementDetail({
   // header's inline rename for the saved-dossier editor (C3 / C4 Panel A handoff).
   const renameSettlement     = useStore(s => s.renameSettlement);
   const authTier             = useStore(s => s.auth?.tier);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // R-4 premium-gate single source: the authoring authority (premium / founder /
   // elevated, fail-closed) is spelled ONCE, in src/lib/viewerAuthority.js, and
   // shared with the Create-flow Workbench mount. Behaviour-identical extraction.
@@ -428,13 +426,6 @@ export default function SettlementDetail({
         });
       }
       liveStore.markExported?.();
-      // The canon-export pricing moment covers the export FAMILY — a Foundry
-      // module of a canon settlement signals the same conversion intent.
-      if (liveStore.phase === 'canon' && variant !== 'draft_brief') {
-        triggerPricingMoment('first_canon_export', () => {
-          liveStore.setPurchaseModalOpen?.(true);
-        }, { tier: liveStore.auth?.tier });
-      }
       setExportSheetOpen(false);
     } catch (err) {
       console.error(`[${kind} export] failed:`, err);
@@ -533,7 +524,7 @@ export default function SettlementDetail({
         arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
-        editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
+        editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, narrated,
           onRevertToRaw: handleRevertToRaw, sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
           exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
           galleryPublished: liveSaveEntry?.is_public }}

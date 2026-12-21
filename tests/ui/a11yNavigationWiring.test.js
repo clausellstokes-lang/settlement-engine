@@ -38,8 +38,8 @@ describe('a11y navigation is wired into App', () => {
 });
 
 describe('previously-bare aria-modal modals now back the promise with the shared focus trap', () => {
+  // RE-AIMED (POP-UPS 7, K2: the export sheet unfolds in place): ExportSheet.jsx left this list; the case after it pins its new form.
   const MODALS = [
-    'src/components/settlement/ExportSheet.jsx',
     'src/components/dossier/SimulationDrawer.jsx',
     'src/components/map/MapShareEditorOverlay.jsx',
     'src/components/settlement/SuccessorPrompt.jsx',
@@ -50,5 +50,12 @@ describe('previously-bare aria-modal modals now back the promise with the shared
     expect(src, `${f} must use useDialogFocusTrap`).toMatch(/useDialogFocusTrap\(/);
     expect(src, `${f} must attach the trap ref`).toMatch(/ref=\{dialogRef\}/);
     expect(src, `${f} must declare aria-modal (the promise the trap backs)`).toMatch(/aria-modal="true"/);
+  });
+
+  test('src/components/settlement/ExportSheet.jsx is no modal now (K2, in place): no trap, no aria-modal, no dialog role', () => {
+    const src = read('src/components/settlement/ExportSheet.jsx');
+    expect(src).not.toMatch(/useDialogFocusTrap\(/);
+    expect(src).not.toMatch(/aria-modal="true"/);
+    expect(src).not.toMatch(/role="dialog"/);
   });
 });

@@ -69,9 +69,12 @@ describe('the recovery after a credit error', () => {
     const viewPlans = screen.getByRole('button', { name: /^View plans/ });
     expect(viewPlans.disabled).toBe(false);
 
+    window.history.replaceState(null, '', '/');
     fireEvent.click(viewPlans);
 
-    expect(setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+    // OLD the press opened the purchase dialog; NEW it goes to the pricing page, its words kept.
+    expect(window.location.pathname).toBe('/pricing');
     const welcome = en.moments.welcome_credit;
     const promisedFree = setActivePricingMoment.mock.calls
       .map(([content]) => content)

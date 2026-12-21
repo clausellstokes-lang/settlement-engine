@@ -17,7 +17,6 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // ── Premium upsell card (shown to free / anon users in the Custom tab) ─────
 export function CustomContentUpsell({ existingCount, isAnon }) {
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // Purchases stay closed until launch (lib/launchGate.js): the upgrade CTA is
   // disabled and wears the Available at launch pill.
@@ -88,7 +87,7 @@ export function CustomContentUpsell({ existingCount, isAnon }) {
           </Button>
         </div>
       ) : (
-        <Button variant="ai" size="lg" disabled={!purchasesAreOpen} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }} onClick={() => setPurchaseModalOpen(true)}>
+        <Button variant="ai" size="lg" disabled={!purchasesAreOpen} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }} onClick={() => navigate('pricing')}>
           Upgrade to Premium
           {launchPill && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
         </Button>

@@ -247,11 +247,15 @@ describe('The Library fork — a null is not always a price, and a fork is not a
     expect(Object.hasOwn(patch, 'intent'), 'the INTENT reached the persisted config').toBe(false);
   });
 
-  test('CONTROL: the TIER refusal still opens the door it can actually sell', async () => {
+  // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+  // OLD the TIER refusal opened the purchase dialog; NEW nothing opens and the refusal's own words stay.
+  test('CONTROL: the TIER refusal opens nothing and says its own words', async () => {
     storeState.generateSettlement = refusesWith(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+    window.history.replaceState(null, '', '/');
     fireEvent.click(await renderPanel());
 
-    await screen.findByRole('alert');
-    expect(storeState.setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain(refusalCopy(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' }).rubric);
+    expect(window.location.pathname).toBe('/');
   });
 });

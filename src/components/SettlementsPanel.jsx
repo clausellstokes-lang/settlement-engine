@@ -45,7 +45,6 @@ import BulkActionBar from './settlements/BulkActionBar.jsx';
 import { useOwnerScopedSaves } from '../hooks/useOwnerScopedSaves.js';
 import Button from './primitives/Button.jsx';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
-import { REFUSAL_REASONS } from '../lib/refusalReasons.js';
 // THE LIBRARY'S SHEET (LIBRARY SHEET 1; X-5 point 2 (i)): the shelf stands on the site's wash at the working width, in
 // the grammar's sheet, as the Gallery and the Compendium do; the register's own rules are in librarySheet.css.
 import '../styles/siteGrammar.css';
@@ -75,7 +74,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const authUser = useStore(s => s.auth.user);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
   const generateSettlement = useStore(s => s.generateSettlement);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const clearLoadedFromSave = useStore(s => s.clearLoadedFromSave);
   // The lane records WHY it refused; this surface only renders it (and, for the ONE
   // reason that has a purchase door, opens that door as well).
@@ -196,11 +194,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       // it DURING the await above, so the `lastRefusal` this callback closed over is the
       // value from before the click. `getState()` is the estate's idiom for exactly this
       // (App.jsx's front-door effects read it the same way).
-      const refused = useStore.getState().lastRefusal;
-      // The size door is the only one a purchase opens. Everything else — the day's
-      // allowance, a failed engine chunk, a tab that outlived a deploy — is rendered by
-      // the notice below, which is already mounted above the cards the reader clicked.
-      if (refused?.reason === REFUSAL_REASONS.TIER) setPurchaseModalOpen(true);
+      // Every refusal (the size door, the day's allowance, a failed engine chunk, a tab
+      // that outlived a deploy) is rendered by the notice below, already mounted above the
+      // cards the reader clicked; nothing opens (the purchase part is gone: THE OWNER'S WORD on the "Buy credits" part (2026-12-21): "Remove this entirely" (POP-UPS 10, unit (e))).
       return;
     }
 
@@ -252,7 +248,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     onNavigate?.('generate');
   }, [
     authUser?.id, updateConfig, generateSettlement, canSave,
-    clearLoadedFromSave, onNavigate, setPurchaseModalOpen, forkingId,
+    clearLoadedFromSave, onNavigate, forkingId,
     setActiveSaveId, clearRefusal,
   ]);
 

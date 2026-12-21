@@ -22,7 +22,7 @@
 
 import { useEffect } from 'react';
 import { FS, swatch } from '../theme.js';
-import { useStore } from '../../store/index.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { Funnel } from '../../lib/analytics.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import AvailableAtLaunchPill from './AvailableAtLaunchPill.jsx';
@@ -67,7 +67,6 @@ export default function LockedDestination({
   trackEvent,
 }) {
   const mobile = useIsMobile();
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // Purchases stay closed until launch (lib/launchGate.js): the upsell CTA is
   // disabled and wears the Available at launch pill. The pitch itself still renders.
   const purchasesAreOpen = purchasesOpen();
@@ -91,8 +90,8 @@ export default function LockedDestination({
   const handleCta = () => {
     if (typeof onCta === 'function') {
       onCta();
-    } else if (typeof setPurchaseModalOpen === 'function') {
-      setPurchaseModalOpen(true);
+    } else {
+      navigate('pricing');
     }
   };
 

@@ -38,6 +38,7 @@ import { Person, peoplePageOf } from '../new/tabs/NPCsTab.jsx';
 import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { PowerRow, rosterRowsOf, noShareOf } from '../new/tabs/PowerTab.jsx';
+import InstitutionPageHost from '../primitives/InstitutionPageHost.jsx';
 import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
@@ -318,12 +319,15 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   return (
     <Surface id={SEARCH_RESULTS_ID} role="region" aria-label={`Search results for ${q}`} className="lk-page lk-chrome-results"
       data-look-page="">
+      {/* P1 (POP-UPS 9): a house's profile is a page drawn here, in the results' place. */}
+      <InstitutionPageHost>
       {result.total === 0 && (
         <p className="lk-chrome-none">{`Nothing in this dossier matches “${q}”.`}</p>
       )}
       {result.groups.map((group) => (
         <FoundGroup key={`${q}:${group.tab}`} group={group} label={labelOf(group.tab)} ctx={ctx} onOpenTab={onOpenTab} />
       ))}
+      </InstitutionPageHost>
     </Surface>
   );
 }

@@ -54,7 +54,6 @@ export const CREDIT_COSTS = new Proxy({}, {
 export const createCreditsSlice = (set, get) => ({
   // ── State ──────────────────────────────────────────────────────────────────
   creditBalance:     0,         // current credit balance (mirrors the server)
-  purchaseModalOpen: false,     // whether the purchase modal is showing
 
   // ── Actions ────────────────────────────────────────────────────────────────
   // THE ONLY WRITER of creditBalance, and it writes what the server said. See the
@@ -71,7 +70,4 @@ export const createCreditsSlice = (set, get) => ({
 
   /** Get the cost for a specific feature. */
   getCost: (feature) => getAiCostForModel(feature, get().auth?.modelPreference),
-
-  setPurchaseModalOpen: (open) =>
-    set(state => { state.purchaseModalOpen = open; }),
 });

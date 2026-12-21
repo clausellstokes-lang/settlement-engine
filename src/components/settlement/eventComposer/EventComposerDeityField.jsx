@@ -89,7 +89,7 @@ export function canStageDeityEvent({ type, settlement, deityRef, deityMode, cult
   return false;
 }
 
-function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities, setPurchaseModalOpen }) {
+function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities }) {
   const mobile = useIsMobile();
   if (!canUseCustom) {
     // Purchases stay closed until launch (lib/launchGate.js): the upgrade CTA is
@@ -99,7 +99,7 @@ function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities, setPurchaseMod
       <Field label={label}>
         <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5, maxWidth: 320 }}>
           {prompt}{' '}
-          <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => setPurchaseModalOpen?.(true)} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
+          <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => navigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
             Upgrade to premium
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
           </Button>{' '}
@@ -126,7 +126,7 @@ function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities, setPurchaseMod
 }
 
 export function EventComposerDeityField({
-  type, settlement, customContent, canUseCustom, setPurchaseModalOpen,
+  type, settlement, customContent, canUseCustom,
   deityRef, setDeityRef, deityMode, setDeityMode, cultRemoveRef, setCultRemoveRef,
 }) {
   const mobile = useIsMobile();
@@ -144,7 +144,6 @@ export function EventComposerDeityField({
         : 'Assign a patron god to drive the religion layer.'}
       canUseCustom={canUseCustom}
       hasDeities={deities.length > 0}
-      setPurchaseModalOpen={setPurchaseModalOpen}
     />
   );
   // FAITH SEAM — gate FIRST: no deity name renders past this point while the user

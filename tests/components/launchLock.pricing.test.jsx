@@ -57,7 +57,11 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import PricingPage from '../../src/components/PricingPage.jsx';
-import PurchaseModal from '../../src/components/PurchaseModal.jsx';
+// RE-AIMED (POP-UPS 11, the chair's ruling of 17:12 UTC on 2026-12-21; the owner's word on the "Buy credits" part,
+// "Remove this entirely"): the part's import is dropped, so the sibling cases run again, untouched. The part's cases
+// (its describe below) are re-aimed case by case: the packs' lock to the pricing page; the consent and the upsell, which
+// left with the part, to its absence.
+import { purchasePartFileExists, purchasePartUsers } from '../helpers/purchasePartGone.js';
 import PricingMomentCard from '../../src/components/pricing/PricingMomentCard.jsx';
 import { purchasesOpen } from '../../src/lib/launchGate.js';
 import { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
@@ -229,36 +233,34 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
 });
 
 describe('launch lock: PurchaseModal', () => {
+  // RE-AIMED (POP-UPS 11): OLD every pack button of the part was disabled and wore the pill; NEW every pack button of
+  // the pricing page, the packs' one home, is (each pack still resolved in PRODUCTS).
   test('every credit pack button is disabled and wears the pill', () => {
-    render(<PurchaseModal onClose={() => {}} />);
+    render(<PricingPage onNavigate={() => {}} />);
     const packs = Object.values(getActivePacks());
     expect(packs.length, 'no active packs: the scan broke').toBeGreaterThan(0);
     for (const pack of packs) {
       const p = PRODUCTS[pack.key];
       expect(p, `pack ${pack.key} is missing from PRODUCTS`).toBeTruthy();
-      const button = screen.getByRole('button', { name: `Buy ${p.credits} credits for ${p.price}, ${AVAILABLE_AT_LAUNCH}` });
+      const button = screen.getByRole('button', { name: `Buy ${t('pricing.creditPacks.pack', { credits: p.credits })} for ${p.price}, ${AVAILABLE_AT_LAUNCH}` });
       expect(button.disabled, `pack ${pack.key} can still be bought before launch`).toBe(true);
       expect(within(button).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
     }
   });
 
+  // RE-AIMED (POP-UPS 11): OLD the part's save-my-card consent was disabled with the pill; NEW the consent left with
+  // the part (no surface draws it), so no card can be saved for reloads from it: the part is absent.
   test('the auto-reload consent checkbox is disabled with the pill beside it', () => {
-    render(<PurchaseModal onClose={() => {}} />);
-    const checkbox = screen.getByRole('checkbox', { name: /save my card for automatic reloads/i });
-    expect(checkbox.disabled, 'a card can still be saved for reloads before launch').toBe(true);
-    expect(checkbox.checked).toBe(false);
-    const label = checkbox.closest('label');
-    expect(label, 'the consent row lost its label').toBeTruthy();
-    expect(within(label).getByText(AVAILABLE_AT_LAUNCH)).toBeTruthy();
+    expect(purchasePartFileExists(), 'the part\'s file stands again').toBe(false);
+    expect(purchasePartUsers(), 'a module imports or mounts the part').toEqual([]);
   });
 
   // Re-aimed by the words pass of 2026-12-21 (group A): the upsell was cut from the dialog, so no subscription can be
   // started from it before launch or after.
+  // RE-AIMED (POP-UPS 11): OLD the part drew no upsell; NEW the part itself is absent, so nothing is started from it.
   test('the dialog draws no upgrade-to-Cartographer upsell', () => {
-    render(<PurchaseModal onClose={() => {}} />);
-    // anchored: the dialog drew its credit packs, so the absence below is not read on an empty page.
-    expect(screen.getAllByRole('button', { name: /^Buy \d+ credits/i }).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('button', { name: /subscribe to/i }), 'a subscription can still be started from the modal').toBeNull();
+    expect(purchasePartFileExists(), 'the part\'s file stands again').toBe(false);
+    expect(purchasePartUsers(), 'a module imports or mounts the part').toEqual([]);
     expect(mocks.startCheckout).toHaveBeenCalledTimes(0);
   });
 });

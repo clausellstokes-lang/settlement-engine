@@ -1,4 +1,7 @@
-/** @vitest-environment jsdom */
+/** @vitest-environment jsdom *
+ * RE-AIMED (POP-UPS 8, MONEY $3): "Available at launch" was a dialog; it unfolds as a region of the page under its control,
+ * word for word, so each read of the dialog so named reads the region so named, present and absent alike.
+ */
 /**
  * exportLaunchTeaser.test.jsx - every export control outside the gallery, before launch.
  *
@@ -130,13 +133,13 @@ describe('export controls outside the gallery, NON-STAFF, before launch', () => 
       expect(description(control)).toContain(PILL);
       fireEvent.click(control);
       await settle();
-      expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
+      expect(screen.getByRole('region', { name: PILL })).toBeTruthy();
       expect(fired()).toBe(0);
       // OK closes the dialog, and its click ends there: the host (a menu, a folder header)
       // is left as it was, so the control is still on the page.
-      fireEvent.mouseDown(screen.getByRole('dialog', { name: PILL }));
+      fireEvent.mouseDown(screen.getByRole('region', { name: PILL }));
       fireEvent.click(screen.getByRole('button', { name: 'OK' }));
-      expect(screen.queryByRole('dialog', { name: PILL })).toBeNull();
+      expect(screen.queryByRole('region', { name: PILL })).toBeNull();
       expect(screen.getAllByRole(control.getAttribute('role') || 'button').some(b => b.textContent.includes(label))).toBe(true);
       expect(fired()).toBe(0);
     });
@@ -152,7 +155,7 @@ describe('export controls, STAFF account, before launch: they work', () => {
       expect(description(control)).not.toContain(PILL); // anchored: the gated arm above reads PILL through this same description() on these mounts
       fireEvent.click(control);
       await settle();
-      expect(screen.queryByRole('dialog', { name: PILL })).toBeNull();
+      expect(screen.queryByRole('region', { name: PILL })).toBeNull();
       expect(fired()).toBeGreaterThan(0);
     });
   }
@@ -168,7 +171,7 @@ describe('export controls, NON-STAFF, purchases OPEN (launch): they work', () =>
       expect(description(control)).not.toContain(PILL); // anchored: the gated arm above reads PILL through this same description() on these mounts
       fireEvent.click(control);
       await settle();
-      expect(screen.queryByRole('dialog', { name: PILL })).toBeNull();
+      expect(screen.queryByRole('region', { name: PILL })).toBeNull();
       expect(fired()).toBeGreaterThan(0);
     });
   }

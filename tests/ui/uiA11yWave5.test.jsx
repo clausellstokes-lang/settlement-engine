@@ -17,9 +17,7 @@
  */
 
 import React, { useState } from 'react';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { purchasePartFileExists, purchasePartUsers } from '../helpers/purchasePartGone.js';
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen, fireEvent, within } from '@testing-library/react';
 
@@ -183,18 +181,14 @@ describe('M13 — the glossary trap survives a background re-render', () => {
 // on import; the fix is a pure style change, so this pins the exact bounding
 // contract at the source rather than mounting the full purchase surface.
 describe('H13 — PurchaseModal bounds its dialog and scrolls inside', () => {
-  const src = readFileSync(
-    join(dirname(fileURLToPath(import.meta.url)), '../../src/components/PurchaseModal.jsx'),
-    'utf8',
-  );
-  // The dialog block (role="dialog" ... style={{ ... }}).
-  const dialogStyle = src.slice(src.indexOf('aria-labelledby="purchase-modal-title"'), src.indexOf('{/* Header */}'));
-
+  // RE-AIMED (POP-UPS 11, the chair's ruling of 17:12 UTC on 2026-12-21; the owner's word on the "Buy credits" part,
+  // "Remove this entirely"): the part's file is gone, so its source is read no more (the read failed the whole file, H12
+  // to M13 with it). OLD the part capped no height and kept no overflow of its own (the page's scroll reached all of
+  // it); NEW the part is absent: nothing of it can be clipped. Its file is gone and no module imports it.
   test('the dialog caps its height to the viewport', () => {
-    expect(dialogStyle).toMatch(/maxHeight:\s*'min\(90vh/);
+    expect(purchasePartFileExists(), 'the part\'s file stands again').toBe(false);
   });
   test('the dialog scrolls its overflow instead of clipping it', () => {
-    expect(dialogStyle).toMatch(/overflowY:\s*'auto'/);
-    expect(dialogStyle).not.toMatch(/overflow:\s*'hidden'/);
+    expect(purchasePartUsers(), 'a module imports or mounts the part').toEqual([]);
   });
 });
