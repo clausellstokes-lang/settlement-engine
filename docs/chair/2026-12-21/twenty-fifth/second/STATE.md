@@ -13,12 +13,12 @@ and to no other. No pull request, ever. Nothing private stands in this file.
 ## SEATS (each seated by pointer: its start file under prompts/ beside this file, on this lane)
 | seat | piece | lane | start file | session | word |
 | --- | --- | --- | --- | --- | --- |
-| RUMOURS FORWARD 1 | A | lane/rumours-2026-12-21 | START-RUMOURS-FORWARD-1.txt | to be written | seated |
-| PLAYERS GAIN MEASURE 2 | A | lane/players-gain-2026-12-21 | START-PLAYERS-GAIN-MEASURE-2.txt | to be written | seated, measures only |
-| LIMITS MEASURE 2 | B | lane/limits-2026-12-21 | START-LIMITS-MEASURE-2.txt | to be written | seated, measures only |
-| PRINT BUILD 1 | C | lane/print-2026-12-21 | START-PRINT-BUILD-1.txt | to be written | seated |
-| CULTURES WEST 3 | D | lane/cultures-west-2026-12-21 | START-CULTURES-WEST-3.txt | to be written | seated, documents only |
-| CULTURES EAST 3 | D | lane/cultures-east-2026-12-21 | START-CULTURES-EAST-3.txt | to be written | seated, documents only |
+| RUMOURS FORWARD 1 | A | lane/rumours-2026-12-21 | START-RUMOURS-FORWARD-1.txt | session_01FbPLbcgjU9sjqbe8sn9YPN | seated |
+| PLAYERS GAIN MEASURE 2 | A | lane/players-gain-2026-12-21 | START-PLAYERS-GAIN-MEASURE-2.txt | session_01FbPLbfJt9sYNWWL1FNfVsk | seated, measures only |
+| LIMITS MEASURE 2 | B | lane/limits-2026-12-21 | START-LIMITS-MEASURE-2.txt | session_01FbPLbdjSiRspsKgiCCcbqr | seated, measures only |
+| PRINT BUILD 1 | C | lane/print-2026-12-21 | START-PRINT-BUILD-1.txt | session_01FbPLbfBQSzaNFRzeCf1WM6 | seated |
+| CULTURES WEST 3 | D | lane/cultures-west-2026-12-21 | START-CULTURES-WEST-3.txt | session_01FbPLbfgPU7iamnqNnfkW1i | seated, documents only |
+| CULTURES EAST 3 | D | lane/cultures-east-2026-12-21 | START-CULTURES-EAST-3.txt | session_01FbPLbg2LXY5KhmRkYEHcba | seated, documents only |
 
 ## WHERE EACH PIECE STOOD AT SEATING (measured by the second chair)
 - every old lane stands on becc57644e (14 December), 2316 commits behind the combined copy b81a15f603
@@ -34,7 +34,7 @@ and to no other. No pull request, ever. Nothing private stands in this file.
 - none yet
 
 ## OWED TO THE FIRST CHAIR
-- the standing in ten lines (within the first hour)
+- the standing in ten lines: SENT 04:47 UTC, with one kept stop (a file under supabase/) and one doubt (the two lines on a reader's card)
 - (A) the masked read's score; twenty rumours old beside new
 - (B) what no seat can cure, by name
 - (D) OWNER-CULTURES.md, its lane and sha
