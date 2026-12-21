@@ -14,6 +14,7 @@
  * @enforced-by tests/generators/people/nameMaker.test.js
  */
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { NAMING_DATA } from '../../data/namingData.js';
 import { readNameParts } from '../../data/people/nameParts.js';
 import {
   BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_GOVERNING_POWERS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
@@ -256,9 +257,11 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   if (row.pools.steppe) return steppeName(row, input, standing, tier, rows); // the Steppe-inspired row's own forms (NAME FORMS C 4)
   const female = input.gender === 'female';
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
-  const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at(retry ? `given:${retry}` : 'given')) : input.given;
+  // (a row with none of its own, the Germanic-inspired: the birth's draw; re-picked from the list that draw reads only where the name is taken)
+  const drawn = row.pools.givens ? null : /** @type {Record<string, any>} */ (NAMING_DATA)[input.culture]?.[female ? 'femaleNames' : 'maleNames'] || null;
+  const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at(retry ? `given:${retry}` : 'given')) : retry && drawn ? pickAt(drawn, at(`given:${retry}`)) : input.given;
   // NO WHOLE NAME TWICE AT THE DRAW where a form has one second part (a house's, the lord's kindred): the given name re-picked
-  const again = (/** @type {string} */ name) => !!row.pools.givens && retry < 8 && !!input.takenNames?.has(name.toLowerCase());
+  const again = (/** @type {string} */ name) => !!(row.pools.givens || drawn) && retry < 8 && nameTakenInTown(name, input.takenNames, input.takenGivens);
   const weights = weightsOf(row, standing, tier);
   // a veiled card never bears its own trade's or its office's word (what a served page withholds, N-20 point 9 (b))
   // (a row with no inherited trade, the Slavic-inspired South block's, folds the trade's share into the father's name)
@@ -294,9 +297,9 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   if (kind === 'sovereign') {
     if (row.pools.rulerBynames) return { name: `${given} ${pickAt(row.pools.rulerBynames, at('ruler'))}`, form };
     const numbered = !female && at('number') < row.numbers.share;
-    return { name: numbered ? `${given} ${pickAt(row.numbers.words, at('number-word'))}` : given, form };
+    const ruler = numbered ? `${given} ${pickAt(row.numbers.words, at('number-word'))}` : given;
+    return again(ruler) ? makeName(input, rows, retry + 1) : { name: ruler, form };
   }
-  const taken = input.takenNames || new Set();
   const ending = female && !!columns.woman && at('woman') < row.womanEnding;
   const womans = (/** @type {string} */ second) => (columns.woman === 'daughter' ? withDaughtersForm(second)
     : columns.woman === 'table' ? withTableWoman(second, row.pools) : withWomansEnding(second));
@@ -330,7 +333,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
     const formed = ending ? womans(second) : second;
     const candidate = whole(lead ? `${lead} ${formed}` : formed);
     name = name || candidate;
-    if (!taken.has(candidate.toLowerCase())) return { name: candidate, form };
+    if (!nameTakenInTown(candidate, input.takenNames, input.takenGivens)) return { name: candidate, form };
   }
   return name && again(name) ? makeName(input, rows, retry + 1) : { name: name || todaysName(input), form };
 }
@@ -400,7 +403,7 @@ function romanName(row, input, standing, tier, rows) {
       if (form !== 'alone' && form !== 'humble') name = marked(name);
     }
     first = first || name;
-    if (!taken.has(name.toLowerCase()) && (form !== 'alone' || !input.takenGivens?.has(name))) return { name, form };
+    if (!nameTakenInTown(name, input.takenNames, input.takenGivens)) return { name, form };
   }
   return { name: first || todaysName(input), form };
 }
@@ -421,7 +424,6 @@ function plainName(row, input, standing, tier, rows) {
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
   const p = row.pools;
   const female = input.gender === 'female';
-  const taken = input.takenNames || new Set();
   const givens = p.givens[female ? 'female' : 'male'];
   const own = input.veiled ? null : p.tradeOf[String(input.title || '')] || null;
   const weights = weightsOf(row, standing, tier);
@@ -443,7 +445,7 @@ function plainName(row, input, standing, tier, rows) {
   let roll = at('form') * sum;
   let form = entries[entries.length - 1][0];
   for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
-  if (form === 'alone' && !taken.has(alone.toLowerCase())) return { name: alone, form };
+  if (form === 'alone' && !nameTakenInTown(alone, input.takenNames, input.takenGivens)) return { name: alone, form };
   if (form === 'alone') form = 'father'; // the one name alone is borne once in a town: else the father's form
   const seatKey = String(input.id);
   const seat = form === 'house' ? (standing !== 'servant' && input.seat) || seatsFor(input.culture, [seatKey], rows, input.heldSeats, input.birth).get(seatKey) : null;
@@ -464,7 +466,7 @@ function plainName(row, input, standing, tier, rows) {
       name = `${head} ${female ? 'daughter of' : 'son of'} ${father}`;
     }
     first = first || name;
-    if (!taken.has(name.toLowerCase())) return { name, form };
+    if (!nameTakenInTown(name, input.takenNames, input.takenGivens)) return { name, form };
   }
   return { name: first || todaysName(input), form };
 }
@@ -498,8 +500,7 @@ function mesoamericanName(row, input, standing) {
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
   const p = row.pools;
   const sex = input.gender === 'female' ? 'female' : 'male';
-  const taken = input.takenNames || new Set();
-  const free = (/** @type {string} */ name) => !taken.has(name.toLowerCase()) && !input.takenGivens?.has(name);
+  const free = (/** @type {string} */ name) => !nameTakenInTown(name, input.takenNames, input.takenGivens) && !input.takenGivens?.has(name);
   /** the first free name of a list walked whole from a keyed start, or null @param {ReadonlyArray<string>} list @param {string} label */
   const walk = (list, label) => {
     const start = Math.floor(at(label) * list.length) % list.length;
@@ -607,7 +608,7 @@ function arabicName(row, input, standing, tier, rows) {
     if (['family', 'tribe', 'origin', 'client', 'house'].includes(form) && words[words.length - 1].replace(/^al-/, '').replace(/iyya$|i$/, '').toLowerCase() === own) continue;
     if ((form === 'father' || form === 'house') && words[2] === given) continue;
     first = first || name;
-    if (!taken.has(name.toLowerCase())) return { name, form };
+    if (!nameTakenInTown(name, input.takenNames, input.takenGivens)) return { name, form };
   }
   return { name: first || todaysName(input), form };
 }
@@ -630,7 +631,6 @@ function steppeName(row, input, standing, tier, rows) {
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
   const p = row.pools;
   const female = input.gender === 'female';
-  const taken = input.takenNames || new Set();
   const held = new Set(input.heldSeats || []);
   const lord = [...held].find((s) => p.clans.includes(s)) || null;
   const weights = weightsOf(row, standing, tier);
@@ -677,9 +677,31 @@ function steppeName(row, input, standing, tier, rows) {
     }
     if (p.refused.includes(name)) continue;
     first = first || name;
-    if (!taken.has(name.toLowerCase())) return { name, form };
+    if (!nameTakenInTown(name, input.takenNames, input.takenGivens)) return { name, form };
   }
   return { name: first || todaysName(input), form };
+}
+
+/**
+ * THE TOWN'S RULE OF A TAKEN NAME, ITS ONE HOME (the twenty-fifth chair's ruling of 04:50 UTC on 2026-12-21): a name is taken
+ * where a person of the town bears it whole; and also where one of the two names is a single word and equals the other
+ * person's given name, both ways round ("Thordis" beside "Thordis Grettisdottir"). Every maker of a name here and the adding
+ * of a person (`domain/townEdit/addPerson.js`) read it; where a maker's tries run out, what it did for a whole name taken stands.
+ * @param {unknown} name the name drawn, as it would be stored
+ * @param {ReadonlySet<string> | null | undefined} takenNames the town's whole names (`townNamesOf`: lower-case, a qualifier set aside)
+ * @param {ReadonlySet<string> | null | undefined} takenGivens the town's given names (`townNamesOf`)
+ * @returns {boolean}
+ */
+export function nameTakenInTown(name, takenNames, takenGivens) {
+  const bare = String(name || '').trim().replace(/\s+\([^()]*\)$/, '');
+  if (!bare) return false;
+  const low = bare.toLowerCase();
+  if (takenNames?.has(low)) return true;
+  if (!/\s/.test(bare)) return !!takenGivens?.has(bare);
+  // a given name of one word is a word of the name: where no word of it is a whole name of the town, the name is not read apart
+  if (!takenNames || !low.split(/\s+/).some((w) => takenNames.has(w))) return false;
+  const given = readNameParts(bare).given;
+  return !!given && !/\s/.test(given) && !!takenNames?.has(given.toLowerCase());
 }
 
 /**
