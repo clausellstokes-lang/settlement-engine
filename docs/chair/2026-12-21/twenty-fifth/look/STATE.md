@@ -61,9 +61,14 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
 
 - `10321ca5` `e2e/gallery-listing-form.spec.js` lines 77 and 106: the ring's top border '1px' -> '0px'; cause L4.
 
+## CLOSE (on the chair's order of 13:54 UTC)
+
+- P2 and P6 ruled as the smallest answers (left; kept), written into ONE-PASS.md. HELD: P3 `389fe18c6`, for the second
+  reader. OWED: P7 and P8 (ONE-PASS.md), the chair's rows of 12:59 UTC, not measured. The tip: this push.
+
 ## RESUME PLAN
 
 1. Read SEAT-LOOK-1.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
-3. (a), (b) and (c) are done; P2 and P6 wait on the chair (ONE-PASS.md). On a ruling: build it, a commit alone.
+3. CLOSED. Owed only P7 and P8 of ONE-PASS.md: measure on the base, add the rows, build each kind in a commit.
 4. Go on with the first unit of THE LIST not under BUILT.
