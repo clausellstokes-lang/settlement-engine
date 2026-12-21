@@ -1395,3 +1395,89 @@ otherwise.
     that change what is served; LONG PAGES 1's held rows; LOOK P3 is read (point 4).
   - 8. FOR THE NEXT CHAIR: AB-8 point 4 stands. Each lane's STATE at its tip is its hand-over; the combined copy stays
     at join 27; nothing joins until the owner says the building is done.
+- **AB-10 THE OWNER'S ORDERS OF THE AFTERNOON; NINE SEATS SINCE AB-9; THE SECOND READERS PASS CRIME, THE FOLD, FIX 2 AND
+  THE RUMOURS' UNITS; BUY CREDITS TO BE REMOVED; THE FIRST HUNDRED FROM ACCOUNTS** (written 16:55 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-9, letter for letter, each with the chair's reading as told to the owner; no strike
+    received. (a) Between 15:18 and 15:22 UTC: "Rumors should be hidden all at once with hide all secrets." LIFT 1's
+    unit R: On of "Hide all secrets" takes back every shown rumour in its one update; while any rumour is shown the
+    switch draws Off. (b) Between 15:22 and 15:24: "Hide expose dossier from phone" (read as the "Export dossier"
+    action, the only control of its kind): LIFT 1's unit P, no "Export dossier" at a phone's width. (c) Between 15:24
+    and 15:26: "The cover image upload box can remain a box. It's one of the things that has to remain. Recognizable"
+    The look's row L3 is struck; LOOK 2 drew the drop zone again as it stood on join 27, an exception to "no boxed
+    cards anywhere". (d) Between 15:26 and 15:27: "Abd when there are no rumors shown, just like when there are no
+    crisis, it should say something on the page." LIFT 1's unit E: "No rumours at present." beside the crisis page's
+    own line. (e) Between 15:56 and 16:01, on the chair's picture of the "Buy credits" part: "Remove this entirely"
+    The part goes, nothing in its place; a press on a buy or upgrade control goes to the pricing page; an opening
+    after a refusal opens nothing and the refusal's words stay; the pricing page's packs and the Account's stay (told
+    in one line to strike). (f) At about 16:16 and 16:22: "For the first 100 it requires them to sign in." and "And
+    it shows the avatars and names." The First Hundred: the places go to the first hundred accounts in the order they
+    were made, staff accounts apart; the roll draws each shown holder's picture and public name; a holder is shown
+    only after turning on one switch on the Account page, of the founders' credit switch's kind (the page already
+    promises names only by choice); a visitor not signed in sees "Sign in" where the empty roll's button stands; one
+    new migration, the owner's to apply. Each gap was told to the owner in one line to strike.
+  - 2. THE SEATS SINCE AB-9, each page under `seats/`: READER 2 (14:47 UTC), RENAME 3 (14:55), BOOT 2 (15:01), SERVED
+    2 (15:10), FIX 2 (15:35), CRIME 4 (15:46), READER 3 (16:15), HUNDRED 1 (16:29, new lane
+    `lane/first-hundred-2026-12-21` cut from `lane/long-pages-2026-12-21` at
+    `a94c5925a6a4a72ef85c49d2dc6f03ec3da96c5c`), POP-UPS 10 (16:34). By message: NAME POOLS 2 wires the pools on a new
+    lane, `lane/names-wire-2026-12-21`, cut from `lane/names-1-2026-12-20` at
+    `edfe8a0baba23be8b106df328a0361be2c3b986d` (NAMES 6 keeps the names lane). CLOSED WITH THEIR LISTS WHOLE OR AT
+    THEIR LINES, STATE current: RENAME 2, BOOT 1, FIX 1, CRIME 3 (`2ea019e20247e8f3f28b019de42d9c773a48c5a2`), LOOK 2
+    (`7ed9a03094f3eed134ec5d56250f360ba2bcc376`), LONG PAGES 1 (`a94c5925a6a4a72ef85c49d2dc6f03ec3da96c5c`), POP-UPS
+    9 (`d4af42d9e3b64bfdf43b0fb3d044f3ba28196c04`, unit (e) not begun), BOOT 2 (`04bcab1e6744480be731aeddb50c0e8b08df63ae`).
+    RENAME 3's list is whole (`beb681933944db4e32c2f21310ed33f1ee8c1afd`); it waits for READER 3.
+  - 3. WHAT IS BUILT AND WHAT THE SECOND READERS FOUND (each reader read by probes and mutants on a scratch copy).
+    - (a) CRIME 4, step 0a, the ruling (ii) 2 (the reckoner holds the criminal row at the take, never above the
+      opening): `78669ef454` with the chair's named re-aim of LL-12 (`215f36821a`) and three re-aims (`8b90a2b40f`,
+      `ab2bed2d6b`, `964a1050fa`). READER 2: ALL STAND (80 made towns byte-equal to the old reckoner fed the take; a
+      leak plant still reds LL-12). The STATE's probe could not be re-run: its harness is to be committed.
+    - (b) SERVED 2, F3 (fold): the chair's named added check (`c53138f7bf`, one form) and the cure (`67e3786f02`).
+      READER 2: STANDS; every road that names a power refuses a hidden power's name alike. RESIDUE, LEFT AS BUILT and
+      told to the owner: a name written with a combining mark or in full-width letters passes every road alike, and
+      the veil reads it as another name too, so nothing the maker did not type is shown. First paint to be measured.
+    - (c) FIX 2: the census total 19 to 21 (`246259ed63`, the chair's named re-aim) and the added check of
+      editPagePreview (`67776cd51b`). READER 1: both STAND.
+    - (d) LIFT 1: P (`0b580a3403`); L1b (`f03ccc1c0a`); E (`38cf3043a3`); R, the arm (`060d9cbc23`, a file added under
+      `tests/security`) and the cure (`033d25281d`). READER 2 read L1b: the single failure stands; two findings (a
+      double failure; a press refused after a good save) are ordered as L1c (the save first, the overrides row only
+      after it; the page says out of date in its existing words). READER 1 read E and R: both STAND; E's one note (the
+      maker's page can draw the line above a realm's rumours) is ordered as E2. R (5) MEASURED: on a private link a
+      shown rumour was still served; RULED that a private link serves no rumour, as its page says, cured on the road
+      that makes its copy (a server function is a STOP for the chair's ruling on the migrations' order).
+    - (e) POP-UPS 9: MONEY $2 (`068ba30c82`, the founder's plate drawn under the roll) and $5 (`4dc398da77`, the
+      checkout notice as a line among the site's notices), words unchanged; READER 1: both STAND, with three small
+      cures ordered ((f1) the plate's return mark, (f2) a case for Dismiss, (f3) the line's ink on the home page's dark
+      head). $1 is superseded by the removal. Unit (d): "Leave this edit?" asked in place on three town pages
+      (`3bce07e4db`, `49b5fc218b`, `6c28d2ef83`). THE CLOSING COUNT: one live dialog, the sign-in; the purchase part
+      until it goes; staff-only and dark dialogs listed in the lane's STATE. RULED: the layers that drop from their own
+      control (the account menu, the Compendium's search list, the dossier's phone Actions, the name list, the card
+      and bulk menus) are menus, not pop-ups, and stay; the gallery's Report form unfolds in place. POP-UPS 10 builds
+      the removal, (f1) to (f3), the Report form, and the count again.
+    - (f) BOOT 2: two leaves out of first paint (`7d13a6ac`, `ebab30d1`); THE THREE FIRST-PAINT BUDGETS STAY RED, on
+      the list to fix afterwards: raw 1,216,834 against 1,175,492; gzip 386,331 against 373,999; Brotli 324,187
+      against 313,994. No budget moved; the slower path (event actions made asynchronous) was ruled out.
+    - (g) TIES 3: the four pools grow by one promoted reserve line each, heads 8 to 9 (`f041400702`, `a30398085e`,
+      `0ca5e3ae49`, `aa4f20c6ac`); the head pin (`7c894a291d`, the chair's named change); RULED: mentor_legacy's
+      ceiling, now loose, is tightened to its measure by the door, a commit of its own.
+    - (h) HIDING 2: 226's cures R226-1, R226-2 (ii), R226-4, R226-6; migration 227, the chain's second file, S4
+      (`7a89ca9547`) and S8 (`87f5fc84c4`). RULED: the liveness anchor of capturedHiddenPowerIds on the players' link
+      is re-aimed to a sibling the link still serves, never read on the Gallery alone. READER 1 reads the lane from
+      its base (`b81a15f603`); its base predates join 27, so a diff against join 27 shows other lanes' files as gone;
+      the lane deletes no test.
+    - (i) BIRTHS 1: R and d2 (`98dc907f04`); NAMES 6: the sweeps done, 21 files red on its base too, named; NAMES
+      WIRE: 12,394 rows over 95 lists (`3989844f82`), each family red first; Breton and Cornish stay apart.
+    - (j) HUNDRED 1: the migration with an added security file (`9b9a9d9a73`, HELD); two registry cases under
+      `tests/security` went red (a new column and two new functions without a class): THE CHAIR'S NAMED ORDER adds
+      their rows, a commit of its own, HELD with it.
+  - 4. MIGRATION NUMBERS RESERVED, so that no two lanes collide: 226 to 229 for HIDING 2's chain; 230 for the First
+    Hundred (written first as 228; renamed by order). None is applied anywhere; applying is the owner's.
+  - 5. THE NAMED CHANGES UNDER THE OWNER'S SIGNING OF 19:28:49 UTC ON 2026-12-20, since AB-9: CRIME `215f36821a`,
+    `8b90a2b40f`, `ab2bed2d6b`, `964a1050fa`; SERVED `c53138f7bf`; FIX 2 `246259ed63`, `67776cd51b`; TIES
+    `c9ebaef545` (the thorp-2 witness), `7c894a291d`, the ceiling to come; RENAME 3 `d0b8237007`, `637eed50dc`; LIFT
+    1's three pins of E moved INSIDE E's commit `38cf3043a3` (dossierDepthTabs, rumorsTabFaces, rumorsLookMount), NOT
+    ALONE, named here, read exact by READER 1; BIRTHS's kinds N and S (by sha in its STATE); OWED: the First
+    Hundred's registry rows, the capture anchor, the wired names' re-aims, the removal's re-aims to absence.
+  - 6. HELD FOR SECOND READERS BEFORE ANY JOIN: the rename lane whole (READER 3); HIDING 2's lane (READER 1, batch
+    10); L1c, R (5) and E2; the Buy credits removal; the First Hundred's migration, registry rows and words; the
+    capture anchor; CRIME's later steps that change what is served.
+  - 7. FOR THE NEXT CHAIR: AB-8 point 4 and AB-9 point 8 stand. Each lane's STATE at its tip is its hand-over; the
+    combined copy stays at join 27; nothing joins until the owner says the building is done.
