@@ -201,35 +201,6 @@ message, in order; then one line to the chair.
 
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
-2. (a) to (f), R, d2 and the rulings on (d) are built. Held for the chair: the five reds under STILL RED, FOR A RULING.
-   BUILT `2755b064` (d2 pools; red 10 of 16 before, 16 of 16 after, case file
-   `tests/domain/display/basePowerPoolWords.test.js`; old names pinned as today; no pinned sentence moved, so no re-aim
-   commit; the 77 files naming the two sources alike before and after; the door `withBornPowerLine` added to
-   `data/people/powerSentenceName.js` since `generalStateProse.js` stood at its line ceiling). LEFT FOR A RULING: the old
-   pool line "{town}'s rulers face a challenge from {name}, who want {pref}." reads "from Religion, who want" for a born
-   singular name (kept as is so a stored town prints as today). WAS: d2's bare `{faction}` pools (`domain/display/stateProse/generalStateProse.js`,
-   `domain/worldPulse/factionCompetition.js`) read `BASE_POWER_WORDS` (article, number) like every template naming a
-   base power; red first (a born town's pool line, e.g. "Merchants holds", reds); a town stored before prints as today;
-   a commit of its own.
-   RULED 17:4x UTC ON THE FIVE REDS (no case retired; the owner's signing of 19:28:49 UTC 2026-12-20): 1 and 2 re-point to
-   a town born before that carries the old label and its twin (the stored fixture, or a stored row the file reads), the
-   check letter for letter, one commit for the two, a plant shows each still reds; if no stored town carries the shape,
-   red by name and one line to the chair. 3 and 4 re-point to the stored fixture's frozen prose, every sentence kind
-   kept (goal, quarrel, quarrel hook, standing), one commit, a plant. 5: search the stored fixtures for a famine note
-   naming the deciding power; else a constructed witness in the case's own fixture through the crisis note's own writer
-   (no hand-written sentence); else red by name with the search's extent, one line to the chair. Each kind its own commit.
-   DONE ON THAT RULING: 1 and 2 `725b6a97` (factionLabelSiblings (d) reads the three stored towns carrying
-   "Military/Guard"; factionLabelClose (d) reads stored village c24-village-0 carrying the twin; checks letter for
-   letter; plants red). GAPS: no stored town carries the label WITHOUT a guard, so 1 covers the guard half only; a stored
-   town has no birth ledger, so 2's presumption-findings check cannot fail there. 5 `ba85f0ba` (no stored crisis note in
-   any fixture; a constructed witness in the case's own town read as stored, its pair's relation rows taken off, the note
-   written by `crisisNoteFor` itself: "made by the Guard"; plants red). 3 AND 4 STAY RED BY NAME: the stored fixtures
-   (base-power-names, 4 towns; legacy-saves people-car-v1, 66 towns) hold no goal, quarrel, quarrel hook or standing
-   naming the Guard; only city-0's people headline does, which would drop every sentence kind the ruling keeps.
-   RULED 17:5x UTC: 3 and 4 by a constructed witness through the birth's own writers. DONE: 3 `70cc9d20` (r2r-town-39 read
-   as stored, its quarrel and hook by `generateConflicts`, goals by `dealGoals`, standings by `settleStandingToRoster`, on
-   the witness's own stream; a goal, a quarrel and a standing each name the Guard; plants red). 4 STAYS RED BY NAME
-   (r2s-wartime-metropolis-1): `generateConflicts` draws at most three pairs, ranked by crossing rival ties; the two pairs
-   with "Military/Guard" rank fourth and fifth (1 tie each against 3, 2, 2), so no stream draws a quarrel naming the Guard
-   (40 tried), and no hook follows; only the goal kind can be written.
-3. On a word: each answer a commit of its own, run by name, STATE current, push.
+2. Every unit and every ruling is built; the seat closed on the chair's word (2026-12-21).
+3. ON THE LIST TO FIX AFTERWARDS: powerProseNameInSentences r2s-wartime-metropolis-1 (case 4), red by name; why above.
+4. Nothing else is open on this lane.
