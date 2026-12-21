@@ -202,7 +202,12 @@ message, in order; then one line to the chair.
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
 2. (a) to (f), R, d2 and the rulings on (d) are built. Held for the chair: the five reds under STILL RED, FOR A RULING.
-   RULED, NOT YET BUILT: d2's bare `{faction}` pools (`domain/display/stateProse/generalStateProse.js`,
+   BUILT `2755b064` (d2 pools; red 10 of 16 before, 16 of 16 after, case file
+   `tests/domain/display/basePowerPoolWords.test.js`; old names pinned as today; no pinned sentence moved, so no re-aim
+   commit; the 77 files naming the two sources alike before and after; the door `withBornPowerLine` added to
+   `data/people/powerSentenceName.js` since `generalStateProse.js` stood at its line ceiling). LEFT FOR A RULING: the old
+   pool line "{town}'s rulers face a challenge from {name}, who want {pref}." reads "from Religion, who want" for a born
+   singular name (kept as is so a stored town prints as today). WAS: d2's bare `{faction}` pools (`domain/display/stateProse/generalStateProse.js`,
    `domain/worldPulse/factionCompetition.js`) read `BASE_POWER_WORDS` (article, number) like every template naming a
    base power; red first (a born town's pool line, e.g. "Merchants holds", reds); a town stored before prints as today;
    a commit of its own.
