@@ -16,6 +16,12 @@ Every particular goes to the chair by message alone.
     the open line not served reds it; C1's cut taken out reds it; both taken out. HELD for READER 1.
   - the walker after both: exactly these two files leave its list; the 108 of the base remain (not mine).
 
+- (2) THE CHRONICLE CUT'S FORMS, THE MEASURE (by label; particulars sent to the chair by message, 19:58 UTC): every writer's
+  generated road over a corpus (341 houses, 3,751 lines) run through the chain's real cut. Every line a writer prints from a
+  real road is already withheld on the chain, and the twin's forms match. The looser forms reach a line only in the maker's
+  own typed words. No measured form adds to the cut. NOT BUILT: the exact list is asked of the chair (QUESTIONS).
+- (3) LABEL 11: the one line sent to the chair (19:58 UTC): a cure would serve MORE. STOP for the chair's word.
+
 ## RED AND WHY (HIDING 4)
 - negativeAssertionAnchor walker: 108 files of other programs, red on the base, unchanged.
 
@@ -23,14 +29,18 @@ Every particular goes to the chair by message alone.
 - capturedHiddenPowerIds (the chair's named change, L1): bare not.toContain of the capture news id; now with a served anchor.
 - cardEyeWholeSave (L1, the chair's ruling): three bare not.toContain; now each with a served anchor.
 
+## QUESTIONS (HIDING 4)
+- (2): the exact list of forms, the measure adding none. Proposed smallest answer (sent): two named forms, chain and twin,
+  a case and a plant per form per road. Waits on the chair's word.
+- (3) label 11: STOP for the chair's word.
+
 ## RESUME PLAN (HIDING 4; supersedes HIDING 3's below)
 1. Read SEAT-HIDING-4.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the private particulars are by message only.
 2. DONE and HELD: L1 above, by sha.
-3. NEXT, (2) THE CHRONICLE CUT'S LOOSER FORMS (HIDING 3's RESUME PLAN point 3): measure the forms the chronicle's writers
-   print (the event registry, the corruption line, the composer's catalogue road); the measure in STATE by label; an exact
-   list in 227's _closed_chronicle_cut (section 5) and its twin; a new case under tests/security; a commit; HELD. One line
-   to the chair with the tip.
-4. THEN LABEL 11: one line to the chair; STOP for its word.
+3. (2) MEASURED (above); the list waits on the chair's word. On the word: the named forms in 227's _closed_chronicle_cut
+   (section 5) and its twin (galleryVeil.js veilChronicle's forms); a new case under tests/security, a case and a plant per
+   form per road; a commit; HELD; one line to the chair with the tip.
+4. LABEL 11: the line is sent; STOP for the chair's word.
 5. The by-name runs of the related tests/security files, each alone, one worker.
 6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
