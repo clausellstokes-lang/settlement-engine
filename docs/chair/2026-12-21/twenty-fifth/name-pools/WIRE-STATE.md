@@ -77,6 +77,22 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - The Welsh list (WELSH.md GATHERED on names-1: men 72, women 57) is NOT wired as its own list on this lane: its names were left out of wire/CELTIC_BRITTONIC.givens.txt as "already gathered". TO DO, red first in namesWired, a commit of its own: wire GATHERED as the Welsh list (Brittonic givens Welsh only; Breton and Cornish apart).
 - East-Asian women: wired as gathered (NAMING_DATA.east_asian.femaleNames, 293 rows); short lists stay short.
 
+## KIND (ii), NAMES WIRE 2: the copies grown with the same wired rows (34cadbab)
+
+- GREEK_POOLS.givens: men + NAMING_DATA.greek.maleNames' 277 wired rows (366), women + femaleNames' 246 (322).
+- ARABIC_MEN + 295, ARABIC_WOMEN_LISTED + 241: the list's wired rows that are unmarked, of one word, not the other sex's list's (Ubayda is wired to both lists) and not in the pool already. Not appended, for (iv): 34 men of two words (Abd al-..., Ubayd Allah, Jalaf Allah), 7 women of two words (Amat al-...).
+- nameForms.js (the readers' declarations; FOR STRIKING: the smallest cure, the same rows): arabic kunya.names + the 295 (as ARABIC_POOLS.kunyaSons); arabic bynames + the 9 wired nicknames; celtic bynames + the 27 Gaelic and 12 Welsh wired epithets; steppe bynames + the 12 wired traits (Ba'atur not, (iv)); steppe kin.names + the 60 wired clans (as STEPPE_CLANS).
+- Re-aim b2df9874 tests/generators/people/nameRowsGreek.test.js: men 89 to 366, women 76 to 322 (by exactly the rows wired).
+- Re-aim bb2852b1 tests/generators/people/namesOwnLanguage.test.js: the Arabic nicknames seen, men 3 to 12 (by exactly the rows wired).
+- After (ii), namesOwnLanguage reds only on (iv) rows: Norse plain letters (3) and 'inn hjaltlendingr;', Norse born names (2), Celtic 'Giolla Dhe' (a given of two words), Greek 'Philoxenids', Steppe Ba'atur.
+- nameParts.test.js: its two failures (Cu Uladh; germanic 'Aldric Bach', the wired Germanic surname Bach is the Welsh epithet Bach) stand as before (ae8a7b97), for (iv).
+- South Asian: no copy to grow; its failures are of grounds (iii) and of rows (iv): Abhinava and the other men of SOUTH_ASIAN_MEN not in the list; Gautam a wired family name that is a given name; garh, a place ending NAMES 6 took out of the list.
+
+## QUESTIONS (each sent to the chair in one line; the proposed smallest answer)
+
+- nameRowsArabic 'the part before the given name is declared whole': times out at 20 s, alone too: its check is every phrase against every given name of every list, and both grew about four times. Proposed: that case's own timeout raised (as namesOwnLanguage's heavy case has 120000), no check changed.
+- (vi)-like: nameRowsArabic 'a nickname is borne once in a town': 0.1416 against below 0.132, the nickname form's weight is the pool's count in a hundred and the pool went 3 to 12. To the chair as a designed share moved by the larger pools.
+
 ## SEEN WHILE ON (i), FOR THE LATER KINDS
 
 - (ii)-like, a copy not grown: readNameParts' declarations do not read the wired bynames (Maoilios Ballach, Bashir al-Darir, Jurchedei Yeke read as no byname); NAME_PART_DECLARATIONS.steppe.kin.names lacks the 60 wired clans (nameRowsSteppe:212).
@@ -91,6 +107,6 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 ## RESUME PLAN
 
 1. Fetch lane/names-wire-2026-12-21; read the seat page SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08, this file, WIRE.md.
-2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed). NEXT: the seat page's point 3 in order: (ii) the pool copies of the given names; (iii) grounds; (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files.
+2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed); kind (ii). NEXT: the seat page's point 3 in order: (iii) grounds; (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files.
 3. A commit a kind, red first where it is behaviour; re-aims listed above with file, old, new, cause.
 4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
