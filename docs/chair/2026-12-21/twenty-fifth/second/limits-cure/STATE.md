@@ -16,24 +16,38 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
   figure reds both; taken out. HELD for READER 1.
 - (2)(b) the chair's named change, 8abb75a30: capturedHiddenPowerIds first case, the players' link's liveness anchor on the
   depth of an event card the maker leaves open; other roads and every exclusion unchanged; a plant (that card closed too) reds
-  it; taken out. HELD for READER 1. THE CASE STAYS RED at its next line (see RED AND WHY): a STOP sent to the chair 18:09 UTC.
+  it; taken out. HELD for READER 1. THE CASE STAYS RED at its next line (see RED AND WHY): a STOP sent to the chair 17:58 UTC.
 - (2)(c) the chair's named change, fa6752ca9: partyLiveVersion PRESENCE names 227 for _party_link_served (old 225); 35 of 35.
 - (2)(d) the heads read again, read by read: 226's matches its file after c7f7f0206's rewrite; 227's matches as written
   (its frozen page is read as 226 reads it, which is now cut). No change.
-- (1) S8b: waiting on the chair's particulars by message; begun after them.
+- (3) F1, the rows (ix) and (xii), CURED, 86dfc7ae3: 227 restates 226's _page_door_cut word for word with F1 at its end
+  (the listed read and its frozen page, the players' read, the map's member): a shown power's row from the listed keys (the
+  chain's list, _reader_power_keys(), written letter for letter from the twin READER_POWER_KEYS on join 27 9dfdb81e1); no
+  house's push line; no carried figure; Reveal DM not built from the list. New case tests/security/shownPowerRowDoor.pglite.test.js
+  (three cases, the list pinned): red on the lane before on each road; each of three branches red alone under its plant;
+  taken out. HELD for READER 1. OWED AT THE JOIN: the parity check of the chain's list against the twin's.
+- (1) S8b, the chronicle cut and its looser forms, label 11: waiting on the chair's particulars by message (SECOND MESSAGE
+  not received by 18:17 UTC); each begun after them.
 
 ## RED AND WHY (HIDING 3)
 - tests/security/capturedHiddenPowerIds.pglite.test.jsx, first case: after the named anchor move it reds at "every reference
   still joins" (the Gallery's history line of the capture, which the maker closes, is no longer served with 227; green with 227
   set aside). A STOP, sent; proposed: read the join from a road that still serves it, or a capture card left open.
+- tests/security/hostedDefaultGrants.pglite.test.js "every function in public has a row": RED with 86dfc7ae3 (the two new
+  helpers have no row in functionGrantClasses.js). A STOP sent 18:16 UTC; proposed: two NOBODY rows, a commit of its own.
 - the docs and ops pins HIDING 2 named (the chain's head or count): not mine, unchanged.
+
+## QUESTIONS (HIDING 3)
+- F1 and the import read: not cut (it reads without the page's door). Proposed smallest answer: leave it, named in 227's head.
 
 ## RESUME PLAN (HIDING 3; supersedes HIDING 2's below)
 1. Seat page SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the particulars by message from the chair.
-2. Order: (1) S8b, HELD for READER 1; (2)(a) R226-3 cure, then the two ledgerLeakSql cases moved (HELD); (b) the capture
-   anchor (HELD); (c) PRESENCE names 227; (d) heads of 226 and 227 read again; (3) 227's rows (ix)+(xii) as F1, the chronicle
-   cut, label 11 last (one line to the chair first); (4) related tests/security files by name, each alone.
-3. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+2. DONE: (2)(a) cure and re-aim, (2)(b) anchor (case still red: stop), (2)(c), (2)(d), (3) F1 (census red: stop).
+3. OPEN, each on the chair's particulars: (1) S8b (two shapes, listed and players' read, fail closed by kind; HELD; build to
+   READER 1's case); (3) the chronicle cut and its looser forms, chain and twin; label 11 LAST (one line to the chair first).
+4. On the chair's word: the two grants rows (NOBODY) for F1's helpers; the capture case's join line.
+5. Then (4): related tests/security files by name, each alone, one worker; the reds by name here.
+6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
 # HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
 
