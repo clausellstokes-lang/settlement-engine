@@ -22,6 +22,7 @@ import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { REALM_SIZES, TONES, MAP_KINDS, MAGIC_CHOICES, DEFAULT_REALM_SIZE, DEFAULT_TONE, DEFAULT_MAP_KIND, DEFAULT_MAGIC, isMagicChoice } from '../../domain/instantWorld/worldPlan.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -82,7 +83,8 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
   const [askMagic, setAskMagic] = useState(false);
 
   const handleLockedReach = () => {
-    triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier });
+    // G1 (POP-UPS 10): a buy press, class (1): the moment where it shows, else the pricing page (inside its cooldown, or with no storage).
+    if (!triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier })) navigate('pricing');
   };
 
   const handleEntry = () => {

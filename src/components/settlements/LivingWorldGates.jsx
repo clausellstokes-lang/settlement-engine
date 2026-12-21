@@ -46,6 +46,7 @@ import { normalizeSimulationRules } from '../../domain/worldPulse/simulationRule
 // docblock forbids exactly this import. See canonMembership.js's own header.
 import { foundingsSinceMappedNote } from '../../domain/spatial/canonMembership.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
+import { navigate } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { INK, BODY, MUTED, BORDER2, CARD, GOLD, sans, FS, SP } from '../theme.js';
@@ -137,7 +138,8 @@ function SpatialCanonGate({ campaign, canWrite }) {
   const foundings = foundingsSinceMappedNote(campaign?.worldState, campaign?.settlementIds);
 
   const handleLockedReach = () => {
-    triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier });
+    // G1 (POP-UPS 10): a buy press, class (1): the moment where it shows, else the pricing page (inside its cooldown, or with no storage).
+    if (!triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier })) navigate('pricing');
   };
 
   const onClick = async () => {
@@ -234,7 +236,8 @@ function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
   const busy = busyKey === gate.key;
 
   const handleLockedReach = () => {
-    triggerPricingMoment(gate.moment, setActivePricingMoment, { tier });
+    // G1 (POP-UPS 10): a buy press, class (1): the moment where it shows, else the pricing page (inside its cooldown, or with no storage).
+    if (!triggerPricingMoment(gate.moment, setActivePricingMoment, { tier })) navigate('pricing');
   };
 
   const onChange = async (next) => {
