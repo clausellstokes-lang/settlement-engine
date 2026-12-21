@@ -1,8 +1,40 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 6 (its section is the first below). Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 6 (begun 08:35 UTC on 2026-12-21)
+
+- SEATED at `3fd7c2de` (checked); the lane fast-forwarded to the combined copy's tip `9dfdb81e` before any commit.
+- BUILT, by sha (this list grows at each push):
+  - UNIT (7), S2 AND S3 (this commit): the sync notice and the stale-deploy notice are lines in the page's flow.
+    NEW `src/components/SiteNotices.jsx`: `App.jsx` mounts it as main's first child, outside the route's boundary; it draws
+    the notices in one node. On a page on the wash the node takes the sheet's column and head room and the paper is main's
+    (`styles/siteWash.css`, the last section). A page may name a place at the head of its own sheet (`NoticeHead`): a
+    settlement's page under its dark bar (`OutputContainer.jsx`), the landing inside its hero (`HomeLanding.jsx`, the
+    light ink). The node is moved, never made again: a dismissed notice stays dismissed. `main.jsx` mounts no notice.
+    The stale notice's strip, torn edge and sheet (`styles/staleDeployNotice.css`) are gone. No word changed.
+  - SEEN in the browser at 1440 and 390 (the sync notice raised by hand): terms, the Library, a made town, the landing.
+- RED ON THE BASE, NOT BY THIS LANE (run on an untouched copy of `9dfdb81e`): tests/lint/styleShorthandLonghand.walker
+  (105 under 186); tests/lint/negativeAssertionAnchor.walker (2 cases); tests/components/welcomeJourney (See Cartographer);
+  tests/property/dmLayerGoldenIsolation (A7); tests/domain/titleKeyDoor127 (the guard). And POP-UPS 5's list below.
+- NOT RUN: tests/build/vendorPdfLazy (needs a build); no browser spec yet for unit (7).
+- THE TESTS RE-AIMED (file: old; new; cause):
+  - `tests/components/staleDeployNotice.test.jsx`: a strip fixed at the foot with a torn top; a line in the flow, no strip,
+    no sheet (S3's move). The other cases unchanged.
+  - `tests/lint/bottomAnchoredChrome.walker.test.js`: EXEMPT held `StaleDeployNotice.jsx` (1); the row left (fixed nowhere).
+    SIGNED BY THE SEAT (a count's pin moved by the row the change takes out).
+- NEW CASES: `tests/ui/siteNoticesInFlow.test.jsx` (7). Red on the base by its source (the host absent, each notice fixed).
+- FOR STRIKING: OLD the sync notice a framed chip under the header, the stale notice a paper strip at the window's foot;
+  NEW each a plain line at the head of the page's sheet, in the page's ink, its blots unchanged.
+  OLD on the landing nothing named a place; NEW the lines stand inside the hero above its title, in the light ink.
+- CHOICES NOT BUILT: none.
+- RESUME PLAN (POP-UPS 6): (1) fetch the lane; its tip carries this file. (2) UNIT (7) still owed: S4 (the signed-out
+  notice: move its mount into `<SiteNotices>` in `App.jsx`, its root to a line, WORDS LETTER FOR LETTER, a held commit
+  alone); S1 (the save slip said under the Save line, `generate/SaveToLibraryButton.jsx`; the fixed layer leaves
+  `App.jsx`; re-aim `appShellResilience` case (3) and the walker's `src/App.jsx: 3` to 2). (3) Then units (5), (4), (6),
+  the small list (1), (4), (5), and MONEY last, as the seating message orders. (4) The browser set-up as POP-UPS 5's.
 
 ## POP-UPS 5 (begun 05:50 UTC on 2026-12-21)
 

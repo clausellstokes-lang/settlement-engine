@@ -86,10 +86,7 @@ const EXEMPT = Object.freeze({
     count: 1,
     reason: 'the bottom nav (rendered below 1024px, where the painted arrow is compact), which is the pinned bottom bar there; the footer is not pinned below 1024px',
   },
-  'src/components/StaleDeployNotice.jsx': {
-    count: 1,
-    reason: 'an interrupting alert (z 1000) that must win the bottom edge over the footer while a stale deploy needs a reload',
-  },
+  // src/components/StaleDeployNotice.jsx LEFT (POP-UPS 6, unit (7), S3): the notice is a line in the page's flow, fixed nowhere.
   'src/components/dossier/SimulationDrawer.jsx': {
     count: 1,
     reason: 'a full-height drawer (top 0 to bottom 0) over its own scrim (z 90/100); a modal layer covers the footer by design',

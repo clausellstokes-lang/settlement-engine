@@ -17,7 +17,6 @@ import { track, EVENTS } from './lib/analytics.js';
 import { returnVisitBand, stampVisit } from './lib/session.js';
 import { reportError, installGlobalErrorHandlers } from './lib/errorReporter.js';
 import OperatorMessagesProvider from './components/account/OperatorMessagesProvider.jsx';
-import StaleDeployNotice from './components/StaleDeployNotice.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { installStaleDeployRecovery } from './lib/staleDeploy.js';
 
@@ -181,7 +180,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <OperatorMessagesProvider>
       {/* THE INK BLOTS (U7): the shared icon buttons drawn as blots, by opt-in; the sign-in pop-up and the map opt out */}
       <IconBlotContext.Provider value={true}><App /></IconBlotContext.Provider>
-      <StaleDeployNotice />
     </OperatorMessagesProvider>
   </ErrorBoundary>,
 );

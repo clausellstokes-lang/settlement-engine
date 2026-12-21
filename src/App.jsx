@@ -59,6 +59,8 @@ const PurchaseModal = lazy(() => import('./components/PurchaseModal.jsx'));
 // The cloud-sync banner renders null unless a persist actually fails, so it is
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
+import StaleDeployNotice from './components/StaleDeployNotice.jsx';
+import SiteNotices from './components/SiteNotices.jsx';
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
@@ -609,7 +611,7 @@ export default function App() {
           until focused (.skip-link in index.css), it lets keyboard/SR users jump
           past the header/nav straight to <main id="main-content">. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <Suspense fallback={null}><CampaignSyncBanner /><SessionEvictedBanner /></Suspense>
+      <Suspense fallback={null}><SessionEvictedBanner /></Suspense>
       <div
         // Painted clean views (home/settlements/gallery/compendium/pricing/account/
         // admin/howto/legal) get `.page-painted scrim-<profile>`: a flat-cream
@@ -786,6 +788,9 @@ export default function App() {
               root and white-screens the whole app. The boundary sits OUTSIDE
               Suspense so it also catches a synchronous render throw from the
               resolved view; resetKeys={[view]} clears the error on navigation. */}
+          {/* THE SITE'S NOTICES, LINES AT THE TOP OF THE MAIN COLUMN (POP-UPS 6, unit (7); components/SiteNotices.jsx): outside
+              the route's boundary, so a page that failed still says them. */}
+          <SiteNotices><Suspense fallback={null}><CampaignSyncBanner /></Suspense><StaleDeployNotice /></SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
             kind="react.render.route"
