@@ -24,6 +24,9 @@ import * as steppe from '../../../src/data/people/nameFormPoolsSteppe.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WIRE = path.resolve(HERE, '../../../docs/chair/2026-12-21/twenty-fifth/name-pools/wire');
 const TAKEN_OUT = JSON.parse(fs.readFileSync(path.resolve(HERE, 'namesWired.takenOut.json'), 'utf8'));
+/** THE ROWS HELD OUT (NAMES WIRE 2, WIRE-STATE kinds (iii) and (iv)): a wired row with no ground, or one that breaks its pool's own
+ * form rule, comes out of that pool, never re-spelled and the rule never loosened; each is named in WIRE-STATE for the owner. */
+const HELD_OUT = /** @type {Record<string, string[]>} */ (JSON.parse(fs.readFileSync(path.resolve(HERE, 'namesWired.heldOut.json'), 'utf8')));
 const POOLS = /** @type {Record<string, any>} */ ({ ...arabic, ...celtic, ...germanic, ...greek, ...latin, ...meso, ...norse, ...slavic, ...southAsian, ...steppe,
   NAMING_DATA, GAELIC_MEN: celtic.CELTIC_POOLS.fathers, GAELIC_WOMEN: celtic.CELTIC_POOLS.givens.female });
 
@@ -142,7 +145,7 @@ describe('the name pools wired, list by list', () => {
   for (const id of WIRED) {
     it(`${id} holds each of its wired rows once`, () => {
       const held = list(id);
-      for (const row of rows(id)) {
+      for (const row of rows(id).filter((r) => !(HELD_OUT[id] || []).includes(r))) {
         if (id === 'GREEK_KINDREDS') {
           const [founder, kindred] = row.split(',').map((x) => x.trim());
           expect(held.filter((/** @type {string[]} */ p) => p[0] === founder && p[1] === kindred), `${id}: ${row}`).toHaveLength(1);
@@ -151,6 +154,11 @@ describe('the name pools wired, list by list', () => {
         }
       }
     });
+    if (HELD_OUT[id]) {
+      it(`${id} holds none of its held-out rows`, () => {
+        for (const row of HELD_OUT[id]) expect(list(id), `${id}: ${row}`).not.toContain(row);
+      });
+    }
     if (TAKEN_OUT[id]) {
       it(`${id} takes back no name the NAMES lane took out`, () => {
         const folded = new Set(list(id).map(fold));
