@@ -12,7 +12,11 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
    A3, A4, A7: the first pins re-aimed (3 commits); run by name, the three arms are STILL RED on figures they masked:
    A3 groups judged 139 -> 143 (line 411), A4 config escalations E7 23 -> 21 (476), A7 crisis cast [42, 0, 0] -> [43, 0, 0]
-   (648). NEXT: every red figure of the three at once by a soft-assert scratch copy (not kept), then the same value bisects.
+   (648). EVERY red figure, by a soft-assert scratch copy (not kept), on this lane: A3 groups judged 139 -> 143 (411); A4
+   config E7 escalating rows 23 -> 21 (471, 476, 481: one tally thrice), escalations 92 -> 84 (480), live rows 27 -> 25 and
+   V-DEFENSE-INST 27 -> 25 (482, 483); A7 crisis cast [42, 0, 0] -> [43, 0, 0] (648), ride-along [129, 143] -> [131, 145]
+   (679). NOT YET TRACED: a full probe is about 10 min (no early stop), so a move costs about 1.5 h. PROPOSED: the same value
+   bisects on the joined line, after unit 7 (the register guard); sent.
 6. (f) MEASURED (table below), one line sent.
 5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security (but 7).
 7. ADDED BY THE CHAIR (message of about 19:20 UTC), AFTER the bisects: THE REGISTER GUARD,
