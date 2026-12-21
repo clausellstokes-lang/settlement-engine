@@ -33,8 +33,8 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
-  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
+  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
 import { paperOffsets } from './design/paperNumber.js';
@@ -796,6 +796,29 @@ export default function App() {
                 <PurchaseModal onClose={() => setPurchaseModalOpen(false)} />
               </Suspense>
             )}
+            {/* ── Checkout result notice ── F23: `checkoutToast` is { text, persistent }. A confirmed success leaves by
+                itself; a "still processing" / failed-to-confirm notice is PERSISTENT and dismissible (never a false
+                success), so a lagging or failed webhook cannot leave the user misinformed. MONEY $5 (POP-UPS 9): a line
+                with the site's notices, in the page's flow, word for word (it was a fixed toast on a green or amber
+                gradient over the page). */}
+            {checkoutToast && (
+              <div className="sf-notice" style={{
+                display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
+                color: 'var(--sf-notice-ink, var(--oc-ink-body))',
+                fontSize: FS.md, fontWeight: 700, fontFamily: sans, lineHeight: 1.4,
+              }}>
+                <span>{checkoutToast.text}</span>
+                {checkoutToast.persistent && (
+                  <IconButton
+                    Icon={X}
+                    label="Dismiss"
+                    tone="ghost"
+                    size="sm"
+                    onClick={() => setCheckoutToast(null)}
+                  />
+                )}
+              </div>
+            )}
           </SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
@@ -934,40 +957,6 @@ export default function App() {
       <Suspense fallback={null}>
         <FloatingAffordances visible={allowsFloatingFeedback(view)} />
       </Suspense>
-
-      {/* ── Checkout result notice ────────────────────────────────
-          F23: `checkoutToast` is { text, persistent }. A confirmed success is a
-          brief green auto-dismiss toast; a "still processing" / failed-to-confirm
-          notice is a PERSISTENT, dismissible amber banner (never a false green
-          success) so a lagging/failed webhook can't leave the user misinformed. */}
-      {checkoutToast && (
-        <div style={{
-          position: 'fixed', top: `calc(${HEADER_H} + ${SP.sm}px)`, left: '50%', transform: 'translateX(-50%)',
-          zIndex: 2000, padding: `${SP.md}px ${SP.xl}px`,
-          maxWidth: 'min(92vw, 520px)',
-          background: checkoutToast.persistent
-            ? 'linear-gradient(135deg, #7a5a1a, #9a7a2a)'
-            : 'linear-gradient(135deg, #2a7a2a, #4a8a4a)',
-          color: swatch.white, borderRadius: R.xl,
-          fontSize: FS.md, fontWeight: 700, fontFamily: sans,
-          boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
-          animation: 'fadeIn 0.3s ease-out',
-          display: 'flex', alignItems: 'center', gap: SP.md,
-        }}>
-          <span>{checkoutToast.text}</span>
-          {checkoutToast.persistent && (
-            <span style={{ marginLeft: 'auto', display: 'inline-flex' }}>
-              <IconButton
-                Icon={X}
-                label="Dismiss"
-                tone="inverse"
-                size="sm"
-                onClick={() => setCheckoutToast(null)}
-              />
-            </span>
-          )}
-        </div>
-      )}
 
       {/* ── Dossier retro-claim confirmation ──────────────────────
           A quiet, single confirmation that a durable PDF right silently attached
