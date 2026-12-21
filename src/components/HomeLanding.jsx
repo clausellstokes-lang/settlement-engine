@@ -39,6 +39,7 @@ import Button from './primitives/Button.jsx';
 import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
+import { requestForgeAtOnce } from '../lib/forgeAtOnce.js';
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
@@ -129,7 +130,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             {tl('hero.sub')}
           </p>
           <div style={{ display: 'flex', gap: SP.md, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={DESK_TYPE}>
+            <Button variant="primary" size="lg" onClick={() => { if (!signedIn) requestForgeAtOnce(); onNavigate('generate'); }} style={DESK_TYPE}>
               {tl(signedIn ? 'hero.ctaMember' : 'hero.cta')}
             </Button>
             {/* THE STRICT PASS, ruled line 4 and part two's row M2: the hero's second button is gone for both
