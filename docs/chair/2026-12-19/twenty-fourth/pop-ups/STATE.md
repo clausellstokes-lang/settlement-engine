@@ -53,9 +53,17 @@ Seat now: POP-UPS 11 (its section is the first below). Before it: POP-UPS 10. Be
 - FOUND, SENT TO THE CHAIR, NOT BUILT (a held line, money): the save-my-card consent for reloads lived in the part alone;
   no surface draws it now and none sends savePaymentMethod; the Account's auto-reload panel still says to buy a pack
   with "Save my card" checked.
-- RESUME PLAN (POP-UPS 11): (1) fetch the lane; (2) DONE (`af6e20d3`, HELD); (3) NEXT: the Report form's picture,
-  OLD (`6dce9a2f^`) beside NEW (the tip) at 390 and desk width, a gallery comment's Report form unfolded, named here
-  with what is stale; (4) one line to the chair with the tip.
+- (3) THE REPORT FORM'S PICTURE (unit (g), `6dce9a2f`), in `report-pictures/`, scale 2: report-old-390, report-new-390
+  (390 by 844), report-old-1440, report-new-1440 (1440 by 900). OLD `8ef8e907` (`6dce9a2f^`), NEW the lane's tip; each
+  tree by its own dev server (`--mode e2e`, the configured seam's three variables), every request stubbed, a stubbed
+  signed-in reader (no real account), /gallery/dunham, the Community tab, two stubbed comments, the first's Report
+  pressed. OLD: the form a box drawn over the page (absolute, z 6, 260 wide); at 390 it runs off the page's left edge, its
+  Cancel cut, over the second comment. NEW: the form in the page's flow under the comment's Reply line (static, the
+  column's width: 300 at 390, 911 at 1440), the next comment below it.
+  STALE: the lane's copies, not the combined copy; the town is a stub (no figures); "Comments 0" beside two drawn
+  comments is the stub's count, the same in both; "flags" is the e2e build's own control.
+- RESUME PLAN (POP-UPS 11): THE LIST IS DONE: (2) `af6e20d3` HELD; (3) the pictures. A successor: fetch the lane, read
+  this section; open only what the chair rules next (the save-my-card finding above is the chair's).
 
 ## POP-UPS 10 (begun 16:35 UTC on 2026-12-21)
 
