@@ -15,7 +15,11 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 - RENAME 1, on 53aad904c4: none of the 8 named powers files (73 cases) nor tests/ui/renameHidesServed.pglite (4 cases)
 - tests/build/vendorPdfLazy.test.js: 2 red on the base and on the lane; not this lane's; 32 skipped (need a build)
 - e2e/town-powers-rename.spec.js: red while the page is closed (ruled; not run here, not skipped)
-- RENAME 2, on 92efa587bc: to be filled by the run before its first cure
+- RENAME 2, on 92efa587bc: none of the 16 named files of the shared Save and the three live pages (61 cases): tests/store/
+  townEditSession, townEditSessionPayloads, townEditSaveFails; tests/ui/townPowersSaveFails, townBacksPage,
+  townPagesAddingSearch, townPagesNewPersonOrder, townPagesChanged, townPagesPersonDice, townPagesPersonGoalLine,
+  townPagesRailActions, townPagesWeightWarn, townBacksSliders, townBacksProjectionPage; tests/security/townPagesOneDoor,
+  townPagesPersonOneDoor
 
 ## BY LABEL: RENAME 1 (a second reader's verdict beside each)
 
@@ -36,7 +40,7 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 
 | label | order | state |
 | --- | --- | --- |
-| N2 | 1 | not begun |
+| N2 | 1 | the commit that carries this row: a write of the town made earlier on this device that waits to land still lands after a Save that fails. Case: tests/store/townEditSaveKeepsEarlier (2, red first, the real outbox). The three live pages' 16 named files: 62 cases green |
 | N3 | 2 | not begun |
 | N4 | 3 | not begun |
 | N1 | 4 | not begun |
@@ -57,6 +61,8 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
   failed write stayed in the library's row and in the outbox; new, it is laid back and withdrawn
 - S2 adds to the store: outbox.js :: withdraw, campaignSliceShared.js :: withdrawSaveUpdate and saveWriteWaiting (first
   paint files; the byte ratchet was not run here)
+- N2 adds to the store: campaignSliceShared.js :: waitingSaveUpdate, and withdrawSaveUpdate takes the earlier write to
+  put back
 - S4: no name is refused; the carry closes every id of the card instead (src/components/townPages/renameHides.js)
 
 ## THE TESTS RE-AIMED

@@ -36,7 +36,7 @@
  * every code of the door and of its kinds, handed through as they are.
  */
 import { isCanonSave } from '../domain/campaign/canon.js';
-import { persistSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
+import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 
 /** The store key of the working copy. Absent (or null) is "no town edit open". */
 export const TOWN_EDIT_KEY = 'townEdit';
@@ -269,7 +269,8 @@ function stillTheSavedTown(row, base) {
  * is closed (`written: false`). A save whose durable write fails keeps the working copy (`save_failed`) and
  * LEAVES NOTHING OF THE WRITE BEHIND: the library's cached row and the open town are laid back as they stood,
  * the mark of the saved town is laid back, and the waiting write is withdrawn from the store's outbox, so
- * nothing lands later without a press; "Save" pressed again writes afresh.
+ * nothing lands later without a press; "Save" pressed again writes afresh. A write of the record made earlier on this
+ * device that still waited to land is put back in the outbox and lands as it would have.
  * @param {() => any} get
  * @param {(fn: (draft: any) => void) => void} set
  * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
@@ -302,10 +303,12 @@ export async function saveTownEdit(get, set) {
       if (written) held.base = written;
     }
   });
+  // A write of the record made earlier on this device that waits to land is kept, to be put back if this one is taken back
+  const earlier = waitingSaveUpdate(row.id, { settlement });
   const ok = await persistSaveUpdate(row.id, { settlement });
   const left = leftOfSteps(edit.steps);
   if (!ok) {
-    withdrawSaveUpdate(row.id, { settlement });
+    withdrawSaveUpdate(row.id, { settlement }, earlier);
     write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
     set((draft) => {
       if (draft.activeSaveId != null && String(draft.activeSaveId) === edit.saveId) draft.settlement = state.settlement;
