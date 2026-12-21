@@ -33,6 +33,17 @@ in ONE join):
 - `d0a535aea5`: `voicesBonds` line 106, the test's own expression read as a Boolean.
 - `bbccf42dfd`: the two pronoun lines (NAME FORMS C line 196, D line 74).
 - `removePerson` T1 is green on this tree (only T4's count is red): no moved name.
+- `83d110ca1d`, (c) THE GERMANIC-INSPIRED BLOCK: in `src/data/namingData.js` (germanic) ROWS-1b's 13 given names of other
+  peoples replaced, "Yohan" leaves, "Deutsch" to "Biber" (also in `nameFormPoolsGermanic.js`'s nicknames), the half "gate" to
+  "rode"; the row's marks "der Junge", "der Alte" (a man), "die Junge", "die Alte" (a woman) in `nameFormRows.js`, declared to
+  the reader in `nameForms.js` (the English marks stay read for a stored name). Its case: `tests/generators/people/
+  namesOwnLanguage.test.js`, red first, a plant (the reader's declaration taken out) red, taken out.
+- `e204d11c0e`, (c) THE LATIN-INSPIRED BLOCK: in `namingData.js` (latin) ROWS-1b's 18 first halves in Latin, "polis" and
+  "monte" leave, "Hadrian" leaves, "Tertullian" to "Tertullianus", 10 names replaced; the mark "Minor" (row and reader). Its
+  case in namesOwnLanguage, red first. `nameRowsLatin.test.js`'s mark pin re-aimed to "Minor" in the same commit.
+- AFTER THE GERMANIC BLOCK the held town-editor reds moved (the towns are Germanic): the chain now fails at
+  hamlet/forest/isolated add 19 (`name_taken`), T4's `stillListed` reads 11; personAttributeName as before. The counts sent to
+  the chair (13 of 14; 7) were of the tree before the block: a successor measures again on the tip before re-picking.
 - MEASURED AND SENT (B1): the 24-add chain passes on 14 of 14 shared towns on the combined copy, 13 of 14 here
   (town/riverside/road, add 13). Each test already runs all fourteen: the chair is asked how to re-pick. WAITS.
 - MEASURED AND SENT (B2): over 200 towns (seeds `names2-one-<n>`), in 22 a one-word name equals another living person's given
@@ -42,6 +53,8 @@ in ONE join):
 
 ## SIGNED BY THE SEAT, NAMES 2
 
+- `tests/generators/people/nameRowsLatin.test.js` lines 156, 169, 173, 203, 209, 223: the mark's pin ` the Younger` to ` Minor`;
+  the cause, the mark the order gives (ROWS-1 (iii)), a pin of a sentence re-aimed (COMMON point 3), in e204d11c0e.
 - `tests/domain/powerRenameWritesOnce.test.js` (b), dp-hamlet-0: "Hristina Lebedev" to "Ulita Alexeyeva", the same card; the
   cause, the Slavic-inspired block's draw (named by the chair, 02:09 UTC).
 - `tests/domain/voices/voicesBonds.test.js:106`: `fam && ...` to `Boolean(fam && ...)`; the cause, a one-word name (named by
@@ -62,7 +75,25 @@ Then, ONLY AS THE CHAIR RELEASES THE SEAT:
 5. DONE (bbccf42dfd). The pronoun line: in the NAME FORMS C and D lanes' STATE files (on this lane under
    `docs/chair/2026-12-13/nineteenth/`), two lines speak of the owner as "his" and "him": make them "their" and "them",
    a commit of its own.
-6. Then units (c) and (d) of the seating message: the RESUME PLAN (a) and (b) of NAMES 1 below.
+6. Units (c) and (d): the RESUME PLAN (a) and (b) of NAMES 1 below. DONE of (c): the Germanic and the Latin blocks (ROWS-1b
+   and their marks). THE BLOCKS STILL OWED, each its own commit with its case appended to `namesOwnLanguage.test.js`, red
+   first, then `sh scripts/gate-tail.sh npx vitest run` on every `tests/generators/people/name*.test.js` by name (182 green
+   at e204d11c0e) and the town-editor files when a Germanic list moves:
+   - THE SLAVIC MARKS: the East block "Molodoy" (a man), the South block none. The row's marks are one list for both blocks
+     today; `nameMaker.js :: rowOfTown` copies a block's forms, standings, alone and pools, not its marks: a block's own marks
+     need `marks: block.marks ?? row.marks` there (an allowed file). Then ROWS-1b's Slavic names and halves.
+   - THE BYNAMES THAT STAND AFTER THE GIVEN NAME WITH NO "the" (Norse "inn havi", "in hava", "skeggi"; Gaelic "Ruadh"; Welsh
+     "Goch"; Arabic "al-Araj"; Steppe "Sechen"): the reader (`nameParts.js`) reads a byname only after a declared particle,
+     and the rows' bynames all open with "the" for that reason (`nameFormPoolsNorse.js` says so). Norse "inn"/"in" can be
+     declared particles reading 'byname'; a byname of one word with no particle ("skeggi", "Ruadh", "Sechen", "al-Araj") needs
+     a declaration of its own (as `kin` is declared whole), or it reads as a family name at a later mention. A STOP to the
+     chair if that reader's change reaches beyond `src/data/people/`.
+   - SPELLING: OWNER-NAMES (what the owner saw) prints the Norse without accents and with "oe" for the ligature ("inn
+     austroeni"); the Norse row's names are written without accents today; the Celtic row keeps its accents. Each block
+     follows its row's own spelling; FOR STRIKING below.
+   - Then the Celtic split, a town's name from its own block, the Arabic space, the Irish spelling, the Steppe clans (a
+     second source each), the Maya block, the day names, the Greek "-idai", the rest of ROWS-1 (vi) and ROWS-1b, as NAMES 1's
+     plan (a) lists them.
 Every push: `git push origin HEAD:refs/heads/lane/names-1-2026-12-20`, the hook's end read through a file; no commit
 while it runs; tip to the chair in one line.
 
@@ -163,6 +194,9 @@ scratch and are lost; the rows carry every name's address and admitting line. Th
 
 ## FOR STRIKING
 
+- (NAMES 2) A block's spelling follows its row's own: the Norse without accents, "oe" for the ligature (as OWNER-NAMES
+  printed it); the Celtic and the Germanic with theirs.
+- (NAMES 2) The Germanic and the Latin English marks stay declared to the reader beside the new ones, so a stored name still reads.
 - The owner's "subcultures stay with subcultures" read so: the Zapotec-inspired block's day names in Zapotec, not Nahuatl.
 - Norse "the Stern" as "inn strangi": the bearer's gloss is "the strong".
 - "the Skald" given its Old Norse form though a trade; it may stay English.
