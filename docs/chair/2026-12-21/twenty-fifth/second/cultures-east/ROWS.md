@@ -19,9 +19,9 @@ sent to the second chair by message for ruling.
 
 | people | men | women | family or lineage | place halves (first, second) | house counterparts | titles | doubts held |
 |---|---|---|---|---|---|---|---|
-| the highland kingdom's people | 48 dated, 6 NOT DATED | 15 dated (12 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 4, 1 | 2 | 3 | Zamikael, Dabra; doubts sent |
+| the highland kingdom's people | 49 dated (Zamikael marked), 6 NOT DATED | 15 dated (12 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 4, 1 | 2 | 3 | none (ruled 05:19 UTC) |
 | the Nile kingdoms' people | 43 dated (3 of either sex) | 27 dated (3 of either sex) | none owed: the father's name | 0, 0 | 0 | 0 | the reading of separate texts; Kapopi |
-| the coast's towns | 4 NOT DATED (2 shared with the women) | 5 NOT DATED | none owed: the father's name | 2, 5 | 4 (3 BORROWED) | 0 | Swahili forms of Arabic names (held) |
+| the coast's towns | 4 NOT DATED (2 shared with the women), 4 OF ARABIC ORIGIN | 5 NOT DATED, 1 OF ARABIC ORIGIN | none owed: the father's name | 2, 5 | 4 (3 BORROWED) | 0 | none |
 
 AGAINST THE BAR (70 a sex) AND THE FLOOR (53 men, 30 women) OF THE 2026-12-14 SITTINGS: every list is short. Against the
 research's counted figures (highland 58 men and 31 women; Nile 9 and 14), the fall is the rulings': rows held FROM
@@ -153,12 +153,12 @@ project's persons' database answered only behind a browser check, which was not 
 | Haylu | the window | a bearer of 1784 (PE) and one undated (LA) |
 | Lewi, Kahsu, Fego, Aqbu, Kenfu, Baedu, Sayfu, Keflu, Habtu | 5 | in LA alone as persons (the other work shows a place or a compound) |
 | Gabra Madhen, Gabra Mikael, Gabra Giyorgis, Gabra Sadeq, Gabra Sellase, Walda Sellase, Walda Mikael, Walda Samuel, Walda Amlak, Walda Yohannes, Walda Iyasus, Takla Mikael, Takla Sellase, Kidana Maryam, Habta Mikael, Zena Gabreel, Marha Seyon, Kefla Hawaryat | 5 | SHOWN NOW, in LA alone (once FROM KNOWLEDGE): one source |
-| Zamikael | held | ordinary bearers in LA and SD, but a famous saint's name: a doubt sent |
+| Zamikael | ADMITTED (ruled 05:19 UTC) | ordinary bearers in LA ("the master Za-Mikael") and SD; a saint's name too: marked |
 | Tansea Madhen, Walatta Syon, Altas, Denqitu, Amlasu, Amata Sellase, Fere Krestos, Fere Masqal, Walatta Qalbac, Walatta Hawaryat | 5 | one work (or the second showing not read) |
 | Egzi Haraya, Sena Heywat, Fere Mikael, Walatta Wahed, Walatta Dawit | 5 | VS alone |
 | Mentewab, Yodit | 4 | a queen's own name, a queen of legend |
 | Del Mogasa | 4 | a church's and a queen's name |
-| Dabra | held | a first half in many towns (LA, VS, SD), but a monastery's word: a doubt sent |
+| Dabra | a faith's house (ruled 05:19 UTC) | the plain word serves |
 
 ## Family or lineage names
 
@@ -209,7 +209,7 @@ Every other office prints the plain word, as `TITLES.tsv`; a faith's office prin
 | Newaya Krestos, Newaya Maryam | men | 4 | kings' names (shown this sitting: Amda Seyon's successor) |
 | Qawstos, Habta Sellase, Tasfa Hiwat, Zena Yohannes | men | 5 | one source (R1); the second not shown (Walda Gabriel, Gabra Hiwat, Gabra Krestos, Mattewos, Endreyas: admitted by the opened sources) |
 | Yaqob | men | 5 and 4 | one source (a king's son); a king's name too (1597) |
-| Zamikael | men | 4 | one famous saint's own name, of the 5th century, another age |
+| Zamikael | men | 4 | left on one showing as a saint's name; ADMITTED by the opened sources and the ruling of 05:19 UTC (above) |
 | Gabra Giyorgis, Gabra Mikael, Gabra Madhin, Gabra Sellase, Gabra Yohannes, Gabra Hawaryat, Gabra Egziabher, Walda Mikael, Walda Iyasus, Walda Sellase, Walda Yohannes, Walda Hawaryat, Takla Sellase, Takla Mikael, Habta Giyorgis, Habta Mikael, Fiqra Maryam, Fiqra Iyasus, Fiqra Sellase, Tasfa Maryam, Hayla Maryam, Hayla Mikael, Hayla Krestos, Tsaga Krestos, Lisana Krestos, Kidana Maryam, Zayohannes, Petros | men | 6 | held FROM KNOWLEDGE on 2026-12-14 and not shown by a search (Walda Maryam, Takla Maryam, Takla Giyorgis, Takla Iyasus and Marqos admitted by the opened sources; others now in LA alone, below) |
 | Eleni, Romna Warq, Maryam Sena | women | 4 (the chair's ruling 3) | queens who ruled as regents |
 | Jan Mangasha | women | 4 (the chair's ruling 5) | a royal word in the name |
@@ -425,8 +425,7 @@ WHAT THE OPENED SOURCES SHOW (the finding that governs this people): every perso
 and some women, bears an Arabic name or a Swahili form of one (Ali, Salim, Abdallah, Shomari, Mbaraka, Hamisi, Fatuma),
 and the rulers of the Pate chronicle the same under the coast's titles. Krapf (under "jina") gives the people's own
 custom: a birth name, a circumcision name and a marriage name; the child named by the day of its birth. A name in
-Swahili itself is rare in every work. The Swahili forms of Arabic names are HELD (a doubt sent to the second chair: is a
-Swahili form, such as Shomari for Omari, the people's own?).
+Swahili itself is rare in every work. The Swahili forms of Arabic names are admitted by the second chair's ruling of 05:12 UTC, counted apart (below).
 
 THE RULE (Niese, section 12, and Krapf, unchanged in substance): one given name, then "son of" or "daughter of" and the
 father's name (in Swahili "bin", "binti", or "wa"; the joining words print in English).
@@ -449,6 +448,22 @@ father's name (in Swahili "bin", "binti", or "wa"; the joining words print in En
 | Pili | Swahili | Pili | as for the men | as for the men | NOT DATED |
 | Tatu | Swahili | Tatu | as for the men | as for the men | NOT DATED |
 | Mwajuma | Swahili | Mwajuma | the open dictionary (as before) | the study of Meru names (as before) | NOT DATED; a doubt stands (a borrowed day word) |
+
+## OF ARABIC ORIGIN: Swahili forms borne by people of the coast (the second chair's ruling, 05:12 UTC)
+
+A Swahili form of a name of Arabic origin, borne by people of the coast in two or more opened works, is the people's
+own; marked OF ARABIC ORIGIN and counted apart, the owner's to strike whole. The plain Arabic form still leaves.
+
+| name | list | the Swahili form | first source | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| Shomari | men | of Omar | Velten, Sitten und Gebraeuche (1903) and Prosa und Poesie (1907): "Mwalimu Mbaraka bin Shomari of Kondutschi" | Seidel (1900): "Jina langu mwalimu Mbaraka bin Shomari" | OF ARABIC ORIGIN |
+| Mbaraka | men | of Mubarak | as for Shomari (the same teacher) | as for Shomari | OF ARABIC ORIGIN |
+| Hamisi | men | of Khamis | Steere, Swahili Tales and Handbook: "Hamisi wa Kayi"; "Hamisi wa Tani" | Velten, Prosa und Poesie: "Hamisi bin Auwi of Ujiji" | OF ARABIC ORIGIN; a day name (Thursday) |
+| Abedi | men | of Abid | Niese (1902): "Mwenyi Kheiri bin Abedi", a witness | Velten, Prosa und Poesie: "Muhamadi bin Abedi of Kilwa" | OF ARABIC ORIGIN |
+| Fatuma | women | of Fatima | Niese (1902): "Mwana Fatuma binti Mwenyi Rashidi", in a letter | Velten, Prosa und Poesie: "Fatuma binti Sultani Shawaya" | OF ARABIC ORIGIN |
+
+Not taken on this reading: Nasiri (one coast bearer; the other is named an Arab), Adamu ("bin Adamu", a human being),
+Sultani (a ruler's word), Mchewa and Muhindi (a people's names), and every plain Arabic form (Ali, Salim, Juma, Isa).
 
 ## Family or lineage names
 
@@ -492,7 +507,7 @@ leaves; temples print the plain word, as ruled. BORROWED words are counted apart
 | Kisuse, Ngome | men | 5 | Krapf alone (his servant "Kisuse wa Ngome"); 'ngome' is a fort |
 | Sukari (Mwana Sukari binti Kae) | women | 5 | the Pate chronicle in Stigand alone |
 | Kayi | parent | 5 | "Hamisi wa Kayi", Steere's and Krapf's helper: the bearer's sex and the word not shown |
-| Shomari, Mbaraka, Hamisi, Abedi, Fatuma and the rest | both | another tongue (HELD) | Swahili forms of Arabic names, each borne in two or more works: held for the second chair's ruling |
+| Nasiri, Adamu, Sultani | men | the ruling of 05:12 UTC | see OF ARABIC ORIGIN above |
 | Ali, Salim, Abdallah, Hassan, Omar, Ahmed and the rest | men | another tongue | Arabic names |
 | Bwana Mkuu, Fumoluti, Fumobakari | men | 4 | rulers of the Pate chronicle |
 | Ghala, Bohari | houses | another tongue | storeroom (Arabic) and warehouse; a Swahili word ("utaa") serves |

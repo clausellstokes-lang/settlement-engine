@@ -16,8 +16,9 @@
 - CULTURES EAST 4, the coast redone with its sources OPENED (eleven works read whole; ROWS.md part 3, OWNER-PART.md coast): `baac526d0`.
 - The highland redone with its sources OPENED (charters, the monks' acts, three chronicles; 35 men, 3 women, 2 place halves added): `d7b124d6c`.
 - The Nile redone with the Warsaw database OPENED (281 names' attestations read; 43 men, 27 women): `6dc684b7d`.
-- STATE and RESUME PLAN brought current for CULTURES EAST 4: the commit that carries this line.
-- COUNTS NOW (dated / NOT DATED): highland men 48/6, women 15 (12 ROYAL KIN)/2; Nile men 43, women 27; coast men 0/4, women 0/5.
+- STATE and RESUME PLAN brought current for CULTURES EAST 4: `b0c92d57dc`.
+- The rulings of 05:12 and 05:19 UTC applied (coast OF ARABIC ORIGIN 4 men, 1 woman; Zamikael in; Dabra out); OWNER-PART whole: the commit that carries this line.
+- COUNTS NOW (dated / NOT DATED): highland men 49/6, women 15 (12 ROYAL KIN)/2; Nile men 43, women 27; coast men 0/4 and 4 OF ARABIC ORIGIN, women 0/5 and 1 OF ARABIC ORIGIN.
 
 ## RED AND WHY
 
@@ -56,11 +57,11 @@
 
 - none.
 
-## DOUBTS SENT (CULTURES EAST 4, held for the second chair)
+## DOUBTS SENT AND RULED
 
-- Coast: Swahili forms of Arabic names (Shomari, Mbaraka, Hamisi, Abedi, Fatuma); BORROWED house words (Soko, Baraza, Bandari).
-- Highland: Liber Axumae and the Vitae share an editor; Zamikael; Dabra; Gabra Krestos and Takla Giyorgis.
-- Nile: one database read as many witnesses (separate texts); Kapopi (ruled out at 05:01 UTC on a ground now cured).
+- Ruled 05:12 UTC: Swahili forms of Arabic names in (OF ARABIC ORIGIN, apart); borrowed house words stay, marked.
+- Ruled 05:19 UTC: two documents are two sources; Zamikael in, marked; Dabra out; marked names stand; no site check passed.
+- Open (sent with `6dc684b7d`): the Nile database read as separate texts; Kapopi; Ngonnen out as a title.
 
 ## RESUME PLAN
 
