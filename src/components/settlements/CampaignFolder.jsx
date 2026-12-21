@@ -36,6 +36,7 @@ import { regionalCountsForSave } from './helpers.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { formatDate } from '../gallery/galleryUtils.js';
 
 // Screen-reader-only clip (the hidden caption + column heads) and a zero-box
 // <th> style so the folder table carries accessible column semantics without
@@ -204,7 +205,7 @@ export function CampaignFolder({
 
   if (!active) {
     const retainedUntil = campaign.retentionExpiresAt
-      ? new Date(campaign.retentionExpiresAt).toLocaleDateString('en-US')
+      ? formatDate(campaign.retentionExpiresAt) // the site's day form (MEND 1 (F4))
       : null;
     return (
       <div style={{

@@ -4,10 +4,15 @@
  * message of 22:54 UTC on 2026-12-21). (F2) the link field's example prints its sign, not the sign's escape; (F3) the Library's
  * search finds a size by the word the shelf prints; (F4) a frozen campaign's date in the site's own form.
  */
-import { describe, expect, it } from 'vitest';
+import React from 'react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { applyLibraryFilters } from '../../src/components/library/LibraryToolbar.jsx';
+import { CampaignFolder } from '../../src/components/settlements/CampaignFolder.jsx';
+
+afterEach(cleanup);
 
 describe('(F2) a quoted JSX attribute prints no escape letter for letter', () => {
   it('no attribute of any component holds a backslash escape in its quotes', () => {
@@ -26,5 +31,12 @@ describe('(F3) the Library\'s search reads the size as it is printed', () => {
     expect(found('Thorpe')).toEqual(['a']);
     expect(found('thorp')).toEqual(['a']);
     expect(found('town')).toEqual(['b']);
+  });
+});
+
+describe('(F4) a frozen campaign\'s date', () => {
+  it('reads in the site\'s own form', () => {
+    render(<CampaignFolder campaign={{ id: 'c1', name: 'Zq Realm', accessState: 'inactive_plan', retentionExpiresAt: '2027-03-21T12:00:00Z' }} settlements={[]} canManageCampaigns />);
+    expect(screen.getByText('Frozen until 21 Mar 2027')).toBeTruthy();
   });
 });
