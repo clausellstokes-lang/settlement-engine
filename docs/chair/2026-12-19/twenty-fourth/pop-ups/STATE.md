@@ -14,10 +14,57 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
     a village made on /create, the phone's "Actions" fold opened. m3-old (`dd6e4167`) and m3-new (`acb00c67`, $3 whole):
     "Export dossier" pressed. m4-old (`dd6e4167`) and m4-new (`ff3f05f2`, the tip's code): the control focused (the phone
     has no hover). Each tree served by its own dev server (`--mode e2e`).
-- RESUME PLAN (POP-UPS 9): (1) fetch the lane; its tip carries this file. (2) (a) WHOLE. (3) NEXT (b): P1 per the chair's
-  ruling in POP-UPS 8's section, then the re-aim of `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4 in a commit
-  of its own; HELD. (4) Then (c) MONEY $2, $1, $5 as POP-UPS 8's resume plan point (4) gives, each with its pictures. (5)
-  Pictures: `git archive <sha> | tar -x` into a scratch folder, link node_modules, `npx vite --mode e2e --port <n>`.
+  - `8a80ed97` (b) UNIT (4) P1, HELD (named to the chair): a house's profile is a page in the tab's place. `primitives/
+    InstitutionCard.jsx` draws it (same derive, same audience, same h2 and line; no ground, dialog, frame or Close).
+    NEW `primitives/InstitutionPageHost.jsx` holds the Services tab, the Power tab and the dossier's search: the page is
+    drawn where the tab stood; the tab stays mounted under it, drawn for no eye. THE WAY BACK: "Back", the site's word
+    (`common.back`; the site's other way-back words: "Back to the Gallery", "Back to list", "Back to settlements", "Back to
+    Create"), handed to the bookmark (`useHandRailActions`), which lists it alone; where no bookmark stands the page draws
+    that one line. Mark to the page's h2; back to the name pressed. The trigger: no aria-haspopup, no aria-expanded,
+    `data-institution-link`. Where no host stands (no live caller), the page in the name's own place. NEW
+    `tests/ui/institutionPageInPlace.test.jsx` (3), red 3 of 3 on the base. Seen live (desk, a made draft, Power tab): the
+    page drawn, the bookmark's actions "Back" alone.
+  - `e87274be` P1's re-aims (below). `3ccad4a3` the figure (below).
+  - `1730350e` THE CHAIR'S NAMED RE-AIM, HELD: `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4 (below).
+- THE CASES THAT PIN WHAT A READER'S PAGE SHOWS (houseDescEyeClosed), before P1 and after, every audience the file
+  renders (players' page: the eye closed, at rest, open, the spared house): case 1 (the Institutions tab and the search:
+  no line under a closed eye) green, green; case 2 (a shown line printed) green, green; case 3 (closed eye: no line on a
+  house's profile) green on the base, red 2 of 4 with P1 alone, green after the re-aim; case 4 (at rest and open: the
+  identity one-liner) the same. Plant: the page's derive without its audience reds case 3; taken out.
+- THE TESTS RE-AIMED (P1; file: old; new):
+  - `tests/ui/institutionLink.test.jsx`: aria-haspopup "dialog"; none. The dialog (aria-modal, Close); the page (no
+    aria-modal, Back). The direct render's dialog; the page.
+  - `tests/ui/institutionLinkTabs.integration.test.jsx`: aria-haspopup "dialog", the dialog; none, the page; a link found
+    by aria-haspopup; by `data-institution-link`.
+  - `tests/components/servicesInstitutionCardNesting.test.jsx`: triggers by aria-haspopup, the dialog; by the mark, the page.
+  - `tests/components/institutionLinkBlockContainer.test.jsx`: triggers by the mark; the page for the dialog; Back for
+    Close; Escape dismissed the card; Escape leaves the page standing (its one way back is Back).
+  - `tests/ui/servicesBillProves.test.jsx`, `peopleRollProves`, `powerRegisterProves`, `institutionsRollProves`,
+    `tests/design/organicHousesTowns.test.jsx`: the house link found by aria-haspopup; by `data-institution-link`.
+    servicesBillProves (g): the live tab's card roundings above 0; 0 (no card drawn in the flow), anchored by its providers'
+    links drawn above 0.
+  - `tests/lint/dialogExit.walker.test.js` floor 22; 21 (figure, its own commit).
+  - `tests/security/houseDescEyeClosed.test.jsx` (the chair's named re-aim): the helper reads the page and presses Back;
+    `tally` asserts a page for every trigger pressed (equal, above zero); names "popover" to "profile page" in cases 3
+    and 4. BEYOND THE LETTER, NAMED TO THE CHAIR: `triggersIn` finds `button[data-institution-link]` (it found
+    aria-haspopup "dialog", gone with the pop-up).
+- RED ON THE BASE (`9d62aaf1`), NOT BY THIS LANE, the same after P1: `tests/security/houseDescReadCensus.test.js` (the
+  pinned total: 21 counted, 19 pinned; sent to the chair); dossierPhoneFloorAllViews (2); phoneChromeFloor.census (3);
+  peopleRollProves (1, the counter); upkeepVocation (1); deepCraftKillList (borderRadius, rgbaLiterals);
+  institutionLabelSeam.census (1); organicHousesTowns (2); vendorPdfLazy (2).
+- RUN GREEN BY NAME after P1: institutionPageInPlace, institutionLinkBlockContainer, servicesInstitutionCardNesting,
+  institutionLink, institutionLinkTabs.integration, dialogExit.walker, servicesBillProves, powerRegisterProves,
+  institutionsRollProves, uiA11yContract.walker, lucideTotality, houseNamesNewBatchC, houseNamesPrimitives,
+  institutionsInverted, townPagesConnections, dossierEntityLink, supplyLineWordSurfaces, houseDescReader.walker,
+  ruinFilterRoster.walker, institutionProfile, houseBacksHiddenTie, houseDescEyeClosed.
+- FOR STRIKING: OLD a house's name opened its profile on a dimmed ground, a framed card with a Close mark; NEW the
+  profile is a page in the tab's place on the tab's paper, "Back" its one action in the bookmark.
+- CHOICES NOT BUILT: Escape as a way back from the profile page (not ordered).
+- RESUME PLAN (POP-UPS 9): (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
+  (3) NEXT (c) MONEY $2, $1, $5 as POP-UPS 8's resume plan point (4) gives, each word for word in a commit holding it
+  alone, with m2, m1, m5 pictures (old on `dd6e4167`), its old place, new place and words to the chair as built. (4)
+  Pictures: `git archive <sha> | tar -x` into a scratch folder, link node_modules, `npx vite --mode e2e --port <n>`; a
+  premium mock account (`settlement_mock_auth`, as e2e/flow-d-export.spec.js); 390 by 844, scale 2.
 
 ## POP-UPS 8 (begun 13:22 UTC on 2026-12-21)
 
