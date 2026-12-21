@@ -112,6 +112,9 @@ describe('THE WELCOME FLOOR — the journey renders from stills, film absent', (
     expect(screen.queryAllByRole('button', { name: /^Read on/ })).toHaveLength(0);
     // The one middle ask that survived: it is launch-locked, so it renders as a
     // DISABLED button until purchases open — present, and deliberately inert.
-    expect(screen.getAllByRole('button', { name: new RegExp(named.realm) }).length).toBeGreaterThanOrEqual(1);
+    // RE-AIMED (FIX 1): a control carrying the launch pill is not drawn at all while the launch switch is off (the owner,
+    // 2026-12-18, "For now we can hide the purple buttons because that's for launch"; primitives/Button.jsx ::
+    // launchControlsShown). Was: at least one such button drawn, disabled.
+    expect(screen.queryAllByRole('button', { name: new RegExp(named.realm) })).toHaveLength(0);
   });
 });
