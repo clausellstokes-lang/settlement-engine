@@ -13,7 +13,7 @@
   },
   {
     "path": "src/components/OutputContainer.jsx",
-    "line": 992,
+    "line": 972,
     "category": "floatInterpolation",
     "snippet": "{displayProgress || 'Regenerating\\u2026'}"
   },
@@ -331,7 +331,7 @@
   },
   {
     "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 193,
+    "line": 231,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },
@@ -457,25 +457,25 @@
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 190,
+    "line": 179,
     "category": "floatInterpolation",
     "snippet": "{d.standing}"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 193,
+    "line": 182,
     "category": "floatInterpolation",
     "snippet": "`${d.name} adherent share ${d.share} percent`"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 193,
+    "line": 182,
     "category": "percentToken",
     "snippet": "`${d.name} adherent share ${d.share} percent`"
   },
   {
     "path": "src/components/settlement/FaithSection.jsx",
-    "line": 202,
+    "line": 191,
     "category": "percentToken",
     "snippet": "{unaffiliated}"
   },
