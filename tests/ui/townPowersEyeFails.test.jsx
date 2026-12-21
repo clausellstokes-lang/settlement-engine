@@ -1,7 +1,8 @@
 /** @vitest-environment jsdom */
 /**
- * THE SAVE OF A RENAME WHEN AN EYE'S WRITE FAILS PART WAY (RENAME 1, label S3): the page says nothing was saved, and that is so:
- * the row's hides stand as they stood before the press, on the server and in the library's row; the next press carries them all.
+ * THE SAVE OF A RENAME WHEN AN EYE'S WRITE FAILS PART WAY (RENAME 1, label S3; re-aimed to the record-first Save by the chair's named
+ * change): the record is written, the page says a hide is still owed, the library's row holds what the server holds; the next press
+ * carries them all.
  */
 import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -120,18 +121,18 @@ describe('the Save of a rename when an eye\'s write fails part way', () => {
     expect(shut(server.hides).length).toBe(4);
   });
 
-  test('the second eye failing: nothing was saved, the hides stand as before the press, here and on the server', async () => {
+  test('the second eye failing: the record is written, the hide is said to be owed, the library\'s row holds what the server holds', async () => {
     const { town, power, hides } = twoHides();
     seat(town, hides, hides);
     server.failEyeAt = 2;
     const container = draw();
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
-    await waitFor(() => expect(pageOf(container).querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
     await settle();
-    expect(kinds()).not.toContain('record');
-    expect(shut(server.hides)).toEqual(shut(hides));
-    expect(shut(row().gallery_member_overrides)).toEqual(shut(hides));
-    expect(useStore.getState()[TOWN_EDIT_KEY]?.steps?.length).toBe(1);
+    expect(kinds()).toContain('record');
+    expect(shut(server.hides)).toHaveLength(3);
+    expect(shut(row().gallery_member_overrides)).toEqual(shut(server.hides));
+    expect(useStore.getState()[TOWN_EDIT_KEY]).toBeNull();
   });
 
   test('the press after it carries both hides and writes the record', async () => {
@@ -140,11 +141,11 @@ describe('the Save of a rename when an eye\'s write fails part way', () => {
     server.failEyeAt = 2;
     const container = draw();
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
-    await waitFor(() => expect(pageOf(container).querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
     await settle();
     press(container);
-    await waitFor(() => expect(kinds()).toContain('record'));
-    expect(shut(server.hides).length).toBe(4);
+    await waitFor(() => expect(shut(server.hides).length).toBe(4));
+    expect(kinds().filter((k) => k === 'record')).toHaveLength(1);
     expect(shut(row().gallery_member_overrides)).toEqual(shut(server.hides));
   });
 });
