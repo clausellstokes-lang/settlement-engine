@@ -37,7 +37,25 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 ### S ("So remove the rumors and news section from share")
 - MEASURED on cc81b73e: nothing under src imports ShareToGallery.jsx (comments alone name it); CurateMode.jsx's screen is
   mounted only by ManageGallery.jsx, imported only by ShareToGallery.jsx. The curate screen is not live. No other live place.
-- IN HAND: src/hooks/useRumorLiftPress.js NEW (pickLift moved whole); tests/ui/rumorsTabLiftEye.test.jsx NEW (red first).
+- STOP at 18:58 UTC: tests/security/editTabsRumors.test.jsx (G-T1, the tab imports nothing of the kit) went red on the cure;
+  told to the chair; THE CHAIR RULED its named change (G-T1 for the Rumours tab: exactly one line of the kit; with a saved
+  row every face but the maker in Edit at a desk's width equals the tab with no kit; that face adds the eye rows alone).
+- 3a76d68bbd G-T1 re-aimed, HELD for READER 2: tests/helpers/editTabsNoMarks.jsx (import check: old no line naming the kit;
+  new exactly the lines `kitImport` names, none for every other tab) and tests/security/editTabsRumors.test.jsx (kitImport
+  and six saved-row cases ADDED). Red on today's code; three plants (a second kit import; the eye on a reader's face; the eye
+  at a phone's width) each red by name, taken out byte-identical. 13 of 13 green after the cure.
+- 70679dfcea THE CURE: MakerSharing.jsx draws no rumours group (its press gone); RumorsTab.jsx :: LiftEyes draws the curate
+  screen's Row and eye per liftable rumour on the maker's face, kit owner and editing, a saved row, not at a phone's width
+  (useIsMobile(601)); the press src/hooks/useRumorLiftPress.js (pickLift moved whole, L1c's order; a refused press draws
+  SHARING.changes and SHARING.updateFailed under the rows, existing words). tests/ui/rumorsTabLiftEye.test.jsx NEW: red on
+  the base 3 of 7, green 7. tests/lint/nameListColumns.walker.test.js: the walker's verdict for the new list site (card).
+- 72ac881f15 RE-AIMED tests/ui/makerSharingRumorLift.test.jsx: the group's case (old: the group "Rumours & News" with one
+  row a rumour; new: no group, no rumour row, no state words); six press cases mounted on the tab in Edit (old: on the
+  Sharing page), each check unchanged. 9 of 9.
+- Of the 39 files naming the changed files: green but the base's reds (proseNumerics, playerFilesAtRest (f), noClamp ARM 2b,
+  silentFamilyRenders, and on the base copy also red: soakProseRepetition, sectionLabelsBritish (the PDF), dossierPhoneFloorAllViews).
+- FOR STRIKING: in Edit the rumour's telling stands twice on the maker's tab (its entry, then its eye's row), as the order
+  gives "the same row". CHOICES NOT BUILT: the eye inside each rumour's entry.
 
 ## BUILT, BY SHA
 - aeab3b00 the lane opened, STATE
@@ -215,8 +233,8 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
    L1e: before every write of the overrides, read the row as it stands and keep the hides this page did not open; STOP, one
    line to the chair, if a road needs a server function. Then run tests/ui/dossierWordsHold alone, with time; write it here.
 3. U: DONE (2b71edcd62, re-aims 3c74cc8b3c).
-4. S: next. The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
+4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. Then R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. NEXT: R1 (ruled yes), then R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
