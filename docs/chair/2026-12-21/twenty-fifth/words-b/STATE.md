@@ -16,6 +16,9 @@ Updated: 2026-12-21 (UTC), after groups C and D.
 - The sameness census cured in the source (the chair's ruling): 59b9aef9. ViabilityTab.jsx FIRST_SURVEY_LABEL and pdf/sections/ViabilityAssessment.jsx read copy/sectionHelp.js FIRST_SURVEY_SENTENCE.
 - Group C, plain: c1cc8e11. Group C, held: 18b09d57 (sharing.js "set Hide all secrets to No.", yes "Yes", no "No"; shareSettings.js newLink "New link").
 - Group D, plain: 77370138. Group D, held: bd288079 (GalleryDetail.jsx "Sign in to like"; shareSettings.js "Shown in its Community tab.").
+- Merge of the combined copy at b81a15f6: 4f70ea78 (one file met: SettlementDossierHero.jsx, the join's colour and group B's words both kept).
+- The three security selectors re-aimed (the chair's rulings of 04:30 UTC): a11e2e19.
+- Group C, the two rows held for them ("Edit The settlement", "Discard and go back"): e06b54e4.
 
 ## ALREADY GONE
 - WizardOutputToolbar.jsx "Forge again", "Forging(ellipsis)", "The same settings, a new draft. The current draft is discarded.", "Start over", "Back to the start of Forge. The current draft is discarded.": `ForgeAgain`, `NewDraft` imported by nothing; left.
@@ -34,12 +37,6 @@ Updated: 2026-12-21 (UTC), after groups C and D.
 
 ## NOT FOUND
 - None.
-
-## WAITS FOR THE CHAIR (security pins)
-- OverviewTab.jsx quill "Edit The settlement": tests/security/editTabsOverview.test.jsx:110 selects it. Not built.
-- EditingPage.jsx and townPages.js "Discard and go back": tests/security/townPagesPersonOneDoor.test.jsx:157 finds it. Not built.
-- tests/security/editTabsOverview.test.jsx:111 "Hide Council vs Guild": red on the lane since 583ca2c8 (the conflict head's "vs" is its eye's spoken name). Ruling asked.
-- tests/components/aboutCurrent.test.jsx: the Guide's tab list (HowToUse.jsx, another lane's file) holds the old tab labels. Ruling asked.
 
 ## WAITS FOR THE TOWN LANE
 - townPages.js "This name is already used in {Town}. Pick another." and "{Power} cannot be renamed yet because of how its details are shared.": not on the base.
@@ -133,6 +130,7 @@ Updated: 2026-12-21 (UTC), after groups C and D.
 - Group C: tests/ui/townPagesAddingSearch, townPagesPersonQuill, townPagesAddingActions, e2e/town-adding-actions.spec.js, tests/components/institutionsInverted; held: shareSettingsWords, shareSettingsPanel, makerSharingFromBefore, makerSharingLive.
 - Group D: tests/ui/institutionLink, institutionLinkTabs.integration, tests/components/powerTabSupport (the button by "Go to {name}"); held: shareSettingsPanel, shareSettingsWords, makerSharingLive (the cut note), tests/design/galleryCountWords (the like's label).
 - The census cure: g5FirstSurveyCopy, g5FirstSurveyPdfTwins (the source pins to the import).
+- On b81a15f6 too: tests/lint/loadingNarrationRatchet.test.js (the silent boundaries, 37 of 36), tests/ui/powerTabSwitch.test.jsx (3: the "top" address).
 - On join 23 too: tests/components/phoneChromeFloor.census.test.js (2), tests/generators/upkeepVocation.test.jsx, tests/lint/institutionLabelSeam.census.test.js, tests/lint/proseNumerics.test.js (3), tests/security/houseDescReadCensus.test.js (the census's pinned total); tests/components/launchLock.upsells.test.jsx (Import (premium)); tests/ui/partyLinkView.test.jsx (the listed page's vote); presumedThings.walker's stale row for ChangeModeBar.jsx.
 - Group B list: magicMeasuresApart (1), tailDisplayCivicBatch2 (1), supplyLineWord (1), economyReadModelCoverage (1), presumedThings.walker (3), restoredSubsections (1: Coaching inn), lookPatternGuard (2), peopleRollProves (1), galleryCommentsTombstone (1: the kebab).
 - tests/lint/samenessCensus.walker.test.js: cured by 59b9aef9, green.
@@ -141,6 +139,6 @@ Updated: 2026-12-21 (UTC), after groups C and D.
 1. git fetch origin lane/words-b-2026-12-21 lane/fifth-join-2026-12-13; work on lane/words-b-2026-12-21.
 2. Read COMMON-TWENTY-FIFTH.md (record branch lane/chair-2026-11-08), the seating message's rules, and this file.
 3. Before a group: take the tip the chair names by a plain merge.
-4. Next: merge the join tip the chair names (Gallery files: the join's side whole, then B2's rows again on it if the join lacks them); the rulings on the three security pins and aboutCurrent. Groups A to D are built.
+4. Groups A to D are built and the chair's rulings are in. Next: whatever the chair sends; before it, merge the tip the chair names.
 5. Each group: plain rows in one commit, held rows in a second; name rows here by file and old words only.
 6. Run the tests that name the changed words; push by HEAD:refs/heads/lane/words-b-2026-12-21; one line to the chair.
