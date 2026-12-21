@@ -16,7 +16,7 @@
  * whom a house backs and never pushes a share. Pure: no draw, no store, no clock.
  */
 
-import { GOVERNMENT_FAMILY } from '../../data/cultureOfficeTitles.js';
+import { GOVERNMENT_FAMILY } from '../../data/governmentFamily.js';
 import { currentGovernmentName } from '../../data/governmentNameAliases.js';
 import {
   CRISIS_LEANS, PART_OWED, RULE_BY_GOVERNMENT_FAMILY, RULE_BY_NAME, RULING_KIND_BY_GOVERNMENT_FAMILY,
