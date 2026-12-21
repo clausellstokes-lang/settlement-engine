@@ -65,6 +65,10 @@ const backed = make();
 const backedCapture = criminalCaptureOf(backed);
 const backedAll = criminalBrakesOf(backed);
 sw.houses = [];
+// THE CHAIR'S NAMED CHANGE (READER 2's follow-up (ii) on step (v)): one town whose crisis carries a crime row of defence's
+// crisis table, so the case below bites on a crisis factor laid on crime.
+const CRISIS_SEED = 'c24-city-0';
+const crisisTown = json(generateSettlementPipeline({ settType: 'city', stressTypes: ['under_siege'] }, null, { seed: CRISIS_SEED, customContent: {} }));
 
 describe('R5: a reader\'s order score and safety word do not move with a lawful house\'s share to the criminal power', () => {
   it('anchored: the town has a criminal power off the seat, and the maker\'s figure moves with the backing', () => {
@@ -84,7 +88,9 @@ describe('R5: a reader\'s order score and safety word do not move with a lawful 
   });
 
   it('the order score a reader is served is order after crime by the criminal houses\' own part', () => {
-    for (const town of [born, backed]) {
+    expect((crisisTown.stress ? [crisisTown.stress].flat() : []).map((/** @type {any} */ x) => x?.type), 'anchored: the crisis town is under a siege').toContain('under_siege');
+    expect(criminalBrakesOf(crisisTown, { part: 'own' }).crime, 'anchored: the crisis town reads crime').toBeGreaterThan(0);
+    for (const town of [born, backed, crisisTown]) {
       const own = criminalBrakesOf(town, { part: 'own' });
       // RE-AIMED (CRIME 5, the chair's named order in SEAT-CRIME-5 (a), step (v)): crimeIn loses the crisis factor.
       const crime = own.crime;
