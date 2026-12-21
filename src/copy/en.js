@@ -345,7 +345,7 @@ export const en = Object.freeze({
       // what to do, with no blame. Formal register, no contractions (auth copy).
       // The catch sites keep `e.message || t(...)` so an upstream lib message
       // still wins; only these literals moved off the handler.
-      passwordTooShort: 'Your password must be at least six characters.',
+      passwordTooShort: 'Your password must be at least eight characters.',
       emailMayExist:    'That email may already have an account. Sign in, or reset your password.',
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password.',
@@ -1158,7 +1158,7 @@ export const en = Object.freeze({
     buybackStartFail:    'The buyback did not start. Try again.',
     buybackFail:         'The buyback did not finish. Try again.',
     pwEnterBoth:         'Enter your current and new password.',
-    pwTooShort:          'Your new password must be at least 8 characters.',
+    pwTooShort:          'Your password must be at least eight characters.',
     pwMismatch:          'The new passwords do not match.',
     cropPrepFail:        'Could not prepare the image for cropping.',
     cropExportFail:      'Could not export the cropped image. The source may not allow cross-origin use.',
