@@ -1,4 +1,4 @@
-# NAMES WIRE: STATE (NAMES WIRE 2 holds this lane since 20:30 UTC on 2026-12-21; NAME POOLS 2 before)
+# NAMES WIRE: STATE (NAMES WIRE 3 holds this lane since 22:28 UTC on 2026-12-21; NAMES WIRE 2 held this lane since 20:30 UTC on 2026-12-21; NAME POOLS 2 before)
 
 Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (the chair's wiring order of about 16:50 UTC, 2026-12-21). WIRE.md and wire/ copied from lane/name-pools-2026-12-21 at 2288a7de.
 
@@ -136,11 +136,22 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - Gwyn (a Welsh man) is also the Welsh epithet Gwyn ('the Fair'): 'Gwyn Gwyn' can be drawn. Wired letter for letter as the owner saw it.
 - Yves stays in NAMING_DATA.celtic.maleNames (not drawn by the Celtic row, which has its own givens): unchanged.
 
+## NAMES WIRE 3 (from a24cac89, its order SEAT-NAMES-WIRE-3.txt)
+
+- (a) BUILT: 102b3c1a, 59 of the 60 Greek kindreds back in the pool's "-idai" (rule: the founder's own stem; -ias to -iadai; -phon to -phontidai); namesWired.written.json holds each row as shown and as written. OUT: Euthydemidai, a real kindred's (the test's own list; the other 59 compared with it in both spellings).
+- ae144eb0, ebd10d40: 'inn farmadr', 'inn lutandi', 'inn hjaltlendingr' back without the sign.
+- No other (iv) row was held out only for being printed in English.
+- FOUND STILL RED at a24cac89 in namesOwnLanguage and cured as kind (iv), HELD OUT, FOR THE OWNER: NORSE_BYNAMES 'inn Englandsfari', 'inn Hlymreksfari', 'inn Skald' (a capital; the list's form is lower case); CELTIC_EPITHETS Og (the Irish mark 'the Young', as 'inn ungi' is; 53161c2a). Proposed smallest: the three Norse rows back in lower case.
+- (b) THE COUNT, fifteen towns a culture (three each of thorp to city): cards whose trade form takes nothing: Arabic 250 of 299 (weight spread over every form: LOST); Germanic 165 of 308, Celtic 200 of 256, Slavic 214 of 302 (to the inherited trade by their tables), Slavic South 12 and South Asian 173 of 287 (to the father): none lost. Norse, Greek, Latin, Steppe, Mesoamerican, East Asian: no such form. CURED 520f4fa0, the Arabic row alone.
+- (d) CURED 511c5f69: the form drawn first, then a given name that can bear it (CELTIC_POOLS.kindredGivens). The high's great kindred 0.199 to 0.25. The same cure moved with it: the kindred 0.29 to 0.37 (design 35 beside the freed weight), the craft kindred, and the NOBLE's house 0.75 to 1 (its table is house alone; no noble is now Welsh-named).
+- Every culture's form shares compared with edfe8a0b: also moved, not cured: one name alone, Greek and South Asian countryfolk 0.34 to 0.45 (toward the design's half: fewer names of the grown lists are guarded); the Arabic nickname by its own count rule.
+- (f) TRACED: the test's TAGS list held the four old traits alone; re-aimed by the ten wired.
+- CAUSE OF THE STEPPE TIMEOUTS CURED ea67238c: the maker formed every town compound for every name; no name moves; the three raised timeouts are back at the default (7512d212).
+- RE-AIMED: 6ce06975 nameRowsGreek kindreds 20 to 79; 14e25b24 namesOwnLanguage Greek kindreds 20 to 79; f9588738 namesOwnLanguage Norse bynames 134 to 133, origins 14 to 15, Celtic epithets seen 12 to 38 and 12 to 23, Steppe traits seen 4 to 14; 7042d906 nameRowsNorse origins 14 to 15; 50e163e8 nameRowsSteppe tags 4 to 14; 379446d8 nameRowsCeltic GREAT 8 to 32; each by exactly the rows. nameRowsArabic 'a nickname is borne once' (the chair's word of 22:48 UTC, a consequence of the owner's order that every pool grow to four times): n/100 to min(n, 10)/100 (city) and min(n, 15)/100 (thorp), father 0.34 to 0.40 to 0.27 to 0.33: the old figures assumed the pool of 3, below the cap; planted: the cap out of the maker reds it (0.121 against 0.112).
+- DRAWN NAMES MOVED (for the one re-record at the end): every culture whose list grew; since a24cac89, Arabic (the freed weight), Celtic (the form first), Greek nobles, Norse bynames and origins.
+
 ## RESUME PLAN
 
-1. Fetch lane/names-wire-2026-12-21; read SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08 (the order), then this file. NAMES WIRE 2 closed at its context line at about 22:35 UTC on 2026-12-21.
-2. DONE: unit (0) the Welsh list; kinds (i), (ii), (iii), (iv); the chair's rulings 1 and the four timeouts.
-3. NEXT, IN ORDER: (a) the chair's ruling of 22:15 UTC on the Greek kindreds and the stray signs (above), a commit a list, re-aims each a commit; (b) the freed-weight seam (the chair's ruling 2, above under 21:2x): first count which cards in every culture lose freed weight, then cure at the seam, red first (nameRowsArabic 'a nickname is borne once' 0.1416 to below 0.132), a commit of its own; (c) (v) the 13 files of drawn names pinned by seed (listed under THE NAMED RUN); (d) (vi) the Celtic great kindred share (0.047, design 0.2 to 0.3), same seam family; (e) (vii) namesOffered alone; (f) (viii) the named run over the 153 files on the tip against edfe8a0b.
-4. Known still red, not yet traced: nameRowsSteppe 'one name and a tag in plain English' (a Middle Mongol trait without 'the', against namesOwnLanguage's rule): name to the chair in (viii) if red on the tip and green on the base.
-5. Run tests one file at a time, read logs from files; heavy files (nameParts about 8 min, namesOwnLanguage about 3 min) in the background.
-6. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
+1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (d), (f) are done (above).
+2. NEXT: (c) the drawn names pinned by seed, after every maker change, each moved to the new drawn name of its line; (e) namesOffered alone; (g) the named run over the list, tip against edfe8a0b; then the one line to the chair with three towns' names old beside new.
+3. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
