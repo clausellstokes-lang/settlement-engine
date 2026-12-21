@@ -45,6 +45,9 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
   ANYONE function (no earlier case reds on it); the public revoke dropped from a signed-in-only function; an unknown class.
   RED ON TODAY'S BASE, NOTHING CHANGED: the USER case (58 rows a visitor can execute) and the TRIGGER case (13 rows open to
   both roles); the rows are reported to the chair by name, by message only. 58 of 60 cases green; every other class green.
+- 2cc1fea50a (7) HELD for READER 1, by the chair's ruling on (7): USER's visitor set pinned by count and digest (may shrink,
+  never grow); TRIGGER held by its return type and a direct call raising as either role; the rest as built. 62 of 62 whole;
+  plant 1 reds the pinned set, restored. The base reds above are answered by this ruling.
 - d51e178f8e (e3) RE-AIM: A8 factionRename.js src importers 5 -> 8 (unmasked by the line above): the town editor's three
   doors, townEdit/personAttribute.js 12cd8b0fd8, townEdit/powerRename.js 9899eb4f0a, townEdit/backsFeed.js 58226d5cde; none
   reads a NON_CASCADED surface. A8 green alone (run -t A8 on this lane).
