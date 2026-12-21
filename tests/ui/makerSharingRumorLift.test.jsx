@@ -184,6 +184,17 @@ describe('the lift on the Sharing page', () => {
     expect(held.overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
   }, 90_000);
+  // READER 2 (b): On never takes the rumours back in the overrides without the save that composes the stamp again
+  test('"Hide all secrets" On with rumours shown and no record handed: nothing is written, the error line shows, nothing pressed', async () => {
+    const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    held.overrides = lifted;
+    render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={null} auth={ME} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'On' }));
+    expect(await screen.findByRole('alert', {}, { timeout: 10_000 })).toBeTruthy();
+    expect(sent.filter((x) => x.write === 'settlements')).toEqual([]);
+    expect(held.overrides).toBe(lifted);
+    expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
+  }, 60_000);
   test('a record with no liftable rumour draws no such group', async () => {
     render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={{ name: 'Zq Town', npcs: [] }} auth={ME} />);
     await new Promise((r) => setTimeout(r, 50));

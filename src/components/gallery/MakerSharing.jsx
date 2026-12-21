@@ -186,8 +186,10 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     // R in L1c's order (the chair's ruling, R1): Yes that takes shown rumours back SAVES FIRST, its stamp composed from the next
     // overrides; then the switch's one update of the row; then the press where the town is shared. A save refused writes
     // nothing: the switch still draws No, and its error line stands.
-    const takesBack = yes && overridesGo && liftedRumorIdsOf(overrides).size > 0 && !!settlement;
+    const takesBack = yes && overridesGo && liftedRumorIdsOf(overrides).size > 0;
     try {
+      // READER 2 (b): with no record to save, the rumours are never taken back in the overrides alone; nothing is written
+      if (takesBack && !settlement) throw new Error('no record to save');
       if (takesBack) await savesService.update(saveId, { settlement, memberOverrides: next });
       const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: next } : { shareDm: !yes });
       try {
