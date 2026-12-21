@@ -26,26 +26,30 @@ describe('publicIdentityOf — the single consent switch', () => {
     })).toEqual({ displayName: 'QuietCartographer418', imageUrl: MASTER, optedIn: true });
   });
 
-  test('consent OFF blanks BOTH halves — never a name without an image, never the reverse', () => {
+  test('the switch OFF yields the pair, exactly as with it on', () => {
+    // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: the old switch gates nothing; the public
+    // name alone, never another name; a blank public name shows nothing)
     const identity = publicIdentityOf({
       external_name: 'QuietCartographer418',
       avatar_url: MASTER,
       public_identity_opt_in: false,
     });
-    expect(identity).toEqual({ displayName: '', imageUrl: '', optedIn: false });
+    expect(identity).toEqual({ displayName: 'QuietCartographer418', imageUrl: MASTER, optedIn: true });
   });
 
-  test('FAILS CLOSED: an absent opt-in column reads as NOT opted in', () => {
-    // The column ships dark. Until the migration deploys, every row lacks it —
-    // and the safe reading of a missing consent is silence, not exposure.
+  test('an absent switch column yields the pair', () => {
+    // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: the old switch gates nothing; the public
+    // name alone, never another name; a blank public name shows nothing)
     expect(publicIdentityOf({ external_name: 'Anon', avatar_url: MASTER }))
-      .toEqual({ displayName: '', imageUrl: '', optedIn: false });
+      .toEqual({ displayName: 'Anon', imageUrl: MASTER, optedIn: true });
   });
 
-  test('a truthy-but-not-true consent value does not open the gate', () => {
-    for (const value of ['true', 1, {}, 'yes']) {
-      expect(publicIdentityOf({ external_name: 'A', public_identity_opt_in: value }).optedIn)
-        .toBe(false);
+  test('no value of the switch changes the identity', () => {
+    // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: the old switch gates nothing; the public
+    // name alone, never another name; a blank public name shows nothing)
+    for (const value of ['true', 1, {}, 'yes', false, null, true]) {
+      expect(publicIdentityOf({ external_name: 'A', public_identity_opt_in: value }))
+        .toEqual({ displayName: 'A', imageUrl: '', optedIn: true });
     }
   });
 
@@ -75,10 +79,12 @@ describe('publicIdentityOf — spelling drift and precedence', () => {
     }).displayName).toBe('PublicHandle');
   });
 
-  test('display_name is used only when external_name is absent (legacy rows)', () => {
-    expect(publicIdentityOf({
-      display_name: 'Legacy', public_identity_opt_in: true,
-    }).displayName).toBe('Legacy');
+  test('display_name is never used: with no public name the identity is blank, name and picture', () => {
+    // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: the old switch gates nothing; the public
+    // name alone, never another name; a blank public name shows nothing)
+    for (const row of [{ display_name: 'Legacy', avatar_url: MASTER, public_identity_opt_in: true }, { external_name: '  ', display_name: 'Ashen_Quill', avatar_url: MASTER }]) {
+      expect(publicIdentityOf(row)).toEqual({ displayName: '', imageUrl: '', optedIn: false });
+    }
   });
 
   test('a non-http(s) avatar URL is refused, leaving the letter fallback', () => {
