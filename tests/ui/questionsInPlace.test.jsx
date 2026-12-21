@@ -6,7 +6,8 @@
  * chair's file: the line pressed becomes the question in its place, with its two answers). For each question: no layer stands
  * above the page (no dialog, nothing modal), the question stands where the pressed line stood, its words and its two answers
  * are the ones it had, letter for letter, each answer does what it did, and the keyboard reaches it as before (the writing mark
- * on its first answer, Escape answers as its first answer does, the mark back on the line after).
+ * on its first answer, Escape answers as its first answer does; after that answer the mark goes back to where the person was if
+ * that still stands, else to the line that raised it, the chair's ruling R1).
  */
 import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -210,6 +211,118 @@ describe('the cures of the chair\'s second read (1 to 4)', () => {
     await act(async () => { rerender(draw({ id: 'town-b', name: 'Ashford', aiData: {} })); });
     expect(question(), 'not asked on the second town').toBeNull();
     expect(h.onRegenerateAi).not.toHaveBeenCalled();
+  });
+});
+
+/**
+ * THE PINS OWED FROM THE SECOND READING OF THE PUSHED CURES (the twenty-fifth chair's seating of POP-UPS 3, unit (a)), on the
+ * real editing page inside the real bookmark:
+ *   ROW:    cure 1's row half: the docked row with its "Actions" menu shut, then a held move: the menu opens and the question
+ *           takes the mark;
+ *   MOUNT:  cure 2's mounted check on the app's own road: a save in flight, "Discard and go back" closes the page, a fresh page
+ *           opens for the next part, the first save settles late: nothing closes the new page;
+ *   KEEP:   cure 8: "Keep editing" gives the mark back to the field that held it;
+ *   TWICE:  two Backs in a row, then "Keep editing": the mark back in the field, not on the Cancel line.
+ */
+describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
+  const QUARREL = 'card:event:event.the-toll-quarrel';
+  let hold = { kit: null };
+  async function openFlood(saveEdits) {
+    const { EditKitContext } = await import('../../src/components/editKit/EditKitContext.jsx');
+    const { useEditKitState } = await import('../../src/components/editKit/editKitState.js');
+    const { default: EditingPage } = await import('../../src/components/editKit/EditingPage.jsx');
+    const { HistoryTab } = await import('../../src/components/new/tabs/HistoryTab.jsx');
+    const { editKitTown } = await import('../fixtures/editKitTown.js');
+    function Harness() {
+      const record = React.useMemo(() => editKitTown(), []);
+      const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits: [], record,
+        saveEdits: saveEdits || vi.fn(async (_id, part, entries) => entries.map((e) => ({ part, ...e }))), updateSavedSettlement: vi.fn() });
+      React.useEffect(() => { if (!kit.editing) kit.toggleEditing(); }, [kit]);
+      hold.kit = kit;
+      return (
+        <EditKitContext.Provider value={kit}>
+          <DossierRail name="History" settlement={record} visit={{ acts: [], few: true }}>
+            {kit.openAddress ? <EditingPage address={kit.openAddress} /> : <HistoryTab settlement={record} narrativeNote={null} />}
+          </DossierRail>
+        </EditKitContext.Provider>
+      );
+    }
+    await mount(<Harness />);
+    await act(async () => { fireEvent.click(screen.getByLabelText('Edit The Long Flood')); });
+    const field = (name) => screen.getByRole('textbox', { name });
+    await act(async () => { const el = field('Description'); el.innerHTML = 'A month of water.'; fireEvent.input(el); });
+    return { field };
+  }
+  const back = async () => { await act(async () => { window.dispatchEvent(new PopStateEvent('popstate', { state: null })); await new Promise((r) => setTimeout(r, 30)); }); };
+  const press = async (el) => { await act(async () => { fireEvent.click(el); await new Promise((r) => setTimeout(r, 30)); }); };
+  let sheet = null;
+  afterEach(() => { sheet?.remove(); sheet = null; window.history.replaceState(null, '', '/'); hold = { kit: null }; });
+
+  test('ROW: the docked row\'s menu shut, a held move opens it and the question takes the mark', async () => {
+    sheet = document.createElement('style');
+    sheet.textContent = '.lk-dr { display: none; }'; // the box does not stand: the docked row is the page's actions (below 80rem)
+    document.head.appendChild(sheet);
+    const { field } = await openFlood();
+    const menu = document.querySelector('details.lk-dr-row__more');
+    expect(menu, 'the docked row\'s "Actions"').toBeTruthy();
+    expect(menu.open, 'the menu shut').toBe(false);
+    field('Description').focus();
+    await back();
+    expect(menu.open, 'the held move opened the menu').toBe(true);
+    const q = document.querySelector('.lk-dr-row__menu [data-question]');
+    expect(q, 'the question in the row\'s menu').toBeTruthy();
+    expect(document.activeElement, 'the mark on its first answer').toBe(within(q).getByRole('button', { name: 'Keep editing' }));
+  });
+
+  test('MOUNT: a page discarded while its save runs, a fresh page for the next part: the late save closes nothing', async () => {
+    let finish;
+    await openFlood(vi.fn(() => new Promise((r) => { finish = r; })));
+    await act(async () => { fireEvent.click(within(rail()).getByRole('button', { name: 'Save' })); });
+    await back();
+    await press(within(rail()).getByRole('button', { name: 'Discard and go back' }));
+    expect(hold.kit.openAddress, 'the page closed').toBeFalsy();
+    await act(async () => { hold.kit.openPart(QUARREL); });
+    expect(document.querySelector(`[data-edit-kit-page="${QUARREL}"]`), 'a fresh page on the next part').toBeTruthy();
+    await act(async () => { finish([]); await new Promise((r) => setTimeout(r, 30)); });
+    expect(hold.kit.openAddress, 'the first save, settling late, leaves the new page standing').toBe(QUARREL);
+    expect(document.querySelector(`[data-edit-kit-page="${QUARREL}"]`)).toBeTruthy();
+  });
+
+  test('KEEP: "Keep editing" gives the mark back to the field that held it', async () => {
+    const { field } = await openFlood();
+    field('Description').focus();
+    await back();
+    expect(document.activeElement?.textContent).toBe('Keep editing');
+    await press(document.activeElement);
+    expect(rail().querySelector('[data-question]'), 'the question answered').toBeNull();
+    expect(document.activeElement, 'the mark back in the field').toBe(field('Description'));
+  });
+
+  test('11: Back with a change asks "Leave this edit?" in place; Escape answers "Keep editing"; the mark back in the field', async () => {
+    const { field } = await openFlood();
+    field('Description').focus();
+    await back();
+    noLayer();
+    const q = rail().querySelector('[data-question]');
+    expect(q, 'Back asks in the Cancel line\'s place').toBeTruthy();
+    expect(q.closest('li')?.querySelector('#ek-page-cancel'), 'the Cancel line gave its place').toBeNull();
+    expect(words(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard and go back');
+    expect(document.activeElement?.textContent).toBe('Keep editing');
+    await act(async () => { fireEvent.keyDown(document.activeElement, { key: 'Escape' }); await new Promise((r) => setTimeout(r, 30)); });
+    expect(rail().querySelector('[data-question]'), 'Escape answered it').toBeNull();
+    expect(document.querySelector('[data-edit-kit-page]'), 'the page stands: Escape kept editing').toBeTruthy();
+    expect(within(rail()).getByRole('button', { name: 'Cancel' }), 'the Cancel line back').toBeTruthy();
+    expect(document.activeElement, 'the mark back in the field').toBe(field('Description'));
+  });
+
+  test('TWICE: two Backs in a row, then "Keep editing": the mark back in the field, not on the line', async () => {
+    const { field } = await openFlood();
+    field('Description').focus();
+    await back();
+    await back();
+    expect(document.activeElement?.textContent).toBe('Keep editing');
+    await press(document.activeElement);
+    expect(document.activeElement, 'the mark back in the field').toBe(field('Description'));
   });
 });
 

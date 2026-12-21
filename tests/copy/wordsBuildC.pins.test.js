@@ -47,7 +47,9 @@ export const ROWS = [
   ['RULED-7', 'N8', 'src/components/settlements/DestroySettlementControl.jsx', 'The dossier stays in your library', '{expected} stays in your Library, marked destroyed.'],
   ['RULED-7', 'H1', 'src/components/SettlementsPanel.jsx', 'Reopen a town or export a dossier for the table.', null],
   ['RULED-7', 'H3', 'src/components/settlements/SaveQuotaMeter.jsx', '>· at cap</strong>', '` saved settlement${left === 1 ? \'\' : \'s\'} on ${plan}.`'],
-  ['RULED-7', 'T2', 'src/components/library/LibraryToolbar.jsx', '+ NPCs + powers…', 'Search this Library: ${example}'],
+  // RE-AIMED (JOIN 23, the chair; the approved row of the Library's search field): the field reads "Search this Library: {example}";
+  // the ruled words of before, ", NPCs and powers", are held absent.
+  ['RULED-7', 'T2', 'src/components/library/LibraryToolbar.jsx', ', NPCs and powers', 'Search this Library: ${example}'],
   // ^ re-aimed by FIXES 8 (L): the Library's field now says "Search your N settlements, NPCs and powers, e.g. <name>",
   ['RULED-7', 'T5', 'src/components/library/LibraryToolbar.jsx', "label: 'Tier'", "tier:   { label: 'Size',"],
   ['RULED-7', 'T11', 'src/components/library/LibraryToolbar.jsx', '` · ${activeFilterCount} filter', '`, ${activeFilterCount} filter'],
@@ -57,7 +59,9 @@ export const ROWS = [
   ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
-  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', '>No campaigns yet</div>', '>No campaigns yet. Create one with New campaign.</div>'],
+  // RE-AIMED (JOIN 23, the chair; the approved row of the bulk bar's campaign menu with none): the line's new words stand,
+  // the ruled words of before are held absent.
+  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with New campaign.</div>'],
   ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'That export could not be created. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="the full record, for the DM"'],
