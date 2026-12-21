@@ -48,14 +48,42 @@ Marginalia (samples only).
 
 ## BUILT, by sha
 
-- (none yet)
+- `dab2de96e7` the census.
+- `69aaa81c90` F1 War DM truth opened; the kit's open form `Unfolded` (Devices.jsx) and its sheet (organicDevices.css).
 
-## RED ON THE BASE, before any change
+## HELD (a STOP named to the chair)
 
-- (to be taken by name per file touched)
+- F5 People: built at `3b0eaceea9`, taken out at `d40b03e105` (a revert), kept whole in `held/F5-people.patch`.
+  `tests/security/cardFocusReadsThePage.test.jsx` (existing) goes red, 4 cases: it reads an opened card as
+  `[id=<anchor>] > details[open]` (lines 119, 149) and an opened power row as `details[open] > summary[aria-label=...]`
+  (lines 120, 150; F10 will meet these). Green on the base. Proposed: the opened card read as `> .lk-fold--open`.
+  Its own re-aims, once ordered (red under F5, fewer or none on the base): `tests/components/npcLifecycleControls.test.jsx`
+  (4 red, 1 on base), `tests/components/npcRowLockToggle.test.jsx` (1, 0 on base), `tests/ui/peopleRollProves.test.jsx`
+  (3, 1 on base), `tests/ui/dossierWordsHold.test.jsx` (1).
+
+- F2 to F4 Relationships: `tests/security/cardFocusReadsThePage.test.jsx` (existing) goes red: its search helper waits
+  for `[aria-expanded]` in the results, which only a tie's press gave. Proposed: re-aim that wait to `.lk-entry`. The
+  unit is kept whole in `held/F2-F4-relationships.patch` (apply with `git apply`); its own re-aims, once ordered:
+  `tests/ui/relationshipsLookMount.test.jsx` (3) and `tests/ui/neighbourMirrorLine.test.js` (1).
+
+## RED ON THE BASE, before any change (run in a worktree at the base)
+
+- `tests/components/npcLifecycleControls.test.jsx` 1; `tests/components/silentFamilyRenders.test.jsx` 1;
+  `tests/components/phoneChromeFloor.census.test.js` 2; `tests/ui/peopleRollProves.test.jsx` 1 (g, the counter).
+
+## PHONE LENGTH (People tab, 390 wide, whole page, maker's face; folded = the base, Join 27; open = F5)
+
+- City, seed `look-city`, 63 people: folded 7173 px (8.5 screens of 844); open 22642 px (26.8 screens). 3.2 times.
+- Town, seed `look-town`, 16 people: folded 2142 px (2.5 screens); open 6224 px (7.4 screens). 2.9 times.
+- What takes the room in an open entry: the trait lines (flaw, temperament, a tie by kind), each tie held to them on a
+  line of its own ("X holds a tie to them: ..."), wants, how they deal, and the secret; the lead and arrival line are
+  what the folded page showed.
+- Pictures: `pictures/people-390-{city-look-city,town-look-town}-{folded,open}.png`, taken from a scratch mount of the
+  tab (never committed) on a seeded town.
 
 ## QUESTIONS
 
+- Q2 F5 and F10 under `tests/security/cardFocusReadsThePage.test.jsx`: see HELD.
 - Q1 TownAddingPage's per-choice folds: proposed smallest answer, left (a page of choices, not the settlement's page).
 
 ## NOT FOUND
@@ -66,9 +94,16 @@ Marginalia (samples only).
 
 ## TESTS RE-AIMED
 
+- `1cf1652b54` `tests/ui/warLookMount.test.jsx:118`: old `details.lk-fold [data-testid="war-unit-truth"]`, new
+  `.lk-fold.lk-fold--open:not(details) [data-testid="war-unit-truth"]`; cause F1.
+
 ## RESUME PLAN
 
+0. Chair ruled the F2 to F4 stop (21:2x UTC): commit the re-aim of that case's `searched` wait (`[aria-expanded]` to
+   `.lk-entry`) alone, then a plant (reader search results made to depend on the store) that must red the three
+   reader cases, taken out, written here; then `git apply held/F2-F4-relationships.patch` as its own commit; one line to
+   the chair. NOT YET DONE.
 1. `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`; `npm ci`.
-2. Open F1 to F12 in order, a commit a tab, via the kit's open form in `src/components/organic/Devices.jsx`.
+2. Open F6 to F12 in order (F5 held), a commit a tab, via the kit's open form in `src/components/organic/Devices.jsx`.
 3. Re-aim each pinning test in a commit of its own; list under TESTS RE-AIMED.
 4. Pictures old beside new, phone 390 then desk 1280, into `pictures/`; then one line to the chair with the tip.
