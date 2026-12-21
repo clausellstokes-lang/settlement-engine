@@ -2,7 +2,7 @@
 
 Seat: FIX 1, seated by the twenty-fifth chair (SEAT-FIX-1.txt on the record branch). Base: lane/fifth-join-2026-12-13
 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27). Order: the record's lists to fix afterwards (AB-5 point 15 with
-the lists it names, AB-6 point 8). Updated 14:24 UTC on 2026-12-21.
+the lists it names, AB-6 point 8). Updated 14:33 UTC on 2026-12-21.
 
 ## RESUME PLAN
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
@@ -32,25 +32,25 @@ Base counts are failed of total. "re-aimed" rows are green at the tip by name.
 | tests/ui/editModeVerbsInTheBox.test.jsx | AB-4 9 edit verbs' host (1) | 1 of 12 red | re-aimed, 12 of 12 |
 | tests/components/welcomeJourney.test.jsx | AB-4 9 welcome page's controls (1) | 1 of 4 red | re-aimed, 4 of 4 |
 | tests/lint/presumedThings.walker.test.js | AB-4 9 the walker (3) | 3 of 47 red | ON LANES long-pages, ties (its register) |
-| tests/lint/guideControls.guard.test.js | AB-4 9 Guide's guard (1) | 1 of 9 red | TO DO |
+| tests/lint/guideControls.guard.test.js | AB-4 9 Guide's guard (1) | 1 of 9 red | WAITS, by the record: rows G1 and G2 of the long pages' sheet (the owner's words) |
 | tests/lint/errorCopyBaseline.test.js | AB-4 9 error-copy guard (2) | green 2 | left (green) |
 | tests/config/viewPages.test.js | AB-3 8 (the Forge address) | 1 of 290 red | ON LANE pop-ups (viewPages.today.json) |
 | tests/components/phoneChromeFloor.census.test.js | AB-3 8 | 2 of 9 red | TO DO |
 | tests/lint/loadingNarrationRatchet.test.js | AB-3 8 | 1 of 6 red (37 > 36) | QUESTION (see RED, WHY) |
 | tests/components/createBasicCensus.test.jsx | AB-3 8 apostrophe; AB-5 13 (b) four phone cases | 4 of 9 red | ON LANE pop-ups (re-aimed there, fd98d6d6) |
 | tests/components/createAdvancedCensus.test.jsx | AB-3 8 apostrophe | 2 of 4 red (2 skipped) | TO DO |
-| tests/components/bar2ServicesRows.test.jsx | AB-3 8 (1) | 1 of 5 red | TO DO |
+| tests/components/bar2ServicesRows.test.jsx | AB-3 8 (1) | 1 of 5 red | re-keyed, 5 of 5 |
 | tests/build/vendorPdfLazy.test.js | AB-4 15 (d) | 2 of 59 red (32 skipped: need a build) | TO DO |
-| tests/components/shareToGalleryReloadSeed.test.jsx | AB-5 13 (b) share box's mounts (1)? | 1 of 7 red | TO DO (to confirm it is the case named) |
+| tests/components/shareToGalleryReloadSeed.test.jsx | AB-5 13 (b) the case that counts the share box's mounts | 1 of 7 red | re-aimed, 7 of 7 |
 | tests/components/lookPanelsSharePanel.test.jsx, shareSettingsPanel.test.jsx | (searched for the share box's mounts) | green | left (green) |
-| tests/design/boxedPanels.test.js | AB-5 13 (b) design census figures? | 1 of 4 red | TO DO (to confirm) |
-| tests/design/deepCraftKillList.test.js | AB-5 13 (b) design census figures? | 2 of 4 red | TO DO (to confirm) |
+| tests/design/boxedPanels.test.js | (found beside the design census) | 1 of 4 red (a list to lower) | lowered, 4 of 4 |
+| tests/design/deepCraftKillList.test.js | AB-5 13 (b) the design census's two figures (one over by one, one under) | 2 of 4 red | lowered and re-aimed, 4 of 4 |
 | tests/build/supplyTablesLazy.test.js | AB-5 13 (b) goods roster against a build? | 4 green, 2 skipped (need a build) | not runnable here (build) |
-| tests/foundry/journalMarksCrisisRows.test.js | AB-6 8 journal's famine row | 5 of 16 red | TO DO |
-| tests/architecture/powerKindNameReads.test.js | AB-6 8 kind-by-name roster | 1 of 3 red | TO DO |
-| tests/store/deadOperationRatchet.test.js | AB-6 8 premise case | 1 of 10 red | TO DO |
+| tests/foundry/journalMarksCrisisRows.test.js | AB-6 8 journal's famine row | 5 of 16 red | re-keyed, 16 of 16 |
+| tests/architecture/powerKindNameReads.test.js | AB-6 8 kind-by-name roster | 1 of 3 red | six rows listed, 3 of 3; the born-name gap NOT BUILT (below) |
+| tests/store/deadOperationRatchet.test.js | AB-6 8 premise case | 1 of 10 red | re-aimed, 10 of 10 |
 | tests/components/kindClaimNotFlat.test.jsx | AB-6 8 (2) | green 5 | left (green) |
-| tests/components/pdfCureLeadingExportRoutes.test.jsx | AB-6 8 print's cure files (3) | 1 of 5 red | TO DO |
+| tests/components/pdfCureLeadingExportRoutes.test.jsx | AB-6 8 print's cure files (3) | 1 of 5 red | re-aimed, 5 of 5 |
 | tests/components/pdfCureStampServedExports.test.js, tests/domain/pdfCureExportGoodAsPrinted.test.js | AB-6 8 print's cure files | green | left (green) |
 | tests/property/editCorpusRatchet.test.js | AB-6 8 (4 of 8 pins) | not done in 10 min | TO RUN alone in the background |
 
@@ -65,6 +65,10 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
 - 6ff6b6b487 createFirstOneControl; 982c708783 createFirstScreen.guards (gold probe); a692a6c8b2 createFormFrame;
   e5fb33b6b7 exportDraftButton; 70c309f611 welcomeJourney; 44faf1defa dossierBarLive; 67d8149ce5 editModeVerbsInTheBox;
   213d89ed82 galleryCommentsTombstone.
+- 2a0e16141b boxedPanels (list lowered); e169510176 deepCraftKillList (rgba lowered); ac6524a80f deepCraftKillList
+  (borderRadius re-aim); 74b6c25fac shareToGalleryReloadSeed; 4e7ccf519a deadOperationRatchet; 696f22b982
+  powerKindNameReads; 51c6c519d3 journalMarksCrisisRows; eb86d50c75 pdfCureLeadingExportRoutes; 5042cf0227
+  bar2ServicesRows.
 
 ## RE-AIMS (file: old; new; cause)
 - createFirstOneControl, createFirstScreen.guards: the gold action read by `--sf-btn-bg`; read by `--blot-ink`; the
@@ -79,6 +83,23 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   (WizardOutputToolbar.jsx names the bar's file in comments alone).
 - editModeVerbsInTheBox: `chip={<PhaseBadge chipOnly />}`; `chip={<PhaseBadge chipOnly deskSize={14} />}` (FIXES 6 (BB)).
 - galleryCommentsTombstone: the kebab "Comment options" then a "Report" menu item; the "Report" line (GALLERY VISITOR 1).
+
+- boxedPanels.base.json: townPages.css listed at 1; row removed (0 found; the list only shrinks).
+- deepCraftKillList: rgbaLiterals 111; 110 (the count fell). borderRadius: the pattern counted `borderRadius: undefined`
+  (the house Button's marks unset, eight lines); it is exempt as zero is, and the ceiling 44; 37. DieMark.jsx's unset was
+  the one over. FOR STRIKING below.
+- shareToGalleryReloadSeed: at least 3 mounts of the old share panel; exactly 0 (EDIT PAGE 1, U2b, 0fbd21caef).
+- deadOperationRatchet premise: any `get()[`; a call through a computed name `get()[x](`; the town pages read the
+  'townEdit' slice by key (TownPersonPage, TownPowersPage), which dispatches nothing.
+- powerKindNameReads: six files unlisted; listed under IDENTITY with their counts (unseenCaptureIds 1, addPerson 4,
+  townWeight 1, weightSeam 2, incomeShares 2, weightPass 1), each line read: joins keyed by a power's name.
+- journalMarksCrisisRows (figures moved at join 27, the powers and the economy): Gate Tolls 7%; 4%. Grain Sales 6%; 5%.
+  Market Taxes 36%; 27%. Property Rents (KEEP) 7%; 10%. r2s-under_siege-town-3's "Inns"; "Hostels" (same description,
+  same mark).
+- pdfCureLeadingExportRoutes: metropolis-77's line "the food supply is secure"; "is under pressure" (join 27); the export
+  clause the same.
+- bar2ServicesRows (re-keyed by identity after join 27): r2s-under_siege-metropolis-0; -4. r2s-under_siege-metropolis-3;
+  -6. r2s-famine-city-2; r2s-famine-city-3. Each prints the row, marked.
 
 ## RED, WHY
 - createFirstScreen.guards, the two markup snapshots of FoundingWorlds: moved by the blot, the font floors, "Visit" to
@@ -99,7 +120,14 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   stale title (not found by name).
 
 ## FOR STRIKING
-(none yet)
+- deepCraftKillList's borderRadius pattern: old, any `borderRadius` but an explicit 0; new, also not an explicit
+  `undefined` (an unset rounds nothing). Ceiling 44 -> 37.
+- deadOperationRatchet's premise regex: old `get()[`; new `get()[name](`, the call its own comment names.
+
+## NOT BUILT
+- powerKindNameReads: the scan's gap the record names (a read made through the born name, `bornNameOf`) is a scope of
+  the scan, not a red; not built.
+- the createFirstScreen.guards snapshots (above); loadingNarrationRatchet (QUESTION, sent 14:24 UTC).
 
 ## CHOICES NOT BUILT
 - createFirstOneControl: its "plain face" check still compares `--sf-btn-bg` (now equal for every blot); not red, left.
