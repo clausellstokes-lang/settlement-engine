@@ -148,3 +148,54 @@ Every other office prints the plain word, as `TITLES.tsv`; a faith's office prin
 | Ewostatewos | men | two sources (R1; the encyclopaedia's article); one famous saint's own name |
 | Krestos Samra | women | two sources (R1; the African Christian biography, the encyclopaedia, the Hamburg index); one famous holy woman's own name |
 | Seble Wengel | women | two sources (R1; the encyclopaedia's article "Seble Wongel"); one famous queen's own name, and three English forms (Wengel, Wongel, Sabla Wangel) |
+
+# 2. THE NILE KINGDOMS' PEOPLE
+
+THE AGE AND THE PEOPLE: the Christian kingdoms of Nubia, the 7th to the 14th century; names in Old Nubian, or built in
+Old Nubian on a revered name. Greek forms left on 2026-12-14 (T-2 (d)). THE RULE (`NAMING-RULES.md` of 2026-12-14,
+unchanged): one given name; the father's name where needed, "son of" or "daughter of"; no family name.
+
+PROPOSED TO LEAVE (the second chair's ruling): no man's name stands; four women's names stand. A town of this people
+cannot be named. The record holds thousands of persons in the Warsaw database of medieval Nubian texts, which no sitting
+has opened (its pages answer only through search summaries).
+
+## Men's given names (0)
+
+None stands (LEFT OUT below).
+
+## Women's given names (4)
+
+| name | language | as the source writes it | first source | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| Iesousyko | Old Nubian on a revered name | Iesousyko; Iesousikol | R1: Georges's list of the feminine names of the Coptic and Greek inscriptions of Nubia | the Warsaw database's name entry: 'having Jesus', attested 12 times, 8 of them women | a woman who died 1046 |
+| Michaeliko | Old Nubian on a revered name | Michaeliko | R1: Georges's list | a study of a stela: "the stela belongs to Michaeliko, the daughter of a priest Iohannou", dated 11 December 1037 | a priest's daughter |
+| Eikkir | Old Nubian | Eikkir | R1: Georges's list | a study of the epitaph of "a woman Eikkir" found at Ashkeit, now in the museum at Khartoum | a woman, 11th to 12th century |
+| Marianta | Old Nubian on a revered name | Marianta | R1: the Greek and Coptic inscriptions of Qasr Ibrim | a scholarly article noting "other attestations of the female name Marianta in the Qasr Ibrim inscriptions" | a woman of Qasr Ibrim |
+
+## Family or lineage names, place names, house counterparts, titles
+
+None owed for family names (the father's name). No place half was ever researched for this people. No house counterpart.
+The titles "Eparch" and "Domestikos" are Greek, not Old Nubian, and leave with the people (below).
+
+## LEFT OUT, THE NILE PEOPLE
+
+| row | list | ruling failed | one line |
+|---|---|---|---|
+| Qalidurut, Kudanbes, Kernabes | men | 4 | kings' own names (shown this sitting: the king of 652; kings of 1311 to 1324) |
+| Isiogoja, Papi, Ourouwi, Mariosa, Basili, Isaki | men | 5 | one source (R1); this sitting's search showed none |
+| Iesousanya, Ouareno, Enakissil, Persil, Paimeno, Pajaji, Marasta, Tittikoko, Doulista, Kapopa | women | 5 | one source (R1); this sitting's searches showed none |
+| Eparch, Domestikos | titles | own language | Greek titles, not the people's own tongue; and the people is proposed to leave |
+
+# 3. THE COAST'S TOWNS
+
+No names list, as 2026-12-14 found and ruled: the rulers' names of the age are the Arabic names of the Islamic world, the
+Arabic-inspired culture's stock. By A PEOPLE STAYS WITH ITS PEOPLE, the coast's words go with no other people of this
+culture: none stands here.
+
+## LEFT OUT, THE COAST
+
+| row | list | ruling failed | one line |
+|---|---|---|---|
+| Fumo, Mwana | titles | people | the coast's, no people of this culture's names; one source each (R1) |
+| Ras, mnara, kisiwani, pwani | place halves | people, and 5 or 6 | the coast's; Ras, kisiwani and pwani KNOWN only, mnara one source |
+| Dhow harbour | house | people | as in part 1 |

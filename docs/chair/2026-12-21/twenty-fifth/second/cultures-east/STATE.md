@@ -7,7 +7,8 @@
 ## BUILT, BY SHA
 
 - `703101ed1a`: plain merge of `lane/africa-east-research-2026-12-14` at `0fead8dc3a` (documents only).
-- ROWS.md, part 1 (the highland people) and this file: the commit that carries this line (its sha in the line to the chair).
+- `a586f5d795`: ROWS.md part 1 (the highland people) and this file.
+- ROWS.md parts 2 and 3 (the Nile, proposed to leave: 0 men, 4 women; the coast: none): the commit that carries this line.
 
 ## RED AND WHY
 
@@ -34,7 +35,7 @@
 ## RESUME PLAN
 
 1. Read the start file named above whole, then COMMON-TWENTY-FIFTH.md on `lane/chair-2026-11-08`, then this file.
-2. ROWS.md part 1 (highland) is pushed; part 2 (the Nile, the coast) next, then OWNER-PART.md.
+2. ROWS.md parts 1 to 3 are pushed; OWNER-PART.md next, then the doubts by message.
 3. A row stands on two search-shown sources; R1 is the 2026-12-14 recorded search. Doubts are held, not counted.
 4. Doubts go to the second chair by message, five lines at most each.
 5. Push by `git push origin HEAD:refs/heads/lane/cultures-east-2026-12-21`, the hook's end read through a file.
