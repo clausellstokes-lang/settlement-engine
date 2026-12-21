@@ -3,22 +3,54 @@
 ## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
 
 BUILT, BY SHA:
-- (this commit) (a) THE WELSH LIST, docs only: `WELSH.md` beside this file. 3 men, 2 women, 1 Breton (Yves, a question),
-  the particles ap and ferch, 8 epithets in Welsh (4 NOT FOUND), the mark Fychan, 5 first halves (2 shared, a question),
-  15 second halves; each with its source and its line. THE SPLIT IS NOT BUILT: the owner's word awaited.
+- cf6a2548, (a) THE WELSH LIST, docs only: `WELSH.md` beside this file. 3 men, 2 women, 1 Breton (Yves, a question), ap and
+  ferch, 8 epithets (4 NOT FOUND), Fychan, 5 first halves (Dun, Ross shared: a question), 15 second halves. SPLIT NOT BUILT.
+- 3248ec44, THE MESOAMERICAN-INSPIRED BLOCKS: the Maya-inspired block (2 towns in 5; `lineage` "Ah Kom Pech", "Ix Kukil Xiu";
+  `lord` "Napot Xiu"; 38 men, 12 women, 25 lords, 113 lineages; birth names declared `compoundGiven`); the Nahua block's day
+  name in Nahuatl ("Macuilli Atl", "Matlactli Once Calli"; `nameParts.js` reads a number of more than one word); "the
+  Younger" on no one (marks []); ROWS-1 (vi) 25 replaced, 4 leave; ROWS-1b's halves Ox, Ek, Sak. Case in
+  `namesOwnLanguage.test.js`, red first (6 of 6). MESOAMERICAN NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (lists, every pool;
+  24 towns, seeds names5-meso-0 to -23).
+- e7942f5c, the count re-aimed (below).
 
-NOT FOUND (this seat's fetch): the Dictionary of Welsh Biography's articles on Owain Gwynedd and Gwalchmai (the pages did
-not answer); the two place-name glossaries of ROWS-1b could not be read again (their lines kept as ROWS-1b's).
+GREEN BY NAME after 3248ec44: namesOwnLanguage, nameRowsMesoamerican, nameParts, nameMaker, namesOffered,
+nameFormsGuarantee, namingDataCharset, namingDecontamination (re-aimed), namingSignedSwaps, oneWordNameTaken, nameMakerWiring,
+nameTownYields, addPersonBirthBlock, `tests/security/doorFormsWithheld`.
 
-POOLS NOT FOUR TIMES THEIR OLD SIZE: the Welsh block, 3 men and 2 women (nothing invented to reach it).
+HELD, ASKED OF THE CHAIR:
+- THE ZAPOTEC DAY NAMES: Cordova's 20 whole names (`ZAPOTEC_DAYS`, data, read by nothing). Wired, a town of more than 20
+  repeats a one-word name: `oneWordNameTaken` red (16 pairs in 3 of 200 towns), which may not be weakened. The day-name block
+  keeps "Six Deer". Proposed smallest: hold until more Zapotec names are sourced, or the owner rules the block smaller.
+
+NOT FOUND (this seat's fetch): the Dictionary of Welsh Biography's articles on Owain Gwynedd and Gwalchmai (no answer);
+ROWS-1b's two Welsh place-name glossaries could not be read again (their lines kept as ROWS-1b's).
+
+FOUND: in a town of a small pool the veiled card's collision epithet ("Pelopa the Younger", `npcDisplayNames.js`) shows; not
+the row's mark; not changed.
+
+FOR STRIKING (old beside new):
+- Zapotec "Pelaqueça", "Piñopija" folded: "Pelaqueca", "Pinopija" (in the lists and the held data).
+- The four Nahua men of the age (Omacatl, Macuilmazatl, Matlacxochitl, Macuilcoatl) stand in the list, not in the row's pool.
+- A Maya lady (a noble's woman) bears "Ix" and a lineage, form `lineage`; a lord's name of the mother's line on men alone.
+- The lineage is a keyed pick per person (no family shares it), as every row's kindred.
+
+POOLS NOT FOUR TIMES THEIR OLD SIZE: the Welsh block (3 men, 2 women); the Maya women (12); the Zapotec day names (20,
+held). Nothing invented to reach it.
+
+THE TESTS RE-AIMED:
+- `nameRowsMesoamerican.test.js`, in 3248ec44: the Nahua block's day name's words (NDAY); "the Younger" 1 in 10 and 1 in 40
+  to none; the reader's day names to the Nahuatl then the English.
+- `namingDecontamination.test.js`, e7942f5c: mesoamerican femaleNames 73 to 69 (4 leave, ROWS-1 (vi)).
+
+NOT BUILT: a town's name from its own block (the Maya "Ekhuacan"); the East-Asian; the Steppe clans; the wider sweeps.
 
 RESUME PLAN (NAMES 5):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
-2. (a) is pushed; the split waits for the owner's word on `WELSH.md`.
-3. (b) NAMES 4's RESUME PLAN point 2 on: the Mesoamerican block, then the East-Asian, then the Steppe clans (a second
-   source each), then the wider sweeps; one block a commit, red first, each block's count of names not in plain English
-   letters written here.
-4. (c) each pool short of four times its old size, its count written here.
+2. The split and the Zapotec names wait for rulings; build neither.
+3. Next: a town's name from its own block (Mesoamerican: Nahua and Maya halves by ROWS-1 (v)'s tags; the Slavic the same).
+4. Then the East-Asian (the chair's ruling 5: nothing wired short; write its count), the Steppe clans (a second source
+   each), then the wider sweeps of NAMES 4's plan point 2 and the tests that name 'mesoamerican'.
+5. Each: red first, its case in `namesOwnLanguage.test.js`, its count of names not in plain English letters here.
 
 ## NAMES 4 (the twenty-fifth chair's seat; seated 08:3x UTC on 2026-12-21 on a293684f12, checked equal to the remote)
 
