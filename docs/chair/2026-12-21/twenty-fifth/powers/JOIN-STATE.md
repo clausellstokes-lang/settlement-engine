@@ -9,6 +9,8 @@ MERGES (plain, in order)
 - ebb25c86a lane/income-shares-2026-12-20 (clean; weightPass and incomeShares green)
 - 54a7eed80 lane/power-law-2026-12-20 at 7bafecc (clean; the readers taught the simpler names)
 
+- fe516379a lane/powers-members-2026-12-21 at 3677d2a0b (clean)
+
 RED AND WHY (all red on a lane parent, none the merge's own)
 - tests/security/editKitPage.test.jsx G-P11 one door for a part's Save: red on town-second (known)
 - (cured by the later income merge) tests/generators/incomeShares.test.js "a line whose houses stand and none of them works goes": red on income-shares
