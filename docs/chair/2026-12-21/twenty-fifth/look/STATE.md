@@ -16,11 +16,19 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
 
 ## BUILT
 
-- (none yet)
+- L1 `e9f7b5d2`: EntityLink's default door ink #A0762A -> #6B5340, underline the same ink at half (red first:
+  `tests/ui/lookRowDoorInk.test.jsx`).
+- L2 `87e87e42`: the ledger's chosen filter wears the chosen blot (class sf-blot, Button's chosen ink), its underline off;
+  `.lk-ledger-filter` kept (red first: `tests/ui/lookRowLedgerFilter.test.jsx`).
+- `pictures.mjs` (this folder): the tool of the OLD and NEW pictures, at 390 by 844, scale 2.
 
-## RED ON THE BASE (before anything touched)
+## RED ON THE BASE (before anything touched; by name)
 
-- (to be measured by name)
+- `tests/design/deepCraftKillList.test.js` (2: borderRadius, rgbaLiterals ceilings); `tests/ui/dossierBarLive.test.jsx`
+  (2: (5) the owner's face; MOUNTED BY THE PAGE ALONE). Same as census-3's list.
+- THE BUILT SITE DOES NOT BOOT on the base (sent to the chair 13:08 UTC): `npm run smoke:boot` red, a cycle of 12
+  chunks, "Cannot access 'Kc' before initialization" (coherence-lazy); every page blank in a browser. Not mine.
+  So the pictures are taken on each tree's DEV SERVER (`vite --mode e2e`), not a build.
 
 ## NOT FOUND / NOT BUILT / FOR STRIKING / CHOICES NOT BUILT
 
