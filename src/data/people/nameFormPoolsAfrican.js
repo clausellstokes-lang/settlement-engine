@@ -56,6 +56,49 @@ export const WEST_AFRICAN_PEOPLES = Object.freeze({
   }),
 });
 
+/** THE HIGHLAND PEOPLE (ROWS east, 1; the chair's rulings 2 and 4). Men's given names DATED, 49 (Zamikael marked a saint's too). */
+const HIGHLAND_MEN_DATED = Object.freeze([
+  'Gabra Iyasus', 'Marqorewos', 'Gabra Masqal', 'Habta Maryam', 'Galawdewos', 'Takla Hawaryat', 'Giyorgis', 'Estifanos',
+  'Tasfa Seyon', 'Tsaga Zaab', 'Anorewos', 'Yohannes', 'Samuel', 'Gabra Krestos', 'Gabra Amlak', 'Gabra Masih', 'Gabra Selus',
+  'Gabra Heywat', 'Gabra Maryam', 'Takla Iyasus', 'Takla Maryam', 'Takla Giyorgis', 'Tasfa Hawaryat', 'Walda Gaber',
+  'Walda Gabreel', 'Walda Giyorgis', 'Walda Maryam', 'Zara Seyon', 'Zara Buruk', 'Bakuera Seyon', 'Tansea Krestos',
+  'Tawalda Madhen', 'Samra Krestos', 'Amda Mikael', 'Za Amanuel', 'Abreham', 'Endreyas', 'Ermyas', 'Awsabyos', 'Semeon',
+  'Tomas', 'Tasfu', 'Kiros', 'Filpos', 'Aron', 'Matewos', 'Marqos', 'Pawlos', 'Zamikael',
+]);
+/** Women's given names DATED, 15 (12 ROYAL KIN; Ehta Krestos, Walatta Giyorgis and Walatta Dengel are not). */
+const HIGHLAND_WOMEN_DATED = Object.freeze([
+  'Egzi Kebra', 'Masqal Kebra', 'Bilen Saba', 'Lazab Warqa', 'Berhan Zamada', 'Madhin Zamada', 'Seble Maryam', 'Del Debaba',
+  'Del Samra', 'Rom Ganayala', 'Amata Giyorgis', 'Ehta Krestos', 'Walatta Giyorgis', 'Walatta Dengel', 'Walatta Maryam',
+]);
+/** NOT DATED: traditional names of the people's own language, 6 men's and 2 women's. */
+const HIGHLAND_MEN_NOT_DATED = Object.freeze([
+  'Abebe', 'Tesfaye', 'Tadesse', 'Kebede', 'Bekele', 'Alemu',
+]);
+const HIGHLAND_WOMEN_NOT_DATED = Object.freeze([
+  'Desta', 'Asmeret',
+]);
+
+/**
+ * THE EAST-AFRICAN-INSPIRED CULTURE'S PEOPLE: the highland people alone (the coast and the Nile people not wired, the chair's
+ * rulings 2 and 3). The ruler's title by size, a man's alone (a woman sovereign prints the plain word: "Negest" not shown);
+ * the commander's at every size. One name, "son of" or "daughter of" the father's, of the bearer's own class (ruling 4).
+ */
+export const EAST_AFRICAN_PEOPLES = Object.freeze({
+  highland: Object.freeze({
+    people: 'highland',
+    classes: Object.freeze([
+      Object.freeze({ male: HIGHLAND_MEN_DATED, female: HIGHLAND_WOMEN_DATED }),
+      Object.freeze({ male: HIGHLAND_MEN_NOT_DATED, female: HIGHLAND_WOMEN_NOT_DATED }),
+    ]),
+    // "Negus Habta Maryam son of Samuel" (the ruler), "Azmach Amda Mikael" (the commander); Negusa Nagast, the third title
+    titles: Object.freeze({ sovereign: Object.freeze({ city: 'Negus', metropolis: 'Negusa Nagast' }), military: 'Azmach' }),
+    sovereignSizes: Object.freeze(['city', 'metropolis']),
+    sovereignMenOnly: true,
+    prefixes: Object.freeze(['Adi', 'Amba', 'May', 'Enda']),
+    suffixes: Object.freeze(['gebeya']), // "Maygebeya" (May, water; gebeya, market)
+  }),
+});
+
 /** Every given name of a people's sex, each once (the birth's draw reads the culture's union; the row re-picks within the people). */
 export const peopleGivens = (/** @type {Record<string, any>} */ people, /** @type {'male' | 'female'} */ sex) => [...new Set(people.classes
   ? people.classes.flatMap((/** @type {Record<string, readonly string[]>} */ c) => c[sex])

@@ -31,7 +31,8 @@ const AT_LEAST_TOWN = Object.freeze(['town', 'city', 'metropolis']);
 function africanTitleOf(p, input, standing, tier) {
   const title = String(input.title || '');
   const sizes = p.sovereignSizes || AT_LEAST_TOWN;
-  const sovereign = typeof p.titles.sovereign === 'string' ? p.titles.sovereign : p.titles.sovereign?.[tier];
+  const plainForHer = p.sovereignMenOnly && input.gender === 'female'; // a woman sovereign prints the plain word (the highland)
+  const sovereign = plainForHer ? null : typeof p.titles.sovereign === 'string' ? p.titles.sovereign : p.titles.sovereign?.[tier];
   if (sovereign && ((standing === 'sovereign' && sizes.includes(tier)) || AFRICAN_OFFICE_TITLES.sovereign.includes(title))) {
     return { word: sovereign, office: 'sovereign' };
   }

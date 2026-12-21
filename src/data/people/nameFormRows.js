@@ -28,7 +28,7 @@ import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
 import { MESOAMERICAN_POOLS } from './nameFormPoolsMesoamerican.js';
 import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
 import { STEPPE_POOLS } from './nameFormPoolsSteppe.js';
-import { WEST_AFRICAN_PEOPLES, peopleGivens } from './nameFormPoolsAfrican.js';
+import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES, peopleGivens } from './nameFormPoolsAfrican.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -548,8 +548,24 @@ const WEST_AFRICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknow
 })));
 
 /**
+ * THE EAST-AFRICAN-INSPIRED ROW (CULTURES WIRE 1; the chair's rulings 2 to 4): the highland people alone, so no blocks.
+ */
+const EAST_BLOCK = africanBlock(EAST_AFRICAN_PEOPLES.highland, 1, Object.freeze({}));
+const EAST_AFRICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: AFRICAN_FORMS,
+  standings: AFRICAN_STANDINGS,
+  alone: AFRICAN_NONE_ALONE,
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: EAST_BLOCK.pools,
+  guard: { shorterThan: 0, words: [] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
 export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, celtic: CELTIC, slavic: SLAVIC, greek: GREEK,
-  south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN, arabic: ARABIC, steppe: STEPPE, west_african: WEST_AFRICAN });
+  south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN, arabic: ARABIC, steppe: STEPPE, west_african: WEST_AFRICAN,
+  east_african: EAST_AFRICAN });
