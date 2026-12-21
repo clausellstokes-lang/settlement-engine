@@ -12,7 +12,8 @@ import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 
 const H = vi.hoisted(() => ({ /** @type {string[]} */ calls: [], failPress: false, /** @type {any[]} */ errors: [] }));
 vi.mock('../../src/lib/gallery.js', () => ({ updateGalleryMetadata: async () => { H.calls.push('overrides'); } }));
-vi.mock('../../src/lib/saves.js', () => ({ saves: { update: async (/** @type {string} */ id) => { H.calls.push(`save:${id}`); return id; } } }));
+// L1e: the row read before a write (no row seen here: nothing to keep)
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: async (/** @type {string} */ id) => { H.calls.push(`save:${id}`); return id; } }, readRowOverrides: async () => undefined }));
 vi.mock('../../src/lib/sharedPage.js', () => ({ updateSharedPage: async (/** @type {string} */ id) => { H.calls.push(`press:${id}`); if (H.failPress) throw new Error('refused'); return 'now'; } }));
 const { default: useGalleryShareControls } = await import('../../src/hooks/useGalleryShareControls.js');
 
