@@ -100,13 +100,24 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
     ]),
   }),
   mesoamerican: Object.freeze({
-    marks: Object.freeze(['the Younger']),
+    marks: Object.freeze(['the Younger']), // NAMES 5: the row draws none; it stays read for a stored name
+    // NAMES 5: the day names in Nahuatl, a number of one word or more then a sign ("Matlactli Once Calli"); the English ones stay
+    // read for a stored name ("Six Deer")
     dayNames: Object.freeze({
-      numbers: Object.freeze(['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve',
-        'Thirteen']),
-      signs: Object.freeze(['Crocodile', 'Wind', 'House', 'Lizard', 'Serpent', 'Death', 'Deer', 'Rabbit', 'Water', 'Dog', 'Monkey',
+      numbers: Object.freeze(['Ce', 'Ome', 'Yei', 'Nahui', 'Macuilli', 'Chicuace', 'Chicome', 'Chicuei', 'Chiconahui', 'Matlactli',
+        'Matlactli Once', 'Matlactli Omome', 'Matlactli Omei',
+        'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']),
+      signs: Object.freeze(['Cipactli', 'Ehecatl', 'Calli', 'Cuetzpalin', 'Coatl', 'Miquiztli', 'Mazatl', 'Tochtli', 'Atl', 'Itzcuintli',
+        'Ozomatli', 'Malinalli', 'Acatl', 'Ocelotl', 'Cuauhtli', 'Cozcacuauhtli', 'Ollin', 'Tecpatl', 'Quiahuitl', 'Xochitl',
+        'Crocodile', 'Wind', 'House', 'Lizard', 'Serpent', 'Death', 'Deer', 'Rabbit', 'Water', 'Dog', 'Monkey',
         'Grass', 'Reed', 'Jaguar', 'Eagle', 'Vulture', 'Movement', 'Flint', 'Rain', 'Flower']),
     }),
+    // NAMES 5: the Maya-inspired block's birth names, each of two words ("Ah Kom", "Ix Kukil"), the lineage name after them
+    compoundGiven: Object.freeze(['Ah Balam', 'Ah Ceh', 'Ah Itzam', 'Ah Cuy', 'Ah Op', 'Ah Chacah', 'Ah Dzulub', 'Ah Kukum', 'Ah Tok',
+      'Ah Uitz', 'Ah Dzun', 'Ah Ziyah', 'Ah Mochan', 'Ah Macan', 'Ah Kom', 'Ah Tunal', 'Ah Naum', 'Ah Culub', 'Ah Batun', 'Ah Tzab', 'Ah Paal',
+      'Ah Sulim', 'Ah Chuen', 'Ah Uitzil', 'Ah Tzam', 'Ah Kauil', 'Ah Xupan', 'Ah Uooh', 'Ah Cun', 'Ah Cot', 'Ah Col', 'Ah Pitz', 'Ah Kukil',
+      'Ah Tuz', 'Ah Ek', 'Ah Chauil', 'Ah Dza', 'Ixkil Itzam', 'Ix Chan', 'Ix Cahum', 'Ix Can', 'Ix Cakuk', 'Ix Kauil', 'Ix Kukul',
+      'Ix Nahau', 'Ix Kukil', 'Ix Kaual', 'Ix Copocab', 'Ix Chable', 'Ix Zacbeliz']),
   }),
   greek: Object.freeze({
     particles: Object.freeze([

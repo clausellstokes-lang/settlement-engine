@@ -6,9 +6,11 @@
  *
  * THE NAHUA-INSPIRED BLOCK: ONE NAME and no family name. The pools are drawn only from the entries the peoples' count marks
  * Nahua with no mark of a faith, another age or invention, with NAMES CHECK 2's Nahua entries that stand (at `998a946cc7e4`).
- * THE ZAPOTEC-INSPIRED BLOCK: the day of birth, a number and a day sign in plain English ("Six Deer"). THE MAYA-INSPIRED BLOCK
- * IS NOT BUILT (N-125 point 1 (d)); its two fifths of the towns go to the Nahua-inspired block (T-2 point 8 (a)). The naming
- * lists themselves stay the cultures' builder's.
+ * THE ZAPOTEC-INSPIRED BLOCK: the day of birth, a number and a day sign in plain English ("Six Deer"); HELD (NAMES 5): Cordova's
+ * twenty whole day names of 1578 (`ZAPOTEC_DAYS`, read by nothing) would repeat a one-word name in a town of more than twenty. THE MAYA-INSPIRED BLOCK (NAMES 5; ROWS-1 (i) as the owner saw it, the chair's ruling 1): "Ah Kom Pech", "Ix
+ * Kukil Xiu", the lord "Napot Xiu"; its two fifths of the towns, which went to the Nahua-inspired block (T-2 point 8 (a)), are
+ * its own again. EVERY NAME IN ITS OWN LANGUAGE, IN ENGLISH LETTERS (the owner's words of 2026-12-20 and 05:54 UTC on 2026-12-21).
+ * The naming lists themselves stay the cultures' builder's.
  */
 
 /**
@@ -101,10 +103,53 @@ export const DAY_NUMBERS = Object.freeze(['One', 'Two', 'Three', 'Four', 'Five',
 export const DAY_SIGNS = Object.freeze(['Crocodile', 'Wind', 'House', 'Lizard', 'Serpent', 'Death', 'Deer', 'Rabbit', 'Water',
   'Dog', 'Monkey', 'Grass', 'Reed', 'Jaguar', 'Eagle', 'Vulture', 'Movement', 'Flint', 'Rain', 'Flower']);
 
-/** THE POOLS AS THE ROW WILL READ THEM, by block. "-tzin": a lord's or a lady's name of the first block (N-19 point 8 (e)). */
+/**
+ * THE DAY NAME IN NAHUATL (NAMES 5; ROWS-1 (ii), the chair's ruling 2): the number word, then the day sign, two words or more
+ * ("Macuilli Atl", "Matlactli Once Calli"), in the order of the English above; no elision invented. The English stay read for a
+ * stored name (`nameForms.js`).
+ */
+export const NAHUA_DAY_NUMBERS = Object.freeze(['Ce', 'Ome', 'Yei', 'Nahui', 'Macuilli', 'Chicuace', 'Chicome', 'Chicuei', 'Chiconahui',
+  'Matlactli', 'Matlactli Once', 'Matlactli Omome', 'Matlactli Omei']);
+export const NAHUA_DAY_SIGNS = Object.freeze(['Cipactli', 'Ehecatl', 'Calli', 'Cuetzpalin', 'Coatl', 'Miquiztli', 'Mazatl', 'Tochtli', 'Atl',
+  'Itzcuintli', 'Ozomatli', 'Malinalli', 'Acatl', 'Ocelotl', 'Cuauhtli', 'Cozcacuauhtli', 'Ollin', 'Tecpatl', 'Quiahuitl', 'Xochitl']);
+
+/**
+ * THE ZAPOTEC-INSPIRED BLOCK'S DAY NAMES (NAMES 5; ROWS-1 (ii), the chair's ruling 3): Cordova's twenty whole day names of 1578, in
+ * the order of the signs above; the other 240 days are not drawn. In English letters ("Pelaqueca", "Pinopija"). HELD, READ BY
+ * NOTHING: twenty names alone repeat a one-word name in a town of more than twenty (`oneWordNameTaken`); the chair's to rule.
+ */
+export const ZAPOTEC_DAYS = Object.freeze(['Quiachilla', 'Pillaa', 'Pelaala', 'Nelachi', 'Peciguij', 'Quelana', 'Pillachina', 'Nelaba',
+  'Pelaqueca', 'Pillatela', 'Neloo', 'Pinopija', 'Piciguij', 'Quiagueche', 'Palannaa', 'Peoloo', 'Calaxoo', 'Pelopa', 'Qualappe', 'Pillalao']);
+
+/**
+ * THE MAYA-INSPIRED BLOCK (NAMES 5; ROWS-1 (i)): a man's birth name with "Ah", a woman's with "Ix", each stored whole as the source
+ * writes it ("Ixkil Itzam" bears no "Ah"); the lords' names of the mother's line ("Napot"); the lineage names, the second part of
+ * every name. The women stay at twelve; the nineteen derived from the lords' names stay out; nothing derived, nothing invented.
+ * Left out of the lineages: Itza (a people's name), Kinich (a god's epithet), Motul (a real town's name).
+ */
+export const MAYA_MEN = Object.freeze(['Ah Balam', 'Ah Ceh', 'Ah Itzam', 'Ah Cuy', 'Ah Op', 'Ah Chacah', 'Ah Dzulub', 'Ah Kukum', 'Ah Tok',
+  'Ah Uitz', 'Ah Dzun', 'Ah Ziyah', 'Ah Mochan', 'Ah Macan', 'Ah Kom', 'Ah Tunal', 'Ah Naum', 'Ah Culub', 'Ah Batun', 'Ah Tzab', 'Ah Paal',
+  'Ah Sulim', 'Ah Chuen', 'Ah Uitzil', 'Ah Tzam', 'Ah Kauil', 'Ah Xupan', 'Ah Uooh', 'Ah Cun', 'Ah Cot', 'Ah Col', 'Ah Pitz', 'Ah Kukil',
+  'Ah Tuz', 'Ah Ek', 'Ah Chauil', 'Ah Dza', 'Ixkil Itzam']);
+export const MAYA_WOMEN = Object.freeze(['Ix Chan', 'Ix Cahum', 'Ix Can', 'Ix Cakuk', 'Ix Kauil', 'Ix Kukul', 'Ix Nahau', 'Ix Kukil',
+  'Ix Kaual', 'Ix Copocab', 'Ix Chable', 'Ix Zacbeliz']);
+export const MAYA_LORDS = Object.freeze(['Nachan', 'Nachi', 'Naum', 'Napot', 'Napuc', 'Nahau', 'Natzin', 'Nappol', 'Namux', 'Nakuk', 'Namon',
+  'Namay', 'Naitza', 'Naun', 'Nabatun', 'Nadzacab', 'Naobon', 'Nabich', 'Namo', 'Nacahun', 'Nacouoh', 'Napoot', 'Naium', 'Nacamal', 'Na']);
+export const MAYA_LINEAGES = Object.freeze([
+  'Akhol', 'Balam', 'Batun', 'Cab', 'Can', 'Canche', 'Canul', 'Chan', 'Che', 'Chel', 'Chi', 'Choc', 'Choo', 'Col',
+  'Couoh', 'Cumux', 'Dzacab', 'Dzib', 'Ek', 'Euan', 'Hau', 'Ku', 'May', 'Mah', 'Mo', 'Mucuy', 'Noh', 'Oxte', 'Pat',
+  'Pech', 'Pitz', 'Poot', 'Ppol', 'Puc', 'Tep', 'Tun', 'Tzama', 'Xamancab', 'Ye', 'Yoc', 'Caamal', 'Cocom', 'Cupul',
+  'Iuit', 'Xiu', 'Cauich', 'Pot', 'Tzeh', 'Uicab', 'Ake', 'Cantun', 'Ceh', 'Cen', 'Chin', 'Chuc', 'Chuil', 'Ci', 'Cuy',
+  'Dzul', 'Huchim', 'Kauil', 'Macun', 'Miz', 'Naual', 'Nauat', 'Pacab', 'Pax', 'Pol', 'Pola', 'Tayu', 'Te', 'Tuyu',
+  'Tuyub', 'Tzab', 'Uc', 'Ucan', 'Uluac', 'Uz', 'Xoc', 'Xol', 'Yam', 'Baa', 'Coh', 'Mis', 'Muy', 'Och', 'Tzul', 'Uech',
+  'Bacal', 'Cutz', 'Kutz', 'Muan', 'Nic', 'Ppizte', 'Coyi', 'Chable', 'Kuk', 'Mas', 'Mut', 'Chay', 'Chinab', 'Tzek',
+  'Dzay', 'Hoil', 'Cetz', 'Ueuet', 'Tzotz', 'Cach', 'Yabun', 'Kahuil', 'Camal', 'Pan', 'Chunab']);
+
+/** THE POOLS AS THE ROW READS THEM, by block. "-tzin": a lord's or a lady's name of the Nahua-inspired block (N-19 point 8 (e)). */
 export const MESOAMERICAN_POOLS = Object.freeze({
   nahua: Object.freeze({ everyone: NAHUA_EVERYONE, highBorn: NAHUA_HIGH_BORN, birthOrder: NAHUA_BIRTH_ORDER, tzin: TZIN }),
   zapotec: Object.freeze({ dayNumbers: DAY_NUMBERS, daySigns: DAY_SIGNS }),
-  dayNumbers: DAY_NUMBERS,
-  daySigns: DAY_SIGNS,
+  maya: Object.freeze({ men: MAYA_MEN, women: MAYA_WOMEN, lords: MAYA_LORDS, lineages: MAYA_LINEAGES }),
+  dayNumbers: NAHUA_DAY_NUMBERS,
+  daySigns: NAHUA_DAY_SIGNS,
 });

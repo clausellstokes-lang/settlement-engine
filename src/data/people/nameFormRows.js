@@ -378,9 +378,9 @@ const SOUTH_ASIAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown
  * everyone's pool (MN1, a woman's birth-order name MN3 seven in ten of the draw first); `lord` a name of the high-born's or of
  * everyone's with "-tzin" (MN4), the lords and their kin and a quarter of the high, never the countryfolk; `day` the numbered
  * day name in plain English (MN2, about one man in twenty below the lords; MZ1, everyone in the day-name block). ONE BLOCK A
- * TOWN by the birth, one in five the day-name block (a tuning value, the owner's to change); the Maya-inspired block is not
- * built (N-125 point 1 (d)). "the Younger" on a man, one in ten of the lords and the high, one in forty elsewhere. No seat, no
- * place, no number. A POOL USED UP: the next person takes the numbered day name; a namesake only when both are used up.
+ * TOWN by the birth, one in five the day-name block (a tuning value, the owner's to change), two in five the Maya-inspired block
+ * (NAMES 5: `lineage` "Ah Kom Pech", `lord` "Napot Xiu"), two in five the Nahua-inspired. Each block's names in its own language
+ * (NAMES 5): the day names in Nahuatl and in Zapotec; no "the Younger" (no form of the age found). No seat, no place, no number. A POOL USED UP: the next person takes the numbered day name; a namesake only when both are used up.
  */
 const MESOAMERICAN_HIGH = Object.freeze({ lord: 25, alone: 75 });
 const MESOAMERICAN_ONE = Object.freeze({ alone: 1 });
@@ -389,6 +389,7 @@ const MESOAMERICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknow
     alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
     lord: { kind: 'alone', kin: 'none', later: 'whole', before: false },
     day: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    lineage: { kind: 'alone', kin: 'none', later: 'whole', before: false }, // NAMES 5: the Maya-inspired block's "Ah Kom Pech"
   },
   standings: {
     sovereign: { lord: 1 },
@@ -401,14 +402,11 @@ const MESOAMERICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknow
   },
   alone: {},
   womanEnding: 0,
-  marks: [
-    { mark: 'the Younger', share: 1 / 10, standings: ['sovereign', 'noble', 'high', 'bishop'], sex: 'male' },
-    { mark: 'the Younger', share: 1 / 40, standings: ['servant', 'middling', 'country'], sex: 'male' },
-  ],
+  marks: [], // NAMES 5: no form of the age found for "the Younger" (ROWS-1 (iii); the chair's ruling 6): the row draws none
   numbers: { words: [], share: 0 },
   pools: Object.freeze({
     ...MESOAMERICAN_POOLS,
-    shares: Object.freeze({ dayBlock: 1 / 5, dayName: 1 / 20, birthOrder: 7 / 10 }),
+    shares: Object.freeze({ dayBlock: 1 / 5, mayaBlock: 2 / 5, dayName: 1 / 20, birthOrder: 7 / 10 }),
     seatPrefixes: [], seatEndings: [], originPrefixes: [], originEndings: [],
   }),
   guard: { shorterThan: 0, words: [] },

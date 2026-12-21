@@ -121,6 +121,8 @@ const STANDINGS = /** @type {Array<[string, Record<string, any>]>} */ ([
   ['sovereign', { houseKey: 'Royal seat' }],
 ]);
 const DAY = new RegExp(`^(${P.DAY_NUMBERS.join('|')}) (${P.DAY_SIGNS.join('|')})$`);
+/** NAMES 5: the Nahua-inspired block's day name in Nahuatl, the number of one word or more, then the sign ("Matlactli Once Calli"). */
+const NDAY = new RegExp(`^(${P.NAHUA_DAY_NUMBERS.join('|')}) (${P.NAHUA_DAY_SIGNS.join('|')})$`);
 /** "-tzin" by the measure's rule, or the form the chronicles write (T-2 point 8 (f)), written here and not read from the maker. */
 const tzin = (/** @type {string} */ g) => (DECLARED[/** @type {keyof typeof DECLARED} */ (g)] || (g === 'Tlacotzin' ? g : `${g.replace(/(tli|tl|li)$/, '')}tzin`));
 const LORDS = { male: [...HB.male, ...EV.male].map(tzin), female: [...HB.female, ...EV.female].map(tzin) };
@@ -162,7 +164,7 @@ describe('the Mesoamerican-inspired row, wired: the guarantee', () => {
       if (['noble', 'sovereign', 'high'].includes(standing)) continue;
       const men = many(2000, () => ({ birth, ...over }));
       for (const { name, form } of men) {
-        if (form === 'day') expect(name, name).toMatch(DAY);
+        if (form === 'day') expect(name, name).toMatch(NDAY);
         else { expect(form, name).toBe('alone'); expect(EV.male, name).toContain(bare(name)); }
       }
       const day = men.filter((x) => x.form === 'day').length / men.length;
@@ -196,17 +198,15 @@ describe('the Mesoamerican-inspired row, wired: the guarantee', () => {
       for (const sex of ['male', 'female']) for (const { name, form } of many(500, () => ({ birth, gender: sex, ...over }))) { expect(form, name).not.toBe('lord'); expect(name, name).not.toMatch(/tzin\b/); }
     }
   });
-  it('"the Younger" on a man, about one in ten of the lords and the high, one in forty elsewhere; never a woman, never a day name', () => {
+  it('"the Younger" on no one: no form of the age found (NAMES 5; ROWS-1 (iii), the chair\'s ruling 6); never a woman, never a day name', () => {
     const birth = nahuaBirths()[0];
     const younger = (/** @type {Array<{ name: string }>} */ xs) => xs.filter((x) => x.name.endsWith(' the Younger')).length / xs.length;
     const lords = younger(many(4000, () => ({ birth, houseKey: 'Noble governor' })));
-    expect(lords).toBeGreaterThan(0.07);
-    expect(lords).toBeLessThan(0.13);
+    expect(lords).toBe(0);
     const middling = younger(many(8000, () => ({ birth, tier: 'city', title: 'the guild master' })));
-    expect(middling).toBeGreaterThan(0.012);
-    expect(middling).toBeLessThan(0.04);
+    expect(middling).toBe(0);
     for (const [, over] of STANDINGS) for (const { name } of many(500, () => ({ birth, gender: 'female', ...over }))) expect(name, name).not.toMatch(/the Younger/);
-    for (const { name, form } of many(2000, () => ({ birth, tier: 'city' }))) if (form === 'day') expect(name, name).toMatch(DAY);
+    for (const { name, form } of many(2000, () => ({ birth, tier: 'city' }))) if (form === 'day') expect(name, name).toMatch(NDAY);
   });
   it('a pool used up (T-2 point 8 (e), T-5 point 5 (a)): no whole name twice while a pool or a day name is free; then the numbered day name, a man\'s or a woman\'s; a namesake only when both are used up', () => {
     const birth = nahuaBirths()[0];
@@ -215,7 +215,7 @@ describe('the Mesoamerican-inspired row, wired: the guarantee', () => {
       const people = town(pool + 260 + 20, { birth, gender: sex, tier: 'metropolis', title: 'the guild master' });
       const names = people.map((x) => bare(x.name));
       expect(new Set(names.slice(0, pool + 260)).size, sex).toBe(pool + 260);
-      expect(new Set(names.filter((n) => !DAY.test(n))), sex).toEqual(new Set(EV[sex]));
+      expect(new Set(names.filter((n) => !NDAY.test(n))), sex).toEqual(new Set(EV[sex]));
       const firstDay = people.findIndex((x) => x.form === 'day' && sex === 'female');
       if (sex === 'female') expect(firstDay).toBe(pool); // a woman takes the day name only when everyone's is used up
       expect(names.slice(pool + 260).every((n) => names.slice(0, pool + 260).includes(n)), sex).toBe(true);
@@ -242,6 +242,6 @@ describe('the Mesoamerican-inspired row, wired: the guarantee', () => {
     expect(familyNameOf('Thirteen Flower')).toBe('');
   });
   it('the reader\'s day names are the pools\' own: the numbers and the signs declared as data', () => {
-    expect(NAME_PART_DECLARATIONS.mesoamerican?.dayNames).toEqual({ numbers: P.DAY_NUMBERS, signs: P.DAY_SIGNS });
+    expect(NAME_PART_DECLARATIONS.mesoamerican?.dayNames).toEqual({ numbers: [...P.NAHUA_DAY_NUMBERS, ...P.DAY_NUMBERS], signs: [...P.NAHUA_DAY_SIGNS, ...P.DAY_SIGNS] });
   });
 });

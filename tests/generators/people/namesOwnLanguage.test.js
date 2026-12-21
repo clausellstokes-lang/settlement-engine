@@ -11,6 +11,7 @@ import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 import { GERMANIC_NICKNAMES } from '../../../src/data/people/nameFormPoolsGermanic.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import * as maker from '../../../src/generators/people/nameMaker.js';
+import { ZAPOTEC_DAYS } from '../../../src/data/people/nameFormPoolsMesoamerican.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 
 describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
@@ -489,4 +490,109 @@ describe('the South-Asian-inspired block (ROWS-1 (vi); ROWS-1b)', () => {
     expect(entries.length).toBeGreaterThan(400);
     expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
   });
+});
+
+describe('the Mesoamerican-inspired blocks (ROWS-1 (i), (ii), (iii) and (vi); ROWS-1b): the Maya-inspired built, the day names in their own tongues', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).mesoamerican;
+  const pools = /** @type {any} */ (NAME_FORM_ROWS.mesoamerican.pools);
+  const MAYA_MEN = ['Balam', 'Ceh', 'Itzam', 'Cuy', 'Op', 'Chacah', 'Dzulub', 'Kukum', 'Tok', 'Uitz', 'Dzun', 'Ziyah', 'Mochan', 'Macan', 'Kom', 'Tunal',
+    'Naum', 'Culub', 'Batun', 'Tzab', 'Paal', 'Sulim', 'Chuen', 'Uitzil', 'Tzam', 'Kauil', 'Xupan', 'Uooh', 'Cun', 'Cot', 'Col', 'Pitz', 'Kukil', 'Tuz',
+    'Ek', 'Chauil', 'Dza'].map((n) => `Ah ${n}`).concat(['Ixkil Itzam']);
+  const MAYA_WOMEN = ['Chan', 'Cahum', 'Can', 'Cakuk', 'Kauil', 'Kukul', 'Nahau', 'Kukil', 'Kaual', 'Copocab', 'Chable', 'Zacbeliz'].map((n) => `Ix ${n}`);
+  const LORDS = ['Nachan', 'Nachi', 'Naum', 'Napot', 'Napuc', 'Nahau', 'Natzin', 'Nappol', 'Namux', 'Nakuk', 'Namon', 'Namay', 'Naitza', 'Naun', 'Nabatun',
+    'Nadzacab', 'Naobon', 'Nabich', 'Namo', 'Nacahun', 'Nacouoh', 'Napoot', 'Naium', 'Nacamal', 'Na'];
+  const ZAPOTEC = ['Quiachilla', 'Pillaa', 'Pelaala', 'Nelachi', 'Peciguij', 'Quelana', 'Pillachina', 'Nelaba', 'Pelaqueca', 'Pillatela', 'Neloo', 'Pinopija',
+    'Piciguij', 'Quiagueche', 'Palannaa', 'Peoloo', 'Calaxoo', 'Pelopa', 'Qualappe', 'Pillalao'];
+  const NUMBERS = ['Ce', 'Ome', 'Yei', 'Nahui', 'Macuilli', 'Chicuace', 'Chicome', 'Chicuei', 'Chiconahui', 'Matlactli', 'Matlactli Once', 'Matlactli Omome', 'Matlactli Omei'];
+  const SIGNS = ['Cipactli', 'Ehecatl', 'Calli', 'Cuetzpalin', 'Coatl', 'Miquiztli', 'Mazatl', 'Tochtli', 'Atl', 'Itzcuintli', 'Ozomatli', 'Malinalli', 'Acatl',
+    'Ocelotl', 'Cuauhtli', 'Cozcacuauhtli', 'Ollin', 'Tecpatl', 'Quiahuitl', 'Xochitl'];
+  const births = (/** @type {string} */ block) => Array.from({ length: 200 }, (_, i) => `names5-meso-${i}`).filter((b) => maker.mesoamericanBlockOf(b) === block);
+  const make = (/** @type {Record<string, any>} */ over, /** @type {number} */ i) => maker.makeName({ culture: 'mesoamerican', gender: 'male', given: 'Xochitl', second: 'Coatl', value: (i * 7919) % 10007 / 10007, id: `ms${i}`, tier: 'city', title: 'the tailor', ...over });
+  it('one block a town: a fifth the day-name block, two fifths the Maya-inspired, two fifths the Nahua-inspired', () => {
+    const all = Array.from({ length: 2000 }, (_, i) => maker.mesoamericanBlockOf(`names5-share-${i}`));
+    const share = (/** @type {string} */ b) => all.filter((x) => x === b).length / all.length;
+    expect(share('day')).toBeGreaterThan(0.17); expect(share('day')).toBeLessThan(0.23);
+    expect(share('maya')).toBeGreaterThan(0.36); expect(share('maya')).toBeLessThan(0.44);
+    expect(share('nahua')).toBeGreaterThan(0.36); expect(share('nahua')).toBeLessThan(0.44);
+  });
+  it('the Maya-inspired block: "Ah Kom Pech", "Ix Kukil Xiu", the lord "Napot Xiu"; every part of its own lists; no "the Younger"', () => {
+    expect(pools.maya.lineages).toHaveLength(113);
+    expect([pools.maya.men.length, pools.maya.women.length, pools.maya.lords.length]).toEqual([38, 12, 25]);
+    expect([...pools.maya.men].sort()).toEqual([...MAYA_MEN].sort());
+    expect([...pools.maya.women].sort()).toEqual([...MAYA_WOMEN].sort());
+    expect([...pools.maya.lords].sort()).toEqual([...LORDS].sort());
+    for (const gone of ['Itza', 'Kinich', 'Motul']) expect(pools.maya.lineages, gone).not.toContain(gone);
+    const birth = births('maya')[0];
+    const forms = new Set();
+    for (let i = 0; i < 3000; i += 1) {
+      const over = [{}, { gender: 'female' }, { houseKey: 'Noble governor' }, { houseKey: 'Noble governor', gender: 'female' }][i % 4];
+      const { name, form } = make({ birth, ...over }, i);
+      forms.add(form);
+      expect(name, name).not.toMatch(/the Younger/);
+      const p = readNameParts(name);
+      expect(pools.maya.lineages, name).toContain(p.second);
+      if (form === 'lord') expect(LORDS, name).toContain(p.given);
+      else expect(over.gender === 'female' ? MAYA_WOMEN : MAYA_MEN, name).toContain(p.given);
+      if (over.gender === 'female') expect(name, name).toMatch(/^Ix /);
+    }
+    expect([...forms].sort()).toEqual(['lineage', 'lord']);
+    expect(readNameParts('Ah Kom Pech')).toMatchObject({ given: 'Ah Kom', second: 'Pech' });
+    expect(readNameParts('Ix Kukil Xiu')).toMatchObject({ given: 'Ix Kukil', second: 'Xiu' });
+  });
+  it('the Nahua-inspired block: a day name in Nahuatl, the number then the sign ("Macuilli Atl", "Matlactli Once Calli"), read whole; no "the Younger"', () => {
+    expect(pools.dayNumbers).toEqual(NUMBERS);
+    expect(pools.daySigns).toEqual(SIGNS);
+    const birth = births('nahua')[0];
+    let days = 0;
+    for (let i = 0; i < 6000; i += 1) {
+      const { name, form } = make({ birth, ...(i % 3 ? {} : { houseKey: 'Noble governor' }) }, i);
+      expect(name, name).not.toMatch(/the Younger/);
+      if (form !== 'day') continue;
+      days += 1;
+      const p = readNameParts(name);
+      expect(p.given, name).toBe(name);
+      expect(NUMBERS.some((n) => name.startsWith(`${n} `)) && SIGNS.includes(name.split(' ').pop() || ''), name).toBe(true);
+    }
+    expect(days).toBeGreaterThan(50);
+    expect(readNameParts('Matlactli Once Calli')).toMatchObject({ given: 'Matlactli Once Calli', second: null, later: [] });
+    expect(readNameParts('Six Deer').given, 'a stored English day name still reads').toBe('Six Deer');
+  });
+  it('HELD: the day-name block keeps its numbered day names; the twenty whole day names written in 1578 stand as data, read by nothing', () => {
+    expect(ZAPOTEC_DAYS).toEqual(ZAPOTEC);
+    const birth = births('day')[0];
+    for (let i = 0; i < 600; i += 1) {
+      const { name, form } = make({ birth, gender: i % 2 ? 'female' : 'male' }, i);
+      expect(form).toBe('day');
+      expect(name, name).toMatch(/^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen) [A-Z][a-z]+$/);
+    }
+  });
+  it('the lists: the English and Spanish entries leave for the people\'s own names; four Maya women\'s leave with none in their place; three halves', () => {
+    for (const [list, gone, now] of [['femaleNames', 'Moon', 'Ix Cahum'], ['femaleNames', 'Rain', 'Ix Can'], ['femaleNames', 'Star', 'Ix Cakuk'], ['femaleNames', 'Flower', 'Ix Kauil'],
+      ['femaleNames', 'Jade', 'Ix Kukul'], ['femaleNames', 'Morning Star', 'Ix Nahau'], ['femaleNames', 'Night', 'Ix Kukil'], ['femaleNames', 'Owl', 'Ix Kaual'],
+      ['femaleNames', 'Rain Goddess', 'Ix Copocab'], ['femaleNames', 'Sky Woman', 'Ix Chable'], ['femaleNames', 'Thunder', 'Ix Zacbeliz'],
+      ['maleNames', 'Jaguar', 'Ah Ceh'], ['maleNames', 'Puma', 'Ah Cuy'], ['maleNames', 'Jaguar Claw', 'Quiagueche'], ['maleNames', 'Rain', 'Qualappe'],
+      ['maleNames', 'Smoke', 'Calaxoo'], ['maleNames', 'Storm', 'Pelaqueca'], ['maleNames', 'Veloz', 'Pelopa'], ['maleNames', 'Wind', 'Pillaa'],
+      ['maleNames', 'Flint', 'Omacatl'], ['maleNames', 'Maize', 'Macuilmazatl'], ['maleNames', 'Reed', 'Matlacxochitl'], ['maleNames', 'Snake', 'Macuilcoatl'],
+      ['surnames', 'Ramillete', 'Akhol'], ['surnames', 'Zapote', 'Batun'], ['settlementPrefixes', 'Mayan', 'Ox'], ['settlementPrefixes', 'Naranjo', 'Ek'],
+      ['settlementPrefixes', 'Palenq', 'Sak']]) {
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
+    }
+    for (const gone of ['Underworld Queen', 'Venus Woman', 'Water Lily', 'Yellow Corn']) expect(lists.femaleNames, gone).not.toContain(gone);
+  });
+  it('every entry of the lists and the pools is written in plain English letters; so is every born name of twenty-four towns', () => {
+    const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
+    const deep = (/** @type {unknown} */ v) => /** @type {string[]} */ (strings(v).concat(v && typeof v === 'object' ? Object.values(v).filter((x) => x && typeof x === 'object' && !Array.isArray(x)).flatMap(deep) : []));
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...deep(pools)];
+    expect(entries.length).toBeGreaterThan(400);
+    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+    for (let n = 0; n < 24; n += 1) {
+      const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'mesoamerican' }, null, { seed: `names5-meso-${n}`, customContent: {} });
+      for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) {
+        expect(String(name), `names5-meso-${n}`).toMatch(/^[A-Za-z' ()-]+$/);
+        // no English day name outside the day-name block (held)
+        if (maker.mesoamericanBlockOf(`names5-meso-${n}`) !== 'day') expect(String(name), `names5-meso-${n}`).not.toMatch(/the Younger|^(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen) /);
+      }
+    }
+  }, 120000);
 });

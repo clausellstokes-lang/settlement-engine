@@ -477,15 +477,39 @@ function plainName(row, input, standing, tier, rows) {
 
 /**
  * THE MESOAMERICAN-INSPIRED ROW'S BLOCK (N-19 point 8 (c), T-2 point 8 (a)): ONE BLOCK A TOWN, read from the record's seed by a
- * keyed hash and nothing stored; one town in five the day-name block (the row's tuning value), four in five the Nahua-inspired.
- * Where no birth is handed (a handed row's test), the Nahua-inspired.
+ * keyed hash and nothing stored; one town in five the day-name block (the row's tuning value), two in five the Maya-inspired
+ * (NAMES 5), the rest the Nahua-inspired. Where no birth is handed (a handed row's test), the Nahua-inspired.
  * @param {unknown} birth the record's seed @param {Readonly<Record<string, NameFormRow>>} [rows]
- * @returns {'day' | 'nahua'}
+ * @returns {'day' | 'maya' | 'nahua'}
  */
 export function mesoamericanBlockOf(birth, rows = NAME_FORM_ROWS) {
   const salt = birthKey(birth);
-  const share = Number(rows.mesoamerican?.pools.shares?.dayBlock || 0);
-  return salt !== null && mixed(`block|${salt}`) / 4294967296 < share ? 'day' : 'nahua';
+  if (salt === null) return 'nahua';
+  const roll = mixed(`block|${salt}`) / 4294967296;
+  const day = Number(rows.mesoamerican?.pools.shares?.dayBlock || 0);
+  const maya = rows.mesoamerican?.pools.maya ? Number(rows.mesoamerican?.pools.shares?.mayaBlock || 0) : 0;
+  return roll < day ? 'day' : roll < day + maya ? 'maya' : 'nahua';
+}
+
+/**
+ * THE MAYA-INSPIRED BLOCK'S NAME (NAMES 5; ROWS-1 (i) and the chair's ruling 1): a birth name and the lineage name after it, "Ah Kom
+ * Pech", "Ix Kukil Xiu"; a lord, his kin and a quarter of the high (the row's own share of its `lord` form) a lord's name of the
+ * mother's line and the lineage name, "Napot Xiu"; a lady bears everyone's women's names. The lineage walked whole from a keyed
+ * start past every whole name the town bears; a namesake (the first keyed pick) only when all are borne.
+ * @param {Record<string, ReadonlyArray<string>>} maya @param {'male' | 'female'} sex @param {Record<string, unknown>} weights
+ * @param {(label: string) => number} at @param {(name: string) => boolean} free
+ * @returns {{ name: string, form: string }}
+ */
+function mayaName(maya, sex, weights, at, free) {
+  let total = 0;
+  for (const v of Object.values(weights)) if (typeof v === 'number') total += v;
+  const lord = sex === 'male' && at('form') < Number(weights.lord || 0) / total;
+  const givens = lord ? maya.lords : sex === 'female' ? maya.women : maya.men;
+  const given = pickAt(givens, at('maya-given'));
+  const start = Math.floor(at('maya-lineage') * maya.lineages.length) % maya.lineages.length;
+  let name = `${given} ${maya.lineages[start]}`;
+  for (let k = 0; k < maya.lineages.length; k += 1) { const n = `${given} ${maya.lineages[(start + k) % maya.lineages.length]}`; if (free(n)) { name = n; break; } }
+  return { name, form: lord ? 'lord' : 'lineage' };
 }
 
 /**
@@ -513,7 +537,10 @@ function mesoamericanName(row, input, standing) {
   };
   const days = p.dayNumbers.flatMap((/** @type {string} */ n) => p.daySigns.map((/** @type {string} */ s) => `${n} ${s}`));
   const day = () => ({ name: walk(days, 'day') || pickAt(days, at('day')), form: 'day' });
-  if (mesoamericanBlockOf(input.birth, { mesoamerican: row }) === 'day') return day();
+  const block = mesoamericanBlockOf(input.birth, { mesoamerican: row });
+  // the day-name block keeps its numbered day names (NAMES 5: its Zapotec names held); the Maya-inspired block's own forms (ROWS-1 (i))
+  if (block === 'day') { const z = p.zapotec.dayNumbers.flatMap((/** @type {string} */ n) => p.zapotec.daySigns.map((/** @type {string} */ s) => `${n} ${s}`)); return { name: walk(z, 'day') || pickAt(z, at('day')), form: 'day' }; }
+  if (block === 'maya') return mayaName(p.maya, sex, row.standings[standing] || row.standings.middling, at, free);
   const mark = sex === 'male' && row.marks.find((m) => m.standings.includes(standing) && at(`mark:${m.mark}`) < m.share);
   const marked = (/** @type {string} */ name) => (mark ? `${name} ${mark.mark}` : name);
   const n = p.nahua;
@@ -850,7 +877,7 @@ export function namesOfferedFor(person, rows = NAME_FORM_ROWS) {
     if (Number(row.alone[tier] || 0) > 0) forms.add('alone');
     if (row.pools.roman) offerRoman(row, sex, forms, out);
     else if (row.pools.devi) offerPlain(row, sex, forms, out);
-    else if (row.pools.nahua) offerMesoamerican(row, sex, forms, day === 'day', out);
+    else if (row.pools.nahua) offerMesoamerican(row, sex, forms, day, out);
     else if (row.pools.arabic) offerArabic(row, sex, forms, out);
     else if (row.pools.steppe) offerSteppe(row, sex, forms, out);
     else offerByForms(row, sex, forms, standing, person.drawn[sex], out);
@@ -970,12 +997,16 @@ function offerPlain(row, sex, forms, out) {
 
 /**
  * The Mesoamerican-inspired row, its town's one block (`mesoamericanName`).
- * @param {NameFormRow} row @param {'male' | 'female'} sex @param {Set<string>} forms @param {boolean} dayBlock @param {Set<string>} out
+ * @param {NameFormRow} row @param {'male' | 'female'} sex @param {Set<string>} forms @param {string} block @param {Set<string>} out
  */
-function offerMesoamerican(row, sex, forms, dayBlock, out) {
+function offerMesoamerican(row, sex, forms, block, out) {
   const p = row.pools; const n = p.nahua;
+  if (block === 'day') { for (const number of p.zapotec.dayNumbers) for (const sign of p.zapotec.daySigns) out.add(`${number} ${sign}`); return; }
+  if (block === 'maya') { // NAMES 5: the Maya-inspired block's birth names, and a lord's, each with every lineage name
+    for (const g of [...(sex === 'female' ? p.maya.women : p.maya.men), ...(sex === 'male' && forms.has('lord') ? p.maya.lords : [])]) for (const l of p.maya.lineages) out.add(`${g} ${l}`);
+    return;
+  }
   for (const number of p.dayNumbers) for (const sign of p.daySigns) out.add(`${number} ${sign}`);
-  if (dayBlock) return;
   const marks = sex === 'male' ? [...new Set(row.marks.map((m) => m.mark))] : [];
   const tzin = (/** @type {string} */ g) => n.tzin.declared[g] || (n.tzin.asStored.includes(g) ? g : `${g.replace(/(tli|tl|li)$/, '')}${n.tzin.ending}`);
   for (const name of [...n.everyone[sex], ...(forms.has('lord') ? [...n.highBorn[sex], ...n.everyone[sex]].map(tzin) : [])]) { out.add(name); for (const m of marks) out.add(`${name} ${m}`); }

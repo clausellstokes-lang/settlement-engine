@@ -109,8 +109,10 @@ export function readNameParts(name, table) {
   const lead = sets.leads.find((l) => { const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
   if (lead) { out.lead = lead; words = words.slice(lead.split(' ').length); }
   const compound = sets.compounds.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
-  const day = words.length > 1 && sets.dayNumbers.has(words[0]) && sets.daySigns.has(words[1]); // a day name is one given name
-  const givenLength = day ? 2 : compound ? compound.split(' ').length : 1;
+  // a day name is one given name: a declared number of one word or more, then a sign (NAMES 5: "Matlactli Once Calli")
+  const dayNumber = [...sets.dayNumbers].map((n) => n.split(' ')).filter((nw) => words.length > nw.length && nw.every((w, i) => words[i] === w) && sets.daySigns.has(words[nw.length]))
+    .sort((a, b) => b.length - a.length)[0];
+  const givenLength = dayNumber ? dayNumber.length + 1 : compound ? compound.split(' ').length : 1;
   out.given = words.slice(0, givenLength).join(' ');
   let rest = words.slice(givenLength);
   // 4. a ruler's number
