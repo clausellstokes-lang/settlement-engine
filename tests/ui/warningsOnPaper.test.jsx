@@ -47,9 +47,9 @@ describe('the warnings are written on the paper', () => {
   });
 
   test('the feedback panel\'s send failure: no side bar, no ground; its words where they stood', async () => {
+    // RE-AIMED (POP-UPS 7, K1: a page, drawn at once): was the 'sf:open-feedback' event and findByRole('dialog').
     render(<FeedbackWidget />);
-    act(() => { window.dispatchEvent(new CustomEvent('sf:open-feedback')); });
-    await screen.findByRole('dialog');
+    await screen.findByRole('heading', { level: 1, name: 'Support' });
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'A note' } });
     const send = screen.getAllByRole('button').find((b) => !b.disabled && /send/i.test(b.textContent || ''));
     await act(async () => { fireEvent.click(send); });

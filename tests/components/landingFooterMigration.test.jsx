@@ -274,12 +274,17 @@ describe('the row itself: one copy truth', () => {
     expect(barNav(true).map((i) => i.id)).toContain('about-what-this-is');
   });
 
-  test('Feedback & support opens the panel through the app-wide event', () => {
+  // RE-AIMED (POP-UPS 7, K1: feedback and support is a page): was a button dispatching 'sf:open-feedback' once; now the link
+  // opens the page `feedback` once, and no event is sent.
+  test('Feedback & support opens its page', () => {
     const seen = vi.fn();
+    const onNavigate = vi.fn();
     window.addEventListener('sf:open-feedback', seen);
-    render(<LegalRibbonRow isMobile={false} onNavigate={() => {}} />);
-    screen.getByText(t('footer.contact')).closest('button').click();
-    expect(seen).toHaveBeenCalledTimes(1);
+    render(<LegalRibbonRow isMobile={false} onNavigate={onNavigate} />);
+    screen.getByText(t('footer.contact')).closest('a').click();
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(onNavigate).toHaveBeenCalledWith('feedback');
+    expect(seen).not.toHaveBeenCalled();
     window.removeEventListener('sf:open-feedback', seen);
   });
 });

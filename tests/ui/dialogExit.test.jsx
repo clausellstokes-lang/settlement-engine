@@ -149,50 +149,41 @@ vi.mock('../../src/store/index.js', () => {
 
 const FeedbackWidget = (await import('../../src/components/FeedbackWidget.jsx')).default;
 
-describe('Feedback & support — the pop-up the order was raised about', () => {
+// RE-AIMED (POP-UPS 7, K1): Feedback & support is a page (/feedback) where it was a corner pop-up opened by the footer's
+// 'sf:open-feedback' event; the five cases below read the page's new value at each line: it draws at once, no dialog and no
+// Close (the way out is the site's own header and footer), no layer, and Escape neither folds it nor clears the draft.
+describe('Feedback & support — the pop-up the order was raised about, now a page', () => {
   beforeEach(() => { try { localStorage.clear(); } catch { /* no-op */ } });
 
-  /** Open it the way the product does: the footer control dispatches this event. */
-  const openPanel = () => fireEvent(window, new Event('sf:open-feedback'));
-
-  it('renders nothing until the footer control opens it', () => {
+  it('draws at once: a page needs no opening', () => {
     const { container } = render(<FeedbackWidget />);
-    expect(container.firstChild).toBeNull();
+    expect(container.firstChild).not.toBeNull();
   });
 
-  it('has a visible, labelled EXIT — the defect the owner reported', () => {
+  it('no dialog and no Close: the page is named by its heading', () => {
     render(<FeedbackWidget />);
-    openPanel();
-    expect(screen.getByRole('dialog', { name: 'Support' })).toBeTruthy();
-    const exit = screen.getByRole('button', { name: 'Close' });
-    expect(exit.tagName).toBe('BUTTON');
-    // The word is there for a screen-reader user, and the visible word for everyone else (LOOK PANELS 2: it was the ×;
-    // the visible word is the one the spoken name begins with).
-    expect(exit.textContent).toBe('Close');
+    expect(screen.queryByRole('dialog', { name: 'Support' })).toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: 'Support' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
   });
 
-  it('the exit closes the panel', () => {
+  it('no layer to close: nothing of it is fixed over the page', () => {
     const { container } = render(<FeedbackWidget />);
-    openPanel();
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    expect(container.firstChild).toBeNull();
+    expect([...container.querySelectorAll('*')].some((el) => el.style.position === 'fixed')).toBe(false);
   });
 
-  it('Escape closes it too — it had no Escape at all before', () => {
+  it('Escape does not fold the page', () => {
     const { container } = render(<FeedbackWidget />);
-    openPanel();
     expect(container.firstChild).not.toBeNull();
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(container.firstChild).toBeNull();
+    expect(container.firstChild).not.toBeNull();
   });
 
-  it('closing clears the draft, so reopening is not haunted by the last note', () => {
+  it('Escape does not clear the draft', () => {
     render(<FeedbackWidget />);
-    openPanel();
     const box = screen.getByLabelText('Message');
     fireEvent.change(box, { target: { value: 'half a thought' } });
     fireEvent.keyDown(window, { key: 'Escape' });
-    openPanel();
-    expect(screen.getByLabelText('Message').value).toBe('');
+    expect(screen.getByLabelText('Message').value).toBe('half a thought');
   });
 });
