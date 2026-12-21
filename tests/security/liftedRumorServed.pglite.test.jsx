@@ -105,7 +105,7 @@ describe('a rumour the maker has not lifted is never served; a lifted one only a
         for (const [road, page] of Object.entries(pages)) {
           const text = JSON.stringify(page);
           for (const { r, w } of notServed) expect(text.includes(w.telling), `${seed} ${audience.label} ${road} page: ${r.id} is not served`).toBe(false);
-          const site = /** @type {any} */ (publicProseOf(page, SITE));
+          const site = /** @type {any} */ (publicProseOf(page.settlement, SITE));
           expect(Array.isArray(site), `${seed} ${audience.label} ${road} page: the lifted rumours are served at the one site`).toBe(true);
           const want = kept.map(({ w }) => ({ telling: w.telling, heard: w.heard }));
           for (const row of site) {
@@ -130,7 +130,7 @@ describe('a rumour the maker has not lifted is never served; a lifted one only a
         const text = JSON.stringify(row);
         for (const { r, w } of all) expect(text.includes(w.telling), `${seed} ${road}: ${r.id} is not served`).toBe(false);
       }
-      for (const [road, page] of Object.entries(pages)) expect(publicProseOf(page, SITE), `${seed} ${road} page: no site`).toBe(null);
+      for (const [road, page] of Object.entries(pages)) expect(publicProseOf(page.settlement, SITE), `${seed} ${road} page: no site`).toBe(null);
     }
   }, 300_000);
 
@@ -139,7 +139,7 @@ describe('a rumour the maker has not lifted is never served; a lifted one only a
     const liftable = rumorsOf(owner).filter((x) => x.liftable);
     const ids = liftable.map((x) => x.r.id);
     const before = await serve(owner, liftOf(ids));
-    expect(publicProseOf(before.pages.gallery, SITE), `${seed}: lifted, it is served`).toBeTruthy();
+    expect(publicProseOf(before.pages.gallery.settlement, SITE), `${seed}: lifted, it is served`).toBeTruthy();
     // taken back: the save stamps again from the share's overrides, and the press sends
     const back = liftOf([], [ids[0]]);
     const record = { ...clone(owner), publicProse: composePublicProse(clone(owner), { memberOverrides: back }) };
