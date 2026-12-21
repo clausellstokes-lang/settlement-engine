@@ -204,7 +204,8 @@ describe('the host: the strip is drawn in neither mode; the phase chip in the ba
     expect(host).not.toMatch(/<SettlementDetailActions\b/);
     // REPLACED BY unit (c): the badge's whole line in edit mode leaves; the chip is handed to the bar in both modes
     expect(host).not.toMatch(/<PhaseBadge \/>/);
-    expect(host).toMatch(/chip=\{<PhaseBadge chipOnly \/>\}/);
+    // RE-AIMED (FIX 1): the chip carries its desk size (FIXES 6, (BB) (e): 14 px at a desk and a tablet). Was: no size.
+    expect(host).toMatch(/chip=\{<PhaseBadge chipOnly deskSize=\{14\} \/>\}/);
     expect(host).toMatch(/editVerbs=\{\{[^}]*onRevertToRaw: handleRevertToRaw/);
     expect(read('src/components/settlementDetail/SettlementDossierHero.jsx')).toMatch(/editVerbs: editMode \? editVerbs : null/);
   });
