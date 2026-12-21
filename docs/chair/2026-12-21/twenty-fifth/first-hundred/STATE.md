@@ -180,3 +180,39 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
 2. (c) `56aeeed361` pushed, HELD, told to the chair. (e) and (f) written in this file (the commit after (c)).
 3. (e)(f) `bb440fc576`. (c2) `2c4a6cad84` stands (READER 1); its clearing case is the commit after it.
 4. The whole list is built. SEAT CLOSED.
+
+# MAKERS 1, (Q) (the twenty-fifth chair's order to MAKERS 1, on this lane at `0559666813`, checked unmoved)
+
+## THE OWNER'S WORDS (about 19:52 to 19:55 UTC on 2026-12-21)
+- "For each user there's always a settlement page in gallery, what they choose to show is the settlements themselves. If
+  there are no settlements that they have public. The page says there are no settlements. End of story" / "Basically
+  anyone that makes an account can't hide that they have an account. They only hide the settlement builds they make by not
+  sharing them or keeping them private." / "There's no privacy of "no one knows I have an account". Why would we do that?"
+- So the roll shows every active holder with a public name, name and picture, with no show-me switch.
+
+## MEASURE FIRST
+- Readers of `profiles.first_hundred_shown` and `set_first_hundred_shown`: the switch (`FirstHundredToggle.jsx`), its two UI
+  test files, `tests/security/firstHundredRoll.pglite.test.js` and the two registers. Nothing else (the `firstHundredShown`
+  window function of `launchGate.js` is another thing). So both leave.
+
+## BUILT (each HELD: READER 3 for 230 and the security files, READER 1 for the client)
+- `f8008251b7` 230: no column, no setter; the roll draws every active holder with a public name (staff no place; banned,
+  disabled, deleted keep the place, not drawn; no public name: counted, not drawn).
+- `7d02009b28` the Account page's switch leaves (component removed, its mount with it).
+- `1865fccd98` the closing line, the chair's words: "Names and images appear only when a member chooses to be shown, by
+  their public name, never by their account." becomes "Members appear by their public name and picture, never by their
+  account."; its pin in `tests/components/firstHundredPage.test.jsx` moves with it.
+
+## RE-AIMED UNDER THE CHAIR'S NAMED CHANGE (a commit a file)
+- `59406bd246` tests/security/firstHundredRoll.pglite.test.js: red 10/12 on the old 230, green 12/12; each case keeps its
+  subject (the read draws every active holder; own row: no call hides a holder, setter and column absent; the 101st stays
+  off; refusals: writes by anon, a non-holder or the holder change nothing the roll draws; banned and deleted arms).
+- `35807358a0` tests/security/functionGrantClasses.js: the setter's USER row and its counts note leave.
+- `050a589efa` tests/security/profileColumnGrants.pglite.test.js: the column's SERVER row leaves.
+  After the three: firstHundredRoll 12/12, profileColumnGrants and hostedDefaultGrants green (71/71 together).
+- `ac8aafd609` tests/ui/firstHundredToggle.test.jsx and `69b64dc6ee` tests/ui/firstHundredToggleWindow.test.jsx: every
+  case a row of a table with its own setup, each asserting the Account page draws no First Hundred switch and none of its
+  words; the presses went with the switch. Red 9/13 on the old page (four rows where the old switch hid itself pass),
+  green 13/13.
+- Neighbours green: firstHundredPage, firstHundredGrammar, config/firstHundred, firstHundredWindow, wordsBuildC pins
+  (268), foundersRoll, uiMiscHardening, accountPage smoke.
