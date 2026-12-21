@@ -11,31 +11,32 @@ and a second reader.
 - b163c2d6 (c)1 src/domain/display/rumorLift.js NEW (which rumours a share lifts; the eye; the screen's rows), with
   tests/domain/display/rumorLift.test.js NEW (red on the base: no module; 7 green after). galleryVeil.js is untouched (its
   line cap): the lift's veil code stands in the new file.
-- (next) the arm corrected: it read the stamp off the page's wrapper, not the page's record, so its two "no site" checks
+- (one commit before 86f92d9f) the arm corrected: it read the stamp off the page's wrapper, not the page's record, so its two "no site" checks
   could not fail; now read off the record. Stronger, not looser.
-- (next) (c)2 the stamp's site `town:rumors` in src/components/new/publicProseCompose.js, with
+- 86f92d9f (c)2 the stamp's site `town:rumors` in src/components/new/publicProseCompose.js, with
   tests/components/publicProseLift.test.js NEW (red on the base, green after). THE ARM GREEN, 4 of 4. THE PLANT (the
   composer stamps every rumour whatever the lift and the judge) reds the arm by name (an unlifted rumour served on the
   gallery road); taken out, the file byte-identical. Also green by name: tests/domain/publicProse.test.js (10),
   tests/components/publicProseVeilInvariance.test.js (4), tests/components/pdfCureBoughtInRoutes.test.js (5),
   tests/domain/corpusCureGuards.test.js (118). PUSHED at 86f92d9f.
-- (next) (c)3 the save reads the row's stored overrides before it stamps (src/lib/saves.js, about 20 lines, no new
+- ca9e0320 (c)3 the save reads the row's stored overrides before it stamps (src/lib/saves.js, about 20 lines, no new
   import), with tests/lib/saves.rumorLift.test.js NEW (red on the base, green after). Every tests/lib/saves*.test.js and
   tests/lib/printedLawOnPlayersRoads.test.js green by name. PUSHED at ca9e0320.
-- (next) (c)4 THE PRESS: in Sharing, "Choose what's hidden", section "Rumours & News", one row a liftable rumour of the
+- 182d9005 (c)4 THE PRESS: in Sharing, "Choose what's hidden", section "Rumours & News", one row a liftable rumour of the
   maker's record (its telling over where it is heard), the existing eye; the hidden list says a hidden one by its telling.
   Files: src/hooks/useGalleryShareControls.js (the rows, read by a dynamic import), src/components/gallery/CurateMode.jsx,
   src/components/gallery/ManageGallery.jsx, src/components/ShareToGallery.jsx. Test tests/components/curateModeRumorLift.test.jsx
   NEW (red on the base, green after). Of the 33 test files naming those four files, 22 green; 11 red WITH THE FOUR FILES
   AT THEIR BASE TOO (so not this unit's), listed under RED AND WHY. PUSHED at 182d9005.
-- (next) (c)5 A READER'S RUMOURS TAB prints the lifted rumours off the stamp's one site of the record it is handed
+- ed645d06 (c)5 A READER'S RUMOURS TAB prints the lifted rumours off the stamp's one site of the record it is handed
   (src/components/new/tabs/RumorsTab.jsx), with tests/components/rumorsTabLifted.test.jsx NEW (red on the base, green
   after). Of the 10 test files naming the tab, 9 green; tests/components/silentFamilyRenders.test.jsx red with the tab at
   its base too (not this unit's). PUSHED at ed645d06.
-- (next) (c)6 THE CLOSING EYE: Done that takes a lifted rumour back writes the share's overrides, then saves the town (the
+- 8c66d30e (c)6 THE CLOSING EYE: Done that takes a lifted rumour back writes the share's overrides, then saves the town (the
   stamp composed again from them), then presses the shared page, in that order (src/hooks/useGalleryShareControls.js),
   with tests/hooks/galleryShareClosingEye.test.jsx NEW (red on the base, green after). The 22 green files of (c)4 green
   again by name.
+- THE LIST (a) to (e) IS DONE at this commit; Q1 stands open (NOT FOUND).
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -59,10 +60,8 @@ and a second reader.
   tests/store/savedSettlementPatchKeysWalker.test.js, tests/lib/terrainReaderRouting.test.jsx.
 
 ## NEEDS A CHANGE UNDER supabase (for the owner's hand; not written here)
-- THE KEPT STOP, at once: a rumour taken back stops being served the moment its hide is written, without a save and a
-  press. Needs 225's shared veil read at serve time to read the rumour rows, and the rumours' ids in the stamp's site.
-  Size: about 10 lines of SQL in one function, and the site's rows carrying their ids. Not written. The client's cure
-  (the closing eye, (c)6) is built.
+- THE KEPT STOP, AT ONCE (by its label, as the chair's message names it): about 10 lines of SQL in one function of 225's
+  line, and the stamp's rows carrying their ids. Not written. The client's cure, the closing eye ((c)6), is built.
 
 ## LINES NEWLY SEEN BY A MAKER OR A READER (old beside new)
 - MAKER, Sharing, "Choose what's hidden", section "Rumours & News": old: one row ("What the DM knows to be true"); new:
@@ -85,6 +84,7 @@ and a second reader.
 - the first-paint byte ratchet (needs a build): src/lib/saves.js, in the first-paint chain, gains about 20 lines and no
   import; the rumour words reach the save only through the composer's lazy import.
 ## FOR STRIKING
+- The chair's ruling on one class of liftable rumour stands as the owner's to strike (its particulars by message only).
 - The stamp fails closed beyond the judge: a lifted rumour is stamped only where every person, power and house it names
   stands on the page the share serves (old: no rumour served; new: this). The judge's own text leaves that check to the
   save; it is the smallest closure of it.
@@ -93,10 +93,11 @@ and a second reader.
 - (none)
 
 ## RESUME PLAN
-1. Read the seat file and COMMON-TWENTY-FIFTH on lane/chair-2026-11-08; the design is the chair's private second message.
-2. If no design is held: ask the chair for it in one line; build nothing.
-3. (a) the measure of rumorLiftable over the design's corpus; its count here.
-4. (b) the new arm under tests/security, red on the base, with a plant that reds it, then taken out.
-5. (c) the build in the design's order, a step red first and pushed alone.
-6. (d) supabase needs named here by label and size only; (e) new lines listed here old beside new.
-7. Then one line to the chair: the list is done, with the tip.
+1. Read the seat file and COMMON-TWENTY-FIFTH on lane/chair-2026-11-08; the design is the chair's private message only.
+2. The list (a) to (e) is built and pushed; nothing is half made. Tip: this commit.
+3. Open: Q1 (NOT FOUND). On the chair's ruling, build its answer red first: a test, then the rows on the ruled page.
+4. The arm: tests/security/liftedRumorServed.pglite.test.jsx (about one minute); green 4 of 4 at (c)2 and after.
+5. Per-step tests: tests/domain/display/rumorLift.test.js, tests/components/publicProseLift.test.js,
+   tests/lib/saves.rumorLift.test.js, tests/components/curateModeRumorLift.test.jsx,
+   tests/components/rumorsTabLifted.test.jsx, tests/hooks/galleryShareClosingEye.test.jsx.
+6. Not written: the change under supabase above. Not run: the first-paint byte ratchet.
