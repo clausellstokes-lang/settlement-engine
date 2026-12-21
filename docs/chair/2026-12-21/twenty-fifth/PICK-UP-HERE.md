@@ -18,3 +18,14 @@ by itself; the next chair rules on each step.
    message in `seats/` is the whole order. NOTHING OF THE POWERS OR THE ECONOMY JOINS before the owner has seen three
    towns old beside new (AB-1 point 7 (b)).
 
+4. (02:28 UTC on 2026-12-21, AB-2) THE WORDING PASS IS FIRST, by the owner's word of 02:09:52 UTC on 2026-12-21, AND
+   THE CEREMONY IS CUT, by the owner's word of 02:12:55 (AB-2 point 5; `COMMON-TWENTY-FIFTH.md` points 15 to 19). THE
+   COMBINED COPY: `d11b07462b409c46026431d2bb60310ca32ff3ce` (join 22: the pop-ups lane at `0a38e54b`). AT WORK: WORDS
+   1 (`lane/words-a-2026-12-21`), WORDS 2 (`lane/words-b-2026-12-21`), WORDS 3 (`lane/words-c-2026-12-21`); POWER LAW
+   4 closing. RESTING, each with a RESUME PLAN in its lane's STATE: the pop-ups lane at
+   `598a9b6becb7b705faafbefa0195911d27877858`; the names lane at `b53da9fb640a58008bc9f7cbbdfc9294442821c2`; the town
+   editor's and the income lanes as AA-21 left them. The approved rows of the two sheets and of the census's 91 are in
+   the chair's private files (the owner's zip holds them): a seat gets its rows by message. OWED TO THE OWNER: the
+   pictures of a new town's Actions, old above new; the three towns on a page, old above new; the two readings' sheets
+   (the one pass; the long pages).
+

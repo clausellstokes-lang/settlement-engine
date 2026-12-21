@@ -62,3 +62,65 @@ otherwise.
     whole (AA-21 point 7), the list to fix afterwards, the golden master once, and entry N-145 in the owner's order.
   - 8. If a later entry follows this one, it governs.
 
+
+- **AB-2 THE FIRST JOIN IS PUSHED; THE OWNER PUTS THE WORDING PASS FIRST AND ORDERS THE CEREMONY CUT; TWO SEATS PAUSE
+  AND TWO WORDS SEATS ARE FILED (written 02:28 UTC on 2026-12-21)**
+  - 1. THE OWNER'S WORDS, letter for letter (UTC, 2026-12-21). 02:07:26: "What are all the things we are working on
+    and are Down the pipeline?" 02:09:52, on the chair's answer, "Do these now:" and under it six lines of the chair's
+    own list: "Groups 2 to 4: the Forge page; the Gallery, Compendium and lists; About, the Guide and the legal
+    pages." "2. Account, sign-in, plans and buying. Each line gets a second reader." "3. A settlement's page, in Read
+    and in Edit." "4. The census's 91 rows." "5. One pass for a consistent look and language." "6. The long pages read
+    whole, old beside new, for you to strike." 02:12:55: "Also how many of our tests can you just ignore or assume
+    will pass when regarding joining or review? Cut all the ceremony."
+  - 2. JOIN 22 IS PUSHED: the combined copy is `d11b07462b409c46026431d2bb60310ca32ff3ce` on
+    `lane/fifth-join-2026-12-13`: one plain merge of `lane/pop-ups-2026-12-20` at
+    `0a38e54b837932e15b6e666a5de21b74990e5353` upon `22747bf4953c18ccc6c28604622379520b27befa`, made on the chair's
+    machine. Nothing met; its tree is equal to the merge made in memory; no guarded path changed. THE SECURITY RUN on
+    it before the push, `tests/security` whole in three parts: three red cases, each red before the join (the stored
+    figure of the shadow economy's line; the players' feed census, its arm (f); the pinned total of the
+    house-description census); one case skipped by its own condition (it needs a database server); two files lost
+    their worker to the machine's memory in the second part and were run again alone, green (167 cases). The push's
+    own checks passed. What the owner's order of 18:39 UTC on 2026-12-20 asked of a new town's Actions and of the top
+    bar's Forge is now in the combined copy; its pictures, old above new, are owed to the owner.
+  - 3. THE WORDING PASS FIRST, AS THE CHAIR TOOK THE ORDER (told to the owner in the same turn; strikeable). Three
+    seats build the approved rows now, by page: WORDS 1 (seated 01:55 UTC; its groups are now 1 to 3: the home page
+    and the bars, the Forge page, the Gallery, the Compendium and the lists); WORDS 2 (a settlement's page, Read then
+    Edit); WORDS 3 (the held pages: account, sign-in, plans and buying, then About, the Guide and the legal pages' own
+    app words; every line read by the chair and by a second reader before it joins). The census's 91 rows go to the
+    same three seats by page, after the sheets' rows. The one pass of look and language and the page-level read of the
+    long pages are begun by the chair as readings that end in sheets, old beside new, for the owner to strike. A row
+    in a pop-up is built in place while the pop-ups lane rests; when that lane is taken up again it takes the combined
+    copy first and moves each pop-up with the words it then finds. THE CHAIR'S ONE DECISION where two approved rows
+    give one place two wordings: a shared settlement's wait reads "Opening the settlement" with its ellipsis, as the
+    site's other waits read.
+  - 4. TWO SEATS PAUSED TO KEEP THE OWNER'S LINE OF FOUR, each with STATE and a RESUME PLAN at its tip. POP-UPS 3 at
+    `598a9b6becb7b705faafbefa0195911d27877858`: the three pins owed, the two faults of the mark cured, cure 11's pin;
+    cures 12 to 14 measured, not cured. NAMES 2 at `b53da9fb640a58008bc9f7cbbdfc9294442821c2`: the combined copy at
+    `22747bf4` taken by a plain merge, the one meeting settled with both sides kept; six red cases measured, of which
+    three are not a moved name alone and wait for a ruling (the chained adds refused at the thirteenth add; a one-word
+    name matched whole inside another person's name; the editor's name pool not yet taught the new lists). Nothing of
+    the name lists is wired. POWER LAW 4 stays to its close: its unit (b) is pushed
+    (`46312c8f5ffb98b9936a8f4d34fbcbf893157cb1`), two re-aims are pushed (`d656c2af9ce6eff684f266fd81f7820389d76896`),
+    and A FAULT OF THE BASE it found is ruled. Under a crisis the base's lean made a government house's line print the
+    ruler beside the ruler's high rival (seven of sixty-two towns of the page law's own census). THE CHAIR'S RULING,
+    strikeable: the page's guard treats every Government-shelf house as the law does (on the page the ruler's own seat
+    backs the ruler only); the arithmetic is untouched, so the owner's rule that the base changes with the crises
+    standing stays whole.
+  - 5. THE CEREMONY CUT, AS THE CHAIR TOOK IT (told to the owner, the one point that loosens the owner's own rule
+    named for striking). (a) No whole-suite run at each join; one before the release goes to the owner. (b) The whole
+    security run only on a join that touches what a reader may see, the sign-in, money, sharing or the database; other
+    joins get the tests their changes can break. This loosens X-7's one security run on each merged copy: the owner
+    may strike it. (c) A builder re-aims a pinned sentence, or a figure moved by a rule the owner ordered, itself, in
+    a commit of its own, and the chair reads the list at the join; no test is deleted, skipped or weakened. (d) A
+    plant only for the security class. (e) STATE as lists, one line a push, short entries here.
+    `COMMON-TWENTY-FIFTH.md` gains points 15 to 19 for it.
+  - 6. THE CHAIR'S OWN THREE TOWNS, made on the chair's machine in a trial of the three lanes together upon join 22
+    (the rank rule at `b30142d491121afc714eca058afc6dd0aa7d5638`, the income lines at
+    `be2f686dade8e684e9ba42ca11dae003de717a63`, the town editor's lane at `58226d5cdee970637faa1fb7b6f32ed9710609bb`;
+    no file met): the figures told to the owner on 2026-12-20 come out again, town for town (Baicheng 34 to 31;
+    Qaryatzamin 31 to 28 with its word; Bregko 56 to 46; the income lines of Naglbrekka, Palenqpeten and Skaldtun as
+    told). Influence and who rules do not move at a town's making. The pictures, old above new, are owed to the owner
+    before anything of them joins.
+  - 7. THE SEATS: WORDS 2 and WORDS 3 are filed with this entry under `seats/` and are seated when it is pushed, each
+    on a lane of its own made at join 22. If a later entry follows this one, it governs.
+

@@ -70,3 +70,28 @@ by its lane's STATE alone.
    account's weekly allowance: at its "stop", push at once what passes by name, say your tip, leave the RESUME PLAN
    current. If your context ever begins with a summary, say so in one line and read this page, your seating message
    and your STATE again first.
+
+## LEANER, SINCE 02:13 UTC ON 2026-12-21
+
+The owner's words at 02:12:55 UTC on 2026-12-21, letter for letter: "Also how many of our tests can you just ignore or
+assume will pass when regarding joining or review? Cut all the ceremony." Where this section and a point above differ,
+this section governs.
+
+15. **RE-AIMS NEED NO NAMING FIRST** (amends point 3). A test that pins a sentence your order changes, or a figure
+   moved by a rule the owner ordered, is re-aimed by you: a figure in a commit of its own that changes that file
+   alone, a sentence's pin in its sentence's commit. List each in STATE in one line: the file, old, new, the cause.
+   The chair reads the list at the join. No test is deleted, skipped or weakened; a stored test town is recorded again
+   on no lane; a red you cannot trace to your own order is not re-aimed: one line to the chair.
+16. **A PLANT ONLY FOR THE SECURITY CLASS** (amends point 4). For behaviour: the case red on your base, then the cure.
+   The plant that reds the case again is owed only where the case guards what a reader may see, the sign-in, money or
+   the database.
+17. **WHAT IS RUN** (amends point 5). You run by name the tests that name the files or the words you changed, and no
+   more. On each joined copy the chair runs the tests its changes can break; the whole security run where a join
+   touches what a reader may see, the sign-in, money, sharing or the database; the whole suite once, before the
+   release goes to the owner.
+18. **SHORT NOTES** (amends points 12 and 13). STATE is lists alone, no prose: built, by sha; red and why; NOT FOUND;
+   NOT BUILT; FOR STRIKING; the tests you re-aimed; a RESUME PLAN of ten lines at most. One line to the chair for each
+   push. A ruling is asked in five lines at most.
+19. **WHAT DOES NOT CHANGE.** Points 1, 2, 7, 8, 9, 10 and 11 stand whole: your branch alone and no pull request;
+   nothing built that was not ordered; the guarded paths; what a pushed file may say; the held lines and their second
+   reader; the owner's standing words; plain pushed text.
