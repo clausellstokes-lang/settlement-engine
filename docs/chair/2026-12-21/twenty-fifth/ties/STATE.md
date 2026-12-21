@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 15:49 UTC by TIES 3.
+Written 2026-12-21 15:55 UTC by TIES 3.
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -20,8 +20,9 @@ Written 2026-12-21 15:49 UTC by TIES 3.
   Same structural set (14 files) green at each; green on the base 22c46d07 too before any change.
 - TIES 3: the NEW case tests/security/tieKindsHiddenAtRest.test.js dd80dbe7 (red: H1, H2, H4); K8 Money on
   Account 8670770f; K9 A Secret Between Them ef3d2444 (the case green). Plants, uncommitted, each taken out: K8's
-  type to rival, then K9's type to ally: each reds H1, H2, H3. HELD: K8 and K9 join only after the chair and a
-  second reader read them.
+  type to rival, then K9's type to ally: each reds H1, H2, H3. READ AND NO LONGER HELD: the chair's second
+  reader's word (15:52 UTC): K8, K9 and the case STAND. As built: a K9 tie the maker shows by its own eye tells
+  players that a secret exists, not what it is.
 
 ## NOT BUILT YET
 - No existing file under tests/security is changed on this lane; one is added (above).
@@ -105,7 +106,7 @@ Written 2026-12-21 15:49 UTC by TIES 3.
 - a named, registered dial for the lean: the tuning register is the owner's; the figure stands in the roll.
 
 ## RESUME PLAN
-1. K5 to K9 and the security case: DONE. K8, K9 HELD for the chair's second reader.
+1. K5 to K9 and the security case: DONE; K8, K9 read by the second reader and no longer held.
 2. Witness re-aims: DONE, thorp-2 as ruled (c9ebaef5). The four pool ceilings: BLOCKED (RED, MINE): on the
    chair's word, grow each head (a pool a commit, red first by the walker, lines on NEW-LINES.md part F), or
    leave them named. The walker takes about 15 minutes (two corpora).
