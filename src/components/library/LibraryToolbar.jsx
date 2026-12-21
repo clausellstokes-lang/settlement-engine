@@ -195,12 +195,11 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
  * The Library search's temporary text (FIXES 8, (L)): "Search your", the count as it is printed, and ONE example, the name of the first
  * row the list prints (the field finds it by its own rule: a row's name). The face that also searches people and powers says so after the
  * count. With none saved the field says only what it searches, and no example.
- * @param {{ totalCount: number, example?: string, withPeople?: boolean }} p
+ * @param {{ totalCount: number, example?: string }} p
  */
-export function libraryFieldWords({ totalCount, example = '', withPeople = false }) {
-  if (!totalCount) return 'Search your Library';
-  const words = `Search your ${totalCount} settlement${totalCount === 1 ? '' : 's'}${withPeople ? ', NPCs and powers' : ''}`;
-  return example ? `${words}, e.g. ${example}` : words;
+export function libraryFieldWords({ totalCount, example = '' }) {
+  if (!totalCount) return 'Search this Library';
+  return example ? `Search this Library: ${example}` : 'Search this Library';
 }
 
 export default function LibraryToolbar({
@@ -456,7 +455,7 @@ export default function LibraryToolbar({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-labelledby={searchLabelId}
-          placeholder={libraryFieldWords({ totalCount, example, withPeople: true })}
+          placeholder={libraryFieldWords({ totalCount, example })}
           style={{
             flex: 1, border: 'none', outline: 'none',
             background: 'transparent', fontFamily: sans,

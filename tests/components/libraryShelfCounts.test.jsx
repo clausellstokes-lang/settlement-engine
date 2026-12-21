@@ -274,7 +274,7 @@ describe('U23 — the shelf\'s count sees only what the shelf shows', () => {
     // to offer to search a settlement that is not on the shelf and cannot be put there.
     expect(searchBox().placeholder,
       'the toolbar counts the settlements the GM can actually reach')
-      .toBe('Search your 3 settlements, e.g. Ashford');
+      .toBe('Search this Library: Ashford');
   });
 
   test('C2: five real saves and one phantom — the full face reads "5 settlements", not "5 of 6"', async () => {

@@ -971,7 +971,7 @@ export const en = Object.freeze({
     pageSubtitle: 'Settlements other DMs have shared. Click a tile to read its dossier.',
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
-    emptyTitle:   'No settlements yet.',
+    emptyTitle:   'No settlements shared yet.',
     emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match.',
     clearFilters: 'Clear filters',
@@ -1096,7 +1096,7 @@ export const en = Object.freeze({
     mapExport:         'The map could not be exported. Try again.',
     prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This collection could not be shown.',
-    galleryDossier:    'This gallery dossier could not be shown.',
+    galleryDossier:    'This settlement could not be shown.',
     galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
@@ -1171,7 +1171,7 @@ export const en = Object.freeze({
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
-    civilityComment:     'That comment can’t be posted. Think this is wrong? Feedback & support.',
+    civilityComment:     'That comment can’t be posted. If this is wrong, write to Support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw

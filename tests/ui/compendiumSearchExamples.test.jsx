@@ -37,7 +37,7 @@ describe('(C2) a section\'s search', () => {
       const input = container.querySelector('#cx-section-search');
       const first = container.querySelector('[data-compendium-filter-root] .cx-name')?.textContent.trim();
       expect(first, 'the section prints an entry').toBeTruthy();
-      expect(input.getAttribute('placeholder')).toBe(`Search this section, e.g. ${first}`);
+      expect(input.getAttribute('placeholder')).toBe(`Search this section: ${first}`);
       expect(container.querySelector('#cx-section-search-label').textContent).toBe('Search this section');
     });
   }

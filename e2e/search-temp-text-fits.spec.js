@@ -94,7 +94,7 @@ test.describe('at 390 by 844', () => {
     const field = page.locator('input.sf-library-search');
     await field.waitFor({ timeout: 30_000 });
     const m = await read(field);
-    expect(m.text).toBe('Search your 4 settlements, e.g. Ashford');
+    expect(m.text).toBe('Search this Library: Ashford');
     expect(fitsOrEllipsis(m), JSON.stringify(m)).toBe(true);
     await context.close();
   });

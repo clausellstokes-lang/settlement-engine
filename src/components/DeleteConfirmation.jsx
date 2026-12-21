@@ -25,7 +25,7 @@ export default function DeleteConfirmation({ entityName, details, onConfirm, onC
     // no border, no side bar; the question in the danger ink, the line under it in the body ink, then the two answers.
     <div style={{ marginTop: 6, padding: '11px 0' }}>
       <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 600, marginBottom: 5 }}>
-        {quoted ? <>Delete "{entityName}"?</> : <>Delete {entityName}?</>}
+        {quoted ? <>Delete “{entityName}”?</> : <>Delete {entityName}?</>}
       </div>
       {details && (
         <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 8 }}>

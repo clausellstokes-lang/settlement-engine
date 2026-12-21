@@ -17,13 +17,13 @@ export const TERRAIN_OPTIONS = [...TERRAINS];
 // tests/design/galleryFilterNames.census.test.jsx; its culture words are the
 // profiles' own labels, read from their one home.
 export const TERRAIN_LABELS = Object.freeze({
-  plains: 'Plains / farmland',
-  forest: 'Forest / woodland',
+  plains: 'Farmland',
+  forest: 'Forest',
   hills: 'Rolling hills',
   riverside: 'River valley',
   coastal: 'Coastal',
   mountain: 'Mountain',
-  desert: 'Desert / arid',
+  desert: 'Desert',
 });
 export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
   CANONICAL_CULTURES.map((key) => [key, CULTURE_PROFILES[key]?.label || key]),

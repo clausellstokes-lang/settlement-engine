@@ -49,7 +49,7 @@ async function actions(auth) {
   await act(async () => { v = render(<GalleryDetail dossier={DOSSIER} auth={auth} onNavigate={vi.fn()} onVote={vi.fn()} onImport={vi.fn()} />); });
   await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
   const words = [...v.container.querySelectorAll('[data-acts] li')].map((el) => el.textContent);
-  expect(words, 'anchored: the Actions stand').toContain('Copy link');
+  expect(words, 'anchored: the Actions stand').toContain('Share');
   return words;
 }
 

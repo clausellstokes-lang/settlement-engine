@@ -35,7 +35,7 @@ export function searchOffWords() {
  */
 /** The Settlements search's temporary text: what it searches, then ONE example that, typed as it stands, finds a town by the
  *  search's own rule (the phrase, whole, against name, description or a tag: every town carries its size as a tag by default). */
-export const GALLERY_SEARCH_EXAMPLE = 'Search the Gallery, e.g. village';
+export const GALLERY_SEARCH_EXAMPLE = 'Search this Gallery: village';
 
 export function GalleryFindFields({ search, setSearch, sort, setSort, disabled = false, sortOptions = GALLERY_SORT_OPTIONS, noun = 'settlement' }) {
   const nounPlural = `${noun}s`;
@@ -63,7 +63,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
       <div className="sg-field">
         <label htmlFor="gallery-sort">
           <span className="sg-field-label">Sort by</span>
-          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort by, sort ${nounPlural} by`}>
+          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label="Sort by">
             {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>

@@ -63,7 +63,7 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
 
   test('the MAKER mark stands beside the maker\'s name only', async () => {
     await mount([row('c1', { isMaker: true, authorLabel: 'QuietCartographer418' }), row('c2')]);
-    const marks = screen.getAllByText('MAKER');
+    const marks = screen.getAllByText('Maker');
     expect(marks).toHaveLength(1);
     expect(marks[0].closest('article').textContent).toContain('words of c1');
   });

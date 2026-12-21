@@ -230,7 +230,7 @@ export default function GalleryDetail({
       ...(first ? [first] : []),
       { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
-      { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },
+      { id: 'gv-copy', words: 'Share', state: shared ? 'Link copied' : null, onAction: onShare },
       { id: 'gv-report', apart: true, node: signedIn ? (
         <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
@@ -286,7 +286,7 @@ export default function GalleryDetail({
         {ownedSave && (
           <div style={{ border: `1px solid ${GOLD}`, background: CARD_ALT, padding: SP.md, display: 'grid', gap: SP.sm }}>
             <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Your gallery listing
+              Gallery listing
             </div>
             {/* EDIT PAGE 1 (U2b; the chair's ruling of 17:10 UTC, point 2): the old share panel goes, a second door with no press;
                 one press leads to the town's own page with the Community tab's Sharing open. */}
@@ -294,7 +294,7 @@ export default function GalleryDetail({
           </div>
         )}
         <section style={{ minWidth: 0 }}>
-          <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
+          <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>

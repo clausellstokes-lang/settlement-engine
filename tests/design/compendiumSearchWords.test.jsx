@@ -28,9 +28,9 @@ describe('P35: a Compendium search box says what it searches', () => {
     expect(boxes(container)).toEqual([{ placeholder: 'Search the Compendium, e.g. blacksmith', label: 'Search the Compendium' }]);
   });
 
-  it('a section page’s box is labelled "Search this section", a label that stays, with the temporary text "Search this section, e.g. <its first entry>"', () => {
+  it('a section page’s box is labelled "Search this section", a label that stays, with the temporary text "Search this section: <its first entry>"', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
-    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section, e.g. Subsistence farming', label: 'Search this section' });
+    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section: Subsistence farming', label: 'Search this section' });
     expect(boxes(container).some((b) => /^Search\.\.\.$|…$/.test(b.placeholder))).toBe(false);
   });
 });

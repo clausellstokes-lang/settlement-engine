@@ -42,10 +42,10 @@ describe('a Library row (section G)', () => {
     const { container } = render(<SettlementCard s={save} {...props} />);
     expect(container.querySelector('h3')?.textContent, 'anchor: the row rendered').toBe('Greenhollow');
     const text = container.textContent;
-    expect(text, 'the saved-on line is gone').toMatch(/Dec 6/);
+    expect(text, 'the saved-on line is gone').toMatch(/6 Dec/);
     // anchored: the same text is proven on the line above to hold the saved-on line ("Dec 6").
-    expect(text, 'a two-figure year reads as a day: "Dec 6, 26"').not.toMatch(/Dec 6, 26\b/);
-    expect(text).toMatch(/Dec 6, 2026, 10:14\sAM/);
+    expect(text, 'a two-figure year reads as a day: "Dec 6, 26"').not.toMatch(/6 Dec 26\b/);
+    expect(text).toMatch(/6 Dec 2026, 10:14/);
   });
 
   it('names delete by its word, with no picture standing for it', () => {
@@ -71,7 +71,7 @@ describe('a Library row (section G)', () => {
     expect(setDeleteId).toHaveBeenCalledWith('s-1');
     unmount();
     render(<SettlementCard s={frozen} {...props} deleteId="s-1" setDeleteId={setDeleteId} deleteConfirmed={deleteConfirmed} canReactivate />);
-    expect(screen.getByText('Delete "Greenhollow"?'), 'the one confirming question').toBeTruthy();
+    expect(screen.getByText('Delete “Greenhollow”?'), 'the one confirming question').toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }));
     expect(deleteConfirmed).toHaveBeenCalledWith('s-1');
     expect(screen.getByRole('button', { name: /Reactivate/ }), 'Reactivate stays').toBeTruthy();
