@@ -8,43 +8,45 @@ out by hand, as a town would print them under the rows.
 ## Hausa
 
 A Hausa person bears one name, told apart by the
-father's: "son of" or "daughter of". An office's
+father's: "son of" or "daughter of". The ruler's
 title stands before the name. No family name.
 
       Umaru, son of Dauda
-      Saju, daughter of Audu
-      Sarki Dauda, son of Umaru        (the ruler)
+      Balaraba, daughter of Audu
+      Sarki Musa, son of Adamu         (the ruler)
       Ladi, daughter of Tanko
-      Galadima Gambo                   (of the council)
-      Lamis, daughter of Danasabe
-      Danladi, son of Guli
+      Sabo, son of Yusufu
+      Hauwa, daughter of Danasabe
+      Danladi, son of Garba
       Hadiza, daughter of Danjuma
-      Tanko, son of Abdulahi
-      Goro, daughter of Umaru
+      Jatau, son of Abubakar
+      Azumi, daughter of Umaru
       Gambo                            (a servant: one name)
-      Jummai, daughter of Dabkare
+      Saratu, daughter of Bako
 
-Counts: 11 men's names (of 54), 24 women's (of 33),
-6 place prefixes and 5 suffixes, 2 titles, no house
-of its own.
+Counts: 27 men's names (9 of 54 kept, 3 returned,
+15 found in the search for ordinary names), 27 women's
+(15 of 33 kept, 2 returned, 10 found), 6 place prefixes
+and 5 suffixes, 1 title ("Sarki"), no house of its own.
 
 Left out:
-- 32 men's names: each is a king's own name, known
-  only as a ruler's ("Warisi", "Kanajeji").
-- 4 more men's names: the Chronicle's own spelling of
-  a common name, and no second source gives that spelling.
-- 7 men's and 9 women's names: no second source found,
-  or the second showed another person or spelling.
+- 32 men's names: each a king's own name, known only
+  as a ruler's ("Warisi", "Kanajeji"); 3 more in the
+  Chronicle's own spelling of a common name.
+- 11 names whose second source only repeated the first
+  (9 of them kings' mothers), and "Galadima" so too.
 - "Rumfa" and "Amina": one famous person's each.
+- "Kawu": a search gives it as borrowed from the Fulbe.
+- 11 men's and women's names: one source or none, and
+  14 more found in the search with one source only.
 - 4 place halves with one source, 8 with none.
-- The six houses research found: another people's
-  (the Mande, old Ghana) or another place's (Timbuktu).
 
-Short of the bar: the men stand at 11 and the women at 24,
-against the floor of 53 and 30. A short list is not filled.
-16 of the 24 women are kings' mothers or wives,
-for your eye. If kings' own names may stand where no
-king is famous, 32 men's names come back (the chair rules).
+Royal kin among the women: 8 kings' mothers or wives
+(Lamis, Kursu, Aunaka and the rest), for you to strike.
+
+Short of the bar: 27 men and 27 women against 53 and 30.
+My recommendation: the Hausa stay, both lists short as
+the record gives them. The chair rules.
 
 ## Yoruba
 
