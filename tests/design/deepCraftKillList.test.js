@@ -332,7 +332,9 @@ const CEILINGS = Object.freeze({
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 47,        // print has no z-axis — depth is ink, never elevation
+  // LOWERED BY NO FOLDS (2026-12-21): boxShadow 47->46. The Relationships tab's two presses left with their folds (F2, F3),
+  // and the reset of the press's own shadow with them; nothing added.
+  boxShadow: 46,        // print has no z-axis — depth is ink, never elevation
                         // (48->47 on 2026-12-21, POP-UPS 5: the form's "?" note lost its box and its shadow at N4,
                         // compendium/HelpPopover.jsx, commit `2260a574`; one line left the count; win locked)
                         // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
