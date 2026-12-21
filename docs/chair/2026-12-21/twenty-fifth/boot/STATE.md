@@ -124,6 +124,10 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
-2. (a) to (d) done. (e) the chair's order of 13:53 UTC, word for word in substance: bring the first-paint closure (raw, gzip, Brotli), the render-blocking CSS and the engine chunk under their pinned budgets by the smallest changes that keep every page's behaviour (lazy imports where the entry pulls what first paint does not need; the chunk lists of vite.config); NO budget moves; one change a commit; after each, smoke:boot PASS and figures old beside new here; a budget that cannot be met without changing a page: stop that one, write why and the smallest answer, go on; then one line with the tip.
-3. Done in (e): e1, e2, e3; STOP 1, 2, 3 written above with their proposed answers. Next only on the chair's word: STOP 1 (i) is behaviour-equal and may be built first.
-4. Measure with the scratch closure walk (scripts/boot-smoke.mjs exports) and VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js, firstPaintNonJs.test.js.
+2. (a) to (d) done; (e) e1, e2, e3 done; STOP 1, 2, 3 above.
+3. THE CHAIR'S RULINGS OF 14:44 UTC (in substance): no budget moves, ever; one change a commit; smoke:boot PASS and figures old beside new after each. ORDER: STOP 1 (i), STOP 2, STOP 1 (ii), STOP 3; one line to the chair at each stop or at the end, with the tip.
+4. STOP 1 (i): listEntryGoods.js reads goodsOfListName and TRAILING_MARKS from a leaf; supplyRecipes.js leaves first paint. Measure.
+5. STOP 2 (CSS): rules ONLY a lazily loaded page draws move out of the global sheets into a sheet that page's own module imports; rules nothing in src uses go (each proved by a search, in STATE); rules any eagerly drawn page uses stay. Measure; if still over: stop, the figure and the remaining rules by sheet.
+6. STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time (like settlementGenerateAction.js), and its chunk is also fetched at idle time once the first page has painted. A synchronously used action stays eager: list those with their bytes. Measure; if still over: stop, the figure and the eager list.
+7. STOP 3 (engine): measure engine modules with consumers OUTSIDE the engine (the FIX-B2 method); pin each such leaf out; if 909,928 is not reached: stop, write the gap.
+8. Measure with the scratch closure walk (boot-smoke.mjs exports) and VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js, firstPaintNonJs.test.js; before a commit, the 11 files red at c97bd625 stay the same and no other build file goes red.
