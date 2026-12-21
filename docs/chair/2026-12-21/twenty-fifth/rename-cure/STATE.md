@@ -41,7 +41,7 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | label | order | state |
 | --- | --- | --- |
 | N2 | 1 | 11409670:  a write of the town made earlier on this device that waits to land still lands after a Save that fails. Case: tests/store/townEditSaveKeepsEarlier (2, red first, the real outbox). The three live pages' 16 named files: 62 cases green |
-| N3 | 2 | the commit that carries this row: a Save whose record the server holds is told as saved, on the three live pages and the powers page alike; one it does not hold is not; a row that holds the record this device wrote is not called changed somewhere else. Cases: tests/store/townEditSaveLanded (3, red first; a server double that stamps the record), tests/ui/townPowersSaveFails (its double now stamps the record, by the chair's ruling; one case added, red first). 25 named files, 118 cases green, the old lost-answer case aside (re-aimed in the next commit) |
+| N3 | 2 | a5265c71, re-aim d351a621: a Save whose record the server holds is told as saved, on the three live pages and the powers page alike; one it does not hold is not; a row that holds the record this device wrote is not called changed somewhere else. Cases: tests/store/townEditSaveLanded (3, red first; a server double that stamps the record), tests/ui/townPowersSaveFails (its double now stamps the record, by the chair's ruling; one case added, red first). 25 named files, 118 cases green, the old lost-answer case aside, then re-aimed: 5 of 5 green |
 | N4 | 3 | not begun |
 | N1 | 4 | not begun |
 | N5 | 5 | not begun |
@@ -73,6 +73,10 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
   (one case): the close list moves to the last step's alone. Cause: S7's cure
 - S1, one commit (802987b8b2): tests/ui/townPowersFreshRow.test.jsx, two cases: the reads of one Save move by the one
   read the cure adds (2 to 3; read, record becomes read, record, read). Cause: S1's cure
+
+- N3, one commit (d351a621): tests/ui/townPowersSaveFails.test.jsx, the lost-answer case: old, the press was told
+  could-not-save and the next press wrote; new, the press is told saved (the working copy closed, no fault line, one failed
+  answer). Cause: N3's cure
 
 ## CHOICES NOT BUILT
 
