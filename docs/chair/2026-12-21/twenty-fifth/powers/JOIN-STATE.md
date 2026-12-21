@@ -21,6 +21,8 @@ MERGES (plain, in order)
 
 - dd168355d lane/powers-members-2026-12-21 at 5457948 (support filter; clean)
 
+- c167c8dc0 lane/income-shares-2026-12-20 at ea536a6 (re-aims 63766f8 and 1fa5068; ledgerLeakCriminalIncome 24 of 24)
+
 RED AND WHY (all red on a lane parent, none the merge's own)
 - tests/security/editKitPage.test.jsx G-P11 one door for a part's Save: red on town-second (known)
 - (cured by the later income merge) tests/generators/incomeShares.test.js "a line whose houses stand and none of them works goes": red on income-shares
