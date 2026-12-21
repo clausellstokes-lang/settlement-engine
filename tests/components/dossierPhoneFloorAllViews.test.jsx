@@ -107,7 +107,10 @@ const MIN_VIEWS = 20;
 const SHARED_MIN_VIEWS = 19;
 /** A tab panel holding less text than this has not finished resolving its chunk.
  *  Measured against the SHORTEST real view (Faith's gated panel, ~160 chars), so
- *  the wait proves the chunk resolved without demanding a long tab. */
+ *  the wait proves the chunk resolved without demanding a long tab.
+ *  A RULED SHORT FORM (SHORT_PANELS) IS MEASURED BY ITS OWN LINES (FIX 3, SEAT-FIX-3 (b)(1)): each element of the panel that
+ *  carries text of its own is a line, whatever its length, judged against its floor once its size resolves; a line whose
+ *  size cannot be resolved FAILS as every other does. */
 const PANEL_MIN_CHARS = 100;
 /** The ONE tab whose correct rendering for this fixture is shorter than the floor, keyed by
  *  tab id. Its wait is EXACT TEXT (stronger than a length), and every other tab keeps the
@@ -115,9 +118,15 @@ const PANEL_MIN_CHARS = 100;
 const SHORT_PANELS = Object.freeze({
   // Chair ruling 2026-10-30 (BUILD-T3 U4, Chronicle): the empty state is the one fact, the
   // pitch cut. This fixture is a fresh generated city with no save and no campaign events.
+  // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): on the maker's walk too the city has no events, so the Chronicle is this one line.
   chronicle: { text: 'No chronicle yet.' },
+  // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): the maker's own DM notes, on a save that holds no notes, are the heading and the
+  // Save notes control alone. The maker's walk only (the shared page draws no Notes).
+  dm_notes: { text: 'DM notesSave notes', makerOnly: true },
   // The chair's ruling of 2026-12-20 (CURES AFTER 19, R7; RUMORS 1 unit 3, 474506ef12): the closed doors' mark is the whole form of the
   // Rumours & News panel on a walk that is not the maker's own saved page. Its 17 characters stopped this walk at that tab from 2026-12-14.
+  // NAMED (FIX 3, SEAT-FIX-3 (b)(6)): on the shared walk the Rumours view's one line is this mark, measured as a short form; the
+  // lift lane takes the mark from the Rumours tab (the owner's word of 16:56 UTC on 2026-12-21), and RumorsTab.jsx is not changed here.
   rumors: { text: 'Under development' },
   // STANDS BY THE CHAIR'S RULING (AA-7 point 8 (d), 2026-12-20): a closed door's mark is the whole form of its panel. The War tab prints the same mark (WarTab.jsx, DOORS 26 unit 1); the walk reached it only once Rumours & News stood.
   war: { text: 'Under development' },
@@ -463,6 +472,10 @@ function measuredLines(root) {
   ));
 }
 
+/** A ruled short form's lines: every element carrying text of its own (FIX 3, SEAT-FIX-3 (b)(1)). */
+const shortFormLines = (root) => [...root.querySelectorAll('*')]
+  .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+
 /**
  * Every in-place disclosure in `panel`.
  *
@@ -538,7 +551,11 @@ afterEach(cleanup);
  */
 async function walkEveryView(container, W = viewport.matches ? 390 : 1440, { maker = false } = {}) {
   // R7's short form of Rumours & News is ruled for a walk that is NOT the maker's own saved page (SHORT_PANELS above)
-  const shortOf = (tabId) => (maker && tabId === 'rumors' ? null : SHORT_PANELS[tabId]);
+  const shortOf = (tabId) => {
+    if (maker && tabId === 'rumors') return null;
+    const form = SHORT_PANELS[tabId];
+    return form && form.makerOnly && !maker ? null : form;
+  };
   const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
   await waitFor(() => expect(groupTabs().length).toBeGreaterThan(0));
@@ -606,7 +623,7 @@ async function walkEveryView(container, W = viewport.matches ? 390 : 1440, { mak
             markerAbuse.push(`  ${view}  ::  ${why}\n      "${(el.textContent || '').trim().slice(0, 80)}"`);
           }
         }
-        for (const el of measuredLines(root)) {
+        for (const el of (shortOf(tabId) ? shortFormLines(root) : measuredLines(root))) {
           if (counted.has(el)) continue;
           counted.add(el);
           const cs = getComputedStyle(el);
