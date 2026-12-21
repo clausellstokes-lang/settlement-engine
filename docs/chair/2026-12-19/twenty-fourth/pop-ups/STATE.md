@@ -18,6 +18,13 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
   - `16c25772` THE SMALL LIST (1), HELD LINE ALONE (sign-in; named to the chair): the house button's hover title "Saves once you
     sign in." restored, letter for letter, on the visitor's house button (`generate/SaveToLibraryButton.jsx`, default control);
     the line form carries none. NEW `tests/components/saveToLibraryHouseTitle.test.jsx` (3), red 1 of 3 on the base.
+  - `2fe130a1` MONEY $3, HELD ALONE (named to the chair): "Available at launch" (`primitives/AvailableAtLaunchDialog.jsx`,
+    opened by `primitives/LaunchGatedExport.jsx`; live from the made draft's Export line) unfolds under its control in the
+    page's flow, word for word: the title, the one sentence, OK. No dimmed ground, portal, dialog or Close mark. OK and Escape
+    inside fold it; the mark back to the control. The gate holds: the control's handler never fires. `acb00c67` (held alone):
+    the part's presses end in the part, as the ground's did (a host menu stays open). NEW `tests/components/
+    launchGatedInPlace.test.jsx` (3), red on the base. Re-aims `cd62154c`, `6f133803`, `60d2775a`, `35c9a404`, and the file
+    of `launchGatedExport` (below).
 - NOT BUILT, REFUTED BY MEASURE: UNIT (d), THE SAVE LIMIT (sent to the chair). A probe on the real store: signed in, tier free,
   3 of 3 saves: `canSave()` is true (`TIER_GATE[tier].maxSaves > 0`), so the press takes the save path, never the sign-in door;
   the server's refusal prints `errors.libraryFull` letter for letter under the control (role alert, the danger ink); the
@@ -30,7 +37,17 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
   bookmark; the chair re-aims the two cases' `openPopover` to the page and its Back, every assertion and count kept.
 - RUN GREEN BY NAME after G1: goToLeaves, commandPaletteLazy, CommandPaletteHost, paperEdge. After the small list:
   createBasicCensus, dossierRailLive, saveToLibraryHouseTitle, draftActionsInTheBox, saveToLibrarySlip,
-  saveToLibraryFullLibrary, saveToLibraryMintV2, createWorkflowRail, draftRowLeaves. BROWSER (one file each, the
+  saveToLibraryFullLibrary, saveToLibraryMintV2, createWorkflowRail, draftRowLeaves. After $3: launchGatedInPlace,
+  launchGatedExport, launchControlsHidden, wordsBuildC.pins, dialogExit.walker, uiA11yContract.walker,
+  bottomAnchoredChrome.walker, rawColorLiteral, a11yNavigationWiring, draftActionsInTheBox, paperEdge, dialogExit,
+  creditsRecoveryOpensNoFreeNarrative, doorsCuresTeasers, exportGalleryException, exportLaunchTeaser,
+  exportLaunchTeaserMapPack, galleryPostingFree, launchLock.account, launchLock.dossier, launchLock.libraryHeaderLanding,
+  launchLock.pricing, oneDoorOneMark, contrast, launchGate, launchPillHostWrap.walker, organicVerb.
+- RED, NOT BY THIS LANE (as on the base): editorHalo (2, the BottomSheet renders); exportDraftButton (1); launchLock.upsells
+  (1, the Gallery's Import); createFormFrame (3 phone cases: the phone draws no form and the analytics double lacks
+  `Funnel.homepageView`, the cause point (5) cured in createBasicCensus); deepCraftKillList borderRadius 45 over 44 and
+  rgbaLiterals now 108 under its pin 111 ($3 took out no rgba; 109 before it by POP-UPS 7's count: not re-recorded).
+- NOT RUN: e2e flow-d-export (its teaser lines run only with purchases open). BROWSER (one file each, the
   scratch config): search-temp-text-fits 6 of 6; signin-escape-and-new-password 10 of 10 (its own server at 5174, as the
   repository's config sets it).
 - THE TESTS RE-AIMED (file: old; new; cause G1):
@@ -39,14 +56,23 @@ Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Befo
   - `tests/components/createBasicCensus.test.jsx` (the phone's four cases; cause PHONE VIEW 1, the phone draws no Basic form):
     30 and 36 rows; no select, no row of the stored census, the six sizes. 8 selects; 0. The labels printed; none. The
     analytics double gains `Funnel.homepageView` (the phone draws the home hero, which calls it).
+  - MONEY $3: `tests/components/launchGatedExport.test.jsx` (the dialog named "Available at launch", aria-modal, its close
+    mark, its ground, Escape on the window; the region so named, nothing modal, no close mark, no ground and a press on the part
+    folds nothing, Escape inside; aria-haspopup "dialog"; aria-expanded). `exportLaunchTeaser`, `exportLaunchTeaserMapPack`,
+    `exportGalleryException`, `launchLock.dossier`, `e2e/flow-d-export.spec.js`: the dialog so named; the region so named.
+    `tests/components/primitives/editorHalo.test.jsx` A6: EDITOR_GROUND's files lose AvailableAtLaunchDialog.jsx.
+    `tests/lint/dialogExit.walker.test.js` floor 23; 22. SIGNED BY THE SEAT.
   - `tests/ui/dossierRailLive.test.jsx` (tidy, no check loosened): the title and branch read a help mark no line draws; each
     line asserted to draw no mark, no tooltip, no "About"; the count equality kept with no mark; `HELD` left with its reader.
 - FOR STRIKING: OLD Ctrl or Cmd and K opened "Go to" on a torn sheet; NEW the key does nothing.
+  OLD a gated control's press opened "Available at launch" on a dimmed page with a title bar, a Close mark and OK; NEW the
+  same title, sentence and OK unfold under the control in the page's flow, no Close mark.
   OLD the visitor's house-button Save had no hover title; NEW "Saves once you sign in." (its title before 430b0e65).
 - CHOICES NOT BUILT: none.
 - RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) AND THE SMALL LIST ARE WHOLE. (3) UNIT
-  (4) and UNIT (d) wait for the chair's rulings above. (4) NEXT: MONEY last ($1 to $5 live, the measure's table "(8) MONEY"),
-  each pop-up word for word in a commit of its own, its old place, new place and words to the chair as built. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
+  (4) and UNIT (d) wait for the chair's rulings above. (4) MONEY: $3 BUILT. NEXT $4 (the hover pill, `LaunchGatedExport.jsx`;
+  its red case is written: the $4 describe of `launchGatedInPlace`, kept out of $3's commit), then measure $1, $2, $5 (live or
+  dark), each word for word in a commit of its own, its old place, new place and words to the chair as built. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
   `/opt/pw-browsers/chromium`, trace off, never committed); a spec on 5174 needs the configured server's three variables
   from `playwright.config.js`.
 
