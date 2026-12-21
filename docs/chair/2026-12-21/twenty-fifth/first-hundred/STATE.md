@@ -218,3 +218,5 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
   (268), foundersRoll, uiMiscHardening, accountPage smoke.
 - READER 1's nit, the chair's word: the closing line becomes "Members appear by their public name, never by their
   account." ("and picture" leaves: a holder with no picture shows a letter circle); its pin with it. HELD READER 1.
+- READER 3's nit, the chair's named order: tests/security/firstHundredRoll gains the disabled holder's case (place kept, not
+  drawn); green at birth, a plant dropping only the disabled check reds it. HELD READER 3.
