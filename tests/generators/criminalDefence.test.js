@@ -12,7 +12,6 @@ import { criminalBrakesOf } from '../../src/generators/economy/criminalPower.js'
 import { defencePartsOf, defenceWillHoldOf, defenceExactOf, generateDefenseProfile } from '../../src/generators/defenseGenerator.js';
 import { keepOfRecord } from '../../src/domain/facts/keep.js';
 import { CRIMINAL_POWER_TUNING as T, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
-import { DEFENCE_TUNING as W } from '../../src/data/defenceWeights.js';
 
 const THREE = [
   ['town', 'pl-occupied-town-13', { selectedStressesRandom: false, selectedStresses: ['occupied'] }],
@@ -21,9 +20,9 @@ const THREE = [
 ];
 const made = Object.fromEntries(THREE.map(([settType, seed, extra]) => [seed, generateSettlementPipeline({ settType, ...extra }, null, { seed, customContent: {} })]));
 const part = CRIME_READER_FROM_OWN_PART ? 'own' : 'all';
-/** the crime defence reads: the brakes' reading times each crisis's row of the one crisis table, 100 at most */
-const crimeIn = (/** @type {any} */ town, /** @type {number} */ reading) => Math.min(100, (town.stress ? [town.stress].flat() : []).map((x) => x?.type)
-  .filter((k) => k && Object.hasOwn(W.crises, k) && Object.hasOwn(W.crises[k], 'crime')).reduce((a, k) => a * W.crises[k].crime, reading));
+/** the crime defence reads: the brakes' reading. RE-AIMED (CRIME 5, step (v), the chair's ruling (B); the owner's words of
+ * 06:59 and 07:02 UTC on 2026-12-21): it loses the crisis factor; a crisis reaches crime by the opening's lift alone. */
+const crimeIn = (/** @type {any} */ _town, /** @type {number} */ reading) => reading;
 
 describe('defence\'s crime part is a share cut of order, by the reading of the brakes', () => {
   for (const [, seed] of THREE) {
