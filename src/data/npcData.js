@@ -2338,9 +2338,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${s.name} nursed ${r.name} through a winter fever when no one else would come. ${r.name} still owes the debt and still knows it.`, colour: true },
       { line: (r, s) => `${r.name} borrowed ${s.name}'s good name to win a post. ${s.name} has never asked for it back.`, colour: true },
-    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} once spoke up for ${r.name} when it cost ${s.name} something to do it. ${r.name} has never been asked for anything in return.`, colour: true },
+    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} stood surety for ${r.name} once, and ${r.name} has kept every term since so that ${s.name} would never have to pay.`, colour: true },
     ]),
@@ -2358,9 +2358,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} has refused ${s.name} a small favour for the first time in years.`, colour: true },
       // BAR3-PEOPLE (P1, C31676 C44190): the creditor may hold the seat (a monarch, a governor): no ruin is claimed
       { line: (r, s) => `${s.name} has begun to count the debt ${r.name} owes among ${s.name}'s assets, and has had it written down before witnesses.`, colour: true },
-    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to speak up for someone else, as ${s.name} once spoke up for ${r.name}.`, colour: true },
+    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name}'s surety for ${r.name} still stands, and ${s.name} would like to be released from it.`, colour: true },
     ]),
