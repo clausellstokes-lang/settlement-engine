@@ -1,3 +1,56 @@
+# NO FOLDS: STATE, SEAT FOLDS 2 (lane `lane/no-folds-2026-12-21`; taken up at `1913b976b6`, 23:07 UTC on 2026-12-21)
+
+FOLDS 1's section stands below as it was handed over; where the two differ, this one governs.
+
+## BUILT, by sha (FOLDS 2)
+
+- `f4c85bb6c4` PINS P3, the pins' tests, by the owner's order (22:31 UTC on 2026-12-21, "Please remove the pins.").
+- F5's re-aims, a commit a file: `1885357baa` npcLifecycleControls, `0054f98780` npcRowLockToggle, `e38f28d83c`
+  peopleRollProves (h), `896d87ff99` npcAuthoringScope, `77ec696bac` dossier.smoke (F3 and F5); `fc1d1fdef2` the new
+  cases for each size (`tests/components/peopleOpenBySize.test.jsx`).
+- `2263d2adc1` F6 History. `318ede38d0` F7 Economics' narrative note. `26f6e981dc` F8 Faith. `3ca84430c0` F9 Defense.
+  `456f5de363` F10 Power. `61495a60f0` F11 the narrative note. `84a1049450` F12 Market prices.
+- Their re-aims: `3e2942bcc8` F8, `b66af9d2a5` F9, `85f2493bb4` F6 and F10, `230e2c344b` F10.
+- `5f989e6cb3` THE CHAIR'S NAMED CHANGE in `tests/security/cardFocusReadsThePage.test.jsx`, lines 120 and 150 alone: old
+  `c.querySelector(details[open] > summary[aria-label="<name> details"])`, new the roster's row in the kit's open form
+  (`.lk-power-roster .lk-power-at > .lk-fold--open`) whose `.lk-entry__name` is the power's name. Its run: see RESUME PLAN.
+
+## RED, and why
+
+- On the base too (run at `9dfdb81e17`), not this lane's: handlerNotCrossed 2, dossierPhoneFloorAllViews 2 (19 views where
+  20 are asked), npcLifecycleControls 1, peopleRollProves (g) 1, npcAuthoringScope 16 of 16.
+- npcAuthoringScope, 8 left red after the F5 re-aim (9 of 17 green): under the first red, which the base stops at, stand
+  two older ones: the page's own "Pages" jump list is a select, which the case reads as a writer's select (6 cases); a
+  read-only save draws no workbench mark (2 cases). Neither is this lane's: NOT re-aimed, for the chair.
+- personRenameAiCopyServerBar 2 of 8 (259 towns where 263 are pinned; ten minutes a run): not this lane's words; base run owed.
+
+- silentFamilyRenders 1, as FOLDS 1 found it on the base.
+
+## OWED BY FOLDS 1'S PLAN, not done yet: see RESUME PLAN
+
+## FOR STRIKING (FOLDS 2)
+
+- F11 and F12: the box and the side bar of the narrative note and of Market prices left with their folds (the box was
+  the fold's own frame; the owner's standing word, no boxed card): old a bordered card headed by a press, new a quiet
+  label over the note, and the section head the ledger's other sections have ("Market prices", the kit's head case).
+- F10: a sentence two powers' descriptions share now stands under each of them (the old roster opened one row at a time).
+- F7 and F11 are drawn on no page today: every tab is handed no note (`OutputContainer.jsx` passes `narrativeNote={null}`).
+
+## THE CHAIR'S RULINGS (from the seating message, 23:0x UTC on 2026-12-21)
+
+- Every other fold (F6 to F12) opens at every size. The cardFocus lines 120 and 150 move with F10; no other file under
+  `tests/security`. The stored reference towns are recorded again on no lane.
+
+## RESUME PLAN (FOLDS 2)
+
+1. `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`; `npm ci`.
+2. Run by name what reads the changed tabs, `tests/security/cardFocusReadsThePage.test.jsx` first (about 90 s), then the
+   cases under `tests/security` on Defense, Economics, History and Power; a red there not named above is a STOP.
+3. `tests/ui/dossierWordsHold.test.jsx`: its record counts the presses each tab opened, so F2, F3 and F11 move it; read on
+   the base first (over ten minutes a run); if only the count of presses moves, a re-aim of its own.
+4. Pictures: phone 390, then desk 1280, old beside new, each opened tab and People, town seed `look-town`; Power's length.
+5. One line to the chair with the tip.
+
 # NO FOLDS: STATE (seat FOLDS 1, lane `lane/no-folds-2026-12-21`)
 
 Base: `lane/fifth-join-2026-12-13` at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`. Order: the owner's words of about
