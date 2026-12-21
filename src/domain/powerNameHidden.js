@@ -11,6 +11,7 @@
  * of the cascade's and rewrites nothing.
  */
 import { nameOf } from './rulingPower.js';
+import { foldCase } from './display/publicSafe.js'; // F3 (fold): the veil's case fold, read beside this leaf's own
 
 /**
  * @param {{ powerStructure?: { factions?: unknown } | null } | null | undefined} settlement
@@ -20,15 +21,17 @@ import { nameOf } from './rulingPower.js';
  * @returns {boolean}
  */
 export function readsAsHiddenPowerName(settlement, own, asked, fold = (t) => t.toUpperCase().toLowerCase()) {
-  /** @param {unknown} n */
-  const read = (n) => fold(String(n ?? '')).replaceAll('_', ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
+  /** @param {unknown} n @param {(text: string) => string} f */
+  const readBy = (n, f) => f(String(n ?? '')).replaceAll('_', ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
+  const folds = [fold, foldCase];
+  const read = (/** @type {unknown} */ n) => folds.map((f) => readBy(n, f));
   const want = read(asked);
-  if (!want) return false;
+  if (!want.some(Boolean)) return false;
   const mine = typeof own === 'string' ? own.trim() : '';
   const rows = settlement?.powerStructure?.factions;
   return (Array.isArray(rows) ? rows : []).some((row) => {
     if (!row || typeof row !== 'object' || /** @type {{ hidden?: unknown }} */ (row).hidden !== true) return false;
     const label = String(nameOf(/** @type {import('./rulingPower.js').RulingFaction} */ (row)) ?? '').trim();
-    return !!label && label !== mine && read(label) === want;
+    return !!label && label !== mine && read(label).some((r, i) => !!r && r === want[i]);
   });
 }
