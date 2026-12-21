@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { CARD_KINDS, defaultVeilFor, resolveVeil, readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress, VEIL_OVERRIDE_KEY } from '../../domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
-import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
+import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
@@ -80,6 +80,18 @@ export function overridesAfterEye(overrides, address) {
     ? (p && p.kind === 'npc' ? [...rest, { address, hidden: false }] : rest)
     : [...rest, { address, hidden: true }];
   return writeShareVeil(overrides, next);
+}
+
+/**
+ * EVERY ADDRESS A CARD'S EYE WRITES (RENAME 2, label S4, its second part): the card's own address, then the address of every id the
+ * cards of that true id are drawn under for visitors on this record, so the eye holds under every id the card is shown by. Any other
+ * address, or no record, is the address alone. @param {string} address @param {unknown} record @returns {string[]}
+ */
+export function cardEyeAddresses(address, record) {
+  const p = parseVeilAddress(address);
+  if (!p || p.type !== 'card' || record == null) return [address];
+  const drawn = servedCardIdSetsOf(record).get(`${p.kind}:${p.id}`);
+  return [address, ...[...(drawn ?? [])].sort().map((id) => `card:${p.kind}:${id}`).filter((a) => a !== address)];
 }
 
 /**
@@ -322,6 +334,24 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!secret && cardEye(address).inert) return; // a card the share holds back to start with: nothing to ask
     if (!signedIn) { onSignIn?.(); return; }
     const act = secret ? (secret.closed ? 'show' : 'hide') : (closedCardAddresses(shown).has(address) ? 'show' : 'hide');
+    // A CARD DRAWN FOR VISITORS UNDER ANOTHER ID TOO: its eye is written at every id the card is shown by, through the same door; a
+    // hide all or none (closeCardEyes), a show opening each of them that stands closed
+    const every = secret ? [address] : cardEyeAddresses(address, record);
+    if (every.length > 1) {
+      const hide = act === 'hide';
+      setHeld({ base: overrides, value: every.reduce((v, a) => (closedCardAddresses(v).has(a) !== hide ? overridesAfterEye(v, a) : v), shown) });
+      try {
+        let answer = /** @type {unknown} */ (shown);
+        if (hide) answer = await closeCardEyes(saveId, every, shown, { setEye });
+        else for (const a of every) if (closedCardAddresses(answer).has(a)) answer = await setEye(saveId, a, false);
+        setHeld({ base: overrides, value: /** @type {object} */ (answer) });
+        updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
+      } catch {
+        setHeld(null);
+        setFailed({ address, act });
+      }
+      return;
+    }
     // THE EYE'S ONE DOOR (G-P11): shown at once, then the server moves that one eye on the row as it stands, asked for the
     // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
     setHeld({ base: overrides, value: secret ? secretWritten(shown, address, act === 'hide') : overridesAfterEye(shown, address) });

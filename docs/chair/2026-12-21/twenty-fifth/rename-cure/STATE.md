@@ -45,14 +45,17 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | N4 | 3 | BLOCKED on a ruling (below, QUESTIONS); N1 and N5 worked meanwhile |
 | N1 | 4 | 2f867e8c: a carried hide is closed at every id its card has after the rename, where cards meet under one true id. Case: tests/ui/renameHidesMeetingCards (2, red first; a plant reds it again, taken out). 17 named files (104 cases) and the two chain cases (6, one worker) green |
 | N5 | 5 | 7507f6e6: once the record has landed, a late carry that fails part way asks no address open. Case: tests/ui/townPowersLateHide, one case added (its double now takes two late hides and a failing eye), red first; a plant reds it again, taken out. 27 named files (235 cases, the 14 non-chain files under tests/security that read the kit's state among them) and the two chain files under tests/security (177 cases, one worker) green |
-| S2 | 6 | its two open parts cured as N2 (11409670) and N3 (a5265c71); the commit that carries this row makes the Cancel case of tests/store/townEditSaveFails strict, by the chair's ruling: the outbox's retries wired and run, nothing written after (a plant that keeps the failed write waiting reds it, taken out). 3 named files, 10 cases green |
-| S1 | 7 | not begun |
-| S4, second part | 8 | not begun (the page's side only) |
+| S2 | 6 | its two open parts cured as N2 (11409670) and N3 (a5265c71); 8426f62e makes the Cancel case of tests/store/townEditSaveFails strict, by the chair's ruling: the outbox's retries wired and run, nothing written after (a plant that keeps the failed write waiting reds it, taken out). 3 named files, 10 cases green |
+| S1 | 7 | the page's side: the leaving and Cancel while a carry is owed go with N4 (blocked, above); a late field writing: a question below; the rest is the database's (below) |
+| S4, second part | 8 | the commit that carries this row, the page's side: the kit's card eye is written (closed all or none, opened each) at every id the card is shown by. Case: tests/ui/cardEyeDrawnServed.pglite (3, on the chain, both roads, the kit's own eye pressed; red first; a plant reds it again, taken out). 27 named files (235 cases, the 14 non-chain kit files under tests/security among them) and 4 chain files (183 cases, one worker; the 2 chain kit files under tests/security among them) green |
 
 ## QUESTIONS, BY LABEL
 
 - N4: its cure needs a sentence of its own, and the order gives no words. PROPOSED (code hides_owed): "Saved. A hidden
   power is not yet hidden under its new name. Press Save to finish." Sent to the chair; N4 is built whole on the answer
+
+- S1, a late field writing at a card's old address once the record has landed: the late carry refuses it, so the carry stays
+  owed for ever. PROPOSED smallest answer: the card is closed at its new addresses (hides more) and the carry is done. Not built
 
 ## NOT THIS LANE'S (they wait on a database file)
 
@@ -66,6 +69,9 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
   failed write stayed in the library's row and in the outbox; new, it is laid back and withdrawn
 - S2 adds to the store: outbox.js :: withdraw, campaignSliceShared.js :: withdrawSaveUpdate and saveWriteWaiting (first
   paint files; the byte ratchet was not run here)
+- S4, second part, changes the edit kit's card eye on every live page (src/components/editKit/editKitState.js ::
+  toggleHide, and the new cardEyeAddresses): old, one address written; new, every id the card is shown by, where it has more
+  than one (a record that hides a power); elsewhere unchanged
 - N5 adds to src/components/editKit/editKitState.js :: closeCardEyes the option takeBack (default true, as before)
 - N1 adds src/domain/display/unseenCaptureIds.js :: servedCardIdSetsOf (servedCardIdsOf unchanged)
 - N3: the shared Save reads the saved row once after a failed write (src/store/townEditSession.js); old, told not saved;
