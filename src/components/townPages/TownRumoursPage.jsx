@@ -14,7 +14,7 @@ import { liveInstitutions } from '../../domain/institutions/institutionRoster.js
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { rankAddingRows } from './addingSearch.js';
 import DieMark from './DieMark.jsx';
-import { takeBackRemoved } from './rumourTakeBack.js';
+import { takeBackRemoved, owedOf, keepOwed } from './rumourTakeBack.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -32,13 +32,16 @@ import './townPages.css';
  * it (the maker's own field where the maker wrote the words). "Add rumour" picks from the town's pool (the search, the die) or
  * takes the maker's own words; an added rumour can be removed. Nothing is written until Save: ONE step through the working
  * copy's door (`edit-rumours`, the whole overlay under `dmNotes.rumours`), the record saved, then every removed rumour the share
- * lifts taken back in the same save (rumourTakeBack.js). Cancel throws it all away; with a change waiting, leaving asks once.
+ * lifts taken back in the same save (rumourTakeBack.js). A take-back refused is owed: the page stays, says so, and Save runs what
+ * is owed alone, now or when the page is next opened. Cancel throws it all away; with a change waiting, leaving asks once.
  */
 
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
 /** @param {unknown} v @returns {Record<string, any> | null} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, any>} */ (v) : null);
+/** @param {unknown} v @returns {string} */
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {string} pool @returns {string[]} the person slots a pool's lines hold */
 const slotsOf = (pool) => PERSON_SLOTS.filter((k) => (RUMOR_LINES[pool] || []).some((l) => l.text.includes(`{${k}}`)));
 /** A pool's line with its slots shown as a gap. @param {string} text */
@@ -55,7 +58,11 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
-  const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
+  // WHAT IS OWED (READER 4's F2): a removed rumour's showing not yet taken back, or the press alone; and the record itself, where its
+  // own save was refused after the library's row took it
+  const [owed, setOwed] = useState(() => owedOf(saveId, row));
+  const [recordOwed, setRecordOwed] = useState(false);
+  const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (owed));
   const [working, setWorking] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
   const [adding, setAdding] = useState(kind === 'rumours:add');
@@ -116,22 +123,37 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
     setOwn('');
   };
 
+  const rowNow = () => (Array.isArray(get().savedSettlements) ? get().savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || row;
+  // the maker's own rumour with no words yet is no rumour: Save waits for them
+  const saveLive = (moved || recordOwed || !!owed) && !draft.added.some((a) => !a.pool && !str(a.words));
   const onSave = async () => {
-    if (working || !moved) return;
+    if (working || !saveLive) return;
     setWorking(true); setSaveFault(null); setRefused(null);
-    const stop = (/** @type {{ code: string, detail?: unknown }} */ why) => { setWorking(false); setRefused(why); };
-    const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: draft });
-    if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-    const before = row;
-    const result = await saveTownEdit(get, set);
-    if (!result.ok) { setWorking(false); setSaveFault(result.code); return; }
-    // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2)
-    const removed = stored.added.map((a) => a.id).filter((id) => !draft.added.some((a) => a.id === id));
-    const saved = (Array.isArray(get().savedSettlements) ? get().savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || before;
-    const back = await takeBackRemoved({ saveId, save: saved, settlement: saved?.settlement, ids: removed,
-      onRow: (overrides) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides }); } });
+    let due = !!owed;
+    if (moved) {
+      const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: draft });
+      if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail }); return; }
+    }
+    if (moved || recordOwed) {
+      const removed = stored.added.some((a) => !draft.added.some((x) => x.id === a.id));
+      const result = await saveTownEdit(get, set);
+      // the library's row holds the record once it is written, its durable write refused or not: what was removed is owed from here
+      if (removed && (result.ok || result.code === 'save_failed')) { keepOwed(saveId, 'take_back_failed'); setOwed('take_back_failed'); due = true; }
+      if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setWorking(false); setSaveFault(result.code); return; }
+      setRecordOwed(false);
+    }
+    // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2), or what an earlier save left owed (F2)
+    if (due) {
+      const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides }); } });
+      if (!back.ok) {
+        // the record is saved: the page goes on from it, and Save stays live for what is owed
+        setDraft(rumourEditsOf(rowNow()?.settlement));
+        beginTownEdit(get, set, saveId);
+        setOwed(back.code); setSaveFault(back.code); setWorking(false);
+        return;
+      }
+    }
     setWorking(false);
-    if (!back.ok) { setSaveFault(back.code); return; }
     clearGuard.current();
     closedRef.current = true;
     onClose();
@@ -141,11 +163,11 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every town page; "Add rumour" with the adding actions, apart
   const acts = useMemo(() => [
-    ...(blocked ? [] : [{ id: 'town-page-save', words: working ? W.saving : W.save, onAction: onSave, disabled: working || !moved }]),
+    ...(blocked ? [] : [{ id: 'town-page-save', words: working ? W.saving : W.save, onAction: onSave, disabled: working || !saveLive }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
     ...(blocked ? [] : [{ id: 'town-add-rumour', words: W.actRumour, onAction: () => setAdding(true), apart: true, townAdd: 'rumour' }]),
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [working, moved, blocked, draft, stored]);
+  ], [working, moved, saveLive, owed, recordOwed, blocked, draft, stored]);
   useHandRailActions(acts);
 
   const townName = base?.name || '';
