@@ -2,11 +2,11 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 65 (26 ancient + 9 modern-only; 2 more FOR RULING) | no: short by 55; ancient alone, 56, short by 64 |
-| settlementSuffixes (second halves) | 30 | 120 | 61 (25 ancient + 2 pre-Greek + 4 modern-only) | no: short by 59; ancient and pre-Greek alone, 57, short by 63 |
-| femaleNames (namingData greek) | 82 | 328 | 299 (43 more FOR RULING) | no: paused, short by 29 (see below) |
+| settlementPrefixes (first halves) | 30 | 120 | 82 (45 ancient + 7 modern-only; 5 more FOR RULING) | no: short by 38; ancient alone, 75, short by 45 |
+| settlementSuffixes (second halves) | 30 | 120 | 69 (33 ancient + 2 pre-Greek + 4 modern-only; 3 more FOR RULING) | no: short by 51; ancient and pre-Greek alone, 65, short by 55 |
+| femaleNames (namingData greek) | 82 | 328 | 320 (50 more FOR RULING) | no: paused, short by 8 (see below) |
 | surnames (namingData greek) | 68 | 272 | 68 (none added) | no: FOR RULING, see the section (the classical age bore no family names; today's list is Byzantine and dynastic) |
-| maleNames | | | | not this seat's (a helper seat has it) |
+| maleNames (namingData greek) | 89 | 356 | 356 or more (268 new; 12 more FOR RULING: later-age names; a helper seat, merged below) | yes |
 
 ## Place halves
 
@@ -19,7 +19,7 @@ Today, second halves (30): polis, polis (twice), tion, ikon, eia, opolis, burg, 
 For the chair, three things:
 1. THE SOURCE KIND. No Modern Greek toponymy dictionary or place-name study could be opened in this sitting: the Balkan Studies article on Greek toponyms from geographical terms was blocked to automated access; the PCGN Greece Toponymic Factfile (2026) opened but holds no glossary of terms; a blog study of Greek toponyms was offline. Every element below therefore stands on gazetteer entries in an encyclopaedia (Wikipedia's place articles and disambiguation pages, which list the real villages and some give the meaning), not on the dictionary the order names. The chair may hold the whole section until a proper study is read (for instance Georgacas's work on Greek toponymy).
 2. THE LISTS TODAY hold rows that are no Greek place element: "burg" (German), and stems of persons' names cut short (Achil, Andron, Eleft, Evange, Filop, Ioanno, Nikeph and the like), and "polis" twice. Nothing is removed here; that is the builder's.
-3. SHORT. The search reached 26 ancient first halves, 25 ancient and 2 pre-Greek second halves, and 10 modern-only first and 4 modern-only second halves. Many more real elements surely exist (for example Elaio-, Petro-, Limno-, -kampos, -vouni, -lakkos, -ata, -anika); they are held below for want of a source shown, not rejected.
+3. SHORT. The search reached 45 ancient first halves, 33 ancient and 2 pre-Greek second halves, and 10 modern-only first and 4 modern-only second halves. Many more real elements surely exist (for example Elaio-, Petro-, Limno-, -kampos, -vouni, -lakkos, -ata, -anika); they are held below for want of a source shown, not rejected.
 
 ### Ancient elements (the classical age: the people's own)
 
@@ -38,7 +38,7 @@ The people of this row is of the classical age. These elements stand on real anc
 | Maratho | Ancient Greek ("fennel") | Maratho | first | Marathousa; Marathoussa (island) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | Phoiniko | Ancient Greek ("palm") | Phoiniko | first | Phoinikous; Phoinikous Limen | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | Thermo | Ancient Greek ("hot") | Thermo | first | Thermopylai; Thermon | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
-| Eleuther | Ancient Greek ("free") | Eleuther | first | Eleutherai; Eleutherna | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Eleuther | Ancient Greek ("free") | Eleuther | first | Eleutherai; Eleutherna | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) (FOR RULING, not counted: near the list's "Eleft", the same stem in its modern form) |
 | Hal | Ancient Greek ("sea, salt") | Hal | first | Halonnesos; Halimous | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | Kyno | Ancient Greek ("dog's") | Kyno | first | Kynoskephalai; Kynosoura; Kynossema | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
 | Pan | Ancient Greek ("all") | Pan | first | Panormos (Samos); Panormos (Naxos), and many more of the name | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one element in one name, borne by many towns) |
@@ -53,9 +53,29 @@ The people of this row is of the classical age. These elements stand on real anc
 | Drym | Ancient Greek ("oak copse") | Drym | first | Drymaia; Drymos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | Kalam | Ancient Greek ("reed") | Kalam | first | Kalamai; Kalamos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | Kren | Ancient Greek ("spring") | Kren | first | Krenides (Philippi); Krenides (a second place) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall; one name) |
+| Daphn | Ancient Greek ("laurel") | Daphn | first | Daphnous (three places of the name); Daphnousia (island) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Kyparis | Ancient Greek ("cypress") | Kyparis | first | Kyparissia; Kyparisseeis | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Myrrhin | Ancient Greek ("myrtle") | Myrrhin | first | Myrrhinous; Myrrhinoutta | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Ptele | Ancient Greek ("elm") | Ptele | first | Pteleon (three places); Pteleasion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Prasi | Ancient Greek ("leek") | Prasi | first | Prasiai; Prasia; Prasiane (island) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Krommy | Ancient Greek ("onion") | Krommy | first | Krommyon; Krommyakon (cape) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Hyps | Ancient Greek ("high") | Hyps | first | Hypsous; Hypsele; Ochthe Hypsele | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Hippo | Ancient Greek ("horse's") | Hippo | first | Hippoukome; Hippou Akra | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Kalo | Ancient Greek ("fair, good") | Kalo | first | Kaloi Limenes; Kalos Limen | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Tri | Ancient Greek ("three") | Tri | first | Tripolis; Tripolis Phoinikon | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name; sense from recall) |
+| Penta | Ancient Greek ("five") | Penta | first | Pentapolis; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place) |
+| Tetra | Ancient Greek ("four") | Tetra | first | Tetrapolis (Marathon); Tetrapolis (Doris) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name; sense from recall) |
+| Bathy | Ancient Greek ("deep") | Bathy | first | Bathys Limen; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place) |
+| Chalk | Ancient Greek ("bronze, copper") | Chalk | first | Chalkis (Euboea); Chalkedon | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 (Chalkis, "copper place") |
+| Eu | Ancient Greek ("well, good") | Eu | first | Euonymon; Eupalion; Euesperides | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 (Euboia, "good cattle country") |
+| Erythr | Ancient Greek ("red") | Erythr | first | Erythrai (two places of the name) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 (Erythrai, "red places") |
+| Pyrrh | Ancient Greek ("fiery, red-gold") | Pyrrh | first | Pyrrha (two places); Pyrrhichos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Argyr | Ancient Greek ("silver") | Argyr | first | Argyra (two places); Argyra Chora | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Aigial | Ancient Greek ("shore") | Aigial | first | Aigialos Proseches; Aigialeia | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Myrmek | Ancient Greek ("ant") | Myrmek | first | Myrmekion (town); Myrmekion (cape) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name; sense from recall) |
 | nesos | Ancient Greek ("island") | nesos | second | Chersonesos; Prokonnesos; Halonnesos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
 | teichos | Ancient Greek ("wall, fort") | teichos | second | Neon Teichos; Teichos Dymaion; Phalerikon Teichos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Trismegistos glossary (sense) |
-| limen | Ancient Greek ("harbour") | limen | second | Phoinikous Limen; Kalos Limen | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| limen | Ancient Greek ("harbour") | limen | second | Phoinikous Limen; Kalos Limen | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) (FOR RULING, not counted: near the list's "limani", the same word in its modern form) |
 | akte | Ancient Greek ("shore, headland") | akte | second | Leuke Akte; Kale Akte (Calacte) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | leuke | Ancient Greek ("white") | leuke | second | Akra Leuke; Leuke (island, Achilleos Nesos) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
 | ous | Ancient Greek (an ending of place ("rich in")) | ous | second (an ending) | Pityous; Phoinikous; Kerasous | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
@@ -64,23 +84,34 @@ The people of this row is of the classical age. These elements stand on real anc
 | kephalai | Ancient Greek ("heads") | kephalai | second | Kynoskephalai; Kynos Kephale (cape) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
 | pylai | Ancient Greek ("gates") | pylai | second | Thermopylai; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Trismegistos glossary (sense) (one place) |
 | emporion | Ancient Greek ("trading post") | emporion | second | Emporion; one place only shown | Curchin 2009 (one source) |
-| potamos | Ancient Greek ("river") | potamos | second | Ptolemaios Potamos; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
+| potamos | Ancient Greek ("river") | potamos | second | Ptolemaios Potamos; Potamoi (two places); Hydatos Potamoi | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | akron | Ancient Greek ("headland") | akron | second | Korax Akron; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
 | pegai | Ancient Greek ("springs") | pegai | second | Ammoniou Pegai; Pegai (Krenides) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
-| kome | Ancient Greek ("village") | kome | second | Hierakome; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
+| kome | Ancient Greek ("village") | kome | second | Hierakome; Hippoukome; Kainai Komai | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | limne | Ancient Greek ("lake, marsh") | limne | second | Kalamon Limne; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
-| rhion | Ancient Greek ("headland") | rhion | second | Rhion; Antirrhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| rhion | Ancient Greek ("headland") | rhion | second | Rhion; Antirrhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) (FOR RULING, not counted: near the list's "rion") |
 | stoma | Ancient Greek ("mouth" (of a river)) | stoma | second | Mega Stoma; Chrysoun Stoma | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
 | ene | Ancient Greek (an ending of town names) | ene | second (an ending) | Pellene; Priene; Kyllene (mountain) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
 | ope | Ancient Greek (an ending of town names) | ope | second (an ending) | Sinope; Kassope | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
-| ion | Ancient Greek (a neuter ending of place names) | ion | second (an ending) | Sounion (Attica; also Paros); Aigion; Rhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000). Flag: the list holds the related "tion", "rion", "dion", "arion" |
+| ion | Ancient Greek (a neuter ending of place names) | ion | second (an ending) | Sounion (Attica; also Paros); Aigion; Rhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000). Flag: the list holds the related "tion", "rion", "dion", "arion" (FOR RULING, not counted: near the list's "tion", "rion", "dion", "arion") |
 | oi | Ancient Greek (the masculine plural ending of town names) | oi | second (an ending) | Pyrgoi; Delphoi (Delphi) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
 | ine | Ancient Greek (an ending of town names) | ine | second (an ending) | Asine (several places of the name) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name) |
 | is | Ancient Greek (an ending of town names) | is | second (an ending) | Chalkis (Euboea); Aulis | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
 | ara | Ancient Greek (an ending of town names) | ara | second (an ending) | Megara; Phalara | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
+| oikos | Ancient Greek ("house") | oikos | second | Leukos Oikos; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place) |
+| lophos | Ancient Greek ("hill, crest") | lophos | second | Toros Lophos; Aphrodites Lophos; Olympos Lophos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| skopia | Ancient Greek ("lookout") | skopia | second | Skopia; Demetros Skopias (cape) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| krene | Ancient Greek ("spring, fountain") | krene | second | Krene Manias; Arachotos Krene | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| pedion | Ancient Greek ("plain") | pedion | second | Argon Pedion; Pyron Pedion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| phrourion | Ancient Greek ("fort, guard post") | phrourion | second | Basileon Phrourion; Sissilisson Phrourion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| charax | Ancient Greek ("palisade, stockade") | charax | second | Charax Sidou; Spasinou Charax | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| hydreuma | Ancient Greek ("watering place") | hydreuma | second | Vetus Hydreuma; Hydreuma to epi tou Paneiou | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| lakkos | Ancient Greek ("pit, pond") | lakkos | second | Megalos Lakkos; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place); Trismegistos glossary (sense) |
+| kolone | Ancient Greek ("hill") | kolone | second | Kallikolone (mountain); Kolonai (five places of the name) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| metopon | Ancient Greek ("brow, forehead" (of a cape)) | metopon | second | Kriou Metopon (town); Kriou Metopon (cape) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name; sense from recall) |
 | Helio | Ancient Greek ("sun") | Helio | first | Heliopolis; one place only shown | Curchin 2009. (FOR RULING, not counted: Helios is a god's own name) |
 
-Ancient reached: first halves 26, second halves 25 (1 more FOR RULING).
+Ancient reached: first halves 45, second halves 33 (5 more FOR RULING).
 
 PRE-GREEK, tagged apart (the substrate under the classical tongue, not Greek in origin, but borne by classical Greek towns; the chair to choose):
 
@@ -98,7 +129,7 @@ The chair may strike this whole part for a people of the classical age.
 
 | half | language | plain-letter spelling | first or second | two real places bearing it | source |
 |---|---|---|---|---|---|
-| Neo- | Modern Greek ("new", the compounding form) | Neo | first | Neochori (Magnesia); Neochori (Chalkidiki); also Neo Chorio (Crete) | Wikipedia, "Neochori (disambiguation)" (glosses "new village"); Wikipedia, "Neochori, Magnesia"; Wikipedia, "Neo Chorio, Crete" |
+| Neo- | Modern Greek ("new", the compounding form) | Neo | first | Neochori (Magnesia); Neochori (Chalkidiki); also Neo Chorio (Crete) | Wikipedia, "Neochori (disambiguation)" (glosses "new village"); Wikipedia, "Neochori, Magnesia"; Wikipedia, "Neo Chorio, Crete" (FOR RULING, not counted: near the list's "Nea") |
 | Meso- | Modern Greek ("middle") | Meso | first | Mesochori (Florina); Mesochori (Anatoliki Mani) | Wikipedia, "Mesochori" (disambiguation) (one source) |
 | Exo- | Modern Greek ("outer") | Exo | first | Exochori (West Mani); one place only shown | a regional travel gazetteer of the Mani, search result (one source) |
 | Kefalo- | Modern Greek ("head", as in headspring) | Kefalo | first | Kefalovryso (Trikala); Kefalovryso (Ioannina) | Wikipedia, "Kefalovryso, Trikala"; Wikipedia, "Kefalovryso, Ioannina" (gloss "headspring") |
@@ -106,10 +137,10 @@ The chair may strike this whole part for a people of the classical age.
 | Mavro- | Modern Greek ("black") | Mavro | first | Mavrochori (Kastoria); Mavrovouni (Pella) | Wikipedia, "Mavrochori" (glosses "black village"); Wikipedia, "Former toponyms in Pella Prefecture"; GeoNames entry for Mavrokampos |
 | Aspro- | Modern Greek ("white") | Aspro | first | Aspropyrgos (West Attica); Asprovalta (Thessaloniki) | Wikipedia, "Aspropyrgos" (gives the name from aspro, white, and pyrgos, tower); Wikipedia, "Asprovalta" |
 | Xiro- | Modern Greek ("dry") | Xiro | first | Xirokambi (Laconia); one place only shown | Wikipedia, "Xirokambi"; GeoNames entry (one place; the gloss is from recall, not shown) |
-| Megali | Modern Greek ("great", feminine) | Megali | first | Megali Vrysi (Pelion); Megali Panagia (Chalkidiki) | Wikipedia, "Neochori, Magnesia"; Wikipedia, "Palaiochori, Chalkidiki" |
+| Megali | Modern Greek ("great", feminine) | Megali | first | Megali Vrysi (Pelion); Megali Panagia (Chalkidiki) | Wikipedia, "Neochori, Magnesia"; Wikipedia, "Palaiochori, Chalkidiki" (FOR RULING, not counted: near the list's "Megal") |
 | Agia (FOR RULING, not counted: a saint-element) | Modern Greek ("holy", feminine) | Agia | first | Agia Varvara; Agia Paraskevi | Wikipedia, "Greek placenames" (one source). Flag: the list holds Agios and Agii; the chair may judge a saint-element a saint's name and strike it (FOR RULING, not counted) |
 
-Reached, modern-only first halves: 9 counted (Agia FOR RULING).
+Reached, modern-only first halves: 7 counted (Neo-, Agia and Megali FOR RULING).
 
 ### Second halves (modern-only)
 
@@ -126,7 +157,7 @@ Reached, modern-only second halves: 4.
 
 Today (82): Agariste, Koisyra, Lysistrate, Lysimache, Hegeso, Phanostrate, Eukoline, Myrto, Kallippe, Archestrate, Chilonis, Bacchis, Melitta, Mika, Drosida, Kallisto, Nikoboule, Eirene, Hipparete, Deinomache, Phainarete, Periktione, Potone, Kleoboule, Archedike, Myrrhine, Chrysis, Theano, Archippe, Mnesarete, Ampharete, Phrasikleia, Mnesagora, Kallistrate, Nikarete, Philinna, Habrotonon, Phano, Plangon, Pythias, Phye, Herpyllis, Lampito, Timaia, Melane, Melanthi, Pheretime, Stratonike, Nikandre, Gongyla, Atthis, Anaktoria, Kleis, Kynane, Phila, Nikesipolis, Demainete, Myia, Sophia, Lastheneia, Pythionike, Theodora, Theodosia, Elpinike, Neaira, Telesilla, Praxilla, Myrtis, Xenodoche, Kyniska, Hipparchia, Zosime, Thargelia, Axiothea, Kleoboulina, Damo, Glykera, Aristokleia, Timycha, Timandra, Kleonike, Ladike
 
-For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Frauennamen (1902). Bechtel's book was found and its scanned text opened (Internet Archive), but its Greek type reads as garbage in the scan, so no name could be taken from it safely in the time. The LGPN search site did not answer. The main ground below is therefore a list of the commonest women's names of classical Attica posted to a names forum, stated to be drawn from LGPN by its method (no names from myth): a secondary, amateur relay of LGPN, marked "LGPN relay". Where a scholarly source in this sitting showed the same name, it is named too. The chair may hold the relay names until LGPN II itself is read. Theophoric names (Demetria, Dionysia, Aphrodisia, Apollonia, Athenais) are ordinary women's names formed from a god's, not a goddess's own name; flagged so the chair may choose.
+For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Frauennamen (1902). Bechtel's book was found and its scanned text opened (Internet Archive), but its Greek type reads as garbage in the scan, so no name could be taken from it safely in the time. The LGPN search site did not answer. The ground below, in the order it was reached: first a list of the commonest women's names of classical Attica posted to a names forum, stated to follow LGPN (marked "LGPN relay", a secondary, amateur relay; the chair may hold those until LGPN II itself is read); then, and chiefly, the stones themselves: Sawtell's catalogue of non-citizen grave monuments (2018), the British Museum and other UK volumes of Attic Inscriptions in UK Collections (2018 onward), and the Attic Inscriptions Online translations of the Athenian funerary monuments, dedications, the freed slaves' bowls, the Asklepieion inventories, the lists of the maidens who worked the robe of Athena and of the friendly societies. A few names stand on a general names dictionary (Behind the Name), so marked. Theophoric names (Demetria, Dionysia, Aphrodisia, Apollonia, Athenais) are ordinary women's names formed from a god's, not a goddess's own name; flagged so the chair may choose.
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
@@ -217,6 +248,34 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Smikythe | Ancient Greek | Smikythe | woman | Attic Inscriptions Online, in translation: IG I3 794, a dedication by Smikythe the washerwoman (one source) |
 | Syeris | Ancient Greek | Syeris | woman | Attic Inscriptions Online, in translation: IG II2 3464, a statue base for Syeris, attendant of the priestess Lysimache (one source) |
 | Philtera | Ancient Greek | Philtera | woman | Attic Inscriptions Online, IG II3 1 1272 and its notes: a base dedicated by Philtera, priestess of Athena Polias, about 130 BC (one source) |
+| Pheidostrate | Ancient Greek | Pheidostrate | woman | Attic Inscriptions Online, in translation and notes: IG II3 4 513, a priestess, about 325-300 BC, perhaps the daughter of Eukolos of Pithos (one source) |
+| Philistis | Ancient Greek | Philistis | woman | Attic Inscriptions Online, in translation and notes: IG II3 1 1154, an Asklepieion inventory of 220/19 BC, a dedicant; sex by the feminine form (one source) |
+| Samakion | Ancient Greek | Samakion | woman | Attic Inscriptions Online, in translation and notes: SEG 28.102 and its notes: the daughter of a man of Eitea, her monument IG II2 6007 (one source) |
+| Lamidion | Ancient Greek | Lamidion | woman | Attic Inscriptions Online, in translation and notes: IG II3 1 1154, a dedicant (FOR RULING, not counted: the sex not plain from the form) |
+| Demokleia | Ancient Greek | Demokleia | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) |
+| Thebageneia | Ancient Greek | Thebageneia | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) |
+| Metriche | Ancient Greek | Metriche | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) |
+| Euporia | Ancient Greek | Euporia | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) |
+| Erotis | Ancient Greek | Erotis | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) |
+| Sardion | Ancient Greek | Sardion | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) |
+| Artemidora | Ancient Greek | Artemidora | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) Theophoric, flagged |
+| Asklepias | Ancient Greek | Asklepias | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC, the women's column, in the Attic Inscriptions Online translation (Salvatore Tufano) (one source) Theophoric, flagged |
+| Zosarion | Ancient Greek | Zosarion | woman | IG II3 4 659, the priestess Zosarion, first century BC, in the Attic Inscriptions Online translation (Tufano) (one source) |
+| Ammonia | Ancient Greek | Ammonia | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC or as noted (FOR RULING, not counted: from a foreign god, Ammon) |
+| Philainis | Ancient Greek | Philainis | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC or as noted (FOR RULING, not counted: in a reader's ear one famous writer's own) |
+| Arete | Ancient Greek | Arete | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC or as noted (FOR RULING, not counted: also a heroine's name and a virtue) |
+| Soteira | Ancient Greek | Soteira | woman | IG II3 4 661, the members of a friendly society (eranistai), about 150-125 BC or as noted (FOR RULING, not counted: a goddess's epithet (IG II3 4 770, a basket-bearer)) |
+| Dorilla | Ancient Greek | Dorilla | woman | Elizabeth A. Meyer, Metics and the Athenian Phialai-Inscriptions, 2010, as translated in Attic Inscriptions Online: no. 30, freed, a textile worker (one source) |
+| Habrosyne | Ancient Greek | Habrosyne | woman | Elizabeth A. Meyer, Metics and the Athenian Phialai-Inscriptions, 2010, as translated in Attic Inscriptions Online: no. 30, freed, a perfume dealer of Piraeus (one source) |
+| Philtate | Ancient Greek | Philtate | woman | Elizabeth A. Meyer, Metics and the Athenian Phialai-Inscriptions, 2010, as translated in Attic Inscriptions Online: no. 30, a young girl of Piraeus (one source) |
+| Menestrate | Ancient Greek | Menestrate | woman | Elizabeth A. Meyer, Metics and the Athenian Phialai-Inscriptions, 2010, as translated in Attic Inscriptions Online: no. 27, a textile worker of Piraeus (one source) |
+| Phanokleia | Ancient Greek | Phanokleia | woman | Elizabeth A. Meyer, Metics and the Athenian Phialai-Inscriptions, 2010, as translated in Attic Inscriptions Online: no. 27, of Melite, acquitted (one source) |
+| Kerkis | Ancient Greek | Kerkis | woman | Elizabeth A. Meyer, Metics and the Athenian Phialai-Inscriptions, 2010, as translated in Attic Inscriptions Online: no. 27, acquitted (one source) |
+| Hedylion | Ancient Greek | Hedylion | woman | IG II2 1560, a freed textile worker, in the Attic Inscriptions Online translation (one source) |
+| Killo | Ancient Greek | Killo | woman | IG II3 4 654, a friendly society's members, late third century BC, in the Attic Inscriptions Online translation (one source) |
+| Leontion | Ancient Greek | Leontion | woman | IG II3 4 654, a friendly society's members, late third century BC, in the Attic Inscriptions Online translation (one source) |
+| Hilara | Ancient Greek | Hilara | woman | IG II3 4 654, a friendly society's members, late third century BC, in the Attic Inscriptions Online translation (FOR RULING, not counted: perhaps a Latin name) |
+| Ainesion | Ancient Greek | Ainesion | woman | IG II3 4 654, a friendly society's members, late third century BC, in the Attic Inscriptions Online translation (FOR RULING, not counted: the sex not plain in a list of men and women) |
 | Souroula | Ancient Greek | Souroula | woman | Attic Inscriptions Online, in translation: IG II2 12631, a kioniskos (FOR RULING, not counted: the stock of the name not clear) |
 | Telete | Ancient Greek | Telete | woman | Attic Inscriptions Online, in translation: IG II2 9160, an epitaph (FOR RULING, not counted: the age not seen) |
 | Prepousa | Ancient Greek | Prepousa | woman | Attic Inscriptions Online, in translation: AIUK 4.5 no. 19, Claudia Prepousa (FOR RULING, not counted: of the Roman age) |
@@ -391,7 +450,7 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Thalia | Ancient Greek | Thalia | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: no. 61, a kioniskos, second or first century BC (FOR RULING, not counted: also a Muse's and a Grace's name) |
 | Polyxena | Ancient Greek | Polyxena | woman | National Archaeological Museum Athens inv. 723, a grave stele (search result) (FOR RULING, not counted: also a Trojan heroine's name) |
 
-Reached: 82 + 217 = 299 of 328 (43 more FOR RULING, not counted). NOT WHOLE, PAUSED at 299, short by 29: the names are not short (LGPN holds thousands of ordinary women's names; LGPN I alone counts 2,621 female names and LGPN IV 1,793, by its own statistics pages, opened). The pause is the sources reached in this sitting: the LGPN search site did not answer, its statistics pages link their name lists to files not on the web, Bechtel's scan reads as garbage, and the Spanish Greek-names resource timed out. A sitting with LGPN Online or a clean Bechtel carries it on.
+Reached: 82 + 238 = 320 of 328 (50 more FOR RULING, not counted). NOT WHOLE, PAUSED at 320, short by 8: the names are not short (LGPN holds thousands of ordinary women's names; LGPN I alone counts 2,621 female names and LGPN IV 1,793, by its own statistics pages, opened). The pause is the sources reached in this sitting: the LGPN search site did not answer, its statistics pages link their name lists to files not on the web, Bechtel's scan reads as garbage, and the Spanish Greek-names resource timed out. A sitting with LGPN Online or a clean Bechtel carries it on.
 
 Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, Archippe, Eirene, Glykera, Lysistrate, Zosime, Demo, Melitta, Mika, Nikarete, Lysimache, Aristokleia, Phanostrate (already in the list, in that or another spelling); Melissa (a second spelling of Melitta); Kleopatra, Artemisia (in a reader's ear one famous queen's own); Euphrosyne (one of the Graces); Isias (from a foreign goddess, Isis, and of a later age). From Sawtell 2018: Erato (a Muse); Aspasia (one famous woman's own); Malicha, Mania, Ada, Syra, Thraitta, Konna, Siga (another people's names, or an ethnic word for a slave); Hieroklea (Hierokleia taken); Plangon, Herpyllis, Nikarete, Eirene, Theano, Hegeso (already in the list); Doris, Thettale, Persis, Sikelia (a nymph's name, or an ethnic word); Melita, Melitha (spellings of Melitta); Kallimache, Euphraxis (restored by the editor, not read whole); Karion, Biounis (the sex not clear). From Behind the Name: names of myth, of goddesses or of one famous woman (Arsinoe, Berenike, Laodike, Olympias, Hypatia, Sappho, Lais, Thais, Xanthippe, Zenobia, Rhoxane, Rhodopis, Korinna, Glaphyra, Ptolemais, Nike, Tyche, Phoibe, Galene, Soteria, Elpis, Antigone, Kassandra, Nymphe); New Testament women (Euodia, Syntyche, Tryphaina, Tryphosa, Eunike) and Christian-age names (Agape, Aikaterine, Anastasia, Athanasia, Eudokia, Eulalia, Euphemia, Pelagia, Photine, Kyrilla, Dorothea, Euphrasia); names from foreign gods or of Anatolian stock (Isidora, Ammia); second spellings (Theophila, Rhode, Phile, Melissa). The Sawtell women are non-citizens of Athens, most of them Greek women of other cities, some slaves; their Greek names are ordinary women's names.
 
@@ -405,6 +464,306 @@ NOT BEGUN, FOR RULING. No row is added, and none is counted, for three reasons t
 3. The nearest classical kinds, the sacred lineages of Athens (Eteoboutadai, Kerykes, Eumolpidai and the like), are a sacred lineage each, which the rules also bar.
 The chair may rule (a) to leave the list as it stands for a Byzantine row, (b) to give this classical row the father's-name and deme forms in place of a surname, which is a rule of the maker and not a name list, or (c) to seek Byzantine family names that are not dynasties' for a Byzantine row. Nothing is filled meanwhile.
 
+
+## namingData greek maleNames (a helper seat's list, merged at 07:16 UTC)
+
+Ordinary men's names of the archaic and classical polis, in the row's spelling (k for kappa, ch for chi, ph, th, -os, -es, h for the rough breathing, y for upsilon, ai and ei and ou kept). None already in the list. Held out: kings and tyrants (Agesilaos, Polykrates, Hieron, Peisistratos and the like), heroes of myth (Achilleus, Patroklos, Menelaos), Persian, Thracian, Scythian, biblical, Roman and later Christian names on the same pages. Names standing on the dictionary category alone are marked (one source).
+
+| list | today | target | reached | whole? |
+|---|---|---|---|---|
+| greek maleNames | 89 | 356 | 356 | yes |
+
+Today (89): Kallias, Agamemnon, Aischylos, Alexandros, Hipponikos, Lysimachos, Andronikos, Megakles, Xanthippos, Aristoteles, Kallikrates, Hagnon, Phormion, Demostratos, Pythodoros, Demetrios, Diogenes, Dionysios, Nikostratos, Euthydemos, Kephalos, Polemarchos, Glaukon, Adeimantos, Hierotheos, Ariston, Apollodoros, Pasion, Archestratos, Eukrates, Lysikles, Androkles, Leontios, Peisandros, Thrasyllos, Kallistratos, Diodotos, Philon, Nikomachos, Thrasyboulos, Nikolaos, Nikon, Lykon, Meletos, Anytos, Epikrates, Philippos, Kleitophon, Lysanias, Aristodemos, Aristokles, Leagros, Ameinias, Sophanes, Leokrates, Dexileos, Stephanos, Philokles, Lykomedes, Hippokrates, Theodoros, Kallippos, Hegesippos, Aristarchos, Antimachos, Nikodemos, Eryximachos, Xenophon, Akoumenos, Androtion, Lamachos, Laches, Charmides, Timotheos, Menon, Hermippos, Hieronymos, Agathon, Gylippos, Hermokrates, Kriton, Chairephon, Kynegeiros, Tolmides, Euboulos, Phaidros, Thrasymachos, Archidamos, Demades
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Apollonios | Ancient Greek | Apollonios | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Asklepiades | Ancient Greek | Asklepiades | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Herakleides | Ancient Greek | Herakleides | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Diokles | Ancient Greek | Diokles | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Dionysodoros | Ancient Greek | Dionysodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Nikias | Ancient Greek | Nikias | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Theophilos | Ancient Greek | Theophilos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Diodoros | Ancient Greek | Diodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Sokrates | Ancient Greek | Sokrates | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Philokrates | Ancient Greek | Philokrates | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Straton | Ancient Greek | Straton | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Agathokles | Ancient Greek | Agathokles | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Zopyros | Ancient Greek | Zopyros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Sostratos | Ancient Greek | Sostratos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Menandros | Ancient Greek | Menandros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Isidoros | Ancient Greek | Isidoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Athenodoros | Ancient Greek | Athenodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Zoilos | Ancient Greek | Zoilos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Kephisodoros | Ancient Greek | Kephisodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Pamphilos | Ancient Greek | Pamphilos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Athenaios | Ancient Greek | Athenaios | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Epigonos | Ancient Greek | Epigonos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Artemon | Ancient Greek | Artemon | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Eutychides | Ancient Greek | Eutychides | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Dorotheos | Ancient Greek | Dorotheos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Timokrates | Ancient Greek | Timokrates | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Zenon | Ancient Greek | Zenon | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Satyros | Ancient Greek | Satyros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Hermeias | Ancient Greek | Hermeias | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Philinos | Ancient Greek | Philinos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Menekrates | Ancient Greek | Menekrates | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Aristokrates | Ancient Greek | Aristokrates | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Theogenes | Ancient Greek | Theogenes | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Theodotos | Ancient Greek | Theodotos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Aischines | Ancient Greek | Aischines | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Eukles | Ancient Greek | Eukles | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Aristeides | Ancient Greek | Aristeides | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Dion | Ancient Greek | Dion | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Charias | Ancient Greek | Charias | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Kallimachos | Ancient Greek | Kallimachos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Heliodoros | Ancient Greek | Heliodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Olympiodoros | Ancient Greek | Olympiodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Epigenes | Ancient Greek | Epigenes | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Artemidoros | Ancient Greek | Artemidoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Metrodoros | Ancient Greek | Metrodoros | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names |
+| Philostratos | Ancient Greek | Philostratos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) |
+| Agatharchos | Ancient Greek | Agatharchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Agathonikos | Ancient Greek | Agathonikos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Agasias | Ancient Greek | Agasias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Agelaos | Ancient Greek | Agelaos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aglaophon | Ancient Greek | Aglaophon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Athenagoras | Ancient Greek | Athenagoras | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Athenippos | Ancient Greek | Athenippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Athenophanes | Ancient Greek | Athenophanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ainesidemos | Ancient Greek | Ainesidemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aisimides | Ancient Greek | Aisimides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Akousilaos | Ancient Greek | Akousilaos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Alexarchos | Ancient Greek | Alexarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Alexis | Ancient Greek | Alexis | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Alkamenes | Ancient Greek | Alkamenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ameinokles | Ancient Greek | Ameinokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Amphikrates | Ancient Greek | Amphikrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Anaxarchos | Ancient Greek | Anaxarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Anaxibios | Ancient Greek | Anaxibios | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Anaxikrates | Ancient Greek | Anaxikrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Andromachos | Ancient Greek | Andromachos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Androsthenes | Ancient Greek | Androsthenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Antigenes | Ancient Greek | Antigenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Antikles | Ancient Greek | Antikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Antikrates | Ancient Greek | Antikrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Antiphilos | Ancient Greek | Antiphilos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Antipatros | Ancient Greek | Antipatros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Axiochos | Ancient Greek | Axiochos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aratos | Ancient Greek | Aratos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristainetos | Ancient Greek | Aristainetos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristandros | Ancient Greek | Aristandros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristippos | Ancient Greek | Aristippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristoboulos | Ancient Greek | Aristoboulos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristogenes | Ancient Greek | Aristogenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristokleides | Ancient Greek | Aristokleides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristomachos | Ancient Greek | Aristomachos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristonoos | Ancient Greek | Aristonoos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristoxenos | Ancient Greek | Aristoxenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristotimos | Ancient Greek | Aristotimos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristophon | Ancient Greek | Aristophon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Aristonymos | Ancient Greek | Aristonymos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ariphron | Ancient Greek | Ariphron | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Archedemos | Ancient Greek | Archedemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Archedikos | Ancient Greek | Archedikos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Archetimos | Ancient Greek | Archetimos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Archias | Ancient Greek | Archias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Asklepiodoros | Ancient Greek | Asklepiodoros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Bion | Ancient Greek | Bion | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Gorgippos | Ancient Greek | Gorgippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Damasithymos | Ancient Greek | Damasithymos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Deinarchos | Ancient Greek | Deinarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Deinokrates | Ancient Greek | Deinokrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Deinolochos | Ancient Greek | Deinolochos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Deinosthenes | Ancient Greek | Deinosthenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Deinostratos | Ancient Greek | Deinostratos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Dexippos | Ancient Greek | Dexippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Dexiphanes | Ancient Greek | Dexiphanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Demokleides | Ancient Greek | Demokleides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Demokleitos | Ancient Greek | Demokleitos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Demokles | Ancient Greek | Demokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Demophanes | Ancient Greek | Demophanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Demophilos | Ancient Greek | Demophilos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diagoras | Ancient Greek | Diagoras | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Dikaiarchos | Ancient Greek | Dikaiarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Dikaios | Ancient Greek | Dikaios | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diognetos | Ancient Greek | Diognetos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diokleides | Ancient Greek | Diokleides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diomedon | Ancient Greek | Diomedon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Dionysikles | Ancient Greek | Dionysikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diopeithes | Ancient Greek | Diopeithes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diotimos | Ancient Greek | Diotimos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diophanes | Ancient Greek | Diophanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diophantos | Ancient Greek | Diophantos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diophilos | Ancient Greek | Diophilos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Diphilos | Ancient Greek | Diphilos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Dorimachos | Ancient Greek | Dorimachos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Exainetos | Ancient Greek | Exainetos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Epikles | Ancient Greek | Epikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Epimachos | Ancient Greek | Epimachos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Erasistratos | Ancient Greek | Erasistratos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eratokleides | Ancient Greek | Eratokleides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hermagoras | Ancient Greek | Hermagoras | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hermarchos | Ancient Greek | Hermarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hermogenes | Ancient Greek | Hermogenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hermolaos | Ancient Greek | Hermolaos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eteonikos | Ancient Greek | Eteonikos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Euaristos | Ancient Greek | Euaristos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eudemos | Ancient Greek | Eudemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Euthykles | Ancient Greek | Euthykles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Euthymenes | Ancient Greek | Euthymenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eukleides | Ancient Greek | Eukleides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eurybatos | Ancient Greek | Eurybatos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eurykles | Ancient Greek | Eurykles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eurykrates | Ancient Greek | Eurykrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eurylochos | Ancient Greek | Eurylochos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eurymedon | Ancient Greek | Eurymedon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Euryptolemos | Ancient Greek | Euryptolemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Eurytimos | Ancient Greek | Eurytimos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Euphemos | Ancient Greek | Euphemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ephippos | Ancient Greek | Ephippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Echekrates | Ancient Greek | Echekrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Zeuxippos | Ancient Greek | Zeuxippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Zenodoros | Ancient Greek | Zenodoros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hierokles | Ancient Greek | Hierokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hierophon | Ancient Greek | Hierophon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hippokles | Ancient Greek | Hippokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hippomedon | Ancient Greek | Hippomedon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Isagoras | Ancient Greek | Isagoras | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Isarchos | Ancient Greek | Isarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kallikles | Ancient Greek | Kallikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kalliphon | Ancient Greek | Kalliphon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kallixenos | Ancient Greek | Kallixenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kephisophon | Ancient Greek | Kephisophon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleainetos | Ancient Greek | Kleainetos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleandros | Ancient Greek | Kleandros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Klearchos | Ancient Greek | Klearchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleinias | Ancient Greek | Kleinias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleitomachos | Ancient Greek | Kleitomachos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleoboulos | Ancient Greek | Kleoboulos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleombrotos | Ancient Greek | Kleombrotos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleomedes | Ancient Greek | Kleomedes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleoxenos | Ancient Greek | Kleoxenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleopatros | Ancient Greek | Kleopatros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleopompos | Ancient Greek | Kleopompos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleoptolemos | Ancient Greek | Kleoptolemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kleonymos | Ancient Greek | Kleonymos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Krates | Ancient Greek | Krates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kratippos | Ancient Greek | Kratippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kritoboulos | Ancient Greek | Kritoboulos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ktesippos | Ancient Greek | Ktesippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ktesiphon | Ancient Greek | Ktesiphon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Lamprokles | Ancient Greek | Lamprokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Lexiphanes | Ancient Greek | Lexiphanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Leukippos | Ancient Greek | Leukippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Leogoras | Ancient Greek | Leogoras | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Leon | Ancient Greek | Leon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Leosthenes | Ancient Greek | Leosthenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Lysistratos | Ancient Greek | Lysistratos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Melanthios | Ancient Greek | Melanthios | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Melanippos | Ancient Greek | Melanippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Menedemos | Ancient Greek | Menedemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Menexenos | Ancient Greek | Menexenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Menesaichmos | Ancient Greek | Menesaichmos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Menippos | Ancient Greek | Menippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Mnesarchos | Ancient Greek | Mnesarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nausiphanes | Ancient Greek | Nausiphanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Neokles | Ancient Greek | Neokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nikandros | Ancient Greek | Nikandros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nikarchos | Ancient Greek | Nikarchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nikeratos | Ancient Greek | Nikeratos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nikokles | Ancient Greek | Nikokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nikolochos | Ancient Greek | Nikolochos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nymphodoros | Ancient Greek | Nymphodoros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Xanthias | Ancient Greek | Xanthias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Xenias | Ancient Greek | Xenias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Xenokleides | Ancient Greek | Xenokleides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Xenokles | Ancient Greek | Xenokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Xenokrates | Ancient Greek | Xenokrates | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Pammenes | Ancient Greek | Pammenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Pasikles | Ancient Greek | Pasikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Polydoros | Ancient Greek | Polydoros | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Poseidippos | Ancient Greek | Poseidippos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Praxagoras | Ancient Greek | Praxagoras | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Praxiphanes | Ancient Greek | Praxiphanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Prokles | Ancient Greek | Prokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Proxenos | Ancient Greek | Proxenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Proteas | Ancient Greek | Proteas | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Pythokles | Ancient Greek | Pythokles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Pythonides | Ancient Greek | Pythonides | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Sophainetos | Ancient Greek | Sophainetos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Sosias | Ancient Greek | Sosias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Sosigenes | Ancient Greek | Sosigenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Stesimbrotos | Ancient Greek | Stesimbrotos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Strombichos | Ancient Greek | Strombichos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Sosthenes | Ancient Greek | Sosthenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Teleutias | Ancient Greek | Teleutias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timanthes | Ancient Greek | Timanthes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timanor | Ancient Greek | Timanor | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timodemos | Ancient Greek | Timodemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timoxenos | Ancient Greek | Timoxenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timosthenes | Ancient Greek | Timosthenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timophanes | Ancient Greek | Timophanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Tisias | Ancient Greek | Tisias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Tychon | Ancient Greek | Tychon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hypsikles | Ancient Greek | Hypsikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Philiskos | Ancient Greek | Philiskos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Philodemos | Ancient Greek | Philodemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Philolaos | Ancient Greek | Philolaos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Philoxenos | Ancient Greek | Philoxenos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Phoibidas | Ancient Greek | Phoibidas | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Charidemos | Ancient Greek | Charidemos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Charikles | Ancient Greek | Charikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Chariton | Ancient Greek | Chariton | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Chromios | Ancient Greek | Chromios | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Theagenes | Ancient Greek | Theagenes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Theomnestos | Ancient Greek | Theomnestos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Theopompos | Ancient Greek | Theopompos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Theophanes | Ancient Greek | Theophanes | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Therikles | Ancient Greek | Therikles | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Hierax | Ancient Greek | Hierax | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Kratinos | Ancient Greek | Kratinos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Ktesias | Ancient Greek | Ktesias | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Lykos | Ancient Greek | Lykos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Theaitetos | Ancient Greek | Theaitetos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Myron | Ancient Greek | Myron | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Nearchos | Ancient Greek | Nearchos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Daos | Ancient Greek | Daos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Gnathon | Ancient Greek | Gnathon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Lykophron | Ancient Greek | Lykophron | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Theokritos | Ancient Greek | Theokritos | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Timon | Ancient Greek | Timon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Tryphon | Ancient Greek | Tryphon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Philemon | Ancient Greek | Philemon | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Neophron | Ancient Greek | Neophron | man | Wiktionary, Category: Ancient Greek male given names (one source) |
+| Lichas | Ancient Greek (Spartan, classical; also found in Athens) | Lichas | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Endios | Ancient Greek (Spartan family, classical; borne in Athens) | Endios | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Orthagoras | Ancient Greek (Argive) | Orthagoras | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Leontomenes | Ancient Greek (Thessalian; three Athenian citizens) | Leontomenes | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Askondas | Ancient Greek (Boeotian; found in Attica) | Askondas | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Homoloichos | Ancient Greek (Boeotian) | Homoloichos | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Pythilas | Ancient Greek (Argive) | Pythilas | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Stasioikos | Ancient Greek (Cypriot, among the commonest there) | Stasioikos | man | Habicht, Foreign Names in Athenian Nomenclature, in Hornblower and Matthews (eds), Greek Personal Names: Their Value as Evidence, 2000 (on LGPN data) (one source) |
+| Aphrodisios | Ancient Greek | Aphrodisios | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Attikos | Ancient Greek | Attikos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Isidotos | Ancient Greek | Isidotos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Euporos | Ancient Greek | Euporos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Onesimos | Ancient Greek | Onesimos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Epaphroditos | Ancient Greek | Epaphroditos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Eukarpos | Ancient Greek | Eukarpos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Paramonos | Ancient Greek | Paramonos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Epagathos | Ancient Greek | Epagathos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Eirenaios | Ancient Greek | Eirenaios | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice); Wiktionary, Category: Ancient Greek male given names (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Euphrosynos | Ancient Greek | Euphrosynos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+| Zosimos | Ancient Greek | Zosimos | man | LGPN II (Attica) frequency list, as compiled from A Lexicon of Greek Personal Names (Behind the Name forum notice) (one source) (FOR RULING, not counted: common in Attica chiefly in the Hellenistic and Roman ages, after the row's age) |
+
+## Sources opened for the men's list
+
+- Christian Habicht, Foreign Names in Athenian Nomenclature, in S. Hornblower and E. Matthews (eds), Greek Personal Names: Their Value as Evidence (Proceedings of the British Academy 104), 2000.
+
+- Wiktionary contributors, Category: Ancient Greek male given names, all pages read 2026-12-21 (dictionary entries, each citing its ancient attestation).
+- A Lexicon of Greek Personal Names, vol. II, Attica (M. J. Osborne and S. G. Byrne, eds, 1994): its commonest men's names, read as a compiled frequency list in a Behind the Name forum notice, 2026-12-21; the LGPN statistics pages for vols I and IV were opened but held only totals.
+
 ## Sources opened
 
 - Pleiades: A Gazetteer of Past Places (Ancient World Mapping Center and Institute for the Study of the Ancient World), built on Talbert, Barrington Atlas of the Greek and Roman World, 2000 (its place search queried in this sitting).
@@ -415,7 +774,7 @@ The chair may rule (a) to leave the list as it stands for a Byzantine row, (b) t
 - Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022 (read: its catalogue).
 - Museum of Classical Archaeology, Cambridge, catalogue entries for Athens stelai inv. 718 and 719 (search results).
 - Attic Inscriptions in UK Collections (AIUK), the Attic Inscriptions Online papers series, volumes 1, 2, 3, 4.5, 5, 8, 11, 13, 15 (Lambert; Liddel and Low; de Lisle; 2018 onward) (read).
-- Attic Inscriptions Online (Stephen Lambert, ed.), translations of IG II2 1034 + 1943, IG II2 1060 + 1036, IG II2 1553-1578 and the Asklepieion inventories IG II2 1533, 1537, 1539 and Aleshire's Asklepieion inventories 1-9, its 218 funerary inscriptions and its 438 private dedications (read).
+- Attic Inscriptions Online (Stephen Lambert, ed.), translations of IG II2 1034 + 1943, IG II2 1060 + 1036, IG II2 1553-1578 and the Asklepieion inventories IG II2 1533, 1537, 1539 and Aleshire's Asklepieion inventories 1-9, its 218 funerary inscriptions, its 438 private and about 640 public dedications, and its decrees, accounts and cult texts (read).
 - Pavlos, "The most popular names in classical Attica (girls)", Behind the Name forum, 2001 (read; stated to follow LGPN).
 - Friedrich Bechtel, Die attischen Frauennamen nach ihrem Systeme dargestellt, 1902 (scan opened; unusable text).
 - British Museum catalogue of Attic funerary stelai (search result listing stelai of Timarete, Choirine, Hierokleia, Klearete, Demetria, Kleo).
@@ -441,9 +800,9 @@ The chair may rule (a) to leave the list as it stands for a Byzantine row, (b) t
 
 ## Held out
 
-- Ancient: names from a god, a hero or a king (Athenai, Olympia, Apollonia, Herakleia, Aphrodisias, Philippoi, Demetrias, Pelops in Peloponnesos as a first half): one person's or one god's own name. Chalkis, Oinoe, Euboia, Erythrai: whole names, not halves, and a half cut from them would be built by rule. Epi-, Anti-, Therm-, Leuk- (Leukas, sense not shown): no source shown in this sitting.
+- Ancient: names from a god, a hero or a king (Athenai, Olympia, Apollonia, Herakleia, Aphrodisias, Philippoi, Demetrias, Pelops in Peloponnesos as a first half): one person's or one god's own name. Oinoe, Euboia: whole names, not halves (their stems are taken above only where Pleiades shows the stem in two or more towns). Epi-, Anti-, Therm-, Leuk- (Leukas, sense not shown): no source shown in this sitting.
 
-- For want of a source shown in this sitting (not rejected): Elaio-, Petro-, Limno-, Platy-, Akro-; Petrochori, Limnochori (no entry shown); the endings -ata and -anika (named by the blog study as Ionian endings, but no place shown); -lakkos (glossed "pond" only in a papyrological list of the ancient age).
+- For want of a source shown in this sitting (not rejected): Elaio-, Petro-, Limno-, Platy-, Akro-; Petrochori, Limnochori (no entry shown); the endings -ata and -anika (named by the blog study as Ionian endings, but no place shown).
 - -poli (Alexandroupoli, Neapoli): the Demotic form of "polis", which the list holds twice; a second spelling.
 - Mega Kefalovryso and the like: a compound of halves the lists already hold.
 - Saints' names after Agios or Agia (Nikolaos, Varvara, Paraskevi): a saint's own name, never a half.
