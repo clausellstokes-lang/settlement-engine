@@ -66,4 +66,7 @@ message alone; three tables were sent.
    under each eye; the hosted road of THE COPY'S KEY, parts (iii) to (v).
 4. Method: the veil lens measure's STATE names it; rebuild it git-excluded, delete it before each push.
 5. No cure before the chair rules; a cure under supabase/ is a kept stop for the owner.
-6. This lane carries STATE alone.
+6. Leads sent by message, not measured: ask the second chair for them; measure the two it names first.
+7. Lens measure (2) is point 1 of the veil lens measure's RESUME PLAN as it stands; then its point 2.
+8. Batch 0 is another seat's (lane/veil-forward-2026-12-21); bring nothing forward here.
+9. This lane carries STATE alone. This seat closed at its line.
