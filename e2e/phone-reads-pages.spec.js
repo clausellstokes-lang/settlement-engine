@@ -72,7 +72,7 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       await turn();
       await tab(page, 'Community', 'Sharing');
       expect(await count(page, 'button', /^Preview as reader$/), 'Preview as reader stays').toBe(1);
-      const switches = (await count(page, 'button', /^(Public|Private|Yes|No|Share|Update shared page|Stop sharing|New link)$/))
+      const switches = (await count(page, 'button', /^(Public|Private|Yes|No|On|Off|Share|Update shared page|Stop sharing|New link|Make new link)$/))
         + (await count(page, 'textbox', /^(Gallery title|Title|Summary|Description)$/))
         + (await count(page, 'button', /^Choose an image/));
       if (phone(vp)) {
@@ -125,7 +125,7 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       await turn();
       await tab(page, 'Community', 'Sharing');
       expect(await count(page, 'button', /^Stop sharing$/), '"Stop sharing" among the Actions').toBe(1);
-      if (phone(vp)) expect(await count(page, 'button', /^(Share|Update shared page|New link)$/), 'no share and no new link').toBe(0);
+      if (phone(vp)) expect(await count(page, 'button', /^(Share|Update shared page|New link|Make new link)$/), 'no share and no new link').toBe(0);
       await page.getByRole('button', { name: /^Stop sharing$/ }).filter({ visible: true }).first().click();
       await expect(page.getByRole('button', { name: /^Cancel$/ }).filter({ visible: true }).first(), 'the question, with its Cancel').toBeVisible();
       expect(await count(page, 'button', /^Stop sharing$/), 'the question\'s own answer').toBeGreaterThan(0);
