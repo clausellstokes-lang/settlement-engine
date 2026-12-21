@@ -62,9 +62,9 @@ afterEach(cleanup);
 const row = (overrides) => ({ id: 'zq-row', gallery_member_overrides: overrides, gallery_share_dm: false, gallery_share_narrated: false,
   gallery_title: 'Zq', gallery_summary: '', gallery_description: '', gallery_image_url: null, is_public: true, public_slug: 'zq-slug', visibility: 'public', unlisted_slug: null });
 /** The maker's own Rumours tab as the app mounts it, the kit's editing as given. @param {any} props @param {boolean} editing */
-function mountTab(props, editing) {
-  useStore.setState({ savedSettlements: [row(writeShareVeil({}, []))], campaigns: [] });
-  return render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing }}><RumorsTab settlement={town} saveId="zq-row" {...props} /></EditKitContext.Provider>);
+function mountTab(props, editing, { overrides = writeShareVeil({}, []), shown = town } = {}) {
+  useStore.setState({ savedSettlements: [{ ...row(overrides), settlement: town }], campaigns: [] });
+  return render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing }}><RumorsTab settlement={shown} saveId="zq-row" {...props} /></EditKitContext.Provider>);
 }
 const eyes = () => screen.queryAllByRole('button', { name: /^(Show|Hide) / });
 
@@ -112,5 +112,21 @@ describe('S: the eye on the maker\'s own Rumours tab in Edit', () => {
       expect(eyes()).toEqual([]);
       expect(screen.queryByText('Hidden from readers, by default')).toBe(null);
     });
+  }
+});
+
+describe('S, READER 2\'s fault: the press saves the save\'s own stored record, never the copy the tab is shown', () => {
+  for (const [name, shown] of /** @type {const} */ ([['the narrated view on (the tab shown a copy)', 'copy'], ['the narrated view off', 'stored']])) {
+    test(`${name}: a take-back writes the stored record, its stamp composed from it`, async () => {
+      const copy = { ...town, name: 'ZQ NARRATED COPY' };
+      mountTab({}, true, { overrides: writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]), shown: shown === 'copy' ? copy : town });
+      fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+      await waitFor(() => expect(sent.some((x) => x.write === 'settlements' && x.keys.includes('data'))).toBe(true), { timeout: 60_000 });
+      const data = sent.find((x) => x.write === 'settlements' && x.keys.includes('data')).patch.data;
+      const { publicProse, ...written } = data;
+      expect(written).toEqual(town);
+      expect(JSON.stringify(data)).not.toContain('ZQ NARRATED COPY');
+      expect(publicProse).toBeTruthy();
+    }, 90_000);
   }
 });

@@ -254,7 +254,7 @@ function TownRumors({ settlement, saveId = null }) {
       <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} />)}
       </div>
-      <LiftEyes settlement={settlement} saveId={saveId} />
+      <LiftEyes saveId={saveId} />
     </section>
   );
 }
@@ -306,15 +306,18 @@ import { SHARING } from '../../../copy/sharing.js';
  * THE LIFT'S EYE ON THE MAKER'S OWN PAGE (S, the owner's words of 2026-12-21: "So remove the rumors and news section from
  * share"): in Edit, above a phone's width, one row a liftable rumour, the Sharing page's own row and eye as it stood there,
  * pressed by the lift's one press (useRumorLiftPress). Drawn on the maker's face alone (its caller); out of Edit, nothing.
- * @param {{ settlement: any, saveId: string | null }} props
+ * @param {{ saveId: string | null }} props
  */
-function LiftEyes({ settlement, saveId }) {
+function LiftEyes({ saveId }) {
   const kit = useEditKit();
   const phone = useIsMobile(601);
   const save = useStore((s) => (s.savedSettlements || []).find((x) => saveId != null && String(x?.id) === String(saveId)) || null);
-  const on = !!kit.owner && !!kit.editing && !phone && !!save;
-  const rows = useLiftableRumorRows(settlement, on);
-  const { pick, error, stale } = useRumorLiftPress({ saveId, save, settlement });
+  // READER 2's fault, the chair's ruling: the press is handed the save's own stored record, never the copy the tab is shown
+  // (the narrated copy when the narrated view is on); the rows and the stamp are read from the same record
+  const stored = save?.settlement && typeof save.settlement === 'object' ? save.settlement : null;
+  const on = !!kit.owner && !!kit.editing && !phone && !!save && !!stored;
+  const rows = useLiftableRumorRows(stored, on);
+  const { pick, error, stale } = useRumorLiftPress({ saveId, save, settlement: stored });
   if (!on || !rows.length) return null;
   const lifted = liftedRumorIdsOf(save?.gallery_member_overrides);
   return (

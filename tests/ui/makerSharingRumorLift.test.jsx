@@ -67,7 +67,8 @@ const { default: RumorsTab } = await import('../../src/components/new/tabs/Rumor
 const { EditKitContext, INERT_KIT } = await import('../../src/components/editKit/EditKitContext.jsx');
 /** The maker's own Rumours tab in Edit, its row read from the store. @param {any} row @param {any} settlement */
 function mountTab(row, settlement) {
-  useStore.setState({ savedSettlements: [row], campaigns: [] });
+  // READER 2's fault (the chair's ruling): the lift reads the save's own stored record, which a saved row holds
+  useStore.setState({ savedSettlements: [{ ...row, settlement }], campaigns: [] });
   return render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}><RumorsTab settlement={settlement} saveId="zq-row" /></EditKitContext.Provider>);
 }
 const { writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');

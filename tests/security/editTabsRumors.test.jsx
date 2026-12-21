@@ -48,7 +48,8 @@ describe('Rumors, with a saved row: the lift\'s eye on the maker\'s face in Edit
   const KIT = { ...INERT_KIT, owner: true, editing: true };
   /** @param {any} kit @param {Record<string, unknown>} props */
   const drawn = (kit, props) => {
-    useStore.setState({ savedSettlements: [ROW], campaigns: [] });
+    // READER 2's fault (the chair's ruling): the lift reads the save's own stored record, which a saved row holds
+    useStore.setState({ savedSettlements: [{ ...ROW, settlement: town }], campaigns: [] });
     const el = <RumorsTab settlement={town} saveId="zq-row" {...props} />;
     return render(kit ? <EditKitContext.Provider value={kit}>{el}</EditKitContext.Provider> : el).container;
   };
