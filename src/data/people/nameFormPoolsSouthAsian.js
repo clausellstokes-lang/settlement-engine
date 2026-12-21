@@ -25,7 +25,26 @@ export const SOUTH_ASIAN_MEN = Object.freeze(['Aditya', 'Anand', 'Arjun', 'Ashok
   'Tribhuvan', 'Udayan', 'Yudhisthir', 'Ekalavya', 'Lakshmana', 'Nagendra', 'Ratnakara',
   'Lal', 'Balan', 'Oommen',
   'Devapala', 'Dharmapala', 'Mahipala', 'Kumarapala', 'Vigraharaja', 'Nagabhata', 'Anangapala', 'Govindachandra', 'Jayachandra',
-  'Padmagupta', 'Harsha', 'Kalhana', 'Bilhana', 'Rajyavardhana', 'Grahavarman', 'Bhoja']);
+  'Padmagupta', 'Harsha', 'Kalhana', 'Bilhana', 'Rajyavardhana', 'Grahavarman', 'Bhoja',
+  'Abhinava', 'Ajjaka', 'Ajjaraja', 'Alaka', 'Amritakara', 'Anala', 'Bhaga', 'Bhagika', 'Bhavaka', 'Bhupala', 'Bhutikalasha',
+  'Bhuvanaraja', 'Bhuyya', 'Bijjaraja', 'Chakrabhanu', 'Chandradeva', 'Chandrakara', 'Chandramukha', 'Chandraraja', 'Choja',
+  'Chitraratha', 'Devakalasha', 'Devanayaka', 'Devaprasada', 'Devasharman', 'Dhanaka', 'Dhanya', 'Dhira', 'Dinna', 'Domba',
+  'Gargachandra', 'Gauraka', 'Gayapala', 'Gunadeva', 'Hamsaraja', 'Harshamitra', 'Harshata', 'Hasta', 'Helaraja', 'Hilla',
+  'Induraja', 'Induchandra', 'Jalha', 'Jalhana', 'Janakachandra', 'Janakaraja', 'Jayadatta', 'Jayagupta', 'Jayamalla',
+  'Jayananda', 'Jayanta', 'Jayaraja', 'Jayyaka', 'Jyeshthapala', 'Kalyanaraja', 'Kalyanavarman', 'Kamaliya', 'Kanaka',
+  'Kandaraja', 'Kardamaraja', 'Karnabhuti', 'Kirtiraja', 'Kshemadeva', 'Kshemananda', 'Kularaja', 'Kumarasena', 'Kumuda',
+  'Lakshmaka', 'Lavaraja', 'Loshtaka', 'Lulla', 'Mahiman', 'Mahodaya', 'Malhana', 'Mallaka', 'Mallakoshtha', 'Mammaka',
+  'Manikya', 'Manoratha', 'Mayya', 'Meruvardhana', 'Milla', 'Mitrasharman', 'Mummuni', 'Nagapala', 'Nagavatta', 'Nandimukha',
+  'Naravahana', 'Nonaka', 'Oja', 'Padmaka', 'Padmaraja', 'Padmaratha', 'Panchachandra', 'Pinchadeva', 'Pitthaka',
+  'Prabhakaradeva', 'Prabhakaravarman', 'Prajji', 'Prakata', 'Pramoda', 'Prashastakalasha', 'Prashastaraja', 'Pratapapala',
+  'Preman', 'Prithvihara', 'Prithvipala', 'Radda', 'Rahila', 'Rajaka', 'Rajakalasha', 'Rakka', 'Rakkaka', 'Ralha', 'Ralhana',
+  'Ratnakalasha', 'Ratnavardhana', 'Rilhana', 'Sadda', 'Sahajapala', 'Sajjaka', 'Sajjala', 'Shaktisena', 'Samara',
+  'Shankaravardhana', 'Samvardhana', 'Sanjapala', 'Siddharaja', 'Sillana', 'Simha', 'Simharatha', 'Shivadasa', 'Shivaratha',
+  'Somapala', 'Shrivardhana', 'Shringara', 'Sthanaka', 'Sujanakara', 'Sujanavardhana', 'Sujji', 'Sukharaja', 'Sukhavarman',
+  'Sulhana', 'Sunna', 'Shura', 'Shurapala', 'Shuravarman', 'Teja', 'Thakkana', 'Tilaka', 'Tilakaraja', 'Tilakasimha', 'Tilha',
+  'Trailokyaraja', 'Tukka', 'Tulla', 'Udayagupta', 'Udayaraja', 'Udayasimha', 'Ulhana', 'Uppa', 'Vajra', 'Vajrendra', 'Vasanta',
+  'Vatta', 'Vijayamalla', 'Vijayamitra', 'Vijayapala', 'Vijayaraja', 'Vijayasimha', 'Yashoraja', 'Dharmadatta', 'Bhavasharman',
+  'Nidhidatta']);
 
 /**
  * THE WOMEN'S GIVEN NAMES, 63: the list's 41 that are the culture's own and of the age ("Sharda" and "Sharada" one name, the
@@ -39,7 +58,26 @@ export const SOUTH_ASIAN_WOMEN = Object.freeze(['Aditi', 'Anuradha', 'Damayanti'
   'Suvarchala',
   'Didda', 'Sugandha', 'Yashovati', 'Vijjika', 'Shilabhattarika', 'Avantisundari', 'Kumaradevi', 'Dhruvadevi', 'Prabhavati',
   'Yashomati', 'Rajyashri', 'Mayanalla', 'Karpuradevi', 'Lilavati', 'Chandralekha', 'Kalyanadevi',
-  'Vasavadatta', 'Ratnavali', 'Malavika', 'Kadambari', 'Mahashveta', 'Patralekha']);
+  'Vasavadatta', 'Ratnavali', 'Malavika', 'Kadambari', 'Mahashveta', 'Patralekha',
+  'Ambaputrika', 'Amritaprabha', 'Anangalekha', 'Asamati', 'Bappatadevi', 'Bappika', 'Bhuvanamati', 'Bijja', 'Bijjala',
+  'Chakramardika', 'Chandravati', 'Chandri', 'Chinta', 'Devalekha', 'Gajja', 'Gunadevi', 'Gunalekha', 'Hamsi', 'Indradevi',
+  'Ishanadevi', 'Jayadevi', 'Jayalakshmi', 'Jayamati', 'Kalhanika', 'Kamaladevi', 'Kavyadevi', 'Khadana', 'Kumudalekha',
+  'Lothika', 'Mammanika', 'Manjarika', 'Meghamanjari', 'Meghavali', 'Menila', 'Mrigavati', 'Nagalekha', 'Narendraprabha',
+  'Padmalekha', 'Padmashri', 'Padmavati', 'Prakashadevi', 'Raddadevi', 'Rajalakshmi', 'Ratnadevi', 'Ratnaprabha', 'Sahaja',
+  'Saubhagyalekha', 'Senamukhi', 'Somaladevi', 'Shrilekha', 'Sugala', 'Sulla', 'Surendravati', 'Suryamati', 'Shveta',
+  'Taralalekha', 'Trailokyadevi', 'Vasantalekha', 'Vibhavamati', 'Vimalaprabha', 'Yukadevi', 'Lalla', 'Sambavati', 'Kshillika',
+  'Ajinavati', 'Ambaraprabha', 'Amritalata', 'Anangalila', 'Anangamanjari', 'Anangaprabha', 'Ashokavati', 'Avantivati',
+  'Bandhumati', 'Bhogadatta', 'Chandrarekha', 'Chapalekha', 'Chaturika', 'Chutamanjari', 'Devamati', 'Dhanavati', 'Dharmavati',
+  'Gunavati', 'Hemaprabha', 'Indivaraprabha', 'Indulekha', 'Kalyanavati', 'Kambuvati', 'Kanakaprabha', 'Kanakarekha',
+  'Kanakavati', 'Kanakamanjari', 'Kantimati', 'Kumudika', 'Kuvalayavati', 'Lasavati', 'Lavanyavati', 'Madanalekha', 'Madanamala',
+  'Madanasundari', 'Makarandika', 'Mandaradevi', 'Mandaravati', 'Manjumati', 'Manorama', 'Manorathaprabha', 'Manovati',
+  'Matridatta', 'Mayavati', 'Medhavati', 'Mekhala', 'Mrigankavati', 'Mrigankalekha', 'Muktalata', 'Muktavati', 'Nagashri',
+  'Nandayanti', 'Padmaprabha', 'Rajavati', 'Ratnarekha', 'Ratnavati', 'Rupalata', 'Rupavati', 'Rupashikha', 'Shaktimati',
+  'Shashikala', 'Shashiprabha', 'Somaprabha', 'Sulochana', 'Sundari', 'Taradatta', 'Tejovati', 'Trailokyaprabha', 'Viravati',
+  'Vasudatta', 'Vidyullekha', 'Vidyutprabha', 'Vijayavati', 'Vinayavati', 'Vindumati', 'Vindurekha', 'Yashasvati',
+  'Kanchanamala', 'Shringaravati', 'Vegavati', 'Bhavanika', 'Manoharika', 'Rakshitika', 'Simhashri', 'Tejasvati', 'Chandrashri',
+  'Hamsavali', 'Induyashas', 'Kamasena', 'Padmishtha', 'Shaktiyashas', 'Tribhuvanaprabha', 'Vinayasvamini', 'Patali', 'Kurangi',
+  'Ratnangi']);
 
 /**
  * THE NAMES ONE FAMOUS PERSON BORE WHOLE (N-34 point 3 (d), N-125 point 4 (a)): never drawn as one name alone. The research's
@@ -72,11 +110,22 @@ export const SOUTH_ASIAN_HELD_OUT = Object.freeze(['Ganesh', 'Hari', 'Krishna', 
  * the gods' and the holy cities' halves left out (NAME FORMS MEASURE 3's AUTHOR line: the count's FAITH and "Kashi").
  */
 export const SOUTH_ASIAN_PLACE_PREFIXES = Object.freeze(['Nava', 'Maha', 'Shri', 'Raji', 'Chandra', 'Puri', 'Deva', 'Arya',
-  'Dharma', 'Satya', 'Kripa', 'Amar', 'Nanda', 'Bhaga', 'Soma', 'Jaya', 'Vara', 'Padma', 'Kamala', 'Prabha']);
+  'Dharma', 'Satya', 'Kripa', 'Amar', 'Nanda', 'Bhaga', 'Soma', 'Jaya', 'Vara', 'Padma', 'Kamala', 'Prabha',
+  'Thiru', 'Chikka', 'Hosa', 'Pedda', 'Chinna', 'Pudu', 'Puthu', 'Naya', 'Chhota', 'Vata', 'Vad', 'Bans', 'Sambal', 'Basti',
+  'Vijaya', 'Naga', 'Kil', 'Mel', 'Vada', 'Singha', 'Am', 'Bel', 'Pipar', 'Jam', 'Char', 'Bagh', 'Bhains', 'Hathi', 'Panch',
+  'Tumri', 'Dhan', 'Rani', 'Raja', 'Kotta', 'Lal', 'Ane', 'Kanaka', 'Periya', 'Madhu', 'Rai', 'Son', 'Shanti', 'Vadakku',
+  'Thekke', 'Bara', 'Thulo', 'Ratna', 'Puli', 'Poon', 'Perum', 'Sem', 'Vella', 'Mayil', 'Karun', 'Kal', 'Then', 'Idai', 'Pazha',
+  'Siru', 'Nedu']);
 /** The endings: the culture's town endings as they stand. */
 export const SOUTH_ASIAN_PLACE_ENDINGS = Object.freeze(['kheta', 'sthana', 'giri', 'nagara', 'pura', 'thal', 'ghatta', 'kund',
   'pat', 'kuta', 'kataka', 'dvara', 'prastha', 'vataka', 'vati', 'mala', 'pataka', 'agrahara', 'kota', 'bari', 'hatta', 'samudra', 'nand',
-  'durga', 'pattana', 'agam', 'vasaka', 'parvata', 'tala', 'grama']); // NAMES 4 (ROWS-1b): the six endings of another tongue leave for Sanskrit, as the list's
+  'durga', 'pattana', 'agam', 'vasaka', 'parvata', 'tala', 'grama',
+  'garh', 'halli', 'palle', 'ur', 'uru', 'patnam', 'cherla', 'gudem', 'seema', 'vada', 'gaon', 'para', 'padra', 'vasana', 'wadi',
+  'wari', 'auli', 'oli', 'vali', 'ner', 'khed', 'tur', 'bhavi', 'gud', 'keri', 'pete', 'kote', 'cheri', 'nad', 'kulam', 'angadi',
+  'kad', 'kunnu', 'puzha', 'kode', 'kara', 'kal', 'patti', 'madai', 'adam', 'pettai', 'mura', 'chhara', 'mau', 'gama', 'goda',
+  'pitiya', 'tota', 'watta', 'wela', 'wila', 'mulla', 'ana', 'pe', 'tar', 'pokhari', 'chowk', 'dih', 'sar', 'pani', 'bandh',
+  'khapa', 'wara', 'wala', 'mati', 'sagar', 'jhar', 'dhara', 'mer', 'pada', 'gada', 'danga', 'goth', 'pakkam', 'konda', 'kere',
+  'kolla', 'kadu', 'hatti', 'palya', 'koppa', 'gudda', 'betta', 'gund', 'gatti', 'guppe', 'gundi', 'hole', 'hal', 'gadde']); // NAMES 4 (ROWS-1b): the six endings of another tongue leave for Sanskrit, as the list's
 /** The halves the places leave out: a god's or a goddess's, the scriptures', the holy river's and the holy city's. */
 export const SOUTH_ASIAN_PLACE_HELD_OUT = Object.freeze(['Surya', 'Ganga', 'Kashi', 'Vishnu', 'Shiva', 'Brahma', 'Indra', 'Veda',
   'Uma', 'Radha']);
