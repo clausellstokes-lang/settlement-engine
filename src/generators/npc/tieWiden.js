@@ -31,6 +31,8 @@ const openPowersOf = (card) => new Map((Array.isArray(card?.memberships) ? card.
 /** Whether a card's secret says the card owes (its words: owe, owes, owed, owing, debt, debts). @param {Card} card */
 const secretSaysOwes = (card) => /\b(owe|owes|owed|owing|debts?)\b/i.test(typeof card?.secret === 'string' ? card.secret
   : `${String(card?.secret?.what ?? '')} ${String(card?.secret?.stakes ?? '')}`);
+/** Whether a card carries a secret on it. @param {Card} card */
+const carriesSecret = (card) => (typeof card?.secret === 'string' ? card.secret.trim() !== '' : String(card?.secret?.what ?? '').trim() !== '');
 /**
  * The two ranks of the first power both cards belong to openly (in the first card's order) where their ranks stand
  * one step apart; null where there is none. @param {Card} a @param {Card} b @returns {[number, number] | null}
@@ -82,6 +84,12 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   // who is not (the debtor, named first) TO the one who is (the creditor), so it holds in that direction alone
   money_on_account: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => a?.category !== 'economy' && b?.category === 'economy' && !secretSaysOwes(b),
+  }),
+  // K9: the one held carries a secret on their card; the one who knows (the card without one, where only one has
+  // one) is named first
+  secret_between: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => carriesSecret(a) || carriesSecret(b),
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => carriesSecret(b) && !carriesSecret(a),
   }),
 });
 

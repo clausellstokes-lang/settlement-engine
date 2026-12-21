@@ -216,6 +216,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${r.name} has come into some money. ${s.name} has heard, and is waiting to see where it goes first.`,
     ]),
   }),
+  // K9, HIDDEN by default ({r} the one who knows, {s} the one held; the sheet's sixth pair stands first)
+  secret_between: Object.freeze({
+    label: 'A Secret Between Them',
+    type: 'political',
+    desc: Object.freeze([
+      (r, s) => `${r.name} holds a piece of ${s.name}'s past and treats it as a thing left in trust. ${s.name} is not sure the trust is meant kindly.`,
+      (r, s) => `${r.name} knows what ${s.name} would rather nobody knew, and has never said a word of it. ${s.name} is careful to give ${r.name} no reason to.`,
+      (r, s) => `${r.name} found out ${s.name}'s secret by chance and has kept it since. ${s.name} does not know whether that is kindness or patience.`,
+      (r, s) => `${s.name} is polite to ${r.name} beyond what ${r.name}'s standing calls for. Only the two of them know the reason.`,
+      (r, s) => `${r.name} saw something once that ${s.name} needed unseen. Nothing has been said between them, and nothing has been the same.`,
+      (r, s) => `${s.name} told ${r.name} a secret in a weak hour and has regretted it since. ${r.name} has kept it, and has not forgotten it.`,
+      (r, s) => `${r.name} knows the one thing about ${s.name} that would change how this place sees ${s.name}. So far ${r.name} has only watched.`,
+      (r, s) => `${s.name} gives way to ${r.name} in small things, always, and both of them understand it as a kind of payment.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `${r.name} is in difficulties this season, and a secret is the one thing of value ${r.name} has left to sell.`,
+      (r, s) => `${r.name} has asked ${s.name} for a small favour, the first, and did not need to say why it would be granted.`,
+      (r, s) => `${s.name} has decided to find out which, and has asked ${r.name} outright what the silence will cost.`,
+      (r, s) => `Someone has noticed the politeness and asked ${s.name}, as a joke, what ${r.name} knows.`,
+      (r, s) => `${s.name} has begun looking for something to hold over ${r.name} in turn, and ${r.name} has heard of the looking.`,
+      (r, s) => `${r.name} and ${s.name} have fallen out over another matter, and ${s.name} lies awake over what ${r.name} still knows.`,
+      (r, s) => `A third person has started asking ${r.name} about ${s.name}, and has offered to make the answers worth ${r.name}'s while.`,
+      (r, s) => `${r.name} has asked ${s.name} to give way in a large thing. ${s.name} is reckoning what refusal would cost.`,
+    ]),
+  }),
 });
 
 /**
@@ -225,8 +250,8 @@ export const WIDENED_TIE_LINES = Object.freeze({
  */
 export const TIE_WIDENS = Object.freeze({
   mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel', 'conscience_counsel']),
-  old_debt: Object.freeze(['money_on_account', 'patron_favour']),
-  mutual_leverage: Object.freeze(['shared_allegiance']),
+  old_debt: Object.freeze(['money_on_account', 'patron_favour', 'secret_between']),
+  mutual_leverage: Object.freeze(['secret_between', 'shared_allegiance']),
   wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance', 'long_acquaintance']),
   genuine_respect: Object.freeze(['elder_counsel', 'long_acquaintance', 'conscience_counsel', 'shared_calling']),
   peer_rivalry: Object.freeze(['precedence_rivals']),

@@ -61,7 +61,7 @@ const CLAUSE_OPENERS = Object.freeze(new Set(['and', 'but', 'so', 'yet', 'or', '
  */
 export const SUBJECT_FOLLOWERS = Object.freeze(new Set(['acts', 'asked', 'asks', 'calls', 'can', 'cannot', 'controls',
   'could', 'decides', 'did', 'distrusts', 'does', 'earns', 'gets', 'had', 'has', 'holds', 'is', 'keeps', 'knows',
-  'makes', 'means', 'moves', 'must', 'names', 'needs', 'never', 'once', 'owes', 'pays', 'rarely', 'refused',
+  'lies', 'makes', 'means', 'moves', 'must', 'names', 'needs', 'never', 'once', 'owes', 'pays', 'rarely', 'refused',
   'remembers', 'sees', 'seldom', 'sends', 'stands', 'still', 'stops', 'survives', 'takes', 'trusts', 'uses', 'values',
   'vouches', 'wants', 'was', 'will', 'wishes']));
 export const OBJECT_FOLLOWERS = Object.freeze(new Set(['about', 'alone', 'and', 'everything', 'friends', 'gone', 'in',
