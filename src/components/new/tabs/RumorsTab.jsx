@@ -183,8 +183,8 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-        {includeGroundTruth ? <TownRumors settlement={settlement} /> : <LiftedRumors settlement={settlement} />}
-        {!realmClosed && <div data-testid="rumors-teaser" className="lk-rumors-teaser">
+        {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
+        {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
           <p className="lk-rumors-teaser__words" style={{ margin: realmClosed ? 0 : '8px 0 0' }}>
             <UnderDevelopmentMark doors={DOOR.REALM} />
@@ -196,7 +196,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth ? <TownRumors settlement={settlement} /> : <LiftedRumors settlement={settlement} />}
+      {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
       <p className="lk-rumors-line">
         What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
@@ -242,8 +242,8 @@ function TownRumorCard({ words }) {
   );
 }
 
-/** @param {{ settlement: any }} props */
-function TownRumors({ settlement }) {
+/** @param {{ settlement: any, saveId?: string | null }} props */
+function TownRumors({ settlement, saveId = null }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   if (!words.length) return <NoRumours />;
   return (
@@ -254,6 +254,7 @@ function TownRumors({ settlement }) {
       <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} />)}
       </div>
+      <LiftEyes settlement={settlement} saveId={saveId} />
     </section>
   );
 }
@@ -292,4 +293,39 @@ import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
  *  and ink, no head; on a reader's face the same whether the town holds none or none is lifted. */
 function NoRumours() {
   return <p className="lk-rumors-line">{TOWN_PAGE_WORDS.noRumours}</p>;
+}
+import { useEditKit } from '../../editKit/EditKitContext.jsx';
+import useIsMobile from '../../../hooks/useIsMobile.js';
+import { Row as CurateRow } from '../../gallery/CurateMode.jsx';
+import useLiftableRumorRows from '../../../hooks/useLiftableRumorRows.js';
+import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
+import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
+import { SHARING } from '../../../copy/sharing.js';
+
+/**
+ * THE LIFT'S EYE ON THE MAKER'S OWN PAGE (S, the owner's words of 2026-12-21: "So remove the rumors and news section from
+ * share"): in Edit, above a phone's width, one row a liftable rumour, the Sharing page's own row and eye as it stood there,
+ * pressed by the lift's one press (useRumorLiftPress). Drawn on the maker's face alone (its caller); out of Edit, nothing.
+ * @param {{ settlement: any, saveId: string | null }} props
+ */
+function LiftEyes({ settlement, saveId }) {
+  const kit = useEditKit();
+  const phone = useIsMobile(601);
+  const save = useStore((s) => (s.savedSettlements || []).find((x) => saveId != null && String(x?.id) === String(saveId)) || null);
+  const on = !!kit.owner && !!kit.editing && !phone && !!save;
+  const rows = useLiftableRumorRows(settlement, on);
+  const { pick, error, stale } = useRumorLiftPress({ saveId, save, settlement });
+  if (!on || !rows.length) return null;
+  const lifted = liftedRumorIdsOf(save?.gallery_member_overrides);
+  return (
+    <div data-rumours-lift="">
+      {stale && <p className="lk-rumors-line" role="status">{SHARING.changes}</p>}
+      {error && <p className="lk-rumors-line" role="alert">{error}</p>}
+      {rows.map((r) => {
+        const address = `${RUMOR_ADDRESS_PREFIX}${r.id}`;
+        return <CurateRow key={address} eye={{ address, hidden: !lifted.has(r.id), defaultHidden: true }} title={r.telling} text={r.heard}
+          preview={false} onToggle={pick} mobile={false} />;
+      })}
+    </div>
+  );
 }
