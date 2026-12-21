@@ -51,10 +51,10 @@ export const SHARE_SETTINGS = Object.freeze({
   editShare: 'Edit share',
   editShareHint: 'Change how it’s shared, or stop sharing.',
   /** Errors, each with its remedy (never the server's own message, but the two limits and a take-down). */
-  shareFailed: 'Could not share it. Try again.',
-  saveFailed: 'Could not save. Try again.',
+  shareFailed: 'It was not shared. Try again.',
+  saveFailed: 'It was not saved. Try again.',
   linkFailed: 'Could not make the private link. Try again.',
-  stopFailed: 'Could not stop sharing. Try again.',
+  stopFailed: 'Sharing was not stopped. Try again.',
   newLinkFailed: 'Could not make a new link. Try again.',
   summaryTooLong: 'The summary is over 160 characters.',
   descriptionTooLong: 'The description is over 4,000 characters.',
