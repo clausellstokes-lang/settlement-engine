@@ -317,6 +317,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       themes: new Set(),
       tells: new Set(cards.map((c) => c?.personality?.tell).filter(Boolean)),
       speech: new Set(cards.map((c) => c?.personality?.speech).filter(Boolean)),
+      features: new Set(cards.map((c) => c?.physical?.feature).filter(Boolean)),
       goals: new Set(cards.map((c) => c?.goal?.short).filter(Boolean)),
       // TAIL-CLOSE-SECRET-1: a line is held in the form a late face will CARRY (the rewrite below, after the draw)
       secrets: new CarriedSecrets(cards.map((c) => c?.secret?.what).filter(Boolean), (text) => withTownsOwnUnderworld(text, crime.signal, crime.faction)),

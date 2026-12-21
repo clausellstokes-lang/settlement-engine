@@ -112,11 +112,12 @@ export function addablePersonRoles() {
  * @param {Rec[]} people
  */
 export function heldLinesOf(people) {
-  const reg = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), goals: new Set(), secrets: new Set() };
+  const reg = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), features: new Set(), goals: new Set(), secrets: new Set() };
   for (const p of people) {
     const personality = rec(p.personality);
     if (text(personality.tell)) reg.tells.add(text(personality.tell));
     if (text(personality.speech)) reg.speech.add(text(personality.speech));
+    if (text(rec(p.physical).feature)) reg.features.add(text(rec(p.physical).feature));
     const secret = text(rec(p.secret).what);
     if (secret) reg.secrets.add(secret);
     const goal = rec(p.goal);

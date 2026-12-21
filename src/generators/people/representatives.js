@@ -480,7 +480,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   };
   // The settlement-scoped anti-repetition registry (see generateNPCs): one loyalty string, one
   // beat, one tell, one speech pattern, one goal, one secret per roster.
-  const hookRegistry = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), goals: new Set(), secrets: new Set() };
+  const hookRegistry = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), features: new Set(), goals: new Set(), secrets: new Set() };
   // COHERENCE-POWERS-7: the town as a title line's declaration reads it (the water home through the world law's port kind;
   // the content settings' governed topics), and the secrets the roster holds so far
   const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: hookRegistry.secrets };
