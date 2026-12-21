@@ -55,6 +55,12 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 - O3 ("The player view shows only the rumor not the truth. Ever"): HEAD tests/security/rumoursReaderNoTruth.test.jsx ADDED,
   HELD for READER 2: green on today's code (no cure owed); plants (a truth field in a stamp row; TownRumorCard on a reader's
   face) red by name, taken out.
+- 2750f6e68d O2's placement: .lk-rumors-entry is the eye's place (organicWarFaith.css), so each eye stands at its entry's right.
+- THE OWNER'S PICTURES (old 08726f646f, the picture the owner saw; new 2750f6e68d), the part mounted alone in the lane's look on
+  rr-germanic-town-5 with one rumour lifted, the Edit root marked as the app marks it: pictures/o-maker-edit-{old,new}-
+  {phone-390x844,desk-1280}.png (the maker's tab in Edit: no fold, no hiding section, an eye in each liftable rumour at a desk's
+  width, none at a phone's); pictures/o-reader-lifted-{old,new}-{phone-390x844,desk-1280}.png (a reader's tab, one lifted:
+  the rumour alone, unchanged).
 - dossierWordsHold ALONE (19:5x UTC, about 17 minutes): 1 of 3 red, the stored record's case (red on the base too; its rumours
   rows were already off the record there, and U moves them by the mark's words); 2 green. Not re-recorded.
 - personRenameAiCopyServerBar on the base copy: the same 2 red. Not this lane's.
@@ -320,7 +326,6 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE; O1, O2, O3 DONE. NEXT: the owner's pictures (phone 390 first: the maker's tab with rumours, one lifted; the
-   reader's tab with one lifted), then L1e2, then L1f (five writers: useGalleryShareControls handleMode and handleRefreshSnapshot,
+5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE; O1, O2, O3 DONE. THE OWNER'S PICTURES DONE. NEXT: L1e2, then L1f (five writers: useGalleryShareControls handleMode and handleRefreshSnapshot,
    ShareToGallery's publish, settlementRenameHelpers:389, settlementSliceHelpers:650; read-then-write is NOT ATOMIC, a limit). (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
