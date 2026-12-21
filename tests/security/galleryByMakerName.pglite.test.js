@@ -103,6 +103,8 @@ beforeAll(async () => {
   await mk(103); await gq("update public.settlements set moderation_banned_at = now(), is_public = false, is_featured = false, is_curated = false, unlisted_slug = null, visibility = 'public' where id = $1", [sid(103)]); // banned
   await mk(104, { owner: OTHER, views: 999 }); // another person's
   for (const [i, who] of [[110, SILENT], [111, BANNED], [112, DISABLED], [113, DELETED]]) await mk(i, { owner: who });
+  // RE-AIMED (MAKERS 1, THE CHAIR'S NAMED CHANGE): the person whose switch is off also has an unlisted and a players'-link settlement
+  await mk(114, { owner: SILENT, isPublic: false }); await mk(115, { owner: SILENT, isPublic: false, link: 'bn-link-115' });
   await gq('update public.profiles set banned_at = now() where id = $1', [BANNED]);
   await gq('update public.profiles set disabled_at = now() where id = $1', [DISABLED]);
   await gq('update public.profiles set deleted_at = now() where id = $1', [DELETED]);
@@ -132,9 +134,15 @@ describe('(231) a person\'s settlements by their public name', () => {
     }
   });
 
-  it('(2) a person who has not chosen to be shown: the name answers, no settlement, a count of nought', async () => {
+  // RE-AIMED (MAKERS 1, THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: an account's public name and picture show on all
+  // it shares; the old switch gates nothing): was "a person who has not chosen to be shown: the name answers, no settlement"
+  it('(2) a person whose switch is off: the name answers and its listed settlements are served; never an unlisted or private one', async () => {
     for (const uid of [null, READER]) {
-      expect(await first('quiet_hand', uid)).toEqual({ maker_name: 'Quiet_Hand', settlement_count: 0, settlements: [] });
+      const r = await first('quiet_hand', uid);
+      expect(r.maker_name).toBe('Quiet_Hand');
+      expect(r.settlement_count).toBe(1);
+      expect(r.settlements.map((t) => t.id)).toEqual([sid(110)]);
+      for (const i of [114, 115]) expect(r.settlements.map((t) => t.id), `settlement ${i}`).not.toContain(sid(i)); // anchored: the list is asserted whole above
     }
   });
 
@@ -192,11 +200,13 @@ describe('(231) a person\'s settlements by their public name', () => {
 describe('(231) a plant per road: each guard taken out reds its check', () => {
   const ids = async (/** @type {string} */ name) => (await all(name)).rows.map((r) => r.id);
 
+  // RE-AIMED (MAKERS 1, THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21): the plant puts the old gate back on the by-name
+  // read, and case (2) goes red under it (was: the plant took the gate out)
   it('the consent', async () => {
-    await planted('and person.public_identity_opt_in is true', '', async () => {
-      expect((await first('Quiet_Hand')).settlements.length).toBe(1);
+    await planted('      join person on r.owner_id = person.id\n', '      join person on r.owner_id = person.id and exists (select 1 from public.profiles q where q.id = person.id and q.public_identity_opt_in)\n', async () => {
+      expect((await first('Quiet_Hand')).settlements).toEqual([]);
     });
-    expect((await first('Quiet_Hand')).settlements).toEqual([]);
+    expect((await first('Quiet_Hand')).settlements.map((t) => t.id)).toEqual([sid(110)]);
   });
 
   /** A raw write with the triggers off: the state a guard stands for, which the product's own writes refuse to make. */
