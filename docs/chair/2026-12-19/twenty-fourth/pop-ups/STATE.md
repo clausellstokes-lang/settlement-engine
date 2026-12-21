@@ -93,6 +93,9 @@ Seat now: POP-UPS 10 (its section is the first below). Before it: POP-UPS 9. Bef
   `tests/components/realmLockedReachToPricing.test.jsx` (6), red 6 of 6 first (a second press inside the cooldown; private
   mode), a plant (one gate without the road) reds 2, restored. G1 (2) STOP, sent: no words exist for the not_entitled
   refusal of "Map geography" (its note is ''); candidates sent to the chair.
+  G1 (2) BUILT, HELD (the chair's ruling, candidate b): the refusal says "Cartographer feature locked", letter for letter as
+  LockedDestination; two cases (cooldown, private mode) red first, a plant, restored. The reach stands behind the Realm's
+  closed door today.
 - RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) NEXT, THE CHAIR'S RE-AIMS RULING (17:12
   UTC): in each of the eight STOP files (purchaseModal, purchaseInPlace, purchaseReferralRedeem, lookSitePurchaseSheet,
   launchLock.pricing, launchControlsHidden.pricing, referralFunnelTelemetry, uiA11yWave5 H13) drop the part's import so the
@@ -100,7 +103,8 @@ Seat now: POP-UPS 10 (its section is the first below). Before it: POP-UPS 9. Bef
   it lives on (redeem, referral, start of checkout, launch lock, telemetry: PricingPage, AccountPage), else to the part's
   absence (its file absent, no module importing it) with a note naming "Remove this entirely", old and new; a TABLE here
   (case, old aim, new aim); a plant (the file and mount put back) reds the absence cases, restored; ONE commit, HELD.
-  (3) G1 (2) waits on the chair's words. (4) Then one line to the chair.
+  (3) G1 (2) BUILT. (4) THEN (the chair, 17:17 UTC): (g)'s picture, the Report form unfolded under a comment, OLD
+  (`d4af42d9`) beside NEW at 390 and at desk width, named here. (5) One line to the chair when pushed.
 
 ## POP-UPS 9 (begun 14:05 UTC on 2026-12-21)
 
