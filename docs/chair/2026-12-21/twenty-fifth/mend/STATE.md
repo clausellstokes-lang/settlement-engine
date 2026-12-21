@@ -23,6 +23,11 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
     is its first sentence alone.
   - Not faults, left: a drawn heresy that misses its number; the eleven traditions of the random draw.
 
+- The chair's message of 23:29 UTC, three more, all BUILT and HELD:
+  - (G) the paid buyer's return: `8b67f98d23`. MONEY.
+  - (H) what one bought PDF opens: `4f76fe2366`. PLANS.
+  - (I) a cover leaves with its share: `a5ee13575e`, its re-aim `ad90ce07c3`. SHARE.
+
 ## (A)
 
 - Red without 229 (4 of 6 cases), green with it: `tests/security/shareAnySavedSettlement.pglite.test.js`.
@@ -67,6 +72,40 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - Not hooked: the save before a purchase (`src/components/BuyThisDossier.jsx`) is drawn only for a plan that holds no campaign; the
   Library's sample fork is not forged on the Forge page.
 
+## (G)
+
+- `supabase/functions/create-checkout/index.ts`: the mark (dt) goes on the return address only where no saved settlement was verified.
+  `src/App.jsx` reads the mark alone; an old stash says nothing. The no-account road is unchanged.
+- Cases: `supabase/functions/create-checkout/index.test.ts` (37 green by the edge runner, one red without the cure) and
+  `tests/components/paidBuyerReturn.test.jsx` (both buyers, with and without an old stash; signed in during the payment).
+- The page and the function may be deployed in either order: until the function is, the buyer reads what they read today.
+
+## (H)
+
+- `src/components/SettlementDetail.jsx`: the module is handed to the sheet only where the plan holds exports.
+  Case: `tests/ui/onePdfOpensThePdf.test.jsx`.
+- WHAT EACH HOLDER IS OFFERED (before launch every row marked * opens only for staff):
+  - without an account: no export of a draft; after a one-time purchase, that dossier's PDF on the landing page.
+  - free: the share picture of a saved settlement; their account's own data file; * the Library's Select bar "Export" (a data file of
+    the chosen settlements); * a frozen settlement's PDF. No PDF of a live settlement, no module, no campaign book.
+  - free, with one settlement's PDF bought: the same, and * that settlement's PDF in every variant. The module no longer.
+  - a plan (Cartographer): * the PDF of every settlement and of a draft; * the module; * a campaign's World book, Player book and PDF.
+  - staff: all of it, now.
+- FOUND, NOT CHANGED: the Select bar's data file and a frozen settlement's PDF ask no plan.
+
+## (I)
+
+- FOUND: two places of one settlement can hold a cover's address, the maker's row and the copy readers are served. An import carries no
+  cover; a private link's page serves none; a shared map's cover is an upload of its own; no mail carries one.
+- `src/lib/galleryCovers.js`: after a write the server confirmed, both places are read again; a file held before and by neither now is
+  removed, tried once more where it fails. Where a read fails nothing is removed. So on a shared settlement "Remove" and a new cover
+  take the old file away at "Update shared page", when readers stop being served it; on one not shared, at once.
+- "Stop sharing" also clears the cover from the maker's row (else the page would draw a file that is gone): sharing again asks for a
+  new cover. A locked settlement whose row refuses the write keeps its cover.
+- Cases: `tests/lib/galleryCovers.test.js`, `tests/ui/coverLeavesTheForm.test.jsx`.
+- `src/components/gallery/MakerSharing.jsx` is also changed on the lift and rumours-edit lanes: tried, both merge clean.
+- NOT BUILT: a settlement deleted, or moved from Public to a private link, still leaves its cover's file.
+
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
 - `tests/security/logMask.pglite.test.js`, "216 carries 105's condition": reads the last `publish_settlement` before 229; old, the
@@ -88,10 +127,12 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   answered beside them (B).
 - `tests/components/createFormFrame.test.jsx` (Basic) and `tests/components/createBasicCensus.expected.json`: "Balanced" not pressed on
   arrival, pressed once chosen (D). `tests/components/lookPanelsCreateFoldMark.test.jsx`: Trade's list heads 2 to 1 (F5).
+- `tests/lib/gallery.test.js`, two metadata cases: the first read is the covers' (I).
 - `tests/components/feedbackWidget.test.jsx` (signed out: no form), `tests/ui/dialogExit.test.jsx` (read signed in) (F1).
 
 ## RED ON THIS LANE ALONE, GREEN AT THE JOIN
 
+- `tests/docs/docCounts.test.js`: `ARCHITECTURE.md` counts 225 migrations; no lane that adds one moves it, so the join sets it once.
 - `tests/security/migrationSequenceAll.pglite.test.js`, "the chain is numerically GAPLESS": 226 to 228 stand on other lanes.
 
 ## TOLD TO THE CHAIR, NOT BUILT
@@ -101,6 +142,9 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - "Import notes" also compared settlements of an earlier export with the campaign; while the door is closed that is not offered either.
 
 ## AT THE JOIN
+
+- 195 test files that name what (E) and (F) touched, compared case by case with the base: 48 reds, all the base's own, but the count
+  above and one roster row (`src/domain/goods.schema.js`, added).
 
 - (F1) meets `lane/makers-2026-12-21` in `src/components/FeedbackWidget.jsx` and its test: that lane makes the panel a page. Keep its
   frame, and this lane's signed-out branch before `sent ?`; no email field, no `email` state.
@@ -128,6 +172,6 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: READER 4's findings on (A), (B) and (F1), and the chair's word on the fold's
+2. The whole list is built and pushed. What is left: the second reader's findings on (A), (B), (F1), (G), (H) and (I), and the chair's word on the fold's
    title in (F5) and on the Guide's two entries.
 3. At the join: AT THE JOIN above, and the one line under (B).
