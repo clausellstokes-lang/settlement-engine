@@ -28,8 +28,10 @@ import { bondsOf } from '../voices/bonds.js';
 
 /** The door's word for the page's one step. */
 export const EDIT_RUMOURS = 'edit-rumours';
-/** An added rumour's id begins so. */
+/** An added rumour's id begins so: never a made rumour's (`rumor.<n>...`). */
 export const OWN_RUMOUR_PREFIX = 'rumour.own.';
+/** An added rumour's whole id: the prefix and up to 32 small letters and digits (no ':', so its eye's address is one address). */
+export const OWN_RUMOUR_ID = /^rumour\.own\.[0-9a-z]{1,32}$/;
 /** The bound of the maker's words for a telling, and of the maker's truth, in visible characters (FOR STRIKING). */
 export const RUMOUR_WORDS_MAX = 200;
 export const RUMOUR_TRUTH_MAX = 200;
@@ -92,7 +94,7 @@ export function rumourEditsOf(settlement) {
       const a = rec(raw);
       const c = choiceOf(raw);
       const id = str(a?.id);
-      if (!c || !id.startsWith(OWN_RUMOUR_PREFIX)) continue;
+      if (!c || !OWN_RUMOUR_ID.test(id)) continue;
       const pool = str(a?.pool);
       if (pool && ADDABLE_POOLS.includes(pool)) out.added.push({ ...c, id, pool });
       else if (!pool && c.words) out.added.push({ ...c, id });

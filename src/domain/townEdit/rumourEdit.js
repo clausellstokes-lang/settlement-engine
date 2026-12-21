@@ -16,7 +16,7 @@ import { rumorFrameOf } from '../rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { typedWords } from './typedWords.js';
-import { EDIT_RUMOURS, OWN_RUMOUR_PREFIX, ADDABLE_POOLS, ADDED_MAX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
+import { EDIT_RUMOURS, OWN_RUMOUR_ID, ADDABLE_POOLS, ADDED_MAX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -90,7 +90,7 @@ function apply(settlement, change) {
   const ids = new Set();
   for (const raw of added) {
     const a = rec(raw);
-    if (!a || typeof a.id !== 'string' || !a.id.startsWith(OWN_RUMOUR_PREFIX) || ids.has(a.id)) return { ok: false, code: 'bad_change' };
+    if (!a || typeof a.id !== 'string' || !OWN_RUMOUR_ID.test(a.id) || ids.has(a.id)) return { ok: false, code: 'bad_change' };
     ids.add(a.id);
     const pool = a.pool === undefined ? '' : a.pool;
     if (pool !== '' && !ADDABLE_POOLS.includes(/** @type {string} */ (pool))) return { ok: false, code: 'bad_pool' };
