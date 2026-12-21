@@ -1,3 +1,39 @@
+# HIDING 4 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 79c15b3949)
+
+Seated 2026-12-21 at 19:25 UTC (page SEAT-HIDING-4.txt). Base 79c15b3949: a later HIDING 3 commit over e1f265e419, STATE alone.
+Every particular goes to the chair by message alone.
+
+## RED ON THE BASE, BEFORE ANY CHANGE (79c15b3949)
+- tests/lint/negativeAssertionAnchor.walker.test.js: 110 files over their frozen ceiling; two of them this lane's
+  (capturedHiddenPowerIds 1 site, cardEyeWholeSave 3 sites: READER 1's L1). The other 108 not mine (other programs' files).
+
+## DONE (HIDING 4)
+- (1) READER 1's verdicts (by the chair): S8b-1, C1 and the chair's three re-aims STAND. One finding, L1, cured first:
+  - 02a1d2261: cardEyeWholeSave, its three bare negatives each an expectAbsentWithAnchor on a line served on the same read
+    (an open card of the kind; the town's thesis). 7 of 7. Plant: anchors not served red four cases; taken out. HELD for READER 1.
+  - f2cd56702: capturedHiddenPowerIds, the chair's named change (two lines, by the chair's word after a measure sent by
+    message): the read's eventLog gains one plain open line; the Gallery chronicle's negative anchors on it. 8 of 8. Plants:
+    the open line not served reds it; C1's cut taken out reds it; both taken out. HELD for READER 1.
+  - the walker after both: exactly these two files leave its list; the 108 of the base remain (not mine).
+
+## RED AND WHY (HIDING 4)
+- negativeAssertionAnchor walker: 108 files of other programs, red on the base, unchanged.
+
+## RE-AIMED (HIDING 4)
+- capturedHiddenPowerIds (the chair's named change, L1): bare not.toContain of the capture news id; now with a served anchor.
+- cardEyeWholeSave (L1, the chair's ruling): three bare not.toContain; now each with a served anchor.
+
+## RESUME PLAN (HIDING 4; supersedes HIDING 3's below)
+1. Read SEAT-HIDING-4.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the private particulars are by message only.
+2. DONE and HELD: L1 above, by sha.
+3. NEXT, (2) THE CHRONICLE CUT'S LOOSER FORMS (HIDING 3's RESUME PLAN point 3): measure the forms the chronicle's writers
+   print (the event registry, the corruption line, the composer's catalogue road); the measure in STATE by label; an exact
+   list in 227's _closed_chronicle_cut (section 5) and its twin; a new case under tests/security; a commit; HELD. One line
+   to the chair with the tip.
+4. THEN LABEL 11: one line to the chair; STOP for its word.
+5. The by-name runs of the related tests/security files, each alone, one worker.
+6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+
 # HIDING 3 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 763d63ccc3)
 
 Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes to the chair by message alone.
