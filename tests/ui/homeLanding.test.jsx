@@ -242,14 +242,14 @@ describe('HomeLanding — scrollable landing', () => {
   // 1,440 and at 390 (measured on the built page); and a member is not told to forge a "first" settlement. Was: "the
   // hero offers one way to the Library (P29)".
   for (const isMobile of [false, true]) {
-    test(`signed in, ${isMobile ? 'phone' : 'desktop'}: the hero offers one button, "Forge a settlement"; the Library is the header's (P29)`, () => {
+    test(`signed in, ${isMobile ? 'phone' : 'desktop'}: the hero offers one button, "Go to Forge"; the Library is the header's (P29)`, () => {
       const library = NAV.find(n => n.id === 'settlements').label;
       expect(library).toBe('Library');
       const onNavigate = vi.fn();
       const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
       const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
       expect(within(hero).getAllByRole('button').map((b) => b.textContent)).toEqual([landing.hero.ctaMember]);
-      expect(landing.hero.ctaMember).toBe('Forge a settlement');
+      expect(landing.hero.ctaMember).toBe('Go to Forge'); // RE-AIMED: the owner's words of 2026-12-21 for the signed-in button
       within(hero).getByRole('button', { name: landing.hero.ctaMember }).click();
       expect(onNavigate).toHaveBeenCalledWith('generate');
       expect(within(hero).queryByRole('button', { name: library })).toBeNull();
