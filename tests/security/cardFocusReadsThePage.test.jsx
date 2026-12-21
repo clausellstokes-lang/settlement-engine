@@ -56,7 +56,7 @@ async function walked(container) {
 async function searched(container, query) {
   const box = await waitFor(() => { const el = container.querySelector('input[aria-label="Search this dossier"]'); expect(el).toBeTruthy(); return /** @type {HTMLInputElement} */ (el); }, { timeout: 20000 });
   fireEvent.change(box, { target: { value: query } });
-  await waitFor(() => expect(container.querySelector('[role="region"][aria-label^="Search results"] [aria-expanded]')).toBeTruthy(), { timeout: 20000 });
+  await waitFor(() => expect(container.querySelector('[role="region"][aria-label^="Search results"] .lk-entry')).toBeTruthy(), { timeout: 20000 });
   await settle();
   return `${norm(container.querySelector('[role="region"][aria-label^="Search results"]')?.outerHTML || '')}\nscrolls: ${scrolled.mock.calls.length}`;
 }
@@ -116,7 +116,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       const index = buildDossierEntityIndex(dossierOf(true).settlement);
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
-        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > details[open]`)],
+        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > .lk-fold--open`)],
         ['faction', person, (c, name) => c.querySelector(`details[open] > summary[aria-label="${name} details"]`)],
       ];
       for (const [kind, other, open] of KINDS) {
@@ -146,7 +146,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
 
   test("the maker's own page (the control): a focus target in the store opens the person's card and the power's row", async () => {
     for (const [entry, open] of /** @type {Array<[() => any, (c: Element) => Element|null|undefined]>} */ ([
-      [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector(':scope > details[open]')],
+      [() => person, (c) => c.querySelector(`[id="${person.anchor}"]`)?.querySelector(':scope > .lk-fold--open')],
       [() => power, (c) => c.querySelector(`details[open] > summary[aria-label="${power.label} details"]`)],
     ])) {
       act(() => { useStore.setState({ ...EMPTY, ...held(entry()) }); });
