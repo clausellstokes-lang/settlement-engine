@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 17:17 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 17:50 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -8,7 +8,7 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 2. (b) DONE, six commits (BUILT below). Not done: the chair's earlier (b1) crop at 390 (old above new), not in SEAT-FIX-3.
 3. (e1) ON LANE pop-ups, left. (e2) TRACED, neither re-aim nor cure: a proposal sent (below).
 4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
-   about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 traced, re-aim next;
+   about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
    A3 and A7 in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335.
 6. THEN the chair's earlier (f) (FIX 2 point 7): the measure of six files, a table here, one line.
 5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security.
@@ -21,6 +21,11 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 - b551b02952 (b)(3) CURE, src: .lk-power-caption under 640px reads --lk-t4 (12.02px -> 14.03px at 390); red first by the
   walk (two caption lines, Systems/Power, both pages).
 - e8565da0fd (b)(4) RE-AIM: the desk anchor sub14 > 0 -> === 0.
+- a8a53d5ae4 (e3) RE-AIM: editCorpusRatchet A8 witnessed legitimacy 26 -> 24 (8a002f4e11 STAPLE BUILD 2 U4, a shortfall
+  lowers food security 5 points a kind; b20888c25e Join 27, the ruler's place cuts legitimacy).
+- d51e178f8e (e3) RE-AIM: A8 factionRename.js src importers 5 -> 8 (unmasked by the line above): the town editor's three
+  doors, townEdit/personAttribute.js 12cd8b0fd8, townEdit/powerRename.js 9899eb4f0a, townEdit/backsFeed.js 58226d5cde; none
+  reads a NON_CASCADED surface. A8 green alone (run -t A8 on this lane).
 - 01a9b3b613 (b)(5) MOBILE_BASELINE re-recorded; e12c93f349 (b)(5) DESKTOP_BASELINE re-recorded; old and new per view in
   each note. No view's count under its floor rose (sub14 falls or holds everywhere; sub12 0; desk sub14 0).
 
@@ -227,6 +232,8 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
+- FIX 3 editCorpusRatchet A8 witnessed sets: [26, 32]; [24, 32]; STAPLE BUILD 2 U4 then Join 27 (bisected, above).
+- FIX 3 editCorpusRatchet A8 importers of factionRename.js: 5; 8; the town editor's three doors (above).
 - FIX 3 dossierPhoneFloorAllViews one-at-a-time: > 0; === 0; the Power tab switched to the register (76976ceea8).
 - FIX 3 dossierPhoneFloorAllViews desk anchor: sub14 > 0; === 0; the desk floor of 14 (CURES LOOK 1 (12)), SEAT-FIX-3 (b)(4).
 - FIX 3 dossierPhoneFloorAllViews MOBILE_BASELINE and DESKTOP_BASELINE: re-recorded to the new walk, old and new in the notes.
