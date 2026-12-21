@@ -113,7 +113,7 @@ async function shared(rec, overrides) {
 }
 /** Nothing more reaches the rows (and the record has, where the road sends it). */
 const settled = async (landed = false) => {
-  if (landed) await vi.waitFor(() => expect(H.log).toContain('record'), { timeout: 20_000 });
+  if (landed) await vi.waitFor(() => expect(H.log.some((x) => x === 'record' || x === 'refused batch' || x === 'refused record')).toBe(true), { timeout: 20_000 });
   for (let n = -1; n !== H.log.length;) { n = H.log.length; await new Promise((r) => { setTimeout(r, 500); }); } };
 const powerNames = (/** @type {any} */ rec) => rec.powerStructure.factions.map((/** @type {any} */ f) => f.faction || f.name);
 const wordsIn = (/** @type {any} */ page) => JSON.stringify(page.data).includes(WORDS);
@@ -122,27 +122,38 @@ const hideOf = (/** @type {string} */ name) => `field:faction:${CARD_KINDS.facti
 const hidden = (/** @type {string[]} */ ...names) => writeShareVeil(null, names.map((n) => ({ address: hideOf(n), hidden: true })));
 const hides = (/** @type {any} */ ov) => readShareVeil(ov).deltas.filter((d) => d.hidden).map((d) => d.address);
 
+/** The town as it stands after a rename and another person at the first place; its snapshot is the town. */
+const later = () => {
+  const rec = clone(town);
+  applyFactionRenameToSettlement(rec, oldName(), NEW, { storeKind: true, keepFormer: true });
+  rec.npcs[0].name = 'Zq Later';
+  return rec;
+};
+const CLASS = 'class:faction:description';
+const of = (/** @type {Record<string, boolean>} */ w) => writeShareVeil(null, Object.entries(w).map(([address, hidden]) => ({ address, hidden })));
+
 describe('H2: a power renamed in the Library\'s "Edit names"', () => {
   const NEAR = 'field:npc:zq-near:secret';
   /** The Library open on the town, with a neighbour that names its power; both shared. */
-  async function library() {
-    const host = await shared(town, hidden(oldName()));
+  async function library({ rec = town, row = hidden(oldName()), mine = row } = {}) {
+    const host = await shared(rec, row);
     const near = { name: 'Zq Near', tier: 'village', npcs: [], institutions: [], powerStructure: { factions: [] }, interSettlementRelationships: [{ partnerSettlement: town.name, partnerFactionName: oldName() }] };
     const partner = await shared(near, writeShareVeil(null, [{ address: NEAR, hidden: true }]));
-    const rows = [[host, town], [partner, near]].map(([at, rec]) => ({ id: at.id, name: rec.name, tier: rec.tier, settlement: clone(rec), access: 'active', accessState: 'active',
-      gallery_member_overrides: rec === town ? hidden(oldName()) : writeShareVeil(null, [{ address: NEAR, hidden: true }]), campaignState: { phase: 'draft', eventLog: [] } }));
+    const rows = [[host, rec], [partner, near]].map(([at, one]) => ({ id: at.id, name: one.name, tier: one.tier, settlement: clone(one), access: 'active', accessState: 'active',
+      gallery_member_overrides: one === rec ? clone(mine) : writeShareVeil(null, [{ address: NEAR, hidden: true }]), campaignState: { phase: 'draft', eventLog: [] } }));
+    /** called once for each town the rename lays */ const laid = vi.fn();
     savesService.list = async () => rows;
     useStore.setState((/** @type {any} */ s) => ({ auth: { ...s.auth, user: { id: OWNER }, tier: 'premium', loading: false }, savedSettlementsOwnerId: OWNER, campaigns: [], campaignsLoaded: true,
-      getSettlementDeletionBlock: () => null, getCampaignMembershipBlock: () => null, getCampaignMutationBlock: () => null, applyCosmeticRename: () => {} }));
+      getSettlementDeletionBlock: () => null, getCampaignMembershipBlock: () => null, getCampaignMutationBlock: () => null, applyCosmeticRename: laid }));
     /** @type {any} */ let ui;
     await act(async () => { ui = render(<SettlementsPanel onNavigate={() => {}} routeId={host.id} />); });
     /** back on the shelf, where the Library says its failures */
     const shelf = () => act(async () => { ui.rerender(<SettlementsPanel onNavigate={() => {}} routeId={null} />); });
     await waitFor(() => expect(H.detail?.detail?.saveData?.id).toBe(host.id), { timeout: 20_000 });
     H.log.length = 0; H.count = {};
-    const rename = async (landed = false) => { await act(async () => { H.detail.applyRename('faction', 'x', oldName(), NEW); await settled(landed); }); await shelf(); };
+    const rename = async (landed = false, [from, to] = [oldName(), NEW]) => { await act(async () => { H.detail.applyRename('faction', 'x', from, to); await settled(landed); }); await shelf(); };
     const stored = (/** @type {string} */ id) => useStore.getState().savedSettlements.find((/** @type {any} */ r) => r.id === id);
-    return { host, partner, rename, stored };
+    return { host, partner, rename, stored, laid };
   }
 
   it('the rename closes first and lands; the hidden words are served under neither name', async () => {
@@ -195,30 +206,86 @@ describe('H2: a power renamed in the Library\'s "Edit names"', () => {
   it('the batch refused after the close: the Library is as it was, and the hidden words are not served', async () => {
     const lib = await library();
     H.refuse = (w) => w === 'batch';
-    await lib.rename();
+    await lib.rename(true);
     expect(H.log).toContain('refused batch');
+    expect(H.log.filter((x) => x === 'hides'), 'nothing written after the closed set').toHaveLength(1);
     expect(powerNames(lib.stored(lib.host.id).settlement)).toEqual(powerNames(town));
     expect(screen.getByText(words('errors.persistFail'))).toBeTruthy();
     expect(wordsIn(await lib.host.page())).toBe(false);
+  }, 180_000);
+
+  /** @param {string} id @param {(row: any) => any} change what else moves in this store while the first close is written */
+  const meanwhile = (id, change) => {
+    let done = false;
+    H.before = async (w) => {
+      if (w !== 'hides' || done) return;
+      done = true;
+      act(() => { useStore.setState((/** @type {any} */ s) => ({ savedSettlements: s.savedSettlements.map((/** @type {any} */ r) => (r.id === id ? change(r) : r)) })); });
+    };
+  };
+  const edited = (/** @type {any} */ r) => ({ ...r, settlement: { ...r.settlement, population: 7 } });
+
+  it('the town moved while the rows were written: it is not written over, and nothing is sent', async () => {
+    const lib = await library();
+    meanwhile(lib.host.id, edited);
+    await lib.rename();
+    expect(H.log).not.toContain('record'); // anchored: the closes are in the log
+    expect(H.log).toContain('hides');
+    expect(lib.stored(lib.host.id).settlement.population).toBe(7);
+    expect(powerNames(lib.stored(lib.host.id).settlement)).toEqual(powerNames(town));
+    expect(screen.getByText(words('errors.persistFail'))).toBeTruthy();
+  }, 180_000);
+
+  it('a neighbour moved while the rows were written: it stays as it moved, and the town goes on', async () => {
+    const lib = await library();
+    meanwhile(lib.partner.id, edited);
+    await lib.rename(true);
+    expect(powerNames(lib.stored(lib.host.id).settlement)).toContain(NEW);
+    expect(lib.stored(lib.partner.id).settlement.population).toBe(7);
+    expect((await lib.partner.row()).data.interSettlementRelationships[0].partnerFactionName).toBe(oldName());
+  }, 180_000);
+
+  it('another session begun while the rows were written: nothing is laid or sent', async () => {
+    const lib = await library();
+    let done = false;
+    H.before = async (w) => {
+      if (w !== 'hides' || done) return;
+      done = true;
+      act(() => { useStore.setState((/** @type {any} */ s) => ({ savedSettlementsHydrationGeneration: s.savedSettlementsHydrationGeneration + 1 })); });
+    };
+    await lib.rename();
+    expect(done).toBe(true);
+    expect(lib.laid).toHaveBeenCalledTimes(0);
+    expect(H.log.filter((x) => x === 'record' || x === 'refused batch')).toEqual([]);
+    expect(powerNames(lib.stored(lib.host.id).settlement)).toEqual(powerNames(town));
+  }, 180_000);
+
+  it('a showing left at a name the power takes again is taken out', async () => {
+    const lib = await library({ rec: later(), row: of({ [CLASS]: true, [hideOf(oldName())]: false }) });
+    await lib.rename(true, [NEW, oldName()]);
+    const page = await lib.host.page();
+    expect(powerNames(page.data)).toContain(oldName());
+    expect(wordsIn(page)).toBe(false);
+  }, 180_000);
+
+  it('an eye closed on another device stays closed, though this store holds it open', async () => {
+    const lib = await library({ row: of({ [CLASS]: true }), mine: of({ [CLASS]: true, [hideOf(oldName())]: false }) });
+    await lib.rename(true);
+    const page = await lib.host.page();
+    expect(powerNames(page.data)).toContain(NEW);
+    expect(wordsIn(page)).toBe(false);
   }, 180_000);
 });
 
 describe('H3: a snapshot restored', () => {
   const key = () => galleryMemberKey(town.npcs[0]);
   const at = (/** @type {any} */ rec) => rec.npcs.find((/** @type {any} */ n) => galleryMemberKey(n) === key());
-  /** The town as it stands after a rename and another person at the first place; its snapshot is the town. */
-  const later = () => {
-    const rec = clone(town);
-    applyFactionRenameToSettlement(rec, oldName(), NEW, { storeKind: true, keepFormer: true });
-    rec.npcs[0].name = 'Zq Later';
-    return rec;
-  };
   const OV = () => writeShareVeil(null, [{ address: hideOf(NEW), hidden: true }, { address: `field:npc:${key()}:secret`, hidden: false }]);
-  async function open() {
-    const t = await shared(later(), OV());
+  async function open(row = OV(), mine = row, rec = later()) {
+    const t = await shared(rec, row);
     const store = create(immer((/** @type {any[]} */ ...a) => ({ ...stub(), .../** @type {any} */ (createSettlementSlice)(...a) })));
-    store.setState({ settlement: later(), activeSaveId: t.id, phase: 'draft', eventLog: [], savedSettlements: [{ id: t.id, name: town.name, tier: town.tier, settlement: later(),
-      gallery_member_overrides: OV(), versionHistory: [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }], campaignState: { phase: 'draft', eventLog: [] } }] });
+    store.setState({ settlement: clone(rec), activeSaveId: t.id, phase: 'draft', eventLog: [], savedSettlements: [{ id: t.id, name: town.name, tier: town.tier, settlement: clone(rec),
+      gallery_member_overrides: clone(mine), versionHistory: [{ id: 'snap-1', ts: 1, label: 'Before', settlement: clone(town) }], campaignState: { phase: 'draft', eventLog: [] } }] });
     return { ...t, store, restore: () => store.getState().revertToSnapshot({ saveId: t.id, snapshotId: 'snap-1' }) };
   }
 
@@ -266,5 +333,50 @@ describe('H3: a snapshot restored', () => {
     const page = await t.page();
     expect(powerNames(page.data)).toContain(oldName());
     expect([wordsIn(page), !!at(page.data).secret]).toEqual([false, false]);
+  }, 180_000);
+
+  it('the town moved while its row was written: nothing is restored', async () => {
+    const t = await open();
+    H.before = async (w) => { if (w === 'hides') t.store.setState((/** @type {any} */ d) => { d.settlement.population = 7; }); };
+    expect(await t.restore()).toBe(false);
+    await settled();
+    expect(H.log).toEqual(['read', 'hides']);
+    expect([t.store.getState().settlement.population, powerNames(t.store.getState().settlement).includes(NEW)]).toEqual([7, true]);
+  }, 180_000);
+
+  it('a power known by no earlier name, in a list whose length moved: the restored power is served without the hidden words', async () => {
+    const rec = later();
+    for (const f of rec.powerStructure.factions) delete f.formerNames;
+    rec.powerStructure.factions.push({ faction: 'Zq Added', name: 'Zq Added', power: 1 });
+    const t = await open(undefined, undefined, rec);
+    expect((await t.restore()).ok).toBe(true);
+    await settled(true);
+    const page = await t.page();
+    expect(powerNames(page.data)).toContain(oldName());
+    expect(wordsIn(page)).toBe(false);
+  }, 180_000);
+
+  it('the record refused: nothing is written after the closed set, and the store agrees with the row', async () => {
+    const t = await open();
+    H.refuse = (w) => w === 'record';
+    await t.restore();
+    await vi.waitFor(() => expect(H.log).toContain('refused record'), { timeout: 20_000 });
+    await settled();
+    expect(H.log.filter((x) => x === 'hides')).toHaveLength(1);
+    expect(readShareVeil(t.store.getState().savedSettlements[0].gallery_member_overrides).deltas).toEqual(readShareVeil((await t.row()).ov).deltas);
+  }, 180_000);
+
+  it.each([
+    ['a showing left at the restored name is taken out', () => of({ [CLASS]: true, [hideOf(oldName())]: false }), undefined],
+    ['an eye closed on another device stays closed', () => of({ [CLASS]: true }), () => of({ [CLASS]: true, [hideOf(oldName())]: false })],
+    ['a part of a person shown for the one who holds the place now is not served for the one restored', () => of({ 'class:npc:personality': true, [`field:npc:${key()}:personality`]: false, [hideOf(NEW)]: true }), undefined],
+  ])('%s', async (_name, row, mine) => {
+    const t = await open(row(), mine ? mine() : undefined);
+    expect((await t.restore()).ok).toBe(true);
+    await settled(true);
+    const page = await t.page();
+    expect(powerNames(page.data)).toContain(oldName());
+    expect(wordsIn(page)).toBe(false);
+    if (row()[`$veil`].deltas.some((/** @type {any} */ d) => d.address.endsWith(':personality'))) expect(at(page.data).personality).toBeFalsy();
   }, 180_000);
 });
