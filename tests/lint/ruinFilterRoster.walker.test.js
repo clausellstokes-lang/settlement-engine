@@ -370,7 +370,7 @@ const RUIN_HANDS_ON = Object.freeze({
     to: [
       { fn: 'workTown', file: 'src/domain/townEdit/houseWorking.js' },
       { fn: 'seatCandidatesOf', file: 'src/domain/dossier/seatHolder.js' },
-      { fn: 'houseBacksOf', file: 'src/domain/dossier/powerSupport.js' },
+      { fn: 'houseOwnBacksOf', file: 'src/domain/dossier/powerSupport.js' },
       { fn: 'dealDoubledNiches', file: 'src/domain/dossier/powerSupport.js' },
       { fn: 'removePersonKind', file: 'src/domain/townEdit/removePerson.js' },
     ],

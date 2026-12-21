@@ -48,7 +48,7 @@ import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from 
 import { unitLines, powersLeft } from './houseAdd.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
-import { backingArchetypeOf, dealDoubledNiches, houseBacksOf } from '../dossier/powerSupport.js';
+import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf } from '../dossier/powerSupport.js';
 import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
 import { familyOfInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
 import { NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
@@ -163,7 +163,7 @@ function containerLines(a, b, cause) {
  */
 export function landingOf(s) {
   const powers = new Set(list(rec(s.powerStructure).factions).map((f) => String(f.faction ?? '')));
-  const byHouse = dealDoubledNiches(/** @type {never} */ (s), houseBacksOf(/** @type {never} */ (s)));
+  const byHouse = dealDoubledNiches(/** @type {never} */ (s), houseOwnBacksOf(/** @type {never} */ (s)));
   /** @type {Map<string, Landed[]>} */
   const out = new Map();
   for (const inst of list(s.institutions)) {
