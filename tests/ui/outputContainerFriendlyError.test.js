@@ -26,8 +26,8 @@ describe('toFriendlyAiError', () => {
   });
 
   test('falls back to a generic narrative message for opaque errors', () => {
-    expect(toFriendlyAiError(new Error('boom'))).toMatch(/narrative layer could not be generated/i);
-    expect(toFriendlyAiError(null)).toMatch(/narrative layer could not be generated/i);
-    expect(toFriendlyAiError('some string')).toMatch(/narrative layer could not be generated/i);
+    expect(toFriendlyAiError(new Error('boom'))).toMatch(/narrative layer was not generated/i);
+    expect(toFriendlyAiError(null)).toMatch(/narrative layer was not generated/i);
+    expect(toFriendlyAiError('some string')).toMatch(/narrative layer was not generated/i);
   });
 });

@@ -224,7 +224,7 @@ export function refusalLine(code, town, detail) {
     case 'no_save':
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
-    case 'save_failed': return 'Could not save this. Try again.';
-    default: return 'Could not change this. Try again.';
+    case 'save_failed': return 'This was not saved. Try again.';
+    default: return 'This was not changed. Try again.';
   }
 }
