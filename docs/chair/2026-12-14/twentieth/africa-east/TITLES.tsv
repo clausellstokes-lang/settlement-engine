@@ -1,0 +1,39 @@
+office	kind	sizes	highland	nile	coast	plain_word_if_none	source	held	note
+sovereign	family	city	Negus / plain	King / Queen (plain)	Fumo / Mwana	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them; the Kilwa and Pate chronicles, their rulers' names and titles	SEEN in general works only (Negus), NOT SHOWN (Negest: the plain word), SEEN (Fumo, Mwana)	'Negus' king, 'Negest' queen; 'Fumo' a ruler, 'Mwana' a royal woman. No Old Nubian word for king was found: the plain word
+sovereign	family	metropolis	Negusa Nagast / plain	King / Queen (plain)	Fumo / Mwana	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	SEEN in general works only (Negusa Nagast); NOT SHOWN (Negest: the plain word)	'king of kings'; no woman bore a woman's form of it, so a woman sovereign bears 'Negest'
+sovereign	family	village, town	plain	plain	plain	plain			no lesser sovereign's title found; the plain word
+appointed	family	town and up	plain	Eparch	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them; the inscriptions and the Old Nubian and Arabic letters of Qasr Ibrim (Khan, Arabic Documents from Medieval Nubia)	NOT SHOWN (Shum: the plain word), SEEN (Eparch)	'Shum' the king's appointee over a district; the eparch governed the northern province for the king
+headman	family	all	plain	plain	plain	plain			the village headman's later word ('chiqa shum') is of the 19th century: another age
+council	family	all	plain	plain	plain	plain			
+assembly	family	all	plain	plain	plain	plain			
+elders	family	all	plain	plain	plain	plain			the elders' modern word is of another age
+merchant	family	all	plain	plain	plain	plain			the head of merchants' title found is of a later age
+guild	family	all	plain	plain	plain	plain			
+faith	family	all	plain	plain	plain	plain			AN OFFICE OF A FAITH PRINTS THE PLAIN WORD ALONE (N-73 point 1 (a))
+military	family	town and up	Azmach	Domestikos	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them; the inscriptions and the Old Nubian and Arabic letters of Qasr Ibrim (Khan, Arabic Documents from Medieval Nubia)	SEEN	'Azmach' a commander (also the leader's counsellor); 'Domestikos' the eparch's military and civil title
+arcane	family	all	plain	plain	plain	plain			no counterpart: the game's own office
+underboss	family	all	plain	plain	plain	plain			a house of crime keeps the plain word
+crime_boss	family	all	plain	plain	plain	plain			a house of crime keeps the plain word
+the lord	face	by the face	plain	plain	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	NOT SHOWN (Mwinyi: the plain word)	the coast's 'lord'; the highland lord is named by his office
+the monarch	face	by the face	Negus / plain	King / Queen (plain)	Fumo / Mwana	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	as above	
+the governor	face	by the face	plain	Eparch	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	as above	
+the royal governor	face	by the face	plain	Eparch	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	as above	
+the occupying governor	face	by the face	plain	plain	plain	plain			a governor of a foreign power: the plain word
+the garrison commander	face	by the face	Azmach	Domestikos	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	SEEN	
+the commander	face	by the face	Azmach	Domestikos	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	SEEN	
+the war-leader	face	by the face	Azmach	plain	plain	plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	SEEN	
+the watch captain	face	by the face	plain	plain	plain	plain			
+the watch commander	face	by the face	plain	plain	plain	plain			
+the mayor	face	by the face	plain	plain	plain	plain			
+the headman	face	by the face	plain	plain	plain	plain			
+the eldest	face	by the face	plain	plain	plain	plain			
+the village elder	face	by the face	plain	plain	plain	plain			
+the priest	face	by the face	plain	plain	plain	plain			faith: plain
+the elder priest	face	by the face	plain	plain	plain	plain			faith: plain
+the high priest	face	by the face	plain	plain	plain	plain			faith: plain
+the abbot	face	by the face	plain (as the five others: 'Head Monk', 'Head Nun')	plain (as the five others)	plain (as the five others)	plain			faith: plain
+the senior abbot	face	by the face	as 'the abbot'	as 'the abbot'	as 'the abbot'	plain			faith: plain
+the archdruid	face	by the face	plain (as the five others: 'Grove Keeper')	as the highland	as the highland	plain			faith: plain
+the grove elder	face	by the face	plain (as the five others: 'Elder')	as the highland	as the highland	plain			faith: plain
+the chancery's head	not printed today		Tsahafe Taezaz			plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	SEEN	'writer of orders', head of the royal scribes: named for a future face; NAMING_DATA's stored titles are printed by no call (MEASURE level 4d)
+the sea-land's governor	not printed today		Bahr Negash			plain	the royal chronicles of the highland kings; the scholars' glossaries of the court's titles drawn from them	SEEN	'ruler of the sea', the governor of the northern maritime province; a place-bound title, named and not proposed for a cell
