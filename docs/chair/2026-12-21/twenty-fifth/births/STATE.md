@@ -213,4 +213,12 @@ message, in order; then one line to the chair.
    kept (goal, quarrel, quarrel hook, standing), one commit, a plant. 5: search the stored fixtures for a famine note
    naming the deciding power; else a constructed witness in the case's own fixture through the crisis note's own writer
    (no hand-written sentence); else red by name with the search's extent, one line to the chair. Each kind its own commit.
+   DONE ON THAT RULING: 1 and 2 `725b6a97` (factionLabelSiblings (d) reads the three stored towns carrying
+   "Military/Guard"; factionLabelClose (d) reads stored village c24-village-0 carrying the twin; checks letter for
+   letter; plants red). GAPS: no stored town carries the label WITHOUT a guard, so 1 covers the guard half only; a stored
+   town has no birth ledger, so 2's presumption-findings check cannot fail there. 5 `ba85f0ba` (no stored crisis note in
+   any fixture; a constructed witness in the case's own town read as stored, its pair's relation rows taken off, the note
+   written by `crisisNoteFor` itself: "made by the Guard"; plants red). 3 AND 4 STAY RED BY NAME: the stored fixtures
+   (base-power-names, 4 towns; legacy-saves people-car-v1, 66 towns) hold no goal, quarrel, quarrel hook or standing
+   naming the Guard; only city-0's people headline does, which would drop every sentence kind the ruling keeps.
 3. On a word: each answer a commit of its own, run by name, STATE current, push.
