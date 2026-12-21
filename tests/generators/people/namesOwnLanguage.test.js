@@ -420,3 +420,55 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
     expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
   });
 });
+
+describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): the 32 clans wait for a second source', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).steppe;
+  const pools = /** @type {any} */ (NAME_FORM_ROWS.steppe.pools);
+  it('a trait is Middle Mongol, in English letters, after the given name; read back as a byname; never "Bayan Bayan"', () => {
+    expect(pools.traits).toEqual(['Sechen', 'Mergen', 'Boke', 'Bayan']);
+    const seen = new Set();
+    for (let i = 0; i < 30000; i += 1) {
+      const { name, form } = maker.makeName({ culture: 'steppe', gender: i % 2 ? 'female' : 'male', given: 'Temur', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `s${i}`, tier: 'city', title: 'the tailor' });
+      expect(name, name).not.toMatch(/ the (Wise|Clever|Strong|Rich)$/);
+      expect(name).not.toBe('Bayan Bayan');
+      if (form !== 'trait') continue;
+      const p = readNameParts(name);
+      expect(pools.traits, name).toContain(p.second);
+      expect([p.reads, p.later], name).toEqual(['byname', [p.given]]);
+      seen.add(p.second);
+    }
+    expect(seen.size).toBe(4);
+    expect(readNameParts('Onggur the Wise').reads, 'a stored English trait still reads').toBe('byname');
+  });
+  it("the town-name halves of other tongues and the famous persons' names leave for Mongol halves", () => {
+    for (const [gone, now] of [['Zoltan', 'Tsagaan'], ['Jalal', 'Khokh'], ['Vatan', 'Shar'], ['Chinggis', 'Ikh'], ['Khutulun', 'Mongon'], ['Gantulga', 'Ovor'], ['Gankhuu', 'Khuiten']]) {
+      expect(lists.settlementPrefixes, gone).not.toContain(gone);
+      expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    }
+    for (const gone of ['Ögedei', 'Ogedei', 'Sübetei', 'Subetei', 'Temür', 'Temur']) expect(lists.settlementPrefixes, gone).not.toContain(gone);
+    for (const now of ['Baga', 'Altan', 'Dund']) expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    for (const [gone, now] of [['abad', 'khot'], ['khand', 'govi'], ['saray', 'khangai'], ['serai', 'tolgoi'], ['shari', 'us'], ['caravansarai', 'uul']]) {
+      expect(lists.settlementSuffixes, gone).not.toContain(gone);
+      expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    }
+  });
+  it("another people's names and the titles used as names leave; each replacement is the people's own", () => {
+    for (const [list, gone, now] of [['maleNames', 'Abu Said', "Toqto'a"], ['maleNames', 'Naiman', 'Buqa'], ['maleNames', 'Yüan', 'Taghachar'], ['maleNames', 'Zanabazar', 'Toghon'],
+      ['maleNames', 'Maghan', 'Bolad'], ['maleNames', 'Shahrukh', 'Baiju'], ['maleNames', 'Barlas', 'Kitbuqa'], ['femaleNames', 'Fatima', 'Bulughan'], ['femaleNames', 'Liqian', 'Kokochin'],
+      ['femaleNames', 'Khatan', "Qada'an"]]) {
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
+    }
+    for (const gone of ['Rashid', 'Samarkand', 'Babur', 'Noyans']) expect(lists.maleNames, gone).not.toContain(gone);
+  });
+  it('every entry of the lists and the pools is written in plain English letters; so is every born name of twenty-four towns', () => {
+    const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(pools).flatMap(strings)];
+    expect(entries.length).toBeGreaterThan(400);
+    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+    for (let n = 0; n < 24; n += 1) {
+      const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'steppe' }, null, { seed: `names4-steppe-${n}`, customContent: {} });
+      for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) expect(String(name), `names4-steppe-${n}`).toMatch(/^[A-Za-z' ()-]+$/);
+    }
+  }, 120000);
+});

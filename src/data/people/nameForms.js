@@ -146,6 +146,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'of', reads: 'place', plain: true }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
+    bynames: Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan']), // NAMES 4: the traits, which stand after the given name with no particle
     kin: Object.freeze({
       words: Object.freeze(['of the']),
       names: Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus', 'Mangghud', 'Noyakin', 'Besud',
