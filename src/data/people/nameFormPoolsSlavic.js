@@ -139,6 +139,14 @@ export const SLAVIC_NICKNAMES = Object.freeze([
   'Volkov', 'Sokolov', 'Lebedev', 'Kozlov', 'Novikov', 'Morozov', 'Bykov', 'Golubev', 'Gusev', 'Kiselev', 'Komarov',
   'Korolev', 'Krylov', 'Kudryavtsev', 'Medvedev', 'Orlov', 'Smirnov', 'Solovyov', 'Vorobev', 'Zaytsev', 'Zhukov',
   'Tretyakov',
+  'Sobolev', 'Bobrov', 'Baranov', 'Kotov', 'Koshkin', 'Sobakin', 'Sorokin', 'Zhuravlev', 'Petukhov', 'Drozdov', 'Utkin',
+  'Shishov', 'Galkin', 'Grachev', 'Voronin', 'Skvortsov', 'Chizhov', 'Kurov', 'Klushin', 'Kuritsyn', 'Kurochkin', 'Baklanov',
+  'Seleznev', 'Krekshin', 'Shcheglov', 'Shchurov', 'Teterin', 'Iastrebov', 'Lunev', 'Korshunov', 'Korostelev', 'Zhavoronkov',
+  'Chechetkin', 'Strizhev', 'Sychev', 'Zuev', 'Perepelkin', 'Voronov', 'Chaikin', 'Kulikov', 'Kasatkin', 'Chirkov', 'Remezov',
+  'Sinitsin', 'Diatlov', 'Turov', 'Barsukov', 'Kabanov', 'Losev', 'Krotov', 'Belkin', 'Ovechkin', 'Biriukov', 'Okunev', 'Rybkin',
+  'Somov', 'Ptitsyn', 'Glukharev', 'Gusakov', 'Strizhkov', 'Golubtsov', 'Zverev', 'Korovin', 'Gornostaev', 'Kunitsyn',
+  'Shchukin'
+
 ]);
 
 /**
@@ -152,7 +160,10 @@ export const SLAVIC_FOUNDER_HOUSES = Object.freeze(SLAVIC_NICKNAMES.filter((n) =
  * Popov, the priest's; Kovalev, the smith's) and the measure's authored names that this seat's search admits in this sitting
  * (Melnikov, Plotnikov, Goncharov, Rybakov, Bondarev); Kozhevnikov and Tkachev were not found by it and stay out.
  */
-export const SLAVIC_TRADE_SONS = Object.freeze(['Kuznetsov', 'Popov', 'Kovalev', 'Melnikov', 'Plotnikov', 'Goncharov', 'Rybakov', 'Bondarev']);
+export const SLAVIC_TRADE_SONS = Object.freeze(['Kuznetsov', 'Popov', 'Kovalev', 'Melnikov', 'Plotnikov', 'Goncharov', 'Rybakov', 'Bondarev',
+  'Kozhevnikov', 'Sapozhnikov', 'Bocharov', 'Pastukhov', 'Shvetsov', 'Degtiarev', 'Zolotarev', 'Pivovarov', 'Skorniakov',
+  'Krasilnikov', 'Mednikov', 'Serebrennikov', 'Khlebnikov', 'Tokarev', 'Reshetnikov', 'Kozhemiakin', 'Sadovnikov', 'Bronnikov',
+  'Luchnikov', 'Sannikov', 'Remennikov', 'Kosarev', 'Povarov', 'Pisarev']);
 
 /**
  * THE CARD'S OWN TRADE AS A BYNAME IN PLAIN ENGLISH (N-28 point 3 (b): "Ivan the Smith"), by the face's title; each word read by
@@ -174,8 +185,10 @@ export const SLAVIC_TRADE_OF = Object.freeze({
  * "mir" would stand in it twice.
  */
 export const SLAVIC_SEAT_PREFIXES = Object.freeze(['Novo', 'Staro', 'Belo', 'Vysoko', 'Zlato', 'Cherno', 'Dobro', 'Krasno', 'Malo',
-  'Sveto', 'Tiho', 'Zeleno', 'Divo', 'Lipo', 'Milo']);
-export const SLAVIC_SEAT_ENDINGS = Object.freeze(['gorodsky', 'mirsky', 'dvorsky']);
+  'Sveto', 'Tiho', 'Zeleno', 'Divo', 'Lipo', 'Milo',
+  'Pusto', 'Kholmo', 'Bogo', 'Dedo', 'Voloko', 'Dorogo', 'Rado', 'Verkho']);
+export const SLAVIC_SEAT_ENDINGS = Object.freeze(['gorodsky', 'mirsky', 'dvorsky',
+  'ozersky', 'gorsky', 'dubsky', 'slavsky', 'selsky', 'slobodsky', 'borsky', 'ostrozhsky', 'gorodetsky']);
 
 /**
  * SL6, THE SOUTH BLOCK'S "-ić" (N-28 point 3 (g)): the father's name, new each generation, each of the list's a father's name
