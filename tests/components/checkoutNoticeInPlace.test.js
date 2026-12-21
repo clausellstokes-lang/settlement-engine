@@ -42,4 +42,17 @@ describe('MONEY $5: the checkout notice is a line in the page\'s flow', () => {
     ]) expect(app).toContain(words);
     expect(block.length).toBeGreaterThan(0);
   });
+
+  // (f2), POP-UPS 10 (the second reader's finding on $5): a confirmed success leaves by itself and draws no "Dismiss"; only
+  // a notice that waits (persistent) keeps one.
+  test('Dismiss only on a waiting notice', () => {
+    const own = notices.slice(notices.indexOf('{checkoutToast && ('));
+    const line = own.slice(0, own.indexOf('</div>'));
+    expect(line.match(/label="Dismiss"/g)).toHaveLength(1);
+    const gate = line.indexOf('{checkoutToast.persistent && (');
+    expect(gate).toBeGreaterThan(-1);
+    const gated = line.slice(gate, line.indexOf('\n                )}', gate));
+    expect(gated).toContain('label="Dismiss"');
+    expect(line.slice(0, gate)).not.toContain('Dismiss');
+  });
 });
