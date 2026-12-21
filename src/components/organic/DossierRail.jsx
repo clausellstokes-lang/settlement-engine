@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
@@ -473,6 +473,16 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const asked = acts.find((a) => a.ask)?.ask;
   const askKey = asked ? (asked.key ?? 'q') : null;
   useLayoutEffect(() => { if (askKey == null) return; showBox(); if (box === false) showMenu(); }, [askKey, box, showBox, showMenu]);
+  // THE ROW'S MENU SHUTS AFTER THE ANSWER (POP-UPS 3, the second read's cure 12): a question asked in the docked row's menu,
+  // answered, and the mark gone outside the menu (to the field, or to the quill when the page closed): the menu shuts. Read after
+  // the question has moved the mark (its own move waits a turn; this waits one more).
+  const askedWas = useRef(/** @type {any} */ (null));
+  useEffect(() => {
+    const was = askedWas.current;
+    askedWas.current = askKey;
+    if (was == null || askKey != null || box !== false) return;
+    setTimeout(() => { const d = moreEl.current; if (d?.open && !d.contains(document.activeElement)) d.open = false; }, 0);
+  }, [askKey, box]);
   // A PRESS: that part folded or opened, the other as it stands; the sheet does not move (THE EQUAL BANDS).
   const pressOf = (/** @type {'sections' | 'actions'} */ part) => (e) => {
     e.preventDefault();

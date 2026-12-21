@@ -128,3 +128,23 @@ test('at 1440 by 900, "Actions" folded: every Back opens it again and puts the m
     await field.click();
   }
 });
+
+// THE SECOND READ'S CURE 13 (POP-UPS 3): at the page's end the bookmark's box fades to nothing; a question standing in it holds it
+// in sight. Raised by the pointer (no keyboard focus to lift the fade), then the page scrolled to its end: the question is seen.
+test('at 1440 by 900, scrolled to the page\'s end: the question in the box stays in sight', async ({ page }) => {
+  test.setTimeout(240_000);
+  await forgeAndKeep(page, DESK);
+  await page.locator('button.ek-mark--quill').filter({ visible: true }).first().click();
+  await expect(page.locator('[data-edit-kit-page]')).toBeVisible({ timeout: 15_000 });
+  await page.locator('[data-edit-kit-page] [contenteditable="true"]').first().click();
+  await page.keyboard.type(' changed');
+  await page.locator('aside.lk-dr').getByRole('button', { name: 'Cancel', exact: true }).click();
+  const q = page.locator('aside.lk-dr [data-question]');
+  await expect(q).toHaveCount(1);
+  await page.mouse.move(700, 300);
+  await page.mouse.wheel(0, 20000);
+  await expect.poll(() => page.evaluate(() => window.scrollY >= document.documentElement.scrollHeight - innerHeight - 1), 'positive control: at the page\'s end').toBe(true);
+  await page.waitForTimeout(500);
+  expect(await q.evaluate((el) => getComputedStyle(el.closest('.lk-dr')).opacity), 'the box not faded').toBe('1');
+  await askedInPlace(page, page.locator('aside.lk-dr'));
+});
