@@ -22,6 +22,20 @@ ad46957d89 (14:50 UTC on 2026-12-21).
   townPagesRailActions, townPagesWeightWarn, townBacksSliders, townBacksProjectionPage; tests/security/townPagesOneDoor,
   townPagesPersonOneDoor
 
+## RENAME 3, ORDER (c): RUN BY NAME AT 49f063af8 (the lane's base: 53aad904c4)
+
+- the renaming page, the adding, backs and person pages and the shared Save: 35 files, 171 cases, all green
+- tests/security, the 155 non-chain files: 151 green, 1 skipped; 3 red:
+  - houseDescReadCensus (the pinned total): red on the base alike; known to the chair, left
+  - playerFilesAtRest (f) (the feed census): red on the base alike; known to the chair, left
+  - printedFiguresOnPlayersPage, the guard of a hidden power's one writer: green on the base, red from ad46957d (the lane's).
+    STOP sent; RULED by the chair (a named change): d0b823700, one line added to the case's list, alone, HELD for the fresh
+    reader; red before, green after, a plant reds it, taken out byte for byte
+- tests/security, the 150 chain files (one worker): RUNNING; so far 1 red:
+  - pgliteHookTimeoutRatchet (every boot hook guarded): green on the base, red at ad46957d (the lane's): a file the lane ADDED
+    under tests/security for S10 has one boot hook without the guard. STOP sent with the proposed smallest answer (the guard
+    added in that added file, the ratchet untouched); WAITING for the chair's word
+
 ## BY LABEL: RENAME 1 (a second reader's verdict beside each)
 
 | label | sha | guaranteed on the lane | second reader |
@@ -93,6 +107,8 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 - S4: no name is refused; the carry closes every id of the card instead (src/components/townPages/renameHides.js)
 - M2 (src/components/townPages/TownPowersPage.jsx onSave): the retry is the outbox's existing Retry (retryOutboxPersist), which tries
   every waiting write of the device, not this town's alone; old, the press refused at once; new, retried first, then judged
+- the chair's named change d0b823700 (tests/security/printedFiguresOnPlayersPage.test.js): NOT_A_POWER gains the renaming page's one
+  veil-delta line; old, the line counted as a power's writer; new, listed as not a power. HELD
 - M2: the fresh row is held to the working copy's base with the server's stamp aside on both sides (old, compared whole); without it a
   retried write that the server stamped reads as a town moved elsewhere (a probe reds the case)
 
@@ -119,9 +135,8 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed. "Thieves' Guild" keeps its name.
 2. Pushed and green by name: N1 to N5, S2, S1's page-side parts, S4's second part, M1, M2, M3, M4 (shas in the tables).
-3. NEXT (RENAME 3's order (c)): run by name every case naming the renaming page, the three live pages sharing its Save (adding, backs,
-   person) and every file under tests/security; write each red here as the base's or the lane's. A lane red under tests/security:
-   STOP, tell the chair.
+3. (c) RUN, results in its section above. OPEN: the chain files' run to its end; the boot-hook guard, on the chair's word alone.
+   A lane red under tests/security: STOP, tell the chair.
 4. townPowersSmallTruths' first case stays as RENAME 2 left it (above).
 5. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
 6. Then one line to the chair: (a) to (c) pushed; the chair seats a fresh reader for the lane whole.
