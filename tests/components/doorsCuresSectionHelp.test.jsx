@@ -43,7 +43,12 @@ afterEach(cleanup);
 describe('(b) row 8: the Institutions help', () => {
   test('the one place the words are made, and the Institutions tab reads that place', () => {
     const tab = readFileSync('src/components/new/tabs/InstitutionsTab.jsx', 'utf8');
-    expect(tab).toContain('<InfoPill text={SECTION_HELP.institutions} />');
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the tab mounts no "?" and reads the words no longer; the one place the words are made stands unchanged.
+    expect(tab).toContain('lk-houses-head');
+    expect(tab).not.toContain('InfoPill'); // anchored: the tab's own head is read from this same source one line above
+    expect(tab).not.toContain('SECTION_HELP'); // anchored: the tab's own head is read from this same source two lines above
+    expect(tab).not.toContain('sectionHelp'); // anchored: the tab's own head is read from this same source three lines above
+    expect(SECTION_HELP.institutions).toBe(LINE);
   });
 
   test('the Realm closed: the help leaves the living world out', () => {

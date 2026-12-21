@@ -40,7 +40,10 @@ describe('Foundations is drawn in the kit\'s devices on every face', () => {
       const head = page.querySelector('h2.lk-sechead__text');
       expect(head?.textContent).toBe('Foundations');
       expect(head.id).toMatch(/^substrate-/);
-      expect(page.querySelector('.lk-sechead .lk-pill'), 'the "?" pill stays').not.toBeNull();
+      // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the head carried its "?" pill; NEW the head's line holds its heading alone: no pill, no tooltip, no button named "What this shows".
+      expect(page.querySelector('.lk-pill'), 'no "?" pill').toBeNull();
+      expect(container.querySelector('[role="tooltip"], [aria-label="What this shows"]'), 'no tooltip, no button of a mark').toBeNull();
+      expect(head.closest('.lk-sechead').children.length, 'nothing stands in the mark\'s place').toBe(1);
       expect(page.querySelector('h3.lk-group')?.textContent).toBe('Settlement foundations');
       const rows = [...page.querySelectorAll('[data-substrate-row]')];
       expect(rows.length).toBeGreaterThan(6);

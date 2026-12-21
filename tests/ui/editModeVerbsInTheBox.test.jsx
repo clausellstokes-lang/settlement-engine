@@ -166,7 +166,11 @@ describe('MARK CANON AND RESET IN THE BOX: each confirm still asks before it act
     expect(lines()).toContain('Mark Canon');
     expect(lines()).not.toContain('Reset to draft');
     const line = [...group.querySelectorAll('.lk-act')].find((l) => l.textContent.startsWith('Mark Canon'));
-    expect(line.querySelector('.lk-pill__tip').textContent).toBe('Mark as canon. Start tracking in-world events on a timeline');
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the line draws no "?", no "About" button, no tooltip, and its explanation's words are nowhere in the box. Was: the explanation, word for word, behind the line's "?".
+    expect(line.querySelector('.lk-act__words').textContent, 'anchored: the line is read').toBe('Mark Canon');
+    expect(line.querySelector('.lk-pill, .lk-act__help, .lk-pill__tip, [role="tooltip"]')).toBeNull();
+    expect(view.queryByRole('button', { name: 'About Mark Canon' })).toBeNull();
+    expect(group.textContent).not.toContain('Mark as canon. Start tracking in-world events on a timeline');
     await act(async () => { fireEvent.click(line.querySelector('.lk-act__press')); });
     expect(canonize).not.toHaveBeenCalled();
     const dialog = view.getByRole('dialog', { name: 'Mark settlement as canon?' });

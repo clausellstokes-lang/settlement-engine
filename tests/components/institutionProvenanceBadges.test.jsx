@@ -134,16 +134,22 @@ describe('InstitutionsTab cards — the provenance badge', () => {
       .filter(el => / = /.test(el.textContent) && el.children.length === 1);
     expect(legendRows).toEqual([]);
     // the pill, on the page header
-    const pillText = container.querySelector('.lk-houses-head .lk-pill__tip'); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the kit's pill on the roll's head
-    expect(pillText, 'the page\'s ? pill must render').toBeTruthy();
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the roll's head draws no "?" pill, no tip, no tooltip, and the pill's line is nowhere on the page.
+    const head = container.querySelector('.lk-houses-head');
+    expect(head, 'the roll\'s head must render').toBeTruthy();
+    expect(container.querySelector('.lk-pill')).toBeNull();
+    expect(container.querySelector('.lk-pill__tip')).toBeNull();
+    expect(container.querySelector('[role="tooltip"]')).toBeNull();
+    expect(container.querySelector('[aria-label="What this shows"]')).toBeNull();
     // RE-KEYED (R2-CODE-B round 3, ruling (b)): "REQ" (history) left the roster, so the key no longer
     // promises it; the required row is unbadged (pinned below), and the key's other marks stand.
     // re-aimed (JOIN CURES 4, 2026-12-14, the chair's word): the pill's sentence as the join's tree prints it, the Realm's
     // door closed (DOORS 26 unit 2 (b), src/copy/sectionHelp.js: the help leaves the living world out while it is closed)
     // re-aimed (JOIN CURES 7, 2026-12-14, row J): PLAIN BUILD 1 (c5a100957d, merge 19) made the pill one generic line on the
     // owner's word (N-90: a pill never speaks of the page), so the key left it; the line as the joined tree prints it
-    expect(pillText.textContent).toContain('who it backs, what it offers');
-    expect(pillText.textContent).not.toContain('history'); // anchored: the pill's text is read above
+    expect(container.querySelectorAll('[data-testid="institution-card"]').length).toBeGreaterThan(0);
+    expect(container.textContent).not.toContain('who it backs, what it offers'); // anchored: the page's cards are counted on this container one line above
+    expect(head.textContent).not.toContain('history'); // anchored: the head is asserted present above, and the page's cards counted two lines above
     // every mark the key promises is a glyph the badge really draws, each with its title
     const marks = [
       institutionBadge({ name: 'B', source: 'forced', forcedByToggle: true }), // RE-KEYED (R2-CODE-B item 2): the user's toggle

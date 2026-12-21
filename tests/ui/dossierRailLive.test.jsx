@@ -137,7 +137,16 @@ const railVerbs = (c) => [...c.querySelectorAll('.lk-dr__actions .lk-act__press'
 const asLine = (r) => {
   if (/Available at launch/.test(r.says)) return { words: r.words, state: 'At launch', help: null, disabled: r.disabled };
   const m = /^(\d[\d,]* credits?)(?: (.+))?$/.exec(r.says);
-  return m ? { words: r.words, state: m[1], help: m[2] ?? null, disabled: r.disabled } : { words: r.words, state: null, help: r.says || null, disabled: r.disabled };
+  return m ? { words: r.words, state: m[1], help: held(m[2] ?? null), disabled: r.disabled } : { words: r.words, state: null, help: held(r.says || null), disabled: r.disabled };
+};
+// RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): what a live row says beyond its price is drawn behind a "?" only where it names a plan, a sign-in, credits or an account (held for a ruling, compared as before); any other explanation is drawn nowhere in the box (`goneOf`). Was: every explanation stood behind its line's "?".
+const HELD = /\b(Cartographer|sign(?:ed)? in|sign-in|credits?|account)\b/i;
+const held = (hint) => (hint && HELD.test(hint) ? hint : null);
+const goneOf = (r) => {
+  if (/Available at launch/.test(r.says)) return null;
+  const m = /^(\d[\d,]* credits?)(?: (.+))?$/.exec(r.says);
+  const hint = m ? (m[2] ?? null) : (r.says || null);
+  return hint && !held(hint) ? hint : null;
 };
 
 /**
@@ -221,6 +230,16 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         // RE-AIMED (unit (k)): was `.toEqual(live.rows.map(asLine))`
         const want = live.rows.map(asLine).filter(shownNow(k));
         expect(mine.map(({ words, state, help, disabled }) => ({ words, state, help, disabled })), what).toEqual(want);
+        // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): an explanation that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: hint for hint behind each line's "?".
+        const page = textOf(container).replace(/[\s\u00b7]+/g, ' ');
+        for (const r of live.rows) { const gone = goneOf(r); if (gone) expect(page, `${what}: ${r.words}: its explanation is drawn nowhere`).not.toContain(gone); }
+        const drawn = [...container.querySelectorAll('.lk-dr__actions .lk-act')];
+        expect(drawn.length, `${what}: anchored: the same lines as read above`).toBe(mine.length);
+        drawn.forEach((line, i) => {
+          if (mine[i].help !== null) return;
+          expect(line.querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), `${what}: ${mine[i].words}: no mark and no tooltip`).toBeNull();
+          expect([...line.querySelectorAll('button')].filter((b) => /^About /.test(b.getAttribute('aria-label') || '')), `${what}: ${mine[i].words}: no "About" button`).toEqual([]);
+        });
         // REPLACED BY S3 (X-2 point 3 (c) (i)): every action is drawn as the section links are; none is drawn heavier than another
         // (the live function's first primary rung was drawn the heaviest)
         expect(mine.map((m) => m.main), what).toEqual(mine.map(() => false));
@@ -704,6 +723,8 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
     expect(P, 'the part is built').toBeTruthy();
     lay();
     const k = kind();
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a line draws its "?" only for a held explanation (a plan, a sign-in, credits, an account), asserted as before; every other line draws no mark, no "About" button and no tooltip, and its explanation's words are nowhere in the box. Was: an explanation behind each mark, and some line carrying one.
+    const live = (await liveRows(k, handlersOf(k))).rows.filter((r) => shownNow(k)(asLine(r)));
     setStore(k);
     const { container } = await mount(partOf(P, k, handlersOf(k)));
     const link = getComputedStyle(container.querySelector('nav.lk-sl-list li:not(.lk-sl-list__top) a:not([aria-current])'));
@@ -719,11 +740,21 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, `${words}: no underline at rest, as a section link`).not.toMatch(/underline/); }
       expect(press.getAttribute('title'), words).toBeNull();
       const mark = line.querySelector(':scope > .lk-act__help');
-      if (!mark) continue;
+      if (!mark) {
+        expect(line.querySelector('.lk-pill, [role="tooltip"]'), `${words}: no mark and no tooltip`).toBeNull();
+        expect([...line.querySelectorAll('button')].filter((b) => /^About /.test(b.getAttribute('aria-label') || '')), `${words}: no "About" button`).toEqual([]);
+        continue;
+      }
       marks += 1;
       expect(mark.querySelector('button').getAttribute('aria-label')).toBe(`About ${words}`);
       expect(getComputedStyle(mark.querySelector('.lk-pill__tip')).display, `${words}: hidden at rest`).toBe('none');
+      expect(mark.querySelector('.lk-pill__tip').textContent, `${words}: only a held explanation is drawn`).toMatch(HELD);
     }
-    expect(marks, 'positive control: some line carries a mark').toBeGreaterThan(0);
+    // was: `expect(marks, 'positive control: some line carries a mark').toBeGreaterThan(0)`; now one mark for each held explanation of the live rows and none besides
+    expect(marks, 'a mark for each held explanation, none besides').toBe(live.map(asLine).filter((r) => r.help).length);
+    const gone = live.map(goneOf).filter(Boolean);
+    expect(gone.length, 'positive control: some live row has an explanation that is drawn no more').toBeGreaterThan(0);
+    const page = textOf(container).replace(/[\s\u00b7]+/g, ' ');
+    for (const hint of gone) expect(page, 'its explanation is drawn nowhere').not.toContain(hint);
   }, 120000);
 });

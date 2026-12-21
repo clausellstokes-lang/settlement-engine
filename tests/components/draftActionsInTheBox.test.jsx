@@ -122,8 +122,12 @@ const asLine = (k) => (c, i) => {
   if (c.words === WAITING) return { words: 'Export', help: AT_CAP, disabled: c.disabled, launch: false };
   const save = i === 0;
   const words = save && !k.canSave ? 'Save to Library' : save && k.saveId ? 'Saved to Library' : c.words;
-  return { words, help: c.launch || c.title === c.words ? null : c.title, disabled: save && k.canSave && k.saveId ? true : c.disabled, launch: c.launch };
+  return { words, help: held(hintOf(c)), disabled: save && k.canSave && k.saveId ? true : c.disabled, launch: c.launch };
 };
+// RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a row's hover title is drawn behind a "?" only where it names a plan, a sign-in, credits or an account (held for a ruling, compared as before); any other title is drawn nowhere in the box. Was: every title stood behind its line's "?".
+const HELD = /\b(Cartographer|sign(?:ed)? in|sign-in|credits?|account)\b/i;
+const hintOf = (c) => (c.launch || c.title === c.words || !c.title ? null : c.title);
+const held = (hint) => (hint && HELD.test(hint) ? hint : null);
 const railOf = (k, draft, heads = 5) => (
   <DossierRail name="Overview" names={null} settlement={TOWN} draft={draft}><Heads n={heads} /></DossierRail>
 );
@@ -140,6 +144,16 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       // line is not drawn, since the save above it is the same act; the row drew it. Every other state: the row's controls as drawn.
       const expected = (k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row).map(asLine(k));
       expect(box.map(({ words, help, disabled, launch }) => ({ words, help, disabled, launch }))).toEqual(expected);
+      // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a title that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: the title equal to the words behind the line's "?".
+      const page = textOf(container);
+      for (const c of row) { const hint = hintOf(c); if (hint && !held(hint)) expect(page, `${c.words}: its explanation is drawn nowhere`).not.toContain(hint); }
+      const drawn = [...container.querySelectorAll('.lk-dr__actions :is([data-draft-action="save"], [data-draft-action="buy"], [data-draft-action="export"]) .lk-act')];
+      expect(drawn.length, 'anchored: the same lines as read above').toBe(box.length);
+      drawn.forEach((line, i) => {
+        if (box[i].help !== null) return;
+        expect(line.querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), `${box[i].words}: no mark and no tooltip`).toBeNull();
+        expect([...line.querySelectorAll('button')].filter((b) => /^About /.test(b.getAttribute('aria-label') || '')), `${box[i].words}: no "About" button`).toEqual([]);
+      });
       // THE SAVE FIRST, A LINE LIKE EVERY OTHER (X-4 point 2 (c), replacing "the one filled control"); no line keeps a hover title.
       expect(box[0].words).toMatch(/^Save/);
       for (const b of box) expect(b.line, `${b.words}: a line`).toBe(true);

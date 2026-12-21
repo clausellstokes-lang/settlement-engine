@@ -18,6 +18,10 @@
  *       the words hidden, the button round it (the house's) drawing nothing of its own;
  *   (10) the opened words lie inside the window: where the words are placed is one pure function, held here at 1440 and
  *       at 390 for a "?" at either edge; that nothing of the page lies over them is a measure in a browser (STATE).
+ *   RE-AIMED BY POP-UPS 4 (2026-12-21; the owner's order "Remove the ? And their associated text"): the kit's `InfoPill` is gone
+ *   and a section's head reads no `pill`. Arms (1) to (9) and (12) now hold the ABSENCE at the place each exercised: the kit
+ *   exports no "?", and a `SectionHead` or `SectionFold` handed a `pill` draws no mark, no words, no tooltip, whatever is
+ *   pressed. The sheet's rules, read in (9), (11) and (12), and the pure placing function (10) are held as they were.
  * "Shown" here is the device's own state (`lk-pill--open` on the pill, `aria-expanded` on the button); the sheet shows the
  * words on that state alone, read in (9).
  */
@@ -27,7 +31,9 @@ import { render, cleanup, fireEvent } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { InfoPill, SectionHead, SectionFold, pillTipPlace } from '../../src/components/organic/Devices.jsx';
+import * as Devices from '../../src/components/organic/Devices.jsx';
+
+const { SectionHead, SectionFold, pillTipPlace } = Devices;
 
 afterEach(() => cleanup());
 
@@ -39,99 +45,116 @@ const parts = (container) => {
   const tip = pill?.querySelector('.lk-pill__tip');
   return { pill, button, tip };
 };
-const shown = ({ pill, button }) => pill.classList.contains('lk-pill--open') && button.getAttribute('aria-expanded') === 'true';
-const hidden = ({ pill, button }) => !pill.classList.contains('lk-pill--open') && button.getAttribute('aria-expanded') === 'false';
+/** The head's line of a section handed a `pill` by an older caller: the place every arm below exercises. */
+const headLine = (container) => container.querySelector('.lk-sechead');
+/**
+ * RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the kit exports no "?" and a
+ * section handed a `pill` draws no mark, no words and no tooltip. Anchored on the head's own line and its words, so it cannot
+ * pass on an empty render.
+ */
+const noMark = (container, headWords = 'Economic flows') => {
+  expect(Devices.InfoPill, 'the kit exports no "?"').toBeUndefined();
+  const line = headLine(container);
+  expect(line, 'the head\'s line is drawn').toBeTruthy();
+  expect(line.querySelector('.lk-sechead__text').textContent).toBe(headWords);
+  const p = parts(container);
+  expect(p.pill, 'no mark').toBeNull();
+  expect(p.button, 'no button of a mark').toBeUndefined();
+  expect(p.tip, 'no words of a mark').toBeUndefined();
+  expect(container.querySelector('.lk-pill__q, .lk-pill__press, .lk-pill__tip'), 'no part of a mark').toBeNull();
+  expect(container.querySelector('[aria-label="What this shows"]'), 'no button named "What this shows"').toBeNull();
+  expect(container.querySelector('[role="tooltip"]'), 'no tooltip').toBeNull();
+  expect(container.querySelector(`#${NAME}`), 'no words under the mark\'s name').toBeNull();
+  expect(container.querySelector('[aria-describedby], [aria-expanded], [title]'), 'no description, no open state, no hover note').toBeNull();
+  expect((container.textContent || '').includes(TEXT), 'the words are not in the text').toBe(false);
+  expect(line.children.length, 'nothing stands in the mark\'s place: the head\'s line holds its heading alone').toBe(1);
+};
 
 describe('the kit\'s "?" (unit K1)', () => {
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD a button in the tab order named "What this shows"; NEW no mark, no button, no focus stop in the head's line.
   it('(1) the keyboard reaches it: a button in the tab order, named "What this shows"', () => {
     const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
-    const { button } = parts(container);
-    expect(button, 'the "?" is drawn').toBeTruthy();
-    expect(button.tagName).toBe('BUTTON');
-    expect(button.getAttribute('type')).toBe('button');
-    expect(button.tabIndex).toBe(0);
-    expect(button.hasAttribute('disabled')).toBe(false);
-    expect(button.getAttribute('aria-label')).toBe('What this shows');
-    button.focus();
-    expect(document.activeElement).toBe(button);
+    noMark(container);
+    expect(headLine(container).querySelector('button, [tabindex]'), 'the keyboard finds no stop in the head\'s line').toBeNull();
+    expect(container.contains(document.activeElement), 'nothing in the head holds the focus').toBe(false);
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD focus left the "?" shut and a press opened it; NEW focus, a press and leaving draw no mark and no words.
   it('(2) focus opens nothing; pressed open, leaving does not fold them', () => {
-    const { container } = render(<InfoPill text={TEXT} />);
-    const p = parts(container);
-    expect(hidden(p)).toBe(true);
-    fireEvent.focus(p.button);
-    expect(hidden(p)).toBe(true);
-    fireEvent.click(p.button);
-    expect(shown(p)).toBe(true);
-    fireEvent.blur(p.button);
-    expect(shown(p)).toBe(true);
+    const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
+    const line = headLine(container);
+    noMark(container);
+    fireEvent.focus(line);
+    noMark(container);
+    fireEvent.click(line);
+    noMark(container);
+    fireEvent.blur(line);
+    noMark(container);
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD hover left the "?" shut; NEW hover draws no mark and no words.
   it('(3) hover opens nothing', () => {
-    const { container } = render(<InfoPill text={TEXT} />);
-    const p = parts(container);
-    fireEvent.mouseEnter(p.button);
-    expect(hidden(p)).toBe(true);
-    fireEvent.mouseLeave(p.button);
-    expect(hidden(p)).toBe(true);
+    const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
+    const line = headLine(container);
+    fireEvent.mouseEnter(line);
+    noMark(container);
+    fireEvent.mouseLeave(line);
+    noMark(container);
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD a press opened the words and the next closed them; NEW no press, however made, draws a mark or its words.
   it('(4) a press toggles them: a press opens, the next closes, whatever showed them first', () => {
-    const { container } = render(<InfoPill text={TEXT} />);
-    const p = parts(container);
-    fireEvent.click(p.button);
-    expect(shown(p)).toBe(true);
-    fireEvent.mouseLeave(p.button); // pressed open, they stay when the pointer leaves
-    expect(shown(p)).toBe(true);
-    fireEvent.click(p.button);
-    expect(hidden(p)).toBe(true);
-    // a phone's tap: the pointer enters, the button takes the focus, then the press; the next tap closes
-    fireEvent.mouseEnter(p.button); fireEvent.focus(p.button); fireEvent.click(p.button);
-    expect(shown(p)).toBe(true);
-    fireEvent.click(p.button);
-    expect(hidden(p)).toBe(true);
+    const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
+    const line = headLine(container);
+    fireEvent.click(line);
+    noMark(container);
+    fireEvent.mouseLeave(line);
+    noMark(container);
+    fireEvent.click(line);
+    noMark(container);
+    // a phone's tap: the pointer enters, the focus, then the press; and the next tap
+    fireEvent.mouseEnter(line); fireEvent.focus(line); fireEvent.click(line);
+    noMark(container);
+    fireEvent.click(line);
+    noMark(container);
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD Escape folded the opened words; NEW there are no words to fold, Escape draws none, and another field keeps the focus.
   it('(5) Escape on the "?" or inside the words folds them, the mark on the "?"; in another field, nothing', () => {
-    const { container } = render(<><InfoPill text={TEXT} /><input aria-label="Another field" /></>);
-    const p = parts(container);
-    fireEvent.click(p.button);
-    expect(shown(p)).toBe(true);
+    const { container } = render(<><SectionHead pill={TEXT}>Economic flows</SectionHead><input aria-label="Another field" /></>);
+    const line = headLine(container);
+    fireEvent.click(line);
+    noMark(container);
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(hidden(p)).toBe(true);
-    fireEvent.click(p.button);
-    p.button.focus();
-    fireEvent.keyDown(p.button, { key: 'Escape' });
-    expect(hidden(p)).toBe(true);
-    expect(document.activeElement).toBe(p.button);
-    fireEvent.click(p.button);
-    fireEvent.keyDown(p.tip, { key: 'Escape' });
-    expect(hidden(p)).toBe(true);
-    fireEvent.click(p.button);
+    noMark(container);
+    fireEvent.keyDown(line, { key: 'Escape' });
+    noMark(container);
     const other = container.querySelector('input');
     other.focus();
     fireEvent.keyDown(other, { key: 'Escape' });
-    expect(shown(p), 'not a layer: Escape in another field leaves them').toBe(true);
+    noMark(container);
     expect(document.activeElement).toBe(other);
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD a press outside left the opened words standing; NEW a press on the head or outside draws no mark and no words.
   it('(6) a press outside folds nothing (in the flow it would move the page under the pointer); a press on the words does not', () => {
-    const { container } = render(<><InfoPill text={TEXT} /><p className="outside">elsewhere</p></>);
-    const p = parts(container);
-    fireEvent.click(p.button);
-    fireEvent.pointerDown(p.tip);
-    expect(shown(p)).toBe(true);
+    const { container } = render(<><SectionHead pill={TEXT}>Economic flows</SectionHead><p className="outside">elsewhere</p></>);
+    const line = headLine(container);
+    fireEvent.click(line);
+    fireEvent.pointerDown(line);
+    noMark(container);
     fireEvent.pointerDown(container.querySelector('.outside'));
-    expect(shown(p)).toBe(true);
+    noMark(container);
+    expect(container.querySelector('.outside').textContent).toBe('elsewhere');
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the opened words stood in the flow right after the "?"; NEW nothing follows the heading in its line; the sheet's lines are kept as they were.
   it('(12) unfolded, the words stand in the page\'s flow right after the "?": no layer, no box', () => {
-    const { container } = render(<InfoPill text={TEXT} />);
-    const p = parts(container);
-    fireEvent.click(p.button);
-    expect(p.button.nextElementSibling).toBe(p.tip);
-    expect(p.tip.hasAttribute('popover'), 'not set in the top layer').toBe(false);
+    const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
+    fireEvent.click(headLine(container));
+    noMark(container);
+    expect(headLine(container).querySelector('.lk-sechead__text').nextElementSibling, 'nothing after the heading').toBeNull();
+    expect(container.querySelector('[popover]'), 'nothing set in the top layer').toBeNull();
     const css = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf-8');
     const at = css.indexOf('.lk-pill--open .lk-pill__tip {');
     const open = at < 0 ? '' : css.slice(at, css.indexOf('}', at));
@@ -141,43 +164,44 @@ describe('the kit\'s "?" (unit K1)', () => {
     expect(css).not.toMatch(/\.lk-pill--open \.lk-pill__tip:popover-open/);
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the words were the "?"'s description under a stable name; NEW no tooltip, no description and no such name, on any render or typeset.
   it('(7) the words are its description, closed and open, under a stable name spelled from the words', () => {
     const one = render(<SectionFold head="Economic flows" pill={TEXT}>x</SectionFold>);
-    const p = parts(one.container);
-    expect(p.tip.getAttribute('role')).toBe('tooltip');
-    expect(p.tip.textContent).toBe(TEXT);
-    expect(p.tip.id).toBe(NAME);
-    expect(p.button.getAttribute('aria-describedby')).toBe(NAME);
-    fireEvent.click(p.button);
-    expect(shown(p)).toBe(true);
-    expect(p.button.getAttribute('aria-describedby')).toBe(NAME);
-    expect(one.container.querySelector(`#${NAME}`)?.textContent).toBe(TEXT);
+    noMark(one.container);
+    fireEvent.click(headLine(one.container));
+    noMark(one.container);
     one.rerender(<SectionFold head="Economic flows" pill={TEXT}>y</SectionFold>);
-    expect(parts(one.container).tip.id, 'the same name on a second render').toBe(NAME);
+    noMark(one.container);
+    expect(one.container.querySelector('.lk-secfold__body').textContent, 'the second render is drawn').toBe('y');
     cleanup();
-    const two = render(<><p>before</p><InfoPill text={TEXT} /></>);
-    expect(parts(two.container).tip.id, 'the same name in another tree').toBe(NAME);
-    expect(renderToStaticMarkup(<InfoPill text={TEXT} />), 'the same name when typeset').toContain(`id="${NAME}"`);
+    const two = render(<><p>before</p><SectionHead pill={TEXT}>Economic flows</SectionHead></>);
+    noMark(two.container);
+    const typeset = renderToStaticMarkup(<SectionFold head="Economic flows" pill={TEXT}>x</SectionFold>);
+    expect(typeset, 'typeset, the section is its heading over its body and no more').toBe('<div class="lk-secfold"><div class="lk-sechead lk-secfold__summary">'
+      + '<h2 class="lk-sechead__text">Economic flows</h2></div><div class="lk-secfold__body">x</div></div>');
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the "?" stored nothing when worked; NEW the head with a `pill` handed draws no mark and stores nothing when worked.
   it('(8) nothing is stored', () => {
     const set = vi.spyOn(Storage.prototype, 'setItem');
     const cookie = document.cookie;
-    const { container } = render(<InfoPill text={TEXT} />);
-    const p = parts(container);
-    fireEvent.mouseEnter(p.button); fireEvent.click(p.button); fireEvent.keyDown(document, { key: 'Escape' });
-    fireEvent.focus(p.button); fireEvent.click(p.button); fireEvent.pointerDown(document.body);
+    const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
+    const line = headLine(container);
+    fireEvent.mouseEnter(line); fireEvent.click(line); fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.focus(line); fireEvent.click(line); fireEvent.pointerDown(document.body);
+    noMark(container);
     expect(set).not.toHaveBeenCalled();
     expect(document.cookie).toBe(cookie);
     set.mockRestore();
   });
 
+  // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD at rest the circle, its "?" and the hidden words were typeset; NEW the head is typeset as its heading alone; the sheet's lines are kept as they were.
   it('(9) at rest it is drawn as the shown pages draw it: the circle and its "?", the words hidden', () => {
     const out = renderToStaticMarkup(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
-    expect(out).toMatch(/<span class="lk-pill"><button [^>]*class="[^"]*lk-pill__press"[^>]*><span class="lk-pill__q">\?<\/span><\/button>/);
-    expect(out, 'the button carries no inline mark of its own').not.toMatch(/<button[^>]*style=/); // anchored: the line above proves out holds the pill's button
-    expect(out).toContain(`role="tooltip">${TEXT}</span>`);
-    expect(out).not.toContain('lk-pill--open'); // anchored: the lines above prove out holds the pill at rest, its button and its words
+    expect(out, 'the head\'s line holds its heading alone: no circle, no "?", no button, no words').toBe('<div class="lk-sechead"><h2 class="lk-sechead__text">Economic flows</h2></div>');
+    expect(out, 'the button carries no inline mark of its own').not.toMatch(/<button[^>]*style=/); // anchored: the line above pins the whole of out
+    expect(out.includes('role="tooltip"') || out.includes(TEXT), 'no tooltip and no words').toBe(false);
+    expect(out).not.toContain('lk-pill'); // anchored: the whole of out is pinned three lines above
     const css = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf-8');
     const rule = (sel) => {
       const at = css.indexOf(`${sel} {`);

@@ -24,9 +24,58 @@ Seat now: POP-UPS 4, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
 - RUN BY NAME: helpPopoverName, compendiumWorldInputs, guidanceOrigin.walker green; lint clean. RED ON THE BASE TOO (the same
   cases in a scratch worktree of `9baf923a`): createFormFrame (7, all phone), createBasicCensus (4, all phone);
   createAdvancedCensus (2) named red on the combined copy in the section "Q1 AND M-ACT (3)" below.
-- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane, merge the combined copy's tip the chair names; (2) N6
-  (`settlements/CampaignImportPanel.jsx`, a row that unfolds); (3) the units (7), (5), (4), (6) as the section below writes
-  them; (4) MONEY, unit (8), LAST, each sent to the chair (old place, new place, words) before it is pushed as done.
+- BUILT, N6 (`58b161e3`; `settlements/CampaignImportPanel.jsx`, `settlements/CampaignFolder.jsx`): "Import notes" unfolds as a
+  named region right under the campaign's head, in the page's flow: no dimmed page, nothing fixed or modal, no focus trap, no
+  frame or fill; the control that opened it folds it; Close, Done and Escape inside fold it, the mark back on the opener.
+  WORDS: none changed. RE-AIMED (`c2f996ec`): `tests/components/campaignImportPanel.test.jsx` case 1 OLD a modal dialog named
+  "Import notes"; NEW a region so named, no dialog, nothing modal; new cases there (Escape, Close) and in
+  `launchControlsHidden.library.test.jsx` (the row under the head; Escape). NOT SEEN IN A BROWSER by the seat.
+- THE OWNER'S ORDER OF ABOUT 04:56 UTC, by the chair's message of 04:58: "Remove the ? And their associated text". N4's unfolding
+  (above) is void by it: the form's "?" is gone.
+- BUILT, THE "?" REMOVAL (`89a7076c`), nothing in a mark's place: the section heads' "?" (12 mounts: `organic/Devices.jsx`
+  `InfoPill` deleted, `SectionHead` and `SectionFold` read no `pill`; eight tabs under `new/tabs` hand none; the look's
+  Institutions sample mounts none); an action line's "?" (`organic/ActionLine.jsx`), but the HELD ones below; the Forge
+  form's "?" (`ConfigurationPanel.jsx` `Lbl`); the Library's health word is plain text (`settlements/HealthPip.jsx`).
+- HELD FOR THE CHAIR (its point 3), drawn as before: an action line's explanation matching a plan, a sign-in, credits or an
+  account: "Cartographer" (Full editor; Edit); "Cartographer can import settlements." (Gallery Import); "Saves once you sign
+  in." (Save to Library); "Buy this dossier as a PDF for $2.99. No account required." (dark); "Your free account is at its
+  save limit. Free a slot, or move to Cartographer for unlimited exports." (Export).
+- RED BY THE REMOVAL ALONE, NOT TOUCHED, SENT TO THE CHAIR: `tests/copy/sectionHelp.test.js` (2);
+  `tests/lint/economyReadModelCoverage.walker.test.js` "FRAMED tabs really carry the first-survey framing";
+  `tests/components/g5FirstSurveyCopy.test.js` (1); `tests/components/g5FirstSurveyPdfTwins.test.js` (1). NOT RUN, expected
+  red: `tests/build/vendorPdfLazy.test.js` (its scan for an importer of HelpPopover).
+- LEFT UNDRAWN, pinned by a register or a test (named to the chair): `compendium/HelpPopover.jsx` and
+  `src/styles/helpInPlace.css`, `guidance/SurveyorGlossary.jsx`, `primitives/InfoPill.jsx` and the `help` of
+  `new/Primitives.jsx` (no caller), `copy/sectionHelp.js` (`SYSTEMS_HEALTH_VINTAGE` still read by a PDF), the flag
+  `compendiumInlineHelp`, the `.lk-pill` rules of `src/styles/organicDevices.css`, the samples' unread `pill` props.
+- OTHER "?" FOUND, LEFT: `settlements/LivingWorldGates.jsx:365` and `map/WorldMapToolbar.jsx:547` (both behind the Realm's
+  door). A verb's hover hint (`organic/Devices.jsx` `placeHint`) is no "?": listed, left. Words elsewhere pointing at a "?":
+  none found in the Guide, About or the copy file.
+- RE-AIMED BY THE SEAT to the marks' absence, every other assertion kept, no stored file re-recorded:
+  `tests/ui/organicInfoPill.test.jsx` (10: OLD the "?" device's behaviour; NEW Devices exports no `InfoPill`, a head handed
+  `pill` draws no mark, words, tooltip or focus stop); `tests/ui/organicDevices.test.jsx` (2); `sectionHeadsDoNotFold` (2);
+  `foundationsLook` (2); `relationshipsLookMount` (3): OLD `.lk-pill` in the head; NEW the heading alone.
+  `tests/components/createBasicCensus.test.jsx` (3 desk: OLD 36 and 42 rows, six "Help:" marks; NEW 30 and 36, the stored
+  list less its six "?" rows; no mark); `doorsCuresSectionHelp` (1), `institutionProvenanceBadges` (1), `servicesTabHeader`
+  (1), `tests/ui/tabs.smoke.test.js` (1): OLD the head's pill and its line; NEW none.
+  `tests/components/draftActionsInTheBox.test.jsx` (2), `tests/ui/dossierRailLive.test.jsx` (2),
+  `tests/ui/editModeVerbsInTheBox.test.jsx` (1): OLD every explanation behind its line's "?"; NEW only the HELD ones, the
+  rest absent from the page. `e2e/notes-in-place.spec.js` (4: OLD a note unfolded; NEW no "?" and no note, Library and form).
+- RUN BY NAME: the 14 re-aimed unit files and notesInPlace, lookSiteLibraryList, surveyorGlossary, helpPopoverName: green but
+  five RED ON THE BASE TOO (createBasicCensus 4 phone; editModeVerbsInTheBox the host case). The browser spec 4 of 4 green.
+  RED ON THE BASE TOO among the "?" readers (24 cases, the same in a scratch worktree of `9baf923a`): layerBoundaries,
+  createAdvancedCensus (2), createFormFrame (7), phoneChromeFloor.census (2), organicSamples, economyReadModelCoverage EXACT
+  SET, dossierWordsHold, lookPatternGuard (2), neighbourMirrorLine, peopleRollProves; under `tests/security`,
+  playerFilesAtRest (f), red on the base and sent to the chair.
+- NOT RE-AIMED, NOT RUN (browser specs that read a "?"): blot-each, box-action-lines, change-settings-line, draft-actions-box,
+  draft-share-line, phone-horizontal-overflow, phone-reads-pages, phone-reads, pinned-footer.
+- OWED: `tests/design/deepCraftKillList.test.js` boxShadow reads 47 against its ceiling 48 since N4 (a figure to lower in a
+  commit of its own; count it again after the dead files are ruled).
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; merge the combined copy's tip the chair names; (2) take the
+  chair's rulings on HELD and on the red guards above and build them; (3) re-aim the nine browser specs to the marks' absence
+  (scratch config, one file at a time); (4) remove what is left undrawn where the chair says, lower the boxShadow ceiling;
+  (5) see N6 in a browser at 1440 and 820; (6) the units (7), (5), (4), (6) as the section below writes them; (7) MONEY,
+  unit (8), LAST, each sent to the chair (old place, new place, words) before it is pushed as done.
 
 ## POP-UPS 3 CLOSES AT ITS LINE AFTER N2 AND N3 (written 04:27 UTC on 2026-12-21)
 

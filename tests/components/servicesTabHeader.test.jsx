@@ -52,8 +52,13 @@ describe('ServicesTab — the header strip', () => {
   it('carries the page\'s ? pill and no count line (X-38/X-42, the owner 2026-11-02), and the absence once', async () => {
     const { container } = await renderServices();
     // The strip's only furniture is the ? pill; the "N services across M categories" line is gone.
-    expect(container.querySelector('.lk-pill')).toBeTruthy(); // the kit's pill (T-19: re-aimed at the switch from the old pill's test id)
-    expect(container.textContent).not.toContain('services across'); // anchored: the pill is asserted present on this container one line above
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the strip carries no "?" pill, no tip and no tooltip; the count line stays gone.
+    expect(container.querySelector('.lk-pill')).toBeNull();
+    expect(container.querySelector('.lk-pill__tip')).toBeNull();
+    expect(container.querySelector('[role="tooltip"]')).toBeNull();
+    expect(container.querySelector('[aria-label="What this shows"]')).toBeNull();
+    expect(container.textContent).toContain('Not available for a town:');
+    expect(container.textContent).not.toContain('services across'); // anchored: the strip's own line is asserted present on this container one line above
 
     // RS-15..RS-17 (chair rulings 2026-10-30): the strip is ONE line and an absence is
     // said ONCE. A town expects food, healing, goods, information and lodging; this one
