@@ -39,6 +39,25 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
   says SHARING.updateFailed (was SHARE_SETTINGS.saveFailed, untrue). The dialog (ShareToGallery.jsx, not live) draws no
   status line, so no out-of-date words. Case ADDED in tests/hooks/galleryShareClosingEye.test.jsx, red first; plant red.
   The 32 files naming the hook or the dialog: only LIFT 1's listed base reds.
+### THE OWNER'S ORDERS of about 20:55 UTC (through the chair), on the Rumours tab's picture
+- O1 ("Remember there are no collapsible in the dossier."): 62d73a645e no fold on the Rumours tab; each DM truth open under its
+  rumour (the town's and the realm's), "DM truth" a quiet label, never a toggle (organicWarFaith.css: the fold's head and body
+  types for the label and body). tests/components/rumorsTabNoFold.test.jsx NEW: red (14 folds), green. ab590b6ddf RE-AIMED:
+  tests/components/rumorsTabFaces.test.jsx (summary 'DM truth' and details' text -> the quiet label and the open body);
+  tests/ui/rumorsLookMount.test.jsx (details.lk-fold counts, twice -> the quiet label's counts).
+- O2 ("Also remove the hide section in the picture. Each hide button should be the eye outline."): 1031121957 the hiding
+  section gone; each liftable rumour carries one eye in its own entry, the kit's eye mark (src/components/new/tabs/RumourEye.jsx;
+  MARK_DRAWN exported from editKit/PartMarks.jsx), in Edit, not at a phone's width, the lift's one press; RumorsTab.jsx keeps
+  one kit line. tests/ui/rumourEyeInEntry.test.jsx NEW: red, green. d907f99a62 RE-AIMED tests/ui/rumorsTabLiftEye.test.jsx (row
+  with state words -> the eye in the entry, no state words); the walker's verdict for the gone list site taken out.
+  11e54ebdd2 HELD for READER 2: G-T1 arm (3) in tests/security/editTabsRumors.test.jsx (the section's strip -> each eye's).
+  FOR STRIKING: the old state words ("Hidden from readers, by default" / "Shown, by you") are no longer drawn on the tab.
+- O3 ("The player view shows only the rumor not the truth. Ever"): HEAD tests/security/rumoursReaderNoTruth.test.jsx ADDED,
+  HELD for READER 2: green on today's code (no cure owed); plants (a truth field in a stamp row; TownRumorCard on a reader's
+  face) red by name, taken out.
+- dossierWordsHold ALONE (19:5x UTC, about 17 minutes): 1 of 3 red, the stored record's case (red on the base too; its rumours
+  rows were already off the record there, and U moves them by the mark's words); 2 green. Not re-recorded.
+- personRenameAiCopyServerBar on the base copy: the same 2 red. Not this lane's.
 ### L1e (READER 3)
 - 4edd3515a7 HELD for READER 3: before each write of the overrides on the lift's three paths (RumorsTab eye via
   useRumorLiftPress, MakerSharing :: pickHideAll, useGalleryShareControls :: handleCurateDone) the row is read as it stands
@@ -301,5 +320,7 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE. NEXT: personRenameAiCopyServerBar on the base copy, dossierWordsHold alone, then one line with the tip. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE; O1, O2, O3 DONE. NEXT: the owner's pictures (phone 390 first: the maker's tab with rumours, one lifted; the
+   reader's tab with one lifted), then L1e2, then L1f (five writers: useGalleryShareControls handleMode and handleRefreshSnapshot,
+   ShareToGallery's publish, settlementRenameHelpers:389, settlementSliceHelpers:650; read-then-write is NOT ATOMIC, a limit). (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
