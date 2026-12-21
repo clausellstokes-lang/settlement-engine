@@ -1724,3 +1724,50 @@ otherwise.
     measured once, on the merged copy.
   - 8. THE READING RUNS stand in files of the chair's (every row with its page, its old and new words and its reason).
     Rulings made on them so far bind every later writer. No row is built before the owner has had the sheet to strike.
+- **AB-14 THE ALLOWANCE RESET; ONE BASE FOR THE NEW WORDS; THE SECOND LIST OF MENDING; THE READERS' RULINGS** (written
+  23:19 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-13. About 23:02 UTC: "I've reset the weekly usage". Nothing had paused; from that
+    minute the table of AB-13 point 1 (which model and how much effort for each kind of work) is in use. About 23:05
+    and 23:06 UTC two questions, answered: how everyday people will meet the site, and how many lines of code it is.
+  - 2. SEATS SINCE AB-13. SEATED: RUMOURS EDIT 2, FIX 4 (its base is `0fd236225357ec360a9b975ad17a3374185b0711`, the
+    hand-over in neutral words) and READER 4 at 22:59 UTC; MEND 2 at 23:06 UTC; FOLDS 2 at 23:09 UTC. CLOSED: FOLDS 1
+    at `1913b976b695df84127b833a4d46baa1452d7812`: F1 to F5 and two of the pins' three pieces built. SEATED WITH THIS
+    ENTRY: BASE 1 (`seats/SEAT-BASE-1.txt`).
+  - 3. ONE BASE FOR THE NEW WORDS (BASE 1, `lane/words-base-2026-12-21`). The rows of the second pass speak of pages
+    as they stand when all the finished lanes are together, and no one lane holds them. So one seat lays nineteen
+    finished lanes on the combined copy as it stood at Join 27, on a branch of its own, and keeps it as the open lanes
+    close. IT IS NOT A JOIN: `lane/fifth-join-2026-12-13` is not touched, and no builder waits for it but the word
+    builders. When the owner says that joining may begin, this branch is the ground of the one merge that is left.
+    Tried first as scratch objects: three source files and twelve test files clash, each settled in the seat page.
+  - 4. MEND 2 (`seats/SEAT-MEND-2.txt`, `lane/mend-two-2026-12-21`, cut from the makers' lane): the site is made to do
+    what its words say, second list. A sample leaves nothing behind for the next settlement, and "exact" is exact; a
+    frozen settlement can be exported for the months the site promises; the free first narration is not refused by the
+    page; the narration's price shown is the price charged; no "Narrate" press on a phone; the two dice of a section
+    stand only while a settlement is not saved; "Canonize" leaves the Library's Select bar behind the switch that
+    already hides it on the page; one line on the Sharing page where a maker allows importing, off until turned on;
+    one length for a password, eight, on every road; an export file with custom content; the Compendium's five empty
+    search names; a person's public name is seen and changed in Account, Profile; the print's cover. Seven of its
+    units are HELD for a second reader.
+  - 5. THE READERS' RULINGS. (a) READER 4 read LIFT 3's H1: what the order asked for holds. Four more cures of the
+    same kind are ordered as H4, HELD, before H2 and H3: a showing goes no further than the person or the name it was
+    made for, and a write that failed leaves nothing shown. (b) READER 1's sweep: `232` takes in three small cuts in
+    the public lists' own reads. (c) NAMED RE-AIM, under the owner's signing of 19:28:49 UTC on 2026-12-20: with `232`
+    the exact list of `tests/security/hostedDefaultGrants.pglite.test.js`, for the chain to 212, gains two rows, in a
+    commit of its own, checked by the chair on the built chain before it was allowed. (d) FIX 4's (10): the shared
+    copy keeps a crisis's parts back with the plot hooks, page and server; migration 233, HELD READER 1.
+  - 6. MIGRATIONS, none applied: 226 to 232 as in AB-13 point 5, and 233 on the fixing lane. The next free number is
+    234.
+  - 7. THE SECOND PASS, WHERE IT STANDS. Eight of the seventeen open groups are read (the home page and the Hall;
+    Forge; a settlement's page in three parts; sharing and what a reader sees; the pages that change a settlement; the
+    Gallery) and are being checked by a second hand each; the parts behind closed doors are read and being checked;
+    every claim of the long pages has been held against the site itself, some of them by making settlements and
+    counting. The chair judges each list when its checker has ended, sends the owner the sheet, old beside new, and
+    only then is a row built.
+  - 8. RULINGS THAT BIND EVERY LATER WRITER, beside AB-13: a hidden person, institution, power, past event or tension
+    keeps its NAME on a reader's page; a hidden tie or conflict leaves whole; a private link while the settlement is
+    Public opens the one page of a settlement that is not there (the owner's words of 2026-12-20, 05:44 UTC) and works
+    again when the maker goes back to it; importing is only of "a settlement whose maker allows it"; one bought
+    dossier is the PDF alone; the campaign's context goes with every narration while it stands in its field, and the
+    page will say so; no long page teaches what opens with the Realm.
+  - 9. FOR THE JOIN, beside AB-11 point 8 and AB-13 point 7: the register's count of ANYONE rows is sixty on the
+    merged copy (the fixing lane alone reads one lower).
