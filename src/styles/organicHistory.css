@@ -35,6 +35,12 @@
   .lk-history-page .lk-history-annal .lk-entry__key { padding-top: 0.12rem; }
   .lk-history-page .lk-history-era { display: block; margin-left: 0; }
 }
+/* CENSUS 3, the floors (rows i-18, i-21, i-25): at a phone's width the era word and the strip's points stand at the page's
+   14 px line (--lk-t4, 14.03 px at 390); from 640 --lk-t5 is 14 already. */
+@media (max-width: 39.99rem) {
+  .lk-history-page .lk-history-era,
+  .lk-history-page .lk-history-strip .lk-timeline__tick { font-size: var(--lk-t4); }
+}
 
 /* An event with lasting effects: its lead and sentence are the small fold's line; the fold's mark stands at the lead's
    end, drawn here, never printed; the fold's own rule is the entry's. */
