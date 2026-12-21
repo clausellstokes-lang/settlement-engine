@@ -174,8 +174,35 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - THE 84 FILES of WIRE-STATE's list were never written down by name; the pattern of the 1,342 is found again (the 73's, or generateSettlement), so its first 540 are run whole in part two.
 - (e) FOUND, a fault for readers and not a slow test: namesOfferedFor built every name the rules can make (one man in a city, base then tip): Greek 85,262 to 5,446,812 (0.06 to 7.0 s, 16 to 643 MB); Germanic 258,184 to 4,057,194 (0.2 to 5.5 s, 39 to 524 MB); South Asian 39,324 to 2,989,320; Steppe 73,620 to 896,067. Opening a person's page alone built it. The chair's order of 23:04 UTC: cure it, one name at a time from the maker.
 
+- oneWordNameTaken: BUILT 2b63fd31 (the chair's word): the pin takes Julia Laeva beside Claudia Corva; a third is a red.
+- THE NAME DIE (the chair's ruling of 23:04 UTC): BUILT, HELD for READER 4: bcea233c (src and its own case, tests/generators/people/nameDie.test.js); b6cc88e7 the four tests that read the pool, every expectation kept.
+  - A press makes ONE name by makeName, keyed by the birth, the person and the press (nameMaker.js drawOfferedName; typedWords.js drawPoolName); refused where the opening has shown it or a person bears it; tried again up to NAME_TRIES, 200, then "Nothing else fits here.". No list of whole names is built or held.
+  - THE CHECK (nameIsOffered, isPoolName) runs the same rules that built the list, over only the parts that stand in the name asked about. Proved: on pools cut to be listed, every culture, both sexes and none, five standings; near misses of seven shapes; planted twice (a check that takes a part; a check that reads the name's start alone): both red. On the whole pools 3,000 names of the old list a culture: none refused.
+  - No path that serves a share reads this check, on this lane or on the lift, rumours or limits lanes (searched): it is held all the same.
+  - AT THE JOIN: the lift, rumours and limits lanes still hold namePoolOf in addPerson.js, personAttribute.js and TownPersonPage.jsx: this lane's side stands.
+  - A mixed town's new person: the culture is drawn by the key first, then the name.
+  - THE MEASURE, one man in a city; base and tip built the whole list for one press or one check, cured is the mean of 300:
+
+| culture | base, list | tip, list | cured, first press ms | press ms | check ms |
+|---|---|---|---|---|---|
+| Germanic | 220 ms, 39 MB | 5451 ms, 524 MB | 4.4 | 0.35 | 0.21 |
+| Norse | 11 ms, 7 MB | 208 ms, 27 MB | 1.5 | 0.50 | 0.35 |
+| Celtic | 13 ms, 9 MB | 212 ms, 32 MB | 0.3 | 0.16 | 0.10 |
+| Slavic | 3 ms, 6 MB | 3 ms, 8 MB | 0.5 | 0.04 | 0.03 |
+| Greek | 63 ms, 16 MB | 7018 ms, 643 MB | 0.5 | 0.09 | 0.08 |
+| Latin | 49 ms, 7 MB | 1061 ms, 24 MB | 1.4 | 0.10 | 0.06 |
+| Arabic | 70 ms, 9 MB | 1222 ms, 47 MB | 3.6 | 0.59 | 0.47 |
+| South Asian | 22 ms, 11 MB | 3174 ms, 351 MB | 0.9 | 0.49 | 0.04 |
+| Steppe | 51 ms, 16 MB | 881 ms, 108 MB | 0.7 | 0.36 | 0.05 |
+| Mesoamerican | 1 ms, 6 MB | 2 ms, 7 MB | 0.9 | 0.05 | 0.01 |
+| East Asian | 5 ms, 6 MB | 98 ms, 23 MB | 0.1 | 0.04 | 0.03 |
+| mixed, no gender | not run | not run | 0.9 | 0.27 | 0.70 |
+
+  - IN A BROWSER (Chromium, a production build, 820 by 1180, the processor slowed six times, eight presses each, 0.9 s apart), a new person's name: WRITTEN in 15 to 51 ms Greek, 26 to 45 Germanic, 22 to 43 South Asian, 29 to 79 mixed; PAINTED in 156 to 409 ms, the rest of it the page's own ink blots and layout (profiled; no name code among the first sixteen costs). Before the cure the Greek town's presses did not finish in the 60 to 100 seconds the run was given. A phone was not tried: at its width a town is not changed.
+- CHOICES NOT BUILT: the blots' redraw at each press (0.1 to 0.3 s at a slowed processor) is the page's own and not of this order.
+
 ## RESUME PLAN
 
 1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (c), (d), (f), (g2) are done (above).
-2. NEXT, in the chair's order of 23:04 UTC: (g) part two; then the name die (message of 23:04 UTC, its four conditions: one name at a time from makeName keyed by birth and press, none shown twice in one opening; the check proved equal to the old list on small pools; the commit whose check decides what a share shows alone and HELD, its sha to the chair for READER 4; the measures in STATE with one browser try at a processor slowed six times); then the three towns' names old beside new and the one line that the list is done.
+2. DONE: the name die (above), HELD for READER 4. NEXT: (g) part two, the first 540 of the 1,342 files (LC_ALL=C sort of the 73's pattern or generateSettlement) less the named ones, 502 files, tip against edfe8a0b; nameParts alone (about 8 minutes); then the one line to the chair: the list is done, the tip, three towns' names old beside new (seeds owner-celtic-1, owner-greek-1, owner-arabic-1, town, the census's dials).
 3. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
