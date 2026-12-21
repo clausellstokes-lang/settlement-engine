@@ -92,10 +92,7 @@ const EXEMPT = Object.freeze({
     count: 1,
     reason: 'a full-height drawer (top 0 to bottom 0) over its own scrim (z 90/100); a modal layer covers the footer by design',
   },
-  'src/components/founders/ChairDrawer.jsx': {
-    count: 1,
-    reason: 'a full-height drawer (top 0 to bottom 0, z 1000) over its own scrim; a modal layer covers the footer by design',
-  },
+  // src/components/founders/ChairDrawer.jsx LEFT (POP-UPS 9, MONEY $2): the founder's plate unfolds in the Hall's flow, fixed nowhere.
   'src/components/dev/DevFlagPanel.jsx': {
     count: 1,
     reason: 'DEV-build only (App.jsx gates it on import.meta.env.DEV); never ships to production',
