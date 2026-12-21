@@ -71,9 +71,9 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent;
-    expect(text).toContain('AI writes the narration. You can remove it at any time.');
+    expect(text).toContain('AI writes the narration from the settlement’s dossier. You can remove it at any time.');
     expect(text).toContain('The Surveyor answers from the settlement’s own facts.');
-    expect(text).toContain('The AI writes from the settlement’s own dossier.');
+    expect(text).not.toContain('The AI writes from the settlement’s own dossier.'); // cut by the words pass of 2026-12-21; the band's other lines are asserted present beside it
     expect(text).not.toContain('proposes');  // anchored: the band's three lines are asserted present just above
     // Links to the op registry as the proof surface.
     const opLink = [...container.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/compendium?tab=operations');
@@ -102,7 +102,7 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const close = container.querySelector('#examine-it').textContent.replace(/\s+/g, ' ');
-    expect(close).toContain('send what you were looking at through Feedback & support');
+    expect(close).toContain('send what you were looking at through Support, or email support');
     expect(close).not.toMatch(/\bseed\b/i);  // anchored: the decided words are asserted present in the same text just above
   });
 

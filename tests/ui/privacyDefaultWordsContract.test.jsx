@@ -23,7 +23,7 @@ describe('the Data section states each default as the switch holds it (P9)', () 
   test('research is off when untouched, and no line says it is on by default', () => {
     expect(getConsent().research).toBe(false);
     const { container } = render(<PrivacySettings bare />);
-    const research = screen.getByRole('switch', { name: /Generator research/i });
+    const research = screen.getByRole('switch', { name: /Forge research/i });
     expect(research.getAttribute('aria-checked')).toBe('false');
     // anchored: the section rendered (its research switch was found above).
     expect(container.textContent).not.toMatch(/research is on by default/i);
@@ -34,7 +34,7 @@ describe('the Data section states each default as the switch holds it (P9)', () 
   test('the research row and the lead say off by default', () => {
     const { container } = render(<PrivacySettings bare />);
     // P6 and P11 (ruled by message): the lead and the row still say off by default.
-    expect(container.textContent).toMatch(/Research is pseudonymous and off until you turn it on; turn it off at\s+any time\./);
+    expect(container.textContent).toMatch(/Research is pseudonymous and off until you turn it on\. You can turn it\s+off at any time\./);
     expect(container.textContent).toMatch(/It is off until you turn it on\./);
   });
 });

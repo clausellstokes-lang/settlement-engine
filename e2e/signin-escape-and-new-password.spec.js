@@ -172,7 +172,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     await expect(d.locator('#auth-modal-title'), 'the pop-up in sign in').toHaveText('Sign in');
     await expect(d.locator('input[type=email]').first()).toBeVisible();
     await expect(page.locator('main #sf-hero-title'), 'over the landing').toHaveCount(1);
-    await expect(page.getByText('Working...', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('Setting password…', { exact: false })).toHaveCount(0);
     await page.waitForTimeout(1200);
     expect(new URL(page.url()).pathname, 'the sign-in stays (no person to redirect)').toBe('/signin');
     // What is sent to set the password, equal to today's (pinned at the base); the sign-out the site's own.
@@ -190,7 +190,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     await page.waitForTimeout(2500);
     expect(new URL(page.url()).pathname).toBe('/set-new-password');
     await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeEnabled();
-    await expect(page.getByText('Working...', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('Setting password…', { exact: false })).toHaveCount(0);
   });
 
   test('the sign-in reached any other way prints no such line', async ({ page }) => {

@@ -83,15 +83,15 @@ describe('AR6: the auto-reload settings that did not load', () => {
     autoReload.status.mockResolvedValue({ thisMonthSpentCents: 0, openAttempt: null });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
     expect(await screen.findByText('Your auto-reload settings did not load. Reload the page.')).toBeTruthy();
-    expect(screen.queryByLabelText('Enable auto-reload')).toBeNull();
-    expect(screen.queryByText('Loading…')).toBeNull();
+    expect(screen.queryByLabelText('Reload credits automatically')).toBeNull();
+    expect(screen.queryByText('Loading auto-reload…')).toBeNull();
   });
 
   test('a load that answers shows the form, not the line', async () => {
     autoReload.settings.mockResolvedValue({ enabled: false, thresholdCredits: 5, targetCredits: 25, monthlyCapCents: 4000, exists: true });
     autoReload.status.mockResolvedValue({ thisMonthSpentCents: 0, openAttempt: null });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByLabelText('Enable auto-reload')).toBeTruthy();
+    expect(await screen.findByLabelText('Reload credits automatically')).toBeTruthy();
     expect(screen.queryByText(/did not load/)).toBeNull();
   });
 });

@@ -121,15 +121,6 @@ export default function FounderTile() {
         borderBottom: `1px solid rgba(201,162,76,0.20)`,
         textAlign: 'center',
       }}>
-        <div style={{
-          display: 'inline-block',
-          padding: '3px 10px',
-          background: GOLD_WASH,
-          color: GOLD_500, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
-          letterSpacing: '0.12em', textTransform: 'uppercase',
-        }}>
-          The Hall should know your name
-        </div>
         <h2 style={{
           margin: `${SP.sm}px 0 0`, fontFamily: serif_, fontWeight: 600,
           fontSize: FS['22'], color: GOLD_500, letterSpacing: '-0.005em',
@@ -139,7 +130,7 @@ export default function FounderTile() {
         {typeof seatsRemaining === 'number' && (
           <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
             <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#C8B098'], fontStyle: 'italic' }}>
-              {chairsHeld} of {FOUNDER_SEAT_CAP} chairs held
+              {chairsHeld} of {FOUNDER_SEAT_CAP} chairs held.
             </div>
             {/* P7 — the accessible live count PLUS a thin filled meter
                 (aria-hidden), matching the PricingPage founder card's two-channel

@@ -121,23 +121,23 @@ export default function AccountAutoReloadPanel({ auth }) {
           Your auto-reload settings did not load. Reload the page.
         </div>
       ) : form === null ? (
-        <div style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>Loading…</div>
+        <div style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>Loading auto-reload…</div>
       ) : (
         <div>
           <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
             When your balance falls below the threshold, it is topped up to your target and your saved
-            card is charged. Off by default. To save or change a card, buy a credit pack with
+            card is charged. To save or change a card, buy a credit pack with
             &ldquo;Save my card&rdquo; checked.
           </p>
 
           <Row
-            label={<>Enable auto-reload{!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}</>}
+            label={<>Reload credits automatically{!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}</>}
             htmlFor="ar-enabled"
           >
             <input
               id="ar-enabled"
               type="checkbox"
-              aria-label="Enable auto-reload"
+              aria-label="Reload credits automatically"
               checked={form.enabled}
               disabled={!purchasesAreOpen && !form.enabled && !storedEnabled}
               onChange={(e) => patch('enabled', e.target.checked)}

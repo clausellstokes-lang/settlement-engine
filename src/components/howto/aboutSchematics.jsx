@@ -26,8 +26,8 @@ const DISC = swatch['#FFFDF8'];
  *  @enforced-by tests/ui/aboutSchematicsFloor.test.jsx */
 export const TEXT_FLOOR = 14;
 
-const LOOP_LABEL = 'The loop: your conditions forge the dossier, the dossier draws the maps, AI writes the narration from the dossier, and play sets the next conditions.';
-const TICK_LABEL = 'One step: your conditions go in, and the same start always forges the same settlement.';
+const LOOP_LABEL = 'The loop';
+const TICK_LABEL = 'One step';
 
 /** THE PHONE'S OWN PROPORTIONS (CURES LOOK 4, unit (j); the chair's order of 13:31 UTC on 2026-12-16): at a phone (600 px and
  *  under, styles/aboutPage.css) each schematic is drawn with the same pieces stacked from top to bottom on a viewBox this wide,

@@ -109,7 +109,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
 
       {/* EXPECTATION HONESTY — stated before the control, never after it. */}
       <div className="sg-prose">
-        <p>A letter may not be answered with a chair.</p>
+        <p>Not every letter is answered with a chair.</p>
       </div>
 
       {sent ? (

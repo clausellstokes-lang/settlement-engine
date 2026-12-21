@@ -1,7 +1,7 @@
 Legal
-Privacy Policy
+Privacy policy
 What SettlementForge collects, what it never collects, and how you stay in control.
-v2 · under review. This page is a working draft written from how the product actually behaves. It is not yet reviewed legal text. Last updated 2026-08-02.
+Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.
 What we collect
 We keep data collection deliberately small and honest:
 Account data: if you register, your email address and account settings; the names and picture you enter or your sign-in provider passes on; a public author name, shown on what you share; and an account number. Recovery answers are stored so you can regain access.

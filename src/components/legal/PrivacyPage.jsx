@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="Legal"
-      title="Privacy Policy"
+      title="Privacy policy"
       subtitle="What SettlementForge collects, what it never collects, and how you stay in control."
     >
       <LegalSection heading="What we collect" id="privacy-collect">

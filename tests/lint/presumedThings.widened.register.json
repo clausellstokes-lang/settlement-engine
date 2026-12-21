@@ -33,27 +33,28 @@
   "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
   "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink",
   "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten",
-  "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not."
+  "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
+  "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
    [
     "house: library",
     "family",
-    "Your account changed before deletion could start. Review the current library and try again.",
-    "d19c95ee49e1cc72"
+    "Your account changed before deletion could start. Review the current Library and try again.",
+    "6ad0a10ea16bc581"
    ],
    [
     "house: library",
     "family",
-    "They remain in your library. Try again.",
-    "b208fda8fb27ec99"
+    "They remain in your Library. Try again.",
+    "b89e357e99a21d6b"
    ],
    [
     "house: library",
     "family",
-    "Your account changed while deletion was running. Review the current library before trying again.",
-    "1bfc525b635aaef3"
+    "Your account changed while deletion was running. Review the current Library before trying again.",
+    "3043477adfefbc01"
    ]
   ],
   "src/components/CommandPalette.jsx": [
@@ -123,7 +124,19 @@
     "market",
     "after-base: words-2026-12",
     "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed",
-    "8275a63547c9e66d"
+    "16345c6df416a581"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "of settlements improve the forge. Your campaign text and notes are not collected. Research is pseudonymous and off until",
+    "57cac159f32da71f"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ",
+    "cbb6390a1936348d"
    ]
   ],
   "src/components/ShareToGallery.jsx": [
@@ -568,26 +581,26 @@
    [
     "watch",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "mill",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "temple",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "smith",
     "family",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "temple",
@@ -622,8 +635,8 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Your conditions and what came before go in; the same start always forges the same settlement.",
-    "ed8c30e5fa884228"
+    "Your conditions and what came before go in; the same start forges the same settlement.",
+    "1f315efab6173709"
    ],
    [
     "smith",
@@ -678,20 +691,6 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
-   ]
-  ],
-  "src/components/howto/aboutSchematics.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "The loop: your conditions forge the dossier, the dossier draws the maps, AI writes the narration from the dossier, and p",
-    "14dcc80028b14cc1"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "One step: your conditions go in, and the same start always forges the same settlement.",
-    "8c51d32881ea4977"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -28737,6 +28736,28 @@
     "after-base: r3-code-c",
     "Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained an",
     "d58d6c2b46cc28f7"
+   ]
+  ],
+  "src/components/about/CompareSection.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as they draw. Few tell you why a",
+    "29b27a438ace05a6"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
+    "37cfe0e2c6ba36f8"
+   ]
+  ],
+  "src/components/legal/LegalPage.jsx": [
+   [
+    "notary",
+    "after-base: site-legal-2026-12",
+    ", a draft not yet reviewed by a lawyer.",
+    "fe4a513c9b01a714"
    ]
   ]
  },

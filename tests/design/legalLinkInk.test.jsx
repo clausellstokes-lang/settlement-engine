@@ -25,13 +25,17 @@ const PAGES = [
   // same commit as the words (COMMON-WORDS-BUILD point 7). Before: Terms 5167421c…ce48,
   // Privacy 22b8bb90…d834. Terms re-pinned at the fourth join (JOINER 11, 2026-12-08) for ONE character, the chair's
   // apostrophe rule (one kind on the legal pages, the curly one): "within your plan's limits" -> "plan’s". Before: c2851136…ba53.
-  ['Terms', TermsPage, '18e0c1b46f904e5c47798b60c825a04ddcee18ebaac230385ed91192ccf9ba00'],
+  // Re-pinned (WORDS 3, group B, 2026-12-21) for the app's own words round the text, the h1 "Terms of service" and the
+  // note under the head (legal-terms.txt lines 2 and 4); no sentence of the legal text moved. Before: 18e0c1b4…ba00.
+  ['Terms', TermsPage, '643c8b90f63e6ee1c13cf2d0bdbf069b4b797f33ed7eef919a1096f973b59abd'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
   // (the chair's message of 04:05 UTC) and PLAIN REST 3's ("Export them during that window", N-119 point 4 (c)).
   // Before: bafdeb5d…cc45.
-  ['Privacy', PrivacyPage, 'e341d1c25cde11b8aa93af1447c698de98e940827bbfb66bb1683fdde9ebad69'],
+  // Re-pinned (WORDS 3, group B, 2026-12-21) for the h1 "Privacy policy" and the note under the head (legal-privacy.txt
+  // lines 2 and 4); no sentence of the legal text moved. Before: e341d1c2…ad69.
+  ['Privacy', PrivacyPage, '30744ac7b58e597b0c14493b299ca1d8a3030d0793aed2d8f3b058b0ca028675'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

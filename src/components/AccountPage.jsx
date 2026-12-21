@@ -261,7 +261,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'Your changes could not be saved. Try again.');
+      setProfileError(e.message || 'That name could not be saved. Try again.');
     } finally {
       setProfileSaving(false);
     }
@@ -273,7 +273,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     try {
       await startCustomerPortal();
     } catch (e) {
-      setPurchaseError(e.message || 'The billing page did not open. Try again, or write to Customer Support.');
+      setPurchaseError(e.message || 'The billing page did not open. Try again, or write to Support.');
       setPortalBusy(false);
     }
   };
@@ -306,7 +306,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     const ids = (savedSettlements || []).map(s => s.id);
     const hydration = captureSavedSettlementsHydration(useStore.getState(), auth.user?.id);
     if (!hydration) {
-      throw new Error('Your account changed before deletion could start. Review the current library and try again.');
+      throw new Error('Your account changed before deletion could start. Review the current Library and try again.');
     }
     if (typeof withSettlementDeletionLock !== 'function') {
       throw new Error('Settlement deletion is temporarily unavailable. Reload and try again.');
@@ -367,12 +367,12 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       }
       throw new Error(
         `${failedIds.length} of ${ids.length} settlements could not be deleted. `
-        + 'They remain in your library. Try again.'
+        + 'They remain in your Library. Try again.'
       );
     });
     if (result?.ok === false) {
       if (result.reason === 'auth_session_changed') {
-        throw new Error('Your account changed while deletion was running. Review the current library before trying again.');
+        throw new Error('Your account changed while deletion was running. Review the current Library before trying again.');
       }
       const paused = result.reason === 'advance_paused';
       throw new Error(paused
