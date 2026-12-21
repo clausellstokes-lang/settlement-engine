@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 14:56 UTC by TIES 3 (the times above this line before 14:00 are as written then).
+Written 2026-12-21 15:43 UTC by TIES 3.
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -36,6 +36,13 @@ Written 2026-12-21 14:56 UTC by TIES 3 (the times above this line before 14:00 a
 - MINE, still owed: poolDominance.walker (top5 of mentor_legacy, mutual_leverage, old_debt, wary_alliance over
   their ceilings: asked of the chair; the nine new rows banked eb772bf5); bar3People2Rows
   r2s-mass_migration-thorp-2 (NOT FOUND, asked).
+
+- (c) THE 23 STORED-TOWN FILES (TIES 1's list), run by name on the base b81a15f60 and at 862def62's parent:
+  all 23 files are red on the base too (59 cases on the base, 60 at the tip). Named apart by case name:
+  58 cases red on both (the base's own; not re-aimed). Only at the tip: generationForkCensus A6 (re-aimed,
+  862def62, green); goalSentencesOnceInTown "(p) thorp" (eight goal holdings of hxd-thorp-3, -23, -41 moved
+  from the stored reference d3937c3f8 because the ties they name moved: a stored reference, NOT recorded again
+  on this lane; left for the one re-record). Only at the base: mergeLadderHeldKeys A3 (green at the tip).
 
 ## NOT FOUND
 - bar3People2Rows r2s-mass_migration-thorp-2 (one debt, the pair exchanged by the second card's secret): no
@@ -81,6 +88,9 @@ Written 2026-12-21 14:56 UTC by TIES 3 (the times above this line before 14:00 a
   tailTies2Batch1 153ed4b0: T3 r2r-hamlet-9 to -10 (a threat and an alliance), r2r-thorp-13 to -8 (the calm line).
   reflexiveSlot 7644c472: dp-city-42 to dp-city-2 (the bound tie).
   scripts/census/pool-dominance.register.json eb772bf5: nine new rows by --bank-new; no ceiling moved.
+  generationForkCensus 862def62: FNV_EXTERNAL_CALLS 54 to 110 with the register's fnv1a32External (+15 the
+  widening's keyed choice, measured; +41 PLAUSIBLY the cap's re-picks); the observed site npcData.js:1686 to 1687
+  (a pure line move).
 
 ## CHOICES NOT BUILT
 - a tenth kind, a courtship: not ordered, not built.
@@ -88,11 +98,10 @@ Written 2026-12-21 14:56 UTC by TIES 3 (the times above this line before 14:00 a
 
 ## RESUME PLAN
 1. K5 to K9 and the security case: DONE. K8, K9 HELD for the chair's second reader.
-2. Witness re-aims: DONE but two asked of the chair (STATE, RED, MINE): the four ceilings; thorp-2.
-3. NOW (c): the 23 stored-town files (TIES 1's STATE at 76cb48c0, STORED REFERENCE TOWNS) run by name on
-   b81a15f60 (a scratch copy by git archive, node_modules linked) and at the tip; the lane's reds named apart from
-   the base's; re-aims by name where a pin (not a stored town) moved. Stored towns are NOT recorded again.
-4. U9 stays withheld.
+2. Witness re-aims: DONE. Two asked of the chair (RED, MINE): the four pool ceilings; thorp-2 (NOT FOUND).
+   On the chair's word: the ceilings by hand in a commit of the register alone; thorp-2 re-aimed as ruled.
+3. (c): DONE (see RED AND WHY): one re-aim (A6); one stored reference left for the one re-record.
+4. U9 stays withheld. Nothing else is owed on this lane.
 5. A scratch dump harness (never committed): tests/_ties3scratch/, seeds in TIES3_SEEDS, out in TIES3_OUT.
 6. To drop a kind: take its key out of TIE_WIDENS, or revert its commit. Tests by name through
    sh scripts/gate-tail.sh; push by git push origin HEAD:refs/heads/lane/ties-2026-12-21; no pull request.
