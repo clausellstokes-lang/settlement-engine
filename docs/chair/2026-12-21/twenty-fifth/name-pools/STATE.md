@@ -15,7 +15,9 @@ THE OWNER (about 05:55 UTC, 2026-12-21): "Expand every name pool to quadruple I 
 - 425ff625 to 0c799536: the extended round (to 07:50 by the second chair): Norse, Celtic, Latin, South Asian, Slavic, Steppe, East Asian, Greek and Nahua lists pushed as each came whole or at a checkpoint.
 - c347628a and the next: the extended round closed at about 07:25 UTC, every seat stopped; this STATE current; the tip is in the closing report to the chair.
 - 79ca1917: NAME POOLS 1's close.
-- NAME POOLS 2, step (a): the chair's rulings of 13:49 UTC marked in every file, row by row, ADMITTED or HELD OUT; counts brought up to date below.
+- aa964d2c: NAME POOLS 2, step (a): the chair's rulings of 13:49 UTC marked in every file, row by row, ADMITTED or HELD OUT; counts brought up to date below.
+- e1c20164 to 89ee7c89: step (b), a commit a people: Slavic, Arabic, Greek, South Asian, Steppe, Norse, Latin, Mesoamerican, Celtic, East Asian.
+- this commit: step (c), SHEET.md for the owner (one block a people, one line a list: today, now, four times, twelve new names evenly through the file).
 
 ## One line a people: names in hand against four times, list by list, and the kind of source
 
@@ -214,5 +216,5 @@ THE ORDER CHANGED (the first chair, by the second chair, 06:12 UTC): THE HALVES 
 6. (d) men: whole everywhere.
 7. (e) row pools short: Slavic SEAT_PREFIXES 23/60 (short, record read), Norse BYNAMES 142/160 and BYNAMES_WOMEN 141/156 (short: what is left is defects, insults, kings' or beard bynames; Lind 1920-21 not opened), Nahua HIGH_BORN.female 50/52 (SHORT, Chimalpahin read again), Arabic HOUSES, Greek NEVER_ALONE (SHORT: a pool of names borne by one famous person alone, which the method bars), South Asian WOMEN 223/252.
 8. (f) second sources for one-source rows: South Asian given names, East Asian men (121 East Asian rows done), Celtic surnames (178 of 264 done; 86 left, listed in the file).
-9. Then SHEET.md beside this file: one block a people, one line a list: name in plain words, today, new count, target, twelve new names evenly through the file. Then one line to the chair.
+9. DONE (SHEET.md pushed; regenerate it if a list grows): one block a people, one line a list: name in plain words, today, new count, target, twelve new names evenly through the file. Then one line to the chair.
 10. Push each people's file whole or at a checkpoint with this STATE, by `git push origin HEAD:refs/heads/lane/name-pools-2026-12-21`, hooks on, never forced, no pull request.
