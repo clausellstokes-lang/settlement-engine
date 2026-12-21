@@ -16,6 +16,8 @@ import { join } from 'node:path';
 import { useStore } from '../../src/store/index.js';
 import SiteNotices, { NoticeHead } from '../../src/components/SiteNotices.jsx';
 import CampaignSyncBanner from '../../src/components/CampaignSyncBanner.jsx';
+import SessionEvictedBanner from '../../src/components/SessionEvictedBanner.jsx';
+import { BANNER_SENTENCE } from './sessionEvictedBannerOneSentence.test.jsx';
 
 afterEach(() => {
   cleanup();
@@ -94,15 +96,30 @@ describe('the sync notice (S2)', () => {
   });
 });
 
+describe('the signed-out notice (S4)', () => {
+  it('is no layer over the page and no strip: no fixed place, no ground, no rule; its sentence whole', () => {
+    act(() => { useStore.setState((st) => { st.sessionEvicted = true; }); });
+    render(<SessionEvictedBanner />);
+    const line = screen.getByRole('alert');
+    expect((line.textContent || '').replace(/\s+/g, ' ')).toContain(BANNER_SENTENCE); // the words, letter for letter
+    for (const prop of ['position', 'top', 'left', 'right', 'zIndex', 'background', 'borderBottom', 'boxShadow']) {
+      expect(line.style[prop], prop).toBe('');
+    }
+    act(() => { useStore.setState((st) => { st.sessionEvicted = false; }); });
+  });
+});
+
 describe('the shell', () => {
   const read = (p) => readFileSync(join(process.cwd(), p), 'utf8');
-  it('mounts the sync and stale-deploy notices in the host, inside main, and nowhere else', () => {
+  it('mounts the signed-out, sync and stale-deploy notices in the host, inside main, and nowhere else', () => {
     const app = read('src/App.jsx');
     const main = app.slice(app.indexOf('<main id="main-content"'), app.indexOf('</main>'));
     expect(main.length).toBeGreaterThan(100); // presence control: main was found
     const host = main.slice(main.indexOf('<SiteNotices>'), main.indexOf('</SiteNotices>'));
     expect(host).toContain('<CampaignSyncBanner />');
     expect(host).toContain('<StaleDeployNotice />');
+    expect(host).toContain('<SessionEvictedBanner />');
+    expect(app.split('<SessionEvictedBanner').length - 1).toBe(1);
     expect(main.indexOf('<SiteNotices>')).toBeLessThan(main.indexOf('<FeatureErrorBoundary'));
     expect(app.split('<CampaignSyncBanner').length - 1).toBe(1);
     expect(app.split('<StaleDeployNotice').length - 1).toBe(1);

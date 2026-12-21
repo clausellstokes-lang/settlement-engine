@@ -611,7 +611,6 @@ export default function App() {
           until focused (.skip-link in index.css), it lets keyboard/SR users jump
           past the header/nav straight to <main id="main-content">. */}
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <Suspense fallback={null}><SessionEvictedBanner /></Suspense>
       <div
         // Painted clean views (home/settlements/gallery/compendium/pricing/account/
         // admin/howto/legal) get `.page-painted scrim-<profile>`: a flat-cream
@@ -790,7 +789,7 @@ export default function App() {
               resolved view; resetKeys={[view]} clears the error on navigation. */}
           {/* THE SITE'S NOTICES, LINES AT THE TOP OF THE MAIN COLUMN (POP-UPS 6, unit (7); components/SiteNotices.jsx): outside
               the route's boundary, so a page that failed still says them. */}
-          <SiteNotices><Suspense fallback={null}><CampaignSyncBanner /></Suspense><StaleDeployNotice /></SiteNotices>
+          <SiteNotices><Suspense fallback={null}><SessionEvictedBanner /><CampaignSyncBanner /></Suspense><StaleDeployNotice /></SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
             kind="react.render.route"
