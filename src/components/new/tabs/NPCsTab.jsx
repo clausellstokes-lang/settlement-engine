@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPeopleRoll.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { ClerksWord, Fold, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
+import { ClerksWord, Fold, Unfolded, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
 import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
@@ -96,6 +96,10 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode });
   const selfId = entityIdFor('npc', npc);
   const [open, setOpen] = useState(false);
+  // NO FOLDS 1, THE ONE PLACE THAT DECIDES (the chair's ruling on the owner's words of about 21:42 UTC on 2026-12-21): on a
+  // desk and a tablet every card stands open, no press; on a phone (the site's own phone rule) a card keeps its one-line
+  // entry that opens on a press. The same words on both.
+  const folds = useIsMobile();
   // X-20 (c): a link to this person opens the card fully and scrolls it to the top.
   const { ref: focusRef } = useEntityFocus(selfId, () => setOpen(true));
   // THE FOLD'S STATE, READ FROM THE PAGE: the kit's <details> toggles itself; its toggle (which does not bubble) is caught
@@ -161,7 +165,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   );
   return (
     <section ref={focusRef} id={anchor} className="lk-entry lk-people-person">
-      <Fold summary={summary} open={open}>
+      <PersonFold folds={folds} summary={summary} open={open}>
         <div className="lk-people-fold">
           {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
             <p className="lk-entry__line"><Verb onAction={() => focusEntity?.(String(npc.id))}>Inspect person</Verb></p>
@@ -209,7 +213,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
             <NpcLifecycleControls npc={npc} canAuthorNpc={canAuthorNpc} showEditor={c.authorEditMode} />
           )}
         </div>
-      </Fold>
+      </PersonFold>
     </section>
   );
 }
@@ -279,6 +283,11 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
 }
 
 export default React.memo(NPCsTab);
+import useIsMobile from '../../../hooks/useIsMobile.js'; // NO FOLDS 1: the site's own phone rule; at the end of the file
+/** A person's card: the kit's fold on a phone, the kit's fold opened elsewhere (NO FOLDS 1). */
+function PersonFold({ folds, summary, open, children }) {
+  return folds ? <Fold summary={summary} open={open}>{children}</Fold> : <Unfolded summary={summary}>{children}</Unfolded>;
+}
 import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 4: the plus and the adding pages' door; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves
