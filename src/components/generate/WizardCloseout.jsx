@@ -42,6 +42,11 @@ function humanize(v) {
 }
 
 // [configKey, label] for the five priority sliders (0–100, 50 = baseline).
+const ledBy = (names) => {
+  const low = names.map(n => n.toLowerCase());
+  return low.length > 2 ? `${low.slice(0, -1).join(', ')} and ${low[low.length - 1]}` : low.join(' and ');
+};
+
 const PRIORITY_FIELDS = [
   ['priorityEconomy',  'Economy'],
   ['priorityMilitary', 'Military'],
@@ -112,7 +117,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
     const parts = [];
     if (hasCampaign) parts.push(toggles.campaignName || 'a campaign');
     if (hasDeity) parts.push(`patron ${toggles.deityName || 'deity'}`);
-    place = parts.join(' · ');
+    place = parts.join(', ');
   }
 
   // Manual hard constraints, as a compact human phrase ("3 forced · 2 excluded").
@@ -207,10 +212,10 @@ export default function WizardCloseout() {
         {summary.procedural ? null : (summary.emphasis || summary.constraintParts.length > 0 || summary.place) ? (
           <div className="cr-closeout-focal">
             {summary.emphasis && (
-              <span>{summary.emphasis.join(' · ')}-led</span>
+              <span>Led by {ledBy(summary.emphasis)}</span>
             )}
             {summary.constraintParts.length > 0 && (
-              <span>{summary.emphasis ? ', ' : ''}{summary.constraintParts.join(' · ')}</span>
+              <span>{summary.emphasis ? ', ' : ''}{summary.constraintParts.join(', ')}</span>
             )}
             {summary.place && (
               <span className="cr-closeout-sub cr-closeout-place">

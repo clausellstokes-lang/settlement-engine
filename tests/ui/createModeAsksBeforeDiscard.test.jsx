@@ -102,7 +102,7 @@ async function reachStartNewBranch() {
   fireEvent.click(await screen.findByRole('button', { name: 'Change settings' }));
   const asked = screen.queryByRole('button', { name: 'Discard and go back' });
   if (asked) fireEvent.click(asked);
-  expect(screen.getByText('Start a new settlement')).toBeTruthy();
+  expect(screen.getByText('Forge a new settlement')).toBeTruthy();
   expect(screen.queryByText('Leave this draft?')).toBeNull();
   vi.clearAllMocks();
 }
@@ -147,7 +147,7 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
     // Cancelled: nothing changes, the branch is still drawn.
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByText('Leave this draft?')).toBeNull();
-    expect(screen.getByText('Start a new settlement')).toBeTruthy();
+    expect(screen.getByText('Forge a new settlement')).toBeTruthy();
     expectNothingDiscarded();
 
     // Confirmed: the click's own effect, with the mode that was clicked.

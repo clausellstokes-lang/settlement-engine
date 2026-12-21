@@ -54,7 +54,7 @@ describe('a comment is AUTHORED-PUBLIC text — the gate is the entry', () => {
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toContain('That comment can’t be posted.');
     // A mistake path in the same breath — false positives are support tickets.
-    expect(alert.textContent).toMatch(/Feedback & support/);
+    expect(alert.textContent).toMatch(/write to Support/);
     // No moralising, no lecture, and above all no echo of the term. The term is
     // structurally unavailable: checkCivility never returns it.
     // The two assertions directly above pin the alert's ACTUAL content — the refusal

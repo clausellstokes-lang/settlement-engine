@@ -102,7 +102,7 @@ describe('the status of a saved settlement not yet canon prints the lifecycle\'s
       expect(t('lifecycle.labels.saved')).toBe('Saved');
       const { container, unmount } = row(save('draft'));
       const text = container.textContent || '';
-      expect(text).toContain('Saved');
+      expect(text).toContain(width === 390 ? 'saved' : 'Saved'); // the phone's folded line: "{Size}, {status}" with the status in lower case
       // anchored: the row's own status word "Saved" is asserted present in the same text on the line above.
       expect(text).not.toContain('Draft');
       unmount();

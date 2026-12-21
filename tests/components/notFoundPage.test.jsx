@@ -21,24 +21,24 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMo
 afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
 
 describe('the page', () => {
-  test('its title, its one line and one gold main button, "Go to home", in the reading sheet', () => {
+  test('its title, its one line and one gold main button, "Go to the home page", in the reading sheet', () => {
     const { container } = render(<NotFoundPage />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Page not found');
-    expect(container.textContent).toContain('The page you’re looking for can’t be found. Check the address and try again.');
+    expect(container.textContent).toContain('Check the address.');
     const buttons = screen.getAllByRole('button');
     expect(buttons).toHaveLength(1);
-    expect(buttons[0].textContent).toBe('Go to home');
+    expect(buttons[0].textContent).toBe('Go to the home page');
     // The grammar: `.sg` > `.sg-sheet.sg-sheet--reading` > `.sg-head`.
     expect(container.querySelector('.sg > .sg-sheet.sg-sheet--reading > .sg-head h1')).not.toBeNull();
     // the words are the registry's
     expect(t('notFound.title')).toBe('Page not found');
-    expect(t('notFound.toHome')).toBe('Go to home');
+    expect(t('notFound.toHome')).toBe('Go to the home page');
   });
 
   test('its button goes to /home', () => {
     window.history.replaceState(null, '', '/no-such-page');
     render(<NotFoundPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Go to home' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Go to the home page' }));
     expect(window.location.pathname).toBe('/home');
   });
 

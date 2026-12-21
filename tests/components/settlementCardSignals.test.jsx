@@ -186,7 +186,7 @@ describe('SettlementCard — saved-on date (defect 7b: never "Invalid Date")', (
     // 24 explicit `en-US` renders, so the FIELD ORDER moved with the locale —
     // `1 Jan 26` became `Jan 1, 26`. The pin's subject is unchanged: a real date
     // rendered rather than the literal "Invalid Date" this suite exists to forbid.
-    expect(screen.getByText(/\w{3}\s+\d{1,2},\s+\d{2}/)).toBeTruthy();
+    expect(screen.getByText(/\d{1,2}\s+\w{3}\s+\d{4}/)).toBeTruthy();
   });
 
   it('drops the date line entirely when neither timestamp nor savedAt is parseable', () => {

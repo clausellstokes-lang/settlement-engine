@@ -306,12 +306,12 @@ export default function App() {
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
           const ref = (result.sessionId || '').slice(0, 12);
           setCheckoutToast({
-            text: `Payment received; the purchase is not confirmed yet. Reload later${ref ? ` (ref ${ref})` : ''}.`,
+            text: `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`,
             persistent: true,
           });
         } else {
           setCheckoutToast({
-            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through “Feedback & support”.',
+            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
             persistent: true,
           });
         }
@@ -747,7 +747,7 @@ export default function App() {
                 floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
                 UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
                 collapses the fade under reduced motion). */}
-            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
+            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 
@@ -865,7 +865,7 @@ export default function App() {
           }}>
             {showScrollTop && !isMobile && (
               <Button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                title="Back to top" aria-label="Scroll to top" style={btn}>↑</Button>
+                aria-label="Scroll to top" style={btn}>↑</Button>
             )}
             {/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): a phone has no margin for
                 a floating control, so the jump-to-bottom button sat on the content column
@@ -873,7 +873,7 @@ export default function App() {
                 button, which appears after a scroll; a page end is one flick away there. */}
             {showScrollBottom && !isMobile && (
               <Button onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
-                title="Jump to bottom" aria-label="Scroll to bottom" style={btn}>↓</Button>
+                aria-label="Scroll to bottom" style={btn}>↓</Button>
             )}
           </div>
         );

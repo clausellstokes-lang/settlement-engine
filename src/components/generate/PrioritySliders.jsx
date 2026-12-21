@@ -64,7 +64,7 @@ export default function PrioritySliders({ config, updateConfig, muted = false, m
               onChange={e => updateConfig({ [key]: Number(e.target.value) })}
             />
             <span className="cr-val">
-              {band} <span>· {val}</span>
+              {band.charAt(0) + band.slice(1).toLowerCase()} ({val})
             </span>
           </div>
         );

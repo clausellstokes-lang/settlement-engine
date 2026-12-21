@@ -69,10 +69,10 @@ test.describe('at 390 by 844', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15_000 });
-    const field = page.getByRole('textbox', { name: 'Search institutions, services and goods' });
+    const field = page.getByRole('textbox', { name: 'Search this section' });
     await field.waitFor({ timeout: 20_000 });
     const m = await read(field);
-    expect(m.text).toBe('Search institutions, services and goods, e.g. blacksmith');
+    expect(m.text).toBe('Search this section: blacksmith');
     expect(fits(m), JSON.stringify(m)).toBe(true);
     await context.close();
   });
@@ -94,7 +94,7 @@ test.describe('at 390 by 844', () => {
     const field = page.locator('input.sf-library-search');
     await field.waitFor({ timeout: 30_000 });
     const m = await read(field);
-    expect(m.text).toBe('Search your 4 settlements, e.g. Ashford');
+    expect(m.text).toBe('Search this Library: Ashford');
     expect(fitsOrEllipsis(m), JSON.stringify(m)).toBe(true);
     await context.close();
   });

@@ -17,13 +17,13 @@ export const TERRAIN_OPTIONS = [...TERRAINS];
 // tests/design/galleryFilterNames.census.test.jsx; its culture words are the
 // profiles' own labels, read from their one home.
 export const TERRAIN_LABELS = Object.freeze({
-  plains: 'Plains / farmland',
-  forest: 'Forest / woodland',
+  plains: 'Farmland',
+  forest: 'Forest',
   hills: 'Rolling hills',
   riverside: 'River valley',
   coastal: 'Coastal',
   mountain: 'Mountain',
-  desert: 'Desert / arid',
+  desert: 'Desert',
 });
 export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
   CANONICAL_CULTURES.map((key) => [key, CULTURE_PROFILES[key]?.label || key]),
@@ -174,7 +174,7 @@ export function featuredSectionVisible(items) {
 export async function shareGalleryDossier({ slug, name } = {}) {
   if (!slug) return { ok: false, method: null };
   const url = galleryUrlFor(slug);
-  const title = name ? `${name} — SettlementForge` : 'SettlementForge dossier';
+  const title = name ? `${name} · SettlementForge` : 'SettlementForge dossier';
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
       await navigator.share({ title, text: title, url });

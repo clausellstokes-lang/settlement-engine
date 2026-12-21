@@ -52,7 +52,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
     if (busy) return;
     setBusy(true); setErr(null);
     try { await onReport(comment.id, reason, body); setReporting(false); setBody(''); }
-    catch (e2) { setErr(e2?.message || 'Report could not be sent.'); }
+    catch (e2) { setErr('Report could not be sent.'); }
     finally { setBusy(false); }
   };
 
@@ -179,7 +179,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         ingest(rows, false);
       })
       .catch((err) => {
-        if (!cancelled) setLoadError(err?.message || 'Comments could not be loaded.');
+        if (!cancelled) setLoadError('Comments could not be loaded.');
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -206,7 +206,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       const { replies } = await fetchGalleryCommentReplies(threadId, last ? { createdAt: last.createdAt, id: last.id } : null);
       setThreads((prev) => ({ ...prev, [threadId]: byId([...(prev[threadId] || []), ...replies]) }));
     } catch (err) {
-      setError(err?.message || 'Comments could not be loaded.');
+      setError('Comments could not be loaded.');
     }
   };
 
@@ -248,7 +248,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'Comment could not be posted.');
+      setError('Comment could not be posted.');
     } finally {
       setBusy(false);
     }
@@ -277,7 +277,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await reloadThread(threadId);
     } catch (err) {
-      setError(err?.message || 'Comment could not be posted.');
+      setError('Comment could not be posted.');
     } finally {
       setBusy(false);
     }
@@ -292,7 +292,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d - 1);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'Comment could not be deleted.');
+      setError('Comment could not be deleted.');
     } finally {
       setBusy(false);
     }
@@ -306,7 +306,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || (on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.'));
+      setError(on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.');
     } finally {
       setBusy(false);
     }
@@ -338,7 +338,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch (err) {
-      setError(err?.message || 'Your like could not be saved.');
+      setError('Your like could not be saved.');
     } finally {
       setVoteBusy(null);
     }
@@ -361,7 +361,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     const { error: rErr } = await supabase.rpc('report_gallery_comment', {
       target_comment_id: commentId, report_reason: reason, report_body: body,
     });
-    if (rErr) throw new Error(rErr.message || 'Report failed');
+    if (rErr) throw new Error(rErr.message || 'Report could not be sent.');
   }, []);
 
   const replyLine = (key) => (replyOpen?.key === key ? (
@@ -402,7 +402,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
             {comment.authorLabel}
           </span>
-          {comment.isMaker && <span className="gv-comment__maker">MAKER</span>}
+          {comment.isMaker && <span className="gv-comment__maker">Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
               chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
           <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
@@ -427,6 +427,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         {comment.canDelete && confirmingId === comment.id && (
           <DeleteConfirmation
             entityName="this comment"
+            quoted={false}
+            confirmLabel="Delete comment"
             details="This permanently removes the comment from the public discussion."
             onConfirm={() => remove(comment.id)}
             onCancel={() => setConfirmingId(null)}
@@ -462,7 +464,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
               busy={busy}
               disabled={busy || !commentText.trim()}
             >
-              {busy ? 'Posting...' : 'Post comment'}
+              {busy ? 'Posting…' : 'Post comment'}
             </Button>
             <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
               {commentText.length}/2000

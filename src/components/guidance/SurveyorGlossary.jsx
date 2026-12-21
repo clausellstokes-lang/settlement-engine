@@ -58,7 +58,7 @@ function GlossaryNote({ id, entry }) {
         {entry.definition}
       </span>
       <a href={href} style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, textDecoration: 'underline', textUnderlineOffset: 3 }}>
-        Read more in the Compendium
+        Go to the Compendium
       </a>
     </span>
   );
@@ -100,7 +100,7 @@ export default function SurveyorGlossary({ id, children, style }) {
         ref={wordRef}
         aria-expanded={open}
         aria-controls={open ? noteId : undefined}
-        aria-label={`${typeof label === 'string' ? label : entry.term}, what is “${entry.term}”?`}
+        aria-label={`What is “${entry.term}”?`}
         style={{
           display: 'inline', minHeight: 0, padding: 0, border: 'none', background: 'transparent',
           color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit',

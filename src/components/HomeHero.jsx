@@ -323,7 +323,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         />
       )}
     <section
-      aria-label="Make a settlement"
+      aria-label="Forge a settlement"
       style={{
         // Deep Craft material: a FLAT parchment plate (hairline rule, no rounded
         // corners or drop shadow) framed at LANDING_MAX (master's composition).
@@ -494,7 +494,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
                 {/* THE CHAIR'S WORDS OF 10:18 UTC on 2026-12-16 (unit (27)): "Sign in" without "(free)", and the price's
                     sentence leaves this block. */}
                 {/* (w9, 11:05 UTC): its "Sign in" a link in the note's form, bold as before. */}
-                <b>{signInLink}</b> to unlock {signInUnlocksClause()}.
+                To {signInUnlocksClause()}, <b>{signInLink}</b>.
               </div>
               <Button
                 type="button"

@@ -68,8 +68,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         // the owner's name (2026-12-09, "Do it"): the crumb "Create" is named "Back to Create" (its word and act kept);
         // the visible words "Designer mode", plain text and not a control, stand between it and the two modes and name
         // their group (aria-labelledby), where the group was "Generation mode" by an aria-label alone
-        const crumb = modes.querySelector('button[aria-label="Back to Forge"]');
-        expect(crumb, 'the crumb is named "Back to Forge"').not.toBeNull();
+        const crumb = modes.querySelector('button[aria-label="Forge, back to Forge"]');
+        expect(crumb, 'the crumb is named "Forge, back to Forge"').not.toBeNull();
         expect(crumb.textContent).toBe('Forge');
         expect(modes.querySelector('[aria-label="Create, change mode"]')).toBeNull();
         const group = modes.querySelector('[role="group"]');
@@ -409,7 +409,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const strip = body.querySelector('.cr-strip');
       const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
       fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand all'));
-      const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services, (collapse|expand)$/.test(b.getAttribute('aria-label') || ''));
+      const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services$/.test(b.getAttribute('aria-label') || ''));
       expect(heads.length, 'every house a head').toBeGreaterThan(5);
       expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▾')).length, 'open: aria-expanded and its mark').toBe(0);
       const rows = [...body.querySelectorAll('[role="button"].svc-card-row')];
@@ -497,7 +497,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         const section = partsOf(opened.container)[3].querySelector('[data-testid="place-in-region-card"]');
         expect(section.matches('.sg-sheet section.cr-section'), 'the teaser is a section of the sheet').toBe(true);
         const h2 = section.firstElementChild;
-        expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'premium']);
+        expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'Cartographer']);
         expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
         const buttons = [...section.querySelectorAll('button')];
         expect(buttons.map((b) => b.textContent), 'one control, the locked Upgrade').toEqual(['UpgradeAvailable at launch']);
@@ -511,7 +511,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         ).container.firstElementChild;
         expect(upgrade.outerHTML, 'the locked Upgrade keeps its gold exactly').toBe(ref.outerHTML);
         expect(upgrade.parentElement.querySelector('.sg-help-line')?.textContent.trim())
-          .toBe('Assign this settlement to a campaign and a patron deity at birth, then advance the region for years.');
+          .toBe('Place this settlement in a campaign with a patron deity, then advance the region by years.');
         drawsNothing(section, 'Place in Region, the teaser', (el) => !!el.closest('button'));
         // purchases open (the launch gate's flag): the pill is gone, the launch skin with it, and the control is the
         // shared Button's gold, byte for byte; its act opens the purchase window
@@ -530,7 +530,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(section.matches('.sg-sheet section.cr-section'), 'Place in Region is a section of the sheet').toBe(true);
       expect(section.parentElement, 'the panel\'s fourth part holds it alone').toBe(part());
       const h2 = section.firstElementChild;
-      expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'premium']);
+      expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'Cartographer']);
       expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
       expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
       expect(h2.nextElementSibling.textContent.trim()).toBe('Choose where this settlement is born and who its people pray to. Both can change later.');
@@ -577,7 +577,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
           useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }], institutionToggles: { a: { require: true }, b: { forceExclude: true } } });
           useStore.getState().updateConfig({ priorityEconomy: 80, targetCampaignId: 'c1' });
         });
-        expect(closeout().querySelector('.cr-closeout-focal')?.textContent).toBe('Economy-led, 1 forced · 1 excludedPlaced in The Marches');
+        expect(closeout().querySelector('.cr-closeout-focal')?.textContent).toBe('Led by economy, 1 forced, 1 excludedPlaced in The Marches');
         drawsNothing(closeout(), 'the close-out, steered');
         // steered by a foundation alone
         act(() => {
