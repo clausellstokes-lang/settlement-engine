@@ -26,7 +26,8 @@
 --
 -- -- WHAT THIS DOES NOT DO
 --   S4 and S8: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
---   F1: the import read is not cut (it reads 226's _shared_veil_whole, without the page's door).
+--   F1: the import read is not cut (it reads 226's _shared_veil_whole, without the page's door). The import read serves the
+--   copy the maker let be taken; F1 governs what a reader is served.
 --   No table, column or stored row is touched, and no reader's grant.
 --
 -- @rollback: re-run 226's _shared_veil_now, _party_link_served and _page_door_cut(jsonb, text[], boolean, text[]), and 225's
