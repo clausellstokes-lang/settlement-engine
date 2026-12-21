@@ -194,6 +194,35 @@ describe('a hide written at a card\'s old address between the read and the recor
     expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).not.toBeNull();
   });
 
+  test('once the record has landed and a hide is still owed, leaving asks in words that say the town is saved and the hide is not', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, null, null);
+    server.lateHide = cardOf(power);
+    server.failReadAt = 2;
+    let closed = 0;
+    const { container } = render(
+      <EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}>
+        <DossierRail name="Power" settlement={row().settlement}><TownAddingPage kind="powers" saveId="s1" onClose={() => { closed += 1; }} /></DossierRail>
+      </EditKitContext.Provider>);
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
+    fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Cancel'));
+    await settle();
+    const dialog = document.querySelector('[role="dialog"], [role="alertdialog"]');
+    expect(dialog).not.toBeNull();
+    expect(dialog.textContent).toContain('Leave before the hide is finished?');
+    expect(dialog.textContent).toContain('Your town is saved, but the power you hid is not yet hidden under its new name.');
+    expect(dialog.textContent).not.toContain('Leave this edit?');
+    expect(dialog.textContent).not.toContain('This edit is not saved and will be lost.');
+    const buttons = [...dialog.querySelectorAll('button')].map((b) => b.textContent);
+    expect(buttons).toContain('Stay');
+    expect(buttons).toContain('Leave anyway');
+    expect(buttons).not.toContain('Discard edit');
+    expect(buttons).not.toContain('Keep editing');
+    expect(closed).toBe(0);
+  });
+
   test('a late field hide at a card\'s old address closes the card at its new address, and the carry is done', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];

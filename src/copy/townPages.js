@@ -41,6 +41,11 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
   discard: 'Discard edit',
+  // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
+  owedLeaveTitle: 'Leave before the hide is finished?',
+  owedLeaveBody: 'Your town is saved, but the power you hid is not yet hidden under its new name.',
+  owedStay: 'Stay',
+  owedLeave: 'Leave anyway',
   customContent: 'This settlement holds custom content, so nothing can be added here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
   addPerson: 'Add an NPC',

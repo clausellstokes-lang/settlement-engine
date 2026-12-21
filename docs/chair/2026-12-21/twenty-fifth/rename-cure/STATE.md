@@ -85,8 +85,8 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 | label | state |
 | --- | --- |
-| F1 (the kit, a live page) | the commit that carries this row: a show of a card drawn under more than one id lays each good answer on the row as it comes, so a show that fails part way leaves the page and the store reading what the row holds. Case: tests/ui/cardEyeShowFails (3; under two ids and under three, the door failing on its 2nd call; red on beb68193, the anchor green). 30 named files (415 cases; 3 chain files, one worker) green |
-| F2 (the closed page) | NOT BEGUN: the leave dialog while a hide is owed, in the chair's words |
+| F1 (the kit, a live page) | a29f3f51: a show of a card drawn under more than one id lays each good answer on the row as it comes, so a show that fails part way leaves the page and the store reading what the row holds. Case: tests/ui/cardEyeShowFails (3; under two ids and under three, the door failing on its 2nd call; red on beb68193, the anchor green). 30 named files (415 cases; 3 chain files, one worker) green |
+| F2 (the closed page) | the commit that carries this row: while a hide is owed (the record landed), Cancel and leaving ask in the chair's words (the town saved, the hide not), in the dialog's form of today; otherwise unchanged. Words and their pin in one commit. Case added to tests/ui/townPowersLateHide (red on a29f3f51). 19 named files (121 cases: the copy file's, the copy walkers', the powers page's) green; tests/lint/oneSpelling.walker: the same 3 red on the base, the same files |
 | W1 (N1's case) | NOT BEGUN: the second card's check |
 
 ## NOT THIS LANE'S (they wait on a database file)
@@ -99,6 +99,9 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 - NEW WORDS FOR THE OWNER (a held line, the chair's words of 2026-12-21, commit of its own): src/copy/townPages.js,
   code hides_owed: "Saved. A hidden power is not yet hidden under its new name. Press Save again to finish."
+- NEW WORDS FOR THE OWNER (the chair's words of 2026-12-21, F2): src/copy/townPages.js, the leave dialog while a hide is owed:
+  old, "Leave this edit?" / "This edit is not saved and will be lost." / "Keep editing" / "Discard edit"; new, "Leave before the
+  hide is finished?" / "Your town is saved, but the power you hid is not yet hidden under its new name." / "Stay" / "Leave anyway"
 
 - S2 changes the working copy's Save that every town page shares (src/store/townEditSession.js :: saveTownEdit): old, a
   failed write stayed in the library's row and in the outbox; new, it is laid back and withdrawn
