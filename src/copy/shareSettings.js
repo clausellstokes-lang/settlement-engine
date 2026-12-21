@@ -36,7 +36,6 @@ export const SHARE_SETTINGS = Object.freeze({
   summary: 'Summary',
   summaryNote: 'Shown whole on its Gallery card.',
   description: 'Description',
-  descriptionNote: 'Shown in its Community tab.',
   imageDescription: 'Image description',
   imageDescriptionNote: 'Read aloud by screen readers.',
   /** The private link's own controls. */

@@ -224,7 +224,7 @@ export default function GalleryDetail({
         : null;
   const votes = Math.max(0, Number(dossier.netVotes) || 0);
   const voted = !!dossier.voteState?.voted;
-  const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Sign in to like';
+  const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Like, sign in to like';
   const visit = {
     acts: [
       ...(first ? [first] : []),

@@ -41,7 +41,6 @@ describe('the share settings, word for word', () => {
       summary: 'Summary',
       summaryNote: 'Shown whole on its Gallery card.',
       description: 'Description',
-      descriptionNote: 'Shown in its Community tab.',
       imageDescription: 'Image description',
       imageDescriptionNote: 'Read aloud by screen readers.',
       copyLink: 'Copy link',

@@ -39,7 +39,7 @@ async function mount(props) {
   return render(<ShareToGallery saveId="s1" settlement={SETTLEMENT} campaignState={CANON} {...props} />);
 }
 // The Description's editor is a rich-text box; it is found by the line under its name.
-const named = (name) => screen.queryByRole('textbox', { name }) || screen.queryByRole('checkbox', { name }) || screen.queryByText(name === 'Description' ? 'Shown in its Community tab.' : '\u0000');
+const named = (name) => screen.queryByRole('textbox', { name }) || screen.queryByRole('checkbox', { name }) || screen.queryByText(name === 'Description' ? 'Description' : '\u0000'); // RE-AIMED (WORDS 2, group D, held): the note under it is cut, so the field is found by its label
 PUBLIC_ONLY.push('Description');
 
 describe('what shows under which choice', () => {

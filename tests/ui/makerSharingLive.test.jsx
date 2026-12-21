@@ -293,10 +293,12 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
     expect(count().textContent).toBe('0 / 160');
   });
 
-  test('under "Description": its note, letter for letter', async () => {
+  // RE-AIMED (WORDS 2, group D, held): the note under "Description" is cut; the editor follows the label at once
+  test('under "Description": no note', async () => {
     await mount(NEW);
-    expect(under(SHARE_SETTINGS.description).textContent).toBe('Shown in its Community tab.');
-    expect(SHARE_SETTINGS.descriptionNote).toBe('Shown in its Community tab.');
+    expect(under(SHARE_SETTINGS.description).classList.contains('ms-hint')).toBe(false);
+    expect(document.querySelector('[data-sharing-note="description"]')).toBeNull();
+    expect(SHARE_SETTINGS.descriptionNote).toBeUndefined();
   });
 
   test('no other line of the old panel returns with them', async () => {
