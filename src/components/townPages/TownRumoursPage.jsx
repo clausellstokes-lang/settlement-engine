@@ -43,6 +43,8 @@ const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type 
 const slotsOf = (pool) => PERSON_SLOTS.filter((k) => (RUMOR_LINES[pool] || []).some((l) => l.text.includes(`{${k}}`)));
 /** A pool's line with its slots shown as a gap. @param {string} text */
 const gapped = (text) => text.replace(/\{[^}]*\}/g, '\u2026');
+/** A pool's line drawn as the person's page draws an option (TownPersonPage.jsx): its words wrap and stand at the left as a row's. */
+const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
 /** A fresh id for an added rumour: never a made rumour's (another prefix), never one used before (64 random bits; no clock). */
 const mintId = () => `${OWN_RUMOUR_PREFIX}${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
 /** @param {number} n @param {number} not @returns {number} another place in a list of n */
@@ -162,15 +164,21 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                 <div className="tp-part">
                   <div className="tp-find__field" id="tp-rumour-pool-head">{W.rumourFromPool}</div>
                   <div className="tp-namerow">
-                    <input id="tp-rumour-find" className="lk-search tp-find__input" type="search" value={query} placeholder={W.searchRumours}
+                    <input id="tp-rumour-find" className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query} placeholder={W.searchRumours}
                       aria-label={W.findRumour} aria-describedby="tp-rumour-pool-head" disabled={working} onChange={(e) => setQuery(e.target.value)} />
                     <DieMark label={W.rumourLine} disabled={working || !people.length}
                       onPress={() => { const r = poolLines[Math.floor(Math.random() * poolLines.length)]; addFromPool(r.pool, r.line); }} />
                   </div>
-                  {found && (found.length ? found.slice(0, 12).map((r) => (
-                    <Button key={`${r.pool}:${r.line}`} variant="ghost" className="tp-option" disabled={working || !people.length}
-                      onClick={() => addFromPool(r.pool, r.line)}>{r.text}</Button>
-                  )) : <p className="tp-line">{W.nothingFound}</p>)}
+                  {found && (found.length ? (
+                    <ul className="tp-roll" data-blot-set="">
+                      {found.slice(0, 12).map((r) => (
+                        <li key={`${r.pool}:${r.line}`} className="tp-item">
+                          <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={draft.added.some((x) => x.pool === r.pool && x.line === r.line)}
+                            disabled={working || !people.length} onClick={() => addFromPool(r.pool, r.line)}>{r.text}</Button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <p className="tp-line">{W.nothingFound}</p>)}
                 </div>
                 <div className="tp-part">
                   <div className="tp-find__field" id="tp-rumour-own-head">{W.rumourOwnWords}</div>
@@ -245,7 +253,7 @@ function PersonPick({ label, people, value, disabled, onPick }) {
         {!value && <option value="">{'\u2026'}</option>}
         {shown.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select>
-      <input className="lk-search" type="search" value={query} aria-label={`${label}: ${W.findPerson}`} disabled={disabled}
+      <input className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query} placeholder={W.findPerson} aria-label={`${label}: ${W.findPerson}`} disabled={disabled}
         onChange={(e) => setQuery(e.target.value)} />
     </div>
   );
@@ -258,7 +266,7 @@ function PersonPick({ label, people, value, disabled, onPick }) {
 function HeardPick({ houses, value, disabled, onPick }) {
   const id = useId();
   return (
-    <div className="tp-part">
+    <div className="tp-part tp-typed">
       <div className="tp-find__field" id={id}>{W.rumourHeard}</div>
       <select className="lk-search" aria-labelledby={id} value={value} disabled={disabled} onChange={(e) => onPick(e.target.value)}>
         <option value="">{W.none}</option>

@@ -164,6 +164,24 @@ describe('the Rumours page', () => {
     expect(townRumorsOf(TOWN).some((r) => r.id === a.id)).toBe(false);
   });
 
+  test('a line of the pool, found by its search and pressed, is added with the town\'s people in it; the list is drawn as the person\'s page draws its options', () => {
+    atWidth(1440);
+    const { container } = render(<Live start="rumours:add" />);
+    const page = pageOf(container);
+    const before = page.querySelectorAll('[data-town-rumour]').length;
+    fireEvent.change(within(page).getByRole('searchbox', { name: 'Search the pool' }), { target: { value: 'debt' } });
+    const lines = within(/** @type {HTMLElement} */ (page.querySelector('[data-town-rumour-adding] ul.tp-roll'))).getAllByRole('button');
+    expect(lines.length).toBeGreaterThan(1);
+    for (const line of lines) expect([line.textContent, line.getAttribute('aria-pressed')]).toEqual([expect.stringMatching(/debt/i), 'false']);
+    fireEvent.click(lines[0]);
+    expect(page.querySelectorAll('[data-town-rumour]')).toHaveLength(before + 1);
+    const added = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-town-rumour]')].find((s) => String(s.getAttribute('data-town-rumour')).startsWith(OWN_RUMOUR_PREFIX)));
+    expect(within(added).getAllByRole('combobox').length).toBeGreaterThanOrEqual(3);
+    expect(/** @type {HTMLTextAreaElement} */ (within(added).getByRole('textbox', { name: 'Words' })).value).not.toMatch(/\u2026|[{}]/);
+    fireEvent.change(within(page).getByRole('searchbox', { name: 'Search the pool' }), { target: { value: 'debt' } });
+    expect(within(page).getAllByRole('button', { pressed: true })).toHaveLength(1);
+  });
+
   test('an added rumour the share lifts, removed: its showing taken out in the same save (the save first, then the row, then the press)', async () => {
     const id = `${OWN_RUMOUR_PREFIX}zq1`;
     const settlement = { ...JSON.parse(JSON.stringify(TOWN)), dmNotes: { rumours: { edits: {}, added: [{ id, words: 'A wolf at the ford.' }] } } };
