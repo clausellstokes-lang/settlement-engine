@@ -8,7 +8,9 @@ BUILT (by sha)
   `6fe85a34` journalMarksCrisisRows.
 - The settlers' two reds sorted (green on `c360db52` and `1fd415e0`, red on the tip; both moved by the ordered rule, no
   settler fault): `0ad860b1` bar3DefeconLines, `66b33ad6` tailDefeconBatch3Lines.
-- Item 2 (the security case): measured, sent by message; waits for the chair's word. Not written.
+- Item 2: `63766f84` re-aims the one array `SHARES_R2_11` in tests/security/ledgerLeakCriminalIncome.test.js, on the
+  chair's word; nothing else in the file. `SHARES_8279` is not re-aimed (the chair's word): a finding was sent.
+- Two measures for the chair, by message (a finding was sent): the criminal row under a siege; `SHARES_8279`.
 - Unit 4: measured, a fault in the house kinds, cured: `a6d7f983` (weightSeam.js lays the reckoner last over the weigher's
   rows, as the making does; cases `tests/domain/townEdit/weightSeamReckons.test.js`, 6, red on the tip before, green after).
   The measure (720 r2r corpus towns, by the door): stored rows not the reckoner's after a house added 521 of 719, removed
@@ -36,6 +38,8 @@ TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last 
 - tests/components/displayEconRelianceFoodWords.test.jsx; r2s-famine-town-1 Grain Sales 4%, Entrepot 13%; 6%, 12%.
 - tests/components/displayEconRelianceFoodWords.test.jsx; r2r-city-6 Iron & Metalwork 5%; 3%.
 - tests/foundry/journalMarksCrisisRows.test.js; r2s-famine-town-1 Grain Sales 4%, Toll Revenue 15%; 6%, 13%.
+- tests/security/ledgerLeakCriminalIncome.test.js SHARES_R2_11; [23,13,9,8,7,6,6,5,5,5,5,5,3];
+  [24,14,9,8,7,6,5,5,5,5,5,4,3] (the chair's word).
 - tests/domain/bar3DefeconLines.test.js, the theocratic flag; r2r-town-19 (tithes 25 first); r2r-town-85 (tithes 44
   first, Dominant): town-19's tithes 24 under Market Taxes 25, the third settler drops its flag.
 - tests/generators/tailDefeconBatch3Lines.test.js #10700 KEEP; r2r-city-18 Highly diversified; r2r-city-49: city-18's
@@ -49,9 +53,8 @@ RED AND WHY
   lane's; sent by message.
 
 NOT FOUND / NOT BUILT / FOR STRIKING
-- The crisis kinds (houseCrisis.js, the full making, not through the seam): stored rows not the reckoner's after a siege
-  added 1 of 706 (r2r-town-66), after it lifts 3 of 706 (r2r-town-66, r2r-town-86, r2r-town-19). Not in weightSeam.js:
-  not built; one line to the chair.
+- NOT BUILT (the chair's word): the crisis kinds leave rows not the reckoner's in 1 of 706 sieges added and 3 of 706
+  lifted (they do not pass the seam).
 - The three settlers are not laid at the seam (only the reckoner): not built.
 - `door.js :: stepEnd` is not on this lane (it is on the town lane); its comment there awaits the reckoner's call, which
   this lane lays inside the seam instead.
@@ -61,7 +64,8 @@ RESUME PLAN
 2. (item 3 done)
 3. (item 4 done)
 4. (item 5 done)
-5. Then: nothing more is ordered; at the chair's named tip of the combined copy, a plain merge.
+5. tests/security SHARES_8279 stays the base's red (the chair's word); the census-of-feeds red is not this lane's.
+6. Then: nothing more is ordered; at the chair's named tip of the combined copy, a plain merge.
 
 ## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
 
