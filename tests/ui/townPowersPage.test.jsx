@@ -20,6 +20,8 @@ vi.mock('../../src/lib/saves.js', async (importOriginal) => {
     return useStore.getState().savedSettlements.find((r) => String(r.id) === String(id)) || null;
   } } };
 });
+// the renames' page is closed for release (powersPageOpen.js): these cases open it by a module double, as a closed door's cases do
+vi.mock('../../src/components/townPages/powersPageOpen.js', () => ({ POWERS_PAGE_OPEN: true }));
 vi.mock('../../src/domain/townEdit/door.js', async (importOriginal) => {
   const real = await importOriginal();
   return { ...real, applyTownChange: (save, change) => { const result = real.applyTownChange(save, change); watch.calls.push(change); return result; } };

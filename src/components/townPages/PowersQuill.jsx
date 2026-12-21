@@ -2,6 +2,7 @@ import Button from '../primitives/Button.jsx';
 import { Quill } from '../editKit/editMarks.jsx';
 import { useTownPagesOpen } from './townPagesOpen.js';
 import { useBacksQuillShown } from './BacksQuill.jsx';
+import { POWERS_PAGE_OPEN } from './powersPageOpen.js';
 import '../../styles/editKit.css';
 
 /**
@@ -19,7 +20,12 @@ const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, ju
 
 export const POWERS_QUILL_WORDS = 'Rename the powers';
 
+/** Nothing is drawn while the renames' page is closed (powersPageOpen.js). */
 export default function PowersQuill() {
+  return POWERS_PAGE_OPEN ? <PowersQuillDrawn /> : null;
+}
+
+function PowersQuillDrawn() {
   const door = useTownPagesOpen();
   const shown = useBacksQuillShown();
   if (!shown || !door) return null;
