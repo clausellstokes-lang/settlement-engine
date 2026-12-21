@@ -545,6 +545,10 @@ Today (59): Aurelius, Cassius, Octavius, Antonius, Claudius, Fabius, Horatius, A
 - F. F. Bruce, Some Roman Slave-names, about 1936 (year not printed on the copy opened), an index of slave and freedman names from CIL volumes V, VI, IX, X, XI and XIV with CIL references.
 - John Bodel, review of Heikki Solin, Die stadtroemischen Sklavennamen: ein Namenbuch (1996), Bryn Mawr Classical Review 2003.
 - Classics for All, Bellaria LXXX: Women's lives from Roman inscriptions, after Emily A. Hemelrijk, Women and Society in the Roman World: A Sourcebook of Inscriptions from the Roman West, 2021 (CIL texts quoted); with a search notice from the same sourcebook naming Nostia Daphne (CIL 6 9736) and Tyche (CIL 6 9541).
+- Wikipedia contributors, List of Roman women, revision read 2026-12-21 (for the women's list).
+- Classics for All, Bellaria LXXIX and LXXXI, after Emily A. Hemelrijk, Women and Society in the Roman World: A Sourcebook of Inscriptions from the Roman West, 2021 (CIL texts quoted; for the women's list).
+- Iiro Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (inscriptions of women quoted; for the women's list).
+- Olli Salomies, Latin Cognomina in -illianus (Addendum) and Nomina in -inus, Arctos 56, 2022 (for the women's list).
 - Not opened, named only as the ground of the lists above: Kajanto 1965; Schulze 1904; Solin and Salomies, Repertorium nominum gentilium et cognominum Latinorum, 1988.
 
 ## Held out
@@ -561,3 +565,329 @@ Today (59): Aurelius, Cassius, Octavius, Antonius, Claudius, Fabius, Horatius, A
 - Arator, Mercator, Messor, Pastor, Venator, Faber: trade forms (N-23 point 4 (f)).
 - Late antique and Christian names (Benedictus, Bonifatius, Gregorius, Christianus, Constantinus and the like): outside the age of the pools.
 - Satto, Lucco, Lucca, Tutula (from a Pannonian diploma in Hemelrijk): Celtic, another people's.
+
+
+
+## Place halves
+
+Key `latin` in `src/data/namingData.js`. Today: settlementPrefixes 30, settlementSuffixes 28 (not 30: the list holds 28). Target 120 each. A Latin place name is mostly two words (Forum Iulii, Aquae Sulis), so a half here is a whole word or a word ending that real names carry. Not whole: the attested common words of Roman and later Latin naming run out fast, and many more stand on one place only (held out below). The counts reached are where the evidence stopped, not filled.
+
+| list | today | target | reached | whole? |
+|---|---|---|---|---|
+| settlementPrefixes (first halves) | 30 | 120 | 54 | no |
+| settlementSuffixes (second halves) | 28 | 120 | 38 | no |
+
+Today, first halves: Nova, Alta, Sancta, Magna, Alba, Porta, Villa, Aqua, Terra, Mons, Bella, Castellum, Castra, Insula, Ripa, Promontorium, Vallis, Silva, Portus, Campo, Arx, Turris, Caput, Lacus, Saltus, Forum, Collis, Fons, Pons, Litus.
+
+Today, second halves: ium, orum, villa, mare, porta, castra, urbs, civitas, forum, vicus, colonia, municipium, oppidum, pagus, fundus, saltus, sinum, fossae, stagnum, vallis, ripa, litus, altum, plenum, novum, vetum, magnum, minus.
+
+| half | language | plain-letter spelling | first or second | real names bearing it | sources |
+|---|---|---|---|---|---|
+| Ad | Latin | Ad | first | Ad Fines (Pfyn); Ad Flexum (Mosonmagyarovar); Ad Turres, Ad Novas (road stations) | Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Castrum | Latin | Castrum | first | Castrum Novum (Castelnuovo di Garfagnana); Castrum Villarum (Castrovillari) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Colonia | Latin | Colonia | first | Colonia Agrippina (Cologne); Colonia Clunia Sulpicia (Clunia) | Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861) |
+| Fanum | Latin | Fanum | first | Fanum Sancti Marini (San Marino); Fano Fortune, i.e. Fanum Fortunae (Fano) | Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Monasterium | Latin | Monasterium | first | Monasterium Westphaliae (Muenster); Monasterium in Eifel (Bad Muenstereifel) | Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861) (one source) |
+| Civitas | Latin | Civitas | first | Civitas Aravorum (near Meda); Civitas Calabriga (Almendra) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861) |
+| Interamna | Latin | Interamna | first | Interamna Nahars (Terni); Interamnia Praetutiana (Teramo) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861) (one source) |
+| Burgus | Latin | Burgus | first | Burgus Sancti Dalmatii (Borgo San Dalmazzo); Burgus Maior (Borgo Maggiore) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861) |
+| Lucus | Latin | Lucus | first | Lucus Augusti (Lugo); Lucus Basaro, Luco Boramni (road stations) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Fines | Latin | Fines | first | Fines Cilicie (road station); Fines (road station); Ad Fines (Pfyn) | Tabula Peutingeriana, station list as transcribed by the ToposText project; Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861) |
+| Templum | Latin | Templum | first | Templum Veneris; Templo Iovis (road stations) | Tabula Peutingeriana, station list as transcribed by the ToposText project (one source) |
+| Salinae | Latin | Salinae | first | Salinis Nubonenses; Salinis (road stations); Vetus Salina (Adony) | Tabula Peutingeriana, station list as transcribed by the ToposText project; Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861) |
+| Horrea | Latin | Horrea | first | Horrea Margi (road station); Ad Horrea (road station) | Tabula Peutingeriana, station list as transcribed by the ToposText project (one source) |
+| Taberna | Latin | Taberna | first | Tres Tabernas (Via Appia); Ad Cypsaria Taberna; Adtaberna Frigida (road stations) | Tabula Peutingeriana, station list as transcribed by the ToposText project (one source) |
+| Praetorium | Latin | Praetorium | first | Pretorium (road station); Ad Pretorium (road station) | Tabula Peutingeriana, station list as transcribed by the ToposText project (one source) |
+| Vicus | Latin | Vicus | first | Vico Virginis; Vico Matrini (road stations) | Tabula Peutingeriana, station list as transcribed by the ToposText project (one source) |
+| anum | Latin | anum | second | Bassanum (Bassano del Grappa); Conelianum (Conegliano); Decentianum (Desenzano) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861) (one source) |
+| etum | Latin | etum | second | Urticetum (Ortisei); Gressonetum (Gressoney-Saint-Jean) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861) (one source) |
+| ensis | Latin | ensis | second | Colonia Agrippinensis (Cologne); Colonia Civitas Pacensis (Beja) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861) |
+| castrum | Latin | castrum | second | Novum Castrum (Newcastle upon Tyne); Novum Castrum (Neufchateau) | Wikipedia, List of Latin place names in Britain (after Rivet and Smith, The Place-Names of Roman Britain, 1979); Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861) |
+| fanum | Latin | fanum | second | Reguli Fanum (St Andrews); Sancti Audoeni fanum (Saint-Ouen) | Wikipedia, List of Latin place names in Britain (after Rivet and Smith, The Place-Names of Roman Britain, 1979); Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861) |
+| rotundus | Latin | rotundus | second | Mons Rotundus (Monterotondo); Locus Rotundus (Locorotondo) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861) (one source) |
+| calidae | Latin | calidae | second | Aquis Calidis, i.e. Aquae Calidae (road station); Pontes Caldis (road station) | Tabula Peutingeriana, station list as transcribed by the ToposText project (one source) |
+| regia | Latin | regia | second | Alba Regia (Szekesfehervar); Aquas Regias, i.e. Aquae Regiae (road station) | Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| vetus | Latin | vetus | second | Carolina Vetus (Kokkola); Ponte Vetere, i.e. Pons Vetus (road station) | Wikipedia, List of Latin place names in Continental Europe (after Graesse, Orbis Latinus, 1861); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Stabulum | Latin | Stabulum | first | Stabulum Diomedis; Stabulum Novum (road stations) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Vada | Latin | Vada | first | Vadis Volaterranis, i.e. Vada Volaterrana; Vadis Sabatis, i.e. Vada Sabatia (Vado Ligure) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Oppidum | Latin | Oppidum | first | Oppidum Novum (road station, Mauretania); Oppidum Novum colonia (Itinerary entry) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Ostia | Latin | Ostia | first | Ostia Aterni (Pescara); Ostia (port of Rome) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Casae | Latin | Casae | first | Casae Calbenti; Casas villa Aniciorum (road stations) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Cellae | Latin | Cellae | first | Cellae Picentinae; Cellas (road stations) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Praesidium | Latin | Praesidium | first | Praesidium (Itinerary section 422); Praesidium (section 427) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| Tres | Latin | Tres | first | Tres Tabernae (Via Appia); Tres Insulas (Itinerary entry) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+| veteranorum | Latin | veteranorum | second | Scenas veteranorum (road station); Diana veteranorum (road station) | Tabula Peutingeriana / Itinerarium Antonini, station lists as transcribed by the ToposText project (one source) |
+
+Place-half sources opened: Wikipedia contributors, List of Latin place names in Italy; in Continental Europe; in Iberia; in Britain (revisions read 2026-12-21; these rest on J. G. Th. Graesse, Orbis Latinus, 1861, and A. L. F. Rivet and Colin Smith, The Place-Names of Roman Britain, 1979, neither opened directly). Tabula Peutingeriana (a copy of about 1200 of a map of about AD 300), station names as transcribed by the ToposText project, read 2026-12-21; Itinerarium Antonini, the same project's transcription, read 2026-12-21. Talbert, Barrington Atlas (2000) not opened. A search notice on the Pleiades gazetteer for Confluentes (Koblenz).
+
+Place halves held out: -acum, -dunum, -magus, -briga (Gaulish and Celtiberian endings borne by Latin-written names: another people's, per the brief's rule); Aquae (a second spelling of Aqua, already in); Novum and Nova as first halves (already in); Herculis, Minervae, Veneris, Iovis as second halves (gods); Iulii, Augusti, Augusta, Hadriani, Caesaris (an emperor's or dynasty's name); Confluentes, Ara, Pax, Emerita, Legio, Thermae, Vada, Petra, Locus, Statuas, Maior, Minor, Superior, Inferior, Maritima, Regina, Acutus, Albas (one place only in the sources opened); Pontes, Turres (second forms of halves already in); Chester, Port, Street, Wick (Latin loans in English names: another people's).
+
+## namingData latin femaleNames (the women's list)
+
+Attested forms only: every name below is read as a woman's name in a source opened this session; none is a feminine made from a man's name (the chair's ruling of 2026-12-21). Names already standing in the list are not repeated. WHOLE at the target. Every family name in "-ia" here is read on a named woman in an inscription the source quotes (Hemelrijk, Kajanto 1972) or in a list of real women; none is made from a man's "-ius".
+
+| list | today | target | reached | whole? |
+|---|---|---|---|---|
+| femaleNames | 85 | 340 | 340 | yes |
+
+Today (85): Aurelia, Cassia, Livia, Lucia, Portia, Vita, Julia, Cornelia, Flavia, Antonia, Claudia, Domitia, Fabia, Junia, Marcella, Octavia, Prima, Tertia, Valeria, Aemilia, Clodia, Drusilla, Fulvia, Galeria, Hortensia, Iulia, Lavinia, Licinia, Lucretia, Maesia, Messalina, Minucia, Munatia, Nonia, Annia, Plautilla, Plotina, Pompeia, Postumia, Sabina, Sempronia, Servilia, Sulpicia, Terentia, Titia, Tullia, Vipsania, Vibia, Marcia, Accia, Baebia, Caecilia, Decimia, Pomponia, Floria, Grata, Helvia, Agrippina, Justa, Kaninia, Laelia, Manlia, Nasidia, Oppia, Paetina, Quartica, Rabiria, Secunda, Tertulla, Urbana, Vera, Calpurnia, Scribonia, Atia, Zona, Albina, Blanda, Cara, Decima, Felicia, Gratidia, Hostidia, Iovita, Laberia, Macrina
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Fortunata | Latin | Fortunata | woman | Bodel, review of Solin; Wikipedia, List of Roman cognomina |
+| Hilara | Latin | Hilara | woman | Bodel, review of Solin; Wikipedia, List of Roman cognomina |
+| Felicula | Latin | Felicula | woman | Hemelrijk (Bellaria LXXX); Bodel, review of Solin |
+| Daphne | Greek, in Latin use | Daphne | woman | Hemelrijk (Bellaria LXXX); Hemelrijk search notice (CIL 6 9736) |
+| Quinta | Latin | Quinta | woman | Bruce, Some Roman Slave-names; Wikipedia, Praenomen; Wikipedia, List of Roman women |
+| Successa | Latin | Successa | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Optata | Latin | Optata | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Hedone | Greek, in Latin use | Hedone | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Homonoea | Greek, in Latin use | Homonoea | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Callityche | Greek, in Latin use | Callityche | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Anthusa | Greek, in Latin use | Anthusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Arescusa | Greek, in Latin use | Arescusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Philumina | Greek, in Latin use | Philumina | woman | Bruce, Some Roman Slave-names (one source) |
+| Deutera | Greek, in Latin use | Deutera | woman | Bruce, Some Roman Slave-names (one source) |
+| Chaerusa | Greek, in Latin use | Chaerusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Cratusa | Greek, in Latin use | Cratusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Pherusa | Greek, in Latin use | Pherusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Plecusa | Greek, in Latin use | Plecusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Prepusa | Greek, in Latin use | Prepusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Symphorusa | Greek, in Latin use | Symphorusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Synerosa | Greek, in Latin use | Synerosa | woman | Bruce, Some Roman Slave-names (one source) |
+| Terpusa | Greek, in Latin use | Terpusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Paschusa | Greek, in Latin use | Paschusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Pithusa | Greek, in Latin use | Pithusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Pothusa | Greek, in Latin use | Pothusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Lanthanusa | Greek, in Latin use | Lanthanusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Spendusa | Greek, in Latin use | Spendusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Symbiusa | Greek, in Latin use | Symbiusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Thelomene | Greek, in Latin use | Thelomene | woman | Bruce, Some Roman Slave-names (one source) |
+| Blaste | Greek, in Latin use | Blaste | woman | Bruce, Some Roman Slave-names (one source) |
+| Damale | Greek, in Latin use | Damale | woman | Bruce, Some Roman Slave-names (one source) |
+| Damalis | Greek, in Latin use | Damalis | woman | Bruce, Some Roman Slave-names (one source) |
+| Oenanthe | Greek, in Latin use | Oenanthe | woman | Bruce, Some Roman Slave-names (one source) |
+| Petale | Greek, in Latin use | Petale | woman | Bruce, Some Roman Slave-names (one source) |
+| Platane | Greek, in Latin use | Platane | woman | Bruce, Some Roman Slave-names (one source) |
+| Rhoda | Greek, in Latin use | Rhoda | woman | Bruce, Some Roman Slave-names (one source) |
+| Rhodine | Greek, in Latin use | Rhodine | woman | Bruce, Some Roman Slave-names (one source) |
+| Stacte | Greek, in Latin use | Stacte | woman | Bruce, Some Roman Slave-names (one source) |
+| Staphyle | Greek, in Latin use | Staphyle | woman | Bruce, Some Roman Slave-names (one source) |
+| Myrtale | Greek, in Latin use | Myrtale | woman | Bruce, Some Roman Slave-names (one source) |
+| Myrtis | Greek, in Latin use | Myrtis | woman | Bruce, Some Roman Slave-names (one source) |
+| Margaris | Greek, in Latin use | Margaris | woman | Bruce, Some Roman Slave-names (one source) |
+| Lychnis | Greek, in Latin use | Lychnis | woman | Bruce, Some Roman Slave-names (one source) |
+| Anthis | Greek, in Latin use | Anthis | woman | Bruce, Some Roman Slave-names (one source) |
+| Ampelis | Greek, in Latin use | Ampelis | woman | Bruce, Some Roman Slave-names (one source) |
+| Anthemis | Greek, in Latin use | Anthemis | woman | Bruce, Some Roman Slave-names (one source) |
+| Nardis | Greek, in Latin use | Nardis | woman | Bruce, Some Roman Slave-names (one source) |
+| Primilla | Latin | Primilla | woman | Bruce, Some Roman Slave-names (one source) |
+| Secundilla | Latin | Secundilla | woman | Bruce, Some Roman Slave-names (one source) |
+| Viola | Latin | Viola | woman | Bruce, Some Roman Slave-names (one source) |
+| Capra | Latin | Capra | woman | Bruce, Some Roman Slave-names (one source) |
+| Ceruola | Latin | Ceruola | woman | Bruce, Some Roman Slave-names (one source) |
+| Urtica | Latin | Urtica | woman | Bruce, Some Roman Slave-names (one source) |
+| Arbuscula | Latin | Arbuscula | woman | Bruce, Some Roman Slave-names (one source) |
+| Quartilla | Latin | Quartilla | woman | Bruce, Some Roman Slave-names; Wikipedia, Roman naming conventions for females |
+| Achaica | Latin | Achaica | woman | Wikipedia, List of Roman cognomina (one source) |
+| Aciliana | Latin | Aciliana | woman | Wikipedia, List of Roman cognomina (one source) |
+| Aemiliana | Latin | Aemiliana | woman | Wikipedia, List of Roman cognomina (one source) |
+| Aequa | Latin | Aequa | woman | Wikipedia, List of Roman cognomina (one source) |
+| Afra | Latin | Afra | woman | Wikipedia, List of Roman cognomina (one source) |
+| Antulla | Latin | Antulla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Anulla | Latin | Anulla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Apelliana | Latin | Apelliana | woman | Wikipedia, List of Roman cognomina (one source) |
+| Aprulla | Latin | Aprulla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Babulla | Latin | Babulla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Caesariana | Latin | Caesariana | woman | Wikipedia, List of Roman cognomina (one source) |
+| Crescentina | Latin | Crescentina | woman | Wikipedia, List of Roman cognomina (one source) |
+| Dianilla | Latin | Dianilla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Exuperata | Latin | Exuperata | woman | Wikipedia, List of Roman cognomina (one source) |
+| Ianuaria | Latin | Ianuaria | woman | Wikipedia, List of Roman cognomina (one source) |
+| Luculla | Latin | Luculla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Primigena | Latin | Primigena | woman | Wikipedia, List of Roman cognomina (one source) |
+| Procla | Latin | Procla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Porcina | Latin | Porcina | woman | Wikipedia, List of Roman cognomina (one source) |
+| Rufilla | Latin | Rufilla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Rufina | Latin | Rufina | woman | Wikipedia, List of Roman cognomina (one source) |
+| Titulla | Latin | Titulla | woman | Wikipedia, List of Roman cognomina (one source) |
+| Hermina | Greek, in Latin use | Hermina | woman | Wikipedia, List of Roman cognomina (one source) |
+| Margarita | Greek, in Latin use | Margarita | woman | Wikipedia, List of Roman cognomina; Bruce, Some Roman Slave-names |
+| Procula | Latin | Procula | woman | Wikipedia, List of Roman cognomina; Wikipedia, Praenomen; Wikipedia, List of Roman women |
+| Prisca | Latin | Prisca | woman | Wikipedia, List of Roman cognomina; Hemelrijk (Bellaria LXXX) |
+| Fausta | Latin | Fausta | woman | Wikipedia, Praenomen; Bodel, review of Solin |
+| Polla | Latin | Polla | woman | Wikipedia, Praenomen; Wikipedia, List of Roman women |
+| Postuma | Latin | Postuma | woman | Wikipedia, Praenomen (one source) |
+| Tulla | Latin | Tulla | woman | Wikipedia, Praenomen (one source) |
+| Nona | Latin | Nona | woman | Wikipedia, Praenomen (one source) |
+| Quarta | Latin | Quarta | woman | Wikipedia, Praenomen; Bruce, Some Roman Slave-names; Wikipedia, List of Roman women |
+| Septima | Latin | Septima | woman | Wikipedia, Praenomen; Bruce, Some Roman Slave-names |
+| Sexta | Latin | Sexta | woman | Wikipedia, Praenomen; Bruce, Some Roman Slave-names |
+| Primula | Latin | Primula | woman | Bruce, Some Roman Slave-names; Wikipedia, Roman naming conventions for females |
+| Ursilla | Latin | Ursilla | woman | Bruce, Some Roman Slave-names (one source) |
+| Ursula | Latin | Ursula | woman | Bruce, Some Roman Slave-names (one source) |
+| Apicula | Latin | Apicula | woman | Bruce, Some Roman Slave-names (one source) |
+| Apra | Latin | Apra | woman | Bruce, Some Roman Slave-names (one source) |
+| Capriola | Latin | Capriola | woman | Bruce, Some Roman Slave-names (one source) |
+| Viticula | Latin | Viticula | woman | Bruce, Some Roman Slave-names (one source) |
+| Amarantina | Latin | Amarantina | woman | Bruce, Some Roman Slave-names (one source) |
+| Secundina | Latin | Secundina | woman | Wikipedia, Roman naming conventions for females (one source) |
+| Tertiola | Latin | Tertiola | woman | Wikipedia, Roman naming conventions for females (one source) |
+| Quintilla | Latin | Quintilla | woman | Wikipedia, Roman naming conventions for females (one source) |
+| Quintina | Latin | Quintina | woman | Wikipedia, Roman naming conventions for females (one source) |
+| Ampliata | Latin | Ampliata | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Romana | Latin | Romana | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Pacata | Latin | Pacata | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Musa | Greek, in Latin use | Musa | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Rufa | Latin | Rufa | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Severa | Latin | Severa | woman | Wikipedia, List of Roman cognomina; Wikipedia, List of Roman women |
+| Saturnina | Latin | Saturnina | woman | Wikipedia, List of Roman cognomina (one source) |
+| Ursa | Latin | Ursa | woman | Wikipedia, List of Roman cognomina; Bruce, Some Roman Slave-names |
+| Paulla | Latin | Paulla | woman | Wikipedia, Praenomen; Wikipedia, Roman naming conventions for females |
+| Maxima | Latin | Maxima | woman | Wikipedia, List of Roman cognomina; Wikipedia, Praenomen |
+| Statilia | Latin | Statilia | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Quinctia | Latin | Quinctia | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Allia | Latin | Allia | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Mussia | Latin | Mussia | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Caesia | Latin | Caesia | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Vettia | Latin | Vettia | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Nostia | Latin | Nostia | woman | Hemelrijk search notice (CIL 6 9736) (one source) |
+| Soteris | Greek, in Latin use | Soteris | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Aethis | Greek, in Latin use | Aethis | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Rhanis | Greek, in Latin use | Rhanis | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Tyrannis | Greek, in Latin use | Tyrannis | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Agate | Greek, in Latin use | Agate | woman | Hemelrijk (Bellaria LXXX) (one source) |
+| Annaea | Latin | Annaea | woman | Bodel, review of Solin (one source) |
+| Bellia | Latin | Bellia | woman | Bodel, review of Solin (one source) |
+| Onesime | Greek, in Latin use | Onesime | woman | Bodel, review of Solin (one source) |
+| Arria | Latin | Arria | woman | Wikipedia, Roman naming conventions for females (one source) |
+| Considia | Latin | Considia | woman | Wikipedia, Roman naming conventions for females (one source) |
+| Plautia | Latin | Plautia | woman | Wikipedia, Roman naming conventions for females; Wikipedia, List of Roman women |
+| Aquilia | Latin | Aquilia | woman | Wikipedia, List of Roman women (one source) |
+| Afrania | Latin | Afrania | woman | Wikipedia, List of Roman women (one source) |
+| Publilia | Latin | Publilia | woman | Wikipedia, List of Roman women (one source) |
+| Orbinia | Latin | Orbinia | woman | Wikipedia, List of Roman women (one source) |
+| Avita | Latin | Avita | woman | Wikipedia, List of Roman women (one source) |
+| Calvilla | Latin | Calvilla | woman | Wikipedia, List of Roman women (one source) |
+| Longina | Latin | Longina | woman | Wikipedia, List of Roman women (one source) |
+| Paulina | Latin | Paulina | woman | Wikipedia, List of Roman women (one source) |
+| Severina | Latin | Severina | woman | Wikipedia, List of Roman women (one source) |
+| Iarine | Greek, in Latin use | Iarine | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Psamate | Greek, in Latin use | Psamate | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Gnome | Greek, in Latin use | Gnome | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Charita | Greek, in Latin use | Charita | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Prosdocia | Greek, in Latin use | Prosdocia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Attice | Greek, in Latin use | Attice | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Thalassia | Greek, in Latin use | Thalassia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Chrysostoma | Greek, in Latin use | Chrysostoma | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Agathe | Greek, in Latin use | Agathe | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Helpis | Greek, in Latin use | Helpis | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Data | Latin | Data | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Annea | Latin | Annea | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Matronilla | Latin | Matronilla | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Extricata | Latin | Extricata | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Sellia | Latin | Sellia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Cameria | Latin | Cameria | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Venusta | Latin | Venusta | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Amanda | Latin | Amanda | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Fonteia | Latin | Fonteia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Umbricia | Latin | Umbricia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Salvidiena | Latin | Salvidiena | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Geminia | Latin | Geminia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Bassilla | Latin | Bassilla | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Asiatica | Latin | Asiatica | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Volusia | Latin | Volusia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Restuta | Latin | Restuta | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Restituta | Latin | Restituta | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Jucunda | Latin | Jucunda | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Herennia | Latin | Herennia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Florentia | Latin | Florentia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Coelia | Latin | Coelia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Tertullina | Latin | Tertullina | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Septimia | Latin | Septimia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Furia | Latin | Furia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Faustiniana | Latin | Faustiniana | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Faustilla | Latin | Faustilla | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Fannia | Latin | Fannia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Martina | Latin | Martina | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Mascellina | Latin | Mascellina | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Pontia | Latin | Pontia | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Sabdina | Latin | Sabdina | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Torquata | Latin | Torquata | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Hapate | Greek, in Latin use | Hapate | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Euphrosyne | Greek, in Latin use | Euphrosyne | woman | Hemelrijk (Bellaria LXXIX and LXXXI) (one source) |
+| Philusa | Greek, in Latin use | Philusa | woman | Bruce, Some Roman Slave-names (one source) |
+| Blaesilla | Latin | Blaesilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Cloatilla | Latin | Cloatilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Martilla | Latin | Martilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Naevilla | Latin | Naevilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Plotilla | Latin | Plotilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Priscilla | Latin | Priscilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Probilla | Latin | Probilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Terentilla | Latin | Terentilla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Terentulla | Latin | Terentulla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Trebulla | Latin | Trebulla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Semprulla | Latin | Semprulla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Hispulla | Latin | Hispulla | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Florentina | Latin | Florentina | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Marcellina | Latin | Marcellina | woman | Salomies, Latin Cognomina in -illianus (Addendum), Arctos 56, 2022 (one source) |
+| Gaia | Latin | Gaia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Marca | Latin | Marca | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Publia | Latin | Publia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Gnaea | Latin | Gnaea | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Mania | Latin | Mania | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Tita | Latin | Tita | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Tiberia | Latin | Tiberia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Statia | Latin | Statia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Spuria | Latin | Spuria | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Numeria | Latin | Numeria | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Aula | Latin | Aula | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Posilla | Latin | Posilla | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Paculla | Latin | Paculla | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Honorata | Latin | Honorata | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Gemella | Latin | Gemella | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Veneranda | Latin | Veneranda | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Titiana | Latin | Titiana | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Silvana | Latin | Silvana | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Servanda | Latin | Servanda | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Rogata | Latin | Rogata | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Rutila | Latin | Rutila | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Primigenia | Latin | Primigenia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Parilla | Latin | Parilla | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Novella | Latin | Novella | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Nepotilla | Latin | Nepotilla | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Luperca | Latin | Luperca | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Firma | Latin | Firma | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Donata | Latin | Donata | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Crescentilla | Latin | Crescentilla | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Aucta | Latin | Aucta | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Atticula | Latin | Atticula | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Vestia | Latin | Vestia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Faecenia | Latin | Faecenia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Sallustia | Latin | Sallustia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Rinnia | Latin | Rinnia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Cluvia | Latin | Cluvia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Atilia | Latin | Atilia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Vebidia | Latin | Vebidia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Tettia | Latin | Tettia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Sentinia | Latin | Sentinia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Seia | Latin | Seia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Rutilia | Latin | Rutilia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Remmia | Latin | Remmia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Popillia | Latin | Popillia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Paccia | Latin | Paccia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Opimia | Latin | Opimia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Numisia | Latin | Numisia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Mamilia | Latin | Mamilia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Fulcinia | Latin | Fulcinia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Ennia | Latin | Ennia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Cossinia | Latin | Cossinia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Calidia | Latin | Calidia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Apuleia | Latin | Apuleia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Alfidia | Latin | Alfidia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Aebutia | Latin | Aebutia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Antestia | Latin | Antestia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Tutilia | Latin | Tutilia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+| Vindicia | Latin | Vindicia | woman | Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (one source) |
+
+Women's list held out: Agrippina, Livilla, Graecina, Urgulanilla, Urgulania, Messalina-type names of one famous woman; Tarpeia, Tarquinia, Hersilia, Rhea, Verginia, Cloelia (legend or royal); Ulpia, Domna, Maesa, Mamaea, Soaemias, Placidia (imperial women); Thisbe, Panope, Phoebe, Arethusa, Hermia, Tyche, Phyllis (myth or god); Cypassis (one poet's slave); Murdia, Turia (one praised woman each); Ephyre, Melissa, Crassa (a nymph, or given only as an example in the source); Italia (a land); Saluta, Caesulla, Ampelium, Ismaragdis, Quetilla (attested, trimmed to the target); Potestas (one woman's praise);  (already in the list).

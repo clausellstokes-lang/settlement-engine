@@ -7,6 +7,8 @@
 | ARABIC_HOUSES | 5 | 20 | 14 | no: short by 6 |
 | ARABIC_TRIBES | 7 | 28 | 28 | yes |
 | ARABIC_TRADES | 14 | 56 | 56 | yes |
+| settlementPrefixes (first halves) | 30 | 120 | 47 | no: short by 73 |
+| settlementSuffixes (second halves) | 30 | 120 | 40 | no: short by 80 (Arabic seldom has fixed second elements) |
 
 Notes for the reader. Every new entry below stood in a source opened or a search result shown in this sitting. Transliteration is plain letters: no mark for the ayn or the hamza, no long vowels (so al-Maafiri, not al-Ma'afiri). Most entries stand on one source, the names study of al-Andalus by Juliana de Luna (2008), which lists bynames by kind from published biographical and documentary records; these are marked "(one source)". Where a second source in this sitting gave the same word, both are named. Nothing here is checked against the code's other pools beyond the Arabic file and its namingData list; no entry repeats a word already in any Arabic pool.
 
@@ -170,3 +172,67 @@ Reached: 56 of 56. Reserves, not entered: al-Faradi (divider of estates, de Luna
 - Houses: al-Mikali (struck by the chair-seat's ruling: a family called a dynasty, the Mikalids); al-Bastami, al-Juwayni, al-Furawi, al-Hiri (a real town; al-Juwayni also one famous scholar's); al-Saffar (a dynasty's name); al-Farisi ("the Persian", an ethnic term); al-Ismaili (a community of faith); al-Hasani (a sacred lineage).
 - Tribes: al-Kalbi (a dynasty, the Kalbids), al-Kindi (a kingdom, and one famous philosopher), al-Ghassani, al-Lakhmi, al-Hamdani, al-Himyari, al-Numayri, al-Uqayli, al-Tujibi, al-Shaybani (dynasties or kingdoms); al-Ansari, al-Awsi, al-Khazraji (the Ansar of Medina, a community of faith); al-Zuhri, al-Sahmi, al-Makhzumi (clans of Quraysh); al-Kutami, al-Masmudi, al-Sanhaji, al-Zanati, al-Hawwari, al-Lawati, al-Miknasi (Berber, another people); al-Ashjai, al-Fazari, al-Muzani (shown in the study without gloss and no second source opened); al-Qushayri (taken for the houses).
 - Trades: al-Saffar (the Saffarid dynasty); al-Harawi (also the nisba of Herat, a real city); al-Sadafi (also a tribe); al-Tarraz (the study's own gloss is uncertain); al-Qadi, al-Imam, al-Faqih, al-Muqri, al-Ulami, al-Wadi (offices of faith or law); al-Jundi, al-Mujahid (soldier; al-Mujahid struck earlier); al-Hallaj (struck earlier by the chair).
+
+## Place halves
+
+Ordered by the chair after the pools above were finished; the five pools stand as reported (none paused). Lists: `namingData.js :: arabic`, settlementPrefixes (first halves) and settlementSuffixes (second halves), 30 each today, target 120 each.
+
+Today, first halves (30): Al-, Bab-al-, Dar-al-, Medina, Qasr, Khan, Karak, Ribat, Ain, Bir, Deir, Hisn, Jabal, Nahr, Qal'at, Ras, Tall, Wadi, Khirbet, Burj, Madinat, Qaryat, Markaz, Sahl, Mintar, Haditha, Khan (second spelling), Qaryah, Raas, Shatt
+
+Today, second halves (30): abad, istan, pur, nagar, mahal, saray, kala, shahr, fort, haven, oasis, bazaar, darya, ganj, kot, mandi, patan, qila, serai, zamin, qala, khel, deh, karez, tappa, chowk, mela, nala, para, ziyarat
+
+For the chair: the second halves today are almost none of them Arabic: they are Persian (abad, istan, shahr, deh, darya), Indic (pur, nagar, ganj, kot, mandi, patan, chowk, mela, para), Pashto (khel) or English (fort, haven, oasis). Arabic place names put the generic word first (Kafr X, Bayt X) and the specific after it, so the real Arabic second elements are few: chiefly the distinguishing words a village pair takes. Nothing here is removed; that is the builder's.
+
+Evidence note: the element itself stands on the source named. Where the two example towns were shown by a search in this sitting it says so; otherwise the example towns are given from recall as illustrations of the element, are not themselves the admitting evidence, and are marked "(towns recalled)".
+
+### First halves
+
+| half | language | plain-letter spelling | first or second | two real places bearing it | source |
+|---|---|---|---|---|---|
+| Bayt | Arabic | Bayt | first | Beit Hanina; Beit Jala (shown) | Wikipedia, "Glossary of Arabic toponyms" (citing Mann 2005; Conder and Kitchener); Wikipedia, "Place names of Palestine" |
+| Kafr | Arabic (a loan from Syriac, of long Arabic use) | Kafr | first | Kafr Ana; Kafr Qara (shown) | Wikipedia, "Glossary of Arabic toponyms"; Wikipedia, "Place names of Palestine"; the French Fayyum settlement study shown in search |
+| Umm | Arabic | Umm | first | Umm Qais; Umm al-Fahm (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" (one source) |
+| Abu | Arabic | Abu | first | Abu Ghosh (shown); Abu Dis (recalled) | Wikipedia, "Glossary of Arabic toponyms"; Wikipedia, "Place names of Palestine" |
+| Jisr | Arabic | Jisr | first | Jisr al-Shughur; Jisr az-Zarqa (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" (one source) |
+| Jubb | Arabic | Jubb | first | Jubb Jannine; Jubb al-Jarrah (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" (one source) |
+| Jazirat | Arabic | Jazirat | first | Jazirat al-Hamra; Jazirat Ibn Umar (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" (one source) |
+| Balad | Arabic | Balad | first | Balad (Iraq); Balad al-Shaykh (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" (one source) |
+| Birkat | Arabic | Birkat | first | Birket el-Sab; Birkat al-Mawz (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" ("Birkeh") (one source) |
+| Mazraat | Arabic | Mazraat | first | Mazraat Beit Jinn; al-Mazraa ash-Sharqiya (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" ("Mazra'a") (one source) |
+| Rujm | Arabic | Rujm | first | Rujm al-Malfouf; Rujm el-Hiri (sites recalled) | Wikipedia, "Glossary of Arabic toponyms" (one source) |
+| Suq | Arabic | Suq | first | Souk Ahras; Suq al-Shuyukh (towns recalled) | Wikipedia, "Glossary of Arabic toponyms" ("Souk, suq") (one source) |
+| Bani | Arabic ("sons of") | Bani | first | Beni Mellal (shown); Bani Walid (recalled) | Wikipedia, "Maghreb toponymy" (one source) |
+| Marj | Arabic ("meadow"; an old loan, native in Arabic names) | Marj | first | Marjayoun (Marj Uyun); Marj al-Sultan (shown) | Wikipedia, "Marjayoun"; Wikipedia, "Marj al-Sultan"; Wiktionary, "marj" |
+| Majdal | Arabic ("tower") | Majdal | first | Majdal Yaba; Majdal Bani Fadil (shown) | Wikipedia, "Majdal" (disambiguation); Wikipedia, "al-Majdal, Tiberias" |
+| Khor | Arabic, Gulf ("inlet, creek") | Khor | first | Khor Fakkan; Khor al-Udayd (shown) | Wikipedia, "Khor Fakkan"; Wikipedia, "Khawr al Udayd"; J. G. Lorimer, Gazetteer of the Persian Gulf, vol. II, 1908 (search result) |
+| Minyat | Arabic | Minyat | first | Minyat as-Sirgi (shown: the French Fayyum settlement study); Minyat al-Qamh (town recalled) | the French Fayyum settlement study shown in search (one source) |
+
+Reached, first halves: 30 + 17 = 47 of 120. NOT WHOLE, short by 73: no further element was shown by a source in this sitting. Held for want of a source shown this sitting, not rejected: Hammam, Nazlat, Izbat, Kom, Maarrat, Sharm, Mina, Hawsh, Saqiyat, Dhahr, Derb. More real Arabic first elements surely exist; a further sitting with Groom, A Dictionary of Arabic Topography and Placenames (1983), or Palmer's Arabic and English Name Lists for the Survey of Western Palestine (1881) could carry this list well past 47.
+
+### Second halves
+
+| half | language | plain-letter spelling | first or second | two real places bearing it | source |
+|---|---|---|---|---|---|
+| al-Fawqa | Arabic ("upper") | al-Fawqa | second | al-Ghubayya al-Fawqa; Beit Ur al-Fauqa (shown in search) | PalQuest, the Interactive Encyclopedia of the Palestine Question, village entries; Wikipedia, "Place names of Palestine" |
+| al-Tahta | Arabic ("lower") | al-Tahta | second | al-Zahiriyya al-Tahta; Beit Ur al-Tahta (shown in search) | PalQuest, village entries; Wikipedia, "Place names of Palestine" |
+| al-Ayn | Arabic ("the spring") | al-Ayn | second | Ras el-Ain; Qal'at Ras el-Ain (shown) | Wikipedia, "Place names of Palestine"; Wikipedia, "Glossary of Arabic toponyms" (Ain, spring) |
+| al-Bayda | Arabic ("the white") | al-Bayda | second | Ras el-Bayda (shown); Dar al-Bayda, the Arabic name of Casablanca (recalled) | Wikipedia, "Place names of Palestine" (one source) |
+| al-Inab | Arabic ("grapes") | al-Inab | second | Qaryat al-Inab, the former name of Abu Ghosh (shown); one place only shown | Wikipedia, "Place names of Palestine" (one source) |
+| al-Zaytun | Arabic ("olives") | al-Zaytun | second | Jabal al-Zaytun (shown); one place only shown | Wikipedia, "Place names of Palestine" (one source) |
+| al-Balah | Arabic ("dates") | al-Balah | second | Deir al-Balah (shown); one place only shown | Wikipedia, "Place names of Palestine" (one source) |
+| al-Annab | Arabic ("jujube") | al-Annab | second | Jurat al-Annab (shown); one place only shown | Wikipedia, "Place names of Palestine" (one source) |
+| al-Fawqani | Arabic ("upper") | al-Fawqani | second | al-Zuq al-Fawqani (shown in search); one place only shown | PalQuest, village entries (one source) |
+| al-Tahtani | Arabic ("lower") | al-Tahtani | second | al-Zuq al-Tahtani (shown in search); one place only shown | PalQuest, village entries (one source) |
+
+Reached, second halves: 30 + 10 = 40 of 120. NOT WHOLE, and in the real record it may never be: Arabic places rarely carry a fixed second element (see the note above). Held for want of a source this sitting: al-Kabir, al-Saghir (greater and lesser, as in Ksar el-Kebir, Ksar es-Seghir), al-Jadida, al-Sharqiya, al-Gharbiya.
+
+### Place-half sources
+
+- Wikipedia, "Glossary of Arabic toponyms", accessed 2026 (read in full; it cites Mann, An International Glossary of Place Name Elements, 2005, and Conder and Kitchener, The Survey of Western Palestine).
+- A French study of the settlements of the Fayyum (search result only: it gives kafr as a Syriac loan for village and the name Minyat as-Sirgi).
+- Wikipedia, "Place names of Palestine", accessed 2026 (read).
+- Wikipedia, "Maghreb toponymy", accessed 2026 (read).
+- Wikipedia, articles "Marjayoun", "Marj al-Sultan", "Majdal", "al-Majdal, Tiberias", "Khor Fakkan", "Khawr al Udayd" (search results, accessed 2026).
+- J. G. Lorimer, Gazetteer of the Persian Gulf, Oman and Central Arabia, vol. II, Geographical and Statistical, 1908 (search result).
+- PalQuest, the Interactive Encyclopedia of the Palestine Question, village entries for al-Ghubayya, al-Zahiriyya and al-Zuq (search results).
+- Held out as elements: Tur (Aramaic, another people); al-Yahud (a people's name); al-Khalil (a sacred epithet); Jibrin, al-Dumm, al-Qadi (glossed but held as odd or as a title); Haram, Mazar, Qabr, Jama'a (a sacred place, a shrine, a tomb, a mosque); Ksar, Kul'ah (second spellings of Qasr and Qal'at, already held); Khan (already held twice; also Persian); Shubra and other Coptic or Ancient Egyptian elements (another people).
