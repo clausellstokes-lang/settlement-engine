@@ -13,11 +13,9 @@
  * a compact "holds power" marker instead, so the web is never duplicated. These
  * pins were updated to target the power card accordingly. The two fixture
  * factions carry no `isGoverning`, so both are coup contenders → both are powers.
- * The disclosure is still keyboard-operable end to end:
- *   - the support list stands on the POWER CARD with no press (NO FOLDS F10);
- *   - the card is a keyboard-operable disclosure (Enter / Space toggles it, and
- *     aria-expanded tracks state);
- *   - once open, each supporting institution renders with its typed basis line;
+ * NO FOLDS F10 (the owner's words of 2026-12-21): the list is no disclosure any more:
+ *   - the support list stands on the POWER CARD with no press, and a press on its line shuts nothing;
+ *   - each supporting institution renders with its typed basis line;
  *   - the institution name is itself an interactive link (per ORDER B: institutions
  *     link to their in-context profile, which surfaces the compendium identity).
  */
