@@ -3,7 +3,7 @@
 Lane `lane/census-rows-2026-12-21`, made at `d11b07462b409c46026431d2bb60310ca32ff3ce` (the combined copy's tip). The
 rows: `OWNER-SHEET.md` and `FIXES.md` on `lane/census-2026-12-19` at `e5f7d2e8`. The census's tools are copied
 here unchanged (`census.mjs`, `collect.js`, `pages.mjs`, `report.mjs`, `fixes.mjs`, `rules.mjs`), at the same depth
-as their home so their relative imports hold. Last written 2026-12-21T03:20Z.
+as their home so their relative imports hold. Last written 2026-12-21T03:45Z.
 
 ## COUNTS (by the seating's point 4)
 
@@ -18,7 +18,7 @@ as their home so their relative imports hold. Last written 2026-12-21T03:20Z.
 
 ## BUILT
 
-- UNIT 1, the floors of a settlement's page (sha in the push line to the chair):
+- UNIT 1, the floors of a settlement's page, `899f61f0`:
   - i-13, i-14, i-19, i-28 (the ledger pages, Economics and Resources, at 390): the clerk's word, the entry's label and
     the margin key, printed there without capitals, at `--lk-t4` in a phone block (`organicEconomicsLedger.css`).
   - i-18, i-21, i-25 (History at 390): the era word and the strip's points at `--lk-t4` in a phone block
@@ -47,6 +47,11 @@ as their home so their relative imports hold. Last written 2026-12-21T03:20Z.
 - v-5 (the phone bar's "Compendium", line at its left): the hairline after the working pair is the owner's own
   order (section 934.26); stopped so by FIXES 1 as well.
 - v-4 (the map's "Exit customization") and vi-19 (the Realm's ground): the map and the Realm are tabled.
+- vi-1, vi-3, vi-4, vi-5, vi-6 to vi-18, vi-20, vi-21 (the paper rows of every page but About's plates): each layer
+  is the page's painted ground, the whole window wide from its top (measured in the take: x 0, the window's width, on
+  every state; `.parchment-bg`, `.gv-ground`, `.pr-forge`); its sides are the window's own and show no edge. The
+  paper laid on it (`main::before`, `.sg::before`, the forging sheet) wears its torn mask already. Pictures of
+  Pricing, About and Forge at 1440 and 390 show no straight paper edge. Nothing to build.
 
 ## FOR STRIKING
 
@@ -54,6 +59,10 @@ as their home so their relative imports hold. Last written 2026-12-21T03:20Z.
   (`EntityLink.jsx`, every unstyled door of a town's prose); the row's cure moves every such door, not the row alone.
 - v-1 (the ledger's filter "All (22)", line under the chosen word): the house draws a chosen option's blot only on a
   Button with no sheet of its own; this filter keeps its sheet (`.lk-ledger-filter`, which its test reads).
+- vi-2 (About's plates, Forge's sample cards, the Gallery's cards: `.sg-plate-ring`, a hairline and the card's fill
+  round a picture): the bare plate's own rule (`.sg-plate-ring--bare`, border and fill off) would serve, but the ring
+  is kept on every other plate by earlier rulings (About's five steps scoped bare alone, `lookSiteFiveSteps`; the
+  Gallery's card "stands in the kit's plate and ring", `e2e/gallery-listing-form.spec.js`): for the chair.
 - v-7 (the cover picture's drop zone on Sharing, dashed line, pale fill): no house device draws a drop target as a blot.
 
 ## RED (by name, the same on the base, not this lane's)
@@ -65,12 +74,17 @@ as their home so their relative imports hold. Last written 2026-12-21T03:20Z.
 
 - None.
 
+## THE RE-TAKE
+
+- Done: `RETAKE.md` (my 55 rows: CURED 18, STILL THERE 37 with why), beside it the tools' new `FIXES.md` and
+  `OWNER-SHEET.md`. The paper class built nothing (see NOT BUILT and FOR STRIKING). STOPPED here: the next table is
+  the chair's to bring to the owner.
+
 ## RESUME PLAN
 
-1. Read the seating message, `COMMON-TWENTY-FIFTH.md` (record branch) and this STATE.
-2. `npm ci`; fetch `lane/fifth-join-2026-12-13` and merge a tip the chair names, plainly.
-3. Next units: the paper rows (vi), then the re-take.
-4. Build: `node <this folder>/census.mjs build --tree . --work <scratch>/w`; take with `--only <pages>` for a unit,
-   whole (`--part P1`, `P2`, `P3`) for the re-take; never two heavy runs at once.
-5. Tests by name through `sh scripts/gate-tail.sh npx vitest run <files>`; compare reds with a base worktree.
-6. Push by `git push origin HEAD:refs/heads/lane/census-rows-2026-12-21`; one line to the chair.
+1. Read the seating message, `COMMON-TWENTY-FIFTH.md` (record branch), this STATE and `RETAKE.md`.
+2. Nothing is owed. On the chair's ruling of a FOR STRIKING row: fetch `lane/fifth-join-2026-12-13`, merge a named
+   tip plainly, `npm ci`, build the row with the device named there.
+3. Build and take: `node <this folder>/census.mjs build --tree . --work <scratch>/w`, then `take --only <pages>`;
+   tests by name through `sh scripts/gate-tail.sh npx vitest run <files>`; reds compared on a base worktree.
+4. Push by `git push origin HEAD:refs/heads/lane/census-rows-2026-12-21`; one line to the chair.
