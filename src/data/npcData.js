@@ -1286,6 +1286,31 @@ export const NPC_FACTION_LOYALTY = {
     // BAR5-THINGS (LAW 4 "the patron"; REVIEW-BAR-5 C30295): a post owed to a patron only where the town keeps posts someone is
     // named to (`appointed post`): never on a household head nobody named
     { text: 'They owe their post to a patron who has started asking for repayment in favours they cannot grant openly.', needs: ['appointed post'] },
+    // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
+    'A decision they gave in haste has been quoted back to them as precedent, by someone they would never have given it to.',
+    'They have been asked to witness a boundary, and both sides have offered them the same gift.',
+    'Someone has been answering letters in their name, politely and well, and they have only just found out.',
+    'A complaint against them has been withdrawn without a word, and they do not know who persuaded the complainant.',
+    "They hold a paper that proves a neighbour's claim and ruins a friend's, and both know it is in their keeping.",
+    'An old favour they did for a family is being called a bribe by people who were not there.',
+    'They counted what was held in common and signed the tally, and it has since been found short.',
+    'Two people have each been told, by someone, that they were promised the same strip of ground.',
+    'They were asked to keep a name off a list, did so, and have now been asked who told them to.',
+    'Someone repeated to them, word for word, a judgement they have not yet given.',
+    'They have learned that a fine they levied was paid by someone other than the person fined, and nobody will say why.',
+    'The person who held their duty before them has begun giving advice to those who dislike their answers.',
+    'They turned away a petitioner last year who has since prospered, and their own requests must now go through that person.',
+    'A dispute they settled by splitting the difference has left both sides certain they were bought.',
+    'They have been thanked, warmly and in public, for a kindness they did not do and would not have done.',
+    'Their name was added to a document after they signed beneath a shorter one.',
+    'They agreed to look the other way once, for a good reason, and the same person is back with a worse one.',
+    'They are the only one left who remembers how an old agreement was really made, and two parties now need them to remember it differently.',
+    'They gave their word on behalf of others without asking them, and the others have just found out what was promised.',
+    'Someone they punished fairly has become well liked, and the story of the punishment is being retold without the reason.',
+    'They have been offered a higher place by people who would need them to stay silent about how the last holder left it.',
+    'A child of an important family did something that cannot be overlooked, and they are the one who saw it.',
+    'They let a small wrong stand to keep the peace, and it has grown into a custom.',
+    'Every side in a quarrel has named them as the one person it would trust to judge, which they do not take as praise.',
   ],
   military: [
     { text: 'Three guards have gone missing in the same district on night patrol. The report filed says they deserted.', needs: ['guardPresence', 'population: ≥ middling'] }, // TAIL-TIES, the chair's ruling (T3): a district, as the government line's (ruling (f))
