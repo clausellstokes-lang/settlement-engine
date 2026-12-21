@@ -62,6 +62,30 @@ in ONE join):
 
 ### NAMES 2 RESUME PLAN (for a successor, who holds none of this seat's messages)
 
+THE CHAIR'S THREE RULINGS OF 04:50 UTC ON 2026-12-21 (received after the seat closed at its line; NOT BUILT; do these FIRST,
+on the tip 767c8da4 or later, each one commit, one line to the chair per push):
+R1. ONE-WORD NAMES: AT THE DRAW, A NAME IS TAKEN ALSO WHEN one of the two names is a single word and equals another living
+    person's given name in that town, both ways round. Built where the town's own check of a taken name lives, so every road
+    that draws a person's name reads the one rule (the making, the adding of a person, people made again): one home, no second
+    copy. Where the tries run out, what is done today for a whole name taken stands (no new fallback). Red first: a case over
+    the two hundred seeds `names2-one-0` to `-199` (sizes thorp, hamlet, village, town, city, metropolis in turn,
+    `birthConfig({ settType })`, `loadGenerationLawPayloads()` first) counting towns that hold such a pair (22 at 99ec4b29,
+    before the Germanic and Latin blocks: measure again), green at nought; a plant; one commit. Say the sha and how many of the
+    200 towns' people changed at all.
+R2. AFTER R1, MEASURE AGAIN, change no test before: removePerson T4 should read nought with the file untouched (say so, or
+    send what is left). For addPersonOverlay and addPersonPasses send, per file, on the new tree: how many of the fourteen
+    towns carry the whole 24-add chain; and at a refused add (a) does the chain's NEXT add pass; (b) on the page, can a maker
+    who meets that refusal draw again and get another person, or does the same press refuse for ever. No town leaves a loop,
+    none runs twice; the chair rules on those two files with the facts.
+R3. personAttributeName: YES, an export in `src/generators/people/nameMaker.js` (the rules' one home) that gives the names the
+    rules can make for a person's own block, read by `src/domain/townEdit/typedWords.js :: namePoolOf`; nothing a draw returns
+    may change (prove it: the two hundred towns' people equal before and after, by a scratch probe). Cases: every born name of
+    the fourteen shared towns lies inside what the editor offers for that person (492 of 492); no name of another people's
+    block is offered. Tell the chair in one line how the page uses the pool (`TownPersonPage.jsx` reads `namePoolOf` as
+    `names`: a list a maker picks from, or a check of what is typed) and how many names a typical person is offered; change
+    nothing of the page's behaviour. One commit.
+Then the plan below.
+
 Read COMMON-TWENTY-FIFTH whole, the seating message of NAMES 2 (from the chair), this section, and the rest of this file.
 Fetch the lane and check its tip equals the one the chair names. `npm ci`; `git fetch --unshallow origin` if shallow.
 Then, ONLY AS THE CHAIR RELEASES THE SEAT:
