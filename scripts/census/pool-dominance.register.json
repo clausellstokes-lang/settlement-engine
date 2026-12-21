@@ -5676,8 +5676,8 @@
     },
     "ledger:npcData:STRESS_ECONOMIC_EFFECTS.mentor_legacy": {
       "top1": 0.1214,
-      "top5": 0.5994,
-      "reason": "banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
+      "top5": 0.5708,
+      "reason": "TIGHTENED 0.5994 -> 0.5708 (TIES 3, the chair's named order of 2026-12-21, after its ruling (a) grew the head to nine: the higher of the two corpora's readings, quarrel 0.5692 and confirm 0.5708; no other row touched); banked at the 2026-11-12 six-tier measure (POOL-GUARD): the instrument re-based by identity on the chair's ruling, not a tightening",
       "lines": 10
     },
     "ledger:npcData:STRESS_ECONOMIC_EFFECTS.mil_crim_corruption": {
