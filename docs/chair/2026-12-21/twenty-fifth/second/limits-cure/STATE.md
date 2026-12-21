@@ -33,7 +33,10 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
     on the listed read and the players' read. 227 restates 225's _shared_row: the laid row carries the town as saved,
     read by the cut alone and never served. New case file tests/security/cardEyeBeforePress.pglite.test.jsx (two cases):
     red before, green with it; each road red alone under its own plant, the plants taken out.
-  - the related files under tests/security by name again on 227 at 87f5fc84c (54, each alone): RUNNING.
+  - 2ff774445: the pass over the drawn ids runs only where a card is closed. tests/security/servedReadCost.pglite.test.js
+    (green on the base) went red with 227 at 87f5fc84c, two cases, by the hidden names read once more a read; green again
+    with this, the case unchanged. No answer moves by it (with no closed card the pass cut nothing).
+  - the related files under tests/security by name again on 227 (54, each alone): RUNNING.
 
 ## RED AND WHY (HIDING 2)
 - tests/security/partyLiveVersion.pglite.test.js PRESENCE: as below; (c) moves it.
