@@ -365,7 +365,7 @@ describe('one gold action on the first screen, with and without the note of an i
   const KEY = 'sf_pending_save_draft';
   const gold = (root) => [...root.querySelectorAll('button.sf-btn')]
     // the main action's ink by its token (CURES LOOK B 1, unit (18)); the token resolves to the gold on the paper
-    .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === 'var(--oc-btn-blotgold)')
+    .filter((b) => b.style.getPropertyValue('--blot-ink').trim() === 'var(--oc-btn-blotgold)')
     .map((b) => b.textContent.replace(/\s+/g, ' ').trim());
   afterEach(() => { try { localStorage.removeItem(KEY); } catch { /* jsdom */ } });
 
