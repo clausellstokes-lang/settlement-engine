@@ -1,19 +1,13 @@
 /** @vitest-environment jsdom */
 /**
- * firstHundredToggleWindow.test.jsx: the Account page's First Hundred switch once the window is over (the owner,
- * 2026-12-21: "First 100 will only show for the first six months"; HUNDRED 2 of the twenty-fifth chair, unit (c)).
- *
- * Outside the window the roll is never read and the switch is:
- *   - not drawn for a holder whose choice is off;
- *   - STILL drawn, words unchanged, for a holder whose choice is on, so a person who is shown can always turn it off;
- *   - gone once turned off.
- * Inside the window (no value, or a launch date whose window is open) nothing changes: the roll is read and a holder
- * sees the switch off, as tests/ui/firstHundredToggle.test.jsx holds.
- * (c2, the chair's ruling): a turn-off the server refuses keeps the switch drawn, its state unchanged, with the line
- * "That change could not be saved. Try again." under it, inside and outside the window alike.
+ * firstHundredToggleWindow.test.jsx: THE ACCOUNT PAGE DRAWS NO FIRST HUNDRED SWITCH, INSIDE OR OUTSIDE THE WINDOW (RE-AIMED: MAKERS
+ * 1, THE CHAIR'S NAMED CHANGE, the owner's word of 2026-12-21: no show-me switch). Each row is one of this file's cases before
+ * the change, with its own setup (inside or outside the six months, the holder's choice as the profile answered, what the
+ * setter answered); each asserts that the Account page's Profile section draws no First Hundred switch and none of its words.
+ * The steps that pressed the switch went with it.
  */
-import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, waitFor, act } from '@testing-library/react';
+import { describe, test, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, act } from '@testing-library/react';
 
 const rpc = vi.fn();
 const getUser = vi.fn();
@@ -25,118 +19,56 @@ vi.mock('../../src/lib/supabase.js', () => ({
     auth: { getUser: () => getUser() },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => maybeSingle() }) }) }),
   },
+  isConfigured: true,
 }));
 
+afterEach(() => { cleanup(); vi.clearAllMocks(); vi.unstubAllEnvs(); });
+
 const OVER = '2020-01-01';
-const WORDS = 'Show my name and image on the First HundredYour public name and image appear on the First Hundred page.';
-const rollReads = () => rpc.mock.calls.filter(([name]) => name === 'first_hundred_roll').length;
-const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+const holderRoll = { data: { taken: 3, holder: true, shown: [] }, error: null };
+const PROPS = {
+  emailNotifications: false, setEmailNotifications: vi.fn(), modelPreference: '', setModelPreference: vi.fn(),
+  editingName: false, setEditingName: vi.fn(), nameInput: '', setNameInput: vi.fn(), nameSaving: false, handleSaveName: vi.fn(),
+  profileError: null, profileSaving: false, profileSaved: false, handleSaveProfilePreferences: vi.fn(),
+  auth: { displayName: 'Aldric', user: { id: 'u1', email: 'aldric@example.com' }, role: 'user', avatarUrl: '' },
+};
+const WORDS = /Show my name and image on the First Hundred|appear on the First Hundred page|That change could not be saved/;
+const choice = (on) => maybeSingle.mockResolvedValue({ data: { first_hundred_shown: on }, error: null });
+const setterOk = () => rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? holderRoll : { error: null }));
+const setterRefuses = () => rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? holderRoll : { error: { message: 'refused' } }));
 
-async function importToggle() { return (await import('../../src/components/account/FirstHundredToggle.jsx')).default; }
-
-beforeEach(() => {
-  rpc.mockReset(); getUser.mockReset(); maybeSingle.mockReset();
-  getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
-  rpc.mockImplementation(async (name) => (name === 'first_hundred_roll'
-    ? { data: { taken: 3, holder: true, shown: [] }, error: null }
-    : { error: null }));
-});
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
-
-describe('outside the window', () => {
-  test('a holder whose choice is off: the switch is not drawn and the roll is not read', async () => {
-    vi.stubEnv('VITE_LAUNCHED_ON', OVER);
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    await waitFor(() => expect(maybeSingle).toHaveBeenCalled());
-    await settle();
-    expect(screen.queryByRole('checkbox')).toBeNull();
-    expect(container.textContent).toBe('');
-    expect(rollReads()).toBe(0);
-  });
-
-  test('a holder whose choice is on: drawn in the same words, on, and it turns off; the roll is not read', async () => {
-    vi.stubEnv('VITE_LAUNCHED_ON', OVER);
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: true }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    const box = await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' });
-    expect(box.checked).toBe(true);
-    expect(container.textContent).toBe(WORDS);
-    fireEvent.click(box);
-    await waitFor(() => expect(rpc).toHaveBeenCalledWith('set_first_hundred_shown', { p_shown: false }));
-    expect(rollReads()).toBe(0);
-  });
-
-  test('once turned off it is gone', async () => {
-    vi.stubEnv('VITE_LAUNCHED_ON', OVER);
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: true }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    fireEvent.click(await screen.findByRole('checkbox'));
-    await waitFor(() => expect(screen.queryByRole('checkbox')).toBeNull());
-    expect(container.textContent).toBe('');
-    expect(rollReads()).toBe(0);
-  });
-});
-
-describe('inside the window nothing changes', () => {
-  for (const [label, value] of [['no value', undefined], ['a launch date whose window is open', '2999-01-01']]) {
-    test(`${label}: the roll is read and a holder whose choice is off sees the switch, off`, async () => {
-      if (value) vi.stubEnv('VITE_LAUNCHED_ON', value);
-      maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null });
-      const Toggle = await importToggle();
-      const { container } = render(<Toggle />);
-      const box = await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' });
-      expect(box.checked).toBe(false);
-      expect(container.textContent).toBe(WORDS);
-      expect(rollReads()).toBe(1);
-      fireEvent.click(box);
-      await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(true));
-      fireEvent.click(screen.getByRole('checkbox'));
-      await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(false));
-    });
-  }
-});
-
-describe('(c2) a refused turn-off keeps the switch drawn, unchanged, with the failure line', () => {
-  for (const [label, value] of [['outside the window', OVER], ['inside the window', undefined]]) {
-    test(label, async () => {
-      if (value) vi.stubEnv('VITE_LAUNCHED_ON', value);
-      rpc.mockImplementation(async (name) => (name === 'first_hundred_roll'
-        ? { data: { taken: 3, holder: true, shown: [] }, error: null }
-        : { error: { message: 'refused' } }));
-      maybeSingle.mockResolvedValue({ data: { first_hundred_shown: true }, error: null });
-      const Toggle = await importToggle();
-      const { container } = render(<Toggle />);
-      fireEvent.click(await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' }));
-      await waitFor(() => expect(rpc).toHaveBeenCalledWith('set_first_hundred_shown', { p_shown: false }));
-      await settle();
-      const box = screen.getByRole('checkbox', { name: 'Show my name and image on the First Hundred' });
-      expect(box.checked).toBe(true);
-      expect(box.disabled).toBe(false);
-      expect(container.textContent).toBe(`${WORDS}That change could not be saved. Try again.`);
-    });
-  }
-});
-
-describe('(c2) the failure line clears at the next press', () => {
-  test('inside the window: a refused turn-off, then a successful one: the line is gone and the switch shows off', async () => {
+/** [the old case, the launch day (or none), the setup] */
+const ROWS = [
+  ['outside the window: a holder whose choice is off', OVER, () => { setterOk(); choice(false); }],
+  ['outside the window: a holder whose choice is on', OVER, () => { setterOk(); choice(true); }],
+  ['outside the window: once turned off (the choice on, the setter answering)', OVER, () => { setterOk(); choice(true); }],
+  ['inside the window, no value: a holder whose choice is off', undefined, () => { setterOk(); choice(false); }],
+  ['inside the window, a launch date whose window is open: a holder whose choice is off', '2999-01-01', () => { setterOk(); choice(false); }],
+  ['(c2) outside the window: a refused turn-off (the choice on, the setter refusing)', OVER, () => { setterRefuses(); choice(true); }],
+  ['(c2) inside the window: a refused turn-off (the choice on, the setter refusing)', undefined, () => { setterRefuses(); choice(true); }],
+  ['(c2) inside the window: a refused turn-off then a successful one (the choice on)', undefined, () => {
     let refuse = true;
     rpc.mockImplementation(async (name) => {
-      if (name === 'first_hundred_roll') return { data: { taken: 3, holder: true, shown: [] }, error: null };
+      if (name === 'first_hundred_roll') return holderRoll;
       if (refuse) { refuse = false; return { error: { message: 'refused' } }; }
       return { error: null };
     });
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: true }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    fireEvent.click(await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' }));
-    await waitFor(() => expect(container.textContent).toBe(`${WORDS}That change could not be saved. Try again.`));
-    expect(screen.getByRole('checkbox').checked).toBe(true);
-    fireEvent.click(screen.getByRole('checkbox'));
-    await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(false));
-    expect(container.textContent).toBe(WORDS);
-  });
+    choice(true);
+  }],
+];
+
+describe('the Account page draws no First Hundred switch, inside or outside the window', () => {
+  for (const [label, launchedOn, setup] of ROWS) {
+    test(label, async () => {
+      if (launchedOn) vi.stubEnv('VITE_LAUNCHED_ON', launchedOn);
+      getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
+      setup();
+      const { default: AccountProfileSection } = await import('../../src/components/account/AccountProfileSection.jsx');
+      const { container } = render(<AccountProfileSection {...PROPS} />);
+      await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+      expect(container.textContent).toContain('Profile');
+      expect(screen.queryByRole('checkbox', { name: /First Hundred/ })).toBeNull(); // anchored: the section is drawn above
+      expect(container.textContent).not.toMatch(WORDS); // anchored: as above
+    });
+  }
 });
