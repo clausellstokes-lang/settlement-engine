@@ -533,7 +533,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'Cartographer']);
       expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
       expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
-      expect(h2.nextElementSibling.textContent.trim()).toBe('Choose where this settlement is born and who its people pray to. Both can change later.');
+      expect(h2.nextElementSibling.textContent.trim()).toBe('Choose the campaign this settlement joins.');
       const fields = (root) => [...root.querySelectorAll('select')].map((sel) => {
         const field = sel.closest('.sg-field');
         expect(field?.parentElement.classList.contains('cr-grid'), `"${sel.id}" is a field of the page's grid`).toBe(true);
