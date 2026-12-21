@@ -17,7 +17,7 @@ import DetailErrorBoundary from './DetailErrorBoundary.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
 import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
 import { useStore } from '../../store/index.js';
-import { MUTED, PAGE_MAX } from '../theme';
+import { PAGE_MAX, swatch } from '../theme';
 import { makerCommunityPages } from '../gallery/MakerCommunity.jsx';
 
 // Lazy exactly as in SettlementDetail: the PDF-dragging OutputContainer loads only
@@ -79,7 +79,7 @@ export default function SettlementDossierHero({
   const body = (
     <div style={{ marginBottom: 12 }}>
       <DetailErrorBoundary>
-        <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: MUTED }}>Loading...</div>}>
+        <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: swatch['#6B5340'] }}>Loading...</div>}>
           <OutputContainer
             settlement={settlement} readOnly saveId={saveId}
             canAuthorNpc={canAuthorNpc}
