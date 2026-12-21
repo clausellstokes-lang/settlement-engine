@@ -163,8 +163,12 @@ ad46957d89 (14:50 UTC on 2026-12-21).
   - townPowersEyeFails, "the press after it": old, the next press writes the record and carries 4; new, the next press carries 4
     and writes no second record
   - townPowersHides, "A to B, then B to A" and "STAYS CARRIED" x4: every step and assertion kept; the first press refused by a
-    refused record write (save_failed; the double gains that refusal and a read that fails after it) in place of the refused eye.
-    The four rows' "throw" and "empty" no longer differ (the eye fails before no record now); kept as named, not deleted
+    refused first press in place of the refused eye: the "throw" rows by the saved row's fresh read throwing (offline), refused before
+    the record; the "empty" rows by the record write answering false (the double gains that refusal and a read that fails after it).
+    The chair's ruling: a record write that throws is no road a maker reaches (its never-throws contract), so no page cure
+  - townPowersHides, a case ADDED beside the refused-eye case: the eye answering empty after the record; the record written, the hide
+    owed and said, the next press carrying it with no second record
+  - measured, nothing built (the chair's ruling): while a hide is owed the name field is shut, so no second rename comes between
 
 ## CHOICES NOT BUILT
 
