@@ -381,7 +381,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       return (
         <article aria-label="Removed comment">
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
-            This comment was removed by moderation.
+            Removed by moderation.
           </p>
         </article>
       );
@@ -429,7 +429,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
             entityName="this comment"
             quoted={false}
             confirmLabel="Delete comment"
-            details="This permanently removes the comment from the public discussion."
+            details="This removes the comment for every reader. It cannot be undone."
             onConfirm={() => remove(comment.id)}
             onCancel={() => setConfirmingId(null)}
           />

@@ -213,7 +213,7 @@ export default function GalleryDetail({
   // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
   const first = !purchasesAreOpen ? null : importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
-      quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
+      quiet: !!imported, hint: imported ? null : 'Adds the version readers see to your Library.' }
     : importEligible
       ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'),
         hint: 'Cartographer can import settlements.' }
