@@ -10,6 +10,10 @@ message alone.
     with 226, each of P1 to P3 red again under its own plant (P4 red under each), the plants taken out.
 - UNIT (iii), THE HOLLOW CASE: c97c306be (tests/security/ledgerLeakCriminalIncome.test.js, one check, by the first
   chair's word; proved able to fail on scratch copies; green).
+- THE ONE UNIT MORE (a person's card closed by its address: twin and chain serve alike; client twin only): 7ab73f13b.
+  src/domain/display/closedPeopleCut.js (NEW; galleryVeil.js is at its line limit), one call in galleryVeil.js ::
+  projectShareVeil; tests/security/closedPersonCardTwin.test.js (NEW, red first, a plant). 29 files that name the twin
+  and closed people run by name: green.
 - UNIT (ii): not begun; taken from this seat by the second chair at 06:02 UTC.
 
 ## RED AND WHY
@@ -51,11 +55,11 @@ message alone.
 ## RESUME PLAN
 1. Read the seating message (ask the second chair for it and for the particulars of unit (i), sent by message alone).
 2. Read COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; this STATE.
-3. FIRST, by label only: a person's card closed by its address: twin and chain serve alike (client twin only, red
-   first, a new case file). Unit (i) stands whole on this lane; the first chair reads it and seats a second reader.
+3. Unit (i) and the one unit more stand whole on this lane; the first chair reads them and seats a second reader.
    The ties eye leaves a person's standing on the card's floor, as designed.
-4. If a reader finds a town where the served record still holds more than the page keeps: the method is the old
-   measure's (lane/limits-2026-12-21 STATE); rebuild it git-excluded under tests/security, delete it before each push.
+4. Not twinned in the one unit more: the other homes of a closed person (a tie's end, a role's holder), which the
+   hosted side also cuts. If a reader finds a town where served and page differ: the old measure's method
+   (lane/limits-2026-12-21 STATE), rebuilt git-excluded under tests/security, deleted before each push.
 5. NOT BUILT, the chain's second file, by label only: label 11 (THE POWERS' WANTS); the chain's half of (ix) and of
    (xii); THE CHRONICLE CUT and the chronicle's looser forms; (a) a shown power's row; (b) the push line on a house.
 6. Open none of them without the second chair's word; each red first, with new cases, a plant each.
