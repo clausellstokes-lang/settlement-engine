@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { applyLibraryFilters } from '../../src/components/library/LibraryToolbar.jsx';
 
 describe('(F2) a quoted JSX attribute prints no escape letter for letter', () => {
   it('no attribute of any component holds a backslash escape in its quotes', () => {
@@ -15,5 +16,15 @@ describe('(F2) a quoted JSX attribute prints no escape letter for letter', () =>
     expect(files.length).toBeGreaterThan(300);
     const faults = files.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/\s[A-Za-z-]+="[^"\n]*\\u[0-9a-fA-F]{4}[^"\n]*"/g)].map((m) => `${f}: ${m[0].trim()}`));
     expect(faults).toEqual([]);
+  });
+});
+
+describe('(F3) the Library\'s search reads the size as it is printed', () => {
+  const saves = [{ id: 'a', name: 'Zqa', tier: 'thorp' }, { id: 'b', name: 'Zqb', tier: 'town' }];
+  const found = (query) => applyLibraryFilters(saves, { query }).map((s) => s.id);
+  it('"thorpe" finds a thorpe, and the stored word still does', () => {
+    expect(found('Thorpe')).toEqual(['a']);
+    expect(found('thorp')).toEqual(['a']);
+    expect(found('town')).toEqual(['b']);
   });
 });
