@@ -179,7 +179,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Overview': 'src/components/OutputContainer.jsx',
   'NPCs': 'src/components/OutputContainer.jsx',
   'Power': 'src/components/OutputContainer.jsx',
-  'Relationships': 'src/components/OutputContainer.jsx',
   'Save to Library': 'src/components/generate/SaveToLibraryButton.jsx',
   'Export PDF': 'src/components/settlements/SettlementCard.jsx',
   'Institutions': 'src/components/generate/LayeredConfigurationPanel.jsx',
@@ -189,7 +188,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Custom': 'src/components/generate/CharacterPresetCard.jsx',
   'Nearby resources': 'src/components/ConfigurationPanel.jsx',
   'Stress': 'src/components/ConfigurationPanel.jsx',
-  'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
   'Filters': 'src/components/library/LibraryToolbar.jsx',
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
   'Has neighbours': 'src/components/library/LibraryToolbar.jsx',
@@ -279,18 +277,6 @@ function PowerUser() {
         <Step>Open a saved settlement from the {LIBRARY}.</Step>
         <Step>Press the quill beside a part, change it, then press <Q>Save</Q>.</Step>
         </ol>
-      </div>
-
-      <div className="guide-group">
-        <SubHead>Link settlements as neighbours</SubHead>
-        <ol className="guide-steps">
-        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighbouring Settlement</Q>.</Step>
-        <Step>Choose another saved settlement.</Step>
-        <Step>Choose a relationship: Trade Partner, Allied, Patron, Client, Rival, Cold War or Hostile.</Step>
-        <Step>Open either settlement&rsquo;s <Q>Relationships</Q> tab to see the link, its NPC contacts and its conflicts.</Step>
-        </ol>
-        {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
-        <Tip>A link adds each settlement to the other&rsquo;s neighbours at once, and gives both NPC contacts and conflicts that suit the relationship.</Tip>
       </div>
 
       <div className="guide-group">
