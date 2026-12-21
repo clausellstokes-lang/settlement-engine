@@ -346,7 +346,10 @@ export const createTieProseDraw = (force, facts = null) => {
     // equal or unknown ages keep the drawn order.
     const [firstWritten, secondWritten] = pairReversed ? [partner, npc] : [npc, partner];
     const elderLast = archetype?.type === 'mentor_student' && ageYearsOf(firstWritten) < ageYearsOf(secondWritten);
-    const reversed = pairReversed !== elderLast;
+    // TIES 2 (the new kinds, `npc/tieWiden.js`): a new kind's lines name first the card its fact names (the greater, the
+    // elder, the higher rank); where that is the other card, the tie is written exchanged, as the mentor's is.
+    const leadsLast = widenedLeadsLast(archetypeKey, firstWritten, secondWritten);
+    const reversed = pairReversed !== (elderLast || leadsLast);
     const proseVariant = reversed ? REVERSED_TIE + index : index;
     return {
       archetypeKey,
@@ -377,6 +380,7 @@ function tieKeyName(card) {
   return name;
 }
 import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js';
+import { widenedLeadsLast } from '../npc/tieWiden.js'; // TIES 2: who a new kind's lines name first
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
 import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js'; // PDF-CURE AR-24: a card's age words in years
 /** A card's age in years by its age words; NaN where it has none the table knows (the drawn order stands). @param {unknown} card */

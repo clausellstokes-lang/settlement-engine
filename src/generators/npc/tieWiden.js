@@ -1,0 +1,49 @@
+/**
+ * generators/npc/tieWiden.js: A ROLLED KIND OF TIE MAY WIDEN (TIES 2; the owner's order of 2026-12-21, "Update and
+ * expand ties and quarrels"; the sheet docs/chair/2026-12-21/twenty-fifth/ties/NEW-LINES.md, parts A and B).
+ *
+ * The roll of the kind stands as it is (`power/relationshipArchetypes.js :: computeRelTension`, then the tie rule,
+ * `tieKind.js`). After it, among the rolled kind and those of its new kinds (`TIE_WIDENS`) whose FACT holds of the
+ * two people, one is chosen by a key: the stream's seed, the two people, the word "kind". No number of the stream
+ * is taken, and each fact is read from the two cards as they stand, never drawn. The strength keeps its rolled rung.
+ *
+ * `holds(from, to)` reads the pair in the tie's own direction; `leads(a, b)` says the kind's lines name `a` before
+ * `b` (absent: written as drawn). A kind whose type word gives each end a part every reader knows (a debt: `from`
+ * owes) holds only in that direction, so no reader of the type is told the wrong end.
+ */
+import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
+import { TIE_WIDENS } from '../../data/people/widenedTieLines.js';
+import { fnv1a32 } from '../../kernel/proseHash.js';
+
+/** @typedef {Record<string, any> | null | undefined} Card */
+
+
+/** @type {Readonly<Record<string, Readonly<{ holds: (from: Card, to: Card) => boolean, leads?: (a: Card, b: Card) => boolean }>>>} */
+export const WIDENED_TIE_FACTS = Object.freeze({
+});
+
+const TABLE = /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS);
+
+/**
+ * The kind a rolled kind stands as, for these two people.
+ * @param {any} rolled the kind the roll and the tie rule gave (a STRESS_ECONOMIC_EFFECTS entry)
+ * @param {Card} from @param {Card} to @param {unknown} seed the stream's seed
+ * @returns {any}
+ */
+export function widenedTie(rolled, from, to, seed) {
+  const key = Object.keys(TABLE).find((k) => TABLE[k] === rolled);
+  const into = key && Object.hasOwn(TIE_WIDENS, key) ? TIE_WIDENS[key] : null;
+  if (!key || !into) return rolled;
+  const among = [key, ...into.filter((k) => Object.hasOwn(WIDENED_TIE_FACTS, k) && TABLE[k] && WIDENED_TIE_FACTS[k].holds(from, to))];
+  if (among.length === 1) return rolled;
+  return TABLE[among[fnv1a32(`${String(seed ?? '')}::${String(from?.id ?? '')}>${String(to?.id ?? '')}::kind`) % among.length]];
+}
+
+/**
+ * Whether a new kind's lines name `second` before `first` (so the tie is written with its two cards exchanged).
+ * @param {string | undefined} archetypeKey @param {Card} first @param {Card} second @returns {boolean}
+ */
+export function widenedLeadsLast(archetypeKey, first, second) {
+  const fact = archetypeKey && Object.hasOwn(WIDENED_TIE_FACTS, archetypeKey) ? WIDENED_TIE_FACTS[archetypeKey] : null;
+  return Boolean(fact?.leads && fact.leads(second, first));
+}

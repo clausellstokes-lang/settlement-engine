@@ -41,6 +41,7 @@ import { birthFactsOf } from '../../domain/facts/factsOf.js';
 import { pairSharesPlaceOf } from './pairPlace.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js';
 import { tieArchetype } from '../npc/tieKind.js';
+import { widenedTie } from '../npc/tieWiden.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
 import { FACES_127 } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
 import { fnv1a32 } from '../../kernel/proseHash.js';
@@ -191,7 +192,7 @@ export function drawTies(cards, place, rng, only = {}) {
       const vector = handler ? allegianceOf(from)?.vector : null;
       const archetype = handler
         ? handlerArchetypeFor(String(vector), vector === 'fear' ? fork.pick(HANDLER_LEVERAGE_KINDS) : undefined)
-        : tieArchetype(computeRelTension(from, to, stressFlags, instFlags), from, to); // CENSUS-4 R3: the tie rule, resolved after the roll (MERGE-CAR)
+        : widenedTie(tieArchetype(computeRelTension(from, to, stressFlags, instFlags), from, to), from, to, /** @type {{ seed?: unknown }} */ (rng).seed); // CENSUS-4 R3: the tie rule, resolved after the roll (MERGE-CAR); TIES 2: then the kind may widen, by a key
       const pool = RELATIONSHIP_STRENGTHS[archetype.type] || RELATIONSHIP_STRENGTHS.respect;
       const strength = pool[Math.floor(_rng() * pool.length)];
       return { from, to, archetype, strength, handler };

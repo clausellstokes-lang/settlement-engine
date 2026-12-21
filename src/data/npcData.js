@@ -3,6 +3,7 @@
 
 import { pickVariant } from '../kernel/proseHash.js';
 import { HANDLER_TIE_LINES } from './people/handlerTieLines.js';
+import { WIDENED_TIE_LINES } from './people/widenedTieLines.js'; // TIES 2: the new kinds of tie
 import { reflexiveOf, secondMentions } from './people/personMention.js';
 import { sharesPower } from '../domain/facts/sharedPower.js';
 import { pairSharesPlaceOf } from '../domain/facts/pairPlace.js'; // BAR4-CLOSE-SWEEP (the chair's PD1, PD1b): `shared place`'s one reader, for the successor line's twin
@@ -2432,6 +2433,15 @@ export const STRESS_ECONOMIC_EFFECTS = {
     ]),
     type: 'enemy',
   },
+  // TIES 2 (the owner's order of 2026-12-21, "Update and expand ties and quarrels"): THE NEW KINDS, joined here so every
+  // reader of the store (the draw's key, the re-render, the walkers) reads them as it reads the standing kinds. Their
+  // lines are data/people/widenedTieLines.js; a rolled kind widens into one by generators/npc/tieWiden.js, never by the roll.
+  ...Object.fromEntries(Object.entries(WIDENED_TIE_LINES).map(([key, row]) => [key, {
+    label: row.label,
+    desc: pairProse('d', row.desc),
+    tension: pairProse('t', row.tension),
+    type: row.type,
+  }])),
 };
 
 // THE HANDLER TIE'S ARCHETYPES (the allegiance train, car 1, ALLEGIANCE-CAR1, 2026-11-08; the design §1.5): an
