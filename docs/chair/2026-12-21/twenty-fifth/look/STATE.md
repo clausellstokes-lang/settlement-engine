@@ -21,7 +21,8 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
 - L2 `87e87e42`: the ledger's chosen filter wears the chosen blot (class sf-blot, Button's chosen ink), its underline off;
   `.lk-ledger-filter` kept (red first: `tests/ui/lookRowLedgerFilter.test.jsx`).
 - L3 `b81e43bb`: the cover picture's drop zone is a blot (sepia ink, line and fill off; dragged over, the ink deepens a
-  step) (red first: `tests/components/gallery/lookRowCoverDropZone.test.jsx`).
+  step) (red first: `tests/components/gallery/lookRowCoverDropZone.test.jsx`). L3 STRUCK BY THE OWNER (about 15:25 UTC):
+  undone by LOOK 2 in `ff658fbe4` (below).
 - L4 `b68b369d`: `.sg .sg-plate-ring` border 0, background none, padding kept (red first:
   `tests/design/lookRowPlateRing.test.js`); its re-aim `10321ca5` (below).
 - L5 `b5866cc0`: `.lk-db` names `--oc-entry` as `--lk-db-gold`, so "Saved" on the dark bar reads #D9B566 (red first:
@@ -140,6 +141,16 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 - `tests/lint/oneList.register.json`: the try-again-forms row of refusals.rerollFailed leaves (the register only
   shrinks); cause F8.
 
+## LOOK 2: L3 STRUCK BY THE OWNER (about 15:25 UTC)
+
+- `ff658fbe4`: `src/components/gallery/CoverImageField.jsx` back to join 27 (`9dfdb81e17`) byte for byte: the box (dashed
+  1.5px BORDER, GOLD dragged over; fill CARD, CARD_ALT dragged over; INK bold and MUTED words; its transition).
+- RE-AIMED (the chair's named re-aim, same commit, red on the tip first): `tests/components/gallery/
+  lookRowCoverDropZone.test.jsx`: each expectation on the same subject at the box's value (no sf-blot, no blot
+  variables, the dashed line, the fill, the words' colours, both drag-over values); a second case: the picker opens.
+- Run by name, green: coverImageFieldStorageLifecycle, shareSettingsWords, organicVars, blotGrey; deepCraftKillList's
+  two ceilings red as on the base.
+
 ## LOOK 2: STOP
 
 - H4 previewFailed: pinned by `tests/security/editPagePreview.test.jsx`:233; sent to the chair, who named the re-aim
@@ -161,4 +172,5 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 1. Read SEAT-LOOK-2.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
 3. LOOK 2's list is DONE: the measure, F1 to F8, H1 to H4 (previewFailed by the chair's re-aim) and the chair's
-   three (c) rulings, built and pushed. HELD commits wait for a second reader. Nothing owed.
+   three (c) rulings, built and pushed; L3 struck (`ff658fbe4`). HELD commits wait for a second reader.
+4. Owed: the picture pair of the empty cover zone (OLD `5db6229e`, NEW `ff658fbe4`) at desk width.
