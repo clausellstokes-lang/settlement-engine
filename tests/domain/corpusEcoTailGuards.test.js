@@ -66,7 +66,10 @@ const GONE = [
   { seed: 'r2r-hamlet-1', pool: 'DS-ECO-12::INCOME MIX: a criminal line is present', gone: /honest traders compete/, prints: 2, why: 'no market: "honest traders compete against it" where no market stands (18271; v2 now claims no traders)' },
   // TAIL-CLOSE-SWEEP-C (2026-11-15): RE-KEYED by identity from r2r-city-19: 9cc8c6826 (TAIL-DEFECON-5 R2, one shadow figure, a DECLARED
   // MOVE) holds its smuggling row at the capture, 23%: its leader passed 20 and it reads "two or three sources" now. r2r-city-18 is the case: a city, a leader at 19%, v1 drawn
-  { seed: 'r2r-city-18', pool: 'DS-ECO-12::INCOME MIX: a broad spread, no leader', gone: /brings in a real portion/, prints: 1, why: 'a leader at 19%: "none of them brings in a real portion" where one does by the corpus\'s own scale (DS-ECO-6, a real portion >= 15) (01193; re-keyed from r2r-city-19, 9cc8c6826)' },
+  // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): r2r-city-18's
+  // Market Taxes 19% -> 22%, past 20, and it reads "two or three sources" now. r2r-city-49 is the first city of its case: a leader
+  // (Guild Fees) at 19%, the pool read; it draws v3 (no city of the 120 draws v1 there): prints 1 -> 3, the cured words still not drawn
+  { seed: 'r2r-city-49', pool: 'DS-ECO-12::INCOME MIX: a broad spread, no leader', gone: /brings in a real portion/, prints: 3, why: 'a leader at 19%: "none of them brings in a real portion" where one does by the corpus\'s own scale (DS-ECO-6, a real portion >= 15) (01193; re-keyed from r2r-city-19, 9cc8c6826, then from r2r-city-18, INCOME SHARES 3)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members): eligible 1,2 -> 1,2,4..7; the appended v4 takes the draw, the old words still gone (v4's "sees little sign of the {good}" beside a good the land lists is put to the chair, LINES-FOR-THE-CHAIR): prints v1 -> v4.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 4 -> 2, the cured words still not drawn
   { seed: 'r2s-famine-thorp-3', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', gone: /produces no \{good\}/, prints: 2, why: 'luxury goods listed as made here: "the country produces no luxury goods" (20338; v1 now "does not give the town enough")' },
@@ -242,9 +245,14 @@ const KEEP = [
   { seed: 'r2s-mass_migration-village-5', pool: 'DS-ECO-12::INCOME MIX: one source carries the town', keep: 2, text: memberRe('DS-ECO-12::INCOME MIX: one source carries the town', 2), why: 'the largest town v2 reaches (a village since 9cc8c6826)' },
   // TAIL-CLOSE-SWEEP-C (2026-11-15): RE-KEYED by identity from r2s-wartime-metropolis-3 (its syndicate row held at 21% by 9cc8c6826, a
   // DECLARED MOVE: "the criminal line leads" now): r2r-metropolis-27, a criminal syndicate at 20%, draws v2
-  { seed: 'r2r-metropolis-27', pool: 'DS-ECO-12::INCOME MIX: a criminal line is present', keep: 2, text: memberRe('DS-ECO-12::INCOME MIX: a criminal line is present', 2), why: 'a metropolis with a criminal line under its market (re-keyed from r2s-wartime-metropolis-3, 9cc8c6826)' },
+  // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): r2r-metropolis-27's
+  // Market Taxes 20% -> 19%, under its criminal row's 20%, so it reads "the criminal line leads" now; r2r-metropolis-6 is the first
+  // metropolis of its case: its criminal line (14%) under its market (29%), v2 drawn
+  { seed: 'r2r-metropolis-6', pool: 'DS-ECO-12::INCOME MIX: a criminal line is present', keep: 2, text: memberRe('DS-ECO-12::INCOME MIX: a criminal line is present', 2), why: 'a metropolis with a criminal line under its market (re-keyed from r2s-wartime-metropolis-3, 9cc8c6826, then from r2r-metropolis-27, INCOME SHARES 3)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2s-famine-town-1; r2s-famine-town-6 is the first town of its case where it does
-  { seed: 'r2s-famine-town-6', pool: 'DS-ECO-12::INCOME MIX: a broad spread, no leader', keep: 1, text: /^\{settlement\} lives on many/, why: 'a famine town, no source near half' },
+  // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): r2s-famine-town-6's
+  // Market Taxes 19% -> 20%, and it reads "two or three sources" now; r2s-famine-town-32 is the first town of its case where v1 draws
+  { seed: 'r2s-famine-town-32', pool: 'DS-ECO-12::INCOME MIX: a broad spread, no leader', keep: 1, text: /^\{settlement\} lives on many/, why: 'a famine town, no source near half (re-keyed from r2s-famine-town-6, INCOME SHARES 3)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members take the draw by their higher hash): v1 no longer draws at r2s-wartime-city-1 (eligible 1,2 -> 1,2,4..7, v7 drawn); no city and no town at war draws it on the 720 (probed): moved to r2s-under_siege-town-0, the largest crisis town where v1 draws.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2s-under_siege-town-0; r2s-under_siege-town-23 is the first town of its case where it does
   { seed: 'r2s-under_siege-town-23', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', keep: 1, text: /^The country around \{settlement\}/, why: 'a town under siege, the largest crisis town v1 reaches (re-keyed from r2s-wartime-city-1, point 89)' },
