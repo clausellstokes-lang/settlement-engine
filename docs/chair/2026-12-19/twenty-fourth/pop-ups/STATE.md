@@ -18,7 +18,7 @@ Seat now: POP-UPS 6 (its section is the first below). Before it: POP-UPS 5, a bu
   - `009d4250` UNIT (7), S4, HELD LINE ALONE: the signed-out notice is a line in the same host, first of the three. Its
     sentence is untouched, letter for letter (pinned whole by `sessionEvictedBannerOneSentence` and the new case). Its
     strip (ink ground, hairline, fixed at the window's top) is gone; on the landing its Dismiss takes the light ink.
-  - UNIT (7), S1 (this commit): "Saved to the Library as (name)." is printed under the Save line as a status
+  - `5e94ea01` UNIT (7), S1: "Saved to the Library as (name)." is printed under the Save line as a status
     (`generate/SaveToLibraryButton.jsx`); the fixed slip left `App.jsx`, which still clears the sentence after 8 seconds.
     UNIT (7) IS WHOLE.
   - SEEN in the browser at 1440 and 390 (the signed-out and sync notices raised by hand): terms, the Library, a made town, the landing.
@@ -44,13 +44,27 @@ Seat now: POP-UPS 6 (its section is the first below). Before it: POP-UPS 5, a bu
   OLD the save's slip on any page, pressed away; NEW under the Save line alone (a page that draws no Save line says
   nothing), cleared after 8 seconds, not pressable.
 - CHOICES NOT BUILT: none.
-- RESUME PLAN (POP-UPS 6): (1) fetch the lane; its tip carries this file. (2) UNIT (7) is whole. (3) NEXT, UNIT (5), the
-  tools, each a commit: K1 feedback (a page; torn edge off), K2 export (a row that unfolds), K3 cascade preview (a row),
-  K4 and K5 the two Filters sheets (a row under the Filters control, at a phone's width only), K6 report (a row); the
-  measure's table below names each layer and its pins. (4) Then UNIT (4) the profile P1 (a page; what a reader's page
-  shows must not grow), UNIT (6) "Go to" G1 (leaves), the small list (1), (4), (5) of POP-UPS 5, and MONEY last, each
-  money pop-up word for word in a commit alone, its old place, new place and words to the chair. (5) The browser set-up
-  as POP-UPS 5's: `npm run dev -- --mode e2e --port 5173`, a scratch script on the installed chromium.
+- POP-UPS 6 CLOSES AT ITS LINE (written 09:10 UTC on 2026-12-21). NOT BUILT: units (5), (4), (6), the small list, MONEY;
+  nothing of them begun in code.
+- UNIT (5)'S MEASURE SO FAR, for the successor (read, nothing built):
+  - K6 `gallery/GalleryReportDialog.jsx` (215 lines): a dimmed fixed layer (`oc-m-warmdim`, z 420) holding a form with
+    `role="dialog"`, a header with a Close, Reason (a select), Notes, "Reports go to the site's team.", Cancel and
+    "Send report". Two mounts: `gallery/GalleryDetail.jsx:234`, as a node among the bookmark's visit lines (its press an
+    ActionLine handed by `trigger`); `PartyLinkView.jsx:54`, a house button in the page's foot (the door closed).
+  - K6'S QUESTION, with the seat's smallest answer: in the Gallery the form would unfold INSIDE the bookmark, where no
+    button may stand. Proposed: the form unfolds in the page's flow under the bookmark's line, its Cancel and "Send report"
+    drawn as action lines there (as the questions in place are, `primitives/InPlaceQuestion.jsx`), and as blots in the
+    party page's foot; the words unchanged. Not sent as a ruling asked: the successor builds it so unless the chair says no.
+  - K1 `FeedbackWidget.jsx` (236 lines) is a corner panel mounted through `FloatingAffordances.jsx` from `App.jsx`; "a
+    page" needs a route of its own (routes, grounds, the view table): the largest of the six, best taken last of unit (5).
+- RESUME PLAN (POP-UPS 6): (1) fetch the lane; its tip carries this file. (2) UNIT (7) is whole (three commits above).
+  (3) NEXT, UNIT (5), each tool a commit, smallest first: K6 (above), K4 and K5 (the two Filters sheets: a row under the
+  Filters control, at a phone's width only), K3 (cascade preview: a row), K2 (export: a row), K1 (feedback: a page, torn
+  edge off). The measure's table below names each layer and its pins. (4) Then UNIT (4) the profile P1 (a page; what a
+  reader's page shows must not grow: prove it with the cases that pin it), UNIT (6) "Go to" G1 (leaves), the small list
+  (1), (4), (5) of POP-UPS 5, and MONEY last, each money pop-up word for word in a commit alone, its old place, new place
+  and words to the chair. (5) A notice's place on a new page: `<NoticeHead />` (`components/SiteNotices.jsx`). (6) The
+  browser set-up as POP-UPS 5's: `npm run dev -- --mode e2e --port 5173`, a scratch script on the installed chromium.
 
 ## POP-UPS 5 (begun 05:50 UTC on 2026-12-21)
 
