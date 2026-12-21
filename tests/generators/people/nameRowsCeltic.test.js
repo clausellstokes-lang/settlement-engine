@@ -104,7 +104,8 @@ describe('the Celtic-inspired row: the guarantee', () => {
         if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(given)) continue;
         welsh += 1;
         expect(['father', 'nickname', 'tradeOwn', 'alone']).toContain(form);
-        if (form === 'father') expect(name).toMatch(/^\S+ (ap|ferch) (Owain|Gwalchmai|Gwrtheyrn)( Fychan)?$/);
+        // RE-AIMED 2026-12-21 by NAMES WIRE 2: the Welsh fathers 3 to 12, by exactly the 9 rows wired (the owner's order to quadruple the pools)
+        if (form === 'father') expect(name).toMatch(/^\S+ (ap|ferch) (Owain|Gwalchmai|Gwrtheyrn|Madog|Gruffydd|Iorwerth|Einion|Hywel|Cadwgan|Meurig|Rhys|Ieuan)( Fychan)?$/);
         expect(name).not.toMatch(/O'|Mac|Ni |Nic| mac | ingen /);
       }
     }
