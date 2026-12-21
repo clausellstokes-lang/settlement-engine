@@ -440,9 +440,26 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
   });
 });
 
-describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): the 32 clans wait for a second source', () => {
+describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 32 clans stand on a second source', () => {
   const lists = /** @type {any} */ (NAMING_DATA).steppe;
   const pools = /** @type {any} */ (NAME_FORM_ROWS.steppe.pools);
+  it("the family list's cities, lands, peoples and dynasties leave: 26 for a clan the Secret History also names, 6 with nothing in their place", () => {
+    // ROWS-1b's 32 proposed clans; the second source is the Secret History of the Mongols (de Rachewiltz's translation), each quoted in STATE (NAMES 6)
+    const admitted = [['Urgench', 'Uriangkhai'], ['Samarkand', 'Khorilar'], ['Bukhara', 'Belgunot'], ['Fergana', 'Bugunot'], ['Chagatai', 'Adarkin'],
+      ['Ilkhan', 'Chonos'], ['Kipchak', 'Telenggut'], ['Oirat', "Uru'ut"], ['Nogai', 'Oronar'], ['Kazakh', 'Khongkhotan'], ['Uzbek', 'Sunud'],
+      ['Kyrgyz', 'Khabturkhas'], ['Uighur', 'Tubegen'], ['Cumans', 'Dongqayit'], ['Qipchaq', 'Ubchikh'], ['Ghurid', 'Ongchijid'], ['Seljuk', "Airi'ut"],
+      ['Ghaznavid', "Buiri'ut"], ['Timurid', 'Uduyid'], ['Shaybanid', 'Uvas'], ['Mughal', 'Tarkhut'], ['Dzungar', "Baya'ut"], ['Bashkir', 'Ikires'],
+      ['Kumyk', 'Sakhait'], ['Karachay', 'Khorulas'], ['Balkar', "Tokhura'ut"]];
+    expect(admitted).toHaveLength(26);
+    for (const [gone, now] of admitted) {
+      expect(lists.surnames, gone).not.toContain(gone);
+      expect(lists.surnames.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+      expect(lists.surnames.indexOf(now), `${now} stands where ${gone} stood`).toBeGreaterThan(lists.surnames.indexOf('Arlat'));
+    }
+    // the six without a second source leave, nothing in their place
+    for (const gone of ['Merv', 'Khwarezm', 'Zunghar', 'Kalmyk', 'Tatar', 'Karakalpak']) expect(lists.surnames, gone).not.toContain(gone);
+    for (const unsourced of ['Eljigin', 'Jaruud', "Bishi'ut", 'Khinggiyad', 'Gorlos', 'Ebugejin']) expect(lists.surnames, unsourced).not.toContain(unsourced);
+  });
   it('a trait is Middle Mongol, in English letters, after the given name; read back as a byname; never "Bayan Bayan"', () => {
     expect(pools.traits).toEqual(['Sechen', 'Mergen', 'Boke', 'Bayan']);
     const seen = new Set();

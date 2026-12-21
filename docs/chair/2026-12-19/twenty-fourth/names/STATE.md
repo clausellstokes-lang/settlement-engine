@@ -7,17 +7,53 @@ BUILT, BY SHA:
   SHORT BY 4. Sources: the 1292-3 Merioneth roll (J13), the Ystrad Marchell charters 1176-1283, the Llandaff acta
   1146-1286, the Llandav charters, the 16th-century women's list (J16), the Mabinogion (Guest). NOTHING WIRED.
 
+- (this commit), (b) THE STEPPE CLANS: ROWS-1b's 32 proposed clans, each with a SECOND SOURCE, the Secret History of the
+  Mongols (de Rachewiltz's translation, the shorter version of 2015, opened by this seat; its spelling beside each): 26
+  ADMITTED, each in the place of the city, land, people or dynasty ROWS-1b names (`namingData.js` steppe surnames); 6 NOT
+  FOUND THERE AND LEAVE with the entry they stood for, nothing in its place: Eljigin (Merv), Jaruud (Khwarezm), Bishi'ut
+  (Zunghar), Khinggiyad (Kalmyk), Gorlos (Tatar), Ebugejin (Karakalpak). The family list 62 to 57. The row's clan pool not
+  touched. Case in `namesOwnLanguage.test.js`, red first (Urgench). STEPPE NAMES NOT IN PLAIN ENGLISH LETTERS: NONE. Green by
+  name: namesOwnLanguage (42), nameRowsSteppe, namingDataCharset, namingDecontamination.
+  - Uriangkhai (SH Uriangqai): "...uitable for game hunting, he was now moving into the territory of the Uriangqai Burqan Bosqaqsan and Cinci Bayan, lords of Burqan Qaldun...."
+  - Khorilar (SH Qorilar): "le, squirrel and wild game 3 hunting grounds, and mutual relations were bad as a result, Qorilartai Mergen separated from the Qori Tumat and took the clan name Qorilar."
+  - Belgunot (SH Belgunut): "42 From Belgunutei stemmed the Belgunut clan; from Bugunutei, the Bugunut; from Buqu Qatagi, the Qatagin; from Buqatu Salji, the Salji'ut; from Bodoncar, the B"
+  - Bugunot (SH Bugunut): "42 From Belgunutei stemmed the Belgunut clan; from Bugunutei, the Bugunut; from Buqu Qatagi, the Qatagin; from Buqatu Salji, the Salji'ut; from Bodoncar, the Borjigin."
+  - Adarkin (SH Adargin): "The son of Qaci'un was named Adarkidai; because he spread slanders among his elder and younger brothers, his descendants took the clan name Adargin."
+  - Chonos (SH Cinos): "...', and, as he was about to return home, Jamuqa had the princes of the Cinos boiled alive in seventy cauldrons...."
+  - Telenggut (SH Telengut): "...full ten thousand with the Cinos of the Adarkin, the To'olos and the Telengut, and Qorci shall be their commander...."
+  - Uru'ut (SH Uru'ut): "The sons of Nacin Ba'atur were named Uru'udai and Mangqutai; they took the clan names Uru'ut and Mangqut."
+  - Oronar (SH Oronar): "The sons of Caujin Ortegei and their descendants took the clan names Oronar, Qongqotan, Arulat, Sonit, Qabturqas and Geniges."
+  - Khongkhotan (SH Qongqotan): "The sons of Caujin Ortegei and their descendants took the clan names Oronar, Qongqotan, Arulat, Sonit, Qabturqas and Geniges."
+  - Sunud (SH Sonit): "The sons of Caujin Ortegei and their descendants took the clan names Oronar, Qongqotan, Arulat, Sonit, Qabturqas and Geniges."
+  - Khabturkhas (SH Qabturqas): "The sons of Caujin Ortegei and their descendants took the clan names Oronar, Qongqotan, Arulat, Sonit, Qabturqas and Geniges."
+  - Tubegen (SH Tubegen): "Then, Jaqa Gambu made the Tumen Tubegen and the Olon Dongqayit, two scattered tribes of the Kereyit, also come and submit to Cinggis Qa'an."
+  - Dongqayit (SH Dongqayit): "Then, Jaqa Gambu made the Tumen Tubegen and the Olon Dongqayit, two scattered tribes of the Kereyit, also come and submit to Cinggis Qa'an."
+  - Ongchijid (SH Ongqojit): "...and vessels, together with the people who looked after them, and the Ongqojit Kereyit as their bodyguards...."
+  - Airi'ut (SH Ayiri'ut): "53 Ambaqai Qa'an gave his daughter as wife to the Ayiri'ut Buiru'ut Tatars who were living on the Ursi'un River, between Lake Buyur and Lake Kolen."
+  - Buiri'ut (SH Buiru'ut): "53 Ambaqai Qa'an gave his daughter as wife to the Ayiri'ut Buiru'ut Tatars who were living on the Ursi'un River, between Lake Buyur and Lake Kolen."
+  - Uduyid (SH Uduyit): "The Three Merkit were Toqto'a of the Uduyit Merkit, Dayir Usun of the U'as Merkit and Qa'atai Darmala of the Qa'at Merkit."
+  - Uvas (SH U'as): "The Three Merkit were Toqto'a of the Uduyit Merkit, Dayir Usun of the U'as Merkit and Qa'atai Darmala of the Qa'at Merkit."
+  - Tarkhut (SH Tarqut): "Then Qada'an Daldurqan of the Tarqut and his brothers, five Tarqut in all, also drew near."
+  - Baya'ut (SH Baya'ut): "15 Dobun Mergen asked him, 'To which clan do you belong?' The man said, 'I am a man of the Ma'aliq Baya'ut, and I am in desperate straits."
+  - Ikires (SH Ikires): "Since Butu of the Ikires had made his way here as son-in-law,5 he also came."
+  - Sakhait (SH Saqayit): "And the Unjin and the Saqayit came, also one camp."
+  - Khorulas (SH Qorulas): "When he was about to encamp, he met right there the Qorulas of Co'os Caqan."
+  - Tokhura'ut (SH Toqura'ut): "...13 Further, Cinggis Qa'an said to the steward Onggur, 'You, the three Toqura'ut and the five Tarqut, and you, Onggur, son of Monggetu Kiyan, with your Cangsi'ut..."
+  - Ubchikh (SH Ubciq): "At these words of Jamuqa, Gurin Ba'atur of the Ubciq said, 'How can you speak so deceitfully'"
+
 NOT CHECKED: celtic.md's modern Welsh names resting on one names website's lists (its masculine page did not answer); listed
 apart in GATHERED, not counted.
 
 FOR STRIKING: in GATHERED's NOTES (names held out on the name-pools lane gathered here from the roll; women of the tales).
+- THE STEPPE CLANS print ROWS-1b's spelling, not the Secret History's (Sunud for SH Sonit, Chonos for Cinos, Ongchijid for
+  Ongqojit, Uvas for U'as); a clan SH names a people (peo.) is admitted as ROWS-1b proposed it: Uriangkhai, Chonos, Telenggut,
+  Uru'ut, Tarkhut, Baya'ut, Ikires, Sakhait, Khorulas.
 
 RESUME PLAN (NAMES 6):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-6.txt`, this section, then NAMES 5's.
 2. (a) done. The split, Yves, Din and Rhos, "ab" wait for the owner's sight of GATHERED.
-3. Next: (b) NAMES 5's RESUME PLAN point 3 on: the tests that name 'slavic' one at a time (a red run again on a clean
-   copy of the lane's base, named, not traced, not re-aimed); then the Steppe clans (a second independent source each);
-   then NAMES 4's sweeps. One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
+3. Next: (b) the tests that name 'slavic' (27 not also naming 'mesoamerican'; a run on the tip began 14:4x UTC; a red
+   run again on a clean copy of 697fd8dc, named, not traced, not re-aimed); the Steppe clans DONE; then NAMES 4's sweeps. One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
 4. (c) The East-Asian waits for NAME POOLS 2's women. (d) Pools not four times their size: counts in NAMES 5's section.
 
 ## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
