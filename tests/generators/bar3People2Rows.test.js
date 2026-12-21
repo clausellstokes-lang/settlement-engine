@@ -40,7 +40,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here
-  ['r2s-famine-village-3', 'decisions taken by Military/Guard', 'decisions taken by the Guard'], // NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
+  ['r2s-famine-village-3', 'decisions taken by Military/Guard', 'decisions taken by the Military'], // NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([

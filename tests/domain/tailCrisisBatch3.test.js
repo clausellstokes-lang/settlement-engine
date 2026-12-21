@@ -57,7 +57,7 @@ const FALSE = [
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is
   // town-33 (33 75 102 103 104 124 of 200), the row's own line restored
-  ['r2s-insurgency-town-33', 'Military/Guard loses most', 'if it gives way, The Guard loses most, because its own people feel the crisis first.'], // 20875
+  ['r2s-insurgency-town-33', 'Military/Guard loses most', 'if it gives way, Military loses most, because its own people feel the crisis first.'], // 20875
 ];
 
 /** [seed, a true sibling that must still print] */

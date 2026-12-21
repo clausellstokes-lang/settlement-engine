@@ -36,8 +36,8 @@ describe('TAIL-POWERS-3 · batch 1: the account names a power by its prose form;
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-hamlet-10's account lit says the Guard is at odds with the hall, and r2r-hamlet-18's names no
     // Guard; the lowest r2r-hamlet whose account says the Guard no longer takes its orders is hamlet-128 (alone of 200), and
     // the lowest that says it is at odds with the hall is hamlet-10 (10 27 of 200), each row's own pair restored
-    'r2r-hamlet-128': ['The Military/Guard no longer takes its orders.', 'The Guard no longer takes its orders.'],
-    'r2r-hamlet-10': ['The Military/Guard is at odds with it.', 'The Guard is at odds with it.'],
+    'r2r-hamlet-128': ['The Military/Guard no longer takes its orders.', 'The Military no longer takes its orders.'],
+    'r2r-hamlet-10': ['The Military/Guard is at odds with it.', 'The Military is at odds with it.'],
     'r2s-politically_fractured-town-3': ['The Third Bloc will back whichever side meets its price.', 'The Neutrals will back whichever side meets their price.'],
   });
   for (const [seed, [was, now]] of Object.entries(ACCOUNT)) {
