@@ -115,6 +115,10 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 ## LOOK 2: BUILT
 
 - the measure `10b654da0`; F1 to F8 `51dc91816` (red first: `tests/components/onePassFailureLines.test.jsx`).
+- HELD, each alone, for the chair and a second reader: H1 `ebb34208c` (the eye; red first
+  `tests/components/onePassHeldEye.test.js`); H2 `72a46ab2c` (the buy box; red first
+  `tests/components/onePassHeldBuySave.test.js`); H3 and H4 `3223ee93d` (the sharing form, previewFailed left; red first
+  `tests/components/onePassHeldShareLines.test.js`).
 
 ## LOOK 2: RED ON THE BASE (by name, before anything touched)
 
@@ -129,6 +133,10 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 - `tests/ui/outputContainerFriendlyError.test.js`:29-31: /narrative layer could not be generated/ -> /narrative layer
   was not generated/; cause F4.
 - `tests/components/versionsTab.test.jsx`:204: /could not be recorded/ -> /was not recorded/; cause F7.
+- `tests/components/editKitParts.test.jsx`:103: "Could not hide this. Try again." -> "This was not hidden. Try again.";
+  cause H1 (in `ebb34208c`).
+- `tests/components/shareSettingsWords.test.js`:54, 55, 57, 89, 90 and `tests/ui/makerSharingLive.test.jsx`:242, 319:
+  the three share lines, old -> new as in rows H3; cause H3 (in `3223ee93d`).
 - `tests/lint/oneList.register.json`: the try-again-forms row of refusals.rerollFailed leaves (the register only
   shrinks); cause F8.
 
@@ -141,6 +149,5 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 
 1. Read SEAT-LOOK-2.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
-3. LOOK 2's order: the table above. Build F1-F8 (one commit, red first), then H1, H2, H3+H4 each alone (one line each to
-   the chair), then ONE line to the chair: list done, with the tip.
-4. The (c) rows are left, as written.
+3. LOOK 2's list is DONE: the measure, F1 to F8, H1, H2, H3 and H4 built and pushed; previewFailed a STOP (sent);
+   the (c) rows left as written. Nothing owed but the chair's rulings.
