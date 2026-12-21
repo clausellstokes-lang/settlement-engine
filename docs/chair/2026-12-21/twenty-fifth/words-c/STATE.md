@@ -3,19 +3,35 @@
 Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-13). Updated 2026-12-21 (UTC, see each push).
 
 ## BUILT
-- Group A (account, sign-in messages, plans and buying): 7b10c057, the group's rows alone (pushed 2026-12-21; joins after the two readings).
+- Group A (account, sign-in messages, plans and buying): 7b10c057, the group's rows alone; read by the chair and a second reader.
+- Group A fix: 04f4bfaf (the pins file's banked list follows the market row's re-key).
+- Group A, the readers' cures: 6ccbec55.
+- Group B plain (About, the Guide, the Founders' letter line): abd5ee81.
+- Group B held (About's share paragraph, the Founders' prompt note cut, the Guide's Account sentence, the legal h1s and the note under each head): e3b452fd.
 
 ## RED AND WHY
 - Red on the base already, not mine, unchanged by group A (same failures, same counts, run on an export of the base):
   tests/build/vendorPdfLazy.test.js; tests/copy/voiceMechanics.test.js; tests/lint/loadingNarrationRatchet.test.js
   (silent boundaries 37 vs 36); tests/lint/presumedThings.walker.test.js (ARM 1 x2, ARM 3; base debt only);
   tests/lint/sovereigntyLightingContract.walker.test.js; tests/store/campaignRuntimeCallerCoverage.test.js;
-  tests/ui/forgotPasswordFlow.test.jsx (email placeholder /email address/); tests/ui/pricingPageBands.test.jsx.
+  tests/ui/forgotPasswordFlow.test.jsx (email placeholder /email address/); tests/ui/pricingPageBands.test.jsx;
+  tests/copy/defencePrinted.test.jsx; tests/design/deepCraftKillList.test.js (borderRadius, rgbaLiterals);
+  tests/lint/guideControls.guard.test.js (known: the Guide names "Link a Neighbouring Settlement", a control that left the site;
+  not cured here by the chair's order).
+- tests/lint/sourceCitationIntegrity.walker.test.js: red on the base; groups A and B add past-the-end citations in older
+  chairs' notes (they cite lines of PurchaseModal.jsx, AccountSubscriptionSection.jsx, AboutManifesto.jsx, CompareSection.jsx,
+  which are shorter now). Their notes are not mine to edit; for the chair at the join.
+- Red by group B, a meeting at the join: tests/components/aboutCurrent.test.jsx (each label is the dossier's own) and
+  tests/ui/howToUseLivingWorld.test.jsx (F17): the Guide's tab names follow the tabs' approved names (Plot hooks, Daily life,
+  DM notes, AI notes), which another lane builds; on this base the tabs keep the old names.
 
 ## NOT FOUND
 - Data, delete content failures: "library" found in 3 of the 7 lines (src/components/AccountPage.jsx), not 4; the 3 built.
 
 ## NOT BUILT
+- Guide, the Share row (src/components/HowToUse.jsx SHARE_ENTRY_SENTENCES): stopped by its guards (each sentence verbatim from the Sharing page's words; the entry keeps the Canon sentence), the chair's ruling.
+- Legal text, the support link's words inside the legal sentence (TermsPage.jsx, three places): the chair's order (a legal sentence).
+- Section 6 (the feedback dialog's line) and the two tab titles (src/lib/routes.js, Terms and Privacy): built on other lanes, left as they are.
 - Set a new password, the two placeholders "New password" / "Confirm new password" (src/components/auth/SetNewPasswordPage.jsx:158 and :166): no label is drawn above either field on this base, so the placeholder is the field's only visible name (the chair's ruling).
 
 ## FOR STRIKING
@@ -23,6 +39,9 @@ Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-1
 - Reset waits: auth.button.working replaced by three keys in src/copy/en.js (findingAccount, checkingAnswer, settingPassword); the step 1 and step 2 words do not depend on the answer.
 
 ## CHECKS NAMED BY THE ORDER
+- Guide: the Support row's label follows the footer press renamed on another lane; GUIDE_CONTROLS gets no entry for it (the press's file on this base still prints the old words; the row's label is not quoted, so the guard does not read it).
+- Legal note: the day from POLICY_EFFECTIVE (Intl 'en-GB', dateStyle long, timeZone UTC) and the version from POLICY_VERSION, src/lib/policyVersion.js; nothing typed; pinned by tests/copy/legalNoteWords.test.jsx from the two stored values. POLICY_STATUS and POLICY_LABEL are no longer printed (left in the file).
+- "organizes" keeps the -ize form.
 - Consent: CONSENT_MODEL_VERSION at src/lib/consent.js:68 stays 3, unchanged; no switch's text or title is stored or sent (the stored keys 'research' and 'market' are unchanged). The privacy text (src/components/legal/PrivacyPage.jsx:31) untouched.
 - Left: the unused full-card heading "Privacy &amp; data" (src/components/PrivacySettings.jsx, the h3 drawn only when not `bare`; the Account draws it `bare`); the row is the section's spoken name.
 - Profile: "The image did not upload. Try again." unchanged (the chair's ruling on "(the same)").
@@ -54,9 +73,16 @@ Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-1
 - tests/lint/appVoice.register.json: the two PrivacySettings rows ("Generator research"; the consents' line with "the generator") out: the lines no longer hold the word.
 - tests/copy/wordsBuildC.pins.test.js: P6, P10, P11, P13 -> the new title and lines.
 - tests/ui/privacySettings.test.jsx, tests/ui/privacyDefaultWordsContract.test.jsx, tests/components/lookSiteAccount.test.jsx: 'Generator research' -> 'Forge research'; 'under a pseudonymous id' -> 'under a pseudonym, to make the forge better'; the lead's 'turn it off at any time' -> 'You can turn it off at any time'.
+- Readers' cures (6ccbec55): tests/copy/wordsBuildC.pins.test.js two rows hold the cut lines absent; e2e/signin-escape-and-new-password.spec.js 'Working...' -> 'Setting password...' (x2, count 0); tests/components/launchLock.pricing.test.jsx an anchor that the packs are drawn.
+- Group B: tests/ui/aboutManifesto.test.jsx (the AI line -> the new line; the cut line held absent; the close -> 'through Support, or email support'); tests/ui/howToUseLivingWorld.test.jsx ('meets every condition' held absent, cut); tests/components/doorsCuresGuide.test.jsx (-> 'Send the team a message from the footer.'); tests/components/foundersHallPage.test.jsx and tests/copy/pins/hall-words.txt (-> 'Not every letter is answered with a chair.'); tests/components/lookSiteFiveSteps.test.jsx (the caption without 'always'); tests/copy/wordsBuildC.pins.test.js 3561, 3564, 3565, 3566 (null, cut), 3595, 3601, 1010, 1011 -> the new words.
+- Group B: tests/lint/presumedThings.widened.register.json: 5 AboutManifesto rows re-keyed (the same paragraph and caption, new text); the 2 aboutSchematics rows out (the spoken names hold no thing now); 2 CompareSection rows added under "after-base: site-verb-2026-12".
+- Group B held: tests/copy/pins/legal-terms.txt and legal-privacy.txt, the h1 and the note's line -> the approved words (by hand, those two lines each).
+- Group B held: tests/design/legalLinkInk.test.jsx, the two page hashes re-pinned (the h1 and the note alone; legalTextPin shows no other line moved).
+- Group B held: tests/lint/presumedThings.widened.register.json, the reason "after-base: site-legal-2026-12" and one row under it (LegalPage.jsx, notary, the note's text, fe4a513c9b01a714), the chair's ruling.
+- Group B held: tests/copy/legalNoteWords.test.jsx, new: the note's whole sentence from POLICY_EFFECTIVE and POLICY_VERSION.
 
 ## RESUME PLAN
 1. Read COMMON-TWENTY-FIFTH (record branch lane/chair-2026-11-08) and this file.
-2. Group A: built and pushed (sha in BUILT); it joins after the chair's and a second reader's reading.
-3. Next group: wait for its rows by message; fetch lane/fifth-join-2026-12-13 and merge the tip the chair names first.
-4. Group B and C come by message after the push; take the tip the chair names by a plain merge first.
+2. Groups A and B: built and pushed (shas in BUILT); B joins after the two readings.
+3. Group C comes by message after B's push; fetch lane/fifth-join-2026-12-13 and merge the tip the chair names first.
+4. Every group: plain rows in one commit, held rows in another; run by name; list each re-aim here; one line to the chair per push.
