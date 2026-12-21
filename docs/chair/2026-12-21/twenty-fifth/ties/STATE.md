@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 15:43 UTC by TIES 3.
+Written 2026-12-21 15:49 UTC by TIES 3.
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -33,9 +33,16 @@ Written 2026-12-21 15:43 UTC by TIES 3.
   bar3PeopleTies (r2r-hamlet-10, r2r-hamlet-3); bar3People2Rows (r2s-religious_conversion-village-0);
   bar2People2Trade (r2r-hamlet-23, row and KEEP); bar4PeopleKinds (KEEP r2r-village-41); tailTies2Batch1 (two
   T6 cases). TIES 1's list of other reds at its tip stands (blocLineSharedPower, generationForkCensus, ...).
-- MINE, still owed: poolDominance.walker (top5 of mentor_legacy, mutual_leverage, old_debt, wary_alliance over
-  their ceilings: asked of the chair; the nine new rows banked eb772bf5); bar3People2Rows
-  r2s-mass_migration-thorp-2 (NOT FOUND, asked).
+- MINE, still owed, BLOCKED (asked of the chair): poolDominance.walker, top5 of mentor_legacy (0.634 over 0.599),
+  mutual_leverage (0.684 over 0.594), old_debt (0.684 over 0.628), wary_alliance (0.667 over 0.642). The chair's
+  ruling (14:24 UTC): no ceiling raised; grow the four pools with new lines. WHY LINES ALONE CANNOT CURE IT: each
+  pool's HEAD is frozen at eight lines (relationshipArchetypes.js :: headOf, GOALS-1 GR3; the GS-1 pin in
+  narrativeQualityCorpus, head 8 for every kind); a draw takes the head and reaches the reserve past it only on a
+  repeat in one town. Over eight head lines the top five take at least 5/8 = 0.625 of the head's draws, so a ceiling
+  under 0.625 holds only while the reserve takes enough repeats; the new kinds and the lean thin each kind's ties
+  per town, so repeats are rarer. A line appended to the reserve is reached no more often. Proposed smallest
+  answer: grow each of the four HEADS (the GS-1 pin 8 to the new head for these four kinds, and the reserve's
+  stored indices moved past the new head), or leave the four rows red and named for the owner.
 
 - (c) THE 23 STORED-TOWN FILES (TIES 1's list), run by name on the base b81a15f60 and at 862def62's parent:
   all 23 files are red on the base too (59 cases on the base, 60 at the tip). Named apart by case name:
@@ -45,9 +52,8 @@ Written 2026-12-21 15:43 UTC by TIES 3.
   on this lane; left for the one re-record). Only at the base: mergeLadderHeldKeys A3 (green at the tip).
 
 ## NOT FOUND
-- bar3People2Rows r2s-mass_migration-thorp-2 (one debt, the pair exchanged by the second card's secret): no
-  r2s-mass_migration-thorp of 800 holds an exchanged debt. Proposed: the lowest exchanged debt of the r2r-village
-  family (r2r-village-35). Asked of the chair.
+- bar3People2Rows r2s-mass_migration-thorp-2: none in 800 of its family; moved to r2r-village-35 on the chair's
+  ruling (c9ebaef5).
 
 ## FOR STRIKING
 - NEW-LINES.md part D (four lines) and part E (the lean of three).
@@ -88,6 +94,8 @@ Written 2026-12-21 15:43 UTC by TIES 3.
   tailTies2Batch1 153ed4b0: T3 r2r-hamlet-9 to -10 (a threat and an alliance), r2r-thorp-13 to -8 (the calm line).
   reflexiveSlot 7644c472: dp-city-42 to dp-city-2 (the bound tie).
   scripts/census/pool-dominance.register.json eb772bf5: nine new rows by --bank-new; no ceiling moved.
+  bar3People2Rows c9ebaef5 (the chair's ruling of 14:24 UTC): row r2s-mass_migration-thorp-2 to r2r-village-35,
+  every assertion kept.
   generationForkCensus 862def62: FNV_EXTERNAL_CALLS 54 to 110 with the register's fnv1a32External (+15 the
   widening's keyed choice, measured; +41 PLAUSIBLY the cap's re-picks); the observed site npcData.js:1686 to 1687
   (a pure line move).
@@ -98,8 +106,9 @@ Written 2026-12-21 15:43 UTC by TIES 3.
 
 ## RESUME PLAN
 1. K5 to K9 and the security case: DONE. K8, K9 HELD for the chair's second reader.
-2. Witness re-aims: DONE. Two asked of the chair (RED, MINE): the four pool ceilings; thorp-2 (NOT FOUND).
-   On the chair's word: the ceilings by hand in a commit of the register alone; thorp-2 re-aimed as ruled.
+2. Witness re-aims: DONE, thorp-2 as ruled (c9ebaef5). The four pool ceilings: BLOCKED (RED, MINE): on the
+   chair's word, grow each head (a pool a commit, red first by the walker, lines on NEW-LINES.md part F), or
+   leave them named. The walker takes about 15 minutes (two corpora).
 3. (c): DONE (see RED AND WHY): one re-aim (A6); one stored reference left for the one re-record.
 4. U9 stays withheld. Nothing else is owed on this lane.
 5. A scratch dump harness (never committed): tests/_ties3scratch/, seeds in TIES3_SEEDS, out in TIES3_OUT.
