@@ -5,7 +5,7 @@
 - G4 2743e53e7: no power is renamed onto a hidden power's name, in any form. Case tests/security/renameOntoHiddenName.test.js.
 - G5 67e933277: the store's write of a house's backs line is guarded as the door's. Case tests/security/storeBacksLineHidden.test.js.
 - G1 221385eaa: a reader's row of a shown power is built from a list of keys. Case tests/security/servedPowerRowKeys.test.js.
-- G1, one case more (the commit that carries this line): the line of the ruler's place is the same with and without a hidden power. Green from the start: no finding.
+- G1, the place-line case 9fc414ef5 (PUSHED): the line of the ruler's place is the same with and without a hidden power. Green from the start: no finding.
 - G3 def06babc: a reader's sums at the door and in the twin. Case tests/security/servedBacksSums.test.js.
 
 ## WHERE EACH CURE SITS
@@ -19,6 +19,10 @@
 - tests/security/ledgerLeakCriminalIncome.test.js: 2 of 24 red on the base 1cf18ff30 itself. Not this lane's. Said to the chair.
 - tests/security/playerFilesAtRest.test.js: 1 of 9 red (the census with its count pin). No file this lane changed is in its census. Said to the chair.
 - No existing security case is red by this lane's change: tests/security/gallerySanitizer.pglite.test.js 36 of 36, tests/security/servedVeilWhole.pglite.test.jsx 73 of 73.
+
+- NO WHOLE SECURITY RUN WAS FINISHED HERE (memory): only the files named in this file were run by name.
+- Client equals server only for rows of listed keys, until the server builds a reader's row from the same list.
+- G3: the sum above the whole was measured on the maker's own record, not on a reader's road; the reading of support stays as it is.
 
 ## NOT FOUND
 - A place figure on a power's row: none. The figure sits in the legitimacy's breakdown. Left served by the chair's word; pinned by K5.
@@ -38,8 +42,11 @@
 - READER_POWER_KEYS holds `goals`, `seats` and `vacancy`: keys the rows of existing security cases carry and no writer under src writes; kept so those cases stand unchanged. The chair may strike them.
 
 ## RESUME PLAN
-1. Fetch lane/powers-served-2026-12-21; read this file and the five cases under tests/security named above.
-2. The place line is left served by the chair's word of 06:09 UTC; if the word comes back to withhold it, it is one line in publicVeilPass and the K5 case moves with it.
-3. If the chair strikes `goals`, `seats` or `vacancy`: take them off the list; the existing cases that carry them are then the chair's to move.
-4. Run by name only: the five cases, tests/security/gallerySanitizer.pglite.test.js, tests/security/servedVeilWhole.pglite.test.jsx, tests/domain/townEdit/powerRename.test.js, tests/domain/townEdit/houseBacksHiddenTie.test.jsx, tests/store/editActionPersist.test.js.
-5. Push by `git push origin HEAD:refs/heads/lane/powers-served-2026-12-21`, hooks on, one line to the chair for each push.
+1. Fetch lane/powers-served-2026-12-21; the five guarantees and the place-line case are built and pushed, by the shas above.
+2. A first reading looks at: READER_POWER_KEYS, readerPowerRow, withoutCarriedShift and withoutPushLines in src/domain/display/publicSafe.js; readsAsHiddenName in src/domain/townEdit/powerRename.js; backsLineNamesHidden in src/store/settlementSlice.js.
+3. Then the list's three keys under CHOICES NOT BUILT, and whether the server's half builds rows from the same list.
+4. Run the whole security run on the joined copy: none was finished here. By name first: the five cases, tests/security/gallerySanitizer.pglite.test.js, tests/security/servedVeilWhole.pglite.test.jsx.
+5. tests/security/playerFilesAtRest.test.js (1 of 9 red here) was not measured on the base: measure it there before reading it as this lane's.
+6. If the word comes back to withhold the place line: one line in publicVeilPass, and the K5 case moves with it.
+7. If the chair strikes `goals`, `seats` or `vacancy`: take them off the list; the existing cases that carry them are then the chair's to move.
+8. Push by `git push origin HEAD:refs/heads/lane/powers-served-2026-12-21`, hooks on, no pull request.
