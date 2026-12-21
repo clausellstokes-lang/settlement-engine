@@ -2,7 +2,7 @@
 
 Lane: lane/long-pages-2026-12-21. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
 Seat: LONG PAGES 1. Order: build every row of SHEET.md, in its order, a commit a row; HELD rows alone, "HELD" in the title.
-Updated: 2026-12-21 14:05 UTC.
+Updated: 2026-12-21 14:25 UTC.
 
 ## BUILT, by sha
 - 29e2fbe9 SHEET.md and this STATE.
@@ -20,6 +20,11 @@ Updated: 2026-12-21 14:05 UTC.
 - 6c240846 G3.
 - 3c2b13f2 G4 HELD.
 - d4aaa13e G5 HELD.
+- a7c7fbcd G6.
+- 07c900e5 G7.
+- G8: no commit; the four labels already read so on the base (DOSSIER_TAB_GROUPS).
+- G9: no commit; the row already reads "Support" on the base.
+- 64c6a230 G10 HELD ("New ticket" added to GUIDE_CONTROLS, naming AccountTickets.jsx).
 
 ## RED ON THE BASE (before any change; 76 named files, 13 red)
 - tests/build/vendorPdfLazy.test.js (2 cases)
@@ -48,7 +53,8 @@ Updated: 2026-12-21 14:05 UTC.
 - none yet
 
 ## FOR STRIKING
-- none yet
+- G6: the sheet calls the Remove Curse line a step; it was a note under the steps and stays a note, the last line of its new part.
+- G10: "New ticket" is quoted through the Guide's Q part, as every control it names.
 
 ## TESTS RE-AIMED (file; old; new; cause)
 - tests/components/sellingDoors.test.jsx (2), tests/ui/homeLanding.test.jsx, tests/copy/landingClaimsParity.test.js; "Copy from the Gallery"; "Import from the Gallery"; H2
