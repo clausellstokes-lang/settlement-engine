@@ -187,7 +187,7 @@ const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
   },
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   womanEnding: 0,
-  marks: [{ mark: 'the Younger', share: 1 / 25, standings: ['country', 'middling', 'high', 'bishop', 'noble'], sex: 'male' }],
+  marks: [{ mark: 'Minor', share: 1 / 25, standings: ['country', 'middling', 'high', 'bishop', 'noble'], sex: 'male' }], // in Latin (NAMES 2; ROWS-1 (iii): Plinius Minor)
   numbers: { words: [], share: 0 },
   pools: LATIN_POOLS,
   guard: { shorterThan: 0, words: [] },

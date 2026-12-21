@@ -50,3 +50,33 @@ describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
     expect(readNameParts('Adelheid Spitzhainer die Alte').mark).toBe('die Alte');
   });
 });
+
+describe('the Latin-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).latin;
+  it("the town-name halves in Latin; another people's names leave; an emperor's and the two halves of a dynasty leave", () => {
+    const firsts = ['Mons', 'Castellum', 'Castra', 'Insula', 'Promontorium', 'Vallis', 'Silva', 'Portus', 'Arx', 'Turris', 'Caput', 'Lacus', 'Saltus', 'Forum', 'Collis', 'Fons', 'Litus', 'Pons'];
+    const gone = ['Monte', 'Castel', 'Forte', 'Prato', 'Serra', 'Valle', 'Vento', 'Faro', 'Rocca', 'Torri', 'Capo', 'Lago', 'Salto', 'Piano', 'Colle', 'Fonte', 'Lido', 'Cerro'];
+    for (const w of firsts) expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === w), w).toHaveLength(1);
+    for (const w of gone) expect(lists.settlementPrefixes, w).not.toContain(w);
+    for (const w of ['polis', 'monte']) expect(lists.settlementSuffixes, w).not.toContain(w);
+    expect(lists.maleNames).not.toContain('Hadrian');
+    for (const [list, old, now] of /** @type {Array<[string, string, string]>} */ ([['maleNames', 'Tertullian', 'Tertullianus'], ['maleNames', 'Incitatus', 'Agrippa'],
+      ['femaleNames', 'Walpurga', 'Calpurnia'], ['femaleNames', 'Xenia', 'Scribonia'], ['femaleNames', 'Yelena', 'Atia'], ['femaleNames', 'Isidora', 'Agrippina'],
+      ['femaleNames', 'Zenobia', 'Marcia'], ['femaleNames', 'Egeria', 'Pomponia'], ['femaleNames', 'Perenna', 'Annia'],
+      ['surnames', 'Quirinus', 'Crassus'], ['surnames', 'Caesar', 'Ahenobarbus']])) {
+      expect(lists[list], old).not.toContain(old);
+      expect(lists[list].filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    }
+    expect(lists.surnames, 'Orestes kept: a Roman cognomen').toContain('Orestes');
+  });
+  it('the mark of a generation is "Minor", read back by the one reader', () => {
+    expect(NAME_FORM_ROWS.latin.marks.map((m) => m.mark)).toEqual(['Minor']);
+    let marked = 0;
+    for (let i = 0; i < 4000; i += 1) {
+      const { name } = maker.makeName({ culture: 'latin', gender: 'male', given: 'Gaius', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `npc_${i}`, title: 'the guild master', tier: 'town' });
+      expect(name).not.toMatch(/the Younger/);
+      if (/ Minor$/.test(name)) { marked += 1; expect(readNameParts(name).mark, name).toBe('Minor'); }
+    }
+    expect(marked).toBeGreaterThan(0);
+  });
+});

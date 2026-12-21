@@ -153,7 +153,7 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
     expect(count(high, 'three') / high.length).toBeGreaterThan(0.45);
     expect(count(high, 'three') / high.length).toBeLessThan(0.55);
     for (const { name, form } of [...mid, ...high]) {
-      const w = name.replace(/ the Younger$/, '').split(' ');
+      const w = name.replace(/ Minor$/, '').split(' ');
       if (form === 'everyday') { expect(P.LATIN_FAMILY_NAMES, name).toContain(w[0]); expect(P.LATIN_THIRD_NAMES, name).toContain(w[1]); }
       if (form === 'citizen') { expect(P.LATIN_FORENAMES, name).toContain(w[0]); expect(P.LATIN_FAMILY_NAMES, name).toContain(w[1]); expect(w.length, name).toBe(2); }
       if (form === 'three') { expect(P.LATIN_FORENAMES, name).toContain(w[0]); expect(P.LATIN_FAMILY_NAMES, name).toContain(w[1]); expect(P.LATIN_THIRD_NAMES, name).toContain(w[2]); }
@@ -166,11 +166,11 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
         for (const { name, form } of many(1500, () => ({ gender: sex, ...over }))) {
           if (standing === 'noble' || standing === 'sovereign') {
             expect(form, name).toBe('house');
-            const bare = name.replace(/ the Younger$/, '');
+            const bare = name.replace(/ Minor$/, '');
             expect(great.some((pair) => bare === pair || bare.endsWith(` ${pair}`)), name).toBe(true);
           } else {
             expect(form, name).not.toBe('house');
-            expect(endsInPair(name.replace(/ the Younger$/, '')), name).toBe(false);
+            expect(endsInPair(name.replace(/ Minor$/, '')), name).toBe(false);
           }
           for (const pair of P.LATIN_PAIRS_OF_HISTORY) expect(` ${name} `.includes(` ${pair} `), name).toBe(false);
         }
@@ -200,13 +200,13 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
       }
     }
   });
-  it('no number, no grant form, no trade form; "the Younger" on a man alone, rarely', () => {
+  it('no number, no grant form, no trade form; "Minor" on a man alone, rarely (NAMES 2: the mark in Latin, was "the Younger")', () => {
     let younger = 0; let men = 0;
     for (const [, over] of STANDINGS) {
       for (const sex of ['male', 'female']) {
         for (const { name } of many(1000, () => ({ gender: sex, ...over }))) {
           expect(name, name).not.toMatch(/\b[IVX]+$/);
-          if (/ the Younger$/.test(name)) { expect(sex, name).toBe('male'); younger += 1; }
+          if (/ Minor$/.test(name)) { expect(sex, name).toBe('male'); younger += 1; }
           if (sex === 'male') men += 1;
         }
       }
@@ -220,7 +220,7 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
         for (const { name, form } of many(500, () => ({ gender: sex, ...over }))) {
           const parts = readNameParts(name);
           expect(parts.given, name).toBe(name.split(' ')[0]);
-          const bare = name.replace(/ the Younger$/, '');
+          const bare = name.replace(/ Minor$/, '');
           if (form === 'humble') { expect(parts.reads, name).toBe('father'); expect(familyNameOf(name), name).toBe(bare.split(' ').at(-1)); }
           else if (bare.includes(' ')) expect(familyNameOf(name), name).toBe(bare.split(' ').at(-1));
           else expect(familyNameOf(name), name).toBe('');
