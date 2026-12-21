@@ -125,6 +125,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'bint', reads: 'father' }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
+    bynames: Object.freeze(['al-Araj', 'al-Tawil', 'al-Awar', 'al-Arja', 'al-Tawila', 'al-Awra']), // NAMES 4: the nicknames, a man's and a woman's form, which stand with no particle
     leading: Object.freeze(['al-Mansur', 'al-Muzaffar', 'al-Ashraf', 'al-Muayyad', 'al-Kamil', 'al-Malika', 'Amin al-Dawla',
       'Amid al-Dawla', 'Makin al-Dawla', 'Alam al-Dawla', 'Afif al-Dawla', 'Mamun al-Dawla', 'Wajih al-Dawla', 'Humam al-Dawla']),
     kunya: Object.freeze({
@@ -135,7 +136,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Kamil', 'Karim', 'Khalid', 'Laith', 'Latif', 'Luqman', 'Majid', 'Malik', 'Mansur', 'Marwan', 'Mazin', 'Musa', 'Mustafa',
         'Nabil', 'Naji', 'Nasir', 'Nasr', 'Obaid', 'Othman', 'Qasim', 'Qudama', 'Rafiq', 'Rashid', 'Riyad', 'Saad', 'Sabir',
         'Sadiq', 'Salim', 'Samir', 'Saqr', 'Sharif', 'Sulayman', 'Taha', 'Talib', 'Tamim', 'Tariq', 'Umar', 'Uqba', 'Usama',
-        'Wadih', 'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar']),
+        'Wadih', 'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar', 'Hisham']),
     }),
   }),
   steppe: Object.freeze({

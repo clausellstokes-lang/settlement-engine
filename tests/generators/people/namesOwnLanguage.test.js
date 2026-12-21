@@ -363,3 +363,60 @@ describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
   });
 });
+
+describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).arabic;
+  const pools = /** @type {any} */ (NAME_FORM_ROWS.arabic.pools);
+  const NICK = [['al-Araj', 'al-Tawil', 'al-Awar'], ['al-Arja', 'al-Tawila', 'al-Awra']];
+  it('a nickname is Arabic, a woman\'s in the woman\'s form; read back as a byname, never a family; borne once in a town in either form', () => {
+    expect([pools.nicknames, pools.nicknamesWomen]).toEqual(NICK);
+    const seen = [new Set(), new Set()];
+    for (let i = 0; i < 30000; i += 1) {
+      const { name, form } = maker.makeName({ culture: 'arabic', gender: i % 2 ? 'female' : 'male', given: 'Salim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `a${i}`, tier: 'city', title: 'the tailor' });
+      expect(name, name).not.toMatch(/ the (Lame|Tall|One-Eyed)$/);
+      if (form !== 'nickname') continue;
+      const p = readNameParts(name);
+      expect(NICK[i % 2], name).toContain(p.second);
+      expect([p.reads, p.later], name).toEqual(['byname', [p.given]]);
+      seen[i % 2].add(p.second);
+    }
+    expect(seen.map((s) => s.size)).toEqual([3, 3]);
+    // a woman of the town bears "al-Arja": no man of it is drawn "al-Araj"
+    const taken = new Set(['aisha al-arja']);
+    for (let i = 0; i < 6000; i += 1) expect(maker.makeName({ culture: 'arabic', gender: 'male', given: 'Salim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `b${i}`, tier: 'city', title: 'the tailor', takenNames: taken }).name).not.toMatch(/ al-Araj$/);
+    expect(readNameParts('Salim the Lame').reads, 'a stored English nickname still reads').toBe('byname');
+    expect(readNameParts('Yusuf al-Tamimi').reads, 'a name of belonging is no byname').toBe(null);
+  });
+  it('a town\'s second word is Arabic and stands after a space; the halves of other tongues leave', () => {
+    const second = ['al-Ain', 'al-Nahr', 'al-Kabir', 'al-Hayr', 'al-Jandal', 'al-Qamar', 'al-Ahmar', 'al-Tamr', 'al-Qura', 'al-Balah', 'al-Khaimah', 'al-Hamra', 'al-Hawa', 'al-Wadi', 'al-Tin', 'al-Mandab'];
+    expect(lists.settlementSuffixes).toEqual([' al-Ain', ' al-Nahr', ' al-Kabir', ' al-Hayr', 'mahal', ' al-Jandal', ' al-Qamar', ' al-Ahmar', ' al-Tamr', ' al-Qura', ' al-Balah', ' al-Khaimah', ' al-Hamra',
+      ' al-Hawa', ' al-Wadi', ' al-Tin', ' al-Mandab', 'qila', 'qala', 'tappa', 'ziyarat']);
+    expect(second).toHaveLength(16);
+    expect(maker.townNameYielding(['Khan'], [' al-Hayr'], 0, 0, 'arabic', [])).toBe('Khan al-Hayr');
+    expect(maker.townNameYielding(['Bab-al-', 'Al-'], [' al-Hayr'], 0, 0, 'arabic', []), 'a first half that ends in the article bears it once').toBe('Bab-al-Hayr');
+    expect(maker.townNameYielding(['Bab-al-', 'Al-'], [' al-Hayr'], 1, 0, 'arabic', [])).toBe('Al-Hayr');
+    expect(maker.townNameYielding(['Qasr'], ['mahal'], 0, 0, 'arabic', [])).toBe('Qasrmahal');
+    for (let n = 0; n < 24; n += 1) {
+      const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'arabic' }, null, { seed: `names4-arabic-${n}`, customContent: {} });
+      expect(String(town.name), `names4-arabic-${n}`).toMatch(/^[A-Z][A-Za-z'-]*( al-[A-Z][a-z]+)?$/);
+      for (const p of town.npcs || []) expect(String(p.name), `names4-arabic-${n}`).toMatch(/^[A-Za-z' ()-]+$/);
+    }
+  }, 120000);
+  it("another people's names leave; each replacement is the people's own", () => {
+    for (const [list, gone, now] of [['maleNames', 'Akhtar', 'Hisham'], ['femaleNames', 'Kausar', 'Ulayya'], ['femaleNames', 'Tabassum', 'Abbasa'], ['femaleNames', 'Vidha', 'Nafisa'],
+      ['femaleNames', 'Zena', 'Rabia'], ['femaleNames', 'Zara', 'Hafsa'], ['surnames', 'al-Umayyad', 'al-Warraq']]) {
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
+    }
+    expect(lists.maleNames).not.toContain('Ghulam');
+    for (const gone of ['Tamara', 'Selma', 'Uzma']) expect(lists.femaleNames, gone).not.toContain(gone);
+    expect(lists.femaleNames, 'Fadl is a man\'s name of the row: no given name is both').not.toContain('Fadl');
+    expect([pools.givens.male.filter((/** @type {string} */ n) => n === 'Hisham').length, pools.givens.female.filter((/** @type {string} */ n) => n === 'Abbasa').length]).toEqual([1, 1]);
+  });
+  it('every entry of the lists and the pools is written in plain English letters', () => {
+    const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(pools).flatMap(strings)];
+    expect(entries.length).toBeGreaterThan(400);
+    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+  });
+});

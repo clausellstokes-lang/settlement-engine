@@ -74,8 +74,9 @@ describe('the Arabic-inspired pools: each pool holds its own kind', () => {
     for (const n of [...P.ARABIC_TRADES, ...SECOND.places, ...P.ARABIC_FAMILIES, ...P.ARABIC_TRIBES, ...P.ARABIC_HOUSES,
       ...SECOND.regnal]) expect(n, n).toMatch(/^al-[A-Z][a-z]+$/);
     for (const n of P.ARABIC_HONORIFICS) expect(n, n).toMatch(/^[A-Z][a-z]+ al-Dawla$/);
-    for (const n of P.ARABIC_NICKNAMES) {
-      expect(n, n).toMatch(/^the [A-Z][A-Za-z-]+$/);
+    // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): a nickname is Arabic, one word after "al-", a man's and a woman's form (was plain English after "the")
+    for (const n of [...P.ARABIC_NICKNAMES, ...P.ARABIC_NICKNAMES_WOMEN]) {
+      expect(n, n).toMatch(/^al-[A-Z][a-z]+$/);
       expect(n, n).not.toMatch(COLOURS);
     }
   });

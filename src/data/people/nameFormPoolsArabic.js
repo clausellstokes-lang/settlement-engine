@@ -31,7 +31,7 @@ export const ARABIC_MEN = Object.freeze(['Abbas', 'Abdullah', 'Adel', 'Adnan', '
   'Kamil', 'Karim', 'Khalid', 'Laith', 'Latif', 'Luqman', 'Majid', 'Malik', 'Mansur', 'Marwan', 'Mazin', 'Musa', 'Mustafa',
   'Nabil', 'Naji', 'Nasir', 'Nasr', 'Obaid', 'Othman', 'Qasim', 'Qudama', 'Rafiq', 'Rashid', 'Riyad', 'Saad', 'Sabir', 'Sadiq',
   'Said', 'Salim', 'Samir', 'Saqr', 'Sharif', 'Sulayman', 'Taha', 'Talib', 'Tamim', 'Tariq', 'Umar', 'Uqba', 'Usama', 'Wadih',
-  'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar']);
+  'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar', 'Hisham']);
 
 /**
  * THE WOMEN'S GIVEN NAMES, 72: the list's 44 unmarked Arab names less two second spellings ("Jamilah", "Mariam": one spelling,
@@ -40,7 +40,7 @@ export const ARABIC_MEN = Object.freeze(['Abbas', 'Abdullah', 'Adel', 'Adnan', '
 export const ARABIC_WOMEN_LISTED = Object.freeze(['Aisha', 'Amina', 'Arwa', 'Asma', 'Bahija', 'Butheina', 'Dalila', 'Fariha',
   'Fatima', 'Ghalia', 'Halima', 'Hana', 'Huda', 'Jamila', 'Karima', 'Khadija', 'Latifa', 'Layla', 'Lubna', 'Maha', 'Maryam',
   'Nabila', 'Nada', 'Nawal', 'Rabab', 'Rashida', 'Ruqayya', 'Saba', 'Sabah', 'Safiya', 'Saida', 'Salma', 'Samira', 'Suha',
-  'Thuraya', 'Umayma', 'Wafa', 'Wajiha', 'Yusra', 'Zahra', 'Zainab', 'Zubaida']);
+  'Thuraya', 'Umayma', 'Wafa', 'Wajiha', 'Yusra', 'Zahra', 'Zainab', 'Zubaida', 'Abbasa']); // NAMES 4: ROWS-1b's Abbasa, now the list's (Hisham joins the men): the list's every unmarked name stands in its pool
 export const ARABIC_WOMEN_RESEARCHED = Object.freeze(['Hafsa', 'Ramla', 'Hind', 'Sumayya', 'Nusayba', 'Atika', 'Lubaba', 'Umama',
   'Sukayna', 'Nafisa', 'Rabia', 'Ulayya', 'Khayzuran', 'Arib', 'Inan', 'Shuhda', 'Wallada', 'Nazhun', 'Hamda', 'Muhja', 'Sawda',
   'Juwayriya', 'Maymuna', 'Khawla', 'Naila', 'Barira', 'Fakhita', 'Habiba', 'Shifa', 'Hamna']);
@@ -107,10 +107,13 @@ export const ARABIC_HONORIFICS = Object.freeze(['Amin al-Dawla', 'Amid al-Dawla'
   'Afif al-Dawla', 'Mamun al-Dawla', 'Wajih al-Dawla', 'Humam al-Dawla']);
 
 /**
- * A7, A NICKNAME in plain English (N-20 point 3 (h)): no colour word; each read for a modern derogatory sense ("the Hunchback"
- * is not made). The measure asks 10 to 15: 3.
+ * A7, A NICKNAME (N-20 point 3 (h)): no colour word; each read for a modern derogatory sense ("the Hunchback" is not made). The
+ * measure asks 10 to 15: 3. IN ARABIC, IN ENGLISH LETTERS (NAMES 4; the owner's order of 18:39 UTC on 2026-12-20; ROWS-1 (iii),
+ * as the owner saw it: "Salim al-Araj", "Dalila al-Awra"): the Lame, the Tall, the One-Eyed, a woman's in the woman's form; each
+ * declared whole to the reader as a byname (`nameForms.js`), so none reads as a name of belonging.
  */
-export const ARABIC_NICKNAMES = Object.freeze(['the Lame', 'the Tall', 'the One-Eyed']);
+export const ARABIC_NICKNAMES = Object.freeze(['al-Araj', 'al-Tawil', 'al-Awar']);
+export const ARABIC_NICKNAMES_WOMEN = Object.freeze(['al-Arja', 'al-Tawila', 'al-Awra']);
 
 /**
  * NO FAMOUS PERSON'S WHOLE NAME (N-34 point 3 (d)): a title of reign with a given name that a sultan of history bore, recalled,
@@ -140,7 +143,6 @@ export const ARABIC_GROUNDS = Object.freeze({
   'al-Bazzaz': 'the seller of cloth (the dictionaries, by a history of the markets; a narrators\' database)',
   'al-Baqqal': 'the grocer (a list of the nisbas of al-Andalus)',
   'al-Tahhan': 'the miller (the chair\'s ruling, N-20 point 3 (a) and (g))',
-  'al-Warraq': 'the stationer and copyist (the chair\'s ruling, N-19 point 10)',
   'al-Azdi': 'the Azd, a tribe of South Arabia (an encyclopaedia)',
   'al-Asadi': 'the Banu Asad, a tribe; its nisba al-Asadi (an encyclopaedia)',
   'al-Sulami': 'the Sulaym, a tribe of Najd (an encyclopaedia)',
@@ -166,9 +168,9 @@ export const ARABIC_GROUNDS = Object.freeze({
   'Mamun al-Dawla': 'the same',
   'Wajih al-Dawla': 'an official in a fiscal document of the Cairo Geniza (the same)',
   'Humam al-Dawla': 'in a list of the honorifics of officials in the Cairo Geniza (the same)',
-  'the Lame': 'al-Araj, a descriptive byname (a list of the bynames of al-Andalus; N-20 point 3 (a))',
-  'the Tall': 'al-Tawil, a descriptive byname (the same)',
-  'the One-Eyed': 'al-Awar, borne by two companions and a commander of the seventh century (a dictionary of names)',
+  'al-Araj': 'the Lame, a descriptive byname (a list of the bynames of al-Andalus; N-20 point 3 (a)); a transmitter of Medina bore it (ROWS-1 (iii))',
+  'al-Tawil': 'the Tall, a descriptive byname (the same); a transmitter of Basra bore it (ROWS-1 (iii))',
+  'al-Awar': 'the One-Eyed, borne by two companions and a commander of the seventh century (a dictionary of names)',
 });
 
 /**
@@ -182,6 +184,6 @@ export const ARABIC_POOLS = Object.freeze({
   givens: Object.freeze({ male: ARABIC_MEN, female: ARABIC_WOMEN }),
   tradeOf: ARABIC_TRADE_OF, trades: ARABIC_TRADES, places: ARABIC_PLACE_WORDS, families: ARABIC_FAMILIES, tribes: ARABIC_TRIBES,
   houses: ARABIC_HOUSES, seatPrefixes: ARABIC_HOUSES, seatEndings: Object.freeze(['']), originPrefixes: Object.freeze([]), originEndings: Object.freeze([]),
-  regnal: ARABIC_REGNAL, regnalWoman: ARABIC_REGNAL_WOMAN, honorifics: ARABIC_HONORIFICS, nicknames: ARABIC_NICKNAMES,
+  regnal: ARABIC_REGNAL, regnalWoman: ARABIC_REGNAL_WOMAN, honorifics: ARABIC_HONORIFICS, nicknames: ARABIC_NICKNAMES, nicknamesWomen: ARABIC_NICKNAMES_WOMEN,
   kunyaSons: Object.freeze(ARABIC_MEN.filter((n) => n !== 'Said')), pairsOfHistory: ARABIC_PAIRS_OF_HISTORY,
 });

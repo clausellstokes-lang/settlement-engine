@@ -572,7 +572,9 @@ function arabicName(row, input, standing, tier, rows) {
   if (input.veiled) drop('house');
   if (!served) drop('client');
   // A NICKNAME IS BORNE ONCE IN A TOWN (the chair, 17:02 UTC on 2026-12-14): one borne already is not drawn; with none left, the form drops
-  const nicknames = p.nicknames.filter((/** @type {string} */ n) => ![...taken].some((t) => t.endsWith(` ${n.toLowerCase()}`)));
+  // (NAMES 4: a woman's in the woman's form, the same keyed pick; borne once in either form)
+  const nicknames = (female && p.nicknamesWomen ? p.nicknamesWomen : p.nicknames).filter((/** @type {string} */ _n, /** @type {number} */ i) =>
+    ![p.nicknames[i], p.nicknamesWomen?.[i]].some((n) => n && [...taken].some((t) => t.endsWith(` ${n.toLowerCase()}`))));
   if (!nicknames.length) drop('nickname');
   // THE NAME OF HONOUR: four in ten of an elder or headman; else the table's share, doubled for a woman (N-20 point 3 (c)), however
   // the forms a card may not bear moved; the rest in proportion
@@ -794,13 +796,16 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
  * @returns {string}
  */
 export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS) {
-  const drawn = `${prefixes[i]}${suffixes[j]}`;
+  // A SECOND HALF THAT IS A WORD OF ITS OWN (NAMES 4: the Arabic-inspired "Khan al-Hayr") is stored with its space; after a first
+  // half that already ends in the article it stands without its own ("Bab-al-Hayr")
+  const joined = (/** @type {string} */ a, /** @type {string} */ b) => (/al-$/i.test(a) && /^ al-/.test(b) ? `${a}${b.slice(4)}` : `${a}${b}`);
+  const drawn = joined(prefixes[i], suffixes[j]);
   const borne = originPlacesOf(culture, cast, rows);
   if (!borne.has(drawn.toLowerCase())) return drawn;
   const n = prefixes.length * suffixes.length;
   for (let k = 1; k < n; k += 1) {
     const at = (i * suffixes.length + j + k) % n;
-    const name = `${prefixes[Math.floor(at / suffixes.length)]}${suffixes[at % suffixes.length]}`;
+    const name = joined(prefixes[Math.floor(at / suffixes.length)], suffixes[at % suffixes.length]);
     if (!borne.has(name.toLowerCase())) return name;
   }
   return drawn;
@@ -991,7 +996,7 @@ function offerArabic(row, sex, forms, out) {
     if (forms.has('tradeOwn')) for (const t of new Set(Object.values(p.tradeOf))) add(`${g} ${t}`);
     if (forms.has('tradeInherited')) for (const t of p.trades) add(`${g} ${kin} ${t}`);
     for (const w of belonging) add(`${g} ${w}`);
-    if (forms.has('nickname')) for (const n of p.nicknames) add(`${g} ${n}`);
+    if (forms.has('nickname')) for (const n of female && p.nicknamesWomen ? p.nicknamesWomen : p.nicknames) add(`${g} ${n}`);
     if (forms.has('kunya')) for (const son of p.kunyaSons) if (son !== g) add(`${female ? 'Umm' : 'Abu'} ${son} ${g}`);
     if (forms.has('sovereign')) for (const r of female ? [p.regnalWoman] : p.regnal) add(`${r} ${g}`);
     if (forms.has('honorific') && !female) for (const h of p.honorifics) add(`${h} ${g}`);
