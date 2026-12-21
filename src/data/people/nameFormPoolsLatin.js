@@ -22,7 +22,8 @@
  * only (N-23 point 4 (i)). A woman bears no forename.
  */
 export const LATIN_FORENAMES = Object.freeze(['Gaius', 'Lucius', 'Marcus', 'Quintus', 'Titus', 'Decimus', 'Gnaeus', 'Aulus',
-  'Appius', 'Manius', 'Numerius', 'Publius', 'Servius', 'Sextus', 'Spurius', 'Tiberius']);
+  'Appius', 'Manius', 'Numerius', 'Publius', 'Servius', 'Sextus', 'Spurius', 'Tiberius',
+  'Caeso']);
 
 /**
  * THE FAMILY NAMES (nomina), 59, every one in "-ius": the men's list's 23 and the women's list's 36 more made masculine. A
@@ -35,7 +36,24 @@ export const LATIN_FAMILY_NAMES = Object.freeze(['Aurelius', 'Cassius', 'Octaviu
   'Livius', 'Julius', 'Cornelius', 'Domitius', 'Junius', 'Valerius', 'Clodius', 'Fulvius', 'Galerius', 'Hortensius', 'Licinius',
   'Lucretius', 'Maesius', 'Minucius', 'Munatius', 'Nonius', 'Postumius', 'Sempronius', 'Servilius', 'Sulpicius', 'Titius',
   'Tullius', 'Accius', 'Baebius', 'Caecilius', 'Decimius', 'Florius', 'Helvius', 'Laelius', 'Manlius', 'Nasidius', 'Oppius',
-  'Rabirius', 'Gratidius', 'Hostidius', 'Laberius']);
+  'Rabirius', 'Gratidius', 'Hostidius', 'Laberius',
+  'Acilius', 'Afinius', 'Afranius', 'Albius', 'Alfius', 'Ancharius', 'Anicius', 'Antistius', 'Apronius', 'Aquillius', 'Arrius',
+  'Arruntius', 'Ateius', 'Atilius', 'Attius', 'Aufidius', 'Avidius', 'Axius', 'Blossius', 'Bruttius', 'Caedicius', 'Caelius',
+  'Caesius', 'Calidius', 'Calvisius', 'Canidius', 'Canuleius', 'Carvilius', 'Castricius', 'Catius', 'Ceionius', 'Cestius',
+  'Cincius', 'Cluvius', 'Cominius', 'Considius', 'Coponius', 'Cornificius', 'Cosconius', 'Cossutius', 'Curtius', 'Didius',
+  'Dellius', 'Egilius', 'Ennius', 'Epidius', 'Equitius', 'Fadius', 'Fannius', 'Flaminius', 'Fonteius', 'Fufius', 'Fundanius',
+  'Furius', 'Furnius', 'Gabinius', 'Gavius', 'Gellius', 'Genucius', 'Granius', 'Haterius', 'Herennius', 'Herminius', 'Hirrius',
+  'Insteius', 'Juventius', 'Lollius', 'Lucceius', 'Lucilius', 'Lusius', 'Maecius', 'Maelius', 'Maenius', 'Maevius', 'Magius',
+  'Mamilius', 'Manilius', 'Matius', 'Memmius', 'Menenius', 'Mescinius', 'Messius', 'Mestrius', 'Metilius', 'Minicius', 'Mucius',
+  'Naevius', 'Neratius', 'Nigidius', 'Ninnius', 'Novius', 'Numisius', 'Occius', 'Ofilius', 'Ogulnius', 'Orbilius', 'Otacilius',
+  'Ovinius', 'Paccius', 'Pactumeius', 'Papinius', 'Papirius', 'Papius', 'Pedanius', 'Pedius', 'Petillius', 'Petronius',
+  'Pinarius', 'Plaetorius', 'Plautius', 'Poetelius', 'Pollius', 'Pontius', 'Popidius', 'Publicius', 'Publilius', 'Pupius',
+  'Quinctilius', 'Quinctius', 'Racilius', 'Remmius', 'Roscius', 'Rubellius', 'Rubrius', 'Rufrius', 'Rupilius', 'Sabidius',
+  'Salvius', 'Satrius', 'Saufeius', 'Scantius', 'Seius', 'Sentius', 'Sergius', 'Sestius', 'Sextilius', 'Sextius', 'Sicinius',
+  'Silius', 'Sittius', 'Sosius', 'Staberius', 'Statilius', 'Stertinius', 'Tadius', 'Tarquitius', 'Tettius', 'Thorius',
+  'Titinius', 'Trebatius', 'Trebellius', 'Trebonius', 'Tremellius', 'Tuccius', 'Turpilius', 'Turranius', 'Umbricius', 'Valgius',
+  'Varius', 'Vedius', 'Velleius', 'Ventidius', 'Veranius', 'Verginius', 'Vestricius', 'Vettius', 'Veturius', 'Vibullius',
+  'Villius', 'Vinicius', 'Vinius', 'Visellius', 'Voconius', 'Volcacius', 'Volumnius', 'Volusius', 'Albucius']);
 
 /**
  * THE MEN'S THIRD NAMES (cognomina), 63: the men's list's and the second-name list's, less the 22 famous men, the marked,
@@ -48,7 +66,24 @@ export const LATIN_THIRD_NAMES = Object.freeze(['Rufus', 'Severus', 'Drusus', 'C
   'Pansa', 'Plancus', 'Pulvillus', 'Scaevola', 'Serranus', 'Tubertus', 'Ursus', 'Vetus', 'Volso', 'Albinus', 'Balbus', 'Caepio',
   'Dentatus', 'Falco', 'Geminus', 'Hostus', 'Jucundus', 'Laevinus', 'Mamercus', 'Nasica', 'Ravilla', 'Salinator', 'Varus',
   'Maximus', 'Aquila', 'Silanus', 'Afer', 'Barba', 'Calvinus', 'Figulus', 'Gurges', 'Hispallus', 'Imperiosus', 'Laevus',
-  'Merula']);
+  'Merula',
+  'Acer', 'Acutus', 'Albanus', 'Albus', 'Amatus', 'Ampliatus', 'Amplus', 'Antiquus', 'Aper', 'Aprilis', 'Aprinus', 'Aquilinus',
+  'Asellus', 'Asellio', 'Asper', 'Audax', 'Augurinus', 'Avitus', 'Barbatus', 'Barbula', 'Bellicus', 'Bellus', 'Blaesus',
+  'Blandus', 'Bonus', 'Bradua', 'Brocchus', 'Bubulcus', 'Buteo', 'Caldus', 'Calenus', 'Camerinus', 'Campanus', 'Candidus',
+  'Caper', 'Capella', 'Carbo', 'Carus', 'Castus', 'Catulus', 'Catus', 'Celsus', 'Cerialis', 'Certus', 'Cimber', 'Civilis',
+  'Clarus', 'Classicus', 'Clemens', 'Constans', 'Cornutus', 'Cossus', 'Cotta', 'Crescens', 'Crispinus', 'Cupitus', 'Curvus',
+  'Datus', 'Densus', 'Dexter', 'Dignus', 'Docilis', 'Dulcis', 'Durus', 'Exoratus', 'Facilis', 'Facundus', 'Fadus',
+  'Felicissimus', 'Ferox', 'Festus', 'Fidus', 'Firmus', 'Firminus', 'Flavus', 'Florus', 'Florentinus', 'Fortis', 'Frontinus',
+  'Fructus', 'Fulvus', 'Fuscus', 'Fuscinus', 'Gemellus', 'Genialis', 'Germanus', 'Gracilis', 'Honoratus', 'Ingenuus', 'Justus',
+  'Justinus', 'Laetus', 'Largus', 'Latinus', 'Leo', 'Libo', 'Longinus', 'Longus', 'Lucidus', 'Lupercus', 'Lupus', 'Luscus',
+  'Mancinus', 'Mansuetus', 'Marcellinus', 'Marinus', 'Maternus', 'Maturus', 'Maurus', 'Memor', 'Modestus', 'Montanus', 'Murena',
+  'Natalis', 'Nepos', 'Niger', 'Nigrinus', 'Novellus', 'Optatus', 'Pacatus', 'Paetus', 'Paternus', 'Patiens', 'Paulinus',
+  'Peregrinus', 'Perpetuus', 'Placidus', 'Postumus', 'Potitus', 'Praesens', 'Primanus', 'Priscus', 'Proculus', 'Prudens',
+  'Pullus', 'Quadratus', 'Quartus', 'Quietus', 'Rectus', 'Restitutus', 'Rogatus', 'Romanus', 'Rufinus', 'Rullus', 'Rusticus',
+  'Rutilus', 'Sanctus', 'Secundinus', 'Secundus', 'Senecio', 'Septimus', 'Serenus', 'Severinus', 'Silo', 'Similis', 'Simplex',
+  'Sospes', 'Sparsus', 'Speratus', 'Successus', 'Super', 'Sura', 'Surus', 'Taurus', 'Tenax', 'Tertius', 'Tertullus',
+  'Tranquillus', 'Trio', 'Turbo', 'Tuscus', 'Urbanus', 'Urbicus', 'Ursinus', 'Ursulus', 'Vegetus', 'Velox', 'Venustus',
+  'Verecundus', 'Verus', 'Victor', 'Victorinus', 'Vindex', 'Vitalis', 'Vitulus', 'Vocula', 'Fabullus', 'Faustinus', 'Gaudens']);
 
 /**
  * THE WOMEN'S THIRD NAMES, 50: the women's list's 16 and 34 made from a men's third name of the "-us" kind ("Rufus", "Rufa").
@@ -59,7 +94,21 @@ export const LATIN_THIRD_NAMES_WOMEN = Object.freeze(['Marcella', 'Drusilla', 'M
   'Grata', 'Justa', 'Paetina', 'Tertulla', 'Urbana', 'Vera', 'Albina', 'Blanda', 'Cara', 'Macrina',
   'Rufa', 'Severa', 'Drusa', 'Corva', 'Crispa', 'Galla', 'Lentula', 'Paulla', 'Saturnina', 'Valentina', 'Bassa', 'Calva',
   'Corda', 'Juliana', 'Laterana', 'Moderata', 'Planca', 'Pulvilla', 'Serrana', 'Tuberta', 'Ursa', 'Balba', 'Dentata', 'Gemina',
-  'Jucunda', 'Laevina', 'Vara', 'Maxima', 'Silana', 'Calvina', 'Figula', 'Hispalla', 'Imperiosa', 'Laeva']);
+  'Jucunda', 'Laevina', 'Vara', 'Maxima', 'Silana', 'Calvina', 'Figula', 'Hispalla', 'Imperiosa', 'Laeva',
+  'Achaica', 'Aciliana', 'Aemiliana', 'Aequa', 'Afra', 'Antulla', 'Anulla', 'Apelliana', 'Aprulla', 'Babulla', 'Caesariana',
+  'Crescentina', 'Dianilla', 'Exuperata', 'Hermina', 'Ianuaria', 'Luculla', 'Primigena', 'Procla', 'Procula', 'Prisca',
+  'Porcina', 'Rufilla', 'Rufina', 'Margarita', 'Titulla', 'Fausta', 'Polla', 'Postuma', 'Tulla', 'Nona', 'Quarta', 'Septima',
+  'Sexta', 'Primula', 'Ursilla', 'Ursula', 'Apicula', 'Apra', 'Capriola', 'Viticula', 'Amarantina', 'Secundina', 'Tertiola',
+  'Quintilla', 'Quintina', 'Ampliata', 'Romana', 'Pacata', 'Musa', 'Ingenua', 'Victorina', 'Maximina', 'Paterna', 'Maximilla',
+  'Candida', 'Firmina', 'Primitiva', 'Festa', 'Materna', 'Matrona', 'Ursina', 'Respecta', 'Nigrina', 'Proba', 'Cupita',
+  'Aquilina', 'Verecunda', 'Procilla', 'Placida', 'Celerina', 'Bonosa', 'Modesta', 'Lupula', 'Proculina', 'Fusca', 'Decorata',
+  'Silvina', 'Sperata', 'Clementilla', 'Felicissima', 'Censorina', 'Gemellina', 'Surilla', 'Pudentilla', 'Privata', 'Quieta',
+  'Sabinilla', 'Firmilla', 'Casta', 'Maura', 'Accepta', 'Celsina', 'Digna', 'Frontina', 'Gratilla', 'Lucana', 'Supera', 'Finita',
+  'Clementina', 'Modestina', 'Festiva', 'Quartina', 'Spectata', 'Procella', 'Urbica', 'Lucida', 'Exorata', 'Aventina', 'Germana',
+  'Faventina', 'Ferocilla', 'Septimina', 'Rustica', 'Taurina', 'Hispanilla', 'Profutura', 'Campana', 'Graeca', 'Catulla',
+  'Pervinca', 'Latina', 'Statuta', 'Atticilla', 'Valerina', 'Mansueta', 'Nigella', 'Pusinna', 'Pusilla', 'Hospita', 'Festina',
+  'Decumina', 'Lasciva', 'Augurina', 'Fida', 'Potentina', 'Alpina', 'Dubitata', 'Honesta', 'Maternina', 'Festilla', 'Masculina',
+  'Tacita', 'Amoena', 'Tuta', 'Satulla', 'Delicata', 'Hispana', 'Castellana', 'Nundina']);
 
 /**
  * THE GREAT FAMILIES, 12: a family name with its own branch name, borne by every member (N-23 point 4 (b)); a woman bears the
@@ -88,8 +137,14 @@ export const LATIN_GREAT_FAMILIES = Object.freeze([
  * the list's six. Disjoint from the forenames, the family names and the third names.
  */
 export const LATIN_SINGLE_MEN = Object.freeze(['Felix', 'Zosimus', 'Zoilus', 'Agilis', 'Amandus', 'Auctus', 'Communis',
-  'Donatus', 'Faustus', 'Hilarus', 'Onesimus', 'Philippus']);
-export const LATIN_SINGLE_WOMEN = Object.freeze(['Vita', 'Prima', 'Tertia', 'Secunda', 'Decima', 'Felicia']);
+  'Donatus', 'Faustus', 'Hilarus', 'Onesimus', 'Philippus',
+  'Fortunatus', 'Anthimus', 'Rhodo', 'Cerdo', 'Philargyrus', 'Agathon', 'Eutychides', 'Dama', 'Spendo', 'Trophimus', 'Atimetus',
+  'Syneros', 'Thallus', 'Agapetus', 'Apolaustus', 'Auxetus', 'Chrestus', 'Erastus', 'Philetus', 'Pistus', 'Threptus', 'Xystus',
+  'Primio', 'Quartio', 'Quintio', 'Secundio', 'Sextio', 'Zmaragdus', 'Anthus', 'Blastus', 'Hilario', 'Lucrio', 'Malchio',
+  'Felicio', 'Vitalio', 'Ursio']);
+export const LATIN_SINGLE_WOMEN = Object.freeze(['Vita', 'Prima', 'Tertia', 'Secunda', 'Decima', 'Felicia',
+  'Fortunata', 'Hilara', 'Felicula', 'Daphne', 'Deutera', 'Quinta', 'Successa', 'Optata', 'Hedone', 'Homonoea', 'Callityche',
+  'Anthusa', 'Arescusa', 'Philumina', 'Primilla', 'Quartilla', 'Secundilla', 'Viola']);
 
 /**
  * NO PAIR OF HISTORY (N-23 point 4 (b)): THE CHECK'S FIVE (NAME FORMS CHECK 1) and the houses and famous men the seat recalls,
