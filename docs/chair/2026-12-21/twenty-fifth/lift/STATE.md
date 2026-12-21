@@ -21,7 +21,13 @@ and a second reader.
   tests/domain/corpusCureGuards.test.js (118). PUSHED at 86f92d9f.
 - (next) (c)3 the save reads the row's stored overrides before it stamps (src/lib/saves.js, about 20 lines, no new
   import), with tests/lib/saves.rumorLift.test.js NEW (red on the base, green after). Every tests/lib/saves*.test.js and
-  tests/lib/printedLawOnPlayersRoads.test.js green by name.
+  tests/lib/printedLawOnPlayersRoads.test.js green by name. PUSHED at ca9e0320.
+- (next) (c)4 THE PRESS: in Sharing, "Choose what's hidden", section "Rumours & News", one row a liftable rumour of the
+  maker's record (its telling over where it is heard), the existing eye; the hidden list says a hidden one by its telling.
+  Files: src/hooks/useGalleryShareControls.js (the rows, read by a dynamic import), src/components/gallery/CurateMode.jsx,
+  src/components/gallery/ManageGallery.jsx, src/components/ShareToGallery.jsx. Test tests/components/curateModeRumorLift.test.jsx
+  NEW (red on the base, green after). Of the 33 test files naming those four files, 22 green; 11 red WITH THE FOUR FILES
+  AT THEIR BASE TOO (so not this unit's), listed under RED AND WHY.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -36,13 +42,23 @@ and a second reader.
   1,276 of 2,811 rumours liftable; 373 of 528 towns hold one. Equal to the design's figure.
 
 ## RED AND WHY
-- (none)
+- Red at this lane's tip with the four files of (c)4 put back to their base, so not (c)4's; NOT RUN on 9dfdb81e itself;
+  the two read show causes outside this lane's files: tests/security/playerFilesAtRest.test.js (case (f): its census names
+  src/domain/briefs/composers.js, untouched here), tests/copy/sectionLabelsBritish.test.jsx (the PDF's label case);
+  not read: tests/components/shareToGalleryReloadSeed.test.jsx, tests/components/launchLock.upsells.test.jsx,
+  tests/components/phoneChromeFloor.census.test.js, tests/ui/partyLinkView.test.jsx, tests/ui/lookChromeIndexTabs.test.jsx,
+  tests/lint/terrainReadSingleSource.test.js, tests/lint/economyReadModelCoverage.walker.test.js,
+  tests/store/savedSettlementPatchKeysWalker.test.js, tests/lib/terrainReaderRouting.test.jsx.
 
 ## NEEDS A CHANGE UNDER supabase (for the owner's hand; not written here)
 - (none yet)
 
 ## LINES NEWLY SEEN BY A MAKER OR A READER (old beside new)
-- (none yet)
+- MAKER, Sharing, "Choose what's hidden", section "Rumours & News": old: one row ("What the DM knows to be true"); new:
+  that row, then one row a liftable rumour: its telling over where it is heard, with the existing eye and its existing
+  state words ("Hidden from readers, by default" / "Shown, by you"). No new words.
+- MAKER, Sharing, "Hidden from readers (N)": old: N and its list without rumours; new: each liftable rumour not lifted is
+  a line, its telling and " (by default)", and is counted in N. No new words.
 
 ## NOT FOUND
 ## NOT BUILT

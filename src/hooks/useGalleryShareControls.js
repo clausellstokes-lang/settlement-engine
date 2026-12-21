@@ -7,12 +7,13 @@
  * "Stop sharing" ends a share and clears no other choice (migration 222, G8 and G9).
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { updateGalleryMetadata } from '../lib/gallery.js';
 import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
 import {
-  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, clampHeldSnapshot, VEIL_MODES,
+  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
+import { curateModelWithRumors } from '../domain/display/rumorLift.js';
 
 export default function useGalleryShareControls({
   saveId, settlement, shareDm, savedShareDm = false, memberOverrides, setMemberOverrides, importable, setImportable,
@@ -28,9 +29,20 @@ export default function useGalleryShareControls({
   const visitorCopy = useMemo(() => (
     watching && settlement ? galleryPayloadFor(settlement, { shareDm, memberOverrides }) : null
   ), [watching, settlement, shareDm, memberOverrides]);
+  // THE LIFT (N-145): the liftable rumours of the maker's own record, told, read while "Hidden from readers" is drawn; the
+  // rumours' words are reached by a dynamic import alone, so the dialog's chunk does not carry them
+  const [rumorRows, setRumorRows] = useState(/** @type {Array<{ id: string, telling: string, heard: string }>} */ ([]));
+  useEffect(() => {
+    let live = true;
+    if (!watching || !settlement) return undefined;
+    import('../domain/rumors/rumorWords.js').then(({ townRumorWordsOf, rumorLiftable }) => {
+      if (live) setRumorRows(townRumorWordsOf(settlement).filter((w) => rumorLiftable(settlement, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
+    }).catch(() => { if (live) setRumorRows([]); });
+    return () => { live = false; };
+  }, [watching, settlement]);
   const veilModel = useMemo(() => (
-    visitorCopy && veil.marked ? curateModelFor(visitorCopy, veil.deltas) : null
-  ), [visitorCopy, veil]);
+    visitorCopy && veil.marked ? curateModelWithRumors(visitorCopy, veil.deltas, rumorRows) : null
+  ), [visitorCopy, veil, rumorRows]);
   /**
    * The mode record a write carries: the mode, now, and (snapshot) the frozen copy.
    * 6e (the ledger-leak cure): the copy is frozen by the switch the ROW HOLDS, `savedShareDm`,
@@ -86,7 +98,7 @@ export default function useGalleryShareControls({
   }
 
   return {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel,
+    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   };
 }

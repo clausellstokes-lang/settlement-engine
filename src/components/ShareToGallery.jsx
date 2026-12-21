@@ -191,7 +191,7 @@ export default function ShareToGallery({
   // way it is shared, once shared.
   const watching = way !== 'none' && choice === way;
   const {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel,
+    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   } = useGalleryShareControls({
     saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
@@ -693,7 +693,7 @@ export default function ShareToGallery({
       {aiOverlayNote}
       {watching && (
         <HiddenFromReaders veil={veil} veilModel={veilModel} visitorCopy={visitorCopy}
-          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} />
+          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} rumors={rumorRows} />
       )}
     </div>
   );
