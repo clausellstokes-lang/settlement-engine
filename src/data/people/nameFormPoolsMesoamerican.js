@@ -27,23 +27,54 @@
  */
 const EVERYONE_MEN = Object.freeze(['Chimalli', 'Coatl', 'Yaotl', 'Acatl', 'Cipactli', 'Ollin', 'Tochtli', 'Xochitl', 'Calli',
   'Itzcuintli', 'Mazatl', 'Ozomatli', 'Quiahuitl', 'Tecpatl', 'Cuauhtli', 'Huitzil', 'Iztli', 'Quetzalli',
-  'Matlalihuitl', 'Nochhuetl', 'Tototl', 'Zolin', 'Matlal', 'Ocelotl', 'Cuetlachtli', 'Coyotl', 'Tecolotl']);
+  'Matlalihuitl', 'Nochhuetl', 'Tototl', 'Zolin', 'Matlal', 'Ocelotl', 'Cuetlachtli', 'Coyotl', 'Tecolotl',
+  'Omacatl', 'Cuilol', 'Amiztlato', 'Xochiquen', 'Teuhcatl', 'Quaquauh', 'Pantli', 'Huehuetl', 'Temilo', 'Tecocoa', 'Tlapoca',
+  'Poton', 'Pacoatl', 'Mimich', 'Tochhua', 'Axolin', 'Ecaton', 'Huehuetecatl', 'Chichiton', 'Telpoch', 'Tlilli', 'Tetzauh',
+  'Popocatl', 'Tetepon', 'Mizyaotl', 'Xiuhcozcatl', 'Elotl', 'Chimalpepech', 'Acopa', 'Caltecatl', 'Tlilquen', 'Milli', 'Pozon',
+  'Xochihua', 'Coyolton', 'Tecocol', 'Yaonemitl', 'Tenahuac', 'Aquahuitl', 'Tlapayauh', 'Tlohui', 'Itzmalli', 'Epcoatl',
+  'Cozauh', 'Chicotl', 'Ihhuitl', 'Tonal', 'Mamaz', 'Maceuhqui', 'Cecuiztli', 'Tequitl', 'Quauhtliztac', 'Chalchiuh', 'Tlahtol',
+  'Quahuitl', 'Tlahuizcal', 'Nencahuitl', 'Itzmiquiztli', 'Tetlacatl', 'Macuilhuehue', 'Tecuetlaza', 'Quauhtlapochin',
+  'Tlacuiton', 'Ilcahualoc', 'Xochixihuitl', 'Cuetzpalli', 'Tlalli', 'Huitzitl', 'Miztli', 'Ocuil', 'Cuixtli', 'Tapayaxi',
+  'Cozahtli', 'Huitztecol', 'Xochipepe', 'Pepena', 'Ezmalli', 'Ecachoca', 'Icnoxopan', 'Tochnenemi', 'Yaoteuh']);
 
 /** EVERYONE'S WOMEN, 16: the count's entries that stay (its 8 less "Yaocihuatl") and the nine the research took from the census. */
 const EVERYONE_WOMEN = Object.freeze(['Atotoztli', 'Chimalxochitl', 'Huitzilxochitl', 'Miyahuaxochitl', 'Quetzalxochitl',
   'Teyacapan', 'Xochicueitl',
-  'Tlaco', 'Teicuh', 'Necahual', 'Xoco', 'Centehua', 'Tlacoehua', 'Tepin', 'Cihuaton', 'Xochitl']);
+  'Tlaco', 'Teicuh', 'Necahual', 'Xoco', 'Centehua', 'Tlacoehua', 'Tepin', 'Cihuaton', 'Xochitl',
+  'Xocoyotl', 'Teicuhton', 'Tlacoton', 'Xochiatlapal', 'Cocoliloc', 'Ichpochton', 'Yaoxochitl', 'Ocoxochi', 'Teyauh',
+  'Ilhuicacihuatl', 'Teichpoch', 'Tematlalehua', 'Mocel', 'Xilotl', 'Coaxoch', 'Mauhcaxochitl', 'Cihuacocoxqui', 'Papanton',
+  'Cecihuatl', 'Cihuanen', 'Chopinton', 'Eloxochitl', 'Xiloxoch', 'Mizquixahual', 'Tonallaxochiatl', 'Tozpetlacal', 'Nenca',
+  'Nencihuatl', 'Coanen', 'Xoctepi', 'Teoxoch', 'Amaxoch', 'Cempohualxochitl', 'Iyexoch', 'Palli', 'Tolxoch', 'Tozcueten',
+  'Chiconxochitl', 'Cihuaxoch', 'Cihuayec', 'Cozcamiyauh', 'Matlapal', 'Nanotl', 'Pocxiuh', 'Quetzallamel', 'Tonaloxochitl',
+  'Yecaxoch', 'Zahual']);
 
 /** THE HIGH-BORN'S MEN, 26: the lords the chronicles name, of the second reading, less the one city's four other rulers. */
 const HIGH_BORN_MEN = Object.freeze(['Maxtla', 'Ixtlilxochitl', 'Cocopin', 'Acolmiztli', 'Tlacateotl', 'Xicotencatl', 'Maxixcatl',
   'Citlalpopoca', 'Tlehuexolotl', 'Cacama', 'Nezahualpilli', 'Coanacoch', 'Techotlala', 'Totoquihuaztli', 'Moquihuix',
   'Cuauhtlatoa', 'Tozcuecuex', 'Tlilpotonqui', 'Tlacahuepan', 'Macuilmalinal', 'Tetlepanquetzal', 'Cuauhpopoca', 'Tlacotzin',
-  'Motelchiuh', 'Huanitl', 'Itzcuauh']);
+  'Motelchiuh', 'Huanitl', 'Itzcuauh',
+  'Quauhcececuitzin', 'Quahuitzatzin', 'Tliltecatzin', 'Toyaotzin', 'Necuametzin', 'Tequanxayacatzin', 'Quauhtlehuanitzin',
+  'Aoquantzin', 'Tziuhtecatzin', 'Tzihuacatzin', 'Totomochtzin', 'Itzcahuatzin', 'Atonaltzin', 'Acacitzin', 'Yaopaintzin',
+  'Xonecuiltzin', 'Acoltzin', 'Topaltzin', 'Tlatlecuintzin', 'Tlaltetecuintzin', 'Temictzin', 'Quetzalmazatzin', 'Matlaccoatzin',
+  'Itzquiyauhtzin', 'Itztlotzin', 'Cuateotzin', 'Chiauhcoatzin', 'Chalchiuhecatzin', 'Chichincalehuatzin', 'Huetzin',
+  'Teuhtlehuac', 'Huehueyotzintli', 'Cohuazacatzin', 'Ixtlilcuechahuac', 'Mapihuatzin', 'Icnoixtzin', 'Chimoltzin',
+  'Tlahuancatzin', 'Ecaxoxouhqui', 'Acxoquauhtli', 'Huitzilatl', 'Cohuaxayaca', 'Chahuacuauhtzin', 'Tzihuactlatonaltzin',
+  'Huitzilaztatzin', 'Xaltemoctzin', 'Totococtzin', 'Yaocuixtzin', 'Tenzacatetl', 'Tzompantzin', 'Tecuhtlecozauhqui',
+  'Xicomotecatl', 'Ixcuinantzin', 'Chalchiuhquiyauhtzin', 'Xilomantzin', 'Iztahuatzin', 'Aatzin', 'Chimalcoatzin',
+  'Cozmallintzin', 'Cuacuapitzahuac', 'Cuatlahuice', 'Icpacxochitzin', 'Itlacauhtzin', 'Ihuiyantzin', 'Pitzotzin',
+  'Tlahuitoltzin', 'Tlaltecatzin', 'Tlatolcaltzin', 'Tlazolyaotzin', 'Tzontemoctzin', 'Xayacamachan', 'Xilotzin',
+  'Tepiltzotzomatzin', 'Tetzauhcoatl', 'Huitzillatzin', 'Tetlahuehuetzquititzin', 'Tehuetzquititzin', 'Tochihuitl']);
 
 /** THE HIGH-BORN'S WOMEN, 13: the ladies the chronicles name, of the second reading. */
 const HIGH_BORN_WOMEN = Object.freeze(['Ilancueitl', 'Xiuhtomiyauh', 'Ayauhcihuatl', 'Cacamacihuatl', 'Miyahuaxihuitl',
   'Matlalcihuatl', 'Azcalxochitl', 'Tecuichpo', 'Chalchiuhnenetl', 'Matlalxochitl', 'Tlapalizquixochitl', 'Cuetlaxxochitl',
-  'Papan']);
+  'Papan',
+  'Azcaxotzin', 'Tozquentzin', 'Xicanoyahualtzin', 'Quiyauhtzin', 'Cohuaxochtzin', 'Chalchiuhcihuatzin', 'Xilloxochtzin',
+  'Itzmiquilxochitzin', 'Chimalmantzin', 'Xiuhtoztzin', 'Cilcuetzin', 'Tlacocihuatzin', 'Quetzalpetlatzin', 'Papaloxochtzin',
+  'Iztliyauhtzin', 'Tzonatzin', 'Cohuanentzin', 'Tomiyauhtzin', 'Tzihuacxochtzin', 'Acaxoch', 'Itzcuinxoch', 'Tecuexoch',
+  'Cozcayectli', 'Xiuhnene', 'Acxocuetzin', 'Tlacuilolxochtzin', 'Chimallaxochtzin', 'Tlacochcuetzin', 'Izquixotzin',
+  'Chalchiuhxochitzin', 'Iztapapalotzin', 'Tepexochillama', 'Tlaquilxochitzin', 'Xiuhcuetzin', 'Xiuhcanahualtzin', 'Cuatlecoatl',
+  'Xiuhtlatzin']);
 
 export const NAHUA_EVERYONE = Object.freeze({ male: EVERYONE_MEN, female: EVERYONE_WOMEN });
 export const NAHUA_HIGH_BORN = Object.freeze({ male: HIGH_BORN_MEN, female: HIGH_BORN_WOMEN });
@@ -52,7 +83,8 @@ export const NAHUA_HIGH_BORN = Object.freeze({ male: HIGH_BORN_MEN, female: HIGH
  * THE WOMEN'S BIRTH-ORDER NAMES, of everyone's (NAME FORMS MEASURE 3's MN3; the research's rows "a birth-order name";
  * "Teyacapan", the first-born, is the count's spelling of the measure's "Tiacapan").
  */
-export const NAHUA_BIRTH_ORDER = Object.freeze(['Teyacapan', 'Teicuh', 'Tlaco', 'Xoco', 'Tlacoehua']);
+export const NAHUA_BIRTH_ORDER = Object.freeze(['Teyacapan', 'Teicuh', 'Tlaco', 'Xoco', 'Tlacoehua',
+  'Xocoyotl', 'Teicuhton', 'Tlacoton']);
 
 /**
  * "-tzin" (T-2 point 8 (f); NAME FORMS MEASURE 3's rule: the ending "-tli", "-tl" or "-li" gives way to it). An entry DECLARES
