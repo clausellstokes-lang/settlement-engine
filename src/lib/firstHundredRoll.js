@@ -3,11 +3,11 @@
  * 2026-12-21: "For the first 100 it requires them to sign in." and "And it shows the avatars and names.").
  *
  * The server works out who holds a place and serves the count of places held, whether the caller holds one, and the
- * holders who chose to be shown (their public name, their picture's object name, a mark on the caller's own row). This
+ * active holders with a public name (MAKERS 1, (Q): no switch; their public name, their picture's object name, a mark on the caller's own row). This
  * module turns the shown rows into the one public identity every surface reads (lib/avatarUpload.js :: listedMakerFrom,
  * as the Gallery does for a maker), so the page draws each with the site's avatar primitive.
  *
- * LAZY: imported only by the First Hundred page and the Account page's switch, each a lazy chunk; nothing here enters
+ * LAZY: imported only by the First Hundred page, a lazy chunk; nothing here enters
  * first paint.
  */
 import { supabase } from './supabase.js';
