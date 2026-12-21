@@ -164,4 +164,15 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin", 'Yorqin', 'Jirgin', 'Barlas', 'Golden Kin']),
     }),
   }),
+  // CULTURES WIRE 1: the West-African-inspired peoples (the Hausa, the Yoruba): the father's in plain English; each people's title
+  // before the name (ROWS west, Titles); the Yoruba praise names (oriki), which stand after the given name with no particle
+  west_african: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'son of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
+    ]),
+    leading: Object.freeze(['Sarki', 'Oba', 'Baale', 'Bashorun', 'Ajele']),
+    bynames: Object.freeze(['Akanni', 'Adigun', 'Ajadi', 'Ariyo', 'Ajani', 'Ajala', 'Adio', 'Ajoke', 'Adunni', 'Abebi', 'Abeke', 'Ajike',
+      'Asake', 'Abike', 'Arike', 'Akanke', 'Ayoka', 'Atunke', 'Alake', 'Apeke', 'Amoke', 'Agbeke', 'Anike']),
+  }),
 });

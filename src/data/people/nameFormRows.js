@@ -28,6 +28,7 @@ import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
 import { MESOAMERICAN_POOLS } from './nameFormPoolsMesoamerican.js';
 import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
 import { STEPPE_POOLS } from './nameFormPoolsSteppe.js';
+import { WEST_AFRICAN_PEOPLES, peopleGivens } from './nameFormPoolsAfrican.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -500,9 +501,52 @@ const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
   guard: { shorterThan: 0, words: [] },
 })));
 
+/** THE AFRICAN-INSPIRED ROWS' FORMS (CULTURES WIRE 1): the one name alone, the father's, the Yoruba praise name, a title before. */
+const AFRICAN_FORMS = Object.freeze({
+  alone: Object.freeze({ kind: 'alone', kin: 'none', later: 'whole', before: false }),
+  father: Object.freeze({ kind: 'father', kin: 'none', later: 'given', before: false }),
+  praise: Object.freeze({ kind: 'byname', kin: 'none', later: 'given', before: false }),
+  office: Object.freeze({ kind: 'office', kin: 'none', later: 'given', before: true }),
+});
+const AFRICAN_STANDINGS = Object.freeze(Object.fromEntries(['sovereign', 'noble', 'servant', 'high', 'bishop', 'middling', 'country']
+  .map((st) => [st, Object.freeze({ father: 1 })])));
+const AFRICAN_NONE_ALONE = Object.freeze({ thorp: 0, hamlet: 0, village: 0, town: 0, city: 0, metropolis: 0 });
+/** A people as a block of its culture's row: its own given names, its halves of the town's name, its own forms. */
+const africanBlock = (/** @type {Record<string, any>} */ people, /** @type {number} */ share, /** @type {Record<string, string>} */ townHalves) => Object.freeze({
+  share, forms: AFRICAN_FORMS, standings: AFRICAN_STANDINGS, alone: AFRICAN_NONE_ALONE, marks: Object.freeze([]),
+  pools: Object.freeze({ african: people, givens: Object.freeze({ male: peopleGivens(people, 'male'), female: peopleGivens(people, 'female') }),
+    townHalves, refusedTowns: people.refusedTowns || Object.freeze([]),
+    seatPrefixes: Object.freeze([]), seatEndings: Object.freeze([]), originPrefixes: Object.freeze([]), originEndings: Object.freeze([]) }), // no seat, no origin byname
+});
+/** Each half of the West's town names to its people (the town's name reads its people's halves alone). */
+const WEST_TOWN_HALVES = Object.freeze(Object.fromEntries(Object.values(WEST_AFRICAN_PEOPLES)
+  .flatMap((p) => [...p.prefixes, ...p.suffixes].map((h) => [h, p.people]))));
+const WEST_BLOCKS = Object.freeze({
+  hausa: africanBlock(WEST_AFRICAN_PEOPLES.hausa, 0.5, WEST_TOWN_HALVES),
+  yoruba: africanBlock(WEST_AFRICAN_PEOPLES.yoruba, 0.5, WEST_TOWN_HALVES),
+});
+
+/**
+ * THE WEST-AFRICAN-INSPIRED ROW (CULTURES WIRE 1; N-145 point 8; the chair's rulings 1 and 7): the Hausa and the Yoruba, ONE
+ * PEOPLE A TOWN, read once a town by the town's birth under its own label ('people'), half and half (no source gives a share).
+ */
+const WEST_AFRICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: AFRICAN_FORMS,
+  standings: AFRICAN_STANDINGS,
+  alone: AFRICAN_NONE_ALONE,
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: WEST_BLOCKS.hausa.pools,
+  guard: { shorterThan: 0, words: [] },
+  blocks: WEST_BLOCKS,
+  blockLabel: 'people',
+  strictHalves: true,
+})));
+
 /**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
 export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, celtic: CELTIC, slavic: SLAVIC, greek: GREEK,
-  south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN, arabic: ARABIC, steppe: STEPPE });
+  south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN, arabic: ARABIC, steppe: STEPPE, west_african: WEST_AFRICAN });

@@ -211,7 +211,7 @@ const getNPCCountRange = legacyMassRange;
 
 // ─── NPC name helpers (pickFirst, pickCulturalTitle, filterByGuild) ───
 
-const CULTURE_KEYS = Object.keys(NAMING_DATA).filter(key =>
+const CULTURE_KEYS = Object.keys(NAMING_DATA).filter(key => NAMING_DATA[key]?.blend !== false && // CULTURES WIRE 1: a chosen culture is never blended
   Array.isArray(NAMING_DATA[key]?.maleNames) &&
   Array.isArray(NAMING_DATA[key]?.femaleNames) &&
   Array.isArray(NAMING_DATA[key]?.surnames)

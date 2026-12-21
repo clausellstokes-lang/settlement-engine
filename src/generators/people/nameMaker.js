@@ -16,6 +16,7 @@
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { NAMING_DATA } from '../../data/namingData.js';
 import { readNameParts } from '../../data/people/nameParts.js';
+import { africanName, offerAfrican } from './africanName.js';
 import {
   BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_GOVERNING_POWERS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
 } from '../../data/people/nameFormRows.js';
@@ -58,7 +59,7 @@ export function rowOfTown(row, birth) {
   if (!row?.blocks) return row;
   const blocks = Object.values(row.blocks);
   const salt = birthKey(birth);
-  let roll = salt === null ? 0 : mixed(`block|${salt}`) / 4294967296;
+  let roll = salt === null ? 0 : mixed(`${row.blockLabel || 'block'}|${salt}`) / 4294967296; // a row's own label (CULTURES WIRE 1: 'people')
   let block = blocks[0];
   for (const b of blocks) { if (roll < b.share) { block = b; break; } roll -= b.share; }
   return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools, marks: block.marks ?? row.marks });
@@ -259,6 +260,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   if (row.pools.nahua) return mesoamericanName(row, input, standing); // the Mesoamerican-inspired row's own forms (NAME FORMS D 3)
   if (row.pools.arabic) return arabicName(row, input, standing, tier, rows); // the Arabic-inspired row's own forms (NAME FORMS C 2)
   if (row.pools.steppe) return steppeName(row, input, standing, tier, rows); // the Steppe-inspired row's own forms (NAME FORMS C 4)
+  if (row.pools.african) return africanName(row, input, standing, tier, { at, pickAt, taken: nameTakenInTown, fallback: todaysName }); // the African-inspired peoples' own forms (CULTURES WIRE 1)
   const female = input.gender === 'female';
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
   // (a row with none of its own, the Germanic-inspired: the birth's draw; re-picked from the list that draw reads only where the name is taken)
@@ -834,8 +836,9 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
       for (const [key, set] of own) if (/** @type {Set<string>} */ (set).has(given)) count[/** @type {string} */ (key)] = (count[/** @type {string} */ (key)] || 0) + 1;
     }
     const ranked = Object.entries(count).sort((a, b) => b[1] - a[1]);
-    if (!ranked.length || (ranked[1] && ranked[1][1] === ranked[0][1])) return null;
-    const block = ranked[0][0];
+    // a row of one people a town (CULTURES WIRE 1, `strictHalves`) never joins two peoples' halves: with no block read, its first
+    const block = !ranked.length || (ranked[1] && ranked[1][1] === ranked[0][1]) ? (row.strictHalves ? blocks[0][0] : null) : ranked[0][0];
+    if (!block) return null;
     const ofBlock = (/** @type {string} */ h) => !tags[h] || tags[h] === block;
     const halves = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
     return halves.prefixes.length && halves.suffixes.length ? halves : null;
@@ -880,6 +883,7 @@ export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows =
   const joined = (/** @type {string} */ a, /** @type {string} */ b) => (/al-$/i.test(a) && /^ al-/.test(b) ? `${a}${b.slice(4)}` : `${a}${b}`);
   const drawn = joined(prefixes[i], suffixes[j]);
   const borne = originPlacesOf(culture, cast, rows);
+  for (const b of Object.values(rows[culture]?.blocks || {})) for (const whole of b.pools.refusedTowns || []) borne.add(whole.toLowerCase()); // a real town's whole (CULTURES WIRE 1)
   if (!borne.has(drawn.toLowerCase())) return drawn;
   const n = prefixes.length * suffixes.length;
   for (let k = 1; k < n; k += 1) {
@@ -932,6 +936,7 @@ export function namesOfferedFor(person, rows = NAME_FORM_ROWS) {
     else if (row.pools.nahua) offerMesoamerican(row, sex, forms, day, out);
     else if (row.pools.arabic) offerArabic(row, sex, forms, out);
     else if (row.pools.steppe) offerSteppe(row, sex, forms, out);
+    else if (row.pools.african) offerAfrican(row, sex, out); // CULTURES WIRE 1
     else offerByForms(row, sex, forms, standing, person.drawn[sex], out);
   }
   const names = Object.freeze([...out]);
