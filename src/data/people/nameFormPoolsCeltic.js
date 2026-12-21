@@ -168,6 +168,9 @@ export const CELTIC_POOLS = Object.freeze({
   givens: Object.freeze({ male: Object.freeze([...GAELIC_MEN, ...WELSH_MEN]),
     female: Object.freeze([...GAELIC_WOMEN, ...WELSH_WOMEN]) }),
   brittonic: CELTIC_BRITTONIC,
+  /** the Gaels' given names alone: who bears a form no Welsh-named person bears (`CELTIC_BRITTONIC.noForms`) */
+  kindredGivens: Object.freeze({ male: Object.freeze(GAELIC_MEN.filter((g) => !CELTIC_BRITTONIC.givens.includes(g))),
+    female: Object.freeze(GAELIC_WOMEN.filter((g) => !CELTIC_BRITTONIC.givens.includes(g))) }),
   tradeOf: CELTIC_TRADE_OF,
   trades: CELTIC_CRAFT_KINDREDS,
   fathers: GAELIC_MEN,

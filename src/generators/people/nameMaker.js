@@ -263,7 +263,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
   // (a row with none of its own, the Germanic-inspired: the birth's draw; re-picked from the list that draw reads only where the name is taken)
   const drawn = row.pools.givens ? null : /** @type {Record<string, any>} */ (NAMING_DATA)[input.culture]?.[female ? 'femaleNames' : 'maleNames'] || null;
-  const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at(retry ? `given:${retry}` : 'given')) : retry && drawn ? pickAt(drawn, at(`given:${retry}`)) : input.given;
+  let given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at(retry ? `given:${retry}` : 'given')) : retry && drawn ? pickAt(drawn, at(`given:${retry}`)) : input.given;
   // NO WHOLE NAME TWICE AT THE DRAW where a form has one second part (a house's, the lord's kindred): the given name re-picked
   const again = (/** @type {string} */ name) => !!(row.pools.givens || drawn) && retry < 8 && nameTakenInTown(name, input.takenNames, input.takenGivens);
   const weights = weightsOf(row, standing, tier);
@@ -272,16 +272,8 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   const fold = row.forms.tradeInherited ? 'tradeInherited' : 'father';
   if (input.veiled) { weights[fold] = (weights[fold] || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; delete weights.house; delete weights.lordsKin; }
   if (weights.tradeOwn && !row.pools.tradeOf[String(input.title || '')]) { weights[fold] = (weights[fold] || 0) + weights.tradeOwn; delete weights.tradeOwn; }
-  // the lord's kindred only where the town holds a noble lord (N-18 point 5 (b)); a Welsh-named person bears no Gaelic kindred,
-  // the father's name or an epithet in its stead (N-27 point 3 (b))
+  // the lord's kindred only where the town holds a noble lord (N-18 point 5 (b))
   if (!input.lordSeat) delete weights.lordsKin;
-  const brittonic = row.pools.brittonic?.givens.includes(given) ? row.pools.brittonic : null;
-  if (brittonic) {
-    const moved = brittonic.noForms.reduce((/** @type {number} */ a, /** @type {string} */ k) => a + (weights[k] || 0), 0);
-    for (const k of brittonic.noForms) delete weights[k];
-    const f = weights.father || 0; const n = weights.nickname || 0;
-    if (moved > 0) { weights.father = f + (f + n > 0 ? moved * f / (f + n) : moved); if (f + n > 0) weights.nickname = n + moved * n / (f + n); }
-  }
   // ONE NAME ALONE (N-18 point 3 (c), N-21 point 3 (a)): the countryfolk's row, under the guard and the condition
   const share = standing === 'country' ? Number(row.alone[tier] || 0) : standing === 'sovereign' ? 0 : Number(row.aloneElse || 0);
   const guarded = given.length < row.guard.shorterThan || row.guard.words.includes(given) || /\s/.test(given);
@@ -295,6 +287,10 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   let roll = at('form') * sum;
   let form = entries[entries.length - 1][0];
   for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
+  // A WELSH-NAMED PERSON BEARS NO GAELIC KINDRED (N-27 point 3 (b)): the form is drawn first, at the design's share, then a name that
+  // can bear it, so the count of Welsh names in the pool moves no share (the chair's ruling (d) for NAMES WIRE 3)
+  let brittonic = row.pools.brittonic?.givens.includes(given) ? row.pools.brittonic : null;
+  if (brittonic?.noForms.includes(form)) { given = pickAt(row.pools.kindredGivens[female ? 'female' : 'male'], at(retry ? `kindred-given:${retry}` : 'kindred-given')); brittonic = null; }
   const columns = row.forms[form];
   const kind = columns.kind;
   if (kind === 'alone') return { name: given, form };
