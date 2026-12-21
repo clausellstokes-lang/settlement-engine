@@ -13,7 +13,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const ELEVEN = ['germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek'];
-const NEW = ['west_african'];
+const NEW = ['west_african', 'east_african'];
 
 describe('the new cultures are chosen, never drawn', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 180_000);
@@ -26,6 +26,7 @@ describe('the new cultures are chosen, never drawn', () => {
 
   it('each new culture prints its label', () => {
     expect(CULTURE_PROFILES.west_african.label).toBe('West-African-inspired');
+    expect(CULTURE_PROFILES.east_african.label).toBe('East-African-inspired');
   });
 
   it('a blend draws its two from the eleven alone (the last key of the list never comes)', () => {

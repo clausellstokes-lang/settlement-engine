@@ -229,6 +229,9 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
   west_african: Object.freeze({
     sovereign: ladder(null, null, null, null, null, null),
   }),
+  east_african: Object.freeze({ // the same: the highland people's titles stand before the name
+    sovereign: ladder(null, null, null, null, null, null),
+  }),
 });
 
 /** @param {Readonly<Record<string, any>>} table @param {unknown} key @returns {any} */
