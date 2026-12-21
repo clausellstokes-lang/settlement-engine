@@ -1,95 +1,55 @@
-# TIES 1: STATE (lane/ties-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f60)
+# TIES 2: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 07:23 UTC.
+Written 2026-12-21 09:05 UTC.
 
 ## BUILT, BY SHA
-- (a) MEASURE: sent to the chair by message (24 towns, 692 ties, 22 quarrels). No file.
-- (b) THE SHEET: 1e60230e, docs/chair/2026-12-21/twenty-fifth/ties/NEW-LINES.md.
-- (c) THE CAP AND THE NO-TWICE RULE: d9198110 (src/generators/people/ties.js, src/generators/power/conflicts.js,
-  tests/generators/people/tieKindCap.test.js, tests/generators/conflictNoTwice.test.js).
-- (c) proof on the owner's 24 towns and 12 probes (ties-probe-town-1..6, ties-probe-city-1..6): 20 towns inside
-  the rule on the base are forged letter for letter (the whole record's hash); the 16 outside it move, and all 36
-  stand inside the rule after.
-
-- (d) UPDATE ROWS U1 to U8 and U10: 3f7b2ea8 (src/data/npcData.js, src/data/tensionCauses.js and their pins).
-- (d) CAUSES C1 to C40: WIRED at the tip (the chair's word of 07:21: go on, in commits that can be dropped). First
-  wired at 73db64ed, taken out by 45887f93 and f02e4ac7 on a ruling that crossed, put back by the two reverts of those
-  at the tip. The store holds 84 causes. To drop them: revert the tip's two reverts. Its witness file
-  tests/generators/conflictRulingIssue.test.js rides the same pair of commits.
+- TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
+  causes C1 to C40 wired at 76cb48c0 (droppable: revert ef86756f and 7d1fb543).
+- TIES 2 (a) THE ROOT: 61b01142 (src/generators/power/relationshipArchetypes.js,
+  tests/generators/people/tieKindLean.test.js, red first). The proposal and its shares: NEW-LINES.md part E.
+- TIES 2 (a) proof on the 24 and the 12 probes: 6 forged letter for letter, 30 move; all 36 inside the cap, no
+  cause twice.
 
 ## NOT BUILT YET
-- (d) U9 (a stored, matched word: left letter for letter, the chair to rule).
-- (d) kinds K1 to K9 and the security case for K8 and K9: NOT WIRED. No kind's line is in the store yet.
-- THE ROOT (the chair's ruling of 06:13): the two forced tests giving way to the weighted table: NOT BUILT, and
-  its proposal and shares are NOT on the sheet. The ruling reached this seat after the close.
+- (b) kinds K1 to K9 and the security case for K8 and K9.
+- (c) the 23 stored-town files: not yet separated from the base's own.
+- U9: withheld, as ruled.
 
 ## RED AND WHY
 - none of mine by name.
-- RED ON THE BASE TOO (the same with the cap switched off), not mine, not chased: tests/domain/bar4PeopleKinds
-  (KEEP r2r-village-41); tests/generators/bar3PeopleTies (r2r-hamlet-10, r2r-hamlet-3);
-  tests/generators/blocLineSharedPower (B3 keep); tests/generators/tailTies2Batch1 (two T6 cases);
-  tests/generators/tailTies4Batch2 (the reworded line); tests/generators/tailTiesBatch1 (T2 keep).
-
-## STORED REFERENCE TOWNS
-- (c) moves every stored town that held a kind of tie over its quarter or a cause twice. Not recorded again here.
-- with (c) on: of the 114 test files that read a stored town, 23 are red (61 cases): build/engineBundleReplay,
-  build/vendorPdfLazy, components/dossierPhoneFloorAllViews, domain/editWorldFactResources, domain/mergeLadderHeldKeys,
-  domain/recordMerge, domain/townCartographyCalibration, domain/worldFactRederive, generators/generationForkCensus,
-  generators/nameHeldThroughAssembly, generators/people/goalSentencesOnceInTown, generators/pipelinePinnedChoosers,
-  generators/pipelinePinnedMode, generators/powerEconomyFreshness, generators/rosterFinalUnderHeldRoster,
-  lint/proseWiringCensus.walker, lint/sovereigntyLightingContract.walker, property/dmLayerGoldenIsolation,
-  property/dossierProseManifest, property/editCorpusRatchet, property/generatorGoldenMaster,
-  property/generatorGoldenMasterLit, property/heraldKnowledgeDeskGolden.
-- NOT SEPARATED from the base's own reds: the same 114 were not run on the base (about 20 minutes; RESUME PLAN 2).
+- RED AT TIES 1's TIP TOO, not mine (run on a copy of 76cb48c0): tests/generators/bar3PeopleTies (r2r-hamlet-10,
+  r2r-hamlet-3); tests/generators/blocLineSharedPower (B3 keep); tests/generators/generationForkCensus (A1, A4,
+  A6) and tests/generators/pipelinePinnedChoosers (A1, A6) (stored towns, see (c)); tests/lint/tuningRegister.walker
+  (five cases, no row of mine); tests/lint/factLayers.walker; tests/lint/drawDeclaredKeys.walker (two);
+  tests/lint/sourceCitationIntegrity.walker (three).
 
 ## NOT FOUND
 - none.
 
 ## FOR STRIKING
-- see NEW-LINES.md part D (four lines).
+- NEW-LINES.md part D (four lines) and part E (the lean of three).
 
 ## TESTS RE-AIMED
-- tests/generators/conflictRulingIssue.test.js (4b629882, the file alone): the witness rr2s-town-calm-rand-1 (the Military
-  Council and the Merchant Guilds) is now rr2s-town-calm-rand-169 (the Arcane Council and the Guard), with the cause's
-  other own hook. Cause: the pool the pick reads is forty longer.
-- with the update rows, in their commit: tests/generators/bar3People2Rows.test.js (the KEEP row of r2r-village-29: old
-  "paid ... bail eleven years ago", new "once paid a fine that would have ruined ..."); tests/domain/tensionCauses.test.js
-  (crime_wave digest de7d5b90d47f4378 to 5aeaeec5a4be932a, row U10); tests/lint/samenessHideable.houseReadings.json (three
-  shas of the three shrine lines of U6, U7, U8); tests/lint/presumedThings.widened.register.json (the same three lines'
-  text and hash); docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json (the ledger text of U1 to U8).
-- RED ON THE BASE TOO among the tests the causes name, not mine: architecture/powerKindNameReads (five files
-  unlisted, none mine), lint/presumptionClasses.walker (two cases, no line of mine in them).
-- RED ON THE BASE TOO among the tests these rows name, not mine: lint/presumedThings.walker (three cases),
-  lint/oneSpelling.walker (three), lint/samenessHideable.walker (TOTALITY), domain/display/tensionCause (payCut),
-  generators/bar3People2Rows (r2s-religious_conversion-village-0).
-- tests/generators/bar3PeopleTies.test.js (e3ebd792, the file alone): the witness row r2r-village-0 (Mord Bjarnarson
-  and Dag Magnusson) is now r2r-hamlet-161 (Obaid al-Amin and Zainab al-Amin); the witness row r2r-hamlet-36
-  (Ghalia al-Jabbar and Ziyad al-Hassan) is now r2r-hamlet-183 (Hierotheos Comnenus and Theophanes Comnenus). Cause:
-  the cap re-picks a tie in each old town; the claim (the vote line refused, its twin in the slot) is unchanged.
+- TIES 1's list stands (STATE at 76cb48c0).
+- tests/generators/bar3PeopleTies.test.js (56da159a, the file alone): KEEP r2r-hamlet-26 (Anastasia Borisov and
+  Egor Petrov) is now r2r-hamlet-69 (Sempronia Caesar and Cassia Severus); KEEP r2r-town-34 (Hildegard Goldstein
+  and Norbert Meyer) is now r2r-town-2 (Xenodoche Lekapenos and Akakisa Argyros). Cause: the leaned roll.
+- tests/generators/conflictRulingIssue.test.js (6868dabc, the file alone): rr2s-town-calm-rand-169 (the Arcane
+  Council and the Guard) is now rr2s-town-calm-rand-186 (the Military Council and the Landed Gentry), the same
+  hook. Cause: the leaned roll moves the town's ties and its quarrels with them.
 
 ## CHOICES NOT BUILT
 - a tenth kind, a courtship (the standing type word "lover" has no kind): not ordered, not built.
+- a named, registered dial for the lean: the tuning register is the owner's; the figure stands in the roll.
 
-## RESUME PLAN (in the chair's order of 06:36)
-1. THE ROOT, ruled 06:13, NOT BUILT: in computeRelTension (src/generators/power/relationshipArchetypes.js) a power
-   gap of four or more forces mentor or debt, and one "pragmatic" card forces leverage; they are to LEAN, not force,
-   and give way to the weighted table. Owed first: the proposal in plain words on the sheet with its shares over the
-   24 towns beside today's (today's are in the measure: debt 19.5, mentor 16.9, leverage 15.6 per cent), then red
-   first, then the proof (which towns move, which are letter for letter). The sheet's "widen" road (part A) stands
-   beside it. THE CODE AT THE TIP HOLDS NEITHER: it holds the cap alone.
-2. THE CAP of a quarter: built (d9198110, ties.js); its lines for striking are NEW-LINES.md part D.
-3. THE QUARRELS' NO-TWICE GUARD: built (d9198110, conflicts.js).
-4. THE UPDATE ROWS: U1 to U8 and U10 built with their pins (3f7b2ea8). U9 STAYS letter for letter (the chair, 07:21:
-   a stored, matched word); it moves with the one re-record of the stored towns.
-5. PINS AND STORED LINES THAT MOVE: the re-aimed files are listed above. With the cap on, 23 of 114 stored-town test
-   files are red (listed above), not separated from the base's own. The stored reference towns are recorded again
-   ONCE, through the signed door, after hooks, ties and names are all wired; on no lane before.
-6. EVERY NEW KIND rides one of the ten standing type words (a hidden kind is debtor_creditor or political); no
-   database file is written.
-7. THE CAUSES are wired at the tip and droppable (see BUILT). The chair counts the stored-town files at the join; the
-   base is not run. Nothing of the lane joins before the owner has struck the sheet.
-8. WIRING THE KINDS: lines in a new file beside src/data/people/handlerTieLines.js, joined into
-   STRESS_ECONOMIC_EFFECTS; teach THEME_OF_REL_ARCHETYPE (hookThemes.js), TIE_TEMPER, the ledger under
-   docs/census/declarations; the first-named card by REVERSED_TIE as the mentor tie; each kind a commit of its own.
-9. K8 and K9: red first, a NEW case file under tests/security, a plant on a scratch copy.
-10. Tests by name through sh scripts/gate-tail.sh; push by the explicit refspec; no pull request.
+## RESUME PLAN
+1. NEXT: (b) the kinds K1 to K9, each a commit of its own, K8 and K9 with a NEW case file under tests/security
+   red first and a plant on a scratch copy. Wiring: NEW-LINES.md parts A and B; lines in a new file beside
+   src/data/people/handlerTieLines.js joined into STRESS_ECONOMIC_EFFECTS; teach THEME_OF_REL_ARCHETYPE
+   (hookThemes.js), TIE_TEMPER, the ledger under docs/census/declarations; first-named card by REVERSED_TIE.
+2. THEN (c): run TIES 1's 23 stored-town files (STATE at 76cb48c0 lists them) on b81a15f60; name the cap's from
+   the base's; re-aim by name those the ordered rules move, each kind of move a commit of its own. The stored
+   reference towns (tests/property/generatorGoldenMaster.test.js) are NOT recorded again.
+3. Each kind moves witness towns again: search the lowest town that still holds the claim (as the two re-aims above).
+4. Tests by name through sh scripts/gate-tail.sh; push by git push origin HEAD:refs/heads/lane/ties-2026-12-21;
+   no pull request; no message to the chair for a push.

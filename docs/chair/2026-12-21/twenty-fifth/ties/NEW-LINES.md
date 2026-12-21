@@ -220,3 +220,31 @@ and two hooks.
 - A handler's tie is counted and never re-picked (its kind is the vector on the card); every other tie may be.
 - A draw for a card added to a standing town is not capped (a saved town is not touched).
 - A quarrel a re-rolled cast would repeat from the town's born quarrels is left out of the re-roll.
+
+### E. THE ROOT (TIES 2; the chair's ruling of 06:13 UTC on 2026-12-21): the two forced tests lean
+
+Before: a pair four or more apart in power was always dealt Mentor and Successor or Outstanding Debt (a coin);
+a pair with one pragmatic card was always dealt Mutual Leverage. Now both take the roll's own weighted table,
+with the old kinds weighing three times their own weight: a gap pair is dealt mentor or debt about four times
+in ten, a pragmatic pair leverage about four times in ten, and every other kind of the table the rest.
+A gap pair takes one number of the stream, as before; a pragmatic pair takes one where it took none (its own
+card's strength alone moves with it). The cap of a quarter stands over it.
+
+Shares over the owner's 24 towns (692 ties), per cent, before and after:
+
+| kind | before | after |
+|---|---|---|
+| Outstanding Debt | 18.5 | 12.7 |
+| Mentor and Successor | 16.6 | 9.1 |
+| Mutual Leverage | 15.0 | 16.0 |
+| Professional Rivalry | 13.4 | 15.9 |
+| Pragmatic Alliance | 11.8 | 16.0 |
+| Genuine Respect | 9.4 | 12.4 |
+| Unresolved History | 5.8 | 6.6 |
+| Family Complication | 3.5 | 5.2 |
+| the handler's and the crisis kinds | 6.0 | 6.0 |
+
+Which towns move: 30 of the 36 measured (the 24 and the 12 probes); the six thorps and small hamlets with no
+gap pair and no pragmatic card are forged letter for letter. No kind over its quarter, no cause twice, in all 36.
+
+For striking: the lean of three (old: forced; new: three times the table's weight).
