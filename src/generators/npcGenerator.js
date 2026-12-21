@@ -3,7 +3,7 @@
  * NPC_ROLES, relationship, and settlement name generation
  */
 
-import { getInstFlags, getStressFlags, pick, priorityToMultiplier, randInt } from './helpers.js';
+import { getInstFlags, getStressFlags, pick, priorityToMultiplier, randInt } from './helpers.js'; import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { deriveTradeCommodity } from './tradeCommodity.js';
 import {
   factionPoolCategory,
@@ -713,37 +713,37 @@ export const mergeNPCLists = (npcs, factions, institutions, _tier, _config) => {
   const milFaction = factions.find(
     f =>
       f.category === 'military' ||
-      f.faction?.toLowerCase().includes('garrison') ||
-      f.faction?.toLowerCase().includes('guard') ||
-      f.faction?.toLowerCase().includes('military') ||
-      f.faction?.toLowerCase().includes('watch') ||
-      f.faction?.toLowerCase().includes('militia'),
+      bornNameOf(f.faction)?.toLowerCase().includes('garrison') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('guard') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('military') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('watch') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('militia'),
   );
   const relFaction = factions.find(
     f =>
       f.category === 'religious' ||
       governmentMatchName(f.faction).toLowerCase().includes('church') ||
       governmentMatchName(f.faction).toLowerCase().includes('temple') ||
-      f.faction?.toLowerCase().includes('clergy') ||
-      f.faction?.toLowerCase().includes('faith') ||
-      f.faction?.toLowerCase().includes('priest') ||
-      f.faction?.toLowerCase().includes('order') ||
-      f.faction?.toLowerCase().includes('holy') ||
-      f.faction?.toLowerCase().includes('diocese'),
+      bornNameOf(f.faction)?.toLowerCase().includes('clergy') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('faith') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('priest') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('order') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('holy') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('diocese'),
   );
   const nobleFaction = factions.find(
     f =>
       f.category === 'noble' ||
-      f.faction?.toLowerCase().includes('noble') ||
-      f.faction?.toLowerCase().includes('lord') ||
-      f.faction?.toLowerCase().includes('aristocrat') ||
-      f.faction?.toLowerCase().includes('gentry') ||
-      f.faction?.toLowerCase().includes('manor'),
+      bornNameOf(f.faction)?.toLowerCase().includes('noble') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('lord') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('aristocrat') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('gentry') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('manor'),
   );
   const craftsFaction = factions.find(
     f =>
       f.category === 'crafts' ||
-      (f.faction?.toLowerCase().includes('craft') && !f.faction?.toLowerCase().includes('merchant')),
+      (bornNameOf(f.faction)?.toLowerCase().includes('craft') && !bornNameOf(f.faction)?.toLowerCase().includes('merchant')),
   );
 
   // Role keyword → faction mapping (first match wins)
@@ -751,17 +751,17 @@ export const mergeNPCLists = (npcs, factions, institutions, _tier, _config) => {
   const magicFaction = factions.find(
     f =>
       f.category === 'magic' ||
-      f.faction?.toLowerCase().includes('mage') ||
-      f.faction?.toLowerCase().includes('arcane') ||
-      f.faction?.toLowerCase().includes('wizard') ||
-      f.faction?.toLowerCase().includes('academy'),
+      bornNameOf(f.faction)?.toLowerCase().includes('mage') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('arcane') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('wizard') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('academy'),
   );
   const econFaction = factions.find(
     f =>
       f.category === 'economy' ||
-      f.faction?.toLowerCase().includes('merchant') ||
-      f.faction?.toLowerCase().includes('guild') ||
-      f.faction?.toLowerCase().includes('trade'),
+      bornNameOf(f.faction)?.toLowerCase().includes('merchant') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('guild') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('trade'),
   );
 
   const ROLE_FACTION_MAP = [

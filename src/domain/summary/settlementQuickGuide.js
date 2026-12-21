@@ -14,6 +14,7 @@
 
 import { crisisHookFor } from '../crisis/crisisHooks.js';
 import { resolveSibling } from '../facts/drawDeclared.js';
+import { bornNameOf } from '../../data/basePowerNames.js';
 import { factsOf } from '../facts/factsOf.js'; import { guildHouseStands } from '../facts/guild.js'; // TAIL-CLOSE-SRC-4: one line
 import { atomHolds } from '../facts/factVocabulary.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored guild and estate verdicts
@@ -473,7 +474,7 @@ function powersNamed(source, re, key) {
   const factions = /** @type {{ powerStructure?: { factions?: unknown } | null }} */ (source)?.powerStructure?.factions;
   return (Array.isArray(factions) ? factions : [])
     .map((/** @type {{ faction?: unknown, powerLabel?: unknown } | null} */ f) => ({ name: cleanText(f?.faction), standing: cleanText(f?.powerLabel), stored: powerKindOf(f)?.[key] }))
-    .filter((f) => !!f.name && (f.stored ?? (re.test(f.name) && !CRIMINAL_POWER.test(f.name))));
+    .filter((f) => !!f.name && (f.stored ?? (re.test(bornNameOf(f.name)) && !CRIMINAL_POWER.test(f.name)))); // POWER LAW 5: a base power's new name reads as its old name
 }
 
 /**

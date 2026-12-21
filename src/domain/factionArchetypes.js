@@ -31,6 +31,7 @@ import {
 } from './arcaneIdentity.js';
 import { boughtHallOldName, boughtHallOldNameOfRow } from '../data/boughtHallNames.js';
 import { powerKindOf } from './facts/powerKind.js';
+import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 
 /** Canonical faction archetypes. Frozen so a typo'd key is `undefined`, not a silent miss. */
 export const FACTION_ARCHETYPES = Object.freeze({
@@ -110,7 +111,7 @@ function normCategory(value) {
 export function factionArchetype(/** @type {Object|string|null|undefined} */ faction) {
   if (!faction) return A.OTHER;
   if (typeof faction === 'string') {
-    const read = boughtHallOldName(faction) ?? faction;
+    const read = boughtHallOldName(faction) ?? bornNameOf(faction);
     return inferFromText(read, factionCatalogArcaneTag(read));
   }
   const f = /** @type {any} */ (faction);
@@ -125,14 +126,14 @@ export function factionArchetype(/** @type {Object|string|null|undefined} */ fac
 
   const oldName = boughtHallOldNameOfRow(faction);
   const born = String(f.faction || f.name || '').trim();
-  const asRead = (/** @type {unknown} */ x) => (oldName && String(x || '').trim() === born ? oldName : String(x || ''));
+  const asRead = (/** @type {unknown} */ x) => (oldName && String(x || '').trim() === born ? oldName : bornNameOf(String(x || '').trim()) !== String(x || '').trim() ? String(bornNameOf(String(x || '').trim())) : String(x || ''));
   const text = [f.name, f.faction, f.label, f.type, f.description]
     .map(asRead).join(' ');
   // The catalog identity is keyed on the NAME alone — a description is prose, not an
   // authored identity, and letting it reach the index would let one word of flavour
   // borrow another faction's authored tag. Read in rulingPower.nameOf's precedence
   // (`.faction` first; `.name` is the legacy alias addFaction also mints).
-  const catalogTag = factionCatalogArcaneTag(oldName ?? (f.faction || f.name || f.label || ''));
+  const catalogTag = factionCatalogArcaneTag(oldName ?? bornNameOf(f.faction || f.name || f.label || ''));
   return inferFromText(text, catalogTag);
 }
 
@@ -192,5 +193,6 @@ import { governmentMatchName } from '../data/governmentNameAliases.js';
 export function printedNameArchetypeOf(name) {
   const printed = typeof name === 'string' ? name : '';
   if (boughtHallOldName(printed)) return CATEGORY_MAP.government;
-  return inferFromText(printed, factionCatalogArcaneTag(printed));
+  const read = bornNameOf(printed); // POWER LAW 5: a base power's new name reads as its old name, by the exact printed name
+  return inferFromText(read, factionCatalogArcaneTag(read));
 }

@@ -58,6 +58,7 @@
  */
 import { rulerKindOfLabel } from './rulerKindLabel.js';
 import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA } from '../../data/powerData.js';
+import { bornNameOf } from '../../data/basePowerNames.js';
 
 /** The words that name the families as a party (the audit's own reading, `lowFamiliesI.mjs`, by whole words). */
 export const FAMILIES_NAMED = /\b(?:famil(?:y|ies)|nobles?|nobility|clans?|elders?)\b/i;
@@ -116,7 +117,7 @@ export const NOBLE_NAMES = Object.freeze(new Set([...FACTION_DESCRIPTORS.noble, 
  * @param {unknown} name @returns {boolean}
  */
 export function familiesNamedBy(name) {
-  return typeof name === 'string' && (NOBLE_NAMES.has(name) || FAMILIES_NAMED.test(name));
+  return typeof name === 'string' && (NOBLE_NAMES.has(name) || FAMILIES_NAMED.test(bornNameOf(name)));
 }
 
 /**
@@ -231,7 +232,7 @@ export function kindFromName(name, at) {
   // K3-2 (4): three verdicts more, each the OLD name's answer under its classifier's own words
   // K3-2 (7) (06:17 UTC): the creditor is owner-only; R3 (about 19:35 UTC) withdrew dmOccupier: the born shared page states the
   // occupier's nature by its name (governanceAccount.js), so the verdict travels
-  const named = typeof name === 'string' ? name : '';
+  const named = typeof name === 'string' ? bornNameOf(name) : ''; // POWER LAW 5: a base power's new name reads as its old name (its verdicts are the old name's)
   kind.occupier = OCCUPIER_NAMED.test(named);
   kind.craftPower = CRAFT_NAMED.test(named);
   kind.dmCreditor = CREDITOR_NAMED.test(named);

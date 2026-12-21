@@ -13,6 +13,7 @@ import {
   resolveArcaneIdentity,
 } from '../../domain/arcaneIdentity.js';
 import { boughtHallOldName } from '../../data/boughtHallNames.js';
+import { bornNameOf } from '../../data/basePowerNames.js';
 
 /** Tokens that mean arcane on their own — the unambiguous half of the old magic list. */
 const MAGIC_CERTAIN_KEYWORDS = [
@@ -152,6 +153,9 @@ const FACTION_CATEGORY_KEYWORDS = {
  *  Council" and "Shadow Senate" are by their words (their own words say no crime, and 'Senate' as a word would take the
  *  Arcane and Merchant senates with it); the old forms stay criminal by their own words. */
 export const inferFactionCategory = (factionName) => {
+  // POWER LAW 5: a base power's new name is stamped as its old name is, by exact name (data/basePowerNames.js)
+  const bornName = bornNameOf(factionName);
+  if (bornName !== factionName) return inferFactionCategory(bornName);
   const oldName = boughtHallOldName(factionName);
   if (oldName) return inferFactionCategory(oldName);
   const catalogTag = factionCatalogArcaneTag(factionName);

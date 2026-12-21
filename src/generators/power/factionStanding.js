@@ -4,6 +4,7 @@
  * craft, thieves vs guard, noble vs merchant, clergy vs arcane, …).
  */
 
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { powerNameWithArticle, powerSentenceName } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1): a power named in a standing sentence takes its article
 import { pluralPowerName } from '../../domain/display/governanceAccount.js';
 import { powerLabelOf, seatHolderApartOf, seatHolderLineOf, seatHolderLinesOf, seatHolderRelationLineOf, tieReadsBought } from '../factionDynamics.js'; // SEAT-10 U6 (CS12, W3): the holder apart, and its line; 13G (N97): the relation rows read bought, their one definition beside the rows' builders
@@ -105,7 +106,7 @@ export const LADDER = Object.freeze({
  */
 export const annotateFactionStanding = (factions, force = { body: 'garrison' }, seat = null) => { // F1: `force` is `defenseFacts.js :: forceWordsOf`, the garrison's words by default
       var factionNames = factions.map(function (f) {
-          return f.faction;
+          return bornNameOf(f.faction); // POWER LAW 5: a base power's new name reads as its old name
         }),
         hasFaction = function (keyword) {
           return factionNames.some(function (name) {
@@ -153,7 +154,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
       factions.forEach(function (faction, rank) {
         var power = faction.power,
           factionName = faction.faction,
-          nameLower = factionName.toLowerCase(),
+          nameLower = bornNameOf(factionName).toLowerCase(),
           higherNeighbor = rank > 0 ? factions[rank - 1] : null,
           lowerNeighbor = rank < factions.length - 1 ? factions[rank + 1] : null,
           gapAbove = higherNeighbor ? higherNeighbor.power - power : 0,
@@ -206,7 +207,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         ) {
           if (nameLower.includes('merchant')) {
             var craftGuildRival = factions.find(function (member) {
-              return member.faction.includes('Craft Guild');
+              return bornNameOf(member.faction).includes('Craft Guild');
             });
             if (craftGuildRival) {
               var craftGuildNote =
@@ -220,7 +221,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           }
           if (nameLower.includes('craft guild')) {
             var merchantRival = factions.find(function (member) {
-              return member.faction.includes('Merchant');
+              return bornNameOf(member.faction).includes('Merchant');
             });
             if (merchantRival) {
               var merchantNote =
@@ -236,7 +237,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         if (hasThieves && hasMilitary) {
           if (nameLower.includes('thieves')) {
             var guardRival = factions.find(function (member) {
-              return member.faction.toLowerCase().includes('military') || member.faction.toLowerCase().includes('guard');
+              return bornNameOf(member.faction).toLowerCase().includes('military') || bornNameOf(member.faction).toLowerCase().includes('guard');
             });
             if (guardRival) {
               var thievesGuardNote =
@@ -251,7 +252,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           }
           if (nameLower.includes('military') || nameLower.includes('guard')) {
             var thievesRival = factions.find(function (member) {
-              return member.faction.toLowerCase().includes('thieves');
+              return bornNameOf(member.faction).toLowerCase().includes('thieves');
             });
             if (thievesRival) {
               var guardThievesNote =
@@ -267,7 +268,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         }
         if (hasMerchant && hasThieves && nameLower.includes('merchant')) {
           var thievesRivalForMerchant = factions.find(function (member) {
-            return member.faction.toLowerCase().includes('thieves');
+            return bornNameOf(member.faction).toLowerCase().includes('thieves');
           });
           if (thievesRivalForMerchant && thievesRivalForMerchant.power > 10) {
             var merchantThievesNote =
@@ -287,12 +288,12 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
             nameLower.includes('noble house'))
         ) {
           var merchantRivalForNoble = factions.find(function (member) {
-            return member.faction.includes('Merchant');
+            return bornNameOf(member.faction).includes('Merchant');
           });
           if (merchantRivalForNoble) {
             var nobleMerchantNote =
               merchantRivalForNoble.power > power + 12
-                ? (merchantRivalForNoble.faction === 'Merchant Guilds' ? 'The merchant guilds now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
+                ? (bornNameOf(merchantRivalForNoble.faction) === 'Merchant Guilds' ? 'The merchant guilds now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
                 : merchantRivalForNoble.power > power
                   ? 'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.'
                   : NOBLE_STILL_AHEAD;
@@ -302,7 +303,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         if (hasFeudalSteward && hasNobility && (nameLower.includes('manor household') || nameLower.includes('landed gentry'))) {
           var stewardRival = factions.find(function (member) {
             return (
-              (member.faction.includes('Feudal Stewardship') || member.faction.includes('Feudal Appointee')) &&
+              (bornNameOf(member.faction).includes('Feudal Stewardship') || bornNameOf(member.faction).includes('Feudal Appointee')) &&
               member.faction !== faction.faction
             );
           });
@@ -328,7 +329,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         if (hasReligious && hasArcane) {
           if (nameLower.includes('religious')) {
             var arcaneRival = factions.find(function (member) {
-              return member.faction.toLowerCase().includes('arcane');
+              return bornNameOf(member.faction).toLowerCase().includes('arcane');
             });
             if (arcaneRival) {
               var religiousArcaneNote =
@@ -340,7 +341,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
           }
           if (nameLower.includes('arcane')) {
             var religiousRival = factions.find(function (member) {
-              return member.faction.toLowerCase().includes('religious');
+              return bornNameOf(member.faction).toLowerCase().includes('religious');
             });
             if (religiousRival) {
               var arcaneReligiousNote =
@@ -353,7 +354,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         }
         if (hasReligious && hasThieves && nameLower.includes('religious')) {
           var thievesRivalForReligious = factions.find(function (member) {
-            return member.faction.toLowerCase().includes('thieves');
+            return bornNameOf(member.faction).toLowerCase().includes('thieves');
           });
           if (thievesRivalForReligious && thievesRivalForReligious.power > 10) {
             var religiousThievesNote =
@@ -365,7 +366,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
         }
         if (hasMilitary && hasReligious && (nameLower.includes('military') || nameLower.includes('guard'))) {
           var religiousRivalForGuard = factions.find(function (member) {
-            return member.faction.toLowerCase().includes('religious');
+            return bornNameOf(member.faction).toLowerCase().includes('religious');
           });
           if (religiousRivalForGuard && Math.abs(religiousRivalForGuard.power - power) < 10) {
             var guardReligiousNote =

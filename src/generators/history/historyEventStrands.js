@@ -13,6 +13,7 @@
  * generateSafetyNarrative2 is draw-free. priorityMult moved with them — it had no
  * other reader.
  */
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { getInstFlags, getStressFlags, pick, randInt } from '../helpers.js';
 
 // ─── priorityMult ─────────────────────────────────────────────────────────────
@@ -133,18 +134,18 @@ export const generateTradeNarrative2 = (category, context) => {
           democratic: 'the popular assembly',
           council: 'the council',
         }[govType] || 'the governing authority';
-      const method = dominantFaction.toLowerCase().includes('merchant')
+      const method = bornNameOf(dominantFaction).toLowerCase().includes('merchant')
         ? 'economic pressure'
-        : dominantFaction.toLowerCase().includes('military')
+        : bornNameOf(dominantFaction).toLowerCase().includes('military')
           ? 'armed negotiation'
-          : dominantFaction.toLowerCase().includes('guild')
+          : bornNameOf(dominantFaction).toLowerCase().includes('guild')
             ? 'guild coalition'
             : 'legal maneuvering';
-      const faction = dominantFaction.toLowerCase().includes('merchant')
+      const faction = bornNameOf(dominantFaction).toLowerCase().includes('merchant')
         ? 'the merchant guilds'
-        : dominantFaction.toLowerCase().includes('military')
+        : bornNameOf(dominantFaction).toLowerCase().includes('military')
           ? 'the military garrison'
-          : dominantFaction.toLowerCase().includes('noble')
+          : bornNameOf(dominantFaction).toLowerCase().includes('noble')
             ? 'the noble families'
             : 'the common people';
       return {

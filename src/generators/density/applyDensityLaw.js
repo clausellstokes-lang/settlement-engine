@@ -50,6 +50,7 @@
  * hard band, so the coverage moved inside the roll rather than the band moving.
  */
 
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { matchFactionArchetype } from '../factionRoles.js';
 import { seatKey } from '../../domain/density/seatKey.js';
 import { FACTION_DESCRIPTORS, FACTION_NAME_SIBLINGS } from '../../data/powerData.js'; import { noteDeclared } from '../../domain/facts/drawDeclared.js'; import { REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; // CENSUS-1f: one line; BAR8-K-POWERS (14d): the reeve's twin
@@ -646,7 +647,7 @@ function reeveToRoster(powerStructure, institutions) {
   const factions = Array.isArray(powerStructure?.factions) ? powerStructure.factions : null;
   const at = factions ? factions.findIndex((f) => UNDER_NOBLE.test(String(f?.desc || ''))) : -1;
   if (!factions || at < 0) return powerStructure;
-  const noblePower = factions.some((f) => f?.category === 'noble' || /\b(manor|gentry|noble|lord|baron)/i.test(String(f?.faction || '')));
+  const noblePower = factions.some((f) => f?.category === 'noble' || /\b(manor|gentry|noble|lord|baron)/i.test(String(bornNameOf(f?.faction) || '')));
   const nobleHouse = (Array.isArray(institutions) ? institutions : []).some((i) => /lord|noble|manor|royal seat|feudal/i.test(String(/** @type {any} */ (i)?.name || '')));
   if (noblePower || nobleHouse) return powerStructure;
   const desc = String(factions[at].desc);
