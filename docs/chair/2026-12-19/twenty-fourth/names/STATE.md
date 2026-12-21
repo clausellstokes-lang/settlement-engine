@@ -21,6 +21,14 @@ BUILT, BY SHA:
   "Fychan" (a mark's `people`); the 30 endings in Irish; ROWS-1b's 51 names, ROWS-1 (vi)'s 3; the row's pool: Fergal,
   Amalgaid, Congalach for Alastair, Peadar, Pol; Isolde leaves. CELTIC NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (317 entries
   of the lists, every pool and mark; 24 towns, seeds names4-celtic-0 to -23).
+- c0395f16, THE GREEK-INSPIRED BLOCK: the twenty kindreds in "-idai" ("of the Sostratidai"); "burg" to "oros"; ROWS-1b's 11
+  family names (Raoul stays); "Protostrator" leaves. GREEK NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (308 entries, every pool).
+- 6e08d953, THE ARABIC-INSPIRED BLOCK: the 3 nicknames in Arabic, a woman's form
+  beside each, declared whole to the reader, once in a town in either form; a town's second word stored WITH ITS SPACE
+  (" al-Hayr": "Khan al-Hayr"), 16 replaced, 9 leave; `townNameYielding` bears the article once after a first half that ends
+  in it ("Bab-al-Hayr"); the names: Hisham and Abbasa join the list AND the row's pool (the row's own rule: every unmarked
+  name of the list stands in its pool), Hisham the reader's names of honour. ARABIC NAMES NOT IN PLAIN ENGLISH LETTERS: NONE
+  (the lists and every pool; 24 towns, seeds names4-arabic-0 to -23).
 
 RED, AND WHY (each red on the pushed tip ca88757d before the blocks, not re-aimed):
 - `tests/domain/tailCrisisBatch3.test.js` (r2r-thorp-1: "Julius Varus the Younger", the Latin block's; not the mark alone).
@@ -32,8 +40,13 @@ HELD, ASKED OF THE CHAIR (09:3x UTC; proposed smallest answer: hold until the ow
 - THE CELTIC SPLIT into a Gaelic and a Welsh town's block, the 15 Welsh endings, a town's name from its own block: the Welsh
   block holds 3 men's and 2 women's given names (Owain, Gwalchmai, Gwrtheyrn; Rhiannon, Olwen), a town of it would repeat them.
 
+FOUND, SENT IN STATE ONLY (outside the files this seat may write): three other readers join a town's halves with no joiner
+(`worldPulse/settlementLifecycleKernel.js :: drawSteadingName`, `domain/edit/pools.js` 'name.settlement',
+`townCartography/cartographyWards.js`): the stored space gives them "Khan al-Hayr" too, but after "Al-", "Bab-al-", "Dar-al-"
+they print the article twice ("Bab-al- al-Hayr"). Proposed smallest: each reads `nameMaker.js :: townNameYielding`'s join.
+
 NOT BUILT:
-- The six peoples after the Celtic (RESUME PLAN).
+- The four peoples after the Arabic (RESUME PLAN).
 - A town's name from its own block (the Slavic "Crnatsy", the Mesoamerican "Ekhuacan"): with each block's own unit.
 - The Norse and Celtic `titles` of `namingData.js` (an office's word, not a name) keep their marked letters.
 - FOUND, not ordered: letters that are not plain English letters in the naming lists of peoples already wired
@@ -48,6 +61,9 @@ FOR STRIKING (old beside new):
   Thorgeir, Grim, Eyvind, Thorbjorn, Kormak, Hallkel, Bork, Groa, Asgerd; the Celtic list's the same): not added to the pool.
 - Every marked letter folded: no accent; Norse "th", "d", "ae", "oe", "o" for o-slash; the Celtic daughter's "Ni" (was "Ni" with an accent).
   Folding leaves three entries twice in the Celtic women's list (Una, Grainne, Orlaith) and "Vik" twice in the Norse halves.
+- Arabic: "Zena" to "Rabia" (ROWS-1b writes "Rabi'a"; the pool's one spelling); "Uzma" leaves with nothing (its "Fadl" is a
+  man's name of the row, and no given name is both); the ground of "al-Warraq" leaves `ARABIC_GROUNDS` (the list holds the
+  word now); the pools grow by one each (Hisham, Abbasa), so an Arabic-inspired person's given name may move.
 - The Gaelic "the Quiet": "Tostach" (ROWS-1 gives "Tostach / Ciuin"; the first taken).
 - The English bynames, marks and accented given names stay declared to the reader, so a stored name still reads.
 
@@ -56,14 +72,15 @@ THE TESTS RE-AIMED:
   "skald"; the homes' words; the mark "the Young" to "inn ungi".
 - `councilSeatsOfTheKind.test.js`, 43449b17: "Jokull the Watchful" to "Jokull inn vakri", the same card.
 - `nameRowsCeltic.test.js`, in 2e3deb26: the accented "Ni" to "Ni"; "( the Younger)?" to "( Og)?" (2) and "( Fychan)?" (1).
+- `nameRowsGreek.test.js`, in c0395f16: the kindred's shape "(ids|iads)" to "(idai|iadai)", the four named kindreds, the
+  seat "Sostratids" to "Sostratidai"; the real kindreds still refused (the "-ds" reading added).
+- `nameRowsArabic.test.js`, in the Arabic commit: a nickname's shape "the X" to "al-X", both lists.
 - `nameParts.test.js` line 104, e4b21690: the premise `!parts.particle` gains `&& !parts.reads` (an Irish epithet reads as a
   byname with no particle).
 
 RESUME PLAN (NAMES 4):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-3.txt`, the seating message of NAMES 4 (from the chair), this section.
-2. THE BLOCKS STILL OWED, a people a commit, in this order: Greek ("-idai" kindreds, ROWS-1b's half and 11 family names,
-   "Protostrator" leaves), Arabic (3 nicknames with the woman's forms, declared whole; the space before a second word; 16
-   halves, 9 leave; 8 names, 3 leave), Steppe (4 traits declared whole; 16 halves, 10 names; the 32 clans only with a second
+2. THE BLOCKS STILL OWED, a people a commit, in this order: Steppe (4 traits declared whole; 16 halves, 10 names; the 32 clans only with a second
    source), South-Asian (6 halves; "Pandit" to "Somadeva"), Mesoamerican (Nahuatl day names in two words, "the Younger"
    dropped; the Maya block; the Zapotec day names; 3 halves), East-Asian (nothing wired short). From ROWS-1, ROWS-1b,
    OWNER-NAMES beside this file. Each: its case appended to `tests/generators/people/namesOwnLanguage.test.js`, red first;
