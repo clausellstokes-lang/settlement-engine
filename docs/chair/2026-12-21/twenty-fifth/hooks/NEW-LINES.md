@@ -216,3 +216,39 @@ NEW:
 22. They gave credit to half the street through a hard season, and the street has quietly agreed that nobody will be the first to pay. [scarcity_pressure]
 23. A customer died owing nothing and left them everything, and the family wants to know what they did to earn it. [succession]
 24. They have been keeping two lists of prices, one for friends, and both have been left where anyone could read them. [corruption]
+
+## HOOKS, GOVERNMENT (NPC_FACTION_LOYALTY.government): 24 today, 24 new, 48 after; fed 103 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- A ledger they swore was complete is missing the pages for one season, and an auditor is coming to read it.
+- Their sister has been taking gifts from people who need their signature, and they found out from the person who paid most.
+- They were seen leaving a house they had no business in, on the night its owner disappeared.
+- A rule they wrote to stop one abuse has opened the door to another, and the people using it are their friends.
+- Someone has forged their seal well enough to fool their own staff, and three orders went out under it before anyone noticed.
+- They owe their post to a patron who has started asking for repayment in favours they cannot grant openly.
+
+NEW:
+1. A decision they gave in haste has been quoted back to them as precedent, by someone they would never have given it to. [old_wound]
+2. They have been asked to witness a boundary, and both sides have offered them the same gift. [corruption]
+3. Someone has been answering letters in their name, politely and well, and they have only just found out. [secret_identity]
+4. A complaint against them has been withdrawn without a word, and they do not know who persuaded the complainant. [looming_threat]
+5. They hold a paper that proves a neighbour's claim and ruins a friend's, and both know it is in their keeping. [divided_loyalty]
+6. An old favour they did for a family is being called a bribe by people who were not there. [corruption]
+7. They counted what was held in common and signed the tally, and it has since been found short. [corruption]
+8. Two people have each been told, by someone, that they were promised the same strip of ground. [rivalry]
+9. They were asked to keep a name off a list, did so, and have now been asked who told them to. [blackmail]
+10. Someone repeated to them, word for word, a judgement they have not yet given. [betrayal]
+11. They have learned that a fine they levied was paid by someone other than the person fined, and nobody will say why. [hidden_debt]
+12. The person who held their duty before them has begun giving advice to those who dislike their answers. [rivalry]
+13. They turned away a petitioner last year who has since prospered, and their own requests must now go through that person. [old_wound]
+14. A dispute they settled by splitting the difference has left both sides certain they were bought. [rivalry]
+15. They have been thanked, warmly and in public, for a kindness they did not do and would not have done. [secret_identity]
+16. Their name was added to a document after they signed beneath a shorter one. [betrayal]
+17. They agreed to look the other way once, for a good reason, and the same person is back with a worse one. [corruption]
+18. They are the only one left who remembers how an old agreement was really made, and two parties now need them to remember it differently. [forbidden_knowledge]
+19. They gave their word on behalf of others without asking them, and the others have just found out what was promised. [betrayal]
+20. Someone they punished fairly has become well liked, and the story of the punishment is being retold without the reason. [old_wound]
+21. They have been offered a higher place by people who would need them to stay silent about how the last holder left it. [ambition]
+22. A child of an important family did something that cannot be overlooked, and they are the one who saw it. [divided_loyalty]
+23. They let a small wrong stand to keep the peace, and it has grown into a custom. [corruption]
+24. Every side in a quarrel has named them as the one person it would trust to judge, which they do not take as praise. [divided_loyalty]
