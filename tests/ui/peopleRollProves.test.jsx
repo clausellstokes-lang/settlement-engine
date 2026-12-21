@@ -34,7 +34,7 @@
  *     empty, word for word, and both equal the live page with the store empty.
  * Beside it: (f) NO PIN (the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins.": no Pin on a card, no
  * title of one and no tally on any page, though the save still holds the pins it stored); (g) THE COUNTER and THE TELLS (tests/design/dossierDeviceCeilings.test.jsx's definitions); (h) A LINK TO
- * A PERSON OPENS THAT PERSON'S CARD, its address held once; (i) THE LINK'S FORM (E-28 point 6).
+ * A PERSON LANDS ON THAT PERSON'S CARD, which stands open, its address held once; (i) THE LINK'S FORM (E-28 point 6).
  */
 import React from 'react';
 import { readFileSync } from 'node:fs';
@@ -669,8 +669,9 @@ describe('(g) THE COUNTER: the roll\'s devices at or below the live People tab\'
   });
 });
 
-// ── (h) A LINK TO A PERSON OPENS THAT PERSON'S CARD ──────────────────────────────────────────────────────────────────
-describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held once, the link landing there and opening it', () => {
+// ── (h) A LINK TO A PERSON LANDS ON THAT PERSON'S CARD, WHICH STANDS OPEN (RE-AIMED, NO FOLDS F5: a desk's card has no press; the
+// phone's fold, opened by a press, a link or a search, is held by tests/components/peopleOpenBySize.test.jsx) ──────────────────────────────────────────────────────────────────
+describe('(h) A LINK TO A PERSON LANDS ON THAT PERSON\'S CARD: its address held once, the card standing open before the link and after it', () => {
   const now = {};
   beforeAll(async () => {
     await ready();
@@ -683,14 +684,13 @@ describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held onc
         const misses = [];
         const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
         for (const npc of p.record.npcs || []) {
-          const own = [...c.querySelectorAll(CARD)].filter((el) => el.querySelector('details') && el.querySelector('.lk-entry__name')?.textContent === npc.name);
+          const own = [...c.querySelectorAll(CARD)].filter((el) => el.querySelector(':scope > .lk-fold--open') && el.querySelector('.lk-entry__name')?.textContent === npc.name);
           if (own.length !== 1) { misses.push(`${npc.name}: ${own.length} card(s)`); continue; }
           scrolled.mockClear();
           await act(async () => { useStore.getState().focusEntity(entityIdFor('npc', npc)); });
-          if (!own[0].querySelector('details').open) misses.push(`${npc.name}: the link left the card shut`);
+          if (!own[0].querySelector(':scope > .lk-fold--open') || own[0].querySelector('details, summary')) misses.push(`${npc.name}: the card is not open, or folds`);
           if (scrolled.mock.calls.length < 1) misses.push(`${npc.name}: the link did not land`);
           await act(async () => { useStore.getState().clearFocusedEntity(); });
-          own[0].querySelector('details').open = false;
         }
         scrolled.mockRestore();
         const ids = [...c.querySelectorAll('[id]')].map((el) => el.id);
@@ -700,7 +700,7 @@ describe('(h) A LINK TO A PERSON OPENS THAT PERSON\'S CARD: its address held onc
       }
     }
   }, 600000);
-  test('each person\'s card opened by a link to them', () => {
+  test('each person\'s card stands open and a link to them lands on it', () => {
     expect(now['look-city / the owner\'s page'].people).toBe(63);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.slice(0, 5).map((m) => `${at}: ${m}`))).toEqual([]);
   });
