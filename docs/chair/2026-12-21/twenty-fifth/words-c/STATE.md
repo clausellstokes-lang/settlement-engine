@@ -3,7 +3,7 @@
 Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-13). Updated 2026-12-21 (UTC, see each push).
 
 ## BUILT
-- Group A (account, sign-in messages, plans and buying): commit named to the chair at push.
+- Group A (account, sign-in messages, plans and buying): 7b10c057, the group's rows alone (pushed 2026-12-21; joins after the two readings).
 
 ## RED AND WHY
 - Red on the base already, not mine, unchanged by group A (same failures, same counts, run on an export of the base):
