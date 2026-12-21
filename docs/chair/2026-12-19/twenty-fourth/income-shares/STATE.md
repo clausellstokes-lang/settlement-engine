@@ -9,6 +9,11 @@ BUILT (by sha)
 - The settlers' two reds sorted (green on `c360db52` and `1fd415e0`, red on the tip; both moved by the ordered rule, no
   settler fault): `0ad860b1` bar3DefeconLines, `66b33ad6` tailDefeconBatch3Lines.
 - Item 2 (the security case): measured, sent by message; waits for the chair's word. Not written.
+- Unit 4: measured, a fault in the house kinds, cured: `a6d7f983` (weightSeam.js lays the reckoner last over the weigher's
+  rows, as the making does; cases `tests/domain/townEdit/weightSeamReckons.test.js`, 6, red on the tip before, green after).
+  The measure (720 r2r corpus towns, by the door): stored rows not the reckoner's after a house added 521 of 719, removed
+  480 of 720 (after the cure: 0 and 0); a line laid without its weight: 0 (before and after); a line gone under a siege
+  that does not return when it lifts: 0 of 706; 14 towns refuse the siege.
 
 TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last in the making)
 - tests/generators/weightPass.test.js (i); rows = weighTown's (Property Rents 26 first); the same lines at the reckoner's
@@ -40,12 +45,17 @@ RED AND WHY
   lane's; sent by message.
 
 NOT FOUND / NOT BUILT / FOR STRIKING
-- (none)
+- The crisis kinds (houseCrisis.js, the full making, not through the seam): stored rows not the reckoner's after a siege
+  added 1 of 706 (r2r-town-66), after it lifts 3 of 706 (r2r-town-66, r2r-town-86, r2r-town-19). Not in weightSeam.js:
+  not built; one line to the chair.
+- The three settlers are not laid at the seam (only the reckoner): not built.
+- `door.js :: stepEnd` is not on this lane (it is on the town lane); its comment there awaits the reckoner's call, which
+  this lane lays inside the seam instead.
 
 RESUME PLAN
 1. Item 2: the security re-aim waits for the chair's word (sent by message); then a commit of its own.
 2. (item 3 done)
-3. Item 4: unit 4's measure at the town editor's step end.
+3. (item 4 done)
 4. Item 5: the history count's reach in STATE, with its planted control.
 
 ## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
