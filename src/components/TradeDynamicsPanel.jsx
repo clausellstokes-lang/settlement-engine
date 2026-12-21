@@ -142,9 +142,8 @@ function GoodsPanel({ query = '' } = {}) {
   const goodsToggles = useStore(s => s.goodsToggles);
   const onGoodsToggle = useStore(s => s.toggleGood);
   const bulkSetGoods = useStore(s => s.bulkSetGoods);
-  // SITE-PAGE CREATE Q, cure (a): the two lists and the filter are held by the fold, so they outlive a shut fold.
+  // SITE-PAGE CREATE Q, cure (a): the list and the filter are held by the fold, so they outlive a shut fold.
   const [showExport, setShowExport] = useFoldState('showExport', false);
-  const [showImport, setShowImport] = useFoldState('showImport', false);
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
@@ -182,9 +181,10 @@ function GoodsPanel({ query = '' } = {}) {
     return byTier;
   }, [goods, tier]);
   const sorted = goodsShown(goods, search, filterMode, goodsToggles, tier);
-  // SITE-PAGE CREATE S, cure (b): THE TWO LISTS ARE GROUPS. While a text stands each list stands open where it holds a match
+  // ONE LIST, "Exports" (MEND 1 (F5)): "Imports" was a second drawing of it with the same presses, and only exports change.
+  // SITE-PAGE CREATE S, cure (b): THE LIST IS A GROUP. While a text stands it stands open where it holds a match
   // (a good it then shows), unless a person's hand (a press, Expand All, Collapse All) set it while the text stands; those
-  // choices live here, apart from the held `showExport` and `showImport`, and are forgotten when the text empties, so each
+  // choices live here, apart from the held `showExport`, and are forgotten when the text empties, so the
   // list returns as it was left. As the other panels' groups (SITE-PAGE CREATE P), the text opens them a render after the
   // key's echo, by React's deferred value, and only for a text the field still holds when they open.
   const [handOpen, setHandOpen] = useState({});
@@ -196,8 +196,7 @@ function GoodsPanel({ query = '' } = {}) {
   // SITE-PAGE CREATE S, cure (d): a list that stood open and holds a match (a good it shows under the text) stays open
   // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
   const exportOpen = search ? (handOpen.export ?? (openedBy || (showExport && sorted.length > 0))) : showExport;
-  const importOpen = search ? (handOpen.import ?? (openedBy || (showImport && sorted.length > 0))) : showImport;
-  const handAll = (open) => setHandOpen({ export: open, import: open });
+  const handAll = (open) => setHandOpen({ export: open });
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the goods it
   // shows, a shut list counting as shown, grouped by tier as bulkTierData groups them; at rest on the whole list, as before.
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
@@ -229,8 +228,8 @@ function GoodsPanel({ query = '' } = {}) {
         onReset={bulkReset}
         onExcludeAll={bulkExclude}
         narrowed={narrowed}
-        onExpandAll={() => (search ? handAll(true) : (setShowExport(true), setShowImport(true)))}
-        onCollapseAll={() => (search ? handAll(false) : (setShowExport(false), setShowImport(false)))}
+        onExpandAll={() => (search ? handAll(true) : setShowExport(true))}
+        onCollapseAll={() => (search ? handAll(false) : setShowExport(false))}
         forcedCount={forcedCount}
         excludedCount={excludedCount}
         filterMode={filterMode}
@@ -240,16 +239,6 @@ function GoodsPanel({ query = '' } = {}) {
 
       <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
       {exportOpen && (
-        <div className="cr-goods-list">
-          {sorted.length===0 && search
-            ? <div className="cr-goods-none">No goods match “{search}”</div>
-            : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
-          }
-        </div>
-      )}
-
-      <SectionHeader label="Imports" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
-      {importOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
             ? <div className="cr-goods-none">No goods match “{search}”</div>
