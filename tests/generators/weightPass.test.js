@@ -119,7 +119,8 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     // RE-AIMED (INCOME SHARES 3): the reckoner (unit 3) and the three settlers' leaves (each draw-free) joined the imports
     expect(imports.sort()).toEqual([
       // SIGNED BY THE SEAT (CRIME 3, step (iii)): the road's reader joined the imports
-      '../data/criminalPowerTuning.js', '../domain/townEdit/townWeight.js', './economy/criminalPower.js', './economy/incomeLineSiblings.js', './economy/incomeShares.js',
+      // SIGNED BY THE SEAT (CRIME 4, step (iv) c): the defence profile's one writer and the standing keep joined them
+      '../data/criminalPowerTuning.js', '../domain/facts/keep.js', '../domain/townEdit/townWeight.js', './defenseGenerator.js', './economy/criminalPower.js', './economy/incomeLineSiblings.js', './economy/incomeShares.js',
       './economy/prosperity.js', './narrativeGenerator.js', './pipeline.js', './safetyLineTruth.js',
     ]);
   });
