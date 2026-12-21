@@ -24,6 +24,14 @@ GREEN BY NAME after 3248ec44: namesOwnLanguage, nameRowsMesoamerican, nameParts,
 nameFormsGuarantee, namingDataCharset, namingDecontamination (re-aimed), namingSignedSwaps, oneWordNameTaken, nameMakerWiring,
 nameTownYields, addPersonBirthBlock, `tests/security/doorFormsWithheld`.
 
+THE WIDER SWEEP (bbaaaf69): the 63 test files that name 'mesoamerican' (less the stored reference towns), one at a time:
+57 green; 6 RED ON THE BASE TOO (697fd8dc, a clean copy), the same failing cases on base and tip, not traced, not re-aimed:
+`tests/components/handlerNotCrossed.test.jsx` (5), `tests/generators/bar3PeopleTies.test.js` (6),
+`tests/generators/people/handlerPoolAdmits.test.js` (2), `tests/lint/presumedThings.walker.test.js` (3),
+`tests/data/w2FixData3Round.test.js` (1), `tests/security/traditionDescriptionSharedPage.test.js` (1: red on the base,
+named to the chair). NOT RUN: `tests/property/generatorGoldenMaster.test.js` (stored towns, not recorded again); the tests
+that name 'slavic' alone.
+
 HELD, ASKED OF THE CHAIR:
 - THE ZAPOTEC DAY NAMES: Cordova's 20 whole names (`ZAPOTEC_DAYS`, data, read by nothing). Wired, a town of more than 20
   repeats a one-word name: `oneWordNameTaken` red (16 pairs in 3 of 200 towns), which may not be weakened. The day-name block
@@ -70,8 +78,9 @@ NOT BUILT: the East-Asian (counted above); the Steppe clans; the wider sweeps.
 RESUME PLAN (NAMES 5):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
 2. The split and the Zapotec names wait for rulings; build neither.
-3. Next: the wider sweep of the tests that name 'mesoamerican' and 'slavic' (this seat's changes), then the Steppe clans (a
-   second source each), then NAMES 4's sweeps; the East-Asian waits for a search of the Chinese women.
+3. THE SEAT CLOSED AT ITS LINE at bbaaaf69's successor. Next: the tests that name 'slavic' (`grep -rln "slavic" tests`, one
+   at a time; a red run again on a clean copy of 697fd8dc), then the Steppe clans (a second source each), then NAMES 4's
+   sweeps (its plan point 2); the East-Asian waits for a search of the Chinese women.
 4. Then the East-Asian (the chair's ruling 5: nothing wired short; write its count), the Steppe clans (a second source
    each), then the wider sweeps of NAMES 4's plan point 2 and the tests that name 'mesoamerican'.
 5. Each: red first, its case in `namesOwnLanguage.test.js`, its count of names not in plain English letters here.
