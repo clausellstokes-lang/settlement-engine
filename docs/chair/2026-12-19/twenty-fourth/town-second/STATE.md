@@ -1,4 +1,39 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5, then TOWN SECOND 6, then TOWN SECOND 7)
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5, then TOWN SECOND 6, then TOWN SECOND 7, then TOWN SECOND 8)
+
+## TOWN SECOND 8 (seated 2026-12-21 at about 04:45 UTC on the tip `1c54802f61afc26e87cb1d753448c34572adbb4e`; the chair is the powers chair, by its seating message)
+
+BUILT, BY SHA
+- STOP 1, `39ac34d50`: `src/components/editKit/editKitState.js` (one exported function, `closeCardEyes`), `src/components/townPages/TownPowersPage.jsx` (calls it; names the eye's writer nowhere). `tests/security/editKitPage.test.jsx` red on the base (1 of 8), green after; the scan not widened, the file not written. Two plants, each red, each taken out.
+- UNIT 7 (c), `d47166450`: `src/lib/saves.js` (`saves.read(id)`: the one saved row, the list's table, columns and entry; null where there is none; a failure throws), `src/components/townPages/TownPowersPage.jsx` (Save reads the row fresh at every press, before its check; a read that fails or finds no row refuses with `save_failed`, the words that stand), `tests/ui/savedRowRead.test.js` (6 cases), `tests/ui/townPowersFreshRow.test.jsx` (6 cases), `tests/ui/townPowersHides.test.jsx` and `tests/ui/townPowersPage.test.jsx` (each given the read's mock, no case changed). 12 cases red first; six plants, each red, each taken out.
+- UNIT 7 (c), THE SECOND READER'S FINDING (the chair's ruling of 05:44 UTC, reversing its own of 05:40), the commit after `c879fec09`: `src/components/townPages/TownPowersPage.jsx` (at the press, after the fresh read and before the check, the fresh row's record is compared with the record this working copy was opened on, keys in any order, the row's clocks not compared; a saved town that has moved refuses with `saved_town_moved`, the words that stand, nothing written, the working copy kept), `tests/ui/townPowersFreshRow.test.jsx` (3 cases: two red first, one not vacuous). Two plants, each red, each taken out.
+- UNIT 7 (a) `ba8627b4` and 7 (b) `ad6a5ef1`: as TOWN SECOND 7 left them.
+
+RUN BY NAME
+- The rename cases (`townPowersPage`, `townPowersHides`, `townPowersFreshRow`, `renameHidesChain`, `renameHidesServed.pglite`, `savedRowRead`) and `tests/security/editKitPage.test.jsx`: green.
+- Every case file that names a changed file (271 files): red in 10 files, each red the same on the base (listed below).
+
+RED, AND WHY (none by this seat; each equal on a clean copy of the base `1c54802f`)
+- `tests/security/playerFilesAtRest.test.js` (1 case, the census of feeds): red on the base, named to the chair.
+- `tests/store/lifecycleRoundTrip.test.js` (2), `tests/joins/crisisTripleSync.test.js` (2), `tests/store/personRenameHeldForms.test.js` (1), `tests/components/handlerNotCrossed.test.jsx` (2), `tests/components/shareToGalleryReloadSeed.test.jsx` (1), `tests/components/versionDiffView.test.jsx` (1): red on the base, the same cases.
+- `tests/store/personRenameAiCopyBar.test.js`, `tests/store/personRenameAiCopyServerBar.test.js`, `tests/ui/dossierWordsHold.test.jsx` (2, 1 and 1 cases; slow, about ten minutes each): red on the base, the same count.
+
+NOT BUILT
+- Two low notes of the second reading, sent by message: measured after this push, built only on the chair's word.
+
+FOR STRIKING
+- The refusal a moved saved town takes at the press: `saved_town_moved`, "<town> was changed somewhere else. Cancel and open it again." (stood already; old: said only by the record's own write).
+- The refusal a failed read takes: `save_failed`, "Could not save this. Try again." (old: no read, no refusal; new: this line, which stood already).
+
+THE TESTS RE-AIMED: none. SIGNED BY THE SEAT: none.
+
+RESUME PLAN (TOWN SECOND 8)
+1. Rulebook: the seating message and `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on `lane/chair-2026-11-08`; report to the powers chair alone.
+2. Stand at the lane's tip; `npm ci`; push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`, with the hooks. No pull request.
+3. DONE AND PUSHED: stop 1, unit 7 (c) and the cure of the second reader's one finding (shas above). 7 (a), 7 (b), stop 1 and `saves.read` STAND by the second reading.
+4. NEXT: the two low notes of the second reading (by message): measure, say the measure to the chair in one line, build only on its word, red first, a plant for each guard.
+5. No merge is taken unless the chair names one; a merging seat takes this lane into the family's lane.
+6. NOT THIS SEAT'S: the server's part of a rename; any file under `supabase/`; the base powers' simpler names; the sliders' strength.
+7. The page's Save joins the combined copy only with 7 (a), (b), (c) and the cure read by the chair and a second reader.
 
 TOWN SECOND 7 SEATED at about 18:40 UTC on 2026-12-20 on the tip `4d4b452627ba3150dd5e4062d51c795927a5fee7` (equal, read by name), by the
 chair's seating message; the record at `b17e8460`; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 6 closed with unit 5 whole.

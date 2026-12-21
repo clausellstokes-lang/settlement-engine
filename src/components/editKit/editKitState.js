@@ -219,6 +219,29 @@ export function cardEyeState({ overrides, record, address }) {
 }
 
 /**
+ * CARD HIDES CLOSED THROUGH THE EYE'S ONE DOOR, FOR A PAGE THAT MUST CARRY HIDES BEFORE IT WRITES A RECORD (G-P11: only the kit's
+ * state calls the eye's writer). Each address not yet closed is asked closed, one at a time and awaited, on the row as it stands;
+ * CARRIED IS JUDGED BY RESULT: an answer that is no row, or does not show its address closed, throws and is handed to no one; every
+ * address must read closed in the last answer, or it throws. Each good answer is handed to `onAnswer` as it comes.
+ * @param {string|number} saveId @param {readonly string[]} addresses card addresses to close @param {unknown} overrides the row's hides
+ * @param {{ setEye?: typeof setDossierEye, onAnswer?: (answer: object) => void }} [how]
+ * @returns {Promise<unknown>} the row's hides after the last write
+ */
+export async function closeCardEyes(saveId, addresses, overrides, { setEye = setDossierEye, onAnswer } = {}) {
+  let held = overrides ?? null;
+  for (const address of addresses) {
+    if (closedCardAddresses(held).has(address)) continue;
+    const answer = await setEye(String(saveId), address, true);
+    if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
+    held = answer;
+    onAnswer?.(/** @type {object} */ (answer));
+  }
+  const shut = closedCardAddresses(held);
+  if (addresses.some((a) => !shut.has(a))) throw new Error('not closed');
+  return held;
+}
+
+/**
  * WHO THE KIT IS ON FOR: the signed-in maker of this saved row, on a town the plan has not locked (its access state active;
  * the server's writes refuse a locked town as every other write does, and Edit mode's door stays shut on it).
  * @param {{ saveId: unknown, entry: unknown, authId: unknown, libraryOwnerId: unknown }} p @returns {boolean}
