@@ -7,6 +7,10 @@
 | femaleNames | 90 | 360 | 360 (90 today + 270 new rows, counted by script) | yes |
 | surnames | 82 | 328 | 328 | yes |
 | maleNames | 100 | 400 | 400 (100 today + 300 new rows, counted by script) | yes |
+| SOUTH_ASIAN_MEN (row pool) | 58 | 232 | 232 | yes |
+| SOUTH_ASIAN_WOMEN (row pool) | 63 | 252 | 223 | no (SHORT, see the section) |
+| SOUTH_ASIAN_PLACE_PREFIXES (row pool) | 20 | 80 | 80 | yes |
+| SOUTH_ASIAN_PLACE_ENDINGS (row pool) | 30 | 120 | 120 | yes |
 
 The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves reached 123 once a Tamil place-name study (Sethu Pillai) was opened; 3 are over the target and kept, marked. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
 
@@ -1080,8 +1084,544 @@ Every row is a name the source gives as a man's only, tagged by its languages; t
 | Hardik | Hindi, Gujarati (language tags from recall; the source gives none) | Hardik | man | Wikipedia contributors, Category: Hindu given names, 2026 (one source) |
 
 
+## SOUTH_ASIAN_MEN (row pool, nameFormPoolsSouthAsian.js)
+
+Whole: 58 today and 174 new, 232. The pool is the row's men's given names of the early medieval age (about 700 to 1250), each also a father's name. Every new name is one a real man of Kashmir bore in Kalhana's chronicle (written 1148 to 1150; its later books, of about 850 to 1150, are the age's own record), read in the index of Stein's translation; three are names the age's own Kashmiri tale collection (Somadeva, about 1070) gives to Brahmans and merchants, marked "of a tale". Spelling: Stein's diacritics dropped, c as ch, s with a mark as sh, r with a mark as ri. Left out: kings' names, a dynasty's founder (Utpala), a famous favourite (Tunga), the epic's names (Phalguna), gods' bare names and epithets (Kandarpa, Madana, Haladhara, Keshava, Vamana, Varaha, Hanumat, Gangadhara), and every name the chronicle or the tales also give to a woman (Abhaya, Sumanas, Bimba, Chudda, Dilha, Jajjala, Kallana, Kayya, Kshema, Malla, Mamma, Naga, Nona). The tag "Kashmiri, a Prakrit form" is this seat's reading of the name's shape (Ajjaka, Rilhana and the like are the vernacular forms Stein notes), not the source's word.
+
+Overlap: the pool is by its source comment sorted from the culture's naming lists, so a name in this file's maleNames rows would be admitted and marked; none of the 174 is in those rows, in the pool today, in SOUTH_ASIAN_HELD_OUT or in this file's held-out lists. Bhaga and Kanaka also stand as place halves (another list).
+
+Today (58): Aditya, Anand, Arjun, Ashoka, Bharat, Chandra, Daksha, Dev, Devraj, Gopal, Govind, Kailash, Karan, Madhav, Mahesh, Mohan, Prasad, Prithvi, Rajan, Ravi, Sanjiv, Shashi, Shyam, Uday, Vijay, Vikram, Vivek, Chandrasekhar, Gautam, Kalyan, Narayanan, Raghuvir, Tribhuvan, Udayan, Yudhisthir, Ekalavya, Lakshmana, Nagendra, Ratnakara, Lal, Balan, Oommen, Devapala, Dharmapala, Mahipala, Kumarapala, Vigraharaja, Nagabhata, Anangapala, Govindachandra, Jayachandra, Padmagupta, Harsha, Kalhana, Bilhana, Rajyavardhana, Grahavarman, Bhoja
+
+### SOUTH_ASIAN_MEN, NAME POOLS 2 block
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Abhinava | Sanskrit (Kashmir) | Abhinava | man, a divira (clerk), and a Damara, vi 130, vii 159 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ajjaka | Kashmiri, a Prakrit form (Kashmir) | Ajjaka | man, three men: a son of Tanvanga, a son of Rajaka, a minister of Salhana, vii 1033, viii 324, 472 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ajjaraja | Kashmiri, a Prakrit form (Kashmir) | Ajjaraja | man, a rebel Damara (landholder), viii 748 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Alaka | Sanskrit (Kashmir) | Alaka | man, a nephew of Prithvihara, viii 936 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Amritakara | Sanskrit (Kashmir) | Amritakara | man, a minister of Unmattavanti, and the father of Udayagupta, v 323, vi 219 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Anala | Sanskrit (Kashmir) | Anala | man, a Damara, viii 1002 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhaga | Sanskrit (Kashmir) | Bhaga | man, a son of Chandramukha, vii 116 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhagika | Kashmiri, a Prakrit form (Kashmir) | Bhagika | man, a nephew of Prajji, and a Khasa chief, viii 1090, 1665 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhavaka | Sanskrit (Kashmir) | Bhavaka | man, a Damara, the father of Vijaya, viii 1263 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhupala | Sanskrit (Kashmir) | Bhupala | man, a son of Somapala of Rajapuri, viii 2215 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhutikalasha | Sanskrit (Kashmir) | Bhutikalasha | man, a minister, vii 26 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhuvanaraja | Sanskrit (Kashmir) | Bhuvanaraja | man, a son of Kshitiraja, vii 252 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhuyya | Kashmiri, a Prakrit form (Kashmir) | Bhuyya | man, a son of Kuyya, vi 264 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bijjaraja | Kashmiri, a Prakrit form (Kashmir) | Bijjaraja | man, a soldier, viii 2326 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chakrabhanu | Sanskrit (Kashmir) | Chakrabhanu | man, a Brahman, vi 108 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chandradeva | Sanskrit (Kashmir) | Chandradeva | man, a Brahman, i 182 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chandrakara | Sanskrit (Kashmir) | Chandrakara | man, a minister, vii 5 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chandramukha | Sanskrit (Kashmir) | Chandramukha | man, a son of Devamukha, vii 111 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chandraraja | Sanskrit (Kashmir) | Chandraraja | man, a commander-in-chief of Harsha, vii 1363 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Choja | Kashmiri, a Prakrit form (Kashmir) | Choja | man, a minister of Unmattavanti, v 423 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chitraratha | Sanskrit (Kashmir) | Chitraratha | man, a minister, viii 1436 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Devakalasha | Sanskrit (Kashmir) | Devakalasha | man, a favourite of Didda, vi 324 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Devanayaka | Sanskrit (Kashmir) | Devanayaka | man, a soldier, vii 1541 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Devaprasada | Sanskrit (Kashmir) | Devaprasada | man, a servant of Varnata, vi 98 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Devasharman | Sanskrit (Kashmir) | Devasharman | man, a minister of Jayapida, iv 469; in the tales a Brahman | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Dhanaka | Sanskrit (Kashmir) | Dhanaka | man, a follower of Canpaka, vii 1594 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Dhanya | Sanskrit (Kashmir) | Dhanya | man, a Damara, brother of Vasanta, viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Dhira | Sanskrit (Kashmir) | Dhira | man, a nephew of Shura, v 26 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Dinna | Kashmiri, a Prakrit form (Kashmir) | Dinna | man, the father of Teja, viii 309 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Domba | Kashmiri, a Prakrit form (Kashmir) | Domba | man, two men: a son of Utkarsa, a son of Sajja, vii 1068, viii 1133 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gargachandra | Sanskrit (Kashmir) | Gargachandra | man, a Damara lord (also called Garga), vii and viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gauraka | Sanskrit (Kashmir) | Gauraka | man, a Kayastha (clerk) made prime minister, viii 660 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gayapala | Sanskrit (Kashmir) | Gayapala | man, a son of Sanjapala, commander-in-chief, viii 3322 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gunadeva | Sanskrit (Kashmir) | Gunadeva | man, a minister, vii 29; in the tales a disciple of Gunadhya | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Hamsaraja | Sanskrit (Kashmir) | Hamsaraja | man, a minister, vi 350 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Harshamitra | Sanskrit (Kashmir) | Harshamitra | man, a commander-in-chief, viii 960 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Harshata | Sanskrit (Kashmir) | Harshata | man, a son of Kapila, in charge of Lohara, viii 2029 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Hasta | Sanskrit (Kashmir) | Hasta | man, a son of Saddachandra, viii 643 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Helaraja | Sanskrit (Kashmir) | Helaraja | man, the author of a lost chronicle, i 17 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Hilla | Kashmiri, a Prakrit form (Kashmir) | Hilla | man, the father of Kalasha, viii 2157 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Induraja | Sanskrit (Kashmir) | Induraja | man, three men: the father of Buddharaja, a follower of Chandraraja, an officer, vii 263, 1502, viii 1431 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Induchandra | Sanskrit (Kashmir) | Induchandra | man, a lord of Jalamdhara, vii 150 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jalha | Kashmiri, a Prakrit form (Kashmir) | Jalha | man, a brother of Bhutta, viii 2429 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jalhana | Kashmiri, a Prakrit form (Kashmir) | Jalhana | man, a minister of Rajapuri, viii 2427 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Janakachandra | Sanskrit (Kashmir) | Janakachandra | man, a Damara, vii 1264, viii 2331 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Janakaraja | Sanskrit (Kashmir) | Janakaraja | man, a Damara, viii 976 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayadatta | Sanskrit (Kashmir) | Jayadatta | man, a minister of Jayapida, iv 512; in the tales a Brahman | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Jayagupta | Sanskrit (Kashmir) | Jayagupta | man, an official, vi 287 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayamalla | Sanskrit (Kashmir) | Jayamalla | man, a son of Vijayamalla, vii 1069 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayananda | Sanskrit (Kashmir) | Jayananda | man, a son of Naga, adviser of Kalasha, vii 271 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayanta | Sanskrit (Kashmir) | Jayanta | man, a Brahman, iii 366; in the tales a minister | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Jayaraja | Sanskrit (Kashmir) | Jayaraja | man, two men: a son of Kalasha, a son of Bhojaka, vii 733, viii 1512 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayyaka | Kashmiri, a Prakrit form (Kashmir) | Jayyaka | man, three men: a Damara, a son of Nayana, a chamberlain, vii 1038, viii 678 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jyeshthapala | Sanskrit (Kashmir) | Jyeshthapala | man, a step-brother of Daryaka, viii 864 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kalyanaraja | Sanskrit (Kashmir) | Kalyanaraja | man, a brother of Kularaja, viii 2115 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kalyanavarman | Sanskrit (Kashmir) | Kalyanavarman | man, an uncle of Chippatajayapida, iv 679; in the tales a friend of Dhavalamukha | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Kamaliya | Kashmiri, a Prakrit form (Kashmir) | Kamaliya | man, a son of Lavaraja of the Takka land, viii 1088 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kanaka | Sanskrit (Kashmir) | Kanaka | man, four men: a singer, a son of Vajrendra, a son of Haladhara, a nephew of Prashastakalasha, iii 384, vii 288, 1098, viii 570 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kandaraja | Sanskrit (Kashmir) | Kandaraja | man, a follower of Sussala, viii 1129 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kardamaraja | Sanskrit (Kashmir) | Kardamaraja | man, a son of Phalguna, vi 200 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Karnabhuti | Sanskrit (Kashmir) | Karnabhuti | man, a follower of Bhogasena, viii 394 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kirtiraja | Sanskrit (Kashmir) | Kirtiraja | man, a lord of Nilapura, vii 582 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kshemadeva | Sanskrit (Kashmir) | Kshemadeva | man, an official, viii 264 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kshemananda | Sanskrit (Kashmir) | Kshemananda | man, an officer, viii 1430 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kularaja | Sanskrit (Kashmir) | Kularaja | man, three men: an officer, a soldier, the father of Induraja, vii 975, viii 1431, 2116 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kumarasena | Sanskrit (Kashmir) | Kumarasena | man, a minister of Yudhishthira II, iii 382 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kumuda | Sanskrit (Kashmir) | Kumuda | man, a minister of Unmattavanti, v 423 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Lakshmaka | Sanskrit (Kashmir) | Lakshmaka | man, two men: a chamberlain, a brother of Sujji, viii 911, 2177 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Lavaraja | Sanskrit (Kashmir) | Lavaraja | man, three men: a Takka chief, the father of Marica, a Brahman soldier, viii 399, 1345 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Loshtaka | Sanskrit (Kashmir) | Loshtaka | man, three men: a village astrologer, a Damara, a nephew of Naga, vii 295, viii 202, 2996 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Lulla | Kashmiri, a Prakrit form (Kashmir) | Lulla | man, a councillor from Lohara, viii 1832 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mahiman | Sanskrit (Kashmir) | Mahiman | man, a son of Choja, vi 212 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mahodaya | Sanskrit (Kashmir) | Mahodaya | man, a servant of Shura, v 28 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Malhana | Kashmiri, a Prakrit form (Kashmir) | Malhana | man, a son of Durlabhavardhana, iv 4 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mallaka | Kashmiri, a Prakrit form (Kashmir) | Mallaka | man, a Brahman follower of Koshtheshvara, viii 2319 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mallakoshtha | Kashmiri, a Prakrit form (Kashmir) | Mallakoshtha | man, a son of Karnakoshtha, of Lahara, viii 517 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mammaka | Kashmiri, a Prakrit form (Kashmir) | Mammaka | man, a foster-brother of Tilakasimha, viii 783 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Manikya | Sanskrit (Kashmir) | Manikya | man, a commandant, vii 1352 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Manoratha | Sanskrit (Kashmir) | Manoratha | man, a poet and a councillor, iv 497, 671 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mayya | Kashmiri, a Prakrit form (Kashmir) | Mayya | man, a Brahman, vii 373 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Meruvardhana | Sanskrit (Kashmir) | Meruvardhana | man, a minister, v 267 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Milla | Kashmiri, a Prakrit form (Kashmir) | Milla | man, a son of Pittha, vii 1533 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mitrasharman | Sanskrit (Kashmir) | Mitrasharman | man, a minister of Lalitaditya, iv 137 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mummuni | Kashmiri, a Prakrit form (Kashmir) | Mummuni | man, two men: a chief, a brother of Sangata, iv 167, viii 1090 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Nagapala | Sanskrit (Kashmir) | Nagapala | man, a brother of Somapala of Rajapuri, viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Nagavatta | Kashmiri, a Prakrit form (Kashmir) | Nagavatta | man, an officer of Sussala, viii 664 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Nandimukha | Sanskrit (Kashmir) | Nandimukha | man, a son of Chandramukha, vii 116 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Naravahana | Sanskrit (Kashmir) | Naravahana | man, two men: a chief of Darvabhisara, a minister of Didda, v 209, vi 196 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Nonaka | Kashmiri, a Prakrit form (Kashmir) | Nonaka | man, a minister of Kalasha, vii 530 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Oja | Kashmiri, a Prakrit form (Kashmir) | Oja | man, a chief of the Malhanahamsas, viii 1084 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Padmaka | Sanskrit (Kashmir) | Padmaka | man, a lord of Vallapura, viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Padmaraja | Sanskrit (Kashmir) | Padmaraja | man, two men: a follower of Tunga, a soldier, vii 95, viii 2324 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Padmaratha | Sanskrit (Kashmir) | Padmaratha | man, a chief of Kalinjara, viii 915 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Panchachandra | Sanskrit (Kashmir) | Panchachandra | man, a son of Gargachandra, viii 1121 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Pinchadeva | Sanskrit (Kashmir) | Pinchadeva | man, a royal officer, viii 1432 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Pitthaka | Kashmiri, a Prakrit form (Kashmir) | Pitthaka | man, a son of Deveshvara, vii 1532 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prabhakaradeva | Sanskrit (Kashmir) | Prabhakaradeva | man, a minister of Gopalavarman, v 230 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prabhakaravarman | Sanskrit (Kashmir) | Prabhakaravarman | man, a minister of Avantivarman, v 30 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prajji | Kashmiri, a Prakrit form (Kashmir) | Prajji | man, a Saindhava made lord of the Gate, viii 1042 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prakata | Sanskrit (Kashmir) | Prakata | man, two men: a brother of Tunga, a son of Kaliya, vi 319, viii 1669 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Pramoda | Sanskrit (Kashmir) | Pramoda | man, a lord of Mathura, iv 513 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prashastakalasha | Sanskrit (Kashmir) | Prashastakalasha | man, a son of Rajakalasha, a minister, vii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prashastaraja | Sanskrit (Kashmir) | Prashastaraja | man, a Lavanya (landholder), vii 1255 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Pratapapala | Sanskrit (Kashmir) | Pratapapala | man, a step-brother of Nagapala, viii 619 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Preman | Sanskrit (Kashmir) | Preman | man, two men: a son-in-law of Samgramaraja, a foster-brother of Jayasimha, vii 11, viii 1349 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prithvihara | Sanskrit (Kashmir) | Prithvihara | man, a Damara of Shanuda, viii 591 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Prithvipala | Sanskrit (Kashmir) | Prithvipala | man, a lord of Rajapuri, vi 349 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Radda | Kashmiri, a Prakrit form (Kashmir) | Radda | man, a son of Sadda, a minister, viii 183 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rahila | Sanskrit (Kashmir) | Rahila | man, a minister of Sussala, viii 1304 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rajaka | Sanskrit (Kashmir) | Rajaka | man, three men: a son of Bhutikalasha, a son of Shurapala, a Damara, vii 26, viii 324, 2741 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rajakalasha | Sanskrit (Kashmir) | Rajakalasha | man, a minister, vii 22 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rakka | Kashmiri, a Prakrit form (Kashmir) | Rakka | man, a Brahman soldier, commander-in-chief, v 424 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rakkaka | Kashmiri, a Prakrit form (Kashmir) | Rakkaka | man, a lord of the Gate, viii 178 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ralha | Kashmiri, a Prakrit form (Kashmir) | Ralha | man, a son of Malla, vii 1487 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ralhana | Kashmiri, a Prakrit form (Kashmir) | Ralhana | man, a grandson of Tanvanga, vii 1053 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ratnakalasha | Sanskrit (Kashmir) | Ratnakalasha | man, a brother of Prashastakalasha, vii 599 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ratnavardhana | Sanskrit (Kashmir) | Ratnavardhana | man, a son of Shura, a chamberlain, v 40 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rilhana | Kashmiri, a Prakrit form (Kashmir) | Rilhana | man, a minister, viii 1005 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sadda | Kashmiri, a Prakrit form (Kashmir) | Sadda | man, two men: a Damara, a common soldier, viii 33, 183 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sahajapala | Sanskrit (Kashmir) | Sahajapala | man, a lord of Vartula, viii 539 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sajjaka | Kashmiri, a Prakrit form (Kashmir) | Sajjaka | man, two men: a follower of Malla, a soldier, vii 1480, viii 1459 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sajjala | Kashmiri, a Prakrit form (Kashmir) | Sajjala | man, a son of Sujji, viii 2184 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shaktisena | Sanskrit (Kashmir) | Shaktisena | man, the father-in-law of Mahiman, vi 216 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Samara | Sanskrit (Kashmir) | Samara | man, a brother of Avantivarman, v 25 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shankaravardhana | Sanskrit (Kashmir) | Shankaravardhana | man, a son of Meruvardhana, v 269 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Samvardhana | Sanskrit (Kashmir) | Samvardhana | man, a servant of Chitraratha, viii 1966 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sanjapala | Sanskrit (Kashmir) | Sanjapala | man, a brother of Darshanapala, viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Siddharaja | Sanskrit (Kashmir) | Siddharaja | man, a son of Induraja, vii 263 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sillana | Kashmiri, a Prakrit form (Kashmir) | Sillana | man, a brother of Suryamati, vii 183 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Simha | Sanskrit (Kashmir) | Simha | man, a brother of Simba, viii 1045 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Simharatha | Sanskrit (Kashmir) | Simharatha | man, an attendant of Tunga, vii 82 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shivadasa | Sanskrit (Kashmir) | Shivadasa | man, an officer of Jayapida, iv 622 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shivaratha | Sanskrit (Kashmir) | Shivaratha | man, a Brahman Kayastha, viii 2156 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Somapala | Sanskrit (Kashmir) | Somapala | man, two men: an uncle of Darshanapala, a Rajaputra from Champa, vii 1337, viii 323 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shrivardhana | Sanskrit (Kashmir) | Shrivardhana | man, a soldier, vii 58 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shringara | Sanskrit (Kashmir) | Shringara | man, seven men: a Kayastha, a councillor, a son of Lakshmaka, a son of Sajjaka, a brother of Mankha and others, viii 326, 507, 2360 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sthanaka | Sanskrit (Kashmir) | Sthanaka | man, the father of Utpala, viii 1245 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sujanakara | Sanskrit (Kashmir) | Sujanakara | man, an attendant of Uccala, viii 312 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sujanavardhana | Sanskrit (Kashmir) | Sujanavardhana | man, a favourite of Sussala, viii 630 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sujji | Kashmiri, a Prakrit form (Kashmir) | Sujji | man, a brother of Prajji, made chief justice, viii 1046 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sukharaja | Sanskrit (Kashmir) | Sukharaja | man, two men: a minister, a Damara, v 207, viii 1306 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sukhavarman | Sanskrit (Kashmir) | Sukhavarman | man, two men: a son of Utpala, a son of Shuravarman, iv 708, v 129 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sulhana | Kashmiri, a Prakrit form (Kashmir) | Sulhana | man, a follower of Sussala, viii 944 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sunna | Kashmiri, a Prakrit form (Kashmir) | Sunna | man, a minister, made prefect of police, vii 894 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shura | Sanskrit (Kashmir) | Shura | man, three men: a minister of Avantivarman, a Rajaputra, a lord of Bahusthala, v 26, vii 802, viii 1844 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shurapala | Sanskrit (Kashmir) | Shurapala | man, the father of Rajaka, viii 324 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shuravarman | Sanskrit (Kashmir) | Shuravarman | man, a half-brother of Avantivarman, v 22; in the tales a man who spared his wife | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Teja | Kashmiri, a Prakrit form (Kashmir) | Teja | man, a son of Dinna, viii 309 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Thakkana | Kashmiri, a Prakrit form (Kashmir) | Thakkana | man, a son of Tanvanga, vii 422 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Tilaka | Sanskrit (Kashmir) | Tilaka | man, two men: a son of Kaka, commander-in-chief, and Tilakasimha, viii 180, 184 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Tilakaraja | Sanskrit (Kashmir) | Tilakaraja | man, an officer of Harsha, vii 1307 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Tilakasimha | Sanskrit (Kashmir) | Tilakasimha | man, a son of Vijayasimha, a minister, viii 184 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Tilha | Kashmiri, a Prakrit form (Kashmir) | Tilha | man, a son of Mangalaraja, viii 510 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Trailokyaraja | Sanskrit (Kashmir) | Trailokyaraja | man, a Tantrin (soldier), viii 597 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Tukka | Kashmiri, a Prakrit form (Kashmir) | Tukka | man, two men: a chief of Vallapura, a Brahman soldier, vii 220, viii 1013 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Tulla | Kashmiri, a Prakrit form (Kashmir) | Tulla | man, a son of Ajjaka, vii 1033 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Udayagupta | Sanskrit (Kashmir) | Udayagupta | man, a son of Amritakara, vi 219 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Udayaraja | Sanskrit (Kashmir) | Udayaraja | man, two men: a brother of Didda, an official, vi 355, vii 1091 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Udayasimha | Sanskrit (Kashmir) | Udayasimha | man, an officer of Kalasha, vii 581 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ulhana | Kashmiri, a Prakrit form (Kashmir) | Ulhana | man, a son of Sahadeva, commander-in-chief, viii 1041 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Uppa | Kashmiri, a Prakrit form (Kashmir) | Uppa | man, two men: the father of Jayadevi, a soldier, iv 678, viii 454 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vajra | Sanskrit (Kashmir) | Vajra | man, two men: a son of Vajrendra, a son of Bhuti, iii 384, vii 207 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vajrendra | Sanskrit (Kashmir) | Vajrendra | man, two men: the father of Anjana, a son of Jayendra, iii 105, 381 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vasanta | Sanskrit (Kashmir) | Vasanta | man, a father-in-law of Koshtheshvara, brother of Dhanya, viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vatta | Kashmiri, a Prakrit form (Kashmir) | Vatta | man, two men: an official, the father of Malla, viii 568, 1416 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vijayamalla | Sanskrit (Kashmir) | Vijayamalla | man, a son of Kalasha, vii 731 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vijayamitra | Sanskrit (Kashmir) | Vijayamitra | man, a general of Kalasha, vii 365 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vijayapala | Sanskrit (Kashmir) | Vijayapala | man, a father-in-law of Sussala, viii 205 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vijayaraja | Sanskrit (Kashmir) | Vijayaraja | man, two men: a grandson of Tanvanga, a son of Prithviraja, vii 1065, viii 2227 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vijayasimha | Sanskrit (Kashmir) | Vijayasimha | man, the father of Tilakasimha, viii 184 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Yashoraja | Sanskrit (Kashmir) | Yashoraja | man, three men: two soldiers, a son of Bhojaka, vii 1313, viii 1345, 1512 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Dharmadatta | Sanskrit | Dharmadatta | man, in the tales a merchant (two of the name) | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Bhavasharman | Sanskrit | Bhavasharman | man, in the tales a Brahman | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Nidhidatta | Sanskrit | Nidhidatta | man, in the tales a merchant | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+
+## SOUTH_ASIAN_WOMEN (row pool, nameFormPoolsSouthAsian.js)
+
+The pool is the row's women's given names of the early medieval age. 64 new names are those real women bore in Kalhana's chronicle (Stein's index); 96 are women's names in Somadeva's tale collection (about 1070), marked "of a tale" so the chair may keep or strike them as one lot; two of these (Manorama, Sulochana) are also this file's femaleNames rows. Left out: Didda, Kota and the pool's own names; goddesses and the epic's and legend's women (Durga, Shachi, Anjana, Ranarambha, Arundhati, Draupadi, Rukmini, Satyabhama and the like); the heroines a whole book of the tales is named for (Kalingasena, Madanamanchuka, Suratamanjari, Vasavadatta, Malayavati, Upakosha); heavenly maidens (Lalitalochana, Taravali); names given to men too (Bimba, Chudda, Dilha, Jajjala, Kallana, Kayya, Kshema, Malla, Mamma, Naga, Nona, Suyya, Sussala, Vallabha, Abhaya, Sumanas, and the tales' Agnidatta, Devadatta, Yajnadatta, Chandraprabha, Devaprabha); names whose meaning is a slur or a body part (Kalahakari, Nitambavati, Surataprabha); and OCR-unsure readings (Mankhana, Tejaladevi, Ramalekha). The tag "Kashmiri, a Prakrit form" is this seat's reading.
+
+Overlap: by the pool's source comment it is sorted from the culture's naming lists, so Manorama and Sulochana, also this file's femaleNames rows, are admitted and marked; no new name is in the pool today, in SOUTH_ASIAN_HELD_OUT or in this file's held-out lists.
+
+Today (63): Aditi, Anuradha, Damayanti, Devaki, Geetha, Girija, Hema, Jayanti, Kamala, Lalita, Leela, Malati, Mandakini, Meena, Meera, Mohini, Nalini, Nandini, Rajani, Rohini, Shanti, Sharada, Sumitra, Tara, Usha, Vasudhara, Vijayalakshmi, Yashodha, Anusaya, Bharati, Chandravathi, Devayani, Gangamma, Hemavati, Indumati, Mandodari, Nalayani, Padmini, Renuka, Shakuntala, Suvarchala, Didda, Sugandha, Yashovati, Vijjika, Shilabhattarika, Avantisundari, Kumaradevi, Dhruvadevi, Prabhavati, Yashomati, Rajyashri, Mayanalla, Karpuradevi, Lilavati, Chandralekha, Kalyanadevi, Vasavadatta, Ratnavali, Malavika, Kadambari, Mahashveta, Patralekha
+
+### SOUTH_ASIAN_WOMEN, NAME POOLS 2 block
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Ambaputrika | Sanskrit (Kashmir) | Ambaputrika | woman, a daughter of Jayasimha, viii 1648 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Amritaprabha | Sanskrit (Kashmir) | Amritaprabha | woman, two women: a queen of Ranaditya, the mother of Jayapida, iii 463, iv 639 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Anangalekha | Sanskrit (Kashmir) | Anangalekha | woman, a daughter of Baladitya, iii 484 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Asamati | Sanskrit (Kashmir) | Asamati | woman, two women: a daughter of Induchandra, a daughter-in-law of Malla, vii 151, 1487 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bappatadevi | Kashmiri, a Prakrit form (Kashmir) | Bappatadevi | woman, a queen of Nirjitavarman, v 282 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bappika | Kashmiri, a Prakrit form (Kashmir) | Bappika | woman, the mother of Harsha, vii 1128 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bhuvanamati | Sanskrit (Kashmir) | Bhuvanamati | woman, a daughter of Kirtiraja, vii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bijja | Kashmiri, a Prakrit form (Kashmir) | Bijja | woman, the wife of Dhanya, viii 3343 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Bijjala | Kashmiri, a Prakrit form (Kashmir) | Bijjala | woman, a queen of Uccala, viii 287 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chakramardika | Sanskrit (Kashmir) | Chakramardika | woman, a queen of Lalitaditya, iv 213 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chandravati | Sanskrit (Kashmir) | Chandravati | woman, a potter's wife, i 321; in the tales the daughter of Chandrasvamin | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Chandri | Sanskrit (Kashmir) | Chandri | woman, a nurse, vii 1490 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Chinta | Sanskrit (Kashmir) | Chinta | woman, the wife of Udaya, founder of a monastery, viii 3352 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Devalekha | Sanskrit (Kashmir) | Devalekha | woman, a queen of Sussala, viii 1443 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gajja | Kashmiri, a Prakrit form (Kashmir) | Gajja | woman, the mother of the governor Ananda, vii 1380 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gunadevi | Sanskrit (Kashmir) | Gunadevi | woman, the wife of Padma, iv 696 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Gunalekha | Sanskrit (Kashmir) | Gunalekha | woman, a daughter of Gargachandra, vii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Hamsi | Sanskrit (Kashmir) | Hamsi | woman, a concubine of Chakravarman, v 361 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Indradevi | Sanskrit (Kashmir) | Indradevi | woman, a queen of Meghavahana, iii 13 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ishanadevi | Sanskrit (Kashmir) | Ishanadevi | woman, two women: a queen of Jalauka, the wife of Cankuna, i 122, iv 212 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayadevi | Sanskrit (Kashmir) | Jayadevi | woman, two women: a concubine of Lalitapida, the wife of Tribhuvanapala, iv 677, 690 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayalakshmi | Sanskrit (Kashmir) | Jayalakshmi | woman, two women: the wife of Gopalavarman, the wife of Sugandhisiha, v 246, vii 124 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Jayamati | Sanskrit (Kashmir) | Jayamati | woman, two women: a concubine of Kalasha, a mistress of Uccala, vii 724, 1460 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kalhanika | Sanskrit (Kashmir) | Kalhanika | woman, a queen of Jayasimha, viii 1648 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kamaladevi | Sanskrit (Kashmir) | Kamaladevi | woman, a queen of Lalitaditya, iv 372 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kavyadevi | Sanskrit (Kashmir) | Kavyadevi | woman, the wife of Shura, v 41 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Khadana | Sanskrit (Kashmir) | Khadana | woman, a queen, founder of a monastery, iii 14 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kumudalekha | Sanskrit (Kashmir) | Kumudalekha | woman, the wife of Malla, vii 1486 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Lothika | Kashmiri, a Prakrit form (Kashmir) | Lothika | woman, a princess, daughter of Samgramaraja, vii 11 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mammanika | Kashmiri, a Prakrit form (Kashmir) | Mammanika | woman, a queen of Kalasha, vii 724 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Manjarika | Sanskrit (Kashmir) | Manjarika | woman, a queen of Vajraditya, iv 399 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Meghamanjari | Sanskrit (Kashmir) | Meghamanjari | woman, a queen of Sussala, viii 205 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Meghavali | Sanskrit (Kashmir) | Meghavali | woman, a queen of Bappiya, iv 689 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Menila | Kashmiri, a Prakrit form (Kashmir) | Menila | woman, a daughter of Jayasimha, viii 3380 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Mrigavati | Sanskrit (Kashmir) | Mrigavati | woman, a queen of Nirjitavarman, v 284; in the tales a queen | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Nagalekha | Sanskrit (Kashmir) | Nagalekha | woman, a daughter of Gargachandra, viii | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Narendraprabha | Sanskrit (Kashmir) | Narendraprabha | woman, a merchant's wife, iv 17 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Padmalekha | Sanskrit (Kashmir) | Padmalekha | woman, a daughter of Lothana, viii 1844 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Padmashri | Sanskrit (Kashmir) | Padmashri | woman, two women: a queen of Kalasha, a daughter of Jayasimha, vii 731, viii 3380 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Padmavati | Sanskrit (Kashmir) | Padmavati | woman, a queen of Yudhishthira II, iii 383; in the tales a princess | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Prakashadevi | Sanskrit (Kashmir) | Prakashadevi | woman, a queen of Chandrapida, iv 79 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Raddadevi | Kashmiri, a Prakrit form (Kashmir) | Raddadevi | woman, a queen of Jayasimha, viii 3241 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Rajalakshmi | Sanskrit (Kashmir) | Rajalakshmi | woman, two women: a daughter of Gargachandra, a daughter of Jayasimha, viii 3380 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ratnadevi | Sanskrit (Kashmir) | Ratnadevi | woman, a queen of Jayasimha, viii 2402 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ratnaprabha | Sanskrit (Kashmir) | Ratnaprabha | woman, a queen of Pravarasena II, iii 379; in the tales a princess | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900; Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 |
+| Sahaja | Sanskrit (Kashmir) | Sahaja | woman, three women: a concubine of Utkarsa, a daughter-in-law of Malla, a queen of Sussala, vii 850, 1487, viii 1932 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Saubhagyalekha | Sanskrit (Kashmir) | Saubhagyalekha | woman, a daughter of Uccala, viii 1464 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Senamukhi | Sanskrit (Kashmir) | Senamukhi | woman, a queen of Ranaditya, iii 461 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Somaladevi | Sanskrit (Kashmir) | Somaladevi | woman, a daughter of Padmaratha (also Somala), viii 1923 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shrilekha | Sanskrit (Kashmir) | Shrilekha | woman, a queen of Samgramaraja, vii 123 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sugala | Kashmiri, a Prakrit form (Kashmir) | Sugala | woman, a wife of Harsha, vii 685 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sulla | Kashmiri, a Prakrit form (Kashmir) | Sulla | woman, a sister of Uccala, viii 248 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Surendravati | Sanskrit (Kashmir) | Surendravati | woman, a queen of Shankaravarman, v 226 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Suryamati | Sanskrit (Kashmir) | Suryamati | woman, the wife of Chitraratha, viii 2342 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Shveta | Sanskrit (Kashmir) | Shveta | woman, the wife of Malla, viii 373 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Taralalekha | Sanskrit (Kashmir) | Taralalekha | woman, a princess of Champa, viii 1443 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Trailokyadevi | Sanskrit (Kashmir) | Trailokyadevi | woman, a queen of Yashaskara, vi 107 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vasantalekha | Sanskrit (Kashmir) | Vasantalekha | woman, a queen of Harsha, vii 956 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vibhavamati | Sanskrit (Kashmir) | Vibhavamati | woman, the wife of the prince Bhoja, viii 16 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Vimalaprabha | Sanskrit (Kashmir) | Vimalaprabha | woman, a queen of Lankhana, iii 381 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Yukadevi | Sanskrit (Kashmir) | Yukadevi | woman, a queen of Meghavahana, iii 11 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Lalla | Kashmiri, a Prakrit form (Kashmir) | Lalla | woman, a courtesan, vi 75 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Sambavati | Sanskrit (Kashmir) | Sambavati | woman, a courtesan, v 296 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Kshillika | Kashmiri, a Prakrit form (Kashmir) | Kshillika | woman, the grandmother of Chakravarman, v 290 | Stein, Kalhana's Rajatarangini, vol. 2, index, 1900 (one source) |
+| Ajinavati | Sanskrit | Ajinavati | woman, the daughter of Simha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Ambaraprabha | Sanskrit | Ambaraprabha | woman, a daughter of the king of Paundra | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Amritalata | Sanskrit | Amritalata | woman, the wife of King Ratnadhipati | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Anangalila | Sanskrit | Anangalila | woman, the daughter of Dharmagopa | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Anangamanjari | Sanskrit | Anangamanjari | woman, the daughter of Anangodaya | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Anangaprabha | Sanskrit | Anangaprabha | woman, the heroine of a tale of many loves | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Ashokavati | Sanskrit | Ashokavati | woman, the wife of Mahasena | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Avantivati | Sanskrit | Avantivati | woman, the wife of King Palaka | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Bandhumati | Sanskrit | Bandhumati | woman, three women: two wives of kings, the wife of Mahipala | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Bhogadatta | Sanskrit | Bhogadatta | woman, the wife of Devabhuti | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Chandrarekha | Sanskrit | Chandrarekha | woman, a daughter of Shashikhanda | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Chapalekha | Sanskrit | Chapalekha | woman, a hermit's daughter | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Chaturika | Sanskrit | Chaturika | woman, a courtesan | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Chutamanjari | Sanskrit | Chutamanjari | woman, the wife of Matangadeva | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Devamati | Sanskrit | Devamati | woman, the wife of Chandrasvamin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Dhanavati | Sanskrit | Dhanavati | woman, the daughter of Dhanapala | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Dharmavati | Sanskrit | Dharmavati | woman, the wife of Viravara | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Gunavati | Sanskrit | Gunavati | woman, the daughter of Gunasagara | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Hemaprabha | Sanskrit | Hemaprabha | woman, the daughter of Buddhiprabha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Indivaraprabha | Sanskrit | Indivaraprabha | woman, the daughter of Kanva | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Indulekha | Sanskrit | Indulekha | woman, the wife of King Dharmadhvaja | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kalyanavati | Sanskrit | Kalyanavati | woman, the wife of King Simhabala | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kambuvati | Sanskrit | Kambuvati | woman, a queen | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kanakaprabha | Sanskrit | Kanakaprabha | woman, the wife of Paropakarin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kanakarekha | Sanskrit | Kanakarekha | woman, the daughter of Paropakarin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kanakavati | Sanskrit | Kanakavati | woman, the daughter of Kanchanadamshtra | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kanakamanjari | Sanskrit | Kanakamanjari | woman, the confidante of Hamsavali | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kantimati | Sanskrit | Kantimati | woman, the wife of Vamadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kumudika | Sanskrit | Kumudika | woman, a courtesan | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kuvalayavati | Sanskrit | Kuvalayavati | woman, the wife of the king of Lata | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Lasavati | Sanskrit | Lasavati | woman, the wife of Ugrabhata | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Lavanyavati | Sanskrit | Lavanyavati | woman, a daughter of Dharma (a man so named) | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Madanalekha | Sanskrit | Madanalekha | woman, the daughter of King Virasena | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Madanamala | Sanskrit | Madanamala | woman, a courtesan | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Madanasundari | Sanskrit | Madanasundari | woman, the daughter of a Bhilla king | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Makarandika | Sanskrit | Makarandika | woman, the daughter of King Simhavikrama | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Mandaradevi | Sanskrit | Mandaradevi | woman, the sister of Mandaradeva | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Mandaravati | Sanskrit | Mandaravati | woman, the daughter of Agnisvamin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Manjumati | Sanskrit | Manjumati | woman, the wife of Mayavatu | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Manorama | Sanskrit | Manorama | woman, the wife of Ugrabhata | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (of a tale); Campbell, Behind the Name, Indian feminine names, 2026 (this file's femaleNames row) |
+| Manorathaprabha | Sanskrit | Manorathaprabha | woman, the daughter of King Padmakuta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Manovati | Sanskrit | Manovati | woman, the daughter of Chitrangada | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Matridatta | Sanskrit | Matridatta | woman, a merchant's daughter | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Mayavati | Sanskrit | Mayavati | woman, the daughter of Malayasimha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Medhavati | Sanskrit | Medhavati | woman, the wife of Dirghadarshin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Mekhala | Sanskrit | Mekhala | woman, the wife of Yashaskara | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Mrigankavati | Sanskrit | Mrigankavati | woman, the daughter of Mrigankadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Mrigankalekha | Sanskrit | Mrigankalekha | woman, the heroine of the tale of Hiranyaksha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Muktalata | Sanskrit | Muktalata | woman, a daughter of the king of the Nishadas | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Muktavati | Sanskrit | Muktavati | woman, the wife of Chandraketu | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Nagashri | Sanskrit | Nagashri | woman, the wife of Dharmadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Nandayanti | Sanskrit | Nandayanti | woman, the wife of Ratnadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Padmaprabha | Sanskrit | Padmaprabha | woman, the daughter of Mahadamshtra | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Rajavati | Sanskrit | Rajavati | woman, the wife of Devaprabha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Ratnarekha | Sanskrit | Ratnarekha | woman, a queen | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Ratnavati | Sanskrit | Ratnavati | woman, the daughter of Ratnadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Rupalata | Sanskrit | Rupalata | woman, the wife of Prithvirupa | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Rupavati | Sanskrit | Rupavati | woman, a courtesan | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Rupashikha | Sanskrit | Rupashikha | woman, the daughter of Agnishikha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Shaktimati | Sanskrit | Shaktimati | woman, the wife of Dvipikarni | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Shashikala | Sanskrit | Shashikala | woman, the wife of Padmagarbha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Shashiprabha | Sanskrit | Shashiprabha | woman, a daughter of Shashikhanda | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Somaprabha | Sanskrit | Somaprabha | woman, the daughter of Maya | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Sulochana | Sanskrit | Sulochana | woman, the daughter of Amitagati | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (of a tale); Campbell, Behind the Name, Indian feminine names, 2026 (this file's femaleNames row) |
+| Sundari | Sanskrit | Sundari | woman, a dancing girl | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Taradatta | Sanskrit | Taradatta | woman, the wife of Kalingadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Tejovati | Sanskrit | Tejovati | woman, the wife of Vihitasena | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Trailokyaprabha | Sanskrit | Trailokyaprabha | woman, a daughter of Trailokyamalin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Viravati | Sanskrit | Viravati | woman, the daughter of Viravara | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vasudatta | Sanskrit | Vasudatta | woman, the daughter of Dharmadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vidyullekha | Sanskrit | Vidyullekha | woman, the wife of Dharmasena | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vidyutprabha | Sanskrit | Vidyutprabha | woman, the daughter of Vidyuchchhikha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vijayavati | Sanskrit | Vijayavati | woman, the daughter of Gandhamalin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vinayavati | Sanskrit | Vinayavati | woman, the wife of Merudhvaja | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vindumati | Sanskrit | Vindumati | woman, the daughter of a fisher-king | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vindurekha | Sanskrit | Vindurekha | woman, the daughter of Chandavikrama | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Yashasvati | Sanskrit | Yashasvati | woman, the wife of Satyavrata | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kanchanamala | Sanskrit | Kanchanamala | woman, a confidante of Vasavadatta | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Shringaravati | Sanskrit | Shringaravati | woman, a friend of Anuragavati | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vegavati | Sanskrit | Vegavati | woman, a Vidyadhari (a woman of the air-folk) | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Bhavanika | Sanskrit | Bhavanika | woman, a friend of the princess Mrigankavati | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Manoharika | Sanskrit | Manoharika | woman, a companion of Padmavati | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Rakshitika | Sanskrit | Rakshitika | woman, a fisherwoman | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Simhashri | Sanskrit | Simhashri | woman, the second wife of Simhaparakrama (Sinhashri in the translation) | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Tejasvati | Sanskrit | Tejasvati | woman, the heroine of a tale | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Chandrashri | Sanskrit | Chandrashri | woman, the wife of Balavarman | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Hamsavali | Sanskrit | Hamsavali | woman, a courtesan | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Induyashas | Sanskrit | Induyashas | woman, the daughter of Indukesarin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kamasena | Sanskrit | Kamasena | woman, a courtesan | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Padmishtha | Sanskrit | Padmishtha | woman, the daughter of Padmagarbha | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Shaktiyashas | Sanskrit | Shaktiyashas | woman, the daughter of King Sphatikayashas | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Tribhuvanaprabha | Sanskrit | Tribhuvanaprabha | woman, a daughter of Trailokyamalin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Vinayasvamini | Sanskrit | Vinayasvamini | woman, the daughter of Shankarasvamin | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Patali | Sanskrit | Patali | woman, the daughter of King Mahendravarman | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Kurangi | Sanskrit | Kurangi | woman, the daughter of King Prasenajit | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+| Ratnangi | Sanskrit | Ratnangi | woman, the wife of Raja Kampila | Tawney and Penzer, The Ocean of Story (Somadeva's Kathasaritsagara), vol. 10, index, 1928 (one source; of a tale) |
+
+SHORT: reached 223 of 252; the chronicle's index holds no more women's names that are not a king's own, a goddess's, a man's too or unsure in the scan, and the tale collection's index is read to its end; a further source of the age (the women donors of the Chola and Chalukya inscriptions, or Bilhana's poems) was not opened in the time.
+
+## SOUTH_ASIAN_PLACE_PREFIXES (row pool, nameFormPoolsSouthAsian.js)
+
+Whole: 20 today and 60 new, 80. By the pool's own comment the places are made of the culture's town halves as they stand, the gods' and the holy cities' halves left out; so every row below is this file's settlementPrefixes row, copied whole with its places and sources. Overlap: all 60 are this file's namingData rows by the pool's rule; none is in the pool today or in SOUTH_ASIAN_PLACE_HELD_OUT. Left out of the 93 rows: the gods' and holy halves (Krishna, Ram, Sita, Narayan, Hari, Kali, Lakshmi, Gopal, Kovil), the Persian loans and the disputed Chak (Dera, Fateh, Chak), the Tibeto-Burman Di, the unglossed (Yera, Kappa, Shira, Chhui), Mala (an ending in the pool today), and near-doubles and one-source tree and hill words cut to the target (Bad, Puthen, Vadakke, Kolon, Mee, Gin, Teka, Mur, Thalai, Kuru, Mettu, Aatru, Pal, Juna, Sano).
+
+Today (20): Nava, Maha, Shri, Raji, Chandra, Puri, Deva, Arya, Dharma, Satya, Kripa, Amar, Nanda, Bhaga, Soma, Jaya, Vara, Padma, Kamala, Prabha
+
+### SOUTH_ASIAN_PLACE_PREFIXES, NAME POOLS 2 block
+
+| new half | language | plain-letter spelling | first or second | two real places that bear it | sources |
+|---|---|---|---|---|---|
+| Thiru | Tamil (tiru, holy, sacred) | Thiru | first | Tiruchirappalli; Thiruvananthapuram | Wikipedia contributors, Tamil honorifics (tiru as prefix of many city names), 2026; Wikipedia contributors, Place names in India, 2026 |
+| Chikka | Kannada (chikka, small) | Chikka | first | Chikkaballapur; Chikkamagaluru | Asianet Newsable, Karnataka place names feature, year not shown (one source) |
+| Hosa | Kannada (hosa, new) | Hosa | first | Hosapete; Hosanagar (also Hosahalli) | Wikipedia contributors, Place names in India (Hosapete), 2026; encyclopaedia entries for Hosanagar and Hosahalli shown in search |
+| Pedda | Telugu (pedda, big) | Pedda | first | Peddapalli; Pedda Komera (also Peddapuram) | Wikipedia contributors, Pedda (disambiguation: Pedda Komera the major village beside Chinna Komera), 2026; Wikipedia contributors, Place names in India (Peddapalli), 2026 |
+| Chinna | Telugu and Tamil (chinna, small; Tamil also sinna) | Chinna | first | Chinna Komera; Chinna Erasala | Wikipedia contributors, Pedda (disambiguation), 2026; Census of India 1921, village list (Chinna Erasala) shown in search; Tamil Nadu panchayat list (Chinnavedampatti) shown in search |
+| Pudu | Tamil (pudu, new) | Pudu | first | Puducherry; Pudukkottai | Wikipedia contributors, Place names in India (Puducherry, Pudukottai, Pudur "new town"), 2026 (one source) |
+| Puthu | Malayalam (puthu, new) | Puthu | first | Puthukkad; Puthuppally (also Puthanathani) | Wikipedia contributors, Place names in India, Kerala table, 2026 (one source) |
+| Naya | Hindi (naya, new) | Naya | first | Naya Raipur; Nayagarh | Wikipedia contributors, Place names in India (Nayagarh), 2026; search result on Naya Raipur as the new planned capital beside Raipur |
+| Chhota | Hindi (chhota, small) | Chhota | first | Chhota Dariba; Chhota Udaipur | Wikipedia contributors, Khurd and Kalan (Chhota Dariba), 2026 (one source for the element) |
+| Vata | Sanskrit (vata, banyan) | Vata | first | Vatapadra; Vatadraha | Wikipedia contributors, Place names in India, Gujarat table after Sankalia 1949, 2026; Wikipedia contributors, Oikonyms in West and South Asia (vata, banyan), 2026 |
+| Vad | Gujarati (vad, banyan) | Vad | first | Vadodara; Vadapadra | Wikipedia contributors, Oikonyms in West and South Asia, 2026; Wikipedia contributors, Place names in India, 2026 |
+| Bans | Hindi (bans, bamboo) | Bans | first | Bansgaon; Bansi | Wikipedia contributors, Oikonyms in West and South Asia, 2026 (one source) |
+| Sambal | Hindi (semal, sambal, silk-cotton tree) | Sambal | first | Sambhal; Sambalpur | Wikipedia contributors, Oikonyms in West and South Asia (Sambhal), 2026; Wikipedia contributors, Place names in India (Sambalpur), 2026 |
+| Basti | Hindi and Punjabi (Sanskrit vasati, settlement) | Basti | first | Basti Maluk; Basti (town) | Wikipedia contributors, Oikonyms in West and South Asia, 2026 (one source) |
+| Vijaya | Sanskrit (vijaya, victory) | Vijaya | first | Vijayawada; Vijayanagara | Wikipedia contributors, Place names in India, 2026 (one source) |
+| Naga | Sanskrit and Dravidian (naga, serpent) | Naga | first | Nagapattinam; Nagaon (also Nagpur) | Wikipedia contributors, Place names in India, 2026 (one source) |
+| Kil | Tamil (kil, east, lower) | Kil | first | Kil-Sembinadu; Kil-kurru (Pandya district divisions) | Epigraphia Indica, vol. 25, Pandya inscription notes, 1939-40 (one source) |
+| Mel | Tamil (mel, west, upper) | Mel | first | Mel-kurru; Melangadi | Epigraphia Indica, vol. 25, 1939-40; Wikipedia contributors, Place names in India (Melangadi), 2026 |
+| Vada | Tamil (vada, north) | Vada | first | Vada-Kalavalinadu; Vadatalai-Sembinadu | Epigraphia Indica, vol. 25, 1939-40 (one source) |
+| Singha | Sinhala (sinha, lion) | Singha | first | Singhapitiya; Sigiriya (from singha giri) | Wikipedia contributors, Sri Lankan place name etymology, 2026 (one source) |
+| Am | Hindi (am, mango) | Am | first | Amgava; Amraiya (also Amakhol, Amuwari) | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Bel | Hindi (bel, wood-apple tree) | Bel | first | Belgaon; Beltari | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Pipar | Hindi (pipar, sacred fig) | Pipar | first | Piparia; Piparod | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Jam | Hindi (jamun, black plum) | Jam | first | Jamunia; Jampani | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Char | Hindi (char, a fruit tree) | Char | first | Charguyan; Charkheda | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Bagh | Hindi (bagh, tiger) | Bagh | first | Bagholi; Baghpur (also Baghdabri) | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Bhains | Hindi (bhains, buffalo) | Bhains | first | Bhainswahi; Bhainsdehi | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Hathi | Hindi (hathi, elephant) | Hathi | first | Hathigadh; Hathisara | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Panch | Hindi (panch, five) | Panch | first | Panchdhara; Panchgarh | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source; Panchgarh in a toponymy table shown in search) |
+| Tumri | Gondi (tumri, tendu tree) | Tumri | first | Tumri; Tumribahar | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Dhan | Hindi (dhan, paddy) | Dhan | first | Dhanras; Dhanora | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Rani | Hindi (rani, queen, a title not a person) | Rani | first | Ranisagar; Ranigaon | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Raja | Hindi (raja, king, a title not a person) | Raja | first | Rajadih; Rajadhar | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Kotta | Malayalam (kotta, fort) | Kotta | first | Kottayam; Kottakkal | Wikipedia contributors, Place names in India (Kottakkal), 2026; Better India feature on Kerala town names (Kottayam from kotta and akam), shown in search, year not shown |
+| Lal | Hindi (lal, red; also prince) | Lal | first | Lalpur; Lalmati | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Ane | Kannada (ane, elephant) | Ane | first | Anegundi; Anekal | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| Kanaka | Kannada and Sanskrit (kanaka, gold) | Kanaka | first | Kanakapura; Kanakanapalya | Siddeshwar, Toponymy across Karnataka, 2017; Place names in India (Kanakapura) |
+| Periya | Tamil (periya, big) | Periya | first | Periya Negamam; Periya Puliyampatti (also Peria Mangodu) | Tamil Nadu panchayat list and Census of India 1921 village statement, Aruppukottai, shown in search; Tamil Nadu fisheries notification shown in search |
+| Madhu | Sanskrit and Indic (madhu, honey, sweet) | Madhu | first | Madhugiri; Madhubani (also Madhupatna) | Siddeshwar, Toponymy across Karnataka, 2017 (Madhugiri); Wikipedia contributors, Madhubani, 2026, and Odia place-name list (Madhupatna), shown in search |
+| Rai | Hindi and Punjabi (rai, chief, a title not a person) | Rai | first | Raikot; Raipur (also Naya Raipur) | Dawn, What is in a name? (Punjab place names: Raikot), year not shown, shown in search; Raipur in the Naya Raipur search result |
+| Son | Hindi and Odia (son, gold, from Sanskrit suvarna) | Son | first | Sonipat; Sonepur | Sonipat district government page (Sonpat, gold place), shown in search; Jatland, Sonepur (ancient Suvarnapura), shown in search |
+| Shanti | Sanskrit and Bengali (shanti, peace) | Shanti | first | Shantipur; Santiniketan | Monier-Williams, Sanskrit-English Dictionary, 1899, entry santi-pura, shown in search (wisdomlib); Wikipedia contributors, Santiniketan, 2026, shown in search |
+| Vadakku | Tamil (vadakku, north) | Vadakku | first | Vadakkuppatti; Vadakkupattu (also Vadakku Kuruvikulam, Vadakkupuliampatti) | Census of India 2011 village directory entries shown in search; Tamil Nadu gazette notification (Vadakku Kuruvikulam) shown in search |
+| Thekke | Malayalam (thekke, southern) | Thekke | first | Thekkekara; Thekke Vazhakulam (South Vazhakulam) | Wikipedia contributors, Thekkekara and South Vazhakulam, 2026, shown in search (one source) |
+| Bara | Hindi and Bengali (bara, big; in Baranagar disputed) | Bara | first | Baranagar; Bara Bazar | Wikipedia contributors, Baranagar (bara, big, one of several readings), 2026, shown in search; West Bengal place list (Bara Bazar) shown in search |
+| Thulo | Nepali (thulo, big) | Thulo | first | Thulo Bharkhu; Thulo Shyaphru (also Thulo Bhawar) | Nepal village gazetteer listing (Bamwor, from GeoNames) shown in search (one source; meaning from recall) |
+| Ratna | Sanskrit and Sinhala (ratna, gem) | Ratna | first | Ratnapura; Ratnagiri | Wikipedia contributors, Ratnapura and Ratnagiri, 2026, shown in search; wisdomlib Sanskrit dictionary entries for ratnapura and ratnagiri, shown in search |
+| Puli | Tamil and Malayalam (puli, tiger) | Puli | first | Pulikkal; Pulinkunnu | Wikipedia contributors, Place names in India (Kerala), 2026; Wikipedia contributors, Sri Lankan place name etymology (puli, tiger, a Tamil qualifier), 2026 |
+| Poon | Tamil (poon, flower, fair) | Poon | first | Poonkundram; Poonthurai (also Poonkulam, Poomparai) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Perum | Tamil (perum, big) | Perum | first | Perunkulam; Perumpaalai (also Perumpuliyur) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Sem | Tamil (sem, red) | Sem | first | Sengulam; Semmadu (also Sembodai) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Vella | Tamil (vellai, white) | Vella | first | Vellakkaal; Vellakoil | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened; Wikipedia contributors, Place names in India (Vellakoil), 2026 |
+| Mayil | Tamil (mayil, peacock) | Mayil | first | Mayiladuthurai; Mayiloorani (also Mylapore) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Karun | Tamil (karu, black) | Karun | first | Karunkulam; Karungaali | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Kal | Tamil (kal, stone) | Kal | first | Kalmadu; Kallaavi | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Then | Tamil (then, south) | Then | first | Thenkasi; Thenneri (also Thenkazhani, Thengur) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened; Epigraphia Indica, vol. 25 (Ten-Kalavalinadu), 1939-40, shown in search |
+| Idai | Tamil (idai, middle) | Idai | first | Idaikkadu; Idaichuram (also Idaiyatrangudi) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Pazha | Tamil (pazha, old) | Pazha | first | Pazhavur; Pazhaiyarai | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Siru | Tamil (siru, small) | Siru | first | Sirukudi; Sirrur (also Siruvaayil) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Nedu | Tamil (nedu, long, tall) | Nedu | first | Nedungalam; Needur | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+
+## SOUTH_ASIAN_PLACE_ENDINGS (row pool, nameFormPoolsSouthAsian.js)
+
+Whole: 30 today and 90 new, 120. The pool's endings are the culture's town endings as they stand, so every row below is this file's settlementSuffixes row, copied whole. Overlap: all 90 are this file's namingData rows by the pool's rule; none is in the pool today. Left out of the 109 rows: the Persian loans (abad, ganj, bagh), the halves named for a shrine's god (nath, eshwor, durga), the unglossed (par, wahi, khar, bhata, sandra, god, bennur, gunta), and worn or doubled forms (mai, dara, vadra, kallu, olu).
+
+Today (30): kheta, puram, giri, nagara, pura, thal, ghatta, kund, pat, kuta, kataka, kudi, palli, vataka, vati, mala, varam, valli, kota, bari, hatta, samudra, nand, mangalam, pattana, agam, vasaka, parvata, tala, grama
+
+### SOUTH_ASIAN_PLACE_ENDINGS, NAME POOLS 2 block
+
+| new half | language | plain-letter spelling | first or second | two real places that bear it | sources |
+|---|---|---|---|---|---|
+| garh | Hindi (fort) | garh | second | Ramgarh; Nayagarh (also Chandigarh) | Place names in India; OWSA |
+| halli | Kannada (hamlet, village) | halli | second | Arehalli; Kanchamaranahalli | Place names in India |
+| palle | Telugu (village) | palle | second | Madanapalle; Nadimpalle | Place names in India; OWSA (palli family) |
+| ur | Tamil (village) | ur | second | Karur; Hosur | Place names in India |
+| uru | Kannada (village, town) | uru | second | Bengaluru; Mysuru | Place names in India |
+| patnam | Telugu (port town) | patnam | second | Visakhapatnam; Machilipatnam | Place names in India; OWSA |
+| cherla | Telugu (town) | cherla | second | Macherla; Chengicherla | Place names in India (one source) |
+| gudem | Telugu (village) | gudem | second | Tadepalligudem; Galigudem | Place names in India (one source) |
+| seema | Telugu (region, from Sanskrit sima) | seema | second | Rayalaseema; Konaseema | Place names in India (one source) |
+| vada | Telugu vada, Gujarati vada (quarter, enclosure) | vada | second | Vijayawada; Vemulawada (Gujarat: Delvada) | Place names in India; OWSA (-vada, Sanskrit pataka or vataka) |
+| gaon | Hindi, Marathi, Assamese (village, Sanskrit grama) | gaon | second | Bongaigaon; Jalgaon | Place names in India |
+| para | Assamese and Bengali (quarter, Sanskrit padra) | para | second | Goalpara; Rangapara | Place names in India |
+| padra | Sanskrit, Gujarat inscriptions (roadside village) | padra | second | Vatapadra; Vadapadra | Place names in India; OWSA |
+| vasana | Gujarati (dwelling) | vasana | second | Jetalvasana; Chandavasana | Place names in India; OWSA |
+| wadi | Marathi (hamlet, garden) | wadi | second | Hinjawadi; Sawantwadi | Place names in India |
+| wari | Hindi (orchard, Sanskrit vatika) | wari | second | Siswari; Bharwari | OWSA (one source) |
+| auli | Hindi (hamlet, section) | auli | second | Shamsauli; Dubauli | OWSA (one source) |
+| oli | Marathi | oli | second | Gadchiroli; Hingoli | Place names in India; OWSA (-oli) |
+| vali | Marathi | vali | second | Borivali; Kandivali | Place names in India |
+| ner | Marathi | ner | second | Sangamner; Amalner | Place names in India (one source) |
+| khed | Marathi (village, cf. kheda) | khed | second | Sindkhed; Jamkhed | Place names in India (one source) |
+| tur | Marathi | tur | second | Latur; Jintur | Place names in India (one source) |
+| bhavi | Kannada (well) | bhavi | second | Arabhavi; Thondebhavi | Place names in India (one source) |
+| gud | Kannada (habitation) | gud | second | Nanjangud; Handigud | Place names in India (one source) |
+| keri | Kannada (colony, street) | keri | second | Madikeri; Tallikeri | Place names in India (one source) |
+| pete | Kannada (market town) | pete | second | Hosapete; Chikkupete | Place names in India (one source) |
+| kote | Kannada (fort) | kote | second | Bagalakote; Jangamakote | Place names in India (one source) |
+| cheri | Malayalam and Tamil (street, quarter) | cheri | second | Thalassery; Manjeri (also Puducherry) | Place names in India |
+| nad | Malayalam (country, land) | nad | second | Wayanad; Kuttanad | Place names in India (one source) |
+| kulam | Malayalam and Tamil (pond, tank) | kulam | second | Ernakulam; Kayamkulam | Place names in India |
+| angadi | Malayalam (market street) | angadi | second | Tirurangadi; Melangadi | Place names in India (one source) |
+| kad | Malayalam (forest) | kad | second | Palakkad; Puthukkad | Place names in India (one source) |
+| kunnu | Malayalam (hill) | kunnu | second | Vallikkunnu; Pulinkunnu | Place names in India (one source) |
+| puzha | Malayalam (river) | puzha | second | Alappuzha; Thodupuzha | Place names in India (one source) |
+| kode | Malayalam | kode | second | Kozhikode; Areekode | Place names in India (one source) |
+| kara | Malayalam (bank, shore) | kara | second | Mavelikkara; Edakkara | Place names in India (one source) |
+| kal | Malayalam and Tamil (stone) | kal | second | Kottakkal; Namakkal | Place names in India |
+| patti | Tamil (village) | patti | second | Kovilpatti; Andipatti | Place names in India |
+| madai | Tamil (sluice) | madai | second | Karamadai; Ettimadai | Place names in India (one source) |
+| adam | Tamil (settlement) | adam | second | Palladam; Ukkadam | Place names in India (one source) |
+| pettai | Tamil (market town) | pettai | second | Parangipettai; Udumalpet (pet form) | Place names in India |
+| mura | Bengali, Tripura | mura | second | Teliamura; Sonamura | Place names in India (one source) |
+| chhara | Bengali, Tripura (stream) | chhara | second | Laxmanchhara; Dhanichhara | Place names in India (one source) |
+| mau | Hindi (bank, or mahua tree) | mau | second | Dalmau; Arghatmau | OWSA (one source) |
+| gama | Sinhala (village) | gama | second | Ragama; Weligama | Rodrigo, What's in a name?, 2020; Wikipedia contributors, Sri Lankan place name etymology, 2026 |
+| goda | Sinhala (village, grove) | goda | second | Nugegoda; Dematagoda (also Kiribathgoda) | Rodrigo, What's in a name?, 2020; Devendra, Woodland that became Colombo, 2017 |
+| pitiya | Sinhala (open land) | pitiya | second | Kollupitiya; Bambalapitiya (also Gintupitiya) | Devendra, 2017; Wikipedia contributors, Sri Lankan place name etymology, 2026 |
+| tota | Sinhala (harbour, ferry landing) | tota | second | Hambantota; Bentota (also Gintota) | Devendra, Woodland that became Colombo, 2017; Wikipedia contributors, Sri Lankan place name etymology (tota, port), 2026 |
+| watta | Sinhala (garden) | watta | second | Kitulwatta; Kurunduwatta (also Polwatte) | Devendra, 2017; Wikipedia contributors, Sri Lankan place name etymology (watte), 2026 |
+| wela | Sinhala (field, marsh) | wela | second | Dehiwela; Ibbanwela | Devendra, 2017; Sunday Observer place-name feature shown in search, 2008 |
+| wila | Sinhala (pond, marsh) | wila | second | Weerawila; Marawila (also Gangodawila) | Sunday Observer place-name feature shown in search, 2008 (one source) |
+| mulla | Sinhala (corner) | mulla | second | Meethotamulla; Ketawalamulla | Devendra, 2017; Wikipedia contributors, Sri Lankan place name etymology (mulai, mulla, corner), 2026 |
+| ana | Sinhala (place) | ana | second | Ratmalana; Mirihana | Rodrigo, 2020; Devendra, 2017 |
+| pe | Sinhala (at the foot of a tree) | pe | second | Dompe; Kospe (also Bope, Veralupe) | Rodrigo, What's in a name?, 2020 (one source) |
+| tar | Nepali (high dry field at a confluence) | tar | second | Palungtar; Bhorletar | Nepali place-name feature shown in search (Ekantipur, 2026) (one source) |
+| pokhari | Nepali (pond) | pokhari | second | Khichapokhari; Pokhara (variant) | Wikipedia contributors, Pokhara, 2026, shown in search; Kathmandu Post column on place names, 2020, shown in search |
+| chowk | Nepali and Hindi (square, crossing) | chowk | second | Pulchowk; Mustang Chowk | Wikipedia contributors, List of Nepal placename etymologies, 2026 (one source) |
+| dih | Hindi (village site, waste ground) | dih | second | Markadih; Kekradih | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| sar | Hindi and Punjabi (tank, pool, from sarovar) | sar | second | Kusumsar; Amritsar (also Hathisara) | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931; Dawn, What is in a name? (Punjab place names), shown in search (Amritsar) |
+| pani | Hindi (water) | pani | second | Jampani; Janapani | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| bandh | Hindi (embankment) | bandh | second | Hathbandh; Aunrabandha | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| khapa | Hindi (hamlet) | khapa | second | Kukrikhapa; Kauakhapa | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| wara | Hindi (hamlet, Dravidian loan) | wara | second | Chhindwara; Badwara | OWSA (Chhindwara); Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (Badwara) |
+| wala | Punjabi (hamlet, place of) | wala | second | Gujranwala; Kasan Wala | OWSA; Dawn, What is in a name? (Punjab place names), shown in search |
+| mati | Hindi (soil, earth) | mati | second | Kalimati; Lalmati | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| sagar | Hindi (lake, sea) | sagar | second | Ranisagar; Saugor (Sagar) | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| jhar | Hindi (spring, source) | jhar | second | Champajhar; Domjhar | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| dhara | Hindi (stream) | dhara | second | Panchdhara; Rajadhar (dhar form) | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| mer | Rajasthani (hill, from meru) | mer | second | Ajmer; Barmer | What's in a name? Rajasthan (essay listing pur, mer, ner, gadh, dera, khedo as Rajasthani suffixes), shown in search, year not shown; 1886 note on Merwara place names (meru, hill) shown in search |
+| pada | Odia (quarter, hamlet) | pada | second | Kendrapada; Baripada (also Amalapada) | Place names in India (Odisha), shown in search (one source) |
+| gada | Odia (fort, form of garh) | gada | second | Rayagada; Potagada | Place names in India (Odisha: gada) (one source) |
+| danga | Bengali (high dry land) | danga | second | Lakshmidanga; Sabu Danga | West Bengal village lists shown in search (one source; meaning from recall) |
+| goth | Sindhi (village) | goth | second | Pir Jo Goth; Akbar Shah Jo Goth | Wikipedia contributors, Goth (village), 2026, shown in search; Wikipedia contributors, Pir Jo Goth, 2026, shown in search |
+| pakkam | Tamil (coastal township) | pakkam | second | Madipakkam; Tamaraipakkam | Place names in India (pakkam, port town; Madipakkam); Wikipedia contributors, Pakkam (Tamaraipakkam), 2026; Sriram V, on the etymology of Chennai place names, shown in search, 2015 |
+| konda | Telugu and Kannada (hill, hill fort) | konda | second | Penukonda; Golconda (also Palkonda, Devara Konda) | Siddeshwar, Toponymy across Karnataka, 2017; Wikipedia contributors, Palkonda Hills and Devara Konda, 2026, shown in search |
+| kere | Kannada (lake, tank) | kere | second | Arasikere; Tarikere (gere form: Davanagere) | Siddeshwar, Toponymy across Karnataka, 2017; Asianet Newsable feature on Karnataka place names shown in search |
+| kolla | Kannada (rock cleft with a shrine) | kolla | second | Siddana Kolla; Shabari Kolla | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| kadu | Kannada and Tamil (forest) | kadu | second | Talakadu; Yercaud | Siddeshwar, Toponymy across Karnataka, 2017; Place names in India (Yercaud, kaadu) |
+| hatti | Kannada (hamlet) | hatti | second | Shirahatti; Hullollihatti | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| palya | Kannada (hamlet) | palya | second | Gummanayakanapalya; Kanakanapalya | Siddeshwar, Toponymy across Karnataka, 2017; Place names in India (Karnataka: palaya) |
+| koppa | Kannada (hamlet) | koppa | second | Shuntikoppa; Shiralkoppa (also Koppa) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gudda | Kannada (hill) | gudda | second | Kappathgudda; Bachingudda | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| betta | Kannada (hill) | betta | second | Chamundi Betta; Anjanadri Betta | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gund | Kannada (town beside hills) | gund | second | Navalgund; Naragund (also Hunagund) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gatti | Kannada (meeting platform, trading post) | gatti | second | Yeragatti; Kurubagatti (katti form: Hunashikatti) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| guppe | Kannada (heap, pile) | guppe | second | Bidaraguppe; Vandaraguppe | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gundi | Kannada (pit, hollow) | gundi | second | Anegundi; Kemmanagundi (kundi form: Lakkundi) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| hole | Kannada (river, stream) | hole | second | Aihole; Yennehole (also Nagarahole) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| hal | Kannada (ruins) | hal | second | Budihal; Kanginhal (also Pashupatihal) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gadde | Kannada (wet field, remote hamlet) | gadde | second | Mandagadde; Naradagadde | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+
 ## Sources opened
 
+- Stein, M. A., trans., Kalhana's Rajatarangini: A Chronicle of the Kings of Kashmir, vol. 2 (notes, geographical memoir, index), 1900, the index read A to Z for persons (an archive scan; some readings corrected from the scan's errors by the index's other entries).
+- Tawney, C. H., trans., Penzer, N. M., ed., The Ocean of Story, being Somadeva's Katha Sarit Sagara, vol. 10 (index to the whole work), 1928, read for the names of men and women of the tales.
 - Wikipedia contributors, Place names in India (online encyclopaedia article, with state tables; cites Southworth, Linguistic Archaeology of South Asia, 2005, and Sankalia, Studies in the Historical and Cultural Geography and Ethnography of Gujarat, 1949), read 2026.
 - Wikipedia contributors, Oikonyms in West and South Asia (online encyclopaedia article), read 2026.
 - Wikipedia contributors, Category: Marathi-, Bengali-, Telugu- (A to P page), Gujarati-, Punjabi-, Kannada-, Malayalam- and Nepali-language surnames, and Category: Surnames of Indian origin (A to G and G to M pages), read 2026.
