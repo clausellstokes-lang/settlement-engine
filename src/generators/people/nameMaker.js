@@ -574,7 +574,7 @@ function mesoamericanName(row, input, standing) {
  * the sovereign a title of reign before the name ("al-Malika" for a woman), never a pair of history; a fifth of the high men a
  * court's honorific before the name; the lord's servants six in ten the house served (the first house the town holds). A woman's
  * name of belonging ends "-iyya". NO ONE NAME ALONE. A veiled card bears no own trade, no house and no honorific. A form a card
- * may not bear gives its weight to the everyday forms, in proportion.
+ * may not bear gives its weight to the everyday forms, in proportion; the own trade's goes whole to the father's.
  * @param {NameFormRow} row @param {NameInput} input @param {string} standing @param {string} tier
  * @param {Readonly<Record<string, NameFormRow>>} rows
  * @returns {{ name: string, form: string }}
@@ -594,7 +594,8 @@ function arabicName(row, input, standing, tier, rows) {
     const keys = everyday.filter((k) => weights[k]); const sum = keys.reduce((a, k) => a + weights[k], 0);
     for (const k of keys) weights[k] += (w * weights[k]) / sum;
   };
-  if (!p.tradeOf[title] || input.veiled) drop('tradeOwn');
+  // the own trade's form where the card has none to bear: its weight is the father's, whole (the chair's ruling of 21:2x UTC on 2026-12-21)
+  if (weights.tradeOwn && (!p.tradeOf[title] || input.veiled)) { weights.father = (weights.father || 0) + weights.tradeOwn; delete weights.tradeOwn; }
   if (female || input.veiled) drop('honorific');
   if (input.veiled) drop('house');
   if (!served) drop('client');
