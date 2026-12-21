@@ -1507,6 +1507,15 @@ export default defineConfig({
           // add an EAGER store/domain/first-paint-UI static import of a module
           // that lands in this chunk — import from kernel/engine-core/data (or
           // extract a leaf) instead. @enforced-by vendorPdfLazy.test.js.
+          // BOOT 2 (STOP 3, the chair's ruling of 14:44 UTC on 2026-12-21): THE FIX-B2 METHOD, MEASURED AGAIN. Each module
+          // below rode this chunk with a consumer OUTSIDE it (a static or dynamic importer in another chunk) and imports
+          // nothing that lands in it (measured on the emitted graph at 7b549d09), so it is pinned to a small lazy chunk of
+          // its own and no edge back into the engine can form. The list and its measure: the lane's STATE, (d).
+          // MUST stay before the /src/generators/ rule.
+          {
+            const leaf = /\/src\/(?:generators\/(?:economy\/(?:incomeLineSiblings|finishedGoodsDemand|nativeEconomicInputs)|people\/(?:poolMap|dealingLinesOfTown)|services\/institutionServices|stressNarrative|generationContext|pipeline|demandProfile|recordBatteryFindings|institutionToggleReader|tradeCommodity|threatDefensePolicy)|lib\/proseSeams|domain\/supply\/depositWithholding)\.js$/.exec(id);
+            if (leaf) return `engine-leaf-${id.slice(id.lastIndexOf('/') + 1, -3)}`;
+          }
           if (id.includes('/src/generators/'))
             return 'engine';
 
