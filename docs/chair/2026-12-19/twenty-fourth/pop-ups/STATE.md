@@ -138,9 +138,22 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
   lookPanelsSession, editModeVerbsInTheBox, launchPillHostWrap.walker, boxedPanels.base.json, dialogExit floor (19 to 18 if
   the dialog count moves; PurchaseModal no longer counts since $1), e2e/flow-d-export. Pictures owed at 390: the pricing
   page a press now leads to, and one refusal place (credits short), old and new.
-- THE CLOSING COUNT (the chair's order of 15:50 UTC): a read-only census was begun at `6c28d2ef`; its table is below if it
-  landed before this seat closed, else owed.
-- RESUME PLAN (POP-UPS 9): (0) NEXT IS UNIT (e) as listed above, then the closing count; (d) is WHOLE and pushed.
+- THE CLOSING COUNT at `6c28d2ef` (the chair's order of 15:50 UTC; read only; default build, live openers): DIALOGS, SCRIMS,
+  MODALS LIVE: 1, the sign-in (`AuthModal.jsx:109`, opened by the header's "Sign in", /signin, /register, /reset-password).
+  PurchaseModal counted live through its openers until (e) lands. STAFF ONLY: `edit/CardEditorDialog.jsx` (BottomSheet :514,
+  PortablePopup :526; EditModeShell, staff and premium); `admin/AdminTwoKeyDialog.jsx:66`, `admin/AdminDirectMessageDialog.jsx:93`,
+  the TextInputDialogs in `admin/AdminUsersPanel.jsx:251` and `admin/SupportQueuePanel.jsx:164`. DARK (no live opener):
+  SurveyorTextIntentShell, SimulationDrawer, DossierLadderModal, SettlementWorkbench (unless a visitor sets the
+  settlementWorkbench flag by address), SuccessorPrompt, ChroniclePanel, StaleNarrativeModal, UndoHistoryPanel and every map
+  dialog, TableView, SessionMode, BottomSheet via GalleryFilterShell, DossierAiConfirms, ExportUnlockDialog, the canonize and
+  revert ConfirmDialogs, NextActionRail, PhaseBadge's verbs, TownPowersPage's ConfirmDialog (POWERS_PAGE_OPEN false),
+  CommandPalette, InfoPill, the retro-claim toast. NameColumns and new/serviceComponents draw none. FOR THE CHAIR'S RULING,
+  LIVE DROPDOWN LAYERS THAT ARE NOT DIALOGS: the account menu (`AccountMenu.jsx:442`, signed in), the Compendium search list
+  (`compendium/CompendiumGlobalSearch.jsx:150`), the dossier's phone "Actions" menu (`organic/DossierRail.jsx:518`), the
+  gallery's Report form (`gallery/GalleryComments.jsx:64`, signed in) and @-mention list (`gallery/GalleryCommentLine.jsx:79`);
+  paid or staff: `settlements/SettlementCard.jsx:644`, `settlements/BulkActionBar.jsx:110`; staff: `settlements/CampaignFolder.jsx:292`.
+- POP-UPS 9 CLOSES AT ITS LINE (16:20 UTC). RESUME PLAN (POP-UPS 9): (0) NEXT IS UNIT (e) as listed above (nothing begun in
+  code); the closing count is written above; (d) is WHOLE and pushed.
   (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
   (3) $2, $1 AND $5 BUILT (held); THE ORDER'S LIST IS DONE. Nothing is left to build. If the chair rules on the held
   pieces (P1, the re-aim's triggersIn line, $2, $1, $5), follow its word. A roll or account the local seam lacks: a
