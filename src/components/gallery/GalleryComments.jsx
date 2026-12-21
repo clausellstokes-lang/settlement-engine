@@ -405,7 +405,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         {headed && (
           <p className="gv-comment__pinned">
             <span>Pinned</span>
-            {place === 'head' && <span className="gv-comment__answering">{`Reply to ${comment.answeringLabel || 'A DM'}`}</span>}
+            {/* MAKERS 1 (d): a posted reply's head, the replied-to person's served public name alone one link (the chair's ruling) */}
+            {place === 'head' && <span className="gv-comment__answering">Reply to <MakerLink name={comment.answeringLabel || 'A DM'} /></span>}
           </p>
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
