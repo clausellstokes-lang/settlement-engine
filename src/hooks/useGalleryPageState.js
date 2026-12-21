@@ -23,8 +23,8 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 // an error. While both share doors are closed, that state's own line stands for it.
 export const NOT_AVAILABLE = 'This settlement is not available.';
 // (56): the page's title on every road on which a settlement does not open (the chair's order of 12:38 UTC on 2026-12-16)
-export const NOT_OPEN_TITLE = 'This settlement isn\u2019t available.';
-export const SHARE_LINK_NOT_AVAILABLE = 'This link is not available. Shared maps and campaigns are under development.';
+export const NOT_OPEN_TITLE = 'This settlement is unavailable';
+export const SHARE_LINK_NOT_AVAILABLE = 'This link is unavailable. Shared maps and campaigns are under development.';
 /** The longest a settlement's open is waited for before it is the same as any other that does not open. */
 export const OPEN_WAIT_MS = 20000;
 const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE);
@@ -474,7 +474,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, netVotes: result.netVotes, voteState: { netVotes: result.netVotes, voted: result.voted } }
         : current);
     } catch (err) {
-      setActionError(err?.message || 'Your like could not be saved.');
+      setActionError('Your like could not be saved.');
     } finally {
       setVoteBusyId(null);
     }
@@ -484,7 +484,7 @@ export function useGalleryPageState(routeSlug = null) {
   // patch the list tile AND the open dossier from the returned full state).
   const reactOn = useCallback(async (item, reactionKey) => {
     if (!auth?.user) {
-      setActionError('Sign in to react to public settlements.');
+      setActionError('Sign in to react.');
       setActionNotice(null);
       return;
     }
@@ -499,7 +499,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, reactionState: result }
         : current);
     } catch (err) {
-      setActionError(err?.message || 'Reaction could not be saved.');
+      setActionError('Reaction could not be saved.');
     } finally {
       setReactionBusyKey(null);
     }
@@ -507,7 +507,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const reportOn = useCallback(async (item, reason = 'other', body = '') => {
     if (!auth?.user) {
-      setActionError('Sign in to report public settlements.');
+      setActionError('Sign in to report.');
       setActionNotice(null);
       return false;
     }
@@ -520,7 +520,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice('Report sent.');
       return true;
     } catch (err) {
-      setActionError(err?.message || 'Report could not be sent.');
+      setActionError('Report could not be sent.');
       return false;
     } finally {
       setReportBusyId(null);

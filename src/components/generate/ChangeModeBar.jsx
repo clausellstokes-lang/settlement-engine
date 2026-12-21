@@ -43,7 +43,7 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Back to Forge"
+        aria-label="Forge, back to Forge"
         style={{ padding: 0, color: INK, fontWeight: 600 }}
       >
         Forge

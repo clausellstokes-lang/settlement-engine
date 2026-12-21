@@ -171,7 +171,7 @@ test.describe('Tier 3.7 Flow E — post-checkout entitlement reconciliation', ()
 
     // Persistent terminal notice; never a green success. (Curly apostrophe in
     // the copy → match the apostrophe loosely.)
-    await expect(page.getByText(/This purchase could not be confirmed\. If you were charged, send your Stripe receipt through “Feedback & support”\./)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/This purchase could not be confirmed\. If you were charged, send your Stripe receipt through Support\./)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(CREDITS_SUCCESS)).toHaveCount(0);
     // It's dismissible (persistent amber banner carries a Dismiss control).
     await expect(page.getByRole('button', { name: /Dismiss/i })).toBeVisible();

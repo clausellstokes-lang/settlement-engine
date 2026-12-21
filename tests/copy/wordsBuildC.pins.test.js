@@ -31,8 +31,8 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/components/pageFailedCopy.js', '<h2>Render Error</h2>', "heading: 'This page could not be shown',"],
   ['RULED-9', 'RT3', 'src/components/pageFailedCopy.js', 'Reload the page to try again.', null],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'What is not saved yet is kept only\n        while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
-  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving your changes…'"],
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Unsaved work stays only while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
+  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving changes…'"],
   ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
   ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],
   ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'They are applied locally but may not persist', "'Some changes could not be saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
@@ -47,7 +47,9 @@ export const ROWS = [
   ['RULED-7', 'N8', 'src/components/settlements/DestroySettlementControl.jsx', 'The dossier stays in your library', '{expected} stays in your Library, marked destroyed.'],
   ['RULED-7', 'H1', 'src/components/SettlementsPanel.jsx', 'Reopen a town or export a dossier for the table.', null],
   ['RULED-7', 'H3', 'src/components/settlements/SaveQuotaMeter.jsx', '>· at cap</strong>', '` saved settlement${left === 1 ? \'\' : \'s\'} on ${plan}.`'],
-  ['RULED-7', 'T2', 'src/components/library/LibraryToolbar.jsx', '+ NPCs + powers…', ', NPCs and powers'],
+  // RE-AIMED (JOIN 23, the chair; the approved row of the Library's search field): the field reads "Search this Library: {example}";
+  // the ruled words of before, ", NPCs and powers", are held absent.
+  ['RULED-7', 'T2', 'src/components/library/LibraryToolbar.jsx', ', NPCs and powers', 'Search this Library: ${example}'],
   // ^ re-aimed by FIXES 8 (L): the Library's field now says "Search your N settlements, NPCs and powers, e.g. <name>",
   ['RULED-7', 'T5', 'src/components/library/LibraryToolbar.jsx', "label: 'Tier'", "tier:   { label: 'Size',"],
   ['RULED-7', 'T11', 'src/components/library/LibraryToolbar.jsx', '` · ${activeFilterCount} filter', '`, ${activeFilterCount} filter'],
@@ -57,7 +59,9 @@ export const ROWS = [
   ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
-  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', '>No campaigns yet</div>', '>No campaigns. Make one with New campaign.</div>'],
+  // RE-AIMED (JOIN 23, the chair; the approved row of the bulk bar's campaign menu with none): the line's new words stand,
+  // the ruled words of before are held absent.
+  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with New campaign.</div>'],
   ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'That export could not be created. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="the full record, for the DM"'],
@@ -241,11 +245,11 @@ export const ROWS = [
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
   ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
-  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Payment received; the purchase is not confirmed yet. Reload later'], // STRICT J 1, the chair's ruling of 05:36 UTC
+  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Payment received, not yet confirmed. Reload later'], // STRICT J 1, the chair's ruling of 05:36 UTC
   ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
   ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The admin panel is open to the team only.',"], // STRICT J 1, row 88
   ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Go to a page, a settlement or an NPC',"], // STRICT J 1, row 56
-  ['PLAIN-REST-1', '9058', 'src/copy/en.js', "placeholder:  'Jump to a page, a settlement, or a figure…'", "placeholder:  'Go to a page, a settlement or an NPC, e.g. Gallery',"], // STRICT J 1, row 57
+  ['PLAIN-REST-1', '9058', 'src/copy/en.js', "placeholder:  'Jump to a page, a settlement, or a figure…'", "placeholder:  'Search this site: Gallery',"], // STRICT J 1, row 57
   ['PLAIN-REST-1', '9062', 'src/copy/en.js', 'Nothing by that name in this realm.', "emptyNoMatch: 'No page, settlement or NPC by that name.',"],
   ['PLAIN-REST-1', '9146', 'src/copy/en.js', 'Save it. Come back tomorrow.', "headline: 'Saved to your Library.',"],
   ['PLAIN-REST-1', '9147', 'src/copy/en.js', 'plenty for a campaign’s first arc', "body:     'Free tier holds 3 saves.',"],

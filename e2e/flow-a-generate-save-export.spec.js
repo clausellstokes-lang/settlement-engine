@@ -24,7 +24,7 @@ import { test, expect } from '@playwright/test';
 // doesn't mount on the test environment we want to fail loudly so the
 // regression surfaces.
 async function waitForHero(page) {
-  await page.waitForSelector('[aria-label="Make a settlement"]', { timeout: 10_000 });
+  await page.waitForSelector('[aria-label="Forge a settlement"]', { timeout: 10_000 });
 }
 
 async function waitForDossier(page) {
@@ -90,7 +90,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('homepage renders the HomeHero with eyebrow / title / subtitle', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await expect(hero).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toContainText(/Forge a settlement|The town is simulated/i);
@@ -105,7 +105,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   // the three cases of the one Town size button become these two.
   test('a signed-out visitor sees no size and no "Forge a town"', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
     // anchored: the hero's heading is proven visible above, so these absences are real.
     await expect(hero.locator('button[data-settlement-size]')).toHaveCount(0);
@@ -114,7 +114,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('the title is the forge: the heading holds the one gold button, "Forge a settlement"', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     const title = hero.getByRole('heading', { level: 1 }).getByRole('button', { name: 'Forge a settlement', exact: true });
     await expect(title).toBeVisible();
     await expect(title).toHaveClass(/sf-blot/);
@@ -123,7 +123,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('"Begin a settlement" button is enabled before generation', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     const begin = primaryHeroCta(hero);
     await expect(begin).toBeVisible();
     await expect(begin).toBeEnabled();
@@ -131,7 +131,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('generation produces a dossier with name + tier + population', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await primaryHeroCta(hero).click();
 
     await waitForDossier(page);
@@ -141,7 +141,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('anon counter is bumped in localStorage after a generation', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
 
@@ -158,7 +158,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   // RE-AIMED BY POP-UPS 2 (the owner's word of 19:48 UTC on 2026-12-20; the chair's M-ACT (2)): "How it was made" leaves every page.
   test('after generation no "How it was made" is drawn', async ({ page }) => {
     await waitForHero(page);
-    await primaryHeroCta(page.getByLabel('Make a settlement')).click();
+    await primaryHeroCta(page.getByLabel('Forge a settlement')).click();
     await waitForDossier(page);
 
     await expect(dossierMeta(page), 'positive control: the dossier stands').toBeVisible();
@@ -167,7 +167,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('after generation no "Start over"; the site bar\'s Forge returns to a fresh state', async ({ page }) => {
     await waitForHero(page);
-    await primaryHeroCta(page.getByLabel('Make a settlement')).click();
+    await primaryHeroCta(page.getByLabel('Forge a settlement')).click();
     await waitForDossier(page);
 
     // RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1)): "Start over" leaves a made
@@ -183,7 +183,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('anonymous user does NOT see the inline Save button (auth-gated)', async ({ page }) => {
     await waitForHero(page);
-    await primaryHeroCta(page.getByLabel('Make a settlement')).click();
+    await primaryHeroCta(page.getByLabel('Forge a settlement')).click();
     await waitForDossier(page);
 
     // The inline `Save` button (title="Save settlement") only renders
@@ -204,7 +204,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('returning to the page preserves generated settlement (state persistence)', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
 
@@ -230,7 +230,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     });
 
     await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
 

@@ -70,7 +70,7 @@ function buildItems(savedSettlements, signedIn) {
   for (const [key, label] of doorClosed(DOOR.REALM) ? [] : LAYER_COMMANDS) {
     out.push({
       id: `layer:${key}`,
-      label: `Toggle ${label} on the map`,
+      label: `Turn ${label} on or off on the map`,
       hint: 'Map lens',
       run: () => { navigate('map'); useStore.getState().toggleLayer?.(key); },
     });
@@ -215,7 +215,7 @@ export default function CommandPalette({ onClose }) {
               roving model the options depend on. `tabIndex={-1}` keeps both: the × is a real
               labelled button for a pointer and for a screen reader, and the keyboard's door
               out of a combobox is Escape, which `useDialogFocusTrap` already answers. */}
-          <DialogClose onClose={onClose} subject="the command palette" tabIndex={-1} />
+          <DialogClose onClose={onClose} tabIndex={-1} />
         </div>
 
         {results.length > 0 ? (

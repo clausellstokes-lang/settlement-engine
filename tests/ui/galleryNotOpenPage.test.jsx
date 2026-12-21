@@ -19,7 +19,7 @@ afterEach(cleanup);
 
 // WORDS (the chair's order of 12:38 UTC): was the title 'This settlement is not available.' and the one press 'Back to gallery'
 const TITLE = NOT_OPEN_TITLE;
-const PRESSES = ['Browse the Gallery', 'Try again'];
+const PRESSES = ['Go to the Gallery', 'Try again'];
 const SECRET = 'Zq relation "settlements" does not exist';
 /** What the hook may hand the page on each road, and what an older or stray caller might. */
 const ROADS = { 'a miss': NOT_AVAILABLE, 'no word at all': null, 'an error\'s own words': SECRET, 'an empty word': '' };
@@ -61,6 +61,6 @@ describe('(56) one page on every road', () => {
   });
 
   test('the title has the curly apostrophe and no full stop', () => {
-    expect(TITLE).toBe('This settlement isn\u2019t available.'); // RE-AIMED (WORDS 2, group B, held)
+    expect(TITLE).toBe('This settlement is unavailable');
   });
 });

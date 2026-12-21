@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react';
 
 import {
-  BODY,
   BORDER,
   CARD,
   CARD_ALT,
@@ -17,7 +16,7 @@ import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import { t } from '../../copy/index.js';
 import { REPORT_REASON_OPTIONS } from './galleryUtils.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 /**
  * `trigger` (GALLERY VISITOR 1): a host that draws the press itself (the Gallery settlement's box draws it as an action line) hands
@@ -61,7 +60,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
         setError(t('errors.reportSendFail'));
       }
     } catch (err) {
-      setError(err?.message || t('errors.reportSendFail'));
+      setError(t('errors.reportSendFail'));
     } finally {
       setBusy(false);
     }
@@ -175,9 +174,6 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                   }}
                 />
               </label>
-              <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>
-                Reports go to the site's team.
-              </div>
               {error && (
                 // The tinted error box becomes a rubric-ruled note (errors as
                 // rubric notes, not washes): oxblood left rule, oxblood text.

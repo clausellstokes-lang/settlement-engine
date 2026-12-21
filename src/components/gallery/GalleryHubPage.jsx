@@ -125,7 +125,7 @@ function GalleryHubContent({ hub }) {
       const result = await toggleGalleryVote(item.id);
       setItems(current => current.map(row => row.id === item.id ? { ...row, netVotes: result.netVotes, voted: result.voted } : row));
     } catch (err) {
-      setNotice(err?.message || t('errors.voteSaveFail'));
+      setNotice(t('errors.voteSaveFail'));
     } finally {
       setVoteBusyId(null);
     }
@@ -157,7 +157,7 @@ function GalleryHubContent({ hub }) {
         <div role="status" aria-live="polite" className={notice ? 'sg-notice' : 'sr-only'}>
           {notice || ''}
         </div>
-        {loading && items.length === 0 && <div className="sg-notice"><p>Opening the settlement archive…</p></div>}
+        {loading && items.length === 0 && <div className="sg-notice"><p>Loading settlements…</p></div>}
         {error && <div className="sg-notice"><p role="alert">{error}</p></div>}
         {!loading && !error && items.length === 0 && (
           <div className="sg-notice"><p>No settlements here yet.</p></div>
@@ -183,7 +183,7 @@ function GalleryHubContent({ hub }) {
           {hasMore && (
             <p className="gx-more">
               <Button variant="secondary" size="md" onClick={() => setPage(p => p + 1)} busy={loading}>
-                {loading ? 'Loading…' : 'Load more'}
+                {loading ? 'Loading settlements…' : 'Load more'}
               </Button>
             </p>
           )}

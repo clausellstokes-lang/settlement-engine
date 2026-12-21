@@ -79,7 +79,7 @@ export const ROUTES = Object.freeze([
   // Map sub-tab. `/map` (and `?view=map`) redirect into `/realm` — see
   // LEGACY_VIEW_ALIASES + App's redirect effect.
   { view: 'realm',                 path: '/realm',                 title: 'Realm',                         nav: { label: 'Realm',      order: 40 } },
-  { view: 'map',                   path: '/map',                   title: 'World Map' },
+  { view: 'map',                   path: '/map',                   title: 'Realm' },
   { view: 'compendium',            path: '/compendium',            title: 'Compendium',                    nav: { label: 'Compendium', order: 50 } },
   // ── THE ABOUT FAMILY (docs/DESIGN_ABOUT_PAGES.md) ─────────────────────────
   // The old single About page (`howto` at /how-to, an accordion of two
@@ -98,9 +98,9 @@ export const ROUTES = Object.freeze([
   // Retired: the pre-split About page. Kept so old links resolve; the redirect
   // effect forwards it (with its ?tab= deep link translated to an anchor).
   { view: 'howto',                 path: '/how-to',                title: 'About' },
-  { view: 'workshop',              path: '/workshop',              title: 'Workshop' },
+  { view: 'workshop',              path: '/workshop',              title: 'Forge a settlement' },
   { view: 'account',               path: '/account',               title: 'Account',                       guard: 'auth' },
-  { view: 'admin',                 path: '/admin',                 title: 'Admin',                         guard: 'elevated' },
+  { view: 'admin',                 path: '/admin',                 title: 'Admin panel',                   guard: 'elevated' },
   { view: 'pricing',               path: '/pricing',               title: 'Pricing' },
   { view: 'gallery',               path: '/gallery',               title: 'Gallery',                       nav: { label: 'Gallery',    order: 60 } },
   // THE FOUNDERS' HALL — thirty numbered chairs, all by invitation, none ever
@@ -128,15 +128,15 @@ export const ROUTES = Object.freeze([
   // Legal / trust pages. Public + indexable (no nav block — they live in the
   // footer, not the top nav; no guard — anyone can read them). Content is
   // derived from the actual product behavior (see components/legal/*).
-  { view: 'terms',                 path: '/terms',                 title: 'Terms of Service' },
-  { view: 'privacy',               path: '/privacy',               title: 'Privacy Policy' },
+  { view: 'terms',                 path: '/terms',                 title: 'Terms of service' },
+  { view: 'privacy',               path: '/privacy',               title: 'Privacy policy' },
   { view: 'refunds',               path: '/refunds',               title: 'Refunds' },
   // RETIRED (the words rulings, RULED-4 1.2): the Portability Covenant and the
   // Contradiction Bounty pages are gone. The paths stay so an old link lands:
   // redirectForView forwards /covenant to the Privacy page (export and deletion)
   // and /bounty to About (its close carries the bounty's one sentence). Each title
   // is its destination's, for the one pre-redirect frame.
-  { view: 'covenant',              path: '/covenant',              title: 'Privacy Policy' },
+  { view: 'covenant',              path: '/covenant',              title: 'Privacy policy' },
   { view: 'bounty',                path: '/bounty',                title: 'About' },
   // V-18 — the DM Screen: an at-the-table DM tool (letter + dossier +
   // ledger + auspice) with a player-safe face. Reads the active settlement/
@@ -170,7 +170,7 @@ export const ROUTES = Object.freeze([
   // Titled as it opens, while the link is checked; the page names "Email confirmed"
   // through lib/seo.js setViewStateTitle once it is (P30).
   { view: 'confirm-email',         path: '/confirm-email',         title: 'Confirm your email',   feedback: false },
-  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
+  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase…', feedback: false },
 ]);
 
 // Param routes — matched after exact paths, IN ORDER. Each declares a matcher

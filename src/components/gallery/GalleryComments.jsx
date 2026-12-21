@@ -52,7 +52,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
     if (busy) return;
     setBusy(true); setErr(null);
     try { await onReport(comment.id, reason, body); setReporting(false); setBody(''); }
-    catch (e2) { setErr(e2?.message || 'The report was not sent. Try again.'); }
+    catch (e2) { setErr('Report could not be sent.'); }
     finally { setBusy(false); }
   };
 
@@ -179,7 +179,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         ingest(rows, false);
       })
       .catch((err) => {
-        if (!cancelled) setLoadError(err?.message || 'Comments did not load. Try again.');
+        if (!cancelled) setLoadError('Comments could not be loaded.');
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -206,7 +206,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       const { replies } = await fetchGalleryCommentReplies(threadId, last ? { createdAt: last.createdAt, id: last.id } : null);
       setThreads((prev) => ({ ...prev, [threadId]: byId([...(prev[threadId] || []), ...replies]) }));
     } catch (err) {
-      setError(err?.message || 'Comments did not load. Try again.');
+      setError('Comments could not be loaded.');
     }
   };
 
@@ -248,7 +248,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'The comment was not posted. Try again.');
+      setError('Comment could not be posted.');
     } finally {
       setBusy(false);
     }
@@ -277,7 +277,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await reloadThread(threadId);
     } catch (err) {
-      setError(err?.message || 'The comment was not posted. Try again.');
+      setError('Comment could not be posted.');
     } finally {
       setBusy(false);
     }
@@ -292,7 +292,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d - 1);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'The comment was not deleted. Try again.');
+      setError('Comment could not be deleted.');
     } finally {
       setBusy(false);
     }
@@ -306,7 +306,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || (on ? 'The comment was not pinned. Try again.' : 'The comment was not unpinned. Try again.'));
+      setError(on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.');
     } finally {
       setBusy(false);
     }
@@ -334,11 +334,11 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     setVoteBusy(commentId);
     try {
       const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
-      if (vErr) throw new Error(vErr.message || 'Your like was not saved. Try again.');
+      if (vErr) throw new Error(vErr.message || 'Your like could not be saved.');
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch (err) {
-      setError(err?.message || 'Your like was not saved. Try again.');
+      setError('Your like could not be saved.');
     } finally {
       setVoteBusy(null);
     }
@@ -361,7 +361,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     const { error: rErr } = await supabase.rpc('report_gallery_comment', {
       target_comment_id: commentId, report_reason: reason, report_body: body,
     });
-    if (rErr) throw new Error(rErr.message || 'The report was not sent. Try again.');
+    if (rErr) throw new Error(rErr.message || 'Report could not be sent.');
   }, []);
 
   const replyLine = (key) => (replyOpen?.key === key ? (
@@ -381,7 +381,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       return (
         <article aria-label="Removed comment">
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
-            Removed by moderation.
+            This comment was removed by moderation.
           </p>
         </article>
       );
@@ -402,7 +402,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
             {comment.authorLabel}
           </span>
-          {comment.isMaker && <span className="gv-comment__maker">MAKER</span>}
+          {comment.isMaker && <span className="gv-comment__maker">Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
               chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
           <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
@@ -427,7 +427,9 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         {comment.canDelete && confirmingId === comment.id && (
           <DeleteConfirmation
             entityName="this comment"
-            details="This removes the comment for every reader. It cannot be undone."
+            quoted={false}
+            confirmLabel="Delete comment"
+            details="This permanently removes the comment from the public discussion."
             onConfirm={() => remove(comment.id)}
             onCancel={() => setConfirmingId(null)}
           />
@@ -465,7 +467,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
               {busy ? 'Posting…' : 'Post comment'}
             </Button>
             <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
-              {`${commentText.length.toLocaleString('en-GB')} / 2,000`}
+              {commentText.length}/2000
             </span>
           </div>
         </div>

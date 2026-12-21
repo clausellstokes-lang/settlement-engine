@@ -163,8 +163,8 @@ describe('Feedback & support — the pop-up the order was raised about', () => {
   it('has a visible, labelled EXIT — the defect the owner reported', () => {
     render(<FeedbackWidget />);
     openPanel();
-    expect(screen.getByRole('dialog', { name: 'Feedback & support' })).toBeTruthy();
-    const exit = screen.getByRole('button', { name: 'Close feedback' });
+    expect(screen.getByRole('dialog', { name: 'Support' })).toBeTruthy();
+    const exit = screen.getByRole('button', { name: 'Close' });
     expect(exit.tagName).toBe('BUTTON');
     // The word is there for a screen-reader user, and the visible word for everyone else (LOOK PANELS 2: it was the ×;
     // the visible word is the one the spoken name begins with).
@@ -174,7 +174,7 @@ describe('Feedback & support — the pop-up the order was raised about', () => {
   it('the exit closes the panel', () => {
     const { container } = render(<FeedbackWidget />);
     openPanel();
-    fireEvent.click(screen.getByRole('button', { name: 'Close feedback' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(container.firstChild).toBeNull();
   });
 

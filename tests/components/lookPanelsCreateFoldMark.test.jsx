@@ -68,7 +68,7 @@ describe('Create\'s category heads: the site\'s pair, folded up and open down', 
 
   test('every house head under Available Services: folded shows the up-pointing mark, open the down-pointing one', () => {
     const body = foldBody(draw(), 'services');
-    const heads = () => [...body.querySelectorAll('button[aria-expanded][aria-label$=" services, expand"], button[aria-expanded][aria-label$=" services, collapse"]')];
+    const heads = () => [...body.querySelectorAll('button[aria-expanded][aria-label$=" services"]')];
     expect(heads().length, 'every house a head').toBeGreaterThan(3);
     for (const h of heads()) {
       expect(h.getAttribute('aria-expanded'), h.textContent).toBe('false');

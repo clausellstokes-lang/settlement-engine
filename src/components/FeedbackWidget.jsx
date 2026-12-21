@@ -131,7 +131,7 @@ export default function FeedbackWidget({ visible = true }) {
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="Feedback & support"
+      aria-label="Support"
       tabIndex={-1}
       className="paper-pop" data-paper-pop="feedback"
       style={{
@@ -147,7 +147,7 @@ export default function FeedbackWidget({ visible = true }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.sm }}>
         {/* THE FLOORS (FIXES 1, row i-36; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
         <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: INK }}>
-          Feedback &amp; support
+          Support
         </span>
         {/* ⭐ THE EXIT (owner order, ODQ §934.31). This was a ghost icon-only Button at
             `size="sm"` — a 24px box with no chrome, which the owner opened the panel and
@@ -156,7 +156,7 @@ export default function FeedbackWidget({ visible = true }) {
             target on a phone. Escape and focus restoration arrive with it (the hook
             above) — a close button that worked while Escape did not would be half a
             door. */}
-        <DialogClose onClose={handleClose} subject="feedback" />
+        <DialogClose onClose={handleClose} />
       </div>
 
       {sent ? (
@@ -212,7 +212,7 @@ export default function FeedbackWidget({ visible = true }) {
 
           {generationRef && (
             <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
-              This note includes a reference to the settlement you are viewing, so we can find it.
+              Sent with a reference to the settlement you are viewing.
             </div>
           )}
 

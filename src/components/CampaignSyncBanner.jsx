@@ -43,7 +43,7 @@ export default function CampaignSyncBanner() {
   const message = loadError?.message || error
     || (danger
       ? 'Some changes could not be saved to your account.'
-      : 'Saving your changes…');
+      : 'Saving changes…');
   const retry = () => {
     const work = [];
     try {

@@ -233,7 +233,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
       {/* Institution groups */}
       <div>
         {Object.keys(filtered).length === 0 && search
-          ? <div className="cr-goods-none">No services match "{search}"</div>
+          ? <div className="cr-goods-none">No services match “{search}”</div>
           : Object.entries(filtered).sort(([a],[b]) => a.localeCompare(b)).map(([svcKey, {catalogNames, services}]) => {
               // SITE-PAGE CREATE S, cure (d): a house drawn under a text holds a match, so one that stood open stays open
               // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
@@ -249,7 +249,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
                       lists' heads (the shared Button, drawn by the style it is handed, as the strip's chips are); open
                       or shut told by its mark and aria-expanded, never by a ground. */}
                   <Button variant="ghost" fullWidth style={GROUP_HEAD}
-                    aria-expanded={isOpen} aria-label={`${catName} services, ${isOpen ? 'collapse' : 'expand'}`}
+                    aria-expanded={isOpen} aria-label={`${catName} services`}
                     onClick={()=>(search ? setHandOpen(h=>({...h,[svcKey]:!isOpen})) : setExpanded(e=>({...e,[svcKey]:!e[svcKey]})))}>
                     <span className="cr-goods-title">
                         <span className="cr-group-name">{catName}</span>

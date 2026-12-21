@@ -144,12 +144,12 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     expect(renderedLine(container)).toBe('No account needed: 1 town a day, kept in this browser.');
   });
 
-  it('the note: "Sign in" is a link inside "Sign in to choose any size." and opens the sign-in pop-up', () => {
+  it('the note: "sign in" is a link inside "To choose any size, sign in." and opens the sign-in pop-up', () => {
     storeState.auth = { tier: 'anon', displayName: null };
     const onSignIn = vi.fn();
     render(<HomeHero onSignIn={onSignIn} onNavigate={() => {}} />);
-    const link = screen.getByRole('link', { name: 'Sign in' });
-    expect(link.closest('p').textContent).toBe('Sign in to choose any size.');
+    const link = screen.getByRole('link', { name: 'sign in' });
+    expect(link.closest('p').textContent).toBe('To choose any size, sign in.');
     expect(link.getAttribute('href')).toBe('/signin');
     fireEvent.click(link, { button: 0 });
     expect(onSignIn).toHaveBeenCalledTimes(1);
@@ -178,16 +178,16 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     // ⚠ THE CLAUSE GREW A THIRD PART (the owner, §934.34): pre-generation configuration
     // is a sign-in unlock too, so the sentence is composed from THREE facts rather than
     // two. This arm reads the composition, not a copy of the words.
-    expect(signInUnlocksClause(), 'the clause lost the customize promise').toContain('to customize');
-    expect(text).toContain(`Sign in to unlock ${signInUnlocksClause()}.`);
+    expect(signInUnlocksClause(), 'the clause lost the customize promise').toContain('make your own choices');
+    expect(text).toContain(`To ${signInUnlocksClause()}, sign in.`);
     // the chair's words of 10:18 UTC (unit (27)): no "(free)", no price sentence here, the button "Create account"
     // anchored: the same text is asserted above to hold the unlock sentence
     expect(text).not.toContain('Sign in (free) to unlock');
     // anchored: the same text is asserted above to hold the unlock sentence
     expect(text).not.toMatch(/Keep any dossier/);
     expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
-    // (w9, the chair's words of 11:05 UTC): the sentence's "Sign in" is the link, bold, and the note is not shown at the cap.
-    const link = screen.getByRole('link', { name: 'Sign in' });
+    // (w9, the chair's words of 11:05 UTC): the sentence's "sign in" is the link, bold, and the note is not shown at the cap.
+    const link = screen.getByRole('link', { name: 'sign in' });
     expect(link.getAttribute('href')).toBe('/signin');
     expect(link.parentElement.tagName).toBe('B');
     expect(screen.getAllByRole('link')).toHaveLength(1);

@@ -68,7 +68,7 @@ test.describe('THE NOTES TAB BEGINS ITS TEXT 36 PX INSIDE THE SHEET', () => {
 
   test('a village: the DM notes and the campaign context at 1,280 and at 1,440', async ({ page }) => {
     await page.goto('/create');
-    const hero = page.locator('section[aria-label="Make a settlement"]').first();
+    const hero = page.locator('section[aria-label="Forge a settlement"]').first();
     await expect(hero).toBeVisible({ timeout: 10_000 });
     await hero.locator('button[data-settlement-size="village"]').click();
     await hero.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
