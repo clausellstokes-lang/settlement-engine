@@ -179,8 +179,8 @@ describe('R2: the threads, the order, the pin and the pages on the page', () => 
     unpinGalleryComment.mockRejectedValueOnce(new Error(''));
     await mount([row('c1'), row('c2', { isPinned: true })], { isMaker: true });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Pin' })); });
-    expect(screen.getByRole('alert').textContent).toBe('Comment could not be pinned.');
+    expect(screen.getByRole('alert').textContent).toBe('The comment was not pinned. Try again.');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Unpin' })); });
-    expect(screen.getByRole('alert').textContent).toBe('Comment could not be unpinned.');
+    expect(screen.getByRole('alert').textContent).toBe('The comment was not unpinned. Try again.');
   });
 });

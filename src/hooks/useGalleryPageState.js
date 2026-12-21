@@ -474,7 +474,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, netVotes: result.netVotes, voteState: { netVotes: result.netVotes, voted: result.voted } }
         : current);
     } catch (err) {
-      setActionError('Your like could not be saved.');
+      setActionError('Your like was not saved. Try again.');
     } finally {
       setVoteBusyId(null);
     }
@@ -499,7 +499,7 @@ export function useGalleryPageState(routeSlug = null) {
         ? { ...current, reactionState: result }
         : current);
     } catch (err) {
-      setActionError('Reaction could not be saved.');
+      setActionError('Your reaction was not saved. Try again.');
     } finally {
       setReactionBusyKey(null);
     }
@@ -520,7 +520,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice('Report sent.');
       return true;
     } catch (err) {
-      setActionError('Report could not be sent.');
+      setActionError('The report was not sent. Try again.');
       return false;
     } finally {
       setReportBusyId(null);
