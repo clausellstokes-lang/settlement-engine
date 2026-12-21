@@ -298,6 +298,23 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     expect(document.activeElement, 'the mark back in the field').toBe(field('Description'));
   });
 
+  test('11: Back with a change asks "Leave this edit?" in place; Escape answers "Keep editing"; the mark back in the field', async () => {
+    const { field } = await openFlood();
+    field('Description').focus();
+    await back();
+    noLayer();
+    const q = rail().querySelector('[data-question]');
+    expect(q, 'Back asks in the Cancel line\'s place').toBeTruthy();
+    expect(q.closest('li')?.querySelector('#ek-page-cancel'), 'the Cancel line gave its place').toBeNull();
+    expect(words(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard and go back');
+    expect(document.activeElement?.textContent).toBe('Keep editing');
+    await act(async () => { fireEvent.keyDown(document.activeElement, { key: 'Escape' }); await new Promise((r) => setTimeout(r, 30)); });
+    expect(rail().querySelector('[data-question]'), 'Escape answered it').toBeNull();
+    expect(document.querySelector('[data-edit-kit-page]'), 'the page stands: Escape kept editing').toBeTruthy();
+    expect(within(rail()).getByRole('button', { name: 'Cancel' }), 'the Cancel line back').toBeTruthy();
+    expect(document.activeElement, 'the mark back in the field').toBe(field('Description'));
+  });
+
   test('TWICE: two Backs in a row, then "Keep editing": the mark back in the field, not on the line', async () => {
     const { field } = await openFlood();
     field('Description').focus();

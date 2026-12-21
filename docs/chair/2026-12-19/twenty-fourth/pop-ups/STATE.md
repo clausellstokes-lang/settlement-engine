@@ -5,6 +5,43 @@ Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
 faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
 
+## POP-UPS 3 PAUSED (the chair's message of about 02:10 UTC on 2026-12-21; written 02:13 UTC)
+
+THE OWNER'S NEW ORDER puts the wording pass first and the chair paused this seat to make room. Nothing of the lane is wrong.
+
+- UNIT (a) DONE AND PUSHED, `8505d3de` (detail below): the three pins owed (ROW, cure 1's row half; MOUNT, cure 2's mounted
+  check on the app's road; KEEP, cure 8), each green and each red under its own plant; two faults reproduced and cured, each red
+  first and red under its plant (two Backs in a row then "Keep editing" landed the mark on Cancel: now the field; Escape inside
+  another field with a glossary note open pulled the mark onto the word: now it does nothing); two word corrections (R1's
+  wording in this file and the test file's head; cure 2's lines say what is built).
+- UNIT (b), CURE BY CURE:
+  - CURE 11 DONE (this push): `tests/ui/questionsInPlace.test.jsx` "11: Back with a change asks...": on the real editing page in
+    the real bookmark, Back asks "Leave this edit?" in the Cancel line's place, no layer, its words letter for letter; Escape
+    answers "Keep editing"; the page stands; the mark back in the field. Green on the code as it stands (a pin); PLANT (Escape's
+    answer taken out of `InPlaceQuestion.jsx`): red; restored, sha256 equal. The file 17 of 17 green.
+  - CURE 12 MEASURED, NOT CURED (browser, 820x1180, a scratch spec not kept): REPRODUCED: after "Keep editing" (pointer) and
+    after Back then Escape, the row's "Actions" menu stays open. Seen with it: after Cancel pressed by the pointer then "Keep
+    editing", the mark lands on the Cancel line (the pressed line left the page when the question took its place, so the question
+    remembers nothing and R1's "else the line" applies). A cure not chosen: shut the row's menu after an answer when the mark goes
+    outside it (`DossierRail.jsx`, an effect on the question's key turning null, after the question's own mark move). The
+    measure's Discard half did not finish (the row's menu was not found after the page closed): measure it again.
+  - CURE 13 MEASURED, NOT REPRODUCED, INCONCLUSIVE: at 1440x900 the window's scroll read 0 of 530 when the question was raised
+    (the scroll to the end did not hold through Back), so the fade was not at work (opacity 1, the question its own centre).
+    Measure again by scrolling after the question is raised, or by Back pressed at the end with the scroll read before it.
+  - CURE 14 MEASURED, NOT REPRODUCED for the order's words: at 844x390 and 740x360 the quills stand (3 and 4), and "Discard and
+    go back" stands at 278 to 318 px, inside the screen at both; the row's menu runs to 371 px, past the foot at 740x360 only
+    (its last 11 px, below the answers). Nothing cured.
+  - CURES 16 AND 17, M-ACT (2)'s shared-page mount, N2, N3, N4, N6 and the units (7), (5), (4), (6): NOT BEGUN.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch `lane/pop-ups-2026-12-20` (its tip carries this section) and take, by a plain
+  merge, the combined copy's tip the chair names; (2) cure 12 (measure the Discard half again, then cure if the chair agrees the
+  menu should shut), cure 13 (measure again as above; cure as the plan below writes it only if reproduced), cure 14 (nothing,
+  unless the chair counts the menu's 11 px); (3) cures 16 and 17 as written in the older RESUME PLAN below; (4) M-ACT (2)'s
+  shared-page mount; (5) N2, N3, N4, N6; (6) the units (7), (5), (4), (6); (7) MONEY, unit (8), LAST.
+- MONEY, UNIT (8): THE WORDING SEATS NOW CHANGE THE WORDS OF THE MONEY POP-UPS IN PLACE, so unit (8), when it is taken up, takes
+  the combined copy's tip first and moves each pop-up with the words it then finds (word for word, each in a commit of its own,
+  COMMON point 9).
+- RUN FOR THIS PUSH: `tests/ui/questionsInPlace.test.jsx` 17 of 17 green by name.
+
 ## UNIT (a), POP-UPS 3 (written 02:02 UTC on 2026-12-21)
 
 - MEASURED FIRST (jsdom, the real editing page inside the real bookmark, a scratch case not kept): one Back, "Keep editing":
