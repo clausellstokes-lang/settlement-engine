@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 14:55 UTC by TIES 3.
+Written 2026-12-21 14:56 UTC by TIES 3 (the times above this line before 14:00 are as written then).
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -33,10 +33,10 @@ Written 2026-12-21 14:55 UTC by TIES 3.
   bar3PeopleTies (r2r-hamlet-10, r2r-hamlet-3); bar3People2Rows (r2s-religious_conversion-village-0);
   bar2People2Trade (r2r-hamlet-23, row and KEEP); bar4PeopleKinds (KEEP r2r-village-41); tailTies2Batch1 (two
   T6 cases). TIES 1's list of other reds at its tip stands (blocLineSharedPower, generationForkCensus, ...).
-- MINE, still owed: tailTies2Batch1 T3 (r2r-thorp-13's passed-threat KEEP; hamlet-9 re-aimed, uncommitted);
-  reflexiveSlot (no dp- town meets the bound tie); poolDominance.walker (nine new pools without rows: --bank-new;
-  four pools' top5 over their ceilings: mentor_legacy, mutual_leverage, old_debt, wary_alliance, asked of the
-  chair); bar3People2Rows r2s-mass_migration-thorp-2 (NOT FOUND).
+- MINE, still owed: poolDominance.walker (top5 of mentor_legacy, mutual_leverage, old_debt, wary_alliance over
+  their ceilings: asked of the chair; the nine new rows banked eb772bf5); bar3People2Rows
+  r2s-mass_migration-thorp-2 (NOT FOUND, asked).
+
 ## NOT FOUND
 - bar3People2Rows r2s-mass_migration-thorp-2 (one debt, the pair exchanged by the second card's secret): no
   r2s-mass_migration-thorp of 800 holds an exchanged debt. Proposed: the lowest exchanged debt of the r2r-village
@@ -78,6 +78,9 @@ Written 2026-12-21 14:55 UTC by TIES 3.
   to -85, -69 to -147, -5 to -52. bar2People2Trade 6534bae5: KEEP r2r-village-54 to -148, r2r-town-95 to -13.
   bar4PeopleKinds aae35d0a: C41801 the twin of #7 in the same town; KEEP r2r-hamlet-18 to -160.
   bar3People2Rows 1a2f091f: KEEP r2r-village-29 to r2r-village-23 (another debt line; FOR STRIKING).
+  tailTies2Batch1 153ed4b0: T3 r2r-hamlet-9 to -10 (a threat and an alliance), r2r-thorp-13 to -8 (the calm line).
+  reflexiveSlot 7644c472: dp-city-42 to dp-city-2 (the bound tie).
+  scripts/census/pool-dominance.register.json eb772bf5: nine new rows by --bank-new; no ceiling moved.
 
 ## CHOICES NOT BUILT
 - a tenth kind, a courtship: not ordered, not built.
@@ -85,13 +88,11 @@ Written 2026-12-21 14:55 UTC by TIES 3.
 
 ## RESUME PLAN
 1. K5 to K9 and the security case: DONE. K8, K9 HELD for the chair's second reader.
-2. Witness re-aims: four files DONE (see TESTS RE-AIMED). LEFT: tailTies2Batch1 T3 (hamlet-9 to hamlet-10, and
-   thorp-13's KEEP to the lowest r2r-thorp printing "joined against a threat that has since passed"); reflexiveSlot
-   (the lowest seed of the lost seed's dp- family that prints the bound tie); thorp-2 (NOT FOUND, asked).
-3. The pool register: node scripts/census/pool-dominance.mjs --bank-new (nine new rows), a commit of its own;
-   the four risen ceilings wait for the chair's word (never raised without it).
-4. Then (c): TIES 1's 23 stored-town files run on b81a15f60; the cap's named apart from the base's; re-aims by
-   name. The stored reference towns are NOT recorded again. U9 stays withheld.
+2. Witness re-aims: DONE but two asked of the chair (STATE, RED, MINE): the four ceilings; thorp-2.
+3. NOW (c): the 23 stored-town files (TIES 1's STATE at 76cb48c0, STORED REFERENCE TOWNS) run by name on
+   b81a15f60 (a scratch copy by git archive, node_modules linked) and at the tip; the lane's reds named apart from
+   the base's; re-aims by name where a pin (not a stored town) moved. Stored towns are NOT recorded again.
+4. U9 stays withheld.
 5. A scratch dump harness (never committed): tests/_ties3scratch/, seeds in TIES3_SEEDS, out in TIES3_OUT.
 6. To drop a kind: take its key out of TIE_WIDENS, or revert its commit. Tests by name through
    sh scripts/gate-tail.sh; push by git push origin HEAD:refs/heads/lane/ties-2026-12-21; no pull request.
