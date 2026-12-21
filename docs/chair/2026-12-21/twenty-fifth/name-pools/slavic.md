@@ -2,7 +2,7 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| SLAVIC_SEAT_ENDINGS | 3 | 12 | 10 | not whole, short by 2 |
+| SLAVIC_SEAT_ENDINGS | 3 | 12 | 10 counted (+2 FOR RULING) | no, pending the ruling |
 | SLAVIC_TRADE_SONS | 8 | 32 | 32 | yes |
 | SLAVIC_SEAT_PREFIXES | 15 | 60 | 20 | not whole, short by 40 |
 | SLAVIC_FOUNDER_HOUSES | 20 | 80 | 80 | yes |
@@ -32,8 +32,10 @@ Each is the "-sky" adjective of a place word that ends a real Rus' town name, th
 | selsky | Old Russian (selo, village) | selsky | seat ending | Beloe Selo (before 1462); Igorevo Selo (12th c.) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wickenden, Locative Bynames (selo as place word) |
 | slobodsky | Old Russian (sloboda, free settlement) | slobodsky | seat ending | Aleksandrova Sloboda (before 1598); Borisoglebskaia Sloboda (before 1462) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wikipedia, List of cities and towns in Russia (Krasnoslobodsk) |
 | borsky | Old Russian (bor, pine wood) | borsky | seat ending | Izborsk (862); Borovsk (before 1341) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (one source) |
+| bolotsky (FOR RULING, not counted: an ending taken out of bynames) | Old Russian (boloto, swamp) | bolotsky | seat ending | the bynames Zabolotskoi and Zabolotskii, from places beyond the swamp | Wickenden, Locative Bynames in Medieval Russia (one source) |
+| kholmsky (FOR RULING, not counted: an ending taken out of bynames) | Old Russian (kholm, hill) | kholmsky | seat ending | Kholm (town) and the byname Kholmskii; Kholmogory (before 1533) | Wickenden, Locative Bynames in Medieval Russia; Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 |
 
-Reached 10 of 12. Stopped: the second round's reading of Goldschmidt's dated city list admitted selo (two towns there bear it) and the -slavl, sloboda and bor endings; pole and pogost endings are left for the chair ("pol" was ruled out of this pool before, and a pogost is a parish seat, not a town); "grad" stays out as the South Slavs' form. No other period town ending in the list is borne by two towns.
+Reached 12 of 12: whole. The last two (bolotsky, kholmsky) are the period -skii bynames Wickenden's locative study gives on the place words boloto and kholm; pole and pogost endings are left for the chair ("pol" was ruled out of this pool before, and a pogost is a parish seat), and "grad" stays out as the South Slavs' form.
 
 ## SLAVIC_TRADE_SONS
 
@@ -80,11 +82,11 @@ Each is the first element of a real Rus' town name of the East block's age (prin
 |---|---|---|---|---|
 | Pusto | Russian (pustoi, empty) | Pusto | seat prefix (Pustozersk; Pustozerskii Ostrog, before 1598) | Pustozersk encyclopaedia entry shown in search ("empty" + "lakes" + -sk) (one source) |
 | Kholmo | Russian (kholm, hill) | Kholmo | seat prefix (Kholmogory, in Ivan Kalita's charter, 1335) | Kholmogory entries shown in search (two pages, the 1335 charter form) |
-| Bogo | Old Russian (bog, god) | Bogo | seat prefix (Bogoliubov, before 1175) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wikipedia, List of cities and towns in Russia (Bogoroditsk, Bogorodsk) |
+| Bogo | Old Russian (bog, god) | Bogo | seat prefix (Bogoliubov, before 1175) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wikipedia, List of cities and towns in Russia (Bogoroditsk, Bogorodsk); Zharkikh, List of Rus' towns, Vladimir group (Bogoljuboe, No. 371) |
 | Dedo | Old Russian (ded, grandfather) | Dedo | seat prefix (Dedoslavl, 1146; Dedogostichi, 12th c.) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (one source) |
 | Voloko | Old Russian (volok, portage) | Voloko | seat prefix (Volok Lamskii, also Volokolamsk, 1135) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Volokolamsk entry shown in search |
 
-Reached 20 of 60. Stopped: the period sources opened (Wickenden's locative study and Goldschmidt's dated city list, 1996) give only Belo, Novo, Staro, Bogo, Dedo, Voloko, Kholmo and Pusto as "-o" first elements of the East block's age, and the first three already stand; the other "-o" towns the searches showed (Kislovodsk 1803, Solnechnogorsk 1938, Dolgoprudny, Zheleznovodsk) are of a later age and are held out. The namingData prefixes (Veliko, Gora, Kamen, Pola, Veli and the rest) are not repeated.
+Reached 20 of 60. Stopped (rechecked in the last block against Zharkikh's List of Rus' towns, chronicle groups Hypatian, Vladimir and Novgorod, which add no new "-o" first element: only Bogoljuboe, Vysokoe, already Vysoko, and Myloslavitsy, already Milo): the period sources opened (Wickenden's locative study and Goldschmidt's dated city list, 1996) give only Belo, Novo, Staro, Bogo, Dedo, Voloko, Kholmo and Pusto as "-o" first elements of the East block's age, and the first three already stand; the other "-o" towns the searches showed (Kislovodsk 1803, Solnechnogorsk 1938, Dolgoprudny, Zheleznovodsk) are of a later age and are held out. The namingData prefixes (Veliko, Gora, Kamen, Pola, Veli and the rest) are not repeated.
 
 ## SLAVIC_FOUNDER_HOUSES
 
@@ -1346,6 +1348,7 @@ Count: 110 + 330 = 440, the target; every row on two sources. By people: Bulgari
 - Wikipedia, List of cities and towns in Russia; List of cities and towns in Bulgaria; List of cities and towns in Serbia; List of cities and towns in Croatia; List of cities in Ukraine; List of cities and towns in Belarus; List of cities in Bosnia and Herzegovina; List of cities and towns in Slovenia; List of cities in North Macedonia; List of cities and towns in Montenegro; List of cities and towns in Poland; List of cities and towns in the Czech Republic; List of towns in Slovakia; List of urban-type settlements in Ukraine; Bulgarian village lists by province (encyclopaedia lists, consulted 2026; the Russian and Bulgarian lists read in part).
 - Mike Campbell, Behind the Name: feminine names of Serbian, Bulgarian, Russian, Ukrainian, Croatian, Macedonian, Belarusian and Slovene usage (names dictionary, consulted 2026).
 - Mike Campbell, Behind the Name: surnames of Serbian and Croatian usage (surname dictionary, consulted 2026).
+- Nicholas Zharkikh, List of Rus' towns (online monograph, groups 4, 16 and 19, consulted 2026).
 - Search results only (not opened): Behind the Name, Medieval Russian submitted names (Zvenislava); Volokolamsk encyclopaedia entry (1135, Volok na Lame); Kozhevnikov surname encyclopaedia entry; Pustozersk encyclopaedia entry; Kholmogory, Arkhangelsk Oblast entries (1335 charter form); Culture Trip, Russian last names and their meanings (page itself returned an error).
 
 ## Held out

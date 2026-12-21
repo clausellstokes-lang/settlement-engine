@@ -4,13 +4,13 @@ By the chair's changed order the place halves come first, then women's names, th
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 85 (C 55, J 24, K 6) | no: short by 35 |
-| settlementSuffixes (second halves) | 30 | 120 | 85 (C 58, J 20, K 7) | no: short by 35 |
+| settlementPrefixes (first halves) | 30 | 120 | 90 (C 55, J 29, K 6) | no: short by 30 |
+| settlementSuffixes (second halves) | 30 | 120 | 87 (C 59, J 21, K 7; 1 more put to the chair) | no: short by 33 |
 | maleNames | 110 | 440 | 440 (new 330: Japanese 239, Chinese 47, Korean 44; a helper seat, merged below) | yes |
-| femaleNames | 84 | 336 | 336 (new: Japanese 190, Chinese 29, Korean 33; 7 more put to the chair) | yes, but Japanese-heavy (see the note) |
+| femaleNames | 84 | 336 | 336 (new: Japanese 180, Chinese 29, Korean 43; 29 more put to the chair, 10 Japanese held back as surplus) | yes |
 | surnames | 82 distinct (84 entries) | 328 | 328 (new: Japanese 84, Korean 51, Chinese 111) | yes |
 
-NOTE ON THE WOMEN'S LIST: it reaches 336, but the new names are 190 Japanese, 29 Chinese and 33 Korean. Old Chinese women's names are thin in the sources reached, and the Korean ones stated as girls' names are of the twentieth century and later. Nearly every new name, women's or family, stands on one source (an encyclopaedia category or article, the Song surname primer, or the 2020 name report) and is marked "(one source)". The chair may wish to rule on the balance among the three peoples and on the age of the names before the rows are entered.
+NOTE ON THE WOMEN'S LIST: it reaches 336, but the new names are 180 Japanese, 29 Chinese and 43 Korean (10 more Japanese held back as surplus). Old Chinese women's names are thin in the sources reached, and the Korean ones stated as girls' names are of the twentieth century and later. Nearly every new name, women's or family, stands on one source (an encyclopaedia category or article, the Song surname primer, or the 2020 name report) and is marked "(one source)". The chair may wish to rule on the balance among the three peoples and on the age of the names before the rows are entered.
 
 Tagging follows docs/chair/2026-12-19/twenty-fourth/names/ROWS-1.md parts (iv) and (v): C Chinese (pinyin, tones dropped), J Japanese (Hepburn, long marks dropped), K Korean (Revised Romanization). Today's thirty first halves are C but Kita and Nishi (J); today's thirty second halves are all C.
 
@@ -22,7 +22,7 @@ THE METHOD. Every element below is a toponymic element of that people's own plac
 
 THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictionary (none was opened this sitting; Skinner's table ends at the hundredth character, and characters there that mean a common word but no place element of their own, such as "select", "porcelain", "face", "net", were left out). The Japanese elements found end where the source list ends; Ainu and Okinawan elements in the same list belong to other peoples and are held out. The Korean stand on one list and its city table; no Korean toponymic dictionary was reached, so only elements with two real places shown are admitted.
 
-### First halves (settlementPrefixes): 55 new
+### First halves (settlementPrefixes): 60 new
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -73,6 +73,11 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Oka | Japanese | Oka | first | Okayama, Okazaki | Wikipedia, Place names in Japan (one source) |
 | Shima | Japanese | Shima | first | Shimabara, Shimada | Wikipedia, Place names in Japan (one source) |
 | Naga | Japanese | Naga (long) | first | Nagano, Nagasaki | Guide to Japanese Place Name Kanji (Nagano, "long field"); Nagasaki's own entry ("long cape") (one source) |
+| Ichi | Japanese | Ichi (market) | first | Ichikawa, Ichihara | Wikipedia, Place names in Japan (one source) |
+| Tsu | Japanese | Tsu (harbour) | first | Tsushima, Tsuyama | Wikipedia, Place names in Japan (one source) |
+| Ki | Japanese | Ki (tree) | first | Kisarazu, Kizu | Wikipedia, Place names in Japan (one source) |
+| Mura | Japanese | Mura (village) | first | Murakami, Murayama | Wikipedia, Place names in Japan (one source) |
+| Ue | Japanese | Ue (upper) | first | Ueda, Ueno | Wikipedia, Place names in Japan (one source) |
 | Ura | Japanese | Ura (inlet) | first | Urawa, Urayasu | Guide to Japanese Place Name Kanji (a web guide shown in a search result) (one source) |
 | Hon | Japanese | Hon | first | Honjo, Hondo | Wikipedia, Place names in Japan (hon, moto: "original") (one source) |
 | Gwang | Korean | Gwang | first | Gwangju, Gwangmyeong | Wikipedia, Korean placename etymologies (one source) |
@@ -82,7 +87,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Gyeong | Korean | Gyeong | first | Gyeongju, Gyeongsan | Wikipedia, Korean placename etymologies (one source) |
 | Hwa | Korean | Hwa | first | Hwaseong, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 
-### Second halves (settlementSuffixes): 55 new
+### Second halves (settlementSuffixes): 57 new (and 1 put to the chair)
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -111,6 +116,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | dong | Chinese | dong | second | Shandong, Guangdong | Henderson 1998 (26 second); Wikipedia generic list |
 | nan | Chinese | nan | second | Hunan, Hainan | Henderson 1998 (26 second); Wikipedia generic list |
 | bei | Chinese | bei | second | Hubei, Hebei | Henderson 1998 (12 second); Wikipedia generic list |
+| le | Chinese | le | second | Changle, Pingle | Henderson 1998 (19 second) (one source) |
 | zhong | Chinese | zhong | second | Bazhong, Hanzhong | Henderson 1998 (9 second) (one source) |
 | long | Chinese | long (dragon) | second | Helong, Qinglong | Henderson 1998 (35 second) (one source) |
 | shi | Chinese | shi | second | Huangshi, Lishi | Henderson 1998 (42 second); Wikipedia generic list |
@@ -130,6 +136,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | juku | Japanese | juku | second | Shinjuku, Harajuku | Wikipedia, Place names in Japan (one source) |
 | izumi | Japanese | izumi | second | Hiraizumi, Oizumi | Wikipedia, Place names in Japan (one source) |
 | machi | Japanese | machi | second | Okachimachi, Fujikawaguchiko-machi | Wikipedia, Place names in Japan (one source) |
+| ura | Japanese | ura (inlet) | second | Miura, Matsuura | Guide to Japanese Place Name Kanji (one source) |
 | ya | Japanese | ya (valley, the tani of the list) | second | Shibuya, Setagaya | Wikipedia, Place names in Japan (tani, dani); a search result giving the -ya reading (one source) |
 | bashi | Japanese | bashi (hashi, bridge) | second | Nihonbashi, Shinbashi | Guide to Japanese Place Name Kanji (one source) |
 | no | Japanese | no (field) | second | Hirano, Ono | Wikipedia, Place names in Japan, as a search result gave it (no: "field") (one source) |
@@ -425,7 +432,7 @@ The Ministry of Public Security's 2020 report on names gives the ten most used w
 | Yuhan | Chinese | Yuhan | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
 | Yinuo | Chinese | Yinuo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
 
-### Japanese women, a third reading of the same category: 23 new
+### Japanese women, a third reading of the same category: 13 new (10 more held back as surplus)
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
@@ -442,16 +449,55 @@ The Ministry of Public Security's 2020 report on names gives the ten most used w
 | Misato | Japanese | Misato | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Miwa | Japanese | Miwa | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Miyuki | Japanese | Miyuki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Mutsumi | Japanese | Mutsumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Nami | Japanese | Nami | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Rie | Japanese | Rie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Rumi | Japanese | Rumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Saki | Japanese | Saki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Satomi | Japanese | Satomi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Shiho | Japanese | Shiho | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Yukari | Japanese | Yukari | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Yumi | Japanese | Yumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Yuri | Japanese | Yuri | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Mutsumi | Japanese | Mutsumi | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Nami | Japanese | Nami | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Rie | Japanese | Rie | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Rumi | Japanese | Rumi | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Saki | Japanese | Saki | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Satomi | Japanese | Satomi | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Shiho | Japanese | Shiho | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yukari | Japanese | Yukari | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yumi | Japanese | Yumi | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yuri | Japanese | Yuri | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+
+### Korean women, from the list of most popular names: 10 new
+
+The encyclopaedia's list of the most popular given names in South Korea, from government data, girls' tables of 1940 to 2021, read this session. Names already held or admitted above are not repeated. Those of 1990 and before are counted; those of girls born after 2000 are put to the chair, not counted, as with the Chinese.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Chunja | Korean | Chunja (source spelling Chun-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists (one source) |
+| Hwaja | Korean | Hwaja (source spelling Hwa-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1945); the name's own article where one exists (one source) |
+| Jeongja | Korean | Jeongja (source spelling Jeong-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists (one source) |
+| Gyeongja | Korean | Gyeongja (source spelling Kyung-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists (one source) |
+| Myeongja | Korean | Myeongja (source spelling Myung-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1945); the name's own article where one exists (one source) |
+| Okja | Korean | Okja (source spelling Ok-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1945); the name's own article where one exists (one source) |
+| Yeongmi | Korean | Yeongmi (source spelling Young-mi) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1960); the name's own article where one exists (one source) |
+| Yeongsuk | Korean | Yeongsuk (source spelling Young-sook) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940 to 1960); the name's own article where one exists (one source) |
+| Yujin | Korean | Yujin (source spelling Yu-jin) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1990); the name's own article where one exists (one source) |
+| Seulgi | Korean | Seulgi (source spelling Seul-ki) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1990); the name's own article where one exists (one source) |
+| Jiwon | Korean | Jiwon | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Jimin | Korean | Jimin | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Subin | Korean | Subin | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Yeeun | Korean | Yeeun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Daeun | Korean | Daeun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Eunseo | Korean | Eunseo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Minseo | Korean | Minseo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Seohyeon | Korean | Seohyeon | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Seoyun | Korean | Seoyun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Jiwoo | Korean | Jiwoo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Jiyun | Korean | Jiyun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Yunseo | Korean | Yunseo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Hayun | Korean | Hayun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Harin | Korean | Harin | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Jia | Korean | Jia | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Jian | Korean | Jian | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Jiyu | Korean | Jiyu | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Seoa | Korean | Seoa | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Sua | Korean | Sua | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Arin | Korean | Arin | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Ayun | Korean | Ayun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+| Iseo | Korean | Iseo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
 
 ## surnames (family names)
 
@@ -1068,6 +1114,8 @@ New rows: 330; with today 110 the list stands at 440 of 440. Tags: Chinese (piny
 - Wikipedia contributors, Category: Japanese masculine given names (A to Kanehisa, two pages), and Category: Chinese masculine given names, read 2026.
 
 ## Sources opened
+
+- Wikipedia contributors: List of the most popular given names in South Korea (girls' tables, 1940 to 2021, from South Korean government data), 2026.
 
 - Wikipedia contributors: Mokpo (the city's article, on its name), 2026 (search result); Mapcarta: Gimpo (gazetteer entry), 2026 (search result).
 
