@@ -210,11 +210,14 @@ describe('the people car — the powers\' people (step 3)', () => {
     };
     const before = houseBacksOf(church);
     // the raw landing is unchanged: a ruler competes for its own kind only when no other power of it is seated
-    expect(landingsOf(before, 'Great cathedral')).toEqual(['Religious Authorities:1']);
+    // POWER LAW (the base of support; the chair's naming of 2026-12-21): a faith council rules from above, so a house whose
+    // row gives the seat no share owes it 0.05. Was: Religious Authorities 1.
+    expect(landingsOf(before, 'Great cathedral')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
     const after = dealDoubledNiches(church, before);
     // weight order: Great cathedral 3, Parish church 2 (roster first), Parish churches 2 — the ruler picks first
     expect(landingsOf(after, 'Great cathedral')).toEqual(['Church Council:1']);
-    expect(landingsOf(after, 'Parish church')).toEqual(['Religious Authorities:1']);
+    // POWER LAW (the same cause): the parish church left to the rival keeps the 0.05 it owes the seat. Was: Religious Authorities 1.
+    expect(landingsOf(after, 'Parish church')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
     expect(landingsOf(after, 'Parish churches (2-5)')).toEqual(['Church Council:1']);
     expect(landingsOf(after, 'Mayor and council')).toEqual(['Church Council:1']);
     // a criminal ruler is not its kind's claimant (the veil; the chair's ruling of 2026-11-11)
