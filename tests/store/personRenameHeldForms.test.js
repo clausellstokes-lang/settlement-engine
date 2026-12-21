@@ -22,16 +22,65 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 const SAVE = 'save-k12-s2';
 const NEW = 'Odalric Venn';
 const V_CONFIG = Object.freeze({ settType: 'village', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+/**
+ * C dp-city-15 AS SAVED BEFORE THE GREEK-INSPIRED ROW (2026-12-14, NAME FORMS B 4, as N-137 point 3 (a) and N-141 point 4 (e) (1)
+ * rule a premise no birth holds any more: the record's source moves, the assertions are unchanged, as `savedBeforeNorseM98` and
+ * `savedBeforeLatinCity5` on the other lane). The row draws no whole name twice in a town, so no namesake holds the college
+ * master's base; a town saved before the row (the birth at `84dbb4445888`) holds the five cards' names, the three ties' lines
+ * and the prominent tie below (the same ids, types and ends).
+ * @param {any} t @returns {any}
+ */
+function savedBeforeGreekCity15(t) {
+  const named = {npc_elder_grove_council: "Archestrate Angelos",npc_brickmaker: "Meletos Nikerites (the brickmaker)",npc_bardic_college: "Meletos Nikerites (the college master)",npc_chandler: "Dexileos Protostrator",npc_veiled_22005557756c7cb1: "Phila Iasites"};
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const lines = {tie_npc_brickmaker: {description: "Meletos Nikerites (the brickmaker) married into Archestrate Angelos's family. Archestrate Angelos opposed the match and still calls Meletos Nikerites (the brickmaker) by surname.",tension: "Meletos Nikerites the brickmaker's child wants to marry into Archestrate Angelos's household. Neither parent has given an answer.",npc1Name: "Meletos Nikerites (the brickmaker)",npc2Name: "Archestrate Angelos",proseVariant: 3},tie_npc_bardic_college: {description: "Phila Iasites bought up Meletos Nikerites the college master's debts when the lenders would wait no longer. Now Meletos Nikerites (the college master) pays in information every week, and the sum never seems to fall.",tension: "Phila Iasites has asked for a favour worth more than the whole debt. Meletos Nikerites (the college master) has asked what happens if the answer is no.",npc1Name: "Meletos Nikerites (the college master)",npc2Name: "Phila Iasites",proseVariant: 1},tie_npc_chandler: {description: "Dexileos Protostrator borrowed Meletos Nikerites the college master's good name to win a post. Meletos Nikerites (the college master) has never asked for it back.",tension: "Meletos Nikerites (the college master) has begun to count the debt Dexileos Protostrator owes among the college master's assets, and has had it written down before witnesses.",npc1Name: "Dexileos Protostrator",npc2Name: "Meletos Nikerites (the college master)",proseVariant: 7}};
+  for (const r of t.relationships) if (r.id in lines) Object.assign(r, lines[/** @type {keyof typeof lines} */ (r.id)]);
+  t.prominentRelationship = {npc1: "Dexileos Protostrator",npc2: "Meletos Nikerites (the college master)",type: "Outstanding Debt",phrasing: "Dexileos Protostrator and Meletos Nikerites (the college master) are tied by a debt not yet paid. Meletos Nikerites (the college master) has begun to count the debt Dexileos Protostrator owes among the college master's assets, and has had it written down before witnesses.",full: "Dexileos Protostrator borrowed Meletos Nikerites the college master's good name to win a post. Meletos Nikerites (the college master) has never asked for it back.",tension: "Meletos Nikerites (the college master) has begun to count the debt Dexileos Protostrator owes among the college master's assets, and has had it written down before witnesses."};
+  return t;
+}
 /** @type {Record<string, any>} */ const born = {};
+/**
+ * K12-S2's C dp-town-297 AS SAVED BEFORE THE ARABIC-INSPIRED ROW (2026-12-14, NAME FORMS C 3; N-137 point 3 (a), SIGNED BY THE
+ * CHAIR: the record's source moves, the assertion is unchanged, as `savedBeforeNorseM98` in personRenameReachesSentences.test.js).
+ * The row draws no whole name twice in a town, so no Arabic-inspired birth holds two namesakes and no bracket stands; a town saved
+ * before the row (the birth at 289380fc2) holds the five cards' names and the eleven lines below that name the two Dalila
+ * al-Wahabis (the same ids, the same lines at the same places; on the tree every one of them names the same cards by their new
+ * names). The goal keyed by id to the tavern keeper is the same intent on the tree.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeArabicT297(t) {
+  const named = { npc_inn_multiple: 'Dalila al-Wahabi (the innkeeper)', npc_taverns_5_20: 'Dalila al-Wahabi (the tavern keeper)', npc_power_the_highborn_circle: 'Hilal al-Andalusi', npc_town_granary: 'Yasmeen ibn Jubayr', npc_wizard_s_tower: 'Ghalia ibn Rushd' };
+  const byId = (/** @type {string} */ id) => t.npcs.find((/** @type {any} */ c) => c.id === id);
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  byId('npc_town_granary').goal.short = "Make sure their work and Dalila al-Wahabi's never clash in public this season.";
+  byId('npc_carriers_guild').secret.what = 'Owes Dalila al-Wahabi (the innkeeper) a debt from before either of them held their current position: one that Dalila al-Wahabi (the innkeeper) has never formally called in';
+  /** @param {string} id @param {Record<string, string>} lines */
+  const tie = (id, lines) => Object.assign(t.relationships.find((/** @type {any} */ r) => r.id === id), lines);
+  tie('tie_npc_inn_multiple', {
+    description: "Hilal al-Andalusi still keeps Dalila al-Wahabi the innkeeper's hours and her ledger format. Everyone who deals with Hilal al-Andalusi recognises the teacher.",
+    tension: 'Dalila al-Wahabi (the innkeeper) has asked Hilal al-Andalusi for a loan. It is the first time a debt between teacher and student has run that way.',
+    npc1Name: 'Dalila al-Wahabi (the innkeeper)', npc2Name: 'Hilal al-Andalusi',
+  });
+  tie('tie_npc_town_granary', {
+    description: "Dalila al-Wahabi (the tavern keeper) is Yasmeen ibn Jubayr's half-sibling, raised in the same house and left out of the same will.",
+    tension: 'A family property must be sold, and Yasmeen ibn Jubayr and Dalila al-Wahabi (the tavern keeper) each want the money for a different purpose.',
+    npc1Name: 'Yasmeen ibn Jubayr', npc2Name: 'Dalila al-Wahabi (the tavern keeper)',
+  });
+  tie('tie_npc_taverns_5_20', {
+    description: "Dalila al-Wahabi (the tavern keeper) trusts Ghalia ibn Rushd's word over any written contract. Ghalia ibn Rushd has never given a reason to regret it.",
+    tension: 'Ghalia ibn Rushd has publicly backed a plan that Dalila al-Wahabi (the tavern keeper) thinks will fail. Dalila al-Wahabi (the tavern keeper) has said so once, in private.',
+    npc1Name: 'Dalila al-Wahabi (the tavern keeper)', npc2Name: 'Ghalia ibn Rushd',
+  });
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.town297 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} }); // K12-S2's first case, re-keyed (FAITH-CURE D-4)
-  born.city15 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} }); // K12-S5's exemption's witness (LINE-REDS)
+  born.town297 = savedBeforeArabicT297(generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} })); // K12-S2's first case, re-keyed (FAITH-CURE D-4), as saved before the Arabic-inspired row
+  born.city15 = savedBeforeGreekCity15(generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} })); // K12-S5's exemption's witness (LINE-REDS), as saved before the Greek-inspired row
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
-  born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
-  born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} });
+  born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} }); // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same card anew, by id (npc_healer_divine_1st_level; was Tukaram Kapoor)
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -91,15 +140,15 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), NEW);
     expect(keyedTo(live(), farmer.id), 'every goal keyed to the dairy farmer').toEqual(farmersGoals);
   });
-  it('V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power\'s name moves in NO form', async () => {
+  it('V dp-village-99: a power the DM named "The Dev son of Prithvi Company", then Dev son of Prithvi renamed: the power\'s name moves in NO form', async () => {
     open(born.village99);
     const fi = live().powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
-    expect(fi >= 0 && idx(live(), 'Tukaram Kapoor') >= 0, 'the premise: the Elder Council and Tukaram Kapoor').toBe(true);
-    await S().renameFaction(fi, 'The Tukaram Kapoor Company');
-    expect(strings(live()).some((t) => t.includes('the Tukaram Kapoor Company')), 'the premise: a sentence prints the power\'s article form').toBe(true);
-    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Tukaram Kapoor'), NEW);
+    expect(fi >= 0 && idx(live(), 'Dev son of Prithvi') >= 0, 'the premise: the Elder Council and Dev son of Prithvi').toBe(true);
+    await S().renameFaction(fi, 'The Dev son of Prithvi Company');
+    expect(strings(live()).some((t) => t.includes('the Dev son of Prithvi Company')), 'the premise: a sentence prints the power\'s article form').toBe(true);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Dev son of Prithvi'), NEW);
     const after = live();
-    expect(after.powerStructure.factions[fi].faction).toBe('The Tukaram Kapoor Company');
+    expect(after.powerStructure.factions[fi].faction).toBe('The Dev son of Prithvi Company');
     expect(strings(after).filter((t) => t.includes(`${NEW} Company`)), 'the power\'s name, in any form').toEqual([]);
   });
   it('C dp-hamlet-8: a person renamed "Petrov" (another man\'s later mention), then renamed again: Vasili Petrov\'s later mention never moves', async () => {
@@ -117,7 +166,7 @@ describe('K12-S4 (row 8): a rename to a name another stored entity holds runs no
   for (const what of ['house', 'power', 'power\'s article form', 'town']) {
     it(`V dp-village-99: a person renamed to the ${what}'s name, and back`, async () => {
       open(born.village99);
-      const pre = live(); const who = 'Tukaram Kapoor'; const i = idx(pre, who);
+      const pre = live(); const who = 'Dev son of Prithvi'; const i = idx(pre, who);
       const target = what === 'house' ? pre.institutions[0].name : what === 'power' ? pre.powerStructure.factions[0].faction : what === 'town' ? pre.name : `The ${pre.powerStructure.factions[0].faction.replace(/^The\s+/, '')}`;
       expect(strings(pre).filter((t) => t !== who && t.includes(who)).length, 'the premise: sentences name the person').toBeGreaterThan(0);
       await renameAsTheLineWhereRefused(useStore, i, target);
@@ -164,7 +213,7 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
   // to 99 at the line-reds tip (AR-24 and D-4 both in), the only one of 25 bracket drops onto a namesake's base whose no-id leaf
   // holds the dropped name's stripped possessive.
   it('the exemption\'s witness, C dp-city-15: a no-id leaf left AS BORN keeps the dropped name in full and its stripped possessive; every leaf with an id follows', async () => {
-    const DROPPED = 'Panteleimon Nikerites (the college master)'; const BASE = 'Panteleimon Nikerites'; const POSS = 'Panteleimon Nikerites the college master\'s';
+    const DROPPED = 'Meletos Nikerites (the college master)'; const BASE = 'Meletos Nikerites'; const POSS = 'Meletos Nikerites the college master\'s'; // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired men's names (N-124 point 5) rename this card
     open(born.city15); const pre = live();
     expect(pre.name).toBe('Makrokastro');
     expect(pre.npcs.some((/** @type {any} */ n) => n.name !== DROPPED && String(n.name).startsWith(`${BASE} (`)), 'the premise: a namesake holds the base').toBe(true);
@@ -267,24 +316,28 @@ describe('K12-S7: in a home with NO id, a leaf is never half-rewritten (the thir
     await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), KEEPER);
     expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
   });
-  it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town\'s PRESSURE SENTENCE is as born after each act', async () => {
-    const INNKEEPER = 'Itzel Hau (the innkeeper)';
-    open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
-    const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
-    expect(leaves.length, 'the premise: the pressure sentence names the innkeeper in full').toBe(1);
-    await refusedThenAsTheLine(useStore, self, 'Itzel Hau');
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS D 4): the Mesoamerican-inspired row draws no whole name twice in a town, so
+  // dp-hamlet-118's innkeeper and alewife no longer share a base and no bracket stands; of the plan-C hamlets 0 to 9999 of the cultures
+  // no lane wires, dp-hamlet-139 (this file's own Qingxian, east_asian) alone holds a bracketed name beside its namesake whose
+  // pressure sentence names it in full: the dairy farmer (was dp-hamlet-118, Itzel Hau (the innkeeper)), for both cases below
+  it('C dp-hamlet-139: "Fang Sun (the dairy farmer)" dropped to "Fang Sun", then put back: the town\'s PRESSURE SENTENCE is as born after each act', async () => {
+    const FARMER = 'Fang Sun (the dairy farmer)';
+    open(born.hamlet139); const pre = live(); const self = idx(pre, FARMER);
+    const leaves = noIdLeaves(pre, FARMER, self).filter(([path]) => path === 'pressureSentence');
+    expect(leaves.length, 'the premise: the pressure sentence names the dairy farmer in full').toBe(1);
+    await refusedThenAsTheLine(useStore, self, 'Fang Sun');
     expect(now(live(), leaves), 'after the drop: as born').toEqual(leaves);
-    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Itzel Hau'), INNKEEPER);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), FARMER);
     expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
   });
-  it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" renamed to a FREE name, then back: the pressure sentence moves WHOLE and returns WHOLE', async () => {
-    const INNKEEPER = 'Itzel Hau (the innkeeper)';
-    open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
-    const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
+  it('C dp-hamlet-139: "Fang Sun (the dairy farmer)" renamed to a FREE name, then back: the pressure sentence moves WHOLE and returns WHOLE', async () => {
+    const FARMER = 'Fang Sun (the dairy farmer)';
+    open(born.hamlet139); const pre = live(); const self = idx(pre, FARMER);
+    const leaves = noIdLeaves(pre, FARMER, self).filter(([path]) => path === 'pressureSentence');
     await renameAsTheLineWhereRefused(useStore, self, NEW);
     const moved = String(live().pressureSentence);
-    expect(moved.includes(NEW) && !moved.includes('Itzel Hau (the innkeeper)'), 'moved whole').toBe(true);
-    await renameAsTheLineWhereRefused(useStore, idx(live(), NEW), INNKEEPER);
+    expect(moved.includes(NEW) && !moved.includes(FARMER), 'moved whole').toBe(true);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), NEW), FARMER);
     expect(now(live(), leaves), 'returned whole').toEqual(leaves);
   });
 });

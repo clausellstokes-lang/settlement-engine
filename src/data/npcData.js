@@ -2787,7 +2787,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} are family, but in business they deal with each other as if they were not related.`, colour: true },
       { line: (r, s) =>
-        `${r.name} married into ${s.name}'s family. ${s.name} opposed the match and still calls ${r.name} by surname.`, colour: true },
+        `${r.name} married into ${s.name}'s family. ${s.name} opposed the match and ${readNameParts(r.name).second || /^\{\w+\}$/.test(String(r.name)) ? `still calls ${r.name} by surname` : `has never once called ${r.name} kin`}.`, colour: true }, // NAME FORMS BUILD 2: "by surname" only of a name with a second part (a ledger's slot token, "{A}", reads as the declared line)
       { line: (r, s) =>
         `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. The family still seats them together.`, colour: true },
       { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, and the two were left out of the same will.`, colour: true },
@@ -3128,3 +3128,4 @@ export const CRIMINAL_SECRET_HOLDER_TAGS = Object.freeze({
   // the holder has a business partner
   "Their business partner died of natural causes that weren't entirely natural": Object.freeze(['trade', 'merchant', 'criminal', 'other']),
 });
+import { readNameParts } from './people/nameParts.js'; // NAME FORMS BUILD 2: the tie line's "by surname" reads the name's parts; at the end, so no cited line moves

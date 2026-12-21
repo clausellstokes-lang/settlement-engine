@@ -150,10 +150,19 @@ export function midSentenceTheIn(sentence, forms) {
 }
 
 /**
- * Each person whose full name stands twice or more in one sentence.
+ * Each person whose full name stands twice or more in one sentence. A mention is counted only where no longer name of a
+ * person of the town covers it (2026-12-14, NAME FORMS BUILD 9, SIGNED BY THE CHAIR on its STOP): "Hrolf" inside "Hrolf
+ * Ingvarsson" is no mention of the person of one name alone, so a sentence that names two people who share a given name is no
+ * repeat; the same whole name twice still is. A WHOLE NAME OF ONE WORD NAMED AGAIN IS NO REPEAT (2026-12-14, NAME FORMS BUILD 10,
+ * SIGNED BY THE CHAIR in advance, by the name forms' guarantee): for a person of one name alone a later mention is the name
+ * itself, as a name of today's shape may print its given name at a later mention; only a full name of two words or more counts.
  * @param {string} sentence @param {Array<{ name: string }>} people @returns {string[]}
  */
-export const repeatedNamesIn = (sentence, people) => people.filter((p) => sentence.split(p.name).length - 1 >= 2).map((p) => p.name);
+export const repeatedNamesIn = (sentence, people) => people.filter((p) => /\s/.test(p.name.trim())).filter((p) => {
+  const covered = people.filter((q) => q.name.length > p.name.length && q.name.includes(p.name))
+    .reduce((t, q) => t.split(q.name).join(' '), sentence);
+  return covered.split(p.name).length - 1 >= 2;
+}).map((p) => p.name);
 
 const PRONOUNS = Object.freeze({ female: ['she', 'her', 'hers', 'herself'], male: ['he', 'him', 'his', 'himself'] });
 

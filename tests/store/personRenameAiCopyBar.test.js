@@ -114,7 +114,19 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
   // Tayichi'ud (the chief priest) 0 (one out, one in); V dp-metropolis-98 Úna MacCulloch (the miller) +1 (Credhe O'Riordan). Net +5.
   // Every keyed goal still follows in the record and in the copy, and none is left under the bare base.
   it('the rows of both corpora: 263 people; probe 21: the 163 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
-    expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
+    // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the anti-vacuity
+    // count alone, 263 -> 245 bracketed people (the Germanic-inspired name forms, N-43 (a), draw no whole name twice in a town, so fewer
+    // people need a bracket). The goals figure below is not retaken (named for the join).
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; the nineteenth chair's N-132 point 2 (a), signed for every row on either lane): the
+    // count alone, 245 -> 190 bracketed people, the Norse-inspired row's name forms drawing no whole name twice in a town.
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a), signed for every row on either lane): 190 -> 178 bracketed
+    // people, the Latin-inspired row's name forms drawing no whole name twice in a town.
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a)): 178 -> 76 bracketed
+    // people on the merged tree, the South-Asian- and the Mesoamerican-inspired rows' name forms beside the six above.
+    // SET 2026-12-15 (NAME FORMS MEET 3, the last meeting, the third lane met; the twentieth chair's ruling of 05:45 UTC amending T-20
+    // point 3 (b) by name): 76 -> 20 bracketed people on the merged tree, the Arabic- and the Steppe-inspired rows' name forms beside
+    // the eight above; the 20 are the East-Asian-inspired towns', the one culture still named by today's rule.
+    expect(ROWS.people, 'the 20 (anti-vacuity: both corpora ran)').toBe(20);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);
@@ -157,7 +169,15 @@ describe('K12-S15 (F2): a copy narrated before the record lost a card: the shiel
   it('plan C', async () => { await lostCard('C'); }, 1_800_000);
   it('plan V', async () => { await lostCard('V'); }, 1_800_000);
   it('every leaf both hold that agreed before an act agrees after it (0 added disagreement)', () => {
-    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(200);
+    // THE FLOOR FALLS WITH THE COUNT (2026-12-14, NAME FORMS BUILD 9; SIGNED BY THE CHAIR IN ADVANCE WITHIN A BOUND, N-132 point 2 (a):
+    // the round fifty next below the tree's count, never thirty or under): 186 people after the lost card, was more than 200.
+    // NAME FORMS B 4 fell it the same way on the second lane (181 there). FALLS AGAIN 2026-12-14 (NAME FORMS MEET 1, the second lane
+    // met; N-132 point 2 (a), the same bound): 119 people after the lost card on the merged tree, was more than 150. SET 2026-12-14
+    // (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a), the floor set to seventy): 75 people after the
+    // lost card on the merged tree, was more than 100. SET 2026-12-15 (NAME FORMS MEET 3, the last meeting; the twentieth chair's
+    // ruling of 05:45 UTC amending T-20 point 3 (b) by name, the floor ten, the bars' guard against proving nothing): 20 people after
+    // the lost card on the merged tree, was more than 70
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(10);
     expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
   });
 });

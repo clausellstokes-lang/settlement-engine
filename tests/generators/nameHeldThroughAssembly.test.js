@@ -68,8 +68,11 @@ const CUSTOM_NAME = 'EM-R4 Custom Placename';
  *  FLOOR on the deficit a skipped mint leaves, never an equality: removing two draws re-phases
  *  the shared stream, and on some rows a later assembly writer then takes a different branch. */
 const MINT_DRAWS = 2;
-/** The mint's call site, byte for byte. A5 reads it to refute the in-mint placement at source. */
-const MINT_EXPRESSION = 'const settlementName = (effectiveConfig.customName?.trim()) || generateSettlementName(culture);';
+/** The mint's call site, byte for byte. A5 reads it to refute the in-mint placement at source.
+ *  RE-AIMED 2026-12-14 (NAME FORMS BUILD 6, signed by the nineteenth chair; N-119 point 5 retired the packet's row): the
+ *  line as NAME FORMS BUILD 3 (1db60411f) wrote it under N-33 point 4, the mint handed the cast; still the right operand
+ *  behind the trimmed custom name. */
+const MINT_EXPRESSION = 'const settlementName = (effectiveConfig.customName?.trim()) || generateSettlementName(culture, npcs);';
 /** The three tiers A5 drives the short-circuit on. */
 const CUSTOM_TIERS = ['village', 'town', 'city'];
 /** The base A5's three rows are built from; the corpus's own base config, one tier at a time. */

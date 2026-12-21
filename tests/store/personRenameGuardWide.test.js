@@ -43,6 +43,7 @@ beforeAll(async () => {
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.hamlet170 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-170', customContent: {} }); // K12-S41, re-picked (NAME FORMS D 4)
 }, 120_000);
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
 const S = () => useStore.getState();
@@ -76,7 +77,8 @@ describe('(a) TEXT: a name the town\'s text already uses (the reader\'s stoppers
   });
   it('stopper 2: a HISTORY EVENT\'s name ("The Religious Conflict", C dp-hamlet-118)', async () => {
     expect(JSON.stringify(born.hamlet118).includes('The Religious Conflict'), 'the premise').toBe(true);
-    await refused(born.hamlet118, 'Itzel Hau (the alewife)', 'The Religious Conflict');
+    // the same card by id (`npc_alehouse`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Itzel Hau (the alewife))
+    await refused(born.hamlet118, 'Eleven House', 'The Religious Conflict');
   });
   it('a word the town\'s prose uses that is no entity\'s name', async () => {
     const word = ['Harvest', 'Watch', 'Market', 'Council', 'Power'].find((w) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'u').test(JSON.stringify(born.hamlet139)));
@@ -162,7 +164,7 @@ describe('the naming doors take the same guard (a new person standing in the tow
 
 describe('THE DM\'s SENTENCES, as printed (K12-S28 (3); the reverse door\'s own, on the veto list)', () => {
   it('a text hit, the reverse door, and x\'s form sentence, at a rename and at a naming', async () => {
-    const word = await refused(born.hamlet118, 'Itzel Hau (the alewife)', 'The Religious Conflict');
+    const word = await refused(born.hamlet118, 'Eleven House', 'The Religious Conflict'); // the same card by id (`npc_alehouse`; NAME FORMS D 4, N-96 (a); was Itzel Hau (the alewife))
     expect(nameTakenLine(word, 'the name')).toBe('The Religious Conflict already appears in this settlement\'s text, so the name is unchanged.');
     expect(namingTakenLine(word)).toBe('The Religious Conflict already appears in this settlement\'s text, so the new person needs another name.');
     const reverse = await refused(born.hamlet139, 'Wen Wang', 'Peiyun Yang (the smith)');
@@ -409,9 +411,15 @@ describe('K12-S38: a word of his OWN present name standing in ANOTHER\'s text is
 });
 
 describe('K12-S41: THE NAMED LIMIT the deletion brings (a printed refusal rather than text silently moved)', () => {
-  it('C dp-hamlet-118: "Jade Ahau" to "Ahau" (his surname alone) is REFUSED: his own later mention "Ahau" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
-    const rec = born.hamlet118;
-    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Ahau(?![\p{L}])/u);
-    expect((await refused(rec, 'Jade Ahau', 'Ahau')).kind).toBe('text');
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS D 4): the Mesoamerican-inspired row names dp-hamlet-118's people by one name or
+  // a day name read whole, so no surname stands alone there; dp-hamlet-170 (Velikoko, slavic, a culture no lane wires) is the lowest
+  // plan-C hamlet of celtic or slavic whose prominent tie names one of its two people later by the surname alone, a surname no other
+  // card bears (was dp-hamlet-118, Jade Ahau). RE-AIMED BY CARD ID (2026-12-14, NAME FORMS MEET 2, the fourth lane met; T-16 point
+  // 1 (d)): the Slavic-inspired row names the same card (`npc_shepherd`) "Bogdan Vasilkov", and the premise holds on it (was "Isidor
+  // Volkov" to "Volkov")
+  it('C dp-hamlet-170: "Bogdan Vasilkov" to "Vasilkov" (his surname alone) is REFUSED: his own later mention "Vasilkov" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
+    const rec = born.hamlet170;
+    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Vasilkov(?![\p{L}])/u);
+    expect((await refused(rec, 'Bogdan Vasilkov', 'Vasilkov')).kind).toBe('text');
   });
 });
