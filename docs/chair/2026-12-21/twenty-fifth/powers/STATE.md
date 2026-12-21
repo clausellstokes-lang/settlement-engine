@@ -1,57 +1,174 @@
 # THE POWERS CHAIR: STATE
 
-Written 2026-12-21 04:48 UTC. A helper chair for the powers and the economy, seated by the twenty-fifth
-chair on the owner's word; it reports to the twenty-fifth chair alone. Documents only on this lane. No pull request.
+A helper chair for the powers and the economy, seated by the twenty-fifth chair on the owner's word; it reported to
+the twenty-fifth chair alone. Documents only on this lane. No pull request. CLOSED at the twenty-fifth chair's word
+(the allowance) on 2026-12-21 at about 07:00 UTC. THE FAMILY DID NOT JOIN: it goes to the next account as lanes.
 
-## SEATS
+## RESUME PLAN (the next chair of the powers starts here, alone)
 
-| Seat | Lane | Seated on | Work |
+1. FIRST UNIT, NOT BUILT, measure first, the security class (the owner's words of about 06:21 and 06:27 UTC on
+   2026-12-21 and the twenty-fifth chair's answer, unstruck; each point is the owner's to strike). See THE CRIMINAL
+   POWER below. It takes with it the stopped line's held share (NOT BUILT below).
+2. THE GATE: the five guarantees of what a reader is served (`lane/powers-served-2026-12-21`) are built and pushed
+   but NOT YET READ by the chair above and a second reader, and no whole security run has been made on them. Nothing
+   of the family joins before that reading and that run.
+3. MERGE what the family's lane does not hold yet, by plain merges, each a commit of its own:
+   `lane/powers-served-2026-12-21` at its tip, then `lane/powers-projection-2026-12-21` at `52ec5faea`. Read the
+   merging seat's `JOIN-STATE.md` on the family's lane first: it says what is merged.
+4. THE RENAME'S SAVE: built and read by this chair and one second reader; the chair above was reading it with a
+   reader of its own (commits `39ac34d5`, `d4716645`, `72357128`, `df778f2c`, `7328fd75`). A successor of
+   TOWN SECOND 8 stands for that reader's findings. A signed-in walk should press Save once after another
+   in-session write (a false refusal there is the safe side but is not proved absent).
+5. THE BASE NAMES' BIRTHS: not on any lane's code. The held patch, the measure and a plan stand beside the STATE of
+   `lane/power-law-2026-12-20` (POWER LAW 5 and 6). Rulings: see RULINGS. About 80 test files pin a birth's name or
+   a sentence form and are re-aimed with the births, whole or not at all.
+6. THE OWNER'S GATE stands: nothing of the powers or the economy joins a merge before they have seen three towns
+   old beside new. Shown twice on 2026-12-21 (the second time with membership cured); no strike had come back.
+   Picture again from the family's tip after step 3 if a figure a person reads has moved (the projection's line).
+7. AFTER THE JOIN: the legacy annotations (the list is in the STATE of `lane/power-law-2026-12-20`); the golden
+   master is recorded again once, by the chair above, on the combined copy.
+8. Seat builders from each lane's own RESUME PLAN, one page of orders each, this chair's session replaced by yours.
+
+## LANES AND TIPS AT THE CLOSE
+
+| Lane | Tip | State |
+|---|---|---|
+| lane/powers-economy-2026-12-21 (the family's; cut at the combined copy b81a15f6) | see JOIN-STATE.md on it; a3629c2e3 or later | holds every row below except where NOT MERGED |
+| lane/town-second-2026-12-20 | 7328fd751bcf or later (STATE) | merged at 7328fd75 |
+| lane/income-shares-2026-12-20 | ea536a636307 | merged; the seat closed |
+| lane/power-law-2026-12-20 | 9805af6fd2f2 or later (STATE and patch only) | the readers taught, merged at 7bafeccaf5; the births held as a patch |
+| lane/powers-members-2026-12-21 | ab55134564b3 | merged at 5457948bd (STATE only since); the seat closed |
+| lane/powers-projection-2026-12-21 | 52ec5faeab8d | pushed, closed; NOT MERGED unless JOIN-STATE says so |
+| lane/powers-served-2026-12-21 | f51ca41f4240 or later | pushed; NOT MERGED unless JOIN-STATE says so; NOT READ above |
+| lane/words-b-2026-12-21 (not this chair's) | fc53a5d4 | merged into the family's lane on the chair's order |
+
+## BUILT TODAY, BY SHA
+
+- THE RENAME (TOWN SECOND 8): the page calls one export of the kit's state for its hides `39ac34d5` (the security
+  scan green, its file untouched); one saved row read fresh at each press `d4716645`; a saved town that has moved
+  since the page opened refuses the Save `72357128` (the second reader's finding, cured); the check refuses a step
+  that leaves a list another length or a card without an id, and reads the starred lists `df778f2c`; one word
+  ("Choose another.") `7328fd75`.
+- THE INCOME LINES (INCOME SHARES 3): unit 3's re-aims, five files, a commit each (in `0decbc5e`); the settlers'
+  two reds re-picked `0ad860b1`, `66b33ad6`; UNIT 4, the town editor's seam lays the reckoner last `a6d7f983`
+  (measured over the corpus: rows the making would not give after a house's add 521 of 719, after a remove 480 of
+  720; after the cure nought); the history count's reach and its planted control `3dad0333`.
+- MEMBERSHIP (MEMBERS 1): a person is a member by their house's own row, read before the base and before any push
+  `27925a638` (its case `902cd2c7b`); a back that stands at nought is not listed or counted among the institutions
+  behind a power `52dcda9a6` (its case `228f8e978`).
+- THE PROJECTION (PROJECTION 1): the line "now outranks the ruler" prints only for a power that newly does
+  `52ec5faea`.
+- WHAT A READER IS SERVED (SERVED 1), five guarantees, a commit and a new case file under tests/security each:
+  `7bbb4cae5`, `2743e53e7`, `67e933277`, `221385eaa`, `def06babc`. On the record: a reader's row of a shown power is
+  built from a list of keys a reader may have; a house's line of pushes is the maker's alone; a reader's sums are
+  made over what the reader is shown and never exceed the whole; a rename onto the name of a power the town keeps
+  hidden is refused in every form that reads as that name; the store's own action of a house's backing is guarded
+  as its siblings are. Client equals server only for rows of listed keys until the server builds from the same list.
+- THE BASE NAMES (POWER LAW 5): the names' one home, the birth's stamp taught each new name, nineteen reader files,
+  and a case that four stored towns read the same before and after `9727a6a7f`. No birth moves.
+
+## RE-AIMS AND MOVED FIGURES (each named by this chair or above; the join must expect them)
+
+| File | Old | New | Cause |
 |---|---|---|---|
-| TOWN SECOND 8 | lane/town-second-2026-12-20 | 1c54802f | the rename's two stops and unit 7 (c) |
-| INCOME SHARES 3 | lane/income-shares-2026-12-20 | a68b775c | unit 3's re-aims, the settlers' two reds, unit 4, the count's reach |
-| POWER LAW 5 | lane/power-law-2026-12-20 | cda8c916 | the base powers' simpler names |
-| POWERS JOIN 1 | lane/powers-economy-2026-12-21 (new, cut at b81a15f6) | b81a15f6 | three plain merges; the family's lane |
+| tests/security/ledgerLeakCriminalIncome.test.js, SHARES_R2_11 (`63766f84`) | [23,13,9,8,7,6,6,5,5,5,5,5,3] | [24,14,9,8,7,6,5,5,5,5,5,4,3] | the income rule; measured, by message |
+| the same file, SHARES_8279 (`1fa5068f`) | [24,16,13,10,7,6,5,5,5,5,4] | [31,19,14,13,9,8,6] | a stale pin of the base; judged by its guarantee, by message |
+| tests/generators/weightPass.test.js, tests/generators/incomeShares.test.js, tests/domain/corpusEcoTailGuards.test.js, tests/components/displayEconRelianceFoodWords.test.jsx, tests/foundry/journalMarksCrisisRows.test.js | as the income lane's STATE lists | as listed there | the income rule |
+| tests/generators/tailDefeconBatch3Lines.test.js, tests/domain/bar3DefeconLines.test.js | as listed there | as listed there | the income rule (the settlers) |
+| tests/ui/townBacksProjection.test.js, "each line is a difference" | a line where the foremost rival's name changed | a line for each listed power above the ruler after and not before | the owner's rule of the line |
+| one walker row (ruinFilterRoster, houseCrisis.js) | houseBacksOf | houseOwnBacksOf | membership |
+| the golden master | not recorded again on any lane | 357 of 525 rows move by the income rule; more by the rank rule | recorded once, above, after the join |
 
 ## RULINGS
 
-- The rename, stop 1: the cure in the product (the page calls one exported function of the kit's state file); the
-  scan is not widened.
-- The rename, unit 7 (c): a read of the one saved row beside the list in the client's saves file, fresh at each
-  press before the check; a failed read refuses with a refusal that exists. No file under supabase.
-- The income lines, unit 3: the rows the lane's STATE sorts as moved by the ordered rule are re-aimed, each file in
-  a commit of its own. The one case file under tests/security is measured first and written only on the chair's word.
-- The base names: the ten names change at a birth; every reader matches new and old; a saved town keeps its names;
-  one name is held and is not renamed.
-- The every-power slider: built on the town-second lane (read in the code: the backs page lists every power that
-  stands openly, an unbacked one at nought).
+- The rename: stop 1 cured in the product, the scan not widened. Unit 7 (c): one saved row read fresh at each press;
+  a failed read refuses with `save_failed`; a moved town refuses with `saved_town_moved`. This chair first ruled the
+  moved-town compare out of the unit and reversed it on the second reader's finding.
+- The income lines: unit 3's rows re-aimed, a commit a file. The two security pins: as the table above.
+- Membership: stays what it was before the base; a slider moves influence only and makes no member.
+- The institutions behind a power: a back at nought is not listed; THE DEFAULT (a house nothing landed on, listed
+  under the ruler at nought; older than this lane; 4 houses of 909 over 24 seeds) STAYS.
+- The sums above the whole: measured on the maker's own record only; an old line beside a hidden tie reads above
+  its whole on the maker's page until the town's first edit; the shared reading is left as it is.
+- The place line of the public legitimacy stays served to a reader (it is taken among the powers that stand
+  openly); a case that pins it was ordered of SERVED 1: see its STATE for whether it was pushed.
+- The base names: at a birth only; a saved town keeps its names; one name is held and is not renamed. In a
+  sentence a power is named as the roster lists it with "the"; Religion takes no article and a singular verb
+  ("Religion wants"). Titles keep the words they had (looked up by the birth key). NO RE-DEAL: draws and ids are
+  keyed on the birth key (the old name, by size) through one helper; measured: 114 of 114 same-seed pairs equal.
+- The every-power slider: built before this chair (the backs page lists every power that stands openly).
+- No "?" mark or hover note is added or re-worded by any seat (the owner's order of 04:56 UTC; another lane removes them).
 
-## THE THREE TOWNS PROPOSED (old at b81a15f6, new at the merged family)
+## NOT BUILT
 
-- pl-occupied-town-13 (town): Power, Economics.
-- pl-politically_fractured-city-0 (city): Power, an institution's backs page.
-- c24-city-0, siege forced (city): Economics.
-- Spares: c24-hamlet-4, c24-village-16.
+- THE CRIMINAL POWER (below).
+- A stopped line's held share is not scaled (the besieged city's criminal line keeps its figure while its note says
+  it is stopped); sent by message; it is cured with the criminal power's unit.
+- The crisis kinds do not pass the town editor's seam of weight: unreckoned rows remain in 1 of 706 siege adds and
+  3 of 706 lifts.
+- The base names' births and their re-aims.
+- The server's part of a rename, and the instant between the fresh read and the record's write (another chair's).
+- The legacy annotations.
 
-## OWED TO THE TWENTY-FIFTH CHAIR
+## THE CRIMINAL POWER (the next seat's first unit; the twenty-fifth chair's words to the owner, unstruck)
 
-- The security pin's old and new list (from INCOME SHARES 3), before it is written.
-- Unit 7 (a), (b), (c) and stop 1's cure: one second reader and the verdict.
-- The family lane's tip with: what a maker and a reader see changed, old beside new; re-aims and moved figures;
-  reds left; who read the security lines.
-- The legacy annotations, on the family's lane, last.
+The owner, about 06:21 UTC: "criminal power, scales with economic advantage since they can't be legitimate and it
+all ties to money, and it economic capture comes from both criminal institutions and from the percentage of
+contributions of influence they get from legitimate institutions."
+The owner, about 06:27 UTC: "But now how do we equalize this with the power system for all the other institutions
+without it overwhelming?" and "Also what's the difference between shadow economy and criminal economic percentage?
+Are those numbers suppose to be the same or  represent different things?"
 
-## FOR STRIKING (the owner's, through the twenty-fifth chair)
+ONE SUM: over every WORKING institution's income, a criminal institution counts whole and a lawful one counts by the
+share of its backing that goes to the criminal power; that part of the town's income is THE CAPTURE; the criminal
+power's strength is read from the capture and from the town's wealth, never from legitimacy.
+SEVEN POINTS: (1) only working institutions count; (2) the guard and the court cut the take, and a guard or court
+that itself backs the criminal power is the worst case; (3) the five standing rungs (none, adversarial,
+equilibrium, corrupted, capture) are kept and read from the new sum; (4) each further share buys less, so one
+slider does not flip a town; (5) money commanded, not money nearby: wealth only raises the ceiling; (6) the
+criminal power never gains legitimacy and never rules by name; if it outranks the ruler the rank rule cuts the
+ruler's legitimacy, no new rule; (7) a reader's page shows nothing new and no line a reader sees moves with a
+lawful house's share to the criminal power: THE SECURITY CLASS, red first, a second reader.
+ALSO: one sum feeds the Powers tab and the income line; no new control (the sliders and adding a criminal
+institution are the levers); an old town keeps its figures until its first edit; three towns old beside new to the
+owner before it joins.
+THE ANSWER TO THE TWO QUESTIONS:
+(a) TWO FIGURES, NOT ONE. Today the criminal income row is held at the shadow figure, so one number is shown
+twice. To build: the shadow economy stays "of trade unrecorded" (everyone's unrecorded trade: the opening; it keeps
+its crisis lifts). The criminal income row becomes THE TAKE: what the working criminal houses earn, reckoned as any
+working house's line is. One rule between them: the take is never above the opening. A famine with no criminal
+house: a shadow figure and no criminal row. A siege that stops the smugglers: a high shadow figure, a small
+criminal row. ("Say 'same number' and the two figures stay as one" was offered to the owner.)
+(b) ONE ROAD FOR EVERY POWER. The criminal power is weighed on the same hundred the listed powers share. Its coin
+is money, not a house's weight: its own houses' income, plus each lawful working house's income by the share of
+backing that house gives it. That part of the town's money becomes points of the same hundred.
+(c) NOTHING TWICE: a house's backing sums to a hundred, so a point to the criminal power leaves another power.
+(d) MONEY BUYS AT PAR OR LESS, NEVER MORE: the watch and the faith press it down as today's reckoning does; no part
+of legitimacy enters.
+(e) NO LIFT FROM A CRISIS ALONE: a crisis moves the shadow figure; the criminal power moves only by what its houses
+still earn in it.
+(f) IF IT STILL STANDS FIRST: the seat does not move; the ruler's place among the powers cuts legitimacy as already
+ordered; the page's standing words for capture say so.
+(g) ONE DIAL, the owner's to strike: how much a point of money buys. Set after a measure over the corpus so the
+criminal power stands first in few towns; three towns to the owner before it joins.
+(h) The other powers keep their weights. Nothing new drawn on the page; no new control.
+What a reader is served of the criminal row and of a lawful row's part is measured under every eye before a line
+is built.
+
+## FOR STRIKING (the owner's, through the chair above)
 
 - How strongly a slider moves influence; an old town takes the rank cut at its first edit that moves influence.
 - Each phrase of the projection, with its two rules.
-- The lanes' own FOR STRIKING lists stand in their STATE files.
+- The base names' sentence forms, "Religion wants" above all; Artisans in place of the owner's Manufacturers.
+- The rename's words ("Rename the powers", "The Powers", the refusal lines).
+- Each lane's own FOR STRIKING list stands in its STATE.
 
-## RESUME PLAN
+## THE THREE TOWNS SHOWN TO THE OWNER (by the chair above, old at b81a15f6, new on the family's lane)
 
-1. Read the seating message of this chair (held by the twenty-fifth chair) and the common page of 2026-12-21.
-2. Fetch the four lanes above; read each seat's section at the head of its lane's STATE.
-3. A seat that has closed is seated again from its RESUME PLAN, one page of orders.
-4. When TOWN SECOND 8 names its shas: one fresh second reader (read-only, runs no suite) on unit 7 whole; send
-   the verdict up.
-5. When each lane is green by name: POWERS JOIN 1 merges it again into the family's lane.
-6. Report the family lane's tip to the twenty-fifth chair; it makes the join and the whole runs.
+- pl-occupied-town-13 (town): legitimacy 31 to 28. pl-politically_fractured-city-0 (city): 56 to 46; the backs
+  page of "Mills (2-5)" at desk width. c24-city-0 under a forced siege (city): 15 to 5 and the income lines.
+
+## SEATS (all closed or closing at the stop; none can be reached by the next account)
+
+TOWN SECOND 8, INCOME SHARES 3, POWER LAW 5, POWER LAW 6, POWERS JOIN 1, MEMBERS 1, PROJECTION 1, SERVED 1. Each
+left a STATE with a RESUME PLAN on its lane, except PROJECTION 1 (one commit; its report is the BUILT line above).
