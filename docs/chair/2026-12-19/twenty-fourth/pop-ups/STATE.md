@@ -1,8 +1,34 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 6 (its section is the first below). Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 7 (begun 12:35 UTC on 2026-12-21)
+
+- SEATED at `dccabf2c` (checked). Order: its seating message's point 3: unit (5) K1 to K6, (4) P1 HELD, (6) G1, the small
+  list (1), (4), (5), MONEY last.
+- BUILT, by sha:
+  - `25dfa3d2` UNIT (5), K6: the Report form unfolds in the page's flow right after its press (`gallery/GalleryReportDialog.jsx`):
+    no fixed layer, no dim, no dialog, no plate. Words unchanged. In the Gallery's bookmark its Cancel and "Send report" are
+    action lines (POP-UPS 6's proposed answer); in the party page's foot, buttons. Mark: first field on open; back to the press.
+    NEW `tests/ui/reportInPlace.test.jsx` (3), red 3 of 3 on the base.
+  - `19eccb65` K6's re-aims (below).
+- RED ON THE BASE, NOT BY THIS LANE: `tests/ui/partyLinkView.test.jsx` (the same cases before and after K6);
+  deepCraftKillList borderRadius 45 over 44 and rgbaLiterals 110 under 111 (as POP-UPS 6 lists).
+- RUN GREEN BY NAME after K6: galleryReportDialogLine, uiMiscHardening, galleryPage, warningsOnPaper, dialogExit.walker,
+  uiA11yContract.walker, bottomAnchoredChrome.walker, reportInPlace.
+- NOT RUN: no browser case for K6.
+- THE TESTS RE-AIMED (file: old; new; cause K6):
+  - `tests/components/uiMiscHardening.test.jsx`: role dialog, aria-modal "true", Escape on the window; role form, no aria-modal,
+    Escape inside the form.
+  - `tests/components/galleryReportDialogLine.test.jsx`: role dialog; role form.
+- FOR STRIKING: OLD the report a plate on a dimmed page with a title bar and a Close mark; NEW a form in the page's flow under the
+  press, its title and fields as before, no Close mark (Cancel does it).
+- CHOICES NOT BUILT: none.
+- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) next: K4 and K5 (Filters sheets, a row at
+  a phone's width only), K3 (cascade preview), K2 (export), K1 (feedback: a page). (3) Then (4) P1 HELD, (6) G1, the small list
+  (1), (4), (5) of POP-UPS 5, MONEY last (each to the chair first). (4) Browser set-up as POP-UPS 5's.
 
 ## POP-UPS 6 (begun 08:35 UTC on 2026-12-21)
 
