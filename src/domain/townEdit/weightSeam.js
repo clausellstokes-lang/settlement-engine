@@ -22,6 +22,7 @@
  */
 import { weighTown } from './townWeight.js';
 import { workTown } from './houseWorking.js';
+import { layIncomeShares } from '../../generators/weightPass.js'; // INCOME SHARES 3, unit 4: the reckoner, laid as the making lays it
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -79,11 +80,14 @@ export function weightSeam(result, wasFactions = []) {
   const factions = [...kept, ...own];
   const eco = rec(settlement.economicState);
   const oldLines = list(eco.incomeSources);
-  const incomeSources = w.incomes.map((/** @type {Rec} */ l) => {
+  const weighed = w.incomes.map((/** @type {Rec} */ l) => {
     const held = oldLines.find((o) => String(o.source) === l.source && !o.institution);
     return held && !l.institution ? { ...held, percentage: l.percentage } : { ...l };
   });
   const prosperity = w.prosperity.after ?? eco.prosperity;
+  // INCOME SHARES 3, unit 4: last, as the making does (weightPass.js), the reckoner lays each row's share and the order over the
+  // weigher's rows, on the town with its powers as laid here; a row's other fields (its weight) kept
+  const incomeSources = /** @type {Rec[]} */ (layIncomeShares({ ...settlement, powerStructure: { ...ps, factions }, economicState: { ...eco, incomeSources: weighed, prosperity } }).economicState.incomeSources);
 
   // one change, one list: a line the change lists twice word for word (an absorbing add's removal and the add both writing the
   // toggles) is listed once
