@@ -35,6 +35,16 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
     `tests/components/chairPlateInPlace.test.jsx` (3), red 2 of 3 on the base. `15a8368c` re-aims, `d5f3c57c` rows,
     `faed514f` figure (below). PICTURES m2-old (`dd6e4167`), m2-new (`068ba30c`): the Hall's roll is served by the database,
     so each tree ran with the configured seam and a stubbed roll of two sample chairs (sample words), plate VII pressed.
+  - `88e54292` (c) MONEY $1, HELD ALONE (named to the chair): the purchase part (`PurchaseModal.jsx`) unfolds with the site's
+    notices at the page's head (App.jsx, inside SiteNotices: where a page's sheet sets the notices' head, else the head of the
+    main column), in the page's flow, word for word (title, "Close", the balance, every notice, the packs and prices, the
+    consent, the redeem and referral fields, the payment line, the legal links). No ground, band, box or dialog; the title in
+    the page's ink. Close and Escape inside fold it; mark to the part and back. The gate untouched (every pack refused while
+    closed, pinned). NEW `tests/components/purchaseInPlace.test.jsx` (4), red 3 of 4 on the base. `471a39bd` re-aim,
+    `11c43050` figure. PICTURES m1-old (`dd6e4167`), m1-new (`88e54292`): /create, a free mock account, OPENED BY THE STORE'S
+    FLAG (`setPurchaseModalOpen`). LIVE REACH IN A CLOSED BUILD, MEASURED: a free account's size refusal (none: it forges a
+    metropolis); "Full editor" (hidden while its switch is closed); the credits recovery (disabled while closed). NOT
+    MEASURED: the upgrade pricing moment, LockedDestination, LivingWorldGates, FaithSection, the AI credit shortage.
 - THE CASES THAT PIN WHAT A READER'S PAGE SHOWS (houseDescEyeClosed), before P1 and after, every audience the file
   renders (players' page: the eye closed, at rest, open, the spared house): case 1 (the Institutions tab and the search:
   no line under a closed eye) green, green; case 2 (a shown line printed) green, green; case 3 (closed eye: no line on a
@@ -52,7 +62,9 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
     `tests/design/organicHousesTowns.test.jsx`: the house link found by aria-haspopup; by `data-institution-link`.
     servicesBillProves (g): the live tab's card roundings above 0; 0 (no card drawn in the flow), anchored by its providers'
     links drawn above 0.
-  - `tests/lint/dialogExit.walker.test.js` floor 22; 21 (figure, its own commit). $2: 21; 20.
+  - `tests/lint/dialogExit.walker.test.js` floor 22; 21 (figure, its own commit). $2: 21; 20. $1: 20; 19.
+  - MONEY $1: `tests/ui/uiA11yWave5.test.jsx` H13 (2): the dialog's maxHeight min(90vh and overflowY auto; the part caps no
+    height and keeps no overflow (the page's scroll reaches every field); no hidden overflow, kept.
   - MONEY $2: `tests/components/foundersHallPage.test.jsx` (3): the dialog; the region named by the plate's heading.
     Escape on the window; Escape inside the part. SIGNED BY THE SEAT: `tests/lint/bottomAnchoredChrome.walker.test.js`
     EXEMPT loses the ChairDrawer row; `tests/design/boxedPanels.base.json` loses the ChairDrawer row (each by the one row $2
@@ -70,13 +82,17 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
   institutionsRollProves, uiA11yContract.walker, lucideTotality, houseNamesNewBatchC, houseNamesPrimitives,
   institutionsInverted, townPagesConnections, dossierEntityLink, supplyLineWordSurfaces, houseDescReader.walker,
   ruinFilterRoster.walker, institutionProfile, houseBacksHiddenTie, houseDescEyeClosed.
-- RED ON THE BASE, the same after $2: boxedPanels (townPages.css listed 1, found 0).
-- FOR STRIKING: OLD a founder's plate opened a right-side panel on a dimmed Hall; NEW its words unfold under the roll.
+- RED ON THE BASE, the same after $2: boxedPanels (townPages.css listed 1, found 0). After $1: engineAbsentInstantWorld (1),
+  editModeVerbsInTheBox (1), the same cases as on the base.
+- FOR STRIKING: OLD "Buy credits" opened a boxed plate under a dark band on a blurred, dimmed page; NEW it unfolds at the
+  page's head, in the page's flow, the title in the page's ink.
+  OLD a founder's plate opened a right-side panel on a dimmed Hall; NEW its words unfold under the roll.
   OLD a house's name opened its profile on a dimmed ground, a framed card with a Close mark; NEW the
   profile is a page in the tab's place on the tab's paper, "Back" its one action in the bookmark.
-- CHOICES NOT BUILT: Escape as a way back from the profile page (not ordered).
+- CHOICES NOT BUILT: Escape as a way back from the profile page (not ordered). The purchase part's inner boxes (the balance
+  box, the pack tiles) left as they stood (not ordered).
 - RESUME PLAN (POP-UPS 9): (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
-  (3) $2 BUILT (held). NEXT $1 then $5 as POP-UPS 8's resume plan point (4) gives, each word for word in a commit holding
+  (3) $2 AND $1 BUILT (held). NEXT $5 as POP-UPS 8's resume plan point (4) gives, each word for word in a commit holding
   it alone, with m1, m5 pictures (old on `dd6e4167`), its old place, new place and words to the chair as built. A roll or
   account the local seam lacks: a configured dev server (the three variables of `playwright.config.js`'s second server)
   and Playwright route stubs. (4)
