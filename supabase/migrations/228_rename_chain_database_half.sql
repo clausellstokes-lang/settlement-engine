@@ -67,7 +67,8 @@ grant execute on function public.press_dossier_eyes(uuid, text[], boolean) to au
 -- -- (S7) the press takes away a hide that no copy holds any longer, and never one that a copy holds ----------------------
 -- 225's press, unchanged but for one step before its write: each hide among the share's deltas (a closed card or a closed
 -- field) of a kind a rename can move (a power, a house, an event, a tension, a quarrel, a tie) is kept where any copy the
--- press leaves holds its card: the town as saved, and the town as narrated where the share is narrated, each read as stored
+-- press leaves holds its card: the town as saved, and the town as narrated wherever the row holds a narrated copy (whatever
+-- the narration switch reads, since a later press may turn it on), each read as stored
 -- (its true ids) and as the public sanitizer serves it (the ids the page draws). Every other hide is kept: a person's, a
 -- shown writing, an address of another kind, and an event's where a copy holds an event with no id of its own. It only
 -- takes away what names no card of any copy; nothing a copy holds is opened.
@@ -97,7 +98,7 @@ begin
   with copies(rec) as (
     select r.data
     union all select public._gallery_unseen_powers(r.ai_data -> 'aiSettlement', r.data)
-     where r.gallery_share_narrated and r.ai_data is not null and jsonb_typeof(r.ai_data -> 'aiSettlement') = 'object'
+     where r.ai_data is not null and jsonb_typeof(r.ai_data -> 'aiSettlement') = 'object'
   ), cards(kind, card) as (
     select v.kind, v.card from copies c cross join lateral public._gallery_veil_cards(c.rec) as v(kind, card)
     union all

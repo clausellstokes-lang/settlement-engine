@@ -100,6 +100,25 @@ describe('S7, the database\'s half: at the press a hide no copy holds is taken a
       expect(said(await r.read(), ['GUILDWORDS', 'RISINGWORDS']), 'after the press').toEqual([]);
     });
 
+    it(`${road}: narration off at the press that retires, then on at the next: the narrated card is not served`, async () => {
+      const r = w.roads[road];
+      // the narrated copy still names the power by its old name, with words of its own; the record alone is renamed
+      const told = JSON.parse(JSON.stringify(TOWN));
+      told.powerStructure.factions[1].description = 'NARRATEDGUILD';
+      await w.q(`update public.settlements set data = $2::jsonb, ai_data = jsonb_build_object('aiSettlement', $3::jsonb),
+        gallery_share_narrated = false where id = $1`, [r.id, JSON.stringify(RENAMED), JSON.stringify(told)]);
+      await w.setHides(r.id, [OLD, NEW]);
+      await w.press(r.id);
+      await w.q('update public.settlements set gallery_share_narrated = true where id = $1', [r.id]);
+      await w.press(r.id);
+      expect(said(await r.read(), ['NARRATEDGUILD', 'GUILDWORDS'])).toEqual([]);
+      expect(addresses(await w.hides(r.id))).toEqual(expect.arrayContaining([OLD, NEW]));
+      // put back as it stood for the cases after
+      await w.q('update public.settlements set ai_data = null, gallery_share_narrated = false where id = $1', [r.id]);
+      await w.setHides(r.id, [NEW, r.drawn, RISING_TRUE]);
+      await w.press(r.id);
+    });
+
     it(`${road}: a press with no rename takes no hide away`, async () => {
       const r = w.roads[road];
       const before = addresses(await w.hides(r.id));
