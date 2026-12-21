@@ -9,7 +9,8 @@ BUILT (by sha)
 - The settlers' two reds sorted (green on `c360db52` and `1fd415e0`, red on the tip; both moved by the ordered rule, no
   settler fault): `0ad860b1` bar3DefeconLines, `66b33ad6` tailDefeconBatch3Lines.
 - Item 2: `63766f84` re-aims the one array `SHARES_R2_11` in tests/security/ledgerLeakCriminalIncome.test.js, on the
-  chair's word; nothing else in the file. `SHARES_8279` is not re-aimed (the chair's word): a finding was sent.
+  chair's word; nothing else in the file. `SHARES_8279` re-aimed after, by the order from above, in a commit of its own
+  (the array alone; the file 24 of 24 green).
 - Two measures for the chair, by message (a finding was sent): the criminal row under a siege; `SHARES_8279`.
 - Unit 4: measured, a fault in the house kinds, cured: `a6d7f983` (weightSeam.js lays the reckoner last over the weigher's
   rows, as the making does; cases `tests/domain/townEdit/weightSeamReckons.test.js`, 6, red on the tip before, green after).
@@ -40,6 +41,8 @@ TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last 
 - tests/foundry/journalMarksCrisisRows.test.js; r2s-famine-town-1 Grain Sales 4%, Toll Revenue 15%; 6%, 13%.
 - tests/security/ledgerLeakCriminalIncome.test.js SHARES_R2_11; [23,13,9,8,7,6,6,5,5,5,5,5,3];
   [24,14,9,8,7,6,5,5,5,5,5,4,3] (the chair's word).
+- tests/security/ledgerLeakCriminalIncome.test.js SHARES_8279; [24,16,13,10,7,6,5,5,5,5,4] (red on the base too);
+  [31,19,14,13,9,8,6] (the order from above).
 - tests/domain/bar3DefeconLines.test.js, the theocratic flag; r2r-town-19 (tithes 25 first); r2r-town-85 (tithes 44
   first, Dominant): town-19's tithes 24 under Market Taxes 25, the third settler drops its flag.
 - tests/generators/tailDefeconBatch3Lines.test.js #10700 KEEP; r2r-city-18 Highly diversified; r2r-city-49: city-18's
@@ -55,6 +58,7 @@ RED AND WHY
 NOT FOUND / NOT BUILT / FOR STRIKING
 - NOT BUILT (the chair's word): the crisis kinds leave rows not the reckoner's in 1 of 706 sieges added and 3 of 706
   lifted (they do not pass the seam).
+- NOT BUILT: a stopped line's held share is not scaled; sent by message.
 - The three settlers are not laid at the seam (only the reckoner): not built.
 - `door.js :: stepEnd` is not on this lane (it is on the town lane); its comment there awaits the reckoner's call, which
   this lane lays inside the seam instead.
@@ -64,7 +68,7 @@ RESUME PLAN
 2. (item 3 done)
 3. (item 4 done)
 4. (item 5 done)
-5. tests/security SHARES_8279 stays the base's red (the chair's word); the census-of-feeds red is not this lane's.
+5. tests/security: the census-of-feeds red is not this lane's.
 6. Then: nothing more is ordered; at the chair's named tip of the combined copy, a plain merge.
 
 ## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
