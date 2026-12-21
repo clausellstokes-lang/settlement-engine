@@ -153,7 +153,9 @@ test.describe('at a phone\'s width a fresh town is not rolled again', () => {
         await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
         return page.getByRole('button', { name, exact: true }).count();
       };
-      const rolls = (await drawn('World', 'NPCs', 'Reroll')) + (await drawn('World', 'History', 'Regenerate'));
+      // RE-AIMED (FIX 1): the rolls are the die, spoken "Regenerate NPCs" and "Regenerate history" (the owner's order of 03:29
+      // UTC on 2026-12-20; d50802d308, townPages/DieMark.jsx). Was: "Reroll" and "Regenerate".
+      const rolls = (await drawn('World', 'NPCs', 'Regenerate NPCs')) + (await drawn('World', 'History', 'Regenerate history'));
       if (vp.width <= 600) {
         expect(rolls, 'no roll at a phone\'s width').toBe(0);
       } else {
