@@ -140,12 +140,11 @@ export const SLAVIC_NICKNAMES = Object.freeze([
   'Korolev', 'Krylov', 'Kudryavtsev', 'Medvedev', 'Orlov', 'Smirnov', 'Solovyov', 'Vorobev', 'Zaytsev', 'Zhukov',
   'Tretyakov',
   'Sobolev', 'Bobrov', 'Baranov', 'Kotov', 'Koshkin', 'Sobakin', 'Sorokin', 'Zhuravlev', 'Petukhov', 'Drozdov', 'Utkin',
-  'Shishov', 'Galkin', 'Grachev', 'Voronin', 'Skvortsov', 'Chizhov', 'Kurov', 'Klushin', 'Kuritsyn', 'Kurochkin', 'Baklanov',
+  'Shishov', 'Galkin', 'Grachev', 'Voronin', 'Skvortsov', 'Chizhov', 'Kurov', 'Klushin', 'Kurochkin', 'Baklanov',
   'Seleznev', 'Krekshin', 'Shcheglov', 'Shchurov', 'Teterin', 'Iastrebov', 'Lunev', 'Korshunov', 'Korostelev', 'Zhavoronkov',
   'Chechetkin', 'Strizhev', 'Sychev', 'Zuev', 'Perepelkin', 'Voronov', 'Chaikin', 'Kulikov', 'Kasatkin', 'Chirkov', 'Remezov',
   'Sinitsin', 'Diatlov', 'Turov', 'Barsukov', 'Kabanov', 'Losev', 'Krotov', 'Belkin', 'Ovechkin', 'Biriukov', 'Okunev', 'Rybkin',
-  'Somov', 'Ptitsyn', 'Glukharev', 'Gusakov', 'Strizhkov', 'Golubtsov', 'Zverev', 'Korovin', 'Gornostaev', 'Kunitsyn',
-  'Shchukin'
+  'Somov', 'Glukharev', 'Gusakov', 'Strizhkov', 'Golubtsov', 'Zverev', 'Korovin', 'Gornostaev', 'Shchukin'
 
 ]);
 
@@ -161,8 +160,8 @@ export const SLAVIC_FOUNDER_HOUSES = Object.freeze(SLAVIC_NICKNAMES.filter((n) =
  * (Melnikov, Plotnikov, Goncharov, Rybakov, Bondarev); Kozhevnikov and Tkachev were not found by it and stay out.
  */
 export const SLAVIC_TRADE_SONS = Object.freeze(['Kuznetsov', 'Popov', 'Kovalev', 'Melnikov', 'Plotnikov', 'Goncharov', 'Rybakov', 'Bondarev',
-  'Kozhevnikov', 'Sapozhnikov', 'Bocharov', 'Pastukhov', 'Shvetsov', 'Degtiarev', 'Zolotarev', 'Pivovarov', 'Skorniakov',
-  'Krasilnikov', 'Mednikov', 'Serebrennikov', 'Khlebnikov', 'Tokarev', 'Reshetnikov', 'Kozhemiakin', 'Sadovnikov', 'Bronnikov',
+  'Sapozhnikov', 'Bocharov', 'Pastukhov', 'Shvetsov', 'Degtiarev', 'Zolotarev', 'Pivovarov', 'Skorniakov',
+  'Krasilnikov', 'Mednikov', 'Serebrennikov', 'Khlebnikov', 'Tokarev', 'Reshetnikov', 'Sadovnikov', 'Bronnikov',
   'Luchnikov', 'Sannikov', 'Remennikov', 'Kosarev', 'Povarov', 'Pisarev']);
 
 /**

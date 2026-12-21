@@ -76,8 +76,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
       'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Og', 'Bearnach',
       'Cernach', 'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe',
-      'an Chobhlaigh', 'an Iarrainn', 'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach', 'Moel', 'Chwith', 'Mawr', 'Du',
-      'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
+      'an Chobhlaigh', 'an Iarrainn', 'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach', 'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
   }),
   // NAME FORMS B 2: the Slavic-inspired South block's woman of no house ("daughter of", N-28 point 3 (g)) and the card's own trade
   // as a byname ("the Smith", N-28 point 3 (b))
@@ -166,7 +165,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Jumahir', 'Sajr', 'Yaish', 'Hajjaj', 'Juzayy', 'Salih', 'Adi', 'Hakam', 'Kathir', 'Yabqa', 'Affan', 'Kaysan',
         'Sadan', 'Aidh', 'Hamdin', 'Kulayb', 'Hamdis', 'Mabad', 'Yaqut', 'Ala', 'Hamdun', 'Man', 'Sahl', 'Yasin', 'Ali',
         'Mahbub', 'Salama', 'Yasir', 'Hammad', 'Mahfuz', 'Yaskar', 'Hamza', 'Mahmud', 'Yazid', 'Amr', 'Majluf', 'Salmun',
-        'Aqil', 'Makki', 'Saqi', 'Yunus', 'Asim', 'Sarur', 'Yusr', 'Atarid', 'Hayyan', 'Shabib', 'Atiyya', 'Hazm',
+        'Aqil', 'Makki', 'Saqi', 'Yunus', 'Asim', 'Sarur', 'Yusr', 'Atarid', 'Hayyan', 'Shabib', 'Hazm',
         'Shabtun', 'Zaban', 'Atiq', 'Masud', 'Zafir', 'Ayshun', 'Hizam', 'Maslama', 'Shith', 'Ayyash', 'Hubab', 'Maymun',
         'Shuayb', 'Hudayda', 'Mirdas', 'Shuba', 'Aban', 'Hurayth', 'Misbah', 'Shurayh', 'Aflah', 'Afnan', 'Hani',
         'Mubarak', 'Zuhayr', 'Harith', 'Mudrik', 'Siraj', 'Asbag', 'Mufarrij', 'Sufyan', 'Zurar', 'Abdus', 'Allan',
@@ -192,7 +191,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
     ]),
     bynames: Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan',
       // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
-      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', "Qacha'u", 'Sem', 'Girte', "Qo'a", 'Otchigin', 'Doqshin']), // NAMES 4: the traits, which stand after the given name with no particle
+      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', 'Sem', 'Girte', 'Otchigin', 'Doqshin']), // NAMES 4: the traits, which stand after the given name with no particle
     kin: Object.freeze({
       words: Object.freeze(['of the']),
       names: Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus', 'Mangghud', 'Noyakin', 'Besud',

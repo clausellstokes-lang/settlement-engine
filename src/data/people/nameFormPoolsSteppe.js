@@ -74,7 +74,7 @@ export const STEPPE_CONSORT_CLANS = Object.freeze(['Qonggirad', "Olqunu'ud",
  * a byname (`nameForms.js`).
  */
 export const STEPPE_TRAITS = Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan',
-  'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', "Ba'atur", "Qacha'u", 'Sem', 'Girte', "Qo'a", 'Otchigin', 'Doqshin']);
+  'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', 'Sem', 'Girte', 'Otchigin', 'Doqshin']);
 
 /** THE GROUNDS of every authored word (N-138 point 4 (a) (ii)); web content read as data. */
 export const STEPPE_GROUNDS = Object.freeze({
@@ -91,10 +91,8 @@ export const STEPPE_GROUNDS = Object.freeze({
   Yeke: 'its row in the name pools\' wire file STEPPE_TRAITS',
   Uchugen: 'its row in the name pools\' wire file STEPPE_TRAITS',
   Kuluk: 'its row in the name pools\' wire file STEPPE_TRAITS',
-  "Qacha'u": 'its row in the name pools\' wire file STEPPE_TRAITS',
   Sem: 'its row in the name pools\' wire file STEPPE_TRAITS',
   Girte: 'its row in the name pools\' wire file STEPPE_TRAITS',
-  "Qo'a": 'its row in the name pools\' wire file STEPPE_TRAITS',
   Otchigin: 'its row in the name pools\' wire file STEPPE_TRAITS',
   Doqshin: 'its row in the name pools\' wire file STEPPE_TRAITS',
   Ikires: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',

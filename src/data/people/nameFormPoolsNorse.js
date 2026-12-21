@@ -104,9 +104,9 @@ export const NORSE_BYNAMES = Object.freeze(['inn havi', 'inn litli', 'inn kyrri'
   'inn skammi', 'inn breidr', 'inn thungi', 'inn magri', 'inn thunni', 'inn hardi', 'inn skarpi', 'inn stinni', 'inn viss',
   'inn radspaki', 'inn fraekni', 'inn rakki', 'inn snjalli', 'inn roskvi', 'inn akafr', 'inn orvi', 'inn forvitni',
   'inn thegjandi', 'inn gjallandi', 'inn slettmali', 'inn malga', 'inn smamaelti', 'inn amalgi', 'inn starfsami', 'inn hagi',
-  'inn litillati', 'inn gamli', 'inn ungi', 'inn kappi', 'inn drottinfasti', 'inn dyri', 'inn mjuki', 'inn sorgthungr',
-  'inn odi', 'inn yngri', 'inn ellri', 'inn farmadr;', 'inn hardfari', 'inn snarfari', 'inn mjoksiglandi', 'inn kjolfari',
-  'inn Englandsfari', 'inn Hlymreksfari', 'inn orvondr', 'inn fasthaldi', 'inn lutandi;', 'inn draumspaki', 'inn fullspakr',
+  'inn litillati', 'inn gamli', 'inn kappi', 'inn drottinfasti', 'inn dyri', 'inn mjuki', 'inn sorgthungr',
+  'inn odi', 'inn yngri', 'inn ellri', 'inn hardfari', 'inn snarfari', 'inn mjoksiglandi', 'inn kjolfari',
+  'inn Englandsfari', 'inn Hlymreksfari', 'inn orvondr', 'inn fasthaldi', 'inn draumspaki', 'inn fullspakr',
   'inn ljosa', 'inn snarskyggna', 'inn hoggvandi', 'inn gullkarr', 'inn haerukollr', 'inn lodinhofdi', 'inn raudkinn',
   'inn mjobeinn', 'inn ilbreidr', 'inn thjokkubeinn', 'inn gullberi', 'inn bogsveigir', 'inn vapni', 'inn slitandi',
   'inn berserkjabani', 'inn tjaldstaedingr', 'inn laxakarl', 'inn raudfeldr', 'inn Skald', 'inn laeknir', 'inn skyti',
@@ -129,8 +129,7 @@ export const NORSE_TRADE_BYNAME_OF = Object.freeze({
 
 /** N4, A HOME ELSEWHERE: of a people or a land, never "of the Fjords" (N-25 point 4 (e)); the Easterner, the Westerner, the Southerner, the Islander (NAMES 4). */
 export const NORSE_ORIGINS = Object.freeze(['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
-  'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr;',
-  'inn graenlendingr', 'inn gotneski', 'inn egdski', 'inn raudsenzki']);
+  'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn gotneski', 'inn egdski', 'inn raudsenzki']);
 export const NORSE_ORIGINS_WOMEN = Object.freeze(['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']);
 
 /** N5, THE RULER: a byname, never a number (N-26 point 6 (a)); no famous king's; the Mighty, the Good, the Generous, the Peaceful, the Stern, the Just (NAMES 4). */

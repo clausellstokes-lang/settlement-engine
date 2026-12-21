@@ -81,7 +81,7 @@ export const LATIN_THIRD_NAMES = Object.freeze(['Rufus', 'Severus', 'Drusus', 'C
   'Peregrinus', 'Perpetuus', 'Placidus', 'Postumus', 'Potitus', 'Praesens', 'Primanus', 'Priscus', 'Proculus', 'Prudens',
   'Pullus', 'Quadratus', 'Quartus', 'Quietus', 'Rectus', 'Restitutus', 'Rogatus', 'Romanus', 'Rufinus', 'Rullus', 'Rusticus',
   'Rutilus', 'Sanctus', 'Secundinus', 'Secundus', 'Senecio', 'Septimus', 'Serenus', 'Severinus', 'Silo', 'Similis', 'Simplex',
-  'Sospes', 'Sparsus', 'Speratus', 'Successus', 'Super', 'Sura', 'Surus', 'Taurus', 'Tenax', 'Tertius', 'Tertullus',
+  'Sospes', 'Sparsus', 'Speratus', 'Successus', 'Super', 'Sura', 'Surus', 'Taurus', 'Tenax', 'Tertullus',
   'Tranquillus', 'Trio', 'Turbo', 'Tuscus', 'Urbanus', 'Urbicus', 'Ursinus', 'Ursulus', 'Vegetus', 'Velox', 'Venustus',
   'Verecundus', 'Verus', 'Victor', 'Victorinus', 'Vindex', 'Vitalis', 'Vitulus', 'Vocula', 'Fabullus', 'Faustinus', 'Gaudens']);
 
@@ -96,7 +96,7 @@ export const LATIN_THIRD_NAMES_WOMEN = Object.freeze(['Marcella', 'Drusilla', 'M
   'Corda', 'Juliana', 'Laterana', 'Moderata', 'Planca', 'Pulvilla', 'Serrana', 'Tuberta', 'Ursa', 'Balba', 'Dentata', 'Gemina',
   'Jucunda', 'Laevina', 'Vara', 'Maxima', 'Silana', 'Calvina', 'Figula', 'Hispalla', 'Imperiosa', 'Laeva',
   'Achaica', 'Aciliana', 'Aemiliana', 'Aequa', 'Afra', 'Antulla', 'Anulla', 'Apelliana', 'Aprulla', 'Babulla', 'Caesariana',
-  'Crescentina', 'Dianilla', 'Exuperata', 'Hermina', 'Ianuaria', 'Luculla', 'Primigena', 'Procla', 'Procula', 'Prisca',
+  'Crescentina', 'Dianilla', 'Exuperata', 'Hermina', 'Luculla', 'Primigena', 'Procla', 'Procula', 'Prisca',
   'Porcina', 'Rufilla', 'Rufina', 'Margarita', 'Titulla', 'Fausta', 'Polla', 'Postuma', 'Tulla', 'Nona', 'Quarta', 'Septima',
   'Sexta', 'Primula', 'Ursilla', 'Ursula', 'Apicula', 'Apra', 'Capriola', 'Viticula', 'Amarantina', 'Secundina', 'Tertiola',
   'Quintilla', 'Quintina', 'Ampliata', 'Romana', 'Pacata', 'Musa', 'Ingenua', 'Victorina', 'Maximina', 'Paterna', 'Maximilla',

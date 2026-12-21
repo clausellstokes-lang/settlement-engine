@@ -43,7 +43,7 @@ export const ARABIC_MEN = Object.freeze(['Abbas', 'Abdullah', 'Adel', 'Adnan', '
   'Salih', 'Adi', 'Hakam', 'Kathir', 'Yabqa', 'Affan', 'Kaysan', 'Sadan', 'Aidh', 'Hamdin', 'Kulayb', 'Hamdis', 'Mabad',
   'Yaqut', 'Ala', 'Hamdun', 'Man', 'Sahl', 'Yasin', 'Ali', 'Mahbub', 'Salama', 'Yasir', 'Hammad', 'Mahfuz', 'Yaskar',
   'Hamza', 'Mahmud', 'Yazid', 'Amr', 'Majluf', 'Salmun', 'Aqil', 'Makki', 'Saqi', 'Yunus', 'Asim', 'Sarur', 'Yusr',
-  'Atarid', 'Hayyan', 'Shabib', 'Atiyya', 'Hazm', 'Shabtun', 'Zaban', 'Atiq', 'Masud', 'Zafir', 'Ayshun', 'Hizam',
+  'Atarid', 'Hayyan', 'Shabib', 'Hazm', 'Shabtun', 'Zaban', 'Atiq', 'Masud', 'Zafir', 'Ayshun', 'Hizam',
   'Maslama', 'Shith', 'Ayyash', 'Hubab', 'Maymun', 'Shuayb', 'Hudayda', 'Mirdas', 'Shuba', 'Aban', 'Hurayth', 'Misbah',
   'Shurayh', 'Aflah', 'Afnan', 'Hani', 'Mubarak', 'Zuhayr', 'Harith', 'Mudrik', 'Siraj', 'Asbag', 'Mufarrij', 'Sufyan',
   'Zurar', 'Abdus', 'Allan', 'Alqamah', 'Ammar', 'Anas', 'Arubah', 'Ata', 'Bakkar', 'Bashshar', 'Bishr', 'Dabbah',

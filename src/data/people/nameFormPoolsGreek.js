@@ -129,23 +129,7 @@ export const GREEK_KINDREDS = Object.freeze(/** @type {ReadonlyArray<readonly [s
   ['Mnesikles', 'Mnesiklidai'], ['Antiphon', 'Antiphontidai'], ['Damon', 'Damonidai'], ['Philon', 'Philonidai'],
   ['Euktemon', 'Euktemonidai'], ['Lykon', 'Lykonidai'], ['Kleon', 'Kleonidai'], ['Nikias', 'Nikiadai'], ['Pasion', 'Pasionidai'],
   ['Charinos', 'Charinidai'], ['Aristokles', 'Aristoklidai'], ['Lampon', 'Lamponidai'],
-  ['Philokrates', 'Philocratids'], ['Timokrates', 'Timocratids'], ['Menekrates', 'Menecratids'],
-  ['Aristokrates', 'Aristocratids'], ['Charias', 'Chariads'], ['Epigenes', 'Epigenids'], ['Ameinokles', 'Aminoclids'],
-  ['Anaxikrates', 'Anaxicratids'], ['Androsthenes', 'Androsthenids'], ['Antigenes', 'Antigenids'], ['Antikles', 'Anticlids'],
-  ['Antikrates', 'Anticratids'], ['Antiphilos', 'Antiphilids'], ['Aristonymos', 'Aristonymids'],
-  ['Aristophon', 'Aristophontids'], ['Archedemos', 'Archedemids'], ['Deinokrates', 'Dinocratids'],
-  ['Deinostratos', 'Dinostratids'], ['Demokles', 'Democlids'], ['Demophilos', 'Demophilids'], ['Epikles', 'Epiclids'],
-  ['Euthykles', 'Euthyclids'], ['Hippokles', 'Hippoclids'], ['Kallikles', 'Calliclids'], ['Kalliphon', 'Calliphontids'],
-  ['Kallixenos', 'Callixenids'], ['Kleainetos', 'Cleaenetids'], ['Kleandros', 'Cleandrids'], ['Kleinias', 'Cliniads'],
-  ['Kleonymos', 'Cleonymids'], ['Ktesippos', 'Ctesippids'], ['Lysistratos', 'Lysistratids'], ['Menexenos', 'Menexenids'],
-  ['Mnesarchos', 'Mnesarchids'], ['Neokles', 'Neoclids'], ['Nikarchos', 'Nicarchids'], ['Nikeratos', 'Niceratids'],
-  ['Pasikles', 'Pasiclids'], ['Thrasyllos', 'Thrasyllids'], ['Sosias', 'Sosiads'], ['Sosigenes', 'Sosigenids'],
-  ['Timodemos', 'Timodemids'], ['Timoxenos', 'Timoxenids'], ['Timosthenes', 'Timosthenids'], ['Philoxenos', 'Philoxenids'],
-  ['Charidemos', 'Charidemids'], ['Charikles', 'Chariclids'], ['Demostratos', 'Demostratids'], ['Euthydemos', 'Euthydemids'],
-  ['Kallistratos', 'Callistratids'], ['Nikomachos', 'Nicomachids'], ['Epikrates', 'Epicratids'], ['Lysanias', 'Lysaniads'],
-  ['Ameinias', 'Aminiads'], ['Philokles', 'Philoclids'], ['Kallippos', 'Callippids'], ['Antimachos', 'Antimachids'],
-  ['Eudemos', 'Eudemids'], ['Kallikrates', 'Callicratids'], ['Glaukon', 'Glauconids']
-
+  
 ].map((row) => Object.freeze(row)))));
 
 /**

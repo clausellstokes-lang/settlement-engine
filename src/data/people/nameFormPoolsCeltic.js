@@ -35,7 +35,7 @@ const GAELIC_MEN = Object.freeze(['Cael', 'Declan', 'Finn', 'Mael Coluim', 'Nial
   'Dubhdaleithe', 'Dubhdara', 'Earcan', 'Earnan', 'Eigneachan', 'Eirnin', 'Failbhe', 'Fearadhach', 'Fearganainm', 'Fiacha',
   'Finghin', 'Fionan', 'Fitheal', 'Glaisne', 'Laisrian', 'Laoighseach', 'Maeliosa', 'Maoilir', 'Maolbheannachta', 'Maolmordha',
   'Maolruadhain', 'Muirgheas', 'Naos', 'Neasan', 'Niallan', 'Saerbhreathach', 'Seadna', 'Siadhal', 'Tomaltach', 'Uaithne',
-  'Cu Uladh', 'Giolla Bhearaigh', 'Giolla Dhe', 'Giolla Easpuig', 'Giolla Iosa', 'Giolla na Naomh', 'Caolan', 'Caomhan',
+  'Caolan', 'Caomhan',
   'Ailean', 'Ailpean', 'Amhlaidh', 'Beathan', 'Cailean', 'Calum', 'Coinneach', 'Fearchar', 'Fionnlagh', 'Gilleasbaig', 'Goraidh',
   'Griogair', 'Iagan', 'Lachlann', 'Maoilios', 'Raibeart', 'Tasgall', 'Tearlach', 'Torcall', 'Uisdean', 'Deorsa', 'Eanraig',
   'Eideard', 'Frang', 'Seoc', 'Sachairi']);
@@ -52,8 +52,8 @@ const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Grainne', 'Nia
   'Be Fail', 'Gormlaith', 'Derbforgaill', 'Mor', 'Derbail', 'Muirgel', 'Lann', 'Samthann', 'Cacht', 'Duinsech', 'Dunlaith',
   'Tuathflaith', 'Dub Choblaig', 'Uallach', 'Uasal', 'Bethoc', 'Gruoch', 'Sarnat', 'Caintigern', 'Slaine', 'Fedelm', 'Cobflaith',
   'Aednat', 'Aibinn', 'Odarnat', 'Oebfinn', 'Rathnat', 'Sithmaith', 'Tuileflaith', 'Luigsech', 'Mairenn', 'Muadnat', 'Caelfind',
-  'Bean Mhidhe', 'Maire', 'Caitriona', 'Aghna', 'Blath', 'Earnait', 'Faoiltighearna', 'Fiadhnait', 'Mealla', 'Moncha', 'Murainn',
-  'Oilbhe', 'Sabha', 'Bean Mhumhan', 'Abaigeal', 'Aibhilin', 'Aimiliona', 'Allsun', 'Annabla', 'Annstas', 'Eileanoir', 'Eimile',
+  'Maire', 'Caitriona', 'Aghna', 'Blath', 'Earnait', 'Faoiltighearna', 'Fiadhnait', 'Mealla', 'Moncha', 'Murainn',
+  'Oilbhe', 'Sabha', 'Abaigeal', 'Aibhilin', 'Aimiliona', 'Allsun', 'Annabla', 'Annstas', 'Eileanoir', 'Eimile',
   'Eistir', 'Labhaoise', 'Mairsil', 'Maible', 'Maitilde', 'Marta', 'Agata', 'Proinnseas', 'Seosaimhthin', 'Sisile', 'Sosanna',
   'Steise', 'Barrdhubh', 'Dearbhfhorghaill', 'Fineamhain', 'Finiuin', 'Flannait', 'Meibhin', 'Beatrais', 'Caireann', 'Cristin',
   'Cristiona', 'Eibhleann', 'Eile', 'Michealin', 'Poilin', 'Rionann', 'Stiofainin', 'Cobhlaith', 'Dubhchobhlaigh', 'Forbflaith',
@@ -102,7 +102,7 @@ export const CELTIC_BRITTONIC = Object.freeze({
   noForms: Object.freeze(['kindred', 'lordsKin', 'tradeInherited', 'house']),
   /** C5 in Welsh (NAMES 4; ROWS-1 (iii)), in the order of the Gaels' below; the four with no Welsh form of the age found stay as they are */
   nicknames: Object.freeze(['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth',
-  'Moel', 'Chwith', 'Mawr', 'Du', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
+  'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
   nicknamesWomen: Object.freeze(['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']),
 });
 
