@@ -51,12 +51,15 @@ function listsAt(root, path) {
  * The cards a step re-keyed, read from the raw records before and after it: every card kind, every list the veil reads (a list held
  * under another record too), by position. `whole` is false where the step cannot be read whole: a list of cards with another length
  * after it, or a card with no id on either side (TOWN SECOND 8, the chair's ruling of 05:56 UTC on 2026-12-21).
- * @param {unknown} before @param {unknown} after @returns {{ moves: Move[], whole: boolean }}
+ * `ids` holds, by kind, every id a card has after the step (its true id and the id it is drawn under for visitors).
+ * @param {unknown} before @param {unknown} after @returns {{ moves: Move[], whole: boolean, ids: Map<string, Set<string>> }}
  */
 export function stepMoves(before, after) {
   /** @type {Map<string, Move>} */
   const out = new Map();
   let whole = true;
+  /** @type {Map<string, Set<string>>} */
+  const ids = new Map();
   // the ids each card is drawn under for visitors, where they are not its true ids (THE ONE RULE's own pairs; unit 7 (b))
   const drawnBefore = servedCardIdsOf(before);
   const drawnAfter = servedCardIdsOf(after);
@@ -75,12 +78,15 @@ export function stepMoves(before, after) {
           if (!oldId || !newId) { whole = false; continue; }
           const oldDrawn = drawnBefore.get(`${kind}:${oldId}`) ?? oldId;
           const newDrawn = drawnAfter.get(`${kind}:${newId}`) ?? newId;
-          if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
+          if (!ids.has(kind)) ids.set(kind, new Set());
+          ids.get(kind)?.add(newId).add(newDrawn);
+          // one move for each card: two cards under one old id that part are two moves
+          if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}\u0000${newId}\u0000${newDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
         }
       }
     }
   }
-  return { moves: [...out.values()], whole };
+  return { moves: [...out.values()], whole, ids };
 }
 
 /** The cards a step re-keyed (`stepMoves`, its moves alone). @param {unknown} before @param {unknown} after @returns {Move[]} */
@@ -138,7 +144,7 @@ export function renameSaveCheck(overrides, baseTown, steps) {
       /** @type {Writing[]} */
       const carried = [];
       // A STEP THE CHECK CANNOT READ WHOLE REFUSES, as a writing it cannot move whole does
-      const { moves, whole } = stepMoves(before, after);
+      const { moves, whole, ids } = stepMoves(before, after);
       if (!whole) return { refuse: power };
       for (const m of moves) {
         const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
@@ -149,7 +155,8 @@ export function renameSaveCheck(overrides, baseTown, steps) {
           if (olds.has(w.id) && !news.has(w.id)) {
             if (w.type === 'card' && w.hidden) {
               // CLOSED AT EVERY ID THE CARD HAS AFTER THE STEP: its true id, and the id it is drawn under for visitors
-              if (virtual.delete(w)) standing.set(w.address, (standing.get(w.address) ?? 1) - 1);
+              // a carried hide leaves its address only where no card of the town after the step is left there
+              if (!ids.get(m.kind)?.has(w.id) && virtual.delete(w)) standing.set(w.address, (standing.get(w.address) ?? 1) - 1);
               for (const id of news) {
                 const address = `card:${m.kind}:${id}`;
                 standing.set(address, (standing.get(address) ?? 0) + 1);

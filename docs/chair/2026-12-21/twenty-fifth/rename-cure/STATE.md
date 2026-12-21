@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 09:21 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 09:24 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -27,8 +27,8 @@ named here by label only.
 | S3 | 1b25a1cfff: on the page's side as far as it can be made: where an eye's write fails part way, the eyes that press asked closed are asked open again through the same door, so the row's hides stand as before the press; the next press carries them all. Cases: tests/ui/townPowersEyeFails (3), red first. The 16 files under tests/security that read the kit's state: 301 cases run, 301 green |
 | S7 | 4720c54ef7 (the page's side) and 32a238a69b (the pins re-aimed): a Save asks closed only the addresses its carried cards have in the town it writes; a name held only between two steps is closed nowhere. Cases: tests/ui/renameHidesFinal (3), red first. NOT CURED HERE, by decision: taking the old address's hide away. The page cannot know when no served copy still holds the old address, so the taking away belongs to the database's press (row below); the particulars went to the chair by message |
 | S6 | ef980be7cc: the saved row as read at the press is asked whether it is canon; a canon town is refused in place with the canon sentence, nothing written. Cases: tests/ui/townPowersCanonElsewhere (2), red first |
-| S1 | cured on the page's side in the commit before this one, two counts moved in this one: once the record has landed the saved row is read again and a hide written at a card's old address since the first read is carried before the page closes; where that cannot be done the page stays, says the could-not-save sentence, and the next press does the carry alone. With S2 no write waits after a failure, so the time between a read and its record is one press's. Cases: tests/ui/townPowersLateHide (3), red first. NOT CURABLE HERE: a tab closed while the record is on its way (row below) |
-| S5 | not begun |
+| S1 | ad619584b7 (the page's side) and 802987b8b2 (two counts moved): once the record has landed the saved row is read again and a hide written at a card's old address since the first read is carried before the page closes; where that cannot be done the page stays, says the could-not-save sentence, and the next press does the carry alone. With S2 no write waits after a failure, so the time between a read and its record is one press's. Cases: tests/ui/townPowersLateHide (3), red first. NOT CURABLE HERE: a tab closed while the record is on its way (row below) |
+| S5 | cured in this commit: the check reads one move for each card, so a hide at an address two cards shared is closed at each card's address after the rename. Cases: tests/ui/renameHidesTwoCards (4), red first. Whether a real town holds two such cards was NOT settled (no stored town was searched); the cure does not depend on it |
 | S9 | not begun |
 | S10 | not begun (a measure first) |
 | S8 | not begun (settled by a run; cured only on the page's and the store's side) |
