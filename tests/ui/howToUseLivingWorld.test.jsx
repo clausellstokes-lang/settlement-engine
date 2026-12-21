@@ -85,7 +85,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     expect(text, 'the DM Summary tab was removed (X-5)').not.toContain('DM Summary'); // anchored: the tab table heading is on this render
     expect(text, 'the Neighbours route was removed (X-6)').not.toMatch(/Neighbours tab/); // anchored: same render
     const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].map((n) => n.textContent.trim());
-    for (const tab of ['Foundations', 'Institutions', 'Outlook', 'Relationships', 'Plot Hooks']) expect(cells, `${tab} row`).toContain(tab);
+    for (const tab of ['Foundations', 'Institutions', 'Outlook', 'Relationships', 'Plot hooks']) expect(cells, `${tab} row`).toContain(tab); // RE-AIMED at join 24: the tab's approved name, as the dossier and the Guide now print it
     for (const gone of ['Neighbours', 'Viability', 'DM Summary']) expect(cells, `${gone} row`).not.toContain(gone); // anchored: the live rows are asserted above
   });
 
