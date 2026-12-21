@@ -46,9 +46,21 @@ and a second reader.
   press lifts every rumour) reds it (2 of 4), taken out byte-identical. tests/security/editPageSwitch.test.jsx went red
   on the first cut (the page read the veil itself) and is green on the cure as pushed; every file naming the page green
   but tests/copy/sectionLabelsBritish.test.jsx (red before, the PDF's case).
-- (next) PICTURES, by the lane's dev server, the page mounted alone on a born town (rr-germanic-town-5), the Sharing form
+- 457bf7e3 PICTURES, by the lane's dev server, the page mounted alone on a born town (rr-germanic-town-5), the Sharing form
   only: docs/chair/2026-12-21/twenty-fifth/lift/pictures/sharing-{old,new}-{desk-1280,phone-390x844}.png. At a phone's
   width old and new are byte-identical (the group is not drawn there).
+- A SECOND READER read the lane at 457bf7e3; three labels to cure, each red first, a commit of its own, HELD again:
+- f3cc4081 L1 (guarantee: a rumour the maker takes back is never served again, whatever the share's state): case added
+  to tests/ui/makerSharingRumorLift.test.jsx, red before the cure (1 of 5), green after (5 of 5); the guarded Sharing
+  cases (editPageSwitch, editPageSharing, editPageLockedShare, editTabsBookmarkActions) and makerSharingLive green.
+- 4b15320f L2 (guarantee: a lifted rumour that names a power the maker keeps hidden is never served): case added to
+  tests/components/publicProseLift.test.js; red with the composer's check taken out (1 of 3), the file restored byte for
+  byte, green (3 of 3). Test only; no source changed.
+- L3 (guarantee: a lifted rumour never carries the name of a person, power or house the maker has hidden, by any later
+  hide): MEASURED, NO SHAPE SERVES A HIDDEN NAME, so nothing built. Over the 528 towns, 0 of 1,276 liftable rumours stand
+  on a house that can be hidden whole; on the chain (3 towns, 5 lifted rumours naming a power), the power's own eye closed
+  after the lift leaves the power named on the served page; a power hidden by name changes the record, so the save stamps
+  again and L2's check refuses the rumour; a person's eye hides no name. Particulars by message only.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
