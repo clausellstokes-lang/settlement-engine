@@ -88,6 +88,19 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - nameParts.test.js: its two failures (Cu Uladh; germanic 'Aldric Bach', the wired Germanic surname Bach is the Welsh epithet Bach) stand as before (ae8a7b97), for (iv).
 - South Asian: no copy to grow; its failures are of grounds (iii) and of rows (iv): Abhinava and the other men of SOUTH_ASIAN_MEN not in the list; Gautam a wired family name that is a given name; garh, a place ending NAMES 6 took out of the list.
 
+## KIND (iii), NAMES WIRE 2: grounds
+
+- c183944f: a wired row's ground is its row in the wire file, written in the ground maps: ARABIC_GROUNDS + 90 (42 trades, 9 families, 21 tribes, 9 houses, 9 nicknames); LATIN_GROUNDS + 68 (women's third names); STEPPE_GROUNDS + 12 traits, 6 consort clans.
+- HELD OUT, NO GROUND (in namesWired.heldOut.json, for the owner): STEPPE_CLANS Eljigin, Buyant, Dughlat (not in the culture's lists, the test's ground; Eljigin marked unsourced in namesOwnLanguage); also out of the Steppe kin declaration. SOUTH_ASIAN_PLACE_ENDINGS garh, halli, wadi (NAMES 6 took them out of the list).
+- (ii) found here, same commit: SOUTH_ASIAN_PLACE_PREFIXES + the list's 28 wired prefixes the copy did not take (Dera ... Mettu). FOR STRIKING: Kali, Narayan, Gopal among them may be a god's names (the held-out halves are gods'); not on the test's holy list; kept.
+- Re-aims: 199f03ce nameRowsSouthAsian and e4a9a557 nameRowsMesoamerican: the ground check also reads the wired rows' wire files (WIRED_MEN/WOMEN; WIRED_EV, WIRED_HB), and the high-born pins equal the chronicles' names and the wired rows; ace359f5 nameRowsSteppe clans 80 to 77; 07ae37ab namesWired holds the held-out rows out.
+- After (iii): nameRowsMesoamerican green; Arabic and Latin grounds green; South Asian red only on Gautam (iv).
+
+## THE CHAIR'S RULINGS OF 21:2x UTC
+
+- (1) b7143b3a nameRowsArabic 'declared whole' case: timeout 20000 to 120000; measured alone 59.9 s. No check changed.
+- (2) The Arabic thorp nickname 0.1416 = 12/85: the trade's freed weight is lost where it should go to the father's form. RULED: cure at the seam that frees the weight; first count which cards in every culture lose freed weight. NOT YET BUILT (next after (iv)).
+
 ## QUESTIONS (each sent to the chair in one line; the proposed smallest answer)
 
 - nameRowsArabic 'the part before the given name is declared whole': times out at 20 s, alone too: its check is every phrase against every given name of every list, and both grew about four times. Proposed: that case's own timeout raised (as namesOwnLanguage's heavy case has 120000), no check changed.
@@ -107,6 +120,6 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 ## RESUME PLAN
 
 1. Fetch lane/names-wire-2026-12-21; read the seat page SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08, this file, WIRE.md.
-2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed); kind (ii). NEXT: the seat page's point 3 in order: (iii) grounds; (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files.
+2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed); kind (ii); kind (iii). NEXT: (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files. Also the chair's ruling (2) (the freed weight's seam), with (vi).
 3. A commit a kind, red first where it is behaviour; re-aims listed above with file, old, new, cause.
 4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
