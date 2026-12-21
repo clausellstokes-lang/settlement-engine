@@ -25,7 +25,9 @@ const BOUND_WANTS = [
 /** the bound tie line (mutual_leverage.tension[12]): the second card asked, its reflexive captured */
 const BOUND_TIE = /^(.+?) has asked (.+?) for an introduction (.+?) would rather keep to (\w+)\.$/;
 /** births of the measure (C: `{ settType }`), with bound wants of both genders and the tie */
-const SEEDS = ['dp-metropolis-95', 'dp-metropolis-83', 'dp-city-42', 'dp-metropolis-111', 'dp-metropolis-118'];
+// RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): no seed of the five prints the bound tie now;
+// dp-city-2 is the lowest dp-city that does (was dp-city-42)
+const SEEDS = ['dp-metropolis-95', 'dp-metropolis-83', 'dp-city-2', 'dp-metropolis-111', 'dp-metropolis-118'];
 /** @param {string} seed */
 const born = (seed) => generateSettlementPipeline(birthConfig({ settType: /** @type {RegExpMatchArray} */ (seed.match(/^dp-(\w+)-\d+$/))[1] }), null, { seed, customContent: {} });
 
