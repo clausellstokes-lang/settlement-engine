@@ -53,7 +53,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
 import './makerSharing.css';
-import { liftedRumorIdsOf, withLiftOf } from '../../domain/display/rumorLift.js';
+import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
 import { saves as savesService } from '../../lib/saves.js';
 
 /** The address a reader opens, for a slug (the share settings' own form). @param {string} slug */
@@ -183,25 +183,19 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     const overridesGo = next !== overrides;
     if (secretsSwitchOf(save) === yes && !overridesGo) return;
     setPending(yes); setError(null);
+    // R in L1c's order (the chair's ruling, R1): Yes that takes shown rumours back SAVES FIRST, its stamp composed from the next
+    // overrides; then the switch's one update of the row; then the press where the town is shared. A save refused writes
+    // nothing: the switch still draws No, and its error line stands.
+    const takesBack = yes && overridesGo && liftedRumorIdsOf(overrides).size > 0 && !!settlement;
     try {
+      if (takesBack) await savesService.update(saveId, { settlement, memberOverrides: next });
       const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: next } : { shareDm: !yes });
       try {
         updateSavedSettlement?.(saveId, overridesGo
           ? { gallery_share_dm: patch.gallery_share_dm, gallery_member_overrides: patch.gallery_member_overrides }
           : { gallery_share_dm: patch.gallery_share_dm });
       } catch { /* non-fatal */ }
-      // R: Yes took every shown rumour back, so the town is saved (its stamp composed again) and pressed where it is shared; a
-      // save refused writes the rumours back (the switch then draws No) and its error line stands
-      if (yes && overridesGo && liftedRumorIdsOf(overrides).size && settlement) {
-        try {
-          await savesService.update(saveId, { settlement });
-        } catch (e) {
-          const back = await updateGalleryMetadata(saveId, { memberOverrides: withLiftOf(overrides, next) });
-          try { updateSavedSettlement?.(saveId, { gallery_member_overrides: back.gallery_member_overrides }); } catch { /* non-fatal */ }
-          throw e;
-        }
-        if (way !== 'none') await updateSharedPage(saveId);
-      }
+      if (takesBack && way !== 'none') await updateSharedPage(saveId);
       if (live.current) setPending(null);
       await refresh();
     } catch (e) {
