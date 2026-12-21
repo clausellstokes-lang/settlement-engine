@@ -78,8 +78,17 @@ message, in order; then one line to the chair.
   for a town born before). The (b) cases and the two POWER LAW 5 cases green by name (22 of 22).
 
 - (d) RE-AIMS, a commit a kind: `bae7ab54` kind N (41 files), `c0cb8214` kind S (14 files); listed below.
+- (e) THE SEARCH, `503e920b`: `src/domain/dossier/dossierSearch.js`, a faction's search text carries its other base name
+  (`baseNameTwinOf`: the simpler name for an old base name; the old name its readers read for a simpler one); its own line
+  edited in place, the import at the file's end. Case file `tests/domain/dossier/basePowerNamesSearch.test.js` (27 cases):
+  the four towns born before and eight births now, each base power found by its simpler name, and the merchants' and the
+  artisans' powers by "trader", "tradesmen", "artisan", "craftsman", "craftsmen", "craftspeople". Red on the tip without
+  the cure (8 cases), green with it. The tests that name the search run by name (22 files, five under `tests/security`,
+  all green): red only `noLegacyFactionReaders.walker` (2) and `safetyReaderBytes` (1), both red on the base too (run
+  on the base's own copy), and `personRenameGuardWide` K12-S32 (its premise, an edge holding a possessive form, is gone
+  on the tip: D, the re-deal; it names no old name, so it was not in the 269).
+- (f) `src/components/townPages/powersPageOpen.js`: `POWERS_PAGE_OPEN` false, untouched by this lane.
 
-## RED AND WHY
 - (d) THE SAME 269 FILES ON THE TIP `72d66997` (13:34 to 14:04 UTC): 3,765 cases, 211 red; 156 NEW beside the base in 70
   files (each by name in `TIP-NEW-RED-72d66997.txt` beside this file); none of the base's reds went green. Being read
   one by one: a name pin (N), a sentence pin (S), a re-deal of the same seed (D), a reader or writer not taught (R).
@@ -140,17 +149,19 @@ message, in order; then one line to the chair.
   diff read by the seat before commit.
 
 ## FOR STRIKING
-(none yet)
+- (e) the search gap closed with the smallest thing: OLD, a town born before is not found by "Religion", "Mages",
+  "Nobility", "Manor"; and a town born now is not found by "trader" or "craftsman". NEW, both found (the other base
+  name as search text, never shown).
 
 ## NOT FOUND
-(none yet)
+- a maker's own name for a base power set at birth: no birth path takes one (the maker's names are stored renames).
 
 ## NOT BUILT (CHOICES NOT BUILT)
-(none yet)
+- the cure of the untaught house link (RED AND WHY, R); re-anchoring the old-label witnesses; teaching the two scans a
+  whole name; any wording of the new names.
 
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
-2. Next unit is the first of (b) to (f) not listed under BUILT.
-4. (d) is done but for the reds named under RED AND WHY (D, O, R): held for the chair's word.
-5. (e): the dossier search names a base power by both its born name and its counterpart; cases old town and new town.
-6. (f): `src/components/townPages/powersPageOpen.js` stays false; a line to the chair that the list is done.
+2. Units (a) to (f) are built (BUILT above). The list is done; the one line to the chair is sent.
+3. Held for the chair's word: the reds under RED AND WHY (D, O, R), each with its proposed smallest answer.
+4. On a word: each answer a commit of its own, run by name, STATE current, push.
