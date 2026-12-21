@@ -32,7 +32,7 @@ describe('a glossary word (guidance/SurveyorGlossary.jsx) unfolds its note in pl
     expect(note, 'the note the word controls').toBeTruthy();
     expect(word.nextElementSibling, 'the note stands right after the word').toBe(note);
     const entry = glossaryEntryFor('stability-strained');
-    expect(words(note)).toBe(`What am I reading? ${entry.term} ${entry.definition} Read more in the Compendium`);
+    expect(words(note)).toBe(`What am I reading? ${entry.term} ${entry.definition} Go to the Compendium`); // RE-AIMED (JOIN 23, the chair): the approved row of the note's link, "Go to the Compendium"
     fireEvent.click(note);
     expect(host, 'a press inside the note reaches nothing it stands in').not.toHaveBeenCalled();
     fireEvent.click(word);
