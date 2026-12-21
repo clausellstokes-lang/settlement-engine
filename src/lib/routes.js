@@ -200,6 +200,9 @@ const PARAM_ROUTES = Object.freeze([
   { view: 'compendium', re: /^\/compendium\/([a-z0-9][a-z0-9-]*)$/, build: m => ({ entry: m[1] }) },
   { view: 'gallery', re: /^\/gallery\/(terrain|tier)\/([a-z0-9_-]+)$/, build: m => ({ hub: { facet: m[1], value: m[2] } }) },
   { view: 'gallery', re: /^\/gallery\/(at-war|most-alive)$/, build: m => ({ hub: { facet: m[1] } }) },
+  // A PERSON'S SETTLEMENTS (MAKERS 1, (a)): /gallery/by/<public name>, before the settlement's own address. The name as
+  // typed; one that breaks the public name's rule (isPublicName) is a name not found, never sent to the server.
+  { view: 'gallery', re: /^\/gallery\/by\/([^/]+)$/, build: m => ({ maker: m[1] }) },
   { view: 'gallery', re: /^\/gallery\/([^/]+)$/, build: m => ({ slug: decodeURIComponent(m[1]) }) },
 ]);
 
@@ -324,11 +327,23 @@ function normalizeLegacyView(v) {
   return LEGACY_VIEW_ALIASES[v] || v;
 }
 
+/** The public name's rule (migration 075): letters, digits and the underscore, 3 to 24 long. */
+const PUBLIC_NAME = /^[A-Za-z0-9_]{3,24}$/;
+
+/** True when `name` keeps the public name's rule; a name that breaks it is a name not found (MAKERS 1, (a)). */
+export function isPublicName(name) {
+  return typeof name === 'string' && PUBLIC_NAME.test(name);
+}
+
 /**
  * view (+ optional params) → canonical path string. Unknown views fall
  * back to the default (/forge) rather than producing a broken URL.
  */
 export function viewToPath(view, params) {
+  // A person's settlements by their public name (MAKERS 1, (a)).
+  if (params && params.maker && view === 'gallery') {
+    return `/gallery/by/${encodeURIComponent(params.maker)}`;
+  }
   if (params && params.slug && view === 'gallery') {
     return `/gallery/${encodeURIComponent(params.slug)}`;
   }
