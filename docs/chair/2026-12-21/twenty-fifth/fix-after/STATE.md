@@ -2,7 +2,7 @@
 
 Seat: FIX 1, seated by the twenty-fifth chair (SEAT-FIX-1.txt on the record branch). Base: lane/fifth-join-2026-12-13
 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27). Order: the record's lists to fix afterwards (AB-5 point 15 with
-the lists it names, AB-6 point 8). Updated 14:33 UTC on 2026-12-21.
+the lists it names, AB-6 point 8). Updated 14:47 UTC on 2026-12-21.
 
 ## RESUME PLAN
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
@@ -23,24 +23,24 @@ Base counts are failed of total. "re-aimed" rows are green at the tip by name.
 | tests/components/createFirstScreen.guards.test.jsx | AB-4 9 (4) | 4 of 28 red | 2 re-aimed; 2 snapshot cases ON LANE long-pages (see RED, WHY) |
 | tests/components/createFormFrame.test.jsx | AB-4 9 (7) | 7 of 33 red | re-aimed, 33 of 33 |
 | tests/ui/galleryCommentsTombstone.test.jsx | AB-4 9 (1) | 1 of 5 red | re-aimed, 5 of 5 |
-| tests/ui/lookChromeIndexTabs.test.jsx | AB-4 9 tabs' index (4 left) | 5 of 21 red | TO DO |
+| tests/ui/lookChromeIndexTabs.test.jsx | AB-4 9 tabs' index (4 left) | 5 of 21 red (6 on a second run: (5) is timing) | re-aimed, 21 of 21 twice |
 | tests/domain/coherence/readerBattery.test.js | AB-4 9 Defence row's battery (1) | green 42 | left (green) |
-| tests/components/dossierPhoneFloorAllViews.test.jsx | AB-4 9 phone floor (2) | 2 of 3 red | TO DO |
+| tests/components/dossierPhoneFloorAllViews.test.jsx | AB-4 9 phone floor (2) | 2 of 3 red | QUESTION (see RED, WHY) |
 | tests/components/exportDraftButton.test.jsx | AB-4 9 export press (1) | 1 of 5 red | re-aimed, 5 of 5 |
 | tests/ui/dossierBarLive.test.jsx | AB-4 9 dossier's bar (2) | 2 of 20 red | re-aimed, 20 of 20 |
-| tests/ui/dossierFrameSwitch.test.jsx | AB-4 9 frame's switch (2) | 2 of 6 red | TO DO |
+| tests/ui/dossierFrameSwitch.test.jsx | AB-4 9 frame's switch (2) | 2 of 6 red | re-aimed, 6 of 6 twice |
 | tests/ui/editModeVerbsInTheBox.test.jsx | AB-4 9 edit verbs' host (1) | 1 of 12 red | re-aimed, 12 of 12 |
 | tests/components/welcomeJourney.test.jsx | AB-4 9 welcome page's controls (1) | 1 of 4 red | re-aimed, 4 of 4 |
 | tests/lint/presumedThings.walker.test.js | AB-4 9 the walker (3) | 3 of 47 red | ON LANES long-pages, ties (its register) |
 | tests/lint/guideControls.guard.test.js | AB-4 9 Guide's guard (1) | 1 of 9 red | WAITS, by the record: rows G1 and G2 of the long pages' sheet (the owner's words) |
 | tests/lint/errorCopyBaseline.test.js | AB-4 9 error-copy guard (2) | green 2 | left (green) |
 | tests/config/viewPages.test.js | AB-3 8 (the Forge address) | 1 of 290 red | ON LANE pop-ups (viewPages.today.json) |
-| tests/components/phoneChromeFloor.census.test.js | AB-3 8 | 2 of 9 red | TO DO |
+| tests/components/phoneChromeFloor.census.test.js | AB-3 8 | 2 of 9 red | re-banked, 9 of 9 |
 | tests/lint/loadingNarrationRatchet.test.js | AB-3 8 | 1 of 6 red (37 > 36) | QUESTION (see RED, WHY) |
 | tests/components/createBasicCensus.test.jsx | AB-3 8 apostrophe; AB-5 13 (b) four phone cases | 4 of 9 red | ON LANE pop-ups (re-aimed there, fd98d6d6) |
-| tests/components/createAdvancedCensus.test.jsx | AB-3 8 apostrophe | 2 of 4 red (2 skipped) | TO DO |
+| tests/components/createAdvancedCensus.test.jsx | AB-3 8 apostrophe | 2 of 4 red (2 skipped) | re-aimed (3 commits), 2 of 2 (2 skipped by their own switch) |
 | tests/components/bar2ServicesRows.test.jsx | AB-3 8 (1) | 1 of 5 red | re-keyed, 5 of 5 |
-| tests/build/vendorPdfLazy.test.js | AB-4 15 (d) | 2 of 59 red (32 skipped: need a build) | TO DO |
+| tests/build/vendorPdfLazy.test.js | AB-4 15 (d) | 2 of 59 red (32 skipped: need a build) | QUESTION (see RED, WHY) |
 | tests/components/shareToGalleryReloadSeed.test.jsx | AB-5 13 (b) the case that counts the share box's mounts | 1 of 7 red | re-aimed, 7 of 7 |
 | tests/components/lookPanelsSharePanel.test.jsx, shareSettingsPanel.test.jsx | (searched for the share box's mounts) | green | left (green) |
 | tests/design/boxedPanels.test.js | (found beside the design census) | 1 of 4 red (a list to lower) | lowered, 4 of 4 |
@@ -52,7 +52,7 @@ Base counts are failed of total. "re-aimed" rows are green at the tip by name.
 | tests/components/kindClaimNotFlat.test.jsx | AB-6 8 (2) | green 5 | left (green) |
 | tests/components/pdfCureLeadingExportRoutes.test.jsx | AB-6 8 print's cure files (3) | 1 of 5 red | re-aimed, 5 of 5 |
 | tests/components/pdfCureStampServedExports.test.js, tests/domain/pdfCureExportGoodAsPrinted.test.js | AB-6 8 print's cure files | green | left (green) |
-| tests/property/editCorpusRatchet.test.js | AB-6 8 (4 of 8 pins) | not done in 10 min | TO RUN alone in the background |
+| tests/property/editCorpusRatchet.test.js | AB-6 8 (4 of 8 pins) | not done in 10 min | RUNNING alone in the background (started 14:46 UTC) |
 
 FOUND RED ON THE BASE, NOT ON THE RECORD'S LIST (named, not built; listed by the hooks seat's page or the words seats):
 magicMeasuresApart (1), upkeepVocation (1), economyReadModelCoverage.walker (1), institutionLabelSeam.census (1),
@@ -69,6 +69,9 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   (borderRadius re-aim); 74b6c25fac shareToGalleryReloadSeed; 4e7ccf519a deadOperationRatchet; 696f22b982
   powerKindNameReads; 51c6c519d3 journalMarksCrisisRows; eb86d50c75 pdfCureLeadingExportRoutes; 5042cf0227
   bar2ServicesRows.
+- 6161c5e3d3, 3e05d02a3e, 04c74f0ec1 createAdvancedCensus (the curly mark; "Defence"; the Help rows); ec742352ac
+  phoneChromeFloor.census; ae7a0c5f83, 7d994f9978 lookChromeIndexTabs (blot shapes; the panel's wait); be20de2053
+  dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
 - createFirstOneControl, createFirstScreen.guards: the gold action read by `--sf-btn-bg`; read by `--blot-ink`; the
@@ -100,6 +103,18 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   clause the same.
 - bar2ServicesRows (re-keyed by identity after join 27): r2s-under_siege-metropolis-0; -4. r2s-under_siege-metropolis-3;
   -6. r2s-famine-city-2; r2s-famine-city-3. Each prints the row, marked.
+- createAdvancedCensus: stored "Monster hunters' lodge" (straight); the curly mark the form prints (FIXES 7 (A), the
+  marks; the same file already held "Merchants' haven" curly). Stored "Defense19 allowed" (printed name); "Defence19
+  allowed" (SPELLING 2; the stored keys stay "Defense"). The census compared whole; compared less the six "Help: ..."
+  rows (POP-UPS 4), as the Basic census reads it.
+- phoneChromeFloor.census: floored /forge 292; 240. /settlements 480; 348. /account 11; 10. /gallery 329; 279. (shell)
+  130; 127. The file floor 613; 604. The judged total 1340; 1192. All fell; no file collapsed, no bare rose (the
+  inline sizes left for the sheets, as the census's own note on 2026-12-18 says). FOR STRIKING below.
+- lookChromeIndexTabs: (1) a tab drew no style; a tab may carry its own measured blot shapes alone (`--blot-own-calm`,
+  `--blot-own-tight`). (5) the lazy panel's wait 1 s; 10 s (it lands after 1 to 1.5 s in a whole-file run, measured).
+- dossierFrameSwitch: the owner's verbs counted more than three with the release's switches; purchases opened for the
+  file (Edit, Export and Narrate are hidden until then, the owner's word of 2026-12-16) and the three verbs named
+  ("Session mode", "Narrate with AI", "Export dossier").
 
 ## RED, WHY
 - createFirstScreen.guards, the two markup snapshots of FoundingWorlds: moved by the blot, the font floors, "Visit" to
@@ -109,6 +124,18 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   WizardOutputToolbar.jsx -1, OutputContainer.jsx +1, gallery/ReaderPreview.jsx +1, gallery/SharingPreview.jsx +1.
   QUESTION to the chair: a narrated fallback adds words no order gives; proposed smallest answer: the chair names the
   words, or rules the pin to 37 naming the three.
+
+- dossierPhoneFloorAllViews: QUESTION. (1) the view floor: the walk renders `readOnly` with no save, a shared page, which
+  shows no Notes and no Chronicle while the chronicle is empty (the chair's order of 09:35 UTC on 2026-12-16), so it finds
+  19 views, not 20. (2) Behind it, every view now measures NO line: the walk reads inline font sizes, and the sizes left
+  for style sheets (judged by tests/design/routeSheetFloors.test.js), which jsdom does not compute. Proposed smallest
+  answer: MIN_VIEWS 20 -> 19, and the chair rules whether the walk renders the maker's saved page and how its measure
+  reads a class-sized line; no case is deleted.
+- vendorPdfLazy: QUESTION. (1) `src/data/economicData.js` entered first paint: institutions/houseState.js imports
+  townEdit/weightWorking.js, which imports TRADE_DEPENDENCY_NEEDS from it. (2) weightWorking.js is absent from the goods
+  roster (src/domain/goods.schema.js). The cure is a change to the first-paint graph (the seat of the first-paint
+  budgets); proposed smallest answer: that seat moves the needs table's read off the eager path, and the roster gains the
+  row it then derives.
 
 ## NOT MINE (left, named)
 - tests/property/generatorGoldenMaster.test.js: stored reference towns, never recorded on a lane.
@@ -120,6 +147,9 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   stale title (not found by name).
 
 ## FOR STRIKING
+- phoneChromeFloor.census: seven figures re-banked down (above), read as fallen by the sheets' move, not traced line by
+  line.
+- dossierFrameSwitch: purchases opened in the file (a test's switch), not a site change.
 - deepCraftKillList's borderRadius pattern: old, any `borderRadius` but an explicit 0; new, also not an explicit
   `undefined` (an unset rounds nothing). Ceiling 44 -> 37.
 - deadOperationRatchet's premise regex: old `get()[`; new `get()[name](`, the call its own comment names.
