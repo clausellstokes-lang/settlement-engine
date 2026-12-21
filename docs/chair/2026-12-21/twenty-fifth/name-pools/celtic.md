@@ -11,7 +11,7 @@
 | CELTIC_KINDREDS | 15 | 60 | 60 | yes: NAME POOLS 2 added 18 septs from Woulfe's entries and O'Hart's chiefs and clans |
 | settlementPrefixes | 30 | 120 | 120 | yes |
 | settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, Celtic halves only; today's 30 leave the Celtic pool when it is wired (the chair's ruling of 13:49 UTC 2026-12-21) |
-| femaleNames | 80 | 320 | 320 | yes |
+| femaleNames | 80 | 320 | 237 | no, short by 83: the 83 modern forms HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21) |
 | surnames | 88 | 352 | 352 | yes |
 | maleNames | 94 | 376 | 376 | yes |
 
@@ -480,7 +480,7 @@ Held out (place halves): Coill, Coillin, Cillin (too near Kil); Doirin (Doire); 
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
-| femaleNames | 80 | 320 | 320 | yes: 130 Irish, 69 Welsh, 27 Scottish Gaelic, 14 Breton and Cornish |
+| femaleNames | 80 | 320 | 237 | no, short by 83: the 40 modern Irish and 43 modern Welsh forms HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21); before it, 130 Irish, 69 Welsh, 27 Scottish Gaelic, 14 Breton and Cornish |
 
 Today (80): the namingData list as it stands (Aisling, Brigid, Ciara, Deirdre, Eileen and the rest); not repeated here. Names already in it in another spelling (Aoife and Aife, Brigid and Brigit, Ide and Ite, Sadhbh and Sadb, Bebinn, Etain, Eithne, Muirenn, Gobnat, Deirbhile and Derbiled, Aifric and Affraic) are not added again.
 
@@ -508,46 +508,46 @@ Today (80): the namingData list as it stands (Aisling, Brigid, Ciara, Deirdre, E
 | Mor | Irish (Early Modern Irish) | Mor | woman | O'Brien, Index of Names in Irish Annals: feminine names (search result); Woulfe, Irish Names for Children, 1923 |
 | Maire | Irish (Early Modern Irish) | Maire | woman | O'Brien, Index of Names in Irish Annals: feminine names (search result); Woulfe, Irish Names for Children, 1923 |
 | Caitriona | Irish (Early Modern Irish) | Caitriona | woman | O'Brien, Index of Names in Irish Annals: feminine names (search result; one source) |
-| Ailis | Irish (modern Irish) | Ailis | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Aoibheann | Irish (modern Irish) | Aoibheann | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Alastriona | Irish (modern Irish) | Alastriona | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Bairbre | Irish (modern Irish) | Bairbre | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Blaithin | Irish (modern Irish) | Blaithin | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Bronach | Irish (modern Irish) | Bronach | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Cadhla | Irish (modern Irish) | Cadhla | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Cait | Irish (modern Irish) | Cait | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Caitlin | Irish (modern Irish) | Caitlin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Ciannait | Irish (modern Irish) | Ciannait | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Doireann | Irish (modern Irish) | Doireann | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Eabha | Irish (modern Irish) | Eabha | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Eibhlin | Irish (modern Irish) | Eibhlin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Eilis | Irish (modern Irish) | Eilis | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Eimear | Irish (modern Irish) | Eimear | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Iuile | Irish (modern Irish) | Iuile | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Laoise | Irish (modern Irish) | Laoise | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Mairead | Irish (modern Irish) | Mairead | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Mairin | Irish (modern Irish) | Mairin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Mallaidh | Irish (modern Irish) | Mallaidh | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Moirin | Irish (modern Irish) | Moirin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Muirin | Irish (modern Irish) | Muirin | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Nainsi | Irish (modern Irish) | Nainsi | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Noirin | Irish (modern Irish) | Noirin | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Nora | Irish (modern Irish) | Nora | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Nuala | Irish (modern Irish) | Nuala | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Orfhlaith | Irish (modern Irish) | Orfhlaith | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Padraigin | Irish (modern Irish) | Padraigin | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Raicheal | Irish (modern Irish) | Raicheal | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Riona | Irish (modern Irish) | Riona | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Roisin | Irish (modern Irish) | Roisin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Saorlaith | Irish (modern Irish) | Saorlaith | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Saraid | Irish (modern Irish) | Saraid | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Searlait | Irish (modern Irish) | Searlait | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Sibeal | Irish (modern Irish) | Sibeal | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Sile | Irish (modern Irish) | Sile | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Sine | Irish (modern Irish) | Sine | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Sinead | Irish (modern Irish) | Sinead | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
-| Siomha | Irish (modern Irish) | Siomha | woman | Campbell, Behind the Name: Irish feminine names (one source) |
-| Madailein | Irish (modern Irish) | Madailein | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 |
+| Ailis | Irish (modern Irish) | Ailis | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Aoibheann | Irish (modern Irish) | Aoibheann | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Alastriona | Irish (modern Irish) | Alastriona | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Bairbre | Irish (modern Irish) | Bairbre | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Blaithin | Irish (modern Irish) | Blaithin | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Bronach | Irish (modern Irish) | Bronach | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Cadhla | Irish (modern Irish) | Cadhla | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Cait | Irish (modern Irish) | Cait | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Caitlin | Irish (modern Irish) | Caitlin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Ciannait | Irish (modern Irish) | Ciannait | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Doireann | Irish (modern Irish) | Doireann | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eabha | Irish (modern Irish) | Eabha | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eibhlin | Irish (modern Irish) | Eibhlin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eilis | Irish (modern Irish) | Eilis | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eimear | Irish (modern Irish) | Eimear | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Iuile | Irish (modern Irish) | Iuile | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Laoise | Irish (modern Irish) | Laoise | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mairead | Irish (modern Irish) | Mairead | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mairin | Irish (modern Irish) | Mairin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mallaidh | Irish (modern Irish) | Mallaidh | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Moirin | Irish (modern Irish) | Moirin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Muirin | Irish (modern Irish) | Muirin | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Nainsi | Irish (modern Irish) | Nainsi | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Noirin | Irish (modern Irish) | Noirin | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Nora | Irish (modern Irish) | Nora | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Nuala | Irish (modern Irish) | Nuala | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Orfhlaith | Irish (modern Irish) | Orfhlaith | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Padraigin | Irish (modern Irish) | Padraigin | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Raicheal | Irish (modern Irish) | Raicheal | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Riona | Irish (modern Irish) | Riona | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Roisin | Irish (modern Irish) | Roisin | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Saorlaith | Irish (modern Irish) | Saorlaith | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Saraid | Irish (modern Irish) | Saraid | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Searlait | Irish (modern Irish) | Searlait | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Sibeal | Irish (modern Irish) | Sibeal | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Sile | Irish (modern Irish) | Sile | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Sine | Irish (modern Irish) | Sine | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Sinead | Irish (modern Irish) | Sinead | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Siomha | Irish (modern Irish) | Siomha | woman | Campbell, Behind the Name: Irish feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Madailein | Irish (modern Irish) | Madailein | woman | Campbell, Behind the Name: Irish feminine names; Woulfe, Irish Names for Children, 1923 HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
 | Aghna | Irish | Aghna | woman | Woulfe, Irish Names for Children, 1923 (one source) |
 | Blath | Irish | Blath | woman | Woulfe, Irish Names for Children, 1923 (one source) |
 | Earnait | Irish | Earnait | woman | Woulfe, Irish Names for Children, 1923; Wikipedia contributors, List of Irish-language given names, 2026 |
@@ -649,49 +649,49 @@ Today (80): the namingData list as it stands (Aisling, Brigid, Ciara, Deirdre, E
 | Goleu | Welsh (16th century Welsh) | Goleu | woman | Jones, Welsh women's names of the 16th century (one source) |
 | Llewelydd | Welsh (16th century Welsh) | Llewelydd | woman | Jones, Welsh women's names of the 16th century (one source) |
 | Lowri | Welsh (16th century Welsh) | Lowri | woman | Jones, Welsh women's names of the 16th century (one source) |
-| Alis | Welsh (modern Welsh) | Alis | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Anwen | Welsh (modern Welsh) | Anwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Bethan | Welsh (modern Welsh) | Bethan | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Betrys | Welsh (modern Welsh) | Betrys | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Blodwen | Welsh (modern Welsh) | Blodwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Catrin | Welsh (modern Welsh) | Catrin | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Ceinwen | Welsh (modern Welsh) | Ceinwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Delyth | Welsh (modern Welsh) | Delyth | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Dilys | Welsh (modern Welsh) | Dilys | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Efa | Welsh (modern Welsh) | Efa | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Eirian | Welsh (modern Welsh) | Eirian | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Eirwen | Welsh (modern Welsh) | Eirwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Elen | Welsh (modern Welsh) | Elen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Eleri | Welsh (modern Welsh) | Eleri | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Elin | Welsh (modern Welsh) | Elin | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Eluned | Welsh (modern Welsh) | Eluned | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Gaenor | Welsh (modern Welsh) | Gaenor | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Glenys | Welsh (modern Welsh) | Glenys | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Gwenda | Welsh (modern Welsh) | Gwenda | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Gwyneth | Welsh (modern Welsh) | Gwyneth | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Hefina | Welsh (modern Welsh) | Hefina | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Llewela | Welsh (modern Welsh) | Llewela | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Mair | Welsh (modern Welsh) | Mair | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Mairwen | Welsh (modern Welsh) | Mairwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Mallt | Welsh (modern Welsh) | Mallt | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Mared | Welsh (modern Welsh) | Mared | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Marged | Welsh (modern Welsh) | Marged | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Megan | Welsh (modern Welsh) | Megan | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Meinir | Welsh (modern Welsh) | Meinir | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Meinwen | Welsh (modern Welsh) | Meinwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Mererid | Welsh (modern Welsh) | Mererid | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Morwen | Welsh (modern Welsh) | Morwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Nerys | Welsh (modern Welsh) | Nerys | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Nia | Welsh (modern Welsh) | Nia | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Rhian | Welsh (modern Welsh) | Rhian | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Rhonwen | Welsh (modern Welsh) | Rhonwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Sian | Welsh (modern Welsh) | Sian | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Sioned | Welsh (modern Welsh) | Sioned | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Siwan | Welsh (modern Welsh) | Siwan | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Tegwen | Welsh (modern Welsh) | Tegwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Tesni | Welsh (modern Welsh) | Tesni | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Valmai | Welsh (modern Welsh) | Valmai | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
-| Aneira | Welsh (modern Welsh) | Aneira | woman | Campbell, Behind the Name: Welsh feminine names (one source) |
+| Alis | Welsh (modern Welsh) | Alis | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Anwen | Welsh (modern Welsh) | Anwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Bethan | Welsh (modern Welsh) | Bethan | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Betrys | Welsh (modern Welsh) | Betrys | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Blodwen | Welsh (modern Welsh) | Blodwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Catrin | Welsh (modern Welsh) | Catrin | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Ceinwen | Welsh (modern Welsh) | Ceinwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Delyth | Welsh (modern Welsh) | Delyth | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Dilys | Welsh (modern Welsh) | Dilys | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Efa | Welsh (modern Welsh) | Efa | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eirian | Welsh (modern Welsh) | Eirian | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eirwen | Welsh (modern Welsh) | Eirwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Elen | Welsh (modern Welsh) | Elen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eleri | Welsh (modern Welsh) | Eleri | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Elin | Welsh (modern Welsh) | Elin | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Eluned | Welsh (modern Welsh) | Eluned | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Gaenor | Welsh (modern Welsh) | Gaenor | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Glenys | Welsh (modern Welsh) | Glenys | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Gwenda | Welsh (modern Welsh) | Gwenda | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Gwyneth | Welsh (modern Welsh) | Gwyneth | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Hefina | Welsh (modern Welsh) | Hefina | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Llewela | Welsh (modern Welsh) | Llewela | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mair | Welsh (modern Welsh) | Mair | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mairwen | Welsh (modern Welsh) | Mairwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mallt | Welsh (modern Welsh) | Mallt | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mared | Welsh (modern Welsh) | Mared | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Marged | Welsh (modern Welsh) | Marged | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Megan | Welsh (modern Welsh) | Megan | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Meinir | Welsh (modern Welsh) | Meinir | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Meinwen | Welsh (modern Welsh) | Meinwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Mererid | Welsh (modern Welsh) | Mererid | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Morwen | Welsh (modern Welsh) | Morwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Nerys | Welsh (modern Welsh) | Nerys | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Nia | Welsh (modern Welsh) | Nia | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Rhian | Welsh (modern Welsh) | Rhian | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Rhonwen | Welsh (modern Welsh) | Rhonwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Sian | Welsh (modern Welsh) | Sian | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Sioned | Welsh (modern Welsh) | Sioned | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Siwan | Welsh (modern Welsh) | Siwan | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Tegwen | Welsh (modern Welsh) | Tegwen | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Tesni | Welsh (modern Welsh) | Tesni | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Valmai | Welsh (modern Welsh) | Valmai | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
+| Aneira | Welsh (modern Welsh) | Aneira | woman | Campbell, Behind the Name: Welsh feminine names (one source) HELD OUT (modern) (the chair's ruling of 14:37 UTC 2026-12-21): a modern form only, not counted |
 
 ### Scottish Gaelic
 
