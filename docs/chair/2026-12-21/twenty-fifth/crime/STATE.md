@@ -1,4 +1,4 @@
-# CRIME 2: STATE (lane/crime-2026-12-21; CRIME 1 closed at 0fa6ff79; written 2026-12-21 09:21 UTC; the lane's tip on the remote is a1ffc982 or the STATE commit after it)
+# CRIME 2: STATE (lane/crime-2026-12-21; CRIME 1 closed at 0fa6ff79; written 2026-12-21 09:21 UTC; the lane's tip on the remote is 5c59a19d or the STATE commit after it)
 
 ## BUILT, BY SHA
 - UNIT 1, THE MEASURE: measure.mjs and MEASURE.md, eee7bb18. Headline sent to the chair.
@@ -27,8 +27,8 @@
 ## RED AND WHY
 - Nothing red by name. Both files of step (i) are new; no standing file of src/ or tests/ is touched yet. Before one is touched, its named tests are run on the base and listed here.
 
-- THE BASE RUN FOR STEP (ii) IS NOT READ YET (CRIME 2, 09:26 UTC): 40 test files outside tests/security name safetyProfile.js, economy/economicState.js or blackMarketCapture (6 more under tests/security); run together at three workers they did not finish in 150 seconds and no result was read. Run them in the background with the exit code appended to the log, before the first standing file is touched, and list the reds here. tests/property/generatorGoldenMaster.test.js is red on the base by every row (the chair's word) and is not recorded again.
-- Pushed and green by name at a1ffc982: tests/generators/criminalPower.test.js (12), with the hook's whole check at each push.
+- THE BASE RUN FOR STEP (ii), READ IN PART (CRIME 2, 09:37 UTC, at 5c59a19d, before any standing file is touched; the run of 40 named files was cut short by the stop, so files not listed are NOT proved green). RED, and none names criminalPower.js or criminalCapture.js: tests/build/vendorPdfLazy.test.js (2 cases); tests/lint/proseWiringCensus.walker.test.js (10); tests/lint/partyPlacingLines.walker.test.js (3); tests/lint/chainPrintSites.walker.test.js (1); tests/joins/labelJoins.test.js (1); tests/lint/tradeListWriters.walker.test.js (1); tests/generators/tailDefecon5RecordCures.test.js (2: the criminal row of r2s-under_siege-metropolis-3 and of r2r-city-19, 45 and 23 expected). Not traced to this seat's order; not re-aimed. The list of the 40 is remade by: grep -rlE "safetyProfile\.js|economy/economicState\.js|blackMarketCapture" tests (leave out tests/security and the golden master). tests/property/generatorGoldenMaster.test.js is red on the base by every row (the chair's word) and is not recorded again.
+- Pushed and green by name at 5c59a19d: tests/generators/criminalPower.test.js (12), with the hook's whole check at each push.
 
 ## THE DESIGN'S TWO RECORDS, WHERE THEY DIFFER (AB-5 point 4 rules)
 - The powers' STATE adds, of a reader's page, that no line a reader sees moves with a lawful house's share to the criminal power; AB-5 says only that players are shown nothing new. Its line (1) (crime taken from order) is corrected by AB-5 (g): a multiplier.
