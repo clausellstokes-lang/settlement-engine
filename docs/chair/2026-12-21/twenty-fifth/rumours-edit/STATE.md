@@ -18,6 +18,20 @@
   it); "Heard at" stood above its field where "Named" stands beside (now both beside); the pool's found lines stood centred
   and bold, and its search drew the browser's own cross (now drawn as the person's page draws options and the adding page
   its search). One case ADDED to tests/ui/townRumoursPage.test.jsx (a pool line found, pressed, added), 7 of 7 green.
+- READER 4's THREE CURES, the cases and the nits, with the chair's order on "Named" (HELD for READER 4 where said):
+  - F1 and F2: d9253651e0 (HELD). rumourTakeBack.js reads the row first; what the row or the store's copy still lifts and the
+    record no longer holds is taken back, the row's own hides and eyes kept; a row not read is a refusal. What is owed is kept
+    past the page's closing and tried again at its next Save, alone; the page says it in the chair's words. 12 cases, 11 red
+    before it. The record's own save refused now also leaves Save live (it was disabled under "Try again").
+  - F3 and "Named" beside the maker's own words: 6651f55d79 (HELD). The people named there change no word; they are the "NPCs:"
+    line of the DM's truth; a place may be left empty, and with none the line goes; they are what is checked. Cases red before.
+  - THE CASES: f6af0acec0 (HELD), tests/security/rumourEditsServed.pglite.test.jsx, 8 of 8; the quill for a reader stands in
+    tests/ui/townRumoursPage.test.jsx (d9253651e0), the fact of an added rumour in tests/domain/rumors/rumourEdits.test.js.
+    PLANTS, each red and taken out: the name check off; the house check off; the people check off; F3 undone (added, edited);
+    a showing left behind told; the quill on every face.
+  - THE NITS: the maker's PDF leaves out an empty kind and card (ed31ded263); one person stands in one place of a telling (both
+    lists leave out the other's; a line of two is not offered in a town of one) (6651f55d79).
+  - THE CHAIR'S RULING beside F3: the words a maker writes are the maker's own; nothing is built on them.
 - tests/design/boxedPanels.test.js 1 red (townPages.css 0, listed 1): red the same at 4634dfc17b; not re-aimed.
 - THE RELOAD: the browser's persisted projection (persistProjection.js) holds no saved row; a reload reads the row again
   (saves.list) and replays the outbox. So the outbox and the row are the whole of it.
@@ -190,6 +204,11 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - A removed added rumour the share lifts: after the record's save, the lift's own order (save with the next overrides,
   then the row, then the press), as useRumorLiftPress takes a rumour back. A seventh writer of the overrides: told to the
   chair for LIFT 2's L1e2/L1f census.
+- "NPCs:" under the maker's own words: the made rumour's one card / the people named there, both where two are, a place the
+  maker has not touched as the town's rumour tells it (and so checked too: closed where one is not on the share's page).
+- Two sentences: none / "The rumour is removed, but readers may still see it. Try again." and the existing "Could not update the
+  shared page. Try again."
+- A rumour of the maker's own with its words cleared: left the page at once / stays, and Save waits for words.
 - On the page: a found pool line already added is shown chosen (none before); pressed again it adds another.
 - An added rumour's eye address reads `card:rumor:rumour.own.<hex>`, a form apart from a made rumour's: it tells a reader
   of the address that the maker added it, nothing of its kind or truth.
