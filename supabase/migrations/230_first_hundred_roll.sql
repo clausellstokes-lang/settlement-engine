@@ -18,7 +18,7 @@
 --      It returns one object:
 --        taken   the number of places held (never more than 100);
 --        holder  whether the caller holds a place (false for anon);
---        shown   the holders who chose to be shown and have a public name, in order of joining, each with
+--        shown   the active holders who chose to be shown and have a public name, in order of joining, each with
 --                name    the public name, as 220 serves a maker's (profiles.external_name, trimmed);
 --                avatar  the picture's object name by 223's one rule, else null;
 --                mine    whether the row is the caller's own.
@@ -119,6 +119,8 @@ as $$
       from holders h
       where h.first_hundred_shown = true
         and coalesce(btrim(h.external_name), '') <> ''
+        -- an inactive holder (banned, disabled, deleted) keeps the place and the count, and is never drawn (as 170)
+        and public.account_is_active(h.id)
     ), '[]'::jsonb)
   );
 $$;

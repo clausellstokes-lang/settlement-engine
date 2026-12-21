@@ -7,7 +7,9 @@
  *   - THE READ serves no account id, no sign-in address, and no name or picture of a holder who did not choose to be shown.
  *   - STAFF (role developer or admin) never hold a place, however early their account.
  *   - NEVER MORE THAN A HUNDRED: the count stops at 100 and no account after the hundredth is drawn.
- *   - THE SETTER changes only the caller's own row, and is refused to a non-holder, to staff and to anon.
+ *   - THE SETTER changes only the caller's own row, and is refused to a non-holder (the 101st account first), to staff
+ *     and to anon.
+ *   - AN INACTIVE HOLDER (banned or deleted) keeps the place and the count, and is never drawn.
  *
  * LIMITATION: pglite runs single-connection; the grant posture of each function is held by the default-grants register
  * (tests/security/functionGrantClasses.js) through tests/security/hostedDefaultGrants.pglite.test.js.
@@ -134,6 +136,27 @@ describe('the First Hundred read and its setter, on the whole chain', () => {
     expect(await setShown(idOf(2), false)).toBe(false);
     expect(await shownOf(idOf(2))).toBe(false);
   });
+
+  it('the setter is refused to the 101st account, the first after the last place, and changes nothing', async () => {
+    await expect(setShown(idOf(101), false)).rejects.toThrow(/first hundred/);
+    expect(await shownOf(idOf(101))).toBe(true);
+  });
+
+  // READER 2, FINDING 1 (the chair's order): an inactive holder keeps the place and the count, and is never drawn.
+  for (const [label, column] of [['banned', 'banned_at'], ['deleted', 'deleted_at']]) {
+    it(`a shown holder, then ${label}, is absent from the shown rows; the place and the count stand`, async () => {
+      expect((await roll('')).shown.map((x) => x.name)).toContain('Holder 001');
+      await q(`update public.profiles set ${column} = now() where id = $1`, [idOf(1)]);
+      try {
+        const r = await roll('');
+        expect(r.taken).toBe(100);
+        expect(r.shown.length).toBe(2);
+        expect(JSON.stringify(r)).not.toContain('Holder 001'); // anchored: r.shown asserted two rows on the line above
+      } finally {
+        await q(`update public.profiles set ${column} = null where id = $1`, [idOf(1)]);
+      }
+    });
+  }
 
   it('the setter is refused to a non-holder, to staff and to anon, and changes nothing', async () => {
     await expect(setShown(idOf(102), true)).rejects.toThrow(/first hundred/);

@@ -26,6 +26,12 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   1700 tall so the phone's fixed bottom bar covers no row (at 844 it lay over the third row in a full-length capture).
 - The Account pictures: signed in by the mock sign-in as a sample holder, switch off; OLD has no switch.
 
+## READER 2, FINDING 1 (the chair's order)
+- `public.account_is_active(h.id)` added to the SHOWN filter of first_hundred_roll only: an inactive holder (banned,
+  disabled, deleted) keeps the place and the count and is never drawn. Cases added: a shown holder then banned, then
+  deleted, absent from shown with the count at 100 (red 2 before the cure, green after); the 101st account refused by
+  the setter (green on the cure; a plant of the setter's limit at 101 reds it, taken out). Security file 12/12. HELD.
+
 ## MEASURES
 - First paint (`tests/build/vendorPdfLazy.test.js`, VERIFY_DIST=1, the existing budget cases; red on base, over budget):
   BEFORE (e) on the base: raw 4,914,009 / gzip 1,442,849 / Brotli 1,173,098. AFTER (e): raw 4,914,059 / gzip 1,442,844 /
@@ -64,7 +70,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   must carry the count even when no holder is shown).
 - A holder who chose but has no public name (external_name empty) is counted and not drawn: old none / new not drawn.
 - Showing is gated by the new choice alone, not also by `public_identity_opt_in`: old none / new the switch is the consent.
-- Places do not leave out inactive (banned, disabled) accounts; the setter refuses an inactive account (as 170).
+- Places do not leave out inactive (banned, disabled, deleted) accounts; such a holder is not drawn (FINDING 1); the
+  setter refuses an inactive account (as 170).
 - While the read is out, the page draws neither roll, notice nor count: old the hand list at once / new nothing until
   the server answers.
 - On a failed read the closing line keeps its first sentence and drops "Places remaining: N.": old none / new so.
@@ -90,9 +97,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
     Button (the word walk unchanged).
 
 ## RESUME PLAN
-1. (d) pushed `9b9a9d9a73`: migration (now 230) + security file, HELD; STOP on the two registry cases until the chair names the rows.
-2. (e) pushed `41c445c008`, HELD.
-3. (c) pushed `e23e0197e4`, HELD.
-4. (f) re-aims pushed `83dae7459d`.
-5. (g) pictures pushed (the commit after `83dae7459d`). The ordered list is whole but for the STOP of (d).
-6. If the chair names the registry rows: one commit, `tests/security/functionGrantClasses.js` + `profileColumnGrants`.
+1. (d) `9b9a9d9a73`, migration + security file, HELD. (e) `41c445c008` HELD. (c) `e23e0197e4` HELD.
+2. (f) re-aims `83dae7459d`. (g) pictures `1dd6d2d447`.
+3. Rename 228 -> 230 (chair's reserved number) `e6fa20a311`. Chair's named registry rows `3c6633ee66`, HELD.
+4. READER 2 FINDING 1 + the 101st setter case: the commit after `3c6633ee66`, HELD.
+5. The ordered list is whole. Nothing open but the chair's further word.
