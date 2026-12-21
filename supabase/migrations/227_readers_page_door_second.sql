@@ -9,7 +9,8 @@
 --   (S4, its second part) A CARD'S EYE CLOSED AT THE CARD'S OWN ID HOLDS UNDER EVERY ID THE READERS' PAGE DRAWS THE CARD BY, on
 --   the listed read (get_gallery_dossier) and the players' read (get_unlisted_dossier): after 226's reads, each closed card of
 --   _closed_cards is read at the ids the page draws it by (217's one rule, _gallery_veil_one_rule_at, over the read's own stored
---   record and its served record), and 225's card cut runs once more over those ids alone. It only removes.
+--   record and its served record), and 225's card cut runs once more over those ids alone; a read with no closed card does
+--   not run it, so a read's work is as 226's. It only removes.
 --   (S8) A CARD'S EYE CLOSED AFTER A RENAME IS SAVED AND BEFORE THE NEXT PRESS HOLDS ON THE SHARED PAGE, on the same two reads:
 --   the laid row (_shared_row) carries the town as saved now beside the copy, read by the cut alone and never served; each closed
 --   card of the saved town is closed too at the place the copy holds it (the same kind's cards matched in place, where the copy
@@ -54,10 +55,11 @@ as $$
                                                then r.o #> '{overrides,$veil,deltas}' else '[]'::jsonb end) as x(d)
                where jsonb_typeof(x.d -> 'address') = 'string' and (x.d ->> 'address') like 'card:%'
                  and not (substr(x.d ->> 'address', 6) = any(c.closed))), '{}'::text[]) as ids
-       from (select public._gallery_veil_one_rule_at(jsonb_build_object('$veil', jsonb_build_object('deltas', (
+       from (select case when exists (select 1 from unnest(c.every) as y(e) where y.e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.')
+                         then public._gallery_veil_one_rule_at(jsonb_build_object('$veil', jsonb_build_object('deltas', (
                       select coalesce(jsonb_agg(jsonb_build_object('address', 'card:' || e, 'hidden', true) order by e), '[]'::jsonb)
                         from unnest(c.every) as e
-                       where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), stored, w.j) as o) as r) as d;
+                       where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), stored, w.j) end as o) as r) as d;
 $$;
 revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
@@ -122,10 +124,11 @@ as $$
                                               then r.o #> '{overrides,$veil,deltas}' else '[]'::jsonb end) as x(d)
               where jsonb_typeof(x.d -> 'address') = 'string' and (x.d ->> 'address') like 'card:%'
                 and not (substr(x.d ->> 'address', 6) = any(c.closed))), '{}'::text[]) as ids
-      from (select public._gallery_veil_one_rule_at(jsonb_build_object('$veil', jsonb_build_object('deltas', (
+      from (select case when exists (select 1 from unnest(c.every) as y(e) where y.e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.')
+                         then public._gallery_veil_one_rule_at(jsonb_build_object('$veil', jsonb_build_object('deltas', (
                      select coalesce(jsonb_agg(jsonb_build_object('address', 'card:' || e, 'hidden', true) order by e), '[]'::jsonb)
                        from unnest(c.every) as e
-                      where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), base.j, whole.j) as o) as r
+                      where e ~ '^(npc|institution|faction|event|tension|conflict|relationship):.'))), base.j, whole.j) end as o) as r
     offset 0) as drawn
   -- 226: then the page's door, with no exemption: the players' page takes neither the switch nor an entry's reveal
   cross join lateral (select public._page_door_cut(
