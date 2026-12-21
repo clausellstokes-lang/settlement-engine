@@ -40,7 +40,8 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
   shared: Object.freeze({ marks: Object.freeze(['the Eldest', 'the Elder', 'the Younger']), numbers: true }),
   germanic: Object.freeze({
     particles: Object.freeze([Object.freeze({ words: 'von', reads: 'house' }), Object.freeze({ words: 'zu', reads: 'house' })]),
-    marks: Object.freeze(['the Younger', 'the Elder']),
+    // NAMES 2: the marks in German; the English ones stay read, as a stored name may hold them
+    marks: Object.freeze(['der Junge', 'die Junge', 'der Alte', 'die Alte', 'the Younger', 'the Elder']),
     numbers: true,
   }),
   norse: Object.freeze({

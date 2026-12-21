@@ -45,7 +45,7 @@ export const GERMANIC_DWELLINGS = Object.freeze(['Gruber', 'Berger', 'Steiner', 
  * lists' reader; it leaves this pool and no list by this lane's hand).
  */
 export const GERMANIC_NICKNAMES = Object.freeze(['Klein', 'Wolf', 'Braun', 'Krause', 'Lange', 'Schwarz', 'Fuchs', 'Vogel', 'Jung',
-  'Haas', 'Fink', 'Adler', 'Groß', 'Roth', 'Weis', 'Weise', 'Held', 'Reich', 'Sauer', 'Licht', 'Neumann', 'Naumann', 'Deutsch',
+  'Haas', 'Fink', 'Adler', 'Groß', 'Roth', 'Weis', 'Weise', 'Held', 'Reich', 'Sauer', 'Licht', 'Neumann', 'Naumann', 'Biber',
   'Kern', 'Engel', 'Friedmann']);
 
 /**

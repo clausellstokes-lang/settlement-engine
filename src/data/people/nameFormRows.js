@@ -106,10 +106,11 @@ const GERMANIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} *
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 10, city: 1 / 20, metropolis: 1 / 20 },
   womanEnding: 0.3,
   marks: [
-    { mark: 'the Younger', share: 1 / 20, standings: ['middling', 'noble'], sex: 'male' },
-    { mark: 'the Younger', share: 1 / 40, standings: ['middling', 'noble'], sex: 'female' },
-    { mark: 'the Elder', share: 1 / 50, standings: ['middling', 'noble'], sex: 'male', old: true },
-    { mark: 'the Elder', share: 1 / 100, standings: ['middling', 'noble'], sex: 'female', old: true },
+    // in German (NAMES 2; ROWS-1 (iii)): "der Junge", "der Alte" for a man; "die Junge", "die Alte" for a woman by the grammar alone
+    { mark: 'der Junge', share: 1 / 20, standings: ['middling', 'noble'], sex: 'male' },
+    { mark: 'die Junge', share: 1 / 40, standings: ['middling', 'noble'], sex: 'female' },
+    { mark: 'der Alte', share: 1 / 50, standings: ['middling', 'noble'], sex: 'male', old: true },
+    { mark: 'die Alte', share: 1 / 100, standings: ['middling', 'noble'], sex: 'female', old: true },
   ],
   numbers: { words: ['II', 'III', 'IV', 'V'], share: 0.5 },
   pools: GERMANIC_POOLS,
