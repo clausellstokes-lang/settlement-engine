@@ -75,13 +75,21 @@ export default function SurveyorGlossary({ id, children, style }) {
   const noteId = useId();
   const wordRef = useRef(/** @type {HTMLElement | null} */ (null));
   const entry = glossaryEntryFor(id);
-  // Escape folds the note, the writing mark on the word (as the card's Escape closed it and gave the mark back).
+  // Escape folds the note, the writing mark on the word (as the card's Escape closed it and gave the mark back). It is not a
+  // layer (POP-UPS 3, unit (a)): an Escape pressed inside another field does nothing to it and leaves the mark where it is.
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (event) => { if (event.key === 'Escape') { setOpen(false); wordRef.current?.focus?.(); } };
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      const t = event.target;
+      const elsewhere = t instanceof Element && t !== document.body && t !== wordRef.current && !document.getElementById(noteId)?.contains(t);
+      if (elsewhere) return;
+      setOpen(false);
+      wordRef.current?.focus?.();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, noteId]);
 
   // Honesty gate: no backing entry ⇒ plain text (or nothing).
   if (!entry) return children != null ? <span style={style}>{children}</span> : null;

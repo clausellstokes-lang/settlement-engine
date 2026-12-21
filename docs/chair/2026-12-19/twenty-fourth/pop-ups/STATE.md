@@ -1,5 +1,38 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
+Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+`0a38e54b837932e15b6e666a5de21b74990e5353` (checked). Its order is its seating message's point 3: (a) the three pins owed and two
+faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
+`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
+
+## UNIT (a), POP-UPS 3 (written 02:02 UTC on 2026-12-21)
+
+- MEASURED FIRST (jsdom, the real editing page inside the real bookmark, a scratch case not kept): one Back, "Keep editing":
+  the mark in the Description field (cure 8 holds); TWO BACKS in a row, "Keep editing": the mark on the Cancel line
+  (REPRODUCED); the docked row, menu shut, a Back: the menu opens and the mark is on "Keep editing" (cure 1's row half holds);
+  a glossary note open, Escape pressed inside another field: the mark pulled onto the glossary word (REPRODUCED).
+- THE THREE PINS OWED, `tests/ui/questionsInPlace.test.jsx` "the pins owed from the second reading": ROW (the docked row forced
+  by a sheet that hides the box), MOUNT (Save, a Back while it runs, "Discard and go back" closes the page, the next part
+  opened on a fresh page, the first save settles: the new page stands), KEEP (one Back, "Keep editing": the mark in the field).
+  Green on the code as it stood. PLANTS, each reds its own case alone: the row's menu not opened on a question
+  (`DossierRail.jsx`); the mounted check taken out (`EditingPage.jsx`); "Keep editing" sending the mark to the line first
+  (`InPlaceQuestion.jsx`). Restored, sha256 of the three files equal.
+- FAULT 1 CURED (`primitives/InPlaceQuestion.jsx`): a question put away unanswered hands what held the mark to the question
+  that takes its place in the same turn, for the same line (the first question's answer, which held the mark, has left the
+  page by then). CASE TWICE, red before, green after; PLANT (the handed place not read): red; restored, sha256 equal.
+- FAULT 2 CURED (`guidance/SurveyorGlossary.jsx`): Escape folds the note only when pressed on the word, inside the note, or
+  with no field holding the mark; pressed inside another field it does nothing (not a layer, as R1 says of the question).
+  `tests/ui/notesInPlace.test.jsx` "Escape pressed inside another field...": red before, green after; PLANT (the check taken
+  out): red; restored, sha256 equal. The older Escape case (Escape with the mark on the word) stays green.
+- WORDS CORRECTED: the head of `tests/ui/questionsInPlace.test.jsx` and this file's unit (2) line now say R1 (the mark back to
+  where the person was if it still stands, else to the line); this file's cure 2 and M lines now say what is built (the question
+  standing at Save is put away; a Back while the save runs asks again and its Discard closes the page; the late save closes
+  nothing it did not write).
+- RUN BY NAME, green: questionsInPlace, notesInPlace, surveyorGlossary, lookSiteLibraryList, components/editKitPage,
+  security/editKitPage, dossierRailLive, createModeAsksBeforeDiscard, a11y.audit, dossier.smoke (111 cases); lint clean on the
+  four files. BROWSER (scratch config, traces off): `e2e/questions-in-place.spec.js` 5 of 5 green.
+- NEXT: (b), the RESUME PLAN's left list, from cure 11.
+
 Seat: POP-UPS 2, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), the successor of POP-UPS 1 on this
 lane, seated at `62b846923952d211b7450f559c3425acc9249d5b` (checked letter for letter). Its seating message's point 5 is its order
 (filed by the chair as `seats/SEAT-POP-UPS-2.txt` when it files it). Base: `423a5ad83139913a15e21a9d7e52449c5321759e` (the
@@ -107,13 +140,14 @@ below); then cures 4 to 17 (4 to 10 and 15 done; LEFT: 11 to 14, 16, 17, the RES
   to four frames while the part opens); the question remembers what held the mark when it appeared and, after "Keep editing" or
   Escape, gives it back there if it still stands (the page's body is no place), else to the line; after the other answer, to the
   line, else there; put away unanswered (a newer question in its place) it moves nothing. Its head comment says R1.
-- CURE 2 (`editKit/EditingPage.jsx`): pressing Save puts away a question standing, so nothing discards under a save; after the
-  write the page closes only if it is still mounted and the kit's open part is still the one saved.
+- CURE 2 (`editKit/EditingPage.jsx`): pressing Save puts away a question standing at that moment (a Back pressed while the save
+  runs asks again, and its "Discard and go back" still closes the page); after the write the page closes only if it is still
+  mounted and the kit's open part is still the one saved.
 - CURE 3 (`organic/DossierRail.jsx`, MONEY): "Regenerate the narrative?" is put away whenever the bookmark is handed another
   town (`save.id`), inside the rail.
 - CURE 4, THE PINS: `tests/ui/questionsInPlace.test.jsx`, four cases on the real editing page inside the real bookmark and on the
   real rail: A1 (Back twice, the part folded between: open again, the mark on "Keep editing" again), A2 (the same by site moves),
-  M (a save in flight: no discard under it; a page moved to another part is not closed by the first part's save), C (the
+  M (a save in flight: the question standing at Save is put away; a page moved to another part is not closed by the first part's save), C (the
   question gone when another town is handed). RED on the tip before the cures, 4 of 4, each for its own reason. PLANTS, one per
   cure (the key reverted to one constant; the part check and the put-away on Save taken out; the town's reset taken out): each
   reds its own case; restored, sha256 of the three files equal. BROWSER: `e2e/questions-in-place.spec.js` "at 1440 by 900,
@@ -452,7 +486,8 @@ NOT POP-UPS, counted out: `App.jsx:861` (the corner's Back to top and Jump to bo
 
 - NEW `src/components/primitives/InPlaceQuestion.jsx` and its sheet `src/styles/inPlaceQuestion.css`: the question drawn
   in the page's flow (`role="group"`, `data-question`), its title, body and two answers as the shared dialog's props; the
-  writing mark on the first answer at opening; Escape answers as the first answer; the mark back on the line after.
+  writing mark on the first answer at opening; Escape answers as the first answer; after it the mark goes back to where the
+  person was if that still stands, else to the line that raised it (R1; corrected by POP-UPS 3).
 - `src/components/organic/DossierRail.jsx` (a file several lanes meet; fewest lines): a line handed `ask` draws the
   question in its place, in the copy that shows (the box, or the row's menu); asking unfolds the actions and opens the
   row's menu; "Regenerate the narrative?" is handed to its own line (`regenerate` or `edit-regenerate`) instead of the

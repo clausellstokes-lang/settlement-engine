@@ -20,6 +20,13 @@ import '../../styles/inPlaceQuestion.css';
  * @param {{ title: any, body?: any, cancelLabel?: string, confirmLabel?: string, tone?: string, confirmDisabled?: boolean,
  *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string }} props
  */
+// A QUESTION PUT AWAY UNANSWERED HANDS ON WHAT HELD THE MARK (POP-UPS 3, unit (a)): when another question takes its place (a
+// second Back while the first stands), the answer it took the mark from has left the page, so the new question would remember
+// nothing and "Keep editing" would land on the line. The one put away leaves the place it remembered to the one that follows it in
+// the same turn, for the same line.
+/** @type {null | { restoreId?: string, el: HTMLElement }} */
+let handedOn = null;
+
 export default function InPlaceQuestion({
   title, body = null, cancelLabel = 'Cancel', confirmLabel = 'Confirm', tone = 'danger', confirmDisabled = false,
   onCancel, onConfirm, restoreId,
@@ -29,7 +36,10 @@ export default function InPlaceQuestion({
   // which answer ended it: 'keep' (the first answer, or Escape), 'go' (the other), or null (put away unanswered)
   const answered = useRef(/** @type {null | 'keep' | 'go'} */ (null));
   useEffect(() => {
-    const before = typeof document !== 'undefined' ? document.activeElement : null;
+    const now = typeof document !== 'undefined' ? document.activeElement : null;
+    const passed = handedOn && handedOn.restoreId === restoreId && handedOn.el.isConnected ? handedOn.el : null;
+    handedOn = null;
+    const before = (!now || now === document.body) && passed ? passed : now;
     // the mark goes to the first answer once the part that holds the question is open (a folded part opens in the same turn)
     let frame = 0;
     const take = (tries) => {
@@ -42,7 +52,15 @@ export default function InPlaceQuestion({
     return () => {
       cancelAnimationFrame(frame);
       const how = answered.current;
-      if (!how) return; // put away unanswered (another question in its place, the page gone): the mark is not moved
+      if (!how) {
+        // put away unanswered (another question in its place, the page gone): the mark is not moved; what held it is handed on
+        if (before instanceof HTMLElement && before.isConnected && before !== document.body) {
+          const mine = { restoreId, el: before };
+          handedOn = mine;
+          queueMicrotask(() => { if (handedOn === mine) handedOn = null; });
+        }
+        return;
+      }
       setTimeout(() => {
         const line = restoreId ? document.getElementById(restoreId) : null;
         const held = before instanceof HTMLElement && before.isConnected && before !== document.body ? before : null;
