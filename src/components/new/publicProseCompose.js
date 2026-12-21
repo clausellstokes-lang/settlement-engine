@@ -191,8 +191,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
 }
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
 
-import { townRumorsOf } from '../../domain/rumors/townRumors.js'; // THE LIFT: at the END, so no cited line moves
-import { townRumorWordsOf, rumorLiftable } from '../../domain/rumors/rumorWords.js';
+import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../domain/rumors/rumorWords.js'; // THE LIFT: at the END, so no cited line moves
 import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
 
 /**
@@ -211,12 +210,14 @@ function liftedRumorRowsOf(settlement, memberOverrides) {
   const people = named(page?.npcs, 'id');
   const powers = named(page?.powerStructure?.factions, 'faction');
   const houses = named(page?.institutions, 'name');
-  const shown = (/** @type {any} */ r) => [r.person, r.other, r.target, r.wrong].every((x) => !x || people.has(x))
-    && [r.power, r.otherPower, r.rightPower].every((x) => !x || powers.has(x))
-    && (!r.place?.name || houses.has(r.place.name));
-  const told = new Map(townRumorWordsOf(settlement).map((w) => [w.id, w]));
-  const rows = townRumorsOf(settlement)
-    .filter((r) => lifted.has(r.id) && told.has(r.id) && rumorLiftable(settlement, r.id) && shown(r))
-    .map((r) => { const w = /** @type {any} */ (told.get(r.id)); return { telling: String(w.telling), heard: String(w.heard) }; });
+  // RUMOURS EDIT 1 (the chair's ruling Q2): what a rumour names is read AFTER the maker's choices (`rumourNamesOf`): an edited
+  // rumour is stamped with the maker's words, and an added one at its own address, each only where all it names stands on the page
+  const shown = (/** @type {string} */ id) => {
+    const n = rumourNamesOf(settlement, id);
+    return !!n && n.people.every((x) => people.has(x)) && n.powers.every((x) => powers.has(x)) && (!n.place || houses.has(n.place));
+  };
+  const rows = townRumorWordsOf(settlement)
+    .filter((w) => lifted.has(w.id) && rumorLiftable(settlement, w.id) && shown(w.id))
+    .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
   return rows.length ? rows : null;
 }

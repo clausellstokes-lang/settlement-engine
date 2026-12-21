@@ -122,6 +122,9 @@ export function rumorLiftable(settlement, rumorId) {
   const id = typeof rumorId === 'string' ? str(rumorId) : rumorId && typeof rumorId === 'object' ? str(rumorId.id) : '';
   const r = id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined;
   const facts = rumorFactsOf(settlement);
+  // RUMOURS EDIT 1 (the chair's ruling Q2 of 22:09 UTC on 2026-12-21): AN ADDED RUMOUR carries the same eye at its own address,
+  // judged by the same rule: told, and every person chosen one a rumour of every kind may name
+  if (facts.seeded && id.startsWith(OWN_RUMOUR_PREFIX)) return townRumorWordsOf(settlement).some((w) => w.id === id) && chosenMayBeNamed(settlement, id);
   // A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR (T-13 point 2 (a)): its draws do not stand on a key no reader is served; whether
   // it holds one is asked of the door
   if (!facts.seeded || !r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
@@ -148,7 +151,8 @@ export function rumorLiftable(settlement, rumorId) {
     const mayName = new Set(deadWrongDrawOf(settlement));
     if (!named.length || !named.every((p) => mayName.has(p))) return false;
   }
-  return townRumorWordsOf(settlement).some((w) => w.id === id);
+  // RUMOURS EDIT 1: a made rumour whose people the maker chose is lifted only where each one chosen may be named
+  return townRumorWordsOf(settlement).some((w) => w.id === id) && chosenMayBeNamed(settlement, id);
 }
 
 /**
@@ -318,5 +322,41 @@ function layRumourEdits(s, made) {
   }
   return out;
 }
-import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
+import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
 import { houseFamilyOf } from '../voices/houseFamily.js';
+
+/**
+ * RUMOURS EDIT 1: every person the maker chose for a rumour (an edit's or an added rumour's) is one a rumour of every kind may name
+ * (`townRumors.js :: deadWrongDrawOf`, as the lift's own name check reads it); a rumour with none chosen passes.
+ * @param {Record<string, unknown>} s @param {string} id @returns {boolean}
+ */
+function chosenMayBeNamed(s, id) {
+  const { edits, added } = rumourEditsOf(s);
+  const chosen = Object.values((id.startsWith(OWN_RUMOUR_PREFIX) ? added.find((a) => a.id === id) : edits[id])?.people || {});
+  if (!chosen.length) return true;
+  const mayName = new Set(deadWrongDrawOf(s));
+  return chosen.every((p) => mayName.has(p));
+}
+
+/**
+ * RUMOURS EDIT 1: WHAT A TOLD RUMOUR NAMES, after the maker's choices: the people, the powers and the house where it is heard, by
+ * the record's own keys (for the stamp's check that each stands on the share's page). A made rumour the maker did not change
+ * names what it names; one whose words the maker wrote names no person; one whose people the maker chose names them in its
+ * telling's slots; an added rumour names its people chosen. Null for an id the town does not tell.
+ * @param {Record<string, unknown>} s @param {string} id
+ * @returns {{ people: string[], powers: string[], place: string } | null}
+ */
+export function rumourNamesOf(s, id) {
+  if (!townRumorWordsOf(s).some((w) => w.id === id)) return null;
+  const { edits, added } = rumourEditsOf(s);
+  if (id.startsWith(OWN_RUMOUR_PREFIX)) {
+    const a = added.find((x) => x.id === id);
+    return a ? { people: a.words ? [] : Object.values(a.people || {}), powers: [], place: str(a.place) } : null;
+  }
+  const r = /** @type {Record<string, any> | undefined} */ (townRumorsOf(s).find((x) => x.id === id));
+  if (!r) return null;
+  const e = edits[id];
+  const people = e?.words ? [] : e?.people ? Object.values({ ...toldIdsOf(r), ...e.people }) : [r.person, r.other, r.target, r.wrong].map(str).filter(Boolean);
+  const place = e && e.place !== undefined ? e.place : str(r.place?.name);
+  return { people, powers: [r.power, r.otherPower, r.rightPower].map(str).filter(Boolean), place };
+}
