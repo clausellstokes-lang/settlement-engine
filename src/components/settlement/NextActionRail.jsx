@@ -111,7 +111,7 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
         open={confirmRegen}
         tone="warning"
         title="Narrate again?"
-        body="The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved."
+        body="The narrative and daily-life prose are replaced, and this spends credits. The chronicle is kept."
         confirmLabel="Narrate again"
         onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
         onCancel={() => setConfirmRegen(false)}

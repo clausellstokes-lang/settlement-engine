@@ -339,7 +339,7 @@ function WhoRunsThisTown({ settlement }) {
   return (
     <div className="lk-power-dm" data-testid="who-runs-this-town" data-layer="dm">
       <SectionHead id="power-dm">{`Who really runs this ${view.tierNoun}`}</SectionHead>
-      <p className="lk-power-caption">For the DM only. Nothing here appears on a player view or a shared page.</p>
+      <p className="lk-power-caption">For the DM only. Never on a player view or a shared page.</p>
       <div data-testid="dm-ruling-head"><GroupLabel>{rulingHeadOf(view.rulingThree.length, view.ruler)}</GroupLabel></div>
       {view.rulingThree.map((f) => (
         <div key={f.id} data-testid="dm-ruling-face">

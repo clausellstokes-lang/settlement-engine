@@ -85,7 +85,7 @@ export function useHandRailActions(acts) {
 /** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
 const REGEN_ASK = (onConfirm, onCancel) => ({
   tone: 'warning', title: 'Narrate again?',
-  body: 'The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved.',
+  body: 'The narrative and daily-life prose are replaced, and this spends credits. The chronicle is kept.',
   cancelLabel: 'Cancel', confirmLabel: 'Narrate again', onConfirm, onCancel,
 });
 
