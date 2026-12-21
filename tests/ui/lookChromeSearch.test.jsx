@@ -28,6 +28,7 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { SEARCH_WORD_GROUPS } from '../../src/domain/dossier/dossierSearchWords.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -69,7 +70,12 @@ describe.each(FACES)('the search on $name', (face) => {
     expect(field.hasAttribute('style')).toBe(false);
     // RE-AIMED (SEARCH 3; the owner's words of about 05:29 and 05:38 UTC on 2026-12-20, AA-9 point 3): one example until the
     // reader types, at every width.
-    expect(field.getAttribute('placeholder')).toBe('Search this dossier: forger');
+    // RE-AIMED AGAIN (WORDS 3 unit 3, 2026-12-21): the example is a common word of the search's table found on this page
+    // (tests/ui/dossierSearchExampleFinds.test.jsx proves it finds), or the field's name alone.
+    const placeholder = field.getAttribute('placeholder');
+    const example = placeholder.startsWith('Search this dossier: ') ? placeholder.slice('Search this dossier: '.length) : null;
+    expect(example === null ? placeholder : 'Search this dossier').toBe('Search this dossier');
+    if (example !== null) expect(SEARCH_WORD_GROUPS.some((g) => g.common.includes(example)), example).toBe(true);
     const region = field.closest('[role="search"]');
     expect(region).not.toBeNull();
     expect(region.classList.contains('lk-page')).toBe(true);

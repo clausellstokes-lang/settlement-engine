@@ -18,6 +18,7 @@
  * the rebuilt Services tab keeps its own; the clear control is the house Button with its box unset, its mark drawn by
  * the sheet (organicChrome.css), named "Clear search" as before.
  */
+import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -26,6 +27,7 @@ import { useStore } from '../../store/index.js'; import { shownCustomTraditions 
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { searchDossier, isSearchActive, SEARCH_RESULTS_ID } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
+import { searchExampleFor } from '../../domain/dossier/dossierSearchExample.js';
 
 /** A control as plain marks (the rebuilt Services tab's AS_WORDS): a box round a mark is a pill. */
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
@@ -46,6 +48,11 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   const { index, navigateToEntity } = useDossierEntities();
   const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
+  const tabIds = (tabs || []).map((t) => t.id).join(' ');
+  // The example: a common word this search finds on this page for this reader (dossierSearchExample.js), else none.
+  const example = useMemo(() => searchExampleFor(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }),
+    { publicDossier, playerView }, { tabs: tabIds ? tabIds.split(' ') : [], customTraditions, nameSource: settlement }),
+  [settlement, publicDossier, playerView, tabIds, customTraditions]);
 
   // Enter: the best object of the best group. An indexed entity lands on its own card (the
   // navigator switches tab, focuses and scrolls); anything else opens its owning tab.
@@ -81,7 +88,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
         role="searchbox"
         aria-label="Search this dossier"
         aria-controls={SEARCH_RESULTS_ID}
-        placeholder="Search this dossier: forger" // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3): an example until the reader types
+        placeholder={example ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
         autoComplete="off"
       />
       {query && <Button type="button" variant="ghost" className="lk-chrome-clear" style={AS_WORDS} aria-label="Clear search"
