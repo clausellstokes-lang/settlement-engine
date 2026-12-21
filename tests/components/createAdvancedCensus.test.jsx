@@ -15,9 +15,10 @@
  * `expanded: "false"`), so the walk opens them where it pressed them and presses every card and good (1415, 1416 acts).
  * MEND 1 (F5) (the twenty-fifth chair's order of 2026-12-21): Trade's one list is "Exports"; the head "Imports" and its 57 presses,
  * a second drawing of the same, are out (385, 386 opened; 1358, 1359 acts); no other row moved.
+ * MEND 1 (F6): the list offers what the chosen theme allows: one good fewer (57 to 56 allowed; 1357, 1358 acts).
  *
  * THE REQUEST FOR EVERY CHOICE (the config and the four toggle bags the forge reads, store/settlementGenerateAction.js):
- * 1358 acts free, 1359 paid (MEND 1), every row inside a constraint section opened in its turn. About five minutes a tier on
+ * 1357 acts free, 1358 paid (MEND 1), every row inside a constraint section opened in its turn. About five minutes a tier on
  * this machine, so it runs when asked by name: CREATE_ADVANCED_REQUESTS=1 (the seat's proofs run it before and after).
  *
  * A rebuild's ruled changes (ruling (2): the ticks off) re-record the rows they name, old beside new in STATE.
