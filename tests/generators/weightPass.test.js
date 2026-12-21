@@ -120,7 +120,7 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     expect(imports.sort()).toEqual([
       // SIGNED BY THE SEAT (CRIME 3, step (iii)): the road's reader joined the imports
       '../data/criminalPowerTuning.js', '../domain/townEdit/townWeight.js', './economy/criminalPower.js', './economy/incomeLineSiblings.js', './economy/incomeShares.js',
-      './economy/prosperity.js', './pipeline.js', './safetyLineTruth.js',
+      './economy/prosperity.js', './narrativeGenerator.js', './pipeline.js', './safetyLineTruth.js',
     ]);
   });
 
