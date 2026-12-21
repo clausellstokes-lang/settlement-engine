@@ -61,6 +61,21 @@ and a second reader.
   on a house that can be hidden whole; on the chain (3 towns, 5 lifted rumours naming a power), the power's own eye closed
   after the lift leaves the power named on the served page; a power hidden by name changes the record, so the save stamps
   again and L2's check refuses the rumour; a person's eye hides no name. Particulars by message only.
+- THREE MORE UNITS by the owner's orders of 2026-12-21 (P, E, R), and L1b, after 37dcc84d:
+- 0b580a34 P (at a phone's width no "Export dossier" on a settlement's page, in the reading rail or in Edit mode's verbs;
+  the desk unchanged; no gate, price or purchase word moved): one place, src/components/organic/DossierRail.jsx (PHONE
+  VIEW 1's own check, useIsMobile(601)). Test tests/ui/exportDossierPhone.test.jsx NEW: red on the base (the two phone
+  cases), green after. Of 40 files naming the rail, 36 green; 4 red WITH THE RAIL AT ITS BASE TOO (not P's):
+  tests/components/libraryDetailNoApplyRegenerate.test.js, tests/components/exportDraftButton.test.jsx,
+  tests/ui/editModeVerbsInTheBox.test.jsx, tests/ui/dossierFrameSwitch.test.jsx.
+- f03ccc1c L1b (guarantee: a take-back whose save is refused writes the lift back, so the eye tells the truth and the
+  error line stands): case added to tests/ui/makerSharingRumorLift.test.jsx, red (1 of 6), green after (6 of 6).
+- 38cf3043 E ("No rumours at present." beside the crisis page's own words; on a reader's face when no rumour is shown,
+  the same line whether the town holds none or none is shown; on the maker's page when the town has none). Test
+  tests/components/rumorsTabNone.test.jsx NEW: red (4 of 6), green after. HELD.
+- (next) PICTURES of P and E, by the lane's dev server, each part mounted alone (STALE: not the combined site; P's on a
+  hand-made town with staff rights so export is drawn; E's on a born town's shared page with no rumour shown):
+  pictures/bookmark-actions-{old,new}-phone-390x844.png, pictures/rumours-reader-none-{old,new}-phone-390x844.png.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -95,6 +110,9 @@ and a second reader.
   pair), a group headed "Rumours & News", one row a liftable rumour (its telling over where it is heard, the eye "Hidden" /
   "Shown" and its state words); the bookmark's "Jump to" list gains "Rumours & News" as it holds the page's other groups.
   At a phone's width nothing changes.
+- READER and MAKER, the Rumours tab where no rumour is shown (or the town has none, on the maker's page): old: nothing
+  above the realm's mark; new: "No rumours at present." in the body's own type and ink, no head.
+- MAKER at a phone's width, the bookmark's Actions: old: "Export dossier" among them; new: not drawn.
 - READER (the shared page on every road, and the player view), the Rumours tab: old: no rumour of the town; new: where
   the maker lifted any, a section headed "Rumours in <town>" (the maker's own head, letter for letter) and one entry a
   lifted rumour, its telling over where it is heard. No new words.
@@ -118,7 +136,10 @@ and a second reader.
   save; it is the smallest closure of it.
 ## CHOICES NOT BUILT
 ## TESTS RE-AIMED
-- (none)
+- E, in its own commit (the line's pins moved with the line): tests/components/rumorsTabFaces.test.jsx (two faces: old the
+  teaser alone, new the line then the teaser, node for node and by text); tests/ui/rumorsLookMount.test.jsx (old text the
+  mark alone, new the line then the mark); tests/components/dossierDepthTabs.test.jsx (the same, on a reader's two faces).
+  Cause: the owner's order of 2026-12-21.
 
 ## RESUME PLAN
 1. Read the seat file and COMMON-TWENTY-FIFTH on lane/chair-2026-11-08; the design is the chair's private message only.
