@@ -19,7 +19,7 @@ vi.mock('../../src/generators/economy/incomeShares.js', async (importOriginal) =
 
 const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
 const { layIncomeShares, weighFinalRecord } = await import('../../src/generators/weightPass.js');
-const { reckonIncomeShares } = await import('../../src/generators/economy/incomeShares.js');
+const { reckonIncomeShares, criminalTakeOf } = await import('../../src/generators/economy/incomeShares.js');
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const FORCED = [{ stressTypes: ['under_siege'] }, { stressTypes: ['plague_onset'] }, { stressTypes: ['occupied'] }, { tradeRouteAccess: 'isolated' }];
@@ -75,10 +75,11 @@ describe('INCOME SHARES unit 3: the reckoner in a town\'s making', () => {
     }
   });
 
-  it('the criminal row keeps its share to the byte, and the rows make a hundred', () => {
+  it('the criminal row is held at the take to the byte (it goes where the take is none), and the rows make a hundred', () => {
     for (const { on, off, label } of PAIRS) {
       const crim = off.economicState.incomeSources.find((/** @type {any} */ r) => r.isCriminal);
-      if (crim) expect(on.economicState.incomeSources.find((/** @type {any} */ r) => r.isCriminal)?.percentage, label).toBe(crim.percentage);
+      const take = criminalTakeOf(off);
+      if (crim) expect(on.economicState.incomeSources.find((/** @type {any} */ r) => r.isCriminal)?.percentage, label).toBe(take > 0 ? take : undefined);
       expect(on.economicState.incomeSources.reduce((/** @type {number} */ a, /** @type {any} */ r) => a + r.percentage, 0), label).toBe(100);
     }
   });
