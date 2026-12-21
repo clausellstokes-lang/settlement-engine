@@ -121,17 +121,29 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
 
 ## BUILT (by sha)
 - (a) `firstHundredShown(env, now)` in `src/lib/launchGate.js`, no import; `tests/lib/firstHundredShown.test.js`
-  (new, 8 cases: red 8/8 on base, green 8/8; launchGate and launchControlsShown tests green beside it).
+  (new, 8 cases: red 8/8 on base, green 8/8; launchGate and launchControlsShown tests green beside it). Sha `f1160c2866`.
+- (b) every surface reads it: `src/lib/routes.js` (resolveLocation: the address and the old `?view=` answer as unknown
+  ones; App then draws the page not found, so the page and its roll read are never reached),
+  `scripts/generate-sitemap.mjs` (isIndexable; the prerender reads the same, so no baked head names it),
+  `src/components/founders/FoundersHallPage.jsx` (the rule, the line and its link). Cases: `tests/lib/firstHundredWindow.test.js`
+  (6) and `tests/components/firstHundredWindow.test.jsx` (4): red 5/10 on base (every outside case), green 10/10.
+  Plants, each restored: routes gate off reds the address, the old link and the roll read; sitemap gate off reds the
+  listing; Hall gate off reds the link. Existing cases green: foundersHallPage, foundersHallGrammar, firstHundredPage,
+  firstHundredGrammar, config/firstHundred, lib/foundersHall, lib/routes, build/sitemap, build/prerenderRoutes, lib/seo,
+  couplingInclusion and the two door walkers.
 
 ## RED AND WHY (HUNDRED 2)
 - (none new yet)
 
 ## FOR STRIKING (HUNDRED 2)
-- (none yet)
+- The Founders' Hall's rule above the line goes with the line: old drawn / new not drawn outside the window.
+- The site map and the prerendered page are made at a build: old none / new a build made inside the window keeps
+  `/first-hundred` in the site map and its baked head until the next build (the page itself answers not found at once).
+- The title and description rows in `src/lib/seo.js` stay in the bundle; they are never drawn outside the window.
 
 ## CHOICES NOT BUILT (HUNDRED 2)
 - (none yet)
 
 ## RESUME PLAN (HUNDRED 2)
-1. (a) pushed. Next: (b) surface by surface: routes (notFound), seo/prerender, sitemap, Founders' Hall link.
+1. (a) `f1160c2866` pushed. (b) pushed (sha: the commit after it on the lane).
 2. Then (c) the switch (HELD commit), then (e) first paint before/after, then (f) the launch line.
