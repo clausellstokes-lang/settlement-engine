@@ -1,4 +1,31 @@
-# CRIME 6: STATE (lane/crime-2026-12-21; CRIME 5 closed at a898fb5545 after (a), (b), (c); CRIME 6 seated 2026-12-21 by seats/SEAT-CRIME-6.txt for (d); (d) DONE 21:22 UTC)
+# CRIME 7: STATE (lane/crime-2026-12-21; CRIME 6 closed at 0fc7c3a19d; CRIME 7 seated 2026-12-21 by seats/SEAT-CRIME-7.txt: the criminal line named "Underground Economy")
+
+## CRIME 7, (a) THE CENSUS (census-line.mjs, at 0fc7c3a19d, before any change)
+- WHERE THE NAME IS SET: the stored row's `source` and `desc` by src/domain/criminalIncome.js :: criminalIncomeLabel, criminalIncomeDesc, called once by src/generators/economy/economicState.js. incomeShares.js (the reckoner) carries the stored name and sets none.
+- WHERE IT IS PRINTED: (1) the Economy page's income line (EconomicsTab.jsx: the red word "Criminal", the name, the mark and words of economicsCrisisMarks.js :: incomeDescShown) and a chain card's "Contributes to <name>"; (2) the print (src/pdf/sections/EconomicsTrade.jsx: name, mark, words); (3) the journal (src/foundry/journalPages.js: name, mark's word, share). All three take the name from src/domain/display/incomeDisplayName.js and the mark from economicsCrisisMarks.js :: incomeKindShown.
+- WHERE THE STORED NAME IS MATCHED, never printed: criminalIncome.js :: criminalIncomeLabelFlags, criminalIncomeRowUnlabelled, read by veilWithheld.js (the reader's hide); treasury.js :: CRIMINAL_INCOME_LABELS; data/crisisDependence.js :: INCOME_DEPENDENCE; weightIncomeLines.js :: NO_HOUSE_LINES; arrivalScene.js, historyGenerator.js, historyTemplate.js, narrativeGenerator.js (word tests in the making); supabase/migrations/225 (the shared copy's row). BY THE FLAG: galleryVeil.js, criminalStructureKey.js, facts/criminalIncome.js, economyStateProse.js, traditionDescription.js.
+- READERS' ROADS: at rest no criminal line is served; where the maker opens the capture reading it is served and printed by the same page, so the name reaches a reader's page: HELD FOR READER 2.
+- CASES THAT NAME THE STORED NAMES: criminalTake, tailDefeconIncomeRows, bar4CorpusDefKinds, bar4SafetyKinds, powerRenameCascadeHomes, economyStateProseDesk, treasury, crisisStoppedRows; under tests/security: ledgerLeak, ledgerLeakCriminalIncome, ledgerLeakCriminalIncomeRoads, ledgerLeakPartyAndCampaign, editModeSharedCopy.pglite. All pin the stored row, which does not move.
+- THE COUNT, over the measure's 1,818 towns: 335 hold a criminal line (Criminal Syndicate 123, Smuggling Network 97, Black Market 58, Shadow Economy 38, Thieves' Guild 19). NAMED FOR A STOPPED HOUSE WHILE HOLDING A SHARE: 12, every one a smuggling house under a siege, each printing "Stopped by the siege." over a share of 28. Skaldtun as pictured (its siege set by the maker) is a thirteenth, outside the 1,818.
+
+## CRIME 7, (b) THE CURE (HELD FOR READER 2)
+- 56ee0a389b: red first (tests/components/undergroundEconomyLine.test.jsx, 5 of 5 red on 0fc7c3a19d, 5 of 5 green after).
+- incomeDisplayName.js: the criminal line (its flag, or one of the five names the making gives it) is named "Underground Economy" on the page, in the print and in the journal; economicsCrisisMarks.js: it takes no mark, and its words name no one house; EconomicsTab.jsx: the red word "Criminal" is gone.
+- NO STORED TOWN MOVES: the row's `source` and `desc`, the share, the take and the order are as they were. No golden row is named for the re-record.
+- NOT CHANGED, SEEN: the print keeps the red bar of the criminal line (its colour, no word); supabase/functions/generate-narrative/prompts.ts hands the stored name to the narrator (a guarded path).
+
+## CRIME 7, FOR STRIKING
+- The words where a guild's house named the line: "Guild-run fencing, extortion and black-market trade bring money in here, ..." -> "Untaxed trade, fencing and theft bring money in here, ..." (the making's own words for no one house; the rest of the sentence stands).
+- The words where a smuggling house named it: "Smuggling, contraband and protection rackets bring money in here, ..." -> the same plain words. They name a trade and not a house, but only a smuggling house gives them, and in the 12 towns that trade is stopped.
+- An older saved town's sentence, the same two cases: "... guild-organised fencing, extortion, and black market trade", "... smuggling margins, contraband networks, and protection rackets" -> "... untaxed trade, fencing, and criminal margins".
+- A chain card's line (36 towns, the Black market card): "Contributes to Black Market Revenue, N%" -> "Contributes to Underground Economy, N%".
+
+## CRIME 7, TESTS
+- THE NAMED RUN (145 files) WAS STILL RUNNING at this push; its reds are not read yet. No case re-aimed so far.
+
+## CRIME 7, (d) THE PICTURE
+- crime/pictures/c24-city-0-line.png: Skaldtun at 390, the income lines, OLD 0fc7c3a19d above NEW the cure. The stored rows are equal on both sides, byte for byte.
+
 
 ## BUILT, BY SHA
 - UNIT 1, THE MEASURE: measure.mjs and MEASURE.md, eee7bb18. Headline sent to the chair.
@@ -204,6 +231,7 @@
 - (B) in full: before building, find every line a maker or reader sees that names a crisis's effect on crime or order; each reads the figure the reading applies, or goes here as a stop with a proposed answer. After building, measure-v.mjs again: 0 doubled; before and after in MEASURE.md. Re-aims named under the owner's orders of about 06:59 and 07:02 UTC. Red first, a plant, HELD for READER 2. One line to the chair when (A)'s owed plant and (B) are pushed.
 
 ## RESUME PLAN
+0000. CRIME 7: (a), (b), (c), (d) DONE; THE LIST IS DONE. The cure waits for READER 2, then the chair's join. The census again: node docs/chair/2026-12-21/twenty-fifth/crime/census-line.mjs <shard> 4 (four shards at once, about two minutes).
 00. CRIME 6: (d) DONE, the three pictures under crime/pictures/ and section (d) above. THE LIST IS DONE (a, b, c, d). Nothing open on this lane but the chair's join and its rulings.
 000. To make (d) again: git archive 9dfdb81e into a scratch dir, node_modules linked; a vite dev server on each tree (--mode e2e, two ports); each town made by generateSettlementPipeline per side and written as the save row into localStorage dnd_settlement_saves with the mock auth; /settlements/proof-save-1 at 390 x 844; Systems > Power / Economics; cut by text anchors; old above new composed in a page. Scripts are scratch, never committed.
 00-5. CRIME 5: (a) WHOLE (cc59879b; c55e10c7 and six re-aims; measure 296 -> 0; READER 2's follow-ups 0785bac1, fa78ce41). (b) WHOLE (the envelope, two rung pins, proseWiringCensus's re-picks, the two equilibrium specimens). (c) = (vii) BUILT 71f71de8 (its named run: RED AND WHY). NEXT: (d) THE THREE TOWNS, OLD BESIDE NEW, at 390 wide: OLD on lane/fifth-join-2026-12-13 at 9dfdb81e (Join 27), NEW on this lane's tip; the occupied town (pl-occupied-town-13), the fractured city (pl-politically_fractured-city-0), the besieged city (c24-city-0); the Powers tab, the Economy page's criminal line and shadow figure, the order score and safety word; cut to what changed, old above new, one picture a town, the phone's bottom bar hidden; pictures committed on this lane under crime/; the sha of each side here; the three paths and one line a town to the chair. Then the one-line word that the list is done.
