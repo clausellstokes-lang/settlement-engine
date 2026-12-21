@@ -1,0 +1,1393 @@
+[
+ {
+  "n": 195,
+  "id": "U16-r003",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Who can see this, when a settlement with a private link is set to Public",
+  "old": "Your private link will open the public page.",
+  "new": "Your private link stops working while the settlement is public.",
+  "why": "The players\u2019 link does not lead to the public page: they meet \u201cThis settlement is unavailable\u201d. The same link works again once the settlement is Private again.",
+  "files": [
+   "src/copy/shareSettings.js:18",
+   "src/components/gallery/MakerSharing.jsx:387"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 196,
+  "id": "U16-r004",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing, on a phone: a settlement that has never been shared",
+  "old": "Public / Listed in the Gallery, where anyone can find it.",
+  "new": "This settlement is not shared.",
+  "why": "A phone tells the maker of a settlement nobody can see that it is public and listed, because it prints what the form would begin with as if it were so. The one line should stand alone, with none of the labels under it.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:91",
+   "src/components/gallery/MakerSharing.jsx:396",
+   "src/components/gallery/MakerSharing.jsx:403"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 197,
+  "id": "U16-r006",
+  "type": "fault",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under the cover image, when the image does not go up",
+  "old": "Could not upload the image. Try again.",
+  "new": "The image was not uploaded. Try again.",
+  "why": "What is printed is the storage\u2019s own message (\u201cthe gallery-images bucket is missing\u201d, \u201cno public URL was returned\u201d), and this sentence only when there is none; one sentence should always stand, in the form of the page\u2019s other errors. The errors under the cover image are also the only ones here a screen reader is not told of.",
+  "files": [
+   "src/components/gallery/CoverImageField.jsx:83",
+   "src/lib/imageUpload.js:78",
+   "src/lib/imageUpload.js:79",
+   "src/lib/imageUpload.js:80",
+   "src/lib/imageUpload.js:91",
+   "src/lib/imageUpload.js:92",
+   "src/lib/imageUpload.js:98"
+  ],
+  "held": ""
+ },
+ {
+  "n": 198,
+  "id": "U16-r017",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: the second line under Hide all secrets",
+  "old": "Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.",
+  "new": "A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.",
+  "why": "The line says what hiding does, kind by kind.",
+  "files": [
+   "src/copy/en.js:988",
+   "src/components/gallery/MakerSharing.jsx:422",
+   "src/components/gallery/MakerSharing.jsx:486",
+   "src/components/gallery/MapShareEditor.jsx:441",
+   "src/domain/display/nameOnlyCard.js:28",
+   "src/components/new/tabs/NPCsTab.jsx:274"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 199,
+  "id": "U16-r039",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Hide all secrets, once Off is pressed",
+  "old": "Keeps every secret off the shared page. To show one, open its eye.",
+  "new": "Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.",
+  "why": "The line says the opposite of what Off does.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:485",
+   "src/components/gallery/MakerSharing.jsx:421",
+   "src/copy/sharing.js:39",
+   "src/domain/display/galleryVeil.js:1369"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 200,
+  "id": "U16-r040",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Hide all secrets, where Off stands only because the eye of a secret or a rumour was opened",
+  "old": "Keeps every secret off the shared page. To show one, open its eye.",
+  "new": "Shows the secrets and rumours whose eyes are open, and no others.",
+  "why": "The line does not say what Off does here.",
+  "files": [
+   "src/components/editKit/editKitState.js:182",
+   "src/components/gallery/MakerSharing.jsx:96",
+   "src/components/gallery/MakerSharing.jsx:485",
+   "src/components/gallery/MakerSharing.jsx:421"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 201,
+  "id": "U16-r021",
+  "type": "fault",
+  "kind": "state",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: the copy mark beside the address",
+  "old": "Copied",
+  "new": "Link copied",
+  "why": "After the press nothing on the page changes: \u201cCopied\u201d is only the mark\u2019s hover note, which a phone never shows. It should be printed beside the mark for a moment, in the words a reader\u2019s Share uses.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:410",
+   "src/components/gallery/MakerSharing.jsx:466",
+   "src/copy/shareSettings.js:43"
+  ],
+  "held": ""
+ },
+ {
+  "n": 202,
+  "id": "U16-r026",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Who can see this, while Public is chosen",
+  "old": "Your email stays private. The Gallery page shows your settlement\u2019s chronicle: each event\u2019s title and summary.",
+  "new": "Your email stays private. The Gallery page shows your public name and picture.",
+  "why": "A new settlement has no chronicle until the Realm opens, and the line leaves out what of you does become public: your name and your picture. An older settlement that already holds events still shows them, so there the line ends \u201c\u2026 your public name and picture, and your settlement\u2019s chronicle: each event\u2019s title and summary.\u201d",
+  "files": [
+   "src/copy/sharing.js:17",
+   "src/components/gallery/MakerSharing.jsx:406",
+   "src/components/gallery/MakerSharing.jsx:462",
+   "src/components/OutputContainer.jsx:526"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 203,
+  "id": "U16-c004",
+  "type": "fault",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: the cover image; Account, the profile image: in the cropping tool, when the cut cannot be made",
+  "old": "Could not prepare the image for cropping. / Could not export the cropped image. The source may not allow cross-origin use.",
+  "new": "The image was not cropped. Try again.",
+  "why": "\u201cThe source may not allow cross-origin use\u201d is a programmer\u2019s note, and neither line gives an act. One sentence serves both.",
+  "files": [
+   "src/copy/en.js:1161",
+   "src/copy/en.js:1162",
+   "src/components/gallery/ImageCropper.jsx:156",
+   "src/components/gallery/ImageCropper.jsx:161",
+   "src/components/gallery/ImageCropper.jsx:164"
+  ],
+  "held": ""
+ },
+ {
+  "n": 204,
+  "id": "U16-c009",
+  "type": "fault",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing; a settlement\u2019s page in Edit, the editing page: Add link, over the Description or over a part being edited, when the address is typed without \u201c{the letters that begin a web address}\u201d",
+  "old": "\u201c{an address typed without them}\u201d is taken as typed: the maker sees a link, and for a reader the same words lead nowhere.",
+  "new": "The page puts \u201c{the letters that begin a web address}\u201d before an address typed without it.",
+  "why": "Most people type an address without \u201c{the letters that begin a web address}\u201d. The link then loses its address on its way to readers, and nothing tells the maker. No new words are needed; the map\u2019s share form, behind its closed door, takes the same cure.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:106",
+   "src/components/editKit/EditingPage.jsx:195",
+   "src/components/GalleryDescriptionEditor.jsx:159",
+   "src/lib/sanitizeGalleryHtml.js:33"
+  ],
+  "held": ""
+ },
+ {
+  "n": 205,
+  "id": "U16-c010",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing, and the Description readers get; a settlement\u2019s page in Edit, the editing page: words typed in more than one paragraph",
+  "old": "Two paragraphs typed in the Description, or in a part being edited, come out run together: \u201c\u2026 on the river road.Its bridge is contested.\u201d",
+  "new": "Paragraphs come out as they were typed.",
+  "why": "Pressing Enter starts a new paragraph while the maker writes, and the break is thrown away when the words are kept, with nothing to tell the maker; it was tried in a browser. A picture or a table pasted there is lost the same way: it should not enter the field at all.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:67",
+   "src/components/editKit/EditingField.jsx:48",
+   "src/components/GalleryDescriptionEditor.jsx:98",
+   "src/lib/sanitizeGalleryHtml.js:28"
+  ],
+  "held": ""
+ },
+ {
+  "n": 206,
+  "id": "U16-c011",
+  "type": "fault",
+  "kind": "action",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing; a settlement\u2019s page in Edit, the editing page: the tools Heading and Clear formatting, on a line that is already a heading",
+  "old": "Heading, pressed a second time, does nothing, and Clear formatting leaves the heading as it is.",
+  "new": "Heading, pressed a second time, makes the line plain text again, and so does Clear formatting.",
+  "why": "A maker who presses Heading has no press that takes it back; it was tried in a browser. On Sharing the press even stands black, as Bold does, so it looks as if a second press would let it go.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:124",
+   "src/components/gallery/DescriptionOnPaper.jsx:131",
+   "src/components/editKit/EditingPage.jsx:247",
+   "src/components/editKit/EditingPage.jsx:252",
+   "src/components/GalleryDescriptionEditor.jsx:169",
+   "src/components/GalleryDescriptionEditor.jsx:173"
+  ],
+  "held": ""
+ },
+ {
+  "n": 207,
+  "id": "U16-r005",
+  "type": "added",
+  "kind": "status",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: at the head of the form, where a shared settlement prints \u201cYour shared page is up to date.\u201d",
+  "old": "",
+  "new": "This settlement is not shared.",
+  "why": "The form opens with Public chosen and \u201cListed in the Gallery, where anyone can find it.\u201d under it, and nothing says that this is not so yet. After \u201cStop sharing\u201d, too, nothing says that it has stopped.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:374",
+   "src/components/gallery/MakerSharing.jsx:447",
+   "src/copy/sharing.js:47"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 208,
+  "id": "U16-r029",
+  "type": "added",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: beside the address, when the browser does not let the page copy",
+  "old": "",
+  "new": "The link was not copied. Select it and copy it.",
+  "why": "When the browser refuses, the press does nothing and says nothing, and a maker pastes whatever was copied before; the address stands beside the mark, so the act is at hand.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:370"
+  ],
+  "held": ""
+ },
+ {
+  "n": 209,
+  "id": "U16-r042",
+  "type": "added",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: after Share the AI-narrated dossier, while Public is chosen: the choice that lets readers import the settlement, On or Off, which comes back at launch",
+  "old": "",
+  "new": "Let others import a copy / Anyone with the Cartographer plan can add the version readers see to their Library. A copy once taken stays theirs, even after you stop sharing.",
+  "why": "The Cartographer plan sells importing, and today no maker can allow it: the choice left with an old panel. This is its label and the line under it, true to what a copy holds. It stands at Off until the maker turns it on.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:494",
+   "src/components/ShareToGallery.jsx:635",
+   "src/components/ShareToGallery.jsx:642",
+   "src/components/gallery/GalleryDetail.jsx:221"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 210,
+  "id": "U16-c001",
+  "type": "added",
+  "kind": "wait",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: Share, Update shared page and Preview as reader, on the line itself while each works",
+  "old": "",
+  "new": "Sharing\u2026 / Updating\u2026 / Opening\u2026",
+  "why": "Today the line only turns pale, so for a few seconds nobody can tell whether the press was taken. Other presses already say it (\u201cSending\u2026\u201d, \u201cUploading\u2026\u201d).",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:345",
+   "src/components/gallery/MakerSharing.jsx:347",
+   "src/components/organic/DossierRail.jsx:311"
+  ],
+  "held": ""
+ },
+ {
+  "n": 211,
+  "id": "U16-r007",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under the cover image, when the file is of another kind",
+  "old": "Use a JPEG, PNG, WebP, or GIF image.",
+  "new": "Use a JPEG, PNG, WebP or GIF image.",
+  "why": "The box above it says \u201cJPEG, PNG, WebP or GIF\u201d with no comma before \u201cor\u201d.",
+  "files": [
+   "src/lib/imageUpload.js:36"
+  ],
+  "held": ""
+ },
+ {
+  "n": 212,
+  "id": "U16-r008",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under the cover image, when the file holds nothing",
+  "old": "That file looks empty.",
+  "new": "That file is empty. Choose another.",
+  "why": "It states the fact and gives the act.",
+  "files": [
+   "src/lib/imageUpload.js:39"
+  ],
+  "held": ""
+ },
+ {
+  "n": 213,
+  "id": "U16-r009",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under the cover image, when the file is too big",
+  "old": "Image is too large (max 8 MB).",
+  "new": "The image is over 8 MB. Choose a smaller one.",
+  "why": "A whole sentence and an act in place of a clipped note in brackets.",
+  "files": [
+   "src/lib/imageUpload.js:41"
+  ],
+  "held": ""
+ },
+ {
+  "n": 214,
+  "id": "U16-r010",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Make a new link?, when it fails",
+  "old": "Could not make a new link. Try again.",
+  "new": "The new link was not made. Try again.",
+  "why": "The page\u2019s other errors all say what did not happen (\u201cIt was not shared.\u201d, \u201cThe shared page was not updated.\u201d); this one alone begins with \u201cCould not\u201d.",
+  "files": [
+   "src/copy/shareSettings.js:58"
+  ],
+  "held": ""
+ },
+ {
+  "n": 215,
+  "id": "U16-r011",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: at the head of the form, when the Summary is refused",
+  "old": "The summary is over 160 characters.",
+  "new": "The summary is over 160 characters. Shorten it.",
+  "why": "Every other error on the page ends with what to do.",
+  "files": [
+   "src/copy/shareSettings.js:59"
+  ],
+  "held": ""
+ },
+ {
+  "n": 216,
+  "id": "U16-r012",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: at the head of the form, when the Description is refused",
+  "old": "The description is over 4,000 characters.",
+  "new": "The description is over 4,000 characters. Shorten it.",
+  "why": "Every other error on the page ends with what to do.",
+  "files": [
+   "src/copy/shareSettings.js:60"
+  ],
+  "held": ""
+ },
+ {
+  "n": 217,
+  "id": "U16-r015",
+  "type": "word",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing, on a phone: under Hide all secrets, while On stands",
+  "old": "Keeps every secret off the shared page. To show one, open its eye.",
+  "new": "Keeps every secret off the shared page.",
+  "why": "A phone draws no eye to open, so the second sentence asks for what cannot be done there; the desk keeps both.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:421",
+   "src/copy/sharing.js:39"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 218,
+  "id": "U16-r016",
+  "type": "word",
+  "kind": "status",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing, on a phone: at the head, for a page shared before the sharing rules changed",
+  "old": "This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to Off.",
+  "new": "This page was shared before the sharing rules changed. It shows what it showed then, until you update it.",
+  "why": "A phone can neither update the page, open an eye nor turn the switch; the last three sentences are for a desk, which keeps them.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:396",
+   "src/copy/sharing.js:51"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 219,
+  "id": "U16-r041",
+  "type": "word",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Share the AI-narrated dossier, once Hide all secrets is pressed Off",
+  "old": "The page will show your AI-narrated dossier.",
+  "new": "The page will show your AI-narrated dossier, its Guidance included.",
+  "why": "The line for On says what stays out; this one should say what does not.",
+  "files": [
+   "src/copy/sharing.js:33",
+   "src/components/gallery/MakerSharing.jsx:363",
+   "src/components/OutputContainer.jsx:579"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 220,
+  "id": "U16-r024",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: at the head of the form, when Share is refused because the settlement\u2019s food figures do not agree",
+  "old": "Can\u2019t share yet: 1 consistency issue to resolve: Food balance reports a deficit of 20 while produced and needed are both zero.",
+  "new": "It was not shared: its food figures contradict each other. Write to Support.",
+  "why": "The old line is a note for the builders, two colons long, and asks the maker to resolve what no control on the site lets them change.",
+  "files": [
+   "src/copy/en.js:1138",
+   "src/components/gallery/MakerSharing.jsx:256"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 221,
+  "id": "U16-r027",
+  "type": "word",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Stop sharing this settlement?, when it is shared by a private link",
+  "old": "Only you can open it until you share it again.",
+  "new": "Its private link ends for good. Only you can open it until you share it again.",
+  "why": "Stopping destroys the players\u2019 link: sharing again makes a new one, which must be sent out again. The question should say what is lost, as \u201cMake a new link?\u201d does. For a public settlement the old line stands, since its address comes back.",
+  "files": [
+   "src/copy/shareSettings.js:16",
+   "src/components/gallery/MakerSharing.jsx:399",
+   "src/components/gallery/MakerSharing.jsx:450"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 222,
+  "id": "U16-r028",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: at the head of the form, when a settlement was taken down by the site",
+  "old": "This settlement was taken down and cannot be shared",
+  "new": "This settlement was taken down by moderation and cannot be shared. If this is wrong, write to Support.",
+  "why": "It is the database\u2019s own message, printed with no full stop; it does not say who took it down or what a maker can do, as the refusal of a name or a comment does.",
+  "files": [
+   "src/copy/shareSettings.js:79"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 223,
+  "id": "U16-r037",
+  "type": "word",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under the Description, when it reaches its limit",
+  "old": "At the 4,000-character limit. Trimmed to fit.",
+  "new": "The limit is 4,000 characters. Anything past it is cut.",
+  "why": "The old line stands at the limit whether or not a word was lost, and says that one was; the new one is true either way and says it in a whole sentence.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:157",
+   "src/components/GalleryDescriptionEditor.jsx:216"
+  ],
+  "held": ""
+ },
+ {
+  "n": 224,
+  "id": "U16-r038",
+  "type": "word",
+  "kind": "field",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing; a settlement\u2019s page in Edit, the editing page; the map\u2019s share form (behind its closed door): the spoken name of the line a link\u2019s address is typed on, in the Description",
+  "old": "Link URL",
+  "new": "Link address",
+  "why": "\u201cAddress\u201d is the word this very form uses for what \u201cURL\u201d means.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:140",
+   "src/components/editKit/EditingPage.jsx:263",
+   "src/components/GalleryDescriptionEditor.jsx:184"
+  ],
+  "held": ""
+ },
+ {
+  "n": 225,
+  "id": "U16-c003",
+  "type": "word",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: the cover image; Account, the profile image: in the cropping tool, when the chosen file cannot be shown",
+  "old": "Could not load the image.",
+  "new": "That image could not be read. Choose another.",
+  "why": "The old line leaves a person with nothing to do; the profile image\u2019s own error already says it the new way.",
+  "files": [
+   "src/copy/en.js:1163",
+   "src/components/gallery/ImageCropper.jsx:204"
+  ],
+  "held": ""
+ },
+ {
+  "n": 226,
+  "id": "U16-c005",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: the cover image: the press of the cropping tool",
+  "old": "Apply crop",
+  "new": "Use this image",
+  "why": "The same tool, on the profile image in Account, already says \u201cUse this image\u201d; one press, one name.",
+  "files": [
+   "src/components/gallery/ImageCropper.jsx:46",
+   "src/components/account/AccountIdentitySection.jsx:195"
+  ],
+  "held": ""
+ },
+ {
+  "n": 227,
+  "id": "U16-c008",
+  "type": "word",
+  "kind": "hint",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: under Hide all secrets, while Private is chosen: two lines become one",
+  "old": "A private link shows no secrets, even one whose eye is open. / Players who open this link do not see what the settlement hides by default, such as criminal institutions.",
+  "new": "A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.",
+  "why": "The two lines say one thing twice, and the line on hiding stands under them: three notes for one choice that cannot be changed here. What the first says of the eye is true of both.",
+  "files": [
+   "src/copy/sharing.js:27",
+   "src/copy/sharing.js:29",
+   "src/components/gallery/MakerSharing.jsx:420",
+   "src/components/gallery/MakerSharing.jsx:484"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 228,
+  "id": "U16-r018",
+  "type": "order",
+  "kind": "order",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: Hide all secrets",
+  "old": "Hide all secrets / the two notes / On, Off",
+  "new": "Hide all secrets / On, Off / the two notes",
+  "why": "The other choices on the page stand directly under their label with the notes after them; here a person reads two notes before seeing what they are about.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:480"
+  ],
+  "held": ""
+ },
+ {
+  "n": 229,
+  "id": "U16-c002",
+  "type": "order",
+  "kind": "error",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: where an error stands",
+  "old": "\u201cIt was not saved. Try again.\u201d and the errors of Share and Update shared page all stand at the head of the form, whatever failed.",
+  "new": "\u201cIt was not saved. Try again.\u201d stands under the part that was not saved; after Share or Update shared page the page goes back to its head, where the answer and the address stand.",
+  "why": "Someone writing the Description, or pressing Share from the foot of the form, never sees the line: the bookmark follows the page, the head of the form does not. And \u201cIt\u201d does not say what was not saved.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:448",
+   "src/components/gallery/MakerSharing.jsx:175",
+   "src/components/gallery/MakerSharing.jsx:209",
+   "src/components/gallery/MakerSharing.jsx:226",
+   "src/components/gallery/MakerSharing.jsx:293"
+  ],
+  "held": ""
+ },
+ {
+  "n": 230,
+  "id": "U16-r019",
+  "type": "look",
+  "kind": "look",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing, on a phone: the last three labels",
+  "old": "\u201cGALLERY TITLE\u201d, \u201cSUMMARY\u201d and \u201cDESCRIPTION\u201d stand one under another with nothing under any of them.",
+  "new": "A part with nothing in it is not drawn; an empty Gallery title shows the settlement\u2019s own name, which is what readers see.",
+  "why": "Three headings over nothing look like a page that failed to load.",
+  "files": [
+   "src/components/gallery/MakerSharing.jsx:431"
+  ],
+  "held": ""
+ },
+ {
+  "n": 231,
+  "id": "U16-r020",
+  "type": "look",
+  "kind": "look",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing, on a phone: after Preview as reader is pressed and fails",
+  "old": "The open Actions list lies over the error \u201cThe preview did not open. Try again.\u201d and over \u201cWho can see this\u201d.",
+  "new": "The list shuts when one of its lines is pressed.",
+  "why": "The person presses, nothing seems to happen, and the sentence that says why is under the list; the question \u201cStop sharing\u201d asks is covered in the same way. A line that answers in its own place, as a reader\u2019s Share does with \u201cLink copied\u201d, leaves the list open.",
+  "files": [
+   "src/components/organic/DossierRail.jsx:491",
+   "src/components/organic/DossierRail.jsx:519"
+  ],
+  "held": ""
+ },
+ {
+  "n": 232,
+  "id": "U16-r022",
+  "type": "look",
+  "kind": "look",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing: the cover image\u2019s box, its errors, and Zoom in the cropping tool",
+  "old": "On a desk \u201cChoose an image\u201d, \u201cJPEG, PNG, WebP or GIF, up to 8 MB.\u201d, the errors and \u201cZoom\u201d are 12 px, the second and the last in a pale ink.",
+  "new": "14 px on a desk, in the ink of the page\u2019s other notes.",
+  "why": "They are the smallest words on the form, beside notes that are all 14 px.",
+  "files": [
+   "src/components/gallery/CoverImageField.jsx:148",
+   "src/components/gallery/CoverImageField.jsx:152",
+   "src/components/gallery/CoverImageField.jsx:163",
+   "src/components/gallery/ImageCropper.jsx:228",
+   "src/components/gallery/ImageCropper.jsx:269"
+  ],
+  "held": ""
+ },
+ {
+  "n": 233,
+  "id": "U16-r025",
+  "type": "look",
+  "kind": "look",
+  "page": "Sharing, on your own settlement",
+  "where": "Your own settlement, Community, Sharing and Comments: the head lines of the bookmark, Jump to and Actions",
+  "old": "On most of the maker\u2019s pages the small arrow stands against the words; on Sharing opened from its own address, on a draft and on every reader\u2019s page it stands at the bookmark\u2019s right edge.",
+  "new": "At the right edge everywhere.",
+  "why": "The same line changes its shape as you move between two tabs.",
+  "files": [
+   "src/styles/editKit.css:32",
+   "src/components/organic/dossierRail.css:109"
+  ],
+  "held": ""
+ },
+ {
+  "n": 234,
+  "id": "U16-r001",
+  "type": "fault",
+  "kind": "empty",
+  "page": "Comments, on your own settlement",
+  "where": "Your own settlement, Community, Comments: a settlement that is not in the Gallery",
+  "old": "Add a public comment / Post comment / No comments yet.",
+  "new": "Once this settlement is in the Gallery, readers can comment here.",
+  "why": "The page offers a line to write on, and every comment posted there is refused with \u201cThe comment was not posted. Try again.\u201d Until the settlement is in the Gallery the page should hold this one sentence and nothing to write on; \u201cReaders say\u201d and the line under it wait until then too.",
+  "files": [
+   "src/components/gallery/MakerCommunity.jsx:58",
+   "src/components/gallery/GalleryComments.jsx:471",
+   "src/components/gallery/GalleryComments.jsx:512"
+  ],
+  "held": ""
+ },
+ {
+  "n": 235,
+  "id": "U16-r023",
+  "type": "look",
+  "kind": "look",
+  "page": "Comments, on your own settlement",
+  "where": "Your own settlement, Community, Comments; a listed settlement\u2019s comments: the count beside Post comment",
+  "old": "\u201c0 / 2,000\u201d is bold, stands beside the button, and its first figure lies under the button\u2019s blot; \u201c0 / 160\u201d and \u201c0 / 4,000\u201d on Sharing are plain, at the right end under their line.",
+  "new": "Plain, at the right end under the line, as on Sharing.",
+  "why": "One kind of count is drawn in two ways, and the first figure is half hidden.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:484"
+  ],
+  "held": ""
+ },
+ {
+  "n": 236,
+  "id": "U12-r001",
+  "type": "fault",
+  "kind": "prose",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page: the dark bar at the top, after the day it was shared",
+  "old": "1 views",
+  "new": "1 view",
+  "why": "A settlement seen once reads \u201c1 views\u201d; the comments beside it and the Gallery\u2019s card already say \u201c1 comment\u201d and \u201c1 view\u201d.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 237,
+  "id": "U12-r002",
+  "type": "fault",
+  "kind": "action",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page: Share, in the bookmark\u2019s Actions, once pressed",
+  "old": "Link copied",
+  "new": "Shared",
+  "why": "On a phone the press opens the phone\u2019s own sharing sheet and copies nothing, so \u201cLink copied\u201d is untrue there; it stays where the link was in fact copied, as the Gallery\u2019s card already does.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:95",
+   "src/components/gallery/GalleryDetail.jsx:237"
+  ],
+  "held": ""
+ },
+ {
+  "n": 238,
+  "id": "U12-r013",
+  "type": "fault",
+  "kind": "error",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, and the players\u2019 link: the report\u2019s form, when the report does not go",
+  "old": "Report could not be sent.",
+  "new": "The report was not sent. Try again.",
+  "why": "One failure prints two sentences, this one in the form and \u201cThe report was not sent. Try again.\u201d at the top of the page; it should be said once, in the form, in the second\u2019s words, which also name the act.",
+  "files": [
+   "src/copy/en.js:1114",
+   "src/components/gallery/GalleryReportDialog.jsx:71",
+   "src/components/gallery/GalleryReportDialog.jsx:74",
+   "src/hooks/useGalleryPageState.js:523"
+  ],
+  "held": ""
+ },
+ {
+  "n": 239,
+  "id": "U12-r026",
+  "type": "fault",
+  "kind": "error",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments: Show more comments, when they do not come",
+  "old": "",
+  "new": "More comments did not load. Try again.",
+  "why": "When the next comments do not come, the press vanishes and nothing is said, so a reader takes the list for whole; the press should stay, with this line beside it.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:198",
+   "src/lib/gallery.js:677"
+  ],
+  "held": ""
+ },
+ {
+  "n": 240,
+  "id": "U12-r028",
+  "type": "fault",
+  "kind": "error",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments; your own settlement\u2019s Comments: under Comments, when they could not be read",
+  "old": "No comments yet.",
+  "new": "Comments did not load. Reload the page.",
+  "why": "A failed read is shown as an empty one: the page says nobody has written when many may have. (Where there are none, the old line is right and stays.)",
+  "files": [
+   "src/lib/gallery.js:677",
+   "src/components/gallery/GalleryComments.jsx:190",
+   "src/components/gallery/GalleryComments.jsx:512"
+  ],
+  "held": ""
+ },
+ {
+  "n": 241,
+  "id": "U12-c002",
+  "type": "fault",
+  "kind": "error",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments: after one person\u2019s twentieth comment or reply within an hour",
+  "old": "The comment was not posted. Try again.",
+  "new": "The comment was not posted: too many this hour. Try again later.",
+  "why": "The site takes twenty an hour from one person and refuses the rest, so trying again at once fails each time and nothing says why.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:259",
+   "src/components/gallery/GalleryComments.jsx:288",
+   "src/copy/en.js:1120",
+   "supabase/migrations/221_gallery_comment_replies.sql:245"
+  ],
+  "held": ""
+ },
+ {
+  "n": 242,
+  "id": "U16-c012",
+  "type": "fault",
+  "kind": "field",
+  "page": "What a reader sees",
+  "where": "A settlement\u2019s page in Edit, the editing page: Add link: the grey example on the line the address is typed on",
+  "old": "{the letters that begin a web address}\\u2026",
+  "new": "{the letters that begin a web address}\u2026",
+  "why": "The code for the three dots is printed instead of the dots; the same line on Sharing has them right.",
+  "files": [
+   "src/components/editKit/EditingPage.jsx:263"
+  ],
+  "held": ""
+ },
+ {
+  "n": 243,
+  "id": "U12-c001",
+  "type": "added",
+  "kind": "error",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page: Share, in the bookmark\u2019s Actions, when the browser does not let the page copy",
+  "old": "",
+  "new": "The link was not copied. Copy it from the address bar.",
+  "why": "The press does nothing and says nothing, so a reader pastes whatever was copied before; it happens in the small browser a chat opens its links in. On a card in the Gallery, where the address bar is the Gallery\u2019s own, the line is \u201cThe link was not copied. Open the settlement and copy its address.\u201d Closing a phone\u2019s own sharing sheet needs no line.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:95",
+   "src/components/gallery/GalleryListCard.jsx:141",
+   "src/components/gallery/galleryUtils.js:195"
+  ],
+  "held": ""
+ },
+ {
+  "n": 244,
+  "id": "U12-r005",
+  "type": "word",
+  "kind": "error",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page: in the settlement\u2019s place, when nothing came to draw",
+  "old": "Dossier unavailable.",
+  "new": "The settlement did not open. Reload the page.",
+  "why": "It says what happened in the words of the wait before it, and gives the one thing a reader can do.",
+  "files": [
+   "src/components/PublicDossierView.jsx:55"
+  ],
+  "held": ""
+ },
+ {
+  "n": 245,
+  "id": "U12-r008",
+  "type": "word",
+  "kind": "empty",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments: under the heading Readers say, when no reader has added one",
+  "old": "No picks yet.",
+  "new": "No reader has picked a phrase yet.",
+  "why": "Nothing on the page says what a \u201cpick\u201d is until \u201cAdd yours\u201d is pressed; the sentence says what belongs there, and keeps the word the error under it uses (\u201cYour pick was not saved.\u201d).",
+  "files": [
+   "src/components/gallery/ReadersSay.jsx:54"
+  ],
+  "held": ""
+ },
+ {
+  "n": 246,
+  "id": "U12-r021",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, From the maker; every card of the Gallery: the line of facts under the name",
+  "old": "Town \u00b7 River \u00b7 141 pop.",
+  "new": "Town \u00b7 River \u00b7 population 141",
+  "why": "The card was once made to say it as the dossier did; the dossier has since changed to \u201cpopulation 141\u201d, and a reader who presses the card meets the fact under another name.",
+  "files": [
+   "src/components/gallery/galleryUtils.js:131",
+   "src/components/gallery/GalleryListCard.jsx:150"
+  ],
+  "held": ""
+ },
+ {
+  "n": 247,
+  "id": "U12-r022",
+  "type": "consistency",
+  "kind": "label",
+  "page": "What a reader sees",
+  "where": "A settlement\u2019s page, Defence; the printed dossier: the five threats under Threat assessment",
+  "old": "Beasts & Monsters / Invasion & War / Internal Security / Economic Survival / Disasters & Famine",
+  "new": "Beasts & monsters / Invasion & war / Internal security / Economic survival / Disasters & famine",
+  "why": "Every other label on the page has one capital; only what is printed changes, never the stored names.",
+  "files": [
+   "src/components/new/tabs/DefenseTab.jsx:428",
+   "src/domain/display/threatAssessment.js:293",
+   "src/domain/display/threatAssessment.js:329",
+   "src/domain/display/threatAssessment.js:359",
+   "src/domain/display/threatAssessment.js:400",
+   "src/domain/display/threatAssessment.js:412",
+   "src/pdf/sections/DefenseSecurity.jsx:118"
+  ],
+  "held": ""
+ },
+ {
+  "n": 248,
+  "id": "U12-r024",
+  "type": "word",
+  "kind": "hint",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, and the players\u2019 link: the report\u2019s form, under the notes",
+  "old": "Reports go to the site's team.",
+  "new": "Reports go to the site\u2019s team.",
+  "why": "The one straight apostrophe on the form.",
+  "files": [
+   "src/components/gallery/GalleryReportDialog.jsx:147"
+  ],
+  "held": ""
+ },
+ {
+  "n": 249,
+  "id": "U12-r025",
+  "type": "word",
+  "kind": "label",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments; the Gallery\u2019s cards: one of the six phrases under Readers say",
+  "old": "I'd run a campaign here",
+  "new": "I\u2019d run a campaign here",
+  "why": "The words are the owner\u2019s and stay; only the straight apostrophe is turned, as in every other line (the card prints it inside curly quotation marks).",
+  "files": [
+   "src/data/galleryReactionVocab.js:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 250,
+  "id": "U12-r027",
+  "type": "consistency",
+  "kind": "field",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments: Report, under a comment: the form",
+  "old": "Report notes",
+  "new": "Notes",
+  "why": "Reporting a comment and reporting the settlement are one act with two forms: the comment\u2019s has no heading, a second name for the notes, no printed label for them and no word of where the report goes. It should be the settlement\u2019s form, headed \u201cReport comment\u201d.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:71",
+   "src/components/gallery/GalleryComments.jsx:77",
+   "src/components/gallery/GalleryReportDialog.jsx:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 251,
+  "id": "U12-c003",
+  "type": "word",
+  "kind": "heading",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community: the last page\u2019s tab and heading, over the maker\u2019s other settlements",
+  "old": "From the maker",
+  "new": "By this maker",
+  "why": "Beside \u201cDescription\u201d, which the maker wrote, \u201cFrom the maker\u201d promises a note from the maker; what stands there is the maker\u2019s other settlements. The new name is a little shorter, so on a phone the row still holds all three.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:273",
+   "src/components/gallery/GalleryDetail.jsx:280"
+  ],
+  "held": ""
+ },
+ {
+  "n": 252,
+  "id": "U12-r014",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community, Comments: over each comment",
+  "old": "On a desk the names, the dates and \u201cRemoved by moderation.\u201d are 12 px, the last in a pale ink; \u201cMAKER\u201d is gold on cream.",
+  "new": "All at 14 px on a desk. The names and the dates keep their inks; \u201cRemoved by moderation.\u201d takes the quiet brown of the dates; \u201cMAKER\u201d takes that brown too, and stands no larger than the name beside it.",
+  "why": "They are the smallest words on the page, and the gold and the pale ink are too faint to read on the paper.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:391",
+   "src/components/gallery/GalleryComments.jsx:413",
+   "src/components/gallery/GalleryComments.jsx:420",
+   "src/components/gallery/galleryVisit.css:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 253,
+  "id": "U12-r015",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A settlement\u2019s page: Rumours, Traditions, Plot hooks, and Community\u2019s Comments: the line of a page with nothing on it",
+  "old": "\u201cNo rumours at present.\u201d is upright at 18 px; \u201cNo traditions shared.\u201d and \u201cNo plot hooks yet.\u201d are slanted, smaller; \u201cNo picks yet.\u201d and \u201cNo comments yet.\u201d stand in the other face at 14 and 14.4 px.",
+  "new": "All as \u201cNo rumours at present.\u201d is: the page\u2019s own face, upright, at the size of its text.",
+  "why": "Lines that do one job look like four different things.",
+  "files": [
+   "src/components/new/tabs/TraditionsTab.jsx:125",
+   "src/components/new/tabs/PlotHooksTab.jsx:158",
+   "src/components/new/tabs/RumorsTab.jsx:312",
+   "src/components/gallery/ReadersSay.jsx:54",
+   "src/components/gallery/galleryVisit.css:78"
+  ],
+  "held": ""
+ },
+ {
+  "n": 254,
+  "id": "U12-r016",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A settlement\u2019s page, as a reader sees it: \u201cAll (2)\u201d over the list, on Relationships and on Economics",
+  "old": "On Relationships the choices are underlined words with a red line under the one chosen; on Economics the one chosen stands in a black blot.",
+  "new": "The black blot on both, as the page\u2019s own sections and Sharing\u2019s choices have it.",
+  "why": "The same choice over a list is drawn in two ways two tabs apart.",
+  "files": [
+   "src/components/new/tabs/RelationshipsTab.jsx:306",
+   "src/components/new/tabs/EconomicsTab.jsx:213"
+  ],
+  "held": ""
+ },
+ {
+  "n": 255,
+  "id": "U12-r017",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, Community: the headings of Description, Comments and From the maker",
+  "old": "On a desk \u201cDescription\u201d and \u201cFrom the maker\u201d are 27 px, \u201cReaders say\u201d and \u201cComments\u201d 21.6 px.",
+  "new": "One size for the four, the 27 px every other heading of the dossier has on a desk.",
+  "why": "Pages that stand side by side under one tab have headings of two sizes.",
+  "files": [
+   "src/components/gallery/galleryVisit.css:64"
+  ],
+  "held": ""
+ },
+ {
+  "n": 256,
+  "id": "U12-r018",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page: an error at the top of the page and over the comments",
+  "old": "A red line of 12 px in a tinted box with a red border.",
+  "new": "A plain red line at 14 px with no box, beside what failed, as on Sharing; a result such as \u201cReport sent.\u201d the same, in the ink of the page\u2019s text.",
+  "why": "Nothing else on a settlement\u2019s page stands in a box, and Sharing already prints its errors without one.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:46",
+   "src/components/gallery/GalleryComments.jsx:490"
+  ],
+  "held": ""
+ },
+ {
+  "n": 257,
+  "id": "U12-r019",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page, opened by its own maker: above the dossier",
+  "old": "A gold-bordered card headed \u201cGALLERY LISTING\u201d holds one line, \u201cSharing\u201d.",
+  "new": "No card; \u201cSharing\u201d is a line in the bookmark\u2019s Actions.",
+  "why": "It is a boxed card for a single press, and a page\u2019s presses stand in the bookmark.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:290",
+   "src/components/gallery/SharingPress.jsx:24"
+  ],
+  "held": ""
+ },
+ {
+  "n": 258,
+  "id": "U12-r020",
+  "type": "look",
+  "kind": "look",
+  "page": "What a reader sees",
+  "where": "A listed settlement\u2019s page: the facts on the dark bar",
+  "old": "The dot after the size stands against the word (\u201cVillage \u00b7\u201d) while the other dots stand free, and on a phone a dot is left alone at the end of a line.",
+  "new": "Every dot with the same space on both sides, and none at the end of a line.",
+  "why": "One row of facts is spaced in two ways.",
+  "files": [
+   "src/components/organic/DossierBar.jsx:126",
+   "src/components/organic/DossierBar.jsx:90"
+  ],
+  "held": ""
+ },
+ {
+  "n": 259,
+  "id": "U12-r009",
+  "type": "fault",
+  "kind": "title",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "Every shared settlement\u2019s page, a private link\u2019s too: the browser\u2019s tab",
+  "old": "Gallery \u00b7 SettlementForge",
+  "new": "{settlement} \u00b7 SettlementForge",
+  "why": "The settlement's name is set as the page opens and is wiped at once; the page of one maker already has the cure (GalleryMakerPage.jsx:81).",
+  "files": [
+   "src/App.jsx:464",
+   "src/lib/seoDossier.js:67",
+   "src/components/gallery/GalleryDetail.jsx:111",
+   "src/lib/seo.js:315"
+  ],
+  "held": ""
+ },
+ {
+  "n": 260,
+  "id": "U12-r012",
+  "type": "fault",
+  "kind": "error",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "The players\u2019 link: Report, pressed by a person who is signed out",
+  "old": "Sign in to report.",
+  "new": null,
+  "why": "The press prints this in red at the top of the page, far from the button and with nothing to press; on a listed page the same press opens the sign-in. It should do so here, and the line goes.",
+  "files": [
+   "src/components/gallery/GalleryReportDialog.jsx:49",
+   "src/hooks/useGalleryPageState.js:510",
+   "src/components/PartyLinkView.jsx:56"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 261,
+  "id": "U12-r003",
+  "type": "word",
+  "kind": "prose",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "The players\u2019 link: the line under the settlement\u2019s name",
+  "old": "Shared with the players by {name}. This private link is not listed in the Gallery.",
+  "new": "Shared by {name}. Not listed in the Gallery.",
+  "why": "The person reading is one of the players, so the page need not speak of them as someone else; what they need is who sent it and that it is not public. Where there is no name: \u201cShared by private link. Not listed in the Gallery.\u201d",
+  "files": [
+   "src/components/PartyLinkView.jsx:45",
+   "src/components/PartyLinkView.jsx:46"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 262,
+  "id": "U12-r004",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "Every page that opens a settlement: a private link\u2019s, Preview as reader, your own settlement\u2019s, a shared campaign\u2019s: the wait while the page opens",
+  "old": "Opening the dossier\u2026",
+  "new": "Opening the settlement\u2026",
+  "why": "One wait has two names, and on a private link both show, one after the other. The Gallery\u2019s page of a settlement already says \u201cOpening the settlement\u2026\u201d, and what does not open is called a settlement too (\u201cThis settlement is unavailable\u201d).",
+  "files": [
+   "src/components/PartyLinkView.jsx:50",
+   "src/components/gallery/ReaderPreview.jsx:21",
+   "src/components/settlementDetail/SettlementDossierHero.jsx:81",
+   "src/components/gallery/CampaignWorldView.jsx:289"
+  ],
+  "held": ""
+ },
+ {
+  "n": 263,
+  "id": "U12-r007",
+  "type": "word",
+  "kind": "prose",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "A shared link, as it shows in a chat or a search: the sentence under the settlement\u2019s name",
+  "old": "{name}, a village, on desert terrain, with about 141 people. A living settlement generated and shared on SettlementForge.",
+  "new": "{name}, a village of 141 people. Forged and shared on SettlementForge.",
+  "why": "This is the first sentence most players ever read of a settlement: \u201cabout 141\u201d is an exact count, the terrain is named by a word the Gallery does not use (\u201criverside\u201d where its card says \u201cRiver valley\u201d), and the site\u2019s word for the act is \u201cforged\u201d. With nothing known but the name: \u201c{name}, a settlement forged and shared on SettlementForge.\u201d With no name: \u201cA settlement forged and shared on SettlementForge.\u201d",
+  "files": [
+   "src/lib/seoDossier.js:55",
+   "src/lib/seoDossier.js:56",
+   "src/lib/seoDossier.js:57",
+   "src/lib/seoDossier.js:60",
+   "src/lib/seoDossier.js:61",
+   "api/_galleryMeta.js:118",
+   "api/_galleryMeta.js:137",
+   "api/_galleryMeta.js:138",
+   "api/_galleryMeta.js:141",
+   "api/_galleryMeta.js:144",
+   "api/_galleryMeta.js:145"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 264,
+  "id": "U12-r023",
+  "type": "word",
+  "kind": "error",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "A shared link that no longer opens: the line under This settlement is unavailable",
+  "old": "This link is unavailable. Shared maps and campaigns are under development.",
+  "new": "Its maker may have stopped sharing it or made a new link. Shared maps and campaigns are under development.",
+  "why": "A player whose link was ended or replaced is told only about maps and campaigns, which is not the reason; the first sentence says the heading again. The new one gives the likely reason and so whom to ask. When shared maps and campaigns open, the first sentence stays and the second goes; today the whole line would go.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:27",
+   "src/components/gallery/GalleryDetail.jsx:146"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 265,
+  "id": "U12-r010",
+  "type": "look",
+  "kind": "look",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "The players\u2019 link: above the dossier",
+  "old": "The settlement\u2019s name in large letters and the line \u201cShared with the players by \u2026\u201d stand on the painting, above the paper, the line at 12 px; the name is printed again on the dark bar and again at the head of the page.",
+  "new": "The line stands on the paper at 14 px; the name above the paper goes, and the maker\u2019s title, where there is one, stands on the dark bar as it does on a listed page.",
+  "why": "On a phone the line cannot be read against the painting, and a player meets one name three times before the first fact.",
+  "files": [
+   "src/components/PartyLinkView.jsx:39"
+  ],
+  "held": ""
+ },
+ {
+  "n": 266,
+  "id": "U12-r011",
+  "type": "look",
+  "kind": "look",
+  "page": "A shared link, and the players\u2019 link",
+  "where": "The players\u2019 link: under the dossier, at the right",
+  "old": "\u201cReport\u201d is a brown button alone on the painting, below the paper.",
+  "new": "\u201cReport\u201d is a plain line in the bookmark\u2019s Actions, as on a listed page.",
+  "why": "One act is drawn in two ways and in two places; on the players\u2019 page it is the only thing outside the paper and draws the eye first.",
+  "files": [
+   "src/components/PartyLinkView.jsx:54"
+  ],
+  "held": ""
+ },
+ {
+  "n": 267,
+  "id": "U16-r013",
+  "type": "word",
+  "kind": "wait",
+  "page": "Account, Shared maps and campaigns",
+  "where": "the answer pressed, while it is done",
+  "old": "Working\u2026",
+  "new": "Removing\u2026",
+  "why": "A wait should name its step: \u201cRemoving\u2026\u201d where a listing is taken out of the Gallery, and \u201cEnding the link\u2026\u201d where a private link is ended.",
+  "files": [
+   "src/copy/accountShares.js:27",
+   "src/components/account/AccountShareTakeDown.jsx:192"
+  ],
+  "held": ""
+ },
+ {
+  "n": 268,
+  "id": "U16-r014",
+  "type": "word",
+  "kind": "hint",
+  "page": "Account, Shared maps and campaigns",
+  "where": "under the question Remove \u2026 from the Gallery? or End the private link to \u2026?",
+  "old": "It cannot be shared again while sharing is under development.",
+  "new": "It cannot be shared again while shared maps and campaigns are under development.",
+  "why": "Sharing a settlement works today; only maps and campaigns wait.",
+  "files": [
+   "src/copy/accountShares.js:21"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 269,
+  "id": "U16-c007",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Account, Shared maps and campaigns",
+  "where": "in place of the list, when it does not load; \u201cTry again\u201d stays beside it",
+  "old": "Your shared maps did not load.",
+  "new": "Your shared maps and campaigns did not load.",
+  "why": "The heading over it says maps and campaigns, and the list that is missing holds both.",
+  "files": [
+   "src/copy/accountShares.js:35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 270,
+  "id": "U16-c006",
+  "type": "fault",
+  "kind": "hint",
+  "page": "The Library",
+  "where": "the card of a frozen settlement that is shared: under Stop sharing this settlement?",
+  "old": "Only you can open it until you share it again. / A frozen settlement cannot be shared again until you reactivate it.",
+  "new": "Until you reactivate it, nobody can open it and it cannot be shared again.",
+  "why": "A frozen settlement does not open for its maker either.",
+  "files": [
+   "src/components/gallery/LockedShareStop.jsx:79",
+   "src/copy/shareSettings.js:16",
+   "src/copy/shareSettings.js:31"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 271,
+  "id": "U16-r030",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "Sharing a campaign\u2019s map (behind its closed door): Share the living world: the words beside World clock",
+  "old": "The in-world date, season, and how many ticks the realm has lived.",
+  "new": "The date in the world: its year, month, week and season.",
+  "why": "The shared page shows the year, the month, the week and the season, and never a count of ticks, which is the builders\u2019 word for a week.",
+  "files": [
+   "src/components/gallery/WorldSectionToggles.jsx:28",
+   "src/components/gallery/CampaignStatePanel.jsx:254"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 272,
+  "id": "U16-r032",
+  "type": "fault",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "Sharing a campaign\u2019s map (behind its closed door): Share the living world: the words beside War and network",
+  "old": "Live sieges, trade wars, realm contest records, and the public channels between settlements.",
+  "new": "Sieges, trade wars and the ties between settlements that are no secret.",
+  "why": "What this calls channels is ties wherever the site tells a person of them.",
+  "files": [
+   "src/components/gallery/WorldSectionToggles.jsx:30",
+   "src/domain/display/worldSnapshotPublic.js:651",
+   "src/components/gallery/CampaignStatePanel.jsx:396"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 274,
+  "id": "U16-r036",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm, Import map image (behind its closed door): when the image does not go up",
+  "old": "Map image storage isn\u2019t set up yet (the map-backdrops bucket is missing).",
+  "new": "The map image was not imported. Try again.",
+  "why": "The storage\u2019s own messages reach the page here as they do under the cover image; one sentence should always stand in their place, and in that of \u201cMap import failed.\u201d",
+  "files": [
+   "src/lib/imageUpload.js:180",
+   "src/lib/imageUpload.js:182",
+   "src/lib/imageUpload.js:195",
+   "src/lib/imageUpload.js:196",
+   "src/lib/imageUpload.js:202",
+   "src/hooks/useMapImageImport.js:65"
+  ],
+  "held": ""
+ },
+ {
+  "n": 275,
+  "id": "U12-r006",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "A listed settlement\u2019s page; the Gallery\u2019s Maps and Campaigns tabs (behind their closed doors): Import, for a reader whose plan does not hold it (not drawn until purchases open)",
+  "old": "Import (premium)",
+  "new": "Import",
+  "why": "No plan is called \u201cpremium\u201d. The plan\u2019s name, Cartographer, stands beside the line as a quiet word, as it does beside \u201cFull editor\u201d; a card\u2019s own Import in the two closed tabs takes the same form.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:223",
+   "src/components/gallery/GalleryCampaigns.jsx:201",
+   "src/components/gallery/GalleryCampaigns.jsx:300",
+   "src/components/gallery/GalleryMaps.jsx:186",
+   "src/components/gallery/GalleryMaps.jsx:281"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 276,
+  "id": "U16-r031",
+  "type": "word",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "Sharing a campaign\u2019s map (behind its closed door): Share the living world: the words beside Pantheon",
+  "old": "The deities, their tiers, and how many settlements hold each faith.",
+  "new": "The deities by rank, and how many settlements hold each faith.",
+  "why": "A deity\u2019s place is called its \u201cRank\u201d on the page where a DM makes one, and the shared page groups them by it.",
+  "files": [
+   "src/components/gallery/WorldSectionToggles.jsx:29",
+   "src/copy/deityAuthoring.js:38"
+  ],
+  "held": ""
+ },
+ {
+  "n": 277,
+  "id": "U16-r034",
+  "type": "word",
+  "kind": "hint",
+  "page": "Behind the closed doors",
+  "where": "Sharing a campaign\u2019s map (behind its closed door): under Share the living world",
+  "old": "All sections start on. Switch off anything you would rather keep to yourself. Private DM detail is never included.",
+  "new": "All four start ticked. Untick any you would rather keep to yourself. Your DM notes and secrets are never included.",
+  "why": "The four are tick boxes, not switches, and \u201cPrivate DM detail\u201d names nothing a DM can point to; the notes and the secrets are what a person about to share wants to hear about, and both are in fact left out.",
+  "files": [
+   "src/components/gallery/WorldSectionToggles.jsx:58"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 278,
+  "id": "U16-r035",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Realm, Import map image (behind its closed door): after an image is chosen that cannot be opened",
+  "old": "Could not read that image. / Could not process that image.",
+  "new": "That image could not be read. Choose another.",
+  "why": "It says what happened and then the act, in the words the site already uses for a profile picture that cannot be read.",
+  "files": [
+   "src/lib/imageUpload.js:138",
+   "src/lib/imageUpload.js:154",
+   "src/lib/imageUpload.js:157",
+   "src/lib/imageUpload.js:159"
+  ],
+  "held": ""
+ }
+]
