@@ -23,6 +23,7 @@
  *  - historySiegeNarrative     — the stored-form siege sentence
  */
 
+import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { textOf } from '../domain/facts/textOf.js';
 import { defenseWordsFindings } from '../domain/coherence/defenseWordsFindings.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // F11, CENSUS-1c, R2-CODE-A P1: one line
 import {
@@ -149,25 +150,25 @@ export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so
   const crimFaction =
     factions.find(
       f =>
-        f.faction?.toLowerCase().includes('thieves') ||
-        f.faction?.toLowerCase().includes('criminal') ||
-        (f.faction?.toLowerCase().includes('guild') && f.faction?.toLowerCase().includes('black')),
+        bornNameOf(f.faction)?.toLowerCase().includes('thieves') ||
+        bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||
+        (bornNameOf(f.faction)?.toLowerCase().includes('guild') && bornNameOf(f.faction)?.toLowerCase().includes('black')),
     )?.faction || null;
 
   const milFaction =
     factions.find(
       f =>
-        f.faction?.toLowerCase().includes('military') ||
-        f.faction?.toLowerCase().includes('guard') ||
-        f.faction?.toLowerCase().includes('war council'),
+        bornNameOf(f.faction)?.toLowerCase().includes('military') ||
+        bornNameOf(f.faction)?.toLowerCase().includes('guard') ||
+        bornNameOf(f.faction)?.toLowerCase().includes('war council'),
     )?.faction || null;
 
   const relFaction =
     factions.find(
       f =>
-        f.faction?.toLowerCase().includes('religious') ||
+        bornNameOf(f.faction)?.toLowerCase().includes('religious') ||
         governmentMatchName(f.faction).toLowerCase().includes('church') ||
-        f.faction?.toLowerCase().includes('quarantine'),
+        bornNameOf(f.faction)?.toLowerCase().includes('quarantine'),
     )?.faction || null;
 
   // Primary commodity — unified scan (tradeCommodity.js). 'trade goods' fallback:
@@ -633,8 +634,8 @@ const genCoherence = settlement => {
     govFaction &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&
-    !govFaction.faction.toLowerCase().includes('clergy') &&
-    !govFaction.faction.toLowerCase().includes('order');
+    !bornNameOf(govFaction.faction).toLowerCase().includes('clergy') &&
+    !bornNameOf(govFaction.faction).toLowerCase().includes('order');
   if (churchControlsEcon && govIsSecular) {
     notes.push({
       type: 'power_economic',

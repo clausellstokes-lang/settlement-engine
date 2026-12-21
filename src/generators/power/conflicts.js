@@ -2,6 +2,7 @@
  * power/conflicts.js — the standing quarrels between power factions, grounded in
  * the rival and enemy ties that cross them, plus the per-conflict plot-hook builder.
  */
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { getInstFlags, getStressFlags, pick, randInt } from '../helpers.js';
 import { createGenerationWorldLaw } from '../generationContext.js';
 import { nameOf } from '../../domain/rulingPower.js';
@@ -68,7 +69,7 @@ const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, stressF
       return [hook === UNPAID_GUARD_HOOK && pay === 'full' ? UNPAID_GUARD_HOOK_PAID_TWIN : hook]; // BAR4-SAFETY (F1, SF1 b): the twin in place, no redraw
     }
   }
-  const govFacName = governmentMatchName((instFlags == null ? void 0 : instFlags._govFacName) || ''), // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
+  const govFacName = governmentMatchName(bornNameOf((instFlags == null ? void 0 : instFlags._govFacName) || '')), // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
     isFeudal =
       govFacName.includes('Feudal') ||
       govFacName.includes('Steward') ||
@@ -236,7 +237,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
       ? named.filter((power) => power !== factionA && power !== factionB
         && [...kindsOfPower(power)].some((kind) => chosen.touches.includes(kind)))
       : [];
-    const touched = (chosen.touchesFirst && reached.find((power) => chosen.touchesFirst.test(power.name))) || reached[0] || null;
+    const touched = (chosen.touchesFirst && reached.find((power) => chosen.touchesFirst.test(bornNameOf(power.name)))) || reached[0] || null;
     conflicts.push({
       parties: [factionA.name, factionB.name],
       issue: chosen.issue,

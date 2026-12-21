@@ -5,6 +5,7 @@
  * tensions. Keeping template totality separate from event selection prevents
  * prose fixes from changing seeded RNG order.
  */
+import { bornNameOf } from '../data/basePowerNames.js';
 
 /**
  * Replace every occurrence of every supplied history token.
@@ -38,7 +39,7 @@ export const buildCurrentTensionTokens = (context = {}) => {
   const incomeSources = (context.incomeSources || []).map(source =>
     String(source || '').toLowerCase()
   );
-  const dominantFaction = String(context.dominantFaction || '').toLowerCase();
+  const dominantFaction = String(bornNameOf(context.dominantFaction) || '').toLowerCase(); // POWER LAW 5: a base power's new name reads as its old name
 
   const routeType = context.historyRouteType || {
     port: 'coastal',

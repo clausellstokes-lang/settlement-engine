@@ -7,6 +7,7 @@ import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
 import { membersByRank } from './membership.js';
 import { dmFaceOf } from '../facts/powerKind.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 
 /** The roster's own landed powers (stressFactions.js's succession_void arm lifts exactly these), never a claimant. */
 const LANDED_ROSTER = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household']);
@@ -61,7 +62,7 @@ export function faceRowsOfName(name) {
   /** @type {Set<number>} */
   const rows = new Set();
   STRESS_POWER_FACES.forEach((row, i) => {
-    if (row.power ? row.power === name : (row.archetype && !LANDED_ROSTER.includes(name))) rows.add(i);
+    if (row.power ? row.power === name : (row.archetype && !LANDED_ROSTER.includes(bornNameOf(name)))) rows.add(i);
   });
   return rows;
 }

@@ -1,0 +1,87 @@
+diff --git a/src/generators/power/rulingStructure.js b/src/generators/power/rulingStructure.js
+index bfd9798e1..a1ab00ba0 100644
+--- a/src/generators/power/rulingStructure.js
++++ b/src/generators/power/rulingStructure.js
+@@ -27 +27 @@ import {
+-import { resolveGenerationWorldLaw } from '../generationContext.js'; import { hasMarketInstitution } from '../economy/viability.js'; import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; import { courtHoldersOf } from '../../domain/facts/defence.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js'; import { textOf } from '../../domain/facts/textOf.js'; import { MILITARY_GUARD_LABEL } from '../../data/factionLabelSiblings.js'; import { FACTION_DESC_SIBLINGS, GOV_DESC_OF_UNNAMED_SEAT, REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; export { FACTION_DESC_SIBLINGS }; import { occupiedSeatLine } from './governingStressVignettes.js'; import { resolveFortuneLawVersion } from '../../domain/fortune/fortuneLaw.js'; // SIZE-3, R6, F1, F10, CENSUS-1c, CENSUS-4f, CENSUS-5c and CENSUS-5e (R-AB: the tables moved to data/powerSiblings.js, re-exported): one line, so no cited line moves; FORTUNE-1 U3 (FS2): the fortune law's reader, for the standing (F31's ceilings: no line added, no packed line added)
++import { resolveGenerationWorldLaw } from '../generationContext.js'; import { hasMarketInstitution } from '../economy/viability.js'; import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; import { courtHoldersOf } from '../../domain/facts/defence.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js'; import { FACTION_DESC_SIBLINGS, GOV_DESC_OF_UNNAMED_SEAT, REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; export { FACTION_DESC_SIBLINGS }; import { occupiedSeatLine } from './governingStressVignettes.js'; import { resolveFortuneLawVersion } from '../../domain/fortune/fortuneLaw.js'; // SIZE-3, R6, F1, F10, CENSUS-1c, CENSUS-4f, CENSUS-5c and CENSUS-5e (R-AB: the tables moved to data/powerSiblings.js, re-exported): one line, so no cited line moves; FORTUNE-1 U3 (FS2): the fortune law's reader, for the standing (F31's ceilings: no line added, no packed line added)
+@@ -465 +465 @@ export const generatePowerStructure = (
+-      merchantLabel = 'Merchant Guilds',
++      merchantLabel = 'Merchants',
+@@ -490 +490 @@ export const generatePowerStructure = (
+-          ? 'Manor Household'
++          ? 'Manor'
+@@ -492 +492 @@ export const generatePowerStructure = (
+-            ? 'Landed Gentry'
++            ? 'Gentry'
+@@ -494,2 +494,2 @@ export const generatePowerStructure = (
+-              ? 'Noble Houses'
+-              : 'Noble Families',
++              ? 'Nobility'
++              : 'Nobility',
+@@ -564 +564 @@ export const generatePowerStructure = (
+-      faction: textOf(MILITARY_GUARD_LABEL), // CENSUS-4f: declared `guardPresence`, carried (data/factionLabelSiblings.js)
++      faction: 'Military', // POWER LAW 5: the simpler name presumes no guard; the declared label and its twin stay for a town born before (data/factionLabelSiblings.js)
+@@ -606 +606 @@ export const generatePowerStructure = (
+-      faction: 'Religious Authorities',
++      faction: 'Religion',
+@@ -615 +615 @@ export const generatePowerStructure = (
+-        faction: 'Craft Guilds',
++        faction: 'Artisans',
+@@ -650 +650 @@ export const generatePowerStructure = (
+-      faction: 'Arcane Orders',
++      faction: 'Mages',
+diff --git a/tests/generators/basePowerNamesAtBirth.test.js b/tests/generators/basePowerNamesAtBirth.test.js
+new file mode 100644
+index 000000000..63e8cb2e3
+--- /dev/null
++++ b/tests/generators/basePowerNamesAtBirth.test.js
+@@ -0,0 +1,48 @@
++/**
++ * tests/generators/basePowerNamesAtBirth.test.js: A TOWN'S BIRTH WRITES THE BASE POWERS' SIMPLER NAMES (POWER LAW 5).
++ * Over a corpus of births of every size: no old base name is written anywhere on the record, every new name is met,
++ * and no base power is born as 'other': each carries the category its old name carried.
++ */
++import { describe, expect, test } from 'vitest';
++import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
++import { BASE_POWER_NEW_NAMES, BASE_POWER_RENAMES, bornNameOf } from '../../src/data/basePowerNames.js';
++
++const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
++const CORPUS = [
++  ...TIERS.flatMap((settType) => [0, 1, 2, 3].map((n) => [settType, `c24-${settType}-${n}`, []])),
++  ['town', 'pl-occupied-town-0', ['occupied']], ['city', 'pl-politically_fractured-city-0', ['politically_fractured']],
++  ['town', 'pl-succession_void-town-1', ['succession_void']], ['hamlet', 'pl-wartime-hamlet-0', ['wartime']],
++  ['village', 'pl-indebted-village-0', ['indebted']], ['metropolis', 'pl-religious_conversion-metropolis-0', ['religious_conversion']],
++];
++const made = CORPUS.map(([settType, seed, crises]) => generateSettlementPipeline(
++  crises.length ? { settType, selectedStressesRandom: false, selectedStresses: crises } : { settType }, null, { seed, customContent: {} }));
++
++const WANT = { Religion: 'religious', Merchants: 'economy', Artisans: 'economy', Military: 'military', Mages: 'magic', Nobility: 'noble', Gentry: 'noble', Manor: 'noble' };
++
++describe('the base powers at a town\'s birth', () => {
++  test('no old base name is written on a born record', () => {
++    for (const s of made) {
++      const text = JSON.stringify(s);
++      for (const old of Object.keys(BASE_POWER_RENAMES)) expect(text.includes(old), `${s.name}: ${old}`).toBe(false);
++    }
++  });
++
++  test('every new name is met over the corpus, and none is born as \'other\'', () => {
++    const met = new Set();
++    for (const s of made) {
++      for (const f of s.powerStructure.factions) {
++        if (!BASE_POWER_NEW_NAMES.includes(f.faction)) continue;
++        met.add(f.faction);
++        expect(f.category, `${s.name}: ${f.faction}`).toBe(WANT[f.faction]);
++      }
++    }
++    expect([...met].sort()).toEqual([...BASE_POWER_NEW_NAMES].sort());
++  });
++
++  test('no birth holds one new name twice', () => {
++    for (const s of made) {
++      const names = s.powerStructure.factions.map((f) => f.faction).filter((n) => bornNameOf(n) !== n);
++      expect(new Set(names).size).toBe(names.length);
++    }
++  });
++});
