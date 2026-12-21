@@ -137,7 +137,7 @@ describe('the Steppe-inspired row, wired: the guarantee', () => {
     for (const { name, form } of many(400, () => ({ tier: 'hamlet', takenGivens: new Set(P.STEPPE_MEN.slice(0, 80)) }))) {
       if (form === 'alone') expect(P.STEPPE_MEN.slice(0, 80), name).not.toContain(name);
     }
-  }, 50000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling of 22:15 UTC): the lists the owner ordered grown; measured alone 23.4 s; was the default 20000
+  });
   it('the clan: "of the" a clan of the pool, a woman her birth clan; the lord\'s poorer clansmen bear his clan only where the town holds that power, and no other clan form draws it', () => {
     for (const sex of ['male', 'female']) {
       const country = many(4000, () => ({ tier: 'hamlet', gender: sex, heldSeats: HELD }));
@@ -152,7 +152,7 @@ describe('the Steppe-inspired row, wired: the guarantee', () => {
       }
       for (const { form } of many(1000, () => ({ tier: 'hamlet', gender: sex }))) expect(form).not.toBe('lordClan');
     }
-  }, 80000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling of 22:15 UTC): the lists the owner ordered grown; measured alone 40.1 s; was the default 20000
+  });
   it('the noble bears the house\'s great clan, one clan a noble power; a noble woman half her house\'s, half a consort clan; "of the Golden Kin" the ruler\'s alone', () => {
     const men = many(800, () => ({ houseKey: 'Noble governor', noblePower: 'the Ordu', seat: 'Qatagin' }));
     for (const { name, form } of men) { expect(form, name).toBe('house'); expect(name, name).toMatch(/^\S+ of the Qatagin$/); }
@@ -196,7 +196,7 @@ describe('the Steppe-inspired row, wired: the guarantee', () => {
       expect([...maker.originPlacesOf('steppe', [{ name }])], name).toEqual([place.toLowerCase()]);
     }
     expect(halves.has('Qaratala')).toBe(true);
-  }, 60000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling of 22:15 UTC): the lists the owner ordered grown; measured alone 30.3 s; was the default 20000
+  });
   it('no whole name twice at the draw; no father\'s name the bearer\'s own', () => {
     const taken = new Set();
     for (let i = 0; i < 400; i += 1) {
