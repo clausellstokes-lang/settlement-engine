@@ -1,5 +1,53 @@
 # INCOME SHARES: STATE (seat 2 CLOSED by the chair's stop of 02:52 UTC on 2026-12-21; seat 1 closed)
 
+## INCOME SHARES 3 (seated 04:45 UTC on 2026-12-21 at `a68b775c`; chair: the powers chair)
+
+BUILT (by sha)
+- Unit 3's red list re-aimed, each file a commit of its own, each run by name on the tip first (every figure as listed):
+  `b04bf87a` weightPass, `e2d34b58` incomeShares, `5409e9fa` corpusEcoTailGuards, `6ed1700f` displayEconRelianceFoodWords,
+  `6fe85a34` journalMarksCrisisRows.
+- The settlers' two reds sorted (green on `c360db52` and `1fd415e0`, red on the tip; both moved by the ordered rule, no
+  settler fault): `0ad860b1` bar3DefeconLines, `66b33ad6` tailDefeconBatch3Lines.
+- Item 2 (the security case): measured, sent by message; waits for the chair's word. Not written.
+
+TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last in the making)
+- tests/generators/weightPass.test.js (i); rows = weighTown's (Property Rents 26 first); the same lines at the reckoner's
+  shares, pinned (Property Rents 23, Court Fees 16, Iron 14, Arcane 13, Timber 11, Wool 11, Apothecary 7, Spellcasting 5).
+- tests/generators/weightPass.test.js (ii); open road letter for letter; letter for letter but the income rows' shares and
+  order, each row its own fields, both lists pinned (Market Taxes 27 -> 30 first).
+- tests/generators/weightPass.test.js (iv) import pin; two files; six (+ incomeShares, incomeLineSiblings, prosperity,
+  safetyLineTruth).
+- tests/generators/incomeShares.test.js, a line goes; besieged sample's gone holds a line; gone = [] and its gone line
+  (Iron & Metalwork) absent from the made rows.
+- tests/domain/corpusEcoTailGuards.test.js GONE r2r-city-18 (Market 19 -> 22, reads another pool); re-keyed to r2r-city-49
+  (a leader at 19), prints 1 -> 3.
+- tests/domain/corpusEcoTailGuards.test.js KEEP r2r-metropolis-27 (Market 20 -> 19, the criminal row leads); re-keyed to
+  r2r-metropolis-6.
+- tests/domain/corpusEcoTailGuards.test.js KEEP r2s-famine-town-6 (Market 19 -> 20); re-keyed to r2s-famine-town-32.
+- tests/components/displayEconRelianceFoodWords.test.jsx; r2s-famine-town-1 Grain Sales 4%, Entrepot 13%; 6%, 12%.
+- tests/components/displayEconRelianceFoodWords.test.jsx; r2r-city-6 Iron & Metalwork 5%; 3%.
+- tests/foundry/journalMarksCrisisRows.test.js; r2s-famine-town-1 Grain Sales 4%, Toll Revenue 15%; 6%, 13%.
+- tests/domain/bar3DefeconLines.test.js, the theocratic flag; r2r-town-19 (tithes 25 first); r2r-town-85 (tithes 44
+  first, Dominant): town-19's tithes 24 under Market Taxes 25, the third settler drops its flag.
+- tests/generators/tailDefeconBatch3Lines.test.js #10700 KEEP; r2r-city-18 Highly diversified; r2r-city-49: city-18's
+  leader 22, no broad spread, the second settler gives "Diversified - broad institutional economic base".
+
+RED AND WHY
+- tests/foundry/journalMarksCrisisRows.test.js: 4 cases (r2s-under_siege-town-3 x3, r2s-plague_onset-town-0) red on the
+  base `c360db52` too, the same cases: not this lane's.
+- The golden master: not recorded again on this lane.
+- tests/security: two cases red on the base `1fd415e0` too (one pins printed shares, one a census of feeds): not this
+  lane's; sent by message.
+
+NOT FOUND / NOT BUILT / FOR STRIKING
+- (none)
+
+RESUME PLAN
+1. Item 2: the security re-aim waits for the chair's word (sent by message); then a commit of its own.
+2. (item 3 done)
+3. Item 4: unit 4's measure at the town editor's step end.
+4. Item 5: the history count's reach in STATE, with its planted control.
+
 ## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
 
 Seating message: `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-INCOME-SHARES-2.txt` on the record when filed (the

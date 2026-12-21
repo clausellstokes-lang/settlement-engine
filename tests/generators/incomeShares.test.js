@@ -76,8 +76,12 @@ describe('the income reckoner', () => {
   it('a line whose houses stand and none of them works goes, and goes from the rows', () => {
     const besieged = SAMPLE[SAMPLE.length - 2];
     const { rows, gone } = reckonIncomeShares(besieged);
-    expect(gone.length).toBeGreaterThan(0);
-    for (const g of gone) expect(rows.some((r) => r.source === g)).toBe(false);
+    // RE-AIMED (INCOME SHARES 3, the owner's ordered rule): the making now lays the reckoner (unit 3), so the besieged
+    // sample is made already reckoned: its gone line (Iron & Metalwork, found when the sample was made unreckoned) left at
+    // the making, and nothing more goes (was: gone holds a line)
+    expect(gone).toEqual([]);
+    expect(besieged.economicState.incomeSources.some((/** @type {any} */ r) => r.source === 'Iron & Metalwork')).toBe(false);
+    expect(rows.some((r) => r.source === 'Iron & Metalwork')).toBe(false);
   });
 
   it('a second house adds less than the first, and each step of a chain is worth more than the last', () => {

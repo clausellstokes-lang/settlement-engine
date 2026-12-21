@@ -90,7 +90,9 @@ const NOT = /** @type {const} */ ([
   // settled at the merge of the joined line at 17e38c547 (TAIL-CLOSE-DISPLAY-1): the record's shares moved 4 -> 5 and 13 -> 14
   // at 837cad90 (TAIL-DEFECON-2 5f67f382d, TAIL-DEFECON-3 2ac50c55d) and back to 4 and 13 on JOIN-9's points (measured by the
   // record at the merged tree; the point not traced here); the same card, the famine still silences it
-  ['r2s-famine-town-1', 'economics', 'Contributes to Grain Sales, 4% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt Trade, 13% of income'],
+  // RE-AIMED 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): Grain Sales 4% -> 6%,
+  // Entrepôt Trade 13% -> 12%; the same card, the famine still silences it
+  ['r2s-famine-town-1', 'economics', 'Contributes to Grain Sales, 6% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt Trade, 12% of income'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11): the
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
@@ -111,7 +113,7 @@ const KEEP = /** @type {const} */ ([
   ['r2r-village-25', 'magic', 'Reliance on magic: None'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
   ['r2s-famine-town-2', 'economics', 'Many households go short, and hunger is already here.'],
   ['r2r-town-6', 'economics', 'Law enforcement, patrol and gate control here depend on iron brought in'],
-  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt Trade, 13% of income'], // the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge)
+  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt Trade, 12% of income'], // the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)
   // RE-KEYED BY IDENTITY (TAIL-DISPLAY-ECON-4, the chair's ruling X25.1): batch 2's silence gave way to the crisis leaf
   // (`crisisStoppedRow.js`), whose table holds the forge and the mine at work under a siege ("Iron & Metalwork": NONE);
   // the Income Sources row prints the same share unmarked. The same town, the same line: it prints again.
@@ -123,7 +125,7 @@ const KEEP = /** @type {const} */ ([
   // 'Contributes to Iron & Metalwork - 2% of income'] claimed a besieged forge at work, which no besieged town can bear under
   // BR11. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a state
   // that cuts no supply and stops no forge: r2r-city-6, no crisis, its iron its own (none bought in).
-  ['r2r-city-6', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 5% of income' }], // THE SWITCH: card-scoped, the NOT row's positive
+  ['r2r-city-6', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 3% of income' }], // THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule)
 ]);
 
 afterEach(cleanup);
