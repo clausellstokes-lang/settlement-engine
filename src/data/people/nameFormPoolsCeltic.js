@@ -158,7 +158,7 @@ export const CELTIC_TRADE_OF = Object.freeze({
  * given name with no particle, declared whole to the reader (`nameForms.js`).
  */
 export const CELTIC_EPITHETS = Object.freeze(['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh',
-  'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Og', 'Bearnach', 'Cernach',
+  'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Bearnach', 'Cernach',
   'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe', 'an Chobhlaigh',
   'an Iarrainn', 'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach']);
 export const CELTIC_EPITHETS_WOMEN = Object.freeze(['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']);
