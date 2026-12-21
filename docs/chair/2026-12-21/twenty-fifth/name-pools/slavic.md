@@ -2,9 +2,9 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| SLAVIC_SEAT_ENDINGS | 3 | 12 | 10 (bolotsky and kholmsky HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | no, short by 2 |
+| SLAVIC_SEAT_ENDINGS | 3 | 12 | 12 (bolotsky and kholmsky HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21); ostrozhsky and gorodetsky from the gazetteers in their place, NAME POOLS 2) | yes |
 | SLAVIC_TRADE_SONS | 8 | 32 | 32 | yes |
-| SLAVIC_SEAT_PREFIXES | 15 | 60 | 20 | not whole, short by 40 |
+| SLAVIC_SEAT_PREFIXES | 15 | 60 | 23 (+2 FOR RULING, NAME POOLS 2) | no, SHORT by 37 (the period gazetteers run out) |
 | SLAVIC_FOUNDER_HOUSES | 20 | 80 | 80 | yes |
 | SLAVIC_NICKNAMES | 22 | 88 | 88 | yes |
 | settlementPrefixes (place first halves) | 30 | 120 | 120 | yes |
@@ -36,6 +36,17 @@ Each is the "-sky" adjective of a place word that ends a real Rus' town name, th
 | kholmsky (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21): an ending taken out of bynames) | Old Russian (kholm, hill) | kholmsky | seat ending | Kholm (town) and the byname Kholmskii; Kholmogory (before 1533) | Wickenden, Locative Bynames in Medieval Russia; Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 |
 
 Reached 12 of 12: whole. The last two (bolotsky, kholmsky) are the period -skii bynames Wickenden's locative study gives on the place words boloto and kholm; pole and pogost endings are left for the chair ("pol" was ruled out of this pool before, and a pogost is a parish seat), and "grad" stays out as the South Slavs' form.
+
+### SLAVIC_SEAT_ENDINGS, NAME POOLS 2 block
+
+Two endings to replace the two held out, each the "-sky" adjective of a place word that ends real town names in the gazetteers (not taken out of bynames).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| ostrozhsky | Old Russian (ostrog, stockade fort) | ostrozhsky | seat ending (Sumskii Ostrog, before 1533; Pustozerskii Ostrog, before 1598; Pavlov Ostrog, 1566) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (Sumskii Ostrog, Pustozerskii Ostrog, Ostrog 1100); Wikipedia (Russian), List of towns of Russia (Pavlovo, formerly Pavlov Ostrog, 1566; Novokuznetsk, formerly Kuznetskii Ostrog, 1618) |
+| gorodetsky | Old Russian (gorodets, little fort) | gorodetsky | seat ending (Osterskii Gorodets, 11th c.; Gorodets on the Volga, 1152; Gorodets Meshcherskii, before 1425) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (Gorodets, two towns, 1026 and 1135; Osterskii Gorodets; Gorodets Meshcherskii); Wikipedia (Russian), List of towns of Russia (Gorodets 1152; Kasimov, formerly Gorodets Meshcherskii) |
+
+Reached 12 of 12 counted (3 today, 7 admitted before, these 2): whole. gorodetsky is a place word of its own (gorodets) beside today's gorodsky (gorod); the chair may strike it as too near.
 
 ## SLAVIC_TRADE_SONS
 
@@ -87,6 +98,20 @@ Each is the first element of a real Rus' town name of the East block's age (prin
 | Voloko | Old Russian (volok, portage) | Voloko | seat prefix (Volok Lamskii, also Volokolamsk, 1135) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Volokolamsk entry shown in search |
 
 Reached 20 of 60. Stopped (rechecked in the last block against Zharkikh's List of Rus' towns, chronicle groups Hypatian, Vladimir and Novgorod, which add no new "-o" first element: only Bogoljuboe, Vysokoe, already Vysoko, and Myloslavitsy, already Milo): the period sources opened (Wickenden's locative study and Goldschmidt's dated city list, 1996) give only Belo, Novo, Staro, Bogo, Dedo, Voloko, Kholmo and Pusto as "-o" first elements of the East block's age, and the first three already stand; the other "-o" towns the searches showed (Kislovodsk 1803, Solnechnogorsk 1938, Dolgoprudny, Zheleznovodsk) are of a later age and are held out. The namingData prefixes (Veliko, Gora, Kamen, Pola, Veli and the rest) are not repeated.
+
+### SLAVIC_SEAT_PREFIXES, NAME POOLS 2 block
+
+Searched again: every one of the 875 entries of Goldschmidt's dated city list read by script for an "-o" first element; the town names of Wickenden's locative study; the chronicle's List of Russian Cities, Far and Near (Russian encyclopaedia text); and the Russian encyclopaedia's list of the towns of Russia, filtered to towns first recorded by 1650.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Dorogo | Old Russian (dorogoi, dear) | Dorogo | seat prefix (Dorogobuzh in Volhynia, 1084; Dorogobuzh near Smolensk, 12th c., first recorded 1150) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 ("two towns with this name"); Wikipedia (Russian), List of towns of Russia (Dorogobuzh, 1150); List of Russian Cities, Far and Near (Dorogobuzh) |
+| Rado | Old Russian (rad, glad) | Rado | seat prefix (Radogoshch, 12th c.; Radonezh, before 1462) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (Radogoshch, Radonezh; also Radoshch, 1155); Wickenden, Locative Bynames in Medieval Russia (Radonezh as a place) |
+| Verkho | Old Russian (verkh, upper reach) | Verkho | seat prefix (Verkhoture, before 1598; Verkhoiansk, 1638) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (Verkhotur, Verkhoture); Wikipedia (Russian), List of towns of Russia (Verkhoture 1597, Verkhoiansk 1638) |
+| Ostro (FOR RULING, not counted) | Russian (ostrog, stockade) | Ostro | seat prefix (Ostrogozhsk, 1652; Staryi Ostropol, by tradition 1576) | Wikipedia (Russian), List of towns of Russia (Ostrogozhsk, 1652); a Jewish community history of Ostropol shown in search (founding by tradition only): the first town is past the first tsars and the second is named after a princely family |
+| Tsarevo (FOR RULING, not counted) | Russian (tsarev, the tsar's) | Tsarevo | seat prefix (Tsarevokokshaisk, 1584; Tsarevo Gorodishche, 1679) | Wikipedia (Russian), List of towns of Russia (former names of Ioshkar-Ola and Kurgan): a title, not a ruler's own name, but the second town is late |
+
+SHORT: reached 23 of 60; the period gazetteers hold no more "-o" first elements of the East block's age (the rest are Iaro- and Sviato- from princes' names, Kozmo- and Boriso- from saints, Tikho- already Tiho, and towns of later ages).
 
 ## SLAVIC_FOUNDER_HOUSES
 
@@ -1349,6 +1374,7 @@ Count: 110 + 330 = 440, the target; every row on two sources. By people: Bulgari
 - Mike Campbell, Behind the Name: feminine names of Serbian, Bulgarian, Russian, Ukrainian, Croatian, Macedonian, Belarusian and Slovene usage (names dictionary, consulted 2026).
 - Mike Campbell, Behind the Name: surnames of Serbian and Croatian usage (surname dictionary, consulted 2026).
 - Nicholas Zharkikh, List of Rus' towns (online monograph, groups 4, 16 and 19, consulted 2026).
+- Wikipedia (Russian), List of towns of Russia (encyclopaedia gazetteer with the year of first record, read whole by script, NAME POOLS 2); Wikipedia (Russian), List of Russian Cities, Far and Near (the chronicle list, read whole by script, NAME POOLS 2).
 - Search results only (not opened): Behind the Name, Medieval Russian submitted names (Zvenislava); Volokolamsk encyclopaedia entry (1135, Volok na Lame); Kozhevnikov surname encyclopaedia entry; Pustozersk encyclopaedia entry; Kholmogory, Arkhangelsk Oblast entries (1335 charter form); Culture Trip, Russian last names and their meanings (page itself returned an error).
 
 ## Held out
