@@ -593,3 +593,351 @@ otherwise.
     letters that are not English letters (18 of its 75 people). The owner's order is English letters, and the owner
     saw that row written without accents: the Norse block's case proves it when the block is wired. If a later entry
     follows this one, it governs.
+
+
+- **AB-5 THE OWNER ORDERS THE CONTENT WORK (HOOKS, FEATURES AND TELLS WITH NO REPEAT INSIDE A TOWN; EVERY NAME POOL TO
+  FOUR TIMES; TIES AND QUARRELS UPDATED AND EXPANDED) AND SAYS "I like it" TO A DESIGN IN WORDS FOR THE CRIMINAL
+  POWER, THEN ORDERS IT MADE ONE WITH THE DEFENCE SYSTEM AND RECKONED BY MULTIPLIERS; JOIN 26 IS PUSHED (THE REST OF A
+  SETTLEMENT'S PAGE, THE RUMOURS, EVERY "?" MARK GONE, THREE SMALL CURES); THE RENAMES' PAGE IS CLOSED UNTIL ITS SAVE
+  IS CURED; THE POWERS AND THE ECONOMY ARE IN A TRIAL JOIN; THE REST GOES TO THE NEXT ACCOUNT WITH ITS PLANS**
+  (written 07:23 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-4, all on 2026-12-21.
+    - (a) At about 05:17 UTC: "How cohesive, lively, and dynamic is a typical dossier and the generator becoming
+      now?", and at about 05:41 the same words followed by "And this time tell me in detail". ANSWERED at about 05:47
+      from a measure the chair made on the combined copy, with THREE OFFERS: hooks that name someone of the town (none
+      of 701 did); people who answer a crisis (none of 30); features, tells and hooks not reused inside a city, and a
+      larger store of hooks.
+    - (b) THE OWNER'S ANSWER TO THE OFFERS, at about 05:55 UTC, letter for letter, its line breaks shown by " / "; the
+      three passages the owner quoted back from the chair's answer stand as the owner sent them: "The simulator moves
+      peoples goals, and edit allows for users to adjust any repeats which are to be expected in a finite system with
+      as much detail per settlement as we give. / Regarding: / Hooks that name someone of the town. Today 0 of 701. /
+      Some but not all / 2. People who answer a crisis: a goal, a hook or a tie that changes when one is added. Today
+      0 of 30. / Isn't that what the crisis page is for? / 3. Features, tells and hooks not reused inside a city, and
+      a larger store of hooks. / Fair / History is big events not small / Expand every name pool to quadruple I would
+      say. / Names outside of English is encouraged but maintained with an English version of lettering like pinyin /
+      Update and expand ties and quarrels / What are your thoughts?" Points 2 and 3.
+    - (c) At about 06:07 UTC: "How much progress have we made for each work in detail and percentage". Answered work
+      by work with the chair's own estimates, told as estimates. Where each work truly stands is in points 3 to 12 of
+      this entry.
+    - (d) At about 06:21 UTC: "Last thing, criminal power, scales with economic advantage since they can't be
+      legitimate and it all ties to money, and it economic capture comes from both criminal institutions and from the
+      percentage of contributions of influence they get from legitimate institutions. Does that make sense? How would
+      you refine?" Point 4.
+    - (e) At about 06:27 UTC, two messages: "But now how do we equalize this with the power system for all the other
+      institutions without it overwhelming?" and "Also what's the difference between shadow economy and criminal
+      economic percentage? Are those numbers suppose to be the same or  represent different things?" Point 4.
+    - (f) At about 06:35 UTC, after the chair's answer to (e): "I like it". READ BY THE CHAIR, and told to the owner
+      in those words for striking, as the owner's yes to the whole design of point 4.
+    - (g) At about 06:50 UTC: "Explain this in layman's:", followed by the chair's own text of point 4 (d) quoted
+      back. Answered in plain words: an honest power is strong by the votes of the institutions behind it, the
+      criminal power by the coins it gets its hands on, both on one scale of a hundred, with a city as an example. No
+      change to the design.
+    - (h) AN ORDER, at about 06:58 UTC: "And I think we already have a comprehensive system for calculating how
+      defense and military power ranking and relevant supply chains impacts against crime. Please make sure those are
+      cohesive with the new system." Point 4 (f).
+    - (i) AN ORDER, at about 07:02 UTC, in answer to the chair's lines of point 4 (f): "Rather than subtract make it a
+      multiplier by percentages of what crime power remains." Point 4 (g).
+    - (j) NO STRIKE has come on anything told since AB-4: the three towns (sent twice), the sliders' sheet, the
+      membership default of point 5 (b), the cultures' document, the six lines of point 6, the sheets of point 3.
+  - 2. THE CHAIR'S ANSWER TO 1 (b), told at about 06:04 UTC, each line for striking.
+    - (a) Repeats between towns do not matter; repeats inside one town do, and those are what the work cures.
+    - (b) HOOKS THAT NAME SOMEONE: about one hook in three names a person or a power of the town. NOT BUILT (point 3
+      (a)). ONE LINE OF THE CHAIR'S WAS WRONG AND IS CORRECTED TO THE OWNER (at about 06:31): the chair had said that
+      players never see a hidden person's name in a hook. The truth by the seat's measure: a hook that names someone
+      would be withheld whole from players, as a goal is; on the full share the maker chooses to make, it is served as
+      written, as a goal is.
+    - (c) THE CRISIS OFFER IS WITHDRAWN. The owner is right: the Crisis tab already names, for each standing crisis,
+      its cast by role from the town's own people, its stakes, its levers and a hook bound to that cast, and it does
+      so for a crisis added in Edit too (`src/components/new/tabs/CrisisTab.jsx`, `src/domain/crisis/crisisCast.js`,
+      `src/domain/crisis/crisisHooks.js`).
+    - (d) FEATURES, TELLS AND WAYS OF SPEAKING: no repeat inside a town and larger stores. The chair first said
+      "double" and then RULED NINETY EACH, because a metropolis holds up to 85 people and a store of sixty would still
+      repeat there. Told to the owner at about 06:31.
+    - (e) HISTORY is left as it is.
+    - (f) NAME POOLS TO FOUR TIMES: no name is invented to reach the count; each list is read from the people's own
+      naming; the lists come to the owner before a name is wired. The rules and the lists of names kept out (held out,
+      famous alone, regnal, calendar signs, honorifics) are not grown: for striking.
+    - (g) ENGLISH LETTERS: the chair counts again after the names join and tells the owner the number (AB-4 point 17).
+    - (h) TIES AND QUARREL: "Update" is read as the old lines read again against today's town; "expand" as new kinds
+      of tie and new causes of quarrel, with no kind above a quarter of a town's ties and no quarrel twice in a town.
+  - 3. THE CONTENT SEATS, seated at 06:07 UTC (their seating messages are filed under `seats/`): HOOKS 1 and TIES 1
+    under this chair, NAMES POOLS 1 under the second chair. NONE OF THE THREE JOINS TODAY; each lane goes whole to the
+    next account with a RESUME PLAN in its STATE.
+    - (a) HOOKS 1, `lane/hooks-2026-12-21`. ITS MEASURE over 24 towns and 691 people on the combined copy: a feature
+      was dealt by a plain pick, so one repeated inside 16 of the 24 towns; tells and ways of speaking already refuse
+      a repeat until a store is used up, and repeat only where 57 to 85 people pass a store of thirty; a hook already
+      refuses a line another person holds (none of 24 towns repeats one); the hooks' lists are fed unevenly (the list
+      for people of no power holds 40 lines for 275 people; economy 24 for 117; government 24 for 103). BUILT ON THE
+      LANE: no feature twice in a town; the three stores wired at 56, 60 and 60; all eight lists of hooks doubled and
+      wired (174 lines to 348), each new line with its beat, no line refused for truth on the 24 towns; on the 24 no
+      hook stands twice anywhere, and a feature, tell or way of speaking stands twice only past its store's size. THE
+      CHAIR HAD RULED that only two lists be wired today and the rest be sheets; that ruling reached the seat late,
+      after six more lists were wired. RULED THEN: nothing is undone; the lane does not join before the owner has
+      struck the sheets, and a struck line leaves at that join. SENT TO THE OWNER for striking by number: 28 features,
+      30 tells and 30 ways of speaking at about 06:30, and 64 new hooks at about 06:48. OWED TO THE OWNER: the other
+      110 new hooks, and the second sheets (each store to ninety, a metropolis holding up to 85 people; the list for
+      people of no power to 120), which are sheets only. RED AND NAMED on the lane: the sample town of
+      `finalRecordCensus` no longer holds its refused hook and wants a new sample town. The dominance ceilings of the
+      hooks' stores move with the ordered growth, through the walker's own door, in a commit of its own. NOT BUILT, by
+      the chair's ruling: the hook that names someone. Its design is in the seat's RESUME PLAN (stored as a goal is,
+      finished text with the same record of whom it names; a person or a power only; hooks join the surfaces a rename
+      reaches; withheld as a goal is), and ONE MEASURE IS OWED FIRST, its substance by message to the chair of that
+      day and in no pushed file.
+    - (b) TIES 1, `lane/ties-2026-12-21`. ITS MEASURE over 24 towns, 692 ties and 22 quarrels: two kinds hold more
+      than a third of all ties between them (a debt; mentor and successor), and one kind passes a quarter in 8 of the
+      19 towns that hold four ties or more. THE ROOT: the kind is decided by two forced tests before the weighted
+      table is reached (a wide gap of power between the two is always one of two kinds; either one being of a
+      pragmatic nature is always a third), so only the remainder is dealt from the table of eight. Quarrels: 17
+      different causes in 22, none twice in a town. RULED: the two forced tests give way to the weighted table; every
+      new kind rides one of the ten standing type words, so what is withheld from players by a tie's type holds for
+      the new kinds with no database file written; the page's "why the trouble is here" store is read for the update
+      only. A SHEET was sent to the owner at about 06:30: ten old lines updated, nine new kinds of tie with eight
+      pairs of lines each (two of them withheld from players by default, as debts and holds are today), forty new
+      causes of quarrel with two hooks each, and three lines for striking (in a town of fewer than eight ties each
+      kind stands once; a handler's tie and a tie fixed by a crisis or a pair of offices are counted and never dealt
+      again; a quarrel that a re-rolled cast would repeat is left out of the re-roll). BUILT at its tip: the cap of a
+      quarter and the no-twice rule, with the proof that the towns already inside the rule are made letter for letter
+      as before. AFTER IT, on the lane: nine of the ten update rows with their pins (the tenth touches a stored word
+      that pages match, and waits for the one recording of point 11); the new causes and kinds are wired on the lane
+      in commits that can be dropped line by line, and nothing of them joins before the owner has struck the sheet.
+      NOT COUNTED APART: 23 test files that read stored towns are red on the lane with the cap on (61 cases), the
+      base's own reds among them; the chair counts at the join.
+    - (c) NAMES POOLS 1, `lane/name-pools-2026-12-21`, documents only: the main lists hold 3,555 names today over
+      eleven peoples and five lists each; four times is 14,220. Its lists stand as far as written at 07:00 UTC; no
+      name is wired.
+  - 4. THE CRIMINAL POWER: A DESIGN IN WORDS, THE OWNER'S "I like it" UPON IT (1 (f)). NOTHING OF IT IS BUILT. It is
+    the first unit of the powers' lane on the next account, and it stands at the head of the powers chair's RESUME
+    PLAN.
+    - (a) TODAY, by the code of the combined copy. Crime's strength is one figure read from the town's priorities,
+      pressed down by the military and the faith, moved a little by the economy, cut where no criminal house stands
+      and multiplied by the crises (`src/generators/priorityHelpers.js`). The rungs of capture are read from the
+      powers' strengths (`src/generators/factionDynamics.js`). THE SHADOW ECONOMY'S FIGURE is read from that strength
+      with a fixed lift for each standing crisis, scaled by the town's size (`src/generators/safetyProfile.js`); the
+      Economy page prints it as the share of trade unrecorded. THE CRIMINAL INCOME LINE appears where that figure is
+      above ten AND IS HELD AT THE SAME FIGURE (`src/generators/economy/incomeLineSiblings.js`,
+      `src/generators/economy/incomeShares.js`): one number shown twice under two names. That is why a besieged city
+      prints a criminal line of 47 beside the words that the siege has stopped it (AB-4 point 16 (f)).
+    - (b) THE ONE SUM, as answered to 1 (d): over the WORKING institutions' income, a criminal house counts whole and
+      a lawful house counts by the share of its backing that goes to the criminal power. That sum is the capture. The
+      criminal power's strength is read from the capture and the town's wealth, and never from legitimacy. SEVEN
+      POINTS WITH IT: only working houses count; the guard and the courts push back, and it is worst where they back
+      the criminals themselves; the five rungs are kept and read from the new sum; each further share buys less; the
+      money counted is money commanded, not money nearby; the criminal power is never legitimate, and where it
+      outranks the ruler the rule of the ruling power's place cuts legitimacy as already ordered; players are shown
+      nothing new, proved by a second reader. One sum feeds the Powers page and the income lines; no new control; an
+      old town moves at its first edit; three towns old beside new go to the owner before it joins.
+    - (c) TWO FIGURES, NOT ONE, as answered to 1 (e). The shadow economy is the opening: how much of the town's trade
+      goes unrecorded, everyone's, with its crisis lifts. The criminal income line becomes the take: what the working
+      criminal houses earn, reckoned as any working house's line is. ONE RULE BETWEEN THEM: the take is never above
+      the opening. A famine with no criminal house prints a shadow figure and no criminal line; a siege that stops the
+      smugglers prints a high shadow figure and a small criminal line.
+    - (d) ONE ROAD FOR EVERY POWER, as answered to 1 (e). The criminal power is weighed on the same hundred the listed
+      powers share; its coin is money where theirs is a house's weight. Nothing is counted twice, because a house's
+      backing sums to a hundred and a point given to the criminal power leaves another power. Money buys at par or
+      less, never more. A crisis alone lifts nothing: the criminal power moves only by what its houses still earn. If
+      it still stands first, the seat does not move and the page's standing words for capture say so. ONE DIAL IS THE
+      OWNER'S TO STRIKE: how much a point of money buys, set after a measure over the corpus so that the criminal
+      power stands first in few towns. The other powers keep their weights: a weight already counts a house's wealth
+      together with its arms, law or faith. Nothing new is drawn on a page.
+    - (e) ITS SECURITY CLASS: what a reader is served of the criminal line and of a lawful line's part is measured
+      under every eye before a line of it is built.
+    - (f) COHESION WITH DEFENCE, the owner's order of 1 (h). WHAT STANDS TODAY: defence has five scores, one of them
+      order; each is built from parts (who stands, what is built, what sustains them, the ground, and crime against)
+      with the supply chains' readings among them (the garrison's provisions, the masons, the contract force, food),
+      one table for what each crisis touches, and crime taken from order (`src/generators/defenseGenerator.js`);
+      crime's strength is pressed by the military and the faith (`src/generators/priorityHelpers.js`); the safety word
+      is read from the two (`src/generators/safetyProfile.js`). THE DESIGN IS MADE TO FIT IT, as told: one crime
+      figure (the money sum becomes the crime defence already reckons with, not a second sum beside it); THE BRAKE IS
+      THE EXISTING ORDER SCORE, so a watch that is unfed or unpaid presses crime less and the supply chains count
+      against crime with no new sum; a corrupt watch is read from the sliders (a guard house that backs the criminal
+      power pushes back with the rest only); one crisis table (a crisis reaches crime through what its houses still
+      earn and what the watch can still do, never also by a multiplier of its own: today's two tables are measured for
+      double counting first); reckoned in one fixed order so nothing circles (order, crime, order after crime, the
+      safety word and the rungs); a criminal house whose chain is stopped earns nothing. MEASURED FIRST: order, crime,
+      the safety word and the rungs in every corpus town, before and after.
+    - (g) MULTIPLIERS, NOT SUBTRACTION, the owner's order of 1 (i), read by the chair and told for striking: no flat
+      subtraction anywhere between crime and defence. Each brake leaves crime a share of its strength (the watch by
+      the order score, the faith, a broken chain of the watch), multiplied in one fixed order; some crime always
+      remains. What remains of crime then cuts order by a share, where today a number of points is taken. Nothing
+      falls below nought.
+  - 5. THE POWERS AND THE ECONOMY: BUILT ON THEIR LANES, SEEN BY THE OWNER TWICE; THEIR JOIN IS IN TRIAL AT THIS
+    WRITING (point 14 (c)).
+    - (a) THE THREE TOWNS WERE SENT AGAIN at about 06:16 UTC, old above new on a phone, new on the family's lane at
+      `76ecc0c831` (short form; the lane has moved since, (e)). Still changed and told: legitimacy cut by the ruling
+      power's place (31 to 28, 56 to 46, 15 to 5); the income lines rebuilt from the working institutions; the
+      occupied town's sentence of rule and succession follows the rank.
+    - (b) THE MEMBERSHIP DEFAULT IS TURNED ROUND, by the chair's ruling after the first pictures: a person stays a
+      member of a power as before, by their house's own nature, and backing alone makes no one a member. The jumps of
+      the first pictures (2 to 25, 4 to 53, 7 to 66 members) are gone; over 24 seeds every power's count of members
+      equals the combined copy's. The owner was told the words that undo it.
+    - (c) A HOUSE AT NOUGHT: a house whose base part for a power is nought is no longer listed or counted under that
+      power; the older default (a house nothing landed on, listed under the ruler at no weight) stays as the combined
+      copy has it.
+    - (d) THE GATE (what a reader's page is given of the new things): five cures with five new case files under
+      `tests/security` on `lane/powers-served-2026-12-21`, four red first and each with a plant. READ BY THE CHAIR AND
+      BY A SECOND READER. WHAT THE PAGE'S SIDE NOW HOLDS: a reader's page draws a power's row from a listed set of
+      keys; it draws no push of a house and no shift a power carries from pushes; a power cannot be renamed to a name
+      the town keeps hidden, in any letter case or with its article. THE SECOND READER FOUND NOTHING THAT STOPS A
+      JOIN, and seven things for afterwards, F1 to F7 by label; their particulars are in the private hand-over and in
+      no pushed file. THE LARGEST, F1: THE DATABASE'S HALF OF THIS GATE IS NOT WRITTEN; it joins the second chain file
+      of point 10. AS BEFORE, NO PAGE SAYS "protected" UNTIL THE DATABASE FILES ARE APPLIED. Two of the seven (F3, F6)
+      are being cured on the served lane, red first, and ride a later join.
+    - (e) TWO PINS UNDER `tests/security` RE-AIMED, each in a commit of its own on the income lane, to the figures the
+      same lines now hold for a reader (`tests/security/ledgerLeakCriminalIncome.test.js`: two arrays of shares). By
+      the reckoning sent to the chair, the reader's figures at the tip equal those of the town reckoned without the
+      withheld houses. Owed: the next chair's own reading of the two commits before the family joins.
+    - (f) THE RENAME'S SAVE (a stale page can no longer save over a town changed elsewhere; the refusal has its own
+      words): read by the chair, who found it to stand. THE SECOND READER, back at about 07:05 UTC, FOUND REAL FAULTS,
+      nine by label S1 to S9: in rare orders of presses a rename can leave a hiding behind. Their particulars are in
+      the private hand-over and in no pushed file. RULED: THE RENAMES' PAGE DOES NOT OPEN UNTIL ITS SAVE IS CURED. The
+      powers chair made it dark on the family's lane in one commit (`5e5fb32f6fcf24c9855811b41cbd7e587c1e1662`): one
+      named constant, false, beside the quill of the Power tab, which is the one way into that page and is not drawn;
+      the page and its own cases stand untouched, opened in their cases by a double of that one file; a new case pins
+      the page closed and the quill as the one opener. READ BY THE CHAIR: sound; no other caller opens that page. The
+      browser case that presses the real quill is red while the page is closed: not skipped, not changed, named in
+      point 15. SO THE OWNER'S ORDER OF THE QUILL THAT RENAMES THE POWERS IS BUILT AND NOT YET SHOWN ON THE SITE; the
+      owner was told at about 07:07.
+    - (g) THE FALSE "now" LINE IS CURED on the family's tip (a power is said to outrank the ruler only when it newly
+      does; AB-4). NOT BUILT: the births under the simpler names (the names are taught to every reader of a town; a
+      town is not yet born under them); the criminal design of point 4.
+  - 6. SIX LINES TOLD TO THE OWNER FOR STRIKING at about 06:16 UTC, none struck: (1) where a "?" note held words a
+    maker needs, those words stay as a quiet line in plain sight; (2) the report box prints "Reports go to the site's
+    team." (the second sheet's words, later than the first sheet's cut); (3) the dead link's page says a thing is
+    "under development" on every dead link, a settlement's too, while both share doors are closed: the owner may have
+    it made conditional; (4) a rumour of debt between two named people can be shown to players once showing is built;
+    (5) the name pools' count and what is not grown; (6) the two forced rules of ties loosened.
+  - 7. THE "?" MARKS (the owner's order of 04:56 UTC): every mark and its note are gone on the pop-ups lane. FIVE HELD
+    MARKS stood beside words about a plan, a price or sign-in; each was built as the chair ruled, in one commit of
+    their own, read by the chair and by a second reader. The reader found nothing that stops the join and these for
+    afterwards: one control lost its hover words in a second form the ruling did not name; a hover note about buying
+    still stands in the visitor's branch (dark until buying opens; it belongs to the money unit, each shown to the
+    owner first); a comment beside the price quotes an older word of the owner that no price stands on the button,
+    while the line form would print the price as its state when buying opens (dark today; to show the owner before
+    buying opens); one test keeps a stale title and lines that can no longer be reached.
+  - 8. THE SECOND READING OF A SETTLEMENT'S PAGE, held rows (the builder's two held commits on
+    `lane/words-b-2026-12-21`), back at 06:02 UTC: the approved letters right at every place read. Findings and
+    rulings: three browser guards still named old words (re-aimed by the pop-ups seat, to the new words of the same
+    controls); two stale pins (cured, point 9); the dead link's line of point 6 (3); the report box's line printed
+    nowhere (cured, point 9); left for the one pass: one old "Discard and go back" on the Forge page's wizard, an old
+    line in code that is not mounted, one undefined copy key read by the share box.
+  - 9. THREE SMALL CURES, `lane/words-d-2026-12-21`, three commits and a STATE: the share box's two pins seek "Make
+    new link"; the report box's line (held; the approved words, with a pin that also holds the old words absent); THE
+    SEARCH FIELD'S EXAMPLE, the last of the spell breakers on the record: where the field printed one fixed word that
+    most towns do not hold, it now prints a common word of the search's own table that this search finds on this page
+    for the reader in front of it, never a word of a person's name, the same for the same town, nothing stored, and
+    the field's plain words alone where no word qualifies. THE CHAIR READ ITS CODE WHOLE: the example can only ever be
+    a word of the fixed table, and whether it is found is read from the same record and the same eye the search itself
+    reads. Its new case under `tests/security` plants a word only the maker's page holds and a person named by a table
+    word.
+  - 10. THE LIMITS, by label alone; the particulars are in the private hand-over.
+    - (a) MEASURED AGAIN on the combined copy over 36 towns under every eye: the page's own picks and the quick pass
+      hold; the labels still open are named in the private hand-over with their cures' sizes.
+    - (b) ONE DATABASE FILE IS WRITTEN AND APPLIED NOWHERE: `supabase/migrations/226_readers_page_door_parity.sql`, on
+      `lane/limits-cure-2026-12-21`. It is to make the stored page a reader is served and the door's own answer alike
+      in four further things. The chair read it whole; THE SECOND READER FOUND IT SOUND IN WHAT IT DOES (it only
+      removes; grants, overloads, the import read and the rollback stand) AND DOING LESS THAN ITS HEAD SAYS, seven
+      things by label R226-1 to R226-7, their particulars in the private hand-over. RULED: THE FILE AND ITS LANE DO
+      NOT JOIN; each of the seven is cured on the lane red first, the head is rewritten to what the file then does,
+      and the chair of that day and a fresh reader read it again before it joins. THE OWNER APPLIES IT BY HAND AFTER
+      225, once it has joined. UNTIL THE DATABASE FILES ARE APPLIED NO PAGE SAYS "protected". One cure that needs no
+      database file was added on that lane meanwhile (a closed person's card), with its case under `tests/security`.
+    - (c) SHOWING ONE RUMOUR AT A TIME TO PLAYERS (the lift): measured, NOT BUILT, by the chair's ruling: no seat
+      today. Its design and its held particulars are in the private hand-over. The redesigned rumours themselves are
+      whole and in join 26.
+    - (d) The two lines on a reader's card (where a person came from; a couple's bond) wait on the owner's own hand in
+      the kept database file, as before.
+  - 11. THE STORED REFERENCE TOWNS. `tests/property/generatorGoldenMaster.test.js` is RED ON THE PUSHED COMBINED COPY
+    ITSELF, by every one of its 525 rows, and was so before this chair's joins of today; the stored towns were last
+    recorded on 2026-11-19. RULED: recording them again is not a step of a join. It is done ONCE, through the signed
+    door (`tests/helpers/goldenRecordDoor.js`, with the owner's signing of 19:28:49 UTC on 2026-12-20 as its words),
+    AFTER the content work of point 3 and the names are wired, in a commit of its own, named.
+  - 12. THE CLOCK. The allowance went about twice as fast as the chair had reckoned once fifteen seats were at work.
+    The chair told the owner so at about 06:04, moved every seat's last hour to 07:00 UTC, closed two measuring seats
+    early, and ruled the lift and the money pop-ups to the next account. At about 06:34 the chair ruled that the
+    powers and the economy do not join today; AT ABOUT 06:44 IT WITHDREW THAT RULING, having misread its own
+    reckoning: with most seats closed the allowance lasts. So a lean crew (the pop-ups, the hooks, the ties, the
+    powers chair with one seat, the second chair's cure seat and its names seat) works to 07:50 UTC, and the family's
+    join is tried today (point 14 (c)). THE LESSON for a next chair: reckon the allowance for each seat at work, by
+    the minute, before ruling a stop or a start. Every seat pushes what is whole and its STATE with a RESUME PLAN, and
+    closes; nothing is left unpushed on a machine.
+  - 13. JOIN 26 IS PUSHED, at about 07:17 UTC: `9bee5aa3758f1fda7768dd9757660148af7f7688` on
+    `lane/fifth-join-2026-12-13`, made on the chair's machine upon join 25
+    (`b81a15f603f7691cc4eb125c435e0a33ce4bf1f5`) by plain merges, no file meeting in any of them.
+    - (a) WHAT IT HOLDS. The rest of a settlement's page in Read and in Edit, the Gallery visitor's page and the
+      census's rows as far as built (`lane/words-b-2026-12-21` at `fc53a5d44472e43cbe8a62e0f9d1364a02578cdb`). The
+      limits' cures that need no database file (`lane/veil-forward-2026-12-21` at
+      `465064b91fed3e632e73915c0d0b1409d948b6ff`; by label in the private hand-over). THE REDESIGNED RUMOURS, with the
+      print's chapter of them (`lane/rumours-2026-12-21` at `641686e55b40f4464b4c30bb7ccb1d606735b1b3`; AB-4 point 15
+      (d)). THE POP-UPS LANE as far as today's units (`lane/pop-ups-2026-12-20` at
+      `096bf638b3253051113510b4b9d71f03686b4069`): every "?" mark and its note gone (point 7), four guards against a
+      pop-up coming back, the browser checks moved to the new words of the same controls or to the absence of the mark
+      at the same place. THE THREE SMALL CURES of point 9 (`lane/words-d-2026-12-21` at
+      `2f591d13b257b13e6a3b4772c46f307eb0973765`).
+    - (b) ITS SHORT RUNS of the tests its merges touch: 76 files, then 7 more, then the 3 of the last two commits; 25
+      cases red, EVERY ONE RED ON JOIN 25 ITSELF, each run there to see: the list of AB-4; five found today to have
+      been red there already (four phone cases of the Forge form's census, stale since the phone only reads; one case
+      that counts the share box's mounts); and three in files the last merge touches (two figures of the design
+      census, one over its ceiling by one and one under it and wanting the ceiling lowered; the goods roster read
+      against a build). No new red.
+    - (c) ITS SECURITY RUN, whole, on the tree of the words-d merge (`f154fae859993c7a637b43f08e1b973941d3a061`):
+      06:41:29 to 07:11:46 UTC, three shards (1,132, 1,169 and 1,400 cases), then lint (no error) and build (whole).
+      FOUR RED. Three were red before this chair's term (point 15). ONE WAS NEW: the positive control of the Guidance
+      tab's no-marks case. It asked only that the forged city draw "any 41 characters" of the tab's own; the city has
+      no guidance, so it had been met by the tab's old empty line alone, which the owner's approved row shortened to
+      "No guidance yet.". A STALE CONTROL, NOT A FAULT. RE-AIMED BY THE CHAIR, a pin under `tests/security` in a
+      commit of its own (`46c4e7a34ec4189996ad6754098bf68fa9085a31`), to the approved line itself, anchored at both
+      ends: tighter than it stood; green with its six fellows. After the run only test files changed (that commit, and
+      the pop-ups lane's last units, which touch no file under `tests/security`).
+    - (d) HOW THE CHAIR TOOK THE HELD LINES IN IT: each line about a plan, a price, sign-in or what a share shows was
+      built as approved in a commit of its own and read by the chair; a second reader read the settlement's page's
+      held rows (point 8) and the five held marks (point 7). The search field's example was read by the chair alone
+      (point 9): it can print only a word of a fixed table.
+  - 14. NOT IN JOIN 26, AND WHY.
+    - (a) THE NAMES (`lane/names-1-2026-12-20`): three peoples of eleven are wired (Germanic, Latin, Slavic), with the
+      names offered in Edit read from the same maker a birth reads and the two same-titled queens cured. A trial merge
+      on the chair's machine turned forty-odd stored checks red, pins on the old names of stored towns. RULED: the
+      names join when whole, together with the one recording of point 11. The seat's held patch for the adds that
+      still pair two people of one name is beside its STATE, unproven (its cases ran past the seat's close).
+    - (b) THE LIMITS' DATABASE FILE: point 10 (b).
+    - (c) THE POWERS AND THE ECONOMY: JOIN 27 IS IN TRIAL AT THIS WRITING. The family's lane at
+      `5e5fb32f6fcf24c9855811b41cbd7e587c1e1662` is merged upon join 26 on the chair's machine, no file meeting; the
+      59 test files it touches are running, then a whole security run. It is pushed only if neither shows a red the
+      chair cannot place. The next entry says whether it was pushed. KNOWN AND TOLD WITH IT: the renames' page is
+      closed (point 5 (f)); the simpler base names are taught to every reader of a town and are NOT YET GIVEN AT A
+      TOWN'S BIRTH; no whole-suite run has been made on any tip of the family, so reds beyond the lanes' own lists are
+      to be expected and go to point 15; the database's half of the gate is not written (point 5 (d)).
+    - (d) THE CONTENT WORK of point 3 (sheets with the owner; the stored towns move); THE CULTURES (the owner's word
+      to wire them has not come); THE MONEY POP-UPS (not begun; each is shown to the owner first).
+  - 15. FIX AFTERWARDS: red on the combined copy at join 26, none new. The list of AB-4 point 14 and its older list;
+    the four phone cases of the Forge form's census (to re-aim: on a phone the Forge page no longer draws the form);
+    the case that counts the share box's mounts; the design census's two figures and the goods roster of 13 (b); the
+    second reader's four of point 7; the golden master of point 11; under `tests/security`, the three red before this
+    chair's term (one stale array of shares whose re-aim is on the income lane, point 5 (e); the census of players'
+    feeds; the pinned total of the readers of a house's description). REPORTED BY THE POP-UPS SEAT AND NOT RUN BY THE
+    CHAIR: of the nine browser specs, ten cases red that stop at no "?" mark (listed in that lane's STATE; the browser
+    specs are in no hook); against a real build the first-paint budgets and the engine chunk's size are over. IF JOIN
+    27 IS PUSHED: the browser case of the renames' quill, red while that page is closed.
+  - 16. STILL OWED TO THE OWNER, told to them or to tell: the other 110 new hooks and the second sheets of point 3
+    (a); the count of English letters after the names join; the five look rows with pictures; the long pages' sheet
+    waits for their strike or their word to build all 22 rows; the two rows the chair did not build without their word
+    (the Guide's Share row; the support line inside the legal text); "Religion" in a sentence with no article; the cap
+    of a quarter on a kind of tie and its rounding; a signed-in free maker at the save limit who presses "Save to
+    Library" meets the sign-in pop-up (stood before this chair; to fix); the reaction's failure line and the dates and
+    counters a settlement's page prints in the approved forms; with join 27, what the powers do not yet do.
+  - 17. THE SEATS at this writing. CLOSED, each with its STATE pushed: the words seats; the names seat; THE POP-UPS
+    SEAT, at about 07:07 UTC (the "?" units whole; the notes' page seen in a browser at three widths with no fault,
+    and one thing seen as built and left: after the press the keyboard's focus stays on the opener, and Escape pressed
+    there folds nothing; its later units and the money unit NOT BEGUN, with one unit's measure in its STATE); the
+    second chair's seats for the rumours, the limits' measure, the print and the cultures; the powers chair's seats
+    but one. AT WORK UNTIL 07:50 UTC: HOOKS 1, TIES 1, the powers chair with the gate's seat, and under the second
+    chair the limits' cure seat and the name pools' seat. Their closing tips are in the next entry.
+  - 18. FOR THE NEXT CHAIR, IN THE OWNER'S ORDER. (1) THE LOOK: the pop-ups left (kind by kind; the money ones last,
+    each shown to the owner first); the one pass for a consistent look and language (the census seat's notes; AB-3);
+    the five look rows with pictures. (2) THE WORDS: the long pages on the owner's strike. (3) N-145 AS ORDERED AT
+    04:27 UTC: the lift (measured; design private); the limits' second file and 226's cure; the cultures on the
+    owner's word. (4) THE ORDERS OF 2026-12-20: the powers and the economy if join 27 did not carry them; the rename's
+    Save cured, read again, and its page opened; then THE CRIMINAL DESIGN of point 4 first, then the births under the
+    simpler names; the names to whole. (5) TODAY'S CONTENT WORK on the owner's strike of the sheets: stores to ninety,
+    the hooks' lists, the named hook after its measure, the ties' kinds and the quarrels' causes, the name pools to
+    four times with each list shown first. (6) THEN, ONCE: the stored reference towns recorded again through the
+    signed door (point 11), the whole suite once, the fix-afterwards list.

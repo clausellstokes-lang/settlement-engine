@@ -60,3 +60,17 @@ by itself; the next chair rules on each step.
    new; the long pages' sheet (22 rows; "build the sheet" orders it). OWED TO THE OWNER: the sliders' page with every
    power listed; the "?" marks gone, old beside new; each money pop-up before it joins; the cultures' lists before
    they are wired; five look rows with pictures; the one pass's sheet.
+
+7. (07:23 UTC on 2026-12-21, AB-5) THE COMBINED COPY IS `9bee5aa3758f1fda7768dd9757660148af7f7688` (join 26: the rest
+   of a settlement's page, the redesigned rumours, every "?" mark gone, three small cures; one whole security run, its
+   one new red a stale control re-aimed by the chair). READ AB-5 FIRST. A TRIAL JOIN OF THE POWERS AND THE ECONOMY
+   (join 27) was being run when AB-5 was written: the next entry, if there is one, says whether it was pushed; if
+   there is none, it was NOT pushed, and the family waits whole on `lane/powers-economy-2026-12-21` at
+   `5e5fb32f6fcf24c9855811b41cbd7e587c1e1662` with the renames' page closed. THE OWNER HAS APPROVED IN WORDS A DESIGN
+   FOR THE CRIMINAL POWER (AB-5 point 4), with two later orders upon it (one with the defence system; multipliers, not
+   subtraction): it is the first unit of the powers' lane, measured first, three towns to the owner before it joins.
+   THE OWNER HOLDS SHEETS FOR STRIKING (new features, tells, ways of speaking and hooks; ties and quarrels; the long
+   pages; the cultures; twenty rumours) and has struck nothing: nothing of a sheet joins before their strike. THE
+   DATABASE FILES: 225 final and applied nowhere; 226 written and NOT FIT TO APPLY until its seven findings are cured
+   and read again; the database's half of the powers' gate not written. NO PAGE SAYS "protected". THE ORDER OF WORK is
+   AB-5 point 18. The private hand-over to the next account holds what no pushed file may.
