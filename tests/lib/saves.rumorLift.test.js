@@ -54,6 +54,15 @@ describe('the save stamps the rumours the row\'s share lifts', () => {
     expect(H.updated?.data?.publicProse?.blocks?.['town:rumors']).toBeUndefined();
     expect(Object.keys(H.updated || {})).not.toContain('memberOverrides');
   }, 120_000);
+  // READER 2 on R5, the chair's ruling (fail closed): an unread way reads as a private link, so handed overrides lift nothing
+  it('a save handed overrides that lift every liftable rumour, its row\'s way unread: no rumour in the stamp', async () => {
+    const { saves } = await import('../../src/lib/saves.js');
+    H.fail = true;
+    expect(liftable.length).toBeGreaterThan(0);
+    await saves.update('row-1', { settlement: town, memberOverrides: writeShareVeil({}, liftable.map((id) => ({ address: `card:rumor:${id}`, hidden: false }))) });
+    expect(H.updated?.data?.publicProse?.blocks).toBeTruthy();
+    expect(H.updated?.data?.publicProse?.blocks?.['town:rumors']).toBeUndefined();
+  }, 120_000);
   it('a row whose overrides cannot be read, or lift nothing, stamps none', async () => {
     const { saves } = await import('../../src/lib/saves.js');
     H.fail = true;

@@ -309,7 +309,8 @@ async function publicProseForRow(entry) {
  * @param {unknown} id @param {boolean} [withOverrides] @returns {Promise<{ overrides: Record<string, unknown>|null, privateLink: boolean }>}
  */
 async function rowHidesOf(id, withOverrides = true) {
-  const none = { overrides: null, privateLink: false };
+  // READER 2 on R5, the chair's ruling: FAIL CLOSED, an unread or missing way reads as a private link (no rumour stamped)
+  const none = { overrides: null, privateLink: true };
   if (id == null || id === '' || !isConfigured || !supabase) return none;
   try {
     const { data, error } = await supabase.from('settlements').select(`${withOverrides ? 'gallery_member_overrides, ' : ''}is_public, public_slug, unlisted_slug`).eq('id', String(id)).limit(1);
