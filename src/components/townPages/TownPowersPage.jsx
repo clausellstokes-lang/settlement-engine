@@ -146,7 +146,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     }
     // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
     // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
-    // ones judged and carried, never the ones this page was opened with, and are laid on the store's row so every eye agrees.
+    // ones judged and carried, never the ones this page was opened with, and are laid on the store's row once the check has passed.
     const fresh = await saves.read(saveId).catch(() => null);
     if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
     // A TOWN THE SAVED ROW SHOWS CANON IS NOT CHANGED HERE, though this device's copy of the row does not show it yet: refused in
@@ -163,12 +163,23 @@ export default function TownPowersPage({ saveId, onClose }) {
       stop({ code: saveWriteWaiting(saveId) ? 'save_failed' : 'saved_town_moved' });
       return;
     }
+    // THE GUARD ASKED AGAIN WITH THE SAVED ROW'S OWN NARRATIVE COPY, as read now (the copy this device holds may be an older one): every
+    // rename step of the working copy, each with the town before it; a hold is refused in place, nothing written
+    let was = edit?.base?.settlement ?? base;
+    for (const step of Array.isArray(edit?.steps) ? edit.steps : []) {
+      for (const [from, to] of step?.change?.kind === 'rename-powers' && Array.isArray(step.change.renames) ? step.change.renames : []) {
+        const hold = powerNameHeldBy(was, from, settled(String(to ?? '')), fresh.aiData);
+        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+      }
+      was = step?.town?.settlement ?? was;
+    }
     const writings = fresh.gallery_member_overrides ?? null;
-    get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
     // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept
     // in the unsaved working copy, before any eye is written and before the record; the row's writings as just read
     const check = renameSaveCheck(writings, edit?.base?.settlement ?? base, edit?.steps);
     if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
+    // the row's hides as just read are laid on the store's row only once the check has passed: a refused Save changes nothing
+    get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
     // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door (the kit's state calls it) and
     // awaited, its answer laid on the store's row; CARRIED IS JUDGED BY RESULT: a throw refuses the Save
     try {
