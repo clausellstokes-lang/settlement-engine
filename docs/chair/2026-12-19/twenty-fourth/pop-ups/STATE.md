@@ -1,8 +1,36 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 8 (begun 13:22 UTC on 2026-12-21)
+
+- SEATED at `dd6e4167` (one STATE commit past `a19e338d`; the chair took it as the base at 13:24 UTC). Order: its seating
+  message's point 3: (a) unit (4) P1 HELD, (b) unit (6) G1, (c) the small list (1), (4), (5) of POP-UPS 5, (d) THE SAVE LIMIT
+  (HELD; the words `errors.libraryFull`, letter for letter, no new words), (e) MONEY last.
+- BUILT, by sha:
+  - `c992de32` UNIT (6), G1: "Go to" leaves. `App.jsx` imports and mounts no `CommandPaletteHost`: Ctrl or Cmd and K open
+    nothing on any page. `CommandPalette.jsx` and `CommandPaletteHost.jsx` stay, undrawn (the cleanup list). NEW
+    `tests/ui/goToLeaves.test.js` (2), red 2 of 2 on the base. `ad864f1a`, `51299045` its re-aims.
+- STOPPED: UNIT (4) P1, BEFORE CODE (sent to the chair 13:27 UTC). `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4
+  press each `button[aria-haspopup="dialog"]` and read the dialog beside it (its h2, "header p", its Close): any page in the
+  tab's place reds both. PROPOSED SMALLEST ANSWER: the page drawn by `primitives/InstitutionCard.jsx` in the tab's place (same
+  derive, same audience, same heading and line, no Close; the census of `houseDescReadCensus` kept), "Back" its one action in the
+  bookmark; the chair re-aims the two cases' `openPopover` to the page and its Back, every assertion and count kept.
+- RUN GREEN BY NAME after G1: goToLeaves, commandPaletteLazy, CommandPaletteHost, paperEdge. BROWSER (one file each, the
+  scratch config): search-temp-text-fits 6 of 6; signin-escape-and-new-password 10 of 10 (its own server at 5174, as the
+  repository's config sets it).
+- THE TESTS RE-AIMED (file: old; new; cause G1):
+  - `tests/build/commandPaletteLazy.test.js`: App imports the host; App imports no host.
+  - `e2e/search-temp-text-fits.spec.js`: the palette's field read after Control+K; no such field and no dialog after it.
+- FOR STRIKING: OLD Ctrl or Cmd and K opened "Go to" on a torn sheet; NEW the key does nothing.
+- CHOICES NOT BUILT: none.
+- RESUME PLAN (POP-UPS 8): (1) fetch the lane; its tip carries this file. (2) UNIT (6) IS WHOLE. (3) UNIT (4) waits for the
+  chair's ruling above. (4) NEXT: the small list (1), (4), (5) of POP-UPS 5; then THE SAVE LIMIT (seat message (d)); then MONEY
+  last. (5) Browser: `npm run dev -- --mode e2e --port 5173` and a scratch config at the root (`executablePath`
+  `/opt/pw-browsers/chromium`, trace off, never committed); a spec on 5174 needs the configured server's three variables
+  from `playwright.config.js`.
 
 ## POP-UPS 7 (begun 12:35 UTC on 2026-12-21)
 
