@@ -622,7 +622,7 @@ export function publicVeiledRecordOf(settlement) {
   }
   // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does; then FIGURES: every share a
   // players' page prints is a share of its rows (the ruling "TITLES, THEN FIGURES")
-  followRoleEditTitles(out, src); return withPrintedFigures(out);
+  followRoleEditTitles(out, src); withoutPushLines(out, src); return withPrintedFigures(out); // and no house's line of pushes (withoutPushLines)
 }
 
 /**
@@ -863,7 +863,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // carries its canonical entity's CURRENT words, so an edit that reached one home cannot
   // leave the generated words readable in the other: those carries ran on the projection,
   // before its root pass (above). `full: true` is untouched by rule.
-  if (!full) {
+  withoutPushLines(result, settlement); if (!full) { // a house's line of pushes is the maker's alone: served on no road, the whole share included (first, in both modes)
     pruneUserEdits(result, { bare: true });
   }
 
@@ -1145,3 +1145,33 @@ import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end
 import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)
 import { keptRefsOnly } from './keptEntityRefs.js'; // SERVER-VEIL 10 (H): the references a served string may carry (at the end, so no cited line moves)
 import { unseenCaptureIds } from './unseenCaptureIds.js'; // 217 (10): a captured hidden power's minted ids (at the end, so no cited line moves)
+
+/** A part of a house's line that ends in signed points (userEditLines.js writes a push so). */
+const PUSHED_PART = /\s[+-]\d{1,3}$/;
+/**
+ * A HOUSE'S LINE OF PUSHES IS THE MAKER'S ALONE: every record of a served copy that carries a `backs` line holding a part with
+ * signed points, where that part is not itself a power's whole name, loses the line and its ledger entry (the ledger and the
+ * card's mark with it where no entry is left). An old line of names stands. Every home of a house is read (a house is filed
+ * again under other keys), so the walk is over the whole copy. Mutates `served`, which the caller owns; reads `source` alone.
+ * @param {unknown} served @param {unknown} source the record the copy was made from (its powers' names) @returns {void}
+ */
+function withoutPushLines(served, source) {
+  const ps = isPlainRecord(source) ? source.powerStructure : null;
+  const names = new Set(recordsOf(isPlainRecord(ps) && Array.isArray(ps.factions) ? ps.factions : []).map((f) => factionDisplayNameOf(f).toLowerCase()).filter(Boolean));
+  /** @param {unknown} value */
+  const walk = (value) => {
+    if (Array.isArray(value)) { for (const item of value) walk(item); return; }
+    if (!isPlainRecord(value)) return;
+    for (const [key, child] of Object.entries(value)) if (key !== '_userEdits') walk(child);
+    const line = value.backs;
+    if (typeof line !== 'string') return;
+    const parts = line.split(/[·\n]/).map((part) => part.trim()).filter(Boolean);
+    if (!parts.some((part) => PUSHED_PART.test(part) && !names.has(part.toLowerCase()))) return;
+    delete value.backs;
+    const ledger = value._userEdits;
+    if (!isPlainRecord(ledger) || !owns(ledger, 'backs')) return;
+    delete ledger.backs;
+    if (!Object.keys(ledger).length) { delete value._userEdits; delete value._authored; }
+  };
+  walk(served);
+}
