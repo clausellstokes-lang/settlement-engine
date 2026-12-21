@@ -64,6 +64,11 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 
 ## Stored reference towns that go red (for the one re-record at the end; not recorded here)
 
+## THE CHAIR'S CHECK OF 17:01 UTC (answered 20:25 UTC)
+
+- The Welsh list (WELSH.md GATHERED on names-1: men 72, women 57) is NOT wired as its own list on this lane: its names were left out of wire/CELTIC_BRITTONIC.givens.txt as "already gathered". TO DO, red first in namesWired, a commit of its own: wire GATHERED as the Welsh list (Brittonic givens Welsh only; Breton and Cornish apart).
+- East-Asian women: wired as gathered (NAMING_DATA.east_asian.femaleNames, 293 rows); short lists stay short.
+
 ## RESUME PLAN
 
 1. Fetch lane/names-wire-2026-12-21; read the chair's wiring order (WIRE.md heads it), this file, WIRE.md.
