@@ -18,6 +18,12 @@ import { CRIMINAL_POWER_TUNING } from '../../data/criminalPowerTuning.js';
 import { prosperityRank } from '../../data/constants.js';
 import { criminalCaptureOf } from './criminalCapture.js';
 import { criminalTakeOf } from './incomeShares.js';
+import { defenceWillHoldOf } from '../defenseGenerator.js';
+import { getPriorities } from '../priorityHelpers.js';
+import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
+import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
+import { isDefenceOrOrder } from '../../domain/townEdit/weightWorking.js';
+import { isCriminalInstitution } from '../../domain/corruption.js';
 
 /**
  * @typedef {{ dial: number, ceilBase: number, ceilStep: number, watchFloor: number, watchSpan: number, brokenChain: number,
@@ -97,4 +103,37 @@ export function criminalRoadOf(town, t = CRIMINAL_POWER_TUNING) {
   const c = criminalCaptureOf(town, { take: criminalTakeOf(town) });
   const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
   return { capture: c.capture, own: c.own, backed: c.backed, points: crimePointsBoughtOf(c.capture, rank, t), power: c.power };
+}
+
+/**
+ * THE BRAKES ON A SETTLED RECORD (CRIME 3, step (iv) a; the design of AB-5 point 4 (f), (g)). A reader, no write, in the
+ * one fixed order: order before crime (the existing order score without its crime part); the watch's share, read on it,
+ * the part of the guard's weight that backs the criminal power not cutting, a broken chain of the watch (the garrison's)
+ * halving the cut; the faith's share; the points that remain; the reading (R1, R2); order after crime by a share.
+ * R5 (the chair's ruling, held): with `{ part: 'own' }` the capture is the criminal houses' own part alone (what a
+ * reader's order and safety word are reckoned from); the lawful houses' backed part reaches the maker's eyes only.
+ * @param {any} town @param {{ part?: 'all' | 'own' }} [opts] @param {CriminalPowerNumbers} [t]
+ */
+export function criminalBrakesOf(town, opts = {}, t = CRIMINAL_POWER_TUNING) {
+  const road = criminalRoadOf(town, t);
+  const capture = opts.part === 'own' ? road.own : road.capture;
+  const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
+  const bought = crimePointsBoughtOf(capture, rank, t);
+  const parts = defenceWillHoldOf(town).parts;
+  const orderBefore = Math.min(100, Math.max(0, parts.filter((p) => p.id !== 'crime').reduce((a, p) => a + (p.dims.int || 0), 0)));
+  const backs = houseBacksOf(town);
+  const toCrime = (/** @type {string} */ name) => (road.power ? (backs.get(name) || []).filter((b) => String(b.faction) === road.power).reduce((a, b) => a + (Number(b.share) || 0), 0) : 0);
+  const guards = liveInstitutions(town).filter((i) => isDefenceOrOrder(String(i?.name)) && !isCriminalInstitution(/** @type {any} */ (i)));
+  const weightOf = (/** @type {any} */ i) => Number((backs.get(String(i.name)) || [])[0]?.weight) || 0;
+  const gw = guards.reduce((a, i) => a + weightOf(i), 0);
+  const corrupt = gw > 0 ? guards.reduce((a, i) => a + weightOf(i) * toCrime(String(i.name)), 0) / gw : 0;
+  const chain = /** @type {any[]} */ (town?.economicState?.activeChains || []).find((c) => c?.chainId === 'garrison');
+  const chainBroken = !!chain && (chain.status === 'impaired' || chain.status === 'broken');
+  const watch = watchLeavesOf(orderBefore, t, { corrupt, chainBroken });
+  const pri = getPriorities(town?.config || {});
+  const faith = faithLeavesOf(pri.religion, t);
+  const points = bought * watch * faith;
+  const dial = Number(pri.criminal) || 0;
+  const crime = crimeReadingOf({ points, working: true, dial, watch, faith }, t);
+  return { capture, own: road.own, backed: road.backed, bought, orderBefore, corrupt, chainBroken, watch, faith, points, dial, crime, orderAfter: orderAfterCrimeOf(orderBefore, crime, t), power: road.power };
 }
