@@ -1,6 +1,6 @@
 # NAMES 1: STATE
 
-## NAMES 2 (the twenty-fifth chair's seat; PAUSED at the chair's word of about 02:11 UTC on 2026-12-21)
+## NAMES 2 (the twenty-fifth chair's seat; paused at about 02:11 UTC, RELEASED at 04:40 UTC on 2026-12-21)
 
 THE SEAT: NAMES 2, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL). Seated about 01:50 UTC on
 2026-12-21 on this lane at `6547b787f50d4e806a0f31ae8074d1698e0627ec` (checked equal to the remote). PAUSED by the
@@ -25,19 +25,41 @@ committed), as sent to the chair:
 | `tests/domain/townEdit/removePerson.test.js` T4 (`stillListed` 7, not 0) | city/coastal/port (amend-m2-8): the one-word name "Margarete" whole-word matches another person's "Margarete ..." in 7 places | the same: fixed shared towns | WAITS for the chair's ruling; T1 to be checked: a moved name alone or not |
 | `tests/domain/townEdit/personAttributeName.test.js` | SOURCE GAP: `src/domain/townEdit/typedWords.js :: namePoolOf` models the old flat `pickFirst`; 276 of the 492 born names of the fourteen towns fall outside it (blocks, "-in" forms, one-word names), so the editor offers another people's names | a cure in `typedWords.js`, outside the order | WAITS for the chair's ruling; nothing in `src` before it |
 
+SINCE THE RELEASE (the chair's message of 04:40 UTC on 2026-12-21: build the names now; everything still being built lands
+in ONE join):
+- `99ec4b295fe6c8962e5324e77dcc1c51d552a100`: a plain merge of `lane/fifth-join-2026-12-13` at
+  `b81a15f603f7691cc4eb125c435e0a33ce4bf1f5`; nothing met; the same six reds, no new one.
+- `4ac920228e`: `powerRenameWritesOnce` (b) re-aimed, the same card (`npc_dairy_farmer`, checked on both trees).
+- `d0a535aea5`: `voicesBonds` line 106, the test's own expression read as a Boolean.
+- `bbccf42dfd`: the two pronoun lines (NAME FORMS C line 196, D line 74).
+- `removePerson` T1 is green on this tree (only T4's count is red): no moved name.
+- MEASURED AND SENT (B1): the 24-add chain passes on 14 of 14 shared towns on the combined copy, 13 of 14 here
+  (town/riverside/road, add 13). Each test already runs all fourteen: the chair is asked how to re-pick. WAITS.
+- MEASURED AND SENT (B2): over 200 towns (seeds `names2-one-<n>`), in 22 a one-word name equals another living person's given
+  name. T4 removes every person (pin 492): the chair is asked how to re-pick the one person. WAITS. Nothing in the draw changed.
+- B3 (`namePoolOf`): STOPPED and sent: the born names are forms made by `nameMaker.js :: makeName`'s rules, not a list; a
+  whole pool needs an enumerator in `nameMaker.js`, beyond the files the ruling allows. WAITS.
+
+## SIGNED BY THE SEAT, NAMES 2
+
+- `tests/domain/powerRenameWritesOnce.test.js` (b), dp-hamlet-0: "Hristina Lebedev" to "Ulita Alexeyeva", the same card; the
+  cause, the Slavic-inspired block's draw (named by the chair, 02:09 UTC).
+- `tests/domain/voices/voicesBonds.test.js:106`: `fam && ...` to `Boolean(fam && ...)`; the cause, a one-word name (named by
+  the chair, 02:09 UTC).
+
 ### NAMES 2 RESUME PLAN (for a successor, who holds none of this seat's messages)
 
 Read COMMON-TWENTY-FIFTH whole, the seating message of NAMES 2 (from the chair), this section, and the rest of this file.
 Fetch the lane and check its tip equals the one the chair names. `npm ci`; `git fetch --unshallow origin` if shallow.
 Then, ONLY AS THE CHAIR RELEASES THE SEAT:
-1. `powerRenameWritesOnce` (b): the name re-aimed to the card the goal names on the merged tree (check it is the same
+1. DONE (4ac920228e). `powerRenameWritesOnce` (b): the name re-aimed to the card the goal names on the merged tree (check it is the same
    card by id as on `22747bf4`), the line's comment saying old and new; one commit, that file alone; list it under
    SIGNED BY THE SEAT below with file, old, new and cause.
-2. `voicesBonds` line 106: `expect(Boolean(fam && fam === familyNameOf(o.name)), ...).toBe(false)`; one commit, that
+2. DONE (d0a535aea5). `voicesBonds` line 106: `expect(Boolean(fam && fam === familyNameOf(o.name)), ...).toBe(false)`; one commit, that
    file alone; listed the same way.
 3. The three that wait: do as the chair rules, nothing before.
-4. `removePerson` T1: check whether it is a moved name alone; say so to the chair in one line.
-5. The pronoun line: in the NAME FORMS C and D lanes' STATE files (on this lane under
+4. DONE (green; no moved name). `removePerson` T1: check whether it is a moved name alone; say so to the chair in one line.
+5. DONE (bbccf42dfd). The pronoun line: in the NAME FORMS C and D lanes' STATE files (on this lane under
    `docs/chair/2026-12-13/nineteenth/`), two lines speak of the owner as "his" and "him": make them "their" and "them",
    a commit of its own.
 6. Then units (c) and (d) of the seating message: the RESUME PLAN (a) and (b) of NAMES 1 below.
