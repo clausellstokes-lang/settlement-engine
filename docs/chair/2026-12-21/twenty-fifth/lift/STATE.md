@@ -5,7 +5,9 @@ Order: entry N-145, the lift (a maker may show players one rumour at a time). A 
 and a second reader.
 
 ## BUILT, BY SHA
-- (none yet; this commit opens the lane)
+- aeab3b00 the lane opened, STATE
+- (next commit) (b) the arm, tests/security/liftedRumorServed.pglite.test.jsx, NEW: RED ON THE BASE (2 of 4 red: no lifted
+  rumour is served; the cases that nothing unlifted is served and the address's one form are green)
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -16,10 +18,11 @@ and a second reader.
 - tests/security/editTabsRumors.test.jsx: green (7)
 
 ## THE MEASURE (a)
-- not yet taken: waits on the corpus the chair's design names
+- rumorLiftable over the design's field (528 born towns, rr-<culture>-<tier>-<0..7>, 11 cultures, 6 tiers, birthConfig):
+  1,276 of 2,811 rumours liftable; 373 of 528 towns hold one. Equal to the design's figure.
 
 ## RED AND WHY
-- (none)
+- tests/security/liftedRumorServed.pglite.test.jsx: red by design until step (c) 2 (the stamp's site) and (c) 3 (the save)
 
 ## NEEDS A CHANGE UNDER supabase (for the owner's hand; not written here)
 - (none yet)
