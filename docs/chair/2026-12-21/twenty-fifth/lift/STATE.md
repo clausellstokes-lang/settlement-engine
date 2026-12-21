@@ -73,9 +73,22 @@ and a second reader.
 - 38cf3043 E ("No rumours at present." beside the crisis page's own words; on a reader's face when no rumour is shown,
   the same line whether the town holds none or none is shown; on the maker's page when the town has none). Test
   tests/components/rumorsTabNone.test.jsx NEW: red (4 of 6), green after. HELD.
-- (next) PICTURES of P and E, by the lane's dev server, each part mounted alone (STALE: not the combined site; P's on a
+- 8480b39c PICTURES of P and E, by the lane's dev server, each part mounted alone (STALE: not the combined site; P's on a
   hand-made town with staff rights so export is drawn; E's on a born town's shared page with no rumour shown):
   pictures/bookmark-actions-{old,new}-phone-390x844.png, pictures/rumours-reader-none-{old,new}-phone-390x844.png.
+- 060d9cbc R, THE ARM: tests/security/hideAllTakesRumours.pglite.test.jsx NEW, red on the base (4 of 4).
+- 033d2528 R (the owner's words: "Hide all secrets" hides the rumours too): On takes back every shown rumour in the switch's
+  one update of the row (editKit/editKitState.js :: overridesAfterSwitch); while any rumour is shown the switch draws Off on
+  the listed way (switchDrawn); Off shows none; the page then saves the town and presses where it is shared, and a save
+  refused writes the rumours back (rumorLift.js :: withLiftOf) so the switch draws Off and the error line stands. THE ARM
+  GREEN 4 of 4; the write-back case in tests/ui/makerSharingRumorLift.test.jsx red at its base, green after; every file
+  naming the kit or the Sharing page green (34), the guarded Sharing cases among them. No word changed. HELD.
+- (next) R's PICTURES at a desk's width, by the lane's dev server, the Sharing form alone on a born town with one rumour
+  shown (STALE: not the combined site; the third is the row as a successful On leaves it, drawn, not pressed live):
+  pictures/sharing-hideall-old-desk-1280.png (switch On), sharing-hideall-new-desk-1280.png (switch Off),
+  sharing-hideall-new-after-on-desk-1280.png (the rumour hidden, switch On).
+- R (5) MEASURED, nothing built: on a private link the switch reads On and cannot be pressed, AND A SHOWN RUMOUR IS SERVED
+  there (the first arm reads the site on the private link's road). Told to the chair before any cure.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -112,6 +125,8 @@ and a second reader.
   At a phone's width nothing changes.
 - READER and MAKER, the Rumours tab where no rumour is shown (or the town has none, on the maker's page): old: nothing
   above the realm's mark; new: "No rumours at present." in the body's own type and ink, no head.
+- MAKER, Sharing, "Hide all secrets" on the listed way: old: On while a rumour was shown; new: Off while any rumour is
+  shown; On hides every rumour. No word changed.
 - MAKER at a phone's width, the bookmark's Actions: old: "Export dossier" among them; new: not drawn.
 - READER (the shared page on every road, and the player view), the Rumours tab: old: no rumour of the town; new: where
   the maker lifted any, a section headed "Rumours in <town>" (the maker's own head, letter for letter) and one entry a
