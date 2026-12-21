@@ -199,7 +199,10 @@ describe('ShareToGallery — every mount wires the opt-in props', () => {
       .filter(file => readFileSync(file, 'utf-8').includes('<ShareToGallery'));
     // The mount census as of this pin — a NEW mount extends this list AND wires
     // the props below (seeding them from a saves.list()-shaped entry).
-    expect(mounts.length).toBeGreaterThanOrEqual(3);
+    // RE-AIMED (FIX 1): the old share panel is mounted nowhere (EDIT PAGE 1, U2b, 0fbd21caef: Sharing moved to the
+    // Community tab, the owner's design); no file of src/components imports it. A mount that comes back reds here and must
+    // wire the props below. Was: at least 3 mounts.
+    expect(mounts.length).toBe(0);
     for (const file of mounts) {
       const content = readFileSync(file, 'utf-8');
       for (const prop of ['galleryImportable=', 'galleryMemberOverrides=']) {
