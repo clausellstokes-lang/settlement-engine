@@ -36,7 +36,9 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
   - 2ff774445: the pass over the drawn ids runs only where a card is closed. tests/security/servedReadCost.pglite.test.js
     (green on the base) went red with 227 at 87f5fc84c, two cases, by the hidden names read once more a read; green again
     with this, the case unchanged. No answer moves by it (with no closed card the pass cut nothing).
-  - the related files under tests/security by name again on 227 (54, each alone): RUNNING.
+  - the related files under tests/security by name again on 227 (54, each alone, one worker; begun at 87f5fc84c): 51
+    green; red: partyLiveVersion PRESENCE (named), capturedHiddenPowerIds first case (the STOP), servedReadCost (at
+    87f5fc84c; green alone at 2ff774445). No worker exited.
 
 ## RED AND WHY (HIDING 2)
 - tests/security/partyLiveVersion.pglite.test.js PRESENCE: as below; (c) moves it.
@@ -55,13 +57,14 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
   row, the push line on a house, F1 (the powers' gate): their particulars were asked of the chair (13:15 UTC).
 - NOT BUILT in 227: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
 
-## RESUME PLAN (HIDING 2; supersedes LIMITS CURE 1's below)
+## RESUME PLAN (HIDING 2, closed at its context line; supersedes LIMITS CURE 1's below)
 1. Read the seating file SEAT-HIDING-2.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; ask the chair for the particulars.
 2. (a) R226-3's cure (226 restates _shared_veil_frozen, each return ending in the listed read's cut): held off the lane until the
    chair rules on the two ledgerLeakSql cases; then commit it alone, and the chair re-aims those two.
 3. Then (c): the PRESENCE pin of partyLiveVersion names the chain's newest file that states _party_link_served (now 227), its
    claim unchanged, a commit of its own (ask the chair: its order named 226 before 227 restated that function).
 4. Then (d): 226's head read again against the file, read by read.
+4b. The chair holds two STOPs unanswered at this seat's close: (a)'s two ledgerLeakSql cases; capturedHiddenPowerIds's anchor.
 5. (e) next rows, each red first with a new pglite case and a plant per road: label 11, (ix), (xii), the chronicle cut and its
    looser forms, a shown power's row, the push line on a house, F1. Their particulars come from the chair by message.
 6. Run the related security files by name, each alone, one worker (the list: files naming a served read or 226/227's helpers).
