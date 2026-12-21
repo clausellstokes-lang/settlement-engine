@@ -235,16 +235,17 @@ export default function App() {
 
       if (result.status === 'success') {
         if (result.product === 'single_dossier') {
-          const { attachPendingDossierCheckout, readPendingDossier } = await import('./lib/pendingDossier.js');
+          const { attachPendingDossierCheckout } = await import('./lib/pendingDossier.js');
           // Two single_dossier checkouts land on the SAME return URL. The ANON
-          // one-shot is fingerprinted by its dt token (or a pending-dossier stash
-          // written before the Stripe redirect) — NOT the live auth tier: a buyer
+          // one-shot is fingerprinted by its dt token, which create-checkout puts on
+          // the address only where no saved settlement was verified (MEND 1 (G); an
+          // old stash in this browser says nothing) — NOT the live auth tier: a buyer
           // who signed in DURING the round-trip is still an anonymous one-shot
           // (no durable right was granted server-side, its PDF lives only in the
           // stash). Keying on auth tier would strand their download.
-          const isAnonOneShot = !!(result.dossierToken || readPendingDossier());
+          const isAnonOneShot = !!result.dossierToken;
           if (!isAnonOneShot) {
-            // No token, no stash → a SIGNED-IN buyer of a SAVED dossier bought a
+            // No token → a SIGNED-IN buyer of a SAVED dossier bought a
             // DURABLE right (108), granted server-side by the webhook keyed to the
             // saveId they picked. Drop the durable-rights read cache so the saved
             // dossier refetches its (now true) right on next view, and confirm

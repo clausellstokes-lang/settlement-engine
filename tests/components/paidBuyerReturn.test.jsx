@@ -1,0 +1,156 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * paidBuyerReturn.test.jsx: THE BUYER OF A SAVED SETTLEMENT'S PDF COMES BACK TO THE LINE WRITTEN FOR THEM (MEND 1, unit (G); the
+ * twenty-fifth chair's order of 23:29 UTC on 2026-12-21). create-checkout puts the no-account mark (dt) on the return address only
+ * where no saved settlement was verified (supabase/functions/create-checkout/index.test.ts); the page reads that mark alone, so an
+ * old stash of an earlier purchase says nothing. The no-account road is as before, for one who signed in during the payment too.
+ * (The shell's stand-ins are appShellResilience.test.jsx's.)
+ */
+
+import React from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+
+// vi.mock factories are hoisted above all top-level `const`s, so every value a
+// factory closes over must itself be hoisted. `H` is the shared mutable ref bag
+// the tests write to and the factories read from.
+const H = vi.hoisted(() => ({
+  route: { view: 'generate', params: {}, legacy: false, notFound: false },
+  hasToken: false,
+  storeState: null,
+  GenerateImpl: () => null,
+}));
+
+// ── Route hook stub ────────────────────────────────────────────────────────
+// useRoute is overridden per-test; navigate/replacePath are spies so we can
+// assert the redirect decisions without touching real history.
+const { replacePath, navigate } = vi.hoisted(() => ({ replacePath: vi.fn(), navigate: vi.fn() }));
+vi.mock('../../src/hooks/useRoute.js', () => ({
+  useRoute: () => H.route,
+  navigate,
+  replacePath,
+}));
+
+// ── Auth-token stub (drives the front-door wait) ───────────────────────────
+// `supabase` is stubbed too: the mount effects dynamic-import stripe.js, which
+// (even mocked) is resolved lazily — a real-module fallback would reach into
+// supabase.auth and reject post-test. The auth stub keeps those effects inert.
+vi.mock('../../src/lib/supabase.js', () => ({
+  hasStoredAuthToken: () => H.hasToken,
+  isConfigured: false,
+  supabase: { auth: { getUser: () => Promise.resolve({ data: { user: null } }) } },
+}));
+
+vi.mock('../../src/hooks/useIsMobile', () => ({ default: () => false }));
+
+// ── Store stub ─────────────────────────────────────────────────────────────
+// App reads ~25 selectors + useStore.getState(). A selector-over-plain-object
+// stub keeps the real store (persist / supabase / analytics) out of the render.
+function makeState(overrides = {}) {
+  return {
+    authModalOpen: false,
+    setAuthModalOpen: vi.fn(),
+    auth: { tier: 'anon', displayName: null, role: null, user: null, loading: false },
+    isElevated: () => false,
+    wizardMode: null,
+    settlement: null,
+    initAuth: vi.fn(),
+    authSignOut: vi.fn(),
+    onboardingNudge: null,
+    clearOnboardingNudge: vi.fn(),
+    purchaseModalOpen: false,
+    setPurchaseModalOpen: vi.fn(),
+    setCreditBalance: vi.fn(),
+    creditBalance: 0,
+    loadCampaigns: vi.fn(),
+    loadCustomContentFromCloud: vi.fn(() => Promise.resolve()),
+    migrateLocalCustomContentToCloud: vi.fn(() => Promise.resolve()),
+    clearCloudCustomContent: vi.fn(),
+    setActivePricingMoment: vi.fn(),
+    // Read by the always-mounted child (CampaignSyncBanner).
+    canSave: () => false,
+    activeSaveId: null,
+    savedSettlements: [],
+    campaignSyncError: null,
+    clearCampaignSyncError: vi.fn(),
+    ...overrides,
+  };
+}
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(H.storeState);
+  useStore.getState = () => H.storeState;
+  return { useStore };
+});
+
+// This suite exercises the shell/error-boundary contract, not campaign-runtime
+// hydration. AppViews now gates campaign-capable routes behind that preload;
+// bypass it here so the deliberately tiny store stub above remains sufficient
+// and the mocked GenerateWizard can reach the boundary under test.
+vi.mock('../../src/store/campaignRuntimeView.js', async () => {
+  const { lazy } = await import('react');
+  return {
+    createRetryableCampaignLazy: (_store, importer) => lazy(importer),
+    createRetryableLazy: importer => lazy(importer),
+  };
+});
+
+// the return address is read by the real reader (lib/stripe.js :: checkCheckoutResult); no balance is asked of a server
+vi.mock('../../src/lib/stripe.js', async (importOriginal) => ({ ...(await importOriginal()), fetchCreditBalance: () => Promise.resolve(0) }));
+vi.mock('../../src/lib/creditLedger.js', () => ({ fetchCreditBalanceFromLedger: () => Promise.resolve(0) }));
+
+// ── Lazy view stubs ────────────────────────────────────────────────────────
+// The default `generate` view. Overridable per-test (e.g. to throw).
+vi.mock('../../src/components/GenerateWizard.jsx', () => ({
+  default: (props) => H.GenerateImpl(props),
+}));
+
+import App from '../../src/App.jsx';
+import { clearPendingDossier, readPendingDossierByToken, stashPendingDossier } from '../../src/lib/pendingDossier.js';
+
+
+const OLD = 'o'.repeat(40);
+const MINE = 'm'.repeat(40);
+const LINE = 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.';
+const back = (mark) => window.history.replaceState(null, '', `/create?checkout=success&product=single_dossier&session_id=cs_test_1${mark ? `&dt=${mark}` : ''}`);
+const seat = (signedIn) => {
+  const clearDossierEntitlements = vi.fn();
+  H.storeState = makeState({ clearDossierEntitlements, auth: signedIn
+    ? { tier: 'free', displayName: 'Zq', role: 'user', user: { id: 'u1' }, loading: false }
+    : { tier: 'anon', displayName: null, role: null, user: null, loading: false } });
+  return clearDossierEntitlements;
+};
+
+beforeEach(() => { navigate.mockClear(); clearPendingDossier(); H.GenerateImpl = () => <div data-testid="generate-view">create</div>; });
+afterEach(() => { cleanup(); clearPendingDossier(); window.history.replaceState(null, '', '/'); });
+
+const stashes = (old) => (old ? stashPendingDossier({ name: 'Zq Old Town' }, OLD) : null);
+const landed = () => navigate.mock.calls.filter(([view]) => view === 'dossier-success');
+
+describe('the return from paying for one dossier', () => {
+  test.each([['no old stash', false], ['an old stash of an earlier purchase', true]])('a saved settlement\'s buyer, %s: the line written for them, no landing page', async (_n, old) => {
+    stashes(old);
+    const cleared = seat(true);
+    back(null);
+    render(<App />);
+    expect(await screen.findByText(LINE)).toBeTruthy();
+    expect(cleared, 'the right is asked for again').toHaveBeenCalled();
+    expect(landed()).toEqual([]);
+    if (old) expect(readPendingDossierByToken(OLD)?.sessionId, 'the old stash is not bound to this payment').toBeNull();
+  });
+
+  test.each([['signed out, no old stash', false, false], ['signed out, an old stash', false, true],
+    ['signed in during the payment, no old stash', true, false], ['signed in during the payment, an old stash', true, true]])(
+    'a buyer without an account, %s: the landing page of that very purchase', async (_n, signedIn, old) => {
+      stashes(old);
+      stashPendingDossier({ name: 'Zq Mine' }, MINE);
+      seat(signedIn);
+      back(MINE);
+      render(<App />);
+      await waitFor(() => expect(landed().length).toBe(1));
+      expect(landed()[0]).toEqual(['dossier-success', { replace: true, search: `?session_id=cs_test_1&dt=${MINE}` }]);
+      expect(readPendingDossierByToken(MINE)?.sessionId).toBe('cs_test_1');
+      expect(screen.queryByText(LINE)).toBeNull(); // anchored: the landing is counted above
+      if (old) expect(readPendingDossierByToken(OLD)?.sessionId).toBeNull();
+    });
+});

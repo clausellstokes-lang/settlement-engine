@@ -601,8 +601,11 @@ export async function handleCreateCheckout(
       // For an anonymous single_dossier, echo the delivery token (dt = the
       // checkout_token) on the success URL so the returning browser can recover
       // the exact token and re-fetch its server-stashed settlement (122) even if
-      // localStorage was wiped between checkout and return.
-      success_url: isAnonymousProduct
+      // localStorage was wiped between checkout and return. A buyer whose SAVED
+      // settlement was verified above holds a durable right (108) and has no
+      // one-shot delivery: no dt, so the return is not taken for a buyer without
+      // an account (MEND 1 (G)).
+      success_url: isAnonymousProduct && !verifiedSaveId
         ? `${clientUrl}?checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}&dt=${encodeURIComponent(checkoutToken)}`
         : `${clientUrl}?checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${clientUrl}?checkout=cancelled`,

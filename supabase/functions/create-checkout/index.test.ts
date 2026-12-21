@@ -505,6 +505,10 @@ scopedEnv.test('a signed-in single_dossier binds save_id ONLY after ownership ve
   assertEquals(metadata.product, 'single_dossier');
   assertEquals(metadata.supabase_user_id, 'u1');
   assertEquals(metadata.save_id, 'save_1');            // the verified save id rode the metadata
+  // MEND 1 (G): the durable right is theirs; the return carries no one-shot mark, and still names the purchase
+  const back = new URL(String(stripe.created[0].success_url));
+  assertEquals(back.searchParams.has('dt'), false);
+  assertEquals([back.searchParams.get('checkout'), back.searchParams.get('product')], ['success', 'single_dossier']);
 });
 
 scopedEnv.test('a FORGED saveId (a save the buyer does not own) is rejected (400), no session', async () => {
@@ -542,6 +546,7 @@ scopedEnv.test('a signed-in single_dossier WITHOUT a saveId stays valid (one-sho
   assertEquals(res.status, 200);
   const metadata = (stripe.created[0].metadata as Record<string, string>);
   assertEquals(metadata.save_id, '');                  // no binding, but the purchase proceeds
+  assertEquals(new URL(String(stripe.created[0].success_url)).searchParams.get('dt'), token);  // a one-shot: its mark stands
   assertEquals(admin.settlementLookups.length, 0);     // no ownership read attempted
 });
 
