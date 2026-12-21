@@ -24,6 +24,12 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
     dossier on a saved page; under the draft's Export button): no layer, dim, dialog, box or ground; a hairline above and below;
     every word and control kept, the Close verb too; mark to its title (brought into view); Escape inside answers Close. NEW
     `tests/ui/exportSheetInPlace.test.jsx` (2), red on the base. `28fe7f2d` its re-aims; `57644a56` and `15a7316f` two figures.
+  - `47668ec1` UNIT (5), K1: feedback and support is a page: view `feedback` at `/feedback` (`lib/routes.js`, `AppViews.jsx`),
+    title "Support" (its heading), noindex (`lib/seo.js`), the legal pages' ground (`config/pageBackgrounds.js`: terms wash,
+    reading width). The footer's "Feedback & support" is a link to it (`footer/LegalRibbonRow.jsx`); no event, no floating mount
+    (`FloatingAffordances.jsx`). `FeedbackWidget.jsx` draws the panel's heading, fields and words in the page's sheet: no
+    layer, dialog, torn paper or Close. NEW `tests/ui/feedbackPage.test.jsx` (3), red on the base. `a2768600` its re-aims;
+    `beaca942`, `aafe5cf6`, `4c04da85` three figures. UNIT (5) IS WHOLE (K5 dark).
 - NOT FOUND LIVE: K5 (`gallery/GalleryFilterShell.jsx`'s sheet) is mounted only by `GalleryMapsSidebar.jsx`, drawn only on the
   Gallery's Maps and Campaigns tabs (doors closed). The Gallery's settlements list already folds its Filters in place. Left as it
   stands (the chair's ruling of 19:43 UTC: the dark ones are left).
@@ -33,7 +39,8 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   `tests/components/settlementWorkbenchMount.test.jsx` (1 or 2 by the run: the lazy mount's wait times out; it mocks the
   cascade panel whole, so K3 cannot reach it); deepCraftKillList's rgbaLiterals now 109 (K3 took out the dim's one rgba;
   the pin, 111, was already red at 110 on the base: not re-recorded); `tests/components/exportDraftButton.test.jsx` (1) and
-  `tests/components/doorsCuresShownTraditions.test.jsx` (2), red with K2's file at the base's.
+  `tests/components/doorsCuresShownTraditions.test.jsx` (2), red with K2's file at the base's; `tests/config/viewPages.test.js`
+  (1: the route `/forge` has no row in its table; `/feedback` has its rows); `tests/build/vendorPdfLazy.test.js` (needs a build).
   deepCraftKillList borderRadius 45 over 44 and rgbaLiterals 110 under 111 (as POP-UPS 6 lists).
 - RUN GREEN BY NAME after K6: galleryReportDialogLine, uiMiscHardening, galleryPage, warningsOnPaper, dialogExit.walker,
   uiA11yContract.walker, bottomAnchoredChrome.walker, reportInPlace. After K4: libraryMobile, mobilePrimitives,
@@ -42,7 +49,10 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   dossierMobileGate, pendingChangesBarRefusal, pendingChangesBarScope, pendingNoticeOnPaper, dialogExit.walker,
   uiA11yContract.walker, cascadePreviewInPlace. After K2: lookPanelsExportSheet, exportSheetStrandedPick, doorsCuresExportPicker,
   actionsPanelRelocation, settlementDetailPdfThreading, dossierRailLive, editorOut, a11yNavigationWiring, dialogExit.walker,
-  rawColorLiteral, uiA11yContract.walker, foundryLazy, exportSheetInPlace.
+  rawColorLiteral, uiA11yContract.walker, foundryLazy, exportSheetInPlace. After K1: viewGrounds, routes, routeTitleContract,
+  sitemap, feedbackWidget, landingFooterMigration, paperEdge, wordsBuildC.pins, bottomAnchoredChrome.walker, lucideTotality,
+  uiA11yContract.walker, dialogExit, warningsOnPaper, dialogExit.walker, washWrapper, washOutlines, surveyorPanelsLazy,
+  feedbackPage; viewPages all but `/forge`.
 - NOT RUN: no browser case for K6.
 - THE TESTS RE-AIMED (file: old; new; cause K6):
   - `tests/components/uiMiscHardening.test.jsx`: role dialog, aria-modal "true", Escape on the window; role form, no aria-modal,
@@ -58,6 +68,14 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
     case that it carries neither and no dialog role.
   - `tests/lint/rawColorLiteral.test.js` (K2): BUDGET 849; 848 (the sheet's '#fffbf5' ground). SIGNED BY THE SEAT.
   - `tests/lint/dialogExit.walker.test.js` (K2): the floor of rendered dialogs 25; 24 (the export sheet). SIGNED BY THE SEAT.
+  - K1: `tests/components/feedbackWidget.test.jsx` (5), `tests/ui/dialogExit.test.jsx` (5), `tests/ui/warningsOnPaper.test.jsx`
+    (1): opened by the event, a dialog, a Close, Escape folds and clears; the page drawn at once, its heading, no Close, no
+    layer, Escape folds nothing and clears nothing. `tests/components/landingFooterMigration.test.jsx`: a button sending the
+    event; a link opening the page, no event. `tests/build/paperEdge.test.js`: FeedbackWidget.jsx among the marked pop-ups; out,
+    and it wears no mark. `tests/lint/uiA11yContract.walker.test.js` M10: fixed on the feedback layer; fixed nowhere.
+  - K1 figures, SIGNED BY THE SEAT: `tests/lint/bottomAnchoredChrome.walker.test.js` LIFTED FeedbackWidget.jsx 1; the row left.
+    `tests/lint/dialogExit.walker.test.js` floor 24; 23. `tests/config/viewPages.today.json` five rows of `/feedback` added (run
+    by the resolver; the values of `/refunds`).
 - FOR STRIKING: OLD the report a plate on a dimmed page with a title bar and a Close mark; NEW a form in the page's flow under the
   press, its title and fields as before, no Close mark (Cancel does it).
   OLD the phone's Library Filters a sheet from the window's foot with a title and Close; NEW a row under the press, no title, no
@@ -66,10 +84,17 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   heading, lines, Apply and Cancel as before, no Close mark (Cancel does it).
   OLD the export's choices a sheet on a dimmed page; NEW a part of the page: on a saved town's page above the dossier (where the
   sheet was mounted; the Export line stays in the bookmark and the part is brought into view), under the Export button on a draft.
+  OLD feedback and support a torn paper panel in the window's corner, opened by the footer, with Close; NEW a page, /feedback,
+  titled "Support", noindex, on the legal pages' ground; the footer's words a link. Its line "Sent with a reference to the
+  settlement you are viewing." is kept letter for letter (on its own page the reader views no settlement: for the owner).
 - CHOICES NOT BUILT: none.
-- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) next: K1 (feedback: a page, its own route).
-  K6, K4, K3, K2 built; K5 dark. (3) Then (4) P1 HELD, (6) G1, the small list
-  (1), (4), (5) of POP-UPS 5, MONEY last (each to the chair first). (4) Browser set-up as POP-UPS 5's.
+- POP-UPS 7 CLOSES AT ITS LINE (written 13:15 UTC on 2026-12-21). NOT BUILT: units (4), (6), the small list, MONEY.
+- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) IS WHOLE. (3) NEXT, UNIT (4) P1 (the
+  measure's table "(4) THE PROFILE"): a page, the way back in the bookmark; HELD: what a reader's page shows must not grow (prove
+  it with the cases that pin it today, say so here); the chair reads it with a second reader. (4) Then (6) G1 as ruled, the small
+  list (1), (4), (5) of POP-UPS 5, MONEY last (each money pop-up's old place, new place and words to the chair as built).
+  (5) No browser case was run for unit (5); set-up as POP-UPS 5's. (6) The push hook lints the WORKING TREE: commit nothing
+  half-edited while it runs.
 
 ## POP-UPS 6 (begun 08:35 UTC on 2026-12-21)
 
