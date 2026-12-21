@@ -41,9 +41,10 @@ export function crimeRuleLines(kindMade, ruled) {
   /** @type {Array<{ op: 'change', thing: { kind: string, name: string }, field: string, cause: string }>} */
   const out = [];
   const cause = 'crime_rule';
-  const was = new Map((kindMade?.powerStructure?.factions || []).map((/** @type {Rec} */ f) => [String(f.faction), f]));
-  for (const f of ruled?.powerStructure?.factions || []) {
-    const g = was.get(String(f.faction));
+  // the rule keeps the roster and its order (it moves shares and rungs, never a row), so the rows pair by place
+  const was = /** @type {Rec[]} */ (kindMade?.powerStructure?.factions || []);
+  for (const [i, f] of (/** @type {Rec[]} */ (ruled?.powerStructure?.factions || [])).entries()) {
+    const g = was[i];
     if (!g) continue;
     for (const field of new Set([...Object.keys(f), ...Object.keys(g)])) {
       if (!same(f[field], g[field])) out.push({ op: 'change', thing: { kind: 'power', name: String(f.faction) }, field, cause });
