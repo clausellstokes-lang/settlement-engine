@@ -60,8 +60,12 @@ message alone.
 4. Not twinned in the one unit more: the other homes of a closed person (a tie's end, a role's holder), which the
    hosted side also cuts. If a reader finds a town where served and page differ: the old measure's method
    (lane/limits-2026-12-21 STATE), rebuilt git-excluded under tests/security, deleted before each push.
-5. NOT BUILT, the chain's second file, by label only: label 11 (THE POWERS' WANTS); the chain's half of (ix) and of
+5. OWED ON UNIT (i), first: the old measure over the 36 towns under every eye, on 226 (not re-run; the four cases
+   cover 6 towns, 3 roads, at rest and 2 eyes); and the 99 related standing files under tests/security by name again
+   (one file's worker exited and the log does not name it; the four heaviest run alone on 226: green).
+6. NOT BUILT, the chain's second file, by label only: label 11 (THE POWERS' WANTS); the chain's half of (ix) and of
    (xii); THE CHRONICLE CUT and the chronicle's looser forms; (a) a shown power's row; (b) the push line on a house.
-6. Open none of them without the second chair's word; each red first, with new cases, a plant each.
-7. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook, never forced.
-8. No pull request. No supabase command. Nothing deployed.
+7. Open none of them without the second chair's word; each red first, with new cases, a plant each.
+8. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook, never forced. No pull
+   request. No supabase command. Nothing deployed.
+9. This seat closed at 07:00 UTC on 2026-12-21 by the first chair's clock.
