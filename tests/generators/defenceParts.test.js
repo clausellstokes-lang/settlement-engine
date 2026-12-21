@@ -192,7 +192,9 @@ describe('defence is the sum of its parts', () => {
     expect(DEFENCE_TUNING.crises.famine.crime, 'famine\'s crime row').toBeGreaterThan(1);
     expect(DEFENCE_TUNING.crises.under_siege.crime, 'the siege\'s crime row').toBeGreaterThan(1);
     expect(Object.hasOwn(DEFENCE_TUNING.crises.wartime, 'crime'), 'wartime has no crime row').toBe(false);
-    expect(attributed, 'anchored: the record shows the crisis\'s share of crime').toBeGreaterThan(0);
+    // RE-AIMED (CRIME 5, step (v), the chair's ruling (B); the owner's words of 06:59 and 07:02 UTC): the crisis table's
+    // `crime` column is kept as data only and is not laid on crime, so the record shows no crisis's share of crime.
+    expect(attributed, 'the record shows no crisis\'s share of crime').toBe(0);
   });
 
   test('THE PROOF OF DERIVED: store, strip the profile, recompute from the record — equal field for field', () => {
