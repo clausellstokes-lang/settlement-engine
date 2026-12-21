@@ -572,7 +572,7 @@ export default function ShareToGallery({
           {Array.from(summary).length} / {SUMMARY_LIMIT}
         </span>
       </Field>
-      <Field label={W.description} hint={W.descriptionNote}>
+      <Field label={W.description}>
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>
       <Field label="Cover image">
