@@ -54,7 +54,7 @@ export function law12K(T, town) {
   }
 
   // ---- 12b · a scene of a trade at full work over houses the crisis marked
-  for (const tab of ['Summary/Overview', 'World/Daily Life']) {
+  for (const tab of ['Summary/Overview', 'World/Daily life']) {
     for (const x of T.sents.filter((y) => y.tab === tab)) {
       if (MARK_LEAD.test(x.s) || QUIET.test(x.s) || !BOOM.test(x.s)) continue;
       for (const [key, houseRe, sceneRe] of TRADES) {

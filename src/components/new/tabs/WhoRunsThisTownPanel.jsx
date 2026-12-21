@@ -57,7 +57,7 @@ export default function WhoRunsThisTownPanel({ settlement }) {
   return (
     <div data-testid="who-runs-this-town" data-layer="dm" style={box}>
       <div style={{ ...LITERARY_TITLE, color: swatch.inkMag, marginBottom: 2 }}>{`Who really runs this ${view.tierNoun}`}</div>
-      <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, marginBottom: 4 }}>For the DM only. Nothing here appears on a player view or a shared page.</div>
+      <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, marginBottom: 4 }}>For the DM only. Never on a player view or a shared page.</div>
 
       {/* COHERENCE-POWERS-5 (N5): the title names as many as it heads (dmPowerLines.js :: rulingHeadOf) */}
       <div data-testid="dm-ruling-head" style={headStyle}>{rulingHeadOf(view.rulingThree.length, view.ruler)}</div>

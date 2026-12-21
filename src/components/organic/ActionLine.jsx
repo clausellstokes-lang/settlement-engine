@@ -28,7 +28,7 @@ import './actionLine.css';
 export const AT_LAUNCH = 'At launch';
 /** The help mark's spoken name: this word and the action's words. */
 export const ABOUT = 'About';
-/** A price leading an explanation ("5 credits", "5 credits · replaces the current prose"): the price is the line's, the rest the mark's. */
+/** A price leading an explanation ("5 credits", "5 credits · replaces the prose"): the price is the line's, the rest the mark's. */
 const PRICE = /^(\d[\d,]*\s+credits?)(?:\s+·\s+(.+))?$/;
 
 /** The words of a node, as text (for a spoken name and to tell a hover title that only repeats the words). */

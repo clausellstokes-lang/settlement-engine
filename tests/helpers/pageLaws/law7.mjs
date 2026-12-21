@@ -6,7 +6,7 @@
 //   { law: 'L7', rule, town, tab, i, line, against: { tab, line }, why }
 import { sentencesOfPage, lineMarked, MARK_LEAD } from './pageC.mjs';
 
-const OWN_FACT_TABS = /^(Summary\/Plot Hooks|World\/Rumours & news|World\/History|Notes\/)/;
+const OWN_FACT_TABS = /^(Summary\/Plot hooks|World\/Rumours & news|World\/History|Notes\/)/;
 const SELF_AWARE = /\b(siege|besieg\w*|famine|hunger|war\b|the army|armies|occupi\w*|before the|used to|no longer|until the\b|cut off|stopped|ration|short of|go short|goes short|shortage)\b/i;
 const inst = (rule, town, x, against, why) => ({ law: 'L7', rule, town, tab: x.tab, i: x.i, line: x.s, against, why });
 
@@ -64,7 +64,7 @@ export function law7(T, town) {
       if (against) { out.push(inst('7c-plenty', town, x, against, `"${m[0]}": plenty or ease, unmarked, where the page says there is want`)); continue; }
     }
     // 7d
-    if (x.tab === 'Summary/Overview' || x.tab === 'World/Daily Life') {
+    if (x.tab === 'Summary/Overview' || x.tab === 'World/Daily life') {
       m = TRAFFIC.exec(x.s);
       if (m && !NEGATED.test(x.s) && !SELF_AWARE.test(x.s)) {
         if (siege) { out.push(inst('7d-traffic', town, x, crisisLine('under_siege'), `"${m[0]}": ordinary traffic in or out of a town the siege lets nobody in or out of`)); continue; }

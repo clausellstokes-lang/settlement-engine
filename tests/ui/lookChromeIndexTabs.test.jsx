@@ -68,7 +68,7 @@ async function mount(face) {
 }
 const lists = (c) => ({
   groups: c.querySelectorAll('[role="tablist"][aria-label="Dossier sections"]'),
-  subs: c.querySelectorAll('[role="tablist"][aria-label="Dossier tabs"]'),
+  subs: c.querySelectorAll('[role="tablist"][aria-label="Dossier pages"]'),
 });
 const labels = (list) => [...list.querySelectorAll('[role="tab"]')].map((t) => t.textContent);
 

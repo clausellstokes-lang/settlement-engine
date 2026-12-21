@@ -99,7 +99,7 @@ export default function InstitutionLink({ name, institution, settlement, childre
         onKeyDown={onKeyDown}
         aria-haspopup="dialog"
         aria-expanded={open}
-        title={`View ${institutionHouseLabelShownIn(inst, settlement) || label} profile`.replace(/'/g, "’")}
+        title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, "’")}
         style={{
           display: 'inline',
           minHeight: 0,

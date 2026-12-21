@@ -52,7 +52,7 @@ describe('the kit\'s tabs (unit K2)', () => {
     const { container } = render(sel());
     const [g, s] = container.querySelectorAll('[role="tablist"]');
     expect(g.getAttribute('aria-label')).toBe('Dossier sections');
-    expect(s.getAttribute('aria-label')).toBe('Dossier tabs');
+    expect(s.getAttribute('aria-label')).toBe('Dossier pages');
     for (const t of container.querySelectorAll('[role="tab"]')) {
       expect(t.tagName).toBe('BUTTON');
       expect(t.getAttribute('type')).toBe('button');
@@ -146,12 +146,12 @@ describe('the kit\'s tabs (unit K2)', () => {
     const was = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function (o) { seen.push([this.id, o]); };
     const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function r() {
-      const [left, right] = this.getAttribute('aria-label') === 'Dossier tabs' ? [0, 300]
+      const [left, right] = this.getAttribute('aria-label') === 'Dossier pages' ? [0, 300]
         : this.id === 'sf-tab-rumors' ? [280, 400] : [0, 0];
       return { left, right, top: 0, bottom: 40, width: right - left, height: 40, x: left, y: 0 };
     });
     const { container, rerender } = render(sel());
-    const row = container.querySelector('[aria-label="Dossier tabs"]');
+    const row = container.querySelector('[aria-label="Dossier pages"]');
     let sideways = 0;
     Object.defineProperty(row, 'scrollLeft', { configurable: true, get: () => sideways, set: (v) => { sideways = v; } });
     rerender(sel({ activeTab: 'rumors' }));

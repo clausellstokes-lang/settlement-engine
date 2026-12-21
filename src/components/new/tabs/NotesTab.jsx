@@ -36,7 +36,7 @@ export const AI_GUIDANCE_MAX = 4000;
 export const DM_NOTES_MAX = 100000;
 export const DM_NOTES_COUNT_FROM = 90000;
 function Count({ used, limit }) {
-  return <p className="lk-notes-count" aria-live="polite">{used}/{limit}</p>;
+  return <p className="lk-notes-count" aria-live="polite">{`${used.toLocaleString('en-GB')} / ${limit.toLocaleString('en-GB')}`}</p>;
 }
 
 export default function NotesTab({ saveId, notes, section }) {
@@ -99,7 +99,7 @@ export default function NotesTab({ saveId, notes, section }) {
     <Surface as="article" className="lk-page lk-notes-page">
       {showDm && (
         <section className="lk-block lk-notes-dm" aria-labelledby="notes-dm">
-          <SectionHead id="notes-dm" headCase="today">DM Notes</SectionHead>
+          <SectionHead id="notes-dm" headCase="today">DM notes</SectionHead>
           <FeintField
             className="lk-notes-field"
             labelledBy="notes-dm"
@@ -115,13 +115,13 @@ export default function NotesTab({ saveId, notes, section }) {
 
       {showAi && (
         <section className="lk-block lk-slate lk-notes-ai" aria-labelledby="notes-ai">
-          <SectionHead id="notes-ai" headCase="today">Campaign Context</SectionHead>
+          <SectionHead id="notes-ai" headCase="today">Campaign context</SectionHead>
           <FeintField
             className="lk-notes-field"
             labelledBy="notes-ai"
             value={aiGuidance}
             onChange={e => setAiGuidance(e.target.value)}
-            placeholder="How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt…"
+            placeholder="How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the party a debt…"
             grow
             maxLength={AI_GUIDANCE_MAX}
           />
@@ -138,7 +138,7 @@ export default function NotesTab({ saveId, notes, section }) {
         {saveId ? (
           <>
             <Verb main onAction={save} busy={saving}>
-              {saving ? 'Saving...' : saved ? 'Saved' : 'Save notes'}
+              {saving ? 'Saving…' : saved ? 'Saved' : 'Save notes'}
             </Verb>
             {error && <p role="alert" className="lk-notes-error">{error}</p>}
           </>

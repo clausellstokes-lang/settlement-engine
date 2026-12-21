@@ -92,7 +92,7 @@ export function law4n({ record, tabs, town }) {
      inst('4n-clay', town, h.tab, h.line, { record: 'institutions', line: 'no potter, brickmaker, tile-works or kiln for clay' }, 'names fired clay; no house fires clay'));
   }
   // patron: the hook's person (the line above it) against their own house card
-  const hooks = tabs['Summary/Plot Hooks'] || [];
+  const hooks = tabs['Summary/Plot hooks'] || [];
   const unnamed = new Set();
   for (const [tab, ls] of Object.entries(tabs)) ls.forEach((l, i) => {
     if (!NOT_NAMED.test(l)) return;
@@ -102,7 +102,7 @@ export function law4n({ record, tabs, town }) {
     if (!PATRON.test(l)) return;
     const who = (hooks[i - 1] || '').trim();
     const card = [...unnamed].find((c) => who && c.endsWith(who));
-    if (card) out.push(inst('4n-patron', town, 'Summary/Plot Hooks', l, { tab: 'Systems/Institutions', line: `Nobody named them to it · Connection: ${card}` }, `the hook gives ${who} a post owed to a patron; their house card says nobody named them`));
+    if (card) out.push(inst('4n-patron', town, 'Summary/Plot hooks', l, { tab: 'Systems/Institutions', line: `Nobody named them to it · Connection: ${card}` }, `the hook gives ${who} a post owed to a patron; their house card says nobody named them`));
   });
   // founding
   const origin = L.find((h) => /^Origin: · /.test(h.line));

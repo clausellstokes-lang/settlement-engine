@@ -84,7 +84,7 @@ describe('Versions in the kit\'s devices, in each of its states', () => {
     expectKitPage(container);
     expect(container.querySelector('p.lk-versions-line')?.textContent).toBe('Save this settlement to start taking snapshots of it.');
     expect([...container.querySelectorAll('p.lk-versions-line')].map((p) => p.textContent))
-      .toContain('No history yet. Save or canonize to start the timeline.');
+      .toContain('No history yet. A snapshot starts the timeline.');
   });
 
   it('the flag off: the one line on a kit page', () => {

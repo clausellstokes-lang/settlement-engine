@@ -431,7 +431,7 @@ afterEach(cleanup);
  */
 async function walkEveryView(container) {
   const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
-  const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+  const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
   await waitFor(() => expect(groupTabs().length).toBeGreaterThan(0));
 
   /** @type {{view: string, size: number, floor: number, kind: string, text: string}[]} */
@@ -683,7 +683,7 @@ const DESKTOP_BASELINE = Object.freeze({
 // ── RE-MEASURED 2026-11-10 (STYLE-2-MERGE-4, point 24; SW-8 RENAME-POWERS C9-6 d12e20112, the power generators):
 // Plot Hooks 88 -> 89 on both arms. Red on SW-8's own tip b951ce7da and unkeyed there; bisected over the lane: green at
 // c85fd3f85, red at d12e20112 (the conflict hooks reworded). No token moved; sub12 0.
-  "Summary/Plot Hooks":  { measured: 89, sub14: 89 },
+  "Summary/Plot hooks":  { measured: 89, sub14: 89 },
   "Systems/Services":    { measured: 107, sub14: 107 }, // 103 -> 107 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each
   "Systems/Institutions": { measured: 72, sub14: 72 }, // T1-14, measured 2026-10-30 by this walk; 62 → 71 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine face rows each gain the "Connection:" label, a line of its own
   // 47 -> 40 (2026-10-30, UX consolidation U1, RULINGS-T2 T2-1..T2-8): no desktop token moved; the page lost
@@ -750,7 +750,7 @@ const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, the chair's ruling R24o (1)): measured/sub14 9 -> 8. The cause is R24h (A2's
   // fca95c197, "no food grievance where the page prints the place fed"; green at its parent, red at it, by run): one line, a
   // false food grievance on this fed city (the commoner-resentments slot), is no longer printed. No token moved; no other view moved.
-  "World/Daily Life":    { measured: 8, sub14: 8 },
+  "World/Daily life":    { measured: 8, sub14: 8 },
   "World/Rumours & news": { measured: 1, sub14: 1 }, // X-7a launch teaser (BUILD-T1 registers it always)
   "World/War":           { measured: 1, sub14: 1 }, // X-7a launch teaser, same
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions measured/sub14 5 -> 7. CAUSE: the founding traditions key on the
@@ -895,7 +895,7 @@ const MOBILE_BASELINE = Object.freeze({
   "Summary/Foundations": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // 37 -> 38 and Relationships 57 -> 58 (2026-10-31, the G2 + W2-LINKS composition at the merge): one conflict
   // line more (X-26a); both sub-floor counts stay where they were.
-  "Summary/Plot Hooks":  { prose: 88, chrome: 1, sub14: 1, sub12: 0 },
+  "Summary/Plot hooks":  { prose: 88, chrome: 1, sub14: 1, sub12: 0 },
   "Systems/Services":    { prose: 106, chrome: 1, sub14: 0, sub12: 0 }, // 102 -> 106 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each; both clear the floor
   "Systems/Institutions": { prose: 71, chrome: 1, sub14: 0, sub12: 0 }, // 61 → 70 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine "Connection:" labels, each at the prose floor
   // prose 39 -> 33 (2026-10-30, UX consolidation U1): the duplicate blocks left the page; no floor moved.
@@ -943,7 +943,7 @@ const MOBILE_BASELINE = Object.freeze({
   // sub12 0; the fixture's owner read carries no owner-only line, so its mark adds no chrome row).
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, R24o (1)): prose 9 -> 8. The cause is R24h (fca95c197): the false food grievance
   // leaves the commoner-resentments slot; sub14 0 and sub12 0 hold; no other view moved.
-  "World/Daily Life":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Daily life":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
   "World/Rumours & news": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   "World/War":           { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions prose 5 -> 7, sub14 and sub12 still 0. CAUSE: as DESKTOP_BASELINE's.

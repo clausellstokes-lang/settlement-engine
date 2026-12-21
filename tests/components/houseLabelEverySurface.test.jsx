@@ -157,7 +157,7 @@ describe('ruling (a): no house prints with the catalogue\'s machinery, on any re
       mocks.store = storeFor(town);
       const { container } = render(<OutputContainer settlement={town} />);
       const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
-      const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+      const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
       await waitFor(() => expect(groupTabs().length).toBeGreaterThan(0));
       let views = 0;
       for (let g = 0; g < groupTabs().length; g++) {

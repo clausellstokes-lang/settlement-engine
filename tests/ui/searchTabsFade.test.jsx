@@ -104,7 +104,7 @@ const away = (container) => {
 const rowsPresent = (container) => {
   const el = strip(container);
   expect(el.querySelector('[role="tablist"][aria-label="Dossier sections"]')).not.toBeNull();
-  expect(el.querySelector('[role="tablist"][aria-label="Dossier tabs"]')).not.toBeNull();
+  expect(el.querySelector('[role="tablist"][aria-label="Dossier pages"]')).not.toBeNull();
   expect(getComputedStyle(el).visibility).not.toBe('hidden'); // anchored: both rows found on the lines above
   expect(el.matches(FADE)).toBe(false);
 };

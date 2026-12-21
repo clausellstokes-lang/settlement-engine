@@ -46,7 +46,7 @@ async function settled(container) {
 async function walked(container) {
   const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·');
   const groups = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
-  const subs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+  const subs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
   await waitFor(() => expect(groups().length).toBeGreaterThan(0), { timeout: 20000 });
   const out = [];
   for (let g = 0; g < groups().length; g++) {

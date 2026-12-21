@@ -101,7 +101,7 @@ describe('the bookmark\'s two switches', () => {
     const words = (acts) => acts.map((a) => a.words ?? a.id);
     for (const open of [false, true]) {
       BL.fullEditor = open;
-      expect(words(editModeActs(v(), []))[0], `"Stop Editing" first, switch ${open}`).toBe('Stop Editing');
+      expect(words(editModeActs(v(), []))[0], `"Stop Editing" first, switch ${open}`).toBe('Stop editing');
       const locked = words(editModeActs(v({ canEdit: false }), []));
       expect(locked.includes('Full editor'), `may not edit, switch ${open}`).toBe(open);
       expect(locked.filter((w) => w !== 'Full editor'), 'nothing else moves').toEqual(['edit-phase', 'Export dossier']);

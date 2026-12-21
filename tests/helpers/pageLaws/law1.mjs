@@ -210,7 +210,7 @@ export function law1c({ record, tabs, town }) {
 export function law1d({ record, tabs, town }) {
   const out = [];
   const stab = String(record?.powerStructure?.stability || '');
-  const where = (h) => (h.tab === 'World/Daily Life' ? '' : '/elsewhere');
+  const where = (h) => (h.tab === 'World/Daily life' ? '' : '/elsewhere');
   if (STABILITY_POOR.test(stab)) for (const h of hitsOf(tabs, PROSPERITY_UP)) out.push(inst('1d-up/underfunded' + where(h), town, h, { tab: 'Systems/Power', line: `Stability ${stab}` }, 'the prosperity sentence says the town has money; the stability word says it is underfunded'));
   if (STABILITY_RICH.test(stab)) for (const h of hitsOf(tabs, PROSPERITY_DOWN)) out.push(inst('1d-down/prosperous' + where(h), town, h, { tab: 'Systems/Power', line: `Stability ${stab}` }, 'the prosperity sentence says the town is poor; the stability word says it is prosperous'));
   return out;

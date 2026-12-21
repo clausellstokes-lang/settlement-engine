@@ -48,7 +48,7 @@ function recordTabs(s) {
     return list.length ? [`${i.name} · ${i.category}`, `Backs · ${list.map((b) => b.faction).join(' · ')}`] : [];
   });
   const hooks = collectPlotHooks(s).map((h) => String(h?.text || ''));
-  return { 'Systems/Power': power, 'Systems/Institutions': houses, 'Summary/Plot Hooks': hooks };
+  return { 'Systems/Power': power, 'Systems/Institutions': houses, 'Summary/Plot hooks': hooks };
 }
 /** every variant of a generated state leaf (computed at test time, never a literal) @param {unknown} o @returns {any[]} */
 const variantsOf = (o) => (Array.isArray(o) ? o.flatMap(variantsOf) : o && typeof o === 'object'
@@ -132,7 +132,7 @@ describe('BAR6-POWERS · 10f, 10h and 6d-members (detectors: law10f, law10h over
     const tabs = {
       'Systems/Power': [council.desc, traders.desc, nobles.desc],
       'Systems/Institutions': ['Guild consortium · Government', 'Backs · Craft Guilds · High Theocratic Council'],
-      'Summary/Plot Hooks': ['Military/Guard has posted guards on what it says is its own.'],
+      'Summary/Plot hooks': ['Military/Guard has posted guards on what it says is its own.'],
     };
     const found = new Set([...law10f({ record, tabs, town: 'control' }), ...law10h({ record, tabs, town: 'control' })].map((x) => x.rule));
     for (const rule of RULES) expect(found, rule).toContain(rule);

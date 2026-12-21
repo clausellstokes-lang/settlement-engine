@@ -169,13 +169,13 @@ const TABS = [
   { id: 'substrate',  label: 'Foundations' },
   { id: 'magic',      label: 'Magic' },
   { id: 'history',    label: 'History' },
-  { id: 'daily_life', label: 'Daily Life' },
+  { id: 'daily_life', label: 'Daily life' },
   // THE TRADITIONS wave (T-1) — the founding-traditions register (World group,
   // beside Daily Life).
   { id: 'traditions', label: 'Traditions' },
   { id: 'npcs',       label: 'NPCs' },
-  { id: 'dm_notes',   label: 'DM Notes' },
-  { id: 'ai_notes',   label: 'AI Notes' },
+  { id: 'dm_notes',   label: 'DM notes' },
+  { id: 'ai_notes',   label: 'AI notes' },
   { id: 'chronicle',  label: 'Chronicle' },
 ];
 
@@ -570,7 +570,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', tone: CRISIS_TONE }] : []),
     // Plot Hooks — a Summary sub-tab (spec §8); shown only when the settlement
     // actually surfaces structural hooks.
-    ...(hasPlotHooks ? [{ id:'plot_hooks', label:'Plot Hooks' }] : []),
+    ...(hasPlotHooks ? [{ id:'plot_hooks', label:'Plot hooks' }] : []),
     // §805: WAR and FAITH (World). Presence gates above.
     // X-7a (the owner, 2026-10-30): WAR is always registered; with no live war picture the
     // tab itself shows its launch teaser (BUILD-T3, WarTab :: warTabHasContent). X-7c
@@ -1003,7 +1003,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               // Lightweight skeleton matching a tab's rough shape (a heading bar
               // + a few content bars) so a slow first-paint of a heavy lazy tab
               // reads as structured content arriving, not a stall. (B2.)
-              <div aria-busy="true" aria-label="Loading section" style={{ padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+              <div aria-busy="true" aria-label={`Loading ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
                 <div style={{ height: 18, width: '40%', background: swatch['#E8DCC8'] }} />
                 <div style={{ height: 10, width: '90%', background: swatch['#EDE3CC'] }} />
                 <div style={{ height: 10, width: '75%', background: swatch['#EDE3CC'] }} />

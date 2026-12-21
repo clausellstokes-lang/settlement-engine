@@ -21,11 +21,11 @@ import { formatDate } from '../../src/components/gallery/galleryUtils.js';
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
 const TOWN = { name: 'Erdenkul', tier: 'village', population: 633, config: { tradeRouteAccess: 'river', monsterThreat: 'plagued' } };
 const STRESS = { type: 'famine', label: 'Famine' };
-const DAY = 'Dec 6, 2026';
+const DAY = '6 Dec 2026'; // RE-AIMED (WORDS 2, group A row 20): the day, short month, year
 // the maker's own saved page, as SettlementDossierHero hands the bar through OutputContainer
 const MAKER = { settlement: TOWN, stressObj: STRESS, readOnly: true, saveId: 'save-1', stage: 'saved', onBack: () => {},
   narrated: false, editedCount: 2, chip: <span data-chip="" title="In draft: changes are authorial, no timeline yet.">Saved</span>, updated: DAY };
-const NOT_IN_THE_ROW = ['Village', 'population 633', 'River', 'River route', 'Raw'];
+const NOT_IN_THE_ROW = ['Village', 'population 633', 'River', 'River route', 'Simulated'];
 const leaves = (c) => [...c.querySelectorAll('.lk-db *')].filter((e) => e.children.length === 0).map((e) => e.textContent.trim()).filter(Boolean);
 
 afterEach(() => cleanup());
@@ -36,7 +36,7 @@ describe('THE ONE ROW on the maker\'s own page', () => {
     const words = leaves(container);
     // positive controls: the name, the threat's and the stress's words, the chip and the count are printed
     expect(container.querySelector('.lk-db__name').textContent).toBe('Erdenkul');
-    expect(words).toEqual(expect.arrayContaining(['Plagued', 'Famine', 'Saved', 'Edited · 2']));
+    expect(words).toEqual(expect.arrayContaining(['Plagued', 'Famine', 'Saved', '2 hand edits']));
     for (const w of NOT_IN_THE_ROW) expect(words, w).not.toContain(w);
     expect(container.textContent).not.toMatch(/population|Raw|\b633\b/);
     expect(container.querySelector('.lk-db__tier')).toBeNull();
@@ -51,7 +51,7 @@ describe('THE ONE ROW on the maker\'s own page', () => {
     const { container } = render(<DossierBar {...MAKER} narrated />);
     const n = [...container.querySelectorAll('span')].filter((e) => e.textContent === 'Narrated');
     expect(n).toHaveLength(1);
-    expect(n[0].getAttribute('title')).toBe('Narrative added');
+    expect(n[0].getAttribute('title')).toBeNull(); // RE-AIMED (WORDS 2, group A row 9): the hover note is cut
   });
 
   test('"Last updated" and the day at the right end, in the visitor\'s end\'s letters, once', () => {

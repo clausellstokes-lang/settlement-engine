@@ -322,7 +322,7 @@ function VersionsTimeline({ save }) {
 
       {entries.length === 0 ? (
         <p className="lk-versions-line">
-          No history yet. Save or canonize to start the timeline.
+          No history yet. A snapshot starts the timeline.
         </p>
       ) : (
         <div className="lk-versions-moments">
