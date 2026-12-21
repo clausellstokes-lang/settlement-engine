@@ -170,14 +170,22 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs, noShare = 
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
         <PowersQuill />{/* TOWN SECOND 7, unit 6: the one quill, on the maker's own page wider than a phone */}
-        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i }) => (
-          <PowerRow key={i} settlement={settlement} row={row} i={i} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
+        {rosterRowsOf(roster, settlement, noShare).map(({ row, at: i }, n, rows) => (
+          <PowerRow key={i} settlement={settlement} row={row} i={i} shownAbove={rows.slice(0, n).flatMap((above) => rowSentencesOf(settlement, above.row))} reader={reader} audience={audience} rowRef={(el) => { rowRefs.current[i] = el; }} noShare={noShare} onJump={jumpToPower} />
         ))}
       </SectionFold>
     </div>
   );
 }
 
+/** What a roster row prints beneath its line: the power's description and its crisis note, as this record prints them. */
+const rowWordsOf = (settlement, f) => [powerDescShownOf(settlement, f, f.desc), crisisNoteFor(settlement, f)];
+/**
+ * X-50 (BOILERPLATE ONCE) with every row open (NO FOLDS F10): the sentences a row's description and crisis note print, so that a
+ * sentence two powers share has one home on the tab, under the first of them. The old roster kept it by opening one row at a time.
+ */
+const rowSentencesOf = (settlement, row) => (isNameOnlyCard('faction', row.faction) ? [] : rowWordsOf(settlement, row.faction || {})
+  .flatMap((words) => String(words || '').split(/(?<=[.!?])\s+/)).map((words) => words.trim()).filter(Boolean));
 /** The roster's rows as the page lists them: shown in the page's order, or, where no power carries a share for the reader, as they stand. */
 export const rosterRowsOf = (roster, settlement, noShare) => (noShare ? roster.map((row, at) => ({ row, at })) : rosterShownOf(roster, settlement));
 /** P (EDIT TABS 4): no power of the readers' roster carries a share. */
@@ -188,13 +196,15 @@ const jumpToPower = (name) => {
   el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
 };
 
+const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
+
 /**
  * PowerStrata :: ONE ROW OF THE POWERS, lifted whole out of `TheFactions`'s map (SEARCH 3, the chair's ruling (SP) of 04:11
  * UTC on 2026-12-20: no result wears a box, so the dossier's search draws a found power by this row). It is handed what the
  * inline row read: the row and its place (`rosterRowsOf`), its place's ref in the roster's focus refs, the jump verb's action, the share rule
  * (`noShare`), the reader and the audience; it reads Edit mode from the kit as the roster did.
  */
-export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump }) {
+export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare = false, onJump, shownAbove = NOTHING_SHOWN }) { // `shownAbove`: the sentences the rows above print; the search hands none
   // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
   // floats it at the right of the first line), out of it last; no quill on a power (rule (m): its name stands everywhere; its description
   // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out),
@@ -206,8 +216,8 @@ export function PowerRow({ settlement, row, i, reader, audience, rowRef, noShare
   const memberCount = members.length;
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
-  const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), []);
-  const desc = powerDescShownOf(settlement, f, f.desc); const expandable = !!(desc || crisisNote);
+  const [desc, crisisNote] = rowWordsOf(settlement, f).map((words) => withoutShownSentences(words, shownAbove));
+  const expandable = !!(desc || crisisNote);
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
   const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
