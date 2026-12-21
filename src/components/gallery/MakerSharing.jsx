@@ -265,6 +265,15 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           gallery_description: patch.gallery_description ?? null, gallery_image_url: patch.gallery_image_url ?? null,
         });
       } catch { /* non-fatal */ }
+      // R5: the press to the private way saves first with no rumour stamped (lib/saves.js reads `privateLink`), then moves the
+      // row; a refused save refuses the press, and the page says its shared page is out of date (its existing words)
+      if (choice === 'private' && way !== 'private' && settlement && liftedRumorIdsOf(overrides).size) {
+        try { await savesService.update(saveId, { settlement, privateLink: true }); } catch (e) {
+          if (way === 'none') setError(shareErrorWords(e, SHARE_SETTINGS.shareFailed));
+          else if (live.current) { setAnswer(false); setFromBefore(false); }
+          return;
+        }
+      }
       if (choice === 'public' && way !== 'public') {
         const slug = await publishSettlement(saveId);
         try { updateSavedSettlement?.(saveId, { is_public: true, public_slug: slug, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
