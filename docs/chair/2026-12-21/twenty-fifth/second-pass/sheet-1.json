@@ -1,0 +1,1463 @@
+[
+ {
+  "n": 1,
+  "id": "U01-r001",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The home page",
+  "where": "the Realm: the line over the Chronicle\u2019s events, right-hand card",
+  "old": "Meanwhile, the neighbours.",
+  "new": "The same weeks, across the region.",
+  "why": "Two of the three events under it are Cnocby\u2019s own, and both already stand on the card above; only one belongs to a neighbour.",
+  "files": [
+   "src/copy/landing.js:214",
+   "src/components/home/LandingArtifacts.jsx:501"
+  ],
+  "held": ""
+ },
+ {
+  "n": 2,
+  "id": "U01-r002",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The home page",
+  "where": "the Gallery: the section\u2019s heading, in both of its states: over published settlements, and over the site\u2019s own three samples, which stand there while fewer than three are published",
+  "old": "Settlements others have forged.",
+  "new": "Settlements already forged.",
+  "why": "Until three settlements are published the cards under it are the site\u2019s own samples, which nobody else forged. The new heading is true over either, so it never changes while the page loads.",
+  "files": [
+   "src/copy/landing.js:254"
+  ],
+  "held": ""
+ },
+ {
+  "n": 3,
+  "id": "U01-r003",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The home page",
+  "where": "the Gallery: the line under the heading, over published settlements",
+  "old": "Copy any of them into your Library with Cartographer.",
+  "new": "With Cartographer, import into your Library a settlement whose maker allows it.",
+  "why": "A settlement can be imported only where its maker allows it, so \u201cany of them\u201d is untrue; and the act is called \u201cImport\u201d everywhere else.",
+  "files": [
+   "src/copy/landing.js:257"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 4,
+  "id": "U01-r004",
+  "type": "consistency",
+  "kind": "spoken name",
+  "page": "The home page",
+  "where": "Sample settlements: the spoken name of each sample\u2019s picture (Cnocby, Mossgate, Black Crag)",
+  "old": "A village of the kind Cnocby is",
+  "new": "A village like Cnocby",
+  "why": "Forge and the Library already say it the short way for the same three pictures.",
+  "files": [
+   "src/components/generate/FoundingWorlds.jsx:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 5,
+  "id": "U01-r007",
+  "type": "word",
+  "kind": "label",
+  "page": "The home page",
+  "where": "the Realm: the small tag beside \u201cWeek 3\u201d in the Chronicle",
+  "old": "stressor",
+  "new": "war",
+  "why": "The tags beside it are plain words, \u201cfaith\u201d and \u201ccrime\u201d; the event is \u201cCnocby is mustering its levies and doubling its watch.\u201d Where the sample is made, a siege takes \u201cwar\u201d too, a raid \u201craid\u201d and a betrayal \u201cbetrayal\u201d, so the tag stays true if the sample changes.",
+  "files": [
+   "scripts/generate-landing-fixture.mjs:408",
+   "scripts/generate-landing-fixture.mjs:409",
+   "scripts/generate-landing-fixture.mjs:410",
+   "scripts/generate-landing-fixture.mjs:411",
+   "scripts/generate-landing-fixture.mjs:412",
+   "scripts/generate-landing-fixture.mjs:439",
+   "src/components/home/landingFixture.js:186"
+  ],
+  "held": ""
+ },
+ {
+  "n": 6,
+  "id": "U01-r008",
+  "type": "word",
+  "kind": "prose",
+  "page": "The home page",
+  "where": "the narration: the narrated half, beside \u201cAs forged\u201d",
+  "old": "The road made Cnocby by a coin\u2019s width, three chances of it against two of nothing, and the mountain stands are being cleared faster than they grow back. The village keeps a smith on four chances in a hundred, more than doubled by the mountain and by what lies near it.",
+  "new": "The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps one smith, for the mountain favours the craft.",
+  "why": "This is the page\u2019s one example of a village \u201ctold for the table\u201d, and it reads the odds aloud. The new lines tell the same three facts that stand beside it.",
+  "files": [
+   "scripts/generate-landing-fixture.mjs:384",
+   "src/components/home/landingFixture.js:114"
+  ],
+  "held": ""
+ },
+ {
+  "n": 7,
+  "id": "U01-c001",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The home page",
+  "where": "Home, The Realm: the section\u2019s heading and the line under it",
+  "old": "Make it canon. Then let the world happen to it. / A canon settlement keeps a chronicle. Advance time and it answers.",
+  "new": "Then let the world happen to it. / It keeps a chronicle. Advance time and it answers.",
+  "why": "The site no longer has a control that makes a settlement canon, and the home page still tells every visitor to do it. After \u201cThe same village, told for the table.\u201d the rest of the line reads on by itself.",
+  "files": [
+   "src/copy/landing.js:185",
+   "src/copy/landing.js:186"
+  ],
+  "held": ""
+ },
+ {
+  "n": 8,
+  "id": "U01-r005",
+  "type": "look",
+  "kind": "prose",
+  "page": "The home page",
+  "where": "the Realm: the small gold capitals over the first card",
+  "old": "The first 12 weeks, in gold spaced capitals, contrast 4.3 on the paper",
+  "new": "The same words in the secondary ink that the page\u2019s other small labels have, at a contrast of 4.5 or more",
+  "why": "The gold is a little too faint to read on the paper, and it is the only small label on the page in that colour.",
+  "files": [
+   "src/components/home/LandingArtifacts.jsx:387"
+  ],
+  "held": ""
+ },
+ {
+  "n": 9,
+  "id": "U01-r006",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Forge",
+  "where": "and the Library, Sample settlements: the line beside each sample\u2019s name",
+  "old": "Village, Mountain",
+  "new": "Village \u00b7 Mountain",
+  "why": "The home page draws the same three samples with a dot, as the Gallery and a settlement\u2019s own page part their facts; only Forge and the Library use a comma.",
+  "files": [
+   "src/components/generate/FoundingWorldsCards.jsx:63",
+   "src/components/settlements/SampleCard.jsx:53"
+  ],
+  "held": ""
+ },
+ {
+  "n": 10,
+  "id": "U01-r011",
+  "type": "look",
+  "kind": "action",
+  "page": "Forge",
+  "where": "for a person signed in who returns after a day: the card that holds \u201cClose\u201d and \u201cOpen {name}\u201d",
+  "old": "A box with a border, rounded corners and a shaded ground",
+  "new": "The same two controls standing on the paper, with no border, corners or ground",
+  "why": "No boxed cards stand anywhere else on the site.",
+  "files": [
+   "src/components/home/WelcomeBackCard.jsx:55",
+   "src/components/HomeHero.jsx:329"
+  ],
+  "held": ""
+ },
+ {
+  "n": 11,
+  "id": "U01-r009",
+  "type": "fault",
+  "kind": "heading",
+  "page": "Search results, tabs and shared links",
+  "where": "A shared link to the site: the title on the card a chat or a feed draws from the bare address",
+  "old": "SettlementForge \u2014 Forge a settlement worth running a campaign in.",
+  "new": "SettlementForge: living settlements for game masters",
+  "why": "The home page gave up that line long ago; the card of a shared link still prints it, with a long dash.",
+  "files": [
+   "index.html:81",
+   "index.html:89"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 12,
+  "id": "U25-r009",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A shared link: the refund policy: the description",
+  "old": "The SettlementForge refund policy: refunds of credits for a failed forge, how to cancel a plan, and what a PDF purchase includes.",
+  "new": "The SettlementForge refund policy: credits returned when a task fails, how to cancel a plan, and what a PDF purchase includes.",
+  "why": "Forging never costs credits, so a failed forge returns none; it is a failed task that does.",
+  "files": [
+   "src/lib/seo.js:100"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 13,
+  "id": "U25-r004",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result and a shared link: the home page, Forge, and any page with no description of its own: the description: the one word \u201cfactions\u201d, in four sentences",
+  "old": "Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.",
+  "new": "Forge a settlement for your tabletop RPG: its economy, powers, people and history. Free, no account needed.",
+  "why": "The site calls them powers wherever it speaks of them, the home page itself among them, and this is the first line a stranger reads about it.",
+  "files": [
+   "src/lib/seo.js:74",
+   "src/lib/seo.js:75",
+   "src/lib/seo.js:33",
+   "index.html:79",
+   "index.html:82",
+   "index.html:90"
+  ],
+  "held": ""
+ },
+ {
+  "n": 14,
+  "id": "U25-r008",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result and a shared link: the First Hundred: the description",
+  "old": "The First Hundred: a roll of thanks to the first hundred members of SettlementForge.",
+  "new": "The First Hundred: a roll of thanks to the first hundred people to sign in to SettlementForge.",
+  "why": "The page itself says how a place is won; the result can say it in the same words.",
+  "files": [
+   "src/lib/seo.js:109"
+  ],
+  "held": ""
+ },
+ {
+  "n": 15,
+  "id": "U25-r010",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Search results, tabs and shared links",
+  "where": "The Compendium, every section and every entry: the browser tab and the title of the search result",
+  "old": "Economy: SettlementForge Compendium",
+  "new": "Economy \u00b7 Compendium \u00b7 SettlementForge",
+  "why": "Every other page\u2019s tab ends with the site\u2019s name, and the Compendium\u2019s own front page reads \u201cCompendium \u00b7 SettlementForge\u201d; its inner pages alone turn the name round.",
+  "files": [
+   "src/lib/seoCompendium.js:57",
+   "src/lib/seoCompendium.js:122",
+   "src/lib/seoCompendium.js:124",
+   "src/lib/seoCompendium.js:126",
+   "src/lib/seoCompendium.js:128",
+   "src/lib/seoCompendium.js:130",
+   "src/lib/seoCompendium.js:132",
+   "src/lib/seoCompendium.js:134",
+   "src/lib/seoCompendium.js:136",
+   "src/lib/seoCompendium.js:138",
+   "src/lib/seoCompendium.js:140",
+   "src/lib/seoCompendium.js:142",
+   "src/lib/seoCompendium.js:144",
+   "src/components/CompendiumPanel.jsx:155"
+  ],
+  "held": ""
+ },
+ {
+  "n": 16,
+  "id": "U25-r011",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: one entry of the Compendium: the description",
+  "old": "Merchant Republic (Powers) in the SettlementForge Compendium. Each entry is read from the lists SettlementForge itself uses, so it always matches what SettlementForge does.",
+  "new": "Merchant Republic (Powers) in the SettlementForge Compendium, read from the same lists every settlement is forged from.",
+  "why": "The old line names the site three times and says one thing twice.",
+  "files": [
+   "src/lib/seoCompendium.js:52",
+   "src/lib/seoCompendium.js:53",
+   "src/lib/seoCompendium.js:54"
+  ],
+  "held": ""
+ },
+ {
+  "n": 17,
+  "id": "U25-r012",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium, Economy: the description",
+  "old": "Prosperity, priority bands, supply chains, food, and trade: how a settlement's economy works.",
+  "new": "How a settlement\u2019s economy works: its prosperity, food, trade, and supply chains.",
+  "why": "It says first what the page is about, and drops \u201cpriority bands\u201d, which a stranger cannot read.",
+  "files": [
+   "src/lib/seoCompendium.js:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 18,
+  "id": "U25-r013",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium, Powers: the description",
+  "old": "Every archetype a settlement's powers can take, such as Merchant Republic and Mage Theocracy, what brings each about, and how power changes hands.",
+  "new": "Every shape power can take in a settlement, such as Merchant Republic and Mage Theocracy, what brings each about, and how power changes hands.",
+  "why": "\u201cArchetype\u201d is the page\u2019s inside word. The list also holds a mining colony and a town beset by beasts, which are no kind of rule, so \u201cshape\u201d covers what \u201ckind of rule\u201d would not.",
+  "files": [
+   "src/lib/seoCompendium.js:127"
+  ],
+  "held": ""
+ },
+ {
+  "n": 19,
+  "id": "U25-r014",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium, Magic and religion: the description",
+  "old": "How magic and religion shape a settlement: the deity axes, magic's level and legality, heresy, theocracy, and cultures.",
+  "new": "How magic and religion shape a settlement: its gods, how much magic there is and whether it is lawful, heresy, theocracy, and culture.",
+  "why": "\u201cThe deity axes\u201d means nothing to anyone who has not read the page.",
+  "files": [
+   "src/lib/seoCompendium.js:129"
+  ],
+  "held": ""
+ },
+ {
+  "n": 20,
+  "id": "U25-r015",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium, Living world: the description",
+  "old": "The systems that run a campaign's region over the years: its measures, pressures, endgame systems, and presets. Each is off until a campaign's preset switches it on.",
+  "new": "What moves a campaign\u2019s region over the years, from its pressures to its endgame. Under development.",
+  "why": "The old line lists the page\u2019s headings and tells a stranger to switch on what cannot be switched on yet. The page itself carries the mark, so the result carries it too.",
+  "files": [
+   "src/lib/seoCompendium.js:131"
+  ],
+  "held": ""
+ },
+ {
+  "n": 21,
+  "id": "U25-r018",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium, Institutions: the description",
+  "old": "Every institution a settlement can hold, what selects it, what it brings, and how it ties to the others.",
+  "new": "Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.",
+  "why": "\u201cWhat selects it\u201d is the simulator\u2019s own way of speaking.",
+  "files": [
+   "src/lib/seoCompendium.js:137"
+  ],
+  "held": ""
+ },
+ {
+  "n": 22,
+  "id": "U25-r020",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium, Calamity: the description",
+  "old": "The Great Calamity, its kinds by terrain, and its severity bands. A flood and a fire differ in the telling, not the effects.",
+  "new": "The Great Calamity: its kinds by terrain, and how severe it can be. A flood and a fire differ in the telling, not the effects.",
+  "why": "\u201cSeverity bands\u201d is a table\u2019s heading, not a thing a reader looks for.",
+  "files": [
+   "src/lib/seoCompendium.js:141"
+  ],
+  "held": ""
+ },
+ {
+  "n": 23,
+  "id": "U25-r024",
+  "type": "word",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result and a shared link: a shared settlement: the description",
+  "old": "{name}, a town, on riverside terrain, with about 2,431 people. A living settlement generated and shared on SettlementForge.",
+  "new": "{name}, a town of 2,431 people. Forged and shared on SettlementForge.",
+  "why": "The figure is exact, so \u201cabout\u201d is untrue; a settlement here is forged, not generated; and the picture beside this line already names the terrain. These are the same words the Gallery\u2019s and the Sharing page\u2019s rows give. With only a name to go on: \u201c{name}, a settlement forged and shared on SettlementForge.\u201d With none: \u201cA settlement forged and shared on SettlementForge.\u201d",
+  "files": [
+   "src/lib/seoDossier.js:55",
+   "src/lib/seoDossier.js:56",
+   "src/lib/seoDossier.js:57",
+   "src/lib/seoDossier.js:60",
+   "src/lib/seoDossier.js:61",
+   "api/_galleryMeta.js:118",
+   "api/_galleryMeta.js:137",
+   "api/_galleryMeta.js:138",
+   "api/_galleryMeta.js:141",
+   "api/_galleryMeta.js:144",
+   "api/_galleryMeta.js:145"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 24,
+  "id": "U25-c014",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Search results, tabs and shared links",
+  "where": "A search result: the Compendium\u2019s front page, and its Stress and stability: the two descriptions; and the title of the second, \u201cStress and stability\u201d, which takes the new name of its section",
+  "old": "Famine, siege, plague, and every other stress, how they compound, and how to read a settlement's stability.",
+  "new": "Famine, siege, plague, and every other crisis, how they compound, and how to read a settlement\u2019s stability.",
+  "why": "The word is \u201ccrisis\u201d on every page now, never \u201cstress\u201d. The front page\u2019s \u201cfaiths, stresses and calamities\u201d becomes \u201cfaiths, crises and calamities\u201d.",
+  "files": [
+   "src/lib/seoCompendium.js:133",
+   "src/lib/seoCompendium.js:132",
+   "src/lib/seo.js:79"
+  ],
+  "held": ""
+ },
+ {
+  "n": 25,
+  "id": "U24-r001",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: in place of the roll, when it does not load",
+  "old": "The roll did not load.",
+  "new": "The roll did not load. Reload the page.",
+  "why": "The line says what went wrong and leaves the reader with nothing to do.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:100"
+  ],
+  "held": ""
+ },
+ {
+  "n": 26,
+  "id": "U24-r008",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall, for a founder signed in: the whole section: its heading, its line and its button",
+  "old": "Request a chair",
+  "new": null,
+  "why": "A founder already holds a chair, and the page still asks them to request one.",
+  "files": [
+   "src/components/founders/FoundersHallPage.jsx:137",
+   "src/components/founders/FoundersHallPage.jsx:138"
+  ],
+  "held": ""
+ },
+ {
+  "n": 27,
+  "id": "U24-r012",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall, the letter: under an answer whose words are refused",
+  "old": "That wording can\u2019t be used here. Think this is wrong? Feedback & support.",
+  "new": "That wording cannot be used. If this is wrong, write to Support.",
+  "why": "There is no \u201cFeedback & support\u201d any more, and the line stops on a name instead of an act. A founder\u2019s own line on the account page is already refused in the new words.",
+  "files": [
+   "src/components/founders/RequestChairLetter.jsx:40"
+  ],
+  "held": ""
+ },
+ {
+  "n": 28,
+  "id": "U24-r013",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall, the letter: beside \u201cSend the letter\u201d, when it does not go; where the server gives a reason, its raw words are printed instead",
+  "old": "Your letter could not be sent.",
+  "new": "Your letter was not sent. Try again.",
+  "why": "The page has this line already for one failure; the others print the server\u2019s raw words, stop without an act, or speak of a \u201cletterbox\u201d that nothing else names.",
+  "files": [
+   "src/lib/founderChairRequest.js:148",
+   "src/lib/founderChairRequest.js:151",
+   "src/lib/founderChairRequest.js:138"
+  ],
+  "held": ""
+ },
+ {
+  "n": 29,
+  "id": "U24-c001",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the plate that opens when a chair in the roll is pressed: \u201cChair I\u201d, \u201cSince MMXXVI\u201d, a staff founder\u2019s role, and the quiet line at its foot",
+  "old": "Pale gold, pale tan and pale blue on the paper, at a contrast of 2.0 to 3.0, and 12 px on a desk",
+  "new": "The inks and sizes the roll\u2019s own row uses for the same words: the chair in the page\u2019s red, the role and the date in the secondary brown, 14 px on a desk; the founder\u2019s line at 16 px, as the page\u2019s prose",
+  "why": "The plate was drawn for a dark panel and now lies on the paper, where its small lines can hardly be read.",
+  "files": [
+   "src/components/founders/hallRegister.js:29",
+   "src/components/founders/hallRegister.js:65",
+   "src/components/founders/hallRegister.js:98",
+   "src/components/founders/ChairDrawer.jsx:87",
+   "src/components/founders/ChairDrawer.jsx:101",
+   "src/components/founders/ChairDrawer.jsx:107",
+   "src/components/founders/ChairDrawer.jsx:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 30,
+  "id": "U24-c002",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the last line of the plate that opens when a chair in the roll is pressed",
+  "old": "Nothing on this plate is shown without its holder\u2019s consent.",
+  "new": null,
+  "why": "It is not true: a chair\u2019s number and its date are shown whether or not its holder has agreed to a name. The Covenant on the same page already says how a founder is shown.",
+  "files": [
+   "src/components/founders/ChairDrawer.jsx:122"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 31,
+  "id": "U01-r010",
+  "type": "consistency",
+  "kind": "action",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: the button of the empty roll, for a person signed in",
+  "old": "Forge your first settlement",
+  "new": "Go to Forge",
+  "why": "A person signed in may have forged many; the home page\u2019s own button already changes to \u201cGo to Forge\u201d for them, and this one goes to the same place.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:118"
+  ],
+  "held": ""
+ },
+ {
+  "n": 32,
+  "id": "U24-r002",
+  "type": "consistency",
+  "kind": "state line",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: the count over the roll",
+  "old": "8 of 100 named",
+  "new": "9 of 100 places held",
+  "why": "The count and the places remaining do not add up to a hundred, because the first counts the names drawn and the second the places taken. The Hall already says \u201c2 of 30 chairs held\u201d.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:105"
+  ],
+  "held": ""
+ },
+ {
+  "n": 33,
+  "id": "U24-r003",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: the line at the foot",
+  "old": "Members appear by their public name, never by their account. Places remaining: 91.",
+  "new": "Members appear by their public name, never by their account.",
+  "why": "With the count over the roll put right, the second sentence says the same thing again.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:133"
+  ],
+  "held": ""
+ },
+ {
+  "n": 34,
+  "id": "U24-r004",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the last line of the Covenant",
+  "old": "You are shown only by the display name you choose.",
+  "new": "You are shown only by your public name.",
+  "why": "The First Hundred and the account page call the name others see the \u201cpublic name\u201d; the display name is another thing, seen by its owner alone.",
+  "files": [
+   "src/components/founders/HallCovenant.jsx:33"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 35,
+  "id": "U24-r005",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: the paragraph under the heading",
+  "old": "A place here is a thank-you to the first hundred people to sign in to SettlementForge. It grants no chair and no licence. When the roll is full, it closes.",
+  "new": "A place here is a thank-you to the first hundred people to sign in to SettlementForge. It grants no chair and no plan. When the roll is full, it closes.",
+  "why": "Nothing on the site is called a licence; what a reader might expect with a chair is a plan.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:81"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 36,
+  "id": "U24-r006",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the line under the heading \u201cRequest a chair\u201d",
+  "old": "Not every letter is answered with a chair.",
+  "new": "Ask by letter. Not every letter is answered with a chair.",
+  "why": "Read signed out, the line speaks of letters before anything has said that a chair is asked for by letter. The sentence that stands is kept whole.",
+  "files": [
+   "src/components/founders/RequestChairLetter.jsx:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 37,
+  "id": "U24-r007",
+  "type": "word",
+  "kind": "action",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the button under the heading \u201cRequest a chair\u201d, signed in",
+  "old": "Request a chair",
+  "new": "Write your letter",
+  "why": "The button repeats the heading above it, and pressing it requests nothing yet: it opens the letter.",
+  "files": [
+   "src/components/founders/RequestChairLetter.jsx:127"
+  ],
+  "held": ""
+ },
+ {
+  "n": 38,
+  "id": "U24-r009",
+  "type": "consistency",
+  "kind": "spoken name",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the spoken name of each chair\u2019s row",
+  "old": "Open this founder's plate.",
+  "new": "Open this founder\u2019s plate.",
+  "why": "The one straight apostrophe on a page where every other one is curly.",
+  "files": [
+   "src/components/founders/ChairPlate.jsx:81"
+  ],
+  "held": ""
+ },
+ {
+  "n": 39,
+  "id": "U24-r010",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the last line of the page",
+  "old": "The First Hundred is a separate roll, and not for sale.",
+  "new": "The First Hundred is a separate roll, for the first hundred people to sign in.",
+  "why": "Nobody thought a place there was sold; what the reader needs is what the roll is.",
+  "files": [
+   "src/components/founders/FoundersHallPage.jsx:158"
+  ],
+  "held": ""
+ },
+ {
+  "n": 40,
+  "id": "U24-r011",
+  "type": "word",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: the second line under the heading",
+  "old": "The founder chairs are separate: the Founders\u2019 Hall.",
+  "new": "The founder chairs are a separate roll, in the Founders\u2019 Hall.",
+  "why": "The old line does not hold together as a sentence; the new one says it as the Hall\u2019s own page does.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:85"
+  ],
+  "held": ""
+ },
+ {
+  "n": 41,
+  "id": "U24-c003",
+  "type": "consistency",
+  "kind": "error",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall, the letter: under an answer that is too long",
+  "old": "Keep this under 1500 characters.",
+  "new": "Keep this under 1,500 characters.",
+  "why": "The site writes its thousands with a comma, as the Sharing page\u2019s \u201c4,000 characters\u201d does.",
+  "files": [
+   "src/components/founders/RequestChairLetter.jsx:39"
+  ],
+  "held": ""
+ },
+ {
+  "n": 42,
+  "id": "U24-r016",
+  "type": "look",
+  "kind": "action",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The Founders\u2019 Hall: the one gold button under \u201cRequest a chair\u201d",
+  "old": "Signed out, \u201cSign in\u201d is a lighter gold than the signed-in \u201cRequest a chair\u201d in the same place",
+  "new": "The darker gold for both, as the main button has on every other page\u2019s paper",
+  "why": "One button in one place is drawn in two golds, by whether the reader is signed in. The lighter one is a style of its own, and only the page after a single dossier is bought still shares it.",
+  "files": [
+   "src/styles/siteGrammar.css:208",
+   "src/components/founders/RequestChairLetter.jsx:119",
+   "src/components/SingleDossierSuccessPage.jsx:283"
+  ],
+  "held": ""
+ },
+ {
+  "n": 43,
+  "id": "U24-r017",
+  "type": "look",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred: each name beside its picture, on a desk",
+  "old": "The name stands about 14 px below the middle of its picture on a desk, and level with it on a phone",
+  "new": "The name level with the middle of its picture on both",
+  "why": "The names look dropped against their pictures on a desk.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:46"
+  ],
+  "held": ""
+ },
+ {
+  "n": 44,
+  "id": "U24-r018",
+  "type": "look",
+  "kind": "prose",
+  "page": "The Founders\u2019 Hall and the First Hundred",
+  "where": "The First Hundred and the Founders\u2019 Hall: under the last row of each roll",
+  "old": "Two hairlines, one under the last row and one of the page\u2019s own, with an empty band between them",
+  "new": "One hairline",
+  "why": "The pair reads as an empty row at the foot of the roll.",
+  "files": [
+   "src/components/founders/FirstHundredPage.jsx:129",
+   "src/components/founders/FoundersHallPage.jsx:128"
+  ],
+  "held": ""
+ },
+ {
+  "n": 45,
+  "id": "U25-r002",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: every notice from the staff: the last line but one",
+  "old": "For help, open Feedback & support.",
+  "new": "Support: {the address of the site}/feedback",
+  "why": "Nothing on the site is named \u201cFeedback & support\u201d any more. The letters over this line already say when to write to Support, so it need only say where: a mail has no foot to press, and someone whose account is suspended cannot sign in to look for the page.",
+  "files": [
+   "supabase/functions/_shared/operatorMessageEmail.ts:53"
+  ],
+  "held": ""
+ },
+ {
+  "n": 46,
+  "id": "U25-r031",
+  "type": "fault",
+  "kind": "error",
+  "page": "Mail, and messages from the staff",
+  "where": "The page an \u201cunsubscribe\u201d link opens, when it fails: the heading and its line",
+  "old": "Unsubscribe unavailable. We could not update your preference. Please try again from Account settings.",
+  "new": "You are still subscribed. Your preference was not changed. Change it in Account, under Preferences.",
+  "why": "It does not say the one thing the reader must know, that the emails will go on, and it sends them to a page of another name.",
+  "files": [
+   "supabase/functions/unsubscribe/index.ts:91"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 47,
+  "id": "U25-r036",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail and message: a warning from the staff: the whole letter",
+  "old": "SettlementForge issued a {severity} warning on your account. Reason: {reason} Use Feedback & support from your account if you believe this is in error.",
+  "new": "SettlementForge has given your account a {severity} warning. Reason: {reason} If this is wrong, write to Support.",
+  "why": "It names a page that is not there; the last sentence is the one every other refusal on the site ends with.",
+  "files": [
+   "supabase/functions/admin-actions/index.ts:1130"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 48,
+  "id": "U25-r037",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail and message: your account has been suspended: the whole letter",
+  "old": "Your account has been suspended. Reason: {reason} Use Feedback & support to appeal.",
+  "new": "Your account has been suspended. Reason: {reason} If this is wrong, write to Support.",
+  "why": "It names a page that is not there.",
+  "files": [
+   "supabase/functions/admin-actions/index.ts:1468"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 49,
+  "id": "U25-r038",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Message from the staff: \u201cModeration notice\u201d: the ready-written letter",
+  "old": "We are contacting you about activity associated with your SettlementForge account. Please review this notice and use Feedback & support if you need clarification.",
+  "new": "This notice is about something done from your SettlementForge account. If any of it is unclear, write to Support.",
+  "why": "It names a page that is not there, and says \u201cwe\u201d and \u201cplease\u201d, which nothing else here does.",
+  "files": [
+   "src/components/admin/AdminDirectMessageDialog.jsx:13"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 50,
+  "id": "U25-r039",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Message from the staff: \u201cReport outcome\u201d: the ready-written letter",
+  "old": "We reviewed the report associated with your account. This message records the outcome. Use Feedback & support if you need to reply.",
+  "new": "The report has been read, and this message says what was decided. To reply, write to Support.",
+  "why": "It names a page that is not there.",
+  "files": [
+   "src/components/admin/AdminDirectMessageDialog.jsx:19"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 51,
+  "id": "U25-r040",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Message from the staff: \u201cYour profile image was removed\u201d: the ready-written letter",
+  "old": "Your public profile image was removed after moderation review. Your account now uses its letter-circle fallback. Use Feedback & support if you believe this was a mistake.",
+  "new": "Your profile image was removed after a review. A circle with your initial stands in its place. If this is wrong, write to Support.",
+  "why": "It names a page that is not there, and \u201cletter-circle fallback\u201d is the builder\u2019s word.",
+  "files": [
+   "src/components/admin/AdminDirectMessageDialog.jsx:25"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 52,
+  "id": "U25-r041",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Message from the staff: \u201cYour display name was reset\u201d: the ready-written letter",
+  "old": "Your public display name was reset after moderation review. You may choose a new name that follows the public-content rules. Use Feedback & support if you believe this was a mistake.",
+  "new": "Your public name was changed after a review. You can choose another in Account, under Profile. If this is wrong, write to Support.",
+  "why": "The site calls it the public name, \u201cthe public-content rules\u201d are kept nowhere a person can read them, and nothing is named \u201cFeedback & support\u201d. The letter\u2019s subject becomes \u201cYour public name was changed\u201d. It is true once the public name can be changed in Account, which is being built. The staff can today change only the display name, which nobody else sees, and have no way to change a public name.",
+  "files": [
+   "src/components/admin/AdminDirectMessageDialog.jsx:30",
+   "src/components/admin/AdminDirectMessageDialog.jsx:31"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 53,
+  "id": "U25-c002",
+  "type": "fault",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: your account has been suspended: the line under the letter, and the address below it",
+  "old": "This notice is also available in Account > Messages: {address}",
+  "new": null,
+  "why": "Someone whose account is suspended is signed out and cannot sign in, so for them the notice is not there, and the address ends at a refusal.",
+  "files": [
+   "supabase/functions/_shared/operatorMessageEmail.ts:50",
+   "supabase/functions/_shared/operatorMessageEmail.ts:51",
+   "supabase/functions/admin-actions/index.ts:1486"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 54,
+  "id": "U25-r001",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: the account is ready; and the search results for Pricing, Stress and stability, and Neighbours: every straight apostrophe in the lines met outside the pages",
+  "old": "The Surveyor's tasks cost credits.",
+  "new": "The Surveyor\u2019s tasks cost credits.",
+  "why": "The apostrophe is curly on every page of the site. The same mend stands in \u201cthe Surveyor\u2019s AI tasks\u201d, \u201ca settlement\u2019s stability\u201d and \u201ceach other\u2019s economy\u201d.",
+  "files": [
+   "src/lib/emailTemplates.js:46",
+   "supabase/functions/send-email/index.ts:65",
+   "src/lib/seo.js:83",
+   "src/lib/seoCompendium.js:133",
+   "src/lib/seoCompendium.js:135"
+  ],
+  "held": ""
+ },
+ {
+  "n": 55,
+  "id": "U25-r003",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: some of your saved settlements will be deleted: the first sentence",
+  "old": "Your account is back on the free plan, which keeps three saved",
+  "new": "Your account is back on Wanderer, the free plan, which keeps three saved",
+  "why": "The site calls this plan Wanderer on every page; a reader who opens the link will look for that name.",
+  "files": [
+   "src/lib/emailTemplates.js:141",
+   "supabase/functions/send-email/index.ts:148"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 56,
+  "id": "U25-r028",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: a referral\u2019s reward, to a founder: the sentence with the reward",
+  "old": "You hold a Founder seat, so your reward arrives as credits: 10 credits, on the house. They are already on your balance, ready for narrative work.",
+  "new": "You hold a Founder chair, so your reward comes as credits. 10 credits are now on your balance.",
+  "why": "It is a chair everywhere on the site, and what credits pay for is called the Surveyor\u2019s tasks.",
+  "files": [
+   "supabase/functions/_shared/referralEmails.ts:61"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 57,
+  "id": "U25-r029",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: your account will be deleted: the whole paragraph",
+  "old": "We received your request to delete your account. Your account will be anonymised and locked after a {n}-day grace period. If this wasn't you, or you change your mind, contact support before then to cancel.",
+  "new": "You asked for your account to be deleted. After a {n}-day grace period it is closed, and your sign-in, email address and public name are removed. If this wasn\u2019t you, or you change your mind, write to Support before then.",
+  "why": "The account page tells the same person the same thing in plain words; the mail says \u201canonymised and locked\u201d.",
+  "files": [
+   "supabase/functions/account-actions/index.ts:499"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 58,
+  "id": "U25-r030",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: a support request is being read: the first sentence",
+  "old": "An agent is now looking at your ticket.",
+  "new": "Support is now looking at your ticket.",
+  "why": "The site has Support and no agents, and today the word may be read as a machine.",
+  "files": [
+   "supabase/functions/admin-actions/index.ts:1784"
+  ],
+  "held": ""
+ },
+ {
+  "n": 59,
+  "id": "U25-r032",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "The page an \u201cunsubscribe\u201d link opens: the heading and the line over the button",
+  "old": "Unsubscribe from SettlementForge email. Confirm that you no longer want this category of optional email. Account and service notices remain available in Account Messages.",
+  "new": "Unsubscribe from product updates. You will get no more emails about new features. Notices about your account are still sent.",
+  "why": "The button stops one kind of email, the one the account page calls \u201cProduct updates\u201d, while the heading speaks of all of them, and \u201cthis category of optional email\u201d does not say which.",
+  "files": [
+   "supabase/functions/unsubscribe/index.ts:78",
+   "supabase/functions/unsubscribe/index.ts:79"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 60,
+  "id": "U25-r033",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: some of your saved settlements will be deleted: the date",
+  "old": "deleted after 2027-01-04.",
+  "new": "deleted after 4 January 2027.",
+  "why": "The site writes a date out, and this is the one date a reader must not misread.",
+  "files": [
+   "src/lib/emailTemplates.js:143",
+   "supabase/functions/send-email/index.ts:150",
+   "supabase/functions/retention-warning-cron/index.ts:317"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 61,
+  "id": "U25-r034",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "The page an \u201cunsubscribe\u201d link opens, once it is done: the line under \u201cYou are unsubscribed\u201d",
+  "old": "Your email preference was updated. Messages already saved in your account remain available.",
+  "new": "You will get no more emails of this kind. Messages already in your account stay there.",
+  "why": "It says what will happen now, not what was updated.",
+  "files": [
+   "supabase/functions/unsubscribe/index.ts:100"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 62,
+  "id": "U25-r035",
+  "type": "word",
+  "kind": "error",
+  "page": "Mail, and messages from the staff",
+  "where": "The page an \u201cunsubscribe\u201d link opens, when the link is broken: the heading and its line; and the same when the link matches no account (\u201cLink not found. This link no longer matches an account. No preference was changed.\u201d)",
+  "old": "Invalid unsubscribe link. This unsubscribe link is not valid.",
+  "new": "This link does not work. Choose which emails you get in Account, under Preferences.",
+  "why": "The line repeats its heading, and a reader who wants the emails to stop is left with nothing to do. The second failure leaves them in the same place, so it takes the same words.",
+  "files": [
+   "supabase/functions/unsubscribe/index.ts:69",
+   "supabase/functions/unsubscribe/index.ts:97"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 63,
+  "id": "U25-r053",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: reset your password, sent when a recovery question is answered: the whole mail",
+  "old": "You (or someone who answered your security question) asked to reset your SettlementForge password. Open this link to choose a new password. It expires shortly: {link} If this wasn't you, ignore this email. Your password is unchanged.",
+  "new": "Open this link to set a new password. It works for one hour. {link} This was sent because one of your recovery questions was answered. If that wasn\u2019t you, your password is unchanged, but someone knows the answer: sign in and replace the questions, in Account, under Security.",
+  "why": "It tells a person whose answer someone else knows to ignore the mail. The site calls them recovery questions, and already gives its sign-in link one hour.",
+  "files": [
+   "supabase/functions/auth-recovery/index.ts:473",
+   "supabase/functions/auth-recovery/index.ts:476",
+   "supabase/functions/auth-recovery/index.ts:480"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 64,
+  "id": "U25-c001",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: every notice from the staff, and every mail about a ticket: the line that says where else to find it",
+  "old": "This notice is also available in Account > Messages:",
+  "new": "This notice is also in Account, under Messages:",
+  "why": "The arrow is a menu\u2019s sign and not a sentence\u2019s, and a letter is read away from the site, where nothing shows what it stands for. The same mend stands in the announcement\u2019s line, in \u201cReplies come by email, and in Account, under Support.\u201d and in \u201cRead and reply in Account, under Support.\u201d",
+  "files": [
+   "supabase/functions/_shared/operatorMessageEmail.ts:50",
+   "supabase/functions/_shared/operatorMessageEmail.ts:74",
+   "supabase/functions/account-actions/index.ts:302",
+   "supabase/functions/admin-actions/index.ts:1799",
+   "supabase/functions/admin-actions/index.ts:1830"
+  ],
+  "held": ""
+ },
+ {
+  "n": 65,
+  "id": "U25-c003",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: an announcement: the line over the address that stops these emails",
+  "old": "Manage email preferences from your account, or unsubscribe from product updates:",
+  "new": "You can turn product updates off in Account, under Preferences, or here:",
+  "why": "It names the page as the account\u2019s own list does, and says that both places do the same thing.",
+  "files": [
+   "supabase/functions/_shared/operatorMessageEmail.ts:77"
+  ],
+  "held": "consent"
+ },
+ {
+  "n": 66,
+  "id": "U25-c004",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: a new ticket: the subject line",
+  "old": "Support request {number} received",
+  "new": "Support ticket {number} received",
+  "why": "It is a ticket on the Support page, in the letter under this subject, and in every later mail about it.",
+  "files": [
+   "supabase/functions/account-actions/index.ts:299"
+  ],
+  "held": ""
+ },
+ {
+  "n": 67,
+  "id": "U25-c005",
+  "type": "word",
+  "kind": "prose",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: a referral\u2019s reward, a free month: the letter; its subject becomes \u201cYour next month of Cartographer is free\u201d",
+  "old": "Your next month of Cartographer is on us. A one-time 100{percent sign} discount has been placed on your account and will cover your next subscription invoice automatically. If you are not subscribed yet, it will cover your first month when you are.",
+  "new": "Your next monthly payment for Cartographer will not be taken. If you are not subscribed yet, your first month is free when you subscribe.",
+  "why": "The account page calls this reward \u201ca free month of Cartographer\u201d. The mail says \u201con us\u201d twice, and describes the discount that does it, when all the reader needs to know is what will not be charged.",
+  "files": [
+   "supabase/functions/_shared/referralEmails.ts:50",
+   "supabase/functions/_shared/referralEmails.ts:52",
+   "supabase/functions/_shared/referralEmails.ts:53",
+   "supabase/functions/_shared/referralEmails.ts:54",
+   "supabase/functions/_shared/referralEmails.ts:55"
+  ],
+  "held": "money"
+ },
+ {
+  "n": 68,
+  "id": "U25-c012",
+  "type": "word",
+  "kind": "heading",
+  "page": "Mail, and messages from the staff",
+  "where": "Mail: every notice and announcement from the staff: the three lines over the letter",
+  "old": "SettlementForge. Service message. {the subject, again}",
+  "new": null,
+  "why": "The mail\u2019s own subject line has just said it, and the site\u2019s name stands again at the foot. An announcement loses the same three lines.",
+  "files": [
+   "supabase/functions/_shared/operatorMessageEmail.ts:43",
+   "supabase/functions/_shared/operatorMessageEmail.ts:44",
+   "supabase/functions/_shared/operatorMessageEmail.ts:46",
+   "supabase/functions/_shared/operatorMessageEmail.ts:67",
+   "supabase/functions/_shared/operatorMessageEmail.ts:68",
+   "supabase/functions/_shared/operatorMessageEmail.ts:70"
+  ],
+  "held": ""
+ },
+ {
+  "n": 69,
+  "id": "U25-c011",
+  "type": "look",
+  "kind": "heading",
+  "page": "Mail, and messages from the staff",
+  "where": "The page an \u201cunsubscribe\u201d link opens: the whole page, in all its states",
+  "old": "The words in a bordered box on a darker ground",
+  "new": "The words on the paper, with no box",
+  "why": "No boxed cards stand anywhere else on the site.",
+  "files": [
+   "supabase/functions/unsubscribe/index.ts:39"
+  ],
+  "held": ""
+ },
+ {
+  "n": 70,
+  "id": "U25-r022",
+  "type": "fault",
+  "kind": "heading",
+  "page": "A shared settlement and a collection in the Gallery",
+  "where": "the browser tab, and the title a bookmark keeps",
+  "old": "Gallery \u00b7 SettlementForge",
+  "new": "{the settlement\u2019s or the collection\u2019s own name} \u00b7 SettlementForge",
+  "why": "The page sets its own name, and the site\u2019s general title is written over it a moment later, so every shared settlement\u2019s tab and bookmark reads \u201cGallery\u201d.",
+  "files": [
+   "src/App.jsx:465",
+   "src/hooks/useRoute.js:125",
+   "src/components/gallery/GalleryDetail.jsx:112",
+   "src/components/gallery/GalleryHubPage.jsx:72",
+   "src/lib/seoDossier.js:31",
+   "src/lib/seoDossier.js:98"
+  ],
+  "held": ""
+ },
+ {
+  "n": 71,
+  "id": "U25-r023",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "A saved settlement\u2019s page",
+  "where": "the browser tab",
+  "old": "Library \u00b7 SettlementForge",
+  "new": "{the settlement\u2019s name} \u00b7 SettlementForge",
+  "why": "A game master with three settlements open sees three tabs with one name.",
+  "files": [
+   "src/lib/routes.js:80",
+   "src/App.jsx:465"
+  ],
+  "held": ""
+ },
+ {
+  "n": 72,
+  "id": "U25-r025",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The picture of a shared settlement",
+  "where": "and the home page\u2019s Gallery cards: the line of size and terrain",
+  "old": "Thorp \u00b7 Riverside",
+  "new": "Thorpe \u00b7 River valley",
+  "why": "The picture prints the words the site keeps in its store, not the ones it shows: every page says Thorpe, and the Gallery says River valley.",
+  "files": [
+   "src/lib/shareImage.js:110",
+   "supabase/functions/og-image/index.ts:155",
+   "src/lib/seoDossier.js:37",
+   "api/_galleryMeta.js:125",
+   "src/components/home/LandingBelowFold.jsx:415"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 73,
+  "id": "U25-c006",
+  "type": "fault",
+  "kind": "heading",
+  "page": "The picture of a shared settlement",
+  "where": "the settlement\u2019s name, and the three facts under it, when they are long",
+  "old": "One size whatever the length: a name of about thirty letters or more loses its first and last off the sides of the picture, and a long government, such as \u201cThe Ecclesiastical Council\u201d, runs out of its place",
+  "new": "Each set smaller as it grows longer, so that it always stands inside its margins",
+  "why": "The name is what the picture is for. Drawn with the site\u2019s own typefaces, one of thirty-three letters is cut at both sides; the shortening the picture has begins only after thirty-four.",
+  "files": [
+   "supabase/functions/og-image/index.ts:135",
+   "supabase/functions/og-image/index.ts:174",
+   "supabase/functions/og-image/index.ts:201",
+   "src/lib/shareImage.js:46",
+   "src/lib/shareImage.js:128",
+   "src/lib/shareImage.js:150"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 74,
+  "id": "U25-r026",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The picture of a shared settlement",
+  "where": "the label of the first small box",
+  "old": "Rule",
+  "new": "Government",
+  "why": "The printed dossier and the exports call the same fact Government.",
+  "files": [
+   "src/lib/shareImage.js:96",
+   "supabase/functions/og-image/index.ts:146"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 75,
+  "id": "U25-r027",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "The picture of a shared settlement",
+  "where": "with no name: where the name stands",
+  "old": "A Settlement",
+  "new": "A settlement",
+  "why": "A capital on the first word alone, as everywhere else.",
+  "files": [
+   "src/lib/shareImage.js:108",
+   "supabase/functions/og-image/index.ts:153"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 76,
+  "id": "U25-c007",
+  "type": "look",
+  "kind": "label",
+  "page": "The picture of a shared settlement",
+  "where": "the three facts under the name",
+  "old": "Three white boxes with rounded corners and a border",
+  "new": "The same three facts on the paper, side by side, with a hairline between them",
+  "why": "No boxed cards stand anywhere on the site, and this picture is where many strangers first meet it.",
+  "files": [
+   "supabase/functions/og-image/index.ts:172",
+   "src/lib/shareImage.js:126"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 77,
+  "id": "U25-r042",
+  "type": "fault",
+  "kind": "error",
+  "page": "Account, Profile",
+  "where": "under the name, when the server refuses it: the page prints the server\u2019s own words",
+  "old": "That name can't be used here. Think this is wrong? Feedback & support.",
+  "new": "That name cannot be used. If this is wrong, write to Support.",
+  "why": "The site already has this line in its own words, but the page prints the server\u2019s, and those still name a page that is not there. A name that is too long comes back raw, as \u201cdisplay name too long (max 64 chars)\u201d. The page can print its own line for each, and \u201cThat name could not be saved. Try again.\u201d for any other failure, with no change to the server.",
+  "files": [
+   "src/components/AccountPage.jsx:228",
+   "supabase/migrations/195_civility_guard_and_public_identity.sql:320"
+  ],
+  "held": "account"
+ },
+ {
+  "n": 78,
+  "id": "U25-r044",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "({the address of the site}/status.html, linked from nowhere): Checkout and billing, the small line",
+  "old": "Buying a dossier, a subscription, or a Founder seat.",
+  "new": "Buying a settlement\u2019s PDF, a plan, or credits.",
+  "why": "A founder\u2019s chair is given and never sold, as the Hall, the pricing page and the Terms all say.",
+  "files": [
+   "public/status.html:137"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 79,
+  "id": "U25-r045",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "the foot, the way to reach anyone",
+  "old": "If something is broken and this page does not yet say so, tell us at {the other support address}.",
+  "new": "If something is broken and this page does not say so yet, write to {the support address the pages of the site give}.",
+  "why": "Every page of the site that gives an address gives the second one, and on the day the site is down this line is the only way to reach anyone. The page of other makers\u2019 notices gives the first address too. The date over this line, \u201cLast updated: 20 July 2026.\u201d, becomes the day these lines change.",
+  "files": [
+   "public/status.html:170",
+   "public/status.html:171",
+   "public/third-party-notices.html:553"
+  ],
+  "held": ""
+ },
+ {
+  "n": 80,
+  "id": "U25-r046",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "the foot, the last sentence",
+  "old": "Your same seed still builds the same world once service returns.",
+  "new": null,
+  "why": "Nobody on the site is shown a seed, so the promise means nothing to the person reading it.",
+  "files": [
+   "public/status.html:172"
+  ],
+  "held": ""
+ },
+ {
+  "n": 81,
+  "id": "U25-r047",
+  "type": "fault",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "Settlement generation, the small line",
+  "old": "Forging a settlement from a seed.",
+  "new": "Forging a settlement, or regenerating a part of it.",
+  "why": "Nobody on the site is shown a seed.",
+  "files": [
+   "public/status.html:125"
+  ],
+  "held": ""
+ },
+ {
+  "n": 82,
+  "id": "U25-r048",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The status page",
+  "where": "the name of the second service",
+  "old": "Settlement generation",
+  "new": "Forge",
+  "why": "It is the page\u2019s name on the site.",
+  "files": [
+   "public/status.html:124"
+  ],
+  "held": ""
+ },
+ {
+  "n": 83,
+  "id": "U25-r049",
+  "type": "word",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "Narration and the Surveyor, the small line",
+  "old": "The narrated dossier, the chronicle, and the interpreter.",
+  "new": "Narrating a settlement, and the Surveyor\u2019s other tasks.",
+  "why": "Nothing on the site is called the interpreter.",
+  "files": [
+   "public/status.html:131"
+  ],
+  "held": ""
+ },
+ {
+  "n": 84,
+  "id": "U25-r050",
+  "type": "consistency",
+  "kind": "label",
+  "page": "The status page",
+  "where": "the name of the fifth service",
+  "old": "Saved worlds and accounts",
+  "new": "Accounts and the Library",
+  "why": "What is saved is a settlement, and the place it is kept is the Library.",
+  "files": [
+   "public/status.html:142"
+  ],
+  "held": ""
+ },
+ {
+  "n": 85,
+  "id": "U25-r051",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "Saved worlds and accounts, the small line",
+  "old": "Signing in, saving, and loading your library.",
+  "new": "Signing in, saving a settlement, and opening your Library.",
+  "why": "The Library has its capital everywhere else.",
+  "files": [
+   "public/status.html:143"
+  ],
+  "held": ""
+ },
+ {
+  "n": 86,
+  "id": "U25-r052",
+  "type": "consistency",
+  "kind": "prose",
+  "page": "The status page",
+  "where": "The site, the small line",
+  "old": "Loading the app, the library, and public pages.",
+  "new": "Opening the site and its pages.",
+  "why": "The Library has a line of its own further down.",
+  "files": [
+   "public/status.html:119"
+  ],
+  "held": ""
+ },
+ {
+  "n": 87,
+  "id": "U25-c009",
+  "type": "word",
+  "kind": "heading",
+  "page": "The status page",
+  "where": "the heading, and the line under it",
+  "old": "SettlementForge Status. The current state of the site and its services. This page is kept up to date by hand and lives apart from the app, so it stays readable even when something is not.",
+  "new": "SettlementForge status. This page is kept by hand, apart from the site, so it can be read when the site cannot.",
+  "why": "The first sentence says the heading again, and \u201ceven when something is not\u201d leaves the reader to guess what. The heading takes a capital on its first word alone, as every page\u2019s does.",
+  "files": [
+   "public/status.html:7",
+   "public/status.html:105",
+   "public/status.html:106"
+  ],
+  "held": ""
+ },
+ {
+  "n": 88,
+  "id": "U25-c010",
+  "type": "word",
+  "kind": "state line",
+  "page": "The status page",
+  "where": "under \u201cCurrent incidents\u201d, when there are none",
+  "old": "No incidents reported. Everything is running normally.",
+  "new": "No incidents reported.",
+  "why": "The line at the head of the page already says that all services are operational, and the five tags say it again.",
+  "files": [
+   "public/status.html:151"
+  ],
+  "held": ""
+ },
+ {
+  "n": 89,
+  "id": "U25-c008",
+  "type": "look",
+  "kind": "label",
+  "page": "The status page",
+  "where": "the list of services, the incidents, the small lines, and the address at the foot",
+  "old": "White bordered boxes; small lines of 13 px; grey text at a contrast of 4.2, and the one address on the page at 2.5",
+  "new": "Plain rows with a hairline between them and no box; small lines of 14 px; the grey text and the address in inks of 4.5 or more",
+  "why": "On the day the site is down the address is what a reader comes for, and it is the faintest thing on the page.",
+  "files": [
+   "public/status.html:74",
+   "public/status.html:76",
+   "public/status.html:80",
+   "public/status.html:89",
+   "public/status.html:27",
+   "public/status.html:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 90,
+  "id": "U25-c013",
+  "type": "added",
+  "kind": "refusal",
+  "page": "Any page, for a reader whose browser has scripts turned off",
+  "where": "at the head of the few plain lines that stand in place of the site",
+  "old": null,
+  "new": "SettlementForge needs JavaScript. Turn it on in your browser, then reload the page.",
+  "why": "Such a reader is given a heading, one line and six links, each to another page of the same kind, and nothing tells them why the site does not work. Added because it is the only refusal on the site that does not say it is one.",
+  "files": [
+   "scripts/prerender-routes.mjs:114"
+  ],
+  "held": ""
+ }
+]
