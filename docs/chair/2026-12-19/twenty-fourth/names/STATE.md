@@ -75,9 +75,24 @@ THE TESTS RE-AIMED:
 
 NOT BUILT: the East-Asian (counted above); the Steppe clans; the wider sweeps.
 
+THE CHAIR'S RULINGS RECEIVED AFTER THE SEAT'S CLOSE (13:03, 13:15, 13:52 UTC on 2026-12-21; each the owner's to strike):
+- WELSH (13:03): the owner's "quadruple" orders growth, a source a name, nothing invented. (1) BEFORE ANY OTHER UNIT: a new
+  section GATHERED in `WELSH.md`, docs only, Welsh men's and women's given names of the age until each reaches the Gaelic
+  block's count (men 72, women 61 at 46f8b2d0's `GAELIC_MEN`, `GAELIC_WOMEN`), each with its source and quoted line; short
+  says by how many; push and one line to the chair. (2) Yves leaves the Welsh block, nothing in its place. (3) Din and Rhos
+  join the Welsh first halves; Dun and Ross stay Gaelic. (4) "ab" before a vowel. (5) Rhiannon stays; Fychan a man's alone.
+  (6) The split and (2) to (4) are built only after the owner has seen GATHERED; nothing of WELSH.md is wired before.
+- WELSH (13:52): candidates come first from `docs/chair/2026-12-21/twenty-fifth/name-pools/celtic.md` on
+  `lane/name-pools-2026-12-21` (its Welsh sections), each checked against the source it names; a name whose source cannot be
+  reached is listed apart, not dropped; a row resting only on a user-submitted entry of a names website is HELD OUT. Search
+  adds only what is still short. Never touch that lane's files (a seat NAME POOLS 2 works there).
+- ZAPOTEC (13:15): HOLD, as proposed. WHAT WOULD MAKE THE BLOCK WHOLE: Zapotec calendar names as a source of the age prints
+  them, the numeral and the day together, each with its quoted line; nothing derived from the prefixes (21:24 UTC on
+  2026-12-20). Found while working: gather as docs first.
+
 RESUME PLAN (NAMES 5):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
-2. The split and the Zapotec names wait for rulings; build neither.
+2. FIRST: the Welsh GATHERED section, as ruled above (13:03, 13:52). The split, Yves, Din and Rhos, "ab" wait for the owner.
 3. THE SEAT CLOSED AT ITS LINE at bbaaaf69's successor. Next: the tests that name 'slavic' (`grep -rln "slavic" tests`, one
    at a time; a red run again on a clean copy of 697fd8dc), then the Steppe clans (a second source each), then NAMES 4's
    sweeps (its plan point 2); the East-Asian waits for a search of the Chinese women.
