@@ -36,7 +36,7 @@ towns, (d) the simpler names only on the chair's ruling, (e) the legacy annotati
 | 4f | the comment of TAIL-POWERS-B-2 laid back (AA-18 point 4 (g)) | pushed, `36a1b286e` |
 | 4g | MEASURE ONLY: the legacy annotations the tail does not re-run | measured, see its section |
 | 6 | the re-record | only after the owner signs |
-| 7a | POWER LAW 4: the five reds of the call read (seating message 3 (a)) | read and sent; ONE IS A FAULT OF THE BASE (bar6, LAW 10f-backs): the chair's ruling to come, NO CURE BUILT before it. The four NAMED by the chair (2026-12-21): (4) castPowers I-5 `0d2d22c8f8` and (3) criminalHouseNoDefault `2ed91b932b` built; (1) powerSupport and (2) castPowers Church Council HELD: each hides one more figure behind the first, asked of the chair (see 7a) |
+| 7a | POWER LAW 4: the five reds of the call read (seating message 3 (a)) | DONE. The fault of the base (bar6, LAW 10f-backs) CURED by the chair's ruling (its cure (2)) at `90688d8d4a`. The four re-aims built: (4) `0d2d22c8f8`, (3) `2ed91b932b`, (1) `2a1e9e85ba`, (2) `607fa3b9ce` |
 | 7b | POWER LAW 4: AA-20 point 10's list | pushed: `34ab4b9ab0` (the safety file), `d18b6543bc` (the merits file), this STATE |
 
 ### Unit 1, as built
@@ -346,13 +346,23 @@ THE RE-AIMS (the chair's naming of 2026-12-21, under the owner's signing; each a
 - (3) `criminalHouseNoDefault` (`2ed91b932b`): "a house of no power's kind still answers to the seat" now reads a house
   whose one backing is the ruler at `PART_OWED.above.far` (aligned), not the default words; every line about the criminal
   house letter for letter. Plant (the far part 0): red; restored, sha256 equal.
-- (1) `powerSupport` "a merchant council that is the seat": HELD. Behind the docks' two figures (now Council 0.58, Guilds
-  0.42) a third line moves: with the council seated alone, the docks' phrase is `SUPPORT_BASIS.aligned.government`, was
-  `aligned.merchant` (the larger share lands first and keeps its phrase). Asked of the chair. The re-aim drafted is kept
-  outside the tree.
-- (2) `castPowers` "a Church Council ... rule A": HELD. Behind the cathedral's two figures (Religious Authorities 0.95,
-  Church Council 0.05) a third moves: after the deal, Parish church is Religious Authorities 0.95, Church Council 0.05
-  (was Religious Authorities 1). Asked of the chair.
+- (1) `powerSupport` "a merchant council that is the seat" (`2a1e9e85ba`): the docks, Merchant Guilds 0.6 and Council 0.4
+  become Council 0.58 and Guilds 0.42 (one-kind merchant owes 0.3); with the council seated alone the docks' phrase is
+  `aligned.government`, was `aligned.merchant` (the larger share keeps its phrase). The chair said yes to the third figure.
+- (2) `castPowers` "a Church Council ... rule A" (`607fa3b9ce`): the Great cathedral, Religious Authorities 1 becomes 0.95
+  and Church Council 0.05; after the deal the parish church the same (was Religious Authorities 1). A faith council rules
+  from above. The chair said yes to the third figure.
+
+THE CURE OF THE FAULT (`90688d8d4a`; the chair's ruling of 2026-12-21, its cure (2), in the law's own words):
+`houseBacksShownOf` drops the ruler's high rival from the printed line of every Government-shelf house, as it did for the
+seat house alone. `houseBacksOf`, the base and its lean untouched. Red first: bar6PowersCards (a), 7 of 62; cured, 10 of 10.
+Every file reading the printed line run by name: no new red (handlerNotCrossed 2, restoredSubsections 1 fail identically
+without the cure).
+
+THE CHAIR'S CHANGE OF RULE (the owner's word of 02:12:55 UTC on 2026-12-21, "Cut all the ceremony"): a figure moved by a
+rule the owner ordered is re-aimed by the seat, a commit of its own changing that file alone, listed here (file, old, new,
+cause); the chair reads the list at the join. No test deleted, skipped or weakened. A plant is owed only for a case of the
+security class.
 
 ### 7b, AA-20 POINT 10'S LIST (POWER LAW 4)
 
@@ -439,6 +449,8 @@ tests/generators/fortuneLawMerits.test.js
   for the owner's signing (none run by name here; the golden master is red on the base already).
 
 ## CHOICES MADE, FOR STRIKING
+
+- (POWER LAW 4, the chair's words) in a crisis a government house's line shows the ruler alone, as the seat's does; its lean stays in the arithmetic.
 
 - The leaves' paths: `src/domain/factions/rulerPlace.js` and `src/domain/institutions/houseState.js`.
 - The ruler the place leaf reads is the governing row (`governingFactionOf`), not the holder under the seat law. Under
@@ -550,15 +562,15 @@ lane. Its whole rulebook: its seating message and `docs/chair/2026-12-21/twenty-
    `tests/generators/fortuneLawStanding.test.js`, `tests/generators/fortuneLawSafety.test.js`,
    `tests/generators/fortuneLawMerits.test.js`, `tests/domain/backingBase.test.js`,
    `tests/domain/dossier/backingBaseYardstick.test.js`.
-3. BUILT AND PUSHED: everything of POWER LAW 1 to 3 above; 7b (AA-20 point 10's list). Nothing re-recorded.
+3. BUILT AND PUSHED: everything of POWER LAW 1 to 3 above; 7a (the fault cured, the four re-aims) and 7b (AA-20 point
+   10's list). Nothing re-recorded. POWER LAW 4 CLOSED on the chair's order (2026-12-21: the seat goes to the wording pass).
 4. RED AND WHY: the base's reds as before (vendorPdfLazy 1, proseWiringCensus.walker 9, proseComposed.walker 1,
    espionageDormancyFence 1, townCartographyCalibration 2, tailNarrativeRows 1, powerEconomyFreshness A4 and A5,
    npcConstraintPools 1, editCorpusRatchet 4, legitimacyDefenseReconcile "band-prone", powerWordBandOfStoredShare 1,
    voicePlan 1, generatorGoldenMaster 1, restoredSubsections 1, handlerNotCrossed 2); THE FIVE OF THE CALL (7a): one a
-   fault of the base (bar6), four moving by the rule; none re-aimed.
+   fault of the base (bar6), CURED; the four re-aimed.
 5. WHAT IS LEFT, in order:
-   (a) THE CHAIR'S RULING on the fault of 7a (bar6, LAW 10f-backs), then its cure, red first, with a plant. The re-aims
-   (1) and (2) of 7a, once the chair answers on the third figure each hides; each a commit of its own.
+   (a) DONE: the fault of 7a cured, the four re-aims built (7a).
    (b) STOP AND SAY THE TIP: the chair shows the owner three towns old beside new before anything of the powers joins the
    combined copy. Run none for the owner.
    (c) THE BASE POWERS' SIMPLER NAMES (AA-20 point 12): NOT BEGUN until the chair sends its ruling by message (it holds
