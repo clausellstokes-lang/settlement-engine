@@ -73,11 +73,16 @@ message alone; three tables were sent.
 
 # LIMITS MEASURE 3 (the successor by pointer; SECURITY CLASS; measures, cures nothing)
 
-Written 2026-12-21 05:42 UTC. Measured on the combined copy b81a15f603; leads whose code is not in the combined copy were
-measured where it stands (lane/powers-economy-2026-12-21 at fed27035b0), and so marked. Every particular went to the second
-chair by message alone.
+Written 2026-12-21 06:10 UTC. Supersedes the RESUME PLAN above. Measured on the combined copy b81a15f603; leads whose code
+is not in the combined copy were measured where it stands (lane/powers-economy-2026-12-21 at fed27035b0) and so marked.
+Every particular went to the second chair by message alone: two tables. No file of source, of test or under supabase/
+changed on this lane.
 
-## TABLE 1, THE PRIVATE LEADS: SENT (labels and one word each)
+## DONE, BY SHA
+- b89cd9d7c6: STATE after table 1.
+- this commit: STATE after table 2; the close.
+
+## TABLE 1, THE PRIVATE LEADS: SENT
 | label | word |
 | --- | --- |
 | P1 | DOES NOT HOLD, three rows |
@@ -97,3 +102,43 @@ chair by message alone.
 | BACKS (1) | HOLDS but for one form |
 | THE BASE NAMES, the chronicle | KEPT for the house's forms; DOES NOT HOLD for a shorter form |
 | THE BASE NAMES, the ledger's check | HOLLOW, confirmed |
+
+## TABLE 2, ORDERS (2), (3) AND WHAT OF (4) WAS REACHED: SENT
+| label | word |
+| --- | --- |
+| (2) UNDER EACH EYE A MAKER CAN CLOSE, the page's picks, client half | HOLDS on the twin; 36 towns, 43 eyes each, 1548 runs |
+| (2) note A | BY DESIGN; a ruling asked |
+| (2) note B | THE TWIN DIFFERS FROM THE CHAIN; sent |
+| (2) hosted half | as the predecessor sent; not re-run |
+| THE QUICK PASS OVER THE OTHER MAKERS | HOLDS; 36 towns, 14 makers, five records a town |
+| THE HOUSE HIDDEN WHOLE, the chronicle's half | IN PART: one town by hand |
+
+## RED AND WHY
+- none run red; no standing test was run by name (nothing changed).
+
+## NOT FOUND
+- (x), by its name, on either copy.
+
+## NOT BUILT
+- everything: this seat cures nothing.
+
+## FOR STRIKING
+- none.
+
+## TESTS RE-AIMED
+- none.
+
+## LIMITS OF THE MEASURES (sent in full)
+- the reader's page was read by proxy, not by rendering each tab; the twin was the projection pair; (2) was not re-run on the chain.
+- a hidden power in the off-copy cases was stamped by hand.
+
+## RESUME PLAN
+1. Read START-LIMITS-MEASURE-2.txt on the second chair's lane, the common page it names, and this file.
+2. Ask the second chair for the two tables this seat sent and for its rulings; the leads themselves reach a seat by message alone.
+3. Owed, by message alone: A CAPTURED SEAT's four channels; BACKS (ii); (x) and (xi); the chronicle's half beyond one town.
+4. Owed, to firm table 2: the reader's page by rendering each tab under jsdom; the twin through its own fetch; (2) on the chain.
+5. Method: 36 towns as the veil lens measure's STATE names them; the local chain at head and the twin; hand cases.
+6. For a lead whose code is not in the combined copy: a scratch worktree of its lane outside the repository, removed before a push.
+7. Scratch is git-excluded or outside the repository and deleted before each push; no file under tests/security is written.
+8. No cure before the chair rules; a cure under supabase/ is a kept stop for the owner.
+9. This lane carries STATE alone. This seat closed inside its line and its time bound.
