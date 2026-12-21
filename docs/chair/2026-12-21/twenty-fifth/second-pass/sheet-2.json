@@ -1,0 +1,1744 @@
+[
+ {
+  "n": 91,
+  "id": "U17-r002",
+  "type": "fault",
+  "kind": "fact",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: a card\u2019s line of tags, and the tags under a description, for a settlement whose magic level is none",
+  "old": "${\u2026} magic",
+  "new": "No magic",
+  "why": "A settlement without magic is described as \u201cNone Magic\u201d.",
+  "files": [
+   "src/components/gallery/GalleryListCard.jsx:154",
+   "src/lib/galleryListingFacts.js:31"
+  ],
+  "held": ""
+ },
+ {
+  "n": 92,
+  "id": "U17-r003",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Gallery",
+  "where": "the line under Search while \u201cOnly yours\u201d is ticked; it takes the name of \u201cOnly private links\u201d or \u201cFeatured\u201d when that one is ticked, and both fields are greyed for all three",
+  "old": "Search is off while \u201cOnly yours\u201d is ticked",
+  "new": "Search and sort are off while \u201cOnly yours\u201d is ticked",
+  "why": "With any of the three ticked the list comes whole, so the sort does nothing either; and with the other two, the search box stays open and does nothing without a word.",
+  "files": [
+   "src/components/gallery/GalleryTopbar.jsx:28",
+   "src/components/gallery/GalleryList.jsx:76",
+   "src/hooks/useGalleryPageState.js:167"
+  ],
+  "held": ""
+ },
+ {
+  "n": 93,
+  "id": "U17-r004",
+  "type": "fault",
+  "kind": "state line",
+  "page": "The Gallery",
+  "where": "the line of applied filters above the cards, when \u201cOnly yours\u201d, \u201cOnly private links\u201d or \u201cFeatured\u201d is ticked beside others",
+  "old": "Filters: Only yours, Town",
+  "new": "Filters: Only yours",
+  "why": "The other ticks are not applied to these three lists, yet the line says they are: a reader sees a hamlet under \u201cFilters: Only yours, Town\u201d.",
+  "files": [
+   "src/components/gallery/GallerySidebar.jsx:120",
+   "src/components/gallery/GalleryList.jsx:90",
+   "src/hooks/useGalleryPageState.js:167"
+  ],
+  "held": ""
+ },
+ {
+  "n": 94,
+  "id": "U17-r005",
+  "type": "fault",
+  "kind": "figure",
+  "page": "The Gallery",
+  "where": "the foot and the second line of every card while \u201cFeatured\u201d is ticked",
+  "old": "0 comments",
+  "new": "${\u2026} comments",
+  "why": "A featured settlement shows no likes and no comments whatever it has, and loses its terrain, its population and its own cover, because the featured list is read without them; its card should hold what the same card holds in the full list.",
+  "files": [
+   "src/lib/gallery.js:405",
+   "src/lib/gallery.js:412",
+   "supabase/migrations/168_gallery_visibility_and_featured.sql:99"
+  ],
+  "held": ""
+ },
+ {
+  "n": 95,
+  "id": "U17-r006",
+  "type": "fault",
+  "kind": "figure",
+  "page": "The Gallery",
+  "where": "the foot of every card while \u201cOnly private links\u201d is ticked",
+  "old": "0 views",
+  "new": null,
+  "why": "A private link keeps no count of likes, views or comments and cannot be liked, so the three zeros and the thumb are untrue: the foot should hold \u201cShare\u201d alone.",
+  "files": [
+   "src/lib/galleryUnlisted.js:88",
+   "src/components/gallery/GalleryListCard.jsx:191",
+   "src/components/gallery/GalleryListCard.jsx:192",
+   "src/components/gallery/GalleryListCard.jsx:193"
+  ],
+  "held": ""
+ },
+ {
+  "n": 96,
+  "id": "U17-r007",
+  "type": "fault",
+  "kind": "tick box",
+  "page": "The Gallery",
+  "where": "the tick box \u201cImportable\u201d under Show only",
+  "old": "Importable",
+  "new": "",
+  "why": "Import is not drawn anywhere until purchases open, so the box sorts by something no reader can do. It comes back with the Import line.",
+  "files": [
+   "src/components/gallery/GallerySidebar.jsx:29",
+   "src/components/gallery/galleryUtils.js:209"
+  ],
+  "held": ""
+ },
+ {
+  "n": 97,
+  "id": "U17-r010",
+  "type": "fault",
+  "kind": "error",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page; A settlement in the Gallery, From the maker: when the next page of a list fails: the line moves to the foot, beside the button",
+  "old": "The Gallery could not be loaded.",
+  "new": "More settlements did not load. Try again.",
+  "why": "The line stands at the top, over a list that did load and far above the button that failed; under \u201cFrom the maker\u201d nothing is said at all.",
+  "files": [
+   "src/components/gallery/GalleryList.jsx:115",
+   "src/hooks/useGalleryPageState.js:410",
+   "src/components/gallery/GalleryHubPage.jsx:110",
+   "src/components/gallery/GalleryMakerPage.jsx:64",
+   "src/components/gallery/FromTheMaker.jsx:45"
+  ],
+  "held": ""
+ },
+ {
+  "n": 98,
+  "id": "U17-r018",
+  "type": "fault",
+  "kind": "fact",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: a card\u2019s line of tags, as a settlement shared today draws it",
+  "old": "${government} \u00b7 ${magic} magic \u00b7 ${stability} \u00b7 ${the resource\u2019s stored name} \u00b7 ${the size, again}",
+  "new": "${government} \u00b7 ${magic} magic \u00b7 ${stability} \u00b7 ${the resource as its own page names it} \u00b7 ${culture}",
+  "why": "The size printed on the line above is printed again here on nearly every card, and the resource goes by its filing name: \u201cRiver Fish\u201d where the settlement\u2019s own page says \u201cRiver fisheries\u201d. A tag that repeats a fact already on the card is left out.",
+  "files": [
+   "src/components/gallery/GalleryListCard.jsx:156",
+   "src/components/gallery/GalleryListCard.jsx:157",
+   "src/components/gallery/GalleryListCard.jsx:188",
+   "src/lib/galleryListingFacts.js:29"
+  ],
+  "held": ""
+ },
+ {
+  "n": 99,
+  "id": "U17-r087",
+  "type": "fault",
+  "kind": "tag",
+  "page": "The Gallery",
+  "where": "the search, for a terrain or a size by the word the page prints; the tags a settlement carries, also printed under its description",
+  "old": "riverside",
+  "new": "River valley",
+  "why": "The card, the filters and the collections say \u201cRiver valley\u201d and \u201cFarmland\u201d, but the tags are stored as \u201criverside\u201d and \u201cplains\u201d, and the size \u201cThorpe\u201d as \u201cthorp\u201d, so a search for the word on the card misses every such settlement.",
+  "files": [
+   "src/lib/galleryListingFacts.js:30",
+   "src/lib/galleryListingFacts.js:29",
+   "src/components/gallery/GalleryDetail.jsx:255"
+  ],
+  "held": ""
+ },
+ {
+  "n": 100,
+  "id": "U17-c017",
+  "type": "fault",
+  "kind": "fact",
+  "page": "The Gallery",
+  "where": "A settlement in the Gallery, Description: the tags, after the maker presses \u201cUpdate shared page\u201d",
+  "old": "village",
+  "new": "town",
+  "why": "The tags are made once, at the first sharing, and every update sends the same ones back, though the maker has no field for them: a settlement that has grown to a town is still tagged a village. An update should make them again.",
+  "files": [
+   "src/lib/galleryListingFacts.js:65",
+   "src/components/gallery/MakerSharing.jsx:264"
+  ],
+  "held": ""
+ },
+ {
+  "n": 101,
+  "id": "U17-r030",
+  "type": "word",
+  "kind": "action",
+  "page": "The Gallery",
+  "where": "beside \u201cNo settlements shared yet.\u201d",
+  "old": "Dismiss",
+  "new": null,
+  "why": "It puts away the one line that says why the page is empty, and the page never says so again.",
+  "files": [
+   "src/components/gallery/GalleryList.jsx:170"
+  ],
+  "held": ""
+ },
+ {
+  "n": 102,
+  "id": "U17-r031",
+  "type": "word",
+  "kind": "state line",
+  "page": "The Gallery",
+  "where": "the count line over an empty list",
+  "old": "0 settlements",
+  "new": null,
+  "why": "The line under it already says it in words (\u201cNo settlements shared yet.\u201d, \u201cNo settlements match.\u201d), and collections and makers\u2019 pages print no zero. It goes from sight only: a screen reader still hears it when a search finds nothing.",
+  "files": [
+   "src/components/gallery/GalleryTopbar.jsx:23",
+   "src/components/gallery/GalleryTopbar.jsx:80"
+  ],
+  "held": ""
+ },
+ {
+  "n": 103,
+  "id": "U17-r033",
+  "type": "word",
+  "kind": "tick box",
+  "page": "The Gallery",
+  "where": "a tick box under Show only",
+  "old": "With an image",
+  "new": "With a cover image",
+  "why": "Every card shows an image, so the box seems to do nothing; it means the picture a maker adds as the \u201cCover image\u201d.",
+  "files": [
+   "src/components/gallery/GallerySidebar.jsx:31"
+  ],
+  "held": ""
+ },
+ {
+  "n": 104,
+  "id": "U17-r034",
+  "type": "consistency",
+  "kind": "fact",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: the line of facts under a card\u2019s name",
+  "old": "${\u2026} pop.",
+  "new": "population ${\u2026}",
+  "why": "Open the card and the settlement\u2019s own page says \u201cpopulation 141\u201d; only the card still shortens it.",
+  "files": [
+   "src/components/gallery/galleryUtils.js:131",
+   "src/components/gallery/GalleryListCard.jsx:150"
+  ],
+  "held": ""
+ },
+ {
+  "n": 105,
+  "id": "U17-r088",
+  "type": "consistency",
+  "kind": "error",
+  "page": "The Gallery",
+  "where": "when the list cannot be read; \u201cTry again\u201d stays beside it",
+  "old": "The Gallery could not be loaded.",
+  "new": "The Gallery did not load.",
+  "why": "Comments, messages, purchases and most of the account already say \u201cdid not load\u201d, which is shorter and plainer.",
+  "files": [
+   "src/copy/en.js:982"
+  ],
+  "held": ""
+ },
+ {
+  "n": 106,
+  "id": "U17-c014",
+  "type": "word",
+  "kind": "empty",
+  "page": "The Gallery",
+  "where": "\u201cOnly yours\u201d or \u201cOnly private links\u201d is ticked and there is nothing of one\u2019s own to show",
+  "old": "No settlements match.",
+  "new": "You have shared no settlements yet. Share one from its page, under Community, Sharing.",
+  "why": "Nothing was searched for, so nothing can \u201cmatch\u201d; the reader should learn that the list is empty and how it fills. For private links: \u201cNone of your settlements has a private link.\u201d On a phone, which does not share, the first sentence stands alone.",
+  "files": [
+   "src/components/gallery/GalleryList.jsx:160",
+   "src/copy/en.js:978"
+  ],
+  "held": ""
+ },
+ {
+  "n": 107,
+  "id": "U17-r027",
+  "type": "order",
+  "kind": "error",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: where the line stands when a like on a card fails",
+  "old": "at the head of the list",
+  "new": "under the card whose like failed",
+  "why": "The line prints above the first card, out of sight of the card that was pressed, and does not say which one it means.",
+  "files": [
+   "src/components/gallery/GalleryList.jsx:102",
+   "src/components/gallery/GalleryHubPage.jsx:157",
+   "src/components/gallery/GalleryMakerPage.jsx:122"
+  ],
+  "held": ""
+ },
+ {
+  "n": 108,
+  "id": "U17-r028",
+  "type": "order",
+  "kind": "refusal",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: after a signed-out reader presses the thumb on a card",
+  "old": "Sign in to like.",
+  "new": null,
+  "why": "On a settlement\u2019s own page the same press opens the sign-in; on a card it prints a line at the top of the list, out of sight, with nothing to press. The press opens the sign-in here too.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:462",
+   "src/components/gallery/GalleryHubPage.jsx:121",
+   "src/components/gallery/GalleryMakerPage.jsx:90",
+   "src/copy/en.js:1116"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 109,
+  "id": "U17-r077",
+  "type": "look",
+  "kind": "look",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page; A settlement in the Gallery, Description: a card\u2019s line of tags, and the tags under a description",
+  "old": "Elder Council \u00b7 High Magic \u00b7 Camel Herds",
+  "new": "Elder Council \u00b7 High magic \u00b7 Camel herds",
+  "why": "Every word is given a capital by the style, one line under facts written in sentence case; a real settlement\u2019s state comes out as \u201cVulnerable (Prosperous But Underdefended)\u201d.",
+  "files": [
+   "src/components/gallery/GalleryListCard.jsx:188",
+   "src/styles/galleryPage.css:46",
+   "src/components/gallery/GalleryDetail.jsx:255"
+  ],
+  "held": ""
+ },
+ {
+  "n": 110,
+  "id": "U17-r078",
+  "type": "look",
+  "kind": "look",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: the foot of every card",
+  "old": "the likes in bold, the views and comments in regular, with uneven gaps between them",
+  "new": "one weight and one gap, parted by \u201c \u00b7 \u201d as the lines above are",
+  "why": "Three figures of one kind are drawn in two ways, and the spaces between them differ.",
+  "files": [
+   "src/styles/galleryPage.css:72",
+   "src/styles/galleryPage.css:79"
+  ],
+  "held": ""
+ },
+ {
+  "n": 111,
+  "id": "U17-r079",
+  "type": "look",
+  "kind": "look",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page: the picture on every card",
+  "old": "the picture stands 4 px inside the card on both sides",
+  "new": "the picture as wide as the name, the text and the rule under it",
+  "why": "The left edge of the picture does not line up with the name below it; the room was kept when the ring around the picture went.",
+  "files": [
+   "src/styles/siteGrammar.css:256",
+   "src/styles/galleryPage.css:61"
+  ],
+  "held": ""
+ },
+ {
+  "n": 112,
+  "id": "U17-r083",
+  "type": "look",
+  "kind": "look",
+  "page": "The Gallery",
+  "where": "on a phone: the Filters button, when it is pressed",
+  "old": "pressed, the button leaves its place beside Sort by and drops to a line below it",
+  "new": "the button stays where it was pressed, and the filters open under both",
+  "why": "The thing just touched moves away from the finger, and closing it means finding it again.",
+  "files": [
+   "src/styles/galleryPage.css:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 113,
+  "id": "U17-r084",
+  "type": "look",
+  "kind": "look",
+  "page": "The Gallery",
+  "where": "on a phone: the tick boxes, once a group of filters is open",
+  "old": "two columns whose boxes do not line up, with long names broken over two lines",
+  "new": "one column, one name to a line",
+  "why": "The eye cannot run down the boxes, and a long name looks like two choices.",
+  "files": [
+   "src/components/gallery/GallerySidebar.jsx:53"
+  ],
+  "held": ""
+ },
+ {
+  "n": 114,
+  "id": "U17-r085",
+  "type": "look",
+  "kind": "look",
+  "page": "The Gallery",
+  "where": "A collection in the Gallery; A maker\u2019s page; A settlement in the Gallery, From the maker: the press at the foot of a list",
+  "old": "a bordered button on the list and on a collection, a plain underlined line on a maker\u2019s page and under From the maker",
+  "new": "one form, the plain line, on all four",
+  "why": "One act on one kind of list is drawn in two ways.",
+  "files": [
+   "src/components/gallery/GalleryList.jsx:204",
+   "src/components/gallery/GalleryHubPage.jsx:185",
+   "src/components/gallery/GalleryMakerPage.jsx:148",
+   "src/components/gallery/FromTheMaker.jsx:45"
+  ],
+  "held": ""
+ },
+ {
+  "n": 115,
+  "id": "U17-r001",
+  "type": "fault",
+  "kind": "tab title",
+  "page": "A settlement in the Gallery",
+  "where": "A private link\u2019s page; A collection in the Gallery; A settlement that does not open: the browser tab\u2019s title, on every page of the Gallery but the list and a maker\u2019s page",
+  "old": "Gallery \u00b7 SettlementForge",
+  "new": "${settlement\u2019s name} \u00b7 SettlementForge",
+  "why": "Every settlement, private link and collection opens in a tab called Gallery, so five open settlements cannot be told apart; the right title is written and then written over. A collection\u2019s tab takes its heading (\u201cVillages \u00b7 SettlementForge\u201d) and a settlement that does not open takes its own (\u201cThis settlement is unavailable \u00b7 SettlementForge\u201d), as a maker\u2019s page already does.",
+  "files": [
+   "src/App.jsx:465",
+   "src/lib/seoDossier.js:67",
+   "src/lib/seoDossier.js:104",
+   "src/components/gallery/GalleryHubPage.jsx:72",
+   "src/components/gallery/GalleryDetail.jsx:112"
+  ],
+  "held": ""
+ },
+ {
+  "n": 116,
+  "id": "U17-r011",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Report: when a report fails: one line inside the form, and none at the top of the page",
+  "old": "Report could not be sent.",
+  "new": "The report was not sent. Try again.",
+  "why": "One failure is told twice at once in two wordings, one of them with no act: \u201cReport could not be sent.\u201d in the form and \u201cThe report was not sent. Try again.\u201d at the top of the page.",
+  "files": [
+   "src/components/gallery/GalleryReportDialog.jsx:71",
+   "src/components/gallery/GalleryReportDialog.jsx:74",
+   "src/hooks/useGalleryPageState.js:523",
+   "src/copy/en.js:1114"
+  ],
+  "held": ""
+ },
+ {
+  "n": 117,
+  "id": "U17-r012",
+  "type": "fault",
+  "kind": "state",
+  "page": "A settlement in the Gallery",
+  "where": "beside Share, after a phone\u2019s own share sheet was used",
+  "old": "Link copied",
+  "new": "Shared",
+  "why": "Nothing was copied: the phone\u2019s share sheet passed the link on. The same press on a card already says \u201cShared\u201d.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:95",
+   "src/components/gallery/GalleryDetail.jsx:237"
+  ],
+  "held": ""
+ },
+ {
+  "n": 118,
+  "id": "U17-r013",
+  "type": "fault",
+  "kind": "fact",
+  "page": "A settlement in the Gallery",
+  "where": "the line at the top right, when a settlement has one view",
+  "old": "1 views",
+  "new": "1 view",
+  "why": "One view is printed as several; the comments beside it, and the card, already say it rightly.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:187"
+  ],
+  "held": ""
+ },
+ {
+  "n": 119,
+  "id": "U17-r015",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: under the heading Comments, when the comments cannot be read",
+  "old": "No comments yet.",
+  "new": "Comments did not load. Reload the page.",
+  "why": "A failed read is shown as an empty one, sometimes under a heading that counts the comments: the page says nobody has written when many have. (Where nobody has, the old line is right and stays.)",
+  "files": [
+   "src/lib/gallery.js:677",
+   "src/components/gallery/GalleryComments.jsx:190",
+   "src/components/gallery/GalleryComments.jsx:512",
+   "src/copy/en.js:1119"
+  ],
+  "held": ""
+ },
+ {
+  "n": 120,
+  "id": "U17-r016",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: at the foot of the comments, beside \u201cShow more comments\u201d, when the next page fails",
+  "old": "",
+  "new": "More comments did not load. Try again.",
+  "why": "After a failure the press vanishes and nothing is said, so the reader takes the list for whole. The press stays and the line stands beside it; \u201cShow more replies\u201d says the same under its own thread, not at the head of the page.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:202",
+   "src/components/gallery/GalleryComments.jsx:217",
+   "src/components/gallery/GalleryComments.jsx:550"
+  ],
+  "held": ""
+ },
+ {
+  "n": 121,
+  "id": "U17-r017",
+  "type": "fault",
+  "kind": "action",
+  "page": "A settlement in the Gallery",
+  "where": "From the maker: the thumb on each card; the word stays, the act is mended",
+  "old": "Like ${\u2026}",
+  "new": "Like ${\u2026}",
+  "why": "The word is right, the act is not: here the thumb opens the settlement instead of liking it. It will like it, as on every other card, and for a signed-out reader open the sign-in.",
+  "files": [
+   "src/components/gallery/FromTheMaker.jsx:42"
+  ],
+  "held": ""
+ },
+ {
+  "n": 122,
+  "id": "U17-r043",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "when an import fails",
+  "old": "Import could not be completed.",
+  "new": "The settlement was not imported. Try again.",
+  "why": "When the server fails, the page prints the machine\u2019s own words (\u201cTypeError: Failed to fetch\u201d), and none of the site\u2019s three wordings offers an act; the other two are \u201cImport fetch failed\u201d and \u201cImport failed while saving the settlement.\u201d The refusals, such as \u201cThat settlement is not available to import.\u201d, keep their own words.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:546",
+   "src/lib/gallery.js:98",
+   "src/store/galleryImportSettlement.js:96"
+  ],
+  "held": ""
+ },
+ {
+  "n": 123,
+  "id": "U17-c001",
+  "type": "fault",
+  "kind": "question",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: the question before your own comment is deleted, when others have replied to it",
+  "old": "This removes the comment for every reader. It cannot be undone.",
+  "new": "This removes the comment and its replies for every reader. It cannot be undone.",
+  "why": "The replies under a deleted comment leave the page with it, and the question does not say so. (Without replies the old line is right and stays.) The count beside Comments, which falls by one, should fall by the replies too.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:447",
+   "src/components/gallery/GalleryComments.jsx:300"
+  ],
+  "held": ""
+ },
+ {
+  "n": 124,
+  "id": "U17-c002",
+  "type": "fault",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: when a reply is posted but its thread cannot be read again",
+  "old": "The comment was not posted. Try again.",
+  "new": "Your reply was posted. Reload the page to see it.",
+  "why": "The reply is posted, its text is gone from the line, and the page says it was not posted, so the reader writes it a second time. (Where the reply truly failed: \u201cThe reply was not posted. Try again.\u201d)",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:286",
+   "src/components/gallery/GalleryComments.jsx:288"
+  ],
+  "held": ""
+ },
+ {
+  "n": 125,
+  "id": "U17-r025",
+  "type": "added",
+  "kind": "state",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: under a comment, once its report is sent",
+  "old": "",
+  "new": "Report sent.",
+  "why": "The form closes and nothing is said, so the reader cannot tell a sent report from a cancelled one; a settlement\u2019s own report already says this.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:66"
+  ],
+  "held": ""
+ },
+ {
+  "n": 126,
+  "id": "U17-r037",
+  "type": "word",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: when a maker\u2019s Unpin fails",
+  "old": "The comment was not unpinned. Try again.",
+  "new": "The comment is still pinned. Try again.",
+  "why": "A double \u201cun\u201d has to be worked out; the new line says what is so.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:317"
+  ],
+  "held": ""
+ },
+ {
+  "n": 127,
+  "id": "U17-r038",
+  "type": "word",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: when a phrase picked under Readers say is not saved",
+  "old": "Your reaction was not saved. Try again.",
+  "new": "Your pick was not saved. Try again.",
+  "why": "A reader picks one of six phrases, and nothing on the page is ever called a \u201creaction\u201d.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:502"
+  ],
+  "held": ""
+ },
+ {
+  "n": 128,
+  "id": "U17-r040",
+  "type": "consistency",
+  "kind": "state",
+  "page": "A settlement in the Gallery",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: after an import",
+  "old": "Imported to your library.",
+  "new": "Imported to your Library.",
+  "why": "The Library is a place with a name: its own page, the bar and the note on this very press (\u201c\u2026 to your Library.\u201d) give it its capital. \u201cCampaign imported. Map and settlements are in your library.\u201d takes it too.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:544",
+   "src/components/gallery/GalleryCampaigns.jsx:153"
+  ],
+  "held": ""
+ },
+ {
+  "n": 129,
+  "id": "U17-r045",
+  "type": "consistency",
+  "kind": "label",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: the second field of a comment\u2019s report",
+  "old": "Report notes",
+  "new": "Notes",
+  "why": "A settlement\u2019s report prints \u201cNotes\u201d above its field; here the word stands only inside the field and goes when one types. Printed above it here too, and spoken as printed. The form also takes the heading \u201cReport comment\u201d and the line \u201cReports go to the site\u2019s team.\u201d, as the settlement\u2019s report has them.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:77",
+   "src/components/gallery/GalleryComments.jsx:78",
+   "src/components/gallery/GalleryReportDialog.jsx:126"
+  ],
+  "held": ""
+ },
+ {
+  "n": 130,
+  "id": "U17-r046",
+  "type": "word",
+  "kind": "prose",
+  "page": "A settlement in the Gallery",
+  "where": "Report: the line under the form",
+  "old": "Reports go to the site's team.",
+  "new": "Reports go to the site\u2019s team.",
+  "why": "The apostrophe is straight here and curled on the rest of the page.",
+  "files": [
+   "src/components/gallery/GalleryReportDialog.jsx:147"
+  ],
+  "held": ""
+ },
+ {
+  "n": 131,
+  "id": "U17-r047",
+  "type": "word",
+  "kind": "choice",
+  "page": "A settlement in the Gallery",
+  "where": "Comments; The Gallery: the fourth phrase of Readers say",
+  "old": "I'd run a campaign here",
+  "new": "I\u2019d run a campaign here",
+  "why": "The words are the owner\u2019s and stay; only the straight apostrophe is curled, as everywhere else.",
+  "files": [
+   "src/data/galleryReactionVocab.js:25"
+  ],
+  "held": ""
+ },
+ {
+  "n": 132,
+  "id": "U17-r048",
+  "type": "word",
+  "kind": "link preview",
+  "page": "A settlement in the Gallery",
+  "where": "the line under the title when a link to a settlement is pasted in a chat or found by a search",
+  "old": "${name}, a village, on riverside terrain, with about 141 people. A living settlement generated and shared on SettlementForge.",
+  "new": "${name}, a village of 141 people. Forged and shared on SettlementForge.",
+  "why": "The first sentence of the site many people read says \u201cgenerated\u201d where the site says \u201cforged\u201d, \u201cabout\u201d before an exact figure, and \u201criverside terrain\u201d and \u201ca thorp\u201d where the page says \u201cRiver valley\u201d and \u201cThorpe\u201d. With no name to give: \u201cA settlement forged and shared on SettlementForge.\u201d",
+  "files": [
+   "src/lib/seoDossier.js:60",
+   "src/lib/seoDossier.js:61",
+   "api/_galleryMeta.js:118",
+   "api/_galleryMeta.js:144",
+   "api/_galleryMeta.js:145"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 133,
+  "id": "U17-r050",
+  "type": "word",
+  "kind": "refusal",
+  "page": "A settlement in the Gallery",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: when a reader on Wanderer presses Import",
+  "old": "Importing settlements is a premium feature.",
+  "new": "Importing comes with Cartographer.",
+  "why": "The site has no plan called premium; the line names the plan that holds it, as Pricing does. The same for \u201cImporting campaigns is a premium feature.\u201d and \u201cImporting maps is a premium feature.\u201d",
+  "files": [
+   "src/store/galleryImportSettlement.js:38",
+   "src/components/gallery/GalleryCampaigns.jsx:148",
+   "src/components/gallery/GalleryCampaigns.jsx:299",
+   "src/components/gallery/GalleryMaps.jsx:119",
+   "src/components/gallery/GalleryMaps.jsx:184",
+   "src/components/gallery/GalleryMaps.jsx:278",
+   "src/store/galleryImportMap.js:128",
+   "src/store/galleryImportMap.js:229"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 134,
+  "id": "U17-r051",
+  "type": "word",
+  "kind": "action",
+  "page": "A settlement in the Gallery",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the Import press for a reader whose plan does not hold it (not drawn until purchases open)",
+  "old": "Import (premium)",
+  "new": "Import",
+  "why": "No plan is called premium. The plan\u2019s name, \u201cCartographer\u201d, stands beside the word in small quiet letters, as it does beside \u201cFull editor\u201d; a card\u2019s own Import in the two closed tabs takes the same form.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:223",
+   "src/components/gallery/GalleryCampaigns.jsx:201",
+   "src/components/gallery/GalleryCampaigns.jsx:300",
+   "src/components/gallery/GalleryMaps.jsx:186",
+   "src/components/gallery/GalleryMaps.jsx:281"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 135,
+  "id": "U17-c011",
+  "type": "word",
+  "kind": "fact",
+  "page": "A settlement in the Gallery",
+  "where": "Comments; Your own settlement\u2019s page, Comments: the figure beside the heading Comments, when nobody has written",
+  "old": "0",
+  "new": null,
+  "why": "The line under it already says \u201cNo comments yet.\u201d The figure comes back with the first comment.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:462"
+  ],
+  "held": ""
+ },
+ {
+  "n": 136,
+  "id": "U17-c015",
+  "type": "word",
+  "kind": "action",
+  "page": "A settlement in the Gallery",
+  "where": "A settlement in the Gallery, Comments: \u201cReport\u201d in the Actions of your own settlement, and beside \u201cDelete\u201d on your own comment",
+  "old": "Report",
+  "new": null,
+  "why": "It offers to report yourself. On what others wrote or shared it stays.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:238",
+   "src/components/gallery/GalleryComments.jsx:35"
+  ],
+  "held": ""
+ },
+ {
+  "n": 137,
+  "id": "U17-r026",
+  "type": "order",
+  "kind": "error",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: where an error stands when a reply, a pin or a delete fails",
+  "old": "at the head of all the comments",
+  "new": "beside the reply, the comment or the pin that failed",
+  "why": "A reader twenty comments down presses, sees nothing change, and never sees the line at the top.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:288",
+   "src/components/gallery/GalleryComments.jsx:303",
+   "src/components/gallery/GalleryComments.jsx:317",
+   "src/components/gallery/GalleryComments.jsx:490"
+  ],
+  "held": ""
+ },
+ {
+  "n": 138,
+  "id": "U17-r080",
+  "type": "look",
+  "kind": "look",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: the word \u201cMaker\u201d beside a maker\u2019s name",
+  "old": "pale gold capitals on the paper, larger than the name beside them",
+  "new": "the same word in the quiet brown of the dates, no larger than the name",
+  "why": "It is the largest word on the line and the hardest to read: the pale gold has about half the contrast that small letters need.",
+  "files": [
+   "src/components/gallery/galleryVisit.css:112",
+   "src/components/gallery/galleryVisit.css:113"
+  ],
+  "held": ""
+ },
+ {
+  "n": 139,
+  "id": "U17-r081",
+  "type": "look",
+  "kind": "look",
+  "page": "A settlement in the Gallery",
+  "where": "Comments: the line in place of a comment that was taken down",
+  "old": "\u201cRemoved by moderation.\u201d in 12 px pale italic",
+  "new": "the same line at 14 px in the quiet ink of the dates",
+  "why": "It is fainter than the dates beside the other comments, and at 12 px hard to read.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:392"
+  ],
+  "held": ""
+ },
+ {
+  "n": 140,
+  "id": "U17-r082",
+  "type": "look",
+  "kind": "look",
+  "page": "A settlement in the Gallery",
+  "where": "A settlement in the Gallery, Comments: the notices at the head of the page, the maker\u2019s own panel, the comments\u2019 error, and the wait",
+  "old": "four boxes: coloured notices, \u201cGALLERY LISTING\u201d in a gold border, the comments\u2019 error in a red box, a bordered empty plate while the page opens",
+  "new": "no box round any of them: an error is a plain red line at 14 px beside what failed, a result a plain line in the body\u2019s ink, \u201cSharing\u201d a line in the bookmark\u2019s Actions, the wait a plain line",
+  "why": "The site draws no boxed panels any more, and the lists\u2019 own notices already stand on the paper.",
+  "files": [
+   "src/components/gallery/GalleryDetail.jsx:59",
+   "src/components/gallery/GalleryDetail.jsx:124",
+   "src/components/gallery/GalleryDetail.jsx:291",
+   "src/components/gallery/GalleryComments.jsx:495"
+  ],
+  "held": ""
+ },
+ {
+  "n": 141,
+  "id": "U17-r086",
+  "type": "look",
+  "kind": "look",
+  "page": "A settlement in the Gallery",
+  "where": "Comments; Your own settlement\u2019s page, Comments: the counter beside \u201cPost comment\u201d, at a desk",
+  "old": "the ink blot of the button lies over the first figure of \u201c0 / 2,000\u201d",
+  "new": "the counter plain, at the right end under the line, as on Sharing",
+  "why": "The figure a writer needs is half hidden, and the same kind of count stands plain at the right on the Sharing form.",
+  "files": [
+   "src/components/gallery/GalleryComments.jsx:482",
+   "src/components/gallery/GalleryComments.jsx:485"
+  ],
+  "held": ""
+ },
+ {
+  "n": 142,
+  "id": "U17-r049",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "A private link\u2019s page",
+  "where": "the Library; A shared campaign\u2019s page: while a settlement\u2019s page opens",
+  "old": "Opening the dossier\u2026",
+  "new": "Opening the settlement\u2026",
+  "why": "One wait has two names: a settlement in the Gallery already says \u201cOpening the settlement\u2026\u201d, and what fails to open is called a settlement too.",
+  "files": [
+   "src/components/PartyLinkView.jsx:50",
+   "src/components/gallery/CampaignWorldView.jsx:289",
+   "src/components/gallery/ReaderPreview.jsx:21",
+   "src/components/gallery/SharingPreview.jsx:18",
+   "src/components/settlementDetail/SettlementDossierHero.jsx:81"
+  ],
+  "held": ""
+ },
+ {
+  "n": 143,
+  "id": "U17-r029",
+  "type": "order",
+  "kind": "refusal",
+  "page": "A private link\u2019s page",
+  "where": "after a signed-out reader presses Report",
+  "old": "Sign in to report.",
+  "new": null,
+  "why": "On a listed settlement the same press opens the sign-in; at a private link it prints a line at the top of the page with nothing to press. The press opens the sign-in here too.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:510",
+   "src/components/gallery/GalleryReportDialog.jsx:48",
+   "src/components/PartyLinkView.jsx:56"
+  ],
+  "held": "sign-in"
+ },
+ {
+  "n": 144,
+  "id": "U17-r039",
+  "type": "word",
+  "kind": "prose",
+  "page": "A settlement that does not open",
+  "where": "the line under the title \u201cThis settlement is unavailable\u201d",
+  "old": "This link is unavailable. Shared maps and campaigns are under development.",
+  "new": "Its maker may have stopped sharing it or made a new link. Shared maps and campaigns are under development.",
+  "why": "The line repeats the title and gives no reason; the likeliest ones send the reader to its maker. The first sentence stays when shared maps and campaigns open, where today the whole line would go.",
+  "files": [
+   "src/hooks/useGalleryPageState.js:27"
+  ],
+  "held": ""
+ },
+ {
+  "n": 145,
+  "id": "U17-r008",
+  "type": "fault",
+  "kind": "link",
+  "page": "A collection in the Gallery",
+  "where": "the last link under More collections, and the collection it opens",
+  "old": "Settlements at war",
+  "new": null,
+  "why": "Only the Realm sets a settlement at war, and the Realm is closed, so nothing new can reach this collection; the filter \u201cWith a patron deity\u201d is already kept back for the same reason. Both come back when the Realm opens.",
+  "files": [
+   "src/lib/galleryHubs.js:75",
+   "src/lib/galleryHubs.js:76",
+   "src/components/gallery/GalleryHubPage.jsx:199",
+   "public/sitemap.xml:191"
+  ],
+  "held": ""
+ },
+ {
+  "n": 146,
+  "id": "U17-r009",
+  "type": "fault",
+  "kind": "action",
+  "page": "A collection in the Gallery",
+  "where": "the button at the foot of the list, pressed again after a page of it failed; the act is mended (its word is another row\u2019s)",
+  "old": "Load more",
+  "new": "Show more",
+  "why": "After one failed page the next press asks for the page after it, and the 24 settlements between are never shown. It should ask again for the page that failed, as the full list does.",
+  "files": [
+   "src/components/gallery/GalleryHubPage.jsx:185",
+   "src/components/gallery/GalleryHubPage.jsx:114"
+  ],
+  "held": "",
+  "also": [
+   "U17-r032"
+  ]
+ },
+ {
+  "n": 147,
+  "id": "U17-r035",
+  "type": "word",
+  "kind": "prose",
+  "page": "A collection in the Gallery",
+  "where": "the line under the heading",
+  "old": "D&D settlements on ${\u2026} terrain, shared by their DMs.",
+  "new": "Settlements on ${\u2026} terrain, shared by their DMs.",
+  "why": "No other page of the site names one game, a settlement serves any, and the name belongs to another company, so the word is the owner\u2019s to keep or strike. It also goes from \u201cSettlements of ${\u2026} size, shared by their DMs.\u201d and from \u201cSettlements whose campaign was at war when they were shared.\u201d",
+  "files": [
+   "src/lib/galleryHubs.js:61",
+   "src/lib/galleryHubs.js:69",
+   "src/lib/galleryHubs.js:77"
+  ],
+  "held": "legal"
+ },
+ {
+  "n": 148,
+  "id": "U17-r041",
+  "type": "word",
+  "kind": "error",
+  "page": "A collection in the Gallery",
+  "where": "A maker\u2019s page: when the first page of a collection or of a maker\u2019s list fails",
+  "old": "The Gallery could not be loaded.",
+  "new": "These settlements did not load. Reload the page.",
+  "why": "The reader asked for one collection or one maker, not the Gallery, and the line offers nothing to do.",
+  "files": [
+   "src/copy/en.js:1115",
+   "src/components/gallery/GalleryHubPage.jsx:110",
+   "src/components/gallery/GalleryMakerPage.jsx:64"
+  ],
+  "held": ""
+ },
+ {
+  "n": 149,
+  "id": "U17-r042",
+  "type": "consistency",
+  "kind": "error",
+  "page": "A collection in the Gallery",
+  "where": "A maker\u2019s page: when a like on a card is not saved",
+  "old": "Your like could not be saved.",
+  "new": "Your like was not saved. Try again.",
+  "why": "The full list already says it this way, with an act.",
+  "files": [
+   "src/copy/en.js:1117",
+   "src/components/gallery/GalleryHubPage.jsx:128",
+   "src/components/gallery/GalleryMakerPage.jsx:97"
+  ],
+  "held": ""
+ },
+ {
+  "n": 150,
+  "id": "U17-r014",
+  "type": "fault",
+  "kind": "empty page",
+  "page": "Your own settlement\u2019s page",
+  "where": "Comments: the field under Comments, on a settlement that is not in the Gallery",
+  "old": "Add a public comment / Post comment / No comments yet.",
+  "new": "Once this settlement is in the Gallery, readers can comment here.",
+  "why": "The page offers its maker a field to write in, but every comment is refused until the settlement is in the Gallery. This one sentence stands in place of the field, the button, the counter and \u201cNo comments yet.\u201d",
+  "files": [
+   "src/components/gallery/MakerCommunity.jsx:58",
+   "src/components/gallery/GalleryComments.jsx:471",
+   "src/components/gallery/GalleryComments.jsx:512"
+  ],
+  "held": ""
+ },
+ {
+  "n": 151,
+  "id": "U17-r067",
+  "type": "word",
+  "kind": "spoken name",
+  "page": "Your own settlement\u2019s page",
+  "where": "Sharing; The map\u2019s share form: the spoken name of the field for a link in a description",
+  "old": "Link URL",
+  "new": "Link address",
+  "why": "\u201cURL\u201d is a term of trade; \u201caddress\u201d is what a person pastes.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:140",
+   "src/components/GalleryDescriptionEditor.jsx:184"
+  ],
+  "held": ""
+ },
+ {
+  "n": 152,
+  "id": "U17-r068",
+  "type": "word",
+  "kind": "state line",
+  "page": "Your own settlement\u2019s page",
+  "where": "Sharing; The map\u2019s share form: under a description that has reached its limit",
+  "old": "At the ${\u2026}-character limit. Trimmed to fit.",
+  "new": "The limit is ${\u2026} characters. Anything past it is cut.",
+  "why": "The old line does not say whether anything was lost; the new one does.",
+  "files": [
+   "src/components/gallery/DescriptionOnPaper.jsx:157",
+   "src/components/GalleryDescriptionEditor.jsx:216"
+  ],
+  "held": ""
+ },
+ {
+  "n": 153,
+  "id": "U17-r024",
+  "type": "fault",
+  "kind": "fact",
+  "page": "The staff\u2019s report queue",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: beside each reported thing; and the spoken count on a campaign\u2019s card",
+  "old": "1 reports",
+  "new": "1 report",
+  "why": "One report is printed as several, and a campaign of one settlement is read aloud as \u201c1 settlements\u201d, which becomes \u201c1 settlement\u201d as printed.",
+  "files": [
+   "src/components/gallery/GalleryModerationPanel.jsx:136",
+   "src/components/gallery/GalleryCampaigns.jsx:280"
+  ],
+  "held": ""
+ },
+ {
+  "n": 154,
+  "id": "U17-r076",
+  "type": "consistency",
+  "kind": "action",
+  "page": "The staff\u2019s report queue",
+  "where": "the presses, waits and errors of the two lists of reports",
+  "old": "Mark resolved",
+  "new": "Resolve",
+  "why": "The lower list already says \u201cResolve\u201d. The same act takes the same word, and each error an act: the two failed reads \u201cThe reports did not load. Refresh.\u201d, the two failed updates \u201cThe report was not updated. Try again.\u201d, the wait \u201cLoading reports\u2026\u201d, the empty list \u201cNo reports in this queue.\u201d \u201cRefresh\u201d itself stays: every staff panel prints it.",
+  "files": [
+   "src/components/gallery/GalleryModerationPanel.jsx:146",
+   "src/components/gallery/GalleryModerationPanel.jsx:82",
+   "src/components/gallery/GalleryModerationPanel.jsx:103",
+   "src/components/gallery/GalleryModerationPanel.jsx:172",
+   "src/components/gallery/GalleryModerationPanel.jsx:191",
+   "src/components/gallery/GalleryModerationPanel.jsx:242",
+   "src/components/gallery/GalleryModerationPanel.jsx:246",
+   "src/lib/gallery.js:717",
+   "src/lib/gallery.js:729"
+  ],
+  "held": ""
+ },
+ {
+  "n": 155,
+  "id": "U17-c016",
+  "type": "word",
+  "kind": "note",
+  "page": "The staff\u2019s report queue",
+  "where": "under each report of a listing",
+  "old": "Take the item down from the user tools by id; here you can clear the reports.",
+  "new": "This list clears reports. To take a thing down, use the user tools, by its id.",
+  "why": "The same sentence is printed on every report; it stands once, under the heading.",
+  "files": [
+   "src/components/gallery/GalleryModerationPanel.jsx:143"
+  ],
+  "held": ""
+ },
+ {
+  "n": 156,
+  "id": "U17-r019",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: when the list of shared maps cannot be read",
+  "old": "Couldn\u2019t load maps: ${\u2026}. (Needs migration 045 deployed.)",
+  "new": "The shared maps did not load. Reload the page.",
+  "why": "The line prints the server\u2019s own message and a note meant for the site\u2019s builders, while the count above it says \u201c0 shared maps\u201d. After a failed read the count says nothing, as on the Settlements list.",
+  "files": [
+   "src/components/gallery/GalleryMaps.jsx:99",
+   "src/components/gallery/GalleryMaps.jsx:217",
+   "src/components/gallery/GalleryMaps.jsx:197",
+   "src/lib/gallery.js:271"
+  ],
+  "held": ""
+ },
+ {
+  "n": 157,
+  "id": "U17-r020",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: when the list of shared campaigns cannot be read",
+  "old": "Couldn\u2019t load campaigns: ${\u2026}",
+  "new": "The shared campaigns did not load. Reload the page.",
+  "why": "The line prints the server\u2019s own message and offers nothing to do, while the count above it says \u201c0 shared campaigns\u201d, where it should say nothing.",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:115",
+   "src/components/gallery/GalleryCampaigns.jsx:236",
+   "src/components/gallery/GalleryCampaigns.jsx:215"
+  ],
+  "held": ""
+ },
+ {
+  "n": 158,
+  "id": "U17-r021",
+  "type": "fault",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: on one map\u2019s or one campaign\u2019s page, after a failed read",
+  "old": "This campaign is no longer available.",
+  "new": "This campaign did not load. Go back to campaigns and open it again.",
+  "why": "A lost connection is told as a campaign taken away. The old line stays for one that is truly gone; a map\u2019s page says the same of its map (\u201cThis map did not load. Go back to maps and open it again.\u201d).",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:190",
+   "src/components/gallery/GalleryMaps.jsx:158"
+  ],
+  "held": ""
+ },
+ {
+  "n": 159,
+  "id": "U17-r022",
+  "type": "fault",
+  "kind": "promise",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: the note beside the Share button",
+  "old": "Public maps appear in the gallery. Your name and email stay private. A campaign share also shows the living world sections you leave enabled below.",
+  "new": "A shared map appears in the Gallery with your public name. Your email stays private.",
+  "why": "It promises that the maker\u2019s name stays private, but a shared campaign\u2019s card prints it, and the public name stands on everything one shares. What a campaign shows is already said under \u201cMap and campaign\u201d.",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:557",
+   "src/components/gallery/GalleryCampaigns.jsx:274"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 160,
+  "id": "U17-r023",
+  "type": "fault",
+  "kind": "helper",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form; A shared campaign\u2019s page: the line under \u201cMap and campaign\u201d, and what the four tick boxes for the living world hold back",
+  "old": "The map populated with its settlements, plus the living world you choose to reveal: the in-world clock, the pantheon, its wars and settlement network, and the dashboard.",
+  "new": "The map with its settlements, and the parts of the living world you leave ticked: its clock, its pantheon, its wars and the state of the realm.",
+  "why": "A summary of the realm\u2019s wars and faiths is shared whatever the maker unticks, and nothing in the form says so; before the door opens it must follow the boxes, and then this line is true. The part called \u201cDashboard\u201d here is \u201cState of the realm\u201d to its reader, so the box takes that name.",
+  "files": [
+   "src/components/gallery/galleryMapsUtils.js:29",
+   "src/components/gallery/MapShareEditor.jsx:311",
+   "src/components/gallery/GalleryCampaigns.jsx:195",
+   "src/components/gallery/WorldSectionToggles.jsx:31",
+   "src/components/gallery/CampaignStatePanel.jsx:274"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 161,
+  "id": "U17-c003",
+  "type": "fault",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page; The Gallery\u2019s Maps and Campaigns tabs: the list of settlements under the map",
+  "old": "${\u2026} \u00b7 thorp",
+  "new": "${\u2026} \u00b7 Thorpe",
+  "why": "The size is printed as the program\u2019s own word, in small letters and spelled \u201cthorp\u201d; every other page writes \u201cThorpe\u201d, \u201cHamlet\u201d, \u201cVillage\u201d.",
+  "files": [
+   "src/components/gallery/CampaignWorldView.jsx:273",
+   "src/components/gallery/CampaignWorldView.jsx:277",
+   "src/components/gallery/GalleryMaps.jsx:177"
+  ],
+  "held": ""
+ },
+ {
+  "n": 162,
+  "id": "U17-c005",
+  "type": "fault",
+  "kind": "empty",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: when nothing matches the search or the filters",
+  "old": "No campaigns match those filters.",
+  "new": "No campaigns match.",
+  "why": "It also stands after a search alone, with no filter set, and its button \u201cClear filters\u201d clears the search too, so it becomes \u201cShow all campaigns\u201d. For maps: \u201cNo maps match.\u201d and \u201cShow all maps\u201d. The Settlements list already says it so.",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:241",
+   "src/components/gallery/GalleryCampaigns.jsx:243",
+   "src/components/gallery/GalleryMaps.jsx:222",
+   "src/components/gallery/GalleryMaps.jsx:224"
+  ],
+  "held": ""
+ },
+ {
+  "n": 163,
+  "id": "U17-c006",
+  "type": "fault",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: under War and network, a trade war that was won",
+  "old": "${\u2026} seized ${\u2026}",
+  "new": "${good}: ${winner} won ${buyer}\u2019s trade",
+  "why": "It says that one settlement seized another when it only won its trade in one good, and the words stand in a hover note, which a phone never shows: the page itself prints \u201cGrain\u201d and nothing else.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:412",
+   "src/components/gallery/CampaignStatePanel.jsx:413"
+  ],
+  "held": ""
+ },
+ {
+  "n": 164,
+  "id": "U17-c007",
+  "type": "fault",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: the ties between settlements under War and network",
+  "old": "trade dependency",
+  "new": "Trade dependency: ${\u2026} to ${\u2026}",
+  "why": "Only the kind of tie is printed, in the program\u2019s small letters; which two settlements it joins stands only in a hover note.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:195",
+   "src/components/gallery/CampaignStatePanel.jsx:421",
+   "src/components/gallery/CampaignStatePanel.jsx:422"
+  ],
+  "held": ""
+ },
+ {
+  "n": 165,
+  "id": "U17-c008",
+  "type": "fault",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: under State of the realm",
+  "old": "first order",
+  "new": "How far events spread: nearest neighbours",
+  "why": "Three of the program\u2019s words (\u201cfirst order\u201d, \u201cnormal\u201d, \u201croll\u201d) stand there without saying what they are about. Each takes its label and the Realm\u2019s own words: \u201cHow eventful the realm is: normal\u201d, \u201cWhere people go: left to chance\u201d.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:268",
+   "src/components/gallery/CampaignStatePanel.jsx:276",
+   "src/components/map/SimulationRulesDialog.jsx:38"
+  ],
+  "held": ""
+ },
+ {
+  "n": 166,
+  "id": "U17-c019",
+  "type": "fault",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the tags the site writes for a shared campaign",
+  "old": "hamlet-cluster \u00b7 small-realm \u00b7 hamlet-to-city \u00b7 uniform",
+  "new": "small realm \u00b7 hamlet to city",
+  "why": "They are printed with the program\u2019s hyphens. \u201cHamlet-cluster\u201d is written for any three settlements, cities too, and \u201cuniform\u201d says nothing, so both go; \u201cthorp\u201d becomes \u201cthorpe\u201d.",
+  "files": [
+   "src/components/gallery/galleryMapsUtils.js:121",
+   "src/components/gallery/galleryMapsUtils.js:122",
+   "src/components/gallery/galleryMapsUtils.js:123",
+   "src/components/gallery/galleryMapsUtils.js:172"
+  ],
+  "held": ""
+ },
+ {
+  "n": 167,
+  "id": "U17-c020",
+  "type": "fault",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: a list with more than 36 maps or campaigns",
+  "old": "36 shared maps",
+  "new": "Show more",
+  "why": "Each tab reads the first 36 and stops: the line above counts them as all there are, and nothing at the foot brings the rest. The press stands there as on the Settlements list, and no count is printed that is not the whole.",
+  "files": [
+   "src/components/gallery/GalleryMaps.jsx:92",
+   "src/components/gallery/GalleryMaps.jsx:205",
+   "src/components/gallery/GalleryCampaigns.jsx:108",
+   "src/components/gallery/GalleryCampaigns.jsx:223"
+  ],
+  "held": ""
+ },
+ {
+  "n": 168,
+  "id": "U17-r044",
+  "type": "word",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: when an import of a campaign or a map fails",
+  "old": "Import failed while copying settlements; ${n} partial copies may remain in the importing account.",
+  "new": "The campaign was not imported. ${n} of its settlements may still be in your Library.",
+  "why": "\u201cPartial copies\u201d and \u201cthe importing account\u201d are the machine\u2019s words, and the reader is not told where to look. Where the settlements were taken out again: \u201cThe campaign was not imported. Try again.\u201d, and for a map \u201cThe map was not imported. Try again.\u201d, in place of \u201cImport failed.\u201d too. In place of \u201cCould not create the imported campaign.\u201d: \u201cThe campaign was not imported. Its settlements are in your Library.\u201d, which is what has happened by then.",
+  "files": [
+   "src/store/galleryImportMap.js:338",
+   "src/store/galleryImportMap.js:341",
+   "src/store/galleryImportMap.js:195",
+   "src/store/galleryImportMap.js:419",
+   "src/components/gallery/GalleryCampaigns.jsx:156",
+   "src/components/gallery/GalleryMaps.jsx:129"
+  ],
+  "held": ""
+ },
+ {
+  "n": 169,
+  "id": "U17-r054",
+  "type": "word",
+  "kind": "empty page",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the line under \u201cNo shared campaigns yet.\u201d",
+  "old": "Cartographer DMs can publish a map together with its living campaign, and it appears here for others to read and adopt.",
+  "new": "A campaign shared with its map appears here for anyone to read.",
+  "why": "Shorter, and without a plan in the first breath of an empty page. Under \u201cNo shared maps yet.\u201d: \u201cA shared map appears here for anyone to look at.\u201d",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:249",
+   "src/components/gallery/GalleryMaps.jsx:230"
+  ],
+  "held": "plans"
+ },
+ {
+  "n": 170,
+  "id": "U17-r055",
+  "type": "consistency",
+  "kind": "link",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs; A shared campaign\u2019s page: the way back",
+  "old": "\u2190 Back to the gallery",
+  "new": "Back to the Gallery",
+  "why": "The Gallery\u2019s own way back has no arrow and a capital G; the other two become \u201cBack to campaigns\u201d and \u201cBack to maps\u201d.",
+  "files": [
+   "src/components/gallery/CampaignPlayerView.jsx:33",
+   "src/components/gallery/GalleryCampaigns.jsx:188",
+   "src/components/gallery/GalleryMaps.jsx:156"
+  ],
+  "held": ""
+ },
+ {
+  "n": 171,
+  "id": "U17-r056",
+  "type": "word",
+  "kind": "state line",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: when a campaign was shared without its living world",
+  "old": "This world's living state was not shared. Only its name and story travel with the link.",
+  "new": "Only this world\u2019s name and story were shared.",
+  "why": "One plain sentence in place of two, and no \u201cliving state\u201d.",
+  "files": [
+   "src/components/gallery/CampaignPlayerView.jsx:54"
+  ],
+  "held": ""
+ },
+ {
+  "n": 172,
+  "id": "U17-r057",
+  "type": "word",
+  "kind": "hover note",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: the hover note on Week",
+  "old": "In-world week. One tick is one week; a year is 52 weeks.",
+  "new": "In-world week",
+  "why": "Year, month and season each have a two-word note; \u201ctick\u201d is the machine\u2019s word, and \u201cof 52\u201d stands beside the figure already.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:254"
+  ],
+  "held": ""
+ },
+ {
+  "n": 173,
+  "id": "U17-r058",
+  "type": "word",
+  "kind": "stand-in",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: an event of the realm that has no name",
+  "old": "World pulse outcome",
+  "new": "Unnamed event",
+  "why": "A faith without a name is \u201cUnnamed faith\u201d on the same page; \u201cWorld pulse outcome\u201d is the machine\u2019s name for it.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:296"
+  ],
+  "held": ""
+ },
+ {
+  "n": 174,
+  "id": "U17-r059",
+  "type": "word",
+  "kind": "prompt",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: beside the map, before a settlement is chosen",
+  "old": "Choose a settlement on the map or the rail to open its dossier here.",
+  "new": "Choose a settlement. Its dossier opens here.",
+  "why": "A reader sees a list, not a \u201crail\u201d, and a map drawn by the site carries no marks to choose from.",
+  "files": [
+   "src/components/gallery/CampaignWorldView.jsx:308"
+  ],
+  "held": ""
+ },
+ {
+  "n": 175,
+  "id": "U17-r060",
+  "type": "word",
+  "kind": "prose",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: under \u201cNo campaigns match those filters.\u201d and \u201cNo maps match those filters.\u201d",
+  "old": "Loosen a facet, or clear them all to see every shared campaign.",
+  "new": null,
+  "why": "The button under it says what to do, and \u201cfacet\u201d is not a reader\u2019s word. The same line for maps goes too.",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:242",
+   "src/components/gallery/GalleryMaps.jsx:223"
+  ],
+  "held": ""
+ },
+ {
+  "n": 176,
+  "id": "U17-r061",
+  "type": "word",
+  "kind": "wait",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: under the count line, while the list of maps or of campaigns loads",
+  "old": "Unfurling the shared maps\u2026",
+  "new": null,
+  "why": "The count line above already says \u201cLoading maps\u2026\u201d at the same moment. \u201cLoading shared campaigns\u2026\u201d goes for the same reason.",
+  "files": [
+   "src/components/gallery/GalleryMaps.jsx:216",
+   "src/components/gallery/GalleryCampaigns.jsx:235",
+   "src/components/gallery/GalleryTopbar.jsx:23"
+  ],
+  "held": ""
+ },
+ {
+  "n": 177,
+  "id": "U17-r062",
+  "type": "word",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the Import press on a campaign\u2019s page, and the mark on a map\u2019s card",
+  "old": "Import map + settlements",
+  "new": "Import map and settlements",
+  "why": "The plus sign is read aloud and stands for a word. The Maps tab holds maps alone, so the mark on each of its cards (\u201cBlank map\u201d) says nothing and goes, and \u201cMap + Campaign\u201d with it.",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:201",
+   "src/components/gallery/GalleryMaps.jsx:126",
+   "src/components/gallery/GalleryMaps.jsx:186",
+   "src/components/gallery/GalleryMaps.jsx:252"
+  ],
+  "held": ""
+ },
+ {
+  "n": 178,
+  "id": "U17-r063",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: beside the heading Filters",
+  "old": "Clear",
+  "new": "Clear filters",
+  "why": "The same press on the Settlements list says what it clears; its spoken name (\u201cClear all ${\u2026} active filters\u201d) becomes the printed words.",
+  "files": [
+   "src/components/gallery/GalleryFilterShell.jsx:104",
+   "src/components/gallery/GalleryFilterShell.jsx:107",
+   "src/components/gallery/GalleryFilterShell.jsx:137"
+  ],
+  "held": ""
+ },
+ {
+  "n": 179,
+  "id": "U17-r064",
+  "type": "consistency",
+  "kind": "tick box",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: two tick boxes among the filters, and the heading over them",
+  "old": "Has settlements",
+  "new": "With settlements",
+  "why": "The Settlements list says \u201cWith comments\u201d and \u201cWith a cover image\u201d, under \u201cShow only\u201d; so \u201cImportable only\u201d becomes \u201cImportable\u201d here, and the heading \u201cContents\u201d becomes \u201cShow only\u201d.",
+  "files": [
+   "src/components/gallery/GalleryMapsSidebar.jsx:112",
+   "src/components/gallery/GalleryMapsSidebar.jsx:118",
+   "src/components/gallery/GalleryMapsSidebar.jsx:107"
+  ],
+  "held": ""
+ },
+ {
+  "n": 180,
+  "id": "U17-r065",
+  "type": "word",
+  "kind": "spoken name",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the spoken names of View and Import on a campaign\u2019s card and on a map\u2019s",
+  "old": "Preview the campaign ${\u2026}",
+  "new": "View ${\u2026}",
+  "why": "The button prints \u201cView\u201d; a person who speaks the printed word must be understood, and each card should name its own. Import is spoken \u201cImport ${\u2026}\u201d in the same way, and the hover note \u201cPreview this map (and its settlements) before importing\u201d goes.",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:296",
+   "src/components/gallery/GalleryCampaigns.jsx:299",
+   "src/components/gallery/GalleryMaps.jsx:271",
+   "src/components/gallery/GalleryMaps.jsx:278"
+  ],
+  "held": ""
+ },
+ {
+  "n": 181,
+  "id": "U17-r066",
+  "type": "word",
+  "kind": "stand-in",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: in place of a picture, on one map\u2019s page",
+  "old": "Generated terrain (renders on import)",
+  "new": "Generated terrain, drawn when you import it",
+  "why": "\u201cRenders\u201d is the machine\u2019s word.",
+  "files": [
+   "src/components/gallery/GalleryMaps.jsx:165"
+  ],
+  "held": ""
+ },
+ {
+  "n": 182,
+  "id": "U17-r069",
+  "type": "consistency",
+  "kind": "action",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: the presses that share and stop sharing a map",
+  "old": "Share to gallery",
+  "new": "Share",
+  "why": "Under the heading \u201cShare to the Gallery\u201d one word is enough, and a settlement is shared with \u201cShare\u201d and \u201cStop sharing\u201d: a map takes the same words. So \u201cUnshare\u201d becomes \u201cStop sharing\u201d and \u201cDetails\u201d \u201cGallery details\u201d; a press keeps its word while it works, as there, so \u201cPublishing\u2026\u201d and \u201cWorking\u2026\u201d go, and so do the hover notes \u201cCopy public URL\u201d and \u201cMake this map readable to anyone with the link\u201d.",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:546",
+   "src/components/gallery/MapShareEditor.jsx:544",
+   "src/components/gallery/MapShareEditor.jsx:549",
+   "src/components/gallery/MapShareEditor.jsx:517",
+   "src/components/gallery/MapShareEditor.jsx:524",
+   "src/components/map/MapShareEditorOverlay.jsx:103"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 183,
+  "id": "U17-r070",
+  "type": "word",
+  "kind": "label",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: the labels of the form",
+  "old": "Image alt (description for screen readers)",
+  "new": "Image description for screen readers",
+  "why": "\u201cAlt\u201d is a term of the trade. Two more lose a word: \u201cPublic description\u201d becomes \u201cDescription\u201d, as on a settlement\u2019s own Sharing form, and \u201cSave gallery details\u201d becomes \u201cSave details\u201d.",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:465",
+   "src/components/gallery/MapShareEditor.jsx:443",
+   "src/components/gallery/MapShareEditor.jsx:499"
+  ],
+  "held": ""
+ },
+ {
+  "n": 184,
+  "id": "U17-r071",
+  "type": "consistency",
+  "kind": "error",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: when sharing, saving or stopping fails",
+  "old": "Map share failed",
+  "new": "It was not shared. Try again.",
+  "why": "A settlement\u2019s Sharing already has these lines, each with an act; saving becomes \u201cIt was not saved. Try again.\u201d and stopping \u201cSharing was not stopped. Try again.\u201d",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:343",
+   "src/components/gallery/MapShareEditor.jsx:384",
+   "src/components/gallery/MapShareEditor.jsx:397",
+   "src/lib/gallery.js:229",
+   "src/lib/gallery.js:237",
+   "src/lib/gallery.js:1422"
+  ],
+  "held": ""
+ },
+ {
+  "n": 185,
+  "id": "U17-r072",
+  "type": "word",
+  "kind": "promise",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: the tick box that lets others import the map, and the words after it",
+  "old": "Allow others to import this map. Let other DMs clone the public version into their own library. Private world detail is never included in an import. Disabled by default.",
+  "new": "Let others import a copy. Anyone with the Cartographer plan can import the version readers see into a campaign of their own. A copy once taken stays theirs, even after you stop sharing.",
+  "why": "\u201cClone\u201d and \u201cdisabled by default\u201d are the machine\u2019s words. Whoever ticks it should read who can take a copy, what is in it, and that it cannot be taken back, as on a settlement\u2019s own Sharing form.",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:426",
+   "src/components/gallery/MapShareEditor.jsx:434"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 186,
+  "id": "U17-r073",
+  "type": "word",
+  "kind": "warning",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: under \u201cMap and campaign\u201d",
+  "old": "Anyone who opens the shared map can open the public page of every settlement on it, including ones you have not published. Visitors who open a settlement on the shared map do not see the houses it hides by default, such as criminal houses.",
+  "new": "Anyone who opens the shared map can open every settlement on it, including ones you have not shared. They do not see what a settlement hides by default, such as criminal institutions.",
+  "why": "The warning matters and should be quick to read; \u201chouses\u201d is not the site\u2019s word for institutions, and a settlement is \u201cshared\u201d, not \u201cpublished\u201d.",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:99"
+  ],
+  "held": "share"
+ },
+ {
+  "n": 187,
+  "id": "U17-r074",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: when the campaign has not been saved yet",
+  "old": "Save the campaign first to share its map publicly.",
+  "new": "Save the campaign before you share its map.",
+  "why": "One line for one refusal: the other wording, \u201cSave this campaign to the cloud before sharing its map.\u201d, goes.",
+  "files": [
+   "src/components/gallery/MapShareEditor.jsx:279",
+   "src/lib/gallery.js:226"
+  ],
+  "held": ""
+ },
+ {
+  "n": 188,
+  "id": "U17-r075",
+  "type": "word",
+  "kind": "helper",
+  "page": "Behind the closed doors",
+  "where": "The map\u2019s share form: under \u201cMap only\u201d",
+  "old": "Bare terrain and geography. No settlements, no world state.",
+  "new": "The terrain alone: no settlements and nothing of the living world.",
+  "why": "\u201cWorld state\u201d is the machine\u2019s word; the form itself says \u201cthe living world\u201d.",
+  "files": [
+   "src/components/gallery/galleryMapsUtils.js:28"
+  ],
+  "held": ""
+ },
+ {
+  "n": 189,
+  "id": "U17-r089",
+  "type": "word",
+  "kind": "refusal",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: when a shared map has no picture that can be brought in",
+  "old": "That shared map has no importable backdrop.",
+  "new": "This map has no picture to import.",
+  "why": "\u201cImportable backdrop\u201d is the machine\u2019s phrase, and one refusal has two wordings (\u201cThat shared map has no backdrop to import.\u201d).",
+  "files": [
+   "src/store/galleryImportMap.js:154",
+   "src/store/galleryImportMap.js:188"
+  ],
+  "held": ""
+ },
+ {
+  "n": 190,
+  "id": "U17-c004",
+  "type": "consistency",
+  "kind": "wait",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: while one shared map or campaign opens",
+  "old": "Loading preview\u2026",
+  "new": "Opening the map\u2026",
+  "why": "A settlement in the Gallery says \u201cOpening the settlement\u2026\u201d at the same moment, and a map is no \u201cpreview\u201d; \u201cOpening campaign\u2026\u201d becomes \u201cOpening the campaign\u2026\u201d.",
+  "files": [
+   "src/components/gallery/GalleryMaps.jsx:157",
+   "src/components/gallery/GalleryCampaigns.jsx:189"
+  ],
+  "held": ""
+ },
+ {
+  "n": 191,
+  "id": "U17-c009",
+  "type": "word",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: the line of each faith under Pantheon",
+  "old": "${\u2026} seats \u00b7 ${\u2026}W / ${\u2026}L",
+  "new": "${\u2026} settlements \u00b7 ${\u2026} contests won, ${\u2026} lost",
+  "why": "Whoever opens a shared world has never been told that a \u201cseat\u201d is a settlement that keeps the faith, or what W and L stand for.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:344"
+  ],
+  "held": ""
+ },
+ {
+  "n": 192,
+  "id": "U17-c010",
+  "type": "word",
+  "kind": "fact",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the age of a campaign\u2019s world on its card",
+  "old": "World ${a month old}",
+  "new": "World age: ${a month}",
+  "why": "\u201cWorld years deep\u201d says nothing plain, and the spoken name already says \u201cWorld age\u201d. The five ages become a week, a month, a season, a year, several years.",
+  "files": [
+   "src/components/gallery/GalleryCampaigns.jsx:43",
+   "src/components/gallery/GalleryCampaigns.jsx:47",
+   "src/components/gallery/GalleryCampaigns.jsx:55",
+   "src/components/gallery/GalleryCampaigns.jsx:60"
+  ],
+  "held": ""
+ },
+ {
+  "n": 193,
+  "id": "U17-c013",
+  "type": "consistency",
+  "kind": "heading",
+  "page": "Behind the closed doors",
+  "where": "A shared campaign\u2019s page: the three lists of faiths under Pantheon",
+  "old": "Major Powers / Minor Faiths / Cults and Remnants",
+  "new": "Major faiths / Minor faiths / Cults",
+  "why": "They are gods, and \u201cpowers\u201d are a settlement\u2019s powers on every other page; the Realm\u2019s own list is to take the same three names.",
+  "files": [
+   "src/components/gallery/CampaignStatePanel.jsx:52"
+  ],
+  "held": ""
+ },
+ {
+  "n": 194,
+  "id": "U17-c018",
+  "type": "look",
+  "kind": "look",
+  "page": "Behind the closed doors",
+  "where": "The Gallery\u2019s Maps and Campaigns tabs: the cards, the marks on them and the filters",
+  "old": "cards and filters in bordered boxes, marks in small capitals, tags in grey boxes, search and sort with no printed label",
+  "new": "the Settlements list\u2019s own card, its line of tags, its folded filters and its labels \u201cSearch\u201d and \u201cSort by\u201d",
+  "why": "The two tabs kept an older dress. Behind one switch with the Settlements list, they would look like another site; best changed before they open.",
+  "files": [
+   "src/components/gallery/GalleryMaps.jsx:237",
+   "src/components/gallery/GalleryCampaigns.jsx:255",
+   "src/components/gallery/GalleryFilterShell.jsx:118",
+   "src/components/gallery/GalleryTopbar.jsx:106"
+  ],
+  "held": ""
+ }
+]
