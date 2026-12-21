@@ -4,7 +4,7 @@
  *
  * THE PRINT FOLLOWS THE PAGE IT PRINTS: the maker's Rumors & News tab (`components/new/tabs/RumorsTab.jsx :: TownRumors`)
  * heads its section "Rumors in <town>" and gives one card a rumor: the telling, where it is heard, and the fold "DM truth"
- * holding its kind, what is so and the card. This chapter prints the same, letter for letter, in the tab's order: the
+ * holding its kind, what is so and the card (a kind or a card it has not, as a rumour in the maker's own words, is left out). This chapter prints the same, letter for letter, in the tab's order: the
  * head is the page's own label and no sentence of the app's stands in it (N-90). The rumors are handed by the CALLER
  * (`utils/generateSettlementPDF.js`) as plain strings, so the render worker carries no table of rumors. The maker's own
  * document alone: every variant that carries it declares `audience: 'owner'`.
@@ -39,10 +39,10 @@ function Rumor({ rumor }) {
       <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, marginTop: 2 }}>{safe(rumor.heard)}</Text>
       <Text style={{ ...type.body_em, fontSize: pt['8'], color: palette.gold, marginTop: 4 }}>DM truth</Text>
       <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.ink, marginTop: 1 }}>
-        <Text style={type.body_em}>{`${safe(rumor.kind)}.`}</Text>
-        {` ${safe(rumor.so)}`}
+        {rumor.kind ? <Text style={type.body_em}>{`${safe(rumor.kind)}.`}</Text> : null}
+        {rumor.kind ? ` ${safe(rumor.so)}` : safe(rumor.so)}
       </Text>
-      <Text style={{ ...type.body, fontSize: pt['8'], color: palette.second, marginTop: 1 }}>{`${safe(rumor.card?.tab)}: ${safe(rumor.card?.name)}`}</Text>
+      {rumor.card?.tab ? <Text style={{ ...type.body, fontSize: pt['8'], color: palette.second, marginTop: 1 }}>{`${safe(rumor.card.tab)}: ${safe(rumor.card.name)}`}</Text> : null}
     </View>
   );
 }

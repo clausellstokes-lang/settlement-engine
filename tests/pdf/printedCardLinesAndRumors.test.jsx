@@ -121,6 +121,19 @@ describe('the printed dossier: the two lines of a person card', () => {
     expect(rumors).toBeGreaterThan(5);
   }, 300_000);
 
+  it('2b. a rumour in the maker\'s own words prints its telling, where it is heard and the maker\'s truth: no bare stop for a kind it has not, no bare colon for a card it has not', async () => {
+    const { s } = towns[1];
+    const own = { ...s, dmNotes: { rumours: { edits: {}, added: [{ id: 'rumour.own.zq1', words: 'A wolf was seen at the ford.', truth: 'A dog, in truth.' }] } } };
+    const doc = await printed(own, 'canon_dossier');
+    const [chapter] = find(doc, (n) => typeof n.type === 'function' && n.type.name === 'TownRumors');
+    const said = texts(chapter);
+    const at = said.indexOf('A wolf was seen at the ford.');
+    expect(at).toBeGreaterThanOrEqual(0);
+    const rest = said.slice(at + 1).map((t) => t.trim());
+    // the page's own foot follows the last rumour, and nothing of the rumour's
+    expect(rest.slice(1)).toEqual(['DM truth', 'A dog, in truth.', 'SettlementForge']);
+  }, 120_000);
+
   it('3. the Timeline Packet and the Campaign State print no roots\' line, no bond\'s line and no rumor', async () => {
     for (const { seed, s } of towns) {
       const every = new Set([...(s.npcs || []).flatMap((/** @type {any} */ n) => [rootsLineOf(s, n), bondLineOf(s, n)]),
