@@ -13,6 +13,8 @@
 
 - UNIT 6 (CRIME 3), R3's ONE FILE OF NAMED CONSTANTS: src/data/criminalPowerTuning.js :: CRIMINAL_POWER_TUNING (dial 1, ceiling 20 and step 5, watch 0.12 / 170, broken chain 0.5, faith 0.72 / 290, K 6.11, S 0.55, the cut of order 0.4, floor 2), each marked the owner's to strike; tests/generators/criminalPower.test.js gains one case (red for want of the file, green after: 13 of 13).
 
+- STEP (ii) 1 (CRIME 3), THE OPENING READ BEFORE ANY CRISIS MULTIPLIER: src/generators/safetyProfile.js (baseShadowPercent from criminalPreStress, clamped 0 to 100; the lifts unchanged, one table); tests/generators/criminalOpening.test.js (3 cases; 2 red on the base, green after). Re-aim in the commit after it (below).
+
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
 - R2, THE MAKER'S CRIME DIAL KEEPS ITS FORCE (pri.criminal): where no working criminal house stands, crime's strength is S x the dial's reading through the new brakes, never below the floor of 2. S is ONE named constant: "none" 0, "as today" 0.55, the chair's setting "a little" 0.25.
@@ -28,6 +30,8 @@
 - CRIME 1's LATE PUSH (84757a36, STATE alone, after its named close 0fa6ff79) is taken by a plain merge; its notes are kept here: it proposed src/data/crimeSettings.js as R3's home and K fitted on the stored rows (done in the second measure); it noted the dial was NOT measured at its top and bottom (still not measured: the corpus is made with the dial at 50); and the chair's word of 08:36 (no line to the chair for a push).
 
 ## RED AND WHY
+- THE BASE RUN OF CRIME 3 (74 files naming safetyProfile.js, economy/economicState.js or blackMarketCapture, security and golden master left out), red on the base 1e254c6f: the 7 files CRIME 2 traced, and tests/copy/voiceMechanics.test.js (1), tests/domain/editWorldFactResources.test.js (A2, A6), tests/domain/worldFactRederive.test.js (A7): none names this lane's files; not re-aimed.
+- tailDefecon5RecordCures R2, the two red on the base, READ: r2s-under_siege-metropolis-3 row 58 beside capture 45, r2r-city-19 row 25 beside capture 23: the base prints the criminal row ABOVE the shadow figure (the hold is lost after the weigher). Step (ii) 2 (the take never above the opening) is their cure. After step (ii) 1 r2r-city-19's capture reads 19 (row 21); its figure is re-aimed when step (ii) 2 settles the row.
 - tests/lint/tuningRegister.walker.test.js: RED ON THE BASE (47728ef1) by 5 cases (the inventory exact; bare decimals; unregistered named constants; the six ceilings; units all-or-none), from others' files (src/generators/economy/incomeShares.js 0 -> 14 decimals, src/domain/voices/voicesTuning.js and more). With UNIT 6 ONE MORE CASE REDS, by design: "every measured table has a declared row" (CRIMINAL_POWER_TUNING is a new table, red by id until registered). NOT CURED: the refreeze ritual rewrites the whole inventory and would bank the base's other drift with it. PROPOSED SMALLEST ANSWER: at the join, the chair runs the ritual once (TUNING_INVENTORY_REFREEZE), the row landing draft; signing stays the owner's.
 - Nothing red by name. Both files of step (i) are new; no standing file of src/ or tests/ is touched yet. Before one is touched, its named tests are run on the base and listed here.
 
@@ -77,7 +81,7 @@
 - The cases that guard this: tests/security/ledgerLeakCriminalIncome.test.js (it pins two lists of shares), ledgerLeakCriminalIncomeRoads.test.jsx, incomeMixFollowsPrintedShares.test.js. Step (ii) will move born shares; a red there is a STOP for that step, named to the chair.
 
 ## SIGNED BY THE SEAT / TESTS RE-AIMED
-- None.
+- tests/generators/tailDefecon5RecordCures.test.js, R2 rows, by step (ii) 1 (the opening no longer carries the crisis multiplier): r2s-slave_revolt-metropolis-3 46 -> 39; KEEP r2r-village-21 13 -> 11; KEEP r2s-indebted-hamlet-2 20 -> 15. Commit of its own.
 
 ## NOT FOUND
 - No lawful house that earns an income line backs the criminal power in any made town of the corpus: the lawful part of the capture is nought until a slider is moved.
