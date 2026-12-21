@@ -74,6 +74,10 @@
  * from public, anon and authenticated by name; they run only inside its definer functions and triggers); _dossier_edits_guard(),
  * _dossier_edits_check() and _dossier_people_kept() TRIGGER. The eleven functions 225 re-states keep their rows. USER +5, NOBODY +34,
  * TRIGGER +3.
+ * FIX 4 (2026-12-21), by hand, by the grants migration 232 states (the chair's named change): has_role(uuid,text[]) USER -> NOBODY and
+ * profile_has_premium_access(uuid) ANYONE -> NOBODY (each revoked from public, anon and authenticated; no rule, view, default or
+ * page calls either). list_ticket_thread(uuid) and account_is_active(uuid) stay USER, revoked from public and anon. USER -1,
+ * ANYONE -1, NOBODY +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -403,7 +407,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "handle_premium_downgrade(uuid)": 'SERVER',
   "has_active_transfer_lock(uuid)": 'SERVER',
   "has_dossier_entitlement(uuid)": 'USER',
-  "has_role(uuid,text[])": 'USER',
+  "has_role(uuid,text[])": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "has_surveyor_entitlement()": 'USER',
   "import_custom_content_archive(uuid,text,text,jsonb)": 'USER',
   "import_gallery_dossier(text)": 'USER',
@@ -465,7 +469,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
   "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
-  "profile_has_premium_access(uuid)": 'ANYONE',
+  "profile_has_premium_access(uuid)": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "prune_client_error_events()": 'NOBODY',
   "publish_map(uuid,text,text,text[],boolean,text,text,boolean,jsonb,jsonb,text,jsonb)": 'USER',
   "publish_settlement(uuid)": 'ANYONE',
