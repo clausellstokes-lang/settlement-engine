@@ -29,8 +29,13 @@ function born(seed) {
 /** [town, the line that must not print, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-10', 'Antonia Nero has asked Macer Varro for a vote against', "Antonia Nero has asked Macer Varro for a favour against his own interests. It is the first payment Antonia Nero has asked for."], // NAMES-1 (CN2): the second mention a pronoun,
-  ['r2r-village-0', 'Mord Bjarnarson and Dag Magnusson sit on opposite sides of most questions and vote together', 'Mord Bjarnarson and Dag Magnusson take opposite sides of most questions and stand together on the few that touch their shared interests.'],
-  ['r2r-hamlet-36', 'Ghalia al-Jabbar voted against Ziyad al-Hassan on a small matter', 'Ghalia al-Jabbar spoke against Ziyad al-Hassan on a small matter last week.'],
+  // RE-PICKED BY THE PREMISE (TIES 1, the owner's order of 2026-12-21: no kind of tie takes more than a quarter of a town's
+  // ties): r2r-village-0 and r2r-hamlet-36 each held one kind twice among fewer than eight ties, so the cap re-picks a tie
+  // there and the witness tie is no longer dealt. r2r-hamlet-161 and r2r-hamlet-183 are the lowest r2r-hamlet of 200 that
+  // print each twin under the cap (was r2r-village-0, Mord Bjarnarson and Dag Magnusson; r2r-hamlet-36, Ghalia al-Jabbar
+  // and Ziyad al-Hassan). The claim is the same: the vote line refused, its twin in the same slot.
+  ['r2r-hamlet-161', 'Obaid al-Amin and Zainab al-Amin sit on opposite sides of most questions and vote together', 'Obaid al-Amin and Zainab al-Amin take opposite sides of most questions and stand together on the few that touch their shared interests.'],
+  ['r2r-hamlet-183', 'Hierotheos Comnenus voted against Theophanes Comnenus on a small matter', 'Hierotheos Comnenus spoke against Theophanes Comnenus on a small matter last week.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
