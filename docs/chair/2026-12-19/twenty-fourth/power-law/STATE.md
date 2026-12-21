@@ -695,7 +695,14 @@ POWER LAW 5 (seated by THE POWERS CHAIR, session_01FbPLbew7y7M3yVdaSrBPq1, on 20
 
 1. READ the POWER LAW 5 section at the head, the seating message of POWER LAW 5 (ask the chair for it) and the common page of the twenty-fifth chair. `npm ci`.
 2. AT THE TIP, green by name: `tests/data/basePowerNames.test.js`, `tests/domain/basePowerNamesSavedTown.test.js`. The lane's code writes no new name yet.
-3. ASK THE CHAIR for its word on: the sentence forms ("the Religion tells", "the Military" where "the Guard" stood); the seat title of "Military"; the re-deal of the people (accept, or key the draws as the old name was).
+3. THE CHAIR HAS RULED (read after the close, 2026-12-21; not yet built):
+   - sentence forms: the roster's name with "the" ("the Nobility", "the Merchants", "the Artisans", "the Mages", "the Gentry", "the Manor", "the Military" in both twins), kept in ONE table so a change is one line; EXCEPT Religion: no article and a singular verb ("Religion wants", "at odds with Religion"). The held patch does not build the Religion exception.
+   - mint titles keep their words under the new keys ("Military" takes "the commander").
+   - a case pins nought folds over the corpus (in the held patch's case).
+   - THE RE-DEAL IS NOT ACCEPTED BY DEFAULT: measure how many draw sites are keyed on a power's name (ids, draws, name-drawn quarrels); if one helper in the names' home and under about twenty call sites, build it (the draw's key the old name, the printed name the new) with a case over same-seed pairs; if larger, stop and send the count. Known: the two id sites (`castPowers.js`, `factionRoles.js`) alone do not hold the deal. No stored id a page shows may carry the old name: say if any does.
+   - the births land WHOLE (helper, births, re-aimed pins) or not at all.
+   - the 3 files under `tests/security` that name an old name: send file, case and whether it reads a birth or a stored town, before the build reaches them.
+   - add no "?" and no hover note; re-word none. MEMBERS 1 changes who is cast as a member (`castPowers.js`, `addPerson.js`, `houseCrisis.js`, `rulerKin.js`, `powerSupport.js`) on another lane: stay out of those lines beyond teaching a name.
 4. ON ITS WORD, apply `POWER-LAW-5-BIRTHS-HELD.patch` (beside this file; `git apply --unidiff-zero`), run `tests/generators/basePowerNamesAtBirth.test.js` by name, commit the two files, delete the patch.
 5. THEN the 82 red files listed at the head, one by one, by name: re-aim a pinned name; a moved figure or stored list in a commit of its own; teach a missed reader through `bornNameOf`. List each in TESTS RE-AIMED (file, old, new, cause).
 6. NOT TO BE WRITTEN: `tests/security/`, `supabase/`, the income lines' words, `data/factionLabelSiblings.js`, "Thieves' Guild". The golden master is recorded on no lane.
