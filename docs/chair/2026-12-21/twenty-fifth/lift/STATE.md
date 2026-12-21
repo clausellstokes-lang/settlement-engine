@@ -4,6 +4,41 @@ Seat: LIFT 1, twenty-fifth chair. Base: lane/fifth-join-2026-12-13 at 9dfdb81e17
 Order: entry N-145, the lift (a maker may show players one rumour at a time). A HELD lane: joins only after the chair
 and a second reader.
 
+## LIFT 2 (seated 2026-12-21 about 17:20 UTC; base cc81b73e23a0f8dbb05d18de03455353cf26b968 checked; SEAT-LIFT-2.txt)
+Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
+### RED ON THE BASE cc81b73e, BEFORE ANY CHANGE (U's files, run by name 17:27 UTC)
+- tests/lint/proseNumerics.test.js: 3 red (the committed baseline)
+- tests/security/playerFilesAtRest.test.js: (f) red (the census, as LIFT 1 listed)
+- tests/lint/noClampOnDossierText.walker.test.js: ARM 2b red
+- tests/components/silentFamilyRenders.test.jsx: red (as LIFT 1 listed)
+- tests/ui/dossierWordsHold.test.jsx: 1 of 3 red (line 194; the file runs about 15 minutes)
+- 22 other files naming the tab or the door marks: green
+### R1: HELD, A STOP (told to the chair 17:33 UTC)
+- tests/security/hideAllTakesRumours.pglite.test.jsx line 102 moved alone to ['save', 'switch', 'update_shared_page'] cannot
+  go green under any code: lines 103 to 105 read writes[0] as the switch and writes[1].patch.data as the save, by position.
+- PROPOSED SMALLEST ANSWER: lines 103 and 104 read writes[1] (the switch), line 105 reads writes[0].patch.data (the save);
+  each check's value unchanged. Then R's code (MakerSharing.jsx :: pickHideAll) saves first with the next overrides, by
+  L1c's path. Nothing built until ruled.
+### U ("Remove under development from rumors tab")
+- the cure: src/components/new/tabs/RumorsTab.jsx, the teaser drawn only while the Realm's door is open (as it stood).
+  Door registry, the mark, every other mark untouched.
+- tests/components/rumorsTabNoMark.test.jsx NEW: red on the base (9 of 10; the reopened case green), green after (10);
+  THE PLANT (the teaser drawn whatever the door) reds 9, taken out byte-identical. BUILT 2b71edcd62.
+- RE-AIMED 3c74cc8b3c (each the same line's new value; cause: the owner's words above):
+  tests/components/rumorsTabFaces.test.jsx (maker: teaser text MARK -> no teaser; readers: outline
+  'article(p(),div[rumors-teaser](p(span[mark])))' -> 'article(p())', text 'No rumours at present.Under development' -> 'No rumours at present.');
+  tests/components/dossierDepthTabs.test.jsx (teaser text 'Under development' -> no teaser, no mark, no press; text as above);
+  tests/ui/rumorsLookMount.test.jsx (the launch skin's mark drawn -> no teaser, no mark, twice; text as above);
+  tests/components/doorsCuresTeasers.test.jsx (Rumours' three faces while closed: the teaser holding the mark once -> no teaser,
+  no mark; the reopened cases unchanged).
+- After: the 27 files of the base list green but the same 7 base reds; dossierWordsHold's rumours rows were red on the base
+  and stay red (its stored record; not re-recorded).
+- NOT CHANGED: tests/helpers/doorSites/works.js keeps its row for RumorsTab.jsx (the file still holds the mark for the open door).
+### S ("So remove the rumors and news section from share")
+- MEASURED on cc81b73e: nothing under src imports ShareToGallery.jsx (comments alone name it); CurateMode.jsx's screen is
+  mounted only by ManageGallery.jsx, imported only by ShareToGallery.jsx. The curate screen is not live. No other live place.
+- IN HAND: src/hooks/useRumorLiftPress.js NEW (pickLift moved whole); tests/ui/rumorsTabLiftEye.test.jsx NEW (red first).
+
 ## BUILT, BY SHA
 - aeab3b00 the lane opened, STATE
 - 87a79d54 (b) the arm, tests/security/liftedRumorServed.pglite.test.jsx, NEW: RED ON THE BASE (2 of 4 red: no lifted
@@ -168,14 +203,12 @@ and a second reader.
   mark alone, new the line then the mark); tests/components/dossierDepthTabs.test.jsx (the same, on a reader's two faces).
   Cause: the owner's order of 2026-12-21.
 
-## RESUME PLAN
-1. LIFT 1 closed at its context line at c80714de with nothing unpushed. Read the seat file, COMMON-TWENTY-FIFTH and the
-   chair's messages after 16:40 UTC on 2026-12-21 (ask the chair to resend them: they are private).
-2. QUEUED, in the chair's order: U (no "Under development" mark on the Rumours tab while the Realm is closed, any face or
-   width; re-aims of its pins in a commit of their own; pictures), then S (the Sharing page's rumours group goes; the same
-   row and eye on the maker's own Rumours tab in Edit; the curate screen is not live, confirm on the tip), then R (5)
-   (awaits the chair's ruling on the STOP above), then E2 (the line only where the tab shows no rumour at all).
-3. OPEN STOP: R in L1c's order (the arm's order pin); the chair rules.
-4. Each unit red first, its own commit, pushed alone, HELD where it touches what a share shows; pictures old beside new.
-5. Arms: tests/security/liftedRumorServed.pglite.test.jsx, tests/security/hideAllTakesRumours.pglite.test.jsx.
-6. Not written: the change under supabase above. Not run: the first-paint byte ratchet.
+## RESUME PLAN (LIFT 2, current at each push)
+1. Read SEAT-LIFT-2.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 2 section at the head of this file.
+2. R1: HELD until the chair rules the proposed answer (lines 103-105 by role); then R's pickHideAll saves first by L1c's path.
+3. U: DONE (2b71edcd62, re-aims 3c74cc8b3c).
+4. S: next. The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
+   editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
+   Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
+5. Then R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
