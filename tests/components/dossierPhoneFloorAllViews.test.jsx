@@ -73,6 +73,7 @@ import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 
 import { PHONE_CHROME_FLOOR, PHONE_PROSE_FLOOR } from '../../src/design/proseScale.js';
+import { rulesOf, holdsAt, customPropertiesOf, resolveLength, reachedSheets, everySheetUnderSrc } from '../helpers/sheetReader.js';
 
 const mocks = vi.hoisted(() => ({ store: {} }));
 
@@ -101,9 +102,15 @@ const MIN_CHARS = 45;
 // 18 -> 17 (2026-10-30, ODQ §934.101): the DM Summary tab is removed (X-5); 17 -> 18 the same day:
 // the Institutions tab joins Systems (T1-14); 18 -> 20: War and Rumors & News are always registered (X-7a).
 const MIN_VIEWS = 20;
+/** The SHARED page's own floor (FIX 2, the chair's answer (b)): 19, for a shared page shows no Notes and no Chronicle while
+ *  the chronicle is empty (the chair's order of 09:35 UTC on 2026-12-16). The maker's own saved page keeps MIN_VIEWS. */
+const SHARED_MIN_VIEWS = 19;
 /** A tab panel holding less text than this has not finished resolving its chunk.
  *  Measured against the SHORTEST real view (Faith's gated panel, ~160 chars), so
- *  the wait proves the chunk resolved without demanding a long tab. */
+ *  the wait proves the chunk resolved without demanding a long tab.
+ *  A RULED SHORT FORM (SHORT_PANELS) IS MEASURED BY ITS OWN LINES (FIX 3, SEAT-FIX-3 (b)(1)): each element of the panel that
+ *  carries text of its own is a line, whatever its length, judged against its floor once its size resolves; a line whose
+ *  size cannot be resolved FAILS as every other does. */
 const PANEL_MIN_CHARS = 100;
 /** The ONE tab whose correct rendering for this fixture is shorter than the floor, keyed by
  *  tab id. Its wait is EXACT TEXT (stronger than a length), and every other tab keeps the
@@ -111,9 +118,15 @@ const PANEL_MIN_CHARS = 100;
 const SHORT_PANELS = Object.freeze({
   // Chair ruling 2026-10-30 (BUILD-T3 U4, Chronicle): the empty state is the one fact, the
   // pitch cut. This fixture is a fresh generated city with no save and no campaign events.
+  // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): on the maker's walk too the city has no events, so the Chronicle is this one line.
   chronicle: { text: 'No chronicle yet.' },
+  // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): the maker's own DM notes, on a save that holds no notes, are the heading and the
+  // Save notes control alone. The maker's walk only (the shared page draws no Notes).
+  dm_notes: { text: 'DM notesSave notes', makerOnly: true },
   // The chair's ruling of 2026-12-20 (CURES AFTER 19, R7; RUMORS 1 unit 3, 474506ef12): the closed doors' mark is the whole form of the
   // Rumours & News panel on a walk that is not the maker's own saved page. Its 17 characters stopped this walk at that tab from 2026-12-14.
+  // NAMED (FIX 3, SEAT-FIX-3 (b)(6)): on the shared walk the Rumours view's one line is this mark, measured as a short form; the
+  // lift lane takes the mark from the Rumours tab (the owner's word of 16:56 UTC on 2026-12-21), and RumorsTab.jsx is not changed here.
   rumors: { text: 'Under development' },
   // STANDS BY THE CHAIR'S RULING (AA-7 point 8 (d), 2026-12-20): a closed door's mark is the whole form of its panel. The War tab prints the same mark (WarTab.jsx, DOORS 26 unit 1); the walk reached it only once Rumours & News stood.
   war: { text: 'Under development' },
@@ -183,6 +196,109 @@ beforeAll(() => {
   // measures the shared page a viewer actually meets: the town as its save path writes it.
   town = withPublicProse(town, composePublicProse(town));
 }, 120_000);
+
+/**
+ * A LINE'S SIZE IS READ BY ITS CLASS (FIX 2, the twenty-fifth chair's answer (b)). The sizes left the JSX for the style
+ * sheets, which jsdom does not compute, so the walk read no size and measured nothing. A line's size is now its own inline
+ * size, else the size the sheets give it by its class, else its nearest ancestor's, read through the reader
+ * tests/design/routeSheetFloors.test.js uses (tests/helpers/sheetReader.js): every sheet a route reaches, at the walk's
+ * width (390 on the phone, 1440 on the desk), the custom properties of every sheet under src/. Of the rules that match an
+ * element at that width the most specific wins (!important first); within one sheet the later; across sheets the smallest.
+ * A LINE WHOSE SIZE CANNOT BE RESOLVED FAILS (it is reported as unresolved), never passes.
+ */
+let SHEET_SIZES = [];
+let SHEET_DEFS = {};
+beforeAll(async () => {
+  const reached = await reachedSheets();
+  SHEET_DEFS = customPropertiesOf(everySheetUnderSrc());
+  let order = 0;
+  for (const [file, css] of reached) {
+    for (const r of rulesOf(css)) {
+      const sizes = [...r.body.matchAll(/(?:^|;|\s)font-size\s*:\s*([^;]+)/g)];
+      if (!sizes.length) continue;
+      const raw = sizes[sizes.length - 1][1].trim();
+      for (const branch of splitSelectors(r.selector)) {
+        if (/::|:(before|after|first-letter|first-line|placeholder|marker)\b/i.test(branch)) continue; // generated content, not the element
+        SHEET_SIZES.push({ file, selector: branch, conds: r.conds, value: raw.replace(/!important/i, '').trim(),
+          important: /!important/i.test(raw), specificity: specificityOf(branch), order: order++ });
+      }
+    }
+  }
+}, 120_000);
+
+/** A selector list split at its top-level commas. */
+function splitSelectors(list) {
+  const out = []; let depth = 0; let cur = '';
+  for (const ch of list) {
+    if (ch === '(' || ch === '[') depth += 1;
+    if (ch === ')' || ch === ']') depth -= 1;
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+/** A selector's specificity as one comparable number: ids, then classes, attributes and pseudo-classes, then types. */
+function specificityOf(selector) {
+  let sel = selector.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '');
+  sel = sel.replace(/:(not|is|has)\(((?:[^()]|\([^()]*\))*)\)/g, ' $2 ');
+  const ids = (sel.match(/#[\w-]+/g) || []).length;
+  const classes = (sel.match(/\.[\w-]+|\[[^\]]*\]|:[\w-]+/g) || []).length;
+  const types = (sel.replace(/\[[^\]]*\]/g, '').match(/(^|[\s>+~])[a-zA-Z][\w-]*/g) || []).length;
+  return ids * 1e6 + classes * 1e3 + types;
+}
+
+const matchesSafely = (el, selector) => { try { return el.matches(selector); } catch { return false; } };
+
+/** A size relative to the parent's: inherit (x1), em (xn), % (xn/100); null where the value is not of these forms. */
+function parentFactor(value) {
+  const v = value.trim();
+  if (/^inherit$/i.test(v)) return 1;
+  let m;
+  if ((m = v.match(/^(-?[\d.]+)em$/))) return +m[1];
+  if ((m = v.match(/^(-?[\d.]+)%$/))) return +m[1] / 100;
+  return null;
+}
+
+/** One size value at width W: { px } resolved, { factor } of the parent's, or null where unresolved. */
+function sizeValue(value, W) {
+  const factor = parentFactor(value);
+  if (factor != null) return { factor };
+  const px = resolveLength(value, W, SHEET_DEFS);
+  return px == null ? null : { px };
+}
+
+/** The size the sheets give `el` itself at width W: a sizeValue, null where unresolved, undefined where none is given. */
+function sheetSizeOf(el, W) {
+  const hits = SHEET_SIZES.filter((r) => holdsAt(r.conds, W) && matchesSafely(el, r.selector));
+  if (!hits.length) return undefined;
+  const rank = (r) => (r.important ? 1e12 : 0) + r.specificity;
+  const top = Math.max(...hits.map(rank));
+  const lastOf = new Map();
+  for (const r of hits.filter((h) => rank(h) === top)) if (!lastOf.has(r.file) || lastOf.get(r.file).order < r.order) lastOf.set(r.file, r);
+  const xs = [...lastOf.values()].map((r) => sizeValue(r.value, W));
+  if (xs.some((x) => x == null)) return null;
+  if (xs.length === 1) return xs[0];
+  // across sheets the smallest wins; a parent-relative size there cannot be weighed against a fixed one: unresolved
+  return xs.every((x) => x.px != null) ? { px: Math.min(...xs.map((x) => x.px)) } : null;
+}
+
+/**
+ * A line's size at width W: its own inline size, else its class's, else its nearest ancestor's; a size relative to the
+ * parent (inherit, em, %) is the parent's size so scaled. null where unresolved.
+ */
+function lineSize(el, W) {
+  let scale = 1;
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+    const inline = node.style?.fontSize;
+    const own = inline ? sizeValue(inline, W) : sheetSizeOf(node, W);
+    if (own === undefined) continue;
+    if (own === null) return null;
+    if (own.px != null) return own.px * scale;
+    scale *= own.factor;
+  }
+  return null;
+}
 
 /**
  * ⛔ THE VIEWPORT IS ONE CONTROLLED SOURCE, NOT A FRESH MOCK PER TEST — AND THE
@@ -356,6 +472,10 @@ function measuredLines(root) {
   ));
 }
 
+/** A ruled short form's lines: every element carrying text of its own (FIX 3, SEAT-FIX-3 (b)(1)). */
+const shortFormLines = (root) => [...root.querySelectorAll('*')]
+  .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+
 /**
  * Every in-place disclosure in `panel`.
  *
@@ -429,7 +549,13 @@ afterEach(cleanup);
  * Click through every group and every sub-tab the strip offers, measuring each
  * view's prose. Returns what was seen so the caller can assert on it.
  */
-async function walkEveryView(container) {
+async function walkEveryView(container, W = viewport.matches ? 390 : 1440, { maker = false } = {}) {
+  // R7's short form of Rumours & News is ruled for a walk that is NOT the maker's own saved page (SHORT_PANELS above)
+  const shortOf = (tabId) => {
+    if (maker && tabId === 'rumors') return null;
+    const form = SHORT_PANELS[tabId];
+    return form && form.makerOnly && !maker ? null : form;
+  };
   const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
   await waitFor(() => expect(groupTabs().length).toBeGreaterThan(0));
@@ -439,6 +565,8 @@ async function walkEveryView(container) {
   const visited = [];
   /** @type {string[]} */
   const markerAbuse = [];
+  /** @type {string[]} */
+  const unresolved = [];
   /** @type {Record<string, string[]>} */
   const routes = {};
   /** @type {Record<string, {prose: number, chrome: number, sub14: number, sub12: number}>} */
@@ -476,7 +604,7 @@ async function walkEveryView(container) {
         // panel-length floor below is the real wait, and is what actually proves
         // the chunk resolved.
         const text = p.textContent || '';
-        if (SHORT_PANELS[tabId]) expect(text).toBe(SHORT_PANELS[tabId].text);
+        if (shortOf(tabId)) expect(text).toBe(shortOf(tabId).text);
         else expect(text.length).toBeGreaterThan(PANEL_MIN_CHARS);
       }, { timeout: 10_000 });
       const panel = container.querySelector(`#sf-panel-${tabId}`);
@@ -495,12 +623,15 @@ async function walkEveryView(container) {
             markerAbuse.push(`  ${view}  ::  ${why}\n      "${(el.textContent || '').trim().slice(0, 80)}"`);
           }
         }
-        for (const el of measuredLines(root)) {
+        for (const el of (shortOf(tabId) ? shortFormLines(root) : measuredLines(root))) {
           if (counted.has(el)) continue;
           counted.add(el);
           const cs = getComputedStyle(el);
-          const size = Number.parseFloat(cs.fontSize);
-          if (!Number.isFinite(size)) continue;
+          const size = lineSize(el, W);
+          if (size == null || !Number.isFinite(size)) {
+            unresolved.push(`  ${view}  ::  <${el.tagName.toLowerCase()} class="${el.className}">  "${(el.textContent || '').trim().slice(0, 60)}"`);
+            continue;
+          }
           const chrome = isChrome(el, cs);
           const floor = chrome ? PHONE_CHROME_FLOOR : PHONE_PROSE_FLOOR;
           measured += 1;
@@ -520,7 +651,7 @@ async function walkEveryView(container) {
       });
     }
   }
-  return { violations, visited, measured, perView, markerAbuse, routes };
+  return { violations, visited, measured, perView, markerAbuse, routes, unresolved };
 }
 
 /** DESKTOP_BASELINE's shape, from the richer per-view record the walk now keeps. */
@@ -666,6 +797,25 @@ const desktopShape = (perView) => Object.fromEntries(
 // ── RE-MEASURED 2026-11-20 (TRAD-1, CTR9): World/Traditions measured/sub14 1 -> 5. CAUSE: the description under each
 // tradition (domain/traditions/traditionDescription.js), one new prose line on each of the fixture's four cards; nothing
 // else moved.
+// -- RE-MEASURED 2026-12-21 (FIX 3, SEAT-FIX-3 (b)(5), each baseline a commit of its own; desk: measured/sub14): THE WALK CHANGED, no token moved by it.
+// The walk renders the maker's own saved page (FIX 2 (b)), reads a line's size by its class through the sheets (sheetReader),
+// and measures a ruled short form's own lines (FIX 3 (b)(1)); jsdom computes no case, tracking or weight from the sheets, so
+// every line is judged by its inline style and its marker, and chrome reads 0. The Power caption takes the prose floor at a
+// phone's width (FIX 3 (b)(3)); the desk floor of 14 (CURES LOOK 1 (12)) holds. No view's count under its floor rose.
+// Old -> new: Notes/AI notes (none) -> { measured: 1, sub14: 0 }; Notes/Chronicle { measured: 0, sub14: 0 } -> { measured: 1,
+// sub14: 0 }; Notes/DM notes (none) -> { measured: 2, sub14: 0 }; Notes/Versions (none) -> { measured: 2, sub14: 0 };
+// Summary/Crisis (none) -> { measured: 12, sub14: 0 }; Summary/Foundations { measured: 1, sub14: 1 } -> { measured: 1, sub14: 0
+// }; Summary/Overview { measured: 18, sub14: 17 } -> { measured: 17, sub14: 0 }; Summary/Plot hooks { measured: 89, sub14: 89 }
+// -> { measured: 88, sub14: 0 }; Systems/Defense { measured: 35, sub14: 35 } -> { measured: 33, sub14: 0 }; Systems/Economics {
+// measured: 44, sub14: 44 } -> { measured: 43, sub14: 0 }; Systems/Institutions { measured: 72, sub14: 72 } -> { measured: 162,
+// sub14: 0 }; Systems/Magic { measured: 4, sub14: 4 } -> { measured: 2, sub14: 0 }; Systems/Outlook { measured: 2, sub14: 2 }
+// -> { measured: 1, sub14: 0 }; Systems/Power { measured: 33, sub14: 32 } -> { measured: 47, sub14: 0 }; Systems/Resources {
+// measured: 1, sub14: 1 } -> { measured: 1, sub14: 0 }; Systems/Services { measured: 107, sub14: 107 } -> { measured: 105,
+// sub14: 0 }; World/Daily life { measured: 8, sub14: 8 } -> { measured: 8, sub14: 0 }; World/Faith { measured: 2, sub14: 2 } ->
+// { measured: 2, sub14: 0 }; World/History { measured: 18, sub14: 18 } -> { measured: 18, sub14: 0 }; World/NPCs { measured:
+// 294, sub14: 294 } -> { measured: 356, sub14: 0 }; World/Relationships { measured: 180, sub14: 178 } -> { measured: 180,
+// sub14: 0 }; World/Rumours & news { measured: 1, sub14: 1 } -> { measured: 11, sub14: 0 }; World/Traditions { measured: 7,
+// sub14: 7 } -> { measured: 8, sub14: 0 }; World/War { measured: 1, sub14: 1 } -> { measured: 1, sub14: 0 }.
 const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-TRAIN's final tip (2026-11-09, the allegiance train; BRIEF-MERGE-TRAIN §0.3, GREEN-BASE §4.4's form),
   // the same walk: World/NPCs 220 -> 284, bisected on the desktop walk at the merge points' stages — 220 at the base, CAR1 +3
@@ -675,17 +825,17 @@ const DESKTOP_BASELINE = Object.freeze({
   // (8dff691f3: World/NPCs 23 -> 220, World/Relationships 61 -> 178, Summary/Plot Hooks 37 -> 88 with the car's one hook per face)
   // and the wave's lines (Systems/Power 22 -> 30, Services 109 -> 104, Resources 2 -> 1, Outlook 1 -> 2; World/Daily Life 1 -> 0,
   // WAVE-RULINGS #37). Per-view attribution to single lanes is PLAUSIBLE (not bisected per view). No desktop FS token moved.
-  "Summary/Overview":    { measured: 18, sub14: 17 },
+  "Summary/Overview":    { measured: 17, sub14: 0 },
   // T2-25 measured it at 1 under Systems/Causes; X-12 moves it here (BUILD-T1), same count.
-  "Summary/Foundations": { measured: 1, sub14: 1 },
+  "Summary/Foundations": { measured: 1, sub14: 0 },
   // 37 -> 38 (2026-10-31, the G2 + W2-LINKS composition at the integration merge): one conflict line more in
   // the fixture now that conflict parties are power factions (X-26a); no token moved. Relationships likewise 59 -> 60.
 // ── RE-MEASURED 2026-11-10 (STYLE-2-MERGE-4, point 24; SW-8 RENAME-POWERS C9-6 d12e20112, the power generators):
 // Plot Hooks 88 -> 89 on both arms. Red on SW-8's own tip b951ce7da and unkeyed there; bisected over the lane: green at
 // c85fd3f85, red at d12e20112 (the conflict hooks reworded). No token moved; sub12 0.
-  "Summary/Plot hooks":  { measured: 89, sub14: 89 },
-  "Systems/Services":    { measured: 107, sub14: 107 }, // 103 -> 107 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each
-  "Systems/Institutions": { measured: 72, sub14: 72 }, // T1-14, measured 2026-10-30 by this walk; 62 → 71 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine face rows each gain the "Connection:" label, a line of its own
+  "Summary/Plot hooks":  { measured: 88, sub14: 0 },
+  "Systems/Services":    { measured: 105, sub14: 0 }, // 103 -> 107 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each
+  "Systems/Institutions": { measured: 162, sub14: 0 }, // T1-14, measured 2026-10-30 by this walk; 62 → 71 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine face rows each gain the "Connection:" label, a line of its own
   // 47 -> 40 (2026-10-30, UX consolidation U1, RULINGS-T2 T2-1..T2-8): no desktop token moved; the page lost
   // its duplicates (Economy/Food tiles, the Supply Chains rows, the Resource Exploitation chips, the plot hooks).
   // 46 -> 45 (2026-11-14, R2-CODE-B-7, the merge 0aa0cce00 of the line 976db5b19 into the lane), the two sides' moves composed
@@ -700,26 +850,26 @@ const DESKTOP_BASELINE = Object.freeze({
   // draws S-B2's debt line DS-ECO-1 C3 v5, "{settlement} earns a middling living, and what is left at the year's end goes to pay what
   // it owes." (probed: the line 45e4e1f93 prints no header sentence, the join prints C3 v5). One line more; sub14 and sub12 hold in
   // the mobile row and no floor is broken. No token moved.
-  "Systems/Economics":   { measured: 44, sub14: 44 },
+  "Systems/Economics":   { measured: 43, sub14: 0 },
   // 28 -> 22 (2026-10-30, UX consolidation U5, T2-17..T2-19): Current Tensions, Active Conflicts and the
   // duplicate governing rows left the page; no token moved.
-  "Systems/Power":       { measured: 33, sub14: 32 }, // 30 -> 29 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the vignette line and the DS-POW-1/2 readings became one paragraph
+  "Systems/Power":       { measured: 47, sub14: 0 }, // 30 -> 29 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the vignette line and the DS-POW-1/2 readings became one paragraph
   // 28 -> 27 (2026-10-30, UX consolidation U6, T2-20..T2-23): the duplicate order headline, the first-survey
   // beside line, the Economic Backing row and the empty-state line left the page; no token moved.
   // 27 -> 26 (2026-10-30, cure lane T11 U3, VERIFIER F11 / X-2): the fixture town's one order & crime plot
   // hook left the Defense page for the Plot Hooks tab; no token moved (bisected: 317307cc green, 987602c0 moves it).
   // 25 -> 26 (2026-11-04, REGISTERS-4 door 7, measured at the composed tip): DEFENSE-3's X-52 food endurance line
   // (8e9de64b9, the siege reading of the stores) adds one prose line on WIRING-2's re-measure; no token moved.
-  "Systems/Defense":     { measured: 35, sub14: 35 },
+  "Systems/Defense":     { measured: 33, sub14: 0 },
   // 5 -> 4 (2026-10-30, UX consolidation U2, T2-10): the "Depleted. Consumed locally, export potential
   // reduced" label shortened to "Depleted" and fell under the walk's measuring length; no token moved.
-  "Systems/Resources":   { measured: 1, sub14: 1 },
+  "Systems/Resources":   { measured: 1, sub14: 0 },
   // 4 -> 5 (2026-09-19, browser pass 3 car 4): the receipt strip's culture line now reads the
   // identity's LABEL ("South-Asian-inspired") instead of a key, so it crosses the walk's
   // forty-five characters and is measured — and it is prose, so it takes the prose floor.
   // 5 -> 2 (2026-10-30, UX consolidation U3, T2-11..T2-14): the coaching caption and the generation receipt
   // (moved to Versions) left the page; no token moved.
-  "Systems/Outlook":     { measured: 2, sub14: 2 },
+  "Systems/Outlook":     { measured: 1, sub14: 0 },
   // 1 -> 2 (2026-10-30, UX consolidation): the posture sentence became a word (T2-26) and the dependence
   // block arrived from Outlook (T2-15): its DS-DEF-9 line (prose) and its stamped title (chrome).
   // 0 -> 4 (2026-11-03, lane MAGIC, chair ruling 2): the dependence block reads the one reliance reading
@@ -727,21 +877,21 @@ const DESKTOP_BASELINE = Object.freeze({
   // (chrome), its static explanation and its chain notes (prose). No token moved.
   // 4 -> 5 (2026-11-12, W2-A-LEAVES, census row 3): the reliance line names its source (" · supplied by …"), so it
   // crosses the walk's forty-five characters and is measured; its 700 weight judges it chrome. No token moved.
-  "Systems/Magic":       { measured: 4, sub14: 4 },
+  "Systems/Magic":       { measured: 2, sub14: 0 },
   // 282 -> 280 (2026-11-13, R2-CODE-B item 1, composed at the merge 0aa0cce00): two NPC card lines name their house by the
   // seam's house label ("Merchant guilds", not "Merchant guilds (15-40)"), and the shorter line falls under the walk's MIN_CHARS. No token moved.
   // CULTURE-TRUE 127 (U5, the thirteenth chair's 127-2, row B3): the cathedral's label "Cathedral" -> "Great temple" (the NPC card's
   // "… · member of …" line of this city's bishop) measures one more line on the NPC tab; proved by the label alone: with
   // "Cathedral" restored the file passes, with "Great temple" it reads +1. No token moved.
-  "World/NPCs":          { measured: 294, sub14: 294 },
+  "World/NPCs":          { measured: 356, sub14: 0 },
   // 60 -> 61 / 58 -> 59 and mobile 58 -> 59 (2026-10-31, G3 at the merge, GS-1): the eight-variant tie lines wrap one
   // line longer in the fixture; no token moved.
   // 176 -> 180 / 174 -> 178 and mobile chrome 36 -> 40 (2026-11-30, CULTURE-TRUE 127, 127-16): this city's dean and bishop are
   // born in the mint forms (U3 (ii)), so eight tie rows name "the senior priest" and "the chief priestess" where they named "the
   // dean" and "the bishop", and the longer words wrap four more lines. Proved against the line 08bbea4e7's own birth of this
   // seed: the same 69 cards, the same 69 ties, the same government; the eight rows differ in those role words only.
-  "World/Relationships": { measured: 180, sub14: 178 },
-  "World/Faith":         { measured: 2, sub14: 2 },
+  "World/Relationships": { measured: 180, sub14: 0 },
+  "World/Faith":         { measured: 2, sub14: 0 },
   // RE-MEASURED 2026-11-22 (DAILY-PAGE-1, the owner's order: the button goes, the engine's lines print): World/Daily Life
   // measured/sub14 1 -> 4, the three engine lines (dawn work, gathering places, child warnings) at the narrative's FS 13.5.
   // RE-MEASURED 2026-11-22 (DAILY-4 unit P, the chair's E110: the page prints all eight public slots): measured/sub14
@@ -750,14 +900,18 @@ const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, the chair's ruling R24o (1)): measured/sub14 9 -> 8. The cause is R24h (A2's
   // fca95c197, "no food grievance where the page prints the place fed"; green at its parent, red at it, by run): one line, a
   // false food grievance on this fed city (the commoner-resentments slot), is no longer printed. No token moved; no other view moved.
-  "World/Daily life":    { measured: 8, sub14: 8 },
-  "World/Rumours & news": { measured: 1, sub14: 1 }, // X-7a launch teaser (BUILD-T1 registers it always)
-  "World/War":           { measured: 1, sub14: 1 }, // X-7a launch teaser, same
+  "World/Daily life":    { measured: 8, sub14: 0 },
+  "World/Rumours & news": { measured: 11, sub14: 0 }, // X-7a launch teaser (BUILD-T1 registers it always)
+  "World/War":           { measured: 1, sub14: 0 }, // X-7a launch teaser, same
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions measured/sub14 5 -> 7. CAUSE: the founding traditions key on the
   // town's id (genesis.js, a 0.10.0 birth): this fixed seed's town founds another set, with two more rites; nothing else moved.
-  "World/Traditions":    { measured: 7, sub14: 7 },
-  "World/History":       { measured: 18, sub14: 18 },
-  "Notes/Chronicle":     { measured: 0, sub14: 0 }, // 1 -> 0: the empty-state pitch cut (BUILD-T3 U4)
+  "World/Traditions":    { measured: 8, sub14: 0 },
+  "World/History":       { measured: 18, sub14: 0 },
+  "Notes/Chronicle":     { measured: 1, sub14: 0 }, // 1 -> 0: the empty-state pitch cut (BUILD-T3 U4)
+  "Summary/Crisis": { measured: 12, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/DM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/AI notes": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 /**
@@ -883,6 +1037,27 @@ const DESKTOP_BASELINE = Object.freeze({
 // headline's caption, now at proseFontSize, so the floors arm reads zero violations). Chrome, sub14 and sub12 hold in every view.
 // ── RE-MEASURED 2026-11-20 (TRAD-1, CTR9): World/Traditions prose 1 -> 5 (sub14 0, sub12 0: every new line clears the
 // floor). CAUSE: the description under each tradition, one prose line on each of the fixture's four cards.
+// -- RE-MEASURED 2026-12-21 (FIX 3, SEAT-FIX-3 (b)(5), each baseline a commit of its own): THE WALK CHANGED, no token moved by it.
+// The walk renders the maker's own saved page (FIX 2 (b)), reads a line's size by its class through the sheets (sheetReader),
+// and measures a ruled short form's own lines (FIX 3 (b)(1)); jsdom computes no case, tracking or weight from the sheets, so
+// every line is judged by its inline style and its marker, and chrome reads 0. The Power caption takes the prose floor at a
+// phone's width (FIX 3 (b)(3)); the desk floor of 14 (CURES LOOK 1 (12)) holds. No view's count under its floor rose.
+// Old -> new: Notes/AI notes (none) -> { prose: 1, chrome: 0, sub14: 0, sub12: 0 }; Notes/Chronicle { prose: 0, chrome: 0,
+// sub14: 0, sub12: 0 } -> { prose: 1, chrome: 0, sub14: 0, sub12: 0 }; Notes/DM notes (none) -> { prose: 2, chrome: 0, sub14:
+// 0, sub12: 0 }; Notes/Versions (none) -> { prose: 2, chrome: 0, sub14: 0, sub12: 0 }; Summary/Crisis (none) -> { prose: 11,
+// chrome: 0, sub14: 0, sub12: 0 }; Summary/Overview { prose: 14, chrome: 4, sub14: 3, sub12: 0 } -> { prose: 17, chrome: 0,
+// sub14: 0, sub12: 0 }; Summary/Plot hooks { prose: 88, chrome: 1, sub14: 1, sub12: 0 } -> { prose: 88, chrome: 0, sub14: 0,
+// sub12: 0 }; Systems/Defense { prose: 34, chrome: 1, sub14: 1, sub12: 0 } -> { prose: 33, chrome: 0, sub14: 0, sub12: 0 };
+// Systems/Economics { prose: 38, chrome: 6, sub14: 6, sub12: 0 } -> { prose: 43, chrome: 0, sub14: 0, sub12: 0 };
+// Systems/Institutions { prose: 71, chrome: 1, sub14: 0, sub12: 0 } -> { prose: 162, chrome: 0, sub14: 0, sub12: 0 };
+// Systems/Magic { prose: 2, chrome: 2, sub14: 1, sub12: 0 } -> { prose: 2, chrome: 0, sub14: 0, sub12: 0 }; Systems/Outlook {
+// prose: 2, chrome: 0, sub14: 0, sub12: 0 } -> { prose: 1, chrome: 0, sub14: 0, sub12: 0 }; Systems/Power { prose: 32, chrome:
+// 1, sub14: 0, sub12: 0 } -> { prose: 47, chrome: 0, sub14: 0, sub12: 0 }; Systems/Services { prose: 106, chrome: 1, sub14: 0,
+// sub12: 0 } -> { prose: 105, chrome: 0, sub14: 0, sub12: 0 }; World/History { prose: 16, chrome: 2, sub14: 2, sub12: 0 } -> {
+// prose: 18, chrome: 0, sub14: 0, sub12: 0 }; World/NPCs { prose: 293, chrome: 1, sub14: 0, sub12: 0 } -> { prose: 356, chrome:
+// 0, sub14: 0, sub12: 0 }; World/Relationships { prose: 140, chrome: 40, sub14: 40, sub12: 0 } -> { prose: 180, chrome: 0,
+// sub14: 0, sub12: 0 }; World/Rumours & news { prose: 1, chrome: 0, sub14: 0, sub12: 0 } -> { prose: 11, chrome: 0, sub14: 0,
+// sub12: 0 }; World/Traditions { prose: 7, chrome: 0, sub14: 0, sub12: 0 } -> { prose: 8, chrome: 0, sub14: 0, sub12: 0 }.
 const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-TRAIN's final tip (2026-11-09, the allegiance train; BRIEF-MERGE-TRAIN §0.3, GREEN-BASE §4.4's form),
   // the same walk: World/NPCs 219 -> 283, bisected on the desktop walk at the merge points' stages — 220 at the base, CAR1 +3
@@ -891,22 +1066,22 @@ const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-WAVE's GREEN-BASE point (2026-11-08, GREEN-BASE §4.4), the same walk at 375px: the people car's
   // rows (8dff691f3) and GREEN-BASE's 27b858fd9 (the car's rows on the PROSE floor) with the wave's lines; World/Relationships
   // chrome 3 -> 39 (the car's tie cards' chrome rows, all >= 12px). sub12 stays 0 in every view; the floors arm reads 0 violations.
-  "Summary/Overview":    { prose: 14, chrome: 4, sub14: 3, sub12: 0 },
+  "Summary/Overview":    { prose: 17, chrome: 0, sub14: 0, sub12: 0 },
   "Summary/Foundations": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // 37 -> 38 and Relationships 57 -> 58 (2026-10-31, the G2 + W2-LINKS composition at the merge): one conflict
   // line more (X-26a); both sub-floor counts stay where they were.
-  "Summary/Plot hooks":  { prose: 88, chrome: 1, sub14: 1, sub12: 0 },
-  "Systems/Services":    { prose: 106, chrome: 1, sub14: 0, sub12: 0 }, // 102 -> 106 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each; both clear the floor
-  "Systems/Institutions": { prose: 71, chrome: 1, sub14: 0, sub12: 0 }, // 61 → 70 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine "Connection:" labels, each at the prose floor
+  "Summary/Plot hooks":  { prose: 88, chrome: 0, sub14: 0, sub12: 0 },
+  "Systems/Services":    { prose: 105, chrome: 0, sub14: 0, sub12: 0 }, // 102 -> 106 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each; both clear the floor
+  "Systems/Institutions": { prose: 162, chrome: 0, sub14: 0, sub12: 0 }, // 61 → 70 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine "Connection:" labels, each at the prose floor
   // prose 39 -> 33 (2026-10-30, UX consolidation U1): the duplicate blocks left the page; no floor moved.
   // chrome 7 -> 6, sub14 7 -> 6 (2026-11-14, R2-CODE-B-7, the merge 0aa0cce00), composed from the base's 39/8/8: the line's
   // chrome 8 -> 7 (point 47, e382be4b3) and the lane's prose 39 -> 40 -> 39, chrome 8 -> 7 (R2-CODE-B-3 item 2a, the stores
   // line; the side items 1 and 2: the upstream note (prose) and the "Import:" From line (chrome) left the card). sub12 holds 0.
   // prose 38 -> 37 (RULING 122-B-2 unit 1, b5753e7cc): the header's refused C3 v1 beside the fixture city's debt (above).
   // prose 37 -> 38 (SURVEY S-B2, 4c0d73d1c, at the survey's join): the header's debt line C3 v5 fills the slot (DESKTOP_BASELINE's note).
-  "Systems/Economics":   { prose: 38, chrome: 6, sub14: 6, sub12: 0 },
+  "Systems/Economics":   { prose: 43, chrome: 0, sub14: 0, sub12: 0 },
   // prose 27 -> 21 (2026-10-30, UX consolidation U5): tensions, conflicts and the duplicate rows left.
-  "Systems/Power":       { prose: 32, chrome: 1, sub14: 0, sub12: 0 }, // 29 -> 28 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the governance block is one paragraph
+  "Systems/Power":       { prose: 47, chrome: 0, sub14: 0, sub12: 0 }, // 29 -> 28 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the governance block is one paragraph
   // prose 27 -> 25, chrome 1 -> 2 (2026-10-30, UX consolidation U6): the criminal faction is now one
   // name-and-band chrome line (12px floor, lawful) instead of a description paragraph.
   // prose 25 -> 24 (2026-10-30, cure lane T11 U3, VERIFIER F11 / X-2): the inline order & crime hook is cut.
@@ -918,24 +1093,24 @@ const MOBILE_BASELINE = Object.freeze({
   // Gangs" operation taking its own gang note (C1) where it shared the catch-all (not bisected);
   // sub12 stays 0 and the floors arm reads 0 violations.
   // STYLE-2-MERGE point 24: composed with SW-B7b's Defense +10 (33 at point 23): prose 33 -> 34, chrome 1, sub14 1.
-  "Systems/Defense":     { prose: 34, chrome: 1, sub14: 1, sub12: 0 },
+  "Systems/Defense":     { prose: 33, chrome: 0, sub14: 0, sub12: 0 },
   // chrome 1 -> 0 (2026-10-30, UX consolidation U2): the long Depleted label is now one word.
   "Systems/Resources":   { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // prose 5 -> 2 (2026-10-30, UX consolidation U3): the caption and the receipt left the page.
-  "Systems/Outlook":     { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
+  "Systems/Outlook":     { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // prose 1, chrome 0 -> 1 (2026-10-30, UX consolidation): the dependence block's line and its title.
   // prose 0 -> 3, chrome 0 -> 1 (2026-11-03, lane MAGIC, chair ruling 2): the dependence block reads the one
   // reliance reading; its title is the 12px chrome line, its explanation and chain notes take the prose floor.
   // chrome 1 -> 2 (2026-11-12, W2-A-LEAVES, census row 3): the reliance line names its source, crosses the walk's
   // forty-five characters and is measured, chrome by its 700 weight at the prose size (sub14 and sub12 hold).
-  "Systems/Magic":       { prose: 2, chrome: 2, sub14: 1, sub12: 0 },
+  "Systems/Magic":       { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
   // prose 281 -> 279 (2026-11-13, R2-CODE-B item 1, composed at the merge 0aa0cce00): the same two NPC card lines, shorter by
   // the count range, fall under MIN_CHARS; sub12 stays 0 and the floors arm reads 0 violations.
   // CULTURE-TRUE 127 (U5, the thirteenth chair's 127-2, row B3): the cathedral's label "Cathedral" -> "Great temple" (the NPC card's
   // "… · member of …" line of this city's bishop) measures one more line on the NPC tab; proved by the label alone: with
   // "Cathedral" restored the file passes, with "Great temple" it reads +1. No token moved.
-  "World/NPCs":          { prose: 293, chrome: 1, sub14: 0, sub12: 0 },
-  "World/Relationships": { prose: 140, chrome: 40, sub14: 40, sub12: 0 }, // 36 -> 40 (CULTURE-TRUE 127): the desktop row's note
+  "World/NPCs":          { prose: 356, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Relationships": { prose: 180, chrome: 0, sub14: 0, sub12: 0 }, // 36 -> 40 (CULTURE-TRUE 127): the desktop row's note
   "World/Faith":         { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
   // RE-MEASURED 2026-11-22 (DAILY-PAGE-1): World/Daily Life prose 1 -> 4, the three engine lines at proseFontSize (sub14 0,
   // sub12 0: every new line clears the floor).
@@ -944,25 +1119,35 @@ const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, R24o (1)): prose 9 -> 8. The cause is R24h (fca95c197): the false food grievance
   // leaves the commoner-resentments slot; sub14 0 and sub12 0 hold; no other view moved.
   "World/Daily life":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
-  "World/Rumours & news": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Rumours & news": { prose: 11, chrome: 0, sub14: 0, sub12: 0 },
   "World/War":           { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions prose 5 -> 7, sub14 and sub12 still 0. CAUSE: as DESKTOP_BASELINE's.
-  "World/Traditions":    { prose: 7, chrome: 0, sub14: 0, sub12: 0 },
-  "World/History":       { prose: 16, chrome: 2, sub14: 2, sub12: 0 },
-  "Notes/Chronicle":     { prose: 0, chrome: 0, sub14: 0, sub12: 0 }, // 1 -> 0: the pitch cut (BUILD-T3 U4)
+  "World/Traditions":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
+  "World/History":       { prose: 18, chrome: 0, sub14: 0, sub12: 0 },
+  "Notes/Chronicle":     { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // 1 -> 0: the pitch cut (BUILD-T3 U4)
+  "Summary/Crisis": { prose: 11, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/DM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/AI notes": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 describe('THE PHONE FLOORS — every dossier view', () => {
   test(`every line in every tab clears its floor (prose ${PHONE_PROSE_FLOOR}px, chrome ${PHONE_CHROME_FLOOR}px) at phone width`, async () => {
-    const { container } = render(<OutputContainer settlement={town} readOnly />);
-    const { violations, visited, measured, perView, markerAbuse, routes } = await walkEveryView(container);
+    // THE MAKER'S OWN SAVED PAGE (FIX 2, the chair's answer (b)), as SettlementDossierHero draws it: readOnly with its saveId.
+    const { container } = render(<OutputContainer settlement={town} readOnly saveId="save-1" />);
+    const { violations, visited, measured, perView, markerAbuse, routes, unresolved } = await walkEveryView(container, 390, { maker: true });
 
     // ── ANTI-VACUITY, asserted before the floors ─────────────────────────────
     expect(visited.length, `the walk visited ${visited.length} views: ${visited.join(', ')}`)
       .toBeGreaterThanOrEqual(MIN_VIEWS);
     expect(new Set(visited).size, 'the walk revisited a view instead of moving on')
       .toBe(visited.length);
-    const silent = visited.filter(v => perView[v].prose + perView[v].chrome === 0 && !EMPTY_VIEWS[v]);
+    expect(unresolved, `\n${unresolved.length} line(s) whose size could not be resolved; a line unresolved FAILS:\n${unresolved.join('\n')}\n`)
+      .toEqual([]);
+    // EVERY VIEW MEASURES AT LEAST ONE LINE (FIX 2, the chair's answer (b)): EMPTY_VIEWS no longer excuses a view; it is
+    // quoted in the report so its reason is read beside the red.
+    const silent = visited.filter(v => perView[v].prose + perView[v].chrome === 0)
+      .map(v => (EMPTY_VIEWS[v] ? `${v} (EMPTY_VIEWS says: ${EMPTY_VIEWS[v]})` : v));
     expect(
       silent,
       `\n${silent.length} view(s) contributed NO measured line. Either the surface stopped `
@@ -975,12 +1160,16 @@ describe('THE PHONE FLOORS — every dossier view', () => {
     // first exists because a single-valued accordion pushed a row shut, and the
     // roster tabs are full of them. An empty record means the second half of the
     // walk did nothing and the coverage is back to being a click order.
+    // RE-AIMED (FIX 3): `> 0` -> `=== 0`, the same line's new value. The Power tab was switched in place to the register
+    // (76976ceea8, TABS SWITCH F 1, T-19 point 2): its powers and roster are folds drawn as <details>, whose content stands in
+    // the document open or shut, so no single-valued accordion is left on the dossier. A single-valued accordion that returns
+    // reds this line, and the walk's second pass, which stands, is to be proved again on it.
     const openedOneAtATime = Object.values(routes).reduce((n, r) => n + r.length, 0);
     expect(
       openedOneAtATime,
-      `the walk opened nothing one-at-a-time across ${visited.length} views — `
-      + 'either no accordion is single-valued any more, or the second pass stopped working',
-    ).toBeGreaterThan(0);
+      `the walk opened ${openedOneAtATime} row(s) one-at-a-time across ${visited.length} views; the dossier holds no `
+      + 'single-valued accordion since the Power tab became the register (76976ceea8): re-prove the second pass on the one that returned',
+    ).toBe(0);
 
     // ── THE DECLARED-CHROME MARKER, BOUNDED ──────────────────────────────────
     expect(
@@ -1020,10 +1209,11 @@ describe('THE PHONE FLOORS — every dossier view', () => {
 
   test('desktop is untouched — the SAME walk, pinned to DESKTOP_BASELINE', async () => {
     installMatchMedia(false);
-    const { container } = render(<OutputContainer settlement={town} readOnly />);
-    const { visited, perView } = await walkEveryView(container);
+    const { container } = render(<OutputContainer settlement={town} readOnly saveId="save-1" />);
+    const { visited, perView, unresolved } = await walkEveryView(container, 1440, { maker: true });
 
     expect(visited.length).toBeGreaterThanOrEqual(MIN_VIEWS);
+    expect(unresolved, `a line unresolved FAILS:\n${unresolved.join('\n')}`).toEqual([]);
     expect(
       desktopShape(perView),
       `\nDESKTOP_BASELINE mismatch. Each number counts lines rendered ABOVE the breakpoint, `
@@ -1033,12 +1223,25 @@ describe('THE PHONE FLOORS — every dossier view', () => {
       + `moved token in the commit message.\n`,
     ).toEqual(DESKTOP_BASELINE);
 
-    // The floors are a PHONE rule, so the desktop walk must still be finding the
-    // dossier's own smaller steps. Derived from the pin above rather than asserted
+    // THE DESK FLOOR OF 14 (CURES LOOK 1 (12)): the desk now renders no line below 14px either. RE-AIMED (FIX 3, SEAT-FIX-3
+    // (b)(4)): "sub14 above 0" -> "sub14 equal to 0", the stronger anchor. Derived from the pin above rather than asserted
     // loosely, so the two can never disagree about the same run.
     const sub14 = Object.values(perView).reduce((n, v) => n + v.sub14, 0);
-    expect(sub14, 'desktop renders NO line below 14px — the floors have stopped being a phone rule')
-      .toBeGreaterThan(0);
+    expect(sub14, 'the desk renders a line below 14px: the desk floor of 14 (CURES LOOK 1 (12)) is broken')
+      .toBe(0);
+  }, 240_000);
+
+  // ADDED (FIX 2, the chair's answer (b)): THE SHARED PAGE, `readOnly` with no save, at phone width, on its own floor of views.
+  test(`the shared page: every line clears its floor at phone width, over at least ${SHARED_MIN_VIEWS} views`, async () => {
+    const { container } = render(<OutputContainer settlement={town} readOnly />);
+    const { violations, visited, perView, unresolved } = await walkEveryView(container);
+    expect(visited.length, `the walk visited ${visited.length} views: ${visited.join(', ')}`).toBeGreaterThanOrEqual(SHARED_MIN_VIEWS);
+    expect(new Set(visited).size, 'the walk revisited a view instead of moving on').toBe(visited.length);
+    expect(unresolved, `\n${unresolved.length} line(s) whose size could not be resolved; a line unresolved FAILS:\n${unresolved.join('\n')}\n`)
+      .toEqual([]);
+    expect(violations.map(v => `${v.size}px < ${v.floor}px [${v.kind}] ${v.view} :: ${v.text}`)).toEqual([]);
+    const silent = visited.filter(v => perView[v].prose + perView[v].chrome === 0);
+    expect(silent, `every view measures at least one line; these measured none:\n  ${silent.join('\n  ')}`).toEqual([]);
   }, 240_000);
 });
 

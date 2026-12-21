@@ -73,7 +73,10 @@ describe('ExportDraftButton — export-ladder gate', () => {
   it('renders Export dossier for an export-capable tier', () => {
     useStore.__set({ canExport: () => true });
     render(<ExportDraftButton />);
-    expect(screen.getByText('Export dossier')).toBeTruthy();
+    // RE-AIMED (FIX 1): before launch a non-staff account meets the launch teaser, and a teaser that would wear the launch
+    // skin is not drawn while the launch switch is off (the owner, 2026-12-18; primitives/LaunchGatedExport.jsx). Was: the
+    // press drawn. The elevated arm below still draws it (staff open the gate).
+    expect(screen.queryByText('Export dossier')).toBeNull();
   });
 
   it('renders Export dossier for an elevated role', () => {

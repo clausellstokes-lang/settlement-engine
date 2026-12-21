@@ -404,7 +404,10 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // mixedOutside and settledLive measured empty after.
     // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 332 -> 327, measured
     // by this arm's own census at the golden's tree 8c11f73ea: the round's re-drawn casts (a face for every seat of power) and economy fields.
-    expect(census().rows.filter((row) => row.takenLive > 0).length, 'the instrument is not idle').toBe(327);
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); value bisects on git-archive exports, first-parent on the joined line): 327 -> 328
+    // at 31a0534450 (goals-3 point 84, carrying GOALS-1 builder 5 3e1eb04c40: the 13 approved tie pairs into the archetypes'
+    // reserves) -> 329 at afa7f4c78a (FIFTH JOIN 19, lane/town-weight) -> 330 at b20888c25e (Join 27, the powers and the economy).
+    expect(census().rows.filter((row) => row.takenLive > 0).length, 'the instrument is not idle').toBe(330);
     expect(census().rows.filter((row) => row.groupsJudged > 0).length, 'declared groups ARE judged').toBe(139); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 133 -> 139, measured by this file's own census at the golden's tree 8c11f73ea
     // THE POSITIVE CONTROL, CONSTRUCTED: one object holding a leaf taken from R1 beside a leaf kept
     // where the record had settled away from R0 IS a MIXED object, and enclosingGroup classes it.
@@ -450,7 +453,9 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // none joined: E7 metropolis|germanic|plains|road|civilized|golden-master-v3, metropolis|germanic|hills|road|civilized|golden-
     // master-v3, metropolis|germanic|mountain|road|civilized|golden-master-v3; E8 metropolis|germanic|desert|road|civilized|golden-
     // master-v3. The layer channel is still clean (the arm green at the tip).
-    expect(tally(census().rows.filter((row) => row.declaredOnly.length > 0).map((row) => row.label))).toEqual({ E7: 29, E8: 9 }); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): {31, 9} -> {32, 10}, measured by this arm's own census at the golden's tree 8c11f73ea (the round's re-drawn casts and economy fields); STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d; a figure its drafted record names for the merge seat): E8 6 -> 9 (the draft: A4's E8 5 -> 9 on the lane's base)
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); value bisects as A3's): E8 9 -> 10 at 7d8b79401b (point 119, B1(i)c-2), carrying
+    // 19a5855f35 (B1(i)c, G52 and G60: the Furrier's district stands where furs reach the place); E7 29 held.
+    expect(tally(census().rows.filter((row) => row.declaredOnly.length > 0).map((row) => row.label))).toEqual({ E7: 29, E8: 10 }); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): {31, 9} -> {32, 10}, measured by this arm's own census at the golden's tree 8c11f73ea (the round's re-drawn casts and economy fields); STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d; a figure its drafted record names for the merge seat): E8 6 -> 9 (the draft: A4's E8 5 -> 9 on the lane's base)
     // anchored: the layer channel is clean on all three counts, and a widening reds here.
     expect(layerRows.filter((row) => row.escalations.length > 0)).toEqual([]);
     expect(layerRows.filter((row) => row.live.length > 0)).toEqual([]);
@@ -612,7 +617,14 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // the owner's word 2026-11-18 about 19:07 UTC, "Yes to both"; the chair's line SIGN 2026-11-19 01:04 UTC): [695, 275, 2176] -> [695, 275, 2179], this arm's
     // received value at the landings' tip cc11c9504 (points 54 to 70 over the first close's tip 0dee69e17, where 2176 holds); E1 and E5 unmoved. ACCUMULATED over
     // points 54 to 70 (the re-dealt readings E6 reaches: the goals, ties, secrets and supply lists the points' declared cures move), not bisected by point.
-    expect([taken.E1, taken.E5, taken.E6], 'the edits that DO reach a reading').toEqual([695, 275, 2179]);
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); value bisects as A3's, every move on the joined line's first parents):
+    // [695, 275, 2179] -> [695, 278, 2179] 31a0534450 (goals-3 point 84, GOALS-1 builder 5) -> [695, 278, 2177] e7096fe969
+    // (prose-3, point 89, the state sentences) -> [695, 278, 2183] 822d514b6a (place-3, point 91, the safety line) ->
+    // [695, 284, 2795] c3cf5f65da (point 117, the close's first hand-in) -> [695, 282, 2797] 072e6da09c (point 118, the
+    // second hand-in) -> [697, 282, 2791] 7d8b79401b (point 119, the Furrier's district) -> [697, 285, 2793] a49a1b3af5
+    // (faith) -> [693, 329, 2794] 430b203cbf (fifth join 1, the trunk) -> [692, 329, 2796] efcb252b1e (staple build) ->
+    // [692, 344, 2782] afa7f4c78a (town-weight) -> [692, 468, 2848] b20888c25e (Join 27, the powers and the economy).
+    expect([taken.E1, taken.E5, taken.E6], 'the edits that DO reach a reading').toEqual([692, 468, 2848]);
     // an npc ROLE reached ZERO readings over the whole corpus until CRISIS, recorded so the figure is not silence.
     // 2026-11-05 (LANDING-6, the same bisection): 0 → 48 CRISIS (d3e072368: the crisis record carries its derived cast,
     // and the cast is chosen by role) → 63 SELF-VOUCH (0be13b5cb) → 32 car 3 (90dc22f18) → 24 PINS (37b1e746d) → 28 F6
@@ -703,7 +715,11 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // STYLE-2 records called these figures "the base's, unchanged" while the values moved): 21/36 -> 20/36 at
     // FIX-FOOD-ISOLATION's merge c6e8a4ad6 (501c97412 reads 21/36): legitimacy scores {25, 62} gone, {42} new; readiness
     // unmoved. Unmoved to the tip.
-    expect([witnessed.legitimacy.size, witnessed.readiness.size], 'the scores are WITNESSED, not assumed').toEqual([26, 32]); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): legitimacy 20 -> 26, readiness 32 held, measured by this arm's own census at the golden's tree 8c11f73ea (the round's re-drawn powers); STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d; the draft names it for the merge seat): measured at the signed tree EQUAL to the lane's own tip 69b53decd: readiness 36 -> 32, legitimacy 20 held
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); bisected by this arm alone, first-parent from 89f9858405, then inside the lane):
+    // legitimacy 26 -> 25 at STAPLE BUILD 2 U4 (8a002f4e11, joined at fifth join 15 efcb252b1e: a shortfall lowers food
+    // security 5 points a kind) -> 24 at Join 27 (b20888c25e, the powers and the economy: the ruler's place cuts
+    // legitimacy); readiness 32 held; the ranges below did not move.
+    expect([witnessed.legitimacy.size, witnessed.readiness.size], 'the scores are WITNESSED, not assumed').toEqual([24, 32]); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): legitimacy 20 -> 26, readiness 32 held, measured by this arm's own census at the golden's tree 8c11f73ea (the round's re-drawn powers); STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d; the draft names it for the merge seat): measured at the signed tree EQUAL to the lane's own tip 69b53decd: readiness 36 -> 32, legitimacy 20 held
     // (b) the witnessed score set of the ladders, RECORDED (charter addenda 71 and 73)
     expect([Math.min(...witnessed.legitimacy), Math.max(...witnessed.legitimacy)]).toEqual([0, 75]);
     expect([Math.min(...witnessed.readiness), Math.max(...witnessed.readiness)]).toEqual([7, 88]); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): the witnessed readiness ceiling 83 -> 88, measured by this file's own census at the golden's tree 8c11f73ea
@@ -767,7 +783,11 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // no NON_CASCADED surface; the file is created by that commit (git log --diff-filter=A).
     // JOIN B (the fourteenth chair's ruling JB-2, 2026-12-02): 4 -> 5, by measurement on the joined tree: point 124e (124e-10's
     // guard, 7e3756381) adds src/domain/powerNameHeld.js, whose import of the ledger is the chair's grant 124e-26 (below).
-    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(5);
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); masked behind the witnessed sets until they were re-aimed): 5 -> 8, the town
+    // editor's three doors, each importing a rename cascade and no NON_CASCADED surface: src/domain/townEdit/personAttribute.js
+    // (`applyPersonRename`, 12cd8b0fd8, town editor P3), src/domain/townEdit/powerRename.js (`applyFactionRenameToSettlement`,
+    // 9899eb4f0a, TOWN SECOND 7 unit 6), src/domain/townEdit/backsFeed.js (`applyFactionRenameToSettlement`, 58226d5cde, TOWN SECOND 7).
+    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(8);
     // THE POSITIVE CONTROL. `importers.length` proves the importer SCAN is live; nothing proved the
     // CLAUSE READER would fire on a real violation — a renamed ledger export, a dropped `NPC_`
     // alternation or a lost `\b` leaves a reader that matches NOTHING, and the empty filter below

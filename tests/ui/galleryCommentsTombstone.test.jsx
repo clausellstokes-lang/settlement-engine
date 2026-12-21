@@ -68,9 +68,9 @@ describe('GalleryComments — moderation tombstone', () => {
     render(<GalleryComments dossier={{ id: 'd1' }} auth={{ user: { id: 'u1' } }} />);
     await screen.findByText('A fine dossier.');
 
-    // Open the kebab, choose Report, submit the form.
-    fireEvent.click(screen.getByRole('button', { name: /comment options/i }));
-    fireEvent.click(screen.getByRole('menuitem', { name: /report/i }));
+    // RE-AIMED (FIX 1): "Report" is a line at the comment's end, no menu (GALLERY VISITOR 1; the twenty-first chair's
+    // X-5 point 2 (a)). Was: the kebab "Comment options", then its "Report" menu item. Press Report, submit the form.
+    fireEvent.click(screen.getByRole('button', { name: /^report$/i }));
     fireEvent.click(screen.getByRole('button', { name: /send report/i }));
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('report_gallery_comment', expect.objectContaining({ target_comment_id: 'c2' })));
   });

@@ -47,10 +47,12 @@ const MARKS = [SIEGE, OUTBREAK, FAMINE, 'Short of'];
 
 /** SV1: (seed, the row's description of ordinary times, the mark its house carries, which must lead it). Worklist row named. */
 const MARKED = [
-  ['r2s-under_siege-metropolis-0', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', SIEGE], // C13957 (the quarry beyond the walls)
-  ['r2s-under_siege-metropolis-3', 'Rough stone for road beds and fill. Bulk sale, low value per unit.', SIEGE], // C13957's rubble
+  // RE-KEYED BY IDENTITY (FIX 1): at join 27 (9dfdb81e1, the powers and the economy) r2s-under_siege-metropolis-0 and -3 no longer
+  // print these quarry rows, nor r2s-famine-city-2 its pastries; the same claims (the row prints, marked) on -4, -6 and city-3
+  ['r2s-under_siege-metropolis-4', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', SIEGE], // C13957 (the quarry beyond the walls)
+  ['r2s-under_siege-metropolis-6', 'Rough stone for road beds and fill. Bulk sale, low value per unit.', SIEGE], // C13957's rubble
   ['r2s-under_siege-city-0', 'Major performances, competitions, and public spectacles.', SIEGE], // C3997 (the fairs stopped)
-  ['r2s-famine-city-2', 'Pies, tarts, and pastries. More expensive, available to those who can afford it.', FAMINE], // C4138 (the grain failed)
+  ['r2s-famine-city-3', 'Pies, tarts, and pastries. More expensive, available to those who can afford it.', FAMINE], // C4138 (the grain failed)
   ['r2s-under_siege-town-0', 'Fish sold daily from the morning catch. Selection varies by season.', SIEGE], // the fish market under a siege
   ['r2s-plague_onset-town-2', "Read the day's register of arrivals and what each of them reported.", OUTBREAK], // the listening post's arrivals
   ['r2s-famine-metropolis-2', 'Tripe, tallow, bone, hide. Nothing wasted. By-products sold to chandlers and tanners.', FAMINE], // the butchers' livestock

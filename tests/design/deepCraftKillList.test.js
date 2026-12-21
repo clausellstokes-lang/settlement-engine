@@ -320,7 +320,7 @@ const CEILINGS = Object.freeze({
   // rgba inks with them; boxShadow holds 49. Nothing lifted, rounded or tinted added.
   // LOWERED AGAIN BY CURES REDS 2 (the chair's ruling of 02:56 UTC on 2026-12-16, Home's collision): the landing closer's
   // marker left its shadow and its label its rounded corner; borderRadius 45->44, boxShadow 49->48. Nothing added.
-  borderRadius: 44,     // the rounded-card tell — plates are rule-framed, not rounded
+  borderRadius: 37,     // 44->37 by FIX 1: the eight unsets left the count and DieMark.jsx's was the one over (45 counted). The rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
@@ -356,7 +356,7 @@ const CEILINGS = Object.freeze({
   // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
   // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
   // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
-  rgbaLiterals: 111,   // 113->111 by CARDS 4, GROUP (f) (DossierSessionNotices.jsx: the partial refinement's amber ground and side bar, two lines); 115->113 by CARDS 3, STEP 3 (e) (DossierNarrativeBanner.jsx: the aside's violet ground and side bar, two lines); 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked); 123->122 by CURES LOOK 4 (h1)(a), the narrated card's violet frame; 122->118 by its (g), the closer's plates and frames; 118->115 banked by CURES AFTER 17 (33) after merge 18 (FORGING 1's PipelineReveal -2, PAPER 3's SimulationDrawer -1)    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 110,   // 111->110 banked by FIX 1 (the combined copy at join 27 measures 110); 113->111 by CARDS 4, GROUP (f) (DossierSessionNotices.jsx: the partial refinement's amber ground and side bar, two lines); 115->113 by CARDS 3, STEP 3 (e) (DossierNarrativeBanner.jsx: the aside's violet ground and side bar, two lines); 134->123 at CURES REDS 2's merge of the third merge (the merged lanes' falls; banked); 123->122 by CURES LOOK 4 (h1)(a), the narrated card's violet frame; 122->118 by its (g), the closer's plates and frames; 118->115 banked by CURES AFTER 17 (33) after merge 18 (FORGING 1's PipelineReveal -2, PAPER 3's SimulationDrawer -1)    // off-palette translucent washes; ink tones come from the ramp
                         // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)
@@ -386,7 +386,10 @@ const PATTERNS = Object.freeze({
   // otherwise round — it is anti-SaaS flatness, the opposite of what this
   // ratchet hunts — so zero-values are exempt from the count. First instance:
   // PowerStrata's holds-power marker flattening the Button primitive.
-  borderRadius: /borderRadius(?!:\s*['"`]?0['"`]?\s*[,}\s])/,
+  // RE-AIMED (FIX 1, 2026-12-21): an explicit UNSET (borderRadius: undefined, the house Button's inline marks taken off so
+  // the kit's sheet alone draws the control: Devices.jsx, ActionLine.jsx, DieMark.jsx and five more) rounds nothing, so it
+  // is exempt as zero is. Was: counted (8 lines), and DieMark.jsx's new unset read as a rounded card (45 > 44).
+  borderRadius: /borderRadius(?!:\s*(['"`]?0['"`]?|undefined)\s*[,}\s])/,
   boxShadow: /boxShadow/,
   rgbaLiterals: /rgba\(/,
   // THE RENAME COMPLETED (fold batch 2, 2026-07-19): with all six branches

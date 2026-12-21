@@ -104,8 +104,8 @@
    },
    {
     "kind": "button",
-    "name": "Monster hunters' lodge",
-    "text": "Monster hunters' lodge",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
     "pressed": "false"
    },
    {
@@ -471,8 +471,8 @@
    },
    {
     "kind": "button",
-    "name": "Monster hunters' lodge",
-    "text": "Monster hunters' lodge",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
     "pressed": "false"
    },
    {
@@ -989,8 +989,8 @@
    },
    {
     "kind": "button",
-    "name": "Defense19 allowed▴",
-    "text": "Defense19 allowed▴",
+    "name": "Defence19 allowed▴",
+    "text": "Defence19 allowed▴",
     "expanded": "false"
    },
    {
@@ -2885,7 +2885,7 @@
     }
    },
    {
-    "act": "button Monster hunters' lodge pressed",
+    "act": "button Monster hunters’ lodge pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 42,
@@ -28011,8 +28011,8 @@
    },
    {
     "kind": "button",
-    "name": "Monster hunters' lodge",
-    "text": "Monster hunters' lodge",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
     "pressed": "false"
    },
    {
@@ -28386,8 +28386,8 @@
    },
    {
     "kind": "button",
-    "name": "Monster hunters' lodge",
-    "text": "Monster hunters' lodge",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
     "pressed": "false"
    },
    {
@@ -28904,8 +28904,8 @@
    },
    {
     "kind": "button",
-    "name": "Defense19 allowed▴",
-    "text": "Defense19 allowed▴",
+    "name": "Defence19 allowed▴",
+    "text": "Defence19 allowed▴",
     "expanded": "false"
    },
    {
@@ -30808,7 +30808,7 @@
     }
    },
    {
-    "act": "button Monster hunters' lodge pressed",
+    "act": "button Monster hunters’ lodge pressed",
     "request": {
      "monsterThreat": "plagued",
      "priorityEconomy": 42,

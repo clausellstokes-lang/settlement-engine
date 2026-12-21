@@ -58,6 +58,7 @@ import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { TIER_LABELS } from '../../src/components/new/design.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
 import { displayLabel } from '../../src/domain/display/humanizeEngineTokens.js';
+import { commentsOnly } from '../helpers/codeOnlySource.js';
 import { FACE_STATES, pagesOf, figuresOf, figureOrderFaults, carriedBy, attributeFaults, trackReads, readFaults, supabaseStub } from './lookPatternGuard.js';
 
 /** The build the stub stands for: a configured one (its `isConfigured`), as every visitor's face is served. */
@@ -242,7 +243,10 @@ const VERB_CLASSES = new Set(['oc-m-press', 'sf-btn']);
 const ownerConstant = (name, value, tag) => constant(name, value, tag)
   || (name === 'class' && tag === 'BUTTON' && value.split(' ').every((c) => c.startsWith('lk-') || VERB_CLASSES.has(c)))
   || (name === 'aria-pressed' && tag === 'BUTTON' && /^(true|false)$/.test(value)) // the choice's pressed word
-  || (name === 'role' && value === 'group') || (name === 'aria-label' && value === 'Text shown'); // its one group, named "Text shown" (RE-AIMED, WORDS 2, group A row 2)
+  || (name === 'role' && value === 'group') || (name === 'aria-label' && value === 'Text shown') // its one group, named "Text shown" (RE-AIMED, WORDS 2, group A row 2)
+  // RE-AIMED (FIX 1): the app's button carries its own blot's shape once the late sheet has measured it (BLOT EACH 1, (B1);
+  // lib/blotLate.js): one `--blot-own-calm` or `--blot-own-tight` of a drawn mask, read from no record. Was: no style at all.
+  || (name === 'style' && tag === 'BUTTON' && /^--blot-own-(calm|tight): url\("data:image\/svg\+xml,[^"]*"\);?$/.test(value));
 /** A copy of a page with the elements matched taken out, in order: the words left are read from it. */
 const less = (c, sels) => { const copy = c.cloneNode(true); for (const sel of sels) copy.querySelectorAll(sel).forEach((e) => e.remove()); return copy; };
 const flat = (els) => els.flatMap((e) => wordsOf(e));
@@ -672,7 +676,9 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     // part for condition (9), the arm below
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'DossierBar.jsx')))
-      .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(readFileSync(p, 'utf-8')));
+      // RE-AIMED (FIX 1): the source is read with its comments blanked (tests/helpers/codeOnlySource.js :: commentsOnly), as
+      // an import is code: the creation form's toolbar names the bar's file in its comments alone. Was: the raw text.
+      .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(commentsOnly(readFileSync(p, 'utf-8'))));
     expect(users).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length).toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built

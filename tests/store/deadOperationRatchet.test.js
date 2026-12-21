@@ -231,7 +231,10 @@ describe('R-4 dead-op ratchet — the measurement is real', () => {
     // invalidate call-site counting. None exists today; if one lands, this reds
     // and the reachability rule must be reconsidered before the ratchet is trusted.
     const dynamic = [...SOURCES]
-      .filter(([, code]) => /(?:get|getState)\(\)\s*\[/.test(code))
+      // RE-AIMED (FIX 1): the premise is a CALL through a computed name, `get()[name](...)`. A read of a slice's data by a
+      // named key (the town pages' `get()[TOWN_EDIT_KEY]`, the 'townEdit' slice: TownPersonPage, TownPowersPage) dispatches
+      // nothing. Was: any `get()[`.
+      .filter(([, code]) => /(?:get|getState)\(\)\s*\[[^\]]+\]\s*\(/.test(code))
       .map(([f]) => f);
     expect(dynamic).toEqual([]);
   });

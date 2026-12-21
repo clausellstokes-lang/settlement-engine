@@ -87,7 +87,10 @@ describe.each(FACES)('the index of tabs on $name', (face) => {
     // anchored: the rows above are found; the old desk strip's two scroll buttons are gone with its box
     expect(screen.queryByRole('button', { name: /Scroll tabs/ })).toBeNull();
     for (const tab of container.querySelectorAll('[role="tab"]')) {
-      expect(tab.hasAttribute('style'), `${tab.textContent}: no inline drawing of its own`).toBe(false);
+      // RE-AIMED (FIX 1): once the late sheet has measured it, the app's button carries its own blot's shape and nothing else
+      // (BLOT EACH 1, (B1); lib/blotLate.js): its `--blot-own-calm` and `--blot-own-tight`, each a drawn mask. Was: no style at all.
+      const own = tab.getAttribute('style');
+      expect(own === null || /^(--blot-own-(calm|tight): url\("data:image\/svg\+xml,[^"]*"\);?\s*){1,2}$/.test(own), `${tab.textContent}: no inline drawing of its own`).toBe(true);
       expect(tab.className).toMatch(/lk-tabs__(group|sub)/);
     }
   });
@@ -135,7 +138,9 @@ describe.each(FACES)('the index of tabs on $name', (face) => {
 
   test('(5) a group\'s press opens its first tab; a tab\'s press opens it; an arrow moves to the next', async () => {
     const { container } = await mount(face);
-    const panel = (id) => waitFor(() => expect(container.querySelector('[role="tabpanel"]')?.id).toBe(`sf-panel-${id}`));
+    // RE-AIMED (FIX 1): the tab's panel is a lazy chunk, which lands after 1 to 1.5 s in a whole-file run (measured), past
+    // waitFor's 1 s default; the wait is 10 s. The check is the same.
+    const panel = (id) => waitFor(() => expect(container.querySelector('[role="tabpanel"]')?.id).toBe(`sf-panel-${id}`), { timeout: 10000 });
     const selected = (name) => expect(screen.getByRole('tab', { name }).getAttribute('aria-selected')).toBe('true');
     fireEvent.click(screen.getByRole('tab', { name: 'Systems' }));
     selected('Systems');
