@@ -13,13 +13,22 @@ not written; a hooked letter is written plain.
 - A work by its author, title and year. "(earlier sitting)": shown by a search recorded at the research's second
   sitting (2026-12-14). "(this sitting)": shown by a search of 2026-12-21.
 - ENC: the online encyclopaedia's article of the title given. Where it restates the first source (the kings' pages
-  restate Palmer's translation of 1908), the row says "restates".
+  restate Palmer's translation of 1908), the row says "restates" and, by the ruling, it is not a second source.
+- DICT: the online dictionary's category of given names of the people's language (Hausa, Yoruba), read whole by a
+  page fetch at this sitting; counted as one source, never two with its own entries.
 - NAMES SITE: a names-dictionary site's entry, or a news or names page; marked so, for the chair's eye.
 - THE HAUSA TEXT: the Kano Chronicle in Hausa (Littafin Tarihin Kano), a separate text from Palmer's English.
 - THE KING LIST OF 1800s KANO: the nineteenth-century Kano king list printed in "Not Yet the Kano Chronicle: King-Lists
   With and Without Narrative Elaboration From Nineteenth Century Kano".
 
-## THE READINGS THIS LAYOUT TAKES (each sent to the chair for ruling)
+## THE PASS FOR ORDINARY NAMES (the second chair's order of 04:52 and 04:56 UTC, 2026-12-21)
+
+One search pass a people for ordinary people's given names in the people's own language, each row on two independent
+sources shown by search; first the rows that left for want of a second source. A row so admitted says "(pass)" and
+NEW or RETURNS. ONE SOURCE marks a row whose second only restated the first (ruled: not a second) or was a social post
+(ruled: not a source).
+
+## THE READINGS THIS LAYOUT TAKES (ruled by the second chair, 04:52 to 04:56 UTC: 1, 2 and 4 stand; 3 struck)
 
 - A KING'S OWN NAME: a name shown only as a ruler's leaves; a name shown also as an ordinary person's (a common name a
   king bore) stays.
@@ -32,7 +41,7 @@ not written; a hooked letter is written plain.
 |---|---|---|---|---|---|---|
 | Hausa | 11 (of 54) | 24 (of 33) | none: no family name in the age | 6 prefixes (of 10), 5 suffixes (of 13) | 2 | none |
 | Yoruba | 13 (of 56) | 21 (16 of 24, and 5 new) | none: no surname in the age | 3 prefixes (of 7), 1 suffix (of 2) | 4 | none |
-| Mande | 1 (of 24) | 2 (of 17) | 9 clans (of 24) | 1 suffix (of 5) | 3 | 3 |
+| Mande | 7 (1 of 24, 1 returned, 5 new) | 4 (2 of 17, 1 returned, 1 new) | 12 clans (of 24) | 1 suffix (of 5) | 3 | 3 |
 
 ---
 
@@ -264,20 +273,28 @@ Ibn Battuta and Ibn Khaldun, and the clans and names the scholars record. THE RU
 name and the father's clan (jamu), kept for life; a woman keeps her own father's clan; an office before the name (Mansa,
 Farba, Tontigi). THE RULING CLAN'S OWN NAME LEAVES (a dynasty's).
 
-### Men's given names (1)
+### Men's given names (7)
 
 | name | language | as the sources write it | source 1 | source 2 | what the name is |
 |---|---|---|---|---|---|
-| Bakari | Manding | Bakari | ENC "Bakari (name)" (this sitting) | a list of Mandinka boys' names (this sitting) | the Mande form of Abu Bakr |
+| Bakari | Manding | Bakari | ENC "Bakari (name)" (this sitting) | NAMES SITE, a list of Mandinka boys' names (this sitting) | the Mande form of Abu Bakr |
+| N'golo | Bamana | N'golo; Ngolo | NAMES SITE: given to the third-born son (pass) | Maiga and Minkailou, Akofena 8 (2023): among the most cited Bamana names (pass) | NEW; a birth-order name; a later Bamana ruler bore it, for the eye |
+| Zanke | Bamana | Zanke; Nzanke | Maiga and Minkailou (2023): among the most cited (pass) | an ethnography page of the Bamana: the third son (pass) | NEW; a birth-order name; two spellings, for the eye |
+| Mbemba | Maninka | Mbemba; M'Bemba | a Guinean culture page on Maninka names: grandfather (pass) | a Guinean press column on imported names: elder brother, given to a child named for an ancestor (pass) | NEW; the glosses differ, for the eye |
+| Lamin | Mandinka | Lamin | a Gambian names guide: the commonest name, most first-born Mandinka sons (pass) | a names blog's lists of Gambian names (pass) | NEW; the Mandinka form of al-Amin |
+| Kebba | Mandinka | Kebba | NAMES SITE, a baby-names site: Mandinka (pass) | a Gambian names page: "old man"; the Gambian names guide's men (pass) | NEW |
+| Mamadu | Mandinka | Mamadu | Turner's Mandinka names in "Bound to Africa: the Mandinka Legacy in the New World" (earlier sitting) | NAMES SITE: the West African form of Muhammad; ENC "Mamadu" (pass) | RETURNS; the Mande form of Muhammad |
 
-### Women's given names (2)
+### Women's given names (4)
 
 | name | language | as the sources write it | source 1 | source 2 | what the name is |
 |---|---|---|---|---|---|
 | Aminata | Manding | Aminata | ENC "Aminata"; a names dictionary: of Manding origin (this sitting) | a names page: Sahelian West Africa (this sitting) | the Mande form of Amina |
 | Kadiatou | Manding | Kadiatou | ENC "Kadiatou" (this sitting) | a names page: a girl born on a Monday (this sitting) | the Mande form of Khadija |
+| Sira | Bamana | Sira; Sila | Maiga and Minkailou (2023): a liked name, the baobab (this sitting) | the Guinean culture page: "Sira or Sila, the path" (pass) | RETURNS; the glosses differ, for the eye |
+| Fanta | Mandinka | Fanta | NAMES SITE, a baby-names site: Mandinka and Bamana (pass) | an open book's list of Sierra Leonean names (pass) | NEW; a Mande form of Fatima |
 
-### Clan names (jamu) (9)
+### Clan names (jamu) (12)
 
 | name | language | as the sources write it | source 1 | source 2 | what the clan is |
 |---|---|---|---|---|---|
@@ -289,6 +306,9 @@ Farba, Tontigi). THE RULING CLAN'S OWN NAME LEAVES (a dynasty's).
 | Kante | Manding | Kante | the epic, Niane (1960) (earlier sitting) | the annex (this sitting) | a clan of smiths; for the eye: the epic's foe's clan |
 | Cisse | Manding | Cisse | the Charter of Kurukan Fuga, the traditionalists' transcription (1998) (earlier sitting) | a list of Mandinka jamu (this sitting) | a clerics' clan |
 | Kamissoko | Manding | Kamissoko | the Charter of Kurukan Fuga (1998) (earlier sitting) | ENC "Gbara" (this sitting) | a clan of the quiver-bearers |
+| Kouyate | Manding | Kouyate | the epic, Niane (1960) (earlier sitting) | a Guinean press column: a griots' name (pass) | RETURNS; a griots' clan |
+| Sissoko | Manding | Sissoko | a list of Mandinka jamu (this sitting) | a Guinean press column: a griots' name (pass) | RETURNS; a griots' clan |
+| Toure | Manding | Toure | the Charter of Kurukan Fuga (1998) (earlier sitting) | a Guinean press column: a clerics' name (pass) | RETURNS; a clerics' clan |
 | Diabate | Manding | Diabate | ENC "Abdoulaye Diabate (singer)": born to a griot family (this sitting) | ENC "Cheick Hamala Diabate" (this sitting) | a griots' clan; shown by its bearers, for the eye |
 
 ### Place names
@@ -325,7 +345,7 @@ The three are plain English coinages for a Mande custom, not names: for the chai
 | Balla, Bory, Siara, Noumounkeba (4) | men | one famous person's own name: the epic's figures (Balla the griot, Manding Bory) |
 | Dugha, Doua, Faran, Faony, Madiba (5) | men | a second source: one each |
 | Sekou | men | another people's: a search gives it as of Fulbe origin |
-| Mamadu, Lamine (2) | men | a second source: the search gives another spelling (Mamadou, Lamin); nothing derived |
+| Lamine | men | a second source: the search gives "Lamin", which stands as its own row; nothing derived |
 | Moriba | men | a second source: shown only as a surname |
 | Bourama, Nfa, Siaka (3) | men | a second source: none at this sitting (Siaka one at the earlier) |
 | Sunjata, Sumanguru, Tiramakhan, Fakoli | men | one famous person's own name (earlier sitting) |
@@ -333,14 +353,15 @@ The three are plain English coinages for a Mande custom, not names: for the chai
 | Kasa, Banju (2) | women | a king's own wife in Ibn Battuta, one source each |
 | Fatumata | women | a second source: the search gives "Fatoumata" |
 | Djamarou, Keleya, Triban, Namandje (4) | women | a second source: the epic alone |
-| Mariama, Hawa, Sira (3) | women | a second source: one each |
+| Mariama, Hawa (2) | women | a second source: one each (Mariama's two are one study) |
 | Nyuma, Bintou (2) | women | only search admits: not shown at either sitting |
 | Sogolon | women | one famous person's own name (earlier sitting) |
 | Konate | clans | a dynasty's: the ruling clan's other name, with Keita (for the eye) |
-| Berete, Kouyate, Konte, Tounkara, Diane, Koma, Toure (7) | clans | a second source: one each |
-| Sissoko, Fofana | clans | a second source: one page each at this sitting |
+| Berete, Konte, Tounkara, Diane, Koma (5) | clans | a second source: one each |
+| Fofana | clans | a second source: one page at this sitting |
 | Kulibali | clans | a second source: the search gives "Coulibaly" |
 | Doumbia, Kone, Sangare, Dumbuya (4) | clans | only search admits: not shown at either sitting |
 | -ba, -koro, -kura, -so | place suffixes | only search admits: not shown |
+| THE PASS, NOT ADMITTED (one source each) | men and women | Nci, N'Tji, Zan, Tougnati, Kekoura, Domani, Gnalen, Noumouke, Filifing, Jongfolo, Nyimasata, Jiriba; Fatoumata (a generator site only) |
 | House of manuscripts, Copying house | houses | another place's: Timbuktu's scholars of the later Songhay age |
 | Foreign merchants' quarter | house | another people's: al-Bakri's Ghana |

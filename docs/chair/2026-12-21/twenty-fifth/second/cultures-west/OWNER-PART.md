@@ -91,40 +91,39 @@ kept for life; a woman keeps her own father's clan.
 An office stands before the name. The ruling clan's
 own name is not used.
 
-      Bakari Traore
-      Aminata Kamara
+      N'golo Traore
+      Sira Kamara
       Mansa Bakari Konde               (the ruler)
       Kadiatou Cisse
-      Farba Bakari Koroma              (the governor)
-      Aminata Diarra
-      Tontigi Bakari Kamissoko         (the commander)
-      Kadiatou Kante
-      Bakari Diabate                   (a griot)
-      Aminata Traore
-      Bakari Koroma
-      Kadiatou Konde
+      Farba Lamin Koroma               (the governor)
+      Fanta Diarra
+      Tontigi Zanke Kamissoko          (the commander)
+      Aminata Kante
+      Mbemba Kouyate                   (a griot)
+      Sira Toure
+      Kebba Sissoko
+      Mamadu Diabate
 
-The record gives one man's name and two women's, so
-every Mande man would be "Bakari": the twelve show it.
-
-Counts: 1 man's name (of 24), 2 women's (of 17), 9 clans
-(of 24), 1 place suffix (no whole can print), 3 titles,
-3 houses (Great assembly, Praise-singers' school,
-Hall of music).
+Counts: 7 men's names (1 of 24 kept, 1 returned, 5 found
+in the search for ordinary names), 4 women's (2 of 17,
+1 returned, 1 found), 12 clans (of 24), 1 place suffix
+(no whole can print), 3 titles, 3 houses (Great
+assembly, Praise-singers' school, Hall of music).
 
 Left out:
 - 7 men's names: kings' own (the epic's and the mansas').
 - 7 men's and women's names of the epic's famous
   figures, and Sunjata, Sumanguru, Sogolon and the rest.
 - "Sekou": a search gives it as Fulbe, another people's.
-- 23 names and 14 clans: one source or none, or the
+- 21 names and 11 clans: one source or none, or the
   search gives another spelling.
 - "Konate": the ruling clan's other name.
+- Found in the search but with one source only: 13 names.
 
-Short of the bar, far: my recommendation is that the
-Mande leave the culture until a sitting can open
-Delafosse (1912) or a Manding names dictionary; the
-chair rules.
+Short of the bar, far, after the search: 7 men and
+4 women against 53 and 30. My recommendation: the Mande
+leave the culture; a town of them would print four
+women's names over and over. The chair rules.
 
 ## The staples, in five lines
 
