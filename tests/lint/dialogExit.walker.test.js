@@ -140,8 +140,9 @@ describe('every pop-up has a door (ODQ §934.31)', () => {
     // 23 -> 22 on 2026-12-21 (POP-UPS 8, MONEY $3): "Available at launch" unfolds under its control, no dialog.
     // 22 -> 21 on 2026-12-21 (POP-UPS 9, P1): a house's profile is a page in the tab's place, no dialog.
     // 21 -> 20 on 2026-12-21 (POP-UPS 9, MONEY $2): the founder's plate unfolds in the Hall's flow, no dialog.
+    // 20 -> 19 on 2026-12-21 (POP-UPS 9, MONEY $1): the purchase part unfolds at the page's head, no dialog.
     expect(DIALOGS.length, 'no rendered dialog was found — the role attribute shape changed')
-      .toBeGreaterThanOrEqual(20);
+      .toBeGreaterThanOrEqual(19);
   });
 
   it('every rendered dialog has a close control whose name says "Close"', () => {
