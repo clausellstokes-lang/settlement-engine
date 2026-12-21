@@ -1,0 +1,145 @@
+# THE WEST-AFRICAN-INSPIRED CULTURE: THE ROWS, PEOPLE BY PEOPLE
+
+NO CODE; NOTHING IS WIRED. Every name in its own language, in English letters; the joining words ("son of",
+"daughter of") and the plain words of houses and offices stay in English. The rows of the two research sittings
+(`docs/chair/2026-12-14/twentieth/africa-west/`, merged here) laid out again and tested against the six rulings:
+NOTHING DERIVED; NOTHING INVENTED; A SHORT LIST IS NOT FILLED; NO KING'S, DYNASTY'S, STATE'S OR ONE FAMOUS PERSON'S
+OWN NAME; A SECOND SOURCE OR THE ROW LEAVES; ONLY SEARCH ADMITS. A row that fails leaves, under LEFT OUT with the
+ruling it failed. Searched again only where a row lacked its second source (this sitting, 2026-12-21). Accents are
+not written; a hooked letter is written plain.
+
+## HOW A SOURCE IS NAMED
+
+- A work by its author, title and year. "(earlier sitting)": shown by a search recorded at the research's second
+  sitting (2026-12-14). "(this sitting)": shown by a search of 2026-12-21.
+- ENC: the online encyclopaedia's article of the title given. Where it restates the first source (the kings' pages
+  restate Palmer's translation of 1908), the row says "restates".
+- NAMES SITE: a names-dictionary site's entry, or a news or names page; marked so, for the chair's eye.
+- THE HAUSA TEXT: the Kano Chronicle in Hausa (Littafin Tarihin Kano), a separate text from Palmer's English.
+- THE KING LIST OF 1800s KANO: the nineteenth-century Kano king list printed in "Not Yet the Kano Chronicle: King-Lists
+  With and Without Narrative Elaboration From Nineteenth Century Kano".
+
+## THE READINGS THIS LAYOUT TAKES (each sent to the chair for ruling)
+
+- A KING'S OWN NAME: a name shown only as a ruler's leaves; a name shown also as an ordinary person's (a common name a
+  king bore) stays.
+- A KING'S MOTHER OR WIFE is not a king: her name stays where two sources show it, marked ROYAL KIN for the eye.
+- TWO SPELLINGS of one name: the first source's form stands, the second's beside it, marked for the eye.
+
+## THE COUNTS
+
+| people | men | women | lineage or clan | place halves | own titles | house counterparts |
+|---|---|---|---|---|---|---|
+| Hausa | 11 (of 54) | 24 (of 33) | none: no family name in the age | 6 prefixes (of 10), 5 suffixes (of 13) | 2 | none |
+
+---
+
+## HAUSA
+
+THE LANGUAGE: Hausa. THE AGE: the Kano Chronicle's kings and their mothers (11th to 18th century) and the traditional
+names first written in the 19th and 20th centuries. THE RULE OF NAMING (NAMING-RULES.md): one given name; told apart by
+the father's given name, printed "son of" or "daughter of" (ruled, T-8 point 2 (d)); an office's title before the name.
+No family name: the list of family names is empty by the people's own rule, not short.
+
+### Men's given names (11)
+
+| name | language | as the sources write it | source 1 | source 2 | what the name is |
+|---|---|---|---|---|---|
+| Umaru | Hausa | Umaru | Palmer, the Kano Chronicle (1908) (earlier sitting) | NAMES SITE, Hausa variant of Umar; ENC "Umaru" (this sitting) | the Hausa form of Umar; a king bore it |
+| Dauda | Hausa | Dauda | Palmer (1908) (earlier sitting) | ENC "Dauda (surname)", the Hausa form of David (this sitting) | the Hausa form of Dawud; a king bore it |
+| Abdulahi | Hausa | Abdulahi; Abdullahi | Palmer (1908) (earlier sitting) | NAMES SITE, Hausa form of Abd Allah; ENC "Abdullahi (sultan)" (this sitting) | two spellings, for the eye; a king bore it |
+| Dabkare | Hausa | Dabkare Dan Iya | Palmer (1908) (earlier sitting) | ENC "Muhammad Kisoki" and a second page: put in the council of nine (this sitting) | ROYAL KIN: a king's brother or a queen mother's son; "Dan Iya" is an office, not printed |
+| Guli | Hausa | Guli | Palmer (1908) (earlier sitting) | ENC "Yakufu" (restates): Guli's faction in the civil war (this sitting) | ROYAL KIN: a claimant of the throne |
+| Danladi | Hausa | Danladi | Murtalah, A Study of Ghanaian Hausa Personal Names (2023) (earlier sitting) | ENC "Danladi"; NAMES SITE (this sitting) | born on a Sunday |
+| Danjuma | Hausa | Danjuma | ENC "Danjuma": born on a Friday, the woman's form Jummai (this sitting) | NAMES SITE list of Hausa names (this sitting) | born on a Friday |
+| Danasabe | Hausa | Danasabe | Murtalah (2023) (earlier sitting) | NAMES SITE list (this sitting) | born on a Saturday |
+| Tanko | Hausa | Tanko | ENC "Tanko (name)" (this sitting) | NAMES SITE (news page): a brother to girls (this sitting) | a boy born after girls |
+| Gambo | Hausa | Gambo | ENC "Gambo (name)" (this sitting) | NAMES SITE (news page) (this sitting) | a child born after twins |
+| Audu | Hausa | Audu | a news page's onomastic study of northern names (this sitting) | NAMES SITE: Audu the first-born, Sani the second (this sitting) | the Hausa form of Abdu |
+
+### Women's given names (24)
+
+| name | language | as the sources write it | source 1 | source 2 | what the name is |
+|---|---|---|---|---|---|
+| Kaunasu | Hausa | Kaunasu | Palmer (1908) (earlier sitting) | ENC "Bagauda" (restates) (this sitting) | ROYAL KIN: the founder's mother in the Chronicle |
+| Saju | Hausa | Saju | Palmer (1908) (earlier sitting) | ENC "Warisi (king)" (restates) (this sitting) | ROYAL KIN: a king's mother |
+| Yanas | Hausa | Yanas | Palmer (1908) (earlier sitting) | ENC "Gijimasu" (restates) (this sitting) | ROYAL KIN: a king's mother |
+| Munsada | Hausa | Munsada | Palmer (1908) (earlier sitting) | ENC "Nawata and Gawata"; ENC "Gugua" (restate) (this sitting) | ROYAL KIN: a king's mother |
+| Yankuma | Hausa | Yankuma; Yankuna | Palmer (1908) (earlier sitting) | ENC "Yusa (king)"; ENC "Naguji" (restate) (this sitting) | ROYAL KIN: a king's mother; two spellings, for the eye |
+| Muntaras | Hausa | Muntaras | Palmer (1908) (earlier sitting) | ENC "Naguji" (restates): "Yankuma or Muntaras" (this sitting) | ROYAL KIN: a king's mother in another reading |
+| Auta | Hausa | Auta | Palmer (1908) (earlier sitting) | NAMES SITE: an older Hausa birth-order name (this sitting) | the youngest child; a king's mother bore it |
+| Maganarku | Hausa | Maganarku; Maghanarku | Palmer (1908) (earlier sitting) | THE KING LIST OF 1800s KANO: "His mother was Maghanarku" (this sitting) | ROYAL KIN: a king's wife or mother; two spellings, for the eye |
+| Aunaka | Hausa | Aunaka; Aunaku | Palmer (1908) (earlier sitting) | ENC "Kanajeji" (restates); THE HAUSA TEXT: Aunaku (this sitting) | ROYAL KIN: a king's mother; two spellings, for the eye |
+| Auwa | Hausa | Madaki Auwa | Palmer (1908) (earlier sitting) | ENC "Abdullahi (sultan)"; ENC "Abubakr Kado" (restate) (this sitting) | ROYAL KIN: a king's mother; "Madaki" is an office, not printed |
+| Lamis | Hausa | Iya Lamis | Palmer (1908) (earlier sitting) | THE HAUSA TEXT: "sunan uwa tasa Lamis" (this sitting) | ROYAL KIN: a king's mother; "Iya" is an office, not printed |
+| Fasuma | Hausa | Fasuma | Palmer (1908) (earlier sitting) | ENC "Muhammad Shashere" (restates) (this sitting) | ROYAL KIN: a king's mother |
+| Kursu | Hausa | Kursu | Palmer (1908) (earlier sitting) | THE HAUSA TEXT (this sitting) | ROYAL KIN: a king's mother |
+| Goro | Hausa | Goro | Palmer (1908) (earlier sitting) | ENC "Muhammad Kukuna" (restates) (this sitting) | ROYAL KIN: a king's mother; also the word for the kola nut |
+| Mariamma | Hausa | Mariamma; Maryama | Palmer (1908) (earlier sitting) | THE HAUSA TEXT: Maryama (this sitting) | ROYAL KIN: a king's mother; the Hausa form of Maryam; two spellings, for the eye |
+| Salmata | Hausa | Salmata; Salamta | Palmer (1908) (earlier sitting) | THE HAUSA TEXT: "sunan uwarsa Salamta" (this sitting) | ROYAL KIN: a king's mother; two spellings, for the eye |
+| Zama | Hausa | Zama | Palmer (1908) (earlier sitting) | THE HAUSA TEXT: "Zama, also called Zainabu" (this sitting) | ROYAL KIN: a king's mother (1743), just after the age |
+| Ladi | Hausa | Ladi | Murtalah (2023) (earlier sitting) | NAMES SITE: from Lahadi, Sunday (this sitting) | born on a Sunday |
+| Talatu | Hausa | Talatu | NAMES SITE list: born on a Tuesday (this sitting) | NAMES SITE: "day-of-week names such as Lami, Talatu, Larai and Asabe" (this sitting) | born on a Tuesday |
+| Laraba | Hausa | Laraba | NAMES SITE list: born on a Wednesday (this sitting) | ENC "Balaraba" and a girls' names page (this sitting) | born on a Wednesday |
+| Jummai | Hausa | Jummai | Murtalah (2023) (earlier sitting) | ENC "Danjuma": the woman's form (this sitting) | born on a Friday |
+| Asabe | Hausa | Asabe | Murtalah (2023) (earlier sitting) | NAMES SITE: the day names line above (this sitting) | born on a Saturday |
+| Hadiza | Hausa | Hadiza | ENC "Hadiza" (this sitting) | NAMES SITE, a Hausa woman's name (this sitting) | the Hausa form of Khadija |
+| Binta | Hausa | Binta | ENC "Binta (given name)" (this sitting) | NAMES SITE (this sitting) | a woman's name of Arabic root |
+
+### Family or lineage names
+
+None, by the people's own rule: a person is told apart by the father's given name, drawn from the men's list.
+
+### Place names (halves joined with no space; a joined whole is checked against real towns before it prints)
+
+| half | language | form | what it is | source 1 | source 2 |
+|---|---|---|---|---|---|
+| prefix | Hausa | Birnin- | the walled town of | Bargery, A Hausa-English Dictionary (1934) (earlier sitting) | Robinson, Dictionary of the Hausa Language (1899) (earlier sitting) |
+| prefix | Hausa | Garin- | the town of | Bargery (1934) (earlier sitting) | Robinson (1899) (earlier sitting) |
+| prefix | Hausa | Tudun- | the rise of | Bargery (1934) (earlier sitting) | the Hausa vocabulary of water and fishing, a colloquium paper (earlier sitting) |
+| prefix | Hausa | Rafin- | the stream of | Bargery (1934) (earlier sitting) | Yanusa and Wala, the toponyms of Birnin Kebbi (2025): Rafin Magaji (earlier sitting) |
+| prefix | Hausa | Gidan- | the house of | Bargery (1934) (earlier sitting) | Yanusa and Wala (2025): Gidan Sarki (earlier sitting) |
+| prefix | Hausa | Unguwar- | the quarter of | a list of the towns of Jigawa: Unguwar Sarkin Baka (this sitting) | ENC "Gates of Hausa kingdoms": Unguwar Rafukka, Katsina (this sitting) |
+| suffix | Hausa | kuka | baobab | Bargery (1934) (earlier sitting) | Dalziel, A Hausa Botanical Vocabulary (1916) (earlier sitting) |
+| suffix | Hausa | tsamiya | tamarind | Bargery (1934) (earlier sitting) | Dalziel (1916) (earlier sitting) |
+| suffix | Hausa | ruwa | water | a Hausa word list of the Swadesh kind (this sitting) | a university's Hausa vocabulary of nature (this sitting) |
+| suffix | Hausa | dutse | rock, stone | the same word list (this sitting) | a linguistics chapter on Hausa noun plurals (this sitting) |
+| suffix | Hausa | dawa | guinea corn (sorghum) | Dalziel (1916): dawa, guinea corn (this sitting) | a university's Hausa food vocabulary: dawa, millet (this sitting) |
+
+### House counterparts
+
+None of this people. The culture's plain rows of HOUSES.tsv (the faith's "Temple", "Palace", "Judge's court" and the
+rest) are plain English words, not a people's; the six counterparts that research found are another people's or
+another place's (see LEFT OUT) and print the plain stored word in a Hausa town.
+
+### Titles
+
+| office | language | title | source 1 | source 2 |
+|---|---|---|---|---|
+| sovereign, the lord, the monarch (town and up) | Hausa | Sarki | Palmer (1908) (earlier sitting) | THE HAUSA TEXT: "Sarki na ishirin da biyu" (this sitting) |
+| council | Hausa | Galadima | Palmer (1908) (earlier sitting) | ENC "Yakufu" (restates): "the Galadima, Sara Katunia" (this sitting) |
+
+Every other office prints the plain word (TITLES.tsv): the headman ("Mai gari" not shown), the faith's offices, the
+guild, the military.
+
+### LEFT OUT, HAUSA, one line each
+
+| row | list | the ruling it failed |
+|---|---|---|
+| Warisi, Gijimasu, Nawata, Gawata, Yusa, Naguji, Gugua, Tsamiya, Yaji, Bugaya, Kanajeji, Kisoki, Shashere, Nazaki, Kutumbi, Kukuna, Dadi, Sharefa, Burja, Karofi, Kado, Kumbari, Kabe, Alwali, Kumayau, Sanau, Karya, Tsagarana, Wari, Karama, Zaki, Maje (32) | men | a king's own name: shown only as a ruler's (or a ruler's byname) |
+| Shekarau, Yakufu, Osumanu, Mohamma (4) | men | a king's own name in the Chronicle's form; the common form a search showed is another spelling (Yakubu, Usman), and nothing derived |
+| Tamma | men | a second source shows a different person (an incomer to Kano), not the row's |
+| Dantala, Sule, Garba, Sani, Labaran, Haruna (6) | men | a second source: no second shown (Garba, Sani, Haruna one each; Dantala none) |
+| Rumfa | men | one famous person's own name (earlier sitting) |
+| Fasima, Duki, Yerduna, Baiwa (4) | women | a second source: not shown at this sitting |
+| Tasafi | women | the search shows the name as a ruler's (1438 to 1452), not a mother's |
+| Zenabu | women | the second source gives "Zainabu", another spelling of one woman, Zama, who stands |
+| Lami, Kande, Kulu (3) | women | a second source: one or none |
+| Amina | women | one famous person's own name (earlier sitting) |
+| Kofar-, Dutsen- | place prefixes | a second source: one each |
+| Kasuwar-, Rijiyar- | place prefixes | only search admits: not shown |
+| kadanya, giwa | place suffixes | a second source: one each |
+| dorawa, zaki, gamji, rimi, yamma, gabas | place suffixes | only search admits: not shown |
+| Foreign merchants' quarter | house | another people's: al-Bakri's Ghana (the Soninke) |
+| Hall of music, Praise-singers' school, Great assembly | house | another people's: the Mande griots and assembly |
+| House of manuscripts, Copying house | house | another place's: Timbuktu's scholars |
