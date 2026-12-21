@@ -427,7 +427,7 @@ describe('the Arabic-inspired block (ROWS-1 (iii); ROWS-1b)', () => {
       expect([p.reads, p.later], name).toEqual(['byname', [p.given]]);
       seen[i % 2].add(p.second);
     }
-    expect(seen.map((s) => s.size)).toEqual([3, 3]);
+    expect(seen.map((s) => s.size)).toEqual([12, 3]); // RE-AIMED 2026-12-21 by NAMES WIRE 2: the men's 3 to 12, by exactly the 9 nicknames wired
     // a woman of the town bears "al-Arja": no man of it is drawn "al-Araj"
     const taken = new Set(['aisha al-arja']);
     for (let i = 0; i < 6000; i += 1) expect(maker.makeName({ culture: 'arabic', gender: 'male', given: 'Salim', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `b${i}`, tier: 'city', title: 'the tailor', takenNames: taken }).name).not.toMatch(/ al-Araj$/);
