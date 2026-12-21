@@ -2,9 +2,9 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| NORSE_ORIGINS | 4 | 16 | 10 | no: short (six coined-English rows struck by ruling) |
-| NORSE_BYNAMES_WOMEN | 39 | 156 | 86 | no: short (see the note) |
-| NORSE_BYNAMES | 40 | 160 | 87 | no: short (see the note) |
+| NORSE_ORIGINS | 4 | 16 | 16 | yes (six coined-English rows struck by ruling; 4 FOR RULING) |
+| NORSE_BYNAMES_WOMEN | 39 | 156 | 141 | no: short (see the note) |
+| NORSE_BYNAMES | 40 | 160 | 142 | no: short (see the note) |
 | NORSE_WOMEN | 76 | 304 | 304 | yes (92 rows on one source) |
 | NORSE_MEN | 77 | 308 | 308 | yes |
 | namingData femaleNames | 86 | 344 | 344 | yes (111 rows on one source) |
@@ -43,6 +43,27 @@ Each is "of a people or a land" (the pool's comment); none is "of the Fjords". N
 | the Gotlander | Old Norse | gotneski | origin byname, either | FJ: Einar (one source) |
 
 Count: 4 + 6 = 10, short of 16 by 6. By the chair's ruling, six rows whose English the seat coined (no source prints it) are struck and moved to Held out; the attested origin bynames that remain either print an English the pool already holds, belong to a king, or need a coined English, so the list stops at 10.
+
+### NORSE_ORIGINS, NAME POOLS 2 block
+
+Source keys new to this block: VP: Gudbrand Vigfusson and F. York Powell, Origines Islandicae, 1905 (the Book of Settlements and the sagas in English; opened in full); E: T. Ellwood, The Book of the Settlement of Iceland, 1898 (English; opened in full). Both print the English the row gives, so nothing below is coined.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| the Agdish | Old Norse | egdski (hinn) | origin byname, either | FJ: Alf (Landnamabok), Harald; VP: "Alf the Agdish [of Agd]" |
+| the Redsander | Old Norse | raudsenzki (hinn) | origin byname, either (of Raudasandr, a district of west Iceland) | FJ: Hrolf (Landnamabok); E: "Hrolf the Redsander" |
+
+Count: 4 today + 10 rows in the table above + 2 = 16. (The count line above reads 4 + 6 = 10, but the table keeps ten rows after the strike, so the list stood at 14, not 10, before this block.)
+
+FOR RULING (in the file, not counted): the source the chair's ruling asked for is found for two struck rows, and the held reason of two more is met, but each sits in Held out, so each waits on the chair:
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| the Halogalander | Old Norse | haleygski (hinn) | origin byname, either; FOR RULING | FJ: Grim, Karli; E: "Grim the Halogalander" (Egils saga passage); VP: "Grim the Haleygoman" |
+| the Hordlander | Old Norse | horzki (hinn) | origin byname, either; FOR RULING | FJ: Einar, Ketill, Thorgeir, Ozur; E: "Ketil the Hordlander"; VP: "Thorgar the Haurdish" |
+| the Irish | Old Norse | irski (hinn) | origin byname, either; FOR RULING | FJ: Jauhan (Islendingabok), Bratt; VP: "Johan the Irish" (neutral, not "Irishman") |
+| the English | Old Norse | enski (hinn), enska (hin) | origin byname, either (woman's form attested); FOR RULING | FJ: Bjorn (Landnamabok), Gyda (a woman); E: "Bjorn the English"; VP: "Beorn the English" |
+
 
 ## NORSE_BYNAMES
 
@@ -100,9 +121,81 @@ Today (40): the Tall, the Little, the Quiet, the Strong, the Fair, the Stately, 
 
 Count: 40 + 47 = 87, short of 160 by 73. Why short: the seat ran out of time before the deadline, not out of names; FJ's sections on dress, deeds, trades and animals hold many more bynames, but most there are nouns ("Spear", "Ox", "Raven") rather than the adjective "the X" this pool prints, and adjectives that remain are mostly either already in the pool in English, a famous king's, or derogatory (see Held out). A further seat working through FJ's fourth division and Lind 1920-21 could add more; the list is not filled.
 
+### NORSE_BYNAMES, NAME POOLS 2 block
+
+Source keys new to this block: P: Paul R. Peterson, Old Norse Nicknames, 2015 (University of Minnesota dissertation; its register of the Landnamabok bynames, each with an English gloss, FJ's and Lind's readings, and the English of HPE, opened in full); HPE: Hermann Palsson and Paul Edwards, The Book of Settlements, 1972 (read through P); E and VP as in the ORIGINS block. Lind, Norsk-islandska personbinamn, 1920-21, could not be opened (its scans refuse this session). Nouns are taken here only where they name a person by what the person does or carries ("the Archer", "the Gold-bearer"), as "the Champion" was; no beard byname (the women's pool takes every row but "the Bearded"); no trade the code's trade map already prints.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| the Younger | Old Norse | yngri | byname, either | FJ: Hrolf (Landnamabok); VP: "Hrodwolf the Younger", "Eilif the Younger", Kolbein |
+| the Elder | Old Norse | ellri (hinn) | byname, either | FJ: Vethorm (Landnamabok; FJ doubts it is a byname there, standing before the name); VP: "Brand the Elder", "Sturla the Elder" (unsure) |
+| the Seafarer | Old Norse | farmadr; also saefari | byname, either | FJ: Thorir (Landnamabok); saefari, Eystein; P: Thorir farmadr (HPE "the Sea-Farer"); E: "Thorir the Seafarer" |
+| the Hardy-farer | Old Norse | hardfari | byname, either | FJ: Hallvard (Landnamabok, Egils saga); P: Hallvard (HPE "the Hard Sailing"); E: "Hallvard the Hardy-farer" |
+| the Swift-farer | Old Norse | snarfari | byname, either | FJ: Sigtrygg (Landnamabok, Egils saga); P: Sigtrygg (HPE "the Fast Sailing"); E: "Sigtrygg the Swift-farer" |
+| the Far-sailer | Old Norse | mjoksiglandi | byname, either | FJ: Stein, Thengil, Thorgils, Thrand; P: Stein, Thengil, Thrand; VP: "Thrand the Far-sailer", "Thengil the Far-sailer" |
+| the Keel-farer | Old Norse | kjolfari | byname, either | FJ: Ketil (Landnamabok, Egils saga); P: Ketil (HPE "the Keeler") |
+| the England-farer | Old Norse | Englandsfari | byname, either | FJ: Thorir (Austfirdinga sogur); VP: "Thorir the England-trader" |
+| the Limerick-farer | Old Norse | Hlymreksfari | byname, either | FJ: Hrafn (Landnamabok); P: Hrafn; VP: "Raven the Limerick-farer" |
+| the Left-handed | Old Norse | orvondr | byname, either | P: Thord (Landnamabok; HPE "the Left-Handed"); E: "Thord the Lefthanded" |
+| the Tenacious | Old Norse | fasthaldi | byname, either | FJ: Thorolf (Landnamabok); P: Thorolf ("tenacious, steadfast"; HPE "Hard-Grip") |
+| the Stooping | Old Norse | lutandi; also hokinn | byname, either | FJ: Erp (Landnamabok); P: Erp; hokinn, Hermund (P); E: "Hermund the Stooping" |
+| the Dream-wise | Old Norse | draumspaki (hinn) | byname, either | FJ: Finni (Landnamabok); P: Finni; E: "Finn the Dreamwise" |
+| the Full-wise | Old Norse | fullspakr | byname, either | FJ: Thorkell (Landnamabok, Njals saga); P: Thorkell; VP: "Thorkell the Full-sage" |
+| the Bright | Old Norse | ljosa (hin) | byname, either (woman's form attested) | P: Aesa en ljosa ("the bright, fair"); E and VP: "Asa the Light" |
+| the Keen-eyed | Old Norse | snarskyggna (hin) | byname, either (woman's form attested) | FJ: Groa (Landnamabok); P: Groa ("the keen-eyed"); E: "Gro the Keen-eyed" |
+| the Reliable | Old Norse | trausti | byname, either | FJ: Helgi (Landnamabok), Ulfhedin; P: Helgi ("trusty, strong") |
+| the Striker | Old Norse | hoggvandi | byname, either | FJ: Havard, Hrolf (Landnamabok), Thorgisl; P: Hrolf (HPE "the Striker"); E: "Hrolf the Hewing" |
+| the Golden-haired | Old Norse | gullkarr | byname, either | FJ: Thorkell (Landnamabok); P: Thorkell (HPE "Gold-Lock") |
+| the Hoary-headed | Old Norse | haerukollr | byname, either | FJ: Asmund, Thorgrim (Landnamabok); P: Thorgrim (HPE "Hoary-Head") |
+| the Shaggy-headed | Old Norse | lodinhofdi | byname, either | FJ: Asbjorn (Landnamabok); P: Asbjorn (HPE "Shaggy-Head") |
+| the Red-cheeked | Old Norse | raudkinn, raudkinnr | byname, either (woman's form attested) | FJ: Arnor, Yngvild (a woman); P: Yngvild |
+| the Thin-legged | Old Norse | mjobeinn | byname, either | FJ: Thorir, Thrand (Landnamabok); P: Thrand (HPE "Slender-Legged") |
+| the Broad-soled | Old Norse | ilbreidr | byname, either | FJ: Eindridi, Ketil (Landnamabok); P: Ketil (HPE "Broad-Sole"); E: "Ketil Broad-sole" |
+| the Thick-legged | Old Norse | thjokkubeinn | byname, either | FJ: Thorstein (Landnamabok); P: Thorstein (HPE "Thick-Leg") |
+| the Gold-bearer | Old Norse | gullberi | byname, either | FJ: Bjorn (Landnamabok); P: Bjorn (HPE "Gold-Bearer") |
+| the Bow-bender | Old Norse | bogsveigir | byname, either | FJ: An (Landnamabok, Gisla saga); P: An (HPE "Bow-Bender"); VP: "An the Bow-swayer" |
+| the Weaponed | Old Norse | vapni | byname, either | FJ: Eyvind, Eyvind (Landnamabok); E: "Eyvind the Weaponed" |
+| the Tearer | Old Norse | slitandi | byname, either | FJ: Thord (Landnamabok); P: Thord (HPE "the Tearer"); E: "Thord the Tearer" |
+| the Berserk-slayer | Old Norse | berserkjabani | byname, either | FJ: Gunnstein (Landnamabok), Asmund; P: Gunnstein (HPE "Berserks'-Killer") |
+| the Tent-pitcher | Old Norse | tjaldstaedingr | byname, either | FJ: Thorstein (Landnamabok); P: Thorstein (HPE "Tent-Pitcher") |
+| the Salmon-fisher | Old Norse | laxakarl | byname, either | FJ: Thorbjorn (Landnamabok); P: Thorbjorn ("man who fishes for salmon") |
+| the Red-cloaked | Old Norse | raudfeldr | byname, either | FJ: An, Asgeir (Landnamabok); P: An, Asgeir (HPE "Red-Cloak") |
+| the Skald | Old Norse | Skald- (as Skald-Helgi) | byname, either | FJ: Helgi, Hrafn, Refr (Landnamabok); E: "Bragi the Skald", "Stein the Skald" |
+| the Healer | Old Norse | laeknir | byname, either (woman bearers attested) | FJ: Alfgerd and Hildigunn (women), Helgi, Hoskuld, Thorkell; E and VP print "the Leech" (Atli, Koll, Thorkel), not used for its modern sense |
+| the Archer | Old Norse | skyti | byname, either | FJ: Ann, Audun, Eilif (one source) |
+| the Unbending | Old Norse | stirdi (hinn) | byname, either | FJ: Halli (one source) |
+| the Unyielding | Old Norse | osvifi (hinn) | byname, either | FJ: Berg (one source) |
+| the Cautious | Old Norse | vidsja | byname, either | FJ: Eirik (Heidarviga saga) (one source) |
+| the Courteous | Old Norse | sidlata (hin) | byname, either (woman's form attested) | FJ: Helga (one source) |
+| the Fortunate | Old Norse | saelingr | byname, either | FJ: Thorarin (Landnamabok), Thorir (Laxdaela saga) (one source) |
+| the Silver-rich | Old Norse | silfra | byname, either (woman's form attested) | FJ: Thorgerd (one source) |
+| the Quick-spoken | Old Norse | tafsi | byname, either | FJ: Sigurd (one source) |
+| the Strong-handed | Old Norse | handrammi (hinn) | byname, either | FJ: Havard, Tanni (Heidarviga saga) (one source) |
+| the Straight-legged | Old Norse | rettilbeini | byname, either | FJ: Rognvald (Heimskringla) (one source) |
+| the Fair-cheeked | Old Norse | fagrkinn | byname, either (woman's form attested) | FJ: Yngvild (Svarfdaela saga) (one source) |
+| the Rose-cheeked | Old Norse | blomakinn | byname, either (woman's form attested) | FJ: Thordis ("with rose-red cheeks") (one source) |
+| the Maned | Old Norse | faxi | byname, either | FJ: Einar, Thorir, Thorkell ("with thick hair") (one source) |
+| the Strong-swimming | Old Norse | sundramr | byname, either | FJ: Eystein (one source) |
+| the White-headed | Old Norse | hvitakollr | byname, either | FJ: Thorstein, Sigurd ("with white hair") (one source) |
+| the Sharp-sighted | Old Norse | sjoni | byname, either | FJ: Onund (Landnamabok, Egils saga, Kormaks saga; FJ marks the meaning unsure) (one source) |
+| the Steward | Old Norse | bryti | byname, either | FJ: Thorarin, Thorarin (one source) |
+| the Rower | Old Norse | haseti | byname, either | FJ: Thorbjorn (one source) |
+| the Iron-eyed | Old Norse | jarnauga | byname, either | FJ: Hjalti ("for the sharp look"; FJ unsure) (one source) |
+| the Troll-burster | Old Norse | thursasprengir | byname, either | P: Thorir (Landnamabok; HPE "Troll-Burster") (one source) |
+
+Count: 87 + 55 = 142.
+
+SHORT: reached 142 of 160; FJ and P are worked through: what remains there is a noun of a thing or a beast ("Spear", "Ox"), a body blemish or insult ("the Squinter", "the Mocker", "the Clatterer", "the Unwashed"), a king's or one famous person's own ("Skull-splitter", "Ring-scatterer", Karlsefni), a beard (a man's alone), a mark of faith, or an English already in the pool or in NORSE_RULER_BYNAMES; Lind 1920-21 could not be opened.
+
 ## NORSE_BYNAMES_WOMEN
 
 Today (39): the pool is computed in the code as NORSE_BYNAMES less "the Bearded". No row above is a man's alone, so every new byname above enters this pool too: 39 + 47 = 86. Rows marked "woman's form attested" have a named woman bearer in FJ (Asa blakka, Vera thunga, Gunnhild snjalla, Thorhalla malga, Gyda rika, and the feminine forms gamla, unga, haga). Short of 156 by 70, for the reason given above.
+
+### NORSE_BYNAMES_WOMEN, NAME POOLS 2 block
+
+The pool is computed as NORSE_BYNAMES less "the Bearded", so the 55 rows of the NAME POOLS 2 block above enter it too: 86 + 55 = 141. None is a man's alone (no beard byname was taken). Woman's form or woman bearer attested: ljosa (Aesa), snarskyggna (Groa), raudkinn (Yngvild), laeknir (Alfgerd, Hildigunn), sidlata (Helga), silfra (Thorgerd), fagrkinn (Yngvild), blomakinn (Thordis).
+
+SHORT: reached 141 of 156; for the reason given under NORSE_BYNAMES.
 
 ## NORSE_WOMEN
 
@@ -1380,6 +1473,9 @@ Count: 100 + 300 = 400, the target, every row on two sources or more.
 - Lindorm Eriksson (Christer Romson), The Bynames of the Viking Age Runic Inscriptions, 1999.
 - Christie Ward, Old Norse Women's Names and Old Norse Men's Names (The Viking Answer Lady), n.d.: both whole lists parsed, with the works it cites (Geirr Bassi Haraldsson, The Old Norse Name, 1977; Lena Peterson, Nordiskt runnamnslexikon, 2007; Gillian Fellows-Jensen, Scandinavian Personal Names in Lincolnshire and Yorkshire, 1968), read through it, not opened directly.
 - Oluf Rygh, Norske Gaardnavne, 1897-1936 (county volumes; scanned texts searched for the place halves).
+- Paul R. Peterson, Old Norse Nicknames, 2015 (dissertation, University of Minnesota): the register of Landnamabok bynames read in full, with the English of Hermann Palsson and Paul Edwards, The Book of Settlements, 1972, as it relays it (NAME POOLS 2).
+- Gudbrand Vigfusson and F. York Powell, Origines Islandicae, 1905, and T. Ellwood, The Book of the Settlement of Iceland, 1898: full texts searched for the English of the bynames (NAME POOLS 2).
+- E. H. Lind, Norsk-islandska personbinamn fran medeltiden, 1920-21: sought; the scans refused this session, not opened (NAME POOLS 2).
 
 ## Held out
 
