@@ -136,7 +136,7 @@ describe('The dossier toolbar — the fourth regenerate is not a dead click', ()
 
     const said = (await screen.findByRole('alert')).textContent;
     expect(said).toContain(capWords().rubric);
-    expect(said).toContain('Daily limit reached');
+    expect(said).toContain('Sign in with a free account to keep forging');
   });
 
   test('the toolbar raises exactly ONE notice, not two', async () => {
