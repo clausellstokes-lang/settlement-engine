@@ -31,6 +31,8 @@ import { chooseOrPin } from './pipeline.js';
 import { criminalBrakesOf } from './economy/criminalPower.js';
 import { CRIME_READER_FROM_OWN_PART } from '../data/criminalPowerTuning.js';
 import { withHallCapture } from './narrativeGenerator.js';
+import { generateDefenseProfile } from './defenseGenerator.js';
+import { keepOfRecord } from '../domain/facts/keep.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
 /** @param {unknown} a @param {unknown} b */
@@ -101,6 +103,13 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
     settleComplexityLabel(settlement, entry);
     const theocratic = settleTheocraticFlag(settlement.economicState, settlement.powerStructure?.factions); // the third settler: one way, true to false alone
     if (theocratic !== settlement.economicState) settlement.economicState = theocratic;
+  }
+  // CRIME 4, step (iv) c (R6): defence's crime part reads the crime reading from the settled record (the income rows, the
+  // powers, prosperity), so the profile is laid again over the weighed record by its one writer; where nothing moves,
+  // nothing is written
+  if (settlement.defenseProfile) {
+    const dp = generateDefenseProfile(settlement, keepOfRecord(settlement.economicState));
+    if (JSON.stringify(dp) !== JSON.stringify(settlement.defenseProfile)) settlement.defenseProfile = dp;
   }
   return settlement;
 }
