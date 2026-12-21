@@ -287,7 +287,7 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
       for (const g of givens) expect(g.startsWith(`${p} `), `${p} / ${g}`).toBe(false);
     }
     expect(readNameParts('Abu Said Temur').given).toBe('Abu'); // a given name of two words of today's lists reads as today
-  });
+  }, 120000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling): the grown pools; measured alone 59.9 s; was the default 20000
   it('a nickname is borne once in a town; the form\'s weight is the pool\'s count in a hundred, the freed weight the father\'s (the chair, 17:02 UTC on 2026-12-14)', () => {
     const n = P.ARABIC_NICKNAMES.length;
     for (const over of [{ tier: 'city', title: 'the guild master' }, { tier: 'thorp' }]) {
