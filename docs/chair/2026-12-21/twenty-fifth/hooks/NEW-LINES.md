@@ -398,3 +398,135 @@ NEW:
 16. Someone has paid what one family owed to every neighbour at once, and the family is frightened rather than pleased. [hidden_debt]
 17. A grave marker has been moved a few paces, neatly, and the ground under its old place has been dug. [forbidden_knowledge]
 18. People here have begun barring their doors, which they never did, and nobody will say what started it. [looming_threat]
+
+# THE SECOND SHEET: THE THREE STORES TO NINETY (the chair's ruling of 2026-12-21: a metropolis holds up to 85 people). NOT WIRED.
+
+## FEATURES (NPC_FEATURES): 56 wired today (the first sheet's lines among them), 34 new here, 90 after
+
+PATTERN (six of the store's first lines):
+- a scar cutting through one eyebrow
+- ink-stained fingers
+- surprisingly soft hands
+- eyes that are slightly different colours
+- a jaw set permanently as if biting back words
+- hair prematurely grey for their apparent age
+
+NEW, NOT WIRED:
+1. a streak of white in otherwise dark hair
+2. a split lip long since healed crooked
+3. a tooth they worry with their tongue
+4. one shoulder carried higher than the other
+5. a nose that whistles faintly when they breathe
+6. thick wrists
+7. a neck that cracks when they turn their head
+8. a birthmark the colour of wine at the throat
+9. a gaze that settles a little to one side of whoever they face
+10. reddened knuckles
+11. deep-set eyes under a heavy brow
+12. a pale patch on one cheek
+13. a thin white line across the bridge of the nose
+14. one eyelid that droops
+15. hair tied back so tightly it pulls at the brow
+16. a chin they lift when spoken to
+17. a rash of small burns up one forearm
+18. a wide mouth, quick to move
+19. a little finger that will not straighten
+20. a habit of blinking hard, as if clearing dust
+21. a frown line on one side only
+22. a tongue that shows between the teeth when they concentrate
+23. nails cut very short and very clean
+24. an ear pierced twice with nothing in it
+25. a broad, flat thumb
+26. a hoarse laugh
+27. lips that move slightly when they read or count
+28. a long neck
+29. a smell of woodsmoke that follows them
+30. a tuft of hair that will not lie flat
+31. a head held a little to one side, as if listening
+32. a thread tied round one finger
+33. a wart beside the nose
+34. a grip that is firmer than it needs to be
+
+## TELLS (MANNERISMS): 60 wired today (the first sheet's lines among them), 30 new here, 90 after
+
+PATTERN (six of the store's first lines):
+- drums fingers on surfaces when thinking
+- never makes direct eye contact with inferiors
+- touches a specific piece of jewellery when stressed
+- quotes scripture or proverbs in casual conversation
+- keeps meticulous written records of every meeting
+- always stands when others sit, or vice versa
+
+NEW, NOT WIRED:
+1. taps the side of their nose when they think they know something
+2. pulls at a sleeve cuff until it frays
+3. yawns when nervous, not when tired
+4. chews on a twig, a straw or the end of a cord
+5. shuts their eyes to listen
+6. touches wood, or iron, whenever luck is mentioned
+7. presses two fingers to their brow when the talk turns to money
+8. stands a half-step further off than is comfortable
+9. picks up whatever is nearest and puts it down somewhere else
+10. breathes out through the nose instead of laughing
+11. says nothing until they have sat down
+12. watches people's feet as they leave
+13. rubs thumb and forefinger together when a price is named
+14. goes on nodding a little after the other person has stopped speaking
+15. tidies their own clothes before giving an order or an opinion
+16. points with the whole hand, never one finger
+17. keeps the sun, or the lamp, behind them when they can
+18. hides a smile behind a hand
+19. shifts from foot to foot when made to wait
+20. raises one eyebrow and leaves it there until answered
+21. sniffs before disagreeing
+22. looks at the ceiling when remembering and at the floor when inventing
+23. offers their left hand first and corrects it
+24. stops whatever their hands are doing when a certain name is spoken
+25. wets their lips before asking for anything
+26. hooks a thumb in their belt when they feel sure of themselves
+27. laughs a beat late, after checking who else is laughing
+28. turns their back to think and turns round again with the answer
+29. keeps glancing at the same empty chair
+30. bows their head a fraction to anyone older
+
+## WAYS OF SPEAKING (SPEECH_PATTERNS): 60 wired today (the first sheet's lines among them), 30 new here, 90 after
+
+PATTERN (six of the store's first lines):
+- Speaks in short, clipped sentences: every word intentional
+- Verbose and elaborate; takes three sentences where one would do
+- Peppers speech with trade or craft jargon even in unrelated contexts
+- Speaks softly, forcing others to lean in
+- Makes every point as a question they do not expect answered
+- Uses the formal royal 'we' (old habit from a previous station)
+
+NEW, NOT WIRED:
+1. Begins in the middle of a thought, as if the listener had been there for the start
+2. Talks about themselves as 'one': 'one does what one can'
+3. Never uses a name where 'that one' or 'your friend' will do
+4. Gives every opinion as something 'people say'
+5. Speaks in a flat voice that makes jokes and threats sound the same
+6. Sings the ends of sentences upward when pleased
+7. Has one long word they are proud of and use too often
+8. Says 'mark me' before anything they want remembered
+9. Clips every greeting to a single syllable
+10. Explains by comparison to animals: this one a fox, that one an ox
+11. Drawls, and will not be hurried
+12. Speaks through their teeth when holding their temper
+13. Lets a sentence run on with 'and' until the breath gives out
+14. Says the price, the number or the date first and the reason after
+15. Asks 'do you follow?' and does not wait to find out
+16. Hums agreement all through another person's speech
+17. Uses the old, long forms of place names and titles
+18. Makes promises in the negative: 'I'll not see you short'
+19. Raises their voice only for good news
+20. Reports conversations in full, doing both voices
+21. Ends most statements with 'so there's that'
+22. Calls every object 'she'
+23. Puts the most important thing last, almost as an afterthought
+24. Chooses the politest word available and makes it sound like an insult
+25. Whistles between words when thinking
+26. Talks to animals and tools in the same tone as to people
+27. Gives thanks and apologies in a mutter, complaints clearly
+28. Names the hour when they mean to stop talking, and keeps to it
+29. Says 'truly?' to everything, as if nothing had ever been true before
+30. Speaks in the present tense about things long past
