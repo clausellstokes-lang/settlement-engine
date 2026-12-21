@@ -1,6 +1,6 @@
 # STATE: HOOKS 3, after HOOKS 2 and HOOKS 1 (lane/hooks-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f6)
 
-Written 2026-12-21 13:08 UTC by HOOKS 3. HOOKS 2's and HOOKS 1's lines below are kept.
+Written 2026-12-21 13:26 UTC by HOOKS 3. HOOKS 2's and HOOKS 1's lines below are kept.
 
 HOOKS 3 (seated 2026-12-21 about 12:45 UTC on 1ab18c61, HOOKS 2's last push; the chair's rulings (a) to (f) of SEAT-HOOKS-3.txt)
 
@@ -26,13 +26,17 @@ RED ON THE BASE BEFORE HOOKS 3 TOUCHED ANYTHING: as HOOKS 2's RED AND WHY below 
 (d) The six lists wired beyond the ruling STAY (the chair's ruling; each droppable by its revert: 833c9c0d, f82a113e).
 (e) The by-title lists: not owed, left as they are.
 
-(f) THE COUNT ON THE STORED REFERENCE TOWNS: IN HAND (the 525 born at b81a15f6 and at the tip, leaf-diffed; nothing recorded).
+(f) THE COUNT ON THE STORED REFERENCE TOWNS (the 525 rows of tests/helpers/goldenMasterCorpus.js born at the lane's base b81a15f6, at 515c80a0 and at the tip, leaf-diffed by path; NOTHING RECORDED, the manifest untouched).
+- BASE TO TIP: 525 of 525 rows move (thorp 84, hamlet 84, village 84, town 105, city 84, metropolis 84). Leaves: npcs[].personality.speech 13893, .tell 13846, npcs[].physical.feature 13783, npcs[].plotHooks[] 13729, npcs[].secret.what and .stakes 94 each (94 rows). No array length moves: no person, hook or house in or out.
+- THE NO-REUSE RULE ALONE (b81a15f6 to 515c80a0): 333 rows (thorp 24, village 36, town 105, city 84, metropolis 84; hamlet none), npcs[].physical.feature only, 2492 leaves.
+- THE LARGER STORES (515c80a0 to the tip): 525 rows, the same five families as base to tip. The 94 secret rows move with the hook drawn (not traced further).
+- The named hook moves no row (never stored).
 
 RESUME PLAN (HOOKS 3; this one governs; HOOKS 2's below is history)
 1. Read SEAT-HOOKS-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08, then this block.
 2. (a), (b), and the 4 rows of (c): waiting on the chair; change nothing there without its word.
-3. (f): birth the 525 (tests/helpers/goldenMasterCorpus.js) at b81a15f6 (git archive into a scratch dir) and at the tip; count rows whose JSON differs and the leaf paths; write the count here. Never UPDATE_GOLDEN.
-4. Then one line to the chair: the list done, with the tip.
+3. (f) DONE (above). Never UPDATE_GOLDEN on a lane.
+4. The list is done and said to the chair; what is left is the chair's rulings on (a), (b) and the 4 rows of (c).
 5. Push: git push origin HEAD:refs/heads/lane/hooks-2026-12-21 (about four minutes; read its end from a file). No pull request.
 
 
