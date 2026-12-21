@@ -236,6 +236,10 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // claim in it which was not true.
       try { useStore.getState().setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
+      // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.
+      import('./joinChosenCampaign.js')
+        .then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId: result, config: payload.config, store: useStore }))
+        .catch(() => { /* never block the save */ });
       // F34 — this is the REAL post-signup save chokepoint. Fire the
       // first_save/third_save pricing moment + 'saved' research capture here
       // (the dead store saveSettlement action used to host them). Fire-and-forget.

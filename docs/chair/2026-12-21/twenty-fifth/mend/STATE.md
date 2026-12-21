@@ -5,10 +5,10 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## THE LIST
 
 - (A) any saved settlement can be listed: BUILT (migration 229, the re-aim of logMask). HELD READER 2.
-- (B) the Summary on its card: to build. HELD READER 2.
-- (C) a forced service's words: to build.
-- (D) Basic shows no archetype while the priorities are random: to build.
-- (E) the campaign chosen on the Forge page: to build.
+- (B) the Summary on its card: BUILT. HELD READER 2. Picture `B.jpg`.
+- (C) a forced service's words: BUILT.
+- (D) Basic shows no archetype while the priorities are random: BUILT.
+- (E) the campaign chosen on the Forge page: BUILT, one question open (under (E)).
 - (F), the chair's message of 22:54 UTC on 2026-12-21; each its own commit with one plant, each told to the chair in one line when pushed:
   - (F1) `src/components/FeedbackWidget.jsx`, signed out: no form; the mail address the page has, and "Sign in to send a message
     here." with the sign-in link. The server's rule is not touched. HELD.
@@ -49,10 +49,35 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 -    raise exception 'Only canonized settlements can be shared publicly';
 ```
 
+## (B)
+
+- `src/lib/gallerySummaries.js`: one call for the rows just served; the Gallery, the hubs, "My settlements", the featured list and
+  "From the maker" (both reads). `src/components/gallery/GalleryListCard.jsx` prints it whole, as plain text.
+- AT THE JOIN, one line: `src/lib/galleryByMaker.js` stands on the makers lane alone; its `settlements` go through
+  `withSummaries(...)` before `sanitizeTile`, as in `src/lib/galleryFromMaker.js`.
+- The home page's row draws its own plate, without the Gallery's card and without a Description: no Summary is printed there and
+  none is asked for (`summaries: false`). `src/components/gallery/GalleryCard.jsx` is drawn by nothing: LEFT.
+- Case: `tests/ui/gallerySummaryOnCard.test.jsx`.
+
+## (E)
+
+- `src/store/joinChosenCampaign.js`, asked by the bookmark's Save and by the save after signing in, at the first save alone; it
+  calls the store's `addToCampaign`. Case: `tests/store/joinChosenCampaign.test.jsx`.
+- OPEN, THE CHAIR'S: the Library has no words for a refusal of "Add to" (its menu only greys the line), so nothing is shown when
+  the campaign is gone or refuses. Proposed: leave it unsaid, or the chair gives one sentence.
+- Not hooked: the save before a purchase (`src/components/BuyThisDossier.jsx`) is drawn only for a plan that holds no campaign; the
+  Library's sample fork is not forged on the Forge page.
+
 ## TESTS RE-AIMED (the owner's signing of 19:28:49 UTC on 2026-12-20)
 
 - `tests/security/logMask.pglite.test.js`, "216 carries 105's condition": reads the last `publish_settlement` before 229; old, the
   last of all. Named by the chair in the seating message.
+
+- `tests/ui/fromTheMaker.test.jsx`, 'a full first page shows "Show more"': the last call of all is now the summaries'; it reads the
+  last `list_gallery_from_maker` call, against the same value.
+
+- `tests/components/createFormFrame.test.jsx`: the hint under "Services" (C), and the outcome line of "Place in region" (E), old and
+  new the chair's words.
 
 ## RED ON THE BASE
 
@@ -60,7 +85,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 ## FOR STRIKING
 
-- none
+- (B) the home page's row stays without a Summary (old: the order names it; new: left, as it prints no Description).
 
 ## NOT BUILT
 
