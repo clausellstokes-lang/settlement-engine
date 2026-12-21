@@ -83,3 +83,55 @@ Short of the bar: the men stand at 13 and the women at 21,
 against the floor of 53 and 30. A short list is not filled.
 If kings' own names may stand where no king is famous,
 31 men's names come back (the chair rules).
+
+## Mande
+
+A Mande person bears a given name and the father's clan,
+kept for life; a woman keeps her own father's clan.
+An office stands before the name. The ruling clan's
+own name is not used.
+
+      Bakari Traore
+      Aminata Kamara
+      Mansa Bakari Konde               (the ruler)
+      Kadiatou Cisse
+      Farba Bakari Koroma              (the governor)
+      Aminata Diarra
+      Tontigi Bakari Kamissoko         (the commander)
+      Kadiatou Kante
+      Bakari Diabate                   (a griot)
+      Aminata Traore
+      Bakari Koroma
+      Kadiatou Konde
+
+The record gives one man's name and two women's, so
+every Mande man would be "Bakari": the twelve show it.
+
+Counts: 1 man's name (of 24), 2 women's (of 17), 9 clans
+(of 24), 1 place suffix (no whole can print), 3 titles,
+3 houses (Great assembly, Praise-singers' school,
+Hall of music).
+
+Left out:
+- 7 men's names: kings' own (the epic's and the mansas').
+- 7 men's and women's names of the epic's famous
+  figures, and Sunjata, Sumanguru, Sogolon and the rest.
+- "Sekou": a search gives it as Fulbe, another people's.
+- 23 names and 14 clans: one source or none, or the
+  search gives another spelling.
+- "Konate": the ruling clan's other name.
+
+Short of the bar, far: my recommendation is that the
+Mande leave the culture until a sitting can open
+Delafosse (1912) or a Manding names dictionary; the
+chair rules.
+
+## The staples, in five lines
+
+- The dry grassland ate pearl millet first, then sorghum.
+- The river and the forest's edge grew African rice.
+- The forest's staple was yam (held by the scholars,
+  not proved by digging).
+- Shea butter, baobab leaf, cowpeas; dried fish inland.
+- Of the three grains the engine knows, only rice fits:
+  millet with sorghum, and yam, are new (the chair rules).

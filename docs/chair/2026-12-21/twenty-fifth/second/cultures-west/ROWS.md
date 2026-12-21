@@ -32,6 +32,7 @@ not written; a hooked letter is written plain.
 |---|---|---|---|---|---|---|
 | Hausa | 11 (of 54) | 24 (of 33) | none: no family name in the age | 6 prefixes (of 10), 5 suffixes (of 13) | 2 | none |
 | Yoruba | 13 (of 56) | 21 (16 of 24, and 5 new) | none: no surname in the age | 3 prefixes (of 7), 1 suffix (of 2) | 4 | none |
+| Mande | 1 (of 24) | 2 (of 17) | 9 clans (of 24) | 1 suffix (of 5) | 3 | 3 |
 
 ---
 
@@ -253,3 +254,93 @@ Every other office prints the plain word (TITLES.tsv; "Iyaloja" not shown).
 | Isale-, Oja-, Odo- | place prefixes | only search admits: not shown |
 | Ita- | place prefix | a second source: one blog |
 | dudu | place suffix | a second source: one |
+
+---
+
+## MANDE
+
+THE LANGUAGE: Manding (Maninka, Mandinka, Bamana). THE AGE: the Mali empire (13th and 14th centuries) by the epic,
+Ibn Battuta and Ibn Khaldun, and the clans and names the scholars record. THE RULE OF NAMING (NAMING-RULES.md): a given
+name and the father's clan (jamu), kept for life; a woman keeps her own father's clan; an office before the name (Mansa,
+Farba, Tontigi). THE RULING CLAN'S OWN NAME LEAVES (a dynasty's).
+
+### Men's given names (1)
+
+| name | language | as the sources write it | source 1 | source 2 | what the name is |
+|---|---|---|---|---|---|
+| Bakari | Manding | Bakari | ENC "Bakari (name)" (this sitting) | a list of Mandinka boys' names (this sitting) | the Mande form of Abu Bakr |
+
+### Women's given names (2)
+
+| name | language | as the sources write it | source 1 | source 2 | what the name is |
+|---|---|---|---|---|---|
+| Aminata | Manding | Aminata | ENC "Aminata"; a names dictionary: of Manding origin (this sitting) | a names page: Sahelian West Africa (this sitting) | the Mande form of Amina |
+| Kadiatou | Manding | Kadiatou | ENC "Kadiatou" (this sitting) | a names page: a girl born on a Monday (this sitting) | the Mande form of Khadija |
+
+### Clan names (jamu) (9)
+
+| name | language | as the sources write it | source 1 | source 2 | what the clan is |
+|---|---|---|---|---|---|
+| Traore | Manding | Traore | the epic of Sunjata, Niane (1960) (earlier sitting) | ENC "Sundiata Keita": among the first clans; the annex "The Distribution of Mande Clans" (this sitting) | a clan of the free |
+| Koroma | Manding | Koroma | the epic, Niane (1960) (earlier sitting) | ENC "Sundiata Keita"; ENC "Gbara" (this sitting) | a clan of the assembly |
+| Kamara | Manding | Kamara; Camara | the epic, Niane (1960) (earlier sitting) | ENC "Gbara"; the annex (this sitting) | a clan of the assembly; two spellings, for the eye |
+| Konde | Manding | Konde; Conde | the epic, Niane (1960) (earlier sitting) | ENC "Sundiata Keita"; ENC "Gbara" (this sitting) | a clan of the assembly |
+| Diarra | Manding | Diarra | the epic, Niane (1960) (earlier sitting) | the annex; a names site (this sitting) | a clan; for the eye: a later Bamana dynasty bore it |
+| Kante | Manding | Kante | the epic, Niane (1960) (earlier sitting) | the annex (this sitting) | a clan of smiths; for the eye: the epic's foe's clan |
+| Cisse | Manding | Cisse | the Charter of Kurukan Fuga, the traditionalists' transcription (1998) (earlier sitting) | a list of Mandinka jamu (this sitting) | a clerics' clan |
+| Kamissoko | Manding | Kamissoko | the Charter of Kurukan Fuga (1998) (earlier sitting) | ENC "Gbara" (this sitting) | a clan of the quiver-bearers |
+| Diabate | Manding | Diabate | ENC "Abdoulaye Diabate (singer)": born to a griot family (this sitting) | ENC "Cheick Hamala Diabate" (this sitting) | a griots' clan; shown by its bearers, for the eye |
+
+### Place names
+
+| half | language | form | what it is | source 1 | source 2 |
+|---|---|---|---|---|---|
+| suffix | Manding | -dugu | the village, the land | Delafosse, Haut-Senegal-Niger (1912) (earlier sitting) | a Bambara-English dictionary: dugu, a town or village (earlier sitting) |
+
+A Mande place name is a noun and this suffix; no noun was searched at either sitting, so no whole can print.
+
+### House counterparts
+
+| stored house | printed | source 1 | source 2 |
+|---|---|---|---|
+| Democratic assembly | Great assembly | the scholars' accounts of the Gbara (earlier sitting) | ENC "Gbara": an assembly of 32 members from about 29 clans (this sitting) |
+| Bardic college | Praise-singers' school | the chair's ruling T-8 point 2 (c) (earlier sitting) | the griots' hereditary craft of praise song: a journal article and a thesis (this sitting) |
+| Opera house | Hall of music | the griots of the Mali court, Ibn Battuta and the epic (earlier sitting, from knowledge) | the same two of this sitting |
+
+The three are plain English coinages for a Mande custom, not names: for the chair's eye.
+
+### Titles
+
+| office | language | title | source 1 | source 2 |
+|---|---|---|---|---|
+| sovereign, the lord, the monarch (town and up) | Manding | Mansa | Ibn Battuta (earlier sitting) | Ibn Khaldun; the epic (earlier sitting) |
+| appointed; the governor; overseer | Manding | Farba | Ibn Battuta (earlier sitting) | the scholars of the Mali empire (earlier sitting) |
+| military; war-leader; commander; captain | Manding | Tontigi | the epic (earlier sitting) | the scholars of the Mali empire (earlier sitting) |
+
+### LEFT OUT, MANDE, one line each
+
+| row | list | the ruling it failed |
+|---|---|---|
+| Maghan, Kamandjan, Dankaran, Konkon, Wati, Sakura, Ku (7) | men | a king's own name (the epic's kings and Ibn Khaldun's mansas) |
+| Balla, Bory, Siara, Noumounkeba (4) | men | one famous person's own name: the epic's figures (Balla the griot, Manding Bory) |
+| Dugha, Doua, Faran, Faony, Madiba (5) | men | a second source: one each |
+| Sekou | men | another people's: a search gives it as of Fulbe origin |
+| Mamadu, Lamine (2) | men | a second source: the search gives another spelling (Mamadou, Lamin); nothing derived |
+| Moriba | men | a second source: shown only as a surname |
+| Bourama, Nfa, Siaka (3) | men | a second source: none at this sitting (Siaka one at the earlier) |
+| Sunjata, Sumanguru, Tiramakhan, Fakoli | men | one famous person's own name (earlier sitting) |
+| Kolonkan, Sassouma, Kanku (3) | women | one famous person's own name: the founder's sister, the queen of the epic, the famous mansa's mother |
+| Kasa, Banju (2) | women | a king's own wife in Ibn Battuta, one source each |
+| Fatumata | women | a second source: the search gives "Fatoumata" |
+| Djamarou, Keleya, Triban, Namandje (4) | women | a second source: the epic alone |
+| Mariama, Hawa, Sira (3) | women | a second source: one each |
+| Nyuma, Bintou (2) | women | only search admits: not shown at either sitting |
+| Sogolon | women | one famous person's own name (earlier sitting) |
+| Konate | clans | a dynasty's: the ruling clan's other name, with Keita (for the eye) |
+| Berete, Kouyate, Konte, Tounkara, Diane, Koma, Toure (7) | clans | a second source: one each |
+| Sissoko, Fofana | clans | a second source: one page each at this sitting |
+| Kulibali | clans | a second source: the search gives "Coulibaly" |
+| Doumbia, Kone, Sangare, Dumbuya (4) | clans | only search admits: not shown at either sitting |
+| -ba, -koro, -kura, -so | place suffixes | only search admits: not shown |
+| House of manuscripts, Copying house | houses | another place's: Timbuktu's scholars of the later Songhay age |
+| Foreign merchants' quarter | house | another people's: al-Bakri's Ghana |
