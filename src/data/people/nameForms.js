@@ -72,7 +72,12 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       'Bé Bhinn', 'Bé Binn', 'Bé Fáil', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst']),
     // NAMES 4: the epithets, which stand after the given name with no particle: the Gaels' (a man's and a woman's form), the Welsh
     bynames: Object.freeze(['Ruadh', 'Dubh', 'Dhubh', 'Fionn', 'Fhionn', 'Beag', 'Bheag', 'Fada', 'Fhada', 'Liath', 'Donn', 'Dhonn', 'Farranta', 'Fharranta', 'Tostach',
-      'Thostach', 'Luath', 'Fial', 'Fhial', 'Eagnaidh', 'Goch', 'Ddu', 'Gwyn', 'Wen', 'Bach', 'Fach', 'Hir', 'Llwyd', 'Hael', 'Doeth', 'Ddoeth']),
+      'Thostach', 'Luath', 'Fial', 'Fhial', 'Eagnaidh', 'Goch', 'Ddu', 'Gwyn', 'Wen', 'Bach', 'Fach', 'Hir', 'Llwyd', 'Hael', 'Doeth', 'Ddoeth',
+      // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
+      'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Og', 'Bearnach',
+      'Cernach', 'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe',
+      'an Chobhlaigh', 'an Iarrainn', 'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach', 'Moel', 'Chwith', 'Mawr', 'Du',
+      'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen']),
   }),
   // NAME FORMS B 2: the Slavic-inspired South block's woman of no house ("daughter of", N-28 point 3 (g)) and the card's own trade
   // as a byname ("the Smith", N-28 point 3 (b))
@@ -136,7 +141,9 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'bint', reads: 'father' }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
-    bynames: Object.freeze(['al-Araj', 'al-Tawil', 'al-Awar', 'al-Arja', 'al-Tawila', 'al-Awra']), // NAMES 4: the nicknames, a man's and a woman's form, which stand with no particle
+    bynames: Object.freeze(['al-Araj', 'al-Tawil', 'al-Awar', 'al-Arja', 'al-Tawila', 'al-Awra',
+      // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
+      'al-Darir', 'al-Saghir', 'al-Kabir', 'al-Tayyib', 'al-Jamil', 'al-Ashab', 'al-Musaffir', 'al-Thaghri', 'al-Sanna']), // NAMES 4: the nicknames, a man's and a woman's form, which stand with no particle
     leading: Object.freeze(['al-Mansur', 'al-Muzaffar', 'al-Ashraf', 'al-Muayyad', 'al-Kamil', 'al-Malika', 'Amin al-Dawla',
       'Amid al-Dawla', 'Makin al-Dawla', 'Alam al-Dawla', 'Afif al-Dawla', 'Mamun al-Dawla', 'Wajih al-Dawla', 'Humam al-Dawla']),
     kunya: Object.freeze({
@@ -147,7 +154,33 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Kamil', 'Karim', 'Khalid', 'Laith', 'Latif', 'Luqman', 'Majid', 'Malik', 'Mansur', 'Marwan', 'Mazin', 'Musa', 'Mustafa',
         'Nabil', 'Naji', 'Nasir', 'Nasr', 'Obaid', 'Othman', 'Qasim', 'Qudama', 'Rafiq', 'Rashid', 'Riyad', 'Saad', 'Sabir',
         'Sadiq', 'Salim', 'Samir', 'Saqr', 'Sharif', 'Sulayman', 'Taha', 'Talib', 'Tamim', 'Tariq', 'Umar', 'Uqba', 'Usama',
-        'Wadih', 'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar', 'Hisham']),
+        'Wadih', 'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar', 'Hisham',
+        // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the men's pool's wired rows, as ARABIC_POOLS.kunyaSons
+        'Abbad', 'Asbat', 'Hashim', 'Muflit', 'Suktan', 'Ashhab', 'Hatim', 'Muhallab', 'Aslam', 'Haykal', 'Muhammad',
+        'Tahir', 'Atrad', 'Mujahid', 'Talha', 'Ayyub', 'Hunayn', 'Mujariq', 'Imran', 'Mulahhab', 'Bakr', 'Mundhir',
+        'Tayyib', 'Balj', 'Iyad', 'Musab', 'Baqi', 'Tammam', 'Barakat', 'Muslim', 'Mutarrif', 'Thabit', 'Battal', 'Ismail',
+        'Tuways', 'Bulqasim', 'Jafar', 'Ubada', 'Dimam', 'Nafidh', 'Darras', 'Jahhaf', 'Nafis', 'Jahwar', 'Jalaf',
+        'Ubaydun', 'Dulaf', 'Nizar', 'Ulaym', 'Jalhama', 'Nudhayr', 'Faraj', 'Jalid', 'Nuh', 'Uqayl', 'Farqad', 'Jalil',
+        'Urayb', 'Fath', 'Fulayh', 'Jami', 'Qatan', 'Fulays', 'Jarir', 'Qays', 'Jattab', 'Wahb', 'Ganim', 'Jayr', 'Razin',
+        'Garib', 'Jayrun', 'Wasim', 'Habib', 'Jubayr', 'Safi', 'Wathima', 'Hafs', 'Juda', 'Safwan', 'Wazir', 'Hajib',
+        'Jumahir', 'Sajr', 'Yaish', 'Hajjaj', 'Juzayy', 'Salih', 'Adi', 'Hakam', 'Kathir', 'Yabqa', 'Affan', 'Kaysan',
+        'Sadan', 'Aidh', 'Hamdin', 'Kulayb', 'Hamdis', 'Mabad', 'Yaqut', 'Ala', 'Hamdun', 'Man', 'Sahl', 'Yasin', 'Ali',
+        'Mahbub', 'Salama', 'Yasir', 'Hammad', 'Mahfuz', 'Yaskar', 'Hamza', 'Mahmud', 'Yazid', 'Amr', 'Majluf', 'Salmun',
+        'Aqil', 'Makki', 'Saqi', 'Yunus', 'Asim', 'Sarur', 'Yusr', 'Atarid', 'Hayyan', 'Shabib', 'Atiyya', 'Hazm',
+        'Shabtun', 'Zaban', 'Atiq', 'Masud', 'Zafir', 'Ayshun', 'Hizam', 'Maslama', 'Shith', 'Ayyash', 'Hubab', 'Maymun',
+        'Shuayb', 'Hudayda', 'Mirdas', 'Shuba', 'Aban', 'Hurayth', 'Misbah', 'Shurayh', 'Aflah', 'Afnan', 'Hani',
+        'Mubarak', 'Zuhayr', 'Harith', 'Mudrik', 'Siraj', 'Asbag', 'Mufarrij', 'Sufyan', 'Zurar', 'Abdus', 'Allan',
+        'Alqamah', 'Ammar', 'Anas', 'Arubah', 'Ata', 'Bakkar', 'Bashshar', 'Bishr', 'Dabbah', 'Daffafah', 'Dahhak',
+        'Damdam', 'Dirar', 'Durayd', 'Farras', 'Fudayl', 'Ghassan', 'Hamdan', 'Harb', 'Harthamah', 'Hujr', 'Humayd',
+        'Iyas', 'Jahm', 'Khalaf', 'Khalil', 'Khattab', 'Khuzaymah', 'Labid', 'Maqil', 'Mishal', 'Muadh', 'Muammar',
+        'Mughirah', 'Munqidh', 'Muqatil', 'Muzahim', 'Nafi', 'Najdah', 'Nusayr', 'Qatadah', 'Qurrah', 'Qutaybah', 'Rafi',
+        'Ramadan', 'Rawh', 'Rubah', 'Sadaqah', 'Salm', 'Sawwar', 'Sayf', 'Shahib', 'Shaybah', 'Shihab', 'Shuqayr', 'Sinan',
+        'Sulaym', 'Surayj', 'Tawbah', 'Thalab', 'Thawabah', 'Thawr', 'Umarah', 'Unaynah', 'Urwah', 'Utbah', 'Wada',
+        'Wasil', 'Yamin', 'Anbar', 'Ayyad', 'Farraj', 'Firas', 'Hanif', 'Humam', 'Jawhar', 'Jamil', 'Masruq', 'Muqallad',
+        'Murshid', 'Nadr', 'Radi', 'Sayyar', 'Shakir', 'Wafid', 'Wahib', 'Yasar', 'Adham', 'Adib', 'Afif', 'Akif', 'Akmal',
+        'Alim', 'Amjad', 'Anis', 'Ashraf', 'Atif', 'Ayman', 'Azhar', 'Baha', 'Bahij', 'Bashar', 'Burhan', 'Fadi', 'Fahd',
+        'Faiz', 'Fakhri', 'Farhan', 'Fathi', 'Fawzi', 'Fikri', 'Hadi', 'Halim', 'Hamdi', 'Hasib', 'Hilmi', 'Ihab', 'Ihsan',
+        'Isam', 'Jawad', 'Mahir', 'Majdi', 'Muhsin', 'Mukhtar', 'Munir', 'Nadir', 'Naif', 'Najib', 'Nazih', 'Nazim']),
     }),
   }),
   steppe: Object.freeze({
@@ -157,11 +190,21 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'of', reads: 'place', plain: true }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
-    bynames: Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan']), // NAMES 4: the traits, which stand after the given name with no particle
+    bynames: Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan',
+      // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the pool's wired rows, so the reader reads them
+      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', "Qacha'u", 'Sem', 'Girte', "Qo'a", 'Otchigin', 'Doqshin']), // NAMES 4: the traits, which stand after the given name with no particle
     kin: Object.freeze({
       words: Object.freeze(['of the']),
       names: Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus', 'Mangghud', 'Noyakin', 'Besud',
-        'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin", 'Yorqin', 'Jirgin', 'Barlas', 'Golden Kin']),
+        'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin", 'Yorqin', 'Jirgin', 'Barlas',
+        // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the clans' wired rows, as STEPPE_CLANS
+        'Belgunud', 'Bugunud', "Je'ured", 'Adargin', "Uru'ud", 'Oronar', 'Qongqotan', 'Qabturqas', 'Jurkin', 'Qorilar',
+        'Ikires', 'Saqayid', 'Qorulas', "Toqura'ud", 'Tarqud', 'Uduyid', "U'as", "Qa'ad", "Duta'ud", 'Alchi', 'Aruqai',
+        "Ayiri'ud", "Buiru'ud", 'Dongqayid', 'Tubegen', 'Chinos', 'Sukeken', 'Nichugud', 'Guchugud', "Qarta'ad",
+        'Kingqiyadai', 'Eljigin', "Jarchi'ud", 'Buyant', 'Dughlat', 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi',
+        "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud", 'Mudan', 'Tudaqlin', 'Albad', "Toba'ud", "Changshi'ud",
+        'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin', 'Ildurgin', 'Qaranud', "Ja'uriyad",
+        "Qongli'ud", 'Golden Kin']),
     }),
   }),
 });
