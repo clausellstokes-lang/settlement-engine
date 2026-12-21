@@ -11,9 +11,9 @@ docs/chair/2026-12-21/twenty-fifth/second/cultures-east/ROWS.md
     West: Hausa              23     25    recommended to stay, short
     West: Yoruba             23     28    recommended to stay, short
     West: Mande               4      1    recommended to leave for now
-    East: highland           54     17    men full; women thin (3 if royal kin are struck)
+    East: highland           55     17    men full; women thin (3 if royal kin are struck)
     East: Nile               43     27    full; no town name or house yet
-    East: coast               4      5    stands only with the Swahili forms of Arabic names
+    East: coast               8      6    too few for a town yet, both classes counted
 
 Every name is in its own language, in English letters. A people
 stays with its people: one people a town. The six rulings were
@@ -49,7 +49,8 @@ and only a search or an opened page admits a name.
 ## What you are asked
 
 - Which peoples stand: all six, or as recommended (Hausa,
-  Yoruba, highland, Nile; the Mande and the coast wait).
+  Yoruba, highland, Nile; the Mande and the coast wait for
+  more reading).
 - Whether to strike any of the five decisions above.
 - Whether short lists may be wired as they are (a town of
   23 men's names will repeat names sooner than the older
@@ -207,7 +208,10 @@ in the age (12th to 16th century, and two centuries after).
 NOT DATED: a traditional name of the people's own language,
 from a dictionary or a study, its age not shown. You may
 strike the NOT DATED class whole. A person below draws
-from one class only.
+from one class only. Two more classes are marked and
+counted apart, each yours to strike whole: ROYAL KIN
+(a king's wife, mother or daughter) and, on the coast,
+OF ARABIC ORIGIN (a Swahili form of an Arabic name).
 
 ## The highland people (the Christian highland kingdom)
 
@@ -221,7 +225,9 @@ A person bears one name, often two words read as one.
 Where a second part is needed it is the father's name,
 "son of" or "daughter of". There is no family name.
 
-DATED: 48 men's names, 15 women's (12 of them ROYAL KIN).
+DATED: 49 men's names, 15 women's (12 of them ROYAL KIN).
+(Zamikael stands, marked: a saint bore it, and so did
+ordinary men in two works.)
 
       Gabra Amlak son of Tasfu
       Tawalda Madhen son of Kiros
@@ -344,17 +350,22 @@ Arabic or Persian, "Soko" (market square), "Baraza"
 (courthouse), "Bandari" (docks). The word for a quarter,
 "mtaa", is found but no house is a bare quarter.
 
-Ruled in by the chair, yours to strike: a Swahili form of
-a name of Arabic origin (Shomari, Mbaraka, Hamisi, Abedi,
-Fatuma and more), where two of the opened works show coast
-people bearing it, is the coast's own name, kept in a
-class of its own. These are NOT YET COUNTED above: the
-lists would grow by them; the count waits on one more
-sitting. The plain Arabic form, unchanged, stays out.
+OF ARABIC ORIGIN (ruled in, counted apart): 4 men's names
+(Shomari, Mbaraka, Hamisi, Abedi) and 1 woman's (Fatuma),
+each a Swahili form borne by men or women of the coast in
+two of the old works.
 
-Recommended: the town halves and houses suffice; the coast
-stands if you keep that class, and leaves if you strike it
-(9 names alone would repeat).
+      Hamisi son of Shomari
+      Abedi son of Mbaraka
+      Shomari son of Hamisi
+      Mbaraka son of Abedi
+      Fatuma daughter of Hamisi
+      Fatuma daughter of Abedi
+
+Recommended: no coast town yet. With both classes the lists
+hold 8 men's and 6 women's names (14 with the shared Pili
+and Tatu counted once a sex), too few not to repeat; the
+town halves and houses suffice. The old works are read out.
 
 ## What left, and why, one line each
 
@@ -362,17 +373,18 @@ stands if you keep that class, and leaves if you strike it
 - 3 queens who ruled as regents (Eleni, Romna Warq, Maryam Sena): rulers.
 - 7 famous persons' or saints' own names (Takla Haymanot, Ewostatewos, Krestos Samra,
   Seble Wengel, Absadi, Basalota Mikael, Iyasus Moa).
-- Walatta Petros, Zamikael: one famous person's own name.
+- Walatta Petros: one famous person's own name.
 - Jan Mangasha: a royal word in the name. Adal Mangasha: a state's name.
 - 3 Nubian kings' names (Qalidurut and two more): a king's own name.
 - Highland: 18 men's names now shown in the charters alone (one source); kings' names;
-  metropolitans from Egypt (Petros, Qerlos); Zamikael and the place half Dabra held for a ruling.
+  metropolitans from Egypt (Petros, Qerlos); the place half Dabra (a faith's house).
 - 28 men's names never shown, only recalled.
 - 4 highland men's and 11 women's names whose second source was missing or only restated the first.
 - Nubian: names in one text only; 74 men's names that stand but wait (forty taken);
   Ngonnen ('queen mother', a title).
 - Today's names shown on popular name lists only (Mulugeta, Getachew, Tigist, Hiwot and others): not taken.
-- Almaz, Juma, Khamisi, Baraka, Zawadi: words of another tongue (Persian, Arabic).
+- Almaz, Juma, Khamisi, Baraka, Zawadi: words of another tongue (Persian, Arabic), unchanged.
+- Coast: Nasiri (its other bearer an Arab), Sultani (a ruler's word), Adamu ("a human being").
 - 28 highland town-name halves with one source each; the coast's Ras and pwani.
 - 2 titles (Tsahafe Taezaz, Bahr Negash) with one source; "Negest" never shown.
 - Greek titles (Eparch, Domestikos): not the people's own language.
