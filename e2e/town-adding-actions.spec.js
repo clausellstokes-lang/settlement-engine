@@ -81,7 +81,7 @@ for (const viewport of [DESK, TABLET]) {
         await expect.poll(() => page.evaluate(() => window.__store.getState().editMode), 'positive control: the bit is set by force').toBe(true);
         // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
         // EDITOR OUT 1): old, the bit on drew the old editor's Stop Editing; new, it draws none.
-        await expect(page.getByRole('button', { name: /^Stop Editing$/ }), 'no Stop Editing').toHaveCount(0);
+        await expect(page.getByRole('button', { name: /^Stop editing$/ }), 'no Stop Editing').toHaveCount(0);
       }
       for (const [group, tabId, kind, words, heading] of PAGES) {
         expect(await openTab(page, group, tabId), `${tabId} listed`).toBe(true);
@@ -94,7 +94,7 @@ for (const viewport of [DESK, TABLET]) {
         // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
         // EDITOR OUT 1): old, in the old editor its verbs stood above the line (Stop Editing first);
           // new, the bit set by force, the line stands as on the read face: no Stop Editing among the actions.
-          await expect(box.getByRole('button', { name: /^Stop Editing$/ }), `${tabId}: no Stop Editing`).toHaveCount(0);
+          await expect(box.getByRole('button', { name: /^Stop editing$/ }), `${tabId}: no Stop Editing`).toHaveCount(0);
         }
         const last = lines.nth(count - 1);
         await expect(last.locator(`[data-town-add="${kind}"]`), `${tabId}: last among the actions`).toBeVisible();

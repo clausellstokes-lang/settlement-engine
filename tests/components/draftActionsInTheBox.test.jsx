@@ -262,14 +262,14 @@ describe('SWITCH OFF (unit (64), "Buy this dossier" hidden for release)', () => 
 });
 
 describe('THE SAVE ACTS AS IN THE ROW', () => {
-  test('a signed-in maker: pressed, it is busy ("Saving..."), then saved ("Saved to Library"), and the active save is bound', async () => {
+  test('a signed-in maker: pressed, it is busy ("Saving…"), then saved ("Saved to Library"), and the active save is bound', async () => {
     const k = { tier: 'free', canSave: true };
     setStore(k);
     const { container } = await mount(railOf(k, draftOf(k)));
     const save = () => container.querySelector('.lk-dr__actions button');
     expect(save().textContent).toBe('Save to Library');
     await act(async () => { fireEvent.click(save()); });
-    await vi.waitFor(() => expect(save().textContent).toBe('Saving...'));
+    await vi.waitFor(() => expect(save().textContent).toBe('Saving…'));
     expect(save().disabled).toBe(true);
     await vi.waitFor(() => expect(typeof SAVE.pending).toBe('function'));
     await act(async () => { SAVE.pending('save-9'); });

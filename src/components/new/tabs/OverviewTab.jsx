@@ -71,7 +71,7 @@ import { SECTION_HELP } from '../../../copy/sectionHelp.js';
  * @type {ReadonlyArray<{ key: string, label: string }>}
  */
 const SYSTEMS_HEALTH_ROWS = Object.freeze([
-  { key: 'monster', label: 'Monster Defence' },
+  { key: 'monster', label: 'Monster defence' },
   { key: 'economic', label: 'Economic Resilience' },
   // ⛔ THIS ROW IS THE WORLD'S MAGIC AS THE ENGINE SCORES IT, AND THAT IS A DIFFERENT FACT
   // FROM THE DEFENSE TAB'S ARCANE SUPPORT ROW (`scores.magical` is driven by the world magic

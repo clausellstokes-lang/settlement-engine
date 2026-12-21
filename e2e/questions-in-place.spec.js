@@ -91,7 +91,7 @@ for (const viewport of [DESK, TABLET]) {
     await expect(line, 'positive control: the line stands').toBeVisible();
     await line.click();
     const q = await askedInPlace(page, where);
-    expect(await said(q)).toBe('Regenerate the narrative? The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved. Cancel Regenerate');
+    expect(await said(q)).toBe('Narrate again? The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88)
     await expect(q.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(where.locator('[data-question]')).toHaveCount(0);

@@ -1079,7 +1079,7 @@ export const en = Object.freeze({
 
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
-    saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
+    saveFailed:   'Not saved. Your work is still on screen. Try again.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
     generateFail: 'That settlement could not be forged. Try again.',
@@ -1113,7 +1113,7 @@ export const en = Object.freeze({
     galleryLoadFail: 'The Gallery could not be loaded.',
     signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
-    pdfExportFail:  'PDF export failed: {detail}',
+    pdfExportFail:  'The PDF was not made. Try again.',
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
@@ -1266,7 +1266,7 @@ export const en = Object.freeze({
   // ── Save / signup / cap surfaces (P101 / X-3) ────────────────────────────
   save: {
     button:        'Save',
-    primary:       'Save Draft',
+    primary:       'Save to Library',
     // THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3). This key had NO consumer and said
     // something different from the live button beside it, which is how a village came to be
     // asked to save a 'town'. One string now, filled from the settlement's own tier.
@@ -1320,7 +1320,7 @@ export const en = Object.freeze({
       preplay:       'Preplay',
       event_pending: 'Pending',
       narrated:      'Narrated',
-      raw:           'Raw',
+      raw:           'Simulated',
     },
     tooltips: {
       draft:    'Editable, not yet part of your campaign world.',

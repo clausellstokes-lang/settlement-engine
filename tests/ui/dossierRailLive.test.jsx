@@ -199,7 +199,7 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     };
     const live = await dialog(<NextActionRail settlement={TOWN} save={k.save} handlers={handlersOf(k)} canEdit galleryPublished={false} />,
       (c) => c.querySelector('button[aria-label="Narrate again"]'));
-    expect(live, 'the live panel\'s confirm').toMatch(/Regenerate the narrative\?/);
+    expect(live, 'the live panel\'s confirm').toMatch(/Narrate again\?/);
     const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Narrate again/.test(x.textContent)));
     expect(mine).toBe(live);
   }, 120000);
@@ -252,8 +252,8 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         const open = document.querySelectorAll(QUESTIONS).length;
         await act(async () => { fireEvent.click(b); });
         const asked = [...document.querySelectorAll(QUESTIONS)].slice(open).map(askedWords);
-        const confirm = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Regenerate');
-        if (confirm && /Regenerate the narrative\?/.test(document.body.textContent)) await act(async () => { fireEvent.click(confirm); });
+        const confirm = [...document.querySelectorAll(QUESTIONS)].flatMap((q) => [...q.querySelectorAll('button')]).find((x) => x.textContent === 'Narrate again'); // RE-AIMED (WORDS 2, group A row 88): the answer now shares the line's words, so it is sought in the question
+        if (confirm && /Narrate again\?/.test(document.body.textContent)) await act(async () => { fireEvent.click(confirm); });
         const called = HANDLER_KEYS.filter((key, i) => (h[key]?.mock.calls.length ?? 0) !== before[i]).map((key) => [key, h[key].mock.calls.length - before[HANDLER_KEYS.indexOf(key)]]);
         out.push({ called, asked });
       }

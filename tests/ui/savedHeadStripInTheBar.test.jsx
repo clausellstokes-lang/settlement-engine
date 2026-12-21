@@ -14,7 +14,7 @@ import DossierBar from '../../src/components/organic/DossierBar.jsx';
 
 const TOWN = { name: 'Erdenkul', tier: 'village', population: 633, config: {} };
 const OWNER = { settlement: TOWN, stressObj: null, readOnly: true, saveId: 'save-1', stage: 'saved', onBack: () => {} };
-const EDITED_HINT = 'This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.';
+const EDITED_HINT = 'Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.'; // RE-AIMED (WORDS 2, group A rows 14, 15)
 const byText = (c, words) => [...c.querySelectorAll('span')].filter((e) => e.textContent === words);
 
 afterEach(() => cleanup());
@@ -29,9 +29,9 @@ describe('the head strip\'s two states, in the bar', () => {
     expect(container.textContent).toContain('Erdenkul');
     // anchored: the bar's name is asserted on the line above
     expect(container.textContent).not.toContain('Library');
-    expect(byText(container, 'Raw')).toHaveLength(0);
+    expect(byText(container, 'Simulated')).toHaveLength(0);
     expect(container.querySelector('[title="No narrative"]')).toBeNull();
-    const edited = byText(container, 'Edited · 2');
+    const edited = byText(container, '2 hand edits');
     expect(edited).toHaveLength(1);
     expect(edited[0].getAttribute('title')).toBe(EDITED_HINT);
   });
@@ -40,7 +40,7 @@ describe('the head strip\'s two states, in the bar', () => {
     const { container } = render(<DossierBar {...OWNER} narrated editedCount={0} />);
     const n = byText(container, 'Narrated');
     expect(n).toHaveLength(1);
-    expect(n[0].getAttribute('title')).toBe('Narrative added');
+    expect(n[0].getAttribute('title')).toBeNull(); // RE-AIMED (WORDS 2, group A row 9): the hover note is cut
     // anchored: 'Narrated' is asserted once in this container above
     expect(container.textContent).not.toContain('Edited');
   });
@@ -48,7 +48,7 @@ describe('the head strip\'s two states, in the bar', () => {
   test('a visitor\'s face prints neither (positive control: the name is printed)', () => {
     const { container } = render(<DossierBar settlement={TOWN} stressObj={null} narrated={false} editedCount={2} chip={<span>Draft</span>} />);
     expect(container.textContent).toContain('Erdenkul');
-    expect(byText(container, 'Raw')).toHaveLength(0);
+    expect(byText(container, 'Simulated')).toHaveLength(0);
     // anchored: the bar's name is asserted printed two lines above
     expect(container.textContent).not.toContain('Edited');
     expect(byText(container, 'Draft'), 'nor the phase\'s chip').toHaveLength(0);

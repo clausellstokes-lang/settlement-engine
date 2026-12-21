@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 import { AUTH } from './support/pageProof.js';
 
 /** What only the old editor drew: its switch's words, its stack's words, its pages. */
-const SWITCH_WORDS = [/^Stop Editing$/, /^Full editor$/, /^Edit dossier$/i, /^Apply (your first|an) event$/];
+const SWITCH_WORDS = [/^Stop editing$/, /^Full editor$/, /^Edit dossier$/i, /^Apply (your first|an) event$/];
 const STACK_WORDS = [/Link a Neighbouring Settlement/, /^Edit Names$/, /Neighbour network/i, /Narrative Chronicles/, /Make Changes/i];
 
 async function savedPage(page, who, viewport) {

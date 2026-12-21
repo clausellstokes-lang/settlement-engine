@@ -87,9 +87,9 @@ describe('public gallery dossier — Chronicle tab', () => {
     // Owner-private surfaces stay off the public page. The strings are the tab
     // strip's own labels (TABS in OutputContainer) — a renamed label must move
     // these pins with it or they go vacuous.
-    expect(screen.queryByText('DM Notes')).toBeNull();
-    expect(screen.queryByText('AI Notes')).toBeNull();
-    expect(screen.queryByText('Campaign Context')).toBeNull();
+    expect(screen.queryByText('DM notes')).toBeNull();
+    expect(screen.queryByText('AI notes')).toBeNull();
+    expect(screen.queryByText('Campaign context')).toBeNull();
     expect(screen.queryByText('DM Summary')).toBeNull();
   });
 
@@ -106,9 +106,9 @@ describe('public gallery dossier — Chronicle tab', () => {
     // Asserted BEFORE the positive control: an ai_notes tab here does not merely
     // sit in the strip, it takes the Notes group's landing slot, so a Chronicle
     // assertion would fail first and name the wrong defect.
-    expect(screen.queryByText('DM Notes')).toBeNull();
-    expect(screen.queryByText('AI Notes')).toBeNull();
-    expect(screen.queryByText('Campaign Context')).toBeNull();
+    expect(screen.queryByText('DM notes')).toBeNull();
+    expect(screen.queryByText('AI notes')).toBeNull();
+    expect(screen.queryByText('Campaign context')).toBeNull();
     // Positive control: the group rendered and landed on the Chronicle, so the
     // absences above are about the gate, not an unrendered strip.
     expect(await screen.findByText('A tremor damaged the granary.')).toBeTruthy();

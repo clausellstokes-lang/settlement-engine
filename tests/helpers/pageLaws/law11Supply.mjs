@@ -106,8 +106,8 @@ const siegeOf = (rec) => crisesOf(rec).has('under_siege');
 const DOSSIER = /^(Summary|Systems|World|Notes)\//;
 /** The line's kind, by its tab and its label (the brief's split: a description, a service row, a scene, an income line, a person's line). */
 function kindOf(tab, line, T, i) {
-  if (tab === 'Summary/Overview' || tab === 'World/Daily Life') return 'scene';
-  if (tab === 'Summary/Plot Hooks') return 'hook';
+  if (tab === 'Summary/Overview' || tab === 'World/Daily life') return 'scene';
+  if (tab === 'Summary/Plot hooks') return 'hook';
   if (tab === 'World/NPCs' || tab === 'World/Relationships') return /^(How they deal|Wants|Secret:)/.test(line) ? `person.${line.split(/[ :]/)[0].toLowerCase()}` : 'person';
   if (tab === 'Systems/Services') return 'service';
   if (tab === 'Systems/Institutions') return /^Services · /.test(line) ? 'chip' : 'card';
@@ -441,7 +441,7 @@ export function law11(T, town) {
   // (e3) a scene that has stalls selling a good whose only chain the page prints Impaired or Stopped, under a siege
   if (siegeOf(rec)) {
     const STALL_GOODS = [[/\breagents?\b/i, /\b(Alchemy|Reagent)/i, /\b(alchemist|apothecar|wizard|reagent)/i]];
-    for (const x of T.all.filter((y) => y.tab === 'Summary/Overview' || y.tab === 'World/Daily Life')) {
+    for (const x of T.all.filter((y) => y.tab === 'Summary/Overview' || y.tab === 'World/Daily life')) {
       for (const [goodRe, chainRe, houseRe] of STALL_GOODS) {
         const sent = x.text.split(/(?<=[.!?])\s+(?=[A-Z"“])/).find((s) => /\b(stalls?|sell|sold)\b/i.test(s) && goodRe.test(s));
         if (!sent) continue;

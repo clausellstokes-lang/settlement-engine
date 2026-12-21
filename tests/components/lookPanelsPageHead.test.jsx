@@ -103,7 +103,7 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(root.getAttribute('data-testid'), 'the page itself still stands').toBe('settlement-detail');
     expect(view.queryByTitle('In draft: changes are authorial, no timeline yet.'), 'no phase mark in read mode').toBeNull();
     expect(view.queryByTitle('No narrative'), 'no raw mark in read mode').toBeNull();
-    const edited = [...root.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
+    const edited = [...root.querySelectorAll('span[title]')].find((s) => s.title.startsWith('Edited NPCs are kept when NPCs are regenerated'));
     expect(edited, 'the edited mark is the bar\'s in read mode').toBeUndefined();
   });
 
@@ -116,7 +116,7 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(back, 'no "Back to list" in edit mode').toBeNull();
     expect(root.getAttribute('data-testid'), 'the page itself still stands').toBe('settlement-detail');
     expect(view.queryByTitle('No narrative'), 'no raw mark on the page').toBeNull();
-    const edited = [...root.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
+    const edited = [...root.querySelectorAll('span[title]')].find((s) => s.title.startsWith('Edited NPCs are kept when NPCs are regenerated'));
     expect(edited, 'the edited mark is the bar\'s').toBeUndefined();
   });
 
@@ -129,14 +129,16 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
       chip={<PhaseBadge chipOnly />} />);
     const facts = v.container.querySelector('.lk-db__facts');
     expect(v.container.textContent).toContain('Stoneford');
-    const phase = facts.querySelector('span[title="In draft: changes are authorial, no timeline yet."]');
+    // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut; the chip is found by its word
+    const phase = [...facts.querySelectorAll('span')].find((s) => s.textContent === 'Saved');
     expect(phase.textContent).toBe('Saved');
+    expect(phase.getAttribute('title'), 'the draft chip carries no hover note').toBeNull();
     // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": no "Raw" in the bar's facts; the
     // phase mark above and the edited mark below are its positive controls
-    expect(facts.textContent).not.toContain('Raw');
-    const edited = [...facts.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
+    expect(facts.textContent).not.toContain('Simulated'); // RE-AIMED (WORDS 2, group A row 3): the raw state's word is now "Simulated"
+    const edited = [...facts.querySelectorAll('span[title]')].find((s) => s.title.startsWith('Edited NPCs are kept when NPCs are regenerated'));
     noBox(edited, 'the edited mark');
-    expect(edited.textContent.trim()).toBe('Edited · 2');
+    expect(edited.textContent.trim()).toBe('2 hand edits');
     expect(facts.querySelectorAll('svg').length, 'no icon in the line of facts').toBe(0);
   });
 
@@ -159,8 +161,8 @@ describe('the dark bar carries the mark of hand-edited prose as one word of its 
   test('with a count, one word in the line of facts, its tip kept', async () => {
     const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
     const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly editedCount={2} />);
-    const word = v.getByTitle(/^This dossier contains hand-edited prose\./);
-    expect(word.textContent).toBe('Edited · 2');
+    const word = v.getByTitle(/^Edited NPCs are kept when NPCs are regenerated/);
+    expect(word.textContent).toBe('2 hand edits');
     expect(word.closest('.lk-db__facts'), 'in the bar\'s line of facts').not.toBeNull();
   });
   test('without one, nothing is drawn (the prop is additive)', async () => {
@@ -176,7 +178,9 @@ describe('the phase chip is a state word in the new look', () => {
   test('a saved draft reads "Saved" (the lifecycle label): no box, an ink of the page, its tip kept', async () => {
     storeState.phase = 'draft';
     const v = await mountBadge({ chipOnly: true });
-    const chip = v.getByTitle('In draft: changes are authorial, no timeline yet.');
+    // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut; the chip is found by its word
+    const chip = v.getByText('Saved');
+    expect(chip.getAttribute('title'), 'the draft chip carries no hover note').toBeNull();
     noBox(chip, 'the Draft chip');
     expect(chip.style.color).toMatch(ROOT_INK);
     expect(chip.textContent).toBe('Saved');
@@ -186,10 +190,10 @@ describe('the phase chip is a state word in the new look', () => {
     storeState.phase = 'canon';
     storeState.isSettlementClockBound = () => true;
     const v = await mountBadge({ chipOnly: true });
-    const chip = v.getByTitle('In canon: changes are logged as in-world events.');
+    const chip = v.getByTitle('Changes are logged as in-world events.');
     noBox(chip, 'the Canon chip');
     expect(chip.style.color).toMatch(ROOT_INK);
-    expect(chip.textContent).toBe('Canon· 3');
+    expect(chip.textContent).toBe('Canon· 3 events');
     const clock = v.getByText('Clock-bound');
     noBox(clock, 'the Clock-bound mark');
     expect(clock.style.color).toMatch(ROOT_INK);

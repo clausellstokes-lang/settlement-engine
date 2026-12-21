@@ -32,10 +32,10 @@ const { default: NotesTab } = await import('../../src/components/new/tabs/NotesT
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-const HEADS = { dm: 'DM Notes', ai: 'Campaign Context' };
+const HEADS = { dm: 'DM notes', ai: 'Campaign context' }; // RE-AIMED (WORDS 2, group A rows 99, 101)
 const PLACEHOLDER = {
   dm: 'Private prep, table rulings, secrets, reminders.',
-  ai: 'How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the party a debt…',
+  ai: 'How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the party a debt…',
 };
 
 /** Every element under `root` that draws a box of its own by an inline style (a border, a ground, a padding). */
@@ -102,7 +102,7 @@ describe('THE NOTES ARE SAVED AS THEY WERE: every word typed stays the person\'s
     expect(screen.queryByRole('button', { name: /Save notes|Saving|Saved/ })).toBeNull();
   });
 
-  test('the save sends both fields under the save\'s id; Saving... while out, Saved after; a word typed meanwhile is kept', async () => {
+  test('the save sends both fields under the save\'s id; Saving… while out, Saved after; a word typed meanwhile is kept', async () => {
     let release;
     mocks.storeState.updateDossierNotes = vi.fn(() => new Promise((resolve) => { release = resolve; }));
     const { rerender } = render(<NotesTab saveId="save-1" notes={{ dmNotes: 'The gate holds.', aiGuidance: 'An orc hold.' }} section="dm" />);
@@ -114,7 +114,7 @@ describe('THE NOTES ARE SAVED AS THEY WERE: every word typed stays the person\'s
     expect(mocks.storeState.updateDossierNotes).toHaveBeenCalledWith('save-1', sent);
     // The store's one writer sets the notes locally at once (aiDossierPinActions.js), so the page hands the tab the sent words.
     rerender(<NotesTab saveId="save-1" notes={sent} section="dm" />);
-    const busy = screen.getByRole('button', { name: 'Saving...' });
+    const busy = screen.getByRole('button', { name: 'Saving…' });
     expect(busy.disabled).toBe(true);
     fireEvent.change(field, { target: { value: 'The gate holds. The baron lies. Typed while saving.' } });
     await act(async () => { release(); });
@@ -149,9 +149,9 @@ describe('THE NOTES GROW WITH THE PAPER', () => {
     const { container } = render(<NotesTab saveId="save-1" notes={{ dmNotes: '', aiGuidance: 'An orc hold.' }} section="ai" />);
     const field = screen.getByRole('textbox', { name: HEADS.ai });
     expect(field.maxLength).toBe(4000);
-    expect(container.querySelector('.lk-notes-count').textContent).toBe('12/4000');
+    expect(container.querySelector('.lk-notes-count').textContent).toBe('12 / 4,000'); // RE-AIMED (WORDS 2, group A row 129)
     fireEvent.change(field, { target: { value: 'x'.repeat(4000) } });
-    expect(container.querySelector('.lk-notes-count').textContent).toBe('4000/4000');
+    expect(container.querySelector('.lk-notes-count').textContent).toBe('4,000 / 4,000');
   });
   test('DM Notes stop at 100,000 characters, the counter shown from 90,000 on', () => {
     mocks.storeState.updateDossierNotes = vi.fn();
@@ -162,6 +162,6 @@ describe('THE NOTES GROW WITH THE PAPER', () => {
     fireEvent.change(field, { target: { value: 'x'.repeat(89999) } });
     expect(container.querySelector('.lk-notes-count')).toBeNull();
     fireEvent.change(field, { target: { value: 'x'.repeat(90000) } });
-    expect(container.querySelector('.lk-notes-count').textContent).toBe('90000/100000');
+    expect(container.querySelector('.lk-notes-count').textContent).toBe('90,000 / 100,000');
   });
 });

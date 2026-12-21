@@ -54,12 +54,13 @@ describe('the bookmark\'s "Regenerate the narrative?" (organic/DossierRail.jsx) 
     noLayer();
     const q = li.querySelector('[data-question]');
     expect(q, 'the question in the line\'s place').toBeTruthy();
-    expect(words(q)).toBe('Regenerate the narrative? The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved. Cancel Regenerate');
-    expect(within(li).queryByRole('button', { name: /^Narrate again/ }), 'the line gives its place').toBeNull();
+    expect(words(q)).toBe('Narrate again? The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88)
+    // RE-AIMED (WORDS 2, group A row 88): the answer now shares the line's words, so the line is sought outside the question
+    expect(within(li).queryAllByRole('button', { name: /^Narrate again/ }).filter((x) => !x.closest('[data-question]')), 'the line gives its place').toEqual([]);
   });
   test('"Regenerate" regenerates; "Cancel" does not, and the line returns', async () => {
     let { h, li } = await open();
-    await act(async () => { fireEvent.click(within(li).getByRole('button', { name: 'Regenerate' })); });
+    await act(async () => { fireEvent.click(within(li).getByRole('button', { name: 'Narrate again' })); });
     expect(h.onRegenerateAi).toHaveBeenCalledTimes(1);
     expect(rail().querySelector('[data-question]')).toBeNull();
     cleanup();

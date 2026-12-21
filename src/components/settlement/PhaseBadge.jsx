@@ -99,8 +99,8 @@ export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskS
         open={confirmAction === 'reset'}
         tone="danger"
         title="Reset to draft?"
-        body={`This will discard ${eventCount} timeline entr${eventCount === 1 ? 'y' : 'ies'} and cannot be undone.`}
-        confirmLabel="Reset"
+        body={`${eventCount} timeline ${eventCount === 1 ? 'entry is' : 'entries are'} discarded. This cannot be undone.`}
+        confirmLabel="Reset to draft"
         onConfirm={confirmReset}
         onCancel={() => setConfirmAction(null)}
       />
@@ -116,7 +116,7 @@ export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskS
           </Verb>
         )}
         {phase === 'canon' && !clockBound && (
-          <Verb variant="danger" size="sm" onClick={onReset} title="Reset to draft and clear the event timeline">Reset</Verb>
+          <Verb variant="danger" size="sm" onClick={onReset} title="Reset to draft and clear the event timeline">Reset to draft</Verb>
         )}
         {confirms}
       </>
@@ -127,9 +127,7 @@ export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskS
     <>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
         <span
-          title={phase === 'canon'
-            ? 'In canon: changes are logged as in-world events.'
-            : 'In draft: changes are authorial, no timeline yet.'}
+          title={phase === 'canon' ? 'Changes are logged as in-world events.' : undefined}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
             padding: '3px 0',
@@ -140,7 +138,7 @@ export default function PhaseBadge({ chipOnly = false, verbs: Verb = null, deskS
           {/* Rung 3: COLORS already writes 'Draft'/'Canon'; the transform was the shout. */}
           {t(`lifecycle.labels.${c.stage}`)}
           {phase === 'canon' && eventCount > 0 && (
-            <span style={{ opacity: 0.7, marginLeft: 4 }}>· {eventCount}</span>
+            <span style={{ opacity: 0.7, marginLeft: 4 }}>· {eventCount} {eventCount === 1 ? 'event' : 'events'}</span>
           )}
         </span>
         {!chipOnly && phase === 'draft' && (

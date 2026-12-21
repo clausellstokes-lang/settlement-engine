@@ -108,7 +108,7 @@ export function WizardOutputToolbar({
             fontSize: LOOK_READING, fontWeight: 700, fontFamily: serif_, lineHeight: 1.2, minWidth: 0,
             color: LOOK_BAR_GOLD, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
           }}>
-            {settlement.name || 'Untitled Settlement'}
+            {settlement.name || 'Untitled settlement'}
           </div>
           <span data-draft-seal="" aria-hidden="true" style={{ display: 'inline-flex', flex: 'none', lineHeight: 0 }}
             dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />

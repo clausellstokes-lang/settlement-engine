@@ -166,9 +166,9 @@ describe('each control the ruling moves or renames', () => {
     const end = [...bar.querySelectorAll('.lk-db__end > :not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
     // RE-AIMED (53), the chair's order of 08:11 UTC on 2026-12-16: was ['shared Mar 4, 2026', '4.3k views']; "N comments" after them
-    expect(end).toEqual(['Shared Mar 4, 2026', '4.3k views', '7 comments']); // RE-AIMED (the chair's order of 09:32 UTC): was 'shared', now sentence case
+    expect(end).toEqual(['Shared 4 Mar 2026', '4.3k views', '7 comments']); // RE-AIMED (the chair's order of 09:32 UTC): was 'shared', now sentence case
     // V3: a dot between every two facts and between the day and the count, a mark of the bar's own, never spoken
-    expect(bar.querySelector('.lk-db__end').textContent).toBe('Shared Mar 4, 2026\u00B74.3k views\u00B77 comments');
+    expect(bar.querySelector('.lk-db__end').textContent).toBe('Shared 4 Mar 2026\u00B74.3k views\u00B77 comments');
     // (53): "N comments" is a link (singular for one)
     expect(bar.querySelector('.lk-db__end > a.lk-db__endlink').textContent).toBe('7 comments');
     const facts = [...bar.querySelector('.lk-db__facts').children].map((el) => (el.classList.contains('lk-db__dot') ? '.' : el.textContent));

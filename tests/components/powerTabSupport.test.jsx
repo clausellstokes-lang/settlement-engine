@@ -105,7 +105,7 @@ describe('PowerTab — the institution-support web (on THE POWERS card)', () => 
     // which surfaces the compendium-authored identity). The accessible name is the
     // institution name; the "View ... profile" hint rides the button title.
     const instLink = within(detail).getByRole('button', { name: 'Grand Market' });
-    expect(instLink.getAttribute('title')).toMatch(/Grand Market profile/i);
+    expect(instLink.getAttribute('title')).toBe('Go to Grand Market'); // RE-AIMED (WORDS 2, group A row 125)
   });
 
   it('toggles closed on a second Space press', () => {

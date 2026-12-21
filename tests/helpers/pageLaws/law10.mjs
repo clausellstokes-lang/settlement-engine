@@ -347,7 +347,7 @@ export function law10h({ record, tabs, town }) {
       while (idx >= 0) {
         const after = x.line.slice(idx + L.length);
         // a name beside a verb or a possessive, or any use inside a prose sentence (a line ending in a stop, eight words or
-        // more, not a "label · value" row): "Military/Guard and its rivals agreed …" (720: r2r-*, Summary/Plot Hooks)
+        // more, not a "label · value" row): "Military/Guard and its rivals agreed …" (720: r2r-*, Summary/Plot hooks)
         const prose = /[.!?]$/.test(x.line.trim()) && x.line.trim().split(/\s+/).length >= 8 && !/^[^.]*· /.test(x.line);
         if (VERBISH.test(after) || prose) { out.push(inst('10h', town, x.tab, x.line, { record: `powerStructure.factions["${L}"] (the roster label)` }, `the roster label "${L}" is used as a name ("${(L + after).slice(0, 40)}…"); its prose form is "${PROSE_FORMS[L] || L.split('/')[0]}"`)); break; }
         idx = x.line.indexOf(L, idx + 1);

@@ -37,9 +37,9 @@ function readPeople(T) {
   });
 }
 
-/** Summary/Plot Hooks: { name, i, hook } (a person's name line, then the hook). */
+/** Summary/Plot hooks: { name, i, hook } (a person's name line, then the hook). */
 function readHooks(T) {
-  const lines = T.tabs['Summary/Plot Hooks'] || [];
+  const lines = T.tabs['Summary/Plot hooks'] || [];
   const names = new Set((T.record?.npcs || []).map((n) => n?.name).filter(Boolean));
   const out = [];
   lines.forEach((l, i) => { if (names.has(l.trim()) && lines[i + 1] && !names.has(lines[i + 1].trim())) out.push({ name: l.trim(), i: i + 1, hook: lines[i + 1] }); });

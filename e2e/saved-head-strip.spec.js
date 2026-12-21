@@ -48,7 +48,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // THE STATUS CHIP STANDS IN THE BAR (T-51 point 1 (i); DRAFT ACTIONS 5): the phase badge's chip alone, its words and its hint.
     // RE-AIMED (CURES BROWSER 3): a saved settlement not yet canon prints "Saved", never "Draft" (T-43 point 6 (b) and (c), LOOK
     // PANELS 2: the mark prints the lifecycle's own label, `lifecycle.labels.saved`); its hint and the stored phase are unchanged.
-    const chip = bar.locator('span[title="In draft: changes are authorial, no timeline yet."]');
+    const chip = bar.locator('.lk-db__facts span:not([title])', { hasText: /^Saved$/ }); // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut
     await expect(chip, 'the phase\'s chip in the bar').toHaveText('Saved');
     await expect(chip).toBeVisible();
     await expect(bar.getByRole('button', { name: /Mark Canon|Reset/ }), 'the chip alone, no verb').toHaveCount(0);

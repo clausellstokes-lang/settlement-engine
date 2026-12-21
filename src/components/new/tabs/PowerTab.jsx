@@ -114,7 +114,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
   return (
     <div className="lk-power-seat">
       <SectionFold head={seatListTitle(powers)} id="power-seat">
-        <p className="lk-power-caption">Who holds and who contests the seat. Open a power to see the institutions behind it.</p>
+        <p className="lk-power-caption">Who holds and who contests the seat.</p>
         {seatShownOf(powers).map((p, i) => {
           if (isNameOnlyCard('faction', powerCardNamed(settlement, p.name))) return <NameOnlyCard key={`${p.name}-${i}`} kind="faction" card={powerCardNamed(settlement, p.name)} className="lk-power-card" />;
           const isRuler = p.role === 'ruler';
@@ -442,7 +442,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
     at.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   }, [focusedEntity?.ts, focusIndex]);
 
-  if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No power structure data.</p></Surface>;
+  if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded for this settlement.</p></Surface>;
 
   const { factions: pf = [], stability: m, publicLegitimacy: leg, criminalCaptureState: crimCapture } = r;
   const deskReadings = publicDossier ? {} : powerDeskReadings(s, { playerView, worldState, settlementId: s?.id ?? null });

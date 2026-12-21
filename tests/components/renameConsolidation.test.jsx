@@ -52,9 +52,9 @@ describe('Rename consolidation — single inline header edit', () => {
       />,
     );
     // The header name is now an editable trigger.
-    const trigger = screen.getByRole('button', { name: /Edit settlement name/i });
+    const trigger = screen.getByRole('button', { name: /Rename settlement/i });
     fireEvent.click(trigger);
-    const input = screen.getByLabelText('Edit settlement name');
+    const input = screen.getByLabelText('Rename settlement');
     fireEvent.change(input, { target: { value: 'New Stoneford' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onRenameSettlement).toHaveBeenCalledWith('New Stoneford');
@@ -71,7 +71,7 @@ describe('Rename consolidation — single inline header edit', () => {
       />,
     );
     // No editable trigger — the name is static.
-    expect(screen.queryByRole('button', { name: /Edit settlement name/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Rename settlement/i })).toBeNull();
     expect(screen.getByText('Stoneford')).toBeTruthy();
   });
 
@@ -86,9 +86,9 @@ describe('Rename consolidation — single inline header edit', () => {
         REROLLABLE={REROLLABLE}
       />,
     );
-    const trigger = screen.getByRole('button', { name: /Edit settlement name/i });
+    const trigger = screen.getByRole('button', { name: /Rename settlement/i });
     fireEvent.click(trigger);
-    const input = screen.getByLabelText('Edit settlement name');
+    const input = screen.getByLabelText('Rename settlement');
     fireEvent.change(input, { target: { value: 'Live Edit' } });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(queueEdit).toHaveBeenCalledWith('rename-settlement', { newName: 'Live Edit' });
@@ -172,12 +172,12 @@ describe('Rename relocation — persistent header card <h1> (read/edit split)', 
     // (header <h1> inline rename → handleApplyRename('settlement', …) → queueChange)
     // is not on this lineage: RF's Edit-Names panel renames only NPCs/factions, and
     // settlement rename lives in the LIVE editor's DossierHeaderRow queueEdit path.
-    // So there is no "Edit settlement name" trigger in the persistent header,
+    // So there is no "Rename settlement" trigger in the persistent header,
     // edit mode or not, and no queueChange fires from just opening it.
     storeState.editMode = true;
     storeState.auth = { tier: 'premium', user: { id: 'u1' } };
     await renderHeaderDetail();
-    expect(screen.queryByRole('button', { name: /Edit settlement name/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Rename settlement/i })).toBeNull();
     // The name still renders as static header text (since DRAFT ACTIONS 6 the head strip leaves in edit mode too: the name is the
     // dossier bar's, which the dossier's lazy part draws, so it is awaited).
     expect((await screen.findAllByText('Stoneford', {}, { timeout: 15000 })).length).toBeGreaterThan(0);
@@ -190,7 +190,7 @@ describe('Rename relocation — persistent header card <h1> (read/edit split)', 
     storeState.auth = { tier: 'anon', user: null };
     await renderHeaderDetail();
     // No editable trigger — free users (and read mode) see static text.
-    expect(screen.queryByRole('button', { name: /Edit settlement name/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Rename settlement/i })).toBeNull();
     // Restore the owner default for any later cases.
     storeState.editMode = true;
     storeState.auth = { tier: 'premium', user: { id: 'u1' } };

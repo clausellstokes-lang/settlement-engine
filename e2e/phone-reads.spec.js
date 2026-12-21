@@ -121,7 +121,7 @@ test.describe('at a phone\'s width a saved town is read and not changed', () => 
         for (const n of await changing(page, snap)) {
           if (/^data-town-add=/.test(n)) seen.plus += 1;
           else if (/'s secret$/.test(n)) seen.secret += 1;
-          else if (n === 'Edit settlement name') seen.rename += 1;
+          else if (n === 'Rename settlement') seen.rename += 1;
           else if (/^(Hide|Show) /.test(n)) seen.eye += 1;
           else if (/^Edit /.test(n)) seen.quill += 1;
         }

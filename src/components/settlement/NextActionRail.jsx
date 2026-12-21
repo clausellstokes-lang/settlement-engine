@@ -110,9 +110,9 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
       <ConfirmDialog
         open={confirmRegen}
         tone="warning"
-        title="Regenerate the narrative?"
+        title="Narrate again?"
         body="The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved."
-        confirmLabel="Regenerate"
+        confirmLabel="Narrate again"
         onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
         onCancel={() => setConfirmRegen(false)}
       />
@@ -201,7 +201,7 @@ export function computeItems({
   } else if (phase === 'canon' && handlers.onApplyEvent) {
     items.push({
       id: 'apply_event', primary: true, Icon: Zap,
-      label: eventCount === 0 ? 'Apply your first event' : 'Apply an event',
+      label: 'Apply an event',
       hint:  eventCount === 0
         ? 'A change in the world becomes part of the timeline.'
         : `Timeline has ${eventCount} entr${eventCount === 1 ? 'y' : 'ies'}.`,

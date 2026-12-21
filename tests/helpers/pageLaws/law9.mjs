@@ -59,7 +59,7 @@ export function stateWords(T) {
   const food = foundation(T, 'Food');
   const legit = foundation(T, 'Public legitimacy');
   const structure = find(T, /^Criminal structure: (.+)$/, ['Systems/Defense']);
-  const wave = find(T, /\bCrime is rising faster than those in charge can answer it\b/) || find(T, /^Crime Wave$/, ['Summary/Plot Hooks']);
+  const wave = find(T, /\bCrime is rising faster than those in charge can answer it\b/) || find(T, /^Crime Wave$/, ['Summary/Plot hooks']);
   const waveHook = find(T, /\bThe crime wave is coordinated\b/);
   const reliance = find(T, /^Reliance on magic: (None|Present|Relied upon|Integral)\b/, ['Systems/Magic']);
   const role = (r) => { const x = find(T, new RegExp(`^${r} role: (\\w+)`), ['Systems/Magic']); return x ? { ...x, word: x.text.split(': ')[1].trim() } : null; };

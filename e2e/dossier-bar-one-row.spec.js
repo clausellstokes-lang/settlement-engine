@@ -47,7 +47,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     const town = await savedPage(page);
     const bar = page.locator('.lk-db');
     await expect(bar, 'positive control: the bar holds the town\'s name').toContainText(town.name);
-    const chip = bar.locator('span[title="In draft: changes are authorial, no timeline yet."]');
+    const chip = bar.locator('.lk-db__facts span:not([title])', { hasText: /^Saved$/ }); // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut
     await expect(chip, 'positive control: the phase\'s chip').toHaveText('Saved');
 
     const m = await page.evaluate(() => {
