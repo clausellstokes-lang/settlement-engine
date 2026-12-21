@@ -5,8 +5,8 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done: (b), (a), (c) (STAND, READER 3); (d1) to (d4). STOPPED: "Reply to {name}" (STOP-1). Next: (f) the pictures
-   (390 and 1440 px, old beside new, from this lane's copy, a scratch Playwright config at /opt/pw-browsers/chromium).
+0. Done: (b), (a), (c) (STAND, READER 3); (d1) to (d4), (d2b), (d1b) (READER 1's rule); (f) the pictures. The whole
+   list is built. Left: the chair's join and second readers; nothing else is owed.
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
@@ -37,7 +37,7 @@ cut (checked 18:22 UTC). `npm ci` done.
 - No lane holds 231 or more: 231 is ours.
 
 ## STOPS
-- STOP-1 (sent to the chair): "Reply to {name}" as text and link splits the head's text, and the existing case
+- STOP-1 RULED (the chair): the named re-aim made in 6abb7aeb8d, the link in a04f2ec441. Was: "Reply to {name}" as text and link splits the head's text, and the existing case
   `tests/ui/galleryCommentThreads.test.jsx` ("a pinned comment is headed ...", `getByText('Reply to BenOfTheHill')`) goes
   red. Proposed smallest answer: the chair names that one line's re-aim (to read the head's whole text), then the link
   goes in as built and reverted at 2763951a55's parent.
@@ -54,6 +54,16 @@ cut (checked 18:22 UTC). `npm ci` done.
 - (d1) 7fbfece470: `MakerLink.jsx`, the maker's line (GalleryDetail hands DossierBar a wrapper; the bar imports nothing
   new). (d2) 2763951a55: comment heads. (d3) 325aa4907d: the About credits. (d4) 9738e6612f: the players' link page.
   Each red first on the tip, green; the neighbours' reds are the base's (listed below).
+- 6abb7aeb8d: the chair's named re-aim (below). a04f2ec441 (d2b): "Reply to {name}", the name alone one link, on a
+  posted reply's head. f493fff825 + the next (d1b): READER 1's rule: the maker's line links only a maker built from the
+  served public name (`servedMakerName`, lib/publicIdentity.js); each caller has the case "no public name, a display
+  name shaped like one: no link" (red 1/4 before: the maker's line; the other three take a served public name alone).
+- (f) THE PICTURES, old beside new (old left), 390 and 1440 px: `docs/chair/2026-12-21/twenty-fifth/makers/pictures/`
+  `{dossier,comments,byname,notshown}-old-new-{390,1440}.png`. Taken from this lane's own copy on a scratch dev server
+  (never committed), the database stubbed with sample rows, a town born from seed makers-pictures-1. STALE or SAMPLE:
+  every row is a sample (names Ashen_Quill, Ben_Hill, Quiet_Hand; three sample settlements with the stock paintings); the
+  comments are drawn alone on the Gallery's sheet, not inside the settlement's page; OLD for the two new pages is the
+  base's page not found (the base's router names nothing at that address); the pinned reply's head is not pictured.
 - (c) THE BUDGET (tests/build/vendorPdfLazy.test.js, VERIFY_DIST=1 after a fresh build; red on base 10/59 both times):
   before (at (a)) closure 4,913,129 B, gzip 1,442,595 B, Brotli 1,173,205 B; after (c) 4,913,161 B, 1,442,630 B,
   1,173,112 B. +32 B raw: the one prop `routeMaker` in the app's eager view switch; the page is its own chunk.
@@ -112,7 +122,9 @@ cut (checked 18:22 UTC). `npm ci` done.
   no count in 224's read; new: the count of the listed settlements, nought when not shown).
 
 ## SIGNED BY THE SEAT / RE-AIMED TESTS
-- (none)
+- tests/ui/galleryCommentThreads.test.jsx, "a pinned comment is headed Pinned; a pinned reply Pinned and Reply to {name}":
+  old `getByText('Reply to BenOfTheHill')`; new the head span's whole text, the same words, and the name one link to
+  /gallery/by/BenOfTheHill. Cause: the owner's order (the name a link); THE CHAIR'S NAMED RE-AIM. Commit 6abb7aeb8d.
 
 ## NOT FOUND
 - (none)
