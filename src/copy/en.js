@@ -1591,7 +1591,7 @@ export const en = Object.freeze({
       // dossier; the button label carries the meaning. `atCap` is a save-limit
       // warning, not an export pitch, so it stays.
       atCap:    'Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports.',
-      error:    'Could not save this settlement. Please try again.',
+      error:    'This settlement was not saved. Try again.',
     },
     // Anonymous pre-checkout ladder popup.
     ladder: {
