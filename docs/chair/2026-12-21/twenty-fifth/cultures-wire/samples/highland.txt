@@ -1,0 +1,23 @@
+PEOPLE highland; seed "sample-east-0"; culture east_african; tier town
+TOWN: Endagebeya
+  Samra Krestos son of Takla Hawaryat (Mayor)
+  Egzi Kebra daughter of Giyorgis (the dean)
+  Walatta Dengel daughter of Tasfa Seyon (the granary reeve)
+  Lazab Warqa daughter of Zamikael (the master butcher)
+  Egzi Kebra daughter of Walda Maryam (the post's master)
+  Amata Giyorgis daughter of Tomas (the beast master)
+  Amata Giyorgis daughter of Awsabyos (the watch captain)
+  Walda Giyorgis (the miller)
+  Rom Ganayala daughter of Walda Giyorgis (the innkeeper)
+  Tesfaye son of Bekele (the tavern keeper)
+  Walatta Dengel daughter of Filpos (the carriers' master)
+  Asmeret daughter of Abebe (the apothecary)
+LINES: label East-African-inspired; scope: Round thatched houses on the hillsides, weekly markets, and a royal court that travels between strongholds.
+  built: Round houses of stone or wattle, under conical roofs of thatch, gather on the hillside.
+  civic: An appointed governor rules the district, and the village's quarrels go first to the elders' judgement.
+  exchange: A weekly market trades grain, cloth, and bars of rock salt.
+  food: Its own food is cheese and smoked meat from the grazing herds.
+  sacred: Fasting days and feast days order the year, and the great holy days gather everyone.
+  defence: The strong place is a flat-topped mountain, hard to climb and easy to hold.
+  social: Land is held for service, and a person is known by the father's name.
+  detail: conical thatched roofs crowd the slope

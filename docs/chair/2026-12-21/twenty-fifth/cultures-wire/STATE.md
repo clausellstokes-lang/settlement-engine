@@ -54,6 +54,89 @@ culture list; the rest walk it without a count and are run by name at each step.
 - "byte-identical to the golden master": red on the base already (the lane's unsigned goldens), the same 525 rows listed.
 - namingDecontamination and namesOffered: as RED ON THE BASE.
 
+## THE SAMPLES (step 3; forged at the tip, a town each, its culture chosen, `settType` town, `DEFAULT_CONFIG` otherwise)
+
+Pictures, 390 wide (the page's top above its people, the WORLD tab's NPCs): `docs/chair/2026-12-21/twenty-fifth/cultures-wire/samples/hausa.png`, `yoruba.png`, `highland.png`.
+Text as forged, the first twelve persons with their roles, and the culture's lines as they print: the `.txt` beside each.
+The ruler: none of the three towns holds a sovereign house; each is governed by its mayor's or aldermen's face (Garin-kuka:
+Baiwa daughter of Shekarau, Mayor; Ile-pupa: Motunrayo Adunni, Alderman; Endagebeya: Samra Krestos son of Takla Hawaryat,
+Mayor), so no people's title prints in them. The titles before a name are held by `culturesAfrican.test.js` instead.
+The food line prints the engine's own food sentence before the culture's (the record's food model), as in every culture.
+
+```
+PEOPLE hausa; seed "sample-west-2"; culture west_african; tier town
+TOWN: Garin-kuka
+  Baiwa daughter of Shekarau (Mayor)
+  Nuhu son of Danjuma (the watch captain)
+  Danasabe son of Nuhu (the dean)
+  Maitama son of Dogo (the harbour master)
+  Lamis daughter of Abdulahi (the cooper)
+  Shekarau son of Umaru (the smelt master)
+  Maitama son of Abubakar (the cartographer)
+  Danladi son of Abubakar (the charter master)
+  Maryamu daughter of Danlami (the master of the hunt)
+  Dogo son of Danlami (the senior craft-guild master)
+  Mariamma daughter of Umaru (the wharfinger)
+  Saratu daughter of Balarabe (the granary reeve)
+LINES: label West-African-inspired; scope: Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.
+  built: An earth wall pierced by gates closes the town, its compounds, and its market.
+  civic: A ruler governs with a council of titled officers, each office holding its own place in the council's order.
+  exchange: Kola travels north from the forest, and salt, cloth, and copper come south in return.
+  food: The herds' milk and mutton and fish from the local waters anchor the table. Cowpeas, dried fish traded inland, and milk and meat from the herders round out the table.
+  sacred: Household shrines and the town's shrines keep the rites of the gods, each tended by its own keepers.
+  defence: Bowmen muster from the quarters, and horsemen ride out where the open country allows.
+  social: Praise names spoken aloud carry a person's standing and the deeds of their family.
+  detail: compound walls of red earth enclose shaded yards
+
+PEOPLE yoruba; seed "sample-west-0"; culture west_african; tier town
+TOWN: Ile-pupa
+  Taye Adio (the watch captain)
+  Motunrayo Adunni (Alderman)
+  Talabi Asake (the smelt master)
+  Akinleye Ajani (the dean)
+  Talabi Ajike (the grove elder)
+  Talabi Abike (the granary reeve)
+  Abeni Arike (the warehouse factor)
+  Ajayi Adio (the tavern keeper)
+  Abeni Abebi (the house boss)
+  Adisa Adigun (the bowyer)
+  Ojo Ariyo (the senior craft-guild master)
+  Taiwo Atunke (the innkeeper)
+LINES: label West-African-inspired; scope: Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.
+  built: Rooms of earth, round and square, gather around the open yard of each household's compound.
+  civic: The titled officers advise the throne and, when they must, stand against it.
+  exchange: Kola travels north from the forest, and salt, cloth, and copper come south in return.
+  food: What it puts on the table itself is the day's catch.
+  sacred: The past is kept in words spoken aloud, and those who keep a family's words are honoured guests.
+  defence: Bowmen muster from the quarters, and horsemen ride out where the open country allows.
+  social: Praise names spoken aloud carry a person's standing and the deeds of their family.
+  detail: compound walls of red earth enclose shaded yards
+
+PEOPLE highland; seed "sample-east-0"; culture east_african; tier town
+TOWN: Endagebeya
+  Samra Krestos son of Takla Hawaryat (Mayor)
+  Egzi Kebra daughter of Giyorgis (the dean)
+  Walatta Dengel daughter of Tasfa Seyon (the granary reeve)
+  Lazab Warqa daughter of Zamikael (the master butcher)
+  Egzi Kebra daughter of Walda Maryam (the post's master)
+  Amata Giyorgis daughter of Tomas (the beast master)
+  Amata Giyorgis daughter of Awsabyos (the watch captain)
+  Walda Giyorgis (the miller)
+  Rom Ganayala daughter of Walda Giyorgis (the innkeeper)
+  Tesfaye son of Bekele (the tavern keeper)
+  Walatta Dengel daughter of Filpos (the carriers' master)
+  Asmeret daughter of Abebe (the apothecary)
+LINES: label East-African-inspired; scope: Round thatched houses on the hillsides, weekly markets, and a royal court that travels between strongholds.
+  built: Round houses of stone or wattle, under conical roofs of thatch, gather on the hillside.
+  civic: An appointed governor rules the district, and the village's quarrels go first to the elders' judgement.
+  exchange: A weekly market trades grain, cloth, and bars of rock salt.
+  food: Its own food is cheese and smoked meat from the grazing herds.
+  sacred: Fasting days and feast days order the year, and the great holy days gather everyone.
+  defence: The strong place is a flat-topped mountain, hard to climb and easy to hold.
+  social: Land is held for service, and a person is known by the father's name.
+  detail: conical thatched roofs crowd the slope
+```
+
 ## BUILT
 
 - the measure: `66dfb563e1`.
@@ -116,6 +199,5 @@ culture list; the rest walk it without a count and are run by name at each step.
 2. Steps 1 and 2, the West and the East: DONE (see BUILT). Pattern for the East: `nameFormPoolsAfrican.js` (pools),
    `nameFormRows.js` (a row; one people, so no blocks), `nameForms.js` (declarations: compoundGiven for two-word names),
    `namingData.js` (`blend: false`), `cultureProfiles.js` (+ CHOSEN_ONLY_CULTURES), `domain/worldFactOptions.js`.
-3. Step 3, the samples: one town a people (Hausa, Yoruba, highland) from a fixed seed with its culture chosen; STATE text
-   (name, ruler, twelve persons, the culture's lines) and a 390-wide picture of the town's page top and its people.
-4. Tests: run by name. Tests: run by name; namesOffered is red on the base (timeouts).
+3. Step 3, the samples: DONE (THE SAMPLES above). The whole order is built; the seat stands by.
+4. Open: the golden corpus's 84 new rows wait for the program's one re-record (the chair's ruling). Tests: run by name. Tests: run by name; namesOffered is red on the base (timeouts).
