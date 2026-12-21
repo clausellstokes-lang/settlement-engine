@@ -65,14 +65,13 @@ const SEP = 'rgba(244,234,208,0.4)';
  * THE ROW'S LINKS, AS DATA. They were seven hand-written buttons with a separator
  * between each pair; the order below is the rendered order and is unchanged.
  *
- * `view` is the route a link opens. A link with no `view` opens something else — the
- * feedback panel, through the app-wide event — and is therefore never a duplicate of a
- * nav destination.
- * @type {ReadonlyArray<Readonly<{ key: string, view?: string, feedback?: boolean }>>}
+ * `view` is the route a link opens. Feedback & support opens its own page, `feedback`
+ * (K1, POP-UPS 7: it was a corner panel opened through an app-wide event).
+ * @type {ReadonlyArray<Readonly<{ key: string, view: string }>>}
  */
 const LINKS = Object.freeze([
   Object.freeze({ key: 'footer.pricing', view: 'pricing' }),
-  Object.freeze({ key: 'footer.contact', feedback: true }),
+  Object.freeze({ key: 'footer.contact', view: 'feedback' }),
   Object.freeze({ key: 'footer.terms', view: 'terms' }),
   Object.freeze({ key: 'footer.privacy', view: 'privacy' }),
   Object.freeze({ key: 'footer.about', view: 'about-what-this-is' }),
@@ -128,8 +127,8 @@ const Sep = () => <span aria-hidden="true" style={{ color: SEP, fontSize: PRESSE
  * page's own address, drawn exactly as the ghost button drew it (the same box, the same
  * parchment register, the sf-btn hover floor and the house focus ring), and a plain click
  * still navigates in place; a click with a modifier key, or any button but the first, is
- * left to the browser. Feedback & support opens a panel, not a page, and has no address,
- * so it stays a button.
+ * left to the browser. Feedback & support is a page too now (K1, POP-UPS 7): its address
+ * is /feedback.
  */
 const pageLinkStyle = (isMobile) => ({
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -144,7 +143,6 @@ const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey ||
 export default function LegalRibbonRow({
   isMobile = false, onNavigate, showHome = false, style,
 }) {
-  const link = linkStyle(isMobile);
   return (
     <div
       data-testid="legal-ribbon-row"
@@ -157,8 +155,8 @@ export default function LegalRibbonRow({
     >
       {/* Refunds is deliberately NOT its own link — the policy lives in the Terms
           "Refunds and cancellation" section (the /refunds URL still resolves).
-          Feedback & support OPENS the feedback panel (W2-a-REVISED) through the
-          app-wide 'sf:open-feedback' event; the old mailto: dependency is gone.
+          Feedback & support opens its page, /feedback (K1, POP-UPS 7), as the
+          other links open theirs; the old mailto: dependency is gone.
           WHICH links render is `footerLinks` above: a destination the primary nav
           already shows at this width is not drawn twice (ODQ §934.26 addendum). */}
       <nav aria-label="Footer" {...{ [FOOTER_LINKS_ATTR]: '' }} style={{
@@ -172,26 +170,14 @@ export default function LegalRibbonRow({
         {footerLinks(isMobile).map((row, i) => (
           <Fragment key={row.key}>
             {i > 0 && !isMobile && <Sep />}
-            {row.feedback ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-haspopup="dialog"
-                onClick={() => window.dispatchEvent(new CustomEvent('sf:open-feedback'))}
-                style={link}
-              >
-                {t(row.key)}
-              </Button>
-            ) : (
-              <a
-                href={viewToPath(row.view)}
-                className="sf-btn"
-                onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onNavigate(row.view); } }}
-                style={pageLinkStyle(isMobile)}
-              >
-                {t(row.key)}
-              </a>
-            )}
+            <a
+              href={viewToPath(row.view)}
+              className="sf-btn"
+              onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onNavigate(row.view); } }}
+              style={pageLinkStyle(isMobile)}
+            >
+              {t(row.key)}
+            </a>
           </Fragment>
         ))}
       </nav>
