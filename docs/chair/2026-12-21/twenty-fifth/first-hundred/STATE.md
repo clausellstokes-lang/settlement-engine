@@ -216,3 +216,5 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
   green 13/13.
 - Neighbours green: firstHundredPage, firstHundredGrammar, config/firstHundred, firstHundredWindow, wordsBuildC pins
   (268), foundersRoll, uiMiscHardening, accountPage smoke.
+- READER 1's nit, the chair's word: the closing line becomes "Members appear by their public name, never by their
+  account." ("and picture" leaves: a holder with no picture shows a letter circle); its pin with it. HELD READER 1.
