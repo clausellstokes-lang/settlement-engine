@@ -85,6 +85,20 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
   (the Rumours tab in Edit: the new draws the eye rows under the town's rumours).
 - R5: r5-sharing-private-{old,new}-desk-1280.png (the Sharing form with Private chosen and a rumour lifted; no drawn change: R5
   acts at the press).
+### L1e2 and L1f (READER 3)
+- fd16f8cf23 L1e2 HELD for READER 3: three cases in tests/ui/liftKeepsRowHides.test.jsx (the Sharing page's refused read writes
+  nothing; the closing eye's refused read writes nothing and says so; a hide this page opens stays open, with its control), each
+  red under its own plant, taken out.
+- e0b1a9b77a L1f HELD for READER 3: the five older writers read the row just before the write and keep the hides it holds that the
+  write did not open; a refused read writes nothing: useGalleryShareControls.js handleMode, handleRefreshSnapshot;
+  ShareToGallery.jsx's first export (the dialog is not live: nothing imports it); settlementRenameHelpers.js :: carryShareVeil
+  (exported for its case); settlementSliceHelpers.js :: carryShareVeilAfterRegen. tests/ui/overridesWritersKeepRowHides.test.jsx
+  NEW: red 10 of 10 on the tip before, green 10. The 63 files naming the writers: only base reds (the density walker's one and
+  the observed-shape walker's six red on the base too).
+- LIMIT (written as ordered): THE READ THEN THE WRITE IS NOT ATOMIC; a hide set between them can still be lost. The atomic cure
+  (a server function) is not ordered.
+- A FINDING FOR THE CHAIR: on a refused read the two carries write nothing to the row, so a hide carried across a rename or a
+  regeneration reaches the row only at the next share write (the store keeps the carried copy meanwhile).
 ### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
 - d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
   private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
@@ -326,6 +340,6 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE; O1, O2, O3 DONE. THE OWNER'S PICTURES DONE. NEXT: L1e2, then L1f (five writers: useGalleryShareControls handleMode and handleRefreshSnapshot,
+5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE; O1, O2, O3 DONE. THE OWNER'S PICTURES DONE; L1e2 and L1f DONE. THE LIST IS DONE. (Was: L1e2, then L1f (five writers: useGalleryShareControls handleMode and handleRefreshSnapshot,
    ShareToGallery's publish, settlementRenameHelpers:389, settlementSliceHelpers:650; read-then-write is NOT ATOMIC, a limit). (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
