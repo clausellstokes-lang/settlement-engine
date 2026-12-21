@@ -37,7 +37,6 @@ const { criminalPowersOf } = await import('../../src/domain/people/allegiance.js
 const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
 const { projectShareVeil, writeShareVeil, readShareMode } = await import('../../src/domain/display/galleryVeil.js');
 const { CRIMINAL_POWER_TUNING: T } = await import('../../src/data/criminalPowerTuning.js');
-const { DEFENCE_TUNING: W } = await import('../../src/data/defenceWeights.js');
 
 const json = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 /** The reader's page: src/lib/gallery.js :: sanitizeDossier's expression (as tests/security/ledgerLeakCriminalIncome.test.js). @param {any} data */
@@ -87,8 +86,8 @@ describe('R5: a reader\'s order score and safety word do not move with a lawful 
   it('the order score a reader is served is order after crime by the criminal houses\' own part', () => {
     for (const town of [born, backed]) {
       const own = criminalBrakesOf(town, { part: 'own' });
-      const types = (town.stress ? [town.stress].flat() : []).map((/** @type {any} */ x) => x?.type);
-      const crime = Math.min(100, types.filter((k) => k && Object.hasOwn(W.crises, k) && Object.hasOwn(W.crises[k], 'crime')).reduce((a, k) => a * W.crises[k].crime, own.crime));
+      // RE-AIMED (CRIME 5, the chair's named order in SEAT-CRIME-5 (a), step (v)): crimeIn loses the crisis factor.
+      const crime = own.crime;
       const want = Math.round(Math.round(Math.min(100, Math.max(0, own.orderBefore * (1 - (T.orderCut * crime) / 100))) * 100) / 100);
       expect(readerPage(town).defenseProfile.scores.internal).toBe(want);
     }
