@@ -30,6 +30,7 @@ const TOWN = (hidden) => ({
 const formsOf = (name) => [
   name, `The ${name}`, `the ${name}`, `THE ${name.toUpperCase()}`, name.toUpperCase(), name.toLowerCase(),
   `  ${name}  `, `  The ${name} `, name.replace(' ', '  '), name.replaceAll(' ', '_'), `The ${name.replaceAll(' ', '_')}`,
+  name.toUpperCase().replaceAll('I', '\u0130'),
 ];
 const HIDDEN = ['Quiet Hand', 'The Quiet Hand', 'quiet_hand'];
 const each = (run) => { for (const hidden of HIDDEN) for (const form of formsOf('Quiet Hand')) run(hidden, form, `${hidden} / ${JSON.stringify(form)}`); };
