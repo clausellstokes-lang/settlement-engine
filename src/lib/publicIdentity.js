@@ -179,6 +179,9 @@ export function publicIdentityOf(profile) {
   return { displayName, imageUrl, optedIn: true };
 }
 
+/** The makers listedMakerOf built, each from the listed read's served public name alone (MAKERS 1, (d); READER 1's rule). */
+const SERVED_MAKERS = new WeakSet();
+
 /**
  * A LISTED GALLERY SETTLEMENT'S MAKER (GALLERY VISITOR 1, unit (53); migration 220): the identity `publicIdentityOf` gives for the
  * one name the listed read serves (`maker_name`: the public name of a maker who opted in, else null), or null. The read serves the
@@ -193,7 +196,19 @@ export function listedMakerOf(served, address = '') {
   const name = typeof served === 'string' ? served.trim() : '';
   if (!name) return null;
   const identity = publicIdentityOf({ external_name: name, public_identity_opt_in: true, avatar_url: typeof address === 'string' ? address : '' });
-  return identity.optedIn && identity.displayName ? identity : null;
+  if (!(identity.optedIn && identity.displayName)) return null;
+  SERVED_MAKERS.add(identity);
+  return identity;
+}
+
+/**
+ * The public name a link to a person's settlements may take from a maker: only a maker listedMakerOf built from the served public
+ * name; any other identity (one built from a whole profile row may hold another name) gives '' and so no link.
+ * @param {unknown} maker
+ * @returns {string}
+ */
+export function servedMakerName(maker) {
+  return maker && typeof maker === 'object' && SERVED_MAKERS.has(maker) ? maker.displayName : '';
 }
 
 /**

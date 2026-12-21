@@ -25,7 +25,7 @@ vi.mock('../../src/components/OutputContainer.jsx', async () => {
   return { default: Stand };
 });
 
-import { listedMakerOf } from '../../src/lib/publicIdentity.js';
+import { listedMakerOf, publicIdentityOf } from '../../src/lib/publicIdentity.js';
 
 const { default: GalleryDetail } = await import('../../src/components/gallery/GalleryDetail.jsx');
 
@@ -66,5 +66,16 @@ describe('the maker\'s line on a listed settlement\'s page', () => {
     const bar = c.container.querySelector('[data-dark-bar]');
     expect(bar).toBeTruthy();
     expect(bar.querySelector('a[href^="/gallery/by/"]')).toBeNull(); // anchored: the bar is found above
+  });
+
+  // READER 1's rule (the chair, 2026-12-21): the link takes the public name alone; a maker built from a whole profile row, whose
+  // public name is empty and whose display name is shaped like a public name, opens no one's page
+  test('a maker built from a profile row with no public name: the name drawn, no link', async () => {
+    const maker = publicIdentityOf({ external_name: '', display_name: 'Ashen_Quill', public_identity_opt_in: true });
+    expect(maker.displayName).toBe('Ashen_Quill');
+    const c = await page({ ...FIXTURE, maker });
+    const line = c.container.querySelector('[data-dark-bar] .lk-db__maker');
+    expect(line.textContent).toContain('Ashen_Quill');
+    expect(line.querySelector('a')).toBeNull(); // anchored: the line is found and read above
   });
 });

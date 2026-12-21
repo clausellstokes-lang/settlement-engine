@@ -36,4 +36,12 @@ describe('the players\' link page', () => {
       cleanup();
     }
   });
+
+  // READER 1's rule: the line takes the served public name alone; a dossier with none and a display name shaped like one: no link
+  test('a dossier with no public name and a display name shaped like one: no link', async () => {
+    const PartyLinkView = (await import('../../src/components/PartyLinkView.jsx')).default;
+    const { container } = render(<PartyLinkView dossier={{ ...dossier(''), displayName: 'Ashen_Quill', maker: { displayName: 'Ashen_Quill' } }} auth={null} onReport={() => {}} reportBusy={false} />);
+    expect(screen.getByText(/^Shared with the players\. /)).toBeTruthy();
+    expect(container.querySelector('a[href^="/gallery/by/"]')).toBeNull(); // anchored: the line is found above
+  });
 });
