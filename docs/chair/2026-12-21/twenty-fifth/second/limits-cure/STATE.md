@@ -37,6 +37,8 @@ Every particular goes to the chair by message alone.
   the old slug reds the chain's two; taken out. The gathering's readers green by name (ten files). HELD for READER 1.
 - (3) LABEL 11: the chair's word: NO cure. Label 11 stays as it stands (the copy withholds more, never less): a limit kept.
 
+- READER 1 at 1b115a027: 772d2db25 STANDS and 4f7f6d7cb STANDS, each with its own plant red. The list read whole; HIDING 4 closed.
+
 ## RED AND WHY (HIDING 4)
 - negativeAssertionAnchor walker: 108 files of other programs, red on the base, unchanged.
 - tests/security/playerFilesAtRest.test.js (f), by src/domain/briefs/composers.js: known, not mine (HIDING 3's list).
