@@ -39,6 +39,19 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
   says SHARING.updateFailed (was SHARE_SETTINGS.saveFailed, untrue). The dialog (ShareToGallery.jsx, not live) draws no
   status line, so no out-of-date words. Case ADDED in tests/hooks/galleryShareClosingEye.test.jsx, red first; plant red.
   The 32 files naming the hook or the dialog: only LIFT 1's listed base reds.
+### L1e (READER 3)
+- 4edd3515a7 HELD for READER 3: before each write of the overrides on the lift's three paths (RumorsTab eye via
+  useRumorLiftPress, MakerSharing :: pickHideAll, useGalleryShareControls :: handleCurateDone) the row is read as it stands
+  (lib/saves.js :: readRowOverrides; the writer census allows saves.js and gallery.js, and gallery.js stands at its line cap)
+  and rumorLift.js :: keepRowHides keeps every explicit hide this page did not open and lifts no rumour the row no longer lifts
+  unless this page lifts it now; the save's stamp uses the same overrides. A refused read refuses the write (fail closed); no
+  row seen gives nothing to keep. NO SERVER FUNCTION NEEDED. tests/ui/liftKeepsRowHides.test.jsx NEW: red 5 of 5, green 5;
+  the plant (nothing kept) reds 4 (the refused-read case stands apart), taken out.
+- b91d5fa057 FIXTURES answer the row read, no check changed: tests/hooks/galleryShareClosingEye.test.jsx (its saves.js mock),
+  tests/components/shareToGalleryReloadSeed.test.jsx (its two supabase chains).
+- Run: the lift's 63 files: only base reds. Of the 294 files naming saves.js, red here and red on the base copy alike:
+  lifecycleRoundTrip, personRenameHeldForms, evictedSaveRenewalOrder, crisisTripleSync, handlerNotCrossed, versionDiffView,
+  saveToLibraryImportFailure; NOT YET READ ON THE BASE: tests/store/personRenameAiCopyServerBar.test.js (2 red; ten minutes).
 ### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
 - d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
   private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
@@ -280,5 +293,5 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5, E2, L1d DONE. NEXT: L1e, then dossierWordsHold alone, then the pictures, then one line with the tip. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1, S's fault, R5, E2, L1d, L1e DONE. NEXT: personRenameAiCopyServerBar on the base copy, dossierWordsHold alone, then the pictures, then one line with the tip. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
