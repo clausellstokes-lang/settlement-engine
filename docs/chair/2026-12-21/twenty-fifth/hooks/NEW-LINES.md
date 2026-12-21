@@ -252,3 +252,149 @@ NEW:
 22. A child of an important family did something that cannot be overlooked, and they are the one who saw it. [divided_loyalty]
 23. They let a small wrong stand to keep the peace, and it has grown into a custom. [corruption]
 24. Every side in a quarrel has named them as the one person it would trust to judge, which they do not take as praise. [divided_loyalty]
+
+## HOOKS, CRIMINAL (NPC_FACTION_LOYALTY.criminal): 18 today, 18 new, 36 after; fed 51 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- A child they pay to carry messages has stopped coming, and the last message never arrived.
+- An honest official they have never managed to buy has started asking about one of their fronts by name.
+- They are holding goods for someone who has stopped answering, and the goods are beginning to draw attention.
+- A rival crew has offered peace, and the offer arrived on the same day one of their people went missing.
+- Someone in their own crew has been skimming, and the sum matches exactly what a rival is now spending.
+- A family they once ruined has a son who has just come of age, and he has started asking where they sleep.
+
+NEW:
+1. A lock they have opened a dozen times had been changed, and whoever changed it left the old one on their own table. [looming_threat]
+2. Someone has been paying their informants more for silence than they pay for talk. [rivalry]
+3. They moved a thing for a client without asking what it was, and three people have since asked them what it was. [smuggling]
+4. One of their people has found a conscience, or says so, and has started giving things back. [betrayal]
+5. A mark they chose at random turned out to know their name and where the takings are kept. [looming_threat]
+6. They have been offered a pardon in exchange for one name, and the name is someone they love. [divided_loyalty]
+7. The hiding place only they knew has been emptied and swept, and a single coin left in the middle of the floor. [betrayal]
+8. An old partner is about again after years away, has made no contact, and has been seen twice near where they sleep. [old_wound]
+9. They took a small job as a favour, and the person robbed has not reported it, which frightens them more than a hue and cry. [looming_threat]
+10. Someone is doing their kind of work on their ground, better, and leaving them a share they did not ask for. [rivalry]
+11. A youngster they brought in has started keeping a tally of everything, in writing, and says it is only to learn. [forbidden_knowledge]
+12. They were paid to frighten someone who did not frighten, and who has since sent them a polite invitation. [looming_threat]
+13. A false name they retired years ago has started running up debts again. [secret_identity]
+14. The person who taught them the trade is dying and wants to confess everything, with names. [old_wound]
+15. They have been buying a certain official's silence for years, and have just learned the official was never in a position to speak. [corruption]
+16. A buyer has paid them double for a thing that is worthless, and they cannot work out what they have really sold. [smuggling]
+17. Two of their people have fallen in love, and each has separately asked to be let go. [forbidden_love]
+18. They keep a second set of friends who think them honest, and one of those friends has just been asked to look into them. [secret_identity]
+
+## HOOKS, MILITARY (NPC_FACTION_LOYALTY.military): 24 today, 24 new, 48 after; fed 43 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- They have been ordered to clear a family off land the family has worked for generations, and the order is lawful.
+- The pay chest came up short again this month, and the only other key belongs to someone they trust.
+- A local family has been feeding the people under their command for free, and now expects a favour in return.
+- One of their best people has asked to be released, and will not say what they are afraid of.
+- Tracks they were told to ignore lead from the edge of the fields to a camp nobody has reported.
+- They lost a wager to someone who now wants payment as a closed eye on one particular night.
+
+NEW:
+1. One of the people under their command salutes an officer who is not there, every morning, and the others have stopped laughing. [grief]
+2. They were promised relief at their post by a date that has passed twice, and the messages have stopped explaining. [looming_threat]
+3. A blade issued under their hand was found where a killing was done, and its mark is in their own book. [looming_threat]
+4. Someone under their command wrote home about what they saw on a certain night, and the letter has been read aloud in the wrong house. [forbidden_knowledge]
+5. They gave a password to nine people, and a tenth used it. [betrayal]
+6. An order reached them a day late, and the day mattered; the messenger insists it was handed over on time. [betrayal]
+7. They have been asked to speak well of an officer they know to be a coward, and the asking came with a promotion. [corruption]
+8. Two of their people swear they saw lights where nobody should be, and a third, who was closer, swears there was nothing. [looming_threat]
+9. They trained someone who now commands people on the other side of a quarrel, and who knows exactly how they think. [rivalry]
+10. The best of the people under their command cannot read, has hidden it for years, and has just been handed written orders. [secret_identity]
+11. They owe their life to someone they have since been told to arrest. [divided_loyalty]
+12. A family whose son died under their command sends them a gift on the same day every year, and this year sent a question instead. [grief]
+13. They have counted the people under their command three times this week and reached three different numbers. [vanished_person]
+14. Someone has been drilling young men in a field at dusk, well, and without anyone's leave. [looming_threat]
+15. They punished one of their own harshly to make an example, and have since learned the charge was false. [old_wound]
+16. A map they drew from memory for their superiors has turned up, copied, in the hands of a carter. [betrayal]
+17. Their people have started obeying their second a breath faster than they obey them. [rivalry]
+18. They were told to stand down on a night when something happened, and have never been told who gave the word. [corruption]
+19. A veteran under their command has begun to refuse one particular duty, calmly, and will take any punishment rather than explain. [old_wound]
+20. They accepted a horse as a gift from a man who has since been named in a matter they must look into. [corruption]
+21. The rations for their people are a little better than they should be, and they have decided not to ask why. [corruption]
+22. Someone has been generous to the people under their command and asks them only about the weather and the hours they keep. [outsider_suspicion]
+23. They have been offered a better command by letter, from a name they cannot find in any list. [ambition]
+24. One of their people came back from leave with money, a new scar, and a story that changes with the listener. [secret_identity]
+
+## HOOKS, MAGIC (NPC_FACTION_LOYALTY.magic): 8 today, 8 new, 16 after; fed 31 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- Something in the settlement is absorbing ambient magical energy. The readings are increasing.
+- They've been approached by someone who knows things about their research that were never made public.
+- An old colleague has sent a message asking for a meeting. The colleague was declared dead six years ago.
+- The ward on their vaults was not broken but bypassed, which only someone who knew how it was made could do.
+- They have two competing theories about what is happening to magic in this region. Both are alarming.
+- Someone has been making inquiries about their past research. Not the published work, the unpublished work.
+
+NEW:
+1. A book they lent came back with notes in the margin, in their own hand, that they do not remember writing. [forbidden_knowledge]
+2. Their assistant has started finishing their work at night, correctly, and by a method they never taught. [forbidden_knowledge]
+3. A measurement they have taken every day for years has begun to drift, and only inside their own rooms. [looming_threat]
+4. Someone has paid in advance for an answer to a question they are afraid to look into. [forbidden_knowledge]
+5. A rival has published a result they reached first and told no one about. [betrayal]
+6. They destroyed their notes on one line of inquiry, and someone they have never met has written to ask how it is going. [outsider_suspicion]
+7. An instrument they built to answer to one thing has started answering to a person instead. [secret_identity]
+8. They were asked to confirm that something is harmless, said so, and are no longer sure. [looming_threat]
+
+## HOOKS, RELIGIOUS (NPC_FACTION_LOYALTY.religious): 18 today, 18 new, 36 after; fed 27 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- The offerings have doubled this season, and they cannot find out who is giving or why.
+- A preacher from outside has been drawing their congregation away, and saying things about them that are partly true.
+- They married a couple in secret at one family's request, and the other family has just found out.
+- A child in their care claims to hear the god speak, and the child has been right three times.
+- They have stopped believing, have told no one, and still lead the prayers every week.
+- Someone has been reading the private letters kept in their care, and two of those letters were confessions.
+
+NEW:
+1. A grave in their keeping has been opened and closed again with great care, and nothing they can find is missing. [looming_threat]
+2. They gave a blessing over a venture that has since ruined three families, and the families have asked what it was worth. [faith_crisis]
+3. Someone attends every rite, stands at the back, and leaves before the end; nobody in the congregation knows the face. [outsider_suspicion]
+4. A dying person gave them a thing to pass on and a name to pass it to, and the name belongs to no one living here. [vanished_person]
+5. They have been asked to say whether a child's birth was lawful, and the true answer disinherits the child. [succession]
+6. Two elders of the congregation read the same teaching in opposite ways, and each has asked them to rebuke the other. [divided_loyalty]
+7. The alms they hand out have been turning up for sale. [corruption]
+8. They preached against a sin last month, in general terms, and four people have since come to ask how they knew. [forbidden_knowledge]
+9. A rite they have performed for years was taught to them wrongly, and they have just learned what that means for everyone it was said over. [faith_crisis]
+10. They were offered a greater charge elsewhere and refused it, and the congregation wants to know what keeps them here. [ambition]
+11. A penitent keeps confessing to something that has not happened yet. [looming_threat]
+12. The oldest book in their keeping has a page cut out, cleanly, and the cut is new. [forbidden_knowledge]
+13. They buried someone nameless with full rites, and a name, a different one each time, keeps being left on the grave. [secret_identity]
+14. A generous giver wants one thing in return for a new roof: that a certain family be turned away at the door. [corruption]
+15. They comforted a widow more warmly than was wise, and the congregation has started counting their visits. [forbidden_love]
+16. Someone has been answering the prayers left with them in writing, in a hand that is not theirs, and the answers have been good advice. [secret_identity]
+17. They are certain a recent death was not natural, and the family has asked them, kindly, to say the usual words and no more. [divided_loyalty]
+18. A rival teacher of the same faith has offered to debate them in public, and they are not sure they would win. [rivalry]
+
+## HOOKS, SMALL_SETTLEMENT (NPC_FACTION_LOYALTY.small_settlement): 18 today, 18 new, 36 after; fed 13 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- The person who settled every quarrel here has died, and two neighbours both expect to take their place.
+- A pedlar who comes every spring did not come this year, and the goods everyone ordered were paid for in advance.
+- Someone has been taking eggs and bread from doorsteps, a little at a time, and nobody has caught them.
+- An outsider has offered to buy the best field for twice what it is worth, and the owner is tempted.
+- The oldest family has started keeping its children indoors after dark, and will not say what they saw.
+- A letter came for a neighbour who has been dead for years, and the seal on it is one nobody here knows.
+
+NEW:
+1. The bell that calls people in was rung last night, and everyone was already home. [looming_threat]
+2. One house keeps a place laid at table for someone, and the family gives a different name each time they are asked. [vanished_person]
+3. Every household has been missing one small thing since the last feast, and nobody wants to be the first to accuse. [rivalry]
+4. A stone with a name cut in it was turned up in digging, and the name is that of someone still alive. [looming_threat]
+5. The two oldest neighbours have not spoken in forty years, and one has just sent the other a gift. [old_wound]
+6. Somebody has been mending things by night, a gate, a roof, a broken step, and nobody will own to it. [secret_identity]
+7. The dogs here all bark at one doorway and nowhere else. [looming_threat]
+8. A sum collected for the common need has been counted by three people, who reached three totals. [corruption]
+9. The best house has stood empty since its family left, and a light was seen in it this week. [looming_threat]
+10. Children here have a counting rhyme that names a neighbour, and the neighbour wants to know who taught it to them. [forbidden_knowledge]
+11. Everyone agrees there was a fire once, and no two people agree on which house it was. [old_wound]
+12. One household has stopped coming to gatherings, sends its share on time, and has hung its shutters with cloth. [grief]
+13. Someone has been leaving a share of everything at one door, and the people behind that door say they never asked. [hidden_debt]
+14. A marriage everyone expected has been called off, and both families are being very polite about it. [forbidden_love]
+15. The oldest tree on the boundary was felled in the night, and it stood on the line between two holdings. [rivalry]
+16. Someone has paid what one family owed to every neighbour at once, and the family is frightened rather than pleased. [hidden_debt]
+17. A grave marker has been moved a few paces, neatly, and the ground under its old place has been dug. [forbidden_knowledge]
+18. People here have begun barring their doors, which they never did, and nobody will say what started it. [looming_threat]
