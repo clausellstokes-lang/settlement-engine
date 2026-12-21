@@ -118,7 +118,7 @@ describe('each way by its own write, never the old remove path', () => {
     await waitFor(() => expect(gallery.publishSettlement).toHaveBeenCalledTimes(1));
     expect(gallery.revokeSettlementUnlisted).not.toHaveBeenCalled();
     expect(await screen.findByRole('button', { name: /^save$/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^new link$/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^make new link$/i })).toBeNull();
   });
 
   test('a server refusal of a limit reads as the page\'s own line', async () => {
@@ -178,7 +178,7 @@ describe('the five words of the chair\'s 13:45 message', () => {
   test('a failed new link reads as the page\'s own line', async () => {
     gallery.rotateSettlementUnlistedSlug.mockRejectedValueOnce(new Error('boom'));
     await mount({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
-    fireEvent.click(screen.getByRole('button', { name: /^new link$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^make new link$/i }));
     expect((await screen.findByRole('alert')).textContent).toContain('Could not make a new link. Try again.');
   });
 });

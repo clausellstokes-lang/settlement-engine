@@ -46,7 +46,7 @@ describe('the share settings, word for word', () => {
       imageDescriptionNote: 'Read aloud by screen readers.',
       copyLink: 'Copy link',
       copied: 'Copied',
-      newLink: 'New link',
+      newLink: 'Make new link',
       newLinkQuestion: 'Make a new link?',
       newLinkNote: 'The old link stops working for everyone who has it.',
       cancel: 'Cancel',

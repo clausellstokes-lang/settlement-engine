@@ -42,7 +42,7 @@ export const SHARE_SETTINGS = Object.freeze({
   /** The private link's own controls. */
   copyLink: 'Copy link',
   copied: 'Copied',
-  newLink: 'New link',
+  newLink: 'Make new link',
   /** "New link" asks first, in place (U2i): the question and the line under it; the act's press `newLink`. HELD FOR THE OWNER. */
   newLinkQuestion: 'Make a new link?',
   newLinkNote: 'The old link stops working for everyone who has it.',

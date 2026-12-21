@@ -316,14 +316,14 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
     { at: SHARING.stop, kind: 'stop', call: 'stop_sharing_settlement', question: 'Stop sharing this settlement?',
       note: 'Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Could not stop sharing. Try again.' },
     { at: SHARING.newLink, kind: 'newLink', call: 'rotate_settlement_unlisted_slug', question: 'Make a new link?',
-      note: 'The old link stops working for everyone who has it.', act: 'New link', failed: 'Could not make a new link. Try again.' },
+      note: 'The old link stops working for everyone who has it.', act: 'Make new link', failed: 'Could not make a new link. Try again.' },
   ];
 
   test('the words, built exactly and read from the share settings\' words', () => {
     expect([SHARE_SETTINGS.stopQuestion, SHARE_SETTINGS.choiceStopNote, SHARE_SETTINGS.applyStop])
       .toEqual(['Stop sharing this settlement?', 'Only you can open it until you share it again.', 'Stop sharing']);
     expect([SHARE_SETTINGS.newLinkQuestion, SHARE_SETTINGS.newLinkNote, SHARE_SETTINGS.newLink])
-      .toEqual(['Make a new link?', 'The old link stops working for everyone who has it.', 'New link']);
+      .toEqual(['Make a new link?', 'The old link stops working for everyone who has it.', 'Make new link']);
     expect(SHARE_SETTINGS.cancel).toBe('Cancel');
   });
 
