@@ -110,9 +110,9 @@ describe('DefenseTab — mobile threat-row reflow', () => {
   };
 
   function threatRow(container) {
-    // The rebuilt tab (LOOK SYSTEMS 3, the new look): a threat row is the kit's fold, its summary the row's entry (the
-    // threat label, its band and the band's rule). Grab the first one.
-    return container.querySelector('.lk-defense-at > details > summary');
+    // The rebuilt tab (LOOK SYSTEMS 3, the new look): a threat row is the kit's open form (RE-AIMED, NO FOLDS F9), its line the
+    // row's entry (the threat label, its band and the band's rule). Grab the first one.
+    return container.querySelector('.lk-defense-at > .lk-fold--open > .lk-fold__summary');
   }
 
   /** The threat label: the row's entry's name, found by its role in the row rather than by index. */
