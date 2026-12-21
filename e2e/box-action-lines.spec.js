@@ -127,12 +127,16 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
       expect(id).toBeTruthy();
       await page.goto(`/settlements/${encodeURIComponent(id)}`);
-      await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+      // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)), so with
+      // purchases closed a maker's saved page draws no action line: the bookmark is waited on, and holds none
+      if (PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+      else { await expect(page.locator('aside.lk-dr')).toBeVisible({ timeout: 30_000 }); await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act')).toHaveCount(0); }
       await layHeads(page);
       await page.mouse.move(0, 0);
-      const saved = await read('its saved page');
-      if (PURCHASES_OPEN) expect(saved.lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
-      else expect(saved.lines.map((l) => l.words), 'positive control: the saved page draws its open action (the rest hidden till purchases open)').toContain('Share');
+      // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c)); the rest are hidden till purchases open, so
+      // with purchases closed the saved page's box holds no actions to read
+      if (PURCHASES_OPEN) expect((await read('its saved page')).lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
+      else await expect(page.locator('aside.lk-dr .lk-dr__actions'), 'the saved page draws no action line while purchases are closed').toHaveCount(0);
       expect(given, 'no action\'s words are cut').toEqual([]);
       expect(faults).toEqual([]);
     });
@@ -234,7 +238,10 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await expect(page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press')).toHaveText('Saved to Library', { timeout: 10_000 });
     const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
     await page.goto(`/settlements/${encodeURIComponent(id)}`);
-    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)), so with
+    // purchases closed a maker's saved page draws no action line: the bookmark is waited on, and holds none
+    if (PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    else { await expect(page.locator('aside.lk-dr')).toBeVisible({ timeout: 30_000 }); await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act')).toHaveCount(0); }
     await layHeads(page);
     // the box held narrow by a sheet of the case's own (the part re-hands its width as the box changes size), so that the real
     // lines that carry a quiet word cannot hold it
