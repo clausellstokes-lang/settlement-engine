@@ -270,7 +270,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
     expect(line.style.color).toBe('rgb(217, 181, 102)');
-    expect(line.parentElement.textContent).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:Under development');
+    expect(line.parentElement.textContent).toBe('Unlimited saved settlements and exports. Import from the Gallery. The Realm:Under development');
     expect(line.nextSibling).toBeNull();
     expect(marks().length).toBe(2);
   });
@@ -287,7 +287,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     expect(marks()).toEqual([]);
     // With every door open the closer's Cartographer line ends plainly (the strict pass, unit A).
-    expect(screen.getByText('Unlimited saved settlements and exports. Copy from the Gallery. The Realm.')).toBeTruthy();
+    expect(screen.getByText('Unlimited saved settlements and exports. Import from the Gallery. The Realm.')).toBeTruthy();
     const cta = screen.getByRole('button', { name: new RegExp(tl('realm.cta')) });
     expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
     fireEvent.click(cta);
