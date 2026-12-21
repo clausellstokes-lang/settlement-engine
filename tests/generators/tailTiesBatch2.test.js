@@ -64,9 +64,9 @@ const NOT = [
 ];
 /** [seed, line] a true print at the base */
 const KEEP = [
-  ['r2r-city-1', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-1', 'drinks'], ['r2r-city-1', 'customer'], ['r2r-city-1', 'petition'],
-  ['r2r-city-11', 'suppliers'], ['r2r-city-7', 'shipment'] /* HOOKS 1 (2026-12-21): re-aimed from r2r-city-1, the economy list doubled */, ['r2r-city-1', 'captain'], ['r2r-city-1', 'district'], ['r2r-city-1', 'armoury'],
-  ['r2r-city-16', 'sea'], ['r2s-succession_void-hamlet-0', 'quarrel'],
+  ['r2r-city-0', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-0', 'drinks'], ['r2r-city-1', 'customer'], ['r2r-city-7', 'petition'],
+  ['r2r-city-11', 'suppliers'], ['r2r-city-7', 'shipment'] /* HOOKS 1 (2026-12-21): re-aimed from r2r-city-1, the economy list doubled */, ['r2r-city-10', 'captain'], ['r2r-city-1', 'district'], ['r2r-city-2', 'armoury'],
+  ['r2r-city-16', 'sea'], ['r2s-succession_void-hamlet-4', 'quarrel'], // HOOKS 1 (2026-12-21): the hook lists doubled; re-aimed from r2r-city-1 (traveller, drinks, petition, captain, armoury) and from r2s-succession_void-hamlet-0
 ];
 
 describe('TAIL-TIES batch 2: a hook presumes only what the town holds (T3)', () => {
