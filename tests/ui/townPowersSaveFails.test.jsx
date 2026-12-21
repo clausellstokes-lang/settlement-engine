@@ -122,16 +122,16 @@ describe('the Save of a rename when the record\'s write fails, and the press aft
     expect(names(row().settlement)).toContain('Qx Bloc');
   });
 
-  test('a write the server took though its answer was lost: the next press is not refused', async () => {
+  test('a write the server took though its answer was lost: the press is told saved, and nothing is refused', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
     seat(town, null, null);
     server.lostAnswers = 1;
     const container = draw();
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
-    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="save_failed"]')).not.toBeNull());
-    press(container);
-    await waitFor(() => expect(kinds()).toContain('record'));
+    await waitFor(() => expect(useStore.getState()[TOWN_EDIT_KEY]).toBeNull());
+    expect(pageOf(container).querySelector('[data-town-save-fault]')).toBeNull();
+    expect(kinds().filter((k) => k === 'record-failed')).toHaveLength(1);
     await settle();
     expect(pageOf(container)?.querySelector('[data-town-refusal]') ?? null).toBeNull();
     expect(names(row().settlement)).toContain('Qx Bloc');
