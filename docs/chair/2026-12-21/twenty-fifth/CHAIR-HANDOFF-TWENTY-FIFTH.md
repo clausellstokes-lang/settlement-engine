@@ -1481,3 +1481,187 @@ otherwise.
     capture anchor; CRIME's later steps that change what is served.
   - 7. FOR THE NEXT CHAIR: AB-8 point 4 and AB-9 point 8 stand. Each lane's STATE at its tip is its hand-over; the
     combined copy stays at join 27; nothing joins until the owner says the building is done.
+
+- **AB-11 THE OWNER'S ORDERS OF THE EVENING; SIXTEEN SEATS SINCE AB-10; THE MAKERS, THE FIRST HUNDRED, THE RENAMING
+  PAGE, THE HIDING, THE CRIMINAL POWER AND TWO NEW CULTURES BUILT AND READ; A SECOND PASS OVER EVERY WORD OF THE SITE
+  UNDER WAY; ONE SCRATCH MERGE OF ALL THE LANES SHOWS THE JOIN IS SMALL** (written 22:25 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-10, letter for letter, each with the chair's reading as told to the owner. A strike
+    is marked; where none is marked, none was received.
+    - (a) About 18:05 UTC: "First 100 will only show for the first six months" Read: the First Hundred shows for six
+      months from launch, by one date the owner sets at launch beside the purchases switch (`VITE_LAUNCHED_ON`); until
+      it is set the page shows as now; after it the page, its links and its account line go and the stored places
+      stay.
+    - (b) About 18:10 UTC, the owner weighed a public name with an id beside it against unique names, and asked "But
+      are there cases of duplicate same names?" and then said "Okay then that's good! Then please continue", "And
+      their prime picture/avatar as wrll", "Profile*". Read: everyone goes by the unique public name the account
+      already has; no id is shown; a press on a person's name or picture anywhere opens the Gallery with that person's
+      listed settlements alone (`/gallery/by/<name>`).
+    - (c) About 19:32 UTC: "Do it:" to the two new cultures. Read: wire them. THE WEST takes the Hausa and the Yoruba,
+      one people a town; THE EAST the highland people; the Nile, the coast and the Mande wait for their own reading of
+      sources and are shown first; a town forged with no culture chosen keeps drawing from the eleven, so no stored
+      town moves.
+    - (d) About 19:47 UTC, A STRIKE of the chair's ruling of 19:4x: "This is fine, if they chose to reply they chose
+      to show there name in that single instance:" The link on a comment's head, a reply's head and a players' link
+      page stays as built.
+    - (e) Between 19:50 and 19:52 UTC, THE IDENTITY PRINCIPLE: "For each user there's always a settlement page in
+      gallery, what they choose to show is the settlements themselves. If there are no settlements that they have
+      public. The page says there are no settlements. End of story"; "Basically anyone that makes an account can't
+      hide that they have an account. They only hide the settlement builds they make by not sharing them or keeping
+      them private."; "There's no privacy of "no one knows I have an account". Why would we do that?" Read: no switch
+      gates a name or a picture; every account has its by-name page; every listed settlement shows its maker's public
+      name and picture; the First Hundred loses its show-me switch.
+    - (f) About 20:55 UTC, on the picture of the Rumours tab: "Remember there are no collapsible in the dossier." /
+      "Also remove the hide section in the picture. Each hide button should be the eye outline." / "The dm view sees
+      the dm truth. The player view shows only the rumor not the truth. Ever" Read: the truth stands open under each
+      rumour on the maker's page alone; each rumour gets the eye outline the cards have; a player is served the
+      rumour's words and where it is heard, nothing else, pinned by a file under `tests/security`; and every other
+      fold on a settlement's page is opened.
+    - (g) About 21:07 UTC: "And of course add the quill to the rumors page as well so DMs can edit content or choose
+      from the pool and which NPCs are included. All of this should be made consistent with the other edit pages and
+      the themes. What are your thoughts?" Answered with the design (point 3 (k)).
+    - (h) About 21:30 UTC: "Criminal smuggling network revenue should just be named underground economy" Read: the
+      criminal income line reads "Underground Economy" in every town, without the red word before it or a house's
+      mark; no figure moves.
+    - (i) About 21:42 UTC, on folds: "So you still collapse the dossier in the phone version. I at least stand by that
+      there should not be any collapse on the desktop/tablet. What are your thoughts?" Read: nothing folds on a desk
+      or a tablet. MEASURED for the phone: a city's People list runs to about twenty-seven screens open and eight and
+      a half folded. RULED and shown to the owner in two pictures: that one list keeps a short entry for each person
+      that opens on a press, on a phone only; every other fold opens at every size. The owner may say "open on the
+      phone too".
+    - (j) About 21:35, 21:47 and 21:52 UTC: the owner orders another full wording pass, with a coherence and a
+      consistency pass, on all the pages, exhaustive and complete, run in many readers at once; about 21:55 and 21:57
+      UTC: About, the Roadmap, the Guide, Terms and Privacy to be refined as WHOLE TEXTS ("each paragraph, section,
+      whole text on that page from flow, readability, digestibility, coherence, cohesiveness, seamlessness"), in each
+      page's own voice and one story, and "Update the guide as well". Told: sheets of old beside new come before
+      anything is built; in Terms and Privacy no promise, limit or right changes, and they stay drafts for the owner
+      to strike. Point 7.
+  - 2. THE SEATS SINCE AB-10, each page under `seats/`: LIFT 2, FIX 3, POP-UPS 11, HIDING 3, CHAIN 3 (new lane
+    `lane/rename-chain-2026-12-21`), HUNDRED 2, MAKERS 1 (new lane `lane/makers-2026-12-21`), CRIME 5, HIDING 4,
+    CULTURES WIRE 1 (new lane `lane/cultures-wire-2026-12-21`), NAMES WIRE 2, FOLDS 1 (new lane
+    `lane/no-folds-2026-12-21`), CRIME 6, RUMOURS EDIT 1 (new lane `lane/rumours-edit-2026-12-21`), CRIME 7, LIFT 3;
+    READER 1, READER 2 and READER 3 carry on. CLOSED WITH THEIR LISTS WHOLE OR AT THEIR LINES, STATE current: BIRTHS
+    1, SERVED 2, TIES 3, POP-UPS 11, HUNDRED 2, MAKERS 1, CHAIN 3, RENAME 3, HIDING 3, HIDING 4, CRIME 4, 5 and 6,
+    NAME POOLS 2, CULTURES WIRE 1, LIFT 2, and those of AB-10 point 2.
+  - 3. WHAT IS BUILT, AND WHAT THE SECOND READERS FOUND. Every piece named here as read was read by a second reader by
+    probes and plants of its own on a scratch copy.
+    - (a) THE MAKERS (`lane/makers-2026-12-21`), whole and read: migration 231, the by-name page, every name and
+      picture a link, no switch gating either; the public name alone, never another name.
+    - (b) THE FIRST HUNDRED (`lane/first-hundred-2026-12-21`), whole and read: the roll of accounts, the six months,
+      no show-me switch; its closing line reads "Members appear by their public name, never by their account."
+    - (c) THE RENAMING PAGE (`lane/rename-cure-2026-12-21` with `lane/rename-chain-2026-12-21`), whole and read: the
+      database's third file is 228; the page writes the record first and rests on 228 for the hiding, so THE TWO LANES
+      JOIN TOGETHER and the page stays closed until the owner has applied 228.
+    - (d) THE HIDING (`lane/limits-cure-2026-12-21`), whole and read: migrations 226 and 227; each kept limit stands
+      in its STATE by its label.
+    - (e) THE CRIMINAL POWER (`lane/crime-2026-12-21`), whole and read: steps (ii) to (vii), the multiplier in place
+      of the subtraction, the old town at its first edit, the line's new name. The owner was sent the three towns, old
+      above new, at 21:27 UTC and has struck nothing.
+    - (f) THE RUMOURS AND THEIR SHARING (`lane/lift-2026-12-21`): the owner's words (f) built and read; the writers of
+      a share's settings read before they write, so a hide set elsewhere is kept. ONE CURE OWED (LIFT 3): when a
+      hidden power is renamed on a shared town, the hide goes first, under both names.
+    - (g) THE TWO NEW CULTURES (`lane/cultures-wire-2026-12-21`), wired, chosen only; the stored reference towns' 525
+      rows are byte for byte the same; the helper that walks the cultures asks for 84 new rows, red by name on that
+      lane until the one re-record at the end.
+    - (h) THE NAMES (`lane/names-wire-2026-12-21`): the lists wired; the red files put right by kind; rows that break
+      their list's own rule held out and named. Kinds (v) to (viii) and the 60 Greek kindreds in Greek form are at
+      work.
+    - (i) THE FIXES (`lane/fix-after-2026-12-21`): the phone floors; the edit corpus's first pins traced and re-aimed;
+      EIGHT FIGURES THOSE PINS HAD MASKED are tabled in its STATE and are measured once on the merged copy; the
+      register guard (two commits, held).
+    - (j) NO FOLDS (`lane/no-folds-2026-12-21`): the census of every fold; the War tab's opened; the rest by the
+      rulings of point 1 (i).
+    - (k) THE QUILL ON THE RUMOURS TAB (`lane/rumours-edit-2026-12-21`): one quill at the tab's head opens a page
+      listing every rumour as it is written; its words, another of its pool by the die, the people it names, where it
+      is heard; adding one stands in the bookmark; the truth is the maker's alone. The stored part is built; the page
+      is at work. RULED: an edited rumour keeps its eye; an added one has the same eye, closed until opened, by the
+      same rule, and its truth is never served; no migration.
+    - (l) HOOKS, TIES, LOOK, BOOT, POP-UPS, LONG PAGES, BIRTHS and POWERS SERVED stand whole at the tips of point 9.
+  - 4. MIGRATION NUMBERS: 226 and 227 (`lane/limits-cure-2026-12-21`), 228 (`lane/rename-chain-2026-12-21`), 230
+    (`lane/first-hundred-2026-12-21`), 231 (`lane/makers-2026-12-21`). 229 is free. None is applied anywhere; applying
+    is the owner's, in the order of the numbers.
+  - 5. THE NAMED CHANGES UNDER THE OWNER'S SIGNING OF 19:28:49 UTC ON 2026-12-20, since AB-10, each in a commit of its
+    own unless said.
+    - CRIME `d390197d31`, `cc59879b02`, `3ad529ce7e`, `2f7f51b56a`, `be9e236328`, `c00d373e73`, `a353b59705`,
+      `cb79243d32`, `0785bac1a9`, `fa78ce414a`, `e27674e4b0`, `3cc638e5a8`, `35bb64f2e5`, `2a82525913`, `caaf2a7d19`,
+      `4e7c7bc80e`, `7235cf8794`.
+    - LIFT `81dedf07d9`, `72ac881f15`, `3a76d68bbd`, `41cb7b66ae`, `ab590b6ddf`, `d907f99a62`, `11e54ebdd2`; NOT
+      ALONE: a fixture row inside `95d65d7649`, read exact.
+    - HIDING `62e0e6de8`, `8abb75a300`, `fa6752ca9`, `b21eef9a62`, `f7c39d1311`, `a148cc2252`, `f2cd567024`,
+      `e74acdc8b5`, `772d2db25e`.
+    - MAKERS and THE FIRST HUNDRED `6abb7aeb8d`, `2624dff37e`, `ebc8467c90`, `59406bd246`, `35807358a0`, `050a589efa`,
+      `ac8aafd609`, `69b64dc6ee`, `1865fccd98`, `e78e8f49d5`, `56d4d87f6a`, `cb5b2c377d`, `acb26751de`, `20ccc38952`;
+      the register rows `5448359b06`.
+    - THE RENAMING PAGE `02b0bcc380`, `da2bb1efed`, `a917013be0`, `5126d2d0e8`; the chain's register rows
+      `167fd71d5b`, `5b80c68cb0`.
+    - NAMES `4bb03a80a8`, `03c5e08933`, `40149ffd42`, `8ce18e1cad`, `e3c6cbbc77`, `e6ab96b2b1`, `3f09c48670`,
+      `b7143b3a`, `b2df9874`, `cc8ca7e571`, `e7b9d00cf4`, `c8a9641478`, and four cases' own time limits to come.
+    - CULTURES `50b117bb7f`, `0000f8023c`, `a67634929d`, `37abf31fb7`, `1a6b88772c`, `c1ebaaffa0` (the West),
+      `c4beb7a097`, `322b6a8fd7`, `be167878bc`, `1d665a1258`, `6ba2b469b4`, `6360e1e9b4` (the East).
+    - FIX `220d4700b4`, `e8565da0fd`, `a8a53d5ae4`, `3ae2c0072b`, `8c25b3b6db`, `dc3ec8e148`, `d51e178f8e`,
+      `01a9b3b613`, `e12c93f349`; to come: the pinned footer's page.
+    - NO FOLDS `1cf1652b54`; to come: the one change to `cardFocusReadsThePage` (its wait, and an opened card read by
+      the open form) and its other re-aims, listed in its STATE.
+    - BIRTHS and TIES: by sha in their STATE.
+  - 6. HELD FOR A SECOND READER BEFORE ANY JOIN: LIFT 3's cure (READER 3); FIX 3's register guard, two commits (READER
+    1, with one reading of the open rows); RUMOURS EDIT 1's file under `tests/security` and what a reader is served of
+    an edited or an added rumour (READER 2); NO FOLDS' change to `cardFocusReadsThePage` (READER 3). Everything else
+    named in point 3 as read, stands.
+  - 7. THE SECOND PASS OVER EVERY WORD, under way, on THE READING COPY: a scratch copy on the chair's machine, never
+    pushed, of every lane of point 9 merged onto join 27. Its inputs: 557 pictures of the site's pages and states,
+    desk and phone, and 12,045 lines read out of them and out of the source, each with an id. EVERY LINE GETS A
+    VERDICT, every page is read whole, every name for a thing is compared across the site, and a second reader who
+    wrote none of it tries every change. THE FIVE LONG PAGES are written again as whole texts from six sheets of
+    checked facts, two drafts a page, an editor, a checker, two readers of all five. NOTHING OF EITHER IS BUILT BEFORE
+    THE OWNER HAS THE SHEETS TO STRIKE. A later entry says how they ended.
+  - 8. THE JOIN LIST, FOR THE DAY THE OWNER SAYS THE BUILDING IS DONE.
+    - (a) THE READING COPY SHOWS THE JOIN IS SMALL: eighteen lanes merged in one go onto join 27 meet in three source
+      files only (`src/domain/display/publicSafe.js`, `src/domain/generation/generationForkRegistry.js`,
+      `src/generators/npcGenerator.js`) and in about fourteen test files, and the copy builds.
+      `lane/power-law-2026-12-20` is superseded and is left out. The register of forks is measured again at the real
+      join.
+    - (b) TOGETHER OR NOT AT ALL: `lane/rename-cure-2026-12-21` with `lane/rename-chain-2026-12-21`; the switch of the
+      renaming page in a commit of its own after the owner has applied 228 and a second reader has read it.
+    - (c) ONCE, AT THE END, by the signed door: the stored reference towns, the 84 new culture rows with them; the
+      eight masked figures of `editCorpusRatchet` measured once; one stale reason line of the tuning file at its
+      refreeze.
+    - (d) READ AT THE JOIN whether each is on the base: `deepCraftKillList` (two ratchets, red at the makers lane's
+      tip), `shareToGalleryReloadSeed`, `dossierWordsHold` (one of three), `personRenameAiCopyServerBar` (two),
+      `houseDescReadCensus`, `playerFilesAtRest` (f). `capturedHiddenPowerIds` and `partyLiveVersion` are cured on
+      `lane/limits-cure-2026-12-21`.
+    - (e) FOR LAUNCH, the owner's: applying 225 to 228, 230 and 231; `VITE_LAUNCHED_ON`; the purchases switch and
+      where a card is saved for automatic reload; one line offered for the Privacy page ("Your public name also has
+      its own Gallery page, listing what you share there."), built only on the owner's "add it".
+    - (f) TO FIX AFTERWARDS: the three first-paint budgets (AB-10 point 3 (f)); BIRTHS' case 4, red by name; the
+      writers of a share's settings read and then write in two steps, not one.
+  - 9. THE TIPS, read from the remote. WHOLE, no seat on them: `lane/makers-2026-12-21` at
+    `18fa5491fe60a3755600a76cba28206a41039a8a`; `lane/first-hundred-2026-12-21` at
+    `93314f384ccae1bc95f55dd90ad18414b46cffea`; `lane/rename-cure-2026-12-21` at
+    `5126d2d0e845cde28237ee661139b277f3b5ed0f`; `lane/rename-chain-2026-12-21` at
+    `e2302310d2ab56558f255f20f2e6f696c4ccd01d`; `lane/limits-cure-2026-12-21` at
+    `c486479a90a2efd397aa62a8b15a9452f7d430eb`; `lane/cultures-wire-2026-12-21` at
+    `dec836e52c2bb514bd1797afb75b4d15bb2330e5`; `lane/hooks-2026-12-21` at `11cfcd6ff1abd32df7e53e6264827d491735fea9`;
+    `lane/ties-2026-12-21` at `8cef056542cb83e6289623580f430743b1cc4530`; `lane/look-2026-12-21` at
+    `7ed9a03094f3eed134ec5d56250f360ba2bcc376`; `lane/boot-2026-12-21` at `04bcab1e6744480be731aeddb50c0e8b08df63ae`;
+    `lane/pop-ups-2026-12-20` at `90c5eb90c6c84ef75b75b8bcc644f4291879fe8a`; `lane/long-pages-2026-12-21` at
+    `a94c5925a6a4a72ef85c49d2dc6f03ec3da96c5c`; `lane/births-2026-12-21` at
+    `2bd02a18cafde697b3f8eb98273092dccdcd6365`; `lane/powers-served-2026-12-21` at
+    `997d03ad64babec13ba5b4c5d566aab1e7c7ab9a`; `lane/names-1-2026-12-20` at
+    `4db7a1606883f6b40c1c799e27d52ee955e6871d`; `lane/name-pools-2026-12-21` at
+    `2288a7dec959afecc95df300638f84738ea6ebb1`. AT WORK: `lane/lift-2026-12-21` at
+    `d56bbb23e203190260e6d1dd290fe605d2c519f4` (LIFT 3); `lane/rumours-edit-2026-12-21` at
+    `aeba4109d7ee2ae051ab7304f28d08ce91940201` (RUMOURS EDIT 1); `lane/names-wire-2026-12-21` at
+    `a24cac89867ed4bb741c546dc013745eac440439` (NAMES WIRE 2); `lane/no-folds-2026-12-21` at
+    `cdadc39fdae288e6cdbbc85c9d1a49f6217df029` (FOLDS 1); `lane/fix-after-2026-12-21` at
+    `ffb938f2101638f3bde70c8092bf51202c2d8e8f` (FIX 3); `lane/crime-2026-12-21` at
+    `9745b79867fa824d36e58b350dffa84ee03a68e8` (CRIME 7). A lane at work moves after this entry: read its tip from the
+    remote. All the code of `lane/names-1-2026-12-20` is inside the names-wire lane (its last two commits are its
+    STATE alone), and `lane/long-pages-2026-12-21` and `lane/pop-ups-2026-12-20` are inside the first-hundred and the
+    makers lanes; `lane/name-pools-2026-12-21` holds documents alone.
+  - 10. NO STOP. At about 22:24 UTC the owner lifted the one global stop of AB-7: no builder is stopped at any reading
+    of the allowance. If the allowance runs out before the owner's reset, the work pauses by itself; after the reset
+    the chair wakes every seat with one line and takes the two runs of point 7 up where they stood. Every seat goes on
+    pushing each whole step at once and keeping its STATE current.
+  - 11. FOR THE NEXT CHAIR. The owner's orders of AB-7 stand: build everything to completion, each builder on its own
+    lane; NOTHING JOINS until the owner says the building is done; point 10 replaces the stop. Read this entry, then
+    AB-10 and AB-9; each lane's STATE at its tip is its hand-over. THE COMBINED COPY STAYS at join 27
+    (`9dfdb81e176e7555b9c8b749e53b877ba3c72d84`).

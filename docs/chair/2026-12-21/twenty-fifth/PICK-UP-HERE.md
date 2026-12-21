@@ -106,3 +106,11 @@ by itself; the next chair rules on each step.
    seats closed at their context lines and were carried on by successors; the combined copy's built site was blank and
    is cured on `lane/boot-2026-12-21`; a fresh second reader passed the first held pieces. AB-9 lists what is built,
    the chair's rulings, the named changes under the owner's signing and what is held for second readers.
+
+13. (22:25 UTC on 2026-12-21, AB-11) READ AB-11 FIRST. Sixteen seats since AB-10; the makers, the First Hundred, the
+   renaming page, the hiding, the criminal power and the two new cultures are built and read; six seats are at work
+   (AB-11 point 9). THE ONE GLOBAL STOP IS LIFTED by the owner (AB-11 point 10). A second pass over every word of the
+   site, and About, the Roadmap, the Guide, Terms and Privacy written again as whole texts, run on a scratch copy of
+   all the lanes merged; nothing of either is built before the owner has the sheets to strike (AB-11 point 7). THE
+   JOIN LIST is AB-11 point 8. THE COMBINED COPY STAYS at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27);
+   nothing joins until the owner says the building is done.
