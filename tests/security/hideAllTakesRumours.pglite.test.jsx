@@ -99,10 +99,13 @@ describe('the Sharing page\'s one update, then the save and the press', () => {
     fireEvent.click(screen.getByRole('button', { name: SHARING.yes }));
     await waitFor(() => expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(true), { timeout: 60_000 });
     const writes = sent.filter((x) => x.write === 'settlements' || x.rpc === 'update_shared_page');
-    expect(writes.map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'switch'))).toEqual(['switch', 'save', 'update_shared_page']);
-    expect(writes[0].keys.filter((/** @type {string} */ k) => k !== 'gallery_updated_at')).toEqual(['gallery_member_overrides', 'gallery_share_dm']);
-    expect(rumourRows(writes[0].patch.gallery_member_overrides)).toEqual([]);
-    expect(publicProseOf(writes[1].patch.data, 'town:rumors')).toBe(null);
+    // RE-AIMED, the chair's ruling (R follows L1c's order: the save first, with the next overrides; then the switch's row; then
+    // the press): lines 102 to 105 together. Was ['switch', 'save', 'update_shared_page'], the switch read at writes[0] and the
+    // save at writes[1]; now the order below, the switch at writes[1] and the save at writes[0]. Each check's value unchanged.
+    expect(writes.map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'switch'))).toEqual(['save', 'switch', 'update_shared_page']);
+    expect(writes[1].keys.filter((/** @type {string} */ k) => k !== 'gallery_updated_at')).toEqual(['gallery_member_overrides', 'gallery_share_dm']);
+    expect(rumourRows(writes[1].patch.gallery_member_overrides)).toEqual([]);
+    expect(publicProseOf(writes[0].patch.data, 'town:rumors')).toBe(null);
   }, 120_000);
 });
 
