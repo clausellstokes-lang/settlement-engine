@@ -30,6 +30,15 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
   f90b59a0cf (b) HELD: pickHideAll, On that takes shown rumours back with no record handed, writes nothing and shows the error line
   (was: the overrides written without the save). Case ADDED (tests/ui/makerSharingRumorLift.test.jsx), red first; the plant
   (the record required for the take-back again) reds it, taken out.
+### E2
+- 3c40bc689d RumorsTab.jsx :: TownRumors draws "No rumours at present." on the maker's page only where the tab shows no
+  rumour at all (no rumour of the town, no word of a campaign's ledger). tests/components/rumorsTabNoneE2.test.jsx NEW: red
+  1 of 3, green 3. The tab's 29 files: only the base's reds.
+### L1d (READER 3)
+- 4f99781a26 HELD for READER 3: useGalleryShareControls.js :: handleCurateDone, a refused press after a good save and write
+  says SHARING.updateFailed (was SHARE_SETTINGS.saveFailed, untrue). The dialog (ShareToGallery.jsx, not live) draws no
+  status line, so no out-of-date words. Case ADDED in tests/hooks/galleryShareClosingEye.test.jsx, red first; plant red.
+  The 32 files naming the hook or the dialog: only LIFT 1's listed base reds.
 ### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
 - d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
   private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
@@ -268,5 +277,5 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5 DONE. NEXT: E2. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1, S's fault, R5, E2, L1d DONE. NEXT: L1e, then dossierWordsHold alone, then the pictures, then one line with the tip. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
