@@ -170,6 +170,16 @@ measured for double counting first); (5) reckoned in one fixed order so nothing 
 order after crime, then the safety ratio and the rungs; (6) the criminal chains count: a criminal house whose chain
 is stopped earns nothing; "count once: the criminal houses count in Crime alone" stays true. MEASURE FIRST: order,
 crime, the safety word and the rungs in every corpus town, before and after; three towns to the owner.
+THE OWNER, about 07:02 UTC, in answer to the six lines above: "Rather than subtract make it a multiplier by
+percentages of what crime power remains." AS READ AND TOLD TO THE OWNER FOR STRIKING (it corrects line (1) above:
+the crime that defence takes from order is taken by a multiplier): NO FLAT SUBTRACTION ANYWHERE BETWEEN CRIME AND
+DEFENCE. (a) Each brake on crime is a percentage of crime's strength that REMAINS (the watch by the order score,
+the faith, a broken chain of the watch), multiplied in one fixed order; a brake never takes a fixed number of
+points; some crime always remains (today's floor). (b) What remains of crime then cuts ORDER by a percentage, where
+today defence's AGAINST part takes points (`int: -round(crimEff * W.crime.int)`,
+`src/generators/defenseGenerator.js` near 418): that subtraction becomes a multiplier on the order score, read from
+the share of crime's strength that remains. (c) Nothing falls below nought; the parts' record still shows each
+crisis's share of what it added.
 The owner also asked for the design in plain words at about 06:50 UTC and got it (votes for honest powers, coins
 for crime, one scale of a hundred); no change to the design.
 
