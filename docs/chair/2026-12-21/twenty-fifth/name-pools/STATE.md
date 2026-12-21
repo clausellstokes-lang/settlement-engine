@@ -12,12 +12,12 @@ THE OWNER (about 05:55 UTC, 2026-12-21): "Expand every name pool to quadruple I 
 
 | people | file | pools in this round | reached | whole? |
 |---|---|---|---|---|
-| Arabic | arabic.md | NICKNAMES 3, FAMILIES 3, HOUSES 5, TRIBES 7, TRADES 14 | in work | no |
+| Arabic | arabic.md | NICKNAMES 3, FAMILIES 3, HOUSES 5, TRIBES 7, TRADES 14 | NICKNAMES 12, FAMILIES 12, HOUSES 14 (short: Bulliet 1972 names no other house that is not a town, dynasty, faith or lineage; al-Mikali held out as a dynasty), TRIBES 28, TRADES 56; most on one source (de Luna, Arabic Names from al-Andalus, 2008), marked | four of five whole |
 | Celtic | celtic.md | BRITTONIC fathers 3, givens 7, CRAFT_KINDREDS 5, GREAT_KINDREDS 8, EPITHETS 12, KINDREDS 15 | in work | no |
-| Steppe | steppe.md | CONSORT_CLANS 2, TRAITS 4, CLANS 20 | in work | no |
+| Steppe | steppe.md | CONSORT_CLANS 2, TRAITS 4, CLANS 20 | CONSORT_CLANS 4 (short: the other wife-giving houses are peoples), TRAITS 16 ("the Fool", "the Foul" flagged for the chair's tone check), CLANS 50 (short: Rashid al-Din's list not opened; Oghuz tribes not searched, the pool being Mongol) | one of three whole |
 | Slavic | slavic.md | SEAT_ENDINGS 3, TRADE_SONS 8, SEAT_PREFIXES 15, FOUNDER_HOUSES 20, NICKNAMES 22 | in work | no |
 | Germanic | germanic.md | DWELLINGS 8, NICKNAMES 26, TRADES 36 | in work | no |
-| Latin | latin.md | SINGLE_WOMEN 6, SINGLE_MEN 12, FORENAMES 16, THIRD_NAMES_WOMEN 50, FAMILY_NAMES 59, THIRD_NAMES 63 | in work | no |
+| Latin | latin.md | SINGLE_WOMEN 6, SINGLE_MEN 12, FORENAMES 16, THIRD_NAMES_WOMEN 50, FAMILY_NAMES 59, THIRD_NAMES 63 | SINGLE_WOMEN 24, SINGLE_MEN 48, FORENAMES 17 (closed set: Caeso alone added), THIRD_NAMES_WOMEN 100 (only feminines found written; none built from a man's name), THIRD_NAMES 252, FAMILY_NAMES 236; many on one source, marked | four of six whole |
 | Mesoamerican (Nahua block) | mesoamerican.md | BIRTH_ORDER 5, HIGH_BORN f 13, EVERYONE f 16, HIGH_BORN m 26, EVERYONE m 27 | in work | no |
 | Norse | norse.md | ORIGINS 4, BYNAMES_WOMEN 39, BYNAMES 40, WOMEN 76, MEN 77 | in work | no |
 | Greek | not begun | NEVER_ALONE f 22, m 27; KINDREDS 20 pairs | 0 | no |
@@ -168,6 +168,8 @@ Counted by a script that imports src/data/namingData.js and every export of src/
 | Steppe | nameFormPoolsSteppe.js | STEPPE_WOMEN_RESEARCHED | 46 |
 | Greek | nameFormPoolsGreek.js | GREEK_KINDREDS (pairs) | 20 |
 | Slavic | nameFormPoolsSlavic.js | SLAVIC_ENDINGS (rows of 5 forms) | 73 |
+
+THE ORDER CHANGED (the first chair, by the second chair, 06:12 UTC): THE HALVES OF A PLACE'S NAME FIRST (settlementPrefixes and settlementSuffixes of namingData.js, people by people, 30 to 120 each), THEN the women's lists, THEN family, THEN men. Every seat was turned to the place halves at about 06:17 UTC.
 
 ## RESUME PLAN (the next account's seats go on alone, one seat a people)
 
