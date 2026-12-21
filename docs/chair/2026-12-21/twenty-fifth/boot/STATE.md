@@ -88,7 +88,7 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 - e2 (vite.config.js): domain/institutions/houseState.js EXCISED from the derived eager list (it was pinned only), the house convention; the derivation no longer files data/economicData.js eager.
   - closure raw 1,363,223 -> 1,346,515; gzip 427,008 -> 422,904; Brotli 357,021 -> 354,285 (all RED). data chunk 273,090 -> 256,382.
   - turned green: vendorPdfLazy "every chains-half table stays out of the first-paint graph". smoke:boot PASS. engineChunkLazy 33/33.
-  - still red, NOT a budget, red on the base: vendorPdfLazy's goods roster wants a row for src/domain/townEdit/weightWorking.js in src/domain/goods.schema.js (R | l | chains | direct); not built (outside (e)).
+  - vendorPdfLazy's goods roster wanted a row for src/domain/townEdit/weightWorking.js: added later (see roster below).
 
 - e3 (vite.config.js): a derived engine-shared module that the TRUE first-paint source graph (main.jsx, lookups.js, kernel/**) does not reach rides a new lazy chunk `engine-shared-lazy` instead of EAGER engine-core (SOURCE_EAGER_MODULES; EAGER_MODULES and the eager data split unchanged). This is the rule the hand-kept excision lists approximate one rider at a time.
   - closure raw 1,346,515 -> 1,260,378; gzip 422,904 -> 395,292; Brotli 354,285 -> 331,471 (all RED: 84,886 / 21,293 / 17,477 over). engine-core 351,839 -> 265,707. engine chunk 961,991 -> 962,011.
@@ -101,6 +101,8 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 - s1i (STOP 1 (i), the chair's ruling of 14:44 UTC): new leaf src/domain/supply/listNameGoods.js holds TRAILING_MARKS and goodsOfListName letter for letter; supplyLaws.js re-exports both (every importer unchanged); listEntryGoods.js reads the leaf, so supplyLaws.js, supplyAccount.js and data/supplyRecipes.js leave first paint.
   - closure raw 1,260,378 -> 1,227,065; gzip 395,292 -> 389,113; Brotli 331,471 -> 326,402 (all RED: 51,573 / 15,114 / 12,408 over). data chunk 256,382 -> 223,069.
   - smoke:boot PASS. Green by name: supplyLaws, supplyPrintedNames, listEntryGoodsKeyed, believedMarketsTr3, priceListNames, importsReadKeyed, tradeLinks, supplyTablesLazy, engineChunkLazy. vendorPdfLazy: the same 5 cases red as at e3 (its goods-roster case stops at the missing weightWorking.js row, so the rows after it are not read by it).
+
+- roster (the chair's item of 14:56 UTC, from FIX 1): AT THIS TIP data/economicData.js reaches first paint by NO road (vendorPdfLazy "every chains-half table stays out of the first-paint graph" green since e2; houseState.js excised and pinned to town-weight). weightWorking.js DID need its row: added to the roster in src/domain/goods.schema.js, "R | l | chains | direct | src/domain/townEdit/weightWorking.js" (a row added, none taken out). vendorPdfLazy's goods-roster case now green whole (missing, stale and wrong all empty), so the limit noted at s1i is closed. vendorPdfLazy: 4 red (engine size; raw, gzip, Brotli). tests/joins/goods.test.js and undercityStrataExistence.test.js green.
 
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
