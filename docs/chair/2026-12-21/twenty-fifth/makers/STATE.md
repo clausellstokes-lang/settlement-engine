@@ -5,12 +5,9 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done: (b), (a), (c), (d1) to (d4), (d2b), (d1b), the re-aim, (T), (f); (P) 59765da086 + re-aims 2624dff37e and
-   ebc8467c90 (HELD: READER 3 the 231 change, READER 1). NEXT (Q): on lane/first-hundred-2026-12-21 (at 0559666813 or a
-   later STATE-only commit, else stop and send both shas): the roll shows every active holder with a public name, name and
-   picture, no show-me switch; 230's roll read loses the shown condition; the Account page's switch leaves; 230's shown
-   column and setter leave if nothing else reads them (measure first); staff take no place; banned or removed holders stay
-   unshown and keep their place; re-aims as in (P); HELD READER 3 and READER 1. One line to the chair after.
+0. Done and pushed: (b), (a), (c), (d), (T), (f), (P), (Q) (on lane/first-hundred-2026-12-21, its STATE), (R) 4f8d95c5db
+   and its re-aims (HELD READER 1). The chair's last word on (Q): the closing line becomes "Members appear by their
+   public name, never by their account." on lane/first-hundred, its pin with it, HELD READER 1. Then stand by.
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
@@ -86,6 +83,10 @@ cut (checked 18:22 UTC). `npm ci` done.
   files reading these: 819 pass, four pinned the old gate (re-aimed below, the chair's named change). CLIENT CENSUS: no
   Gallery, shared or listed surface gates on the switch in the browser (the reads decide; listedMakerOf is fed the served
   name); publicIdentityOf's own gate is read by no visitor surface; nothing changed there, no client pin re-aimed.
+- (R) 4f8d95c5db: publicIdentityOf reads the public name alone (trimmed; no switch, no display-name fallback); a blank
+  public name is a blank identity; PublicAvatar refuses only no identity or a blank one. SELF VIEWS: the Account page and
+  the menu build their own identity by hand and never call the resolver, so no person's view of themselves changes (old
+  and new the same). Red at the tip before (R), not mine: tests/design/deepCraftKillList.test.js (2 ratchets).
 - (T): the removed row keeps no name (normalizeGalleryCommentRow) and its head draws words; red 1/5, green 5/5; plant
   reds. HELD for READER 1.
 - (c) THE BUDGET (tests/build/vendorPdfLazy.test.js, VERIFY_DIST=1 after a fresh build; red on base 10/59 both times):
@@ -146,6 +147,11 @@ cut (checked 18:22 UTC). `npm ci` done.
   no count in 224's read; new: the count of the listed settlements, nought when not shown).
 
 ## SIGNED BY THE SEAT / RE-AIMED TESTS
+- (R), THE CHAIR'S NAMED CHANGE: tests/lib/publicIdentity.test.js (cb5b2c377d): switch off, column absent, any value
+  now yield the pair (were blank); "display_name is used only when external_name is absent" now: display_name never used,
+  a row with no public name blank. tests/components/publicAvatar.test.jsx (acb26751de): switch off and column absent now
+  draw the picture (were nothing); a case added, a blank public name draws nothing. tests/ui/galleryMakerLineLink.test.jsx
+  (20ccc38952, my own): a row with no public name draws no maker's line (was the name drawn unlinked).
 - THE CHAIR'S NAMED CHANGE (the owner's word of 2026-12-21): tests/security/galleryMakerIdentity.pglite.test.js (2624dff37e):
   "no name for a maker who has not opted in" (null) now the public name; the picture case's last arm (null) now the
   maker's own picture. tests/security/galleryByMakerName.pglite.test.js (ebc8467c90): case (2) (no settlement) now its
