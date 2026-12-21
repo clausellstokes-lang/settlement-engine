@@ -4,6 +4,9 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 `lane/long-pages-2026-12-21`, checked 16:31 UTC 2026-12-21). Order: SEAT-HUNDRED-1 on the record branch.
 
 ## BUILT (by sha)
+- (c) the switch: `src/components/account/FirstHundredToggle.jsx` (new, the FounderCreditToggle form, dormant-safe),
+  mounted after FounderCreditToggle in `src/components/account/AccountProfileSection.jsx`; `tests/ui/firstHundredToggle.test.jsx`
+  (new, 5 cases: red on base (no component), green 5/5). HELD (consent words). Sha in RESUME PLAN line 3.
 - (e) the page from the server's roll: `src/components/founders/FirstHundredPage.jsx`, `src/lib/firstHundredRoll.js`
   (new; the page's lazy read), `src/config/firstHundred.js` (the hand list gone; helpers and cap kept),
   `tests/components/firstHundredPage.test.jsx` (new, 7 cases: red 7/7 on base, green 7/7), the 2811 pin. HELD (sign-in
@@ -27,6 +30,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 ## RED AND WHY
 - Red on base, not mine, unchanged by (e): `tests/components/phoneChromeFloor.census.test.js` 2 of 9 (identical output
   on base and lane); `tests/build/vendorPdfLazy.test.js` 5 of 59 without dist verification, 3 budget cases with it.
+- `phoneChromeFloor.census`: after (c) its tree count reads 605 where the base read 604 (one more file, the same
+  failure, its floor 613); otherwise identical to base.
 - Red by (e), owed as the (f) re-aims (their own commit): `tests/design/firstHundredGrammar.test.jsx` 2 of 10 (it mocks
   the hand list), `tests/config/firstHundred.test.js` 1 of 5 (it pins the hand list empty).
 - Red on base before any change: `profileColumnGrants.pglite` 6/6 green, `hostedDefaultGrants.pglite` 53/53 green.
@@ -53,6 +58,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 - On a failed read the closing line keeps its first sentence and drops "Places remaining: N.": old none / new so.
 - The image stands where the "Since" figure stood, at the right of the row (the roll form's second column), at the
   standard rung's own size (128 px): old name and year / new name and image.
+- The switch learns that the caller holds a place from the read's `holder` and its value from the caller's own
+  profile column (as FounderCreditToggle reads its own): old none / new so.
 - The roll's rows no longer carry a note or a year (the server serves neither): old Honoree note/since / new gone.
 
 ## SIGNED BY THE SEAT
@@ -64,8 +71,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 
 ## RESUME PLAN
 1. (d) pushed `9b9a9d9a73`: migration 228 + security file, HELD; STOP on the two registry cases until the chair names the rows.
-2. (e) pushed (the commit after `9b9a9d9a73`), HELD.
-3. Next (c): `FirstHundredToggle.jsx` beside `FounderCreditToggle` in `AccountProfileSection.jsx`.
-4. Then (f) re-aims of `tests/config/firstHundred.test.js` and others, a commit of their own.
+2. (e) pushed `41c445c008`, HELD.
+3. (c) pushed (the commit after `41c445c008`), HELD.
+4. Next (f) re-aims of `tests/config/firstHundred.test.js` and others, a commit of their own.
 5. Then (g) pictures at 390 px, OLD beside NEW.
 6. If the chair names the registry rows: one commit, `tests/security/functionGrantClasses.js` + `profileColumnGrants`.

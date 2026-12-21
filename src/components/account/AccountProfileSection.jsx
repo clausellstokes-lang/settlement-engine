@@ -19,6 +19,7 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import FounderBadge from '../primitives/FounderBadge.jsx';
 import FounderCreditToggle from './FounderCreditToggle.jsx';
+import FirstHundredToggle from './FirstHundredToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
@@ -166,6 +167,9 @@ export default function AccountProfileSection({
         {/* Founder-only: opt in to the public credits roll (170). Self-gates +
             hides itself when the migration is undeployed. */}
         <FounderCreditToggle />
+        {/* First Hundred holders only: be shown on /first-hundred (228). Self-gates + hides itself when the migration is
+            undeployed, as the toggle above. */}
+        <FirstHundredToggle />
         {/* Chair-holders only: the founder's own line on their plate in the
             Founders' Hall. Same self-gating discipline as the toggle above — it
             EXISTS only for an account that holds a chair (the presence law), and
