@@ -77,11 +77,67 @@ message, in order; then one line to the chair.
   the military row writes "Military" in place of the declared label (its table `data/factionLabelSiblings.js` untouched,
   for a town born before). The (b) cases and the two POWER LAW 5 cases green by name (22 of 22).
 
-## RED AND WHY
-- the tests the births move: unit (d), not yet run on the tip.
+- (d) RE-AIMS, a commit a kind: `bae7ab54` kind N (41 files), `c0cb8214` kind S (14 files); listed below.
 
-## TESTS RE-AIMED (file, old, new, cause)
-(none yet)
+## RED AND WHY
+- (d) THE SAME 269 FILES ON THE TIP `72d66997` (13:34 to 14:04 UTC): 3,765 cases, 211 red; 156 NEW beside the base in 70
+  files (each by name in `TIP-NEW-RED-72d66997.txt` beside this file); none of the base's reds went green. Being read
+  one by one: a name pin (N), a sentence pin (S), a re-deal of the same seed (D), a reader or writer not taught (R).
+- AFTER THE RE-AIMS, still red and NOT re-aimed (each to be read by the chair; the seat changes none of them):
+  - D, THE RE-DEAL (the same seed deals other people, ties, quarrels and hooks: draws keyed on the power's name; POWER
+    LAW 5 measured it): `bar6PowersCards` (the seat's high rival: the quarrel is now moderate); `conflictRulingIssue`
+    (the hook); `faultsWatch` 8 NEGATIVE (the judge's tie); `seatHolderLines` u6t-city-4, u6t-town-22, u6p-village-3 (6),
+    u6p-village-18 (a W line redrawn); `namesInSentences.walker` CN2 (two people named alike); `locksEngine` (npcs[18]);
+    `handlerNotCrossed` (the handler re-dealt; the case's point holds by another person); `conflictRelationsTwin` x2;
+    `generationForkCensus` A6 (external hash callers 54 to 56; the registry in src pins 54 too);
+    `powersReadTheRosterP31` town-30, metropolis-15; `powerProseNameInSentences` fractured-metropolis-0;
+    `mintedFaceUnderworld`; `seatNamedAsItSits`; `patronageStyledTitle`; `bar3PowersLines` C51168.
+    PROPOSED SMALLEST ANSWER: each a figure moved by the owner's ordered rule, re-aimed by the chair's word to the
+    tip's value in a commit of its own, or re-anchored on another seed; the seat holds them until told.
+  - O, A WITNESS OF THE OLD LABEL IS NO LONGER BORN ("Military/Guard" and its twin, a multi-word base name): `tailCrisisK26`
+    (4 seeds), `factionLabelSiblings` (d), `factionLabelClose` (d), `powerRenameWritesOnce`, `powerProseNameInSentences`
+    (6), `powerRenameNeighbourCopy` (a), `powerRenameGuardCarried` (5, and one knock-on), `powerRenameGuardKeys` (2),
+    `powerRenameBornTokens` dp-town-2, `placeNotTierGuilds` (2: its helper keeps only names with "guild").
+    PROPOSED SMALLEST ANSWER: re-point each to a stored town that keeps the old label (the label stays readable for a town
+    born before), or for `placeNotTierGuilds` read the name through `bornNameOf`; the chair's word.
+  - O, A SCAN READS A SIMPLER NAME AS A COMMON WORD: `powerTextFinalRoster` (273, every one a substring of a longer name or
+    a plain word: "Military Council", "Religion & Civic", "Mages' guild", "Merchants from distant regions"; no true miss
+    found); `namesInSentences.walker` CN1 (37: "Military-grade work", the Merchants' own desc). PROPOSED: the scans match a
+    power's name only as a whole name; the chair's word.
+  - R, A READER NOT TAUGHT (found by the re-aim reading): `institutionLinkTabs` - a power named "Merchants" or "Artisans"
+    no longer links its house on the Power tab (`domain/display/institutionProfile.js :: resolveInstitutionByName` matches
+    the name word for word; "Merchant Guilds" found "Merchant guilds (15-40)"). PROPOSED SMALLEST CURE: retry with
+    `bornNameOf(name)` where the name finds nothing. NOT BUILT (not in the order); the chair's word.
+  - Found in source, no red case: `generators/power/rulerKin.js:65` lists the old noble names and not the new.
+- WORDS THE NEW NAMES PRINT (not the seat's to change; told to the chair before, AB-6 point 3): "the Religion tells
+  people", "the Religion controls", "more weight lies with Religion." / "with Military.", "Merchants gains", "Nobility is
+  already at odds", "The Nobility still has its titles", "if it gives way, Military loses most"; a born "Military" is read
+  as the twin that presumes no guard, so "the Guard" prints nowhere for a town born now, a watch or none.
+- CHECKS THE DATA LEFT EMPTY (not edited, named): `tailCrisisBatch3` the row's gone words "Military/Guard loses most";
+  `powerVerbAgreement` the /Guilds considers/ negative; `powerProseNameInSentences` the twin anchor now `includes('Military')`,
+  which other names also hold.
+
+## TESTS RE-AIMED (file, old, new, cause: the births of `72d66997`, the owner's order of the simpler names)
+- kind N, `bae7ab54`, each a power's old base name to the simpler name of the same power: catalogGuildTag,
+  foundingWorldBones, journalPrintsTheTabsLeaf ("| Military/Guard |" to "| Military |"), claimsReadInHallForm,
+  factionDescSiblings (3), powerDescClaimLabel, riverPortPowerNarrative (2), powerProseNameInSentences (the KEEP twin,
+  "Military Party" to "Military"), religionLegitimacyFactionKey (2), roleHandOver127 (3), tailCrisisBatch7, tailCrisisBatch8
+  (16), seatLawSavedTown (2), houseCrisisPeople (2; the minted id "npc_power_landed_gentry" to "npc_power_gentry", the
+  slug of the name), arcaneAdvisoryNotOnHolder (3), faultsWatch 3, nobleLineNamesTheSeat, nobleFaces, claimRungReadsRoster,
+  sovereignNoCrown, powerEconomyFreshness 875 (the keys; every value the same), seatHolderLines U6 (1), (9) and the finds
+  of (2), (6), bar6PowersCards (3), standingAgainstFigure, standingSaysSeated, voicePlan V-9 (10), (14), voicesRulesHeld,
+  crisisPage, powerRenameBornTokens (the own-name token), seatTable (4), (d), seatChainHolder (11; TAKER; one synthetic
+  crown town keeps "Merchant Guilds" as a literal), census5cMilitiaReword, castMembersBeforeBase (2; counts the same),
+  castPowers (the same towns, renamed), claimRungsCommanding, tailDisplayCivicBatch2 (the true chips; the cured chips'
+  row town-16 was red on the base and stays red), powerRenameAiCopySecondTarget, powerRenameNeighbourCopy (b),
+  powerRenameGuardCarried (the exact kinds; (6)'s find), powerRenameGuardKeys (2) 80-char, (5).
+- kind S, `c0cb8214`, each a pinned sentence to the same line's new text: tailDisplayCivic3V1 (8), bar3People2Rows,
+  conflictRulingIssue (the desc), tailPowers3Labels (2), relationLinesSayTheRecord (3), bar2ServicesRows SV4 (r2r-city-1
+  pins "Military Military City Council", the Backs line's text, since the council's own name holds "Military"),
+  powersReadTheRosterP31 (3 S, 3 N), standingReadsTheRivalItRead (3 N, the KEEP's sentence), tailExportsPdfBatch1 (2),
+  tailCrisisBatch4 (6), bar2PeoplePowers hamlet-128, tailCrisisBatch3, powerVerbAgreement (2), townBacksProjection (3).
+- Re-aim reading done by three helper agents of this seat, each on its own files, each file run again alone; every
+  diff read by the seat before commit.
 
 ## FOR STRIKING
 (none yet)
@@ -95,8 +151,6 @@ message, in order; then one line to the chair.
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
 2. Next unit is the first of (b) to (f) not listed under BUILT.
-4. (d): run the 269 files of the base run on the tip (list: the files of `BASE-RED.txt` plus every test file that names an
-   old base name or `rulingStructure`); a red new beside BASE-RED.txt is re-aimed to the SAME power's simpler name, a
-   commit per kind of re-aim, listed below; a red not traced to the births: one line to the chair.
+4. (d) is done but for the reds named under RED AND WHY (D, O, R): held for the chair's word.
 5. (e): the dossier search names a base power by both its born name and its counterpart; cases old town and new town.
 6. (f): `src/components/townPages/powersPageOpen.js` stays false; a line to the chair that the list is done.
