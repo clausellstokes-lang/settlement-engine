@@ -11,7 +11,8 @@
 - ROWS.md parts 2 and 3 (the Nile, proposed to leave: 0 men, 4 women; the coast: none): `5f2d7f1d4e`.
 - `7ac354d3e7`: OWNER-PART.md, first form.
 - The second chair's rulings 1, 2, 3, 5 applied; the search passes (coast, highland, Nile) laid out; OWNER-PART.md again: `39fea5a77d`.
-- The chair's rulings of 04:57 UTC (saints leave; NOT DATED class) and the second pass (highland, coast, Nile); OWNER-PART.md with both classes apart: the commit that carries this line.
+- The chair's rulings of 04:57 UTC (saints leave; NOT DATED class) and the second pass (highland, coast, Nile); OWNER-PART.md with both classes apart: `5781dc82bf`.
+- The ruling of 05:01 UTC (Kapopi leaves; the rest stands) and the close: the commit that carries this line.
 
 ## RED AND WHY
 
@@ -25,6 +26,12 @@
 - Any search showing of 33 highland men and 1 woman held FROM KNOWLEDGE (Basalota Mikael and Absadi now admitted).
 - A second source for 29 of the 31 place halves; for every house counterpart.
 
+- NO PAGE WAS FETCHED this sitting (none attempted; the 2026-12-14 sittings found fetches refused): every row stands on search summaries alone.
+- THE WORKS THAT WOULD MOST FILL THE LISTS, if opened:
+  - highland: the Hamburg manuscripts project's persons' index read by person; Taddesse Tamrat, Church and State in Ethiopia 1270 to 1527, its index of persons; the land charters and chronicles in their editions (Conti Rossini; Perruchon; Kropp).
+  - Nile: the Warsaw Database of Medieval Nubian Texts, its name index filtered by sex; Ochala, Nubica onomastica miscellanea I to V; Browne, Old Nubian Texts from Qasr Ibrim and the Old Nubian Dictionary.
+  - coast: Baumanova and Tramutoli, Swahili toponymy of past towns (2022); Tolmacheva's edition of the Pate Chronicle; a scholar's study of Swahili personal names (Buberwa, Kiswahili personal names selection).
+
 ## NOT BUILT
 
 - none.
@@ -34,7 +41,7 @@
 - The regents Eleni, Romna Warq and Maryam Sena read as "a queen who reigned" (ruling 3): left.
 - House counterparts in English words of 2026-12-14 ("Royal camp", "Market ground") replaced by the people's words "Katama", "Gebeya"; the rest print the plain name.
 - The open dictionary's "surname from Amharic" read as the father's given name (Tesfaye, Kebede, Bekele, Alemu, Desta).
-- Jumaane and Mwajuma stand though built on a borrowed day word; Juma and Khamisi leave.
+- Jumaane and Mwajuma stand though built on a borrowed day word; Juma and Khamisi leave (ruled to stand, 05:01 UTC).
 
 - The research's counts (highland 58 men, 31 women) beside the rows' (11, 21): old beside new in ROWS.md, THE COUNTS.
 
@@ -45,7 +52,7 @@
 ## RESUME PLAN
 
 1. Read the start file named above whole, then COMMON-TWENTY-FIFTH.md on `lane/chair-2026-11-08`, then this file.
-2. All rulings applied and both passes made; open: the chair's ruling of each people (recommended: highland stands unwired, Nile and coast leave).
+2. CLOSED at the second chair's word (05:01 UTC): all rulings applied; the peoples' fate is the owner's, through the chair.
 3. A row stands on two search-shown sources; R1 is the 2026-12-14 recorded search. Doubts are held, not counted.
 4. Doubts go to the second chair by message, five lines at most each.
 5. Push by `git push origin HEAD:refs/heads/lane/cultures-east-2026-12-21`, the hook's end read through a file.

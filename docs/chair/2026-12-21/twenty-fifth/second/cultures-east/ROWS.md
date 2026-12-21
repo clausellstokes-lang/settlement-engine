@@ -20,7 +20,7 @@ sent to the second chair by message for ruling.
 | people | men | women | family or lineage | place halves (first, second) | house counterparts | titles | doubts held |
 |---|---|---|---|---|---|---|---|
 | the highland kingdom's people | 13 dated, 6 NOT DATED | 12 dated (11 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 2, 1 | 2 | 3 | none |
-| the Nile kingdoms' people | 0 | 4 dated | none owed: the father's name | 0, 0 | 0 | 0 | 1 woman |
+| the Nile kingdoms' people | 0 | 4 dated | none owed: the father's name | 0, 0 | 0 | 0 | none |
 | the coast's towns | 3 NOT DATED (2 shared with the women) | 4 NOT DATED | none owed: the father's name | 0, 2 | 0 | 0 | none |
 
 AGAINST THE BAR (70 a sex) AND THE FLOOR (53 men, 30 women) OF THE 2026-12-14 SITTINGS: every list is short. Against the
@@ -224,8 +224,8 @@ The titles "Eparch" and "Domestikos" are Greek, not Old Nubian, and leave with t
 - ORDINARY NAMES: one more woman, "Aroumi", on one source (a study of women in finance in Christian Nubia): not admitted.
 - PLACE HALVES: the studies of Nubian toponymy say few Old Nubian place names have plausible meanings: none shown.
 - THE SECOND PASS (the chair's ruling of 04:57 UTC): a study drawn from Ruffini's work names "Kapopi, whose name means
-  'pearl' in Old Nubian": HELD AS A DOUBT, a second source for R1's woman "Kapopa" in another spelling, its bearer's
-  sex not shown. No dictionary of Old Nubian given names was reached. THE PASS RAN DRY at 0 men and 4 women.
+  'pearl' in Old Nubian": LEFT (the second chair's ruling of 05:01 UTC): another spelling of R1's "Kapopa", its
+  bearer's sex not shown. No dictionary of Old Nubian given names was reached. THE PASS RAN DRY at 0 men and 4 women.
 
 ## LEFT OUT, THE NILE PEOPLE
 
