@@ -1,7 +1,7 @@
 # BOOT lane STATE (lane/boot-2026-12-21)
 
 Seat: BOOT 1. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
-Written 13:12 UTC 2026-12-21.
+Written 13:44 UTC 2026-12-21.
 
 ## ORDER (the seating message, point 3)
 - (a) reproduce on the base: build, smoke:boot, the cycle read whole.
@@ -10,7 +10,7 @@ Written 13:12 UTC 2026-12-21.
 - (d) a guard red while any chunk cycle stands or any built page throws at boot; red on base, green after; name what runs it.
 
 ## (a) REPRODUCED ON THE BASE (9dfdb81e)
-- npm ci: exit 0. npm run build: exit 0 (built in 57s; 151 prerendered documents).
+- npm ci: exit 0. npm run build: exit 0 (57s; 151 prerendered documents).
 - npm run smoke:boot: exit 1, 633 chunks, 163/633 initialised, 4 problems:
   - STAGE 1: a CYCLE of 12 chunks:
     - coherence-lazy -> engine-core, fortune-merits, data-lazy
@@ -27,38 +27,84 @@ Written 13:12 UTC 2026-12-21.
     - town-weight -> engine-core, engine
   - STAGE 3: the app shell does not mount: "Cannot access 'Kc' before initialization", origin coherence-lazy.
   - STAGE 2: the same throw in coherence-lazy; 469 chunks inherit it.
-  - STAGE 2: blotLate chunk: "addEventListener is not defined" (1 chunk). NOT part of the cycle; see RED ON THE BASE.
+  - STAGE 2: blotLate chunk: "addEventListener is not defined" (1 chunk); a gap of the harness, see (d).
 - THE CLOSING EDGES, read from the module graph (a scratch build config, not committed):
-  - engine-core -> town-weight: src/domain/institutions/houseState.js imports src/domain/townEdit/weightWorking.js and src/domain/townEdit/townWeight.js.
-  - town-weight -> engine: src/domain/townEdit/weightWorking.js imports src/generators/economy/localSupplyEvidence.js (one edge, the only one).
-  - engine -> engine-core: many. So engine-core -> town-weight -> engine -> engine-core is the ring; every other chunk of the 12 hangs on it.
+  - engine-core -> town-weight: src/domain/institutions/houseState.js imports src/domain/townEdit/weightWorking.js and townWeight.js (POWER LAW 1, 0b8f7b1d). houseState rode EAGER engine-core by the derivation (a generator imports it).
+  - town-weight -> engine: src/domain/townEdit/weightWorking.js imports src/generators/economy/localSupplyEvidence.js (bd667604, before join 23); the only such edge.
+  - engine -> town-weight (generators/weightPass.js) and engine -> engine-core: many.
+  - So engine-core -> town-weight -> engine -> engine-core is the ring, and engine-core being eager pulled the whole engine into first paint.
 
-## (b) FIRST RED COMBINED COPY
-- pending.
+## (b) THE TABLE: first-parent commits of lane/fifth-join-2026-12-13, join 23 to join 27, each built and booted
+| sha | join | build | smoke:boot | cycle | initialised | shell mounts | blotLate throw |
+|---|---|---|---|---|---|---|---|
+| 3eefbb0b | 23 | 0 | 1 | 2 (engine, town-weight) | 632/633 | yes | yes |
+| 08c9b4ee | 23 | 0 | 1 | 2 | 632/633 | yes | yes |
+| ff5f629e | 23 (not a merge) | 0 | 1 | 2 | 632/633 | yes | yes |
+| 87744f37 | 24 | 0 | 1 | 2 | 632/633 | yes | yes |
+| fdf46b15 | 24 | 0 | 1 | 2 | 632/633 | yes | yes |
+| 642ad7de | 24 | 0 | 1 | 2 | 632/633 | yes | yes |
+| ec449e66 | 24 | 0 | 1 | 2 | 632/633 | yes | yes |
+| f2792d20 | 24 (not a merge) | 0 | 1 | 2 | 632/633 | yes | yes |
+| cb7d6f8b | 25 | 0 | 1 | 2 | 633/634 | yes | yes |
+| 73330ca2 | 25 | 0 | 1 | 2 | 633/634 | yes | yes |
+| 2b3afd0f | 26 | 0 | 1 | 2 | 633/634 | yes | yes |
+| 35e9048c | 26 | 0 | 1 | 2 | 633/634 | yes | yes |
+| 9c2ae9b7 | 26 | 0 | 1 | 2 | 633/634 | yes | yes |
+| 8511621d | 26 | 0 | 1 | 2 | 632/633 | yes | yes |
+| f154fae8 | 26 | 0 | 1 | 2 | 632/633 | yes | yes |
+| 9bee5aa3 | 26 | 0 | 1 | 2 | 632/633 | yes | yes |
+| b20888c2 | 27 (the powers and the economy) | 0 | 1 | 12 | 163/633 | NO | yes |
+| 9dfdb81e | 27 (the base) | 0 | 1 | 12 | 163/633 | NO | yes |
+- FIRST BLANK COPY: b20888c2 (join 27, the powers and the economy), which brought houseState.js's reads of the rule of weight.
+- smoke:boot was ALREADY RED at join 23 (the 2-chunk cycle engine <-> town-weight, and the blotLate harness gap), with the shell mounting. Earlier joins NOT measured (outside the order).
 
-## (c) CURE
-- pending.
+## (c) THE CURE (vite.config.js, two pins in the chunk lists; no source module changed)
+- src/generators/economy/localSupplyEvidence.js -> `town-weight` (with its one reader, weightWorking.js): ends town-weight -> engine.
+- src/domain/institutions/houseState.js -> `town-weight` (with the rule it reads): ends engine-core -> town-weight. Its readers (generators/economy/incomeShares.js in engine; townEdit/backsFeed.js) are lazy.
+- Measured, the first pin alone: the 12-ring falls to a 2-cycle engine-core <-> town-weight and the shell mounts; both pins: no cycle.
+- After: smoke:boot stage 1 10215 edges, no cycle; stage 3 shell mounted (18995 B under #root); stage 2 633/633 initialised; PASS.
+- FIGURES, old (base 9dfdb81e) beside new (the cure), by tests/build/vendorPdfLazy.test.js and tests/build/firstPaintNonJs.test.js:
+  - first-paint static closure raw: 4,914,007 -> 3,840,526 (budget 1,175,492; RED both).
+  - first-paint gzip: 1,442,827 -> 1,085,828 (budget 373,999; RED both).
+  - first-paint Brotli: 1,173,136 -> 880,364 (budget 313,994; RED both).
+  - closure chunks: 27 -> 12; engine, town-weight and the FIX-B2 chunks leave first paint.
+  - engine chunk size: 962,258 -> 961,986 (ceiling 909,928; RED both).
+  - dist/index.html: 9,731 -> 8,542 (budget 8,600; RED -> green).
+  - render-blocking CSS: 22,963 -> 22,963 (budget 19,800; RED both).
+- WHAT STILL HOLDS FIRST PAINT HIGH (not a cycle; not built, see NOT BUILT): the entry chunk statically imports coherence-lazy (store/settlementSlice.js -> domain/userEditLines.js; domain/spatial/index.js and spatialDigest.js -> spatialCost.js, seaLanes.js, waterBodies.js), and data-lazy (2,124,719 B) with it.
 
-## (d) GUARD
-- pending. Known: smoke:boot is run by neither hook (pre-push on lane/* runs typecheck:ratchet, typecheck:domain:strict, lint; npm run check does not run it). tests/build/bootSmoke.test.js runs only under VERIFY_DIST=1 (CI).
+## (d) THE GUARD
+- tests/build/bootSmoke.test.js runs scripts/boot-smoke.mjs against dist/ (stage 1 no chunk cycle, stage 2 every chunk initialises, stage 3 the shell mounts). It is THE guard.
+- RED on the base dist (exit 1, 1 failed: the 12-cycle, the shell, 469 chunks); GREEN on the cure (exit 0, 9 passed, 2 skipped).
+- WHAT RUNS IT: npm run check -> verify:dist (every tests/build file, VERIFY_DIST=1). The pre-push hook runs npm run check for every push that is not all lane/* refs, and CI's check job runs it. The pre-push hook on a lane/* push does NOT run it (typecheck:ratchet, typecheck:domain:strict, lint only). So: the hook (non-lane pushes) and a named test; no test added.
+- THE HARNESS GAP CURED (scripts/boot-smoke.mjs): jsdom's window inherits addEventListener, removeEventListener and dispatchEvent, so the harness never put them on the global scope a browser gives; lib/blotReach.js calls addEventListener at its top level and the blotLate chunk "threw" in the harness only. Defined them bound to the window, as the file's own header asks ("fix the environment instead"). The new harness on the BASE dist still fails: the 12-cycle, the shell, 164/633 initialised (proved).
 
-## RED ON THE BASE (before any change)
-- smoke:boot (above).
+## RED ON THE BASE (before any change), the tests run
+- smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
+- tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
+- tests/build/engineChunkLazy.test.js: 5 failed. After: 2 failed (fortune-law and fortune-merits outside the entry closure), both also red on the base.
+- tests/build/firstPaintNonJs.test.js: 2 failed. After: 1 failed (render-blocking CSS), also red on the base.
+- the other build and architecture tests that read vite.config.js or the harness: being compared base beside cure (see RESUME PLAN 3).
 
 ## BUILT, BY SHA
-- none yet.
+- 4d1cd25e: this STATE, (a).
+- (c) and (d): the commit that carries this line.
 
 ## NOT FOUND
 ## NOT BUILT
+- The entry chunk's static reach into coherence-lazy and data-lazy (first paint still 3,840,526 raw against 1,175,492): not a cycle, outside the order.
+- The engine chunk's size ceiling, the render-blocking CSS budget, the fortune chunks' first-paint rows: red on the base, outside the order.
+- houseState.js is pinned but NOT excised from the derived eager list (ENGINE_SHARED_DOMAIN_EXCISIONS), the house convention; the pin alone ends the cycle.
 ## FOR STRIKING
+- scripts/boot-smoke.mjs: old, the harness's global scope lacked the window's EventTarget methods; new, they are defined bound to the window.
 ## SIGNED BY THE SEAT
+- none.
 ## TESTS RE-AIMED
 - none.
 
 ## RESUME PLAN
-1. git fetch origin lane/boot-2026-12-21; check it out; npm ci.
-2. Read this file; do the first unit marked pending in order (b), (c), (d).
-3. (b): for each first-parent merge of lane/fifth-join-2026-12-13 from join 23 (3eefbb0b) to join 27 (9dfdb81e): a detached worktree, node_modules linked, npm run build, npm run smoke:boot; log exit and first problem.
-4. (c): candidate cure: add src/generators/economy/localSupplyEvidence.js to the town-weight rule of vite.config.js (ends the town-weight -> engine edge); rebuild, smoke:boot, byte ratchet, first-paint budgets.
-5. Push by git push origin HEAD:refs/heads/lane/boot-2026-12-21; read the hook's end from a file.
-6. When (a) to (d) are done: one line to the chair with the tip.
+1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
+2. (a), (b), (c), (d) are built; only the base-beside-cure comparison of the remaining build tests may be open.
+3. Those tests: tests/architecture/engineCoreLazyEdge, factHomesLazy; tests/build/campaignRuntimeLazy, ciGateHardening, cultureProfilesLazy, customContentCharsetLazy, engineAbsentWhenRemote, envoyPersistenceHydrationLazy, generationWorkerLazy, iconChunkSplit, livingContentSeamLazy, personRenameLazy, previewPersonaAbsent, sourcemapAbsence, supplyTablesLazy, townEditSessionLazy, voicesLinesChunk; each with VERIFY_DIST=1 on a base build (9dfdb81e) and on the tip; a cure-only red is a defect of this lane.
+4. Push by git push origin HEAD:refs/heads/lane/boot-2026-12-21; read the hook's end from a file.
+5. Then one line to the chair (session_01FbPLbfh7dQQL1Kuspv9seL) that the list is done, with the tip.

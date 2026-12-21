@@ -1393,6 +1393,15 @@ export default defineConfig({
           // @enforced-by tests/build/engineChunkLazy.test.js (KINDS-1 K1).
           if (id.includes('/src/domain/trouble/troubleLaw.js')) return 'trouble-law';
           if (/\/src\/domain\/townEdit\/(townWeight|weightIncomeLines|weightSizes|weightWorking)\.js$/.test(id)) return 'town-weight'; // TOWN WEIGHT 2: the rule of weight, its own lazy chunk
+          // BOOT 1 (2026-12-21): weightWorking.js imports this 39-line leaf; under the blanket /src/generators/ rule it rode
+          // `engine`, giving town-weight -> engine against engine -> town-weight (and, through engine-core -> town-weight,
+          // the 12-chunk ring that blanked every built page). It rides with its reader; its one import is engine-core.
+          // @guarded-by tests/build/bootSmoke.test.js (stage 1: no chunk cycle).
+          if (id.includes('/src/generators/economy/localSupplyEvidence.js')) return 'town-weight';
+          // BOOT 1: houseState.js (POWER LAW 1) reads townWeight.js and weightWorking.js; by the derivation it rode EAGER
+          // engine-core, so engine-core -> town-weight met town-weight -> engine-core. Its readers (incomeShares in `engine`,
+          // townEdit/backsFeed.js) are lazy; it rides with the rule it reads.
+          if (id.includes('/src/domain/institutions/houseState.js')) return 'town-weight';
 
           // ── Engine-core (generator-shared domain vocabulary) ──────
           // This derived grouping prevents Rollup from folding shared domain

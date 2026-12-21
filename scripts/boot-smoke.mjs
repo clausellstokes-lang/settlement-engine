@@ -227,6 +227,11 @@ async function installBrowserEnvironment(html, url) {
     'sessionStorage', 'getComputedStyle', 'matchMedia',
     'requestAnimationFrame', 'cancelAnimationFrame',
   ]) define(key, win[key]);
+  // A browser's global scope IS the window, so a bare `addEventListener(...)` reaches the window's EventTarget
+  // methods. jsdom's window INHERITS them (EventTarget.prototype), so the own-property copy above never sees them;
+  // without this a module that listens on the window at its top level (lib/blotReach.js, from the blots' late
+  // chunk) threw "addEventListener is not defined" here and nowhere in a browser (BOOT 1, 2026-12-21).
+  for (const key of ['addEventListener', 'removeEventListener', 'dispatchEvent']) define(key, win[key].bind(win));
 
   define('self', globalThis);
   define('global', globalThis);
