@@ -56,7 +56,11 @@ deepCraftKillList (2), bar4PeopleKinds (5), governmentNameClassifiers127 (1), na
 tailTies2Batch1 (3), proseComposed.walker (1), proseWiringCensus.walker (9), townCartographyCalibration (2),
 presumptionClasses.walker (2), dossierSearchWords (1), councilSeatsOfTheKind (2), npcCardAllegianceHandler
 (1), tailCrisisBatch2 (1); and UNDER tests/security, `ledgerLeakCriminalIncome.test.js` (1: "at rest the reader's page serves
-no row the hidden guild labels", a pinned count list), RED ON THE BASE TOO, same values, NAMED TO THE CHAIR. `addPerson`
+no row the hidden guild labels", a pinned count list), RED ON THE BASE TOO, same values, NAMED TO THE CHAIR. THE CHAIR'S READ-ONLY CHECK (15:38 UTC), run on 3343668d:
+on r2-8279 the 2 withheld houses are the thieves' guild and the whisper market; the reader's rows are the born rows less the
+one row they label, and their shares [31, 19, 12, 11, 10, 9, 8] equal the town's rows reckoned without that row through the
+page's own sharer (`withPrintedFigures`); no withheld house's name or row is served. DRIFT, SETTLED AT THE JOIN, NOT
+RE-AIMED ON THIS LANE (the lane forks before join 27, which re-aimed both lists). `addPerson`
 (PB blank) timed out at 20 s in the sweep under load; GREEN run alone on the tip (11 of 11). `editCorpusRatchet` (about
 15 minutes a run): RED ON THE TIP (edfe8a0b), ON 697fd8dc AND ON a293684f12 (the lane's base before any block, NAMES 4's
 seating base), the same 4 cases and values on all three (A3, A4, A7, A8: E8 10 for 9; 692, 353, 2785 for 695, 275, 2179; 329
