@@ -1,4 +1,4 @@
-# CRIME 5: STATE (lane/crime-2026-12-21; CRIME 4 closed at 90de0830e6, the chair's ruled base; CRIME 5 seated 2026-12-21 by seats/SEAT-CRIME-5.txt; CRIME 5 CLOSED AT ITS CONTEXT LINE after (a), (b), (c); (d) open)
+# CRIME 6: STATE (lane/crime-2026-12-21; CRIME 5 closed at a898fb5545 after (a), (b), (c); CRIME 6 seated 2026-12-21 by seats/SEAT-CRIME-6.txt for (d); (d) DONE 21:22 UTC)
 
 ## BUILT, BY SHA
 - UNIT 1, THE MEASURE: measure.mjs and MEASURE.md, eee7bb18. Headline sent to the chair.
@@ -46,6 +46,39 @@
 - CRIME 5, THE EQUILIBRIUM SPECIMENS, THE CHAIR'S YES: criminalSwayReadsHall gains r2r-city-74 (equilibrium, "Nobody at the head of the Merchant Guild Council"), the first r2r town (thorp to city, 200 each) meeting every line (caaf2a7d); publicProseVeilInvariance gains soak1k-33, the lowest soak town at equilibrium (4e7c7bc8). Probe: equilibrium seen in r2r thorp 0, hamlet 3, village 2, town 3, city 5 (first fit city-74), metropolis 19 (first fit metropolis-147); soak1k 1 (33).
 - CRIME 5, STEP (vii) = SEAT (c): 71f71de8. src/domain/townEdit/crimeRule.js (crimeRuleAt, crimeRuleLines, WORKING_KINDS: add/remove of an institution, a crisis, an export, an import); door.js lays it on the record a working kind returns, before the step's end (whose re-lay starts clean where a share moved, so a maker's push is fed again after it); weightPass.js :: layDefenceAndRungs, moved whole. tests/domain/townEdit/crimeOldTownMoves.test.js (4) over tests/fixtures/crimeOldTown.probe-city-0.json (probe-city-0 as Join 27 stored it): 1 red on f7af6f96 (after a house add: order 60, Thieves' Guild 5, adversarial; the rule: 65, 4, none), 4 of 4 after, R1 held. Named run (56 files naming the door, applyTownChange, backsFeed, weightPass, stepEnd): red only powerKindNameReads (7 on f7af6f96; crimeRule.js added one, cured by pairing by place) and townBacksProjection (red on f7af6f96 by the same two lines, green at Join 27: re-aimed below).
 
+## (d) THE THREE TOWNS, OLD ABOVE NEW (CRIME 6, 21:22 UTC 2026-12-21)
+- OLD: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (Join 27). NEW: this lane at a898fb554597d8a3a1cbecda402ff51891d172a6 (no src changed since). package.json and package-lock.json equal on both sides (node_modules linked).
+- Each town made by generateSettlementPipeline on its own side, seeds and configs of tests/generators/criminalDefence.test.js :: THREE. Both sides draw the same town (same name, population, houses).
+- Pictures (390 wide, old above new): crime/pictures/pl-occupied-town-13.png, crime/pictures/pl-politically_fractured-city-0.png, crime/pictures/c24-city-0.png.
+- Cuts: Qaryatzamin, the powers list. Bregko, the Power page's head (the capture label), the powers list, the hall line. Skaldtun, the powers list, the income table, the shadow line. Two runs of the picture script give the same bytes.
+
+| Qaryatzamin (pl-occupied-town-13) | old | new |
+|---|---|---|
+| order score (stored) | 20 | 25 |
+| shadow figure (stored, not printed) | 7 | 8 |
+| safety ratio (stored) | 0.9 | 0.5 |
+| powers that moved | Government 18, Craft Guilds 13 | Government 19, Craft Guilds 12 |
+
+| Bregko (pl-politically_fractured-city-0) | old | new |
+|---|---|---|
+| criminal power's share | Thieves' Guild 7 | Thieves' Guild 4 |
+| order score (stored) | 55 | 60 |
+| rung | adversarial (printed CRIMINAL: ADVERSARIAL) | none (label gone) |
+| the hall line | Fighting the criminals | The seat is not in criminal hands |
+| powers that moved | Noble 14, Military 13, Religious 12 | 15, 14, 13 |
+
+| Skaldtun (c24-city-0) | old | new |
+|---|---|---|
+| criminal power's share | Thieves' Guild 7 | Thieves' Guild 13 |
+| order score (stored) | 55 | 52 |
+| shadow figure (printed) | 33% | 28% |
+| criminal income line | 47 | 28 |
+| other income lines | 16, 8, 8, 7, 6, 4, 2, 2 | 21, 11, 11, 10, 8, 5, 4, 2 |
+| safety ratio (stored) | 0.7 | 0.9 |
+
+- DID NOT MOVE, as the pictures' pages print them: the order score's printed band (Internal Security: Weak, Adequate, Adequate); the safety word (Controlled, Strained, Desperate); Qaryatzamin has no criminal power, no criminal income line and no printed shadow line on either side; Bregko has no criminal income line and no printed shadow line on either side (stored shadow 8 both); Skaldtun's rung (equilibrium both).
+- SEEN, OUTSIDE THE NAMED FIGURES, NOT PICTURED: Qaryatzamin's Defence page loses "Criminal structure: Diffuse criminal presence" and its lone-thieves line; the yield line moves (Qaryatzamin three quarters -> two thirds; Skaldtun a third -> half); Skaldtun's economic flows 13 active / 23 disrupted -> 14 / 22; "THE BOOSTS" lines differ on two towns (Qaryatzamin gains one, Skaldtun loses Orm Ingvarsson's).
+
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
 - R2, THE MAKER'S CRIME DIAL KEEPS ITS FORCE (pri.criminal): where no working criminal house stands, crime's strength is S x the dial's reading through the new brakes, never below the floor of 2. S is ONE named constant: "none" 0, "as today" 0.55, the chair's setting "a little" 0.25.
@@ -88,6 +121,8 @@
 - The powers' STATE adds, of a reader's page, that no line a reader sees moves with a lawful house's share to the criminal power; AB-5 says only that players are shown nothing new. Its line (1) (crime taken from order) is corrected by AB-5 (g): a multiplier.
 
 ## FOR STRIKING (old beside new, one line each; every number is in measure.mjs, PROTO)
+- (d), CRIME 6: the picture script hides, besides the phone's bottom bar, the dev server's own feature-flag button (DEV only, not in a built site), which sat over the cuts. Old: shown; new: hidden.
+- (d), CRIME 6: the page's Math.random seeded alike on both sides so the cuts lay out the same twice (as e2e's prepare does).
 - The dial: none today; recommended 1 (par at the first point). The criminal power first in 0 of 1,818 towns at 0.5, 0.75 and 1 (4 today).
 - The opening: the shadow figure read from crime after its crisis multiplier, plus lifts; new: read before any crisis multiplier, plus the lifts (one table).
 - The take: held at the shadow figure; new: the opening times the pool of the working criminal houses, never above it.
@@ -169,8 +204,10 @@
 - (B) in full: before building, find every line a maker or reader sees that names a crisis's effect on crime or order; each reads the figure the reading applies, or goes here as a stop with a proposed answer. After building, measure-v.mjs again: 0 doubled; before and after in MEASURE.md. Re-aims named under the owner's orders of about 06:59 and 07:02 UTC. Red first, a plant, HELD for READER 2. One line to the chair when (A)'s owed plant and (B) are pushed.
 
 ## RESUME PLAN
-00. CRIME 5: (a) WHOLE (cc59879b; c55e10c7 and six re-aims; measure 296 -> 0; READER 2's follow-ups 0785bac1, fa78ce41). (b) WHOLE (the envelope, two rung pins, proseWiringCensus's re-picks, the two equilibrium specimens). (c) = (vii) BUILT 71f71de8 (its named run: RED AND WHY). NEXT: (d) THE THREE TOWNS, OLD BESIDE NEW, at 390 wide: OLD on lane/fifth-join-2026-12-13 at 9dfdb81e (Join 27), NEW on this lane's tip; the occupied town (pl-occupied-town-13), the fractured city (pl-politically_fractured-city-0), the besieged city (c24-city-0); the Powers tab, the Economy page's criminal line and shadow figure, the order score and safety word; cut to what changed, old above new, one picture a town, the phone's bottom bar hidden; pictures committed on this lane under crime/; the sha of each side here; the three paths and one line a town to the chair. Then the one-line word that the list is done.
-000. (d)'s HARNESS, FOUND NOT BUILT: the app has no seed in its address; the e2e specs load a town through localStorage 'dnd_settlement_saves' (a save row { id, name, settlement, ... }) after e2e's `prepare(page, { who: 'paid', seed: ['save'] }, ...)` (see e2e/phone-reads-pages.spec.js :: open), then page.goto('/settlements/<id>'); the dev server exposes window.__store (main.jsx). Per side: a dev server from that side's tree (the scratchpad copy of 9dfdb81e with node_modules linked, and this lane's tip), the town made by generateSettlementPipeline on that side (seeds and configs as tests/generators/criminalDefence.test.js :: THREE), written into the save row, the page opened at 390 x 844, the bottom bar hidden by a style injected in the picture script only, each section cut by its own locator; old above new composed into one picture a town (a scratch script, never committed). A scratch Playwright config of your own: /opt/pw-browsers/chromium, traces off.
+00. CRIME 6: (d) DONE, the three pictures under crime/pictures/ and section (d) above. THE LIST IS DONE (a, b, c, d). Nothing open on this lane but the chair's join and its rulings.
+000. To make (d) again: git archive 9dfdb81e into a scratch dir, node_modules linked; a vite dev server on each tree (--mode e2e, two ports); each town made by generateSettlementPipeline per side and written as the save row into localStorage dnd_settlement_saves with the mock auth; /settlements/proof-save-1 at 390 x 844; Systems > Power / Economics; cut by text anchors; old above new composed in a page. Scripts are scratch, never committed.
+00-5. CRIME 5: (a) WHOLE (cc59879b; c55e10c7 and six re-aims; measure 296 -> 0; READER 2's follow-ups 0785bac1, fa78ce41). (b) WHOLE (the envelope, two rung pins, proseWiringCensus's re-picks, the two equilibrium specimens). (c) = (vii) BUILT 71f71de8 (its named run: RED AND WHY). NEXT: (d) THE THREE TOWNS, OLD BESIDE NEW, at 390 wide: OLD on lane/fifth-join-2026-12-13 at 9dfdb81e (Join 27), NEW on this lane's tip; the occupied town (pl-occupied-town-13), the fractured city (pl-politically_fractured-city-0), the besieged city (c24-city-0); the Powers tab, the Economy page's criminal line and shadow figure, the order score and safety word; cut to what changed, old above new, one picture a town, the phone's bottom bar hidden; pictures committed on this lane under crime/; the sha of each side here; the three paths and one line a town to the chair. Then the one-line word that the list is done.
+000-5. (d)'s HARNESS, FOUND NOT BUILT: the app has no seed in its address; the e2e specs load a town through localStorage 'dnd_settlement_saves' (a save row { id, name, settlement, ... }) after e2e's `prepare(page, { who: 'paid', seed: ['save'] }, ...)` (see e2e/phone-reads-pages.spec.js :: open), then page.goto('/settlements/<id>'); the dev server exposes window.__store (main.jsx). Per side: a dev server from that side's tree (the scratchpad copy of 9dfdb81e with node_modules linked, and this lane's tip), the town made by generateSettlementPipeline on that side (seeds and configs as tests/generators/criminalDefence.test.js :: THREE), written into the save row, the page opened at 390 x 844, the bottom bar hidden by a style injected in the picture script only, each section cut by its own locator; old above new composed into one picture a town (a scratch script, never committed). A scratch Playwright config of your own: /opt/pw-browsers/chromium, traces off.
 0. CRIME 4 closed at its context line, tip after b4e71b7e. DONE: (ii) 2 and its re-aims; the probe; (iv) c; (v)'s measure; (vi); the chair's (A). Base copies for reading reds: git archive <sha> into the scratchpad, node_modules linked; reds of the base are listed in RED AND WHY.
 0a. NEXT, THE CHAIR'S (B) = step (v), as ruled (THE CHAIR'S RULINGS TO CRIME 4): src/generators/priorityHelpers.js: criminalEffective = max(2, clamp(criminalPreStress)) (crimeStressMult leaves); src/generators/defenseGenerator.js: the crimeRows product and the crime line's crisis shares leave the crime part (W.crises[k].crime stays as data); grep every reader of the crime column and of criminalEffective: each reads the applied figure, else STOP for that line, one line to the chair. Red first (a case over the crisis corpus: defence's crime part equals the reading's cut with no crisis factor; criminalEffective equals criminalPreStress clamped). Re-run measure-v.mjs 14: want DOUBLE 0 of 1,218, both figures here. Re-aims under the owner's words of 06:59 and 07:02 UTC, each kind a commit (magicCountOnce's new check, tests/generators/criminalDefence.test.js and tests/security/criminalOrderOwnPart.test.js's crimeIn lose the crisis factor: a security case changing is the chair's named order here). HELD for READER 2: one line to the chair when pushed.
 0b. Then SEAT (b)(2): measured after (vi) at c431660f, STILL RED: publicProseVeilInvariance soak1k-3, criminalSwayReadsHall r2r-town-31, captureBirthScale (floor 300), proseWiringCensus 12 (base 10). Measure them again after (B); re-aim each still red to the new measured value of the same line, never below it, a commit each, both figures here. Then (vii) an old town at its first edit (src/domain/townEdit/backsFeed.js is the precedent). Then the three towns old beside new for the owner (the chair's word).
