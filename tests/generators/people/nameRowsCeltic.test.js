@@ -7,6 +7,8 @@
  * given names from pools of its own, what the record holds out staying out; and every name reads back through the one reader of a
  * name's parts, its family as `familyNameOf` reads it, and a father's or a byname's later mention its given name whole.
  */
+// RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20 and words of 05:54 UTC on 2026-12-21): the daughter's "Ní" is written "Ni";
+// the mark "the Younger" is "Og" on a Gael and "Fychan" on a Welsh-named man. Every assertion kept.
 import { describe, expect, it } from 'vitest';
 import * as maker from '../../../src/generators/people/nameMaker.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
@@ -29,16 +31,16 @@ describe('the Celtic-inspired row: the guarantee', () => {
       const words = w.name.split(' ');
       expect(words.some((x) => /^(O'|Mac)\p{Lu}/u.test(x))).toBe(false);
       expect(words).not.toContain('mac'); expect(words).not.toContain('ap');
-      expect(m.name.split(' ').some((x) => /^(Ní|ingen|ferch)$|^Nic\p{Lu}/u.test(x))).toBe(false);
-      if (['kindred', 'lordsKin', 'tradeInherited'].includes(String(w.form))) { expect(w.name).toMatch(/ (Ní \p{Lu}|Nic\p{Lu})/u); seen.add(`${w.form}`); }
+      expect(m.name.split(' ').some((x) => /^(Ni|ingen|ferch)$|^Nic\p{Lu}/u.test(x))).toBe(false);
+      if (['kindred', 'lordsKin', 'tradeInherited'].includes(String(w.form))) { expect(w.name).toMatch(/ (Ni \p{Lu}|Nic\p{Lu})/u); seen.add(`${w.form}`); }
       if (w.form === 'father') { expect(w.name).toMatch(/ (ingen|ferch) /); seen.add(w.name.includes(' ferch ') ? 'ferch' : 'ingen'); }
     }
     expect([...seen].sort()).toEqual(['ferch', 'ingen', 'kindred', 'lordsKin', 'tradeInherited']);
     for (let i = 0; i < 200; i += 1) {
       const queen = make({ id: `q${i}`, value: value(i), gender: 'female', houseKey: 'Royal seat', title: 'the monarch', seat: "O'Brien", noblePower: 'Royal Authority' });
       const king = make({ id: `k${i}`, value: value(i), houseKey: 'Royal seat', title: 'the monarch', seat: 'MacCarthy', noblePower: 'Royal Authority' });
-      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(queen.name).given)) expect(queen.name).toMatch(/^\S+( \S+)? Ní Brien$/);
-      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(king.name).given)) expect(king.name).toMatch(/^\S+( \S+)? MacCarthy( the Younger)?$/);
+      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(queen.name).given)) expect(queen.name).toMatch(/^\S+( \S+)? Ni Brien$/);
+      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(king.name).given)) expect(king.name).toMatch(/^\S+( \S+)? MacCarthy( Og)?$/);
     }
   });
 
@@ -63,7 +65,7 @@ describe('the Celtic-inspired row: the guarantee', () => {
     let high = 0; let highGreat = 0;
     for (let i = 0; i < 6000; i += 1) {
       const noble = make({ id: `n${i}`, value: value(i), houseKey: 'Noble governor', title: 'the governor', seat: "O'Neill", noblePower: 'Noble Governorship' });
-      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(noble.name).given)) expect(noble.name).toMatch(/ O'Neill( the Younger)?$/);
+      if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(readNameParts(noble.name).given)) expect(noble.name).toMatch(/ O'Neill( Og)?$/);
       for (const title of ['the miller', 'the guild master', 'the potter']) {
         const lord = make({ id: `c${i}${title}`, value: value(i), title, lordSeat: 'MacCarthy', tier: 'village' });
         const g = great(lord.name);
@@ -102,8 +104,8 @@ describe('the Celtic-inspired row: the guarantee', () => {
         if (!NAME_FORM_ROWS.celtic.pools.brittonic.givens.includes(given)) continue;
         welsh += 1;
         expect(['father', 'nickname', 'tradeOwn', 'alone']).toContain(form);
-        if (form === 'father') expect(name).toMatch(/^\S+ (ap|ferch) (Owain|Gwalchmai|Gwrtheyrn)( the Younger)?$/);
-        expect(name).not.toMatch(/O'|Mac|Ní |Nic| mac | ingen /);
+        if (form === 'father') expect(name).toMatch(/^\S+ (ap|ferch) (Owain|Gwalchmai|Gwrtheyrn)( Fychan)?$/);
+        expect(name).not.toMatch(/O'|Mac|Ni |Nic| mac | ingen /);
       }
     }
     expect(welsh).toBeGreaterThan(200);

@@ -6,7 +6,8 @@
  * THE GIVEN NAMES ARE THE ROW'S OWN: the culture's naming lists' entries that the peoples' count (`PEOPLES.tsv`) marks as a Celtic
  * people's own (no mark of another age, another culture, a faith or invention), less the goddesses and the woman of the sídh that
  * the research names (`names-research/gaels.md`), with the Gaels the second reading let stand (`names-check/FOR-THE-BUILDER.md`).
- * ONE SPELLING A NAME AND ONE CONVENTION: the Gaels' names in the early medieval standard forms with accents, the research's own
+ * ONE SPELLING A NAME AND ONE CONVENTION: the Gaels' names in the early medieval standard forms, IN ENGLISH LETTERS (NAMES 4, the
+ * owner's words of 05:54 UTC on 2026-12-21: no accent is printed), the research's own
  * convention, each a list's entry in its early form (old beside new in the lane's STATE); a name whose early form this seat does
  * not know stands as the list spells it. The maker re-picks every given name from these pools by its keyed hash (the reading the
  * Norse-inspired row's builder signed, N-128 point 2 (c)). The Welsh and the Breton names stand apart (`CELTIC_BRITTONIC`): a
@@ -14,25 +15,25 @@
  */
 
 /** THE GAELS' MEN'S GIVEN NAMES: the list's own, in the convention, then the Gaels of the second reading (N-126 point 2 (c)). */
-const GAELIC_MEN = Object.freeze(['Cáel', 'Declán', 'Finn', 'Máel Coluim', 'Niall', 'Pátraic', 'Ruaidrí', 'Tadc', 'Áedán', 'Brian',
-  'Domnall', 'Eógan', 'Fergus', 'Ímar', 'Lorcán', 'Rían', 'Tormod', 'Uilleam', 'Alastair', 'Ciarán', 'Diarmait', 'Garbán', 'Illann',
-  'Máel Sechnaill', 'Noísiu', 'Oisín', 'Rónán', 'Ultán', 'Óengus', 'Bairre', 'Donnchad', 'Eochaid', 'Fiachra', 'Irial', 'Cillíne',
-  'Lóegaire', 'Máel Muire', 'Niamhan', 'Odrán', 'Peadar', 'Ragallach', 'Scandlán', 'Tigernach', 'Amairgin', 'Báethgalach', 'Coirpre',
-  'Daig', 'Eanán', 'Flann', 'Gilla Críst', 'Muirchertach', 'Nechtan', 'Pól', 'Senchán', 'Toirdelbach', 'Ualgarg',
-  'Áed', 'Cathal', 'Conchobar', 'Cormac', 'Murchad', 'Tuathal', 'Feidlimid', 'Flaithbertach', 'Conall', 'Cináed', 'Mac Bethad',
-  'Lulach', 'Crínán', 'Muiredach', 'Colmán', 'Cellach']);
+const GAELIC_MEN = Object.freeze(['Cael', 'Declan', 'Finn', 'Mael Coluim', 'Niall', 'Patraic', 'Ruaidri', 'Tadc', 'Aedan', 'Brian',
+  'Domnall', 'Eogan', 'Fergus', 'Imar', 'Lorcan', 'Rian', 'Tormod', 'Uilleam', 'Fergal', 'Ciaran', 'Diarmait', 'Garban', 'Illann',
+  'Mael Sechnaill', 'Noisiu', 'Oisin', 'Ronan', 'Ultan', 'Oengus', 'Bairre', 'Donnchad', 'Eochaid', 'Fiachra', 'Irial', 'Cilline',
+  'Loegaire', 'Mael Muire', 'Niamhan', 'Odran', 'Amalgaid', 'Ragallach', 'Scandlan', 'Tigernach', 'Amairgin', 'Baethgalach', 'Coirpre',
+  'Daig', 'Eanan', 'Flann', 'Gilla Crist', 'Muirchertach', 'Nechtan', 'Congalach', 'Senchan', 'Toirdelbach', 'Ualgarg',
+  'Aed', 'Cathal', 'Conchobar', 'Cormac', 'Murchad', 'Tuathal', 'Feidlimid', 'Flaithbertach', 'Conall', 'Cinaed', 'Mac Bethad',
+  'Lulach', 'Crinan', 'Muiredach', 'Colman', 'Cellach']);
 
 /**
  * THE GAELS' WOMEN'S GIVEN NAMES: the list's own, in the convention; of the six the research names as goddesses or women of the
  * tales, the goddesses and the woman of the sídh leave (Tailtiu and its Tailte, Clíodhna, Tlachtga, Fuamnach: N-125 point 4 (b))
  * and the women of the tales stand (Cesair, Scáthach: N-125 point 4 (a)); then the Gaels of the second reading.
  */
-const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Gráinne', 'Níam', 'Siobhán', 'Sorcha', 'Úna', 'Aífe', 'Bláthnat',
-  'Caoimhe', 'Eithne', 'Finnguala', 'Gobnat', 'Íte', 'Lasairfhíona', 'Medb', 'Ness', 'Órlaith', 'Rígnach', 'Affraic', 'Clothru',
-  'Derbiled', 'Étaín', 'Líadain', 'Muirenn', 'Rónnat', 'Sadb', 'Bé Binn', 'Créde', 'Mugain', 'Áine', 'Dáirine', 'Lasair',
-  'Saidhbhín', 'Uathach', 'Mongfind', 'Cesair', 'Scáthach',
-  'Bé Fáil', 'Gormlaith', 'Derbforgaill', 'Mór', 'Derbáil', 'Muirgel', 'Lann', 'Samthann', 'Cacht', 'Dúinsech', 'Dúnlaith',
-  'Tuathflaith', 'Dub Choblaig', 'Úallach', 'Uasal', 'Bethóc', 'Gruoch', 'Sárnat', 'Caintigern', 'Sláine', 'Fedelm', 'Cobflaith']);
+const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Grainne', 'Niam', 'Siobhan', 'Sorcha', 'Una', 'Aife', 'Blathnat',
+  'Caoimhe', 'Eithne', 'Finnguala', 'Gobnat', 'Ite', 'Lasairfhiona', 'Medb', 'Ness', 'Orlaith', 'Rignach', 'Affraic', 'Clothru',
+  'Derbiled', 'Etain', 'Liadain', 'Muirenn', 'Ronnat', 'Sadb', 'Be Binn', 'Crede', 'Mugain', 'Aine', 'Dairine', 'Lasair',
+  'Saidhbhin', 'Uathach', 'Mongfind', 'Cesair', 'Scathach',
+  'Be Fail', 'Gormlaith', 'Derbforgaill', 'Mor', 'Derbail', 'Muirgel', 'Lann', 'Samthann', 'Cacht', 'Duinsech', 'Dunlaith',
+  'Tuathflaith', 'Dub Choblaig', 'Uallach', 'Uasal', 'Bethoc', 'Gruoch', 'Sarnat', 'Caintigern', 'Slaine', 'Fedelm', 'Cobflaith']);
 
 /**
  * THE WELSH AND THE BRETON NAMED (N-27 point 3 (b)): such a person bears the father's name with "ap" (a woman "ferch") or an
@@ -40,11 +41,14 @@ const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Gráinne', 'N�
  * gives (N-123 point 6 (b)): the report's authored Welsh block of about twenty is NAMED, NOT BUILT.
  */
 export const CELTIC_BRITTONIC = Object.freeze({
-  givens: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves', 'Rhiannon', 'Olwen', 'Isolde']),
+  givens: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves', 'Rhiannon', 'Olwen']),
   fathers: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn']),
   particle: 'ap',
   womanParticle: 'ferch',
   noForms: Object.freeze(['kindred', 'lordsKin', 'tradeInherited', 'house']),
+  /** C5 in Welsh (NAMES 4; ROWS-1 (iii)), in the order of the Gaels' below; the four with no Welsh form of the age found stay as they are */
+  nicknames: Object.freeze(['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth']),
+  nicknamesWomen: Object.freeze(['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']),
 });
 
 /**
@@ -81,14 +85,20 @@ export const CELTIC_TRADE_OF = Object.freeze({
   'the fishmonger': 'the Fisher', 'the master fishmonger': 'the Fisher',
 });
 
-/** C5, AN EPITHET IN PLAIN ENGLISH (about twelve, the report's), each read by this seat's own eye for a modern derogatory sense. */
-export const CELTIC_EPITHETS = Object.freeze(['the Red', 'the Dark', 'the Fair', 'the Little', 'the Tall', 'the Grey', 'the Brown',
-  'the Strong', 'the Quiet', 'the Swift', 'the Generous', 'the Wise']);
+/**
+ * C5, AN EPITHET IN THE BEARER'S OWN LANGUAGE, IN ENGLISH LETTERS (NAMES 4; the owner's order of 18:39 UTC on 2026-12-20; ROWS-1
+ * (iii), as the owner saw it: "Aed Ruadh", "Tuathflaith Fhionn"): the Gaels' in Irish, a woman's in the woman's form; the
+ * Welsh-named's in Welsh (`CELTIC_BRITTONIC`). In the order of the English epithets they stand for (the Red, the Dark, the Fair,
+ * the Little, the Tall, the Grey, the Brown, the Strong, the Quiet, the Swift, the Generous, the Wise). Each stands after the
+ * given name with no particle, declared whole to the reader (`nameForms.js`).
+ */
+export const CELTIC_EPITHETS = Object.freeze(['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh']);
+export const CELTIC_EPITHETS_WOMEN = Object.freeze(['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']);
 
 /** The pools of the Celtic-inspired row (`NameFormRow.pools`). It forms no place: no origin, and a house is a great kindred. */
 export const CELTIC_POOLS = Object.freeze({
   givens: Object.freeze({ male: Object.freeze([...GAELIC_MEN, 'Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves']),
-    female: Object.freeze([...GAELIC_WOMEN, 'Rhiannon', 'Olwen', 'Isolde']) }),
+    female: Object.freeze([...GAELIC_WOMEN, 'Rhiannon', 'Olwen']) }),
   brittonic: CELTIC_BRITTONIC,
   tradeOf: CELTIC_TRADE_OF,
   trades: CELTIC_CRAFT_KINDREDS,
@@ -96,6 +106,7 @@ export const CELTIC_POOLS = Object.freeze({
   fatherGenitive: 0,
   kindreds: CELTIC_KINDREDS,
   nicknames: CELTIC_EPITHETS,
+  nicknamesWomen: CELTIC_EPITHETS_WOMEN,
   officeOf: Object.freeze({}),
   originPrefixes: Object.freeze([]),
   originEndings: Object.freeze([]),

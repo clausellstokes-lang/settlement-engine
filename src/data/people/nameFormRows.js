@@ -69,7 +69,7 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  * N-25 point 4 (a)). A mark's `sameFather`: borne only where the father's name the form draws is the bearer's own.
  * @typedef {{ forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>, alone: Record<string, number>,
  *   aloneElse?: number,
- *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean }>,
+ *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean, people?: 'gaelic' | 'brittonic' }>,
  *   numbers: { words: string[], share: number }, pools: Record<string, any>, guard: { shorterThan: number, words: string[] },
  *   blocks?: Readonly<Record<string, { share: number, forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>,
  *   alone: Record<string, number>, pools: Record<string, any>, marks?: NameFormRow['marks'] }>>, houseAlone?: boolean }} NameFormRow
@@ -225,10 +225,12 @@ const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
   },
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   womanEnding: 1,
-  marks: [{ mark: 'the Younger', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male' }],
+  // NAMES 4: "the Younger" in the bearer's own language (ROWS-1 (iii)): a Gael's "Og", a Welsh-named man's "Fychan"
+  marks: [{ mark: 'Og', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'gaelic' },
+    { mark: 'Fychan', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male', people: 'brittonic' }],
   numbers: { words: [], share: 0 },
   pools: CELTIC_POOLS,
-  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mór'] },
+  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mor'] },
 })));
 
 /** THE EAST BLOCK'S FATHERS' NAMES BY THE TABLE (N-28 point 3 (f)): the short forms, the full forms, and the woman's of each. */

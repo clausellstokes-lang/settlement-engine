@@ -221,3 +221,106 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(marked).toEqual([]);
   }, 120000);
 });
+
+describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROWS-1b): the split into two towns\' blocks is held', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).celtic;
+  const row = NAME_FORM_ROWS.celtic;
+  const pools = /** @type {any} */ (row.pools);
+  const PLAIN = /^[A-Za-z' -]+$/;
+  const GAELIC = [['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh'],
+    ['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']];
+  // the four with no Welsh form of the age found stay as they are (ROWS-1 (iii): NOT FOUND)
+  const WELSH = [['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth'],
+    ['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']];
+  const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'celtic', gender: 'male', given: 'Brian', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+  const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `c${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+
+  it("another people's names and the meanings used as names leave; each replacement is a Gael's", () => {
+    const replaced = /** @type {Array<[string, string, string]>} */ ([
+      ['maleNames', 'Gareth', 'Cathal'], ['maleNames', 'Hugh', 'Aed'], ['maleNames', 'Ian', 'Conall'], ['maleNames', 'Hector', 'Cellach'], ['maleNames', 'Háken', 'Cerball'],
+      ['maleNames', 'Wulfric', 'Cian'], ['maleNames', 'Vortigen', 'Cinaed'], ['maleNames', 'Patrick', 'Bressal'], ['maleNames', 'Emmet', 'Art'], ['maleNames', 'Liam', 'Conn'],
+      ['maleNames', 'Connor', 'Cormac'], ['maleNames', 'Malcolm', 'Dunlang'], ['maleNames', 'Hamish', 'Faelan'], ['maleNames', 'Alastair', 'Fergal'], ['maleNames', 'Murdoch', 'Flaithbertach'],
+      ['maleNames', 'Teague', 'Gorman'], ['maleNames', 'Proinsias', 'Lochlainn'], ['maleNames', 'Uinseann', 'Loingsech'], ['maleNames', 'Seosamh', 'Murchad'], ['maleNames', 'Peadar', 'Amalgaid'],
+      ['maleNames', 'Pól', 'Congalach'],
+      ['femaleNames', 'Eileen', 'Cacht'], ['femaleNames', 'Kathleen', 'Coblaith'], ['femaleNames', 'Fiona', 'Dunlaith'], ['femaleNames', 'Moira', 'Fedelm'], ['femaleNames', 'Erin', 'Gelgeis'],
+      ['femaleNames', 'Cara', 'Ligach'], ['femaleNames', 'Isolde', 'Mor'], ['femaleNames', 'Treasa', 'Saerlaith'], ['femaleNames', 'Peig', 'Slaine'], ['femaleNames', 'Honor', 'Gormlaith'],
+      ['femaleNames', 'Inghean', 'Derbail'], ['femaleNames', 'Réalt', 'Muirgel'],
+      ['surnames', 'Fitzgerald', "O'Rourke"], ['surnames', 'Burke', 'MacLoughlin'], ['surnames', 'Walsh', "O'Toole"], ['surnames', 'Power', 'MacMurrough'], ['surnames', 'Roche', "O'Carroll"],
+      ['surnames', 'Sweetman', "O'Duffy"], ['surnames', 'Thornton', "O'Higgins"], ['surnames', 'Clifford', "O'Cannon"], ['surnames', 'Jordan', "O'Lohan"], ['surnames', 'Ward', "O'Clery"],
+      ['surnames', 'Dunbar', 'MacNulty'], ['surnames', 'Drummond', 'MacNamee'], ['surnames', 'Erskine', "O'Hession"], ['surnames', 'Forbes', "O'Cassidy"], ['surnames', 'Gordon', "O'Dowd"],
+      ['surnames', 'Grant', "O'Donovan"], ['surnames', 'Hay', 'MacGillapatrick'], ['surnames', 'Innes', "O'Hagan"], ['surnames', 'Johnston', "O'Heyne"], ['surnames', 'Livingstone', "O'Dempsey"],
+      ['surnames', 'Menzies', "O'Melaghlin"],
+    ]);
+    for (const [list, gone, now] of replaced) {
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
+    }
+    for (const gone of ['Ruadh', 'Waitling']) expect(lists.maleNames, `${gone} leaves`).not.toContain(gone);
+    for (const gone of ['Cnoc', 'Liber', 'Vénus', 'Venus']) expect(lists.femaleNames, `${gone} leaves`).not.toContain(gone);
+    // the row's own pool: the three it drew leave for their replacements; Isolde leaves (Mor is held)
+    for (const gone of ['Alastair', 'Peadar', 'Pól', 'Pol']) expect(pools.givens.male, gone).not.toContain(gone);
+    for (const now of ['Fergal', 'Amalgaid', 'Congalach']) expect(pools.givens.male.filter((/** @type {string} */ n) => n === now), now).toHaveLength(1);
+    expect(pools.givens.female).not.toContain('Isolde'); expect(pools.brittonic.givens).not.toContain('Isolde');
+  });
+  it('the thirty town-name endings are Irish, in English letters', () => {
+    expect(lists.settlementSuffixes).toEqual(['mor', 'beag', 'dubh', 'rua', 'glas', 'doire', 'inis', 'ban', 'riabhach', 'caol', 'bui', 'breac', 'gorm', 'liath', 'fraoch',
+      'loch', 'saileach', 'sceach', 'beith', 'nua', 'druim', 'garbh', 'teampall', 'tobar', 'traigh', 'urlar', 'cill', 'dun', 'cnoc', 'dearg']);
+  });
+  it('every entry of the lists, the pools and the marks is written in plain English letters', () => {
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames,
+      ...pools.givens.male, ...pools.givens.female, ...pools.fathers, ...pools.brittonic.givens, ...pools.brittonic.fathers, ...pools.kindreds, ...pools.trades,
+      ...pools.seatPrefixes, ...pools.nicknames, ...pools.nicknamesWomen, ...pools.brittonic.nicknames, ...pools.brittonic.nicknamesWomen, ...row.marks.map((m) => m.mark), ...row.guard.words,
+      maker.withDaughtersForm("O'Reilly"), maker.withDaughtersForm('MacQuarrie')];
+    expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
+    expect(maker.withDaughtersForm("O'Reilly")).toBe('Ni Reilly');
+  });
+  it('an epithet is the bearer\'s own people\'s: a Gael\'s in Irish, a Welsh-named person\'s in Welsh, a woman\'s in the woman\'s form; read back as a byname', () => {
+    expect([pools.nicknames, pools.nicknamesWomen]).toEqual(GAELIC);
+    expect([pools.brittonic.nicknames, pools.brittonic.nicknamesWomen]).toEqual(WELSH);
+    const seen = [new Set(), new Set(), new Set(), new Set()];
+    for (const [i, r] of many(40000, (j) => ({ gender: j % 2 ? 'female' : 'male', title: 'the abbot' })).entries()) {
+      if (r.form !== 'nickname') continue;
+      const p = readNameParts(r.name);
+      const welsh = pools.brittonic.givens.includes(p.given);
+      const tail = r.name.slice(p.given.length + 1, p.mark ? -(p.mark.length + 1) : undefined);
+      expect((welsh ? WELSH : GAELIC)[i % 2], r.name).toContain(tail);
+      expect([p.reads, p.later], r.name).toEqual(['byname', [p.given]]);
+      seen[(welsh ? 2 : 0) + (i % 2)].add(tail);
+    }
+    expect(seen.map((s) => s.size)).toEqual([12, 12, 12, 12]);
+    expect(readNameParts('Aed Ruadh')).toMatchObject({ given: 'Aed', reads: 'byname', second: 'Ruadh', later: ['Aed'] });
+    expect(readNameParts('Tuathflaith Fhionn').reads).toBe('byname');
+    expect(readNameParts('Owain Goch').reads).toBe('byname');
+    expect(readNameParts('Aed the Red').reads, 'a stored English epithet still reads').toBe('byname');
+  });
+  it('the mark of a generation: "Og" on a Gael, "Fychan" on a Welsh-named man; no English mark is drawn; read back by the one reader', () => {
+    expect(row.marks.map((m) => `${m.sex}:${m.mark}`).sort()).toEqual(['male:Fychan', 'male:Og']);
+    const marks = new Set();
+    for (const r of many(40000, () => ({ title: 'the guild master' }))) {
+      expect(r.name, 'no English mark').not.toMatch(/ the Younger$/);
+      const p = readNameParts(r.name);
+      if (!p.mark) continue;
+      expect(p.mark, r.name).toBe(pools.brittonic.givens.includes(p.given) ? 'Fychan' : 'Og');
+      marks.add(p.mark);
+    }
+    expect([...marks].sort()).toEqual(['Fychan', 'Og']);
+    const parts = readNameParts("Ualgarg O'Kelly Og");
+    expect([parts.given, parts.second, parts.mark]).toEqual(['Ualgarg', "O'Kelly", 'Og']);
+    expect(readNameParts("Ualgarg O'Kelly the Younger").mark, 'a stored English mark still reads').toBe('the Younger');
+    expect(readNameParts('Mael Coluim mac Cinaed').given, 'a given name of two words, in English letters').toBe('Mael Coluim');
+    expect(readNameParts('Máel Coluim mac Cináed').given, 'a stored name in its accents still reads').toBe('Máel Coluim');
+  });
+  it('no born name and no town\'s name of twenty-four Celtic-inspired towns holds an accent or an English epithet that has its own form', () => {
+    const english = /\bthe (Red|Dark|Fair|Little|Tall|Grey|Generous|Wise|Younger)\b/;
+    /** @type {string[]} */ const marked = []; let people = 0;
+    for (let n = 0; n < 24; n += 1) {
+      const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'celtic' }, null, { seed: `names4-celtic-${n}`, customContent: {} });
+      for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) {
+        people += 1;
+        if (!/^[A-Za-z' ()-]+$/.test(String(name)) || english.test(String(name))) marked.push(`names4-celtic-${n}: ${name}`);
+      }
+    }
+    expect(people).toBeGreaterThan(400);
+    expect(marked).toEqual([]);
+  }, 120000);
+});

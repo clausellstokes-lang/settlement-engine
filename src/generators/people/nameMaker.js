@@ -108,7 +108,7 @@ function weightsOf(row, standing, tier) {
 
 /** The woman's ending "-in" on a second part ("Müller", "Müllerin"; "Lange", "Langin"). */
 export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(second) ? second : `${second.replace(/e$/, '')}in`);
-/** A kindred's daughter's form (NAME FORMS B 1, N-27 point 3 (a)): "O'Reilly", "Ní Reilly"; "MacQuarrie", "NicQuarrie". */
+/** A kindred's daughter's form (NAME FORMS B 1, N-27 point 3 (a)): "O'Reilly", "Ni Reilly"; "MacQuarrie", "NicQuarrie". */
 /**
  * THE SLAVIC-INSPIRED WOMAN'S FORM (NAME FORMS B 2, N-28 point 3 (d)): the endings' table's where it holds the word ("Petrov",
  * "Petrova"; "Vladimirovich", "Vladimirovna"); else "-sky" takes "-skaya", "-ić" stands as her brothers bear it, and "-a" follows
@@ -117,7 +117,7 @@ export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(se
  */
 export const withTableWoman = (second, pools) => pools?.womanOf?.[second]
   || (/ić$/.test(second) ? second : /sky$/.test(second) ? second.replace(/sky$/, 'skaya') : `${second}a`);
-export const withDaughtersForm = (/** @type {string} */ second) => second.replace(/^O'(?=\p{Lu})/u, 'Ní ').replace(/^Mac(?=\p{Lu})/u, 'Nic');
+export const withDaughtersForm = (/** @type {string} */ second) => second.replace(/^O'(?=\p{Lu})/u, 'Ni ').replace(/^Mac(?=\p{Lu})/u, 'Nic'); // NAMES 4: "Ni", in English letters
 /** THE TOWN'S LORD'S KINDRED (NAME FORMS B 1, N-18 point 5 (b)): the governing power's seat where that power is a noble lord, else none. */
 export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /** @type {string | null | undefined} */ seat) => (governing && NOBLE_GOVERNING_POWERS.includes(governing) && seat) || null;
 
@@ -228,7 +228,11 @@ function secondOf(row, kind, input, k) {
       return pickAt(input.gender === 'female' && p.originsWomen ? p.originsWomen : p.origins, at('home')); // the woman's form of the same word (NAMES 4)
     }
     case 'dwelling': return pickAt(p.dwellings, at('dwelling'));
-    case 'nickname': return pickAt(p.nicknames, at('nickname'));
+    case 'nickname': {
+      // the bearer's own people's epithet, a woman's in the woman's form (NAMES 4): the same keyed pick, so the same word
+      const welsh = p.brittonic?.givens.includes(input.given) ? p.brittonic : null; const female = input.gender === 'female';
+      return pickAt((welsh && (female ? welsh.nicknamesWomen : welsh.nicknames)) || (female && p.nicknamesWomen) || p.nicknames, at('nickname'));
+    }
     case 'office': return k ? null : p.officeOf[String(input.title || '')] || null;
     case 'kindred': return pickAt(p.kindreds, at('kindred'));
     case 'lordsKin': return k ? null : input.lordSeat || null;
@@ -306,7 +310,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   const lead = brittonic && kind === 'father' ? (female ? brittonic.womanParticle : brittonic.particle) : (female ? columns.womanParticle ?? columns.particle : columns.particle);
   // a mark that asks the father's name be the bearer's own is read against the second part drawn (`own`, the father's form alone)
   const own = kind === 'father' && row.pools.patronymic ? `${genitiveOf(given, 'male', row.pools.genitive)}${row.pools.patronymic[female ? 'female' : 'male']}` : null;
-  const markOf = (/** @type {string} */ second) => row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender)
+  const markOf = (/** @type {string} */ second) => row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender) && (!m.people || (m.people === 'brittonic') === !!brittonic)
     && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && (!m.sameFather || second === own) && at(`mark:${m.mark}`) < m.share);
   const whole = (/** @type {string} */ second) => { const mark = markOf(second); return `${given} ${second}${mark ? ` ${mark.mark}` : ''}`; };
   if (kind === 'house') {
@@ -863,8 +867,8 @@ function offerByForms(row, sex, forms, standing, drawn, out) {
   // the forms a card that may not bear one folds into (a veiled card, a face with no trade's word, a Welsh-named person)
   forms.add(row.forms.tradeInherited ? 'tradeInherited' : 'father');
   if (standing !== 'sovereign' && Number(row.aloneElse || 0) > 0) forms.add('alone');
-  const marksOf = (/** @type {boolean} */ own) => row.marks.filter((m) => (m.sex === 'any' || m.sex === sex) && !!m.sameFather === own).map((m) => m.mark);
-  const marks = marksOf(false); const ownMarks = marksOf(true);
+  const marksOf = (/** @type {boolean} */ own, /** @type {boolean} */ welsh = false) => row.marks.filter((m) => (m.sex === 'any' || m.sex === sex) && !!m.sameFather === own && (!m.people || (m.people === 'brittonic') === welsh)).map((m) => m.mark);
+  const marks = marksOf(false); const welshMarks = marksOf(false, true); const ownMarks = marksOf(true);
   const seats = [...formedCompounds(p, 'seat'), ...(p.founderHouses || [])];
   const fathersOf = (/** @type {ReadonlyArray<string>} */ pool) => pool.flatMap((f) => (p.patronymic ? [`${genitiveOf(f, 'male', p.genitive)}${p.patronymic[sex]}`]
     : p.fatherGenitive > 0 && !/[sxz]$/.test(f) ? [f, `${f}s`] : [f]));
@@ -880,7 +884,7 @@ function offerByForms(row, sex, forms, standing, drawn, out) {
       case 'byname': return female ? p.bynamesWomen : p.bynames;
       case 'tradeOrigin': return [...own(p.tradeBynameOf), p.skald.byname, ...(female && p.originsWomen ? p.originsWomen : p.origins)];
       case 'dwelling': return p.dwellings || [];
-      case 'nickname': return p.nicknames || [];
+      case 'nickname': return (brittonic && (female ? brittonic.nicknamesWomen : brittonic.nicknames)) || (female && p.nicknamesWomen) || p.nicknames || [];
       case 'office': return own(p.officeOf);
       case 'kindred': return p.kindreds || [];
       case 'lordsKin': return seats;
@@ -913,7 +917,7 @@ function offerByForms(row, sex, forms, standing, drawn, out) {
   for (const g of givens) {
     const tails = p.brittonic?.givens.includes(g) ? welsh : plain;
     for (const t of tails.bare) out.add(t ? `${g} ${t}` : g);
-    for (const t of tails.marked) { out.add(`${g} ${t}`); for (const m of marks) out.add(`${g} ${t} ${m}`); }
+    for (const t of tails.marked) { out.add(`${g} ${t}`); for (const m of tails === plain ? marks : welshMarks) out.add(`${g} ${t} ${m}`); }
     if (p.patronymic && forms.has('father')) for (const m of ownMarks) out.add(`${g} ${genitiveOf(g, 'male', p.genitive)}${p.patronymic[sex]} ${m}`);
   }
 }
