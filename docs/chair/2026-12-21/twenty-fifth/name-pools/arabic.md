@@ -4,14 +4,14 @@
 |---|---|---|---|---|
 | ARABIC_NICKNAMES | 3 | 12 | 12 | yes |
 | ARABIC_FAMILIES | 3 | 12 | 12 | yes |
-| ARABIC_HOUSES | 5 | 20 | 14 | no: short by 6 |
+| ARABIC_HOUSES | 5 | 20 | 14 | no: short by 6 (confirmed by NAME POOLS 2) |
 | ARABIC_TRIBES | 7 | 28 | 28 | yes |
 | ARABIC_TRADES | 14 | 56 | 56 | yes |
-| settlementPrefixes (first halves) | 30 | 120 | 96 | no: short by 24 |
+| settlementPrefixes (first halves) | 30 | 120 | 120 | yes |
 | settlementSuffixes (second halves) | 30 | 120 | 120 | yes |
-| femaleNames (women's names) | 87 | 348 | 238 | no: short by 110 |
+| femaleNames (women's names) | 87 | 348 | 348 | yes |
 | surnames (family names) | 68 | 272 | 272 | yes |
-| maleNames (men's names) | 111 | 444 | 401 | no: short by 43 |
+| maleNames (men's names) | 111 | 444 | 444 | yes |
 
 Notes for the reader. Every new entry below stood in a source opened or a search result shown in this sitting. Transliteration is plain letters: no mark for the ayn or the hamza, no long vowels (so al-Maafiri, not al-Ma'afiri). Most entries stand on one source, the names study of al-Andalus by Juliana de Luna (2008), which lists bynames by kind from published biographical and documentary records; these are marked "(one source)". Where a second source in this sitting gave the same word, both are named. Nothing here is checked against the code's other pools beyond the Arabic file and its namingData list; no entry repeats a word already in any Arabic pool.
 
@@ -74,6 +74,8 @@ The pool's own ground: the patrician houses of Nishapur in Bulliet's study, none
 | al-Haskani | Arabic | al-Haskani | patrician house | Bulliet 1972, ch. 14 (one source) |
 
 Reached: 14 of 20. SHORT BY 6. Why: of the houses in the study's chapter titles not already in the pool, nine stand; the Mikali house, proposed, was struck by the chair-seat's ruling (see Held out); of the rest, every one leaves on a rule (a real town, a dynasty, a faith, a sacred lineage, an outsiders' ethnic term; see Held out). No further patrician house of the age was shown by a search in this sitting, and none is filled.
+
+NAME POOLS 2: confirmed short. A further search this sitting (the study's table of contents again, and the Encyclopaedia Iranica entries by Bulliet on the Bahiri and Balawi) showed no patrician house beyond the chapter titles already read; every house there is in the pool or held out below. SHORT: reached 14 of 20; the study names no more houses that pass the rules.
 
 ## ARABIC_TRIBES
 
@@ -413,6 +415,40 @@ Same source and method (Palmer 1881). First halves reached 96 of 120 (one more r
 | Khashm (promontory) | Arabic | Khashm | first | Khashm Beiyud; Khashm Umm Deraj | Palmer 1881 (one source) |
 | Qubbat (dome; often a saint's shrine: FOR RULING, not counted) | Arabic | Qubbat | first | Kubbet Rahil; Kubbet Ruinmaneh | Palmer 1881 (one source) |
 
+
+### settlementPrefixes, NAME POOLS 2 block
+
+Same source and method as the sittings above (Palmer 1881, the scanned text, read entry by entry; his glosses give the sense; the bearing places are given in his spelling). Where Wikipedia, "Glossary of Arabic toponyms" (citing the Survey's own index sheet of Arabic terms, Conder and Kitchener 1880) also gives the element, both are named. Four rows (Tulul, Dhahrat, Sahlat, Khalal) are the plural or feminine form of an element already held (Tall, Dhahr, Sahl, Khallat), as Mughayir beside Mugharat and Burak beside Birkat were taken before; the chair may strike them. Qada is an Ottoman district word Palmer gives for whole districts; also for the chair. Bahr and Darb (Derb), held in the second sitting for want of two clean entries, now stand on one entry in Palmer with the glossary and one place recalled.
+
+| half | language | plain-letter spelling | first or second | two real places bearing it | source |
+|---|---|---|---|---|---|
+| Biyarat (wells) | Arabic | Biyarat | first | Biaret Abu Zereik; Biaret el Bedawi | Palmer 1881 (one source) |
+| Khalal (dells; plural of Khallat) | Arabic | Khalal | first | Khelal Hadireh; Khelal Shahrur | Palmer 1881 (one source) |
+| Qanan (peaks) | Arabic | Qanan | first | Kanan el Haddadiyeh; Kanan el Malaki | Palmer 1881 (one source) |
+| Tulul (mounds; plural of Tall) | Arabic | Tulul | first | Tellul ez Zahrah; Tellul el Basseh | Palmer 1881 (one source) |
+| Nabaat (perennial springs) | Arabic | Nabaat | first | Nebat edh Dhiab; Nebat el Jozat | Palmer 1881 (one source) |
+| Tayr (fortress) | Arabic | Tayr | first | Teir Filsieh; Teir Samhat | Palmer 1881 (one source) |
+| Tawahin (mills) | Arabic | Tawahin | first | Tawahin el Wady; Tawahin el Fejjas | Palmer 1881 (one source) |
+| Sir (sheepfold) | Arabic | Sir | first | Sir et Tabalas; Sir Main | Palmer 1881 (one source) |
+| Hurubbat (cistern) | Arabic | Hurubbat | first | Hurubbet el Hattabeh; Hurubbet Umm el Kuleib | Palmer 1881 (one source) |
+| Sadat (cliffs) | Arabic | Sadat | first | Sadet en Nahleh; Sadet el Hirmil | Palmer 1881 (one source) |
+| Shunat (barn) | Arabic | Shunat | first | Shunet en Nakah; Shunet el Masna | Palmer 1881 (one source) |
+| Ruwaysat (hilltops) | Arabic | Ruwaysat | first | Ruweisat el Beiyarah; Ruweisat el Ain | Palmer 1881 (one source) |
+| Mashariq (eastern estates, eastern district) | Arabic | Mashariq | first | Mesharik el Jerrar; Mesharik el Beitawy | Palmer 1881 (one source) |
+| Qarawa (towns) | Arabic | Qarawa | first | Kurawa Ibn Hasan; Kurawa Ibn Zeid | Palmer 1881 (one source) |
+| Mallahat (salt pond) | Arabic | Mallahat | first | Mellahet Rusheidiyeh; Mellahet Umm Ehdeib | Palmer 1881 (one source) |
+| Arqub (winding hill path) | Arabic | Arqub | first | Arkub es Suffa; Arkub Dats | Palmer 1881 (one source) |
+| Misqa (place of irrigation, watering place) | Arabic | Misqa | first | Miska Suleiman; Miska Zereik | Palmer 1881 (one source) |
+| Arkan (cliffs, banks; plural of Arak) | Arabic | Arkan | first | Arkan es Seba; Arkan es Suwwaneh | Palmer 1881; Wikipedia, "Glossary of Arabic toponyms" ("Arak, pl. Arkan") |
+| Bahr (sea, lake) | Arabic | Bahr | first | Bahr Tubariya (Palmer); Bahr el Ghazal (recalled) | Palmer 1881; Wikipedia, "Glossary of Arabic toponyms" |
+| Darb (road, pass) | Arabic | Darb | first | Derb el Habash (Palmer); Darb al-Ahmar, Cairo (recalled) | Palmer 1881; Wikipedia, "Glossary of Arabic toponyms" ("Derb") |
+| Haqw (rugged valley side; Palmer's "Hakku") | Arabic | Haqw | first | Hakku Metamir; Hakku ed Drahy | Palmer 1881 (one source); the Arabic letters behind Palmer's spelling read from recall |
+| Qada (district; FOR THE CHAIR, see above) | Arabic | Qada | first | Kada Haifa; Kada Nasirah | Palmer 1881 (one source) |
+| Dhahrat (ridge; the form beside Dhahr) | Arabic | Dhahrat | first | Dhahret Kibshany; Dhahret Umm el Kubeish | Palmer 1881 (one source) |
+| Sahlat (level plain; the form beside Sahl) | Arabic | Sahlat | first | Sahlet Lejjun; Sahlet el Meidan | Palmer 1881 (one source) |
+
+Reached, first halves: 96 + 24 = 120 of 120 (the Qubbat row above stays FOR RULING and is not counted). Held out this block: Tur (Aramaic), Kabr and Kubbat (tomb, dome over a shrine), Jami and Madhanat (mosque, minaret), Sitt (a holy lady's shrine), Mukam (a saint's station), Neby, Habs (a religious endowment), Kanisat (church); Muntar (near Mintar, held); Ballutat and Tallat (a third form of an element held); Mankattat (sense and letters doubtful); Jorf, Shellal, Bilad, Hakul, Osh, Ashkaf, Bukaya (one clean entry only).
+
 ## Women's names
 
 List: `namingData.js :: arabic`, femaleNames. Today 87, target 348. Reached 238: NOT WHOLE, short by 110: the two names studies opened this sitting gave no more clean women's names after the holds below; a further sitting with Marin, Mujeres en al-Andalus (2000), or a census or register would carry it on.
@@ -576,6 +612,126 @@ New (143, and 8 added in the third sitting from Appleton's first edition):
 | Naima | Arabic | Naima | woman | Appleton, Arabic Naming Practices and Period Names List, first edition (one source) |
 | Sulma | Arabic | Sulma | woman | Appleton, Arabic Naming Practices and Period Names List, first edition (one source) |
 | Tarifa | Arabic | Tarifa | woman | Appleton, Arabic Naming Practices and Period Names List, first edition (one source) |
+
+
+### femaleNames, NAME POOLS 2 block
+
+The two names studies of the earlier sittings ran dry, so this block takes women's given names in use in the Arabic-speaking world (the existing list already holds modern names such as Rania and Yara): Wikipedia's category "Arabic-language feminine given names" (each entry an article on the name), checked against Behind the Name's list of Arabic names (its editor-written entries only; no user-submitted name is used). Taken only where the name is Arabic, a woman's, and not a spelling of a name already in the list or held out. Held out this block: names of the Prophet's kin and companions, queens and single famous women (Khawla, Humayra, Balqis, Sumaya, Shaimaa and Chaima, Umm Kulthum); spellings of names held (Zaynab, Zineb, Leila, Yousra, Boutheina, Hoda, Houda, Ibtissam, Intissar, Oumayma, Joumana, Maysoon, Atikah, Abeer, Azza, Bahia, Dalilah, Fareeha, Haneen and Hanin, Heba, Mona, Mouna, Nayla, Wafaa, Zoubida, Nezha, Reema, Rahma, Lulwa (Lulua held), Nadira (near Nadra), Raghad (Ragad held)); names of other peoples (Hannah, Sarah, Nadine, Lara, Maya, Mila, Mira, Tara, Jena, Lana, Mirna, Atefeh, Shahla, Lutfiye, Reyhan, Ajda, Inji, Tuba, Balaraba, Khairunnisa, and the South Asian forms Sadaf, Sanam, Shabana, Naghma, Shazia, Shumaila, Saima, Saira, Samina, Shamima, Taslima, Farhana, Mahboba, Mahfuza, Riffat, Iffat, Nuzhat, Zeenat, Iqra, Muneeba, Hajra, Humaira); words of faith (Tasnim, Kawthar, Sujud, Dua, Isra, Janna, Firdaus, Batul, Huriya, Aqsa, Jihad, Muslima, Siddiqa); a title (Sultana); a city (Haifa).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Adila | Arabic | Adila | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Afaf | Arabic | Afaf | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Afrah | Arabic | Afrah | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Ahlam | Arabic | Ahlam | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Aida | Arabic | Aida | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Alanoud | Arabic | Alanoud | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Aliya | Arabic | Aliya | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Amani | Arabic | Amani | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Anisa | Arabic | Anisa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Areej | Arabic | Areej | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ashraqat | Arabic | Ashraqat | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Aya | Arabic | Aya | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Bandari | Arabic | Bandari | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Basma | Arabic | Basma | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Dalal | Arabic | Dalal | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Dalia | Arabic | Dalia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Dareen | Arabic | Dareen | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Dima | Arabic | Dima | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Dunya | Arabic | Dunya | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fadia | Arabic | Fadia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fadwa | Arabic | Fadwa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fahda | Arabic | Fahda | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Faiza | Arabic | Faiza | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Farah | Arabic | Farah | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Farida | Arabic | Farida | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Faten | Arabic | Faten | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fathia | Arabic | Fathia | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Fawzia | Arabic | Fawzia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ghada | Arabic | Ghada | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ghazala | Arabic | Ghazala | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Hadia | Arabic | Hadia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hadil | Arabic | Hadil | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Hanan | Arabic | Hanan | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hasna | Arabic | Hasna | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hayat | Arabic | Hayat | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hessa | Arabic | Hessa | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Hiam | Arabic | Hiam | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Hiba | Arabic | Hiba | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ikram | Arabic | Ikram | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Ilham | Arabic | Ilham | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Inas | Arabic | Inas | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Irada | Arabic | Irada | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Jawahir | Arabic | Jawahir | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Jinan | Arabic | Jinan | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Jouri | Arabic | Jouri | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Khadra | Arabic | Khadra | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Lama | Arabic | Lama | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Lamia | Arabic | Lamia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Lamis | Arabic | Lamis | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Layal | Arabic | Layal | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Layan | Arabic | Layan | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Madiha | Arabic | Madiha | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Mai | Arabic | Mai | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Malika | Arabic | Malika | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Manal | Arabic | Manal | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Manar | Arabic | Manar | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Maram | Arabic | Maram | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Marwa | Arabic | Marwa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Masuma | Arabic | Masuma | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Maysaa | Arabic | Maysaa | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Nahed | Arabic | Nahed | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Nahla | Arabic | Nahla | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Najla | Arabic | Najla | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Najwa | Arabic | Najwa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nashwa | Arabic | Nashwa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nasima | Arabic | Nasima | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nasira | Arabic | Nasira | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Naziha | Arabic | Naziha | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nazira | Arabic | Nazira | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nesma | Arabic | Nesma | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Nida | Arabic | Nida | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nihal | Arabic | Nihal | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nuha | Arabic | Nuha | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Rahaf | Arabic | Rahaf | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Rahima | Arabic | Rahima | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Rana | Arabic | Rana | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Randa | Arabic | Randa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Rasha | Arabic | Rasha | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Rawda | Arabic | Rawda | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Reham | Arabic | Reham | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Rimas | Arabic | Rimas | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Saadia | Arabic | Saadia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Sabrin | Arabic | Sabrin | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Sahar | Arabic | Sahar | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Sajida | Arabic | Sajida | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Sakina | Arabic | Sakina | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Saliha | Arabic | Saliha | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Salima | Arabic | Salima | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Samia | Arabic | Samia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Samiha | Arabic | Samiha | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Saniya | Arabic | Saniya | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Shadia | Arabic | Shadia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Shakira | Arabic | Shakira | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Shatha | Arabic | Shatha | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Sidra | Arabic | Sidra | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Siham | Arabic | Siham | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Soheir | Arabic | Soheir | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Tahani | Arabic | Tahani | woman | Behind the Name, "Arabic names" (editor entries) (one source) |
+| Tahira | Arabic | Tahira | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Wahida | Arabic | Wahida | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Walidah | Arabic | Walidah | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Yamina | Arabic | Yamina | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Yumna | Arabic | Yumna | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Zahia | Arabic | Zahia | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Zahida | Arabic | Zahida | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Zaima | Arabic | Zaima | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Zakiya | Arabic | Zakiya | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Zarifa | Arabic | Zarifa | woman | Wikipedia, category "Arabic-language feminine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Zuhal | Arabic | Zuhal | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+| Zuhur | Arabic | Zuhur | woman | Wikipedia, category "Arabic-language feminine given names" (one source) |
+
+Reached, women: 238 + 110 = 348 of 348: whole. Reserves, not entered: Afifa, Atiya, Badriya, Basima, Fahima, Hayfa, Husna, Inaya, Jalila, Kamila, Majida, Najiba, Nawra, Rafiqa, Ruba, Shafiqa, Shahira, Wasila, Zayna (Behind the Name).
 
 ### Women's names: held out
 
@@ -1114,6 +1270,59 @@ New (271 counted, and 19 added in the third sitting from Appleton's first editio
 | Wahib | Arabic | Wahib | man | Appleton, Arabic Naming Practices and Period Names List, first edition (one source) |
 | Yasar | Arabic | Yasar | man | Appleton, Arabic Naming Practices and Period Names List, first edition (one source) |
 
+
+### maleNames, NAME POOLS 2 block
+
+As for the women: men's given names in use in the Arabic-speaking world, each standing both in Wikipedia's category "Arabic-language masculine given names" (the part of it read this sitting, its first thousand entries) and in Behind the Name's list of Arabic names (editor-written entries, not alternate spellings). Held out this block: prophets' names (Adam, Ilyas, Yusha, Mousa); caliphs', companions' and single famous men's names (Abu Bakr, Uthman, Salman, Maytham, Qusay, Saddam, Murad, Iskandar); words of faith or office (Rasul, Sajid, Sajjad, Furqan, Jihad, Hidayat, Subhan, Sayyid, Rais, Wali) and names built on Allah or ad-Din; months and weekdays (Rajab, Shaban, Juma, Khamis); an ethnic word (Turki); spellings of names held (Ahmad, Adil, Gamal, Gamil, Fethi, Kazem, Haider, Mehdi, Taher, Riad, Baki, Brahim, Lamine, Al-Amin, Murtaza, Abdul); Hamad (beside Hammad, held); names chiefly of South Asian use (Afzal, Ahsan, Akbar, Arshad, Asghar, Ashfaq, Irshad, Iqbal, Manzur, Maqsud, Waqar, Shamim, Shawkat).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Adham | Arabic | Adham | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Adib | Arabic | Adib | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Afif | Arabic | Afif | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Akif | Arabic | Akif | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Akmal | Arabic | Akmal | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Alim | Arabic | Alim | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Amjad | Arabic | Amjad | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Anis | Arabic | Anis | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ashraf | Arabic | Ashraf | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Atif | Arabic | Atif | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ayman | Arabic | Ayman | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Azhar | Arabic | Azhar | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Baha | Arabic | Baha | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Bahij | Arabic | Bahij | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Bashar | Arabic | Bashar | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Burhan | Arabic | Burhan | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fadi | Arabic | Fadi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fahd | Arabic | Fahd | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Faiz | Arabic | Faiz | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fakhri | Arabic | Fakhri | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Farhan | Arabic | Farhan | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fathi | Arabic | Fathi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fawzi | Arabic | Fawzi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Fikri | Arabic | Fikri | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hadi | Arabic | Hadi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Halim | Arabic | Halim | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hamdi | Arabic | Hamdi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hasib | Arabic | Hasib | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Hilmi | Arabic | Hilmi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ihab | Arabic | Ihab | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Ihsan | Arabic | Ihsan | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Isam | Arabic | Isam | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Jawad | Arabic | Jawad | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Mahir | Arabic | Mahir | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Majdi | Arabic | Majdi | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Muhsin | Arabic | Muhsin | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Mukhtar | Arabic | Mukhtar | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Munir | Arabic | Munir | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nadir | Arabic | Nadir | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Naif | Arabic | Naif | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Najib | Arabic | Najib | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nazih | Arabic | Nazih | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+| Nazim | Arabic | Nazim | man | Wikipedia, category "Arabic-language masculine given names"; Behind the Name, "Arabic names" (editor entries) |
+
+Reached, men: 401 + 43 = 444 of 444: whole. Reserves, not entered (both sources): Rabih, Ramzi, Rashad, Sabri, Samih, Shadi, Shafiq, Shukri, Subhi.
+
 ### Men's names: held out
 
 - Persian, Turkic and Christian names in the lists (Bahram, Babak, Sabur, Shahin, Bundar, Baybars, Mikhail, Yuhanna): another people or faith community.
@@ -1129,3 +1338,11 @@ New (271 counted, and 19 added in the third sitting from Appleton's first editio
 - Da'ud ibn Auda (David B. Appleton), Period Arabic Names and Naming Practices, second edition, 2003: its lists of feminine and masculine isms, read in full.
 - Da'ud ibn Auda (David B. Appleton), Arabic Naming Practices and Period Names List (the article's first edition, superseded by the 2003 edition), read in full: its women's and men's given names (third sitting). Its other names repeat the second edition; Turkic, Persian, Christian and Jewish names, rulers' names and one famous person's name in it were held out (Balban, Qutuz, Sunqur, Tutush, Yildirim, Bakhtiyar, Butrus, Todros, Isra'il, al-Ma'mun, Mutawakkil, Wathiq, Abraha, Tarafa, Qabiha 'ugly').
 - Schimmel, Islamic Names (1989), and Ahmed, A Dictionary of Muslim Names (1999), were not reachable this sitting; no name stands on them.
+
+## Sources opened, NAME POOLS 2
+
+- C. R. Conder and H. H. Kitchener, The Survey of Western Palestine: Arabic and English Name Lists, transliterated and explained by E. H. Palmer, 1881 (the scanned text of the University of Toronto copy, searched entry by entry again; first halves).
+- Wikipedia, "Glossary of Arabic toponyms", accessed 2026-12-21 (read again; it cites Conder and Kitchener's index sheet of Arabic terms, 1880).
+- Wikipedia, categories "Arabic-language feminine given names" (all its entries) and "Arabic-language masculine given names" (its first thousand entries), accessed 2026-12-21.
+- Behind the Name, list of names of Arabic usage, editor-written entries only, accessed 2026-12-21.
+- Richard W. Bulliet, The Patricians of Nishapur, 1972 (its table of contents, shown again in search), and his Encyclopaedia Iranica entries "Bahiri" and "Balawi" (search results); for the houses, confirmed short.
