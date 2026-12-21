@@ -12,13 +12,19 @@ import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vi
 import { cleanup, render, fireEvent, screen, waitFor, within } from '@testing-library/react';
 
 /** @type {any[]} */ const sent = [];
+/** The overrides the row holds, as the last write left them (the save reads them back before it stamps). */
+const held = vi.hoisted(() => ({ overrides: /** @type {any} */ (null) }));
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (/** @type {string} */ table) => {
     /** @type {any} */ const b = { table };
     for (const m of ['select', 'eq', 'neq', 'in', 'order', 'range', 'limit', 'single', 'insert', 'delete', 'upsert']) b[m] = () => b;
     b.maybeSingle = () => Promise.resolve({ data: null, error: null });
-    b.update = (/** @type {any} */ patch) => { sent.push({ write: table, keys: Object.keys(patch).sort(), patch }); return b; };
-    b.then = (/** @type {any} */ resolve) => resolve({ data: [{ id: 'zq-row' }], error: null, count: 0 });
+    b.update = (/** @type {any} */ patch) => {
+      sent.push({ write: table, keys: Object.keys(patch).sort(), patch });
+      if (patch.gallery_member_overrides) held.overrides = patch.gallery_member_overrides;
+      return b;
+    };
+    b.then = (/** @type {any} */ resolve) => resolve({ data: [{ id: 'zq-row', gallery_member_overrides: held.overrides }], error: null, count: 0 });
     return b;
   };
   return {
@@ -51,7 +57,7 @@ beforeAll(async () => {
   town = JSON.parse(JSON.stringify(pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-5', customContent: {} })));
   rows = townRumorWordsOf(town).filter((w) => rumorLiftable(town, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard }));
 }, 120_000);
-beforeEach(() => { sent.length = 0; });
+beforeEach(() => { sent.length = 0; held.overrides = null; });
 afterEach(cleanup);
 
 /** @param {any} overrides */
@@ -86,6 +92,18 @@ describe('the lift on the Sharing page', () => {
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
     expect(order).toEqual(['overrides', 'save', 'update_shared_page']);
     expect(memberOverridesSent()[0].patch.gallery_member_overrides.$veil.deltas).toEqual([]);
+  }, 90_000);
+  test('taken back while the share is off: the overrides, then the save, whose stamp no longer carries it; nothing pressed', async () => {
+    const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    held.overrides = lifted;
+    const off = { ...row(lifted), is_public: false, public_slug: null, visibility: 'public', unlisted_slug: null };
+    render(<MakerSharing saveId="zq-row" save={off} settlement={town} auth={ME} />);
+    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    await waitFor(() => expect(sent.some((x) => x.write === 'settlements' && x.keys.includes('data'))).toBe(true), { timeout: 60_000 });
+    const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
+    expect(order).toEqual(['overrides', 'save']);
+    const stamp = sent.find((x) => x.write === 'settlements' && x.keys.includes('data')).patch.data.publicProse;
+    expect(JSON.stringify(stamp?.blocks?.['town:rumors'] ?? null).includes(rows[0].telling)).toBe(false);
   }, 90_000);
   test('a record with no liftable rumour draws no such group', async () => {
     render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={{ name: 'Zq Town', npcs: [] }} auth={ME} />);

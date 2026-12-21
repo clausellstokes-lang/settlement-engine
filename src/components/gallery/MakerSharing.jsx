@@ -325,7 +325,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [lifting, setLifting] = useState(false);
   const lifted = liftedRumorIdsOf(overrides);
   /** An eye's press writes the share's overrides as the curate screen's Done does; a lifted rumour taken back is then saved
-   *  (its stamp composed again) and the shared page pressed, so it leaves the readers' page at once. */
+   *  (its stamp composed again) whether or not the town is shared, and the shared page pressed where it is. */
   const pickLift = async (/** @type {string} */ address) => {
     if (lifting) return;
     const { overrides: nextOverrides, closing } = overridesAfterLift(save, address);
@@ -333,9 +333,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     try {
       const patch = await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides });
       try { updateSavedSettlement?.(saveId, { gallery_member_overrides: patch.gallery_member_overrides }); } catch { /* non-fatal */ }
-      if (closing && way !== 'none' && settlement) {
+      if (closing && settlement) {
         await savesService.update(saveId, { settlement });
-        await updateSharedPage(saveId);
+        if (way !== 'none') await updateSharedPage(saveId);
       }
       await refresh();
     } catch (e) {
