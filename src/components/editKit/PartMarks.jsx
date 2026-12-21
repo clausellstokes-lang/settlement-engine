@@ -27,7 +27,7 @@ import '../../styles/editKit.css';
  *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
-const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
   minHeight: undefined, padding: undefined, border: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   transition: undefined, whiteSpace: undefined });

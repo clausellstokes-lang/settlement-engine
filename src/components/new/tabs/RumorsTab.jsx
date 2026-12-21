@@ -239,12 +239,13 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
  * chair's ruling of 04:02 UTC on 2026-12-14 already held it).
  * @param {{ words: ReadonlyArray<import('../../../domain/rumors/rumorWords.js').RumorWords> }} props
  */
-function TownRumorCard({ words }) {
+function TownRumorCard({ words, eye = null }) {
   return (
     <Entry testId="town-rumor" className="lk-rumors-entry" name={words.telling}>
       <p className="lk-rumors-detail">
         {words.heard}
       </p>
+      {eye && <RumourEye telling={words.telling} shown={eye.shown} onPress={eye.onPress} />}
       <div className="lk-rumors-truth">
         <DmTruth>
           <div><strong className="lk-rumors-strong">{words.kind}.</strong> {words.so}</div>
@@ -259,6 +260,7 @@ function TownRumorCard({ words }) {
  * @param {{ settlement: any, saveId?: string | null, realmWords?: number }} props */
 function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
+  const lift = useLiftEyes(saveId);
   if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
@@ -266,9 +268,10 @@ function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
         {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
-        {words.map(w => <TownRumorCard key={w.id} words={w} />)}
+        {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} />)}
       </div>
-      <LiftEyes saveId={saveId} />
+      {lift.stale && <p className="lk-rumors-line" role="status">{SHARING.changes}</p>}
+      {lift.error && <p className="lk-rumors-line" role="alert">{lift.error}</p>}
     </section>
   );
 }
@@ -310,39 +313,30 @@ function NoRumours() {
 }
 import { useEditKit } from '../../editKit/EditKitContext.jsx';
 import useIsMobile from '../../../hooks/useIsMobile.js';
-import { Row as CurateRow } from '../../gallery/CurateMode.jsx';
 import useLiftableRumorRows from '../../../hooks/useLiftableRumorRows.js';
 import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
 import { SHARING } from '../../../copy/sharing.js';
+import RumourEye from './RumourEye.jsx';
 
 /**
- * THE LIFT'S EYE ON THE MAKER'S OWN PAGE (S, the owner's words of 2026-12-21: "So remove the rumors and news section from
- * share"): in Edit, above a phone's width, one row a liftable rumour, the Sharing page's own row and eye as it stood there,
- * pressed by the lift's one press (useRumorLiftPress). Drawn on the maker's face alone (its caller); out of Edit, nothing.
- * @param {{ saveId: string | null }} props
+ * THE LIFT'S EYES ON THE MAKER'S OWN PAGE (S; O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture.
+ * Each hide button should be the eye outline."): in Edit, above a phone's width, a liftable rumour carries its own eye beside it
+ * (RumourEye), pressed by the lift's one press (useRumorLiftPress) on the save's own stored record, never the copy the tab is
+ * shown (READER 2's fault, the chair's ruling). Out of Edit, or with no saved row, no eye.
+ * @param {string | null} saveId
  */
-function LiftEyes({ saveId }) {
+function useLiftEyes(saveId) {
   const kit = useEditKit();
   const phone = useIsMobile(601);
   const save = useStore((s) => (s.savedSettlements || []).find((x) => saveId != null && String(x?.id) === String(saveId)) || null);
-  // READER 2's fault, the chair's ruling: the press is handed the save's own stored record, never the copy the tab is shown
-  // (the narrated copy when the narrated view is on); the rows and the stamp are read from the same record
   const stored = save?.settlement && typeof save.settlement === 'object' ? save.settlement : null;
   const on = !!kit.owner && !!kit.editing && !phone && !!save && !!stored;
   const rows = useLiftableRumorRows(stored, on);
   const { pick, error, stale } = useRumorLiftPress({ saveId, save, settlement: stored });
-  if (!on || !rows.length) return null;
+  const liftable = new Set(on ? rows.map((r) => r.id) : []);
   const lifted = liftedRumorIdsOf(save?.gallery_member_overrides);
-  return (
-    <div data-rumours-lift="">
-      {stale && <p className="lk-rumors-line" role="status">{SHARING.changes}</p>}
-      {error && <p className="lk-rumors-line" role="alert">{error}</p>}
-      {rows.map((r) => {
-        const address = `${RUMOR_ADDRESS_PREFIX}${r.id}`;
-        return <CurateRow key={address} eye={{ address, hidden: !lifted.has(r.id), defaultHidden: true }} title={r.telling} text={r.heard}
-          preview={false} onToggle={pick} mobile={false} />;
-      })}
-    </div>
-  );
+  /** @param {string} id */
+  const eyeOf = (id) => (liftable.has(id) ? { shown: lifted.has(id), onPress: () => pick(`${RUMOR_ADDRESS_PREFIX}${id}`) } : null);
+  return { eyeOf, error: on ? error : null, stale: on && stale };
 }
