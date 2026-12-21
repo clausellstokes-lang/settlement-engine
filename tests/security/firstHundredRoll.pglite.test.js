@@ -17,7 +17,7 @@
  * (tests/security/functionGrantClasses.js) through tests/security/hostedDefaultGrants.pglite.test.js.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
 
@@ -163,6 +163,34 @@ describe('the First Hundred read, on the whole chain (no switch)', () => {
       }
     });
   }
+
+  // READER 3's nit, the chair's named order (stricter): a DISABLED holder keeps its place and is not drawn; a plant that drops
+  // only the disabled check (banned and deleted still checked) reds it, and is taken out
+  it('a drawn holder, then disabled, is absent from the drawn rows; the place and the count stand', async () => {
+    const check = async () => {
+      const r = await roll('');
+      expect(r.taken).toBe(100);
+      expect(r.shown.length).toBe(97);
+      expect(JSON.stringify(r)).not.toContain('Holder 001'); // anchored: r.shown asserted 97 rows on the line above
+    };
+    expect((await roll('')).shown.map((x) => x.name)).toContain('Holder 001');
+    await q('update public.profiles set disabled_at = now() where id = $1', [idOf(1)]);
+    try {
+      await check();
+      const source = readFileSync(MIG_230, 'utf8');
+      const guard = '        and public.account_is_active(h.id)';
+      expect(source.split(guard).length - 1, 'the plant\'s text is in 230 once').toBe(1);
+      await db.exec(source.replace(guard, '        and exists (select 1 from public.profiles z where z.id = h.id and z.banned_at is null and z.deleted_at is null)'));
+      try {
+        await expect(check()).rejects.toThrow();
+      } finally {
+        await db.exec(source);
+      }
+      await check();
+    } finally {
+      await q('update public.profiles set disabled_at = null where id = $1', [idOf(1)]);
+    }
+  });
 
   // RE-AIMED (the chair's named change): was "the setter is refused to a non-holder, to staff and to anon, and changes nothing"
   it('refusals: a write to profiles by anon, by a non-holder or by the holder changes nothing the roll draws', async () => {
