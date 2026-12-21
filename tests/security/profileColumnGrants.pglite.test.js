@@ -49,7 +49,6 @@ const PROFILE_COLUMN_CLASSES = Object.freeze({
   free_narrative_claimed_at: 'SERVER',
   founder_credit_listed: 'SERVER', // through set_founder_credit_listed only (170)
   public_identity_opt_in: 'USER',
-  first_hundred_shown: 'SERVER', // through set_first_hundred_shown only (230; the chair's named order, HUNDRED 1)
   avatar_key: 'SERVER', // 223: the database's own default alone, when handle_new_user (075) makes the account's own profile row; nothing writes it after
 });
 
