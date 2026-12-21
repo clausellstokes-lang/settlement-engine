@@ -256,6 +256,8 @@ describe('launch lock: PurchaseModal', () => {
   // started from it before launch or after.
   test('the dialog draws no upgrade-to-Cartographer upsell', () => {
     render(<PurchaseModal onClose={() => {}} />);
+    // anchored: the dialog drew its credit packs, so the absence below is not read on an empty page.
+    expect(screen.getAllByRole('button', { name: /^Buy \d+ credits/i }).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /subscribe to/i }), 'a subscription can still be started from the modal').toBeNull();
     expect(mocks.startCheckout).toHaveBeenCalledTimes(0);
   });

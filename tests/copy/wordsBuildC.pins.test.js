@@ -288,6 +288,9 @@ export const ROWS = [
   ['PLAIN-REST-1', '45132', 'src/lib/aiAnalyst.js', "'the engine does not record this'", "'not on record'"],
   ['PLAIN-REST-1', '45132b', 'src/components/AiAnalystPanel.jsx', 'the engine does not record this', '◇ not on record'],
   ['PLAIN-REST-1', '46073', 'src/lib/surveyorByok.js', 'You can still save and verify it.', 'A provider key starts with “sk-ant-”.'],
+  // WORDS 3, group A (2026-12-21): the two lines that group A cut, each held absent (ID4 and SQ2 above end in null).
+  ['WORDS-3-A', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'Without an image, your initial shows.', null],
+  ['WORDS-3-A', 'SQ2', 'src/copy/en.js', 'One of these is asked if you forget your password.', null],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
