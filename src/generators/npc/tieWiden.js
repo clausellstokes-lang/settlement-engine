@@ -17,9 +17,16 @@ import { fnv1a32 } from '../../kernel/proseHash.js';
 
 /** @typedef {Record<string, any> | null | undefined} Card */
 
+/** A card's power as a number (NaN where it carries none). @param {Card} card */
+const powerOf = (card) => (typeof card?.power === 'number' ? card.power : Number.NaN);
 
 /** @type {Readonly<Record<string, Readonly<{ holds: (from: Card, to: Card) => boolean, leads?: (a: Card, b: Card) => boolean }>>>} */
 export const WIDENED_TIE_FACTS = Object.freeze({
+  // K1: their power stands four or more apart; the greater is named first
+  patron_favour: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(powerOf(a) - powerOf(b)) >= 4,
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => powerOf(a) > powerOf(b),
+  }),
 });
 
 const TABLE = /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS);
