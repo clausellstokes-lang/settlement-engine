@@ -469,11 +469,14 @@ export function waitingSaveUpdate(saveId, partial) {
 }
 
 /**
- * Whether a write of this save from this device has not landed yet (an op of it waits in the outbox).
+ * Whether a write of this save's record (its town) from this device has not landed yet: an op of it that writes the record's
+ * column, or the whole row, waits in the outbox. A waiting write of another column alone is not one.
  * @param {string|number} saveId @returns {boolean}
  */
 export function saveWriteWaiting(saveId) {
-  return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));
+  const record = COLUMN_FOR_PARTIAL_KEY.settlement;
+  return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId)
+    && (op.kind === OP_KIND_SAVE_UPSERT || String(op.kind).split('+').includes(record)));
 }
 
 // ── World-pulse member-save flush: parallelism + differential persistence ────

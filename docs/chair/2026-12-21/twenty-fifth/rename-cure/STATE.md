@@ -47,7 +47,7 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | N5 | 5 | 7507f6e6: once the record has landed, a late carry that fails part way asks no address open. Case: tests/ui/townPowersLateHide, one case added (its double now takes two late hides and a failing eye), red first; a plant reds it again, taken out. 27 named files (235 cases, the 14 non-chain files under tests/security that read the kit's state among them) and the two chain files under tests/security (177 cases, one worker) green |
 | S2 | 6 | its two open parts cured as N2 (11409670) and N3 (a5265c71); 8426f62e makes the Cancel case of tests/store/townEditSaveFails strict, by the chair's ruling: the outbox's retries wired and run, nothing written after (a plant that keeps the failed write waiting reds it, taken out). 3 named files, 10 cases green |
 | S1 | 7 | the page's side: the leaving and Cancel while a carry is owed go with N4 (blocked, above); a late field writing: a question below; the rest is the database's (below) |
-| S4, second part | 8 | the commit that carries this row, the page's side: the kit's card eye is written (closed all or none, opened each) at every id the card is shown by. Case: tests/ui/cardEyeDrawnServed.pglite (3, on the chain, both roads, the kit's own eye pressed; red first; a plant reds it again, taken out). 27 named files (235 cases, the 14 non-chain kit files under tests/security among them) and 4 chain files (183 cases, one worker; the 2 chain kit files under tests/security among them) green |
+| S4, second part | 8 | 2853b75b, the page's side: the kit's card eye is written (closed all or none, opened each) at every id the card is shown by. Case: tests/ui/cardEyeDrawnServed.pglite (3, on the chain, both roads, the kit's own eye pressed; red first; a plant reds it again, taken out). 27 named files (235 cases, the 14 non-chain kit files under tests/security among them) and 4 chain files (183 cases, one worker; the 2 chain kit files under tests/security among them) green |
 
 ## QUESTIONS, BY LABEL
 
@@ -56,6 +56,15 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 
 - S1, a late field writing at a card's old address once the record has landed: the late carry refuses it, so the carry stays
   owed for ever. PROPOSED smallest answer: the card is closed at its new addresses (hides more) and the carry is done. Not built
+
+## THE MINOR ITEMS (the chair's ruling: after N1 to N5; labelled M1 to M4 here)
+
+| label | state |
+| --- | --- |
+| M1 | the commit that carries this row: a waiting write of another column of the save is not called a write of the town. Case added to tests/store/townEditSaveFails, red first. 6 named files, 29 cases green |
+| M2 | not begun: a parked earlier write of the town keeps every later Save told could-not-save |
+| M3 | not begun: the lay-back after a failed Save writes over a change another writer made to the library's row meanwhile |
+| M4 | not begun: the first-paint byte ratchet, after a build |
 
 ## NOT THIS LANE'S (they wait on a database file)
 

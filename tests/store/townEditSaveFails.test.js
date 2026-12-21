@@ -114,4 +114,14 @@ describe('a save whose write fails leaves nothing of it behind', () => {
     expect(saveWriteWaiting('save-1')).toBe(true);
     expect(saveWriteWaiting('save-2')).toBe(false);
   });
+
+  it('a write of another column of the save that has not landed is not a write of the town', async () => {
+    const { persistSaveUpdate } = await import('../../src/store/campaignSliceShared.js');
+    vi.mocked(saves.update).mockImplementationOnce(() => Promise.reject(new Error('offline')));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(await persistSaveUpdate('save-1', { versionHistory: [] })).toBe(false);
+    warn.mockRestore();
+    expect(waiting()).toHaveLength(1);
+    expect(saveWriteWaiting('save-1')).toBe(false);
+  });
 });
