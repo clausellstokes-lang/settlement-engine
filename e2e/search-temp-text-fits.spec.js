@@ -1,7 +1,7 @@
 /**
  * THE SEARCH FIELDS' TEMPORARY TEXT FITS ITS FIELD AT 390 (FIXES 8; the chair's order of 07:17 UTC on 2026-12-20). While a field is
  * empty its input takes the whole of its line (the room for the clear control is taken only while that control is drawn); the fixed
- * texts (the Compendium's hub, the Gallery, the Forge page's field, the command palette) fit whole: the input's scrollWidth is no more
+ * texts (the Compendium's hub, the Gallery, the Forge page's field) fit whole (the command palette left with G1): the input's scrollWidth is no more
  * than its clientWidth, measured while the placeholder shows; the texts with a name in them (a section's first entry, the Library's
  * first row) either fit or end in an ellipsis, never a hard cut.
  */
@@ -52,15 +52,14 @@ test.describe('at 390 by 844', () => {
     expect(fits(m), JSON.stringify(m)).toBe(true);
     await context.close();
   });
-  test('the command palette\'s text fits whole', async ({ browser }) => {
+  // RE-AIMED (POP-UPS 8, unit (6), G1: "Go to" leaves): the palette's field was read after Control+K; the same key now opens no
+  // field and no dialog at the same place.
+  test('the command palette is gone: Control+K opens no field', async ({ browser }) => {
     const { context, page } = await open(browser, '/gallery', '#gallery-search');
     await page.keyboard.press('Control+k');
-    const field = page.getByRole('combobox', { name: 'Go to a page, a settlement or an NPC' });
-    await field.waitFor({ timeout: 15_000 });
-    const m = await read(field);
-    expect(m.shown).toBe(true);
-    expect(fits(m) || m.overflow === 'ellipsis', JSON.stringify(m)).toBe(true);
-    expect(fits(m), 'whole, not cut: ' + JSON.stringify(m)).toBe(true);
+    await page.waitForTimeout(1_000);
+    await expect(page.getByRole('combobox', { name: 'Go to a page, a settlement or an NPC' })).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     await context.close();
   });
   test('the Forge page\'s Designer field (not drawn on a phone: at the desk, 1440 by 900) fits whole', async ({ browser }) => {
