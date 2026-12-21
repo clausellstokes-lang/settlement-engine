@@ -2,7 +2,7 @@
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
-FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:06 UTC on 2026-12-21.
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:11 UTC on 2026-12-21.
 
 ## RESUME PLAN (FIX 2)
 1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip; units in order (a) to (e).
@@ -48,7 +48,11 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:06 UTC on 2026-1
   institutionDescShown, :369 and :370 BARE; printRecord.js:56 and :70 institutionDescShown; viewModelBodySlices.js:257 BARE;
   CatalogTabs.jsx:414, :558 x2 BARE; CatalogPicker.jsx:47 BARE; institutionsView.js:81 institutionDescription (NEW, row
   listed: the tab's wrapper handed in, the page's audience). 21 reads, 16 rows, none unlisted. THE CHAIR'S NAMED RE-AIM
-  19 -> 21 next, a commit of its own, HELD for a second reader.
+  19 -> 21: 246259ed63, that file alone, 2 of 2, HELD for a second reader (sha sent).
+- (d) editPagePreview: a check ADDED (the failure line gone at a second press while its answer is pending, by role and
+  class): 67776cd51b, that file alone, HELD. Mutant (setError(null) out of MakerSharing.jsx openPreview): the new case red, 17
+  green; restored: 18 of 18.
+- (e) next: the edit corpus alone (background), then the three browser specs.
 
 ## FIX 1's RESUME PLAN (superseded by FIX 2's above; kept for the record)
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
@@ -143,6 +147,7 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
+- FIX 2 houseDescReadCensus total: 19; 21; the chair's named re-aim, rows TownAddingPage and institutionsView (HELD).
 - FIX 2 loadingNarrationRatchet NULL_FALLBACK_PIN: 36; 35; two silent boundaries narrated by the chair's answer (a).
 - createFirstOneControl, createFirstScreen.guards: the gold action read by `--sf-btn-bg`; read by `--blot-ink`; the
   shared Button draws a blot (BLOT EACH 1), whose ink token is `--blot-ink` and whose fill is `--blot-fill`.
