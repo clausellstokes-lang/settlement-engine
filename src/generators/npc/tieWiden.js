@@ -25,6 +25,9 @@ const ageOf = (card) => {
   const words = String(card?.physical?.age ?? '').trim().toLowerCase();
   return Object.hasOwn(RARE_SECRET_AGE_YEARS, words) ? /** @type {Record<string, number>} */ (RARE_SECRET_AGE_YEARS)[words] : Number.NaN;
 };
+/** The powers a card belongs to by a membership that is not veiled, each with its rank. @param {Card} card @returns {Map<string, unknown>} */
+const openPowersOf = (card) => new Map((Array.isArray(card?.memberships) ? card.memberships : [])
+  .filter((/** @type {any} */ m) => m && m.power && m.veiled !== true).map((/** @type {any} */ m) => [String(m.power), m.rank]));
 
 /** @type {Readonly<Record<string, Readonly<{ holds: (from: Card, to: Card) => boolean, leads?: (a: Card, b: Card) => boolean }>>>} */
 export const WIDENED_TIE_FACTS = Object.freeze({
@@ -41,6 +44,10 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   // K3: they share a trade (the store's own rule, `npcData.js :: pairSharesTrade`); written as drawn
   shared_calling: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => pairSharesTrade(a, b),
+  }),
+  // K4: both belong to one power, by a membership that is not veiled on either card; written as drawn
+  shared_allegiance: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => { const theirs = openPowersOf(b); return [...openPowersOf(a).keys()].some((p) => theirs.has(p)); },
   }),
 });
 

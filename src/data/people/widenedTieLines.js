@@ -91,6 +91,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `A newcomer to the work has asked ${r.name} to stand against ${s.name} on a small matter. ${r.name} has not refused.`,
     ]),
   }),
+  // K4 (as drawn)
+  shared_allegiance: Object.freeze({
+    label: 'Shared Allegiance',
+    type: 'ally',
+    desc: Object.freeze([
+      (r, s) => `${r.name} and ${s.name} speak for the same people and have learned to speak in the same words.`,
+      (r, s) => `${r.name} and ${s.name} stand in the same camp and are seen together at everything that matters to it.`,
+      (r, s) => `What is good for ${r.name}'s side is good for ${s.name}'s, because it is one side. They work together without needing to like each other.`,
+      (r, s) => `${r.name} and ${s.name} carry the same loyalties and trade news of them daily. Each is the first person the other tells.`,
+      (r, s) => `${r.name} and ${s.name} have backed the same people for years and shared in what that backing won.`,
+      (r, s) => `${r.name} and ${s.name} sit on the same side and split its work between them: ${r.name} does the talking and ${s.name} keeps the count.`,
+      (r, s) => `${r.name} and ${s.name} owe their standing to the same friends, and defend those friends in the same breath.`,
+      (r, s) => `${r.name} and ${s.name} are on the same side in every quarrel this place has, and seldom need to ask each other how to act.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `${r.name} said one thing and ${s.name} another last week, and the people they speak for have asked which is right.`,
+      (r, s) => `${s.name} was missing from the last gathering of their camp. ${r.name} made the excuses and does not know if they were true.`,
+      (r, s) => `${r.name} has been offered something that would be good for ${r.name} and bad for their side. ${s.name} knows about the offer.`,
+      (r, s) => `${r.name} learned something yesterday and has not told ${s.name}. It is the first time.`,
+      (r, s) => `The people ${r.name} and ${s.name} back are losing ground, and each is watching to see whether the other will stay.`,
+      (r, s) => `${s.name} wants to do the talking for once. ${r.name} has said the count matters more, and ${s.name} did not take it as praise.`,
+      (r, s) => `One of those friends has fallen out with ${r.name}, and expects ${s.name} to choose.`,
+      (r, s) => `A quarrel is coming in which their side has no clear line, and ${r.name} and ${s.name} have guessed differently.`,
+    ]),
+  }),
 });
 
 /**
@@ -101,6 +126,7 @@ export const WIDENED_TIE_LINES = Object.freeze({
 export const TIE_WIDENS = Object.freeze({
   mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel']),
   old_debt: Object.freeze(['patron_favour']),
-  wary_alliance: Object.freeze(['shared_calling']),
+  mutual_leverage: Object.freeze(['shared_allegiance']),
+  wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance']),
   genuine_respect: Object.freeze(['elder_counsel', 'shared_calling']),
 });
