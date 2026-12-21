@@ -70,7 +70,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
-    marks: Object.freeze(['the Younger']),
+    marks: Object.freeze(['Molodoy', 'the Younger']), // NAMES 3: the East block's mark in its own language; the English one stays read for a stored name
   }),
   latin: Object.freeze({
     particles: Object.freeze([

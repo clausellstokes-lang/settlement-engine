@@ -60,7 +60,7 @@ export function rowOfTown(row, birth) {
   let roll = salt === null ? 0 : mixed(`block|${salt}`) / 4294967296;
   let block = blocks[0];
   for (const b of blocks) { if (roll < b.share) { block = b; break; } roll -= b.share; }
-  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools });
+  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools, marks: block.marks ?? row.marks });
 }
 
 /** THE NAME OF TODAY'S RULE: the given name and the second name the second draw picked. */

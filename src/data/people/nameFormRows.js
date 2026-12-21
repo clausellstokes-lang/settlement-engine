@@ -72,7 +72,7 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean }>,
  *   numbers: { words: string[], share: number }, pools: Record<string, any>, guard: { shorterThan: number, words: string[] },
  *   blocks?: Readonly<Record<string, { share: number, forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>,
- *   alone: Record<string, number>, pools: Record<string, any> }>>, houseAlone?: boolean }} NameFormRow
+ *   alone: Record<string, number>, pools: Record<string, any>, marks?: NameFormRow['marks'] }>>, houseAlone?: boolean }} NameFormRow
  */
 
 /**
@@ -293,12 +293,15 @@ const SLAVIC_SOUTH = Object.freeze({
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   pools: SLAVIC_SOUTH_POOLS,
 });
+const SLAVIC_EAST_MARKS = Object.freeze([Object.freeze({ mark: 'Molodoy', share: 1 / 50, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male' })]);
 const SLAVIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
   ...SLAVIC_EAST,
   houseAlone: true,
-  blocks: Object.freeze({ east: Object.freeze({ share: 0.75, ...SLAVIC_EAST }), south: Object.freeze({ share: 0.25, ...SLAVIC_SOUTH }) }),
+  // NAMES 3 (ROWS-1 (iii)): each block's own mark of a generation: the East block's "Molodoy" on a man; the South block none (no
+  // native form found, so no such byname is drawn); the row's own list is the East block's, read where no birth is handed
+  blocks: Object.freeze({ east: Object.freeze({ share: 0.75, ...SLAVIC_EAST, marks: SLAVIC_EAST_MARKS }), south: Object.freeze({ share: 0.25, ...SLAVIC_SOUTH, marks: Object.freeze([]) }) }),
   womanEnding: 1,
-  marks: [{ mark: 'the Younger', share: 1 / 50, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male' }],
+  marks: SLAVIC_EAST_MARKS,
   numbers: { words: [], share: 0 },
   guard: { shorterThan: 4, words: ['Marina', 'Vera', 'Petra'] },
 })));
