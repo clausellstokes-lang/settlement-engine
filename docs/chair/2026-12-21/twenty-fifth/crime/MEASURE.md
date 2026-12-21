@@ -196,3 +196,36 @@ The three towns, today -> new (the criminal line is the take of the first measur
 | criminal power, points | none -> none | 7 -> 4 | 7 -> 13 |
 | rung | none -> none | adversarial -> none | equilibrium -> corrupted |
 
+
+## THE FOURTH MEASURE (CRIME 4, step (v): the crisis tables measured for double counting at the tip after (iv) c; measure-v.mjs 14)
+
+Three roads by which a crisis reaches crime: (A) the multiplier inside criminalEffective (priorityHelpers.js), read by the safety ratio, prosperity, the services and the people; (B) the opening's lifts (safetyProfile.js): the take is a share of the opening, so a lift reaches the reading of the brakes and defence's crime part; (C) defence's `crime` column of its one crisis table, laid on the reading in defence at (iv) c.
+
+|  | towns |
+|---|---|
+| towns under a crisis (made, of 1218; none failed) | 1218 |
+| (A) the multiplier moves criminalEffective | 882 (gap least / middle / most: -20 / 6.9 / 17.5) |
+| (B) the opening's lift moves the reading of the brakes | 338 (take gap 1 / 10 / 22; reading gap 0.3 / 24.9 / 59.6) |
+| (C) defence's row moves defence's crime | 798 (product 0.6 / 1.2 / 1.4) |
+| DOUBLE: (B) and (C) both reach defence's crime part | 297 |
+| (A) and (C) both move with a crisis (apart: different figures) | 798 |
+
+| crisis | towns | A | B | C | B and C |
+|---|---|---|---|---|---|
+| under_siege | 84 | 84 | 34 | 84 | 34 |
+| famine | 84 | 84 | 37 | 84 | 37 |
+| occupied | 84 | 84 | 35 | 84 | 35 |
+| politically_fractured | 84 | 0 | 0 | 0 | 0 |
+| indebted | 84 | 84 | 0 | 84 | 0 |
+| recently_betrayed | 84 | 84 | 0 | 84 | 0 |
+| infiltrated | 84 | 0 | 0 | 0 | 0 |
+| plague_onset | 84 | 84 | 33 | 84 | 33 |
+| succession_void | 84 | 0 | 0 | 0 | 0 |
+| monster_pressure | 84 | 0 | 0 | 0 | 0 |
+| insurgency | 84 | 84 | 39 | 84 | 39 |
+| religious_conversion | 84 | 84 | 42 | 84 | 42 |
+| slave_revolt | 42 | 42 | 36 | 42 | 36 |
+| wartime | 84 | 84 | 41 | 0 | 0 |
+| mass_migration | 84 | 84 | 41 | 84 | 41 |
+
+READING: (B) and (C) reach the same figure (defence's crime part) in 297 towns: a double count. (A) moves another figure (criminalEffective) and doubles nothing of defence. Wartime is (A) and (B) alone.
