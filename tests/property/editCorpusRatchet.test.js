@@ -771,7 +771,11 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // no NON_CASCADED surface; the file is created by that commit (git log --diff-filter=A).
     // JOIN B (the fourteenth chair's ruling JB-2, 2026-12-02): 4 -> 5, by measurement on the joined tree: point 124e (124e-10's
     // guard, 7e3756381) adds src/domain/powerNameHeld.js, whose import of the ledger is the chair's grant 124e-26 (below).
-    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(5);
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); masked behind the witnessed sets until they were re-aimed): 5 -> 8, the town
+    // editor's three doors, each importing a rename cascade and no NON_CASCADED surface: src/domain/townEdit/personAttribute.js
+    // (`applyPersonRename`, 12cd8b0fd8, town editor P3), src/domain/townEdit/powerRename.js (`applyFactionRenameToSettlement`,
+    // 9899eb4f0a, TOWN SECOND 7 unit 6), src/domain/townEdit/backsFeed.js (`applyFactionRenameToSettlement`, 58226d5cde, TOWN SECOND 7).
+    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(8);
     // THE POSITIVE CONTROL. `importers.length` proves the importer SCAN is live; nothing proved the
     // CLAUSE READER would fire on a real violation — a renamed ledger export, a dropped `NPC_`
     // alternation or a lost `\b` leaves a reader that matches NOTHING, and the empty filter below
