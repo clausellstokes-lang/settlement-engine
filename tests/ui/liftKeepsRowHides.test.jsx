@@ -49,7 +49,7 @@ const { EditKitContext, INERT_KIT } = await import('../../src/components/editKit
 const { useStore } = await import('../../src/store/index.js');
 const { townRumorWordsOf, rumorLiftable } = await import('../../src/domain/rumors/rumorWords.js');
 const { writeShareVeil, readShareVeil } = await import('../../src/domain/display/galleryVeil.js');
-const { liftedRumorIdsOf } = await import('../../src/domain/display/rumorLift.js');
+const { liftedRumorIdsOf, keepRowHides } = await import('../../src/domain/display/rumorLift.js');
 const { publicProseOf } = await import('../../src/domain/display/publicProse.js');
 
 const ME = { user: { id: 'zq-maker' } };
@@ -130,4 +130,35 @@ describe('the closing eye\'s Done', () => {
     expect(hidden(overridesWritten()[0], SECRET)).toBe(true);
     expect(liftedRumorIdsOf(overridesWritten()[0]).size).toBe(0);
   }, 90_000);
+});
+
+describe('L1e2 (READER 3): the refused reads and the page\'s own opening', () => {
+  test('the Sharing page: On whose row read is refused writes nothing and shows the error line', async () => {
+    H.failRead = true;
+    useStore.setState({ savedSettlements: [saveRow(lift([rows[0].id]))] });
+    render(<MakerSharing saveId="zq-row" save={saveRow(lift([rows[0].id]))} settlement={town} auth={ME} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'On' }));
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(sent.filter((x) => x.write === 'settlements')).toEqual([]);
+    expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
+  });
+  test('the closing eye: Done whose row read is refused writes nothing and says so', async () => {
+    H.failRead = true;
+    /** @type {any[]} */ const errors = [];
+    const { result } = renderHook(() => useGalleryShareControls({
+      saveId: 'zq-row', settlement: town, shareDm: false, memberOverrides: lift([rows[0].id]),
+      setMemberOverrides: () => {}, importable: false, setImportable: () => {}, isPublic: true, watching: false,
+      updateSavedSettlement: () => {}, onSaved: () => {}, setBusy: () => {}, setError: (/** @type {any} */ e) => { errors.push(e); }, galleryMemberOverrides: null,
+    }));
+    await act(async () => { await result.current.handleCurateDone([]); });
+    expect(sent.filter((x) => x.write === 'settlements')).toEqual([]);
+    expect(errors.filter(Boolean).length).toBe(1);
+  });
+  test('a hide this page itself opens stays open, though the row still holds it hidden', () => {
+    const before = writeShareVeil({}, [{ address: SECRET, hidden: true }]);
+    const next = writeShareVeil({}, [{ address: SECRET, hidden: false }]);
+    const row = writeShareVeil({}, [{ address: SECRET, hidden: true }]);
+    expect(hidden(keepRowHides(row, before, next), SECRET)).toBe(false);
+    expect(hidden(keepRowHides(row, writeShareVeil({}, []), next), SECRET), 'the control: a hide this page did not know is kept').toBe(true);
+  });
 });
