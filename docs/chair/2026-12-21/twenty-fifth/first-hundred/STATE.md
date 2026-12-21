@@ -131,6 +131,12 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
   listing; Hall gate off reds the link. Existing cases green: foundersHallPage, foundersHallGrammar, firstHundredPage,
   firstHundredGrammar, config/firstHundred, lib/foundersHall, lib/routes, build/sitemap, build/prerenderRoutes, lib/seo,
   couplingInclusion and the two door walkers.
+- (c) the Account switch outside the window (HELD: what a person chose to show): `src/components/account/FirstHundredToggle.jsx`
+  (the roll not read; drawn only while the choice is on, words unchanged; gone once off). Cases:
+  `tests/ui/firstHundredToggleWindow.test.jsx` (5): red 3/5 on base (the three outside cases), green 5/5; the existing
+  `tests/ui/firstHundredToggle.test.jsx` and `tests/ui/foundersRoll.test.jsx` green, unchanged. Plants, each restored:
+  the roll read forced reds all three outside cases; the choice-off hide removed reds "not drawn"; the once-off hide
+  removed reds "gone". No database change, no file under `supabase` or `tests/security`.
 
 ## RED AND WHY (HUNDRED 2)
 - (none new yet)
@@ -146,4 +152,4 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
 
 ## RESUME PLAN (HUNDRED 2)
 1. (a) `f1160c2866` pushed. (b) pushed (sha: the commit after it on the lane).
-2. Then (c) the switch (HELD commit), then (e) first paint before/after, then (f) the launch line.
+2. (c) pushed, HELD (the commit after (b)). Next: (e) first paint before (base `aac93bb3dc`) and after, then (f).

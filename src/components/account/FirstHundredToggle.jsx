@@ -8,9 +8,13 @@
  * DORMANT-SAFE, the FounderCreditToggle form: if the read, the column or the RPC is absent (migration undeployed), the
  * switch hides itself rather than spewing errors. Self-contained (calls supabase directly), so it drops into
  * AccountProfileSection beside FounderCreditToggle without prop glue and rides the lazy AccountPage chunk.
+ *
+ * THE WINDOW (HUNDRED 2; lib/launchGate.js firstHundredShown): once it is over the roll is not read; the switch is drawn
+ * only for an account whose choice is on, so a person who is shown can always turn it off, and once off it is gone.
  */
 import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
+import { firstHundredShown } from '../../lib/launchGate.js';
 import { MUTED, SECOND, SP, FS, sans } from '../theme.js';
 
 export default function FirstHundredToggle() {
@@ -25,13 +29,17 @@ export default function FirstHundredToggle() {
       try {
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) { if (alive) setAvailable(false); return; }
-        const roll = await supabase.rpc('first_hundred_roll');
-        if (!alive) return;
-        if (roll.error || roll.data?.holder !== true) { setAvailable(false); return; } // undeployed, or holds no place -> hide
+        const open = firstHundredShown();
+        if (open) {
+          const roll = await supabase.rpc('first_hundred_roll');
+          if (!alive) return;
+          if (roll.error || roll.data?.holder !== true) { setAvailable(false); return; } // undeployed, or holds no place -> hide
+        }
         const { data, error } = await supabase
           .from('profiles').select('first_hundred_shown').eq('id', user.id).maybeSingle();
         if (!alive) return;
         if (error) { setAvailable(false); return; } // column undeployed -> hide
+        if (!open && data?.first_hundred_shown !== true) { setAvailable(false); return; } // window over, choice off -> hide
         setShown(data?.first_hundred_shown === true);
       } catch {
         if (alive) setAvailable(false);
@@ -46,6 +54,7 @@ export default function FirstHundredToggle() {
       const { error } = await supabase.rpc('set_first_hundred_shown', { p_shown: next });
       if (error) { setAvailable(false); return; } // RPC undeployed -> hide gracefully
       setShown(next);
+      if (!next && !firstHundredShown()) setAvailable(false); // window over: once off it is gone
     } catch {
       setAvailable(false);
     } finally {
