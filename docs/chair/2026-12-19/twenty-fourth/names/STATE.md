@@ -54,11 +54,18 @@ green; 21 RED ON THE BASE TOO (697fd8dc, a clean copy), the same failing cases o
 deepCraftKillList (2), bar4PeopleKinds (5), governmentNameClassifiers127 (1), nameHoldsItsRole (2), storedTitleHonorific127
 (2), bar2People2Trade (4), styledTitleOnRows (2), lookPatternGuard (2), generation (1), bar8People (1), seatHolderCard (2),
 tailTies2Batch1 (3), proseComposed.walker (1), proseWiringCensus.walker (9), townCartographyCalibration (2),
-presumptionClasses.walker (1 of 2 kinds: 2), dossierSearchWords (1), councilSeatsOfTheKind (2), npcCardAllegianceHandler
+presumptionClasses.walker (2), dossierSearchWords (1), councilSeatsOfTheKind (2), npcCardAllegianceHandler
 (1), tailCrisisBatch2 (1); and UNDER tests/security, `ledgerLeakCriminalIncome.test.js` (1: "at rest the reader's page serves
 no row the hidden guild labels", a pinned count list), RED ON THE BASE TOO, same values, NAMED TO THE CHAIR. `addPerson`
-(PB blank) timed out at 20 s in the sweep under load; GREEN run alone on the tip (11 of 11). `editCorpusRatchet` ran past
-the sweep's 15 minutes: run again on base and tip without that limit (below when done).
+(PB blank) timed out at 20 s in the sweep under load; GREEN run alone on the tip (11 of 11). `editCorpusRatchet` (about
+15 minutes a run): RED ON THE TIP (edfe8a0b), ON 697fd8dc AND ON a293684f12 (the lane's base before any block, NAMES 4's
+seating base), the same 4 cases and values on all three (A3, A4, A7, A8: E8 10 for 9; 692, 353, 2785 for 695, 275, 2179; 329
+for 327; 25 for 26): NOT THIS LANE'S; not traced, not re-aimed.
+
+POOLS NOT FOUR TIMES THEIR OLD SIZE (d), the naming lists at edfe8a0b (men, women, family names): germanic 118, 103, 96;
+latin 110, 85, 84; celtic 92, 77, 88; arabic 110, 84, 68; norse 99, 84, 67; slavic 104, 89, 91; east_asian 110, 84, 84;
+mesoamerican 81, 69, 67; south_asian 100, 90, 82; steppe 86, 68, 56; greek 89, 82, 67. NONE IS FOUR TIMES; nothing invented.
+The Welsh GATHERED (men 72, women 57) would make the Welsh block's given names 24 and 28 times today's 3 and 2 once wired.
 
 NOT CHECKED: celtic.md's modern Welsh names resting on one names website's lists (its masculine page did not answer); listed
 apart in GATHERED, not counted.
@@ -70,10 +77,13 @@ FOR STRIKING: in GATHERED's NOTES (names held out on the name-pools lane gathere
 
 RESUME PLAN (NAMES 6):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-6.txt`, this section, then NAMES 5's.
-2. (a) done. The split, Yves, Din and Rhos, "ab" wait for the owner's sight of GATHERED.
-3. (b) the 'slavic' sweep, the Steppe clans, NAMES 4's sweeps DONE. OPEN: `tests/property/editCorpusRatchet.test.js` on
-   the base and the tip (it runs past 15 minutes; NAMES 4 found it red from the Norse commit on, never run on a base). One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
-4. (c) The East-Asian waits for NAME POOLS 2's women. (d) Pools not four times their size: counts in NAMES 5's section.
+2. DONE: (a) the Welsh GATHERED section; (b) the 'slavic' sweep, the Steppe clans, NAMES 4's sweeps, editCorpusRatchet
+   traced to before the lane; (d) the counts above.
+3. WAITING, nothing to build until each is answered: the Welsh split and rulings (2) to (4) (the owner's sight of
+   GATHERED); (c) the East-Asian (NAME POOLS 2's women); the Zapotec block (sourced calendar names, numeral and day).
+4. When one is answered: one block a commit, red first, its case in `namesOwnLanguage.test.js`, its count of names not in
+   plain English letters here; then its row's test, nameParts, nameMaker, namesOffered, nameFormsGuarantee, the three
+   `tests/data/naming*.test.js` by name; a red run again on a clean copy (`git archive <sha> | tar -x`) of the last tip.
 
 ## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
 
