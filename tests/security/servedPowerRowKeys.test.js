@@ -26,6 +26,8 @@ const LISTED = {
   materializedCause: 'growth', own: true, institution: 'Salt Pans', person: 'Ana Reed', label: 'Salt Ring', type: 'guild',
   governmentPreference: 'council', controlsInstitutionIds: ['inst.salt_pans'], influence: 3, score: 3, weight: 1, strength: 2,
   seats: 11, vacancy: null, goals: ['Hold the pans.'],
+  rawPower: 31.5, members: [{ id: 'npc.a', name: 'Ana Reed', role: 'Factor' }], _timePressure: { wealth: 1 },
+  _userEdits: { desc: { value: 'Keeps its own.', originalValue: 'Kept its own.', editedAt: '2026-12-21T06:00:00.000Z' } }, _authored: true,
 };
 const NOT_LISTED = { backsShift: 7, tallyNobodyListed: 3, anotherNewFigure: { at: 2 } };
 const TOWN = () => ({
@@ -57,22 +59,32 @@ describe('a reader\'s row of a shown power is built from a list of keys', () => 
         expect(Object.keys(row).filter((k) => !READER_POWER_KEYS.includes(k)), String(row.faction)).toEqual([]);
         for (const key of Object.keys(NOT_LISTED)) expect(Object.hasOwn(row, key), key).toBe(false);
       }
+      // and the carried figure's key stands nowhere in the whole served copy
+      expect(JSON.stringify(road(TOWN()))).not.toContain('backsShift');
     });
 
     it(`K2 ${name} serves every listed key a row carries`, () => {
       const row = rows(road(TOWN()))[1];
       // the figures the twin prints are its own reading of the shares (the born figure is the maker's): not compared here
       const printed = new Set(['power', 'powerLabel']);
+      // as each road already serves them: the born figure is the maker's in the twin (its printed figures take it out);
+      // the door serves the ledger as the bare fact of the edit
+      const twin = name === 'the twin';
       for (const [key, value] of Object.entries(LISTED)) {
+        if (key === 'rawPower' && twin) { expect(Object.hasOwn(row, key), key).toBe(false); continue; }
         expect(Object.hasOwn(row, key), key).toBe(true);
+        if (key === '_userEdits' && !twin) { expect(row[key], key).toEqual({ desc: {} }); continue; }
         if (!printed.has(key)) expect(row[key], key).toEqual(value);
       }
+      expect(Object.keys(LISTED).filter((k) => !READER_POWER_KEYS.includes(k)), 'the set is of listed keys').toEqual([]);
+      expect(READER_POWER_KEYS.filter((k) => !Object.hasOwn(LISTED, k)), 'the set holds every listed key').toEqual([]);
     });
   }
 
   it('K3 the whole share serves the rows as before, without the carried figure', () => {
     const served = rows(toPublicSafe(TOWN(), { full: true }));
     for (const row of served) expect(Object.hasOwn(row, 'backsShift')).toBe(false);
+    expect(JSON.stringify(toPublicSafe(TOWN(), { full: true }))).not.toContain('backsShift');
     expect(served[1]).toEqual({ ...LISTED, tallyNobodyListed: 3, anotherNewFigure: { at: 2 } });
   });
 
