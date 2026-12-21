@@ -177,17 +177,19 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   // stands alone. THE TOWN'S OWN RUMORS stand above the realm's part on the maker's own page alone.
   // IN THE KIT (LOOK WORLD B 3): the teaser has no card of its own; THE LAUNCH SKIN (the pill, the mark) IS KEPT AS IT
   // IS, each its own part, untouched, and the paragraph keeps its own gap as it stood.
+  // U (the owner's words of 2026-12-21, "Remove under development from rumors tab"): while the Realm is closed the teaser
+  // that held the mark is not drawn at all; reopened, it is drawn as it stood.
   if (!view) {
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
         {includeGroundTruth ? <TownRumors settlement={settlement} /> : <LiftedRumors settlement={settlement} />}
-        <div data-testid="rumors-teaser" className="lk-rumors-teaser">
+        {!realmClosed && <div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
           <p className="lk-rumors-teaser__words" style={{ margin: realmClosed ? 0 : '8px 0 0' }}>
             <UnderDevelopmentMark doors={DOOR.REALM} />
           </p>
-        </div>
+        </div>}
       </Surface>
     );
   }
