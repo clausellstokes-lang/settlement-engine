@@ -5,7 +5,24 @@ Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
 faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
 
-## POP-UPS 3 RESUMED (the chair's message of 03:44 UTC on 2026-12-21): CURES 12 TO 17 (written 03:55 UTC)
+## M-ACT (2)'S SHARED-PAGE MOUNT, POP-UPS 3 (written 03:58 UTC on 2026-12-21)
+
+- BUILT (`src/components/OutputContainer.jsx`): the read-only public dossier (the players' page, and the maker's "Preview as
+  reader" of it) mounts no `dossier/PublicSimulationBand.jsx`, so "How it was made" leaves the shared pages; nothing in its
+  place. The lazy import and the two theme names only its fallback used (`MUTED`, `sans`) are dropped. The band's file and
+  `dossier/SimulationDrawer.jsx` stay, undrawn, on the cleanup list. WORDS: none changed (one control gone).
+- RE-AIMED BY THE SEAT, in a commit of its own: `tests/components/pdfCureRoutes3.test.jsx` "the players' surface is the one that
+  hands the rail a record": OLD `expect(OutputContainer).toMatch(/\{publicDossier && <Suspense[^\n]*<PublicSimulationBand
+  settlement=\{rawSettlement\} \/>/)` (already red on the base: the mount had gained a condition); NEW `.not.toMatch(/<PublicSimulationBand\b/)`;
+  every other line of the case kept. The case 6 of 6 green.
+- RUN BY NAME: `tests/security/simulationRailReadsThePage` and `tests/security/editPagePreview` GREEN (no STOP);
+  createWorkflowRail, simulationDrawerPresentation, galleryVisitorGuarantee, a11yNavigationWiring, bottomAnchoredChrome.walker,
+  paperEdge, dossier.smoke green. RED ON THE BASE TOO, the same cases at `2cfef648` in a scratch worktree: deepCraftKillList
+  (borderRadius 45 > 44; rgbaLiterals 110, the ceiling 111). No browser case: the shared pages are reached only through a
+  stubbed server's "Preview as reader" or the closed party link (the chair's cut).
+- NEXT: N2, N3, N4, N6, then the units (7), (5), (4), (6); MONEY (8) LAST, each sent to the chair first.
+
+## POP-UPS 3 RESUMED (the chair's message of 03:44 UTC on 2026-12-21): CURES 12 TO 17 (written 03:52 UTC)
 
 - THE MERGE: the combined copy's tip `ff5f629ebbce793edb1fe7c0ebff523c8445337c` (JOIN 23) held this lane at `598a9b6b` whole: the
   merge was a fast-forward; nothing met. The chair's re-aim of `tests/ui/notesInPlace.test.jsx` (the link's approved words, "Go
