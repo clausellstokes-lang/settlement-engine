@@ -214,6 +214,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
+  'New ticket': 'src/components/account/AccountTickets.jsx',
 });
 
 function QuickStart() {
@@ -467,14 +468,14 @@ function Reference() {
     // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page stands here instead. Each
     // row's label is the Account's own tab for it (T-49 point 4 (d)).
     { heading: 'Manage your account', rows: [
-      ['Security', <>Any provider linked there signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
+      ['Security', <>Any provider you link signs you in, and the sign-in screen can also email you a link. If you lose a device, <Q>Sign out everywhere</Q> signs you out on every device.</>],
       ['Recovery questions', 'Set two questions. If you forget your password, answer one to reset it.'],
       ['Email preferences', 'Choose which of the optional emails you receive.'],
       ['Redeem code', <>Under <Q>Subscription</Q>, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.</>],
       ['Profile image', 'An image you upload is cropped to a circle.'],
       // TABLE-2 row 21, ruled at 10:19 UTC, its words the field's own (AccountModelPreferenceField.jsx).
       ['Data and privacy', <>Choose your <Q>AI model</Q>, then press <Q>Save</Q>.</>],
-      ['Support', 'Ask anything not answered there in a new ticket.'],
+      ['Support', <>Press <Q>New ticket</Q> to ask anything its answers do not cover.</>],
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
       ['AI provider and keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save and verify</Q> checks it.</>],
     ]},
