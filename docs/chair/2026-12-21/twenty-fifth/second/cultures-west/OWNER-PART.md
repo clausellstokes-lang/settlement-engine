@@ -5,48 +5,47 @@ The sources for every name are in ROWS.md beside this file.
 Nothing here is printed by a town yet: these are written
 out by hand, as a town would print them under the rows.
 
+Every name stands on two sources, one of them a
+dictionary or a scholar's study. "Dated" names are shown
+in a record of the age (the Kano Chronicle, the epic);
+"not dated" names are traditional but no source dates
+them, kept apart so you may strike the class whole.
+
 ## Hausa
 
 A Hausa person bears one name, told apart by the
 father's: "son of" or "daughter of". The ruler's
 title stands before the name. No family name.
 
+  Dated:
       Umaru, son of Dauda
-      Balaraba, daughter of Audu
-      Sarki Musa, son of Adamu         (the ruler)
-      Ladi, daughter of Tanko
-      Sabo, son of Yusufu
-      Hauwa, daughter of Danasabe
-      Danladi, son of Garba
-      Hadiza, daughter of Danjuma
+      Lamis, daughter of Abdulahi      (a king's mother)
+      Sarki Dauda, son of Shekarau     (the ruler)
+      Auta, daughter of Umaru
+      Kursu, daughter of Dauda         (a king's mother)
+      Shekarau, son of Abdulahi
+  Not dated:
+      Sabo, son of Musa
+      Balaraba, daughter of Adamu
+      Danladi, son of Yusufu
+      Hauwa, daughter of Danjuma
       Jatau, son of Abubakar
-      Azumi, daughter of Umaru
-      Gambo                            (a servant: one name)
-      Saratu, daughter of Bako
+      Azumi, daughter of Dogo
 
-Counts: 27 men's names (9 of 54 kept, 3 returned,
-15 found in the search for ordinary names), 27 women's
-(15 of 33 kept, 2 returned, 10 found), 6 place prefixes
-and 5 suffixes, 1 title ("Sarki"), no house of its own.
+Counts: 23 men's names (4 dated, 19 not), 25 women's
+(9 dated, 16 not), 6 place prefixes and 5 suffixes,
+1 title ("Sarki"), no house of its own.
+For your eye: 8 of the women are kings' mothers or
+wives; 6 men's names lean in part on an uncredited
+list of Hausa names.
 
-Left out:
-- 32 men's names: each a king's own name, known only
-  as a ruler's ("Warisi", "Kanajeji"); 3 more in the
-  Chronicle's own spelling of a common name.
-- 11 names whose second source only repeated the first
-  (9 of them kings' mothers), and "Galadima" so too.
-- "Rumfa" and "Amina": one famous person's each.
-- "Kawu": a search gives it as borrowed from the Fulbe.
-- 11 men's and women's names: one source or none, and
-  14 more found in the search with one source only.
-- 4 place halves with one source, 8 with none.
+Left out: 35 kings' own names; 11 whose second source
+only repeated the first; 6 found on popular pages only;
+"Rumfa" and "Amina" (famous); "Kawu" (borrowed from
+the Fulbe); the rest one source or none.
 
-Royal kin among the women: 8 kings' mothers or wives
-(Lamis, Kursu, Aunaka and the rest), for you to strike.
-
-Short of the bar: 27 men and 27 women against 53 and 30.
-My recommendation: the Hausa stay, both lists short as
-the record gives them. The chair rules.
+Recommendation: the Hausa stay, short of 53 and 30
+in the men, as the record gives them. The chair rules.
 
 ## Yoruba
 
@@ -54,42 +53,35 @@ A Yoruba person bears a given name, often one that
 tells the birth (twins, feet first, the cord about the
 neck), and a praise name (oriki) of a man or a woman.
 A ruler's or a chief's title stands before the name.
-No family name.
+No family name. None of the names is dated.
 
+  Not dated:
       Ojo Akanni
       Aina Abike
       Oba Ajayi                        (the ruler)
       Kehinde Ajoke                    (a woman)
       Kayode Ariyo
-      Yetunde Alake
+      Talabi Alake
       Baale Idowu Adigun               (the headman)
-      Abosede Ayinke
+      Abosede Asake
       Iyanda Ajadi
       Motunrayo Anike
       Bashorun Kolade                  (of the council)
       Funke Agbeke
 
-Counts: 24 men's names (13 of 56 kept, 2 returned,
-9 found in the search for ordinary names), 31 women's
-(19 kept, 5 returned, 7 found), 3 place prefixes and
-1 suffix, 4 titles, 1 house proposed ("King's market"
-for the market square; new words, the chair rules).
+Counts: 23 men's names, 28 women's, all not dated;
+3 place prefixes and 1 suffix, 4 titles, no house
+("King's market" struck; its Yoruba form had one source).
+For your eye: "Isola" is given in kingly houses.
 
-Left out:
-- 31 men's names and 2 women's: each a king's or a
-  ruler's own name, of Oyo or Ife ("Abipa", "Orompoto").
-- "Abiodun": shown only as a king of Oyo.
-- "Gaa" and "Oranyan": one famous person's each.
-- 8 men's and 3 women's names: one source, or none
-  (two of the women had only a social post).
-- Names holding a god's name were not searched.
-- 4 place prefixes and 1 suffix: one source, or none.
+Left out: 31 kings' and 2 rulers' own names (Oyo, Ife);
+"Abiodun" (only a king's); "Gaa" and "Oranyan"
+(famous); 4 found on popular pages only; names holding
+a god's name not searched; the rest one source or none.
 
-Short of the bar: 24 men and 31 women against 53 and 30.
-The women stand at the floor; the men short by 29.
-Royal kin among them: "Isola" (given in kingly houses).
-My recommendation: the Yoruba stay, the men's list short
-as the record gives it. The chair rules.
+Recommendation: the Yoruba stay, the women near the
+floor and the men short, as the record gives them.
+The chair rules.
 
 ## Mande
 
@@ -98,39 +90,39 @@ kept for life; a woman keeps her own father's clan.
 An office stands before the name. The ruling clan's
 own name is not used.
 
+  Not dated (the only names):
       N'golo Traore
       Sira Kamara
-      Mansa Bakari Konde               (the ruler)
-      Kadiatou Cisse
-      Farba Lamin Koroma               (the governor)
-      Fanta Diarra
-      Tontigi Zanke Kamissoko          (the commander)
-      Aminata Kante
-      Mbemba Kouyate                   (a griot)
+      Mansa Zanke Konde                (the ruler)
+      Sira Cisse
+      Farba Bourama Koroma             (the governor)
+      Sira Diarra
+      Tontigi Mamadu Kamissoko         (the commander)
+      Sira Kante
+      N'golo Kouyate                   (a griot)
       Sira Toure
-      Kebba Sissoko
-      Mamadu Diabate
+      Zanke Kulibali
+      Sira Diabate
 
-Counts: 7 men's names (1 of 24 kept, 1 returned, 5 found
-in the search for ordinary names), 4 women's (2 of 17,
-1 returned, 1 found), 12 clans (of 24), 1 place suffix
-(no whole can print), 3 titles, 3 houses (Great
-assembly, Praise-singers' school, Hall of music).
+Counts: 4 men's names and 1 woman's, none dated;
+13 clans (11 dated by the epic or the Charter);
+1 place suffix (no whole can print), 3 titles,
+3 houses (Great assembly, Praise-singers' school,
+Hall of music).
 
-Left out:
-- 7 men's names: kings' own (the epic's and the mansas').
-- 7 men's and women's names of the epic's famous
-  figures, and Sunjata, Sumanguru, Sogolon and the rest.
-- "Sekou": a search gives it as Fulbe, another people's.
-- 21 names and 11 clans: one source or none, or the
-  search gives another spelling.
-- "Konate": the ruling clan's other name.
-- Found in the search but with one source only: 13 names.
+Every Mande woman would be "Sira": the twelve show it.
 
-Short of the bar, far, after the search: 7 men and
-4 women against 53 and 30. My recommendation: the Mande
-leave the culture; a town of them would print four
-women's names over and over. The chair rules.
+Left out: kings' own names and the epic's famous
+figures; "Sekou" (Fulbe); 7 found on popular pages
+only; "Konate" (the ruling clan's); the rest one source
+or none. Three pages were opened: a Bamana names study
+(it gave "Bourama"), a Manding dictionary (no personal
+names in it), a study of the Mande clans (it gave
+"Kulibali").
+
+Recommendation: the Mande leave the culture until a
+sitting can read a Manding names dictionary.
+The chair rules.
 
 ## The staples, in five lines
 
