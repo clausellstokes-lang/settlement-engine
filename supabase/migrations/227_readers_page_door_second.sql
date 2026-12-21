@@ -16,11 +16,21 @@
 --   card of the saved town is closed too at the place the copy holds it (the same kind's cards matched in place, where the copy
 --   and the saved town hold as many), before the reading above. It only removes.
 --
+--   (F1, the rows (ix) and (xii): the database's half of the powers' gate) ON EVERY ROAD 226's cut closes (the listed read and
+--   its frozen page, the players' read, a shared map's member): a shown power's row is served from the same listed keys as the
+--   page's door and the twin (public._reader_power_keys, publicSafe.js :: READER_POWER_KEYS letter for letter), so a key the list
+--   does not name is not served; no house's line of pushes is served (a `backs` line holding a part with signed points that is
+--   not a power's whole name leaves with its ledger entry; an old line of names stands); and no row carries the figure a maker's
+--   pushes feed it. The Reveal DM share is not built from the list; it loses the carried figure alone, and no push line. 226's
+--   cut is restated word for word with this at its end. It only removes.
+--
 -- -- WHAT THIS DOES NOT DO
---   A shared map's member, the import read and the retiring frozen page are read as 226 reads them.
+--   S4 and S8: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
+--   F1: the import read is not cut (it reads 226's _shared_veil_whole, without the page's door).
 --   No table, column or stored row is touched, and no reader's grant.
 --
--- @rollback: re-run 226's _shared_veil_now and _party_link_served, and 225's _shared_row.
+-- @rollback: re-run 226's _shared_veil_now, _party_link_served and _page_door_cut(jsonb, text[], boolean, text[]), and 225's
+-- _shared_row; then drop function public._without_push_lines(jsonb, text[]), public._reader_power_keys().
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
@@ -177,3 +187,167 @@ as $$
                    || case when hides then jsonb_build_object('$now_data', s.data) else '{}'::jsonb end));
 $$;
 revoke all on function public._shared_row(public.settlements, boolean) from public, anon, authenticated;
+
+-- -- 4. F1, THE DATABASE'S HALF OF THE POWERS' GATE (the rows (ix) and (xii)) ------------------------------------------------
+-- THE KEYS A READER MAY HAVE OF A SHOWN POWER, letter for letter the page's door and the twin's list (publicSafe.js ::
+-- READER_POWER_KEYS): a reader's row is built from it, so a key it does not name is not served, whatever wrote it.
+create or replace function public._reader_power_keys()
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select array[
+    'faction', 'name', 'id', 'category', 'kind', 'power', 'rawPower', 'powerLabel', 'desc', 'description', 'isGoverning', 'hidden',
+    'modifier', 'modifiers', 'contestsNiche', 'legitimacyCrisis', 'crisisNote', 'source', 'neighbourName', 'status',
+    'impairments', 'internalSeats', 'memberNpcIds', 'members', 'createdByEventId', 'momentumBand', 'rivals',
+    'controlledInstitutions', 'suppressedInstitutions', 'powerHighWater', 'updatedByPulse', 'legitimacy',
+    'interregnumSinceTick', 'materializedBy', 'materializedAtTick', 'materializedCause', 'own', 'institution', 'person',
+    'label', 'type', 'governmentPreference', 'controlsInstitutionIds', 'influence', 'score', 'weight', 'strength',
+    '_userEdits', '_authored', '_timePressure', 'goals', 'seats', 'vacancy']::text[];
+$$;
+revoke all on function public._reader_power_keys() from public, anon, authenticated;
+
+-- A HOUSE'S LINE OF PUSHES IS THE MAKER'S ALONE (the twin's withoutPushLines): every record of the served copy that carries a
+-- `backs` line holding a part with signed points, where that part is not itself a power's whole name (`names`, lower case),
+-- loses the line and its ledger entry (the ledger and the card's mark with it where no entry is left). An old line of names
+-- stands. The whole copy is walked; a ledger is not walked into.
+create or replace function public._without_push_lines(v jsonb, names text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+  led jsonb;
+begin
+  if jsonb_typeof(v) = 'array' then
+    return (select coalesce(jsonb_agg(public._without_push_lines(e.v, names) order by e.n), '[]'::jsonb)
+              from jsonb_array_elements(v) with ordinality as e(v, n));
+  end if;
+  if jsonb_typeof(v) is distinct from 'object' then
+    return v;
+  end if;
+  out := (select coalesce(jsonb_object_agg(e.key, case when e.key = '_userEdits' then e.value
+                                                       else public._without_push_lines(e.value, names) end), '{}'::jsonb)
+            from jsonb_each(v) as e);
+  if jsonb_typeof(out -> 'backs') = 'string'
+     and exists (select 1 from regexp_split_to_table(out ->> 'backs', E'[\u00b7\n]') as p(raw)
+                  cross join lateral (select regexp_replace(p.raw, '^\s+|\s+$', '', 'g') as t) as x
+                 where x.t <> '' and x.t ~ '\s[+-][0-9]{1,3}$' and not (lower(x.t) = any(names))) then
+    out := out - 'backs';
+    led := out -> '_userEdits';
+    if jsonb_typeof(led) = 'object' and led ? 'backs' then
+      led := led - 'backs';
+      if led = '{}'::jsonb then
+        out := out - '_userEdits' - '_authored';
+      else
+        out := jsonb_set(out, '{_userEdits}', led);
+      end if;
+    end if;
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public._without_push_lines(jsonb, text[]) from public, anon, authenticated;
+
+-- 226's cut, word for word, then F1 at its end: every road the cut closes (the listed read and its frozen page, the players'
+-- read, a shared map's member) takes it
+create or replace function public._page_door_cut(j jsonb, closed text[], whole boolean, kept text[])
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := j;
+  l jsonb;
+  k text;
+  hp text[];
+begin
+  if jsonb_typeof(out) is distinct from 'object' then
+    return out;
+  end if;
+  -- (1) a power's row: no figure but the printed share (a roster whose every row holds its share as a word is the old shape)
+  l := out #> '{powerStructure,factions}';
+  if jsonb_typeof(l) = 'array'
+     and exists (select 1 from jsonb_array_elements(l) as f(v)
+                  where not coalesce(jsonb_typeof(f.v) = 'object' and jsonb_typeof(f.v -> 'power') = 'string', false)) then
+    out := jsonb_set(out, '{powerStructure,factions}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(f.v) = 'object' then f.v - 'rawPower' else f.v end order by f.n), '[]'::jsonb)
+        from jsonb_array_elements(l) with ordinality as f(v, n)));
+  end if;
+  -- (2) a person's standing rides only beside a house the page may name (217's house_is_public, read after the veil)
+  if whole is not true and jsonb_typeof(out -> 'npcs') = 'array' then
+    out := jsonb_set(out, '{npcs}', (
+      select coalesce(jsonb_agg(
+               case when jsonb_typeof(p.v) = 'object' and (p.v -> 'memberships') is not null
+                         and not coalesce(jsonb_typeof(p.v -> 'institution') = 'object'
+                                          and (p.v -> 'institution' ->> 'kind') in ('house', 'power')
+                                          and coalesce(nullif(p.v -> 'institution' ->> 'key', ''), nullif(p.v -> 'institution' ->> 'name', '')) is not null
+                                          and (p.v -> 'institution' -> 'veiled') = 'false'::jsonb, false)
+                         and not coalesce(public._gallery_veil_card_id('npc', p.v) = any(kept), false)
+                    then p.v - 'memberships' else p.v end order by p.n), '[]'::jsonb)
+        from jsonb_array_elements(out -> 'npcs') with ordinality as p(v, n)));
+  end if;
+  -- (2) and a person on a power's roster likewise (the page's door reads a roster's member as a person)
+  if whole is not true then
+    foreach k in array array['powerStructure.factions', 'factions'] loop
+      hp := string_to_array(k, '.');
+      continue when jsonb_typeof(out #> hp) is distinct from 'array';
+      out := jsonb_set(out, hp, (
+        select coalesce(jsonb_agg(
+                 case when jsonb_typeof(f.v) = 'object' and jsonb_typeof(f.v -> 'members') = 'array'
+                      then jsonb_set(f.v, '{members}', (
+                             select coalesce(jsonb_agg(
+                                      case when jsonb_typeof(m.v) = 'object' and (m.v -> 'memberships') is not null
+                                  and not coalesce(jsonb_typeof(m.v -> 'institution') = 'object'
+                                                   and (m.v -> 'institution' ->> 'kind') in ('house', 'power')
+                                                   and coalesce(nullif(m.v -> 'institution' ->> 'key', ''), nullif(m.v -> 'institution' ->> 'name', '')) is not null
+                                                   and (m.v -> 'institution' -> 'veiled') = 'false'::jsonb, false)
+                                  and not coalesce(public._gallery_veil_card_id('npc', m.v) = any(kept), false)
+                                           then m.v - 'memberships' else m.v end order by m.n), '[]'::jsonb)
+                               from jsonb_array_elements(f.v -> 'members') with ordinality as m(v, n)))
+                      else f.v end order by f.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> hp) with ordinality as f(v, n)));
+    end loop;
+  end if;
+  -- (3) the stamped prose of a grouping held back leaves with it
+  if 'block:defense.criminalStructure' = any(closed) and jsonb_typeof(out #> '{publicProse,blocks}') = 'object' then
+    out := out #- array['publicProse', 'blocks', 'defense:criminal'];
+  end if;
+  if 'block:power.criminalUnderside' = any(closed) and jsonb_typeof(out #> array['publicProse', 'blocks', 'power:desk']) = 'object' then
+    out := jsonb_set(out, array['publicProse', 'blocks', 'power:desk'],
+             (out #> array['publicProse', 'blocks', 'power:desk']) - 'legitimacyReading' - 'captureReading' - 'operationReading' - 'gmAdvisory');
+  end if;
+  -- (3) an income row: no figure but the printed share
+  if jsonb_typeof(out #> '{economicState,incomeSources}') = 'array' then
+    out := jsonb_set(out, '{economicState,incomeSources}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(r.v) = 'object' then r.v - 'weight' else r.v end order by r.n), '[]'::jsonb)
+        from jsonb_array_elements(out #> '{economicState,incomeSources}') with ordinality as r(v, n)));
+  end if;
+  -- 227 (F1, the rows (ix) and (xii)): a shown power's row from the listed keys alone (not on the Reveal DM share, which loses
+  -- the carried figure alone); and no house's line of pushes, on every road
+  l := out #> '{powerStructure,factions}';
+  if jsonb_typeof(l) = 'array' then
+    out := jsonb_set(out, '{powerStructure,factions}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(f.v) is distinct from 'object' then f.v
+                                     when whole is true then f.v - 'backsShift'
+                                     else (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
+                                             from jsonb_each(f.v) as e where e.key = any(public._reader_power_keys())) end
+                                order by f.n), '[]'::jsonb)
+        from jsonb_array_elements(l) with ordinality as f(v, n)));
+  end if;
+  if position('"backs"' in out::text) > 0 then
+    out := public._without_push_lines(out, array(
+      select lower(coalesce(nullif(btrim(f.v ->> 'faction'), ''), nullif(btrim(f.v ->> 'name'), '')))
+        from jsonb_array_elements(case when jsonb_typeof(out #> '{powerStructure,factions}') = 'array'
+                                       then out #> '{powerStructure,factions}' else '[]'::jsonb end) as f(v)
+       where jsonb_typeof(f.v) = 'object'
+         and coalesce(nullif(btrim(f.v ->> 'faction'), ''), nullif(btrim(f.v ->> 'name'), '')) is not null));
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public._page_door_cut(jsonb, text[], boolean, text[]) from public, anon, authenticated;
