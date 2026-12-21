@@ -52,6 +52,14 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 - Run: the lift's 63 files: only base reds. Of the 294 files naming saves.js, red here and red on the base copy alike:
   lifecycleRoundTrip, personRenameHeldForms, evictedSaveRenewalOrder, crisisTripleSync, handlerNotCrossed, versionDiffView,
   saveToLibraryImportFailure; NOT YET READ ON THE BASE: tests/store/personRenameAiCopyServerBar.test.js (2 red; ten minutes).
+### PICTURES (LIFT 2), by the lane's own vite over two scratch trees (old cc81b73e, new 5f4eef8548), each part mounted alone
+on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old beside new by name):
+- U: u-tab-maker-{old,new}-{desk-1280,phone-390x844}.png (the maker's face with rumours); u-tab-maker-none-... (with none);
+  u-tab-reader-... (a reader's face, none lifted on the page's record): no "Under development" in the new.
+- S: s-sharing-{old,new}-desk-1280.png (the Sharing form: the old "Rumours & News" group gone); s-tab-edit-{old,new}-desk-1280.png
+  (the Rumours tab in Edit: the new draws the eye rows under the town's rumours).
+- R5: r5-sharing-private-{old,new}-desk-1280.png (the Sharing form with Private chosen and a rumour lifted; no drawn change: R5
+  acts at the press).
 ### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
 - d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
   private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
@@ -293,5 +301,5 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5, E2, L1d, L1e DONE. NEXT: personRenameAiCopyServerBar on the base copy, dossierWordsHold alone, then the pictures, then one line with the tip. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE. NEXT: personRenameAiCopyServerBar on the base copy, dossierWordsHold alone, then one line with the tip. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
