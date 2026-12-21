@@ -8,8 +8,15 @@
  *   5 credits  / $4.99  ($1.00/ea)
  *   15 credits / $9.99  ($0.67/ea, 33% off)
  *   40 credits / $19.99 ($0.50/ea, 50% off)
+ *
+ * MOVED INTO THE PAGE (POP-UPS 9, MONEY $1; the owner's order of 13:01:52 UTC on 2026-12-20: the sign-in is the one pop-up
+ * the site keeps). It was a boxed plate on a dimmed, blurred ground under a dark title band, a modal dialog. It is now a
+ * part drawn with the site's notices at the head of the page (App.jsx, SiteNotices.jsx), in the page's flow, WORD FOR WORD: its
+ * title, "Close", the balance, every notice, the packs and their prices, the consent, the redeem and referral fields, the
+ * payment line and the legal links. No ground, no band, no box, no dialog. Close and Escape inside fold it; the mark goes
+ * to the part as it unfolds and back where it stood as it folds. The purchase gate is unchanged.
  */
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../store/index.js';
 import { startCheckout, PRODUCTS } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -18,12 +25,11 @@ import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } fr
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
 import { getActivePacks } from '../config/pricing.js';
 import { t } from '../copy/index.js';
-import { GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, swatch } from './theme.js';
+import { GOLD, INK, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, swatch } from './theme.js';
 import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from './primitives/AvailableAtLaunchPill.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
-import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
@@ -58,9 +64,13 @@ export default function PurchaseModal({ onClose }) {
   // owns the emit because it is the only place the outcome is observable.
   const referral = useReferralIntent('purchase_modal');
 
-  // Shared modal focus management: focus-in, Tab cycling, Escape-to-close, and
-  // focus restore on unmount. Replaces the hand-rolled backdrop role=button.
-  const dialogRef = useDialogFocusTrap(true, onClose);
+  // The mark to the part as it unfolds (focus brings it into view), and back where it stood as it folds.
+  const partRef = useRef(/** @type {HTMLElement | null} */ (null));
+  useLayoutEffect(() => {
+    const from = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    partRef.current?.focus();
+    return () => { if (from && from.isConnected) from.focus(); };
+  }, []);
 
   // Keep the cross-surface stash in sync with the field so the code survives
   // closing this modal and buying from Pricing instead (and vice versa).
@@ -108,42 +118,20 @@ export default function PurchaseModal({ onClose }) {
   }));
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- backdrop click-to-close; keyboard dismissal (Escape) is handled by useDialogFocusTrap.
-    <div
-      onClick={onClose}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 1000,
-        background: 'rgba(0,0,0,0.6)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        backdropFilter: 'blur(4px)',
-      }}
+    // $1 IN PLACE: a part of the page's flow at the head of the main column; Escape inside it folds it, as the dialog's did.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+    <section
+      ref={partRef}
+      tabIndex={-1}
+      aria-labelledby="purchase-modal-title"
+      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}
+      style={{ maxWidth: 520, margin: `0 0 ${SP.lg}px`, outline: 'none' }}
     >
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- handlers only stop propagation to the backdrop, not real interactivity */}
-      <div
-        ref={dialogRef}
-        tabIndex={-1}
-        onClick={e => e.stopPropagation()}
-        onKeyDown={e => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="purchase-modal-title"
-        style={{
-          background: CARD,
-          border: `1px solid ${BORDER}`,
-          width: '90%', maxWidth: 520,
-          // Bound to the viewport and scroll inside, matching the Dialog Shell
-          // primitive (H13). The old `overflow: hidden` with no height cap
-          // clipped the lower form fields and the close button on short
-          // (landscape-phone) viewports, leaving them unreachable.
-          maxHeight: 'min(90vh, 680px)', overflowY: 'auto',
-        }}
-      >
-        {/* Header */}
+        {/* Header: the title and Close, on the page's paper (the dark band stood on the plate it left). */}
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          padding: `${SP.lg}px ${SP.xl}px`,
-          background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
-          color: GOLD,
+          padding: `${SP.lg}px 0`,
+          color: INK,
         }}>
           <h2 id="purchase-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
             {t('purchase.title')}
@@ -155,7 +143,7 @@ export default function PurchaseModal({ onClose }) {
           </Button>
         </div>
 
-        <div style={{ padding: `${SP.xxl}px ${SP.xl}px`, display: 'flex', flexDirection: 'column', gap: SP.lg }}>
+        <div style={{ padding: `${SP.md}px 0`, display: 'flex', flexDirection: 'column', gap: SP.lg }}>
           {/* Current balance */}
           <div style={{
             padding: `${SP.md}px ${SP.lg}px`, background: swatch['#FAF8F4'],
@@ -319,7 +307,6 @@ export default function PurchaseModal({ onClose }) {
             <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: MUTED, textDecoration: 'underline' }}>{t('footer.privacy')}</a>
           </div>
         </div>
-      </div>
-    </div>
+    </section>
   );
 }

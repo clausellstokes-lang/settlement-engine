@@ -788,7 +788,15 @@ export default function App() {
               resolved view; resetKeys={[view]} clears the error on navigation. */}
           {/* THE SITE'S NOTICES, LINES AT THE TOP OF THE MAIN COLUMN (POP-UPS 6, unit (7); components/SiteNotices.jsx): outside
               the route's boundary, so a page that failed still says them. */}
-          <SiteNotices><Suspense fallback={null}><SessionEvictedBanner /><CampaignSyncBanner /></Suspense><StaleDeployNotice /></SiteNotices>
+          {/* MONEY $1 (POP-UPS 9): the purchase part unfolds with the site's notices, at the head of the page (where a page's
+              sheet sets the notices' head, else the head of the main column), in the page's flow. */}
+          <SiteNotices><Suspense fallback={null}><SessionEvictedBanner /><CampaignSyncBanner /></Suspense><StaleDeployNotice />
+            {purchaseModalOpen && (
+              <Suspense fallback={null}>
+                <PurchaseModal onClose={() => setPurchaseModalOpen(false)} />
+              </Suspense>
+            )}
+          </SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
             kind="react.render.route"
@@ -896,12 +904,6 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* ── Purchase modal ───────────────────────────────────── */}
-      {purchaseModalOpen && (
-        <Suspense fallback={null}>
-          <PurchaseModal onClose={() => setPurchaseModalOpen(false)} />
-        </Suspense>
-      )}
 
       {/* ── Edit mode (EM-D1) ────────────────────────────────────
           The tome's register while the editor is on. The condition is a BARE
