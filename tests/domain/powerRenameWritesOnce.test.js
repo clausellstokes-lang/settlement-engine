@@ -124,12 +124,15 @@ describe('(b) READER 124d\'s witnesses, word for word', () => {
     const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
     expect(index).toBeGreaterThanOrEqual(0);
     const goalOf = (/** @type {any} */ r) => r.npcs.map((/** @type {any} */ n) => n.goal?.short).find((/** @type {any} */ g) => typeof g === 'string' && g.startsWith('Win two more people in the '));
-    expect(goalOf(rec)).toBe('Win two more people in the Elder Council over to their side before Hristina Lebedev notices.');
+    // RE-AIMED (NAMES 2, the twenty-fifth chair's naming of 02:09 UTC on 2026-12-21, the owner's signing of 19:28:49 UTC on
+    // 2026-12-20): the same card the goal names (`npc_dairy_farmer`), its name now drawn by the Slavic-inspired row's block (was
+    // Hristina Lebedev)
+    expect(goalOf(rec)).toBe('Win two more people in the Elder Council over to their side before Ulita Alexeyeva notices.');
     const want = {
-      'Old Elder Council': 'Win two more people in the Old Elder Council over to their side before Hristina Lebedev notices.',
-      'Elder Council II': 'Win two more people in the Elder Council II over to their side before Hristina Lebedev notices.',
-      [`Elder Council of ${rec.name}`]: `Win two more people in the Elder Council of ${rec.name} over to their side before Hristina Lebedev notices.`,
-      'The Elder Council': 'Win two more people in the Elder Council over to their side before Hristina Lebedev notices.',
+      'Old Elder Council': 'Win two more people in the Old Elder Council over to their side before Ulita Alexeyeva notices.',
+      'Elder Council II': 'Win two more people in the Elder Council II over to their side before Ulita Alexeyeva notices.',
+      [`Elder Council of ${rec.name}`]: `Win two more people in the Elder Council of ${rec.name} over to their side before Ulita Alexeyeva notices.`,
+      'The Elder Council': 'Win two more people in the Elder Council over to their side before Ulita Alexeyeva notices.',
     };
     for (const [to, sentence] of Object.entries(want)) expect(goalOf(await rename(storeWith(rec), index, to)), to).toBe(sentence);
   }, HEAVY);
