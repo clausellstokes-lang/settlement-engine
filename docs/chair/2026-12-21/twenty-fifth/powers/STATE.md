@@ -1,8 +1,9 @@
 # THE POWERS CHAIR: STATE
 
 A helper chair for the powers and the economy, seated by the twenty-fifth chair on the owner's word; it reported to
-the twenty-fifth chair alone. Documents only on this lane. No pull request. CLOSED at the twenty-fifth chair's word
-(the allowance) on 2026-12-21 at about 07:00 UTC. THE FAMILY DID NOT JOIN: it goes to the next account as lanes.
+the twenty-fifth chair alone. Documents only on this lane. No pull request. On call until 07:50 UTC on 2026-12-21,
+then closed. AT 07:01 UTC THE CHAIR ABOVE WAS MAKING THE JOIN from the family's tip `60b42efb5`: read ITS record for
+whether the family joined; if it did, steps 2 and 3 of the plan below are done and what is NOT MERGED rides the next join.
 
 ## RESUME PLAN (the next chair of the powers starts here, alone)
 
@@ -33,13 +34,13 @@ the twenty-fifth chair alone. Documents only on this lane. No pull request. CLOS
 
 | Lane | Tip | State |
 |---|---|---|
-| lane/powers-economy-2026-12-21 (the family's; cut at the combined copy b81a15f6) | see JOIN-STATE.md on it; a3629c2e3 or later | holds every row below except where NOT MERGED |
+| lane/powers-economy-2026-12-21 (the family's; cut at the combined copy b81a15f6) | 60b42efb5 (see JOIN-STATE.md on it) | holds every row below except where NOT MERGED; the tip named to the chair above for the join |
 | lane/town-second-2026-12-20 | 7328fd751bcf or later (STATE) | merged at 7328fd75 |
 | lane/income-shares-2026-12-20 | ea536a636307 | merged; the seat closed |
-| lane/power-law-2026-12-20 | 9805af6fd2f2 or later (STATE and patch only) | the readers taught, merged at 7bafeccaf5; the births held as a patch |
+| lane/power-law-2026-12-20 | 9b8a9f741 or later | the readers taught, merged at 7bafeccaf5; the birth key `cab43a502` (births off) pushed and NOT MERGED; the births held as a patch |
 | lane/powers-members-2026-12-21 | ab55134564b3 | merged at 5457948bd (STATE only since); the seat closed |
-| lane/powers-projection-2026-12-21 | 52ec5faeab8d | pushed, closed; NOT MERGED unless JOIN-STATE says so |
-| lane/powers-served-2026-12-21 | f51ca41f4240 or later | pushed; NOT MERGED unless JOIN-STATE says so; NOT READ above |
+| lane/powers-projection-2026-12-21 | 52ec5faeab8d | merged as 6c3e6d886 |
+| lane/powers-served-2026-12-21 | b504221ab merged as 982523687; later commits NOT MERGED | read by the chair above and a second reader: nothing stops the join on the page's side; two small commits ordered after (one cure, one of tests), riding a later join |
 | lane/words-b-2026-12-21 (not this chair's) | fc53a5d4 | merged into the family's lane on the chair's order |
 
 ## BUILT TODAY, BY SHA
@@ -154,6 +155,37 @@ criminal power stands first in few towns; three towns to the owner before it joi
 (h) The other powers keep their weights. Nothing new drawn on the page; no new control.
 What a reader is served of the criminal row and of a lawful row's part is measured under every eye before a line
 is built.
+
+THE OWNER, about 06:58 UTC: "And I think we already have a comprehensive system for calculating how defense and
+military power ranking and relevant supply chains impacts against crime. Please make sure those are cohesive with
+the new system." THE ANSWER AS TOLD (each line the owner's to strike): (1) ONE crime figure: the money sum becomes
+the crime that defence's AGAINST part already takes from order (`src/generators/defenseGenerator.js` near 240 and
+416), not a second reckoning beside `criminalPreStress`; (2) THE BRAKE IS THE EXISTING ORDER SCORE (who stands,
+what is built, what sustains them: the chains' readings of `chainsOf`: provisions, masons, the contract), not the
+raw military priority: an unfed or unpaid watch presses crime less; (3) a corrupt watch is read from the sliders: a
+guard house that backs the criminal power pushes back with the rest only; (4) ONE crisis table: a crisis reaches
+crime through what its houses still earn and what the watch can still do, never also by a multiplier of its own
+(the table's `crime` column and the shadow figure's own lifts in `src/generators/safetyProfile.js` near 690 are
+measured for double counting first); (5) reckoned in one fixed order so nothing circles: order before crime, crime,
+order after crime, then the safety ratio and the rungs; (6) the criminal chains count: a criminal house whose chain
+is stopped earns nothing; "count once: the criminal houses count in Crime alone" stays true. MEASURE FIRST: order,
+crime, the safety word and the rungs in every corpus town, before and after; three towns to the owner.
+The owner also asked for the design in plain words at about 06:50 UTC and got it (votes for honest powers, coins
+for crime, one scale of a hundred); no change to the design.
+
+## THE SECOND READING OF THE GATE (07:01 UTC; particulars sent by message, held by the chair above)
+
+- Nothing stops the join on the page's side.
+- The chain's half of two guarantees (the copy a remote reader receives) is another chair's file.
+- Two page roads pass neither of the page's two functions: for the plan, sent by message.
+- One reading of a name for every rename road: ordered of SERVED 1 (see its STATE for the sha, or that it waits).
+- The store's guard and the door's differ in one form of name: for the plan, sent by message.
+- Three row keys the print reads are not on the list (no writer writes them; an old save's rows alone).
+
+## THE BASE NAMES, FOR THE NEXT CHAIR'S RULING (POWER LAW 6's three questions stand in its STATE)
+
+- The tip of the family does NOT give a new town the new names: the readers alone are taught. The owner was told
+  of the simpler names; the chair above tells them this at the join.
 
 ## FOR STRIKING (the owner's, through the chair above)
 
