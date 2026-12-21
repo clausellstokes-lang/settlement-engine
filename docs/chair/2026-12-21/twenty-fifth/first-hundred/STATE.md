@@ -16,6 +16,16 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   plants that each red it: staff let in (6 red), unshown holders served (5 red), setter holder check removed (1 red),
   an id served (2 red); each plant taken out.
 
+## PICTURES (g)
+- `pictures/<name>-OLD.jpg` (base `a94c5925a6`) beside `pictures/<name>-NEW.jpg` (lane), 390 wide, device scale 2,
+  full length, JPEG 85; names: `first-hundred-signed-out`, `first-hundred-three-holders`, `account-switch`.
+- Each tree served by its own development server in e2e mode (local data, the mock sign-in) through a scratch config
+  never committed. STALE: SAMPLE HOLDERS, NO LIVE ACCOUNTS: the database client of the First Hundred modules alone was
+  swapped for a sample one (three holders, Ada of the Marches and Cerys Vale with a drawn sample image, Brannoc with
+  none; places held 3); the OLD three-holder picture puts the same three names in the old hand list. The viewport is
+  1700 tall so the phone's fixed bottom bar covers no row (at 844 it lay over the third row in a full-length capture).
+- The Account pictures: signed in by the mock sign-in as a sample holder, switch off; OLD has no switch.
+
 ## MEASURES
 - First paint (`tests/build/vendorPdfLazy.test.js`, VERIFY_DIST=1, the existing budget cases; red on base, over budget):
   BEFORE (e) on the base: raw 4,914,009 / gzip 1,442,849 / Brotli 1,173,098. AFTER (e): raw 4,914,059 / gzip 1,442,844 /
@@ -82,6 +92,6 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 1. (d) pushed `9b9a9d9a73`: migration 228 + security file, HELD; STOP on the two registry cases until the chair names the rows.
 2. (e) pushed `41c445c008`, HELD.
 3. (c) pushed `e23e0197e4`, HELD.
-4. (f) re-aims pushed (the commit after `e23e0197e4`).
-5. Next (g) pictures at 390 px, OLD beside NEW.
+4. (f) re-aims pushed `83dae7459d`.
+5. (g) pictures pushed (the commit after `83dae7459d`). The ordered list is whole but for the STOP of (d).
 6. If the chair names the registry rows: one commit, `tests/security/functionGrantClasses.js` + `profileColumnGrants`.
