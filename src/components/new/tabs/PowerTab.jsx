@@ -29,6 +29,7 @@ import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, g
 import { readerChipOf, rulerRiskOf, highQuarrelPairsOf } from './power/PowerStrata.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
+import InstitutionPageHost from '../../primitives/InstitutionPageHost.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
@@ -476,6 +477,8 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
 
   return (
     <Surface as="article" className="lk-page lk-power-page">
+      {/* P1 (POP-UPS 9): a house's profile is a page drawn here, in the tab's place. */}
+      <InstitutionPageHost>
       <NarrativeNote note={narrativeNote} />
       <RulingChain settlement={s} reader={reader} />
       {leg && <>
@@ -494,6 +497,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}
       <DeskBlock id="power-blocs" head="Sides and combinations" lines={blocLines} settlement={s} />
       {!noShare && <TheLadder settlement={s} factions={pf} roster={roster} publicDossier={publicDossier} playerView={playerView} />}
+      </InstitutionPageHost>
     </Surface>
   );
 }
