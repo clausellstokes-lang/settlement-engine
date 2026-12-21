@@ -153,7 +153,10 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
     const crim = (rec.powerStructure?.factions || []).find((f) => f.category === 'criminal') || rec.powerStructure.factions[0];
     crim.patronageReceipt = BOOST;
     expect(JSON.stringify(await sanitize(rec)), 'server: a stored receipt is public').toContain(BOOST);
-    expect(JSON.stringify(toPublicSafe(rec)), 'client: a stored receipt is public').toContain(BOOST);
+    // RE-AIMED 2026-12-21 (the powers' gate, by the chair, in a commit of its own). OLD: the page's own press carried the planted
+    // receipt too (`toContain`). NEW: a reader's power row is built from a listed set of keys, so the page's press drops a key
+    // it does not list, and this arm pins that. The contract stands by the server arm above, unchanged: patronage is never stored.
+    expect(JSON.stringify(toPublicSafe(rec)), 'client: a key the reader\'s row does not list is dropped').not.toContain(BOOST);
     // anchored: THE COUNTERFORCE — no generated record stores one (J-9: derived, never written)
     for (const r of records) expect(JSON.stringify(r)).not.toMatch(/patronage(Receipt|Boost)/i);
   });
