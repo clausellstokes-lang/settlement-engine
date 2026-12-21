@@ -26,6 +26,10 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
   row's old overrides) reds it, taken out. ec079e5973 RE-AIMED tests/ui/makerSharingRumorLift.test.jsx, its "Hide all secrets"
   refused case (old: two writes, the take-back then the write-back; new: no write, the rumours stay shown, the alert, no press).
   The 13 files naming MakerSharing green.
+- READER 2 on R1: 81dedf07d9 STANDS. e7cdba5430 the arm's title says the save first (title only, the chair's named change).
+  f90b59a0cf (b) HELD: pickHideAll, On that takes shown rumours back with no record handed, writes nothing and shows the error line
+  (was: the overrides written without the save). Case ADDED (tests/ui/makerSharingRumorLift.test.jsx), red first; the plant
+  (the record required for the take-back again) reds it, taken out.
 ### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
 - d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
   private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
