@@ -28,7 +28,10 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
  * opening brings today's sentence back to the pill and the document with no other change.
  */
 const VINTAGE_OPEN = 'Judged at the first survey · Food Security is re-judged as your campaign goes on.';
-export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? `${VINTAGE_OPEN.split(' · ')[0]}.` : VINTAGE_OPEN;
+/** The first-survey sentence alone: the pill's with the Realm closed, and the Outlook's own label on the page and in the PDF
+ *  (one caption, one home: the chair's ruling of 2026-12-21 on the sameness census). */
+export const FIRST_SURVEY_SENTENCE = `${VINTAGE_OPEN.split(' · ')[0]}.`;
+export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? FIRST_SURVEY_SENTENCE : VINTAGE_OPEN;
 
 /** @type {Readonly<Record<string, string>>} */
 export const SECTION_HELP = Object.freeze({

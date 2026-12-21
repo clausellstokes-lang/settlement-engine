@@ -51,8 +51,9 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   // once, the same words as the Outlook tab, and the section headers drop their suffix.
   test('the chapter says the vintage ONCE, in the screen twin\'s words', () => {
     const src = read(VIABILITY_PDF);
-    expect(src).toMatch(/Judged at the first survey\./);
-    expect(src.match(/first survey/gi) || [], 'the vintage is said once in this file').toHaveLength(1);
+    // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the line is read from its one home, copy/sectionHelp.js
+    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/copy\/sectionHelp\.js';/);
+    expect(src.match(/\{FIRST_SURVEY_SENTENCE\}/g) || [], 'the vintage is read once in this file').toHaveLength(1);
   });
 
   test('the STRUCTURAL VIOLATIONS and MAGIC DEPENDENCY headers carry no suffix', () => {
