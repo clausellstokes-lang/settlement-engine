@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * firstHundredToggle.test.jsx: the Account page's First Hundred switch (HUNDRED 1, the owner's order of 2026-12-21; migration
- * 228). In the form of FounderCreditToggle, held the same way (tests/ui/foundersRoll.test.jsx):
+ * 230). In the form of FounderCreditToggle, held the same way (tests/ui/foundersRoll.test.jsx):
  *   - shown ONLY to an account that holds a place (the server's first_hundred_roll answers holder: true);
  *   - its words are the order's, and it is off until the holder turns it on; turning it calls the holder-gated setter;
  *   - DORMANT-SAFE: it hides itself when the read, the column or the setter is undeployed.

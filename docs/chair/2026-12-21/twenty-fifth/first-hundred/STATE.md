@@ -100,5 +100,5 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 1. (d) `9b9a9d9a73`, migration + security file, HELD. (e) `41c445c008` HELD. (c) `e23e0197e4` HELD.
 2. (f) re-aims `83dae7459d`. (g) pictures `1dd6d2d447`.
 3. Rename 228 -> 230 (chair's reserved number) `e6fa20a311`. Chair's named registry rows `3c6633ee66`, HELD.
-4. READER 2 FINDING 1 + the 101st setter case: the commit after `3c6633ee66`, HELD.
-5. The ordered list is whole. Nothing open but the chair's further word.
+4. READER 2 FINDING 1 + the 101st setter case `47c0bba9c1`, HELD. Then the stale 228 in the switch test header made 230.
+5. SEAT CLOSED by the chair: READER 2 found the rename, the rows and the cure STAND. Nothing to build.
