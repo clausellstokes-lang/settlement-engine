@@ -3,7 +3,7 @@
  "folded": [
   {
    "kind": "button",
-   "name": "Back to Forge",
+   "name": "Forge, back to Forge",
    "text": "Forge"
   },
   {
@@ -271,7 +271,7 @@
  "unfolded": [
   {
    "kind": "button",
-   "name": "Back to Forge",
+   "name": "Forge, back to Forge",
    "text": "Forge"
   },
   {

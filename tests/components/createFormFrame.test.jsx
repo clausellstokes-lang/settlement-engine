@@ -68,8 +68,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         // the owner's name (2026-12-09, "Do it"): the crumb "Create" is named "Back to Create" (its word and act kept);
         // the visible words "Designer mode", plain text and not a control, stand between it and the two modes and name
         // their group (aria-labelledby), where the group was "Generation mode" by an aria-label alone
-        const crumb = modes.querySelector('button[aria-label="Back to Forge"]');
-        expect(crumb, 'the crumb is named "Back to Forge"').not.toBeNull();
+        const crumb = modes.querySelector('button[aria-label="Forge, back to Forge"]');
+        expect(crumb, 'the crumb is named "Forge, back to Forge"').not.toBeNull();
         expect(crumb.textContent).toBe('Forge');
         expect(modes.querySelector('[aria-label="Create, change mode"]')).toBeNull();
         const group = modes.querySelector('[role="group"]');
