@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 09:36 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 09:42 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -30,8 +30,8 @@ named here by label only.
 | S1 | ad619584b7 (the page's side) and 802987b8b2 (two counts moved): once the record has landed the saved row is read again and a hide written at a card's old address since the first read is carried before the page closes; where that cannot be done the page stays, says the could-not-save sentence, and the next press does the carry alone. With S2 no write waits after a failure, so the time between a read and its record is one press's. Cases: tests/ui/townPowersLateHide (3), red first. NOT CURABLE HERE: a tab closed while the record is on its way (row below) |
 | S5 | e3d317a073: the check reads one move for each card, so a hide at an address two cards shared is closed at each card's address after the rename. Cases: tests/ui/renameHidesTwoCards (4), red first. Whether a real town holds two such cards was NOT settled (no stored town was searched); the cure does not depend on it |
 | S9 | 41a6551d3a: three parts, on the page's side: (1) a record written to a row no longer there is not told as saved (the read after the record finds no row: the page stays with the could-not-save sentence; the library's writer itself is unchanged, its answer for a row that is gone serves other callers); (2) a refused Save lays nothing on the library's row, its hides too; (3) the new name is asked again of the saved row's own narrative copy as read at the press. Cases: tests/ui/townPowersSmallTruths (4), the three red on the base |
-| S10 | measured first, on the chain (tests/security/servedBacksArticle.pglite, ADDED, 4 cases, both roads): the guarantee for readers HELD on the base; kept as a pin. Then cured in this commit: the store's guard reads each name by the one reading every road that names a power asks (src/domain/powerNameHidden.js). Case: tests/security/storeBacksLineArticle (ADDED, 3 cases, 1 red on the base). No existing case under tests/security was changed. src/store/settlementSlice.js rides first paint and now imports that leaf: the byte ratchet was NOT run here |
-| S8 | not begun (settled by a run; cured only on the page's and the store's side) |
+| S10 | cfb4a1e74b: measured first, on the chain (tests/security/servedBacksArticle.pglite, ADDED, 4 cases, both roads): the guarantee for readers HELD on the base; kept as a pin. Then cured in this commit: the store's guard reads each name by the one reading every road that names a power asks (src/domain/powerNameHidden.js). Case: tests/security/storeBacksLineArticle (ADDED, 3 cases, 1 red on the base). No existing case under tests/security was changed. src/store/settlementSlice.js rides first paint and now imports that leaf: the byte ratchet was NOT run here |
+| S8 | settled by a run at 09:38 UTC, on the chain, both roads (a scratch case, not pushed: it would stand red): the guarantee did NOT hold between a rename's Save and the next press; it held after the press. NOT CURED: no cure stays on the page's and the store's side (the kit keeps no memory of a card's earlier address, and none may be stored); a row below. The particulars were the chair's own message |
 
 ## FOR THE SECOND CHAIN FILE
 
@@ -39,6 +39,8 @@ named here by label only.
   one call); the page's second read cannot run in a tab that has closed
 - S3: one call of the database that closes several addresses or none (the page's taking back can itself fail and is
   then left)
+- S8: an eye closed between a rename's Save and the next press reaches the served copy's card (the database knows both
+  addresses; the page does not)
 - S7: at the press, a hide whose address names no card of the pressed record is taken away (the old address after a
   rename), with what the finding names as following from it
 - S4, second part (no rename at all): the database's side of the same guarantee, for a card eye written by the kit; not
@@ -73,10 +75,16 @@ named here by label only.
 
 ## RESUME PLAN
 
-1. Read the seating message, the chair's second message (the findings; ask the chair for it again, it is in no file)
-   and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08.
-2. Check out lane/rename-cure-2026-12-21 at its tip; `npm ci`.
-3. Take the labels in the table's order; the first "not begun" is next. For each: the case red first, the cure, a
-   commit of its own, pushed alone by `git push origin HEAD:refs/heads/lane/rename-cure-2026-12-21`, this file current.
-4. POWERS_PAGE_OPEN stays false. No migration, no file under supabase/, no existing case under tests/security changed.
-5. Heavy database case files one at a time with `--maxWorkers=1`; read the count of cases run.
+1. Every label is done as far as this seat's side reaches: S4, S2, S3, S7, S6, S1, S5, S9, S10 cured by the shas in the
+   table; S8 settled by a run and not cured (no page-side cure). POWERS_PAGE_OPEN is false and was not touched.
+2. Nothing is unpushed. The tip of lane/rename-cure-2026-12-21 is the commit that carries this line.
+3. For a fresh reader, in this order: src/components/townPages/renameHides.js (S4, S7, S5), TownPowersPage.jsx (S2, S6,
+   S1, S9), src/store/townEditSession.js with outbox.js :: withdraw and campaignSliceShared.js (S2),
+   src/components/editKit/editKitState.js :: closeCardEyes (S3), src/store/settlementSlice.js (S10).
+4. For the chair's ruling: the row under QUESTIONS (S4), the two rows under FOR STRIKING (S2), the two lists of re-aimed
+   tests (S7, S1), the five rows FOR THE SECOND CHAIN FILE.
+5. NOT RUN HERE: the first-paint byte ratchet (needs a build; S2 and S10 add a little to first-paint files), the whole
+   suite, the whole security run, any browser case. Run by name here: every case file this lane added or touched, the 16
+   files under tests/security that read the kit's state, the four hidden-name cases.
+6. If the page is to open: the chair's own commit, after that reading; e2e/town-powers-rename.spec.js then runs.
+7. The findings' substance is in the chair's second message alone; ask the chair for it again if it is needed.
