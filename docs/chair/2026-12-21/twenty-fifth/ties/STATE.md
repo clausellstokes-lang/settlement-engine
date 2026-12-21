@@ -1,6 +1,6 @@
 # TIES 1: STATE (lane/ties-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 07:19 UTC.
+Written 2026-12-21 07:23 UTC.
 
 ## BUILT, BY SHA
 - (a) MEASURE: sent to the chair by message (24 towns, 692 ties, 22 quarrels). No file.
@@ -12,16 +12,16 @@ Written 2026-12-21 07:19 UTC.
   stand inside the rule after.
 
 - (d) UPDATE ROWS U1 to U8 and U10: 3f7b2ea8 (src/data/npcData.js, src/data/tensionCauses.js and their pins).
-- (d) CAUSES C1 to C40: wired at 73db64ed and TAKEN OUT AGAIN by plain reverts (f02e4ac7 and the one before it), because
-  the chair's ruling of 06:47 (the causes are not wired before the owner has had the sheet) reached this seat after
-  they were pushed. To wire them again: git revert the two reverts. The store holds 44 causes at the tip.
+- (d) CAUSES C1 to C40: WIRED at the tip (the chair's word of 07:21: go on, in commits that can be dropped). First
+  wired at 73db64ed, taken out by 45887f93 and f02e4ac7 on a ruling that crossed, put back by the two reverts of those
+  at the tip. The store holds 84 causes. To drop them: revert the tip's two reverts. Its witness file
+  tests/generators/conflictRulingIssue.test.js rides the same pair of commits.
 
 ## NOT BUILT YET
 - (d) U9 (a stored, matched word: left letter for letter, the chair to rule).
 - (d) kinds K1 to K9 and the security case for K8 and K9: NOT WIRED. No kind's line is in the store yet.
 - THE ROOT (the chair's ruling of 06:13): the two forced tests giving way to the weighted table: NOT BUILT, and
   its proposal and shares are NOT on the sheet. The ruling reached this seat after the close.
-- the forty causes: not wired at the tip (see above).
 
 ## RED AND WHY
 - none of mine by name.
@@ -49,7 +49,7 @@ Written 2026-12-21 07:19 UTC.
 - see NEW-LINES.md part D (four lines).
 
 ## TESTS RE-AIMED
-- (taken out again with the causes) tests/generators/conflictRulingIssue.test.js (4b629882, the file alone): the witness rr2s-town-calm-rand-1 (the Military
+- tests/generators/conflictRulingIssue.test.js (4b629882, the file alone): the witness rr2s-town-calm-rand-1 (the Military
   Council and the Merchant Guilds) is now rr2s-town-calm-rand-169 (the Arcane Council and the Guard), with the cause's
   other own hook. Cause: the pool the pick reads is forty longer.
 - with the update rows, in their commit: tests/generators/bar3People2Rows.test.js (the KEEP row of r2r-village-29: old
@@ -79,15 +79,15 @@ Written 2026-12-21 07:19 UTC.
    beside it. THE CODE AT THE TIP HOLDS NEITHER: it holds the cap alone.
 2. THE CAP of a quarter: built (d9198110, ties.js); its lines for striking are NEW-LINES.md part D.
 3. THE QUARRELS' NO-TWICE GUARD: built (d9198110, conflicts.js).
-4. THE UPDATE ROWS: U1 to U8 and U10 built with their pins (3f7b2ea8). U9 NOT built ("Labor control", a stored word
-   that generalStateProse.js and three tests name): by the spelling rule it becomes "Labour control" with those pins.
+4. THE UPDATE ROWS: U1 to U8 and U10 built with their pins (3f7b2ea8). U9 STAYS letter for letter (the chair, 07:21:
+   a stored, matched word); it moves with the one re-record of the stored towns.
 5. PINS AND STORED LINES THAT MOVE: the re-aimed files are listed above. With the cap on, 23 of 114 stored-town test
    files are red (listed above), not separated from the base's own. The stored reference towns are recorded again
    ONCE, through the signed door, after hooks, ties and names are all wired; on no lane before.
 6. EVERY NEW KIND rides one of the ten standing type words (a hidden kind is debtor_creditor or political); no
    database file is written.
-7. WIRING THE CAUSES, when the owner has struck: revert the two reverts; then the 24-town check and
-   tests/generators/conflictRulingIssue, conflictCast, conflictNoTwice by name.
+7. THE CAUSES are wired at the tip and droppable (see BUILT). The chair counts the stored-town files at the join; the
+   base is not run. Nothing of the lane joins before the owner has struck the sheet.
 8. WIRING THE KINDS: lines in a new file beside src/data/people/handlerTieLines.js, joined into
    STRESS_ECONOMIC_EFFECTS; teach THEME_OF_REL_ARCHETYPE (hookThemes.js), TIE_TEMPER, the ledger under
    docs/census/declarations; the first-named card by REVERSED_TIE as the mentor tie; each kind a commit of its own.
