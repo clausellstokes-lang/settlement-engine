@@ -5,10 +5,12 @@ By the chair's changed order the place halves come first, then women's names, th
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
 | settlementPrefixes (first halves) | 30 | 120 | 85 (C 55, J 24, K 6) | no: short by 35 |
-| settlementSuffixes (second halves) | 30 | 120 | 84 (C 58, J 20, K 6) | no: short by 36 |
-| maleNames | 110 | 440 | not done here | taken by another seat |
-| femaleNames | 84 | 336 | 297 (new: Japanese 167, Chinese 13, Korean 33) | no: short by 39 |
+| settlementSuffixes (second halves) | 30 | 120 | 85 (C 58, J 20, K 7) | no: short by 35 |
+| maleNames | 110 | 440 | 440 (new 330: Japanese 239, Chinese 47, Korean 44; a helper seat, merged below) | yes |
+| femaleNames | 84 | 336 | 336 (new: Japanese 190, Chinese 29, Korean 33; 7 more put to the chair) | yes, but Japanese-heavy (see the note) |
 | surnames | 82 distinct (84 entries) | 328 | 328 (new: Japanese 84, Korean 51, Chinese 111) | yes |
+
+NOTE ON THE WOMEN'S LIST: it reaches 336, but the new names are 190 Japanese, 29 Chinese and 33 Korean. Old Chinese women's names are thin in the sources reached, and the Korean ones stated as girls' names are of the twentieth century and later. Nearly every new name, women's or family, stands on one source (an encyclopaedia category or article, the Song surname primer, or the 2020 name report) and is marked "(one source)". The chair may wish to rule on the balance among the three peoples and on the age of the names before the rows are entered.
 
 Tagging follows docs/chair/2026-12-19/twenty-fourth/names/ROWS-1.md parts (iv) and (v): C Chinese (pinyin, tones dropped), J Japanese (Hepburn, long marks dropped), K Korean (Revised Romanization). Today's thirty first halves are C but Kita and Nishi (J); today's thirty second halves are all C.
 
@@ -80,7 +82,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Gyeong | Korean | Gyeong | first | Gyeongju, Gyeongsan | Wikipedia, Korean placename etymologies (one source) |
 | Hwa | Korean | Hwa | first | Hwaseong, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 
-### Second halves (settlementSuffixes): 54 new
+### Second halves (settlementSuffixes): 55 new
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -137,6 +139,8 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | cheon | Korean | cheon | second | Incheon, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 | seong | Korean | seong | second | Anseong, Hwaseong | Wikipedia, Korean placename etymologies (one source) |
 | gok | Korean | gok (valley) | second | Chilgok, Sanggok-ri | Jung Chi-young, Korea Journal 52.1, 2012, as a search result quoted it (Sanggok-ri, back morpheme gok) (one source) |
+| po | Korean | po (harbour, inlet) | second | Mokpo, Gimpo | the encyclopaedia's article on Mokpo (po read as "harbour", the name in the Goryeosa); Mapcarta gazetteer entry for Gimpo giving its characters with the same po (one source for the element) |
+| pyeong | Korean | pyeong (FOR RULING, not counted) | second | Gapyeong, Yangpyeong | the two counties' encyclopaedia entries, shown in a search result, give both with the same character (plain, level); no Korean place-name study shown, only the Chinese ping in Henderson 1998 |
 | won | Korean | won | second | Suwon, Changwon | Wikipedia, Korean placename etymologies (one source) |
 
 ## femaleNames (women's given names)
@@ -390,6 +394,64 @@ Read the same way (the name's own article showing it among girls' names). Chaewo
 | Jihyeon | Korean | Jihyeon (source spelling Ji-hyun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
 | Jiyeong | Korean | Jiyeong (source spelling Ji-young) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, the 1970s) (one source) |
 | Minji | Korean | Minji (source spelling Min-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
+
+### Chinese women, from the national name report: 16 new
+
+The Ministry of Public Security's 2020 report on names gives the ten most used women's given names for each birth decade; the excerpt read this session gives them in pinyin. Names already held (Guiying, Ying, Yumei, Li, Min, Fang, Xia, Yan, Juan, Dan, Qian, Yue, Zixuan, Tingting) are not repeated; Hong and Min are left out as they stand in the men's list. The names of girls born since 2000 are put to the chair, not counted.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Xiuying | Chinese | Xiuying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 1; 1960s, 1), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Xiulan | Chinese | Xiulan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 3; 1960s, 6), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Yulan | Chinese | Yulan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 4; 1960s, 4), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Guilan | Chinese | Guilan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 5), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Xiuzhen | Chinese | Xiuzhen | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 6), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Fengying | Chinese | Fengying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 7), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Yuzhen | Chinese | Yuzhen | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 8), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Yuying | Chinese | Yuying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 9), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Lanying | Chinese | Lanying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 10), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Ping | Chinese | Ping | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1960s, 5), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Hongmei | Chinese | Hongmei | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1970s, 7), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Jing | Chinese | Jing | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1970s, 5; 1980s and 1990s, 1), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Na | Chinese | Na | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1980s, 7), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Ling | Chinese | Ling | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1980s, 10), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Ting | Chinese | Ting | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1990s, 2; 2000s, 1), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Xue | Chinese | Xue | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1990s, 6; 2000s, 8), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Xinyi | Chinese | Xinyi | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+| Jiayi | Chinese | Jiayi | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+| Yuxin | Chinese | Yuxin | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+| Zihan | Chinese | Zihan | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+| Shihan | Chinese | Shihan | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+| Yuhan | Chinese | Yuhan | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+| Yinuo | Chinese | Yinuo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
+
+### Japanese women, a third reading of the same category: 23 new
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Aki | Japanese | Aki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Akiyo | Japanese | Akiyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Fumino | Japanese | Fumino | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Haruno | Japanese | Haruno | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Machi | Japanese | Machi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Maki | Japanese | Maki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Mami | Japanese | Mami | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Mari | Japanese | Mari | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Miki | Japanese | Miki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Misa | Japanese | Misa | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Misato | Japanese | Misato | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Miwa | Japanese | Miwa | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Miyuki | Japanese | Miyuki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Mutsumi | Japanese | Mutsumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Nami | Japanese | Nami | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Rie | Japanese | Rie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Rumi | Japanese | Rumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Saki | Japanese | Saki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Satomi | Japanese | Satomi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Shiho | Japanese | Shiho | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yukari | Japanese | Yukari | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yumi | Japanese | Yumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yuri | Japanese | Yuri | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 
 ## surnames (family names)
 
@@ -660,7 +722,356 @@ THE METHOD. The Hundred Family Surnames (Baijiaxing), the surname primer of the 
 | Pu | Chinese | Pu | family name | Hundred Family Surnames (Northern Song primer of surnames), in the pinyin table of the encyclopaedia's article on it (one source) |
 | Tai | Chinese | Tai | family name | Hundred Family Surnames (Northern Song primer of surnames), in the pinyin table of the encyclopaedia's article on it (one source) |
 
+
+## namingData east_asian maleNames (a helper seat's list, merged at 07:15 UTC)
+
+Today (110): Bao, Chang, Chen, Da, Fang, Gang, Guo, Han, Hong, Jian, Jin, Jun, Kai, Lang, Lei, Li, Liang, Lin, Long, Ming, Peng, Qi, Qiang, Rui, Sheng, Tao, Wei, Wen, Wu, Xian, Xiao, Xin, Xu, Yang, Yi, Yong, Yu, Zhen, Zheng, Zhong, Zhou, Zhu, Zi, Zong, Akira, Daisuke, Fujio, Genji, Haruto, Ichiro, Jiro, Kenji, Masao, Noboru, Ren, Saburo, Takeshi, Uto, Yuki, Byung, Cheol, Dong, Eun, Gwon, Ho, Hyun, Il, Jae, Jong, Jun, Ki, Min, Myung, Oh, Sang, Soo, Tae, Won, Yong, Yun, Bolin, Cheng, Dewei, Enlai, Fengyi, Guangwei, Hao, Jiahao, Kang, Liangjie, Minghao, Nianzu, Pengfei, Qinglong, Ruixiang, Shaohua, Tianhao, Wenhao, Xiangyu, Yifan, Zhiwei, Zuochen, Souta, Haruki, Naoki, Isamu, Hiroshi, Daichi, Ryota, Satoshi
+
+New rows: 330; with today 110 the list stands at 440 of 440. Tags: Chinese (pinyin, tone marks dropped), Japanese (Hepburn, long vowels written without macrons or doubled vowels), Korean (Revised Romanization, the hyphen between syllables dropped; the hyphened form in brackets). Held out: emperors' and princes' names (Akihito, Hirohito, Naruhito, Fumihito), names tied to one famous man (Hideyoshi, Kenshin, Hanzo, Yaobang, Zuolin, Shouren, Shaokang, Zaixun, Jingwu, Dae-jung), McCune-Reischauer or older spellings of Korean names already given in Revised Romanization (Byung-ho, Gun-woo, Hyun-woo, Jin-woo, Ji-hoon, Kun-woo, Min-kyu, Sung-ho and the like), names the sources give as men's and women's both, and doubled-vowel spellings of the same Japanese name (Gorou, Ryuu, Kouji and the like).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Akihiko | Japanese (Hepburn) | Akihiko | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Akimitsu | Japanese (Hepburn) | Akimitsu | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Akio | Japanese (Hepburn) | Akio | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Aoto | Japanese (Hepburn) | Aoto | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Arata | Japanese (Hepburn) | Arata | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Atsushi | Japanese (Hepburn) | Atsushi | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Ayato | Japanese (Hepburn) | Ayato | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Ayumu | Japanese (Hepburn) | Ayumu | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Chikara | Japanese (Hepburn) | Chikara | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Daigo | Japanese (Hepburn) | Daigo | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Daiki | Japanese (Hepburn) | Daiki | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Eiji | Japanese (Hepburn) | Eiji | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Fumio | Japanese (Hepburn) | Fumio | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Goro | Japanese (Hepburn) | Goro | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hachiro | Japanese (Hepburn) | Hachiro | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hajime | Japanese (Hepburn) | Hajime | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hayate | Japanese (Hepburn) | Hayate | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Hayato | Japanese (Hepburn) | Hayato | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hideaki | Japanese (Hepburn) | Hideaki | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hideki | Japanese (Hepburn) | Hideki | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hidemi | Japanese (Hepburn) | Hidemi | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hideo | Japanese (Hepburn) | Hideo | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hiraku | Japanese (Hepburn) | Hiraku | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Hiroki | Japanese (Hepburn) | Hiroki | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hiroto | Japanese (Hepburn) | Hiroto | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Hiroyuki | Japanese (Hepburn) | Hiroyuki | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Isao | Japanese (Hepburn) | Isao | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Itsuki | Japanese (Hepburn) | Itsuki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Junichi | Japanese (Hepburn) | Junichi | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Junpei | Japanese (Hepburn) | Junpei | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Juro | Japanese (Hepburn) | Juro | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Kaito | Japanese (Hepburn) | Kaito | man | Campbell, Behind the Name, Japanese masculine names, 2026; Wikipedia contributors, Category: Japanese masculine given names, 2026 |
+| Katashi | Japanese (Hepburn) | Katashi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Katsu | Japanese (Hepburn) | Katsu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Katsuhito | Japanese (Hepburn) | Katsuhito | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Katsuo | Japanese (Hepburn) | Katsuo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Katsuro | Japanese (Hepburn) | Katsuro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Katsuya | Japanese (Hepburn) | Katsuya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kazuhiko | Japanese (Hepburn) | Kazuhiko | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kazuki | Japanese (Hepburn) | Kazuki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kazuma | Japanese (Hepburn) | Kazuma | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kazuo | Japanese (Hepburn) | Kazuo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kazuya | Japanese (Hepburn) | Kazuya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kazuyuki | Japanese (Hepburn) | Kazuyuki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Keisuke | Japanese (Hepburn) | Keisuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Keita | Japanese (Hepburn) | Keita | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kenichi | Japanese (Hepburn) | Kenichi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kenta | Japanese (Hepburn) | Kenta | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kentaro | Japanese (Hepburn) | Kentaro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kenzo | Japanese (Hepburn) | Kenzo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kichiro | Japanese (Hepburn) | Kichiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kiyoshi | Japanese (Hepburn) | Kiyoshi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kohei | Japanese (Hepburn) | Kohei | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Koichi | Japanese (Hepburn) | Koichi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Koji | Japanese (Hepburn) | Koji | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Koki | Japanese (Hepburn) | Koki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kosuke | Japanese (Hepburn) | Kosuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Kota | Japanese (Hepburn) | Kota | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masaharu | Japanese (Hepburn) | Masaharu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masahiko | Japanese (Hepburn) | Masahiko | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masahiro | Japanese (Hepburn) | Masahiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masaki | Japanese (Hepburn) | Masaki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masaru | Japanese (Hepburn) | Masaru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masashi | Japanese (Hepburn) | Masashi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masato | Japanese (Hepburn) | Masato | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Masayuki | Japanese (Hepburn) | Masayuki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Mitsuaki | Japanese (Hepburn) | Mitsuaki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Mitsuo | Japanese (Hepburn) | Mitsuo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Mitsuru | Japanese (Hepburn) | Mitsuru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Naoya | Japanese (Hepburn) | Naoya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Nobu | Japanese (Hepburn) | Nobu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Nobutoshi | Japanese (Hepburn) | Nobutoshi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Nobuyuki | Japanese (Hepburn) | Nobuyuki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Noriaki | Japanese (Hepburn) | Noriaki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Osamu | Japanese (Hepburn) | Osamu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Riki | Japanese (Hepburn) | Riki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Riku | Japanese (Hepburn) | Riku | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Rikuto | Japanese (Hepburn) | Rikuto | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Rokuro | Japanese (Hepburn) | Rokuro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Ryoichi | Japanese (Hepburn) | Ryoichi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Ryosuke | Japanese (Hepburn) | Ryosuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Ryuji | Japanese (Hepburn) | Ryuji | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Ryunosuke | Japanese (Hepburn) | Ryunosuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Satoru | Japanese (Hepburn) | Satoru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Seiji | Japanese (Hepburn) | Seiji | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shichiro | Japanese (Hepburn) | Shichiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shigeo | Japanese (Hepburn) | Shigeo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shigeru | Japanese (Hepburn) | Shigeru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shingo | Japanese (Hepburn) | Shingo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shinichi | Japanese (Hepburn) | Shinichi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shinji | Japanese (Hepburn) | Shinji | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shinsuke | Japanese (Hepburn) | Shinsuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shinya | Japanese (Hepburn) | Shinya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shiro | Japanese (Hepburn) | Shiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shohei | Japanese (Hepburn) | Shohei | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shoichi | Japanese (Hepburn) | Shoichi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shoji | Japanese (Hepburn) | Shoji | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Shota | Japanese (Hepburn) | Shota | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Sosuke | Japanese (Hepburn) | Sosuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Susumu | Japanese (Hepburn) | Susumu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tadashi | Japanese (Hepburn) | Tadashi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Taichi | Japanese (Hepburn) | Taichi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Taiga | Japanese (Hepburn) | Taiga | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Taiki | Japanese (Hepburn) | Taiki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takahiro | Japanese (Hepburn) | Takahiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takao | Japanese (Hepburn) | Takao | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takashi | Japanese (Hepburn) | Takashi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takayuki | Japanese (Hepburn) | Takayuki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takehiko | Japanese (Hepburn) | Takehiko | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takeo | Japanese (Hepburn) | Takeo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takuma | Japanese (Hepburn) | Takuma | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takumi | Japanese (Hepburn) | Takumi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takuto | Japanese (Hepburn) | Takuto | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Takuya | Japanese (Hepburn) | Takuya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Taro | Japanese (Hepburn) | Taro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tatsuo | Japanese (Hepburn) | Tatsuo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tatsuya | Japanese (Hepburn) | Tatsuya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tetsuya | Japanese (Hepburn) | Tetsuya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tomoya | Japanese (Hepburn) | Tomoya | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Toru | Japanese (Hepburn) | Toru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Toshiaki | Japanese (Hepburn) | Toshiaki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Toshio | Japanese (Hepburn) | Toshio | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Toshiro | Japanese (Hepburn) | Toshiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tsuneo | Japanese (Hepburn) | Tsuneo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tsutomu | Japanese (Hepburn) | Tsutomu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Tsuyoshi | Japanese (Hepburn) | Tsuyoshi | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Wataru | Japanese (Hepburn) | Wataru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yamato | Japanese (Hepburn) | Yamato | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yasuo | Japanese (Hepburn) | Yasuo | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yoshiaki | Japanese (Hepburn) | Yoshiaki | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yoshimitsu | Japanese (Hepburn) | Yoshimitsu | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yoshio | Japanese (Hepburn) | Yoshio | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yoshiro | Japanese (Hepburn) | Yoshiro | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yosuke | Japanese (Hepburn) | Yosuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yota | Japanese (Hepburn) | Yota | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yudai | Japanese (Hepburn) | Yudai | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yuito | Japanese (Hepburn) | Yuito | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yuji | Japanese (Hepburn) | Yuji | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yukio | Japanese (Hepburn) | Yukio | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yuma | Japanese (Hepburn) | Yuma | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yusuke | Japanese (Hepburn) | Yusuke | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yuta | Japanese (Hepburn) | Yuta | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yutaka | Japanese (Hepburn) | Yutaka | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yuto | Japanese (Hepburn) | Yuto | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Yuzuru | Japanese (Hepburn) | Yuzuru | man | Campbell, Behind the Name, Japanese masculine names, 2026 (one source) |
+| Akifumi | Japanese (Hepburn) | Akifumi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akihiro | Japanese (Hepburn) | Akihiro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akihisa | Japanese (Hepburn) | Akihisa | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akinobu | Japanese (Hepburn) | Akinobu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akinori | Japanese (Hepburn) | Akinori | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akito | Japanese (Hepburn) | Akito | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akitoshi | Japanese (Hepburn) | Akitoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akiyoshi | Japanese (Hepburn) | Akiyoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Asao | Japanese (Hepburn) | Asao | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Atsuhiko | Japanese (Hepburn) | Atsuhiko | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Atsuhiro | Japanese (Hepburn) | Atsuhiro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Atsuo | Japanese (Hepburn) | Atsuo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Atsuya | Japanese (Hepburn) | Atsuya | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Bunta | Japanese (Hepburn) | Bunta | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Chikao | Japanese (Hepburn) | Chikao | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Daisaku | Japanese (Hepburn) | Daisaku | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Eiichi | Japanese (Hepburn) | Eiichi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Eisaku | Japanese (Hepburn) | Eisaku | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Eisuke | Japanese (Hepburn) | Eisuke | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Eita | Japanese (Hepburn) | Eita | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Eitaro | Japanese (Hepburn) | Eitaro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Fumiaki | Japanese (Hepburn) | Fumiaki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Fumihiko | Japanese (Hepburn) | Fumihiko | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Fumiya | Japanese (Hepburn) | Fumiya | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Futoshi | Japanese (Hepburn) | Futoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Fuyuki | Japanese (Hepburn) | Fuyuki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Gaku | Japanese (Hepburn) | Gaku | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Genki | Japanese (Hepburn) | Genki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Genta | Japanese (Hepburn) | Genta | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Haruhiko | Japanese (Hepburn) | Haruhiko | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Haruo | Japanese (Hepburn) | Haruo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Haruya | Japanese (Hepburn) | Haruya | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hayao | Japanese (Hepburn) | Hayao | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Heisuke | Japanese (Hepburn) | Heisuke | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Heita | Japanese (Hepburn) | Heita | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Byeongho | Korean (Revised Romanization; Byeong-ho) | Byeongho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Daeseong | Korean (Revised Romanization; Dae-seong) | Daeseong | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Dohyeon | Korean (Revised Romanization; Do-hyeon) | Dohyeon | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Doyun | Korean (Revised Romanization; Do-yun) | Doyun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Donggeun | Korean (Revised Romanization; Dong-geun) | Donggeun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Donghyeon | Korean (Revised Romanization; Dong-hyeon) | Donghyeon | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Geonu | Korean (Revised Romanization; Geon-u) | Geonu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Hajun | Korean (Revised Romanization; Ha-jun) | Hajun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Hwan | Korean (Revised Romanization; Hwan) | Hwan | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Hyeonjun | Korean (Revised Romanization; Hyeon-jun) | Hyeonjun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Hyeonu | Korean (Revised Romanization; Hyeon-u) | Hyeonu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Ijun | Korean (Revised Romanization; I-jun) | Ijun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Ilseong | Korean (Revised Romanization; Il-seong) | Ilseong | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jaeseong | Korean (Revised Romanization; Jae-seong) | Jaeseong | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jeongho | Korean (Revised Romanization; Jeong-ho) | Jeongho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jeonghun | Korean (Revised Romanization; Jeong-hun) | Jeonghun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jihun | Korean (Revised Romanization; Ji-hun) | Jihun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jinho | Korean (Revised Romanization; Jin-ho) | Jinho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jinu | Korean (Revised Romanization; Jin-u) | Jinu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Jongsu | Korean (Revised Romanization; Jong-su) | Jongsu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Junho | Korean (Revised Romanization; Jun-ho) | Junho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Junseo | Korean (Revised Romanization; Jun-seo) | Junseo | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Junu | Korean (Revised Romanization; Jun-u) | Junu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Mingyu | Korean (Revised Romanization; Min-gyu) | Mingyu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Minho | Korean (Revised Romanization; Min-ho) | Minho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Minjae | Korean (Revised Romanization; Min-jae) | Minjae | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Minjun | Korean (Revised Romanization; Min-jun) | Minjun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Minsu | Korean (Revised Romanization; Min-su) | Minsu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Sanghun | Korean (Revised Romanization; Sang-hun) | Sanghun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seojun | Korean (Revised Romanization; Seo-jun) | Seojun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seok | Korean (Revised Romanization; Seok) | Seok | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seokjin | Korean (Revised Romanization; Seok-jin) | Seokjin | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seongho | Korean (Revised Romanization; Seong-ho) | Seongho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seonghun | Korean (Revised Romanization; Seong-hun) | Seonghun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seongjin | Korean (Revised Romanization; Seong-jin) | Seongjin | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seongmin | Korean (Revised Romanization; Seong-min) | Seongmin | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Seongsu | Korean (Revised Romanization; Seong-su) | Seongsu | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Ujin | Korean (Revised Romanization; U-jin) | Ujin | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Yejun | Korean (Revised Romanization; Ye-jun) | Yejun | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Yeongcheol | Korean (Revised Romanization; Yeong-cheol) | Yeongcheol | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Yeonggi | Korean (Revised Romanization; Yeong-gi) | Yeonggi | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Yeongho | Korean (Revised Romanization; Yeong-ho) | Yeongho | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Yeonghwan | Korean (Revised Romanization; Yeong-hwan) | Yeonghwan | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Yohan | Korean (Revised Romanization; Yo-han) | Yohan | man | Campbell, Behind the Name, Korean masculine names, 2026 (one source) |
+| Deming | Chinese (pinyin) | Deming | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Guohua | Chinese (pinyin) | Guohua | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Heping | Chinese (pinyin) | Heping | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Jianguo | Chinese (pinyin) | Jianguo | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Jianhong | Chinese (pinyin) | Jianhong | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Jianjun | Chinese (pinyin) | Jianjun | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Jianming | Chinese (pinyin) | Jianming | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Junjie | Chinese (pinyin) | Junjie | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Weidong | Chinese (pinyin) | Weidong | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Zhiming | Chinese (pinyin) | Zhiming | man | Campbell, Behind the Name, Chinese masculine names, 2026; Wikipedia contributors, Category: Chinese masculine given names, 2026 |
+| Zhiqiang | Chinese (pinyin) | Zhiqiang | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Zhiyong | Chinese (pinyin) | Zhiyong | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Zihao | Chinese (pinyin) | Zihao | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Zonghan | Chinese (pinyin) | Zonghan | man | Campbell, Behind the Name, Chinese masculine names, 2026 (one source) |
+| Bingwen | Chinese (pinyin) | Bingwen | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Bo | Chinese (pinyin) | Bo | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Changrui | Chinese (pinyin) | Changrui | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Dacheng | Chinese (pinyin) | Dacheng | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Delong | Chinese (pinyin) | Delong | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Dequan | Chinese (pinyin) | Dequan | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Dingshan | Chinese (pinyin) | Dingshan | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Enyu | Chinese (pinyin) | Enyu | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Fugang | Chinese (pinyin) | Fugang | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Guangrong | Chinese (pinyin) | Guangrong | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Guoqiang | Chinese (pinyin) | Guoqiang | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Guotai | Chinese (pinyin) | Guotai | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Haitao | Chinese (pinyin) | Haitao | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Jianci | Chinese (pinyin) | Jianci | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Kegong | Chinese (pinyin) | Kegong | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Lingming | Chinese (pinyin) | Lingming | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Pengnian | Chinese (pinyin) | Pengnian | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Qingde | Chinese (pinyin) | Qingde | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Ruisheng | Chinese (pinyin) | Ruisheng | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Shude | Chinese (pinyin) | Shude | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Tian | Chinese (pinyin) | Tian | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Weiguo | Chinese (pinyin) | Weiguo | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Weizhu | Chinese (pinyin) | Weizhu | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Wengen | Chinese (pinyin) | Wengen | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Wenyuan | Chinese (pinyin) | Wenyuan | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Wenzhe | Chinese (pinyin) | Wenzhe | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Xiaocheng | Chinese (pinyin) | Xiaocheng | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Yize | Chinese (pinyin) | Yize | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Yuanli | Chinese (pinyin) | Yuanli | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Yuanlin | Chinese (pinyin) | Yuanlin | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Yunqi | Chinese (pinyin) | Yunqi | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Zhijian | Chinese (pinyin) | Zhijian | man | Wikipedia contributors, Category: Chinese masculine given names, 2026 (one source) |
+| Hibiki | Japanese (Hepburn) | Hibiki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidefumi | Japanese (Hepburn) | Hidefumi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hideharu | Japanese (Hepburn) | Hideharu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidehiko | Japanese (Hepburn) | Hidehiko | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidekazu | Japanese (Hepburn) | Hidekazu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidenori | Japanese (Hepburn) | Hidenori | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hideto | Japanese (Hepburn) | Hideto | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidetoshi | Japanese (Hepburn) | Hidetoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hideyuki | Japanese (Hepburn) | Hideyuki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiroaki | Japanese (Hepburn) | Hiroaki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hirofumi | Japanese (Hepburn) | Hirofumi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hirokazu | Japanese (Hepburn) | Hirokazu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiromasa | Japanese (Hepburn) | Hiromasa | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiromichi | Japanese (Hepburn) | Hiromichi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiromitsu | Japanese (Hepburn) | Hiromitsu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hironobu | Japanese (Hepburn) | Hironobu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hironori | Japanese (Hepburn) | Hironori | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hirotaka | Japanese (Hepburn) | Hirotaka | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiroya | Japanese (Hepburn) | Hiroya | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiroyasu | Japanese (Hepburn) | Hiroyasu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hisao | Japanese (Hepburn) | Hisao | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hisashi | Japanese (Hepburn) | Hisashi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hitoshi | Japanese (Hepburn) | Hitoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hokuto | Japanese (Hepburn) | Hokuto | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ikuo | Japanese (Hepburn) | Ikuo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ippei | Japanese (Hepburn) | Ippei | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Isami | Japanese (Hepburn) | Isami | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Issei | Japanese (Hepburn) | Issei | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Itaru | Japanese (Hepburn) | Itaru | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Iwao | Japanese (Hepburn) | Iwao | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Jingo | Japanese (Hepburn) | Jingo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Joji | Japanese (Hepburn) | Joji | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Junji | Japanese (Hepburn) | Junji | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Junki | Japanese (Hepburn) | Junki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Junnosuke | Japanese (Hepburn) | Junnosuke | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Junta | Japanese (Hepburn) | Junta | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Junzo | Japanese (Hepburn) | Junzo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Jutaro | Japanese (Hepburn) | Jutaro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Kaichi | Japanese (Hepburn) | Kaichi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Kaiji | Japanese (Hepburn) | Kaiji | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Jotaro | Japanese (Hepburn) | Jotaro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ichitaro | Japanese (Hepburn) | Ichitaro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ichizo | Japanese (Hepburn) | Ichizo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ikuto | Japanese (Hepburn) | Ikuto | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hotaka | Japanese (Hepburn) | Hotaka | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hozumi | Japanese (Hepburn) | Hozumi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hyuga | Japanese (Hepburn) | Hyuga | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Kanehiro | Japanese (Hepburn) | Kanehiro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hisanori | Japanese (Hepburn) | Hisanori | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hisayoshi | Japanese (Hepburn) | Hisayoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hiroomi | Japanese (Hepburn) | Hiroomi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidemasa | Japanese (Hepburn) | Hidemasa | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidenobu | Japanese (Hepburn) | Hidenobu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hidetaka | Japanese (Hepburn) | Hidetaka | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ikuro | Japanese (Hepburn) | Ikuro | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Itsuo | Japanese (Hepburn) | Itsuo | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Iwana | Japanese (Hepburn) | Iwana | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Kaisei | Japanese (Hepburn) | Kaisei | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Hijiri | Japanese (Hepburn) | Hijiri | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Ikki | Japanese (Hepburn) | Ikki | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+
+## Sources opened for the men's list
+
+- Campbell, Mike, Behind the Name, Japanese, Korean and Chinese masculine names listings, read 2026.
+- Wikipedia contributors, Category: Japanese masculine given names (A to Kanehisa, two pages), and Category: Chinese masculine given names, read 2026.
+
 ## Sources opened
+
+- Wikipedia contributors: Mokpo (the city's article, on its name), 2026 (search result); Mapcarta: Gimpo (gazetteer entry), 2026 (search result).
+
+- China, Ministry of Public Security: 2020 national name report (Erlinglingling nian quanguo xingming baogao), its table of the most used given names by birth decade, as excerpted and translated by a contributor to the Behind the Name boards, 2025.
 
 - Wikipedia contributors: Hundred Family Surnames (the Northern Song primer of surnames, with its pinyin table), 2026.
 
