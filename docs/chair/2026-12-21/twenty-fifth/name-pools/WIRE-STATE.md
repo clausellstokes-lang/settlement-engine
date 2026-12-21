@@ -150,8 +150,25 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - RE-AIMED: 6ce06975 nameRowsGreek kindreds 20 to 79; 14e25b24 namesOwnLanguage Greek kindreds 20 to 79; f9588738 namesOwnLanguage Norse bynames 134 to 133, origins 14 to 15, Celtic epithets seen 12 to 38 and 12 to 23, Steppe traits seen 4 to 14; 7042d906 nameRowsNorse origins 14 to 15; 50e163e8 nameRowsSteppe tags 4 to 14; 379446d8 nameRowsCeltic GREAT 8 to 32; each by exactly the rows. nameRowsArabic 'a nickname is borne once' (the chair's word of 22:48 UTC, a consequence of the owner's order that every pool grow to four times): n/100 to min(n, 10)/100 (city) and min(n, 15)/100 (thorp), father 0.34 to 0.40 to 0.27 to 0.33: the old figures assumed the pool of 3, below the cap; planted: the cap out of the maker reds it (0.121 against 0.112).
 - DRAWN NAMES MOVED (for the one re-record at the end): every culture whose list grew; since a24cac89, Arabic (the freed weight), Celtic (the form first), Greek nobles, Norse bynames and origins.
 
+- (d), the chair's word of 22:54 UTC: a noble who draws no house: none exists (the noble's table is a house alone); Welsh-named nobles measured 0 of 5,000; left as ruled.
+- (g2) BUILT 574224e4 (red first; planted twice, by the capital's rule and by the hyphen's). One join, src/data/people/townNameJoin.js, read by the birth, a founded steading and the editor's offered names. No draw moves. THE JOINS BY CULTURE:
+
+| culture | second half as listed | printed |
+|---|---|---|
+| Celtic (Irish, Welsh) | lower case (30) | one word: Dunmor |
+| Celtic (Irish, Welsh) | a capital (104, wired) | two words: Machaire Sionnach (was MachaireSionnach) |
+| Arabic | the article, with or without its space (102) | a word of its own: Burj al-Fawqa (was Burjal-Fawqa); after a first half in al-: Bab-al-Hayr |
+| Arabic | mahal, qila, qala, tappa, ziyarat | one word: Burjqila; after the article: Al-qila (as before) |
+| Norse | no hyphen (30) | one word: Nordvik |
+| Norse | a hyphen first (90, wired) | one word, no hyphen: Nordrud (was Nord-rud) |
+| Germanic, East Asian, South Asian, Steppe, Mesoamerican | lower case | one word: Steinbach |
+| Latin, Greek, Slavic | lower case | one word: Interamna, Neapolis, Novgorod |
+
+- FOR THE CHAIR, not built: Latin, Greek and Slavic also write some pairs as two words (Portus Magnus, Nea Petra, Stara Zagora); the lists do not say which second halves are words, so all print as one, as before. NOT BUILT: the town map's street names form their stems with a join of their own (townCartography/cartographyWards.js; the map is tabled).
+- Re-aim 2c11a571 tests/domain/editPools.test.js: the leaf's import fence 12 to 13 (the one join).
+
 ## RESUME PLAN
 
-1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (d), (f) are done (above).
+1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (d), (f), (g2) are done (above).
 2. NEXT: (c) the drawn names pinned by seed, after every maker change, each moved to the new drawn name of its line; (e) namesOffered alone; (g) the named run over the list, tip against edfe8a0b; then the one line to the chair with three towns' names old beside new.
 3. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
