@@ -741,6 +741,8 @@ export const en = Object.freeze({
     // The price alone (the chair's N-136 point 2 (g)): a price is a promise; the working and the
     // reassurance that stood beside it went.
     inlineHint:   '{cost} credits',
+    // In the price's place while the account's free narration is unused (MEND 2 (D)), in the Account page's own words.
+    freeHint:     'Your first narration is free.',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Narrate again',
     regenerateHint: '{cost} credits · replaces the prose',

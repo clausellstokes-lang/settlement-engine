@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
+import useFreeNarration from '../../hooks/useFreeNarration.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
@@ -361,6 +362,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
     : handlers;
 
+  // THE FREE FIRST NARRATION (MEND 2 (D)): asked only where the press is drawn; its line then stands in the price's place.
+  const narrationFree = useFreeNarration({ asked: owner && !editMode && purchasesAreOpen, running: aiLoading });
+
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
@@ -381,7 +385,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-      purchasesAreOpen, exportIsPurchase,
+      purchasesAreOpen, exportIsPurchase, narrationFree,
     });
     const first = items.findIndex((it) => it.primary);
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
@@ -389,7 +393,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       const busy = it.id === running;
       // "Full editor" WITHOUT THE RIGHT TO EDIT (the chair's ruling of 2026-12-21): its one word, the plan's name, is the line's
       // quiet word, letter for letter; a line locked for launch (its hint a node) keeps its at-launch word alone.
-      const plan = it.id === 'edit' && !canEdit && typeof it.hint === 'string' ? it.hint : null;
+      // The free narration's sentence is such a quiet word too, in the price's place (MEND 2 (D)).
+      const plan = ((it.id === 'edit' && !canEdit) || (narrationFree && !busy && (it.id === 'polish' || it.id === 'regenerate'))) && typeof it.hint === 'string' ? it.hint : null;
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: plan ? null : busy && displayProgress ? displayProgress : (it.hint ?? null), ...(plan ? { state: plan } : null), gate: !!it.exportGate };
     });

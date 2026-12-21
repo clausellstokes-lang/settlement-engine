@@ -146,7 +146,7 @@ function lockForLaunch(item) {
 /** Pure derivation — testable without the store. */
 export function computeItems({
   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
-  purchasesAreOpen = true, exportIsPurchase = false,
+  purchasesAreOpen = true, exportIsPurchase = false, narrationFree = false,
 }) {
   // `settlement` is destructured (previously dropped as `_settlement`) so callers
   // that branch on it can. The current ladder reads phase/event/narrated facts;
@@ -242,7 +242,7 @@ export function computeItems({
     items.push({
       id: 'polish', Icon: Sparkles,
       label: t('ai.polishCta'),
-      hint:  t('ai.inlineHint', { cost: getAiCost('narrative') }),
+      hint:  narrationFree ? t('ai.freeHint') : t('ai.inlineHint', { cost: getAiCost('narrative') }),
       onClick: handlers.onPolishAi,
     });
   }
@@ -254,7 +254,7 @@ export function computeItems({
     items.push({
       id: 'regenerate', Icon: Sparkles,
       label: t('ai.regenerateCta'),
-      hint:  t('ai.regenerateHint', { cost: getAiCost('narrative') }),
+      hint:  narrationFree ? t('ai.freeHint') : t('ai.regenerateHint', { cost: getAiCost('narrative') }),
       onClick: handlers.onRegenerateAi,
     });
   }
