@@ -5,8 +5,12 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done: (b), (a), (c), (d1) to (d4), (d2b), (d1b), the re-aim (all STAND); (f); (T) READER 1's nit (HELD). The whole
-   list is built. STANDING BY for the chair's word; nothing else is owed.
+0. Done: (b), (a), (c), (d1) to (d4), (d2b), (d1b), the re-aim, (T), (f); (P) 59765da086 + re-aims 2624dff37e and
+   ebc8467c90 (HELD: READER 3 the 231 change, READER 1). NEXT (Q): on lane/first-hundred-2026-12-21 (at 0559666813 or a
+   later STATE-only commit, else stop and send both shas): the roll shows every active holder with a public name, name and
+   picture, no show-me switch; 230's roll read loses the shown condition; the Account page's switch leaves; 230's shown
+   column and setter leave if nothing else reads them (measure first); staff take no place; banned or removed holders stay
+   unshown and keep their place; re-aims as in (P); HELD READER 3 and READER 1. One line to the chair after.
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
@@ -21,6 +25,12 @@ cut (checked 18:22 UTC). `npm ci` done.
   each with its proposed smallest answer above in CENSUS.
 
 ## RULINGS (the chair's, written here in its plain words)
+- THE OWNER'S WORDS (about 19:52 to 19:55 UTC on 2026-12-21), quoted: "For each user there's always a settlement page in
+  gallery, what they choose to show is the settlements themselves. If there are no settlements that they have public. The
+  page says there are no settlements. End of story" / "Basically anyone that makes an account can't hide that they have an
+  account. They only hide the settlement builds they make by not sharing them or keeping them private." / "There's no
+  privacy of "no one knows I have an account". Why would we do that?" So 195's switch gates no name, picture or maker mark
+  (the chair's order (P)); the column stays.
 - THE OWNER'S WORD (about 19:47 UTC on 2026-12-21), overriding the chair's fault F-M1: "This is fine, if they chose to
   reply they chose to show there name in that single instance". So the link appears wherever the person's public name
   already prints (the comment head, the reply head, the players' link page keep their links); the person's page lists
@@ -69,6 +79,13 @@ cut (checked 18:22 UTC). `npm ci` done.
   every row is a sample (names Ashen_Quill, Ben_Hill, Quiet_Hand; three sample settlements with the stock paintings); the
   comments are drawn alone on the Gallery's sheet, not inside the settlement's page; OLD for the two new pages is the
   base's page not found (the base's router names nothing at that address); the pinned reply's head is not pictured.
+- (P) 59765da086: 231 section 1 lists every listed settlement of the account; section 2 restates get_gallery_dossier (225),
+  list_gallery_comments both forms, list_gallery_comment_replies and _gallery_comment_nameable (221), letter for letter but
+  for the gate (no lane restates one after 221/225; older lanes carry an older 225, mine is the newest form).
+  tests/security/galleryPublicNameUngated.pglite.test.js (added): red 11/11, green 11/11, a plant per road. The 33 security
+  files reading these: 819 pass, four pinned the old gate (re-aimed below, the chair's named change). CLIENT CENSUS: no
+  Gallery, shared or listed surface gates on the switch in the browser (the reads decide; listedMakerOf is fed the served
+  name); publicIdentityOf's own gate is read by no visitor surface; nothing changed there, no client pin re-aimed.
 - (T): the removed row keeps no name (normalizeGalleryCommentRow) and its head draws words; red 1/5, green 5/5; plant
   reds. HELD for READER 1.
 - (c) THE BUDGET (tests/build/vendorPdfLazy.test.js, VERIFY_DIST=1 after a fresh build; red on base 10/59 both times):
@@ -129,6 +146,11 @@ cut (checked 18:22 UTC). `npm ci` done.
   no count in 224's read; new: the count of the listed settlements, nought when not shown).
 
 ## SIGNED BY THE SEAT / RE-AIMED TESTS
+- THE CHAIR'S NAMED CHANGE (the owner's word of 2026-12-21): tests/security/galleryMakerIdentity.pglite.test.js (2624dff37e):
+  "no name for a maker who has not opted in" (null) now the public name; the picture case's last arm (null) now the
+  maker's own picture. tests/security/galleryByMakerName.pglite.test.js (ebc8467c90): case (2) (no settlement) now its
+  listed settlement and never its unlisted or players'-link one (two rows added); the plant "the consent" now puts the
+  gate back and (2)'s list empties under it.
 - tests/ui/galleryCommentThreads.test.jsx, "a pinned comment is headed Pinned; a pinned reply Pinned and Reply to {name}":
   old `getByText('Reply to BenOfTheHill')`; new the head span's whole text, the same words, and the name one link to
   /gallery/by/BenOfTheHill. Cause: the owner's order (the name a link); THE CHAIR'S NAMED RE-AIM. Commit 6abb7aeb8d.
