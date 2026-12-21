@@ -1,0 +1,69 @@
+# LIMITS MEASURE 2: STATE (a measure seat of the second chair, SECURITY CLASS; lane/limits-2026-12-21)
+
+Written 2026-12-21 05:17 UTC. Cut at lane/fifth-join-2026-12-13, b81a15f603f7691cc4eb125c435e0a33ce4bf1f5. This seat measures and cures
+nothing: no file of source, of test or under supabase/ changes on this lane. Every particular went to the second chair by
+message alone; three tables were sent.
+
+## DONE
+- (1) THE LIST: sent. Fourteen by the chair's names; 36 labels in the list of record.
+- THE VEIL'S LANE IN THE COMBINED COPY: NOT WHOLE (held to 39a0c621369a; 20 commits to ded841f6cf absent).
+- (2) THE MEASURE: sent. Field: 13 made records on three roads and the twin; 36 towns at rest; 12 towns under every eye.
+- (3) THE PROPOSED BATCHING: sent. Not ruled.
+
+## EACH LABEL, ONE WORD
+| label | word |
+| --- | --- |
+| THE FOLD'S REACH | HOLDS, narrowed |
+| LATER ROW (a) | HOLDS |
+| LATER ROW (b) | HOLDS |
+| LATER ROW (c) | NOT RE-MADE |
+| LATER ROW (d) | NOT RE-MADE |
+| FORMER's named limit | HOLDS |
+| FORMER's optional follow-up | NOT RE-MADE |
+| R4 (e), (1), (2) | NOT RE-RUN (its standing arm) |
+| R4 STALE's named limit | CLOSED BY ITS MEASURE |
+| THE NUMBER'S TEXT | CLOSED BY ITS MEASURE |
+| H5b, what a town made before the first cure | HOLDS |
+| S5's first named line | HOLDS |
+| S5's second named line | HOLDS |
+| S5's FIND 1 | HOLDS |
+| THE POWERS' WANTS, a town taken from a share | HOLDS (the guarantee kept) |
+| HELD WITH THE REALM'S DOOR | THE OWNER'S, not measured |
+| HELD WITH THE COPY'S WRITER | CLOSED BY ITS MEASURE |
+| HELD WITH A FAMILY'S TIERS | NOT THE VEIL'S |
+| NOT GROWTH | A COST, not re-run |
+| D6's open part; H12; C17's default rows, part C; a further property of the mint; the office ids of worlds off under the law; ROW K's one limit; THE FROZEN COPY's further limit; N-84 point 1 (e), second line; SERVER-VEIL 29's two lines and 30's one | NOT FOUND, as before |
+| THE COPY'S KEY with THE SEEDLESS COPY | DOES NOT HOLD (not built); its hosted road still measured in part |
+| THE KEY'S REACH | DOES NOT HOLD on the copy (built on the veil's lane) |
+| THE MINT'S LENGTH | DOES NOT HOLD on the copy (built on the veil's lane) |
+| THE KIND OF A VEILED POWER | DOES NOT HOLD on the hosted side |
+| THE HOUSE HIDDEN WHOLE | IN PART; the chronicle's half NOT MEASURED |
+| A PERSON'S NAME IN AN EVENT'S LINE | NOT RE-MADE |
+| (2) UNDER EACH EYE A MAKER CAN CLOSE | DOES NOT HOLD on the hosted side, two rows; the page's picks NOT RUN |
+| a further finding at rest | SENT by message |
+| THE QUICK PASS OVER THE OTHER MAKERS | NOT MADE |
+| the players' gain's C4b and C6 | ANOTHER SEAT'S: named, not measured |
+
+## RED AND WHY
+- none run red; no standing test was run by name (nothing changed).
+
+## NOT FOUND
+- the nine labels above, as SERVER-VEIL 34 closed them.
+
+## NOT BUILT
+- everything: this seat cures nothing.
+
+## FOR STRIKING
+- none.
+
+## TESTS RE-AIMED
+- none.
+
+## RESUME PLAN
+1. Read the seating file START-LIMITS-MEASURE-2.txt on the second chair's lane and the common page it names.
+2. Ask the second chair for the three tables this seat sent, and for its ruling of the batching.
+3. Owed measures, by message alone: THE QUICK PASS; the chronicle's half of THE HOUSE HIDDEN WHOLE; the page's picks
+   under each eye; the hosted road of THE COPY'S KEY, parts (iii) to (v).
+4. Method: the veil lens measure's STATE names it; rebuild it git-excluded, delete it before each push.
+5. No cure before the chair rules; a cure under supabase/ is a kept stop for the owner.
+6. This lane carries STATE alone.
