@@ -28,6 +28,8 @@ const mocks = vi.hoisted(() => ({
     creditBalance: 3,
     auth: { user: { id: 'u1', email: 'me@example.test' }, tier: 'free', isFounder: false },
     isElevated: () => false,
+    savedSettlements: [],
+    lifetimeNarrateCount: 0,
   },
 }));
 
@@ -35,7 +37,9 @@ vi.mock('../../src/lib/supabase.js', () => ({
   isConfigured: true,
   withTimeout: (p) => p,
   supabase: {
-    rpc: (...a) => mocks.rpc(...a),
+    // RE-AIMED (POP-UPS 11): the pricing page also reads its live AI pricing by rpc on mount; that read is answered
+    // here, outside the counted intent seam, so the order and count below are the riders' alone.
+    rpc: (name, ...rest) => (name === 'get_ai_pricing' ? Promise.resolve({ data: null, error: null }) : mocks.rpc(name, ...rest)),
     // hasPriorReferral reads referrals directly (RLS-scoped select).
     from: () => ({
       select: () => ({
@@ -52,16 +56,29 @@ vi.mock('../../src/lib/stripe.js', async (importOriginal) => {
   return { ...actual, startCheckout: (...a) => mocks.startCheckout(...a) };
 });
 
-vi.mock('../../src/store/index.js', () => ({
-  useStore: (selector) => selector(mocks.storeState),
-}));
+vi.mock('../../src/store/index.js', () => {
+  function useStore(selector) { return selector(mocks.storeState); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => mocks.storeState;
+  return { useStore };
+});
+vi.mock('../../src/lib/founderSeats.js', () => ({ FOUNDER_SEAT_CAP: 30, fetchFounderSeatsRemaining: async () => 17 }));
 // THE LAUNCH GATE is OPEN for this file: it pins the purchase controls' live
 // behaviour, which is what launch restores. The closed state is pinned in
 // tests/components/launchLock.pricing.test.jsx.
-vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
+// RE-AIMED (POP-UPS 11): the open gate shows the launch controls too, as lib/launchGate.js's own launchControlsShown
+// reads while purchases are open (the module's inner call does not see a mocked purchasesOpen).
+vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true, launchControlsShown: () => true }));
 
-import PurchaseModal from '../../src/components/PurchaseModal.jsx';
+// RE-AIMED (POP-UPS 11, the chair's ruling of 17:12 UTC on 2026-12-21; the owner's word on the "Buy credits" part,
+// "Remove this entirely"): the part's import is dropped. Both riders live on, on the pricing page (the same
+// RedeemCodeField and ReferralIntentField, the same buy order): every case below is re-aimed there, its assertions the
+// same; OLD the part, NEW the pricing page. The anchor "Balance" (the part's) becomes the pricing page's title.
+import PricingPage from '../../src/components/PricingPage.jsx';
 import { t } from '../../src/copy/index.js';
+
+const renderSurface = () => render(<PricingPage onNavigate={() => {}} />);
+const settled = () => screen.findByRole('heading', { level: 1, name: t('pricing.pageTitle') });
 
 const REFERRER_LABEL = t('purchase.referredByLabel');
 
@@ -89,7 +106,7 @@ function firstPackButton() {
 
 describe('PurchaseModal — referral intent rider', () => {
   test('records intent BEFORE startCheckout and does not block on rejection', async () => {
-    render(<PurchaseModal onClose={() => {}} />);
+    renderSurface();
 
     // The field appears once the async no-prior-referral check resolves.
     const field = await screen.findByLabelText(REFERRER_LABEL);
@@ -113,7 +130,7 @@ describe('PurchaseModal — referral intent rider', () => {
       mocks.calls.push('intent');
       return { data: { ok: true, referral_id: 'r1' }, error: null };
     });
-    render(<PurchaseModal onClose={() => {}} />);
+    renderSurface();
 
     const field = await screen.findByLabelText(REFERRER_LABEL);
     fireEvent.change(field, { target: { value: 'sf-abc1234' } });
@@ -130,18 +147,18 @@ describe('PurchaseModal — referral intent rider', () => {
 
   test('a user with a prior referral never sees the field', async () => {
     mocks.priorReferralRows = { data: [{ id: 'r0' }], error: null };
-    render(<PurchaseModal onClose={() => {}} />);
+    renderSurface();
 
     // Anchor on settled content, then confirm the field stayed hidden.
-    await screen.findByText('Balance');
+    await settled();
     await waitFor(() => expect(screen.queryByLabelText(REFERRER_LABEL)).toBeNull());
   });
 });
 
 describe('PurchaseModal — redeem-code rider', () => {
   test('the disclosure hands the typed code to startCheckout options', async () => {
-    render(<PurchaseModal onClose={() => {}} />);
-    await screen.findByText('Balance');
+    renderSurface();
+    await settled();
 
     fireEvent.click(screen.getByRole('button', { name: t('purchase.haveCode') }));
     fireEvent.change(screen.getByLabelText(t('purchase.codeLabel')), {
@@ -158,8 +175,8 @@ describe('PurchaseModal — redeem-code rider', () => {
 
   test('a code stashed by the Account page pre-fills the open disclosure', async () => {
     sessionStorage.setItem('sf_pending_redeem_code', 'SFC-FROMACCOUNTX');
-    render(<PurchaseModal onClose={() => {}} />);
-    await screen.findByText('Balance');
+    renderSurface();
+    await settled();
 
     // Pre-expanded: the input is already visible with the stashed code.
     expect(screen.getByLabelText(t('purchase.codeLabel')).value).toBe('SFC-FROMACCOUNTX');
