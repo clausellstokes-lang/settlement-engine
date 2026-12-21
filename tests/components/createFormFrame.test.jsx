@@ -497,7 +497,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         const section = partsOf(opened.container)[3].querySelector('[data-testid="place-in-region-card"]');
         expect(section.matches('.sg-sheet section.cr-section'), 'the teaser is a section of the sheet').toBe(true);
         const h2 = section.firstElementChild;
-        expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'premium']);
+        expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'Cartographer']);
         expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
         const buttons = [...section.querySelectorAll('button')];
         expect(buttons.map((b) => b.textContent), 'one control, the locked Upgrade').toEqual(['UpgradeAvailable at launch']);
@@ -511,7 +511,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         ).container.firstElementChild;
         expect(upgrade.outerHTML, 'the locked Upgrade keeps its gold exactly').toBe(ref.outerHTML);
         expect(upgrade.parentElement.querySelector('.sg-help-line')?.textContent.trim())
-          .toBe('Assign this settlement to a campaign and a patron deity at birth, then advance the region for years.');
+          .toBe('Place this settlement in a campaign with a patron deity, then advance the region by years.');
         drawsNothing(section, 'Place in Region, the teaser', (el) => !!el.closest('button'));
         // purchases open (the launch gate's flag): the pill is gone, the launch skin with it, and the control is the
         // shared Button's gold, byte for byte; its act opens the purchase window
@@ -530,7 +530,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(section.matches('.sg-sheet section.cr-section'), 'Place in Region is a section of the sheet').toBe(true);
       expect(section.parentElement, 'the panel\'s fourth part holds it alone').toBe(part());
       const h2 = section.firstElementChild;
-      expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'premium']);
+      expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'Cartographer']);
       expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
       expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
       expect(h2.nextElementSibling.textContent.trim()).toBe('Choose where this settlement is born and who its people pray to. Both can change later.');

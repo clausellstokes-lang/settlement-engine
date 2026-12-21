@@ -76,8 +76,8 @@ export const en = Object.freeze({
     // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two town forms); the
     // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
     ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser.',
-    note:       '{signin} to choose any size.',
-    noteSignin: 'Sign in',
+    note:       'To choose any size, {signin}.',
+    noteSignin: 'sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'Forge a settlement',
@@ -111,7 +111,7 @@ export const en = Object.freeze({
     // template carries a {signin} placeholder where that bold span renders.
     anonCap: {
       signin:    'Sign in (free)',
-      spent:     'That’s all for today.',
+      spent:     'You’ve forged today’s town.',
       // ⛔ THE SIZES ARE INTERPOLATED, NEVER TYPED (the owner, 2026-09-19). This twin
       // said "city and metropolis" and so did the sentence that renders (HomeHero) —
       // both owed the reader a THORPE as well, since the anonymous sizes are the three
@@ -391,7 +391,7 @@ export const en = Object.freeze({
     // gate, which is the only place the tier is known, and derived in ONE home
     // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
     tier: {
-      rubric: 'A bigger settlement',
+      rubric: 'Size limit reached',
       body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
     },
     // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
@@ -401,14 +401,14 @@ export const en = Object.freeze({
     // its own sentence: what this size costs is an account, not an upgrade, and the
     // floor is named so the reader knows where the forge starts without one.
     tierTooSmall: {
-      rubric: 'A smaller settlement',
+      rubric: 'Size needs an account',
       body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
     },
     // The SAME "this account" defect as `tier` above, reached by the other door: this
     // is the sentence an anonymous visitor meets when a 'random' roll lands over the
     // ceiling, so it is cured in the same edit rather than left as the next lane's find.
     resolvedTier: {
-      rubric: 'A bigger settlement',
+      rubric: 'Size limit reached',
       body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
     },
     generationFailed: {
@@ -485,7 +485,7 @@ export const en = Object.freeze({
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
       rubric: 'Everything on random',
-      body:   'Without an account, every settlement is a town with every dial rolled. Sign in with a free account to name the settlement, set its dials and reach {sizes}.',
+      body:   'Without an account, every settlement is a town with every dial rolled. To name it, set its dials and reach {sizes}, sign in with a free account.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an

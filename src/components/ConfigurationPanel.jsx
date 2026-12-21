@@ -332,7 +332,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
               const allowed = isTierAllowed(key);
               return (
                 <option key={key} value={key} disabled={!allowed}>
-                  {`${SIZE_LABEL[key]} (${popRange(key)})${allowed ? '' : ' · sign in'}`}
+                  {`${SIZE_LABEL[key]} (${popRange(key)})`}
                 </option>
               );
             })}

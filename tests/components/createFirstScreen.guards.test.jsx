@@ -111,12 +111,12 @@ describe('the census of the first screen\'s controls, by name', () => {
   // RE-AIMED (CURES AFTER 2, L14): CURES LOOK 3 unit (27), accepted for the ninth merge: a visitor's title is the one
   // gold button and the station and "Forge a town" left; its words (w3, w9): the note's "Sign in" is a link. Was: the
   // station "Town300–2,500" and "Forge a town" (the trailing "Sign in" of STRICT C, row R4, stays cut).
-  test('a visitor: the title\'s one button, the note\'s "Sign in", and the three "Open <name>" (five)', () => {
+  test('a visitor: the title\'s one button, the note\'s "sign in", and the three "Open <name>" (five)', () => {
     S.state = state(VISITOR);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     expect(controlNames(container)).toEqual([
       'Forge a settlement',
-      'Sign in',
+      'sign in',
       ...SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`),
     ]);
   });

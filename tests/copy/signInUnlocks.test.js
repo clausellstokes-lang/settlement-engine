@@ -135,8 +135,9 @@ describe('THE SENTENCES THAT NAME THEM', () => {
     expect(/city and metropolis/.test(tpl), 'the registry twin still types the list').toBe(false);
     // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16): the spent line, "That’s all for
     // today.", names no size at all, so it can claim none the visitor did not have, the anonymous one included.
-    expect(en.hero.anonCap.spent).toBe('That’s all for today.');
-    for (const key of ANON_SIZES) {
+    expect(en.hero.anonCap.spent).toBe('You’ve forged today’s town.');
+    // The approved words name the one town the day's forge makes; no other anonymous size is named.
+    for (const key of ANON_SIZES.filter((k) => k !== 'town')) {
       expect(en.hero.anonCap.spent.toLowerCase(), `the spent line names ${key}`)
         // anchored: the spent line is asserted word for word above
         .not.toContain(SIZE_LABEL[key].toLowerCase());
