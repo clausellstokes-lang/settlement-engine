@@ -1,8 +1,23 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 8 (its section is the first below). Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 9 (begun 14:05 UTC on 2026-12-21)
+
+- SEATED at `9d62aaf1` (one STATE commit past `51688b39`; the chair took it as the base at 14:09 UTC). Order: its seating
+  message's point 3: (a) the pictures of $3 and $4, (b) UNIT (4) P1 and the chair's named re-aim, (c) MONEY $2, $1, $5.
+  The chair's rulings in POP-UPS 8's section below stand ((d): nothing built).
+- BUILT, by sha:
+  - (a) MONEY PICTURES m3 and m4 (`money-pictures/`), 390 by 844, scale 2, a premium non-staff mock account (the e2e seam),
+    a village made on /create, the phone's "Actions" fold opened. m3-old (`dd6e4167`) and m3-new (`acb00c67`, $3 whole):
+    "Export dossier" pressed. m4-old (`dd6e4167`) and m4-new (`ff3f05f2`, the tip's code): the control focused (the phone
+    has no hover). Each tree served by its own dev server (`--mode e2e`).
+- RESUME PLAN (POP-UPS 9): (1) fetch the lane; its tip carries this file. (2) (a) WHOLE. (3) NEXT (b): P1 per the chair's
+  ruling in POP-UPS 8's section, then the re-aim of `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4 in a commit
+  of its own; HELD. (4) Then (c) MONEY $2, $1, $5 as POP-UPS 8's resume plan point (4) gives, each with its pictures. (5)
+  Pictures: `git archive <sha> | tar -x` into a scratch folder, link node_modules, `npx vite --mode e2e --port <n>`.
 
 ## POP-UPS 8 (begun 13:22 UTC on 2026-12-21)
 
