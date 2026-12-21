@@ -206,4 +206,11 @@ message, in order; then one line to the chair.
    `domain/worldPulse/factionCompetition.js`) read `BASE_POWER_WORDS` (article, number) like every template naming a
    base power; red first (a born town's pool line, e.g. "Merchants holds", reds); a town stored before prints as today;
    a commit of its own.
+   RULED 17:4x UTC ON THE FIVE REDS (no case retired; the owner's signing of 19:28:49 UTC 2026-12-20): 1 and 2 re-point to
+   a town born before that carries the old label and its twin (the stored fixture, or a stored row the file reads), the
+   check letter for letter, one commit for the two, a plant shows each still reds; if no stored town carries the shape,
+   red by name and one line to the chair. 3 and 4 re-point to the stored fixture's frozen prose, every sentence kind
+   kept (goal, quarrel, quarrel hook, standing), one commit, a plant. 5: search the stored fixtures for a famine note
+   naming the deciding power; else a constructed witness in the case's own fixture through the crisis note's own writer
+   (no hand-written sentence); else red by name with the search's extent, one line to the chair. Each kind its own commit.
 3. On a word: each answer a commit of its own, run by name, STATE current, push.
