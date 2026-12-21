@@ -114,11 +114,14 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       await page.waitForTimeout(3300);
       await expect(save).toHaveText('Saved to Library');
       await expect(save).toBeDisabled();
-      // (4) an explanation shows under the pointer on its help mark
+      // (4) an explanation unfolds in place when its help mark is pressed, and folds when pressed again (RE-AIMED BY POP-UPS 3,
+      // N3: the words unfold in the page's flow, no layer; was: shown under the pointer on its help mark)
       const share = page.locator('.lk-dr__actions .lk-act', { hasText: 'Share' });
-      await share.locator('.lk-act__help button').hover();
+      await share.locator('.lk-act__help button').click();
       await expect(share.locator('.lk-pill__tip')).toBeVisible();
       await expect(share.locator('.lk-pill__tip')).toHaveText('List it in the Gallery, or make a link for your players.');
+      await share.locator('.lk-act__help button').click();
+      await expect(share.locator('.lk-pill__tip')).toBeHidden();
       await page.mouse.move(0, 0);
       await read('the draft saved');
       const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));

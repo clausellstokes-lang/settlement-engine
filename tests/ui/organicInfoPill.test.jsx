@@ -4,8 +4,13 @@
  * K1). The live part is `src/components/primitives/InfoPill.jsx` (read, never edited); the kit's is `InfoPill` in
  * `src/components/organic/Devices.jsx`, drawn by `src/styles/organicDevices.css`. One arm a behaviour:
  *   (1) the keyboard reaches it: a real button, in the tab order, named "What this shows";
- *   (2) focus shows its words; (3) hover shows them; (4) a press toggles them (a phone has no hover);
- *   (5) Escape closes them; (6) a press outside closes them;
+ *   (2) focus opens nothing; (3) hover opens nothing; (4) a press toggles them (a phone has no hover);
+ *   (5) Escape on the "?" folds them, the mark on the "?"; pressed in another field, nothing; (6) a press outside folds nothing;
+ *   RE-AIMED BY POP-UPS 3 (N2; the owner's order of 13:01 UTC on 2026-12-20): the words unfold in the page's flow right after the
+ *   "?", no layer (12); hover, focus and a press outside, which opened or closed the layer, open and fold nothing (2, 3, 6); Escape
+ *   folds them from the "?" or inside them, not from another field (5). Was: (2) focus shows its words, and leaving lets them go;
+ *   (3) hover shows them, and leaving lets them go; (5) Escape closes them, however they were opened; (6) a press outside closes
+ *   them.
  *   (7) the words are its description, closed and open, under a stable name spelled from the words as the live part
  *       spells it, never a per-render counter;
  *   (8) nothing is stored;
@@ -51,21 +56,23 @@ describe('the kit\'s "?" (unit K1)', () => {
     expect(document.activeElement).toBe(button);
   });
 
-  it('(2) focus shows its words, and leaving lets them go', () => {
+  it('(2) focus opens nothing; pressed open, leaving does not fold them', () => {
     const { container } = render(<InfoPill text={TEXT} />);
     const p = parts(container);
     expect(hidden(p)).toBe(true);
     fireEvent.focus(p.button);
+    expect(hidden(p)).toBe(true);
+    fireEvent.click(p.button);
     expect(shown(p)).toBe(true);
     fireEvent.blur(p.button);
-    expect(hidden(p)).toBe(true);
+    expect(shown(p)).toBe(true);
   });
 
-  it('(3) hover shows its words, and leaving lets them go', () => {
+  it('(3) hover opens nothing', () => {
     const { container } = render(<InfoPill text={TEXT} />);
     const p = parts(container);
     fireEvent.mouseEnter(p.button);
-    expect(shown(p)).toBe(true);
+    expect(hidden(p)).toBe(true);
     fireEvent.mouseLeave(p.button);
     expect(hidden(p)).toBe(true);
   });
@@ -86,31 +93,52 @@ describe('the kit\'s "?" (unit K1)', () => {
     expect(hidden(p)).toBe(true);
   });
 
-  it('(5) Escape closes them, however they were opened', () => {
-    const { container } = render(<InfoPill text={TEXT} />);
+  it('(5) Escape on the "?" or inside the words folds them, the mark on the "?"; in another field, nothing', () => {
+    const { container } = render(<><InfoPill text={TEXT} /><input aria-label="Another field" /></>);
     const p = parts(container);
     fireEvent.click(p.button);
     expect(shown(p)).toBe(true);
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(hidden(p)).toBe(true);
-    fireEvent.focus(p.button);
-    expect(shown(p)).toBe(true);
-    fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.click(p.button);
+    p.button.focus();
+    fireEvent.keyDown(p.button, { key: 'Escape' });
     expect(hidden(p)).toBe(true);
-    fireEvent.mouseEnter(p.button);
-    expect(shown(p)).toBe(true);
-    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(document.activeElement).toBe(p.button);
+    fireEvent.click(p.button);
+    fireEvent.keyDown(p.tip, { key: 'Escape' });
     expect(hidden(p)).toBe(true);
+    fireEvent.click(p.button);
+    const other = container.querySelector('input');
+    other.focus();
+    fireEvent.keyDown(other, { key: 'Escape' });
+    expect(shown(p), 'not a layer: Escape in another field leaves them').toBe(true);
+    expect(document.activeElement).toBe(other);
   });
 
-  it('(6) a press outside closes them; a press on the words does not', () => {
+  it('(6) a press outside folds nothing (in the flow it would move the page under the pointer); a press on the words does not', () => {
     const { container } = render(<><InfoPill text={TEXT} /><p className="outside">elsewhere</p></>);
     const p = parts(container);
     fireEvent.click(p.button);
     fireEvent.pointerDown(p.tip);
     expect(shown(p)).toBe(true);
     fireEvent.pointerDown(container.querySelector('.outside'));
-    expect(hidden(p)).toBe(true);
+    expect(shown(p)).toBe(true);
+  });
+
+  it('(12) unfolded, the words stand in the page\'s flow right after the "?": no layer, no box', () => {
+    const { container } = render(<InfoPill text={TEXT} />);
+    const p = parts(container);
+    fireEvent.click(p.button);
+    expect(p.button.nextElementSibling).toBe(p.tip);
+    expect(p.tip.hasAttribute('popover'), 'not set in the top layer').toBe(false);
+    const css = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf-8');
+    const at = css.indexOf('.lk-pill--open .lk-pill__tip {');
+    const open = at < 0 ? '' : css.slice(at, css.indexOf('}', at));
+    expect(open, 'in the flow').toContain('position: static');
+    for (const d of ['background: none', 'border: 0']) expect(open, `no box: ${d}`).toContain(d);
+    expect(open).not.toMatch(/z-index|position: (?:absolute|fixed)/);
+    expect(css).not.toMatch(/\.lk-pill--open \.lk-pill__tip:popover-open/);
   });
 
   it('(7) the words are its description, closed and open, under a stable name spelled from the words', () => {
