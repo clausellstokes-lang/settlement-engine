@@ -4,8 +4,9 @@ Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-1
 Updated: 2026-12-21 (UTC), group A.
 
 ## BUILT
-- Group A, plain rows: commit PLAIN-A (sha in the chair's message and in git log).
-- Group A, held rows (66, 86, 119): commit HELD-A, after PLAIN-A; read by the chair and a second reader before it joins.
+- Group A, plain rows: 6597eeb0.
+- Group A, held rows (66, 86, 119): bb901a25; read by the chair and a second reader before it joins.
+- Row 86 at both places: DossierRail.jsx and NextActionRail.jsx. Row 119 at PowerTab.jsx and DailyLifeTab.jsx; the same line in WhoRunsThisTownPanel.jsx is mounted by nothing and left.
 
 ## ALREADY GONE (group A rule 2)
 - Rows 47-51 (Forge again, its hover and wait; Start over, its hover): `ForgeAgain`, `NewDraft` in src/components/generate/WizardOutputToolbar.jsx are imported by nothing; left as they are.
@@ -69,6 +70,7 @@ Updated: 2026-12-21 (UTC), group A.
 - tests/domain/plotHooks.test.js: "Defense" -> "Defence"; row 28.
 - tests/ui/bookmarkLinesSwitch.test.jsx, e2e/editor-out.spec.js, e2e/town-adding-actions.spec.js: "Stop Editing" -> "Stop editing"; row 71.
 - tests/ui/editModeVerbsInTheBox.test.jsx, e2e/edit-mode-verbs-in-the-box.spec.js: "Stop editing", "Remove narrative", the three cut hints -> undefined, "Reset" -> "Reset to draft", the reset question's body; rows 70-74, 80, 83, 84.
+- tests/ui/questionsInPlace.test.jsx, e2e/questions-in-place.spec.js (held commit): the question's body; row 86.
 - tests/ui/dossierRailLive.test.jsx, tests/ui/questionsInPlace.test.jsx, e2e/questions-in-place.spec.js: "Regenerate the narrative?" -> "Narrate again?", "Regenerate" -> "Narrate again" (the answer now sought inside the question, as it shares the line's words); rows 85, 88.
 - tests/ui/versionsLookMount.test.jsx, tests/build/versionDiffLazy.test.js: the empty Versions line; row 137.
 - e2e/saved-head-strip.spec.js, e2e/dossier-bar-one-row.spec.js: the draft chip found by its word with no title; row 11.
