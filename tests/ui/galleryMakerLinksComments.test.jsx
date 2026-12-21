@@ -1,0 +1,59 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/ui/galleryMakerLinksComments.test.jsx: A COMMENT'S HEAD AND A REPLY'S HEAD NAME THEIR PERSON BY ONE LINK
+ * (MAKERS 1, (d) and (e)). The commenter's public name is ONE link to `/gallery/by/<public name>`. (A posted reply's
+ * "Reply to {name}" is held: its link would turn an existing case red, named to the chair.) Never a link: "A DM",
+ * "Creator", a removed comment, an @name inside a comment's own words.
+ */
+import { describe, test, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, act } from '@testing-library/react';
+
+const fetchGalleryComments = vi.fn();
+vi.mock('../../src/lib/supabase.js', () => ({ supabase: { rpc: vi.fn(async () => ({ data: [], error: null })) } }));
+vi.mock('../../src/lib/gallery.js', () => ({
+  fetchGalleryComments: (...a) => fetchGalleryComments(...a),
+  addGalleryComment: vi.fn(),
+  deleteGalleryComment: vi.fn(),
+}));
+vi.mock('../../src/lib/galleryCommentReplies.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  fetchGalleryCommentReplies: vi.fn(async () => []),
+  fetchGalleryCommentMentionNames: vi.fn(async () => []),
+}));
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
+
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+
+const row = (id, extra = {}) => ({
+  id, moderated: false, body: `words of ${id}`, canDelete: false, authorLabel: 'Ann_Writes', createdAt: '2026-12-01T00:00:00Z',
+  updatedAt: null, replyToId: null, threadId: null, isMaker: false, isPinned: false, likeCount: 0, replyCount: 0, answeringLabel: null, ...extra,
+});
+async function mount(rows) {
+  fetchGalleryComments.mockResolvedValueOnce(rows);
+  const GalleryComments = (await import('../../src/components/gallery/GalleryComments.jsx')).default;
+  const v = render(<GalleryComments dossier={{ id: 'd1' }} auth={{ user: { id: 'u1' } }} onSignIn={vi.fn()} isMaker={false} />);
+  await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+  return v;
+}
+const makerLinks = (root) => [...root.querySelectorAll('a[href^="/gallery/by/"]')].map((a) => [a.textContent, a.getAttribute('href')]);
+
+describe('the heads of comments and replies', () => {
+  test('a comment\'s head and a reply\'s head: the person\'s public name, one link each', async () => {
+    const { container } = await mount([row('c1', { replyCount: 1 }), row('r1', { replyToId: 'c1', threadId: 'c1', authorLabel: 'Ben_Hill' })]);
+    expect(screen.getByText('words of r1')).toBeTruthy();
+    expect(makerLinks(container)).toEqual([['Ann_Writes', '/gallery/by/Ann_Writes'], ['Ben_Hill', '/gallery/by/Ben_Hill']]);
+  });
+
+  test('never a link: "A DM", "Creator", a removed comment, an @name in the words', async () => {
+    const { container } = await mount([
+      row('c1', { authorLabel: 'A DM', body: 'hello @Ben_Hill there' }),
+      row('c2', { authorLabel: 'Creator' }),
+      row('c3', { moderated: true, authorLabel: '' }),
+      row('pr', { isPinned: true, replyToId: 'c2', threadId: 'c2', answeringLabel: null, authorLabel: 'A DM' }),
+    ]);
+    expect(screen.getByText('Removed by moderation.')).toBeTruthy();
+    expect(screen.getByText('Reply to A DM')).toBeTruthy();
+    expect(container.textContent).toContain('@Ben_Hill');
+    expect(makerLinks(container)).toEqual([]); // anchored: the names and words are found on the lines above
+  });
+});

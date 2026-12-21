@@ -20,6 +20,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import InkMark from '../primitives/InkMark.jsx';
 import './galleryVisit.css';
+import MakerLink from './MakerLink.jsx';
 
 /**
  * CommentActions: AT EACH COMMENT'S END (GALLERY VISITOR 1; the twenty-first chair's X-5 point 2 (a)), "Report" as a line, and
@@ -409,7 +410,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
           <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
-            {comment.authorLabel}
+            {/* MAKERS 1 (d): the commenter's public name, one link ("A DM" and "Creator" stay words) */}
+            <MakerLink name={comment.authorLabel} />
           </span>
           {comment.isMaker && <span className="gv-comment__maker">Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
