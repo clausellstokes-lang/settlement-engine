@@ -7,9 +7,12 @@
  *       them, its value as stored.
  *   K3  the whole share serves the rows as before, without the carried figure of the maker's pushes.
  *   K4  the maker's own record is not written on.
+ *   K5  a town that keeps a power hidden serves a reader the same line of the ruler's place as the same town made without
+ *       that power.
  */
 import { describe, it, expect } from 'vitest';
 import { toPublicSafe, publicVeiledRecordOf, READER_POWER_KEYS } from '../../src/domain/display/publicSafe.js';
+import { withRulerPlaceCut } from '../../src/domain/factions/legitimacyPlace.js';
 
 /** One value for each listed key, as a writer of that key writes it. */
 const LISTED = {
@@ -77,5 +80,26 @@ describe('a reader\'s row of a shown power is built from a list of keys', () => 
     const town = TOWN();
     for (const [, road] of [...DOORS, ['whole', (t) => toPublicSafe(t, { full: true })]]) road(town);
     expect(town).toEqual(TOWN());
+  });
+
+  it('K5 a town that keeps a power hidden serves the same line of the ruler\'s place as the same town without it', () => {
+    const open = (power) => [
+      { faction: 'Net Wardens', category: 'civic', power: 20, isGoverning: true },
+      { faction: 'Salt Ring', category: 'guild', power, desc: 'Keeps its own.' },
+      { faction: 'Rope Walk', category: 'craft', power: 22 },
+    ];
+    for (const rival of [10, 30, 60]) {
+      for (const kept of [5, 40, 90]) {
+        const town = (rows) => withRulerPlaceCut({ name: 'Gullhaven', tier: 'town', powerStructure: { publicLegitimacy: { score: 60, label: 'Approved', breakdown: { base: 10 } }, factions: rows } });
+        const withHidden = town([...open(rival), { faction: 'Thornwood Compact', category: 'guild', power: kept, hidden: true }]);
+        const without = town(open(rival));
+        for (const [name, road] of DOORS) {
+          const at = `${name}, rival ${rival}, kept ${kept}`;
+          expect(road(withHidden).powerStructure.publicLegitimacy, at).toEqual(road(without).powerStructure.publicLegitimacy);
+        }
+      }
+    }
+    // the line is there to compare: a ruler outranked in the open carries it
+    expect(toPublicSafe(withRulerPlaceCut({ name: 'G', tier: 'town', powerStructure: { publicLegitimacy: { score: 60, label: 'Approved', breakdown: { base: 10 } }, factions: open(60) } })).powerStructure.publicLegitimacy.breakdown.place).toBeLessThan(0);
   });
 });
