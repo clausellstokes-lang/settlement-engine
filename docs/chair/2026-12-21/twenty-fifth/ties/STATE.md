@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 16:52 UTC by TIES 3.
+Written 2026-12-21 17:30 UTC by TIES 3.
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -36,8 +36,8 @@ Written 2026-12-21 16:52 UTC by TIES 3.
   T6 cases). TIES 1's list of other reds at its tip stands (blocLineSharedPower, generationForkCensus, ...).
 - THE FOUR POOLS, the chair's ruling (a): each head grows 8 to 9 by promoting its own first reserve line, no new
   words, every index kept (no stored tie's text moves): mentor_legacy f0414007, mutual_leverage a3039808, old_debt
-  0ca5e3ae, wary_alliance aa4f20c6; pin (i) 7c894a29. The walker's corpus then reads 0 over. OPEN: mentor_legacy's
-  ceiling now reads LOOSE (top5 0.5692 under 0.5994), a walker red; asked of the chair (its --tighten door).
+  0ca5e3ae, wary_alliance aa4f20c6; pin (i) 7c894a29. The walker's corpus then reads 0 over. mentor_legacy's ceiling
+  read loose; tightened on the chair's named order (c7a8ced9). poolDominance.walker GREEN (17 of 17).
 - The witnesses the grown heads moved: RE-AIMED (TESTS RE-AIMED, change (iii)); only the base's own reds stay in
   those files. generationForkCensus A6 green at the tip. The stored reference towns the heads move are NOT
   recorded on this lane (the one re-record): goalSentencesOnceInTown and the 23 stored-town files as named below.
@@ -99,6 +99,9 @@ Written 2026-12-21 16:52 UTC by TIES 3.
   bar0-town-occupied-rand-5, KEEP r2r-hamlet-160 to -251; bar3PeopleTies: r2r-hamlet-161 to -87, -183 to -349,
   -14 to -27, r2r-thorp-0 to -160, r2r-hamlet-12 to -20, KEEP -85 to -21, -147 to -158, -52 to -174, r2r-town-2
   to -94; reflexiveSlot: dp-city-2 to dp-city-227. Each file a commit (tip 5a269df5).
+  scripts/census/pool-dominance.register.json c7a8ced9 (the chair's named order, under the owner's signing of 19:28:49
+  UTC on 2026-12-20): mentor_legacy top5 ceiling, old 0.5994, new 0.5708 (the higher of quarrel 0.5692 and confirm
+  0.5708); cause: its head grown to nine by the chair's ruling (a). No other row touched.
   generationForkCensus 862def62: FNV_EXTERNAL_CALLS 54 to 110 with the register's fnv1a32External (+15 the
   widening's keyed choice, measured; +41 PLAUSIBLY the cap's re-picks); the observed site npcData.js:1686 to 1687
   (a pure line move).
@@ -109,8 +112,7 @@ Written 2026-12-21 16:52 UTC by TIES 3.
 
 ## RESUME PLAN
 1. K5 to K9 and the security case: DONE; K8, K9 read by the second reader and no longer held.
-2. The four pools: heads grown, witnesses re-aimed. OPEN: mentor_legacy's loose ceiling (top5 0.5692 under 0.5994),
-   as the chair rules (its --tighten door, or named). The walker takes about 15 minutes (two corpora).
+2. The four pools: DONE (heads grown, pin, witnesses re-aimed, mentor_legacy tightened; the walker green).
 3. (c): DONE (see RED AND WHY): one re-aim (A6); one stored reference left for the one re-record.
 4. U9 stays withheld. Nothing else is owed on this lane.
 5. A scratch dump harness (never committed): tests/_ties3scratch/, seeds in TIES3_SEEDS, out in TIES3_OUT.
