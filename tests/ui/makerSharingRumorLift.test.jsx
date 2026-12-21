@@ -62,6 +62,14 @@ function mountRow(row, settlement) {
   return render(<Host />);
 }
 const { townRumorWordsOf, rumorLiftable } = await import('../../src/domain/rumors/rumorWords.js');
+// RE-AIMED (S, the owner's words of 2026-12-21, "So remove the rumors and news section from share"; LIFT 2): the lift's press stands on the maker's own Rumours tab in Edit; each press case mounts it there, its checks unchanged
+const { default: RumorsTab } = await import('../../src/components/new/tabs/RumorsTab.jsx');
+const { EditKitContext, INERT_KIT } = await import('../../src/components/editKit/EditKitContext.jsx');
+/** The maker's own Rumours tab in Edit, its row read from the store. @param {any} row @param {any} settlement */
+function mountTab(row, settlement) {
+  useStore.setState({ savedSettlements: [row], campaigns: [] });
+  return render(<EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}><RumorsTab settlement={settlement} saveId="zq-row" /></EditKitContext.Provider>);
+}
 const { writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
 
 const ME = { user: { id: 'zq-maker' } };
@@ -83,18 +91,20 @@ const row = (overrides) => ({ id: 'zq-row', gallery_member_overrides: overrides,
 const memberOverridesSent = () => sent.filter((x) => x.write === 'settlements' && x.keys.includes('gallery_member_overrides'));
 
 describe('the lift on the Sharing page', () => {
+  // RE-AIMED (S, the owner's words of 2026-12-21, "So remove the rumors and news section from share"; LIFT 2): was a group "Rumours & News", one row a liftable rumour; now no such group and no rumour row on the page
   test('draws a row a liftable rumour, its telling over where it is heard, hidden by default', async () => {
     render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={town} auth={ME} />);
-    const group = await screen.findByRole('group', { name: 'Rumours & News' });
+    await new Promise((r) => setTimeout(r, 300));
+    expect(screen.queryByRole('group', { name: 'Rumours & News' })).toBe(null);
     expect(rows.length).toBeGreaterThan(1);
     for (const r of rows) {
-      const line = /** @type {HTMLElement} */ (within(group).getByText(r.telling).parentElement);
-      expect(within(line).getByText(r.heard)).toBeTruthy();
-      expect(within(line).getByText('Hidden from readers, by default')).toBeTruthy();
+      expect(screen.queryByText(r.telling)).toBe(null);
+      expect(screen.queryByText(r.heard)).toBe(null);
     }
+    expect(screen.queryByText('Hidden from readers, by default')).toBe(null);
   });
   test('an eye lifts a rumour: the overrides alone are written, one row shown; nothing saved, nothing pressed', async () => {
-    render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={town} auth={ME} />);
+    mountTab(row(writeShareVeil({}, [])), town);
     fireEvent.click(await screen.findByRole('button', { name: `Show ${rows[0].telling}` }));
     await waitFor(() => expect(memberOverridesSent().length).toBe(1));
     expect(memberOverridesSent()[0].keys.filter((k) => k !== 'gallery_updated_at')).toEqual(['gallery_member_overrides']);
@@ -104,7 +114,7 @@ describe('the lift on the Sharing page', () => {
   // RE-AIMED (L1c, the chair's order of 2026-12-21: a take-back saves first): was the overrides, then the save, then the press
   test('an eye takes a lifted rumour back: the save, then the overrides, then the press', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
-    render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={town} auth={ME} />);
+    mountTab(row(lifted), town);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     await waitFor(() => expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(true), { timeout: 60_000 });
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
@@ -116,7 +126,7 @@ describe('the lift on the Sharing page', () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     const off = { ...row(lifted), is_public: false, public_slug: null, visibility: 'public', unlisted_slug: null };
-    render(<MakerSharing saveId="zq-row" save={off} settlement={town} auth={ME} />);
+    mountTab(off, town);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     await waitFor(() => expect(sent.some((x) => x.write === 'settlements' && x.keys.includes('data'))).toBe(true), { timeout: 60_000 });
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
@@ -129,7 +139,7 @@ describe('the lift on the Sharing page', () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     held.failSave = true;
-    mountRow(row(lifted), town);
+    mountTab(row(lifted), town);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
     expect(memberOverridesSent()).toEqual([]);
@@ -141,7 +151,7 @@ describe('the lift on the Sharing page', () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     held.failOverrides = true;
-    mountRow(row(lifted), town);
+    mountTab(row(lifted), town);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
     const saved = sent.find((x) => x.write === 'settlements' && x.keys.includes('data'));
@@ -154,7 +164,7 @@ describe('the lift on the Sharing page', () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     held.failPress = true;
-    mountRow(row(lifted), town);
+    mountTab(row(lifted), town);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     expect(await screen.findByText(SHARING.changes, {}, { timeout: 60_000 })).toBeTruthy();
     expect(screen.getByRole('button', { name: `Show ${rows[0].telling}` }), 'the eye reads hidden').toBeTruthy();
