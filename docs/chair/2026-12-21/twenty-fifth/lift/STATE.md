@@ -99,6 +99,19 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
   (a server function) is not ordered.
 - A FINDING FOR THE CHAIR: on a refused read the two carries write nothing to the row, so a hide carried across a rename or a
   regeneration reaches the row only at the next share write (the store keeps the carried copy meanwhile).
+### FINDING (2), LOOKED AT ON THE CHAIR'S ORDER: THE ORDER EXISTS (not built; LIFT 2 at its context line)
+- A power's card is keyed by its NAME (domain/display/veilRename.js: a rename re-keys it, and the carry writes the hide again
+  under the new key). settlementRenameHelpers.js :: renameFactionImpl calls get().persistActiveSaveEdit() (the renamed record
+  to the save outbox) BEFORE carryShareVeil, which is not awaited by the save. If the carry's row read is refused (L1f) or its
+  overrides write is refused (true before this lane too: it only warned), the row holds the new name while its overrides hide
+  only the old key; the next press (update_shared_page) serves the renamed power's hidden parts. The regeneration path has the
+  same shape: settlementSliceHelpers.js :: foldRegeneratedRoster runs the carry beside the pin and identity writes, not before.
+- PROPOSED SMALLEST CURE (fails closed; for the next seat, red first, HELD READER 3): in renameFactionImpl, await the carry
+  (read the row, keep its hides, write the carried overrides) BEFORE persistActiveSaveEdit, and call the save only when that
+  write landed; on a refused read or write keep a per-save "carry owed" mark in the store that persistActiveSaveEdit checks
+  first (it writes the owed carry, then the save; refused, the save waits and the save's own failure line stands), so no later
+  edit's save carries the new name ahead of the hide. The same mark for foldRegeneratedRoster. Case: a rename, the row read
+  refused, then any save: the renamed record is not written and the failure line shows; plant: the save before the carry.
 ### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
 - d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
   private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
@@ -331,7 +344,8 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
    fault, (a), (b), L1d, L1e, L1e2, L1f); the owner's O1, O2, O3; every picture. Shas in the sections above.
 3. HELD for a reader, by sha in the sections above: READER 2 (G-T1 and its O2 re-aim, S's fault cure, R1's cure and (b), R5's
    cure and its fail-closed cure, O3's arm); READER 3 (L1d, L1e, L1e2, L1f).
-4. Open for the chair: the finding under L1f (a refused read in the two carries); the read-then-write limit (not atomic).
+4. OPEN, NEXT SEAT FIRST: FINDING (2) above, the order exists; build its proposed cure, red first, HELD READER 3. Also the
+   read-then-write limit (not atomic).
 5. Not run here: the first-paint byte ratchet (saves.js grew), the whole suite, the whole security run.
 6. Base reds: the LIFT 2 section's list and LIFT 1's RED AND WHY; none new from this lane by the runs named above.
 7. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
