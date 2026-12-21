@@ -2,7 +2,7 @@
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
-FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:11 UTC on 2026-12-21.
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:44 UTC on 2026-12-21.
 
 ## RESUME PLAN (FIX 2)
 1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip; units in order (a) to (e).
@@ -52,7 +52,17 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:11 UTC on 2026-1
 - (d) editPagePreview: a check ADDED (the failure line gone at a second press while its answer is pending, by role and
   class): 67776cd51b, that file alone, HELD. Mutant (setError(null) out of MakerSharing.jsx openPreview): the new case red, 17
   green; restored: 18 of 18.
-- (e) next: the edit corpus alone (background), then the three browser specs.
+- (e) TRACING (FIX 2's runs; browser set-up as BROWSER below, scratch config pw.fix2.config.js, never committed):
+  editCorpusRatchet: bisected on git-archive exports in scratch (my tree untouched). At 89f9858405 (the first join commit
+  after the file's last re-key 72b016e335, 2026-12-02) A3 328 vs 327, A4 {E7 29, E8 10} vs {29, 9}, A7 [697, 282, 2791] vs
+  [695, 275, 2179] ALREADY RED; A8 green there, red at join 27. So A3, A4, A7 moved between their pins' setting (fee8bd5d6b
+  2026-11-15, a989e4d4cb 2026-11-19, 1909b5325d 2026-11-25) and join-b; A8 moved between 2026-12-02 and join 27. Both
+  windows still to bisect (one heavy run at a time; ~14 min a probe; script and cache in my scratch, not pushed).
+  box-action-lines (3 of 6 red): TRACED to one ordered rule: "Share" left the reading pages (EDIT TABS 6 unit (c),
+  e9741f017d, the owner's standard (viii) of 2026-12-19), and with purchases closed a free maker's saved page draws no
+  action line (probe: aside.lk-dr holds "Jump to" alone). Re-aim next, a commit of its own.
+  draft-actions-box (1 of 10, the export sheet not topmost at 10 and 40 px) and pinned-footer (1 of 21): re-run, same reds;
+  tracing next.
 
 ## FIX 1's RESUME PLAN (superseded by FIX 2's above; kept for the record)
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
