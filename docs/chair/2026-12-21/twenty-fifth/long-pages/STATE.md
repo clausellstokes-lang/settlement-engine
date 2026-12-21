@@ -2,13 +2,19 @@
 
 Lane: lane/long-pages-2026-12-21. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
 Seat: LONG PAGES 1. Order: build every row of SHEET.md, in its order, a commit a row; HELD rows alone, "HELD" in the title.
-Updated: 2026-12-21 13:14 UTC.
+Updated: 2026-12-21 13:40 UTC.
 
 ## BUILT, by sha
 - 29e2fbe9 SHEET.md and this STATE.
 - 1cc3fdd8 H1.
 - a83c1855 H2 HELD.
 - 7af1b8b0 H3.
+- b3239da7 A1 HELD.
+- 0631340e A2.
+- 497d75e7 A3 HELD.
+- 4351205d A4.
+- 06c8169f A5 HELD (its "Support" half was already on the base).
+- A6: no commit; the sheet changes nothing now.
 
 ## RED ON THE BASE (before any change; 76 named files, 13 red)
 - tests/build/vendorPdfLazy.test.js (2 cases)
@@ -25,6 +31,7 @@ Updated: 2026-12-21 13:14 UTC.
 - tests/lint/sovereigntyLightingContract.walker.test.js (2)
 - tests/ui/pricingPageBands.test.jsx (1)
 - tests/lint/oneSpelling.walker.test.js (3) and tests/lint/presumedThings.walker.test.js (3), measured at H3; no row of this lane's added to them
+- tests/components/phoneChromeFloor.census.test.js (2), measured at A5 with About at the base
 
 ## RED AND WHY
 - none yet
@@ -43,6 +50,9 @@ Updated: 2026-12-21 13:14 UTC.
 - tests/data/foundingWorldBones.test.js; teaser and two clause labels "harbor"; "harbour"; H3
 - tests/lint/presumedThings.widened.register.json (2 rows); old teaser, hash fc62ae5e4b99161a; new teaser, hash be53beba542ee95b; H3
 - tests/lint/oneSpelling.register.json; the sampleSettlements 'harbor' row; removed (cured, shrink-only); H3
+- tests/lint/presumedThings.widened.register.json (1 'smith' row); "Homebrew rarely..." hash 6f4d7bb002f9c2c0; "Every settlement you forge is yours..." hash bbfe309e721f8490; A1
+- tests/ui/aboutManifesto.test.jsx, tests/copy/wordsBuildC.pins.test.js (PLAIN-REST-1 3595); "You can remove it at any time."; "You can remove it."; A3
+- tests/ui/aboutManifesto.test.jsx, tests/copy/wordsBuildC.pins.test.js (PLAIN-REST-1 3596); "The Surveyor answers..."; "The Surveyor is the AI you ask about a settlement. It answers..."; A4
 
 ## CHOICES NOT BUILT
 - none yet
