@@ -67,24 +67,18 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
 ## QUESTIONS (HIDING 3)
 - F1 and the import read: RULED, left; named in 227's head (c694f16c2).
 
-## RESUME PLAN (HIDING 3; supersedes HIDING 2's below)
-1. Seat page SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the particulars by message from the chair.
-1b. THE CHAIR'S RULINGS (received about 18:15 UTC): (1) F1's two helpers get rows in functionGrantClasses.js under the chair's
-   named order, each with the class its real grants give after 227 (NOBODY only if 227 revokes execute from public, anon and
-   authenticated); passes on the real grants; a commit of its own; HELD with F1. (2) the import read is left; one line in 227's
-   head (the chair's words). (3)(a) capturedHiddenPowerIds: the join check moves to a capture card the maker leaves open, the
-   check unchanged; a commit of its own; a plant. (3)(b) a private measure, by message only. (4) the particulars received:
-   S8b (two shapes, a stable key, fail closed by kind, never by position; both roads; a plant per road); the chronicle cut by
-   an exact list of forms, chain and twin; label 11: one line to the chair, then STOP.
-1c. THE CHAIR'S RULINGS ON THE MEASURE: C1, after S8b: on every road that serves the chronicle, a chronicle line that belongs to a
-   closed card's event is withheld, matched by the event's own id exactly (never by words); the players' link serves none and
-   stays so; red first per road, a plant per road; a kind of line with no id to match is a STOP for that kind. M1, after C1:
-   the map member road takes the same card cut the Gallery takes (S4, S8b, C1), red first, a plant; if it needs more than
-   calling that cut, STOP and name M1 here as a limit to cure before the map's sharing door opens. Import: left.
-2. DONE: (2)(a)-(d); (3) F1 with its grants rows; the import line; the capture join; the private measure.
-3. OPEN: the chronicle cut by an exact list of forms, chain and twin (measure first which forms the writers print); label 11
-   LAST (one line to the chair, then STOP). C1 and S8b-1 built; M1 a limit.
-5. Then (4): related tests/security files by name, each alone, one worker; the reds by name here.
+## RESUME PLAN (HIDING 3, closed at its context line at the tip of this commit; supersedes HIDING 2's below)
+1. Read SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; ask the chair for the private particulars of
+   the chronicle cut's forms and of label 11 (by message only).
+2. DONE and HELD for READER 1: everything in DONE (HIDING 3) above, by sha.
+3. NEXT, THE CHRONICLE CUT'S LOOSER FORMS (chain and twin together): measure first which forms of a house's name the
+   chronicle's writers can print; withhold by an EXACT list of those forms (never a whole-word or substring rule) in 227's
+   restated _closed_chronicle_cut (section 5) and its twin; a new case under tests/security, a case per form per road, a plant
+   per form; a commit of its own; HELD.
+4. THEN LABEL 11, LAST: one line to the chair of what a reader would see more by a cure; then STOP for the chair's word.
+5. The by-name runs: the related tests/security files each alone, one worker (scratchpad list: files naming a served read,
+   226/227's helpers or the register); reds by name in RED AND WHY. Known not mine: playerFilesAtRest by briefs/composers.js;
+   layerBoundaries' cycle set; the docs and ops pins HIDING 2 named.
 6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
 # HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
