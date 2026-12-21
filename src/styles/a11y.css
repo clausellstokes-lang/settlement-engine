@@ -205,9 +205,6 @@ input[type="radio"],
  * (4) Dark grounds the rule above did not name take the pale ink: the made draft's dark bar.
  * Not the header's painted menu, the sign-in pop-up or the mail-link pages' sheet, as above. */
 [data-dark-bar] { --sf-link-ink: var(--sem-page-bg); }
-.lk-verb[aria-pressed='true'] { --sf-link-ink: var(--_ink); }
-.lk-db__choice .lk-verb[aria-pressed='true'] { --sf-link-ink: var(--lk-db-gold); }
-.lk-sl-list a[aria-current] { --sf-link-ink: var(--_ink); }
 :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)), :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), summary.lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act, .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)) :is(.lk-verb__text, .lk-act__words, .sheet-fold-title, .sheet-fold-mark, .sf-gauge-station div, [data-sf-words] span) {
   transition: color 120ms ease-out, text-decoration-color 120ms ease-out, -webkit-text-stroke-color 120ms ease-out;
 }
@@ -278,9 +275,3 @@ input[type="radio"],
     }
   }
 }
-
-/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
- * (18) THE MAIN BUTTON'S GOLD: on the paper the main action's blot takes the deeper gold (`--oc-btn-blotgold`,
- * design/organic/instruments.js); on a painting or a dark ground (the landing's first screen and its dark closing
- * scene, the dark field, a settlement's dark bar) it keeps today's gold. Its words stay dark on both. */
-.sf-landing-hero, .sf-landing-scene-dark, .oc-field, .lk-db { --oc-btn-blotgold: var(--oc-btn-primary); }

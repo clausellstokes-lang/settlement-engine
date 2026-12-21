@@ -1,3 +1,4 @@
+import '../../styles/a11yLazy.css';
 import { useLayoutEffect, useRef } from 'react';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';

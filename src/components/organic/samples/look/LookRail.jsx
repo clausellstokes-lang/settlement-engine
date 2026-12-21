@@ -1,3 +1,4 @@
+import '../../../../styles/a11yLazy.css';
 import { SampleSheet, SampleNote, IndexTabs, Verb } from './LookPrimitives.jsx';
 import { entriesOf, LIST_MIN, JUMP_LABEL, SECTION_LIST_SCRIPT } from './LookSectionList.jsx';
 import { TOWNS } from './townWords.js';
