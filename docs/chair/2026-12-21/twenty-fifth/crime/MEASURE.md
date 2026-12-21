@@ -1,0 +1,130 @@
+# THE MEASURE OF THE CRIMINAL DESIGN (CRIME 1, unit 1)
+
+Corpus: the powers' lanes' seeds. 600 towns by c24-<size>-<n> (the size alone in the settings) and 1218 by pl-<crisis>-<size>-<n> (that crisis chosen); 1818 in all (thorp 296, hamlet 296, village 296, town 310, city 310, metropolis 310). 0 failed to make.
+
+Nothing of src/ is changed. The figures after are a prototype in measure.mjs (PROTO); every number of it is the owner's to strike. "By" reads least / middle / most over the towns that move.
+
+## THE HEADLINE
+
+- THE RECOMMENDED DIAL IS 1 (a point of money buys a point at the first point, and less after): the criminal power stands first in no town of the corpus at any of the three settings (4 today), and at 1 its middle strength is 5 points of the hundred where today it is 7.
+- It cannot be set higher (money buys at par or less), so the dial alone does not decide who stands first: the money sum does.
+- THE MONEY SUM IS SMALL. Read as the design gives it, the capture is the take plus the lawful houses' part; the take is never above the opening, and the opening's middle is 5 (most 30). No lawful house that earns a line backs the criminal power in any made town, so the lawful part is nought until a maker moves a slider.
+- CRIME FALLS AND ORDER RISES NEARLY EVERYWHERE: with no criminal house (1,074 towns) crime falls to its floor and the order score rises by 2 / 11 / 15; the safety word under the crisis words moves in about half the corpus. This is the largest move of the design and the owner should see it.
+- THE BESIEGED CITY (c24-city-0): the criminal line reads 47 today; after, 28 (its smuggling network stopped by the siege; the shadow figure 33 to 28).
+- No rule of the design is broken in any town: the take is never above the opening, no figure falls below nought, money never buys above par.
+
+## HOW THE PROTOTYPE READS THE DESIGN (each line the owner's to strike)
+
+1. A criminal house: the roster rule crime's strength reads today (a thieves' or assassins' guild, a black market, smuggling, a street gang, front businesses, a gambling den, an underground city, rival gangs). The criminal power: the listed power of the criminal kind that does not hold the seat.
+2. The opening: today's shadow figure, read from the crime reading BEFORE any crisis multiplier, plus the shadow figure's own lifts (one table).
+3. The take: the opening as the line's full strength, times the pool of the working criminal houses (their sizes against the town, how far each works, the income lines' own curve), never above the opening. A smuggling house earns nothing under a siege or a closed road; a criminal house whose chain is impaired earns nothing. The line prints at today's gate (an opening above 10).
+4. The capture: the take, plus a criminal house's part of a lawful line whole, plus each lawful working house's part of its line by the share of its backing that goes to the criminal power. A line no working house makes is money nearby and is not counted.
+5. The road: points = ceiling x (1 - e^(-dial x capture / ceiling)); the ceiling is 20 plus 5 for each rung of prosperity (wealth raises the ceiling only).
+6. The brakes, multiplied in this order: the watch leaves max(0.12, 1 - order / 170) of crime, read on the order score before crime, the order score first cut by the share of the guard's weight that backs the criminal power; a broken chain of the watch halves the watch's cut; the faith leaves between 0.72 and 1. The floor of 2 stays.
+7. Crime as defence and the safety word hold it (0 to 100) is the points times 11. What remains of crime cuts order by a share: order x (1 - 0.4 x crime / 100), where today 0.4 x crime points are taken.
+8. The rungs: today's own rule, read on the new points (the other listed powers sharing the rest of the hundred) and the new safety ratio.
+
+## 1. How many towns move, and by how much
+
+| Figure | dial 0.5 | dial 0.75 | dial 1 |
+|---|---|---|---|
+| crime strength (0 to 100) | 1816 of 1818; by 1 / 26 / 61 | 1816 of 1818; by 1 / 26 / 61 | 1785 of 1818; by 1 / 26 / 70 |
+| order score | 1783 of 1818; by 1 / 11 / 25 | 1741 of 1818; by 1 / 11 / 25 | 1767 of 1818; by 1 / 11 / 25 |
+| safety word (the ladder under the crisis words) | 685 of 1818 | 514 of 1818 | 400 of 1818 |
+| rung of capture | 600 of 1818 | 542 of 1818 | 484 of 1818 |
+| shadow figure (the opening) | 1020 of 1818; by 1 / 2 / 10 | 1020 of 1818; by 1 / 2 / 10 | 1020 of 1818; by 1 / 2 / 10 |
+| criminal income line (the take; none read as 0) | 477 of 1818; by 2 / 6 / 34 | 477 of 1818; by 2 / 6 / 34 | 477 of 1818; by 2 / 6 / 34 |
+| criminal power, points of the hundred (towns that list one) | 637 of 640; by 1 / 4 / 14 | 622 of 640; by 1 / 3 / 13 | 575 of 640; by 1 / 2 / 12 |
+| criminal power, place among the powers | 414 of 640; by 1 / 3 / 8 | 396 of 640; by 1 / 2 / 7 | 352 of 640; by 1 / 3 / 7 |
+
+Direction of the order score (after less today), least / middle / most over all towns:
+
+| dial | order after less order today | crime after less crime today |
+|---|---|---|
+| 0.5 | -6 / 11 / 25 | -60.5 / -25.5 / 33 |
+| 0.75 | -10 / 11 / 25 | -60.5 / -25.5 / 54.6 |
+| 1 | -15 / 10 / 25 | -60.5 / -25.5 / 70 |
+
+## 2. Where a rule of the design would be broken
+
+| Rule | dial 0.5 | dial 0.75 | dial 1 |
+|---|---|---|---|
+| the take above the opening | 0 | 0 | 0 |
+| a figure below nought | 0 | 0 | 0 |
+| the criminal power first (today 4) | 0 | 0 | 0 |
+| the criminal power second | 0 | 0 | 0 |
+| money bought above par (points above the capture) | 0 | 0 | 0 |
+
+First at dial 0.5: none.
+First at dial 0.75: none.
+First at dial 1: none.
+
+## 3. Towns with no criminal house and no backing to the criminal power
+
+| Of 1074 such towns | moves in |
+|---|---|
+| crime strength (today read from the dials at 0.55; after, the floor of 2) | 1074 of 1074; by 15 / 30 / 35 |
+| order score | 1041 of 1074; by 2 / 11 / 15 |
+| safety word | 369 of 1074 |
+| shadow figure | 599 of 1074; by 1 / 2 / 3 |
+| criminal income line | 56 of 1074; by 11 / 16 / 26 |
+| rung | 3 of 1074 |
+
+They do move: with no money commanded the criminal strength falls to its floor, so order rises by what crime took. Of them 56 print a criminal line today and none after (no house earns it).
+
+## 4. Today's two crisis tables, measured for double counting
+
+|  | towns |
+|---|---|
+| towns under a crisis | 1428 |
+| the shadow figure lifted by its own table AND moved by the multiplier inside the crime reading | 813 |
+| of those, points the multiplier adds on top of the lift (least / middle / most) | -6 / 2 / 10 |
+| the lift itself in those towns | 1 / 7 / 22 |
+| towns where the crime reading (its own multipliers) and defence's crime (its table's column) differ | 194 |
+
+A third table stands beside the two: the multipliers inside the crime reading (priorityHelpers.js) repeat the column of defence's crisis table, save that the reading also lifts crime in wartime and defence's table does not. The prototype keeps ONE: the shadow figure's lifts; the crime reading takes no multiplier of a crisis.
+
+## 5. The money and the brakes over the corpus
+
+|  | least / middle / most |
+|---|---|
+| the opening | 1 / 5 / 30 |
+| the take, where a line prints | 7 / 19 / 30 |
+| the capture (points of the town's income) | 0 / 0 / 31.3 |
+| of it from lawful houses' backing | - |
+| order before crime | 0 / 35 / 100 |
+| what the watch leaves of crime | 0.4 / 0.8 / 1 |
+| what the faith leaves | 1 / 1 / 1 |
+| the guard's share that backs the criminal power, where any | - |
+
+Crime strength in the towns with a criminal house, least / middle / most: today 30 / 57.5 / 77.6; after 2 / 30.3 / 95.5 at dial 0.5; 2 / 44.3 / 100 at dial 0.75; 2 / 57.5 / 100 at dial 1.
+
+Towns with a criminal house: 744; with a criminal house stopped: 27; that list a criminal power: 640; where a lawful house backs it: 602; with a broken chain of the watch: 33.
+
+Rungs, today and after:
+
+| rung | today | dial 0.5 | dial 0.75 | dial 1 |
+|---|---|---|---|---|
+| none | 1166 | 1657 | 1553 | 1487 |
+| adversarial | 319 | 110 | 143 | 139 |
+| equilibrium | 287 | 45 | 106 | 153 |
+| corrupted | 46 | 6 | 16 | 39 |
+| capture | 0 | 0 | 0 | 0 |
+
+## 6. Three towns, old beside new (new at the dial of 1)
+
+|  | Qaryatzamin (town, pl-occupied-town-13) | Bregko (city, pl-politically_fractured-city-0) | Skaldtun (city, c24-city-0) |
+|---|---|---|---|
+| crisis | occupied | politically_fractured | under_siege |
+| criminal houses (stopped) | 0 (0) | 2 (0) | 4 (1) |
+| crime strength | 17 -> 2 | 50 -> 45 | 63 -> 100 |
+| order score | 20 -> 27 | 55 -> 61 | 55 -> 48 |
+| safety word on the page today | Controlled — Occupation Curfew | Strained — Political Fracture | Desperate — Active Siege |
+| the ladder's word under it | Moderate -> Moderate | Moderate -> Moderate | Moderate -> Moderate |
+| rung | none -> none | adversarial -> none | equilibrium -> corrupted |
+| shadow figure (of trade unrecorded) | 7 -> 8 | 8 -> 8 | 33 -> 28 |
+| criminal income line | none -> none | none -> none | 47 -> 28 |
+| criminal power, points | none -> none | 7 -> 4 | 7 -> 13 |
+| criminal power, place | none -> none | 10 -> 10 | 7 -> 4 |
+| at the three dials: points / place | none / none; none / none; none / none | 2 / 10; 3 / 10; 4 / 10 | 8 / 6; 11 / 4; 13 / 4 |
+
