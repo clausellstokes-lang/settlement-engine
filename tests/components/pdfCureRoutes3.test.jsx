@@ -141,7 +141,8 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
 
   test('the players\' surface is the one that hands the rail a record: the public band hands the served record, no owner mount hands one', () => {
     const src = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
-    expect(src('src/components/OutputContainer.jsx')).toMatch(/\{publicDossier && <Suspense[^\n]*<PublicSimulationBand settlement=\{rawSettlement\} \/>/);
+    // RE-AIMED BY POP-UPS 3 (the chair's M-ACT (2)): "How it was made" leaves the shared pages; the public dossier mounts no band.
+    expect(src('src/components/OutputContainer.jsx')).not.toMatch(/<PublicSimulationBand\b/);
     expect(src('src/components/dossier/PublicSimulationBand.jsx')).toMatch(/<SimulationDrawer settlement=\{settlement\} \/>/);
     expect(src('src/components/dossier/SimulationDrawer.jsx')).toMatch(/<PipelineRail compact=\{false\} settlement=\{settlement\} \/>/);
     expect(src('src/components/dossier/DossierActionBand.jsx')).toMatch(/<SimulationDrawer \/>/);
