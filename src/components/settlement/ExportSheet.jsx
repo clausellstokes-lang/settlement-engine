@@ -19,15 +19,19 @@
  * hairlines in the page's own ink; no shadow and no icon; each kind of export an entry ruled off from
  * the next, the picked one marked by its tick; the close a verb that says its name. Pinned in
  * tests/components/lookPanelsExportSheet.test.jsx.
+ *
+ * K2 IN PLACE (POP-UPS 7, unit (5); the owner's order of 13:01:52 UTC on 2026-12-20, the sign-in the one pop-up kept): the
+ * sheet is a part of the page's flow where it is mounted, ruled by a hairline above and below; no layer, no dim, no box,
+ * nothing modal. The mark goes to its title when it opens (brought into view); Escape inside it answers Close. Every word,
+ * choice and control is kept. Pinned in tests/ui/exportSheetInPlace.test.jsx.
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { PDF_VARIANTS } from '../../pdf/variants.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
-import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -67,10 +71,15 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
   const hasFoundry = typeof onExportFoundry === 'function';
   const [format, setFormat] = useState('pdf');
   const effectiveFormat = hasFoundry ? format : 'pdf';
-  // Back the aria-modal="true" promise with real focus management (trap Tab,
-  // move focus in on open, Escape dismisses, restore focus on close). Called
-  // before the `!open` early return so hook order stays stable.
-  const dialogRef = useDialogFocusTrap(open, onClose);
+  // K2 IN PLACE: on opening, the part is brought into view and the mark goes to its title. No trap. Called before the `!open`
+  // early return so hook order stays stable.
+  const partRef = useRef(/** @type {HTMLElement | null} */ (null));
+  useEffect(() => {
+    if (!open) return;
+    const title = partRef.current?.querySelector('h2');
+    title?.scrollIntoView?.({ block: 'nearest' });
+    title?.focus?.();
+  }, [open]);
 
   // pdf-export-2: the sheet is ALWAYS-MOUNTED (SettlementDetail keeps it in the
   // tree). A canon-only variant picked in canon then uncanonized to draft would
@@ -100,21 +109,17 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
   }));
 
   return (
-    // Modal overlay: backdrop click/keydown dismisses. Keeping role="dialog"
-    // (vs button) is the correct a11y semantics, so this rule can't be satisfied.
+    // K2 IN PLACE: a part of the page's flow; Escape inside it answers Close, as the dialog's did.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <div
-      ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
+    <section
+      ref={partRef}
       aria-labelledby="export-sheet-title"
-      style={overlayStyle}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-      onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) onClose(); }}
+      style={partStyle}
+      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}
     >
       <div style={sheetStyle}>
         <header style={headerStyle}>
-          <h2 id="export-sheet-title" style={titleStyle}>
+          <h2 id="export-sheet-title" tabIndex={-1} style={titleStyle}>
             {t('export.sheetTitle')}
           </h2>
           <button type="button" aria-label="Close" onClick={onClose} style={verbStyle}>Close</button>
@@ -193,7 +198,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
           </Button>
         </footer>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -248,17 +253,14 @@ function suggestVariant(phase, eventCount) {
   return 'canon_dossier';
 }
 
-const overlayStyle = {
-  position: 'fixed', inset: 0,
-  background: 'rgba(28,20,9,0.5)',
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
-  zIndex: 1000,
+// K2 IN PLACE: the part stands in the page's flow at the sheet's old width; no ground of its own, no box: a hairline above and below.
+const partStyle = {
+  width: 'min(480px, 100%)',
+  margin: '0 auto',
 };
 const sheetStyle = {
-  width: 'min(480px, calc(100vw - 32px))',
-  maxHeight: 'calc(100vh - 32px)', overflow: 'auto',
-  background: '#fffbf5',
-  border: '1px solid var(--oc-ink-hairline)',
+  borderTop: '1px solid var(--oc-ink-hairline)',
+  borderBottom: '1px solid var(--oc-ink-hairline)',
 };
 const headerStyle = {
   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
