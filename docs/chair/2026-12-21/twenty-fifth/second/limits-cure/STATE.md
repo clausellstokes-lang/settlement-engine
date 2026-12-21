@@ -4,11 +4,13 @@ Cut at lane/fifth-join-2026-12-13, b81a15f603f7691cc4eb125c435e0a33ce4bf1f5. Eve
 message alone.
 
 ## BUILT
-- UNIT (i), one commit (the three cures share one cut and cannot be parted): this commit.
+- UNIT (i), one commit (the three cures share one cut and cannot be parted): e2cbce6c5.
   - supabase/migrations/226_readers_page_door_parity.sql: NEW, written 2026-12-21, applied nowhere. No older file touched.
   - tests/security/servedPageDoorParity.pglite.test.jsx: NEW, four cases (P1, P2, P3, P4), each red on the base, green
     with 226, each of P1 to P3 red again under its own plant (P4 red under each), the plants taken out.
-- UNIT (ii): not begun.
+- UNIT (iii), THE HOLLOW CASE: c97c306be (tests/security/ledgerLeakCriminalIncome.test.js, one check, by the first
+  chair's word; proved able to fail on scratch copies; green).
+- UNIT (ii): not begun; taken from this seat by the second chair at 06:02 UTC.
 
 ## RED AND WHY
 - tests/security/closeHead214.pglite.test.js, two cases (server == client): its expected is the page's veil before the
@@ -51,7 +53,8 @@ message alone.
 3. Unit (i) stands in one commit on this lane, with one standing case red (RED AND WHY): await the second chair's ruling.
 4. If a reader finds a town where the served record still holds more than the page keeps: the method is the old
    measure's (lane/limits-2026-12-21 STATE); rebuild it git-excluded under tests/security, delete it before each push.
-5. Unit (ii), label 11 (the powers' wants at a copy): its own commit, red first, page and twin, no chain.
-6. Before unit (ii) is pushed: one line to the second chair on what a reader sees more or less; more is a STOP.
+5. NOT BUILT, the chain's second file, by label only: label 11 (THE POWERS' WANTS); the chain's half of (ix) and of
+   (xii); THE CHRONICLE CUT and the chronicle's looser forms; (a) a shown power's row; (b) the push line on a house.
+6. Open none of them without the second chair's word; each red first, with new cases, a plant each.
 7. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook, never forced.
 8. No pull request. No supabase command. Nothing deployed.
