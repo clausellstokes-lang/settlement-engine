@@ -1,19 +1,27 @@
 # STATE: HOOKS 3, after HOOKS 2 and HOOKS 1 (lane/hooks-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f6)
 
-Written 2026-12-21 13:26 UTC by HOOKS 3. HOOKS 2's and HOOKS 1's lines below are kept.
+Written 2026-12-21 13:33 UTC by HOOKS 3. HOOKS 2's and HOOKS 1's lines below are kept.
 
 HOOKS 3 (seated 2026-12-21 about 12:45 UTC on 1ab18c61, HOOKS 2's last push; the chair's rulings (a) to (f) of SEAT-HOOKS-3.txt)
 
 RED ON THE BASE BEFORE HOOKS 3 TOUCHED ANYTHING: as HOOKS 2's RED AND WHY below (finalRecordCensus NOT VACUOUS; finalGatesHeld NOT VACUOUS); the rest not run again.
 
-(a) finalRecordCensus NOT VACUOUS: BLOCKED, the test NOT changed.
+(a) finalRecordCensus NOT VACUOUS: the test NOT changed (red, by the chair's ruling); a planted witness added.
 - MEASURED at 1ab18c61 (the stored replay over the census's own 54-town sample): refused stored lines are 6 house descriptions and 2 hooks, C:dp-hamlet-26 'Someone is sabotaging both guilds' and V:dp-hamlet-106 'A journeyman denied mastership', BOTH OF THE HISTORY STORE. NO STORED PERSON'S HOOK IS REFUSED ON THE SAMPLE, so no anchor of the ruled kind exists.
 - QUESTION, sent to the chair in one line; PROPOSED SMALLEST ANSWER: the fourth anchor to 'V:dp-hamlet-106 hook: A journeyman denied mastership' (a stored hook the record refuses, not a person's), in a commit of its own.
+- THE CHAIR RULED (12:56 UTC): the census STAYS AS IT IS, RED; its anchor is settled at the join. WHAT A SAMPLE TOWN MUST HOLD for the fourth anchor: a stored person's hook (a loyalty store's line) that its final record refuses, among the hooks the collector prints.
+- BUILT, 5f653f1c: tests/domain/facts/finalRecordCensusPlanted.test.js (NEW, 4 cases): V:dp-town-107, one person's stored hook planted as the dead-settler line (needs a succession crisis the town lacks); the replay over stored lines finds it, over printed lines none; NOT VACUOUS, without the plant the person's own hook is admitted and prints. Green by name; the gate taken out of the target on a scratch copy reds it.
 
-(b) finalGatesHeld NOT VACUOUS (a case under tests/security, the chair's): BLOCKED, the file NOT changed.
+(b) finalGatesHeld NOT VACUOUS (a case under tests/security, the chair's): the file NOT changed (red, by the chair's ruling); a planted witness added.
 - MEASURED at 1ab18c61: THE HOOK HALF STILL HOLDS on its own witness (C:dp-hamlet-26 drops one hook; also V:dp-hamlet-106). THE TONIGHT HALF IS WHAT IS RED: on all 37 towns of surveyFinalTowns.json the gate moves no line of the Tonight sheet, nor on 600 more (C plan, dp-{town,city,village,metropolis,hamlet}-0 to 119).
 - WHY: the sheet carries the three hooks of highest priority; a moved line needs a refused stored hook among them, and no stored person's hook is refused on the sample any more (as (a)).
 - NO WITNESS EXISTS IN THE FIXTURE (born() reads surveyFinalTowns.json alone), so the arm cannot move to a sample town without a new fixture town. Not done: a question for the chair, with (a).
+- THE CHAIR RULED (13:09 UTC): finalGatesHeld STAYS AS IT IS, RED; a planted witness ADDED in a new file under tests/security; no fixture town changed.
+- BUILT, 4cafa588: tests/security/finalGatesHeldPlanted.test.jsx (NEW, 4 cases): the same plant on a copy of V:dp-town-107, at the town's highest standing so it stands on the Tonight sheet; NOT VACUOUS, without the plant the gate moves no line, with it the planted line; F9 and F11 planted (Table View, Session Mode). Green by name; the gate taken out on the working copy (npcHookShown returning the stored text): 3 of 4 red; the plant removed (no diff). NO EXISTING CASE UNDER tests/security CHANGED.
+
+FOR STRIKING (HOOKS 3)
+- The chair's words were "a stored person's hook whose line no store holds"; old (as worded): a line of no store; new (built): a store's own line the town's final record refuses. Why: a hook no store holds prints as written (storedHookShown.js), so no gate or replay could move it.
+- The four fronts and theatre rows of tailTiesBatch2 left as they are (see (c)).
 
 (c) THE 37 VACUOUS NOT ROWS: 33 GIVEN LIVE WITNESSES, a file a commit; 4 NOT WITNESSABLE.
 - METHOD: a scratch probe lifts one line's needs and excludes in memory and births towns of the row's own family; a witness is a town where the draw then lands on the line, the line's declaration refuses it there, and no titled card is mute. The probe reproduces HOOKS 2's LIVE rows (armoury r2r-town-23, provenance r2r-metropolis-44) and found all 37 old rows vacuous.
@@ -34,7 +42,7 @@ RED ON THE BASE BEFORE HOOKS 3 TOUCHED ANYTHING: as HOOKS 2's RED AND WHY below 
 
 RESUME PLAN (HOOKS 3; this one governs; HOOKS 2's below is history)
 1. Read SEAT-HOOKS-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08, then this block.
-2. (a), (b), and the 4 rows of (c): waiting on the chair; change nothing there without its word.
+2. (a) and (b): ruled and built (planted witnesses, 5f653f1c, 4cafa588); the two red cases stay red for the join. The 4 rows of (c): the chair's to rule.
 3. (f) DONE (above). Never UPDATE_GOLDEN on a lane.
 4. The list is done and said to the chair; what is left is the chair's rulings on (a), (b) and the 4 rows of (c).
 5. Push: git push origin HEAD:refs/heads/lane/hooks-2026-12-21 (about four minutes; read its end from a file). No pull request.
