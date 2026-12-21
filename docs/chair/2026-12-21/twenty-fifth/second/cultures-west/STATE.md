@@ -11,7 +11,8 @@ Seat of the second chair (session_01FbPLbbjmG951AXoET5pXVY). Lane `lane/cultures
 - YORUBA: the Yoruba part, with the owed women's search (five new, two sources each), at `545dbed200`.
 - MANDE: the Mande part; the staples in five lines, at `d81e5ebb42`. ALL THREE PEOPLES LAID OUT.
 - THE CHAIR'S RULINGS (04:52 to 04:56 UTC) and ORDER: a pass for ordinary names a people, Mande, Yoruba, Hausa.
-- MANDE PASS: men 7, women 4, clans 12; search ran dry; Mande proposed to leave (this push).
+- MANDE PASS: men 7, women 4, clans 12; search ran dry; Mande proposed to leave, at `9f04120dc1`.
+- YORUBA PASS: men 24, women 31; one house proposed ("King's market", new words for the chair) (this push).
 
 ## RED
 
@@ -50,7 +51,7 @@ Seat of the second chair (session_01FbPLbbjmG951AXoET5pXVY). Lane `lane/cultures
 1. Read the seating file (START-CULTURES-WEST-3.txt on `lane/second-chair-2026-12-21`), COMMON-TWENTY-FIFTH.md, this STATE.
 2. Hausa and Yoruba are done in ROWS.md and OWNER-PART.md; the readings above await the chair's ruling.
 3. The owed women's search (Yoruba) is done.
-4. Mande pass done (7, 4, 12); next the Yoruba pass, then the Hausa pass (rows that left for a second source first,
+4. Mande and Yoruba passes done; next the Hausa pass (rows that left for a second source first,
    the dictionary categories second; houses and place halves where a list is none); push after each.
 5. Staples are done in OWNER-PART.md.
 6. The doubts went by message; on the chair's ruling of the king's-name reading, return or keep the 32 Hausa and

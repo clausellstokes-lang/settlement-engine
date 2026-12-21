@@ -40,7 +40,7 @@ NEW or RETURNS. ONE SOURCE marks a row whose second only restated the first (rul
 | people | men | women | lineage or clan | place halves | own titles | house counterparts |
 |---|---|---|---|---|---|---|
 | Hausa | 11 (of 54) | 24 (of 33) | none: no family name in the age | 6 prefixes (of 10), 5 suffixes (of 13) | 2 | none |
-| Yoruba | 13 (of 56) | 21 (16 of 24, and 5 new) | none: no surname in the age | 3 prefixes (of 7), 1 suffix (of 2) | 4 | none |
+| Yoruba | 24 (13 of 56, 2 returned, 9 new) | 31 (14 of 24 and 5 of the first new, 5 returned, 7 new) | none: no surname in the age | 3 prefixes (of 7), 1 suffix (of 2) | 4 | 1, proposed |
 | Mande | 7 (1 of 24, 1 returned, 5 new) | 4 (2 of 17, 1 returned, 1 new) | 12 clans (of 24) | 1 suffix (of 5) | 3 | 3 |
 
 ---
@@ -168,7 +168,7 @@ names list is empty by the people's own rule, not short.
 THE WOMEN'S SITTING OWED (the research STATE's RESUME PLAN: the Yoruba women first): done by search this sitting; five
 women's names new, each with two sources (marked NEW).
 
-### Men's given names (13)
+### Men's given names (24)
 
 | name | language | as the sources write it | source 1 | source 2 | what the name is |
 |---|---|---|---|---|---|
@@ -184,9 +184,20 @@ women's names new, each with two sources (marked NEW).
 | Dada | Yoruba | Dada | Folami and Akande, Identity and Culture of Naming among the Yoruba (2024) (earlier sitting) | NAMES SITE: knotted hair (this sitting) | birth-circumstance; both sexes |
 | Idowu | Yoruba | Idowu | a names page: born after twins (this sitting) | NAMES SITE: born after twins (this sitting) | birth-circumstance; both sexes |
 | Alaba | Yoruba | Alaba | a names page: born after Idowu (this sitting) | NAMES SITE: second child after twins (this sitting) | birth-circumstance; both sexes |
+| Ajani | Yoruba | Ajani | an oriki site: "one fought for to have" (this sitting) | DICT, Yoruba men's names (pass) | RETURNS; an oriki, a man's |
+| Ajala | Yoruba | Ajala | an oriki site: "one who has fought and survived" (this sitting) | DICT (pass) | RETURNS; an oriki, a man's |
+| Adisa | Yoruba | Adisa | DICT (pass) | NAMES SITE: "one who is clear" (pass) | NEW; the glosses differ, for the eye |
+| Adio | Yoruba | Adio | DICT (pass) | an oriki names document: "righteous one" (pass) | NEW; an oriki, a man's |
+| Kayode | Yoruba | Kayode | DICT (pass) | NAMES SITE: "he who brings joy" (pass) | NEW |
+| Iyanda | Yoruba | Iyanda | DICT (pass) | ENC "Iyanda": "one specially chosen to be made" (pass) | NEW |
+| Taye | Yoruba | Taye | DICT (pass) | ENC "Yoruba name": "Taiwo (or Taye)" (pass) | NEW; the first-born twin, the other form; both sexes |
+| Kolade | Yoruba | Kolade | DICT (pass) | ENC "Kolade": "bring lots of honours" (pass) | NEW |
+| Isola | Yoruba | Isola | DICT (pass) | Fela Sowande's essay on Yoruba names, as a blog quotes it: given in a family of Oyo's kingly houses (pass) | NEW; ROYAL KIN by its use, for the eye |
+| Akinleye | Yoruba | Akinleye | DICT (pass) | ENC "Akinleye": "valour is honourable" (pass) | NEW |
+| Ayinde | Yoruba | Ayinde | an oriki site: "one who arrives when praised" (this sitting) | ENC "Ayinde": "we gave praises when he arrived" (pass) | NEW |
 | Ilori | Yoruba | Ilori | a names page: conceived before the courses returned (this sitting) | a second names page (garbled gloss) (this sitting) | birth-circumstance; the gloss for the eye |
 
-### Women's given names (21)
+### Women's given names (31)
 
 | name | language | as the sources write it | source 1 | source 2 | what the name is |
 |---|---|---|---|---|---|
@@ -200,16 +211,26 @@ women's names new, each with two sources (marked NEW).
 | Abebi | Yoruba | Abebi | NAMES SITE: "begged to be born" (this sitting) | a names blog: "begged for her" (this sitting) | an oriki, a woman's |
 | Abeke | Yoruba | Abeke | NAMES SITE (this sitting) | a names blog (this sitting) | an oriki, a woman's |
 | Ajike | Yoruba | Ajike | a names blog (this sitting) | a second names page (this sitting) | an oriki, a woman's |
-| Asake | Yoruba | Asake | a names blog (this sitting) | a social post's list of girls' oriki (this sitting) | an oriki, a woman's |
-| Abike | Yoruba | Abike | a names blog (this sitting) | the same social post (this sitting) | an oriki, a woman's |
-| Arike | Yoruba | Arike | NAMES SITE: "seen and cared for" (this sitting) | a names blog; the social post (this sitting) | an oriki, a woman's |
-| Awero | Yoruba | Awero | a names blog (this sitting) | the social post (this sitting) | an oriki, a woman's |
-| Ayinke | Yoruba | Ayinke | a names blog (this sitting) | a second names page; the social post (this sitting) | an oriki, a woman's |
-| Asabi | Yoruba | Asabi | a names blog (this sitting) | the social post (this sitting) | an oriki, a woman's |
-| Akanke | Yoruba | Akanke | NAMES SITE, a submitted listing: "especially cared for" (this sitting) | an oriki blog; the social post (this sitting) | NEW; an oriki, a woman's |
-| Ayoka | Yoruba | Ayoka | an oriki blog: "one who causes joy" (this sitting) | a submitted listing; the social post (this sitting) | NEW; an oriki, a woman's |
-| Aduke | Yoruba | Aduke | a submitted listing (this sitting) | an oriki post; the social post (this sitting) | NEW; an oriki, a woman's |
-| Atunke | Yoruba | Atunke | an oriki post (this sitting) | the social post (this sitting) | NEW; an oriki, a woman's |
+| Asake | Yoruba | Asake | a names blog (this sitting) | DICT, Yoruba women's names (pass) | an oriki, a woman's |
+| Abike | Yoruba | Abike | a names blog (this sitting) | DICT (pass); ENC "Abike" (pass) | an oriki, a woman's |
+| Arike | Yoruba | Arike | NAMES SITE: "seen and cared for" (this sitting) | a names blog (this sitting); DICT (pass) | an oriki, a woman's |
+| Ayinke | Yoruba | Ayinke | a names blog (this sitting) | a second names page (this sitting) | an oriki, a woman's |
+| Akanke | Yoruba | Akanke | NAMES SITE, a submitted listing: "especially cared for" (this sitting) | an oriki blog (this sitting); DICT (pass) | NEW; an oriki, a woman's |
+| Ayoka | Yoruba | Ayoka | an oriki blog: "one who causes joy" (this sitting) | a submitted listing (this sitting); DICT (pass) | NEW; an oriki, a woman's |
+| Aduke | Yoruba | Aduke | a submitted listing (this sitting) | an oriki post (this sitting) | NEW; an oriki, a woman's |
+| Atunke | Yoruba | Atunke | an oriki post (this sitting) | DICT (pass) | NEW; an oriki, a woman's |
+| Alake | Yoruba | Alake | the scholars' lists of oriki (earlier sitting) | DICT (pass) | RETURNS; an oriki, a woman's |
+| Apeke | Yoruba | Apeke | the scholars' lists of oriki (earlier sitting) | DICT (pass) | RETURNS; an oriki, a woman's |
+| Amoke | Yoruba | Amoke | the scholars' lists of oriki (earlier sitting) | DICT (pass) | RETURNS; an oriki, a woman's |
+| Atinuke | Yoruba | Atinuke | ENC "Atinuke" (this sitting) | DICT (pass) | RETURNS |
+| Yetunde | Yoruba | Yetunde | a list of circumstantial names (this sitting) | a list of Nigerian names: "mother has returned" (pass) | RETURNS; birth-circumstance |
+| Abeni | Yoruba | Abeni | DICT (pass) | NAMES SITE: "we asked for her, and here she is" (pass) | NEW |
+| Funke | Yoruba | Funke | DICT (pass) | ENC "Olufunke": its short form (pass) | NEW |
+| Motunrayo | Yoruba | Motunrayo | DICT (pass) | ENC "Motunrayo": "I see joy again" (pass) | NEW; after a bad time in the family |
+| Taye | Yoruba | Taye | as the men's row | as the men's row | NEW; both sexes |
+| Agbeke | Yoruba | Agbeke | DICT (pass) | NAMES SITE: "carried and cared for" (pass) | NEW; an oriki, a woman's |
+| Anike | Yoruba | Anike | DICT (pass) | NAMES SITE: "had to cherish" (pass) | NEW; an oriki, a woman's |
+| Wuraola | Yoruba | Wuraola | DICT (pass) | ENC "Wuraola" (pass) | NEW |
 | Abosede | Yoruba | Abosede | ENC "Abosede": born on the week's first day, an oruko abiso (this sitting) | a list of circumstantial names (this sitting) | NEW; birth-circumstance |
 
 ### Family or lineage names
@@ -229,8 +250,12 @@ None, by the people's own rule (no surname in the age; the orile names a real to
 
 ### House counterparts
 
-None of this people (as the Hausa: the culture's plain rows are plain English; the research's counterparts are another
-people's or another place's).
+| stored house | printed | source 1 | source 2 |
+|---|---|---|---|
+| Market square | King's market | ENC "Oyo Empire": the palace and the king's market (Oja-oba) the two chief structures (pass) | a world-history course page on the Yoruba states (pass) |
+
+PROPOSED, NEW WORDS FOR A PAGE: "King's market" is for the chair's ruling before anything is coded. One search; nothing
+else of the Yoruba town differs from the plain stored word (the council, the palace, the markets).
 
 ### Titles
 
@@ -252,17 +277,17 @@ Every other office prints the plain word (TITLES.tsv; "Iyaloja" not shown).
 | Abiodun | men | a king's own name: shown at either sitting only as a king of Oyo |
 | Gaa | men | one famous person's own name: the Bashorun of Oyo's history |
 | Jambu | men | a second source: Johnson alone |
-| Alabi, Ajani, Akanbi, Ajala, Alani (5) | men | a second source: one oriki site each |
+| Alabi, Akanbi, Alani (3) | men | a second source: one oriki site each; the dictionary lacks them |
 | Ayinla, Ajamu, Akande, Babatunde (4) | men | only search admits: not shown at either sitting |
 | Oranyan | men | one famous person's own name (earlier sitting) |
 | Orompoto | women | a king's own name: a ruler of Oyo |
 | Iyayun | women | a ruler's own name: regent of Oyo for her son (for the chair's eye: also ROYAL KIN) |
-| Alake, Apeke, Iyabo (3) | women | only search admits: not shown at this sitting (Alake, Apeke one source at the earlier) |
-| Amoke | women | a second source: this sitting's source spells "Amope" |
-| Atinuke, Yetunde (2) | women | a second source: one each |
+| Iyabo | women | only search admits: not shown at either sitting |
+| Awero, Asabi (2) | women | ONE SOURCE: the second was a social post (ruled: not a source); the dictionary lacks them |
 | Isale-, Oja-, Odo- | place prefixes | only search admits: not shown |
 | Ita- | place prefix | a second source: one blog |
 | dudu | place suffix | a second source: one |
+| THE PASS, NOT ADMITTED (one source each) | men and women | Diran (the dictionary twice), Bankole, Akinde, Ajibola, Ajibade, Adubi, Bayo; and the dictionary's other names not searched, among them every name holding a god's name (Ogun-, Ifa-, Osun-, Oya-, Esu-), left by the faith rule unsearched |
 
 ---
 

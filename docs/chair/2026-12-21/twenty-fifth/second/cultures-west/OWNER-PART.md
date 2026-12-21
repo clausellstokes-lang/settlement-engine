@@ -58,31 +58,36 @@ No family name.
       Aina Abike
       Oba Ajayi                        (the ruler)
       Kehinde Ajoke                    (a woman)
-      Taiwo Ariyo                      (a man)
-      Talabi Asake
+      Kayode Ariyo
+      Yetunde Alake
       Baale Idowu Adigun               (the headman)
       Abosede Ayinke
-      Ige Ajadi                        (a man)
-      Alaba Adunni                     (a woman)
-      Bashorun Ilori                   (of the council)
-      Dada                             (a woman: one name)
+      Iyanda Ajadi
+      Motunrayo Anike
+      Bashorun Kolade                  (of the council)
+      Funke Agbeke
 
-Counts: 13 men's names (of 56), 21 women's (16 of 24,
-and 5 found this sitting), 3 place prefixes and 1 suffix,
-4 titles, no house of its own.
+Counts: 24 men's names (13 of 56 kept, 2 returned,
+9 found in the search for ordinary names), 31 women's
+(19 kept, 5 returned, 7 found), 3 place prefixes and
+1 suffix, 4 titles, 1 house proposed ("King's market"
+for the market square; new words, the chair rules).
 
 Left out:
 - 31 men's names and 2 women's: each a king's or a
   ruler's own name, of Oyo or Ife ("Abipa", "Orompoto").
 - "Abiodun": shown only as a king of Oyo.
 - "Gaa" and "Oranyan": one famous person's each.
-- 10 men's and 6 women's names: one source, or none.
+- 8 men's and 3 women's names: one source, or none
+  (two of the women had only a social post).
+- Names holding a god's name were not searched.
 - 4 place prefixes and 1 suffix: one source, or none.
 
-Short of the bar: the men stand at 13 and the women at 21,
-against the floor of 53 and 30. A short list is not filled.
-If kings' own names may stand where no king is famous,
-31 men's names come back (the chair rules).
+Short of the bar: 24 men and 31 women against 53 and 30.
+The women stand at the floor; the men short by 29.
+Royal kin among them: "Isola" (given in kingly houses).
+My recommendation: the Yoruba stay, the men's list short
+as the record gives it. The chair rules.
 
 ## Mande
 
