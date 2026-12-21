@@ -186,13 +186,13 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
   });
   it('a byname is Old Norse: "inn" and the weak form for a man, "in" for a woman; the trade alone stays English; each reads back as a byname, never a family', () => {
-    expect(pools.bynames).toHaveLength(134); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv))
+    expect(pools.bynames).toHaveLength(133); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv)); by NAMES WIRE 3, 134 to 133, the two back without their stray sign less the three with a capital held out
     expect(pools.bynames.slice(0, 3)).toEqual(['inn havi', 'inn litli', 'inn kyrri']);
     expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in hava', 'in litla', 'in kyrra']);
     expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/);
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the 12 wired origins follow, in their order
     expect([pools.origins, pools.originsWomen]).toEqual([['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
-      'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski',
+      'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', // by NAMES WIRE 3: back without its stray sign (the chair's ruling of 22:15 UTC)
       'inn gotneski', 'inn egdski', 'inn raudsenzki'], ['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']]);
     expect([pools.rulerBynames, pools.rulerBynamesWomen]).toEqual([['inn riki', 'inn godi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn rettlati'], ['in rika', 'in goda', 'in milda', 'in fridsama', 'in stranga', 'in rettlata']]);
     const trades = new Set(Object.values(pools.tradeBynameOf));
@@ -251,7 +251,7 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
   const PLAIN = /^[A-Za-z' -]+$/;
   const GAELIC = [['Ruadh', 'Dubh', 'Fionn', 'Beag', 'Fada', 'Liath', 'Donn', 'Farranta', 'Tostach', 'Luath', 'Fial', 'Eagnaidh',
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-    'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Og', 'Bearnach', 'Cernach',
+    'Maol', 'Ciotach', 'Cam', 'Mor', 'Caoch', 'Garbh', 'Ballach', 'Crosach', 'Riabhach', 'Reamhar', 'Bearnach', 'Cernach',
     'Gruamdha', 'Greannach', 'Sucach', 'Sotal', 'an Einigh', 'Craibhdheach', 'Alainn', 'na Tuaighe', 'an Chobhlaigh', 'an Iarrainn',
     'na nAmus', 'an Dunaidh', 'an Mhachaire', 'Clannach'],
     ['Ruadh', 'Dhubh', 'Fhionn', 'Bheag', 'Fhada', 'Liath', 'Dhonn', 'Fharranta', 'Thostach', 'Luath', 'Fhial', 'Eagnaidh']];
@@ -324,7 +324,7 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
       expect([p.reads, p.later], r.name).toEqual(['byname', [p.given]]);
       seen[(welsh ? 2 : 0) + (i % 2)].add(tail);
     }
-    expect(seen.map((s) => s.size)).toEqual([12, 12, 12, 12]);
+    expect(seen.map((s) => s.size)).toEqual([38, 12, 23, 12]); // RE-AIMED 2026-12-21 by NAMES WIRE 3: men 12 to 38 and 12 to 23, every epithet of the pool seen, by exactly the rows wired
     expect(readNameParts('Aed Ruadh')).toMatchObject({ given: 'Aed', reads: 'byname', second: 'Ruadh', later: ['Aed'] });
     expect(readNameParts('Tuathflaith Fhionn').reads).toBe('byname');
     expect(readNameParts('Owain Goch').reads).toBe('byname');
@@ -513,7 +513,7 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
       expect([p.reads, p.later], name).toEqual(['byname', [p.given]]);
       seen.add(p.second);
     }
-    expect(seen.size).toBe(4);
+    expect(seen.size).toBe(14); // RE-AIMED 2026-12-21 by NAMES WIRE 3: 4 to 14, every trait of the pool seen, by exactly the 10 rows wired
     expect(readNameParts('Onggur the Wise').reads, 'a stored English trait still reads').toBe('byname');
   });
   it("the town-name halves of other tongues and the famous persons' names leave for Mongol halves", () => {
