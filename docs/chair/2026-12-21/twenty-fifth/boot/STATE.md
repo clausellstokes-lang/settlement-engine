@@ -1,7 +1,7 @@
 # BOOT lane STATE (lane/boot-2026-12-21)
 
 Seat: BOOT 1. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
-Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) IN HAND (the chair's order of 13:53 UTC).
+Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOUT A CHANGE OF BEHAVIOUR: three stops, each with its smallest answer.
 
 ## ORDER (the seating message, point 3)
 - (a) reproduce on the base: build, smoke:boot, the cycle read whole.
@@ -90,6 +90,14 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) IN HAND (the chair's order of
   - turned green: vendorPdfLazy "every chains-half table stays out of the first-paint graph". smoke:boot PASS. engineChunkLazy 33/33.
   - still red, NOT a budget, red on the base: vendorPdfLazy's goods roster wants a row for src/domain/townEdit/weightWorking.js in src/domain/goods.schema.js (R | l | chains | direct); not built (outside (e)).
 
+- e3 (vite.config.js): a derived engine-shared module that the TRUE first-paint source graph (main.jsx, lookups.js, kernel/**) does not reach rides a new lazy chunk `engine-shared-lazy` instead of EAGER engine-core (SOURCE_EAGER_MODULES; EAGER_MODULES and the eager data split unchanged). This is the rule the hand-kept excision lists approximate one rider at a time.
+  - closure raw 1,346,515 -> 1,260,378; gzip 422,904 -> 395,292; Brotli 354,285 -> 331,471 (all RED: 84,886 / 21,293 / 17,477 over). engine-core 351,839 -> 265,707. engine chunk 961,991 -> 962,011.
+  - smoke:boot PASS. Every tests/build file and the two architecture lazy tests run on e3 (86 files): 11 red, and each of the 11 is red on a fresh build of c97bd625 with the SAME failing cases (aiMediaProvenance, arrowHeaderAssets, brandDerivatives, domainGeneratorsBoundary, engineBundleReplay, engineServiceCore, engineServiceStoreParity, firstPaintNonJs, generationWorkerLazy, landingFixtureFreshness, vendorPdfLazy). No new red.
+  - TRIED AND NOT KEPT: filing eager data from the true graph too: a data-lazy <-> engine-shared-lazy CYCLE, and only 25,393 raw saved.
+- STOP 1, THE FIRST-PAINT BUDGETS (raw, gzip, Brotli): what remains over is in modules main.jsx reaches SYNCHRONOUSLY, e.g. main.jsx -> store/index.js -> store/settlementSlice.js -> domain/events/canonRelationshipLinkage.js -> domain/region/graph.js -> domain/region/deriveRegionalState.js -> domain/supply/listEntryGoods.js -> data/supplyGoods.js and (through supply/supplyLaws.js -> supplyAccount.js) data/supplyRecipes.js (105 kB before minifying; FIFTH JOIN 19 brought it), and settlementSlice -> domain/events/mutateEntities.js -> worldPulse/successorNpc.js, people/allegiance.js -> data tables. A lazy import there makes a store action wait on a download: a change of behaviour. PROPOSED SMALLEST ANSWERS: (i) behaviour-equal, a source split: give listEntryGoods.js the two names it reads (goodsOfListName, TRAILING_MARKS) from a leaf that does not import supplyAccount.js, so supplyRecipes.js leaves first paint (to be measured; likely not enough alone); (ii) the store's event lanes (domain/events/mutate*, canonRelationshipLinkage) loaded at action time like settlementGenerateAction.js: the chair's or the owner's ruling.
+- STOP 2, THE RENDER-BLOCKING CSS (22,963 against 19,800): the one sheet is the five global sheets the eager graph imports (styles/a11y.css 20,458, index.css 15,862, styles/organic.css 8,446, styles/organicVars.css 3,443, styles/inkMark.css 2,629, before minifying). Under the budget only by deferring rules a first paint draws: a change of what a page shows at its first paint. PROPOSED: the owner names rules that may load late (a second, non-blocking sheet), or rules on the budget.
+- STOP 3, THE ENGINE CHUNK (962,011 against 909,928): the engine is generation code; moving modules out only to shrink the measured chunk is the ledger move vite.config.js records as refused ("THE CURE IS THE PLACEMENT, NEVER THE CEILING"). PROPOSED: a measure of engine modules with consumers OUTSIDE the engine (the FIX-B2 method), each such leaf pinned out; if that cannot reach 909,928, the ruling is the chair's.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -117,5 +125,5 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) IN HAND (the chair's order of
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
 2. (a) to (d) done. (e) the chair's order of 13:53 UTC, word for word in substance: bring the first-paint closure (raw, gzip, Brotli), the render-blocking CSS and the engine chunk under their pinned budgets by the smallest changes that keep every page's behaviour (lazy imports where the entry pulls what first paint does not need; the chunk lists of vite.config); NO budget moves; one change a commit; after each, smoke:boot PASS and figures old beside new here; a budget that cannot be met without changing a page: stop that one, write why and the smallest answer, go on; then one line with the tip.
-3. Done in (e): e1, e2. Next: the closure's remaining excess (measure what entry, engine-core, data carry that first paint does not need), then the CSS, then the engine chunk.
+3. Done in (e): e1, e2, e3; STOP 1, 2, 3 written above with their proposed answers. Next only on the chair's word: STOP 1 (i) is behaviour-equal and may be built first.
 4. Measure with the scratch closure walk (scripts/boot-smoke.mjs exports) and VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js, firstPaintNonJs.test.js.

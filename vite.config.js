@@ -662,7 +662,7 @@ const isEngineSharedDomain = (id) => {
 // harmless (its bytes just stay in first paint); a missed eager edge re-enters
 // the closure and fails the first-paint byte budget loudly.
 // @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
-function computeEagerModuleGraph() {
+function computeEagerModuleGraph(withEngineShared = true) {
   const walk = (d, out = []) => {
     if (!existsSync(d)) return out;
     for (const e of readdirSync(d)) {
@@ -704,7 +704,7 @@ function computeEagerModuleGraph() {
     // kernel chunk
     ...walk(join(SRC, 'kernel')),
     // engine-core is still reached by true eager simulation consumers.
-    ...[...ENGINE_SHARED_DOMAIN].map((frag) => join(ROOT, frag.slice(1))),
+    ...(withEngineShared ? [...ENGINE_SHARED_DOMAIN] : []).map((frag) => join(ROOT, frag.slice(1))),
   ].filter((p) => existsSync(p));
   const seen = new Set(seeds);
   const queue = [...seeds];
@@ -715,6 +715,13 @@ function computeEagerModuleGraph() {
   return seen;
 }
 const EAGER_MODULES = computeEagerModuleGraph();
+// BOOT 1 (e3, 2026-12-21): the TRUE first-paint source graph (main.jsx, lookups.js, kernel/**), without the derived
+// engine-shared seeds. A derived engine-shared module that this graph does not reach rides `engine-shared-lazy`
+// (manualChunks below) instead of EAGER engine-core: no first-paint module imports it, so no eager chunk gains an edge
+// to that chunk, and engine-core never imports it (a module engine-core holds is in this graph, and so is all it
+// imports). EAGER_MODULES (with the seeds) is unchanged, so the eager data split and every reader of it stay as they were.
+// @guarded-by tests/build/bootSmoke.test.js (no chunk cycle) and tests/build/vendorPdfLazy.test.js (the budgets).
+const SOURCE_EAGER_MODULES = computeEagerModuleGraph(false);
 // Exported for tests so a first-paint contract can be asserted against THIS
 // derivation rather than a replica of it (the ENGINE_SHARED_DOMAIN_EXCISIONS
 // precedent above). A replica drifts silently the first time this function
@@ -1422,7 +1429,7 @@ export default defineConfig({
           // derived grouping and byte ratchet keep that cost visible. Keep this
           // rule before /src/generators/.
           if (isEngineSharedDomain(id))
-            return 'engine-core';
+            return SOURCE_EAGER_MODULES.has(id) ? 'engine-core' : 'engine-shared-lazy';
 
           // ── The custom-content source seam (EAGER, pinned to kernel) ──
           // lib/customContentSource.js is the tiny zero-dependency seam the
