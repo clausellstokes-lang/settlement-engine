@@ -89,7 +89,7 @@ and a second reader.
   sharing-hideall-new-after-on-desk-1280.png (the rumour hidden, switch On).
 - R (5) MEASURED, nothing built: on a private link the switch reads On and cannot be pressed, AND A SHOWN RUMOUR IS SERVED
   there (the first arm reads the site on the private link's road). Told to the chair before any cure.
-- (next) L1c (guarantee: whatever write is refused, the eye never reads hidden while players are served the rumour): a
+- c80714de L1c (guarantee: whatever write is refused, the eye never reads hidden while players are served the rumour): a
   take-back SAVES FIRST, its stamp composed from the next overrides handed to the save (src/lib/saves.js reads them in
   place of the row's); the row is written only after; then the press; a press refused sets the page's own status "Your
   shared page does not show your latest changes." and the press's own failure line (no new words). L1b's write-back is
@@ -169,12 +169,13 @@ and a second reader.
   Cause: the owner's order of 2026-12-21.
 
 ## RESUME PLAN
-1. Read the seat file and COMMON-TWENTY-FIFTH on lane/chair-2026-11-08; the design is the chair's private message only.
-2. The list (a) to (e) is built and pushed; nothing is half made. Tip: this commit.
-3. Q1 is built (9f9f98ed). Nothing is open but the chair's and the second reader's reading.
-4. The arm: tests/security/liftedRumorServed.pglite.test.jsx (about one minute); green 4 of 4 at (c)2 and after.
-5. Per-step tests: tests/domain/display/rumorLift.test.js, tests/components/publicProseLift.test.js,
-   tests/lib/saves.rumorLift.test.js, tests/components/curateModeRumorLift.test.jsx,
-   tests/components/rumorsTabLifted.test.jsx, tests/hooks/galleryShareClosingEye.test.jsx,
-   tests/ui/makerSharingRumorLift.test.jsx; the guarded case tests/security/editPageSwitch.test.jsx must stay green.
+1. LIFT 1 closed at its context line at c80714de with nothing unpushed. Read the seat file, COMMON-TWENTY-FIFTH and the
+   chair's messages after 16:40 UTC on 2026-12-21 (ask the chair to resend them: they are private).
+2. QUEUED, in the chair's order: U (no "Under development" mark on the Rumours tab while the Realm is closed, any face or
+   width; re-aims of its pins in a commit of their own; pictures), then S (the Sharing page's rumours group goes; the same
+   row and eye on the maker's own Rumours tab in Edit; the curate screen is not live, confirm on the tip), then R (5)
+   (awaits the chair's ruling on the STOP above), then E2 (the line only where the tab shows no rumour at all).
+3. OPEN STOP: R in L1c's order (the arm's order pin); the chair rules.
+4. Each unit red first, its own commit, pushed alone, HELD where it touches what a share shows; pictures old beside new.
+5. Arms: tests/security/liftedRumorServed.pglite.test.jsx, tests/security/hideAllTakesRumours.pglite.test.jsx.
 6. Not written: the change under supabase above. Not run: the first-paint byte ratchet.
