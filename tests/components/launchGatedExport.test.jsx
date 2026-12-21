@@ -50,24 +50,29 @@ describe('LaunchGatedExport - a gated export keeps its label and wears the launc
     expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('is described by the Available-at-launch pill, shown on hover and hidden on leave', () => {
+  // RE-AIMED (POP-UPS 8, MONEY $4): the pill was shown (display block) on hover and hidden on leave; it is drawn for no eye
+  // on hover and on leave alike (clipped, never a layer), its words still the control's description.
+  it('is described by the Available-at-launch pill, drawn on no hover', () => {
     const { button } = mount();
     const pill = describedPill(button);
     expect(pill?.querySelector('[data-launch-pill]')?.textContent).toBe(PILL);
-    expect(pill.style.display).toBe('none');
+    const undrawn = (el) => el.style.clipPath === 'inset(50%)' && el.style.position !== 'absolute' && el.getAttribute('role') !== 'tooltip';
+    expect(undrawn(pill)).toBe(true);
     fireEvent.mouseEnter(button.parentElement);
-    expect(pill.style.display).toBe('block');
+    expect(undrawn(pill)).toBe(true);
     fireEvent.mouseLeave(button.parentElement);
-    expect(pill.style.display).toBe('none');
+    expect(undrawn(pill)).toBe(true);
   });
 
-  it('shows the pill on keyboard focus too', () => {
+  // RE-AIMED ($4): the pill was shown on keyboard focus too; it is drawn on no focus either.
+  it('draws no pill on keyboard focus either', () => {
     const { button } = mount();
     const pill = describedPill(button);
     fireEvent.focus(button);
+    expect(pill.style.clipPath).toBe('inset(50%)');
     expect(pill.style.display).toBe('block');
     fireEvent.blur(button);
-    expect(pill.style.display).toBe('none');
+    expect(pill.style.clipPath).toBe('inset(50%)');
   });
 
   // RE-AIMED ($3): a dialog named by the pill's words, aria-modal; a region of the page so named, nothing modal.
