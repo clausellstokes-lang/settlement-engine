@@ -134,6 +134,21 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
   - tests run by name (VERIFY_DIST=1), every tests/build file and every test naming vite.config.js or manualChunks (110): 16 files red: BOOT 1's 11 at c97bd625 less firstPaintNonJs (green since (b)), and dossierStateProseProjection.contract, generationForkCensus, observedShapeReaders.walker, siteCoherenceRatchet, testRatchet, dmLayerGoldenIsolation, each red with the same cases on the base vite.config.js and none reading the build. vendorPdfLazy: 3 red (raw, gzip, Brotli); its engine case green.
   - (d) DONE.
 
+- (c2) THE CHAIR'S RULING ON (c) (about 15:48 UTC, resent): NOT the async actions; ONE behaviour-equal unit, s1i's method: over the eager event-lane graph, each heavy module (the data tables first) whose eager importer reads only names a leaf can hold, split, one a commit, the budgets red first; if raw, gzip and Brotli do not all come under, stop and name the gap. MEASURE: the config's own source walk (main.jsx, lookups.js, kernel/**) and the eager data chunk's tables with their eager importers (rendered bytes before minifying).
+  - BUILT 7d13a6ac: GOVERNMENT_FAMILY to data/governmentFamily.js (cultureOfficeTitles.js 21,406 rendered leaves first paint; reader institutions/backingBase.js). raw 1,226,988 -> 1,217,794; gzip 389,061 -> 386,729; Brotli 326,415 -> 324,392.
+  - BUILT ebab30d1: brokerageLegalityOf with text, BROKERAGE_SERVICE_KEYS, BROKERAGE_TAG, brokerageServiceKeys, isInformationBrokerage to data/brokerageLegality.js (informationBrokerageTuning.js 9,698 rendered; reader people/cardVeil.js). raw -> 1,216,834; gzip -> 386,331; Brotli -> 324,187.
+  - Each: smoke:boot PASS; tests naming the changed files run by name, the red files and cases the same as with the base sources (governmentNameClassifiers127: townRumors.js; dailyLifeDawn, tensionCause, npcConstraintPools, representatives, factLayers.walker).
+  - NOT BUILT, with why (rendered bytes the importer edge holds):
+    - region/graph.js 148,478 behind canonRelationshipLinkage's edgeIdFor: TRIED, measured 0: graph.js is also reached through region/index.js -> propagation.js (the applyEvent ripple); taken back uncommitted.
+    - facts/drawDeclared.js 178,065 behind rulingPower's resolveSibling: resolveSibling needs resolveDeclared, the draw and the noting (factVocabulary): no leaf holds it.
+    - people/allegiance.js's tables: institutionalCatalog.js 137,370 (eight eager importers read its rows and maps) and institutionBacking.js 21,806 (backingRowFor reads the whole ROWS table).
+    - worldPulse/successorNpc.js's table: people/personMention.js 22,477: townRename.js also reads its printing functions (bareNameOf, laterMentionWords, qualifiedPossessiveOf); heldCardLine alone moves nothing.
+    - region/deriveRegionalState.js's tables: supplyGoods.js 43,369 and goodBuckets.js 11,493 (listEntryGoods reads SUPPLY_GOODS and GOOD_BUCKETS whole; listNameGoods reads supplyGoodsOfName).
+    - people/dmPowerLines.js 20,514 (hallCapture reads CAPTURE_LINES): the lines need the, agree, answerClause, namedAnswerClause, criminalsOf, powerPossessive; the leaf would carry most of the file.
+    - bandLadders.js 8,045 (legitimacyPlace): the file declares itself the ladders' only address.
+    - stressTypes.js 16,399 (STRESS_TYPE_MAP is the table) and finishedGoodsCategory.js 10,403 (finishedGoodsCategoryOf reads the whole index): no leaf.
+  - STOPPED: THE THREE BUDGETS STAY RED, ON THE LIST TO FIX AFTERWARDS: raw 1,216,834 / 1,175,492 (41,342 over); gzip 386,331 / 373,999 (12,332 over); Brotli 324,187 / 313,994 (10,193 over). No budget moved; no async action.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -162,6 +177,6 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
 2. Order (seat BOOT 2): (a) done; (b) STOP 2 done (19,684 of 19,800).
 3. (c) STOPPED (no lane qualifies; eager list above). (d) DONE (906,138 of 909,928). THE LIST IS DONE.
-4. LEFT RED: the first-paint budgets (raw 1,226,988 / 1,175,492; gzip 389,061 / 373,999; Brotli 326,415 / 313,994), held by the store's synchronous event lanes: the chair's ruling on (c)'s proposal.
+4. (c2) the chair's leaf unit: done and stopped (two leaves built). LEFT RED, the list to fix afterwards: raw 1,216,834 / 1,175,492 (41,342 over); gzip 386,331 / 373,999 (12,332); Brotli 324,187 / 313,994 (10,193). Nothing more is ordered.
 5. Measure: VERIFY_DIST=1 tests/build/firstPaintNonJs.test.js, vendorPdfLazy.test.js; scratch chunk dump (a vite config spreading vite.config.js with a generateBundle plugin, never committed).
 6. The one line to the chair is sent (list done, tip, figures). Nothing beyond the order is built.
