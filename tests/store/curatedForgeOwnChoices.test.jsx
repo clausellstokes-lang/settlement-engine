@@ -9,8 +9,9 @@
  * promised the exact settlement. These cases press the real doors over the real store and lane.
  */
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { act, cleanup, renderHook } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import useSampleFork from '../../src/hooks/useSampleFork.js';
+import ForgeExactDemo from '../../src/components/howto/ForgeExactDemo.jsx';
 import { useStore } from '../../src/store/index.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
@@ -54,6 +55,13 @@ async function press(/** @type {any} */ sample) {
   expect(s, `${sample.id} was not forged`).toBeTruthy();
   return clone(s);
 }
+async function pressExact() {
+  render(<ForgeExactDemo />);
+  fireEvent.click(screen.getByRole('button', { name: 'Forge this exact settlement' }));
+  await waitFor(() => expect(useStore.getState().settlement).toBeTruthy(), { timeout: LONG });
+  cleanup();
+  return clone(useStore.getState().settlement);
+}
 
 beforeEach(() => {
   localStorage.clear();
@@ -84,5 +92,21 @@ describe('(A) a sample leaves nothing behind', () => {
     const second = await press(sampleOf('sample-mossgate'));
     expect(second.config.nearbyResourcesRandom).toBe(true);
     expect(formNow()).toEqual(clone(EMPTY));
+  }, LONG);
+});
+
+describe('(B) exact is exact', () => {
+  test('the exact settlement is the same with an empty designer and with a full one, and the full one stands', async () => {
+    const empty = await pressExact();
+    setForm(OWN);
+    const full = await pressExact();
+    expect(full).toEqual(empty);
+    expect(formNow()).toEqual(clone(OWN));
+  }, LONG);
+
+  test('a sample is the same with an empty designer and with a full one', async () => {
+    const empty = await press(sampleOf('sample-cnocby'));
+    setForm(OWN);
+    expect(await press(sampleOf('sample-cnocby'))).toEqual(empty);
   }, LONG);
 });
