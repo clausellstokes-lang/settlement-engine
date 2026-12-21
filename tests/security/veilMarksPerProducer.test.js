@@ -203,11 +203,13 @@ describe('C1. every producer of a players\' record under src is listed with its 
     const writers = markWriters();
     expect(writers).toEqual([
       'src/domain/display/galleryVeil.js :: applyVeil → VEILED_HOUSES',
+      'src/domain/display/galleryVeil.js :: applyVeil → VEILED_HOUSE_FORMS',
       'src/domain/display/galleryVeil.js :: markVeiled → VEILED_GROUPINGS',
       'src/domain/display/galleryVeil.js :: withVeilMarksOf → VEILED_GROUPINGS',
       'src/domain/display/galleryVeil.js :: withVeilMarksOf → VEILED_HOUSES',
+      'src/domain/display/galleryVeil.js :: withVeilMarksOf → VEILED_HOUSE_FORMS',
     ]);
-    expect(writers).toHaveLength(4);
+    expect(writers).toHaveLength(6);
     expect(callCensus(['markVeiled'])).toEqual(['src/domain/display/galleryVeil.js :: applyVeil → markVeiled']);
   });
   it('the carry is called at projectShareVeil\'s two returns and nowhere else (each call site, in code)', () => {

@@ -1,3 +1,158 @@
+# HIDING 4 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 79c15b3949)
+
+Seated 2026-12-21 at 19:25 UTC (page SEAT-HIDING-4.txt). Base 79c15b3949: a later HIDING 3 commit over e1f265e419, STATE alone.
+Every particular goes to the chair by message alone.
+
+## RED ON THE BASE, BEFORE ANY CHANGE (79c15b3949)
+- tests/lint/negativeAssertionAnchor.walker.test.js: 110 files over their frozen ceiling; two of them this lane's
+  (capturedHiddenPowerIds 1 site, cardEyeWholeSave 3 sites: READER 1's L1). The other 108 not mine (other programs' files).
+
+## DONE (HIDING 4)
+- (1) READER 1's verdicts (by the chair): S8b-1, C1 and the chair's three re-aims STAND. One finding, L1, cured first:
+  - 02a1d2261: cardEyeWholeSave, its three bare negatives each an expectAbsentWithAnchor on a line served on the same read
+    (an open card of the kind; the town's thesis). 7 of 7. Plant: anchors not served red four cases; taken out. HELD for READER 1.
+  - f2cd56702: capturedHiddenPowerIds, the chair's named change (two lines, by the chair's word after a measure sent by
+    message): the read's eventLog gains one plain open line; the Gallery chronicle's negative anchors on it. 8 of 8. Plants:
+    the open line not served reds it; C1's cut taken out reds it; both taken out. HELD for READER 1.
+  - the walker after both: exactly these two files leave its list; the 108 of the base remain (not mine).
+
+- (2) THE CHRONICLE CUT'S FORMS, THE MEASURE (by label; particulars sent to the chair by message): every writer's generated
+  road over a corpus (341 houses, 3,751 lines) through the chain's real cut: every line a writer prints from a real road was
+  already withheld on the chain and the twin. No measured form added to the cut; the list was the chair's to name.
+- (2) BUILT by the chair's ruling (the exact list, two forms), b79c422d0: 227's restated _closed_chronicle_cut and its twin
+  (galleryVeil.js veilChronicle; the forms on a mark of their own, src/domain/display/chronicleHouseForms.js) withhold a line
+  naming a house hidden whole by (i) its name with every apostrophe dropped and (ii) its slug printed as words; no other form.
+  New case tests/security/chronicleLooserForms.pglite.test.jsx (a case per form per road: the Gallery, a shared map's member,
+  the twin; each anchored on an open house's served line): red first 6 of 6, green 6 of 6. Plants: each form out of the chain
+  reds its two chain cases alone; each out of the twin reds its twin case alone; taken out. HELD for READER 1.
+- (2) the chair's named change, e74acdc8b: veilMarksPerProducer's pinned mark writers gain the forms' two rows, 4 to 6;
+  28 of 28. HELD for READER 1.
+- (4) DONE at 6589bb096: 63 related tests/security files, each alone, one worker: 61 green; 2 red (RED AND WHY).
+- the chair's named change, 772d2db25: shownPowerRowDoor's boot hook (old: "}, PGLITE_BOOT_TIMEOUT_MS * 2);"; new: an in-file
+  "const PGLITE_BOOT_HOOK_TIMEOUT_MS = 360_000;" and "}, PGLITE_BOOT_HOOK_TIMEOUT_MS);"), the same value; the ratchet 22 of
+  22, the file 3 of 3. HELD for READER 1.
+- READER 1's nit (parity of a house with no name and a label), 4f7f6d7cb: 227 restates 225's _closed_house_forms letter
+  for letter but its slug (the label where the name is empty, as the twin). No lane of this month restates it after 225.
+  New case tests/security/chronicleSlugFromLabel.pglite.test.jsx: red first on the chain's two roads, green 3 of 3; plant:
+  the old slug reds the chain's two; taken out. The gathering's readers green by name (ten files). HELD for READER 1.
+- (3) LABEL 11: the chair's word: NO cure. Label 11 stays as it stands (the copy withholds more, never less): a limit kept.
+
+- READER 1 at 1b115a027: 772d2db25 STANDS and 4f7f6d7cb STANDS, each with its own plant red. The list read whole; HIDING 4 closed.
+
+## RED AND WHY (HIDING 4)
+- negativeAssertionAnchor walker: 108 files of other programs, red on the base, unchanged.
+- tests/security/playerFilesAtRest.test.js (f), by src/domain/briefs/composers.js: known, not mine (HIDING 3's list).
+- tests/security/pgliteHookTimeoutRatchet.test.js: red on the base by shownPowerRowDoor (HIDING 3's file); GREEN at 772d2db25.
+- tests/lint/factLayers.walker.test.js (MagicTab.jsx readers) and tests/lint/moduleScopeCwdRatchet.test.js (tests/build
+  30 of 29): not mine; no file of this lane in either.
+
+## LIMITS (HIDING 4)
+- THE CHRONICLE'S LOOSER FORMS: every form of a hidden house's name but those the cut reads (the maker's own typed words
+  included) stays outside the cut (sent to the chair, by label).
+- LABEL 11: a limit kept, as it stands (a copy lacks a shown power's wants; it withholds more, never less).
+
+## RE-AIMED (HIDING 4)
+- capturedHiddenPowerIds (the chair's named change, L1): bare not.toContain of the capture news id; now with a served anchor.
+- veilMarksPerProducer (the chair's named change, (2)): the mark writers' pin, 4 rows to 6 (the forms' mark: two writers).
+- shownPowerRowDoor (the chair's named change): the boot hook's timeout, the same value as an in-file const (772d2db25).
+- cardEyeWholeSave (L1, the chair's ruling): three bare not.toContain; now each with a served anchor.
+
+## QUESTIONS (HIDING 4)
+- none open.
+
+## RESUME PLAN (HIDING 4; supersedes HIDING 3's below)
+1. Read SEAT-HIDING-4.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the private particulars are by message only.
+2. DONE and HELD: L1 above, by sha.
+3. (2) DONE and HELD (b79c422d0, e74acdc8b). (3) LABEL 11: no cure, by the chair's word.
+4. (4) DONE; the chair's change to shownPowerRowDoor and READER 1's nit DONE and HELD (772d2db25, 4f7f6d7cb). THE WHOLE LIST IS
+   DONE: wait for the chair's word (READER 1's verdicts, a join tip to merge).
+5. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+
+# HIDING 3 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 763d63ccc3)
+
+Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes to the chair by message alone.
+
+## RED ON THE BASE, BEFORE ANY CHANGE (763d63ccc3; each file alone, one worker)
+- tests/security/partyLiveVersion.pglite.test.js: PRESENCE alone (1 of 35).
+- tests/security/capturedHiddenPowerIds.pglite.test.jsx: its first case (1 of 8), the anchor HIDING 2 named.
+- green: ledgerLeakSql (8 of 8), cardEyeBeforePress (2 of 2), cardEyeEveryDrawnId (2 of 2).
+
+## DONE (HIDING 3)
+- (2)(a) R226-3, CURED, c7f7f0206: 226 restates 225's _shared_veil_frozen, each return then through the listed read's cut;
+  head and rollback rewritten. New case file tests/security/frozenPageDoor.pglite.test.js (three cases): red before, green
+  with it; each of the two returns red alone under its own plant, the plants taken out. HELD for READER 1.
+- (2)(a) the chair's named change, 62e0e6de8: ledgerLeakSql "every anon answer is bare ..." and "LL-6 ...", each expected
+  record less exactly the two figures the door cuts (measured: nothing else differs); compare exact; a plant serving one cut
+  figure reds both; taken out. HELD for READER 1.
+  WHY THE MOVE IS EXACT: the page prints neither figure on any share (the twin's projection ends in its printed-figures step
+  on every share, Reveal DM included: printedFigures.js BORN_POWER_FIGURES and BORN_INCOME_FIGURES).
+- (2)(b) the chair's named change, 8abb75a30: capturedHiddenPowerIds first case, the players' link's liveness anchor on the
+  depth of an event card the maker leaves open; other roads and every exclusion unchanged; a plant (that card closed too) reds
+  it; taken out. HELD for READER 1. THE CASE STAYS RED at its next line (see RED AND WHY): a STOP sent to the chair 17:58 UTC.
+- (2)(c) the chair's named change, fa6752ca9: partyLiveVersion PRESENCE names 227 for _party_link_served (old 225); 35 of 35.
+- (2)(d) the heads read again, read by read: 226's matches its file after c7f7f0206's rewrite; 227's matches as written
+  (its frozen page is read as 226 reads it, which is now cut). No change.
+- (3) F1, the rows (ix) and (xii), CURED, 86dfc7ae3: 227 restates 226's _page_door_cut word for word with F1 at its end
+  (the listed read and its frozen page, the players' read, the map's member): a shown power's row from the listed keys (the
+  chain's list, _reader_power_keys(), written letter for letter from the twin READER_POWER_KEYS on join 27 9dfdb81e1); no
+  house's push line; no carried figure; Reveal DM not built from the list. New case tests/security/shownPowerRowDoor.pglite.test.js
+  (three cases, the list pinned): red on the lane before on each road; each of three branches red alone under its plant;
+  taken out. HELD for READER 1. OWED AT THE JOIN: the parity check of the chain's list against the twin's.
+- the chair's named order (1), 3b22f9d39: functionGrantClasses, two NOBODY rows for F1's helpers (real grants: revoked from
+  public, anon, authenticated); census 53 of 53; a plant (one revoke taken out) reds it on the real grants. HELD with F1.
+- the chair's ruling (2), c694f16c2: 227's head names the import read under F1 (comments alone).
+- the chair's named change (3)(a), 5c81abe8e: capturedHiddenPowerIds, the join check read on the same captured town served
+  with its capture card left open; the check unchanged; 8 of 8; a plant reds it. HELD for READER 1.
+- the chair's private measure (3)(b): done, sent by message 18:26 UTC.
+- (1) S8b, CURED, ddae9e6d0: a closed card of the saved town is found in the copy by its own id, else its stored key; with no
+  stored key match, every card of that kind on that read (fails closed); never by place. New case
+  tests/security/cardEyeWholeSave.pglite.test.jsx (four: control, shape A, shape B, stored key): both shapes red before on both
+  roads; plants: the old match on each road alone, the key branch; taken out. HELD for READER 1.
+- (1)(2) WHOLE (tip 7460629be said to the chair).
+- C1, BUILT (the chair's ruling: rebuild the news id by each writer's format, equal only), 53518a336: chain (227 restates
+  225's _closed_chronicle_cut) and twin (src/domain/display/closedEventNews.js; publicSafe.js re-exports it; src/lib/gallery.js
+  applies it). New case tests/security/closedEventNewsLine.pglite.test.jsx (per kind the real writer's id equals the chain's and
+  the twin's; the roads); red first; plants per kind and the served form. HELD for READER 1.
+- the chair's named re-aims for C1, each alone, HELD with C1: b21eef9a6 (gallery_privacy.contract chronicle pin, stricter);
+  f7c39d131 (playerFilesAtRest (f) OWN_CHRONICLE row); a148cc225 (capturedHiddenPowerIds Gallery anchor, plus the closed card's
+  news line absent).
+- S8b-1, CURED, f3f3b74e3 (the second reader's finding on S8b; the chair's ruled cure): stored key first; keyless, own id only
+  where the kind is unchanged (same cards at same ids), else fail closed for the kind. Three cases added to cardEyeWholeSave
+  (the second reader's swap keyed and keyless; words edited); red first; plants: the words test, each road. HELD for READER 1.
+- M1: STOP, by the chair's ruling. LIMIT TO CURE BEFORE THE MAP'S SHARING DOOR OPENS: a shared map's member does not take the
+  Gallery's card cut at the ids the page draws a card by (S4's pass); the Gallery's pass is not a callable cut, and calling the
+  Gallery's road there would also change the member's own door. Not built.
+
+## RED AND WHY (HIDING 3)
+- capturedHiddenPowerIds first case: was red at its join line; GREEN at 5c81abe8e (the chair's ruling).
+- hostedDefaultGrants "every function in public has a row": red with 86dfc7ae3; GREEN at 3b22f9d39 (the chair's order).
+- the docs and ops pins HIDING 2 named (the chain's head or count): not mine, unchanged.
+
+## LIMITS (HIDING 3)
+- S8b-1: on the keyless road, any change to a kind after the press withholds the whole kind, where a card of it is closed, until
+  the next press. The full cure is a stored key for every kind at a town's making (after, not now).
+- S8b-1, keyed: the base card cut by id (226's) may still withhold the copy's card that now holds the closed card's own id (hides
+  more only; not changed).
+- C1: a settlement's lifecycle line is not matched (its news id is not made from its history line).
+- M1: as above (the map member lacks S4's pass).
+
+## QUESTIONS (HIDING 3)
+- F1 and the import read: RULED, left; named in 227's head (c694f16c2).
+
+## RESUME PLAN (HIDING 3, closed at its context line at the tip of this commit; supersedes HIDING 2's below)
+1. Read SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; ask the chair for the private particulars of
+   the chronicle cut's forms and of label 11 (by message only).
+2. DONE and HELD for READER 1: everything in DONE (HIDING 3) above, by sha.
+3. NEXT, THE CHRONICLE CUT'S LOOSER FORMS (chain and twin together): measure first which forms of a house's name the
+   chronicle's writers can print; withhold by an EXACT list of those forms (never a whole-word or substring rule) in 227's
+   restated _closed_chronicle_cut (section 5) and its twin; a new case under tests/security, a case per form per road, a plant
+   per form; a commit of its own; HELD.
+4. THEN LABEL 11, LAST: one line to the chair of what a reader would see more by a cure; then STOP for the chair's word.
+5. The by-name runs: the related tests/security files each alone, one worker (scratchpad list: files naming a served read,
+   226/227's helpers or the register); reds by name in RED AND WHY. Known not mine: playerFilesAtRest by briefs/composers.js;
+   layerBoundaries' cycle set; the docs and ops pins HIDING 2 named.
+5. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+
 # HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
 
 Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message alone.

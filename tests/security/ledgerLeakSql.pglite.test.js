@@ -50,6 +50,16 @@ const lessHeldByB = (ov, seed) => {
   return o;
 };
 
+// RE-AIMED (R226-3, the chair's named change of 2026-12-21): the frozen page now passes the page's door as the served record does, so the
+// expected copy is the old one less exactly the figures that door cuts: a power's row's raw figure and an income row's weight
+const lessDoorFigures = (ov) => {
+  const o = JSON.parse(JSON.stringify(ov));
+  const s = o.$veil.snapshot;
+  for (const f of s.powerStructure?.factions || []) if (f && typeof f === 'object') delete f.rawPower;
+  for (const r of s.economicState?.incomeSources || []) if (r && typeof r === 'object') delete r.weight;
+  return o;
+};
+
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const CURE = join(MIGRATIONS_DIR, '204_bare_user_edit_ledgers_public.sql');
 const BACKFILL = resolve(process.cwd(), 'supabase', 'backfills', '204_bare_user_edit_snapshots.backfill.sql');
@@ -192,7 +202,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         const dm = await dossier(`${seed}-dm`);
         // RE-AIMED (B) (EDIT MODE 15): the DM share's frozen copy is served to anon; the new expected value is the old less exactly
         // what (B) takes, each line by the held row it serves
-        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(lessHeldByB(veiledHeld(frozen, frozen), seed)));
+        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(lessDoorFigures(lessHeldByB(veiledHeld(frozen, frozen), seed))));
         expect(worded(dm.data)).toBeGreaterThan(0); // the owner's own share travels whole, by rule
       } catch (e) { failures.push(`${seed}: ${e.message}`); }
     }
@@ -211,7 +221,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         // reveal is not served, the frozen copy restores no person whole, its time as stored, no worded edit and no original word
         await retake(`${seed}-held`, SECTION_10);
         const { gallery_member_overrides: got } = await dossier(`${seed}-held`);
-        expect(sorted(got)).toBe(sorted(veiledHeld(json(clampHeldSnapshot(held, false)), held)));
+        expect(sorted(got)).toBe(sorted(lessDoorFigures(veiledHeld(json(clampHeldSnapshot(held, false)), held))));
         const snap = readShareMode(got).snapshot;
         expect(snap.npcs.filter(n => 'secret' in n).length).toBe('secret' in rec.npcs[0] ? 1 : 0);
         expect(readShareMode(got).at).toBe('2026-01-01T00:00:00.000Z');

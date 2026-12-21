@@ -851,7 +851,7 @@ export function applyVeil(publicSettlement, veil) {
   pruneUserEdits(s);
 
   markVeiled(s, [...groupings].sort());
-  VEILED_HOUSES.set(s, Object.freeze(hiddenHouses.flatMap(h => [str(h.name), str(h.id)]).filter(Boolean)));
+  VEILED_HOUSES.set(s, Object.freeze(hiddenHouses.flatMap(h => [str(h.name), str(h.id)]).filter(Boolean))); VEILED_HOUSE_FORMS.set(s, Object.freeze(hiddenHouses.flatMap(chronicleFormsOf)));
   return s; }
 
 /**
@@ -964,7 +964,7 @@ function chronicleTimeOf(e) {
  */
 export function veilChronicle(projected, chronicle, snapshotAt = null) {
   const hidden = (isRec(projected) && VEILED_HOUSES.get(projected)) || [];
-  const names = namesAnyOf([...hidden, ...hidden.map(printedAsTarget)]);
+  const names = namesAnyOf([...hidden, ...hidden.map(printedAsTarget), ...((isRec(projected) && VEILED_HOUSE_FORMS.get(projected)) || [])]); // (FORMS): 227's two
   const cut = typeof snapshotAt === 'string' ? Date.parse(snapshotAt) : NaN;
   return chronicle.filter((entry) => {
     const e = /** @type {Rec} */ (entry);
@@ -1382,11 +1382,11 @@ function withVeilMarksOf(from, to) {
   const groupings = VEILED_GROUPINGS.get(from);
   if (groupings) VEILED_GROUPINGS.set(to, groupings);
   const houses = VEILED_HOUSES.get(from);
-  if (houses) VEILED_HOUSES.set(to, houses);
+  if (houses) VEILED_HOUSES.set(to, houses); const forms = VEILED_HOUSE_FORMS.get(from); if (forms) VEILED_HOUSE_FORMS.set(to, forms);
   return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
-import { dropHeldHouseLines } from './veilHeldHouseLines.js'; import { closedPeopleCut } from './closedPeopleCut.js'; // (TW): at the end, so no cited line moves; a closed person's card, likewise
+import { dropHeldHouseLines } from './veilHeldHouseLines.js'; import { closedPeopleCut } from './closedPeopleCut.js'; import { VEILED_HOUSE_FORMS, chronicleFormsOf } from './chronicleHouseForms.js'; // (TW): at the end, so no cited line moves; a closed person's card, likewise; (FORMS) 227's two, likewise
 
 /**
  * VEIL-CURE: every form the product prints for a house: its stored name, its label (the display seam), and the label the

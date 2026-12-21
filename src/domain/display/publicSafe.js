@@ -1206,3 +1206,4 @@ function withoutCarriedShift(clone) {
   if (!isPlainRecord(ps) || !Array.isArray(ps.factions)) return;
   for (const row of ps.factions) if (isPlainRecord(row)) delete row.backsShift;
 }
+export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)

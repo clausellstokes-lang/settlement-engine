@@ -124,7 +124,10 @@ it('PRESENCE: 215 exists, re-states get_unlisted_dossier and creates the version
   expect(lastDefiner('get_unlisted_dossier')).toBe(M225);
   expect(lastDefiner('get_unlisted_dossier_version')).toBe(M215);
   // SERVER-VEIL 13 (217, (11)): 217 re-stated the served object's overrides line; 225 re-states it through the copy
-  expect(lastDefiner('_party_link_served')).toBe(M225);
+  // RE-AIMED (the chair's named change (2)(c) of 2026-12-21): 226 and then 227, the chain's newest file that states it, re-state
+  // the players' read (was: 225)
+  const M227 = files.find((f) => f.startsWith('227_'));
+  expect(lastDefiner('_party_link_served')).toBe(M227);
 });
 
 describe('215 on the whole chain', () => {
