@@ -49,6 +49,7 @@
   {"pool":"src/data/people/goalSecretRefusals.js :: GOAL_SECRET_REFUSAL_RARE_KEYS","seat":"GOALS (join point 84; a key list, not a sentence pool)","branch":"lane/join-2026-11-14","commit":"8196e5712"},
   {"pool":"src/data/people/goalSecretRefusals.js :: GOAL_SECRET_REFUSAL_ROWS","seat":"GOALS-3","branch":"lane/goals-3-2026-11-20","commit":"ad6e1a14d"},
   {"pool":"src/data/people/goalSecretRefusals.js :: GOAL_SECRET_REFUSED_CLUSTERS","seat":"GOALS (join point 84; a key list, not a sentence pool)","branch":"lane/join-2026-11-14","commit":"8196e5712"},
+  {"pool":"src/data/rumors/rumorLines.js :: RUMOR_LINES","seat":"RUMORS REDESIGN 5","branch":"lane/rumors-redesign-2026-12-14","commit":"f48f551a3"},
   {"pool":"src/data/safetyDescLines.js :: MIXED_CORNERS","seat":"PLACE-2","branch":"lane/place-2-2026-11-20","commit":"282ba60a3"},
   {"pool":"src/data/safetyDescLines.js :: MIXED_FORCE","seat":"PLACE-2","branch":"lane/place-2-2026-11-20","commit":"282ba60a3"},
   {"pool":"src/data/safetyDescLines.js :: MIXED_OPENING","seat":"PLACE-2","branch":"lane/place-2-2026-11-20","commit":"282ba60a3"},
