@@ -87,10 +87,20 @@ Seat now: POP-UPS 10 (its section is the first below). Before it: POP-UPS 9. Bef
   until (e), is gone; the gallery's Report form is in the flow. Staff-only and dark ones as POP-UPS 9's count writes them.
   The menus (account menu, Compendium search list, the dossier's phone Actions menu, the at-name list, the card and bulk
   menus) stay as they are (the chair's order).
-- RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) THE ORDER'S LIST IS DONE: (e), (f1), (f2),
-  (f3), (g), (h). (3) OPEN: the chair's ruling on the STOP cases above (the proposed answer: drop the part's import, re-aim
-  each part case to the part's file absent, sibling cases untouched, one commit); the removal `a4192a08` HELD for a
-  second reader. Nothing else is left to build.
+- THE CHAIR'S RULINGS (17:12 and 17:14 UTC): READER 1 read `a4192a08` and (f1) to (f3): ALL STAND but for G1.
+  `eb547044` G1 (1), HELD: the Realm's locked reaches (InstantWorldEntry "See Cartographer", the living-world gates, "Map
+  geography") are class (1), NOT (2) as the table above wrote: the moment where it shows, else navigate('pricing'). NEW
+  `tests/components/realmLockedReachToPricing.test.jsx` (6), red 6 of 6 first (a second press inside the cooldown; private
+  mode), a plant (one gate without the road) reds 2, restored. G1 (2) STOP, sent: no words exist for the not_entitled
+  refusal of "Map geography" (its note is ''); candidates sent to the chair.
+- RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) NEXT, THE CHAIR'S RE-AIMS RULING (17:12
+  UTC): in each of the eight STOP files (purchaseModal, purchaseInPlace, purchaseReferralRedeem, lookSitePurchaseSheet,
+  launchLock.pricing, launchControlsHidden.pricing, referralFunnelTelemetry, uiA11yWave5 H13) drop the part's import so the
+  sibling cases run, untouched and green by name; re-aim each part case, never delete: to the behaviour's new place where
+  it lives on (redeem, referral, start of checkout, launch lock, telemetry: PricingPage, AccountPage), else to the part's
+  absence (its file absent, no module importing it) with a note naming "Remove this entirely", old and new; a TABLE here
+  (case, old aim, new aim); a plant (the file and mount put back) reds the absence cases, restored; ONE commit, HELD.
+  (3) G1 (2) waits on the chair's words. (4) Then one line to the chair.
 
 ## POP-UPS 9 (begun 14:05 UTC on 2026-12-21)
 
