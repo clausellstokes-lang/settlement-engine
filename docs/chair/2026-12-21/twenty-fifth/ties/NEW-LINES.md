@@ -216,5 +216,6 @@ and two hooks.
 
 - "No more than a quarter" in a town of fewer than eight ties: the most one kind may hold is one tie (a
   quarter, rounded down, never less than one).
-- A handler's tie and a tie whose kind a crisis or a pair of offices fixes are counted and never re-picked.
+- A handler's tie is counted and never re-picked (its kind is the vector on the card); every other tie may be.
+- A draw for a card added to a standing town is not capped (a saved town is not touched).
 - A quarrel a re-rolled cast would repeat from the town's born quarrels is left out of the re-roll.
