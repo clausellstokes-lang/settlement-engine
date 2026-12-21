@@ -39,7 +39,7 @@ import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 // NAMES BUILD 2, unit 2 (CN-4): a house a hook names reads the door, handed the record the hooks are composed for.
 import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
-import { powerSentenceName } from '../display/powerSentenceName.js';
+import { powerNameInSentence } from '../display/powerSentenceName.js';
 
 /** @typedef {import('./crisisCast.js').CrisisCast} CrisisCast */
 /** @typedef {import('./crisisCast.js').CastRow} CastRow */
@@ -140,7 +140,8 @@ function holderWords(s, row) {
     const npc = (Array.isArray(s.npcs) ? s.npcs : []).find((n) => !!n && (str(n.id) || str(n.name)) === row.id);
     const house = str(firstRankMembershipOf(npc, powerOrderOf(s))?.power);
     // TAIL-CRISIS-2 batch 3: a power named in a sentence takes its prose form from its leaf ("Military/Guard" → "The Guard")
-    return house ? `${row.name} of ${powerSentenceName(house)}` : row.name;
+    // the chair's ruling of 2026-12-21: a simpler base name takes its sentence form ("of the Military", "of Religion")
+    return house ? `${row.name} of ${powerNameInSentence(house)}` : row.name;
   }
   // ROUND THREE item 4 (the chair's ruling): a hook names a house through houseInProse, never raw.
   return row.kind === 'institution' ? `the ${houseInProse(row.name, s)}` : row.name;
@@ -242,7 +243,8 @@ function leverSentence(noun, house, holder, loser, s) {
  */
 function loserClause(loser) {
   // TAIL-CRISIS-2 batch 3 (READ-ALL 20875: "Military/Guard loses most"): the power by its prose form (`powerSentenceName`)
-  const name = powerSentenceName(loser.factionId);
+  // the chair's ruling of 2026-12-21: a simpler base name takes its sentence form ("the Military loses most")
+  const name = powerNameInSentence(loser.factionId);
   const plural = pluralPowerName(name);
   const reason = plural ? loser.reason.replace(/\bits\b/g, 'their') : loser.reason;
   return `${name} ${plural ? 'lose' : 'loses'} most, because ${reason}`;

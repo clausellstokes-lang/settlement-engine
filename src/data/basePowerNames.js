@@ -12,6 +12,7 @@
  * noble names apart by a rule the other lacks where both are named.
  *
  * A leaf of the data layer: no import, pure, no randomness, no clock.
+ * @enforced-by tests/data/basePowerNamesWords.test.js
  * @enforced-by tests/data/basePowerNames.test.js
  */
 
@@ -40,6 +41,34 @@ const BORN_NAME = Object.freeze({
   Gentry: 'Landed Gentry',
   Manor: 'Manor Household',
 });
+
+/**
+ * THE SIMPLER NAMES IN A SENTENCE (the chair's ruling of 2026-12-21): each new name's article and number, the one table
+ * every door that names a base power in a sentence reads (`data/people/powerSentenceName.js`). A sentence says "the
+ * Merchants", "the Military", but "Religion" with no article; a plural name takes a plural verb ("the Merchants gain"), a
+ * singular one a singular verb ("Religion tells people", "the Military loses most"). The old names are not here: a town
+ * stored before reads its old names exactly as it did.
+ * @type {Readonly<Record<string, Readonly<{ article: boolean, plural: boolean }>>>}
+ */
+export const BASE_POWER_WORDS = Object.freeze({
+  Religion: Object.freeze({ article: false, plural: false }),
+  Merchants: Object.freeze({ article: true, plural: true }),
+  Artisans: Object.freeze({ article: true, plural: true }),
+  Military: Object.freeze({ article: true, plural: false }),
+  Mages: Object.freeze({ article: true, plural: true }),
+  Nobility: Object.freeze({ article: true, plural: false }),
+  Gentry: Object.freeze({ article: true, plural: false }),
+  Manor: Object.freeze({ article: true, plural: false }),
+});
+
+/**
+ * A new base name's article and number (the exact name, or the name after its own "the"); null for any other value.
+ * @param {unknown} name @returns {Readonly<{ article: boolean, plural: boolean }> | null}
+ */
+export function basePowerWordsOf(name) {
+  const raw = typeof name === 'string' ? name.trim().replace(/^the\s+/i, '') : '';
+  return Object.hasOwn(BASE_POWER_WORDS, raw) ? BASE_POWER_WORDS[raw] : null;
+}
 
 /** The eight new names. */
 export const BASE_POWER_NEW_NAMES = Object.freeze(Object.keys(BORN_NAME));

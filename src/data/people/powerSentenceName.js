@@ -13,6 +13,7 @@
  */
 
 import { boughtHallOldName } from '../boughtHallNames.js';
+import { basePowerWordsOf } from '../basePowerNames.js'; // the simpler names' article and number (a data leaf, no import)
 
 /**
  * Every power name the estate writes with a slash or a bracket, and its prose form (the record's label is untouched).
@@ -61,9 +62,36 @@ export function powerNameAfterArticle(name) {
  * @param {unknown} name @param {boolean} [start] the name opens its sentence @returns {string} '' for no name
  */
 export function powerNameWithArticle(name, start = false) {
+  // the chair's ruling of 2026-12-21: a simpler base name takes the article its table gives ("the Merchants", but
+  // "Religion" with none); every other name, an old base name among them, as before
+  if (basePowerWordsOf(name)?.article === false) return String(name).trim().replace(/^the\s+/i, '');
   const body = powerNameAfterArticle(String(name ?? '').trim());
   if (!body) return '';
   return `${start ? 'The' : 'the'} ${body}`;
+}
+
+/**
+ * A POWER IN A SENTENCE'S BARE SLOT (the chair's ruling of 2026-12-21): a slot whose text sets no article before the name
+ * ("more weight lies with {name}", "{person} of {name}", "if it gives way, {name} loses most"). A simpler base name takes
+ * its sentence form from the one table (`data/basePowerNames.js :: BASE_POWER_WORDS`: "the Military", "The Merchants" at
+ * a sentence's head, "Religion"); every other name, an old base name among them, its prose form as it printed before.
+ * @param {unknown} name @param {boolean} [start] the name opens its sentence @returns {string}
+ */
+export function powerNameInSentence(name, start = false) {
+  return basePowerWordsOf(name) ? powerNameWithArticle(name, start) : powerSentenceName(name);
+}
+
+/**
+ * A held template's own article before a simpler base name that takes none (the chair's ruling of 2026-12-21): "the
+ * Religion controls" reads "Religion controls". Only that name, only where it is the whole name after "the"; any other
+ * name's text is returned as it is. @param {unknown} text @param {unknown} name @returns {string}
+ */
+export function withPowerArticle(text, name) {
+  const said = String(text ?? '');
+  if (basePowerWordsOf(name)?.article !== false) return said;
+  const body = String(name).trim().replace(/^the\s+/i, '');
+  // the whole name only: a longer name that runs on ("the Religion Council") keeps its article
+  return said.replace(new RegExp(`\\b[Tt]he (${body})\\b([ -][A-Z])?`, 'g'), (whole, bare, runOn) => (runOn ? whole : bare));
 }
 
 /**
@@ -88,6 +116,10 @@ export function withPowerSentenceNames(text) {
  */
 export function pluralPowerName(name) {
   const raw = typeof name === 'string' ? name.trim() : '';
+  // the chair's ruling of 2026-12-21: a simpler base name takes the number its table gives ("the Merchants", "the Mages"
+  // plural; "Religion", "the Military" singular)
+  const base = basePowerWordsOf(raw);
+  if (base) return base.plural;
   // C1B (point 117; RULING C1B-2 (3)): a bought hall's birth name takes its OLD name's number ("The Council of Syndics is",
   // as "The Corrupt City Council is"), through the one home; an article before it is read past. No other name moves.
   const hall = boughtHallOldName(raw.replace(/^the\s+/i, ''));

@@ -32,7 +32,7 @@
 import { coupContenders } from '../rulingPowerCoup.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype } from '../factionArchetypes.js';
-import { powerSentenceName } from '../display/powerSentenceName.js';
+import { powerNameInSentence } from '../display/powerSentenceName.js';
 import { seatsByHolder } from '../seat/seatLaw.js';
 import { holderOf } from '../seat/holderOfSeat.js';
 
@@ -600,7 +600,7 @@ export function crisisNoteFor(settlement, faction) {
   // POWERS-16 (the chair's ruling (r2)): the rival named in the sentence takes its prose form, from one leaf
   // BAR2-PEOPLE (PP2): a relation line that already names the decider is its one home; the note is then silent
   const said = rival && !relationNamesDecider(settlement, governing, rival)
-    ? `Holds the title; the decisions that matter are made by ${powerSentenceName(rival)}.` : '';
+    ? `Holds the title; the decisions that matter are made by ${powerNameInSentence(rival)}.` : ''; // a simpler base name in its sentence form (the chair's ruling of 2026-12-21)
   return note.replace(APPEARS_TO_GOVERN, said).replace(/\s{2,}/g, ' ').trim();
 }
 

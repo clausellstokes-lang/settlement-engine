@@ -46,9 +46,9 @@ import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, GroupLabel, DeviceRule, labelWords } from '../../organic/Devices.jsx';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor } from '../../../domain/dossier/entityLinks.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../../domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../../domain/crisis/crisisPage.js';
 import { CAST_EDIT_PATH, CRISIS_ROLES, CRISIS_ROLE_LABEL, formatCastRoles } from '../../../domain/crisis/crisisCast.js';
-import { powerSentenceName } from '../../../domain/display/powerSentenceName.js';
+import { powerNameInSentence } from '../../../domain/display/powerSentenceName.js';
 
 /** The editor's buttons as plain words (the rebuilt houses' AS_WORDS): a box round a word is a pill. */
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
@@ -157,11 +157,12 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
       {section.stakes.length > 0 && <GroupLabel>{CRISIS_PAGE_COPY.stakes}</GroupLabel>}
       {/* TAIL-CRISIS-7 (K26): a stake row is a sentence, so a power whose roster label is no name a sentence holds
           ("Military/Guard", "Third Bloc (Neutrals)") prints the one leaf's prose form ("The Guard split"), the door still
-          opening the power; every other power keeps the link's own live name. */}
+          opening the power; every other power keeps the link's own live name. A simpler base name prints its sentence form
+          and its verb its number ("The Merchants gain", the chair's ruling of 2026-12-21). */}
       {section.stakes.map((k) => (
         <p key={k.factionId} data-testid="crisis-stake" className="lk-entry__line">
-          <EntityLink id={k.doorId} type="faction" fallback={powerSentenceName(k.factionId)} verbatim={powerSentenceName(k.factionId) !== k.factionId} style={LOOK_LINK_STYLE} />
-          <span className="lk-strong"> {CRISIS_PAGE_COPY.stake[k.stake]}</span>
+          <EntityLink id={k.doorId} type="faction" fallback={powerNameInSentence(k.factionId, true)} verbatim={powerNameInSentence(k.factionId, true) !== k.factionId} style={LOOK_LINK_STYLE} />
+          <span className="lk-strong"> {CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}</span>
           <span className="lk-secondary">: {k.reason}</span>
         </p>
       ))}

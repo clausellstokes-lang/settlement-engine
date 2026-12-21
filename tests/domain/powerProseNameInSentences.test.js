@@ -121,7 +121,9 @@ describe('the births: every sentence of this lane names its power in the prose f
     const names = (s.powerStructure.factions || []).map((/** @type {any} */ f) => String(f.faction));
     expect(names, 'anchored: the twin label').toContain('Military');
     const lines = sentencesOf(s);
-    expect(lines.filter((t) => t.includes('Military')).length, 'anchored: the sentences name the twin').toBeGreaterThan(0);
+    // a whole-name match (2026-12-21): the sentence form of the simpler name, "the Military", which a longer name
+    // ("Military Council", "the Military Party") does not satisfy
+    expect(lines.filter((t) => /\b[Tt]he Military\b(?! [A-Z])/.test(t)).length, 'anchored: the sentences name the twin').toBeGreaterThan(0);
     expect(lines.filter((t) => /The Guard|Military\/Guard/.test(t)), 'no sentence names a guard the town lacks').toEqual([]);
   });
 });

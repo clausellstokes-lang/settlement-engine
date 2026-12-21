@@ -57,7 +57,10 @@ const FALSE = [
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is
   // town-33 (33 75 102 103 104 124 of 200), the row's own line restored
-  ['r2s-insurgency-town-33', 'Military/Guard loses most', 'if it gives way, Military loses most, because its own people feel the crisis first.'], // 20875
+  // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name in a sentence takes its article): the town born now names
+  // its guard power "Military", so the row's old words ("Military/Guard loses most") no longer travel; the wrong form
+  // of the new name is the bare "Military loses most", and "the Military loses most" prints in its place
+  ['r2s-insurgency-town-33', 'gives way, Military loses most', 'if it gives way, the Military loses most, because its own people feel the crisis first.'], // 20875
 ];
 
 /** [seed, a true sibling that must still print] */
