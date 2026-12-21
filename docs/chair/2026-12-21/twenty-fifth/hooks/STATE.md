@@ -32,7 +32,7 @@ TESTS RE-AIMED (each in a commit of its own; cause for all: the economy hook lis
 - tests/generators/tailTies4Batch1.test.js (932e8947): INSTEAD witness r2r-metropolis-16 to r2r-metropolis-8 (a river town); KEEP lender witness r2r-town-31 to r2r-town-0.
 - tests/generators/tailTiesBatch2.test.js (c241eea0): INSTEAD witness r2r-city-55 to r2r-city-3; KEEP shipment witness r2r-city-1 to r2r-city-7.
 - tests/generators/loyaltyHooksRead.test.js (1db0d448): the market town's witness r2r-town-1 to r2r-town-0.
-- tests/generators/terrainPoolsHookLines.test.js: the landlocked witness soak1k-33 to soak1k-29.
+- tests/generators/terrainPoolsHookLines.test.js (c7c6b9f4): the landlocked witness soak1k-33 to soak1k-29.
 - NOT CHECKED: whether a NOT row of the two tailTies files went vacuous by the same move (the line gone for the roll's sake, not the fact's).
 
 SIGNED BY THE SEAT
