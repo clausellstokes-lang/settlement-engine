@@ -1296,3 +1296,17 @@ export const saves = {
   getAdmissionDiagnostics: () => lastSaveAdmissionDiagnostics,
   isConfigured,
 };
+
+/**
+ * L1e (READER 3): the share's overrides as the row holds them now, read by the maker just before a page writes its own, so the
+ * write keeps the hides that page did not open (domain/display/rumorLift.js :: keepRowHides). A refused read refuses the write
+ * (it throws: fail closed); no row seen, or no cloud, gives undefined: nothing to keep (the write then reaches no row either).
+ * @param {string} id @returns {Promise<unknown>}
+ */
+export async function readRowOverrides(id) {
+  if (!isConfigured || !supabase) return undefined;
+  const { data, error } = await supabase.from('settlements').select('gallery_member_overrides').eq('id', String(id)).limit(1);
+  if (error) throw error;
+  if (!Array.isArray(data) || !data[0]) return undefined;
+  return data[0].gallery_member_overrides ?? null;
+}

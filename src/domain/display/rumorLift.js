@@ -102,3 +102,33 @@ export function withLiftOf(from, to) {
   const back = [...liftedRumorIdsOf(from)].map((id) => ({ address: `${RUMOR_ADDRESS_PREFIX}${id}`, hidden: false }));
   return back.length ? writeShareVeil(to, [...readShareVeil(to).deltas, ...back]) : to;
 }
+
+/**
+ * L1e (READER 3): the overrides a page writes, `next`, made from its own copy `before`, with every hide the row holds as it
+ * stands (`row`, read just before the write) that this page did not open: an explicit hide the row holds and `next` does not
+ * is kept unless this page's copy held it hidden and `next` opens it; a rumour the row does not lift is not lifted by `next`
+ * unless this page lifts it now (its copy did not lift it). Nothing to keep, `next` comes back as it was.
+ * @param {unknown} row @param {unknown} before @param {unknown} next @returns {unknown}
+ */
+export function keepRowHides(row, before, next) {
+  const last = (/** @type {unknown} */ o) => new Map(clampVeilDeltas(readShareVeil(o).deltas).map((d) => [d.address, d.hidden]));
+  const R = last(row);
+  const B = last(before);
+  const N = last(next);
+  const liftedRow = liftedRumorIdsOf(row);
+  const liftedBefore = liftedRumorIdsOf(before);
+  const all = readShareVeil(next).deltas;
+  const deltas = all.filter((d) => {
+    if (!d.address.startsWith(RUMOR_ADDRESS_PREFIX) || d.hidden) return true;
+    const id = d.address.slice(RUMOR_ADDRESS_PREFIX.length);
+    return liftedRow.has(id) || !liftedBefore.has(id);
+  });
+  const keep = [];
+  for (const [address, hidden] of R) {
+    if (address.startsWith(RUMOR_ADDRESS_PREFIX) || hidden !== true || N.get(address) === true) continue;
+    if (B.get(address) === true) continue; // this page held it hidden and `next` opens it: this page opened it
+    keep.push({ address, hidden: true });
+  }
+  if (!keep.length && deltas.length === all.length) return next;
+  return writeShareVeil(next, [...deltas, ...keep]);
+}

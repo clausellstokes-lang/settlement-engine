@@ -14,8 +14,8 @@ import { SHARING } from '../copy/sharing.js';
 import {
   readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
-import { curateModelWithRumors, liftedRumorIdsOf } from '../domain/display/rumorLift.js';
-import { saves } from '../lib/saves.js';
+import { curateModelWithRumors, liftedRumorIdsOf, keepRowHides } from '../domain/display/rumorLift.js';
+import { saves, readRowOverrides } from '../lib/saves.js';
 import { updateSharedPage } from '../lib/sharedPage.js';
 
 export default function useGalleryShareControls({
@@ -104,7 +104,15 @@ export default function useGalleryShareControls({
     // 6m (6e's sibling): Done writes only the share's overrides, never the switch, so it clamps by
     // the switch the ROW HOLDS (`savedShareDm`), never by an unsaved tick of the form: a tick not
     // saved neither keeps a DM-wide copy under a row that is off nor clamps a DM share's copy.
-    const nextOverrides = /** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm));
+    const pageNext = /** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm));
+    // L1e: the row read as it stands; the hides this page did not open are kept. A refused read writes nothing.
+    let nextOverrides = pageNext;
+    if (saveId) {
+      try {
+        const row = await readRowOverrides(saveId);
+        if (row !== undefined) nextOverrides = /** @type {any} */ (keepRowHides(row, memberOverrides, pageNext));
+      } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return; }
+    }
     // L1c: a take-back saves FIRST, its stamp composed from the next overrides; refused, nothing is written
     if (closing && saveId && settlement) {
       setBusy(true);

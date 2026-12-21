@@ -10,7 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store/index.js';
-import { overridesAfterLift } from '../domain/display/rumorLift.js';
+import { overridesAfterLift, keepRowHides } from '../domain/display/rumorLift.js';
 import { wayOf } from '../components/gallery/shareWay.js';
 import { SHARING as W } from '../copy/sharing.js';
 import { shareErrorWords, SHARE_SETTINGS } from '../copy/shareSettings.js';
@@ -29,11 +29,14 @@ export default function useRumorLiftPress({ saveId, save, settlement }) {
   const way = wayOf(save);
   const pick = async (/** @type {string} */ address) => {
     if (lifting || !saveId || !save) return;
-    const { overrides: nextOverrides, closing } = overridesAfterLift(save, address);
+    const { overrides: pageNext, closing } = overridesAfterLift(save, address);
     setLifting(true); setError(null); setStale(false);
     try {
-      const [{ updateGalleryMetadata }, { saves: savesService }, { updateSharedPage }] = await Promise.all([
+      const [{ updateGalleryMetadata }, { saves: savesService, readRowOverrides }, { updateSharedPage }] = await Promise.all([
         import('../lib/gallery.js'), import('../lib/saves.js'), import('../lib/sharedPage.js')]);
+      // L1e: the row read as it stands; the hides this page did not open are kept, in the save's stamp and the row alike
+      const row = await readRowOverrides(saveId);
+      const nextOverrides = row === undefined ? pageNext : keepRowHides(row, save.gallery_member_overrides, pageNext);
       // L1c: a take-back SAVES FIRST, its stamp composed from the next overrides; the row is written only after; then the press
       if (closing && settlement) await savesService.update(saveId, { settlement, memberOverrides: nextOverrides });
       const patch = await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides });

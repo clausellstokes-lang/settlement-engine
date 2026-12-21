@@ -53,8 +53,8 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
 import './makerSharing.css';
-import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
-import { saves as savesService } from '../../lib/saves.js';
+import { liftedRumorIdsOf, keepRowHides } from '../../domain/display/rumorLift.js';
+import { saves as savesService, readRowOverrides } from '../../lib/saves.js';
 
 /** The address a reader opens, for a slug (the share settings' own form). @param {string} slug */
 export function addressFor(slug) {
@@ -190,8 +190,11 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     try {
       // READER 2 (b): with no record to save, the rumours are never taken back in the overrides alone; nothing is written
       if (takesBack && !settlement) throw new Error('no record to save');
-      if (takesBack) await savesService.update(saveId, { settlement, memberOverrides: next });
-      const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: next } : { shareDm: !yes });
+      // L1e: where the overrides are written, the row is read as it stands and the hides this page did not open are kept
+      const row = overridesGo ? await readRowOverrides(saveId) : undefined;
+      const kept = row === undefined ? next : keepRowHides(row, overrides, next);
+      if (takesBack) await savesService.update(saveId, { settlement, memberOverrides: kept });
+      const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: kept } : { shareDm: !yes });
       try {
         updateSavedSettlement?.(saveId, overridesGo
           ? { gallery_share_dm: patch.gallery_share_dm, gallery_member_overrides: patch.gallery_member_overrides }
