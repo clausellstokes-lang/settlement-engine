@@ -126,6 +126,21 @@ message, in order; then one line to the chair.
   `powerVerbAgreement` the /Guilds considers/ negative; `powerProseNameInSentences` the twin anchor now `includes('Military')`,
   which other names also hold.
 
+## STILL RED, FOR A RULING (at `fab5e1d7`; each run by name, one worker)
+1. `tests/data/factionLabelSiblings.test.js` :: (d) carried, not resolved: the power step prints the declared row's text.
+   WHY: it calls the birth's power step and expects "Military/Guard"; the birth writes "Military" now, and a stored town
+   has no power step. PROPOSED: the chair retires (d) as the pin of a birth the owner's order ended (a commit of its own).
+2. `tests/generators/factionLabelClose.test.js` :: (d) soak1k-110 carries the twin and never the label. WHY: no birth holds
+   the label or its twin now; re-running the close on a rebuilt town repeats case (a). PROPOSED: retire as 1.
+3. `tests/domain/powerProseNameInSentences.test.js` :: r2r-town-39 (goal, quarrel, standing). WHY: these sentences are
+   written at birth, so a town rebuilt as stored before still says "the Military"; no reader line names the Guard.
+   PROPOSED: re-point to the stored fixture's frozen prose (`tests/fixtures/base-power-names/towns-born-before.json`
+   holds "the Guard" in its town-1, city-0, metropolis-0), or leave red by name.
+4. same file :: r2s-wartime-metropolis-1 (goal, quarrel, quarrel hook, standing (a war)). WHY and PROPOSED: as 3.
+5. same file :: r2s-famine-village-1 (crisis note (a famine)). WHY: the stored town's crisis note is silent after the
+   re-deal; none of 380 seeds tried (200 famine villages, 120 hamlets, 60 famine hamlets) has a crisis note naming the
+   Military as the decider. PROPOSED: leave red by name until a witness is found, or retire with 3 and 4.
+
 ## TESTS RE-AIMED (file, old, new, cause: the births of `72d66997`, the owner's order of the simpler names)
 - kind N, `bae7ab54`, each a power's old base name to the simpler name of the same power: catalogGuildTag,
   foundingWorldBones, journalPrintsTheTabsLeaf ("| Military/Guard |" to "| Military |"), claimsReadInHallForm,
@@ -186,6 +201,9 @@ message, in order; then one line to the chair.
 
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
-2. (a) to (f), R, d2 and the rulings on (d) are built. Held for the chair: the five reds under STILL RED, FOR A RULING;
-   d2's bare `{faction}` pools (generalStateProse.js, factionCompetition.js).
+2. (a) to (f), R, d2 and the rulings on (d) are built. Held for the chair: the five reds under STILL RED, FOR A RULING.
+   RULED, NOT YET BUILT: d2's bare `{faction}` pools (`domain/display/stateProse/generalStateProse.js`,
+   `domain/worldPulse/factionCompetition.js`) read `BASE_POWER_WORDS` (article, number) like every template naming a
+   base power; red first (a born town's pool line, e.g. "Merchants holds", reds); a town stored before prints as today;
+   a commit of its own.
 3. On a word: each answer a commit of its own, run by name, STATE current, push.
