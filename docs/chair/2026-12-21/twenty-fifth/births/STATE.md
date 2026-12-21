@@ -186,6 +186,6 @@ message, in order; then one line to the chair.
 
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
-2. Units (a) to (f), R and d2 are built. Next: run the held reds again on the tip; then D (generationForkCensus A6 its
-   own commit, the registry too), O labels, O scans. Each a commit of its own, STATE current, push.
-3. Then one line to the chair that the rulings are done, with the tip.
+2. (a) to (f), R, d2 and the rulings on (d) are built. Held for the chair: the five reds under STILL RED, FOR A RULING;
+   d2's bare `{faction}` pools (generalStateProse.js, factionCompetition.js).
+3. On a word: each answer a commit of its own, run by name, STATE current, push.
