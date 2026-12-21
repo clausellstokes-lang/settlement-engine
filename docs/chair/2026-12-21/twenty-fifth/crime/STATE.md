@@ -19,6 +19,8 @@
 - Players are shown nothing new; nothing new is drawn on a page; no new control. A red case under tests/security is a STOP for that step. Existing cases there are never changed; a case file may be ADDED, named in the push line.
 - Figures moved by the ordered rule are re-aimed by name, each kind in a commit of its own. tests/property/generatorGoldenMaster.test.js is red on the base by every row and is NOT recorded again.
 
+- CRIME 1's LATE PUSH (84757a36, STATE alone, after its named close 0fa6ff79) is taken by a plain merge; its notes are kept here: it proposed src/data/crimeSettings.js as R3's home and K fitted on the stored rows (done in the second measure); it noted the dial was NOT measured at its top and bottom (still not measured: the corpus is made with the dial at 50); and the chair's word of 08:36 (no line to the chair for a push).
+
 ## RED AND WHY
 - Nothing red by name. Both files of step (i) are new; no standing file of src/ or tests/ is touched yet. Before one is touched, its named tests are run on the base and listed here.
 
