@@ -18,7 +18,10 @@ and a second reader.
   composer stamps every rumour whatever the lift and the judge) reds the arm by name (an unlifted rumour served on the
   gallery road); taken out, the file byte-identical. Also green by name: tests/domain/publicProse.test.js (10),
   tests/components/publicProseVeilInvariance.test.js (4), tests/components/pdfCureBoughtInRoutes.test.js (5),
-  tests/domain/corpusCureGuards.test.js (118).
+  tests/domain/corpusCureGuards.test.js (118). PUSHED at 86f92d9f.
+- (next) (c)3 the save reads the row's stored overrides before it stamps (src/lib/saves.js, about 20 lines, no new
+  import), with tests/lib/saves.rumorLift.test.js NEW (red on the base, green after). Every tests/lib/saves*.test.js and
+  tests/lib/printedLawOnPlayersRoads.test.js green by name.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -43,6 +46,9 @@ and a second reader.
 
 ## NOT FOUND
 ## NOT BUILT
+## NOT RUN HERE
+- the first-paint byte ratchet (needs a build): src/lib/saves.js, in the first-paint chain, gains about 20 lines and no
+  import; the rumour words reach the save only through the composer's lazy import.
 ## FOR STRIKING
 - The stamp fails closed beyond the judge: a lifted rumour is stamped only where every person, power and house it names
   stands on the page the share serves (old: no rumour served; new: this). The judge's own text leaves that check to the

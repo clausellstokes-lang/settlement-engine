@@ -286,12 +286,29 @@ async function publicProseForRow(entry) {
   if (!isRecord(settlement) && !isRecord(aiSettlement)) return null;
   try {
     const { composePublicProse } = await loadPublicProseCompose();
+    const memberOverrides = await rowHidesOf(entry?.id);
     return {
-      data: isRecord(settlement) ? composePublicProse(settlement) : null,
-      ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement) : null,
+      data: isRecord(settlement) ? composePublicProse(settlement, { memberOverrides }) : null,
+      ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement, { memberOverrides }) : null,
     };
   } catch {
     return { data: null, ai: null };
+  }
+}
+
+/**
+ * THE LIFT (N-145): the share's stored overrides of the row being written, read before its stamp is composed, so the
+ * stamp carries the rumours the share lifts. A new row, a row not found or a failed read gives none: no rumour is lifted.
+ * @param {unknown} id @returns {Promise<Record<string, unknown>|null>}
+ */
+async function rowHidesOf(id) {
+  if (id == null || id === '' || !isConfigured || !supabase) return null;
+  try {
+    const { data, error } = await supabase.from('settlements').select('gallery_member_overrides').eq('id', String(id)).limit(1);
+    const overrides = error ? null : data?.[0]?.gallery_member_overrides;
+    return isRecord(overrides) ? overrides : null;
+  } catch {
+    return null;
   }
 }
 
@@ -802,7 +819,7 @@ async function supabaseUpdate(
     expectedOwnerId,
     isSessionCurrent,
   );
-  const publicProse = await publicProseForRow(partial);
+  const publicProse = await publicProseForRow({ ...partial, id });
   const updates = {};
   if (partial.name       !== undefined) updates.name = partial.name;
   if (partial.tier       !== undefined) updates.tier = partial.tier;
