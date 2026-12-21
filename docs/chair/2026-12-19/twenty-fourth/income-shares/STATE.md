@@ -14,6 +14,10 @@ BUILT (by sha)
   The measure (720 r2r corpus towns, by the door): stored rows not the reckoner's after a house added 521 of 719, removed
   480 of 720 (after the cure: 0 and 0); a line laid without its weight: 0 (before and after); a line gone under a siege
   that does not return when it lifts: 0 of 706; 14 towns refuse the siege.
+- Item 5, the history count's reach (`scripts/history-count.mjs`, its planted control added in the commit that carries
+  this line), run on the tip over 3,000 towns: 86 towns carry a lead, all 86 of the form "among"; thorp and hamlet carry
+  none (village 2, town 3, city 3, metropolis 5; the forced pairs 73); denied 0. The plants: `drop` (the trade row taken
+  out) counts 86 of 86 (among -> none); `rewrite` (every lead to another form) counts 86 of 86 (mostly -> among).
 
 TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last in the making)
 - tests/generators/weightPass.test.js (i); rows = weighTown's (Property Rents 26 first); the same lines at the reckoner's
@@ -56,7 +60,8 @@ RESUME PLAN
 1. Item 2: the security re-aim waits for the chair's word (sent by message); then a commit of its own.
 2. (item 3 done)
 3. (item 4 done)
-4. Item 5: the history count's reach in STATE, with its planted control.
+4. (item 5 done)
+5. Then: nothing more is ordered; at the chair's named tip of the combined copy, a plain merge.
 
 ## INCOME SHARES 2 (the successor; seated 19:34 UTC on 2026-12-20 at `873d17b539976398802f711226aeddb95b0b80d5`)
 
