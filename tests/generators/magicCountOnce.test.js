@@ -35,7 +35,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { defencePartsOf, defenceExactOf, defenceWillHoldOf } from '../../src/generators/defenseGenerator.js';
-import { criminalBrakesOf } from '../../src/generators/economy/criminalPower.js';
+import { crimeReadingAt } from '../../src/generators/economy/crimeReading.js';
 import { CRIMINAL_POWER_TUNING as CT, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
 import { DEFENCE_TUNING as DW } from '../../src/data/defenceWeights.js';
 
@@ -202,11 +202,16 @@ describe('count once, on the design\'s own law (ruling W1)', () => {
   test('the crime part (a rule part) is the rule\'s own value: order before crime cut by the share the reading leaves', () => {
     let seen = 0;
     for (const { seed, s } of births) {
-      const b = criminalBrakesOf(s, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
+      // STRICTER (CRIME 5, the chair's message on CRIME 4's late push): order before crime is recomputed here from the
+      // parts after every rule (the order points of every part but crime, nought to 100), not read from defence's own
+      // figure, so the check cannot agree with itself.
+      const { parts } = defenceWillHoldOf(s);
+      const orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q.id === 'crime' ? 0 : (q.dims.int || 0)), 0)));
+      const b = crimeReadingAt(s, orderBefore, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
       const types = (s.stress ? [s.stress].flat() : []).map((/** @type {any} */ x) => x?.type);
       const crime = Math.min(100, types.filter((k) => k && Object.hasOwn(DW.crises, k) && Object.hasOwn(DW.crises[k], 'crime')).reduce((a, k) => a * DW.crises[k].crime, b.crime));
-      const want = -(b.orderBefore * CT.orderCut * crime) / 100;
-      const part = defenceWillHoldOf(s).parts.find((q) => q.id === 'crime');
+      const want = -(orderBefore * CT.orderCut * crime) / 100;
+      const part = parts.find((q) => q.id === 'crime');
       expect(part?.dims.int ?? 0, seed).toBeCloseTo(want, 9);
       if (part) seen += 1;
     }
