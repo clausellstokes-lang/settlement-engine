@@ -19,6 +19,7 @@ import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readS
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
 import { withSummaries } from './gallerySummaries.js';
+import { lettingCoversGo } from './galleryCovers.js';
 import { track, EVENTS } from './analytics.js';
 import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
@@ -139,15 +140,14 @@ function stripImportConfidential(data) {
 }
 
 export async function updateGalleryMetadata(settlementId, metadata = {}) {
-  if (!isConfigured) throw new Error('Supabase not configured');
-  if (!settlementId) throw new Error('Missing settlement id');
+  if (!isConfigured || !settlementId) throw new Error(isConfigured ? 'Missing settlement id' : 'Supabase not configured');
   const patch = galleryMetadataPatch(metadata);
-  const { error } = await supabase
-    .from('settlements')
-    .update(patch)
-    .eq('id', settlementId);
-  if (error) throw new Error(error.message || 'Gallery metadata update failed');
-  return patch;
+  const write = async () => {
+    const { error } = await supabase.from('settlements').update(patch).eq('id', settlementId);
+    if (error) throw new Error(error.message || 'Gallery metadata update failed');
+    return patch;
+  };
+  return metadata.imageUrl === undefined ? write() : lettingCoversGo(settlementId, write);
 }
 
 // ── Map gallery (Project 2) ──────────────────────────────────────────────────
