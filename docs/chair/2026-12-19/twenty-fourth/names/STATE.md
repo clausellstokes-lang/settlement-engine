@@ -1,5 +1,50 @@
 # NAMES 1: STATE
 
+## NAMES 2 (the twenty-fifth chair's seat; PAUSED at the chair's word of about 02:11 UTC on 2026-12-21)
+
+THE SEAT: NAMES 2, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL). Seated about 01:50 UTC on
+2026-12-21 on this lane at `6547b787f50d4e806a0f31ae8074d1698e0627ec` (checked equal to the remote). PAUSED by the
+chair to make room for the owner's wording pass (02:1x UTC): nothing is wrong with the work. Its rulebook is the seating
+message and `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record `lane/chair-2026-11-08`.
+
+PUSHED:
+- `dc23e93594a232bfc59fcbb0b3ac146488fb32e1`, UNIT (a): a plain merge of `lane/fifth-join-2026-12-13` at
+  `22747bf4953c18ccc6c28604622379520b27befa`, the tip the chair named. The one meeting, in
+  `tests/store/personRenameGuardWide.test.js`, keeps both sides (the combined copy's "this settlement's text" and this
+  lane's card name `Eleven House`); that file is green by name. Its tree equals `git merge-tree` of the two tips but for
+  the settled meeting.
+
+THE SIX REDS ON THE MERGED TREE (exactly the six the seating message names; measured by name and by scratch probes, not
+committed), as sent to the chair:
+
+| file | measured cause | proposal | the chair |
+|---|---|---|---|
+| `tests/domain/powerRenameWritesOnce.test.js` (b) | dp-hamlet-0's goal names another woman (Hristina Lebedev to Ulita Alexeyeva) | re-aim the name, the same card | NAMED: re-aim, the same card, a commit of its own |
+| `tests/domain/voices/voicesBonds.test.js` | a one-word name ("Irmgard", pv-village-0): the test's `fam && ...` gives '' not false | wrap in Boolean(), the meaning kept | NAMED: Boolean() if the expression is the test's own (it is, line 106); if the source's, send file and line |
+| `tests/domain/townEdit/addPersonOverlay.test.js`, `addPersonPasses.test.js` (the chained adds) | town/riverside/road (seed amend-m2-4) add 13: the eight tries are spent on held secrets and "How they deal" lines, the eighth try's name ("Mathilde Stahl") is carried, the add is refused `name_taken` | no seed knob: the towns are the shared `tests/domain/townEdit/townEditTowns.js` | WAITS for the chair's ruling |
+| `tests/domain/townEdit/removePerson.test.js` T4 (`stillListed` 7, not 0) | city/coastal/port (amend-m2-8): the one-word name "Margarete" whole-word matches another person's "Margarete ..." in 7 places | the same: fixed shared towns | WAITS for the chair's ruling; T1 to be checked: a moved name alone or not |
+| `tests/domain/townEdit/personAttributeName.test.js` | SOURCE GAP: `src/domain/townEdit/typedWords.js :: namePoolOf` models the old flat `pickFirst`; 276 of the 492 born names of the fourteen towns fall outside it (blocks, "-in" forms, one-word names), so the editor offers another people's names | a cure in `typedWords.js`, outside the order | WAITS for the chair's ruling; nothing in `src` before it |
+
+### NAMES 2 RESUME PLAN (for a successor, who holds none of this seat's messages)
+
+Read COMMON-TWENTY-FIFTH whole, the seating message of NAMES 2 (from the chair), this section, and the rest of this file.
+Fetch the lane and check its tip equals the one the chair names. `npm ci`; `git fetch --unshallow origin` if shallow.
+Then, ONLY AS THE CHAIR RELEASES THE SEAT:
+1. `powerRenameWritesOnce` (b): the name re-aimed to the card the goal names on the merged tree (check it is the same
+   card by id as on `22747bf4`), the line's comment saying old and new; one commit, that file alone; list it under
+   SIGNED BY THE SEAT below with file, old, new and cause.
+2. `voicesBonds` line 106: `expect(Boolean(fam && fam === familyNameOf(o.name)), ...).toBe(false)`; one commit, that
+   file alone; listed the same way.
+3. The three that wait: do as the chair rules, nothing before.
+4. `removePerson` T1: check whether it is a moved name alone; say so to the chair in one line.
+5. The pronoun line: in the NAME FORMS C and D lanes' STATE files (on this lane under
+   `docs/chair/2026-12-13/nineteenth/`), two lines speak of the owner as "his" and "him": make them "their" and "them",
+   a commit of its own.
+6. Then units (c) and (d) of the seating message: the RESUME PLAN (a) and (b) of NAMES 1 below.
+Every push: `git push origin HEAD:refs/heads/lane/names-1-2026-12-20`, the hook's end read through a file; no commit
+while it runs; tip to the chair in one line.
+
+
 THE SEAT: NAMES 1, a builder of the twenty-fourth chair (the chair is session_01ACmDYWor3EuP2bx3xG75fL). Seated at about
 20:45 UTC on 2026-12-20. THE ORDER: the chair's AA-19 point 9 (in
 `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` on the record `lane/chair-2026-11-08`) and the seating
