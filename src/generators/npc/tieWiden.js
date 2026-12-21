@@ -28,6 +28,18 @@ const ageOf = (card) => {
 /** The powers a card belongs to by a membership that is not veiled, each with its rank. @param {Card} card @returns {Map<string, unknown>} */
 const openPowersOf = (card) => new Map((Array.isArray(card?.memberships) ? card.memberships : [])
   .filter((/** @type {any} */ m) => m && m.power && m.veiled !== true).map((/** @type {any} */ m) => [String(m.power), m.rank]));
+/**
+ * The two ranks of the first power both cards belong to openly (in the first card's order) where their ranks stand
+ * one step apart; null where there is none. @param {Card} a @param {Card} b @returns {[number, number] | null}
+ */
+const ranksOneApart = (a, b) => {
+  const theirs = openPowersOf(b);
+  for (const [power, rank] of openPowersOf(a)) {
+    const other = theirs.get(power);
+    if (typeof rank === 'number' && typeof other === 'number' && Math.abs(rank - other) === 1) return [rank, other];
+  }
+  return null;
+};
 
 /** @type {Readonly<Record<string, Readonly<{ holds: (from: Card, to: Card) => boolean, leads?: (a: Card, b: Card) => boolean }>>>} */
 export const WIDENED_TIE_FACTS = Object.freeze({
@@ -48,6 +60,11 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   // K4: both belong to one power, by a membership that is not veiled on either card; written as drawn
   shared_allegiance: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => { const theirs = openPowersOf(b); return [...openPowersOf(a).keys()].some((p) => theirs.has(p)); },
+  }),
+  // K5: both belong to one power (not veiled), their ranks in it one step apart; the higher rank (the lower number) first
+  precedence_rivals: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => ranksOneApart(a, b) !== null,
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => { const r = ranksOneApart(a, b); return r !== null && r[0] < r[1]; },
   }),
 });
 

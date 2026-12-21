@@ -25,6 +25,7 @@ const PAIRS = /** @type {Record<string, { holds: [any, any], not: [any, any], di
   elder_counsel: { holds: [card('old', { physical: { age: 'mid-sixties' } }), card('young', { physical: { age: 'mid-twenties' } })], not: [card('a', { physical: { age: 'late thirties' } }), card('b', { physical: { age: 'mid-forties' } })] },
   shared_calling: { holds: [card('smith', { category: 'economy' }), card('weaver', { category: 'economy' })], not: [card('a', { category: 'economy' }), card('b', { category: 'military' })] },
   shared_allegiance: { holds: [card('one', { memberships: [{ power: 'The Guilds', rank: 2 }] }), card('two', { memberships: [{ power: 'The Guilds', rank: 5 }] })], not: [card('a', { memberships: [{ power: 'The Guilds', rank: 2, veiled: true }] }), card('b', { memberships: [{ power: 'The Guilds', rank: 3 }] })] },
+  precedence_rivals: { holds: [card('higher', { memberships: [{ power: 'The Guilds', rank: 1 }] }), card('lower', { memberships: [{ power: 'The Guilds', rank: 2 }] })], not: [card('a', { memberships: [{ power: 'The Guilds', rank: 1 }] }), card('b', { memberships: [{ power: 'The Guilds', rank: 3 }] })] },
 });
 
 describe('the new kinds of tie', () => {

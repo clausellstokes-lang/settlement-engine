@@ -116,6 +116,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `A quarrel is coming in which their side has no clear line, and ${r.name} and ${s.name} have guessed differently.`,
     ]),
   }),
+  // K5 ({r} the higher rank)
+  precedence_rivals: Object.freeze({
+    label: 'Rivals for Precedence',
+    type: 'rival',
+    desc: Object.freeze([
+      (r, s) => `${r.name} stands one place above ${s.name} among their own people, and ${s.name} has never agreed that the order is right.`,
+      (r, s) => `${s.name} is next after ${r.name} and behaves as if the gap were an oversight. ${r.name} behaves as if it were a wall.`,
+      (r, s) => `${r.name} speaks first and ${s.name} speaks second at every gathering of their side. ${s.name} uses the turn to improve on what ${r.name} said.`,
+      (r, s) => `${r.name} and ${s.name} serve the same side, and each believes they serve it better. Only ${r.name} has the rank to show for it.`,
+      (r, s) => `${s.name} does much of the work that ${r.name} is thanked for. Both of them know it, and only ${s.name} says so.`,
+      (r, s) => `${r.name} outranks ${s.name} by a single step and is careful to use it. ${s.name} is careful to obey to the letter and no further.`,
+      (r, s) => `${r.name} got the place that ${s.name} expected. They work side by side, and their own people have learned not to seat them together.`,
+      (r, s) => `${r.name} and ${s.name} agree about nearly everything except which of them should stand ahead of the other.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `The order is to be looked at again this season. ${s.name} has been calling on the people who decide it.`,
+      (r, s) => `${r.name} has been ill twice this year, and ${s.name} asked after ${r.name}'s health a little too soon.`,
+      (r, s) => `At the last gathering ${s.name} spoke first. ${r.name} let it pass, and has not forgotten it.`,
+      (r, s) => `${s.name} has done something this month that their side cannot ignore. ${r.name} must now praise it in public.`,
+      (r, s) => `${s.name} has stopped doing the work, to see how long ${r.name} takes to be found out.`,
+      (r, s) => `${r.name} has given ${s.name} an order that cannot be obeyed to the letter. ${s.name} is deciding which way to fail.`,
+      (r, s) => `A place above them both has come open. Their side would rather not choose between ${r.name} and ${s.name}, and may have to.`,
+      (r, s) => `Someone outside their side has offered ${s.name} help in getting past ${r.name}. ${s.name} has not said no.`,
+    ]),
+  }),
 });
 
 /**
@@ -129,4 +154,5 @@ export const TIE_WIDENS = Object.freeze({
   mutual_leverage: Object.freeze(['shared_allegiance']),
   wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance']),
   genuine_respect: Object.freeze(['elder_counsel', 'shared_calling']),
+  peer_rivalry: Object.freeze(['precedence_rivals']),
 });
