@@ -102,9 +102,9 @@ describe('PowerTab — the institution-support web (on THE POWERS card)', () => 
     expect(within(detail).getByText('Grand Market')).toBeTruthy();
     expect(within(detail).getByText(SUPPORT_BASIS.aligned.merchant)).toBeTruthy();
     // Its name is an interactive link (opens the institution's in-context profile,
-    // which surfaces the compendium-authored identity). The accessible name is the
+    // which surfaces the compendium-authored identity). RE-AIMED (WORDS 2, group D): the accessible name is "Go to" and the
     // institution name; the "View ... profile" hint rides the button title.
-    const instLink = within(detail).getByRole('button', { name: 'Grand Market' });
+    const instLink = within(detail).getByRole('button', { name: 'Go to Grand Market' });
     expect(instLink.getAttribute('title')).toBe('Go to Grand Market'); // RE-AIMED (WORDS 2, group A row 125)
   });
 
