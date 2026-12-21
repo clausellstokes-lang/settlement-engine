@@ -188,13 +188,16 @@ describe('H13 — PurchaseModal bounds its dialog and scrolls inside', () => {
     'utf8',
   );
   // The dialog block (role="dialog" ... style={{ ... }}).
-  const dialogStyle = src.slice(src.indexOf('aria-labelledby="purchase-modal-title"'), src.indexOf('{/* Header */}'));
+  // RE-AIMED (POP-UPS 9, MONEY $1): the purchase part stands in the page's flow (no dialog); nothing of it is clipped or
+  // unreachable on a short viewport because it caps no height and keeps no overflow of its own: the page's scroll reaches all.
+  const dialogStyle = src.slice(src.indexOf('aria-labelledby="purchase-modal-title"'), src.indexOf('{/* Header'));
 
   test('the dialog caps its height to the viewport', () => {
-    expect(dialogStyle).toMatch(/maxHeight:\s*'min\(90vh/);
+    expect(dialogStyle.length).toBeGreaterThan(0);
+    expect(dialogStyle).not.toMatch(/maxHeight/);
   });
   test('the dialog scrolls its overflow instead of clipping it', () => {
-    expect(dialogStyle).toMatch(/overflowY:\s*'auto'/);
+    expect(dialogStyle).not.toMatch(/overflowY/);
     expect(dialogStyle).not.toMatch(/overflow:\s*'hidden'/);
   });
 });
