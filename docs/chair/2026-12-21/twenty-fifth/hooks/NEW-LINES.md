@@ -126,3 +126,93 @@ NEW:
 28. Swallows the ends of words when tired
 29. Says a person's name often when speaking to them, like a hand on the arm
 30. Breaks off to greet whoever passes, then picks up at the same word
+
+# PART TWO: THE HOOKS' STORES, THE MOST-DEALT FIRST (each new line with its beat, from the closed list of beats)
+
+## HOOKS, OTHER (NPC_FACTION_LOYALTY.other): 40 today, 40 new, 80 after; fed 275 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- Someone keeps paying off their small debts around the place before they can, and has left no name.
+- A cousin has arrived to stay without warning, and spends every day watching one particular house.
+- They found a name scratched into their door overnight, and it belongs to someone who died last winter.
+- Their savings were hidden in a place only one other person knew, and the savings are gone.
+- A neighbour's quarrel with them has gone before the people who settle disputes, and the hearing is next week.
+- Someone close to them has been ill in a way nobody can name, and recovers whenever one particular visitor stays away.
+
+NEW:
+1. A key they have never seen before has appeared on their own ring, and it fits a door they pass every day. [forbidden_knowledge]
+2. A grave they tend for the family has fresh flowers on it every week, and nobody in the family is leaving them. [grief]
+3. They were paid to carry a message and forgot it for a week, and the person it was meant for has since been hurt. [old_wound]
+4. Someone has been sleeping under their roof when they are out, and leaves the place cleaner than they found it. [outsider_suspicion]
+5. A debt they paid off years ago has been presented again, with a paper that carries their own mark. [hidden_debt]
+6. They were named in a dead neighbour's last words, and nobody will tell them what was said. [forbidden_knowledge]
+7. A friend has asked them to swear to something they did not see, and has offered nothing for it, which worries them more. [divided_loyalty]
+8. They have been left out of a gathering everyone they know was asked to, and no one will say whose doing it was. [rivalry]
+9. Something of theirs was returned by someone who should not have known whose it was. [outsider_suspicion]
+10. They buried something for a friend years ago, and the friend's heir has come asking where. [succession]
+11. A rumour about them is going round, and the detail in it is one only they and one other person knew. [betrayal]
+12. Their name has been put forward for a duty they never asked for, by someone who wishes them ill. [rivalry]
+13. They stood surety for a neighbour's loan, and the neighbour has stopped meeting their eye. [hidden_debt]
+14. A dog that is not theirs waits at their door each morning, and its owner has not been seen for days. [vanished_person]
+15. They have been asked to choose between two old friends who no longer speak, and both have set the same day. [divided_loyalty]
+16. A small sum is left on their step every month, and they have started to depend on it without knowing whose it is. [hidden_debt]
+17. Someone has been telling people that they owe a favour, and is collecting on it around the place. [hidden_debt]
+18. They recognized a face from a bad time in their past, and the face recognized them. [old_wound]
+19. A promise of marriage made for them as a child has been remembered by the other family. [forbidden_love]
+20. A neighbour's animals have sickened, and theirs is the only name anyone is saying. [rivalry]
+21. They have found the same small mark chalked on three doors, and their own is one of them. [looming_threat]
+22. A relative they quarrelled with has died and left them one thing: a locked box and no key. [grief]
+23. They agreed to keep a secret before they heard it, and now wish they had asked first. [forbidden_knowledge]
+24. A gift arrives for them at every turn of the season, each finer than the last, and never a name with it. [forbidden_love]
+25. They were the last to see a neighbour who has not come home, and they have told the story three slightly different ways. [vanished_person]
+26. A thing they sold in good faith has turned out to be worth a great deal, and the buyer has stopped greeting them. [rivalry]
+27. Their mark is on a paper they do not remember signing, and the paper gives away something that is theirs. [betrayal]
+28. Two people who hate each other have each started being kind to them in the same week. [divided_loyalty]
+29. They have noticed that every house they visit loses something small soon after, and others have noticed too. [outsider_suspicion]
+30. A child was left in their doorway with a note that names them and nothing else. [secret_identity]
+31. They owe their life to someone who has now asked for one thing in return, and it is not a small thing. [hidden_debt]
+32. Somebody has been mending their fence and sweeping their step by night, and they do not find it kind. [looming_threat]
+33. They gave evidence in a quarrel years ago, and the loser's family has moved in across the way. [old_wound]
+34. A thing they threw away has been brought back to them twice, wrapped, by someone who does not knock. [looming_threat]
+35. They have learned by accident what a neighbour is truly worth, and the neighbour has learned that they know. [blackmail]
+36. A friend who seemed to be dying told them where something is hidden, and the friend has since recovered. [forbidden_knowledge]
+37. They hold the only key to a neighbour's strongbox, and the neighbour has died without saying who should have it. [succession]
+38. Someone has been copying the way they dress and speak, and has started calling on the people they know. [secret_identity]
+39. They kept quiet when someone else took the blame for a thing they did, and that person has just come to ask them why. [old_wound]
+40. A wager they made as a joke has been won by the other party, who is not treating it as a joke. [hidden_debt]
+
+## HOOKS, ECONOMY (NPC_FACTION_LOYALTY.economy): 24 today, 24 new, 48 after; fed 117 of the 691 people of the 24 towns
+
+PATTERN (six of today's lines):
+- Their scales were tested and found heavy in their favour, and they swear someone changed them overnight.
+- A family they put out of business has opened again under a new name, two doors down.
+- Someone has been selling cheaper and worse goods under their mark, and customers are blaming them.
+- They have quietly stopped paying a supplier who cannot afford to take them to law.
+- A crate came to them by mistake, and the people who meant to receive it have started asking around for it.
+- Their apprentice has been offered a partnership by a rival, on condition that the apprentice brings the recipes.
+
+NEW:
+1. A customer has returned a piece of their work with a complaint that describes someone else's faults exactly. [rivalry]
+2. They have found that an old account in their books was settled twice, and the second payer has never asked for it back. [hidden_debt]
+3. Their prices have been matched to the coin by a rival for a month, as if someone were reading their slate each night. [betrayal]
+4. A buyer who always haggled has begun paying whatever is asked, and looking over one shoulder while doing it. [looming_threat]
+5. They took on a hand out of pity, and the hand knows the trade better than they do and will not say where it was learned. [secret_identity]
+6. Someone has offered to buy their whole business at a fair price, on condition that they never ask who the buyer is. [secret_identity]
+7. Their name stands on a bond for a partner's venture, and the partner has begun selling off the tools. [hidden_debt]
+8. An old customer has left them a debt in a will instead of a payment, and the heirs expect them to collect it from someone dangerous. [hidden_debt]
+9. They have been asked to price a thing they are certain was stolen, by someone they cannot afford to refuse. [crime_ring]
+10. Two of their oldest customers have fallen out, and each has said they will take their custom elsewhere if the other is served. [divided_loyalty]
+11. They undersold a rival to ruin last year, and the rival's child has just asked them for work. [old_wound]
+12. A sum is missing from their strongbox, and the only other key is held by the person they trust most. [betrayal]
+13. They have made something flawed for someone important, and it has not failed yet. [looming_threat]
+14. Their best worker has asked for wages in advance three times this season and has begun to flinch at callers. [hidden_debt]
+15. A tally they keep for a neighbour's trade shows the neighbour is failing, and the neighbour has just asked them for a loan. [scarcity_pressure]
+16. They were paid in coin that turned out false, and they have already spent half of it. [crime_ring]
+17. A rival has started praising their goods to everyone, loudly, and they cannot work out what it is costing them. [rivalry]
+18. They hold a pledge against a loan, and the pledge is worth far more than the borrower seems to know. [ambition]
+19. An order has come to them that only they could fill, for a thing no honest buyer would want made. [forbidden_knowledge]
+20. Their old master's heir says the business was only ever lent to them, and has a paper. [succession]
+21. Someone has been paying their workers a little extra to say what is made, for whom, and when. [corruption]
+22. They gave credit to half the street through a hard season, and the street has quietly agreed that nobody will be the first to pay. [scarcity_pressure]
+23. A customer died owing nothing and left them everything, and the family wants to know what they did to earn it. [succession]
+24. They have been keeping two lists of prices, one for friends, and both have been left where anyone could read them. [corruption]
