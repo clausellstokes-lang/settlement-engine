@@ -484,7 +484,7 @@ export function useGalleryPageState(routeSlug = null) {
   // patch the list tile AND the open dossier from the returned full state).
   const reactOn = useCallback(async (item, reactionKey) => {
     if (!auth?.user) {
-      setActionError('Sign in to react to public settlements.');
+      setActionError('Sign in to react.');
       setActionNotice(null);
       return;
     }
@@ -507,7 +507,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const reportOn = useCallback(async (item, reason = 'other', body = '') => {
     if (!auth?.user) {
-      setActionError('Sign in to report public settlements.');
+      setActionError('Sign in to report.');
       setActionNotice(null);
       return false;
     }

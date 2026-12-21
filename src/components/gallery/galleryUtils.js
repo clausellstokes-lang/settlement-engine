@@ -174,7 +174,7 @@ export function featuredSectionVisible(items) {
 export async function shareGalleryDossier({ slug, name } = {}) {
   if (!slug) return { ok: false, method: null };
   const url = galleryUrlFor(slug);
-  const title = name ? `${name} — SettlementForge` : 'SettlementForge dossier';
+  const title = name ? `${name} · SettlementForge` : 'SettlementForge dossier';
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
       await navigator.share({ title, text: title, url });
