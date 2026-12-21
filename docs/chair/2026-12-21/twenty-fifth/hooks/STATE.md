@@ -1,6 +1,6 @@
-# STATE: HOOKS 1 (lane/hooks-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f6)
+# STATE: HOOKS 2, after HOOKS 1 (lane/hooks-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f6)
 
-Written 2026-12-21 08:41 UTC.
+Written 2026-12-21 09:10 UTC (HOOKS 2 seated on 08d2c5ad, HOOKS 1's close; the lines below this date's own block are HOOKS 1's, kept).
 
 BUILT
 - (a) MEASURE: sent to the chair by message. Features 28, dealt with replacement, 16 of 24 towns held one twice. Tells 30 and speech 30, already no repeat until used up. Hooks, 0 of 24 towns.
@@ -13,9 +13,36 @@ BUILT
 - AGAINST THE CHAIR'S RULINGS, said to the chair: its messages of 06:20 to 06:53 UTC reached this seat in one batch after a4fb8652 was pushed. So the six lists after other and economy were wired though the chair had ruled no more wiring (833c9c0d, f82a113e), the stores stand doubled and not at ninety, and the re-aims are a file a commit, not one commit. Nothing was undone; the chair rules whether the six lists come out (plain revert commits, no force).
 - RESUMED 08:32 UTC by the owner's word (build everything, no join planned). (a) THE SECOND SHEETS WIRED, each a commit of its own, droppable by revert: d0b36f92 features to 90, 8ed7351d tells to 90, dae4bd58 speech to 90, 56eb5fbc the other hook list to 120 (pushed at 56eb5fbc). On the 24 towns: NO feature, tell, speech or hook stands twice in any town. Re-aims after it in one commit, 31ba8539 (faultsPeople, tailTies4Batch1, tailTiesBatch2): the same lines, new witnesses; loyaltyHooksRead and terrainPoolsHookLines held.
 
+BUILT BY HOOKS 2: THE HOOK THAT NAMES SOMEONE OF THE TOWN (the chair's ruling in the seating message of HOOKS 2, points 4a to 4e)
+- ONE COMMIT OF ITS OWN, droppable by revert: a9dad891 (the code and its two case files; this STATE and the sheet stand in the commit after it).
+- THE NAME IS DRAWN, NEVER STORED, NEVER SERVED. src/domain/dossier/hookNames.js (hookNamesOf, NAMED_HOOK_FORMS): pure, reads the maker's record, writes nothing.
+- THE MAKER'S PAGE ALONE: src/components/SettlementDetail.jsx is the one importer and the one provider (src/components/dossier/HookNamesContext.jsx, a bare context that imports no naming); src/components/new/tabs/PlotHooksTab.jsx reads the context and prints the named form. No provider (every reader's page, the preview as reader, the draft before saving): null, the line as stored. publicDossier: no name even inside a provider.
+- WHERE IT IS DRAWN: the Plot Hooks tab of the maker's saved page, in both modes. NOT drawn: the person's own page in Edit (its text box holds the stored line, which is what is changed), the search, the session sheet, the table view, the print.
+- THE FORMS: 32 pairs (stored line, named form), on the sheet as THE THIRD SHEET (NEW-LINES.md). A line is there only where its sentence already points at one living person the holder knows.
+- THE SHARE, MEASURED ON THE 24 TOWNS (the owner may strike it): 691 people hold a hook; 66 hold a line with a form (9.6 in 100); of those holders two in three are picked by key, less those with no one the form admits and those whose pick another holder took: 45 named, 6.5 in 100 of all hooks. 11 of the 24 towns show a named hook (none below a village; a metropolis 4 to 9).
+- THE PICK: keyed by the town's seed, the holder's id and each other person's id (no stream read). The same town gives the same person at every draw; a rename reaches the form (the name is read at the draw).
+- WHEN THE NAMED PERSON LEAVES THE TOWN: that hook alone moves to the next person of its own ranking, or shows its un-named line where another holder already names that next person; every other hook keeps its pick.
+- THE LANE'S RULES HELD BY CASE: no person named by two hooks of a town; never in their own hook (a namesake is passed over); British; no long dash; a line the maker wrote takes no name.
+- CASES ADDED, red on the base first (the module absent), then green: tests/domain/dossier/hookNames.test.js (6) and tests/security/hookNamesMakerOnly.test.jsx (42: no reader's root reaches the naming function or the maker's page, 30 roots; the function has one importer; the stored record and seven served records of four towns are the same bytes with the naming on and off; the tab prints a named form inside the maker's provider alone).
+- THE PLANT (security class): the naming imported into PlotHooksTab.jsx on the working copy: 8 cases red; the plant taken out.
+- NO EXISTING CASE UNDER tests/security WAS CHANGED.
+- THE SMALL CHECK, DONE, NOTHING CHANGED: the NOT rows of the tail ties' two cases. 49 rows: 12 LIVE, 37 VACUOUS at this tip (the line's refusal taken off on a scratch copy, one line at a time: the seed no longer lands on the line). tailTies4Batch1: LIVE the three "road" rows (r2r-city-6, r2r-city-22, r2r-metropolis-16); VACUOUS all 11 others (cargo 5, scales 3, lender 3). tailTiesBatch2: LIVE traveller r2r-metropolis-14; suppliers r2s-under_siege-city-1; provenance r2r-metropolis-44; shipment r2r-city-48 and r2s-under_siege-city-1; district r2s-politically_fractured-village-0; armoury r2r-town-23; sea r2r-city-22 and r2r-city-35; VACUOUS the other 26. Three of the LIVE rows are a roll landing on the line and refused (shipment r2r-city-48, district, armoury r2r-town-23); the rest are refused in a draw-free walk or at the twin. The fronts and theatre rows pin a wording no longer in the source. PROPOSED, not done: new witnesses for the 37 rows, searched by the same method, in a commit of their own.
+
+FOR STRIKING (HOOKS 2)
+- The share: two holders in three of those whose line has a form (old: no hook named; HOOKS 1's design said one hook in three of all).
+- The 32 named forms, on THE THIRD SHEET.
+- The gap closed with the smallest thing: the named form is drawn on the Plot Hooks tab alone (the one place the maker's page prints a person's hook as reading matter).
+
+CHOICES NOT BUILT (HOOKS 2)
+- The named form on the session sheet, the table view and the maker's search.
+- A power or a house named in a hook (the ruling names a person).
+- A form for the lines of the by-title lists.
+
 RED AND WHY
+- tests/security/finalGatesHeld.test.jsx, NOT VACUOUS (its dp-town-107 arm): RED AT HOOKS 1's CLOSE (08d2c5ad, run on an untouched copy of that commit by HOOKS 2), so not the named hook's; the same sample town as finalRecordCensus below (the town no longer draws the line). A case under tests/security: NAMED TO THE CHAIR by message, not changed, not re-aimed.
+- Run by name with the named hook, red and not naming its files (not chased): tests/lint/presumedThings.walker.test.js (4 cases, rows of other files), tests/ui/dossierWordsHold.test.jsx (the stored towns' words on every tab, moved by the larger stores; recorded again once at the join). The other 21 files that name the changed files: green.
 - tests/domain/facts/finalRecordCensus.test.js, NOT VACUOUS: THIS LANE'S (green on the base), still red, the test not changed. Its fourth anchor, 'V:dp-town-107 hook: Three guards have gone missing', is a stored PERSON'S hook the record refuses; the town no longer draws it. SEARCHED: 270 births of dp-town-107's own config (dp-town, dp-city, dp-village, 200 to 289) hold no stored person's hook that the record refuses. The sample still holds two refused stored hooks of other stores: 'C:dp-hamlet-26 hook: Someone is sabotaging both guilds' (already an anchor) and 'V:dp-hamlet-106 hook: A journeyman denied mastership has proof the exam was rigged'. QUESTION FOR THE CHAIR, with the smallest answer proposed: re-aim the fourth anchor to 'V:dp-hamlet-106 hook: A journeyman denied mastership' (a plan-V stored hook the record refuses, as before; of the history store, not a person's). Not done without the chair's word, since the chair ruled it is not re-aimed to a looser thing.
-- NOT CHECKED: whether a NOT row of tests/generators/tailTies4Batch1.test.js or tailTiesBatch2.test.js went vacuous (the line gone because the roll moved, not because the fact refuses it). Check: on the base, list which NOT rows printed the line before the fact's cure; on the tip, confirm the seed's roll still lands on the line when the declaration is taken off on a scratch copy.
+- CHECKED by HOOKS 2 (see BUILT BY HOOKS 2, THE SMALL CHECK): 37 of the 49 NOT rows of the two tail ties' cases are vacuous at this tip; nothing changed.
 - tests/lint/poolDominance.walker.test.js: GREEN by name (17 of 17) on the tightened row; see SIGNED, below.
 - tests/lint/samenessHideable.walker.test.js TOTALITY (src/data/rumors/rumorLines.js RUMOR_LINES unregistered): red on the base too, not this lane's.
 - tests/generators/hookThemeDraws.test.js pin:no-hook-is-lost (2123 for 2144): red on the base too, not this lane's.
@@ -28,7 +55,7 @@ NOT FOUND
 
 NOT BUILT
 - The by-title lists (src/data/personHooksByTitle.js, 45 titles, 182 lines) are NOT doubled: they are dealt only when a list runs dry, and on the 24 towns they now feed no one. The chair rules whether they are owed.
-- (d), which waits for the chair's ruling on (a).
+- (d) is built by HOOKS 2 as the chair ruled it (see BUILT BY HOOKS 2).
 
 FOR STRIKING
 - none
@@ -39,28 +66,15 @@ TESTS RE-AIMED (each file in a commit of its own, twice: after the first two lis
 - tests/generators/tailTiesBatch2.test.js (c241eea0, f2a86191): INSTEAD witness r2r-city-55 to r2r-city-3; KEEP witnesses: shipment r2r-city-1 to r2r-city-7; traveller and drinks to r2r-city-0; petition to r2r-city-7; captain to r2r-city-10; armoury to r2r-city-2; quarrel r2s-succession_void-hamlet-0 to -4.
 - tests/generators/loyaltyHooksRead.test.js (1db0d448, c0c8f095): the market town's witness r2r-town-1 to r2r-town-5.
 - tests/generators/terrainPoolsHookLines.test.js (c7c6b9f4, 5a511b13): the landlocked witness soak1k-33 to soak1k-17.
-- NOT CHECKED: whether a NOT row of the two tailTies files went vacuous by the same move (the line gone for the roll's sake, not the fact's).
 
 SIGNED, NAMED BY THE CHAIR (06:53 UTC: 'the dominance ceilings of the loyalty hooks' store move with the store's ordered growth')
 - scripts/census/pool-dominance.register.json, the row ledger:npcData:NPC_FACTION_LOYALTY alone: top1 0.15 to 0.0288, top5 0.3109 to 0.1207, lines 40 to 80, the figures the tighten door wrote (the higher of its two corpora). The door also lowered 67 other rows; those were put back as they were, since the chair named this store alone.
 
-RESUME PLAN (the chair's order of 06:36 UTC; this lane goes whole to the next account and has not joined)
-0. Read the chair's seating message for HOOKS 1, its common page, the chair's rulings of 06:20 to 06:53 UTC on 2026-12-21 (ask the chair of the day for them), and this STATE. Ask first whether the six lists wired against the ruling stay.
-1. THE SECOND SHEET TO NINETY: WIRED (see BUILT). A line the owner strikes leaves by one small commit: its array in src/data/npcData.js and its ledger row under docs/census/declarations (renumber ids, lower pool.lines); for a hook, its row in src/domain/hookThemes.js; then the five files under TESTS RE-AIMED by name.
-2. THE HOOKS' LISTS AS RULED: other to 120 (wired); economy and government to 48 each (wired). Wired beyond the ruling: criminal 36, military 48, magic 16, religious 36, small_settlement 36. Not doubled: the by-title lists (src/data/personHooksByTitle.js, 45 titles, 182 lines), dealt only when a list runs dry. A new hook line needs its beat row in src/domain/hookThemes.js. Every wiring moves the seed witnesses: one pass of re-aims after the last wiring, over the five files under TESTS RE-AIMED, and the tighten door again for the loyalty row.
-3. (c of 08:32) THE NAMED HOOK, NOT BUILT. THE DESIGN, ten lines:
-   1. One hook in three: a key of the seed and the person's id picks it (no draw); a saved town is not touched.
-   2. A new small store of lines with one slot, a person's or a power's; dealt by the same key; no line twice in a town.
-   3. The target is read from the town's record: another person of the town or a power of the town; never a house; never invented.
-   4. Stored as a goal is: the finished text in plotHooks and a target record beside it ({ kind: person or power, id }), and the un-named line the person would have held, kept beside it.
-   5. Dealt at the coherence seam, where goals are dealt, after names, ranks and ties are final; the truth check reads the finished text.
-   6. A rename reaches it by the road a goal's name travels: the person's hook joins the rename surfaces for person and power; the target's id moves as a goal's does.
-   7. Hiding: the hook is served or withheld on every road exactly as a goal is; where the target is withheld from a reader, that reader is served the un-named line of point 4.
-   8. The die in Edit deals an un-named line by its own road and clears the target record.
-   9. The security class: a NEW case file under tests/security, red first, a plant on a scratch copy: a name a reader's page withholds is never printed in another person's hook, on any road.
-   10. If point 7 cannot be made whole on a road, the named hook stays unwired for that reader's page, said plainly.
-   ONE MEASURE WAS OWED BEFORE IT AND IS SENT (by message only, read not run; it should be run before the build).
-4. STORED TOWNS THAT MOVE: not counted. (b) moves the feature of any stored town that held one twice; every larger store moves every stored person's feature, tell, speech and hook. The stored reference towns are recorded again ONCE, through the signed door, after hooks, ties and names are all wired; on no lane before.
-5. THE EDGE BUNDLE (supabase/functions/_shared/engineBundle.js) still holds the old stores; it is not rebuilt on a lane.
-6. PINS, in order: finalRecordCensus's sample town (RED AND WHY, first line); the tailTies NOT rows' vacuity check; then the re-aims of item 2.
-7. Push by: git push origin HEAD:refs/heads/lane/hooks-2026-12-21. No pull request, ever.
+RESUME PLAN (HOOKS 2, 09:10 UTC; no join is planned: build to completion, push every whole step)
+0. Read the seating message of HOOKS 2 (ask the chair of the day), COMMON-TWENTY-FIFTH.md and SEAT-HOOKS-1.txt on lane/chair-2026-11-08, and this STATE.
+1. THE NAMED HOOK IS BUILT (see BUILT BY HOOKS 2). The chair reads it with a second reader before it joins. A struck form leaves by its row in NAMED_HOOK_FORMS (src/domain/dossier/hookNames.js) and its pair on THE THIRD SHEET; a new share is SHARE and SHARE_OF in the same file. Run by name: tests/domain/dossier/hookNames.test.js, tests/security/hookNamesMakerOnly.test.jsx.
+2. NEVER import src/domain/dossier/hookNames.js anywhere but src/components/SettlementDetail.jsx: the security case reds.
+3. OPEN, the chair's to rule: finalRecordCensus NOT VACUOUS (RED AND WHY, first line; not re-aimed); the 37 vacuous NOT rows of the tail ties' cases (new witnesses proposed, not done); whether the six lists wired beyond the ruling stay; the by-title lists.
+4. A line the owner strikes from a store leaves by one small commit: its array in src/data/npcData.js, its ledger row under docs/census/declarations, for a hook its row in src/domain/hookThemes.js; then the five files under TESTS RE-AIMED by name. A struck hook line that has a named form takes its pair with it.
+5. STORED REFERENCE TOWNS are recorded again once, at the join, on no lane. The edge bundle (supabase/functions/_shared/engineBundle.js) is not rebuilt on a lane and holds the old stores.
+6. Push by: git push origin HEAD:refs/heads/lane/hooks-2026-12-21 (the hook runs about four minutes; read its end through a file). No pull request, ever.

@@ -576,3 +576,72 @@ NEW, NOT WIRED (each with its beat):
 38. They are the only witness to a kindness that the doer wants kept secret and the receiver wants known. [divided_loyalty]
 39. People have begun asking their advice on a matter they know nothing about, because of something a friend said of them. [secret_identity]
 40. They took the blame for something small long ago, and it is now being counted as the first of several. [looming_threat]
+
+# THE THIRD SHEET: THE NAMED FORMS OF A HOOK (the owner, 2026-12-21: "Some but not all"). WIRED (src/domain/dossier/hookNames.js).
+
+Drawn on the maker's own page alone; never stored, never served. Each pair: the stored line as it stands, then the form it takes with a name. NAME stands for another person of the same town. A struck pair leaves by its one row in NAMED_HOOK_FORMS.
+
+1. STORED: A merchant they spoke against has started praising them in public, and will not say why.
+   NAMED: NAME, whom they spoke against, has started praising them in public, and will not say why. [names anyone of the town]
+2. STORED: A decision they gave in haste has been quoted back to them as precedent, by someone they would never have given it to.
+   NAMED: A decision they gave in haste has been quoted back to them as precedent, by NAME, to whom they would never have given it. [names anyone of the town]
+3. STORED: Someone repeated to them, word for word, a judgement they have not yet given.
+   NAMED: NAME repeated to them, word for word, a judgement they have not yet given. [names anyone of the town]
+4. STORED: Someone they punished fairly has become well liked, and the story of the punishment is being retold without the reason.
+   NAMED: NAME, whom they punished fairly, has become well liked, and the story of the punishment is being retold without the reason. [names anyone of the town]
+5. STORED: They lost a wager to someone who now wants payment as a closed eye on one particular night.
+   NAMED: They lost a wager to NAME, who now wants payment as a closed eye on one particular night. [names anyone of the town]
+6. STORED: They owe their life to someone they have since been told to arrest.
+   NAMED: They owe their life to NAME, whom they have since been told to arrest. [names anyone of the town]
+7. STORED: They accepted a horse as a gift from a man who has since been named in a matter they must look into.
+   NAMED: They accepted a horse as a gift from NAME, who has since been named in a matter they must look into. [names anyone of the town]
+8. STORED: Someone has been generous to the people under their command and asks them only about the weather and the hours they keep.
+   NAMED: NAME has been generous to the people under their command and asks them only about the weather and the hours they keep. [names anyone of the town]
+9. STORED: A buyer has paid them in advance for a whole season of goods, far above the price, and will not say what the goods are for.
+   NAMED: NAME has paid them in advance for a whole season of goods, far above the price, and will not say what the goods are for. [names anyone of the town]
+10. STORED: A rival has hired away their two best hands in one week, on wages the rival cannot afford for long.
+   NAMED: NAME has hired away their two best hands in one week, on wages that cannot be afforded for long. [names a person of the trades]
+11. STORED: A lender has bought the note on their shop and wants it settled by the end of the month.
+   NAMED: NAME has bought the note on their shop and wants it settled by the end of the month. [names anyone of the town]
+12. STORED: A buyer who always haggled has begun paying whatever is asked, and looking over one shoulder while doing it.
+   NAMED: NAME, who always haggled, has begun paying whatever is asked, and looking over one shoulder while doing it. [names anyone of the town]
+13. STORED: A rival has started praising their goods to everyone, loudly, and they cannot work out what it is costing them.
+   NAMED: NAME has started praising their goods to everyone, loudly, and they cannot work out what it is costing them. [names anyone of the town]
+14. STORED: They have been asked to price a thing they are certain was stolen, by someone they cannot afford to refuse.
+   NAMED: They have been asked to price a thing they are certain was stolen, by NAME, whom they cannot afford to refuse. [names anyone of the town]
+15. STORED: They have made something flawed for someone important, and it has not failed yet.
+   NAMED: They have made something flawed for NAME, and it has not failed yet. [names a person of high influence]
+16. STORED: An honest official they have never managed to buy has started asking about one of their fronts by name.
+   NAMED: NAME, whom they have never managed to buy, has started asking about one of their fronts by name. [names a person of the government]
+17. STORED: They were paid to frighten someone who did not frighten, and who has since sent them a polite invitation.
+   NAMED: They were paid to frighten NAME, who did not frighten, and who has since sent them a polite invitation. [names anyone of the town]
+18. STORED: They're protecting someone from something worse. The someone doesn't know and wouldn't thank them.
+   NAMED: They're protecting NAME, who doesn't know it and wouldn't thank them, from something worse. [names anyone of the town]
+19. STORED: A rival has published a result they reached first and told no one about.
+   NAMED: NAME has published a result they reached first and told no one about. [names a person of the magic list]
+20. STORED: Someone has paid in advance for an answer to a question they are afraid to look into.
+   NAMED: NAME has paid in advance for an answer to a question they are afraid to look into. [names anyone of the town]
+21. STORED: A neighbour has accused them of moving a fence, and the neighbour has witnesses who were not there.
+   NAMED: NAME has accused them of moving a fence, and has witnesses who were not there. [names anyone of the town]
+22. STORED: They told a lie to protect a friend, and the friend is now repeating it to people who matter.
+   NAMED: They told a lie to protect NAME, who is now repeating it to people who matter. [names anyone of the town]
+23. STORED: A friend has asked them to swear to something they did not see, and has offered nothing for it, which worries them more.
+   NAMED: NAME has asked them to swear to something they did not see, and has offered nothing for it, which worries them more. [names anyone of the town]
+24. STORED: They stood surety for a neighbour's loan, and the neighbour has stopped meeting their eye.
+   NAMED: They stood surety for a loan to NAME, who has stopped meeting their eye. [names anyone of the town]
+25. STORED: A neighbour's quarrel with them has gone before the people who settle disputes, and the hearing is next week.
+   NAMED: NAME's quarrel with them has gone before the people who settle disputes, and the hearing is next week. [names anyone of the town]
+26. STORED: They owe their life to someone who has now asked for one thing in return, and it is not a small thing.
+   NAMED: They owe their life to NAME, who has now asked for one thing in return, and it is not a small thing. [names anyone of the town]
+27. STORED: Their name has been put forward for a duty they never asked for, by someone who wishes them ill.
+   NAMED: Their name has been put forward for a duty they never asked for, by NAME, who wishes them ill. [names anyone of the town]
+28. STORED: They kept quiet when someone else took the blame for a thing they did, and that person has just come to ask them why.
+   NAMED: NAME took the blame for a thing they did while they kept quiet, and has just come to ask them why. [names anyone of the town]
+29. STORED: Someone who did them a good turn asked only for their name in return, and has been using it.
+   NAMED: NAME did them a good turn, asked only for their name in return, and has been using it. [names anyone of the town]
+30. STORED: People have begun asking their advice on a matter they know nothing about, because of something a friend said of them.
+   NAMED: People have begun asking their advice on a matter they know nothing about, because of something NAME said of them. [names anyone of the town]
+31. STORED: They were given a fine thing in thanks, and have since seen its twin on someone who says theirs was stolen.
+   NAMED: They were given a fine thing in thanks, and have since seen its twin on NAME, who says theirs was stolen. [names anyone of the town]
+32. STORED: A customer paid them with a ring that someone else has reported stolen.
+   NAMED: A customer paid them with a ring that NAME has reported stolen. [names anyone of the town]
