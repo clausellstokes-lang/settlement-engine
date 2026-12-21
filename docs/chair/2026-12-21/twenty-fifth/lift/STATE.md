@@ -327,19 +327,11 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 
 ## RESUME PLAN (LIFT 2, current at each push)
 1. Read SEAT-LIFT-2.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 2 section at the head of this file.
-2. R1: RULED YES by the chair (its messages of 17:14 and 17:51 UTC, received about 18:55): lines 102 to 105 of
-   tests/security/hideAllTakesRumours.pglite.test.jsx move together (102 ['save','switch','update_shared_page']; 103-104 read
-   writes[1], the switch; 105 reads writes[0].patch.data, the save); a commit of its own naming the ruling, red on today's
-   code; then R's pickHideAll saves first with the next overrides (L1c's path), its own commit, HELD.
-2b. AFTER S, R5, E2, for READER 3 (who read L1c: no leak, nothing loosened, one fault in words), each red first, own commit,
-   a plant, HELD: L1d src/hooks/useGalleryShareControls.js handleCurateDone, the press's catch says SHARING.updateFailed (not
-   the save's line) and, where the dialog draws a status, SHARING.changes; its case in tests/hooks/galleryShareClosingEye.test.jsx.
-   L1e: before every write of the overrides, read the row as it stands and keep the hides this page did not open; STOP, one
-   line to the chair, if a road needs a server function. Then run tests/ui/dossierWordsHold alone, with time; write it here.
-3. U: DONE (2b71edcd62, re-aims 3c74cc8b3c).
-4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
-   editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
-   Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1, S's fault, R5, E2, L1d, L1e DONE. PICTURES DONE; O1, O2, O3 DONE. THE OWNER'S PICTURES DONE; L1e2 and L1f DONE. THE LIST IS DONE. (Was: L1e2, then L1f (five writers: useGalleryShareControls handleMode and handleRefreshSnapshot,
-   ShareToGallery's publish, settlementRenameHelpers:389, settlementSliceHelpers:650; read-then-write is NOT ATOMIC, a limit). (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
-6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
+2. LIFT 2's WHOLE LIST IS DONE AND PUSHED: R1, U, S, R5, E2 (the seat's order); READER 2's and READER 3's cures (S's fault, R5's
+   fault, (a), (b), L1d, L1e, L1e2, L1f); the owner's O1, O2, O3; every picture. Shas in the sections above.
+3. HELD for a reader, by sha in the sections above: READER 2 (G-T1 and its O2 re-aim, S's fault cure, R1's cure and (b), R5's
+   cure and its fail-closed cure, O3's arm); READER 3 (L1d, L1e, L1e2, L1f).
+4. Open for the chair: the finding under L1f (a refused read in the two carries); the read-then-write limit (not atomic).
+5. Not run here: the first-paint byte ratchet (saves.js grew), the whole suite, the whole security run.
+6. Base reds: the LIFT 2 section's list and LIFT 1's RED AND WHY; none new from this lane by the runs named above.
+7. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
