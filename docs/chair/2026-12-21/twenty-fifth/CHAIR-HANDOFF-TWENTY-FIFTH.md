@@ -1154,3 +1154,146 @@ otherwise.
     move where a shared page draws it; the signed-out notice's move; every money pop-up; every step of the criminal
     build that changes what a reader is served.
 
+
+- **AB-8 THE GLOBAL STOP: EVERY BUILDER INTERRUPTED AT THE OWNER'S LINE; THE SIX LANES' TIPS AS THE REMOTE HOLDS THEM;
+  THE NEXT ACCOUNT TAKES UP FROM EACH LANE'S STATE** (written 10:26 UTC on 2026-12-21)
+  - 1. THE STOP. At about 10:14 UTC the chair interrupted the seats then at work on the lanes of AB-7 point 3 (TIES 2,
+    and CRIME 2 and HOOKS 2, which the chair had set to work again at 10:13 UTC after they stood idle, as point 3
+    says; NAMES 4 had closed at its context line), with no warning, as their pages say. No closing message was asked
+    for. Each seat was ordered to push every whole step at once and to keep its STATE and RESUME PLAN current with
+    every push; what a seat had not pushed at the interrupt is lost. NO JOIN WAS MADE: the combined copy stays at join
+    27 (`9dfdb81e176e7555b9c8b749e53b877ba3c72d84`). A CHANGE TO AB-7 POINT 3 (d) AND (f): TIES 1 and NAMES 3 answered
+    the resuming at 08:31 UTC that they stood at their context lines, and closed with nothing built; TIES 2 and NAMES
+    4 were seated at 08:40 UTC on the same lanes, at the same tips, with the same orders (`seats/SEAT-TIES-2.txt`,
+    `seats/SEAT-NAMES-4.txt`, filed with this entry). AND TO POINT 3 (e): HOOKS 1 wired the second sheets, a commit a
+    sheet (its close: `08d2c5ad70ce7ce32270fa84de89f23efdebb3d1`), left its own red case red and named, and closed at
+    its context line at 08:45 UTC; HOOKS 2 was seated at 08:46 UTC on the same lane for the hook that names someone,
+    WITH THE CHAIR'S RULING, told to the owner for striking: the name is drawn on the maker's own page alone, at the
+    moment of drawing, never stored and never served, and every other road stays as it is today
+    (`seats/SEAT-HOOKS-2.txt`, filed with this entry). AND TO POINT 3 (a): CRIME 1 pushed the measure, the first step
+    of the build (the capture as one pure sum, read by nothing yet) and its measure of what each eye is served today,
+    and closed at its context line at 09:03 UTC; CRIME 2 was seated at 09:06 UTC on the same lane with the chair's
+    rulings R1 to R6 written into its page (`seats/SEAT-CRIME-2.txt`, filed with this entry), the measure to be taken
+    again first.
+  - 2. THE TIPS, read from the remote after the stop. CRIME 2 after CRIME 1 (the criminal power):
+    `lane/crime-2026-12-21` at `48fd8bec1a4e2aea36d0ca75f86e154c00f8e876` (13 commits beyond its base of AB-7);
+    POP-UPS 6 (the pop-ups left; closed at its context line at 09:12 UTC, no successor seated):
+    `lane/pop-ups-2026-12-20` at `dccabf2c882f807bafd08e2799076357460061d6` (4 commits beyond its base of AB-7);
+    RENAME 1 (the renames' Save; closed at its context line at 09:42 UTC with every label answered):
+    `lane/rename-cure-2026-12-21` at `92efa587bcc3799865656583677970a8f398cc6e` (16 commits beyond its base of AB-7);
+    TIES 2: `lane/ties-2026-12-21` at `22c46d07a7c51bdf0a55e9e029de6a3562f6a703` (10 commits beyond its base of AB-7);
+    HOOKS 2: `lane/hooks-2026-12-21` at `1ab18c612254c4b24ec92fa3f0a05bdcb0977426` (8 commits beyond its base of
+    AB-7); NAMES 4 (closed at its context line at 10:11 UTC): `lane/names-1-2026-12-20` at
+    `697fd8dc1b42c14500b2df576ad38902efbf92fe` (16 commits beyond its base of AB-7).
+  - 3. WHAT THE CHAIR KNOWS OF THEM, from the seats' own messages; NONE OF THIS CODE HAS BEEN READ BY A CHAIR.
+    - (a) CRIME 1: its unit 1, THE MEASURE, is pushed (`docs/chair/2026-12-21/twenty-fifth/crime/MEASURE.md` on its
+      lane; a prototype in `measure.mjs`, nothing under `src/` changed by it; 1,818 made towns). THE OWNER WAS TOLD at
+      about 08:58 UTC, in chat: the three towns of AB-5 old beside new; that the criminal power stands first in no
+      town of the corpus (in 4 today); THE LARGE MOVE (1,074 of the 1,818 towns have no criminal house, and there
+      crime falls to its floor and the order score rises by about 11; the safety word moves in 400 towns); that today
+      a crisis lifts crime twice in 813 towns and the new way counts it once; and FOUR RULINGS OF THE CHAIR, each the
+      owner's to strike, sent to the seat at 08:56 and 08:58 UTC: (1) NO HARD TOP: the crime figure that defence and
+      the safety word read follows a curve that nears 100 and never reaches it (the prototype had the besieged city at
+      100); (2) THE MAKER'S CRIME DIAL KEEPS ITS FORCE in every town: a town with no criminal house keeps a little
+      crime by the dial, by ONE named constant that reads nought for the owner's word "none" and today's cut for "as
+      today"; (3) every number of the build in ONE file of named constants, each the owner's to strike; (4) at a
+      town's making no house that earns a line backs the criminal power, and no base share is added (the owner may say
+      "a share at making"). THE MEASURE IS TO BE TAKEN AGAIN with (1) and (2) and shown to the owner beside the first.
+      TWO MORE RULINGS went into CRIME 2's page (R5 and R6 there): GUARANTEED AND TO BE PINNED, no figure a reader's
+      page is served moves with a lawful house's share to the criminal power (the powers' own line; so the order score
+      and the safety word a reader is served are reckoned from the capture's own part alone, and the backed part
+      reaches the maker's eyes only; built at step (iv) behind one named switch with a case added under
+      `tests/security`; A HELD MATTER, told to the owner as theirs to strike); and the knot of steps (iii) and (iv) is
+      answered as CRIME 1's STATE proposes. CRIME 1's measure of what each eye is served today is in its STATE: at
+      rest a reader's page is served no criminal line, no shadow figure and no rung. THE SECOND MEASURE (CRIME 2, in
+      `MEASURE.md` on the lane, under that heading) WAS TOLD TO THE OWNER at 09:14 UTC: with the curve no town reads
+      100 (the most is 89; the besieged city 88, where the first measure had 100); for the 1,074 towns with no
+      criminal house, at the three settings of S (nought, a quarter, 55 hundredths): crime's middle 2, about 11, about
+      23 (about 32 today), and the safety word moves in 386, 350 and 112 of the 1,818 towns; the same three towns old
+      beside new at a quarter. THE CHAIR THEN CHANGED ITS RULING (2), told to the owner as theirs to strike: S STANDS
+      AT 55 HUNDREDTHS ("as today"), because it moves the fewest towns the owner did not ask to move and keeps the
+      dial's present force; and ruled that THE PETTY FLOOR HOLDS IN EVERY TOWN (crime's strength is the greater of the
+      curve and S times the dial's reading through the brakes), so that a town with a criminal house never reads less
+      crime than the same town without one. The second measure's tables were made with the floor only where no house
+      works. NO STRIKE WAS RECEIVED before the stop.
+    - (b) RENAME 1, by its own lines: ALL TEN LABELS ARE ANSWERED ON ITS LANE AND IT CLOSED at its context line at
+      09:42 UTC with nothing unpushed. CURED, a commit a label, by sha in its STATE: S4 (settled by a run on both
+      roads before the cure), S2, S3, S7, S6, S1, S5, S9, S10 (S10 with two case files ADDED under `tests/security`:
+      `storeBacksLineArticle.test.js`, `servedBacksArticle.pglite.test.js`; none existing changed). S8 WAS SETTLED BY
+      A RUN ON BOTH ROADS AND IS NOT CURED: no cure exists on the page's side or the store's; it is a row FOR THE
+      SECOND CHAIN FILE, and with the parts of S4, S3, S7 and S1 that need the database's side that makes FIVE ROWS
+      for that file (the reasons are in the private hand-over, by message only). SO THE PAGE STAYS CLOSED
+      (`POWERS_PAGE_OPEN` false, untouched) UNTIL THE SECOND CHAIN FILE IS WRITTEN, READ AND APPLIED BY THE OWNER,
+      whatever a reading of the page's side finds. Seven pins re-aimed in commits of their own (S7 five, S1 two),
+      named in its STATE. FOR A CHAIR'S RULING, in its STATE: S4's proposed cure (no name refused); S2 CHANGES THE
+      SAVE EVERY TOWN PAGE SHARES and adds functions to the store on files of the first paint; S10 adds one import to
+      the settlement slice. NOT RUN ON THE LANE: the first-paint byte ratchet (it needs a build), the whole suite, the
+      whole security run, any browser case. A FRESH SECOND READER READ THE WHOLE LANE (all its commits, every label,
+      both re-aims; some of it by probes of its own in a scratch copy) and reported at 10:02 UTC: IT WOULD NOT OPEN
+      THE PAGE. By label: S3, S5, S6, S9, S10 closed as far as the page can close them; S7's third part closed and the
+      rest left by decision (it hides more only); S1 narrowed and not closed; S2 not closed; S4 closed in the tested
+      shape and not in one other; S8 not closed. FIVE NEW FINDINGS, N1 to N5 (two of the class that hides less, both
+      narrow; one of data loss and two of a false sentence told to the maker), with a smallest cure proposed for each;
+      their substance is in the private hand-over, by message only. THE LANE DOES NOT JOIN AS IT STANDS: N2 AND N3 SIT
+      IN THE SAVE THAT THREE LIVE PAGES SHARE (the change S2 made to it), so a join would carry them to pages that are
+      open today; they are cured first, or S2's change to the store is struck. No existing test was deleted, skipped
+      or loosened; each re-aimed pin moved to the same line's new value; two files were added under `tests/security`,
+      none changed; four of the new cases are weak or pin a sentence the reader holds false, named in its report. THIS
+      IS A SECOND READER'S REPORT, NOT THE CHAIR'S READING: the next chair reads the lane with the report in hand, has
+      N1 to N5 cured on it, and runs the whole suite, the whole security run and the byte ratchet there before any
+      join.
+    - (c) HOOKS, by HOOKS 2's own lines: THE NAMED HOOK IS PUSHED (the code and two new case files in one commit that
+      can be dropped alone, `a9dad8914d`; then STATE and THE THIRD SHEET, the 32 named forms old beside new, in
+      `docs/chair/2026-12-21/twenty-fifth/hooks/NEW-LINES.md`): the name is drawn on the maker's own page alone, never
+      stored and never served; on the 24 towns 45 of 691 hooks name someone. THE OWNER WAS SENT THE THIRD SHEET at
+      09:25 UTC for striking; NO STRIKE YET. A HELD MATTER: a chair's reading and a second reader's before any join.
+      TWO RED CASES STAND, BOTH LEFT RED AND NAMED, both by the larger stores having changed the sample towns they
+      stand on: `finalRecordCensus` (NOT VACUOUS; HOOKS 1 proposed to re-aim its fourth anchor, the chair did not
+      allow it unread), and, under `tests/security`, `finalGatesHeld.test.jsx` (NOT VACUOUS: the gate moves a line of
+      V:dp-town-107's Tonight sheet and drops a hook of C:dp-hamlet-26), red on HOOKS 1's close and not touched by any
+      seat. A chair rules both by reading: each needs a sample town on which its check is not empty. The seat also
+      wrote into its STATE that 37 of 49 NOT rows of the tail ties' check are vacuous at its tip; nothing was changed
+      for it.
+    - (d) POP-UPS 6, by its own lines: UNIT (7) IS WHOLE on its lane: S2 and S3 (the sync notice and the stale-deploy
+      notice are plain lines at the head of the page's sheet: no fixed layer, no frame, no strip; no word changed), S4
+      (the signed-out notice moved to a line at the head of the page's sheet; A HELD LINE, alone in commit `009d4250`,
+      its sentence letter for letter and pinned whole), S1 (the save's slip said under the Save line; the shell's
+      fixed slip gone). Units (5), (4), (6), the small list and MONEY are not begun in code. Its STATE holds the
+      measure of K6, its re-aims, its FOR STRIKING, and one question with its proposed smallest answer (the Report
+      form would unfold inside the bookmark, where no button may stand: its Cancel and Send drawn as action lines
+      there). It closed at its context line at 09:12 UTC. NO SUCCESSOR WAS SEATED: the stop was near and a new seat's
+      first reading would not have been repaid before it; a page for the successor is written, in the private
+      hand-over.
+    - (e) NAMES 4, by its own line of 09:28 UTC: THE WELSH BLOCK of the Celtic split holds only three men's and two
+      women's given names today, so a whole Welsh town would repeat them. Its proposed smallest answer STANDS BY THE
+      CHAIR'S RULING: everything else of the Celtic block is wired in the one pool (Gaelic and Welsh bynames and marks
+      by the bearer's own people, the Gaelic halves, the names, English letters); THE SPLIT INTO TWO TOWNS' BLOCKS,
+      the Welsh endings and a town's name from its own block ARE HELD until the owner has seen a Welsh pool on a
+      sheet. The Greek block was next. What it wired is in its lane's STATE.
+    - (f) TWO SEATS STOOD IDLE BEFORE THE STOP, AND ONE OF THEM BY THE CHAIR'S ERROR. HOOKS 2 completed its ordered
+      unit at 09:23 UTC and was given no more. CRIME 2 pushed its last step at 09:45 UTC (by its own closing line:
+      both rulings of 09:15 built, S at 55 hundredths and the petty floor in every town; the named tests of the files
+      step (ii) will touch run on the base: 33 green, 7 red, THE REDS NOT YET TRACED; step (ii) not begun) and then
+      began nothing more, because its page told it to begin nothing in the last minutes before a stop the page put
+      near 09:40 and then 09:50 UTC, and the stop came later than that. A PAGE SHOULD NAME NO CLOCK TIME FOR THE STOP:
+      a seat reads it as a time to stop at. THE CHAIR SET BOTH TO WORK AGAIN AT 10:13 UTC, with no clock time: CRIME 2
+      to trace those 7 reds to the base or to itself (in its STATE) and then step (ii) in sub-steps pushed one by one;
+      HOOKS 2 to find by a run, for each of the two red NOT VACUOUS cases, a sample town on which the check is not
+      empty, and to write the proposed re-aim into its STATE, changing neither case (the chair re-aims by reading),
+      then to say for each of the 37 vacuous NOT rows why it is vacuous.
+    - (g) NAMES 4, by its closing line at 10:11 UTC: it closed at its context line with its lane's STATE and RESUME
+      PLAN current. BUILT ON THE LANE: its unit 3 (a) proven, the add's birth seed, and the blocks of the Norse, the
+      Celtic (one pool; the split held, as above), the Greek, the Arabic, the Steppe and the South-Asian peoples, each
+      people's count of names not in plain English letters at none. OWED: the Mesoamerican and East-Asian blocks, the
+      Steppe's 32 clans, the wider sweeps. `tests/property/editCorpusRatchet.test.js` IS RED on the lane from the
+      Norse commit on and WAS NOT RUN ON THE BASE: a chair or the next seat runs it on the base first and says whose
+      it is. The lists are not vouched for: they are checked against their sources and shown to the owner before
+      anything of them joins.
+    - (h) AFTER THE STOP, by the seats' own closing lines: TIES 2 held FIVE COMMITS NOT YET PUSHED at the interrupt
+      and asked; on the chair's word it brought its STATE up to date and pushed them, the push checks on (the lane's
+      tip in point 2 is that push); what they hold (its root and the first new kinds of tie) is in its STATE. CRIME 2
+      pushed one last whole step after the stop message; step (ii) is not begun. HOOKS 2 stood at its pushed tip with
+      a clean tree and removed a half-made scan. All were idle when this entry was written.
+  - 4. FOR THE NEXT CHAIR. AB-7 point 5 stands, and AB-6 point 9 as changed there. FIRST read each lane's STATE at its
+    tip; a lane whose last push left a step half made says so in its RESUME PLAN, or its last commit does. Nothing
+    joins until the owner says the building is done. THE PRIVATE HAND-OVER for the next account is with the owner.

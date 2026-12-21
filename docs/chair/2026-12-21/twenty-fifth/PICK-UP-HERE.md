@@ -88,3 +88,8 @@ by itself; the next chair rules on each step.
    hand-over, and its tip is read from the remote. Point 8's "every seat is closed" no longer holds. NOTHING JOINS
    until the owner says the building is done; what is held for a chair's reading first is AB-7 point 5.
 
+10. (10:26 UTC on 2026-12-21, AB-8) THE GLOBAL STOP WAS MADE at about 10:14 UTC: the seats at work (TIES 2, and CRIME
+   2 and HOOKS 2, which the chair had set to work again at 10:13 UTC after they stood idle, as point 3 says; NAMES 4
+   had closed at its context line) were interrupted, no join made. READ AB-8 FIRST (the six lanes' tips), then AB-7,
+   AB-6, AB-5. Each lane's STATE at its tip is its hand-over. THE COMBINED COPY STAYS at
+   `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`. Nothing joins until the owner says the building is done.
