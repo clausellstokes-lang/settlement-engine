@@ -1,9 +1,32 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
-`0a38e54b837932e15b6e666a5de21b74990e5353` (checked). Its order is its seating message's point 3: (a) the three pins owed and two
-faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
-`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
+Seat now: POP-UPS 4, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+`9baf923ab25749f02060d774d88d8cfa526e143f` (checked). Its order is its seating message's point 3: (a) N4 then N6; (b) the units (7),
+(5), (4), (6); (c) money, unit (8), last, each sent to the chair first. Its rulebook is
+`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 3, seated at `0a38e54b`.
+
+## POP-UPS 4 (begun 04:51 UTC on 2026-12-21)
+
+- BUILT, N4 (`compendium/HelpPopover.jsx`, NEW `src/styles/helpInPlace.css`): a config field's "?" on Create's Designer form,
+  pressed, unfolds its note right after the mark as an item of the label's own row, a row of its own under the label; no layer
+  (nothing placed), no box (no fill, edge, shadow, arrow); pressed again, or Escape on the mark or inside the note, it folds, the
+  mark on the "?"; a press outside and Escape in another field do nothing. Closed, the mark byte for byte as before.
+  `ConfigurationPanel.jsx` not changed. WORDS: none changed.
+- BROWSER, kept: `e2e/notes-in-place.spec.js` two new cases (1440x900, 820x1180), green. At 390 the form draws no "?" (no
+  Designer mode there): nothing to move.
+- FOR STRIKING: OLD a press outside closed the note, Escape anywhere closed it; NEW as N2 and N3 (above). OLD the note 244 px
+  wide, centred under the mark; NEW the row's width, its words to 18rem.
+- NOT BUILT: `aria-controls` on the mark (the closed and pressed mark stay byte for byte); the note's role `tooltip` kept.
+- RE-AIMED BY THE SEAT: `tests/components/helpPopoverName.test.jsx` the OPEN half: OLD the open markup equal to the stored base
+  byte for byte (the layer and its box with it); NEW, against the same stored base (not re-recorded): the pressed mark's markup
+  byte for byte, the note's words, its link's words and address. The closed half kept byte for byte. NEW ARM (2 cases): the
+  form, the fold, Escape. Red on the base 2 of 2, green after (19 of 19).
+- RUN BY NAME: helpPopoverName, compendiumWorldInputs, guidanceOrigin.walker green; lint clean. RED ON THE BASE TOO (the same
+  cases in a scratch worktree of `9baf923a`): createFormFrame (7, all phone), createBasicCensus (4, all phone);
+  createAdvancedCensus (2) named red on the combined copy in the section "Q1 AND M-ACT (3)" below.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane, merge the combined copy's tip the chair names; (2) N6
+  (`settlements/CampaignImportPanel.jsx`, a row that unfolds); (3) the units (7), (5), (4), (6) as the section below writes
+  them; (4) MONEY, unit (8), LAST, each sent to the chair (old place, new place, words) before it is pushed as done.
 
 ## POP-UPS 3 CLOSES AT ITS LINE AFTER N2 AND N3 (written 04:27 UTC on 2026-12-21)
 
