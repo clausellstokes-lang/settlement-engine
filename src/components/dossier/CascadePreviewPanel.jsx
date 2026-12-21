@@ -12,23 +12,23 @@
  *   - what the narrative layer's status becomes
  *   - any warnings (e.g. removing institutions leaves hooks anchored)
  *
- * Slide-in panel from the right, ~360px wide on desktop, full-width
- * sheet on mobile. Backdrop click closes.
+ * K3 IN PLACE (POP-UPS 7, unit (5); the owner's order of 13:01:52 UTC on
+ * 2026-12-20, the sign-in the one pop-up kept): drawn in the page's flow under
+ * the pending changes' line, no layer, no dim, nothing modal. The mark goes into
+ * it when it opens; Escape inside it answers Cancel.
  */
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useStore } from '../../store/index.js';
 import { previewCascade } from '../../domain/pendingEditsPreview.js';
 import {
   pendingEditOwnerScope,
   selectPendingEditOwnerScope,
 } from '../../domain/pendingEditIntents.js';
-import { sans, serif_, FS, SP, swatch, PARCH, GOLD_DEEP } from '../theme.js';
+import { sans, serif_, FS, SP, swatch, GOLD_DEEP } from '../theme.js';
 import { INK as OINK } from '../../design/organic/ink.js';
 import { RUBRIC } from '../../design/organic/rubrication.js';
 import Button from '../primitives/Button.jsx';
-import IconButton from '../primitives/IconButton.jsx';
-import useDialogFocusTrap from '../primitives/useDialogFocusTrap.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -106,10 +106,9 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
     ).length;
   }, [settlement, savedSettlements]);
 
-  // Shared modal focus management: trap Tab inside the panel, restore focus to the
-  // trigger on close, and dismiss on Escape (topmost dialog only). Backs the
-  // aria-modal promise below with real focus behavior.
-  const dialogRef = useDialogFocusTrap(true, onClose);
+  // K3 IN PLACE: the mark goes into the part when it opens (its heading); Escape inside it answers Cancel. No trap.
+  const partRef = useRef(/** @type {HTMLElement | null} */ (null));
+  useEffect(() => { partRef.current?.querySelector('h2')?.focus(); }, []);
 
   // Older preview adapters may omit the richer proof fields. Treat those as the
   // established available shape; only an explicit unavailable state may claim
@@ -143,60 +142,34 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
   );
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 9100 }}>
-      {/* Presentational backdrop — click dismisses; the KEYBOARD dismiss is Escape,
-          handled by the shared focus trap (useDialogFocusTrap) on the dialog, so the
-          backdrop needs no key handler of its own. A sibling (not a parent) of the
-          dialog, so a click on the panel never reaches it and no stopPropagation is
-          needed. */}
-      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- dismiss-only backdrop; Escape (focus trap) is the keyboard path */}
-      <div
-        onClick={onClose}
-        style={{
-          position: 'absolute', inset: 0,
-          background: 'rgba(24,20,16,0.5)',
-          backdropFilter: 'blur(4px)',
-        }}
-      />
-      <aside
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Cascade preview"
-        data-preview-class={previewClass}
-        style={{
-          position: 'absolute', right: 0, top: 0, bottom: 0,
-          width: 'min(400px, 100vw)',
-          background: PARCH,
-          borderLeft: `1px solid ${BORDER}`,
-          display: 'flex', flexDirection: 'column',
-          fontFamily: sans,
-        }}
-      >
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape inside answers Cancel, as the dialog's did
+    <section
+      ref={partRef}
+      aria-label="Cascade preview"
+      data-preview-class={previewClass}
+      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); } }}
+      style={{
+        margin: `0 auto ${SP.sm}px`,
+        maxWidth: 720,
+        borderBottom: `1px solid ${BORDER}`,
+        display: 'flex', flexDirection: 'column',
+        fontFamily: sans,
+      }}
+    >
         <header style={{
           padding: SP.lg,
-          // Top-pinned fixed panel: fold in the device safe-area inset so the
-          // header clears a notch on mobile. Resolves to 0 on desktop.
-          paddingTop: `calc(${SP.lg}px + env(safe-area-inset-top, 0px))`,
           borderBottom: `1px solid ${BORDER}`,
           display: 'flex', alignItems: 'baseline', gap: SP.sm,
         }}>
-          <h2 style={{
+          <h2 tabIndex={-1} style={{
             margin: 0, fontFamily: serif_, fontWeight: 600,
             fontSize: FS.xl, color: INK, flex: 1,
           }}>
             Cascade preview
           </h2>
-          <IconButton
-            glyph="×"
-            label="Close"
-            onClick={onClose}
-            tone="ghost"
-            size="lg"
-          />
         </header>
 
-        <div style={{ flex: 1, overflow: 'auto', padding: SP.lg }}>
+        <div style={{ padding: SP.lg }}>
           <div style={{
             fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.14em',
             textTransform: 'uppercase', color: GOLD_DEEP,
@@ -351,7 +324,6 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
             Cancel
           </Button>
         </footer>
-      </aside>
-    </div>
+    </section>
   );
 }
