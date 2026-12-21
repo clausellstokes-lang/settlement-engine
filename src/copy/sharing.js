@@ -37,6 +37,9 @@ export const SHARING = Object.freeze({
   copied: SHARE_SETTINGS.copied,
   hideAll: 'Hide all secrets',
   hideAllLine: 'Keeps every secret off the shared page. To show one, open its eye.',
+  /** Under Public alone (MEND 2 (I)): whether a reader may take a copy; the line is the chair's, HELD. */
+  allowImport: 'Let others import a copy',
+  allowImportLine: 'Anyone with the Cartographer plan can add the version readers see to their Library. A copy once taken stays theirs, even after you stop sharing.',
   yes: 'On',
   no: 'Off',
   galleryTitle: 'Gallery title',

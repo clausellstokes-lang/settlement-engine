@@ -100,6 +100,10 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [description, setDescription] = useState(back ? back.description : (save?.gallery_description || ''));
   const [imageUrl, setImageUrl] = useState(back ? back.imageUrl : (save?.gallery_image_url || ''));
   const [kept, setKept] = useState(() => (back ? back.kept : { title, summary, description, imageUrl }));
+  // "Let others import a copy" (MEND 2 (I)): the server reads this column as it stands, not from the copy a press takes, so the choice is
+  // held on the form and written by the press alone; a reader is never let in, nor told, before it. Off until the maker's On.
+  const importStands = save?.gallery_importable === true;
+  const [importable, setImportable] = useState(back && typeof back.importable === 'boolean' ? back.importable : importStands);
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
   const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
   // a new private link made on this page (the address shown changes to it at once)
@@ -249,7 +253,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       // G-P10: THE PRESS OPENS NOTHING. Its row write carries the typed Sharing fields and the listing's facts: no eye, no
       // hide, no switch. E10: the facts are made from the generated record and the realm's public state alone.
       const facts = listingFactsFor({ settlement, saveId, tags: save?.gallery_tags, campaign, saves });
-      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, ...facts });
+      const importOff = choice === 'public' && importStands && !importable; // what closes goes first, what opens after the press
+      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, ...facts, ...(importOff ? { importable: false } : null) });
+      if (importOff) try { updateSavedSettlement?.(saveId, { gallery_importable: false }); } catch { /* non-fatal */ }
       setKept({ title, summary, description, imageUrl });
       try {
         updateSavedSettlement?.(saveId, {
@@ -265,6 +271,10 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'unlisted', unlisted_slug: slug }); } catch { /* non-fatal */ }
       }
       await updateSharedPage(saveId);
+      if (choice === 'public' && importable && !importStands) {
+        await updateGalleryMetadata(saveId, { importable: true });
+        try { updateSavedSettlement?.(saveId, { gallery_importable: true }); } catch { /* non-fatal */ }
+      }
       await refresh();
     } catch (e) {
       setError(shareErrorWords(e, way === 'none' ? SHARE_SETTINGS.shareFailed : W.updateFailed));
@@ -298,7 +308,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     if (!live.current) return;
     setPreviewBusy(false);
     if (!dossier) { setError(W.previewFailed); return; } // (V9) 3: the press's own error, cleared at the next press
-    enterPreview({ saveId, way: pw, dossier, form: { choice, title, summary, description, imageUrl, kept, newSlug } });
+    enterPreview({ saveId, way: pw, dossier, form: { choice, title, summary, description, imageUrl, kept, newSlug, importable } });
     navigate('settlements', { params: { id: saveId, preview: true } });
   };
 
@@ -346,7 +356,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }).catch(() => { /* clipboard refused */ });
   };
 
-  const typedNotKept = title !== kept.title || summary !== kept.summary || description !== kept.description || imageUrl !== kept.imageUrl;
+  const typedNotKept = title !== kept.title || summary !== kept.summary || description !== kept.description || imageUrl !== kept.imageUrl
+    || (choice === 'public' && importable !== importStands);
   const current = way === 'none' || answer === null ? null : ((typedNotKept || choice !== way) ? false : answer);
   // another way chosen closes an open question (its press may no longer stand); nothing is called
   const pickWay = (/** @type {'public'|'private'} */ c) => {
@@ -397,6 +408,13 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
           <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         </div>
+        {choice === 'public' && (
+          <div className="ms-group">
+            <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
+            {value(importable ? W.yes : W.no)}
+            <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
+          </div>
+        )}
         {hasNarrative && (
           <div className="ms-group">
             <span className="ms-label" {...head('ms-narrated', W.narrated)}>{W.narrated}</span>
@@ -465,6 +483,17 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <Button variant="secondary" size="sm" aria-pressed={!onPrivate && hideAll === false} disabled={onPrivate || hideAll === null || pending !== null} onClick={() => { if (!onPrivate) pickHideAll(false); }}>{W.no}</Button>
         </div>
       </div>
+
+      {choice === 'public' && (
+        <div className="ms-group" role="group" aria-labelledby="ms-import">
+          <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
+          <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
+          <div className="ms-picks">
+            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.yes}`} aria-pressed={importable} onClick={() => setImportable(true)}>{W.yes}</Button>
+            <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.no}`} aria-pressed={!importable} onClick={() => setImportable(false)}>{W.no}</Button>
+          </div>
+        </div>
+      )}
 
       {hasNarrative && (
         <div className="ms-group" role="group" aria-labelledby="ms-narrated">
