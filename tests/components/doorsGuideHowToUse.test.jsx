@@ -67,8 +67,8 @@ describe('the Guide, the doors closed', () => {
     const { container } = render(<HowToUse />);
     // row 42, RULED AGAIN (PLAIN LAST 2, unit C section 2, 2026-12-14; START-PLAIN-LAST-1 5 (e)): WHILE A DOOR IS SHUT THE
     // GUIDE HOLDS NO STEP THROUGH IT. The World Map's step is not drawn; the Library's sentence no longer names the map.
-    expectAbsentWithAnchor(container.textContent, 'Drag any saved settlement onto the embedded fantasy map', 'Edit Names', 'Power user');
-    expectAbsentWithAnchor(container.textContent, 'map placement', 'Edit Names', 'Power user');
+    expectAbsentWithAnchor(container.textContent, 'Drag any saved settlement onto the embedded fantasy map', 'Export a campaign as one PDF from its folder', 'Power user');
+    expectAbsentWithAnchor(container.textContent, 'map placement', 'Export a campaign as one PDF from its folder', 'Power user');
     // row 43: the Navigation line on the world map
     expect(markAfter(container, NAV_DESCRIPTIONS.realm)).toBeTruthy();
     // row 20 (ruled again): the sharing entry names Mark Canon, whole, with no mark

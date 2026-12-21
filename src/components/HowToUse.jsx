@@ -190,7 +190,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Nearby resources': 'src/components/ConfigurationPanel.jsx',
   'Stress': 'src/components/ConfigurationPanel.jsx',
   'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
-  'Edit Names': 'src/components/settlementDetail/SettlementDetailEditNames.jsx',
   'Filters': 'src/components/library/LibraryToolbar.jsx',
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
   'Has neighbours': 'src/components/library/LibraryToolbar.jsx',
@@ -286,11 +285,10 @@ function PowerUser() {
       </div>
 
       <div className="guide-group">
-        <SubHead>Group settlements and rename people and powers</SubHead>
+        <SubHead>Group settlements</SubHead>
         <ol className="guide-steps">
         <Step>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it.</Step>
         <Step>Export a campaign as one PDF from its folder.</Step>
-        <Step>With Cartographer, rename any NPC or power under <Q>Edit Names</Q> on a saved settlement. The new name reaches every linked neighbour.</Step>
         {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
         {!doorClosed(DOOR.REALM) && <Step><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
