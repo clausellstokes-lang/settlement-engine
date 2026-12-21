@@ -1,8 +1,61 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 10 (its section is the first below). Before it: POP-UPS 9. Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 11 (its section is the first below). Before it: POP-UPS 10. Before it: POP-UPS 9. Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 11 (begun 17:24 UTC on 2026-12-21)
+
+- SEATED at `dc462c75` (checked; the chair's word: G1 (2) built by POP-UPS 10, `c9827c47`, HELD with `eb547044`).
+  Order: (2) the re-aims ruling of 17:12 UTC; (3) the Report form's picture, OLD beside NEW at 390 and desk width.
+- G1 (2): DONE by POP-UPS 10 (`c9827c47`). The reach stands behind the Realm's closed door today.
+- (2) THE RE-AIMS (the chair's ruling of 17:12 UTC; the owner's word "Remove this entirely"), ONE COMMIT, HELD for the
+  second reader: `af6e20d3`. In each file the part's import is dropped; the sibling cases run again,
+  untouched, green by name. NEW helper `tests/helpers/purchasePartGone.js` (no case of its own): the part's file absent,
+  no module under src naming it (comments aside). Each re-aimed case carries a note: old, new, the owner's word.
+- RED ON THE BASE `dc462c75` (before any touch): the eight files, each failing to import (0 cases run);
+  purchasePartGone green (2).
+- THE TABLE (file: case: OLD aim; NEW aim):
+  - purchaseModal: every active pack drawn: the part's tiles; the pricing page's packs table, a row a pack.
+  - purchaseModal: consent shown OFF, signed in: the part's checkbox; ABSENCE (the consent left with the part).
+  - purchaseModal: consent hidden, signed out: the part; ABSENCE.
+  - purchaseModal: HYDRATING no subscription: the part offered none; the pricing page's Subscribe is held (disabled).
+  - purchaseModal: HYDRATING packs live: the part's tiles; the pricing page's pack buttons live.
+  - purchaseModal: NON-VACUITY: the part, both states; the pricing page: hydrating Subscribe held and packs live,
+    hydrated Subscribe live and packs drawn.
+  - purchaseInPlace: no ground, no dialog, words, Close, mark: the part; ABSENCE.
+  - purchaseInPlace: Close and Escape fold it: the part; ABSENCE.
+  - purchaseInPlace: the gate holds, every pack refused: the part's packs; the pricing page, purchases closed (this
+    build): a row a pack, no live buy control.
+  - purchaseInPlace: App draws it among the notices: App.jsx once; App.jsx names it nowhere, main and notices stand.
+  - purchaseReferralRedeem (5, both riders: intent before checkout and not blocking; Record once; prior referral hides
+    the field; the code handed to startCheckout; the Account's stashed code pre-fills): the part; the pricing page, the
+    same assertions; the anchor "Balance" becomes the page's title.
+  - lookSitePurchaseSheet: the packs' head and each pack, no icon: the part; the pricing page's packs section.
+  - lookSitePurchaseSheet: the Close prints its word: the part; ABSENCE. The Close's style (export sheet verb): ABSENCE
+    (its reader expectSheetVerb goes with it).
+  - lookSitePurchaseSheet: the failure line, no icon: the part's; the pricing page's "Checkout could not start.", no icon.
+  - launchLock.pricing: every pack button disabled with the pill: the part's; the pricing page's.
+  - launchLock.pricing: the consent disabled with the pill: the part's; ABSENCE.
+  - launchLock.pricing: no upsell: the part; ABSENCE, and no checkout started.
+  - launchControlsHidden.pricing: the import alone; no case drew the part.
+  - referralFunnelTelemetry A1, A2, A2b: the part, surface 'purchase_modal'; the pricing page, surface 'pricing'.
+  - referralFunnelTelemetry A1b: call sites PricingPage and the part; PricingPage alone, none labelled
+    'purchase_modal', the part's file absent.
+  - uiA11yWave5 H13 (2): the part's source (no height cap, no overflow); ABSENCE (file absent; no importer).
+- HARNESS, NOT A LOOSER CHECK: the store mock given subscribe and getState and the page's fields; founderSeats mocked;
+  in the open-gate files launchControlsShown mocked true beside purchasesOpen (the real one reads true while purchases
+  are open; the module's inner call does not see the mock); the pricing page's own rpc get_ai_pricing answered outside
+  the counted intent seam (it counted as a second intent).
+- THE PLANT: the part's file and its lazy import and mount in App.jsx put back: all 12 ABSENCE cases red (12 of 12), the
+  rest green; restored. After: the nine files green by name (56 cases); eslint clean on the changed files.
+- STOP: none (every re-aim asserts its subject).
+- FOUND, SENT TO THE CHAIR, NOT BUILT (a held line, money): the save-my-card consent for reloads lived in the part alone;
+  no surface draws it now and none sends savePaymentMethod; the Account's auto-reload panel still says to buy a pack
+  with "Save my card" checked.
+- RESUME PLAN (POP-UPS 11): (1) fetch the lane; (2) DONE (`af6e20d3`, HELD); (3) NEXT: the Report form's picture,
+  OLD (`6dce9a2f^`) beside NEW (the tip) at 390 and desk width, a gallery comment's Report form unfolded, named here
+  with what is stale; (4) one line to the chair with the tip.
 
 ## POP-UPS 10 (begun 16:35 UTC on 2026-12-21)
 
