@@ -43,6 +43,11 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
   discard: 'Discard edit',
+  // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
+  owedLeaveTitle: 'Leave before the hide is finished?',
+  owedLeaveBody: 'Your town is saved, but the power you hid is not yet hidden under its new name.',
+  owedStay: 'Stay',
+  owedLeave: 'Leave anyway',
   customContent: 'This settlement holds custom content, so nothing can be added here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
   addPerson: 'Add an NPC',
@@ -200,6 +205,7 @@ export function refusalLine(code, town, detail) {
     case 'unknown_power': return `This power is no longer in ${town}.`;
     case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
+    case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';

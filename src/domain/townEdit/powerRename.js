@@ -80,7 +80,7 @@ function apply(settlement, change) {
   }
   const before = structuredClone(settlement);
   for (const [from, to] of named) {
-    const refused = readsAsHiddenName(settlement, from, to) ? { kind: 'power' } : powerNameHeldBy(settlement, from, to, null); // a name that reads as a hidden power's is another power's name, in every form
+    const refused = readsAsHiddenPowerName(settlement, from, to, foldCase) ? { kind: 'power' } : powerNameHeldBy(settlement, from, to, null); // a name that reads as a hidden power's is another power's name, in every form
     if (refused) return { ok: false, code: `name_held_${String(refused.kind || 'text')}` };
     applyFactionRenameToSettlement(settlement, from, to, { storeKind: true, keepFormer: true });
   }
@@ -125,18 +125,5 @@ function leftOnRow(row, change) {
 
 export default { kind: RENAME_POWERS, apply, leftOnRow };
 
-/** A name as it is read: its case folded, '_' as a space, its spaces single and trimmed, a leading article left out. @param {unknown} name @returns {string} */
-const readName = (name) => foldCase(String(name ?? '')).replaceAll('_', ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
-
-/**
- * Whether a new name reads as the name of ANOTHER power the town keeps hidden, in any form: the name itself, with a leading
- * article, in any letter case, with spaces about it or doubled inside it, with '_' for a space. The rename's door refuses it
- * with the refusal a name another power has is given.
- * @param {Rec} settlement @param {string} from the renamed power's present name @param {string} to the name asked for @returns {boolean}
- */
-function readsAsHiddenName(settlement, from, to) {
-  const asked = readName(to);
-  if (!asked) return false;
-  return list(settlement.powerStructure?.factions).some((f) => f && f.hidden === true && nameOf(f) && nameOf(f) !== from && readName(nameOf(f)) === asked);
-}
 import { foldCase } from '../display/publicSafe.js'; // the veil's one case fold (at the end of the file, so no cited line moves)
+import { readsAsHiddenPowerName } from '../powerNameHidden.js'; // the one reading every road asks; the door asks it with the veil's fold

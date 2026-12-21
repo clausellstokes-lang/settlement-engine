@@ -4,8 +4,8 @@
  * a power the maker hid by its eye, renamed by the page, stays hidden under its new name: the card address the served record gives it
  * (the record made public-safe, as a shared page and the live party page are served it) is closed in the row's hides, which the
  * server reads to cut a closed card;
- * the same for a quarrel it is party to; two renames in one Save; the hides are written first and awaited, the record after; a hides
- * write that fails refuses the Save, writes no record and keeps the working copy; an eye moved since the page opened is kept.
+ * the same for a quarrel it is party to; two renames in one Save; the record is written first, the hides after it; a hides
+ * write that fails leaves the record written and the hides owed, and the next press carries them; an eye moved since the page opened is kept.
  * THE SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS (the chair's rulings of 20:55,
  * 21:02 and 21:13 UTC): the keys from the raw record, over every rename step of the working copy, on every press.
  */
@@ -13,14 +13,20 @@ import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 
-const order = vi.hoisted(() => ({ calls: [], failEye: false, emptyEye: false }));
+const order = vi.hoisted(() => ({ calls: [], failEye: false, emptyEye: false, failRecord: false, failRead: false }));
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()),
-  persistSaveUpdate: async () => { order.calls.push(['record']); return true; } }));
+  persistSaveUpdate: async () => {
+    // a record write the server refuses: the row read after it fails too, so the Save is told could-not-save and keeps its step
+    if (order.failRecord) { order.failRecord = false; order.failRead = true; order.calls.push(['record-failed']); return false; }
+    order.calls.push(['record']);
+    return true;
+  } }));
 // the one saved row, read fresh at each press of Save (TOWN SECOND 8, unit 7 (c)): here the saved row is the store's own
 vi.mock('../../src/lib/saves.js', async (importOriginal) => {
   const real = await importOriginal();
   return { ...real, saves: { ...real.saves, read: async (id) => {
+    if (order.failRead) { order.failRead = false; throw new Error('offline'); }
     const { useStore } = await import('../../src/store/index.js');
     return useStore.getState().savedSettlements.find((r) => String(r.id) === String(id)) || null;
   } } };
@@ -91,11 +97,11 @@ async function renameAndSave(container, pairs) {
   fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
 }
 
-beforeEach(() => { order.calls.length = 0; order.failEye = false; order.emptyEye = false; });
+beforeEach(() => { order.calls.length = 0; order.failEye = false; order.emptyEye = false; order.failRecord = false; order.failRead = false; });
 afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, [TOWN_EDIT_KEY]: null }); }); });
 
 describe('the town\'s powers page carries the eye\'s hides across a rename', () => {
-  test('a power hidden by its eye stays hidden under its new name; the hides are written before the record', async () => {
+  test('a power hidden by its eye stays hidden under its new name; the hides are written after the record', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
     const ov = writeShareVeil(null, [{ address: cardOf(power), hidden: true }]);
@@ -112,7 +118,7 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     expect(shut.has(cardOf(servedRow))).toBe(true);
     expect(cardOf(servedRow)).toBe(cardOf(renamed));
     const kinds = order.calls.map(([k]) => k);
-    expect(kinds.lastIndexOf('eye')).toBeLessThan(kinds.indexOf('record'));
+    expect(kinds.indexOf('eye')).toBeGreaterThan(kinds.indexOf('record'));
   });
 
   test('a quarrel the renamed power is party to stays hidden under its new address', async () => {
@@ -147,19 +153,38 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     for (const n of ['Qa Bloc', 'Qb Bloc']) expect(shut.has(cardOf(after.settlement.powerStructure.factions.find((f) => nameOf(f) === n)))).toBe(true);
   });
 
-  test('a hides write that fails refuses the Save: no record is written, the working copy is kept, the refusal is said', async () => {
+  test('a hides write that answers empty leaves the record written and the hides owed, which the page says; the next press carries them', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, writeShareVeil(null, [{ address: cardOf(power), hidden: true }]));
+    order.emptyEye = true;
+    const container = draw();
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    const page = container.querySelector('[data-town-page="powers"]');
+    await waitFor(() => expect(page.querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
+    expect(order.calls.some(([k]) => k === 'record')).toBe(true);
+    expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === 'Qx Bloc')).toBe(true);
+    order.emptyEye = false;
+    fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
+    await waitFor(() => expect(closedCardAddresses(row().gallery_member_overrides).has(cardOf({ faction: 'Qx Bloc' }))).toBe(true));
+    expect(order.calls.filter(([k]) => k === 'record')).toHaveLength(1);
+  });
+
+  test('a hides write that fails leaves the record written and the hides owed, which the page says; the next press carries them', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
     seat(town, writeShareVeil(null, [{ address: cardOf(power), hidden: true }]));
     order.failEye = true;
     const container = draw();
-    const before = JSON.stringify(row().settlement);
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     const page = container.querySelector('[data-town-page="powers"]');
-    await waitFor(() => expect(page.querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
-    expect(order.calls.some(([k]) => k === 'record')).toBe(false);
-    expect(JSON.stringify(row().settlement)).toBe(before);
-    expect(useStore.getState()[TOWN_EDIT_KEY]?.steps?.length).toBe(1);
+    await waitFor(() => expect(page.querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
+    expect(order.calls.some(([k]) => k === 'record')).toBe(true);
+    expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === 'Qx Bloc')).toBe(true);
+    order.failEye = false;
+    fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
+    await waitFor(() => expect(closedCardAddresses(row().gallery_member_overrides).has(cardOf({ faction: 'Qx Bloc' }))).toBe(true));
+    expect(order.calls.filter(([k]) => k === 'record')).toHaveLength(1);
   });
 
   test('an eye moved since the page opened is kept', async () => {
@@ -270,28 +295,27 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     expect(JSON.stringify(row())).toBe(before);
   });
 
-  test('A to B, then B to A, on a power with a card hide, SAVES; the hide reads closed at both addresses', async () => {
+  test('A to B, then B to A, on a power with a card hide, SAVES; the hide reads closed at A, and B, a name no saved town held, is closed nowhere', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
     const A = nameOf(power);
     seat(town, writeShareVeil(null, [{ address: cardOf(power), hidden: true }]));
     const container = draw();
-    order.failEye = true; // the first press takes its step and is refused at the eye: the step stays in the working copy
+    order.failRecord = true; // the first press takes its step and its record write is refused: the step stays in the working copy
     await renameAndSave(container, [[A, 'Qb Bloc']]);
     const page = container.querySelector('[data-town-page="powers"]');
-    await waitFor(() => expect(page.querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
-    order.failEye = false;
+    await waitFor(() => expect(page.querySelector('[data-town-save-fault="save_failed"]')).not.toBeNull());
     order.calls.length = 0;
     await renameAndSave(container, [['Qb Bloc', A]]);
     await waitFor(() => expect(order.calls.some(([k]) => k === 'record')).toBe(true));
     const shut = closedCardAddresses(row().gallery_member_overrides);
     expect(shut.has(`card:faction:${idOf(A)}`)).toBe(true);
-    expect(shut.has(`card:faction:${idOf('Qb Bloc')}`)).toBe(true);
+    expect(shut.has(`card:faction:${idOf('Qb Bloc')}`)).toBe(false);
     expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === A)).toBe(true);
   });
 
   test.each([['a power\'s card', 'throw'], ['a power\'s card', 'empty'], ['a quarrel\'s card', 'throw'], ['a quarrel\'s card', 'empty']])(
-    'A HIDE CARRIED BY ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP: %s, the first eye write failing by %s', async (what, how) => {
+    'A HIDE CARRIED BY ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP: %s, the first press refused by %s (throw: the saved row\'s fresh read throwing, offline; empty: the record write answering false)', async (what, how) => {
       const town = clone(MADE);
       const [power, other] = rivals(town);
       const A = nameOf(power);
@@ -300,12 +324,11 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
       const hide = quarrel ? `card:conflict:${CARD_KINDS.conflict.idOf(town.conflicts[0])}` : cardOf(power);
       seat(town, writeShareVeil(null, [{ address: hide, hidden: true }]));
       const container = draw();
-      if (how === 'throw') order.failEye = true; else order.emptyEye = true;
+      // throw: the fresh read at the first press throws (offline), refused before the record; empty: the record write answers false
+      if (how === 'throw') order.failRead = true; else order.failRecord = true;
       await renameAndSave(container, [[A, 'Qb Bloc']]);
       const page = container.querySelector('[data-town-page="powers"]');
-      await waitFor(() => expect(page.querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
-      order.failEye = false;
-      order.emptyEye = false;
+      await waitFor(() => expect(page.querySelector(how === 'throw' ? '[data-town-refusal="save_failed"]' : '[data-town-save-fault="save_failed"]')).not.toBeNull());
       order.calls.length = 0;
       await renameAndSave(container, [['Qb Bloc', 'Qc Bloc']]);
       await waitFor(() => expect(order.calls.some(([k]) => k === 'record')).toBe(true));

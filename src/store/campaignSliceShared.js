@@ -13,6 +13,9 @@ import { campaigns as campaignService, isCampaignActive } from '../lib/campaigns
 import {
   enqueue as outboxEnqueue,
   enqueueBarrier,
+  withdraw as outboxWithdraw,
+  peekOps,
+  peekPayloads,
   attemptOps,
   resolveBarrier,
   drainReady,
@@ -426,6 +429,54 @@ export function persistSaveUpdate(saveId, partial) {
   return attemptOps([op], outboxRunner)
     .then(results => !!(results[0] && results[0].ok))
     .catch(() => false);
+}
+
+/**
+ * Take back a save update whose first attempt failed (`persistSaveUpdate` answered false): the waiting op of the same
+ * columns is withdrawn from the outbox, so it does not land later. For a caller that tells its user nothing was saved.
+ * `earlier`, where given, is the waiting write of the same columns that this update's enqueue took the place of
+ * (`waitingSaveUpdate`, asked before it): it is put back in the outbox, so it still lands as it would have.
+ * @param {string|number} saveId @param {Record<string, unknown>} partial @param {Record<string, unknown>|null} [earlier]
+ * @returns {number} the ops withdrawn
+ */
+export function withdrawSaveUpdate(saveId, partial, earlier = null) {
+  if (!saveId || !partial || !savesService.isConfigured) return 0;
+  const gone = outboxWithdraw(/** @type {string} */ (saveId), kindForPartial(partial));
+  if (earlier && kindForPartial(earlier) === kindForPartial(partial)) {
+    outboxEnqueue({
+      saveId: /** @type {string} */ (saveId),
+      kind: kindForPartial(earlier),
+      payload: earlier,
+      fingerprint: fingerprintPersistPartial(earlier),
+      differential: false,
+    });
+  }
+  return gone;
+}
+
+/**
+ * The payload of a write of these same columns of this save that waits in the outbox and is not in flight (the one an
+ * update of them would take the place of), or null.
+ * @param {string|number} saveId @param {Record<string, unknown>} partial @returns {Record<string, unknown>|null}
+ */
+export function waitingSaveUpdate(saveId, partial) {
+  if (!saveId || !partial || !savesService.isConfigured) return null;
+  const kind = kindForPartial(partial);
+  const op = [...peekOps()].reverse().find(o => o.kind === kind && String(o.saveId) === String(saveId) && o.status !== 'inflight');
+  if (!op || !op.payloadKey) return null;
+  const payload = peekPayloads()[op.payloadKey];
+  return payload && typeof payload === 'object' ? payload : null;
+}
+
+/**
+ * Whether a write of this save's record (its town) from this device has not landed yet: an op of it that writes the record's
+ * column, or the whole row, waits in the outbox. A waiting write of another column alone is not one.
+ * @param {string|number} saveId @returns {boolean}
+ */
+export function saveWriteWaiting(saveId) {
+  const record = COLUMN_FOR_PARTIAL_KEY.settlement;
+  return peekOps().some(op => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId)
+    && (op.kind === OP_KIND_SAVE_UPSERT || String(op.kind).split('+').includes(record)));
 }
 
 // ── World-pulse member-save flush: parallelism + differential persistence ────
