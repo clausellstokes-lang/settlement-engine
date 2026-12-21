@@ -21,7 +21,7 @@
  * Pure, draw-free, total over any input.
  */
 import { facetOf } from '../spatial/cohesionWeave.js';
-import { brokerageLegalityOf } from '../../data/informationBrokerageTuning.js';
+import { brokerageLegalityOf } from '../../data/brokerageLegality.js';
 import { nameOf } from '../rulingPower.js';
 import { sha256Hex } from '../content/contentFingerprint.js';
 
