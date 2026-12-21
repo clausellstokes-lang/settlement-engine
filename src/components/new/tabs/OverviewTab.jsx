@@ -389,7 +389,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
 
       {/* ── SETTLEMENT ORIGIN: WHY IT IS HERE (T1-8): settlementReason is the one home, shown OPEN. ── */}
       {r.settlementReason&&(
-        <SectionFold head={<>{headIn('Settlement Origin', DEVICE_CHOICES.headCase)}<PartMarks address={ORIGIN} label="Settlement Origin" quill={Array.isArray(r.settlementReason) || typeof r.settlementReason === 'string'} /></>} id="overview-origin">
+        <SectionFold head={<>{headIn('Settlement Origin', DEVICE_CHOICES.headCase)}<PartMarks address={ORIGIN} label="Settlement Origin" spoken="settlement origin" quill={Array.isArray(r.settlementReason) || typeof r.settlementReason === 'string'} /></>} id="overview-origin">
           <Quotation lines={Array.isArray(r.settlementReason)
             ? r.settlementReason.map((line, j) => ({ line, j })).filter(({ j }) => stands(ORIGIN, ['settlementReason', j])).map(({ line, j }) => <FieldWords key={j} part={ORIGIN} field={['settlementReason', j]}>{line}</FieldWords>)
             : typeof r.settlementReason === 'string'

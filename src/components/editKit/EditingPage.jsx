@@ -43,6 +43,9 @@ export const PAGE_WORDS = Object.freeze({
   refused: 'Could not save this. Try again.',
 });
 const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });
+/** A heading read in the middle of a sentence ("Editing the settlement"): each word in small letters, an abbreviation (two capitals
+ *  or more, "NPCs") kept. Only a part's heading goes through it, never a name. @param {string} heading */
+export const headingMidSentence = (heading) => String(heading).split(' ').map((w) => (/[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase())).join(' ');
 const SIZE_NAMES = Object.freeze({ small: 'Small', body: 'Body', large: 'Large' });
 const INK_NAMES = Object.freeze({ ink: 'Ink', sepia: 'Sepia', red: 'Red', slate: 'Slate' });
 const DEFAULT_LOOK = Object.freeze({ font: 'lora', size: 'body', ink: 'ink' });
@@ -226,7 +229,7 @@ export default function EditingPage({ address }) {
   const inRail = useHandRailActions(acts);
 
   if (!stands) return null;
-  const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || frame.heading;
+  const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || headingMidSentence(frame.heading);
   return (
     <Surface ref={pageRef} as="section" className="lk-page ek-page" aria-label={`${PAGE_WORDS.editing} ${partName}`} data-edit-kit-page={address}>
       <div className="ek-page__top">
