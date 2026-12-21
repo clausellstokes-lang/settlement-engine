@@ -22,9 +22,28 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
   of the chain finds served leaves the page drops in all 138 of its reads; 226 restored unchanged. The measure was a
   git-excluded scratch file, deleted.
 
+- (e) THE CHAIN'S SECOND FILE BEGUN: supabase/migrations/227_readers_page_door_second.sql (NEW, written 2026-12-21,
+  applied nowhere; no older file touched).
+  - S4, its second part (the database's half), CURED, 7a89ca954: a card's eye closed at the card's own id holds under every
+    id the readers' page draws the card by, on the listed read and the players' read. New case file
+    tests/security/cardEyeEveryDrawnId.pglite.test.jsx (two cases): red on the lane before 227, green with it; each road red
+    alone under its own plant, the plants taken out. 227 restates _shared_veil_now and _party_link_served (226's) and adds
+    no function. The related files under tests/security by name again on 227: RUNNING.
+
+## RED AND WHY (HIDING 2)
+- tests/security/partyLiveVersion.pglite.test.js PRESENCE: as below; (c) moves it.
+- red on the base and the same with 227, not mine and not in my order (each pins the chain's head or count, which 226
+  already moved; with 227 the same line would name 227): tests/docs/docCounts.test.js (one case),
+  tests/docs/deployRunbookFreshness.test.js (one), tests/docs/architectureFreshness.test.js (two),
+  tests/ops/migrationRehearsal.test.js (the wave manifest ends before the head),
+  tests/lint/netCurrentExtractorAnchor.walker.test.js (one; six entries on the base, none of mine).
+
 ## OWED
 - (a)'s cure, then (c) the PRESENCE pin and (d) the head: wait on the chair's word on the two cases of (a).
-- (e): the particulars of its labels were asked of the chair (13:15 UTC); S8 and S4's second part are held.
+- (e), the rest: label 11, the chain's halves of (ix) and (xii), the chronicle cut and its looser forms, a shown power's
+  row, the push line on a house, F1 (the powers' gate): their particulars were asked of the chair (13:15 UTC). S8 held,
+  next.
+- NOT BUILT in 227: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
 
 # LIMITS CURE 1 (the previous seat, as it closed)
 
