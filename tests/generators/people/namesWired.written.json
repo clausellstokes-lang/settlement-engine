@@ -59,5 +59,12 @@
   "Eudemos, Eudemids": "Eudemos, Eudemidai",
   "Kallikrates, Callicratids": "Kallikrates, Kallikratidai",
   "Glaukon, Glauconids": "Glaukon, Glaukonidai"
+ },
+ "NORSE_BYNAMES": {
+  "inn farmadr;": "inn farmadr",
+  "inn lutandi;": "inn lutandi"
+ },
+ "NORSE_ORIGINS": {
+  "inn hjaltlendingr;": "inn hjaltlendingr"
  }
 }

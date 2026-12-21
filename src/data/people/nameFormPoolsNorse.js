@@ -129,7 +129,7 @@ export const NORSE_TRADE_BYNAME_OF = Object.freeze({
 
 /** N4, A HOME ELSEWHERE: of a people or a land, never "of the Fjords" (N-25 point 4 (e)); the Easterner, the Westerner, the Southerner, the Islander (NAMES 4). */
 export const NORSE_ORIGINS = Object.freeze(['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
-  'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn gotneski', 'inn egdski', 'inn raudsenzki']);
+  'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr', 'inn gotneski', 'inn egdski', 'inn raudsenzki']);
 export const NORSE_ORIGINS_WOMEN = Object.freeze(['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']);
 
 /** N5, THE RULER: a byname, never a number (N-26 point 6 (a)); no famous king's; the Mighty, the Good, the Generous, the Peaceful, the Stern, the Just (NAMES 4). */

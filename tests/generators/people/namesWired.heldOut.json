@@ -10,12 +10,12 @@
   "wadi"
  ],
  "NORSE_BYNAMES": [
-  "inn farmadr;",
-  "inn lutandi;",
-  "inn ungi"
+  "inn ungi",
+  "inn Englandsfari",
+  "inn Hlymreksfari",
+  "inn Skald"
  ],
  "NORSE_ORIGINS": [
-  "inn hjaltlendingr;",
   "inn graenlendingr"
  ],
  "LATIN_THIRD_NAMES": [
@@ -112,5 +112,8 @@
  ],
  "GREEK_KINDREDS": [
   "Euthydemos, Euthydemids"
+ ],
+ "CELTIC_EPITHETS": [
+  "Og"
  ]
 }
