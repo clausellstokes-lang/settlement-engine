@@ -1,6 +1,6 @@
 # TIES 1: STATE (lane/ties-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 07:15 UTC.
+Written 2026-12-21 07:19 UTC.
 
 ## BUILT, BY SHA
 - (a) MEASURE: sent to the chair by message (24 towns, 692 ties, 22 quarrels). No file.
@@ -12,12 +12,16 @@ Written 2026-12-21 07:15 UTC.
   stand inside the rule after.
 
 - (d) UPDATE ROWS U1 to U8 and U10: 3f7b2ea8 (src/data/npcData.js, src/data/tensionCauses.js and their pins).
-- (d) CAUSES C1 to C40: 73db64ed (src/generators/power/conflictIssues.js; 44 causes are 84). The 24 towns still stand
-  inside both rules after it.
+- (d) CAUSES C1 to C40: wired at 73db64ed and TAKEN OUT AGAIN by plain reverts (f02e4ac7 and the one before it), because
+  the chair's ruling of 06:47 (the causes are not wired before the owner has had the sheet) reached this seat after
+  they were pushed. To wire them again: git revert the two reverts. The store holds 44 causes at the tip.
 
 ## NOT BUILT YET
 - (d) U9 (a stored, matched word: left letter for letter, the chair to rule).
 - (d) kinds K1 to K9 and the security case for K8 and K9: NOT WIRED. No kind's line is in the store yet.
+- THE ROOT (the chair's ruling of 06:13): the two forced tests giving way to the weighted table: NOT BUILT, and
+  its proposal and shares are NOT on the sheet. The ruling reached this seat after the close.
+- the forty causes: not wired at the tip (see above).
 
 ## RED AND WHY
 - none of mine by name.
@@ -45,7 +49,7 @@ Written 2026-12-21 07:15 UTC.
 - see NEW-LINES.md part D (four lines).
 
 ## TESTS RE-AIMED
-- tests/generators/conflictRulingIssue.test.js (4b629882, the file alone): the witness rr2s-town-calm-rand-1 (the Military
+- (taken out again with the causes) tests/generators/conflictRulingIssue.test.js (4b629882, the file alone): the witness rr2s-town-calm-rand-1 (the Military
   Council and the Merchant Guilds) is now rr2s-town-calm-rand-169 (the Arcane Council and the Guard), with the cause's
   other own hook. Cause: the pool the pick reads is forty longer.
 - with the update rows, in their commit: tests/generators/bar3People2Rows.test.js (the KEEP row of r2r-village-29: old
@@ -66,21 +70,26 @@ Written 2026-12-21 07:15 UTC.
 ## CHOICES NOT BUILT
 - a tenth kind, a courtship (the standing type word "lover" has no kind): not ordered, not built.
 
-## RESUME PLAN
-1. Done and pushed: (a), (b), (c), (d) update rows but U9, (d) the forty causes. Left: the nine kinds, all of them.
-2. Read NEW-LINES.md parts A and B whole: the lines, the fact each kind is read from, who is named first.
-3. Lines: a new data file beside src/data/people/handlerTieLines.js, wrapped by pairProse in src/data/npcData.js and
-   joined INTO STRESS_ECONOMIC_EFFECTS (archetypeKeyOf, the hook-theme walker and the pool ids read that table).
-4. Dealing: after tieArchetype in src/generators/people/ties.js (first pass), widen by key
-   (fnv1a32 of seed, pair, "kind") among the rolled kind and its new kinds whose fact holds; part A has the table.
-5. Order: where a kind names one card first, write it so by REVERSED_TIE as the mentor tie is written elder first
-   (src/generators/power/relationshipArchetypes.js, the block that reads archetype.type === 'mentor_student').
-6. Teach per kind, in its commit: THEME_OF_REL_ARCHETYPE (src/domain/hookThemes.js), TIE_TEMPER if warm or cold,
-   CAP_REPICK_KEYS (ties.js) only for a kind any pair can hold, docs/census/declarations ledger, the registers a
-   walker names. The type word is a STANDING one, so pages, the dossier and the hiding need nothing.
-7. K8 (debtor_creditor) and K9 (political) are of the hidden class by their type word: red first, a NEW case file
-   under tests/security, a plant on a scratch copy; change no standing file there.
-8. Each kind moves towns: prove the 24 seeds owner-typical-<tier>-<1..4> stay inside both rules; re-aim a moved
-   witness town in a commit of its own; record no stored town again.
-9. Tests by name through sh scripts/gate-tail.sh; base reds are listed above, do not chase them.
-10. Push by git push origin HEAD:refs/heads/lane/ties-2026-12-21; one line to the chair; no pull request.
+## RESUME PLAN (in the chair's order of 06:36)
+1. THE ROOT, ruled 06:13, NOT BUILT: in computeRelTension (src/generators/power/relationshipArchetypes.js) a power
+   gap of four or more forces mentor or debt, and one "pragmatic" card forces leverage; they are to LEAN, not force,
+   and give way to the weighted table. Owed first: the proposal in plain words on the sheet with its shares over the
+   24 towns beside today's (today's are in the measure: debt 19.5, mentor 16.9, leverage 15.6 per cent), then red
+   first, then the proof (which towns move, which are letter for letter). The sheet's "widen" road (part A) stands
+   beside it. THE CODE AT THE TIP HOLDS NEITHER: it holds the cap alone.
+2. THE CAP of a quarter: built (d9198110, ties.js); its lines for striking are NEW-LINES.md part D.
+3. THE QUARRELS' NO-TWICE GUARD: built (d9198110, conflicts.js).
+4. THE UPDATE ROWS: U1 to U8 and U10 built with their pins (3f7b2ea8). U9 NOT built ("Labor control", a stored word
+   that generalStateProse.js and three tests name): by the spelling rule it becomes "Labour control" with those pins.
+5. PINS AND STORED LINES THAT MOVE: the re-aimed files are listed above. With the cap on, 23 of 114 stored-town test
+   files are red (listed above), not separated from the base's own. The stored reference towns are recorded again
+   ONCE, through the signed door, after hooks, ties and names are all wired; on no lane before.
+6. EVERY NEW KIND rides one of the ten standing type words (a hidden kind is debtor_creditor or political); no
+   database file is written.
+7. WIRING THE CAUSES, when the owner has struck: revert the two reverts; then the 24-town check and
+   tests/generators/conflictRulingIssue, conflictCast, conflictNoTwice by name.
+8. WIRING THE KINDS: lines in a new file beside src/data/people/handlerTieLines.js, joined into
+   STRESS_ECONOMIC_EFFECTS; teach THEME_OF_REL_ARCHETYPE (hookThemes.js), TIE_TEMPER, the ledger under
+   docs/census/declarations; the first-named card by REVERSED_TIE as the mentor tie; each kind a commit of its own.
+9. K8 and K9: red first, a NEW case file under tests/security, a plant on a scratch copy.
+10. Tests by name through sh scripts/gate-tail.sh; push by the explicit refspec; no pull request.
