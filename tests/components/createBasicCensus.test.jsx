@@ -8,6 +8,8 @@
  * on a phone: 36 controls, and 42 with the three custom choices unfolded (37 and 43 until STRICT C took Age's empty note) (part0/basic.md (ii), measured on the built
  * page by the measure seat and taken here through the real store, so the expectation is the base's own).
  *
+ * MEND 1 (D) (the twenty-fifth chair's order of 2026-12-21): on arrival "Balanced" is no longer pressed; no other row moved.
+ *
  * THE FORGE'S REQUEST: the same filled form sends the forge the same request. The real store's config is the request
  * (generateSettlement reads it); the arm fills every field through the form, presses "Forge a draft" and holds the
  * config the forge was handed, and the arguments it was called with.
