@@ -34,6 +34,18 @@ describe('the stamp\'s site of lifted rumours', () => {
     const stamp = composePublicProse(town, { memberOverrides: lift([...yes.map((r) => r.id), no[0].id]) });
     expect(stamp?.blocks['town:rumors']).toEqual(yes.map((r) => ({ telling: told.get(r.id)?.telling, heard: told.get(r.id)?.heard })));
   });
+  it('a lifted rumour that names a power the maker keeps hidden is not stamped, and the power\'s name is not in the site', () => {
+    const r = townRumorsOf(town).find((x) => rumorLiftable(town, x.id) && x.power);
+    expect(r, 'the town holds a liftable rumour that names a power').toBeTruthy();
+    const kept = JSON.parse(JSON.stringify(town));
+    const row = (kept.powerStructure?.factions || []).find((/** @type {any} */ f) => f.faction === r?.power);
+    expect(row, 'the power is on the record').toBeTruthy();
+    row.hidden = true;
+    expect(rumorLiftable(kept, String(r?.id)), 'the judge alone still admits it').toBe(true);
+    const site = composePublicProse(kept, { memberOverrides: lift([String(r?.id)]) })?.blocks['town:rumors'];
+    expect(site ?? null).toBe(null);
+    expect(JSON.stringify(site ?? null).includes(String(r?.power))).toBe(false);
+  });
   it('a share that lifts nothing, one not marked, a refused rumour alone and a reader\'s compose stamp no site', () => {
     const all = townRumorsOf(town);
     const no = all.filter((r) => !rumorLiftable(town, r.id));
