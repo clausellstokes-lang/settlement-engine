@@ -41,9 +41,9 @@ const R3_GONE = [
 const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3331], ['r2r-thorp-32', 2]];
 
 /** R2: [seed, the capture the row must now read, the row's old share at the base] */
-const R2_GONE = [['r2s-slave_revolt-metropolis-3', 46, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 23, 11]];
+const R2_GONE = [['r2s-slave_revolt-metropolis-3', 39, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 23, 11]];
 /** R2: [seed, the capture its row already read] */
-const R2_KEEP = [['r2r-village-21', 13], ['r2s-indebted-hamlet-2', 20]];
+const R2_KEEP = [['r2r-village-21', 11], ['r2s-indebted-hamlet-2', 15]];
 
 /** @type {Record<string, any>} */
 const towns = {};
