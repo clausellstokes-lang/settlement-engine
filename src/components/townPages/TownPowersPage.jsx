@@ -32,10 +32,9 @@ import './townPages.css';
  * together, kept in the unsaved working copy); THEN, ON EVERY PRESS, the saved row read fresh (a failed read refuses; a saved town that
  * has moved since this page opened refuses) and the check of
  * every rename step against that row's writings
- * (renameHides.js: a writing it cannot move whole refuses in place); THEN THE HIDES, each card hide closed again under its new address
- * through the eye's one door and awaited, carried as judged by the answer, a failure refusing the Save with the working copy kept;
- * THEN the record; THEN THE SAVED ROW READ AGAIN, and a hide written at a card's old address since the first read carried too, before
- * the page closes (where that cannot be done the page stays, says it could not save, and the next press does it alone). Cancel throws
+ * (renameHides.js: a writing it cannot move whole refuses in place); THEN the record; THEN THE SAVED ROW READ AGAIN, and every card
+ * hide closed again under its new address through the eye's one door, a hide written at a card's old address since the first read
+ * too, before the page closes (where that cannot be done the page stays, says it could not save, and the next press does it alone). Cancel throws
  * the working copy away; with a change waiting, leaving asks once.
  */
 
@@ -208,15 +207,8 @@ export default function TownPowersPage({ saveId, onClose }) {
     if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
     // the row's hides as just read are laid on the store's row only once the check has passed: a refused Save changes nothing
     get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
-    // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door (the kit's state calls it) and
-    // awaited, its answer laid on the store's row; CARRIED IS JUDGED BY RESULT: a throw refuses the Save
-    try {
-      await closeCardEyes(saveId, check.close, writings,
-        { onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
-    } catch {
-      stop({ code: 'hides_not_carried' });
-      return;
-    }
+    // THE RECORD FIRST (the chair's order on the database half's eye door, which refuses an address the saved town does not yet hold):
+    // no hide is closed before the record's write; each card hide's new address is closed by the carry after it
     const due = { baseTown: edit?.base?.settlement ?? base, steps: Array.isArray(edit?.steps) ? edit.steps : [] };
     const result = await saveTownEdit(get, set);
     if (!result.ok) { setWorking(false); setSaving(false); setSaveFault(result.code); return; }
