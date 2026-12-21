@@ -23,7 +23,7 @@ let served;
 beforeAll(async () => {
   served = await servedRoads((await chainDb()).db);
   await loadGenerationLawPayloads();
-}, PGLITE_BOOT_TIMEOUT_MS * 2);
+}, PGLITE_BOOT_TIMEOUT_MS);
 
 async function pages(backs) {
   const r = await served.roads(TOWN(backs), []);
