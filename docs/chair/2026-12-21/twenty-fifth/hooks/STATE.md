@@ -19,7 +19,7 @@ RED ON THE BASE BEFORE HOOKS 3 TOUCHED ANYTHING: as HOOKS 2's RED AND WHY below 
 - NO WITNESS EXISTS IN THE FIXTURE (born() reads surveyFinalTowns.json alone), so the arm cannot move to a sample town without a new fixture town. Not done: a question for the chair, with (a).
 - THE CHAIR RULED (13:09 UTC): finalGatesHeld STAYS AS IT IS, RED; a planted witness ADDED in a new file under tests/security; no fixture town changed.
 - SUPERSEDED BY THE CHAIR'S RULING OF 13:31 UTC (it governs): THE CHAIR'S NAMED RE-AIM, DONE 36d2d2a8, A HELD COMMIT (a second reader before it joins): finalGatesHeld's t.tonight is V:dp-town-107 with one stored person's hook planted inside the test (no fixture change), among the sheet's three highest; t.hooks stays C:dp-hamlet-26; every assertion kept. Green by name, 7 of 7. Mutants on the working copy, restored: the gate out reds NOT VACUOUS; TableView's Tonight from the stored record reds F9; SessionMode's reds F11.
-- THE EARLIER ADDED FILE (4cafa588, below) is now redundant beside the re-aim; kept (no test deleted); droppable by reverting 4cafa588, the chair's to say.
+- THE EARLIER ADDED FILE (4cafa588, below) STANDS as built (the chair, 13:37 UTC), beside the re-aim.
 - BUILT, 4cafa588: tests/security/finalGatesHeldPlanted.test.jsx (NEW, 4 cases): the same plant on a copy of V:dp-town-107, at the town's highest standing so it stands on the Tonight sheet; NOT VACUOUS, without the plant the gate moves no line, with it the planted line; F9 and F11 planted (Table View, Session Mode). Green by name; the gate taken out on the working copy (npcHookShown returning the stored text): 3 of 4 red; the plant removed (no diff). NO EXISTING CASE UNDER tests/security CHANGED.
 
 FOR STRIKING (HOOKS 3)
@@ -45,7 +45,7 @@ FOR STRIKING (HOOKS 3)
 
 RESUME PLAN (HOOKS 3; this one governs; HOOKS 2's below is history)
 1. Read SEAT-HOOKS-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08, then this block.
-2. (a) e6b574b5 and 5f653f1c; (b) 36d2d2a8 (HELD: a second reader); (c) the 4 rows left as ruled. 4cafa588 is redundant, droppable by revert on the chair's word. Nothing open.
+2. (a) e6b574b5 and 5f653f1c; (b) 36d2d2a8 (HELD: a second reader); (c) the 4 rows left as ruled. 5f653f1c and 4cafa588 stand (the chair, 13:37 UTC, who also took the plant's correction). Nothing open.
 3. (f) DONE (above). Never UPDATE_GOLDEN on a lane.
 4. The list is done and said to the chair; what is left is the chair's rulings on (a), (b) and the 4 rows of (c).
 5. Push: git push origin HEAD:refs/heads/lane/hooks-2026-12-21 (about four minutes; read its end from a file). No pull request.
