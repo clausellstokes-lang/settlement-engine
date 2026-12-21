@@ -19,7 +19,7 @@ sent to the second chair by message for ruling.
 
 | people | men | women | family or lineage | place halves (first, second) | house counterparts | titles | doubts held |
 |---|---|---|---|---|---|---|---|
-| the highland kingdom's people | 13 dated, 6 NOT DATED | 12 dated (11 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 2, 1 | 2 | 3 | none |
+| the highland kingdom's people | 48 dated, 6 NOT DATED | 15 dated (12 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 4, 1 | 2 | 3 | Zamikael, Dabra; doubts sent |
 | the Nile kingdoms' people | 0 | 4 dated | none owed: the father's name | 0, 0 | 0 | 0 | none |
 | the coast's towns | 4 NOT DATED (2 shared with the women) | 5 NOT DATED | none owed: the father's name | 2, 5 | 4 (3 BORROWED) | 0 | Swahili forms of Arabic names (held) |
 
@@ -38,7 +38,7 @@ bears the father's form; a title before the name prints only where the title lis
 THE SPELLING: plain Latin letters, no marks, the simple scholarly forms (one a people). Where this sitting's sources write
 another form, it is in the column "as the source writes it" and named among the doubts.
 
-## Men's given names (13)
+## Men's given names (13 from the searches; 35 more from the opened sources, below)
 
 | name | language | as the source writes it | first source | second source | what it is (not printed) |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ another form, it is in the column "as the source writes it" and named among the 
 | Yohannes | Ge'ez | Yohannes | R1: the list of the abbots of Dabra Libanos | a study of this sitting's search: "the diasporic life of Yohannes the Ethiopian pilgrim who became a Counter-Reformation bishop" (16th century) | John; an abbot, and a pilgrim |
 | Samuel | Ge'ez | Samuel | R1: the acts of Samuel of Waldebba | a monastic study citing Huntingford: a life "written by Abba Samuel of Waldiba in the first quarter of the 15th century" | a monk and founder, 15th century |
 
-## Women's given names (12: 11 ROYAL KIN, 1 other)
+## Women's given names (12: 11 ROYAL KIN, 1 other; 3 more from the opened sources, below)
 
 BY THE SECOND CHAIR'S RULING 3: a queen who reigned leaves as a ruler (the regents Eleni, Romna Warq and Maryam Sena
 leave so); a king's wife, mother or daughter stays on two independent sources, marked ROYAL KIN; a page that only
@@ -77,6 +77,88 @@ own way of naming).
 | Rom Ganayala | court tongue | Rom Ganayala | R1: the chronicle of Zara Yaqob | the encyclopaedia's article on Zara Yaqob, his daughters | ROYAL KIN; a king's daughter |
 | Amata Giyorgis | Ge'ez | Amata-Giyorgis | R1: the chronicle of Lebna Dengel, the queen's children | the encyclopaedia's article on Seble Wongel, her issue; a royal genealogy site's tables | ROYAL KIN; 'handmaid of George'; a king's daughter |
 | Ehta Krestos | Ge'ez | Eheta Krestos; Ehete Krestos | R1: the acts of Walatta Petros (1672) | the encyclopaedia's article on Walatta Petros; the African Christian biography's entry: her companion, abbess after her, died 1649 | 'sister of Christ'; within the window |
+
+## THE SOURCES OPENED (CULTURES EAST 4, from 05:40 UTC on 2026-12-21)
+
+Pages fetched and read whole, as full texts: LA, Conti Rossini's Liber Axumae (1910, the French of the land charters
+and lists of Aksum's cathedral, the 14th to the 18th century: sellers, guarantors, witnesses, officials, priests); VS,
+the Vitae sanctorum indigenarum and antiquiorum (1904, the Latin of the acts of the highland monks: their disciples,
+kin and hosts; read as one work though several volumes); PE, Perruchon's Chronicles of Zara Yaqob and Baeda Maryam
+(1893) and Life of Lalibala (1892); SD, the History of King Sarsa Dengel (1907, the 16th century); AN, Guidi's Annals of
+Yohannes I, Iyasu I and Bakaffa; AL, Alvares's Narrative of the Portuguese Embassy (1881). A row needs two of these
+works (or one and an earlier sitting's recorded source, R1), each showing a bearer who is no king. LA and VS share an
+editor but are different documents of different centuries; they are counted as two (a doubt sent). The manuscripts
+project's persons' database answered only behind a browser check, which was not passed: not read.
+
+### Men's given names admitted from the opened sources (35, all DATED)
+
+| name | as the sources write it | first source | second source | what it is (not printed) |
+|---|---|---|---|---|
+| Gabra Krestos | Gabra Krestos | LA: "Gabra Krestos son of Guelvmo", a charter's party | VS: a sister's son who came to the saint; PE: an accuser | 'servant of Christ'; also a saint's name (a doubt) |
+| Gabra Amlak | Gabra Amlak | LA: the guarantor, the fitawrari Gabra Amlak | VS: among the eleven heads of houses | 'servant of God' |
+| Gabra Masih | Gabra Masih | LA: the superior of the convent | VS: the abbot Gabra Masih | 'servant of the Messiah' |
+| Gabra Selus | Gabra Selus | LA: an official (taguazaguaza) | VS: a household man of Gorasa | 'servant of the Trinity' |
+| Gabra Heywat | Gabra Heywat | R1 (2026-12-14, as Gabra Hiwat) | LA: "the dabtara Gabra Heywat" | 'servant of life' |
+| Gabra Maryam | Gabra Maryam | this sitting's earlier search (a book-owner) | LA: a seller, "Gabra Maryam" | 'servant of Mary' |
+| Takla Iyasus | Takla Iyasus | LA: the governor of Tegre | VS: "our father Takla Iyasus", born in Ad Hezbay | 'plant of Jesus' |
+| Takla Maryam | Takla Maryam | LA: an official (zan maasare) | PE: Takla Maryam, at the king's communion | 'plant of Mary' |
+| Takla Giyorgis | Takla Giyorgis | LA: the keeper of books | SD: a scholar who stayed with the king | 'plant of George'; also a late king's name (a doubt) |
+| Tasfa Hawaryat | Tasfa Hawaryat | LA: the nebura ed of Aksum | VS: one who took up the monastic life | 'hope of the Apostles' |
+| Walda Gaber | Walda Gaber | LA: a seller | VS: a district head and his wife, hosts of the saint | 'son of the deed' |
+| Walda Gabreel | Walda Gabreel | R1 (2026-12-14, as Walda Gabriel) | LA: "the salaqa Walda Gabreel son of Tasla" | 'son of Gabriel' |
+| Walda Giyorgis | Walda Giyorgis | the Hamburg persons' index (an earlier sitting's search) | LA: an official (bet tabaqi geta) | 'son of George' |
+| Walda Maryam | Walda Maryam | LA (charters) | PE: a son of Lalibala's house; VS | 'son of Mary' |
+| Zara Seyon | Zara Syon | LA: "fabeto Zara Syon", a seller | VS: Zara Syon, governor of Sere; PE | 'seed of Zion' |
+| Zara Buruk | Zarea Buruk | LA: "the priest Zarea Buruk" | VS: one of twelve who sought the priesthood | 'blessed seed' |
+| Bakuera Seyon | Bakuera Syon | LA: "abba Bakuera Syon, the pilgrim" | VS: a monk of the house of Muse | 'firstborn of Zion' |
+| Tansea Krestos | Tansea Krestos | LA: "abba Tansea Krestos" | VS: among the fathers listed | 'resurrection of Christ' |
+| Tawalda Madhen | Tawalda Madhen | LA: "the hedug Tawalda Madhen" | VS: "our father Tawalda Madhen came from Tagal" | 'born of the Saviour' |
+| Samra Krestos | Samra Krestos | LA: the chief of the Sahart | VS: "abba Samra Krestos", head of a house | not the holy woman Krestos Samra |
+| Amda Mikael | Amda Mikael | LA: an official (qaysa gabaz) | PE: made governor of Fatagar | 'pillar of Michael' |
+| Za Amanuel | Za-Amanuel | LA: "the qesa gabaz Za-Amanuel" | VS: "Za Amanuel, teacher of Walaqa" | 'he of Emmanuel' |
+| Abreham | Abreham | LA: "the dabtara Abreham" | VS: a man who sent fish to the saint | Abraham |
+| Endreyas | Endreyas | LA: "labeto Endreyas" | VS: the monk made abbot of Dabra Libanos; PE | Andrew |
+| Ermyas | Ermyas | LA: a seller | VS: a monk of the house of Muse | Jeremiah |
+| Awsabyos | Awsabyos | LA: "the qesa gabaz Awsabyos" | VS: a boy of the school | Eusebius |
+| Semeon | Semeon | LA: "the dabtara Semeon" | VS: Semeon son of Pawlos; PE | Simeon |
+| Tomas | Tomas | LA: "the priest Tomas" | VS: "Tomas son of Semeon", of the nobles of Manbarta; SD; AL | Thomas |
+| Tasfu | Tasfu | LA: "fabeto Habta Syon son of fabeto Tasfu" | VS: a monk named in the list of the fathers | 'hope' (a short form) |
+| Kiros | Kiros | LA: "Banderas son of Kiros" | VS: a brother who went with Marqorewos | Cyrus |
+| Filpos | Filpos | VS: "Filpos, her son" and the monk of Bambeqo | the encyclopaedia's Debre Bizen (an earlier search) | Philip |
+| Aron | Aron | the Hamburg persons' index (an earlier search: Aron of Dabra Daret) | LA: "my father Aron of Dabra Hermo", an abbot | Aaron |
+| Matewos | Matewos | VS: a brother of the saint's company | PE: "Abba Matewos, superior of Dabra Damo" | Matthew |
+| Marqos | Marqos | VS: a monk of the church of Michael | PE: "a man named Marqos", made the king's confidant | Mark |
+| Pawlos | Pawlos | LA: "our father Pawlos", in Lebna Dengel's reign | VS: "a man whose name was Pawlos" | Paul |
+
+### Women's given names admitted from the opened sources (3)
+
+| name | as the sources write it | first source | second source | what it is (not printed) |
+|---|---|---|---|---|
+| Walatta Giyorgis | Walatta Giyorgis | LA: "Walatta Giyorgis, daughter of Guablai", a holder of land | VS: a king's daughter of the name | 'daughter of George'; an ordinary bearer shown |
+| Walatta Dengel | Walatta Dengel | LA: a seller, "from Walatta Dengel, 2 fields" | SD: "the wezaro Walatta Dengel, daughter of the wezaro Amatta Giyorgis" | 'daughter of the Virgin'; an ordinary bearer shown |
+| Walatta Maryam | Walatta Maryam | LA: a woman granting a fief | PE: a daughter of Lalibala's house; SD: a king's niece | ROYAL KIN; 'daughter of Mary' |
+
+### Place halves admitted from the opened sources (2 first)
+
+| half | position | as the sources write it | first source | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| May | first | May | R1: the place-name list of a northern district (as "Mai") | LA: "May Tanqua", "May Sawa" and some 48 more; VS: "May Agam" | water, stream |
+| Enda | first | Enda; Edda | LA: "Enda Weqro", and "Edda" before some 39 estates | VS: "Enda Sellase" | house of, the place of |
+
+### Left by the opened sources
+
+| row | ruling failed | one line |
+|---|---|---|
+| Petros, Qerlos | another people | in LA only the metropolitans sent from Egypt; one Ethiopian work |
+| Haylu | the window | a bearer of 1784 (PE) and one undated (LA) |
+| Lewi, Kahsu, Fego, Aqbu, Kenfu, Baedu, Sayfu, Keflu, Habtu | 5 | in LA alone as persons (the other work shows a place or a compound) |
+| Gabra Madhen, Gabra Mikael, Gabra Giyorgis, Gabra Sadeq, Gabra Sellase, Walda Sellase, Walda Mikael, Walda Samuel, Walda Amlak, Walda Yohannes, Walda Iyasus, Takla Mikael, Takla Sellase, Kidana Maryam, Habta Mikael, Zena Gabreel, Marha Seyon, Kefla Hawaryat | 5 | SHOWN NOW, in LA alone (once FROM KNOWLEDGE): one source |
+| Zamikael | held | ordinary bearers in LA and SD, but a famous saint's name: a doubt sent |
+| Tansea Madhen, Walatta Syon, Altas, Denqitu, Amlasu, Amata Sellase, Fere Krestos, Fere Masqal, Walatta Qalbac, Walatta Hawaryat | 5 | one work (or the second showing not read) |
+| Egzi Haraya, Sena Heywat, Fere Mikael, Walatta Wahed, Walatta Dawit | 5 | VS alone |
+| Mentewab, Yodit | 4 | a queen's own name, a queen of legend |
+| Del Mogasa | 4 | a church's and a queen's name |
+| Dabra | held | a first half in many towns (LA, VS, SD), but a monastery's word: a doubt sent |
 
 ## Family or lineage names
 
@@ -125,25 +207,19 @@ Every other office prints the plain word, as `TITLES.tsv`; a faith's office prin
 | Tasfa Iyasus | men | 4 | a king's throne name (1270); no other bearer shown |
 | Baeda Maryam, Dawit, Tewodros, Eskender, Naod, Yeshaq, Qwestantinos, Minas | men | 4 | kings' names; every bearer the searches showed is a king (Dawit and Yeshaq named among the doubts) |
 | Newaya Krestos, Newaya Maryam | men | 4 | kings' names (shown this sitting: Amda Seyon's successor) |
-| Qawstos, Walda Gabriel, Gabra Hiwat, Gabra Krestos, Habta Sellase, Mattewos, Endreyas, Tasfa Hiwat, Zena Yohannes | men | 5 | one source (R1); the second not shown by this sitting's searches |
-| Gabra Maryam | men | 5 | shown once, undated (a book-owner of Gondar) |
-| Walda Giyorgis | men | 5 | one source (the Hamburg persons' index: a governor 1632 to 1664, and another of 1700 to 1800) |
-| Filpos | men | 5 | one source (the encyclopaedia's article on Debre Bizen, written "Filipos") |
-| Aron | men | 5 | one source (the Hamburg persons' index: Aron of Dabra Daret, born about 1350) |
-| Zara Buruk | men | 5 | one source (the Hamburg persons' index, born 1630 to 1640) |
+| Qawstos, Habta Sellase, Tasfa Hiwat, Zena Yohannes | men | 5 | one source (R1); the second not shown (Walda Gabriel, Gabra Hiwat, Gabra Krestos, Mattewos, Endreyas: admitted by the opened sources) |
 | Yaqob | men | 5 and 4 | one source (a king's son); a king's name too (1597) |
 | Zamikael | men | 4 | one famous saint's own name, of the 5th century, another age |
-| Gabra Giyorgis, Gabra Mikael, Gabra Madhin, Gabra Sellase, Gabra Yohannes, Gabra Hawaryat, Gabra Egziabher, Walda Maryam, Walda Mikael, Walda Iyasus, Walda Sellase, Walda Yohannes, Walda Hawaryat, Takla Maryam, Takla Giyorgis, Takla Iyasus, Takla Sellase, Takla Mikael, Habta Giyorgis, Habta Mikael, Fiqra Maryam, Fiqra Iyasus, Fiqra Sellase, Tasfa Maryam, Hayla Maryam, Hayla Mikael, Hayla Krestos, Tsaga Krestos, Lisana Krestos, Kidana Maryam, Zayohannes, Marqos, Petros | men | 6 | held FROM KNOWLEDGE on 2026-12-14 and not shown by a search of this sitting (searches by work and by name returned manuscripts, not persons) |
+| Gabra Giyorgis, Gabra Mikael, Gabra Madhin, Gabra Sellase, Gabra Yohannes, Gabra Hawaryat, Gabra Egziabher, Walda Mikael, Walda Iyasus, Walda Sellase, Walda Yohannes, Walda Hawaryat, Takla Sellase, Takla Mikael, Habta Giyorgis, Habta Mikael, Fiqra Maryam, Fiqra Iyasus, Fiqra Sellase, Tasfa Maryam, Hayla Maryam, Hayla Mikael, Hayla Krestos, Tsaga Krestos, Lisana Krestos, Kidana Maryam, Zayohannes, Petros | men | 6 | held FROM KNOWLEDGE on 2026-12-14 and not shown by a search (Walda Maryam, Takla Maryam, Takla Giyorgis, Takla Iyasus and Marqos admitted by the opened sources; others now in LA alone, below) |
 | Eleni, Romna Warq, Maryam Sena | women | 4 (the chair's ruling 3) | queens who ruled as regents |
 | Jan Mangasha | women | 4 (the chair's ruling 5) | a royal word in the name |
 | Fere Maryam, Seyon Mangasha, Walatta Qeddusan, Taodra, Sabana Giyorgis | women | 5 (the chair's ruling 3) | the second source only restates the first (the consorts' and the queen's children's lists) |
 | Takla Haymanot, Ewostatewos | men | 4 (the chair's ruling 1) | one famous saint's own name |
 | Krestos Samra, Seble Wengel | women | 4 (the chair's ruling 1) | one famous holy woman's, one famous queen's own name |
-| Magdalawit, Naod Mogasa, Admas Mogasa, Walatta Giyorgis, Amata Iyasus, Wald Saala, Ilarya | women | 5 | one source (R1) |
-| Walatta Maryam | women | 6 | FROM KNOWLEDGE; not shown |
+| Magdalawit, Naod Mogasa, Admas Mogasa, Amata Iyasus, Wald Saala, Ilarya | women | 5 | one source (R1) (Walatta Giyorgis admitted by the opened sources) |
 | Walatta Petros | women | 4 | one famous holy woman's own name (listed apart on 2026-12-14) |
 | Adal Mangasha | women | 4 | holds a state's name (left on 2026-12-14) |
-| Mai, Enda, selam, ayn, berhan, werq, genet, Hager, Mender, Dega, Kolla, Bet, Mehal, Gult, Gimja, meda, gedel, dingay, weyra, shola, wenz, seka, ber, warka, moga, kulkwal, zaf, gara | place halves | 5 (and 6 for Enda, berhan, werq, genet) | one source each (the district list or the highland gazetteer); Enda, berhan, werq and genet were KNOWN |
+| selam, ayn, berhan, werq, genet, Hager, Mender, Dega, Kolla, Bet, Mehal, Gult, Gimja, meda, gedel, dingay, weyra, shola, wenz, seka, ber, warka, moga, kulkwal, zaf, gara | place halves | 5 (and 6 for Enda, berhan, werq, genet) | one source each (the district list or the highland gazetteer); berhan, werq and genet were KNOWN (Mai and Enda admitted by the opened sources) |
 | Tsahafe Taezaz | title | 5 | one source (R1); not printed today |
 | Bahr Negash | title | 5 | one source in this form (this sitting showed "Bahr Negus"); not proposed for a cell |
 | Negest | title | 6 | NOT SHOWN on 2026-12-14; a woman sovereign prints the plain word |

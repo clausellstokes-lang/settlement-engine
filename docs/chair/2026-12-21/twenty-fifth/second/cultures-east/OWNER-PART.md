@@ -14,26 +14,33 @@ from one class only.
 
 ## The highland people (the Christian highland kingdom)
 
+Redone with the sources opened and read: the land charters
+of Aksum, the Latin acts of the highland monks, and three
+chronicles. They name hundreds of ordinary men (sellers,
+witnesses, priests, monks); a name stands where two works
+each show a man who bore it. Women are few in every work.
+
 A person bears one name, often two words read as one.
 Where a second part is needed it is the father's name,
 "son of" or "daughter of". There is no family name.
 
-DATED: 13 men's names, 12 women's (11 of them ROYAL KIN).
+DATED: 48 men's names, 15 women's (12 of them ROYAL KIN).
 
-      Gabra Iyasus son of Samuel
-      Takla Hawaryat son of Giyorgis
-      Habta Maryam son of Estifanos
-      Tasfa Seyon son of Anorewos
-      Yohannes son of Marqorewos
-      Galawdewos son of Gabra Masqal
-      Tsaga Zaab
-      Del Samra daughter of Habta Maryam
-      Amata Giyorgis daughter of Samuel
-      Ehta Krestos daughter of Giyorgis
-      Seble Maryam daughter of Estifanos
-      Berhan Zamada daughter of Yohannes
+      Gabra Amlak son of Tasfu
+      Tawalda Madhen son of Kiros
+      Zara Buruk son of Semeon
+      Bakuera Seyon son of Ermyas
+      Walda Gaber son of Tomas
+      Takla Iyasus son of Abreham
+      Tansea Krestos son of Pawlos
+      Gabra Selus son of Endreyas
+      Walatta Dengel daughter of Gabra Masih
+      Walatta Giyorgis daughter of Zara Seyon
+      Ehta Krestos daughter of Awsabyos
+      Walatta Dengel daughter of Marqos
 
-NOT DATED: 6 men's names, 2 women's.
+NOT DATED: 6 men's names, 2 women's, as before (Abebe,
+Tesfaye, Tadesse, Kebede, Bekele, Alemu; Desta, Asmeret).
 
       Abebe son of Kebede
       Tesfaye son of Alemu
@@ -49,20 +56,21 @@ NOT DATED: 6 men's names, 2 women's.
       Asmeret
 
 A ruler: "Negus Habta Maryam son of Samuel".
-A commander: "Azmach Anorewos".
-A town: "Adigebeya" (Adi, village; gebeya, market).
+A commander: "Azmach Amda Mikael".
+A town: "Maygebeya" (May, water; gebeya, market).
 Two houses print in the people's word: "Katama" for the
-royal seat (the king's moving camp) and "Gebeya" for the
-market square. 3 titles. 2 first halves, 1 second half.
+royal seat and "Gebeya" for the market square. 3 titles.
+4 first halves (Adi, Amba, May, Enda), 1 second half.
 
 ROYAL KIN, counted apart so you may strike the class:
-11 of the 12 dated women are kings' wives, mothers or
-daughters. Struck, the dated women are 1 (Ehta Krestos).
+12 of the 15 dated women. Struck, the dated women are 3
+(Ehta Krestos, Walatta Giyorgis, Walatta Dengel).
 
-Recommended: the list stands at what the record gives
-(19 men's names and 14 women's with both classes), and the
-people is not wired until a sitting can open the manuscripts'
-persons' index: names this few would repeat in any town.
+Recommended: the men's list is full; the women's is not.
+The people can be wired if you accept a town whose women
+draw from 3 dated names (or 15 with ROYAL KIN, or 5 with
+the NOT DATED); otherwise the women wait for a reading of
+the manuscripts' persons' database, which did not open.
 
 ## The Nile people (the Christian kingdoms of Nubia)
 
@@ -128,8 +136,10 @@ people stands or leaves on the held ruling.
 - Walatta Petros, Zamikael: one famous person's own name.
 - Jan Mangasha: a royal word in the name. Adal Mangasha: a state's name.
 - 3 Nubian kings' names (Qalidurut and two more): a king's own name.
-- 33 men's names and 1 woman's never shown by a search, only recalled.
-- 14 highland men's and 12 women's names whose second source was missing or only restated the first.
+- Highland: 18 men's names now shown in the charters alone (one source); kings' names;
+  metropolitans from Egypt (Petros, Qerlos); Zamikael and the place half Dabra held for a ruling.
+- 28 men's names never shown, only recalled.
+- 4 highland men's and 11 women's names whose second source was missing or only restated the first.
 - 6 Nubian men's and 10 women's names with one source.
 - Today's names shown on popular name lists only (Mulugeta, Getachew, Tigist, Hiwot and others): not taken.
 - Almaz, Juma, Khamisi, Baraka, Zawadi: words of another tongue (Persian, Arabic).
