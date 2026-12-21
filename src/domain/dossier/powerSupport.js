@@ -761,6 +761,9 @@ export function deriveFactionSupport(settlement) {
   for (const inst of institutions) {
     const name = String(inst?.name || '');
     for (const back of backs.get(name) || []) {
+      // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
+      // nought; a house nothing landed on still answers to the seat (the default, at no weight)
+      if (!(back.share > 0) && back.basis !== 'default') continue;
       const bucket = byFaction.get(back.faction);
       if (bucket) bucket.push({ institution: inst, name, basis: back.basis, why: back.why });
     }
