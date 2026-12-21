@@ -2,16 +2,17 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| SLAVIC_SEAT_ENDINGS | 3 | 12 | 6 | not whole, paused for the place halves |
+| SLAVIC_SEAT_ENDINGS | 3 | 12 | 10 | not whole, short by 2 |
 | SLAVIC_TRADE_SONS | 8 | 32 | 32 | yes |
-| SLAVIC_SEAT_PREFIXES | 15 | 60 | 17 | not whole, paused for the place halves |
-| SLAVIC_FOUNDER_HOUSES | 20 | 80 | 39 | not whole, paused for the place halves |
-| SLAVIC_NICKNAMES | 22 | 88 | 44 | not whole, paused for the place halves |
-| settlementPrefixes (place first halves) | 30 | 120 | 44 | not whole, short by 76 |
-| settlementSuffixes (place second halves) | 30 | 120 | 48 | not whole, short by 72 |
-| femaleNames (women's names) | 89 | 356 | 116 | not whole, short by 240 |
+| SLAVIC_SEAT_PREFIXES | 15 | 60 | 20 | not whole, short by 40 |
+| SLAVIC_FOUNDER_HOUSES | 20 | 80 | 80 | yes |
+| SLAVIC_NICKNAMES | 22 | 88 | 88 | yes |
+| settlementPrefixes (place first halves) | 30 | 120 | 84 | not whole, short by 36 |
+| settlementSuffixes (place second halves) | 30 | 120 | 107 | not whole, short by 13 |
+| femaleNames (women's names) | 89 | 356 | 356 | yes |
+| surnames (family names) | 91 | 364 | 364 | yes |
 
-The chair changed the order mid-sitting (place halves first), so the four short name pools are paused, not exhausted; none is filled. For the nickname and founder pools the next sitting has the material in hand: Wickenden's Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (both opened this session) list well over sixty dated period bynames of the nickname kind (Galkin, Grachev, Voronin, Skvortsov, Chizhov, Barsukov, Okunev and more) not yet entered here; they alone would carry SLAVIC_NICKNAMES to 88.
+Round two (06:46 to 07:38 UTC) carried the nickname and founder pools to the target from Wickenden's two zoological studies, and added the namingData lists. The seat pools stay short: they are held to the East block's own age (principalities to the first tsars), and the period sources opened give no more; none is filled. The modern Russian towns (Kislovodsk, Solnechnogorsk and the like) are used only for the namingData place halves, which carry no age.
 
 All spellings are plain-letter English transliteration, the pool's own convention (Wickenden's apostrophe for the soft sign is dropped: D'iakonov stands as Diakonov).
 
@@ -26,8 +27,12 @@ Each is the "-sky" adjective of a place word that ends a real Rus' town name, th
 | ozersky | Russian (Old Russian ozero, lake) | ozersky | seat ending (Beloozero, Belozersk; Pustozersk) | Wickenden, Locative Bynames in Medieval Russia (Beloozero, ozero as place word); Pustozersk, encyclopaedia entry shown in search (Pustozersk, "empty" + "lakes" + -sk) |
 | gorsky | Russian (gora, hill) | gorsky | seat ending (Kholmogory, early form "Kolmogorsky town", 1335) | Wickenden, Locative Bynames in Medieval Russia (gora as place word); Kholmogory entry shown in search (charter of Ivan Kalita, 1335, "Kolmogorsky town") |
 | dubsky | Russian (dub, oak) | dubsky | seat ending (Starodub) | Wickenden, Locative Bynames in Medieval Russia (Starodub) (one source) |
+| slavsky | Old Russian (-slavl town ending) | slavsky | seat ending | Pereiaslavl (907); Dedoslavl (1146); Iaroslavl (1030) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wickenden, Locative Bynames (the -slavl ending) |
+| selsky | Old Russian (selo, village) | selsky | seat ending | Beloe Selo (before 1462); Igorevo Selo (12th c.) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wickenden, Locative Bynames (selo as place word) |
+| slobodsky | Old Russian (sloboda, free settlement) | slobodsky | seat ending | Aleksandrova Sloboda (before 1598); Borisoglebskaia Sloboda (before 1462) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wikipedia, List of cities and towns in Russia (Krasnoslobodsk) |
+| borsky | Old Russian (bor, pine wood) | borsky | seat ending | Izborsk (862); Borovsk (before 1341) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (one source) |
 
-Reached 6 of 12. Stopped: selo, pole, pogost and gorodets-type endings appear in the source only as villages, landmarks or inhabitant forms, not as town endings; "pol" and "grad" are already ruled out of this pool.
+Reached 10 of 12. Stopped: the second round's reading of Goldschmidt's dated city list admitted selo (two towns there bear it) and the -slavl, sloboda and bor endings; pole and pogost endings are left for the chair ("pol" was ruled out of this pool before, and a pogost is a parish seat, not a town); "grad" stays out as the South Slavs' form. No other period town ending in the list is borne by two towns.
 
 ## SLAVIC_TRADE_SONS
 
@@ -72,22 +77,25 @@ Each is the first element of a real Rus' town name of the East block's age (prin
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Pusto | Russian (pustoi, empty) | Pusto | seat prefix (Pustozersk, founded 1499) | Pustozersk encyclopaedia entry shown in search ("empty" + "lakes" + -sk) (one source) |
+| Pusto | Russian (pustoi, empty) | Pusto | seat prefix (Pustozersk; Pustozerskii Ostrog, before 1598) | Pustozersk encyclopaedia entry shown in search ("empty" + "lakes" + -sk) (one source) |
 | Kholmo | Russian (kholm, hill) | Kholmo | seat prefix (Kholmogory, in Ivan Kalita's charter, 1335) | Kholmogory entries shown in search (two pages, the 1335 charter form) |
+| Bogo | Old Russian (bog, god) | Bogo | seat prefix (Bogoliubov, before 1175) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wikipedia, List of cities and towns in Russia (Bogoroditsk, Bogorodsk) |
+| Dedo | Old Russian (ded, grandfather) | Dedo | seat prefix (Dedoslavl, 1146; Dedogostichi, 12th c.) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (one source) |
+| Voloko | Old Russian (volok, portage) | Voloko | seat prefix (Volok Lamskii, also Volokolamsk, 1135) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Volokolamsk entry shown in search |
 
-Reached 17 of 60. Stopped: the one locative study opened gives only Belo, Novo and Staro as "-o" first elements, all already in the pool; the other "-o" towns the searches showed (Kislovodsk 1803, Solnechnogorsk 1938, Dolgoprudny, Zheleznovodsk) are of a later age and are held out. The namingData prefixes (Veliko, Gora, Kamen, Pola, Veli and the rest) are not repeated.
+Reached 20 of 60. Stopped: the period sources opened (Wickenden's locative study and Goldschmidt's dated city list, 1996) give only Belo, Novo, Staro, Bogo, Dedo, Voloko, Kholmo and Pusto as "-o" first elements of the East block's age, and the first three already stand; the other "-o" towns the searches showed (Kislovodsk 1803, Solnechnogorsk 1938, Dolgoprudny, Zheleznovodsk) are of a later age and are held out. The namingData prefixes (Veliko, Gora, Kamen, Pola, Veli and the rest) are not repeated.
 
 ## SLAVIC_FOUNDER_HOUSES
 
 Today (20): Volkov, Sokolov, Lebedev, Kozlov, Novikov, Bykov, Golubev, Gusev, Kiselev, Komarov, Korolev, Krylov, Kudryavtsev, Medvedev, Smirnov, Solovyov, Vorobev, Zaytsev, Zhukov, Tretyakov
 
-By the pool's own rule (SL4) this pool is the nickname pool less any real house of Muscovy or the empire; no name is sourced here apart from the nickname table below. New entries: the new nicknames below, less Baranov, Durov and Nekrasov, each the name of a known gentry or noble family (held out as the rule asks for Morozov and Orlov; the chair may check).
+By the pool's own rule (SL4) this pool is the nickname pool less any real house of Muscovy or the empire; no name is sourced here apart from the nickname table below. New entries: the new nicknames below, less Baranov, Durov, Nekrasov, Sobakin and Kasatkin, each the name of a known gentry, noble or princely family (held out as the rule asks for Morozov and Orlov; the chair may check the rest against the Muscovite registers). Held in reserve beyond the target (not counted): Gornostaev, Kunitsyn, Shchukin. The wiki-only nicknames held for ruling are not used here.
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Sobolev, Bobrov, Kotov, Koshkin, Sobakin, Sorokin, Zhuravlev, Petukhov, Drozdov, Utkin, Belyaev, Chernov, Ryzhov, Zlobin, Ugryumov, Skorobogatov, Svetlov, Peskov, Shishov | Russian | as written | founder's house, from the nickname | as for each in SLAVIC_NICKNAMES below |
+| Sobolev, Bobrov, Kotov, Koshkin, Sorokin, Zhuravlev, Petukhov, Drozdov, Utkin, Shishov, Galkin, Grachev, Voronin, Skvortsov, Chizhov, Kurov, Klushin, Kuritsyn, Kurochkin, Baklanov, Seleznev, Krekshin, Shcheglov, Shchurov, Teterin, Iastrebov, Lunev, Korshunov, Korostelev, Zhavoronkov, Chechetkin, Strizhev, Sychev, Zuev, Perepelkin, Voronov, Chaikin, Kulikov, Chirkov, Remezov, Sinitsin, Diatlov, Turov, Barsukov, Kabanov, Losev, Krotov, Belkin, Ovechkin, Biriukov, Okunev, Rybkin, Somov, Ptitsyn, Glukharev, Gusakov, Strizhkov, Golubtsov, Zverev, Korovin | Russian | as written | founder's house, from the nickname | as for each in SLAVIC_NICKNAMES below |
 
-Reached 39 of 80 (20 + 19). Paused with the nickname pool it is drawn from.
+Reached 80 of 80 (20 + 60): whole.
 
 ## SLAVIC_NICKNAMES
 
@@ -95,30 +103,84 @@ Today (22): Volkov, Sokolov, Lebedev, Kozlov, Novikov, Morozov, Bykov, Golubev, 
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Sobolev | Russian (sobol, sable) | Sobolev | family name from a nickname | Mikheev, What Russian surnames mean, 2014 (one source) |
-| Bobrov | Russian (bobr, beaver) | Bobrov | family name from a nickname | Mikheev 2014 (one source) |
-| Baranov | Russian (baran, ram) | Baranov | family name from a nickname | Mikheev 2014 (one source) |
-| Kotov | Russian (kot, cat) | Kotov | family name from a nickname | Mikheev 2014; Borisov-Rebel, Russian Surnames, MyHeritage wiki |
-| Koshkin | Russian (koshka, cat) | Koshkin | family name from a nickname | Mikheev 2014 (one source) |
-| Sobakin | Russian (sobaka, dog) | Sobakin | family name from a nickname | Mikheev 2014 (one source) |
-| Sorokin | Russian (soroka, magpie) | Sorokin | family name from a nickname | Mikheev 2014; Culture Trip, Russian last names and their meanings (shown in search) |
-| Zhuravlev | Russian (zhuravl, crane) | Zhuravlev | family name from a nickname | Mikheev 2014; Culture Trip (shown in search) |
-| Petukhov | Russian (petukh, cockerel) | Petukhov | family name from a nickname | Mikheev 2014 (one source) |
-| Drozdov | Russian (drozd, thrush) | Drozdov | family name from a nickname | Mikheev 2014 (one source) |
-| Utkin | Russian (utka, duck) | Utkin | family name from a nickname | Mikheev 2014 (one source) |
-| Nekrasov | Russian (ne krasiv, not handsome) | Nekrasov | family name from a nickname | Borisov-Rebel, Russian Surnames (one source) |
-| Durov | Russian (durak, fool) | Durov | family name from a nickname | Borisov-Rebel (one source) |
-| Belyaev | Russian (belyi, white, fair) | Belyaev | family name from a nickname | Borisov-Rebel (one source) |
-| Chernov | Russian (chernyi, black, dark) | Chernov | family name from a nickname | Borisov-Rebel (one source) |
-| Ryzhov | Russian (ryzhii, red-haired) | Ryzhov | family name from a nickname | Borisov-Rebel (one source) |
-| Zlobin | Russian (zloba, malice) | Zlobin | family name from a nickname | Borisov-Rebel (one source) |
-| Ugryumov | Russian (ugryumyi, gloomy) | Ugryumov | family name from a nickname | Borisov-Rebel (one source) |
-| Skorobogatov | Russian (skoro bogat, soon rich) | Skorobogatov | family name from a nickname | Borisov-Rebel (one source) |
-| Svetlov | Russian (svet, light) | Svetlov | family name from a nickname | Borisov-Rebel (one source) |
-| Peskov | Russian (pesok, sand) | Peskov | family name from a nickname | Borisov-Rebel (one source) |
+| Sobolev | Russian (sobol, sable) | Sobolev | family name from a nickname | Mikheev, What Russian surnames mean, 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Bobrov | Russian (bobr, beaver) | Bobrov | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Baranov | Russian (baran, ram) | Baranov | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Kotov | Russian (kot, cat) | Kotov | family name from a nickname | Mikheev 2014; Borisov-Rebel, Russian Surnames, MyHeritage wiki; Wickenden, Zoological Bynames in Medieval Russia (dated period record) |
+| Koshkin | Russian (koshka, cat) | Koshkin | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Sobakin | Russian (sobaka, dog) | Sobakin | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Sorokin | Russian (soroka, magpie) | Sorokin | family name from a nickname | Mikheev 2014; Culture Trip, Russian last names and their meanings (shown in search); Wickenden, Zoological Bynames in Medieval Russia (dated period record) |
+| Zhuravlev | Russian (zhuravl, crane) | Zhuravlev | family name from a nickname | Mikheev 2014; Culture Trip (shown in search); Wickenden, Zoological Bynames in Medieval Russia (dated period record) |
+| Petukhov | Russian (petukh, cockerel) | Petukhov | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Drozdov | Russian (drozd, thrush) | Drozdov | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Utkin | Russian (utka, duck) | Utkin | family name from a nickname | Mikheev 2014 (and Wickenden, Zoological Bynames in Medieval Russia, dated period record) |
+| Nekrasov (FOR RULING, not counted: wiki entry only) | Russian (ne krasiv, not handsome) | Nekrasov | family name from a nickname | Borisov-Rebel, Russian Surnames (one source) |
+| Durov (FOR RULING, not counted: wiki entry only) | Russian (durak, fool) | Durov | family name from a nickname | Borisov-Rebel (one source) |
+| Belyaev (FOR RULING, not counted: wiki entry only) | Russian (belyi, white, fair) | Belyaev | family name from a nickname | Borisov-Rebel (one source) |
+| Chernov (FOR RULING, not counted: wiki entry only) | Russian (chernyi, black, dark) | Chernov | family name from a nickname | Borisov-Rebel (one source) |
+| Ryzhov (FOR RULING, not counted: wiki entry only) | Russian (ryzhii, red-haired) | Ryzhov | family name from a nickname | Borisov-Rebel (one source) |
+| Zlobin (FOR RULING, not counted: wiki entry only) | Russian (zloba, malice) | Zlobin | family name from a nickname | Borisov-Rebel (one source) |
+| Ugryumov (FOR RULING, not counted: wiki entry only) | Russian (ugryumyi, gloomy) | Ugryumov | family name from a nickname | Borisov-Rebel (one source) |
+| Skorobogatov (FOR RULING, not counted: wiki entry only) | Russian (skoro bogat, soon rich) | Skorobogatov | family name from a nickname | Borisov-Rebel (one source) |
+| Svetlov (FOR RULING, not counted: wiki entry only) | Russian (svet, light) | Svetlov | family name from a nickname | Borisov-Rebel (one source) |
+| Peskov (FOR RULING, not counted: wiki entry only) | Russian (pesok, sand) | Peskov | family name from a nickname | Borisov-Rebel (one source) |
 | Shishov | Russian (shish, rogue) | Shishov | family name from a nickname (period, "W") | Wickenden, Occupational Bynames in Medieval Russia, "Other" (one source) |
+| Galkin | Russian (jackdaw) | Galkin | family name from a nickname (period, dated 1500) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Grachev | Russian (rook) | Grachev | family name from a nickname (period, dated 1608-9) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Voronin | Russian (crow) | Voronin | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Skvortsov | Russian (starling) | Skvortsov | family name from a nickname (period, dated 1584-6) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Chizhov | Russian (siskin) | Chizhov | family name from a nickname (period, dated 1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kurov | Russian (cock) | Kurov | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Klushin | Russian (hen) | Klushin | family name from a nickname (period, dated 1614) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kuritsyn | Russian (hen) | Kuritsyn | family name from a nickname (period, dated 1573) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kurochkin | Russian (hen) | Kurochkin | family name from a nickname (period, dated 1616-24) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Baklanov | Russian (cormorant) | Baklanov | family name from a nickname (period, dated 1495-9) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Seleznev | Russian (drake) | Seleznev | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Krekshin | Russian (mallard) | Krekshin | family name from a nickname (period, dated 1500) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Shcheglov | Russian (goldfinch) | Shcheglov | family name from a nickname (period, dated 1597) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Shchurov | Russian (pine finch) | Shchurov | family name from a nickname (period, dated 1578-9) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Teterin | Russian (grey hen) | Teterin | family name from a nickname (period, dated 1578) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Iastrebov | Russian (hawk) | Iastrebov | family name from a nickname (period, dated 1545) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Lunev | Russian (hen harrier) | Lunev | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Korshunov | Russian (kite) | Korshunov | family name from a nickname (period, dated 1555) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Korostelev | Russian (landrail) | Korostelev | family name from a nickname (period, dated 1498) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Zhavoronkov | Russian (lark) | Zhavoronkov | family name from a nickname (period, dated 15th c.) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Chechetkin | Russian (linnet) | Chechetkin | family name from a nickname (period, dated 1545) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Strizhev | Russian (martlet) | Strizhev | family name from a nickname (period, dated 1619) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Sychev | Russian (owl) | Sychev | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Zuev | Russian (plover) | Zuev | family name from a nickname (period, dated 1594-5) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Perepelkin | Russian (quail) | Perepelkin | family name from a nickname (period, dated 1594-7) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Voronov | Russian (raven) | Voronov | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Chaikin | Russian (seagull) | Chaikin | family name from a nickname (period, dated 1580) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kulikov | Russian (snipe) | Kulikov | family name from a nickname (period, dated 1545) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kasatkin | Russian (swallow) | Kasatkin | family name from a nickname (period, dated 1543) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Chirkov | Russian (teal) | Chirkov | family name from a nickname (period, dated 1627) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Remezov | Russian (tit) | Remezov | family name from a nickname (period, dated 1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Sinitsin | Russian (tit) | Sinitsin | family name from a nickname (period, dated 1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Diatlov | Russian (woodpecker) | Diatlov | family name from a nickname (period, dated 1501) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Turov | Russian (aurochs) | Turov | family name from a nickname (period, dated 1498) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Barsukov | Russian (badger) | Barsukov | family name from a nickname (period, dated 1622) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kabanov | Russian (boar) | Kabanov | family name from a nickname (period, dated 1639) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Losev | Russian (elk) | Losev | family name from a nickname (period, dated 1500) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Krotov | Russian (mole) | Krotov | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Belkin | Russian (squirrel) | Belkin | family name from a nickname (period, dated 1594-7) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Ovechkin | Russian (sheep) | Ovechkin | family name from a nickname (period, dated 1585) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Biriukov | Russian (wolf) | Biriukov | family name from a nickname (period, dated 1552) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Okunev | Russian (perch) | Okunev | family name from a nickname (period, dated 1566) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Rybkin | Russian (fish) | Rybkin | family name from a nickname (period, dated 1340) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Somov | Russian (sheatfish) | Somov | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Ptitsyn | Russian (little bird) | Ptitsyn | family name from a nickname (period, dated c1495) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Glukharev | Russian (capercaillie) | Glukharev | family name from a nickname (period, dated 1614) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Gusakov | Russian (gander) | Gusakov | family name from a nickname (period, dated 1648) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Strizhkov | Russian (martlet) | Strizhkov | family name from a nickname (period, dated 1620) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Golubtsov | Russian (pigeon) | Golubtsov | family name from a nickname (period, dated 1615) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Zverev | Russian (beast) | Zverev | family name from a nickname (period, dated 1539) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Korovin | Russian (cow) | Korovin | family name from a nickname (period, dated 1563) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Gornostaev | Russian (ermine) | Gornostaev | family name from a nickname (period, dated 1523) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Kunitsyn | Russian (marten) | Kunitsyn | family name from a nickname (period, dated 1619) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
+| Shchukin | Russian (pike) | Shchukin | family name from a nickname (period, dated 1564) | Wickenden, Zoological Bynames in Medieval Russia; Wickenden, Russian Ornithological Bynames (one author, two studies) |
 
-Reached 44 of 88. Paused for the place halves (see the note under the counts table).
+Reached 88 of 88: whole (ten rows resting on a wiki entry only, Nekrasov to Peskov, are held for ruling and not counted; ten dated period bynames from Wickenden take their place; the 44 added in the second round all marked documented and dated in Wickenden's two studies; names the studies flag as perhaps misread, and princely or great houses such as Gagarin and Vorontsov, were left out).
 
 ## Place halves
 
@@ -144,8 +206,51 @@ Every new half below is an element of real Rus' town names in Old Russian, each 
 | Gornja | Croatian (gornji, upper) | Gornja | first | Gornja Stubica; Gornji Kuti | Dudukovic, study of Croatian settlement names with donji and gornji (Hrcak journal portal; shown in search, year not seen) (one source) |
 | Donja | Croatian (donji, lower) | Donja | first | Donja Stubica; Donje Petrcane | Dudukovic, study of Croatian settlement names with donji and gornji (Hrcak journal portal; shown in search, year not seen) (one source) |
 | Brod | Croatian (brod, ford) | Brod | first | Brod Moravice; Brod na Kupi | Croatian official naming guidance for settlements, shown in search (one source) |
+| Dalne | Russian (dalnii, far) | Dalne | first | Dalnegorsk; Dalnerechensk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Gorno | Russian (gornyi, mountain) | Gorno | first | Gorno-Altaysk; Gornozavodsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Leso | Russian (les, forest) | Leso | first | Lesosibirsk; Lesozavodsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Nizhne | Russian (nizhnii, lower) | Nizhne | first | Nizhnekamsk; Nizhnevartovsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Bogo | Russian (bog, god; Bogoroditsa) | Bogo | first | Bogoroditsk; Bogorodsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Severo | Russian (sever, north) | Severo | first | Severomorsk; Severodvinsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Svetlo | Russian (svetlyi, bright) | Svetlo | first | Svetlogorsk; Svetlograd | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Yuzhno | Russian (yuzhnyi, southern) | Yuzhno | first | Yuzhno-Sakhalinsk; Yuzhnouralsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Zhelezno | Russian (zheleznyi, iron) | Zhelezno | first | Zheleznogorsk; Zheleznovodsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Verkhne | Russian (verkhnii, upper) | Verkhne | first | Verkhneuralsk; Verkhne-Chusovskii (before 1568) | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026); Goldschmidt 1996 |
+| Novi | Serbian, Bulgarian (novi, new) | Novi | first | Novi Sad; Novi Pazar (Serbia); Novi Iskar (Bulgaria) | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026); Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) |
+| Nova | Serbian, Bulgarian (nova, new) | Nova | first | Nova Varos; Nova Crnja (Serbia); Nova Zagora (Bulgaria) | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026); Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) |
+| Stara | Serbian, Bulgarian (stara, old) | Stara | first | Stara Pazova (Serbia); Stara Zagora (Bulgaria) | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026); Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) |
+| Bela | Serbian (bela, white) | Bela | first | Bela Crkva; Bela Palanka | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| Mali | Serbian (mali, small) | Mali | first | Mali Zvornik; Mali Idos | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| Byala | Bulgarian (byala, white) | Byala | first | Byala Slatina; Byala | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| Velika | Croatian, Serbian (velika, great) | Velika | first | Velika Gorica (Croatia); Velika Plana (Serbia) | Wikipedia, List of cities and towns in Croatia (encyclopaedia list, consulted 2026); Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) |
+| Staryi | Ukrainian (staryi, old) | Staryi | first | Staryi Krym; Staryi Sambir | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Novyi | Ukrainian (novyi, new) | Novyi | first | Novyi Kalyniv; Novyi Rozdil | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Nava | Belarusian (navy, new) | Nava | first | Navapolatsk; Navahrudak (also Novalukoml) | Wikipedia, List of cities and towns in Belarus (encyclopaedia list, consulted 2026) (one source) |
+| Dolna | Bulgarian (dolna, lower) | Dolna | first | Dolna Banya; Dolna Mitropoliya (also Dolna Oryahovitsa) | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| Pri | Russian, Bulgarian (pri, by, beside) | Pri | first | Priozersk (Russia); Primorsko (Bulgaria) | Wikipedia, List of cities and towns in Russia; Wikipedia, List of cities and towns in Bulgaria (encyclopaedia lists, consulted 2026) |
+| Rado | Slovene, Bulgarian, Macedonian (rad, glad) | Rado | first | Radovljica (Slovenia); Radomir (Bulgaria); Radovis (North Macedonia) | Wikipedia, List of cities and towns in Slovenia; Wikipedia, List of cities and towns in Bulgaria; Wikipedia, List of cities in North Macedonia; List of cities and towns in Montenegro; List of cities and towns in Poland; List of cities and towns in the Czech Republic; List of towns in Slovakia; List of urban-type settlements in Ukraine (encyclopaedia lists, consulted 2026) |
+| Kamianka | Ukrainian (kamin, stone) | Kamianka | first | Kamianka-Buzka; Kamianka-Dniprovska | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026) (one source) |
+| Horni | Czech (horni, upper) | Horni | first | Horni Slavkov; Horni Plana | Wikipedia, List of cities and towns in the Czech Republic (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Dolni | Czech, Bulgarian (dolni, lower) | Dolni | first | Dolni Benesov; Dolni Kounice (Czech); Dolni Dabnik (Bulgaria) | Wikipedia, List of cities and towns in the Czech Republic (encyclopaedia list, consulted 2026, read in part); Wikipedia, List of cities and towns in Bulgaria |
+| Velke | Czech (velke, great) | Velke | first | Velke Mezirici; Velke Pavlovice | Wikipedia, List of cities and towns in the Czech Republic (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Banska | Slovak (banska, of the mines) | Banska | first | Banska Bystrica; Banska Stiavnica | Wikipedia, List of towns in Slovakia (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Nowe | Polish (nowe, new) | Nowe | first | Nowe Brzesko; Nowe Miasto | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Biala | Polish (biala, white) | Biala | first | Biala Podlaska; Biala Piska (also Biala Rawska) | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Miasteczko | Polish (miasteczko, little town) | Miasteczko | first | Miasteczko Krajenskie; Miasteczko Slaskie | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Dabrowa | Polish (dabrowa, oak wood) | Dabrowa | first | Dabrowa Bialostocka; Dabrowa Tarnowska | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Belaya | Russian (belaya, white) | Belaya | first | Belaya Kalitva; Belaya Kholunitsa | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Krasny | Russian (krasny, red, fair) | Krasny | first | Krasny Kholm; Krasny Kut (also Krasny Sulin) | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Nizhny | Russian (nizhny, lower) | Nizhny | first | Nizhny Lomov; Nizhny Tagil | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Novaya | Russian (novaya, new) | Novaya | first | Novaya Ladoga; Novaya Lyalya | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Staraya | Russian (staraya, old) | Staraya | first | Staraya Russa; Staraya Kupavna | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Veliky | Russian (veliky, great) | Veliky | first | Veliky Ustyug; Veliky Novgorod | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Verkhny | Russian (verkhny, upper) | Verkhny | first | Verkhny Tagil; Verkhny Ufaley | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| Mala | Ukrainian (mala, small) | Mala | first | Mala Divytsia; Mala Danylivka | Wikipedia, List of urban-type settlements in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| Volgo (FOR RULING, not counted) | Russian | Volgo | first | Volgograd; Volgodonsk; Volgorechensk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026): real, but a single river's proper name, doubtful as a free half |
+| Sosno, Sosnovo (FOR RULING, not counted) | Russian (sosna, pine) | as written | first | Sosnogorsk; Sosnovoborsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026): one town for each form |
+| Pervo, Nefte, Elektro (FOR RULING, not counted) | Russian | as written | first | Pervomaysk, Pervouralsk; Neftegorsk, Neftekamsk; Elektrogorsk, Elektrostal | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026): real, but Soviet-age words (May Day, oil, electro), doubtful for the setting |
 
-First halves reached: 30 + 14 = 44 of 120 (the last three South Slavic, Croatian).
+First halves reached: 30 + 54 = 84 of 120 (the Czech, Slovak and Polish rows are West Slavic: the pool file keeps the West Slavs out of the name-form row, but the namingData list is the whole culture's and already carries Czech and Polish names, Vaclav, Wojciech, Zdenek; the chair may strike them) (Rus' period towns, modern Russian towns, and South Slavic towns of Croatia, Serbia and Bulgaria).
 
 ### Second halves
 
@@ -169,10 +274,70 @@ First halves reached: 30 + 14 = 44 of 120 (the last three South Slavic, Croatian
 | eisk | Old Russian (-ei- + -sk) | eisk | second | Serpeisk (before 1462); Suteisk (1097) | Goldschmidt 1996 (one source) |
 | brod | Serbo-Croatian (brod, ford) | brod | second | Slavonski Brod; Bosanski Brod (now Brod) | Brod, Bosnia and Herzegovina, encyclopaedia entry shown in search; Croatian official naming guidance, shown in search |
 | ica | Serbo-Croatian (-ica place suffix) | ica | second | Gornja Stubica; Donja Stubica | Serbian article on the suffixes -ina and -ica in geographical terminology (CEEOL, shown in search, "-ica somewhat more common in toponymy"); Dudukovic, study of Croatian settlement names with donji and gornji (Hrcak journal portal; shown in search, year not seen) |
+| gorsk | Russian (gora, hill, + -sk) | gorsk | second | Belogorsk; Krasnogorsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| rechensk | Russian (reka, river, + -sk) | rechensk | second | Belorechensk; Dalnerechensk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| ozersk | Russian (ozero, lake, + -sk) | ozersk | second | Belozersk; Priozersk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026); Goldschmidt 1996 (Pustozerskii Ostrog) |
+| morsk | Russian (more, sea, + -sk) | morsk | second | Severomorsk; Belomorsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| vodsk | Russian (voda, water, + -sk) | vodsk | second | Kislovodsk; Zheleznovodsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| kamensk | Russian (kamen, stone, + -sk) | kamensk | second | Krasnokamensk; Zakamensk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| borsk | Russian (bor, pine wood, + -sk) | borsk | second | Sosnovoborsk; Izborsk (862) | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026); Goldschmidt 1996 |
+| evo | Serbian, Bulgarian | evo | second | Kraljevo; Smederevo (Serbia); Sevlievo (Bulgaria) | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026); Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) |
+| evac | Serbian | evac | second | Kragujevac; Pozarevac | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| ovac | Serbian | ovac | second | Leskovac; Bujanovac | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| ac | Serbian | ac | second | Cacak; Sabac | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| ina | Serbian (-ina place suffix) | ina | second | Jagodina; Cajetina | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026); Serbian article on the suffixes -ina and -ica (shown in search) |
+| ci | Serbian | ci | second | Odzaci; Vladimirci | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| iste | Serbian (-iste, place of) | iste | second | Trgoviste; Zitiste | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| banja | Serbian (banja, spa, bath) | banja | second | Vrnjacka Banja; Sokobanja | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| palanka | Serbian (palanka, small fortified town) | palanka | second | Backa Palanka; Bela Palanka | Wikipedia, List of cities and towns in Serbia (encyclopaedia list, consulted 2026) (one source) |
+| zagora | Bulgarian (zagora, land beyond the hills) | zagora | second | Stara Zagora; Nova Zagora | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| itsa | Bulgarian (-itsa) | itsa | second | Slivnitsa; Berkovitsa | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| ec | Croatian (-ec) | ec | second | Cakovec; Ivanec (also Vrbovec, Klanjec) | Wikipedia, List of cities and towns in Croatia (encyclopaedia list, consulted 2026) (one source) |
+| ivka | Ukrainian (-ivka) | ivka | second | Andrushivka; Baranivka (also Berezivka, Vasylivka) | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| horod | Ukrainian (horod, town) | horod | second | Myrhorod; Uzhhorod (also Sharhorod) | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| iv | Ukrainian (-iv, possessive) | iv | second | Berdychiv; Zolochiv | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| ytsia | Ukrainian (-ytsia) | ytsia | second | Vinnytsia; Dubrovytsia | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| ove | Ukrainian (-ove) | ove | second | Berehove; Vylkove | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| ne | Ukrainian (-ne) | ne | second | Rivne; Berezne | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| yshche | Ukrainian (-yshche, place of) | yshche | second | Rozhyshche; Pohrebyshche | Wikipedia, List of cities in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| haradok | Belarusian (haradok, little town) | haradok | second | Haradok; Davyd-Haradok | Wikipedia, List of cities and towns in Belarus (encyclopaedia list, consulted 2026) (one source) |
+| any | Belarusian (-any) | any | second | Pruzhany; Ashmyany | Wikipedia, List of cities and towns in Belarus (encyclopaedia list, consulted 2026) (one source) |
+| horsk | Belarusian (hara, hill, + -sk) | horsk | second | Salihorsk; Svyetlahorsk | Wikipedia, List of cities and towns in Belarus (encyclopaedia list, consulted 2026) (one source) |
+| aye | Belarusian (-aye) | aye | second | Hlybokaye; Vysokaye (also Kruhlaye) | Wikipedia, List of cities and towns in Belarus (encyclopaedia list, consulted 2026) (one source) |
+| aw | Belarusian (-aw, possessive) | aw | second | Barysaw; Krychaw (also Bykhaw, Shklow) | Wikipedia, List of cities and towns in Belarus (encyclopaedia list, consulted 2026) (one source) |
+| ici | Bosnian, Serbo-Croatian (-ici, the folk of) | ici | second | Banovici; Zavidovici (also Hadzici) | Wikipedia, List of cities in Bosnia and Herzegovina (encyclopaedia list, consulted 2026) (one source) |
+| ovtsi | Bulgarian (-ovtsi, the folk of) | ovtsi | second | Batanovtsi; Chiprovtsi (also Boychinovtsi) | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| ishte | Bulgarian (-ishte, place of) | ishte | second | Panagyurishte; Dobrinishte | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| dol | Bulgarian (dol, dale) | dol | second | Valchi Dol; Bobov Dol (also Krivodol, Suhindol) | Wikipedia, List of cities and towns in Bulgaria (encyclopaedia list, consulted 2026) (one source) |
+| je | Slovene (-je) | je | second | Velenje; Kocevje (also Grosuplje, Trbovlje) | Wikipedia, List of cities and towns in Slovenia (encyclopaedia list, consulted 2026) (one source) |
+| ice | Slovene (-ice) | ice | second | Jesenice; Brezice | Wikipedia, List of cities and towns in Slovenia (encyclopaedia list, consulted 2026) (one source) |
+| bistrica | Slovene (bistrica, swift stream) | bistrica | second | Slovenska Bistrica; Ilirska Bistrica | Wikipedia, List of cities and towns in Slovenia (encyclopaedia list, consulted 2026) (one source) |
+| slatina | Slovene, Bulgarian (slatina, mineral spring) | slatina | second | Rogaska Slatina (Slovenia); Byala Slatina (Bulgaria) | Wikipedia, List of cities and towns in Slovenia; Wikipedia, List of cities and towns in Bulgaria (encyclopaedia lists, consulted 2026) |
+| gorica | Slovene, Croatian (gorica, little hill) | gorica | second | Nova Gorica (Slovenia); Velika Gorica (Croatia) (also Podgorica, Montenegro) | Wikipedia, List of cities and towns in Slovenia; Wikipedia, List of cities and towns in Croatia (encyclopaedia lists, consulted 2026) |
+| yarsk | Russian (yar, steep bank, + -sk) | yarsk | second | Krasnoyarsk; Beloyarsky | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| most | Old Russian, Bosnian (most, bridge) | most | second | Siniia Most (12th c.); Sanski Most (Bosnia) | Goldschmidt 1996; Wikipedia, List of cities in Bosnia and Herzegovina (encyclopaedia list, consulted 2026) |
+| gradiska | Croatian, Bosnian (gradiska, old fort site) | gradiska | second | Nova Gradiska (Croatia); Gradiska (Bosnia) | Wikipedia, List of cities and towns in Croatia; Wikipedia, List of cities in Bosnia and Herzegovina (encyclopaedia lists, consulted 2026) |
+| polje | Montenegrin, Croatian (polje, field) | polje | second | Bijelo Polje (Montenegro); Grubisno Polje (Croatia) | Wikipedia, List of cities and towns in Montenegro; Wikipedia, List of cities and towns in Croatia (encyclopaedia lists, consulted 2026) |
+| ovice | Czech (-ovice, the folk of) | ovice | second | Mikulasovice; Kunovice | Wikipedia, List of cities and towns in the Czech Republic (encyclopaedia list, consulted 2026, read in part) (one source) |
+| ov | Czech, Russian (-ov, possessive) | ov | second | Hronov; Sokolov (Czech); Novozybkov (Russia) | Wikipedia, List of cities and towns in the Czech Republic (encyclopaedia list, consulted 2026, read in part); Wikipedia, List of cities and towns in Russia |
+| mesto | Czech, Slovene (mesto, town) | mesto | second | Stare Mesto (Czech); Novo Mesto (Slovenia) | Wikipedia, List of cities and towns in the Czech Republic (encyclopaedia list, consulted 2026, read in part); Wikipedia, List of cities and towns in Slovenia |
+| gora | Polish (gora, hill) | gora | second | Zielona Gora; Jelenia Gora | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| gory | Polish, Russian (gory, hills) | gory | second | Tarnowskie Gory (Poland); Kholmogory (Russia, before 1533) | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part); Goldschmidt 1996 |
+| ovce | Slovak (-ovce, the folk of) | ovce | second | Michalovce; Secovce (also Banovce nad Bebravou) | Wikipedia, List of towns in Slovakia (encyclopaedia list, consulted 2026, read in part) (one source) |
+| ova | Slovak (-ova) | ova | second | Handlova; Hrinova (also Nemsova) | Wikipedia, List of towns in Slovakia (encyclopaedia list, consulted 2026, read in part) (one source) |
+| owice | Polish (-owice, the folk of) | owice | second | Wilamowice; Zdzieszowice | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| ow | Polish (-ow, possessive) | ow | second | Tarnow; Augustow | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| brzeg | Polish (brzeg, shore) | brzeg | second | Kolobrzeg; Tarnobrzeg | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| miasto | Polish (miasto, town) | miasto | second | Nowe Miasto; Nowe Miasto Lubawskie (also Nowe Miasto nad Pilica) | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| wola | Polish (wola, freemen's settlement) | wola | second | Stalowa Wola; Zdunska Wola | Wikipedia, List of cities and towns in Poland (encyclopaedia list, consulted 2026, read in part) (one source) |
+| posad | Russian (posad, trading suburb) | posad | second | Sergiyev Posad; Pavlovsky Posad (also Gavrilov Posad, Mariinsky Posad) | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026) (one source) |
+| vody | Russian, Ukrainian (vody, waters) | vody | second | Mineralnye Vody (Russia); Zhovti Vody (Ukraine) | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026); Wikipedia, List of cities in Ukraine |
+| ivske | Ukrainian (-ivske) | ivske | second | Oleksandrivske; Kalynivske | Wikipedia, List of urban-type settlements in Ukraine (encyclopaedia list, consulted 2026, read in part) (one source) |
+| zavodsk (FOR RULING, not counted) | Russian (zavod, works, factory) | zavodsk | second | Lesozavodsk; Gornozavodsk | Wikipedia, List of cities and towns in Russia (encyclopaedia list, consulted 2026): real, but an industrial word, doubtful for the setting |
 
-Second halves reached: 30 + 18 = 48 of 120 (counting today's 30 entries as listed, repeats included).
+Second halves reached: 30 + 77 = 107 of 120 (counting today's 30 entries as listed, repeats included).
 
-Stopped at 44 first halves and 48 second halves (the Croatian rows above rest on search results only): the Rus' rows are all the elements in the one period city list (Goldschmidt 1996) that are borne by two distinct towns and do not repeat today's halves. Searches this sitting for a second study (Smilauer, Prirucka slovanske toponomastiky, 1970; Pospelov, Geograficheskie nazvaniya mira, 2001; South Slavic toponymy handbooks) found the titles only, never the element lists, so no half rests on them. Rospond's Slownik etymologiczny miast i gmin PRL (1984) is Polish, West Slavic, and the pool file keeps the West Slavs out of this row; the chair may rule whether the namingData list (which already mixes East and South Slavic halves) takes West Slavic elements. The women's list follows below. A second study (Vasmer's Etymological Dictionary of the Russian Language, or a regional toponymic dictionary) was not reached before the deadline. Held out: Kholmo, Pusto, Bogo, Ugle (one town each in the list); gory, luki, most, volochek (one town each); grad (already today's, and the South Slavs' form); "pole" is entered although "pol" stands today, since pole (field) is a different word from the Greek-derived "pol".
+Stopped at 84 first halves and 107 second halves (the gazetteer rows from the Russian, Serbian and Bulgarian town lists added in the second round; elements borne by only one town in those lists, such as Kislo, Dolgo, Solnechno, Medno, Yasno, Sredne, Velyki, luki, dolsk, were held out; near-repeats of today's halves in another spelling, such as Ukrainian pil, ky, tsi, yn and Croatian nik, were held out as duplicates of pol, ki, tsy, in and nick) (the Croatian rows above rest on search results only): the Rus' rows are all the elements in the one period city list (Goldschmidt 1996) that are borne by two distinct towns and do not repeat today's halves. Searches this sitting for a second study (Smilauer, Prirucka slovanske toponomastiky, 1970; Pospelov, Geograficheskie nazvaniya mira, 2001; South Slavic toponymy handbooks) found the titles only, never the element lists, so no half rests on them. Rospond's Slownik etymologiczny miast i gmin PRL (1984) was not reached; Czech, Polish and Slovak halves were admitted in the second round from the town lists, as the namingData list is the whole culture's (the chair may strike them). The women's list follows below. A second study (Vasmer's Etymological Dictionary of the Russian Language, or a regional toponymic dictionary) was not reached before the deadline. Held out: Kholmo, Pusto, Bogo, Ugle (one town each in the list); gory, luki, most, volochek (one town each); grad (already today's, and the South Slavs' form); "pole" is entered although "pol" stands today, since pole (field) is a different word from the Greek-derived "pol".
 
 ## Women's names (namingData slavic femaleNames)
 
@@ -208,9 +373,566 @@ All new names are East Slavic (Rus'), each a woman's name as a woman's, attested
 | Dedenia | Old Russian (native) | Dedenia | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
 | Kosenila | Old Russian (native) | Kosenila | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
 | Negoshka | Old Russian (native) | Negoshka | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
-| Zvenislava | Old Russian (native, dithematic) | Zvenislava | woman | Behind the Name, Medieval Russian submitted names (shown in search) (one source) |
+| Zvenislava (FOR RULING, not counted: user-submitted entry only) | Old Russian (native, dithematic) | Zvenislava | woman | Behind the Name, Medieval Russian submitted names (shown in search)  |
 
-Reached 89 + 27 = 116 of 356. Stopped at the deadline: the two record studies opened were exhausted of names that do not repeat the list or the pool. Tupikov (1903) records only about 50 women's names in all, by a search summary, so the Rus' record is thin; the South Slavic and (if the chair admits them) West Slavic records were not reached. Held out: Akilina, Fevroniia, Fedosia, Iuliania, Irinia, Alena, Olena, Katerina (spellings of names already listed); Gostiata (Gostyata stands in the pool); Antonidka, Fedorka, Tanka, Irinka, Orenka, Katerinka, Chiudka, Deretka (diminutives; base forms not attested in the sources opened); Bezubaia ("toothless", a byname); every "wife of" form (Ivaniaia and the like).
+### Women's names, second round (South Slavic and Russian)
+
+Each a woman's name in the people's own spelling (Serbian Latin with the diacritics dropped: Ruza, Visnja, Zeljka). Left out from these lists: invented or literary names (Albena, Aelita, Assol), Soviet coinages (Elmira, Ninel, Oktyabrina, Noyabrina), a goddess's name (Lada, Diana, Venera), a Persian or Turkish loan (Lala, Lalka), and plain transcription variants of a name already standing (Darija, Anastasiya, Mariya, Liliya, Elisaveta, Tsveta and the like).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Biserka | Serbian | Biserka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Bogdana | Serbian, Bulgarian | Bogdana | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Borislava | Serbian, Bulgarian | Borislava | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Bozidarka | Serbian | Bozidarka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Branimira | Serbian, Bulgarian | Branimira | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Branislava | Serbian | Branislava | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Branka | Serbian | Branka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Daliborka | Serbian | Daliborka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Darinka | Serbian, Bulgarian | Darinka | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Davorka | Serbian | Davorka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Dejana | Serbian | Dejana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Desanka | Serbian | Desanka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Divna | Serbian | Divna | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Dobrila | Serbian | Dobrila | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Draga | Serbian | Draga | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Dragica | Serbian | Dragica | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Dragoslava | Serbian | Dragoslava | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Dunja | Serbian | Dunja | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Dusanka | Serbian | Dusanka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Goranka | Serbian | Goranka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jadranka | Serbian | Jadranka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jasna | Serbian | Jasna | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jefimija | Serbian | Jefimija | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jelisaveta | Serbian | Jelisaveta | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jovana | Serbian | Jovana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jovanka | Serbian | Jovanka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Ljerka | Serbian | Ljerka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Ljiljana | Serbian | Ljiljana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Ljubinka | Serbian | Ljubinka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Mila | Serbian, Bulgarian | Mila | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Milana | Serbian | Milana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Mileva | Serbian | Mileva | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Milica | Serbian | Milica | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Miljana | Serbian | Miljana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Mirna | Serbian | Mirna | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Miroslava | Serbian, Bulgarian | Miroslava | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Mladenka | Serbian | Mladenka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Nada | Serbian | Nada | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Nedeljka | Serbian | Nedeljka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Nevena | Serbian, Bulgarian | Nevena | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Ninoslava | Serbian | Ninoslava | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Rada | Serbian, Bulgarian | Rada | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Radinka | Serbian | Radinka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Radojka | Serbian | Radojka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Radomira | Serbian | Radomira | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Radoslava | Serbian, Bulgarian | Radoslava | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Rajka | Serbian | Rajka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Ruza | Serbian | Ruza | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Sanja | Serbian | Sanja | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Senka | Serbian | Senka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Slavka | Serbian | Slavka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Slobodanka | Serbian | Slobodanka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Smiljana | Serbian | Smiljana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Spomenka | Serbian | Spomenka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Stana | Serbian | Stana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Stanislava | Serbian, Bulgarian | Stanislava | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Suncica | Serbian | Suncica | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Tajana | Serbian | Tajana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Tihana | Serbian | Tihana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Vedrana | Serbian | Vedrana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Visnja | Serbian | Visnja | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Vladana | Serbian | Vladana | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Vlasta | Serbian | Vlasta | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Vojislava | Serbian | Vojislava | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Zdravka | Serbian, Bulgarian | Zdravka | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Zeljka | Serbian | Zeljka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Ziva | Serbian | Ziva | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Zivka | Serbian | Zivka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Zlata | Serbian, Bulgarian | Zlata | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Zora | Serbian, Bulgarian | Zora | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Zorka | Serbian, Bulgarian | Zorka | woman | Campbell, Behind the Name: Serbian and Bulgarian feminine names (two lists of one dictionary, consulted 2026) |
+| Andjelka | Serbian | Andjelka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Ilinka | Serbian | Ilinka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Isidora | Serbian | Isidora | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jela | Serbian | Jela | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Jelka | Serbian | Jelka | woman | Campbell, Behind the Name: Serbian feminine names (names dictionary, consulted 2026) (one source) |
+| Bistra | Bulgarian | Bistra | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Blaga | Bulgarian | Blaga | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Blagovesta | Bulgarian | Blagovesta | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Boryana | Bulgarian | Boryana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Boyka | Bulgarian | Boyka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Bozhidara | Bulgarian | Bozhidara | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Darina | Bulgarian | Darina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Desislava | Bulgarian | Desislava | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Denitsa | Bulgarian | Denitsa | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Dimitrina | Bulgarian | Dimitrina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Gergana | Bulgarian | Gergana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Grozdana | Bulgarian | Grozdana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Ivelina | Bulgarian | Ivelina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Kalina | Bulgarian | Kalina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Kapka | Bulgarian | Kapka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Krasimira | Bulgarian | Krasimira | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Lyubomira | Bulgarian | Lyubomira | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Militsa | Bulgarian | Militsa | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Nedyalka | Bulgarian | Nedyalka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Ognyana | Bulgarian | Ognyana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Penka | Bulgarian | Penka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Petrana | Bulgarian | Petrana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Radka | Bulgarian | Radka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Radostina | Bulgarian | Radostina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Ralitsa | Bulgarian | Ralitsa | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Rositsa | Bulgarian | Rositsa | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Rumyana | Bulgarian | Rumyana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Siyana | Bulgarian | Siyana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Stanimira | Bulgarian | Stanimira | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Stanka | Bulgarian | Stanka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Stoyanka | Bulgarian | Stoyanka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Svetla | Bulgarian | Svetla | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Tihomira | Bulgarian | Tihomira | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Todorka | Bulgarian | Todorka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Tsvetana | Bulgarian | Tsvetana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Tsvetelina | Bulgarian | Tsvetelina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Vasilka | Bulgarian | Vasilka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Velichka | Bulgarian | Velichka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Veneta | Bulgarian | Veneta | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Vesela | Bulgarian | Vesela | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Veselina | Bulgarian | Veselina | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Vyara | Bulgarian | Vyara | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Yordanka | Bulgarian | Yordanka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Zhivka | Bulgarian | Zhivka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Zlatka | Bulgarian | Zlatka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Zornitsa | Bulgarian | Zornitsa | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Temenuzhka | Bulgarian | Temenuzhka | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Paraskeva | Bulgarian | Paraskeva | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Yoana | Bulgarian | Yoana | woman | Campbell, Behind the Name: Bulgarian feminine names (names dictionary, consulted 2026) (one source) |
+| Agrafena | Russian | Agrafena | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Aksinya | Russian | Aksinya | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Alevtina | Russian | Alevtina | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Anfisa | Russian | Anfisa | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Antonina | Russian | Antonina | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Arina | Russian | Arina | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Glafira | Russian | Glafira | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Lyubov | Russian | Lyubov | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Nadezhda | Russian | Nadezhda | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Praskovya | Russian | Praskovya | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Serafima | Russian | Serafima | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Kira | Russian | Kira | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Klavdiya | Russian | Klavdiya | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Iraida | Russian | Iraida | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+
+### Women's names, third block (Ukrainian, Croatian, Macedonian)
+
+Same rules. Left out: a goddess's name (Morana), names formed from an emperor's name (Trajanka) or of foreign coinage (Ruslana, Nensi, Alma), spellings that differ from a standing name only by i or y (Iryna, Maryna, Larysa, Khrystyna, Valentyna, Yelyzaveta), and pet forms (Barica, Katica, Marica, Mandica, Stefica).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Bohdana | Ukrainian | Bohdana | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Bohuslava | Ukrainian | Bohuslava | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Daryna | Ukrainian | Daryna | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Halyna | Ukrainian | Halyna | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Hanna | Ukrainian | Hanna | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Ivanna | Ukrainian | Ivanna | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Kalyna | Ukrainian | Kalyna | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Lyubomyra | Ukrainian | Lyubomyra | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Marharyta | Ukrainian | Marharyta | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Myroslava | Ukrainian | Myroslava | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Nadiya | Ukrainian | Nadiya | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Odarka | Ukrainian | Odarka | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Oleksandra | Ukrainian | Oleksandra | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Olha | Ukrainian | Olha | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Paraska | Ukrainian | Paraska | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Paraskoviya | Ukrainian | Paraskoviya | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Solomiya | Ukrainian | Solomiya | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Svitlana | Ukrainian | Svitlana | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Tetyana | Ukrainian | Tetyana | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Vasylyna | Ukrainian | Vasylyna | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Vladyslava | Ukrainian | Vladyslava | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Yevheniya | Ukrainian | Yevheniya | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Zoryana | Ukrainian | Zoryana | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Zinaida | Ukrainian | Zinaida | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Taisiya | Ukrainian | Taisiya | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Natalka | Ukrainian | Natalka | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Agneza | Croatian | Agneza | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Blazenka | Croatian | Blazenka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Bozica | Croatian | Bozica | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Cvita | Croatian | Cvita | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Damira | Croatian | Damira | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Drazenka | Croatian | Drazenka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Durda | Croatian | Durda | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Durdica | Croatian | Durdica | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Jasenka | Croatian | Jasenka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Josipa | Croatian | Josipa | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Koraljka | Croatian | Koraljka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Kresimira | Croatian | Kresimira | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Lovorka | Croatian | Lovorka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Mirica | Croatian | Mirica | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Nediljka | Croatian | Nediljka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Pavica | Croatian | Pavica | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Ranka | Croatian | Ranka | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Stoja | Croatian | Stoja | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Suncana | Croatian | Suncana | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Ivancica | Croatian | Ivancica | woman | Campbell, Behind the Name: Croatian feminine names (names dictionary, consulted 2026) (one source) |
+| Blagica | Macedonian | Blagica | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Blaguna | Macedonian | Blaguna | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Dzvezda | Macedonian | Dzvezda | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Frosina | Macedonian | Frosina | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Gorica | Macedonian | Gorica | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Jovka | Macedonian | Jovka | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Klimentina | Macedonian | Klimentina | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Ljubena | Macedonian | Ljubena | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Ognena | Macedonian | Ognena | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Trendafilka | Macedonian | Trendafilka | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Vasilija | Macedonian | Vasilija | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Zaharina | Macedonian | Zaharina | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+| Evangelija | Macedonian | Evangelija | woman | Campbell, Behind the Name: Macedonian feminine names (names dictionary, consulted 2026) (one source) |
+
+### Women's names, fourth block (Russian, Belarusian, Slovene)
+
+Same rules. Left out: a goddess's or planet's name (Venera), a Soviet coinage (Vladlena), pet forms (Varya, Verochka, Ulya), and spellings that differ from a standing name only in transcription (Aksana, Halina, Palina, Darja, Ljudmila, Valeryia).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Vasilisa | Russian | Vasilisa | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Vasilina | Russian | Vasilina | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Ustinya | Russian | Ustinya | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Tomila | Russian | Tomila | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Vladislava | Russian | Vladislava | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Aliaksandra | Belarusian | Aliaksandra | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Antanina | Belarusian | Antanina | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Katsiaryna | Belarusian | Katsiaryna | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Liubou | Belarusian | Liubou | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Nadzeya | Belarusian | Nadzeya | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Nastassia | Belarusian | Nastassia | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Sviatlana | Belarusian | Sviatlana | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Tatsiana | Belarusian | Tatsiana | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Valiantsina | Belarusian | Valiantsina | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Volha | Belarusian | Volha | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Yauheniya | Belarusian | Yauheniya | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Lidziya | Belarusian | Lidziya | woman | Campbell, Behind the Name: Belarusian feminine names (names dictionary, consulted 2026) (one source) |
+| Ajda | Slovene | Ajda | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Alenka | Slovene | Alenka | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Blazka | Slovene | Blazka | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Brina | Slovene | Brina | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Cvetka | Slovene | Cvetka | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Cirila | Slovene | Cirila | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Jerneja | Slovene | Jerneja | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Manca | Slovene | Manca | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Marjeta | Slovene | Marjeta | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Metka | Slovene | Metka | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Mojca | Slovene | Mojca | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Neza | Slovene | Neza | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Polona | Slovene | Polona | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Spela | Slovene | Spela | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Tadeja | Slovene | Tadeja | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Tajda | Slovene | Tajda | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Lavra | Slovene | Lavra | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Franciska | Slovene | Franciska | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Jozefa | Slovene | Jozefa | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Apolonija | Slovene | Apolonija | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Pavla | Slovene | Pavla | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Marusa | Slovene | Marusa | woman | Campbell, Behind the Name: Slovene feminine names (names dictionary, consulted 2026) (one source) |
+| Glikeriya | Russian | Glikeriya | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Apollinariya | Russian | Apollinariya | woman | Campbell, Behind the Name: Russian feminine names (names dictionary, consulted 2026) (one source) |
+| Zinoviya | Ukrainian | Zinoviya | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+| Olimpiada | Russian, Ukrainian | Olimpiada | woman | Campbell, Behind the Name: Ukrainian feminine names (names dictionary, consulted 2026) (one source) |
+
+Reached 89 + 26 + 139 + 59 + 43 = 356 of 356: whole (Zvenislava, on a user-submitted entry only, is held for ruling and not counted; Olimpiada takes its place). Every source of the second round is one names dictionary (Behind the Name), so nearly all those rows stand on one source and are so marked; a register or study per people (Tupikov 1903 for the Rus', Moroskin 1867, Svoboda for the Czechs) would be the second source to check them against. In the first round the two Rus' record studies opened were exhausted of names that do not repeat the list or the pool. Tupikov (1903) records only about 50 women's names in all, by a search summary, so the Rus' record is thin; the South Slavic and (if the chair admits them) West Slavic records were not reached. Held out: Akilina, Fevroniia, Fedosia, Iuliania, Irinia, Alena, Olena, Katerina (spellings of names already listed); Gostiata (Gostyata stands in the pool); Antonidka, Fedorka, Tanka, Irinka, Orenka, Katerinka, Chiudka, Deretka (diminutives; base forms not attested in the sources opened); Bezubaia ("toothless", a byname); every "wife of" form (Ivaniaia and the like).
+
+## Family names (namingData slavic surnames)
+
+Today (91): Ivanov, Petrov, Sidorov, Volkov, Sokolov, Popov, Lebedev, Kozlov, Novikov, Morozov, Pavlov, Fedorov, Aleksandrov, Alexeyev, Andreyev, Bogdanov, Borisov, Bykov, Davydov, Denisov, Dmitriev, Egorov, Frolov, Golubev, Gusev, Ilyin, Karpov, Kiselev, Klimov, Komarov, Korolev, Kovalev, Kovalyov, Krylov, Kudryavtsev, Kuznetsov, Lazarev, Loginov, Makarov, Medvedev, Mikhailov, Nikitin, Nikolayev, Orlov, Osipov, Romanov, Saveliev, Semyonov, Smirnov, Solovyov, Stepanov, Tarasov, Titov, Tretyakov, Vasilyev, Vinogradov, Vorobev, Zaytsev, Zhukova, Zhukov, and the South Slavic: Babic, Cvjetkovic, Djordjevic, Filipovic, Grbic, Horvat, Ilic, Jovanovic, Kovacevic, Lazic, Markovic, Nikolic, Obradovic, Petrovic, Rakic, Simic, Todorovic, Vasic, Vukovic, Zdravkovic, Antonovic, Blagojevic, Cupic, Djuric, Eric, Gavrilovic, Hadzic, Jankovic, Kostic, Lukic, Matic
+
+Every new family name below is one a Rus' record bears, dated in the source (Wickenden's studies of the period bynames, drawn from his Dictionary of Period Russian Names, 2000); none is built by this seat. Wickenden's spelling stands (Iastrebov, Diatlov, with "ia" and "iu"). Left out: names the source flags as perhaps misread (Golubin, Riabchikov, Voronkov, Vorontsov, Shmelev, Mukhin, Moshkin, Linev, Sudakov), princely or great noble houses or one famous bearer (Gagarin, Vorontsov, Khrushchev, Eltsin, Korsakov, Zherebtsov, Zagoskin, Voeikov, Sudoplatov), a people's name (Kazakov), a word that reads in English as another name (Chaplin), forms marked late or inferred, and every name already standing above. Some of these also stand in this file's nickname and trade-son pools: those are other lists, so no duplicate within a list.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Drozdov | Russian (thrush) | Drozdov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495); Mikheev, What Russian surnames mean, 2014 |
+| Sarychin | Russian (buzzard) | Sarychin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Glukharev | Russian (capercaillie) | Glukharev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1614) (one source) |
+| Petukhov | Russian (cockerel) | Petukhov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1552); Mikheev, What Russian surnames mean, 2014 |
+| Kurov | Russian (cock) | Kurov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Klushin | Russian (hen) | Klushin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1614) (one source) |
+| Kuritsyn | Russian (hen) | Kuritsyn | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1573) (one source) |
+| Kurochkin | Russian (hen) | Kurochkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1616-24) (one source) |
+| Baklanov | Russian (cormorant) | Baklanov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1495-9) (one source) |
+| Zhuravlev | Russian (crane) | Zhuravlev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1604); Mikheev, What Russian surnames mean, 2014 |
+| Kargashin | Russian (crow) | Kargashin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1500) (one source) |
+| Voronin | Russian (crow) | Voronin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Utkin | Russian (duck) | Utkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1539); Mikheev, What Russian surnames mean, 2014 |
+| Seleznev | Russian (drake) | Seleznev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Krekshin | Russian (mallard) | Krekshin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1500) (one source) |
+| Balabanov | Russian (falcon) | Balabanov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1585) (one source) |
+| Choglokov | Russian (falcon) | Choglokov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1565) (one source) |
+| Shcheglov | Russian (goldfinch) | Shcheglov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1597) (one source) |
+| Shchegolev | Russian (goldfinch) | Shchegolev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1591) (one source) |
+| Shchurov | Russian (pine finch) | Shchurov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1578-9) (one source) |
+| Gusakov | Russian (gander) | Gusakov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1648) (one source) |
+| Teterin | Russian (grey hen) | Teterin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1578) (one source) |
+| Teterkin | Russian (grey hen) | Teterkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (16th c.) (one source) |
+| Iastrebov | Russian (hawk) | Iastrebov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1545) (one source) |
+| Iastrebtsov | Russian (hawk) | Iastrebtsov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1504-5) (one source) |
+| Lunev | Russian (hen harrier) | Lunev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Galkin | Russian (jackdaw) | Galkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1500) (one source) |
+| Korshunov | Russian (kite) | Korshunov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1555) (one source) |
+| Korostelev | Russian (landrail) | Korostelev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1498) (one source) |
+| Zhavoronkov | Russian (lark) | Zhavoronkov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (15th c.) (one source) |
+| Chechetkin | Russian (linnet) | Chechetkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1545) (one source) |
+| Chechetov | Russian (linnet) | Chechetov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1596) (one source) |
+| Sorokin | Russian (magpie) | Sorokin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495); Mikheev, What Russian surnames mean, 2014 |
+| Strizhev | Russian (martlet) | Strizhev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1619) (one source) |
+| Strizhkov | Russian (martlet) | Strizhkov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1620) (one source) |
+| Sychev | Russian (owl) | Sychev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Golubtsov | Russian (pigeon) | Golubtsov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1615) (one source) |
+| Viakhirev | Russian (wood pigeon) | Viakhirev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1648) (one source) |
+| Zuev | Russian (plover) | Zuev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1594-5) (one source) |
+| Zuikov | Russian (plover) | Zuikov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1571) (one source) |
+| Perepelkin | Russian (quail) | Perepelkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1594-7) (one source) |
+| Voronov | Russian (raven) | Voronov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Grachev | Russian (rook) | Grachev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1608-9) (one source) |
+| Chaikin | Russian (seagull) | Chaikin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1580) (one source) |
+| Chizhov | Russian (siskin) | Chizhov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1495) (one source) |
+| Chizhikov | Russian (siskin) | Chizhikov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1646) (one source) |
+| Kulikov | Russian (snipe) | Kulikov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1545) (one source) |
+| Skvortsov | Russian (starling) | Skvortsov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1584-6) (one source) |
+| Kasatkin | Russian (swallow) | Kasatkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1543) (one source) |
+| Chirkov | Russian (teal) | Chirkov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1627) (one source) |
+| Chirkin | Russian (teal) | Chirkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1571) (one source) |
+| Remezov | Russian (tit) | Remezov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1495) (one source) |
+| Remizov | Russian (tit) | Remizov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1637) (one source) |
+| Sinitsin | Russian (tit) | Sinitsin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1495) (one source) |
+| Diatlov | Russian (woodpecker) | Diatlov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1501) (one source) |
+| Ptitsyn | Russian (little bird) | Ptitsyn | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Siniavin | Russian (blue-spotted pigeon) | Siniavin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1577-8) (one source) |
+| Belotelov | Russian (white-bodied) | Belotelov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1498) (one source) |
+| Beloglazov | Russian (white-eyed) | Beloglazov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1598) (one source) |
+| Belokopytov | Russian (white-legged) | Belokopytov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1610) (one source) |
+| Belonosov | Russian (white-nosed) | Belonosov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1602) (one source) |
+| Beloguzov | Russian (white-tailed) | Beloguzov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1545) (one source) |
+| Zheltonogov | Russian (yellow-footed) | Zheltonogov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1590) (one source) |
+| Turov | Russian (aurochs) | Turov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1498) (one source) |
+| Barsukov | Russian (badger) | Barsukov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1622) (one source) |
+| Zverev | Russian (beast) | Zverev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1539) (one source) |
+| Bobrov | Russian (beaver) | Bobrov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1474); Mikheev, What Russian surnames mean, 2014 |
+| Kabanov | Russian (boar) | Kabanov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1639) (one source) |
+| Veprev | Russian (boar) | Veprev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Koshkin | Russian (cat) | Koshkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495); Mikheev, What Russian surnames mean, 2014 |
+| Koshin | Russian (cat) | Koshin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (16th c.) (one source) |
+| Kotov | Russian (tomcat) | Kotov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495); Mikheev, What Russian surnames mean, 2014 |
+| Korovin | Russian (cow) | Korovin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1563) (one source) |
+| Kobelev | Russian (dog) | Kobelev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Sobakin | Russian (dog) | Sobakin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1147); Mikheev, What Russian surnames mean, 2014 |
+| Shcheniatev | Russian (puppy) | Shcheniatev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1512) (one source) |
+| Losev | Russian (elk) | Losev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1500) (one source) |
+| Gornostaev | Russian (ermine) | Gornostaev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1523) (one source) |
+| Kozin | Russian (goat) | Kozin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1596) (one source) |
+| Khomiakov | Russian (hamster) | Khomiakov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Ezhov | Russian (hedgehog) | Ezhov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1572) (one source) |
+| Loshakov | Russian (hinny) | Loshakov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Konev | Russian (horse) | Konev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1496) (one source) |
+| Zherebiatev | Russian (foal) | Zherebiatev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1517) (one source) |
+| Kobylin | Russian (mare) | Kobylin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1498) (one source) |
+| Rysev | Russian (lynx) | Rysev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1622) (one source) |
+| Kunitsyn | Russian (marten) | Kunitsyn | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1619) (one source) |
+| Krotov | Russian (mole) | Krotov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Myshkov | Russian (mouse) | Myshkov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1559) (one source) |
+| Myshin | Russian (mouse) | Myshin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1498) (one source) |
+| Vydrin | Russian (otter) | Vydrin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1564) (one source) |
+| Svinkin | Russian (pig) | Svinkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1500) (one source) |
+| Baranov | Russian (ram) | Baranov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1594-7); Mikheev, What Russian surnames mean, 2014 |
+| Ovechkin | Russian (sheep) | Ovechkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1585) (one source) |
+| Ovtsyn | Russian (sheep) | Ovtsyn | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Krisov | Russian (rat) | Krisov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1627) (one source) |
+| Sobolev | Russian (sable) | Sobolev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495); Mikheev, What Russian surnames mean, 2014 |
+| Tiulenev | Russian (seal) | Tiulenev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1633) (one source) |
+| Vekshin | Russian (squirrel) | Vekshin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1545) (one source) |
+| Belkin | Russian (squirrel) | Belkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1594-7) (one source) |
+| Biriukov | Russian (wolf) | Biriukov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1552) (one source) |
+| Murashkin | Russian (ant) | Murashkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1498) (one source) |
+| Pchelin | Russian (bee) | Pchelin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (16th c.) (one source) |
+| Pchelkin | Russian (bee) | Pchelkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1606) (one source) |
+| Klopov | Russian (bug) | Klopov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1643) (one source) |
+| Tarakanov | Russian (cockroach) | Tarakanov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1498) (one source) |
+| Sverchkov | Russian (cricket) | Sverchkov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1559) (one source) |
+| Blokhin | Russian (flea) | Blokhin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Shershnev | Russian (hornet) | Shershnev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1495) (one source) |
+| Paukov | Russian (spider) | Paukov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1613) (one source) |
+| Leshchev | Russian (bream) | Leshchev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1624) (one source) |
+| Karasov | Russian (crucian carp) | Karasov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1585) (one source) |
+| Treskin | Russian (cod) | Treskin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1577-8) (one source) |
+| Rybin | Russian (fish) | Rybin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Rybkin | Russian (fish) | Rybkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1340) (one source) |
+| Iazkin | Russian (ide) | Iazkin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1522) (one source) |
+| Okunev | Russian (perch) | Okunev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1566) (one source) |
+| Shchukin | Russian (pike) | Shchukin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1564) (one source) |
+| Plotitsyn | Russian (roach) | Plotitsyn | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1555-6) (one source) |
+| Somov | Russian (sheatfish) | Somov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (c1495) (one source) |
+| Snetkov | Russian (smelt) | Snetkov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1585) (one source) |
+| Osetrov | Russian (sturgeon) | Osetrov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1615) (one source) |
+| Belugin | Russian (white sturgeon) | Belugin | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1578-9) (one source) |
+| Rakov | Russian (crayfish) | Rakov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1594-7) (one source) |
+| Zmeev | Russian (snake) | Zmeev | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1566) (one source) |
+| Polozov | Russian (snake) | Polozov | family name | Wickenden, Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (dated period record as given) (1592-3) (one source) |
+| Bobrovnikov | Russian (beaver breeder) | Bobrovnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Sokolnikov | Russian (falconer) | Sokolnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Iablochnikov | Russian (apple grower) | Iablochnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kushnerov | Russian (furrier) | Kushnerov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Medvednikov | Russian (bear hunter) | Medvednikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Khlopov | Russian (peasant) | Khlopov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Svinukhov | Russian (swineherd) | Svinukhov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Vinnikov | Russian (vintner) | Vinnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Voitov | Russian (village elder) | Voitov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Voevodin | Russian (governor) | Voevodin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Tolmachev | Russian (interpreter) | Tolmachev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Sudeikin | Russian (judge) | Sudeikin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Burmistrov | Russian (superintendent) | Burmistrov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Ryndin | Russian (bodyguard) | Ryndin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Vorotnikov | Russian (gatekeeper) | Vorotnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Ulanov | Russian (lancer) | Ulanov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Strelkov | Russian (musketeer) | Strelkov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Voinov | Russian (warrior) | Voinov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Medovikov | Russian (honey dealer) | Medovikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Solodovikov | Russian (malt dealer) | Solodovikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Ovsianikov | Russian (oat dealer) | Ovsianikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Shchepetov | Russian (pedlar) | Shchepetov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Likharev | Russian (usurer) | Likharev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Pshenichnikov | Russian (baker) | Pshenichnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Proskurnin | Russian (communion-bread baker) | Proskurnin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Mukoseev | Russian (baker's man) | Mukoseev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Brazhnikov | Russian (brewer) | Brazhnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Medovartsev | Russian (mead brewer) | Medovartsev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Maslenikov | Russian (butter maker) | Maslenikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Shapovalov | Russian (hatter) | Shapovalov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kukolnikov | Russian (hood maker) | Kukolnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Shveikin | Russian (seamstress) | Shveikin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Priakhin | Russian (spinner) | Priakhin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Portniagin | Russian (tailor) | Portniagin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Shvalev | Russian (tailor) | Shvalev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Shvarev | Russian (tailor) | Shvarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Lushnikov | Russian (bowyer) | Lushnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Pushkarev | Russian (gunner) | Pushkarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Pushnikov | Russian (gunner) | Pushnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Sumnikov | Russian (bag maker) | Sumnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Cherepanov | Russian (potter) | Cherepanov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kuvshinnikov | Russian (jug potter) | Kuvshinnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Lozhechnikov | Russian (spoon maker) | Lozhechnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Zvezdochetov | Russian (astrologer) | Zvezdochetov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Tolchkov | Russian (grinder) | Tolchkov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kustarev | Russian (handicraftsman) | Kustarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Rataev | Russian (labourer) | Rataev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Grabarov | Russian (labourer) | Grabarov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Grebennikov | Russian (paddle maker) | Grebennikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Berdnikov | Russian (reed maker) | Berdnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Prasolov | Russian (salter) | Prasolov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Sudovshchikov | Russian (shipbuilder) | Sudovshchikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Zhemchuzhnikov | Russian (pearl jeweller) | Zhemchuzhnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Zerkalnikov | Russian (mirror maker) | Zerkalnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Ikonnikov | Russian (icon painter) | Ikonnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Oloviannikov | Russian (tinsmith) | Oloviannikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Dudoladov | Russian (trumpet maker) | Dudoladov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Guselnikov | Russian (gusli maker) | Guselnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Voznitsyn | Russian (coachman) | Voznitsyn | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kologrivov | Russian (groom) | Kologrivov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kliuchnikov | Russian (housekeeper) | Kliuchnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kormilitsin | Russian (wet nurse) | Kormilitsin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Skorokhodov | Russian (runner) | Skorokhodov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Iarygin | Russian (servant) | Iarygin | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Tiunov | Russian (steward) | Tiunov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Gaidukov | Russian (servant) | Gaidukov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Shpynev | Russian (jester) | Shpynev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Skomorokhov | Russian (minstrel) | Skomorokhov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Domracheev | Russian (domra player) | Domracheev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Pevtsov | Russian (singer) | Pevtsov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Trubnikov | Russian (trumpeter) | Trubnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Igumnov | Russian (abbot) | Igumnov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Protopopov | Russian (archpriest) | Protopopov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kelarev | Russian (cellarer) | Kelarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Cherntsov | Russian (monk) | Cherntsov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Monakov | Russian (monk) | Monakov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Rospopov | Russian (unfrocked priest) | Rospopov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kliucharev | Russian (sexton) | Kliucharev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kostarev | Russian (dice player) | Kostarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Zhikharev | Russian (dweller) | Zhikharev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Zemtsov | Russian (landowner) | Zemtsov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Masterov | Russian (master) | Masterov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Diakonov | Russian (deacon) | Diakonov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Ponomarev | Russian (sexton) | Ponomarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period); Borisov-Rebel, Russian Surnames, MyHeritage wiki |
+| Krasilnikov | Russian (dyer) | Krasilnikov | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Tokarev | Russian (turner) | Tokarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+| Kosarev | Russian (mower) | Kosarev | family name | Wickenden, Occupational Bynames in Medieval Russia (marked documented in period) (one source) |
+
+Reached 91 + 213 = 304 of 364 after the first block.
+
+### Family names, second block (South Slavic)
+
+Left out: a people's or land's name (Bosnjak, Horvat, Turk, Vlahovic, Vlasic, Jugovac), a Turkish or Persian loan (Basic, Cosic, Hadzic), a dynasty's or one famous bearer's name (Brankovic, Lazarevic, Broz, Tesla, Milosevic), a title (Kralj, Herceg, Biskup), a spelling of a name already standing (Cvetkovic for Cvjetkovic, Kovacevic, Djuric), and the Bulgarian list (held for another sitting).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Aleksic | Serbian (son of Aleksa) | Aleksic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Antic | Serbian, Croatian (son of Anto) | Antic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Brkic | Serbian, Croatian (from brk, moustache) | Brkic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Crncevic | Serbian, Croatian (from crn, black) | Crncevic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Davidovic | Serbian (son of David) | Davidovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Dimitrijevic | Serbian (son of Dimitrije) | Dimitrijevic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Dragic | Serbian, Croatian (from Drag- names) | Dragic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Dragovic | Serbian, Croatian (son of Drago) | Dragovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Ivankovic | Serbian, Croatian (son of Ivanko) | Ivankovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Ivanovic | Serbian, Croatian (son of Ivan) | Ivanovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Jerkovic | Serbian, Croatian (son of Jerko) | Jerkovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Jurisic | Serbian, Croatian (son of Jure) | Jurisic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Knezevic | Serbian, Croatian (from knez, prince) | Knezevic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Kovac | Serbian, Croatian (smith) | Kovac | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Kovacic | Serbian, Croatian (smith's son) | Kovacic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Krstic | Serbian (son of Krsto) | Krstic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Loncar | Serbian, Croatian (potter) | Loncar | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Lucic | Serbian, Croatian (son of Luka) | Lucic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Mandic | Serbian, Croatian (son of Manda) | Mandic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Maric | Serbian, Croatian (son of Marija) | Maric | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Marinovic | Serbian, Croatian (son of Marin) | Marinovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Marjanovic | Serbian, Croatian (son of Marjan) | Marjanovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Martinovic | Serbian, Croatian (son of Martin) | Martinovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Matijevic | Serbian, Croatian (son of Matija) | Matijevic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Matkovic | Serbian, Croatian (son of Matko) | Matkovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Mihailovic | Serbian (son of Mihailo) | Mihailovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Milic | Serbian, Croatian (son of Mile) | Milic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Milojevic | Serbian (son of Miloje) | Milojevic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Milovanovic | Serbian (son of Milovan) | Milovanovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Mitrovic | Serbian (son of Mitar) | Mitrovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Novak | Serbian, Croatian (newcomer) | Novak | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Pavlic | Serbian, Croatian (son of Pavle) | Pavlic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Pavlovic | Serbian, Croatian (son of Pavle) | Pavlovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Peric | Serbian, Croatian (son of Pero) | Peric | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Petkovic | Serbian, Croatian (son of Petko) | Petkovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Popovic | Serbian, Croatian (priest's son) | Popovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Radic | Serbian, Croatian (son of Rade) | Radic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Ristic | Serbian (son of Risto) | Ristic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Savic | Serbian (son of Sava) | Savic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Stanic | Serbian, Croatian (from Stanislav) | Stanic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Stankovic | Serbian (son of Stanko) | Stankovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Stefanovic | Serbian (son of Stefan) | Stefanovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026) (one source) |
+| Stojanovic | Serbian, Croatian (son of Stojan) | Stojanovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Tadic | Serbian, Croatian (son of Tadija) | Tadic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Tomic | Serbian, Croatian (son of Toma) | Tomic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Zivkovic | Serbian, Croatian (son of Zivko) | Zivkovic | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Zoric | Serbian, Croatian (son of Zora) | Zoric | family name | Campbell, Behind the Name: Serbian surnames (surname dictionary, consulted 2026); Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (two lists of one dictionary) |
+| Grgic | Croatian (son of Grgur) | Grgic | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Juric | Croatian (son of Jure) | Juric | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Lovric | Croatian (son of Lovro) | Lovric | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Golub | Croatian (pigeon) | Golub | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Kolar | Croatian (wheelwright) | Kolar | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Mlakar | Croatian (dweller by the pool) | Mlakar | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Novosel | Croatian (new settler) | Novosel | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Medved | Croatian (bear) | Medved | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Vrabec | Croatian (sparrow) | Vrabec | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Petric | Croatian (son of Petar) | Petric | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Vidovic | Croatian (son of Vid) | Vidovic | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Simunovic | Croatian (son of Simun) | Simunovic | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+| Stjepanic | Croatian (son of Stjepan) | Stjepanic | family name | Campbell, Behind the Name: Croatian surnames (surname dictionary, consulted 2026) (one source) |
+
+Attested and held in reserve beyond the target (not counted): Kokot, Zupan, Blazevic, Franjic, Kosar.
+
+Reached 91 + 213 + 60 = 364 of 364: whole.
 
 ## Sources opened
 
@@ -223,6 +945,9 @@ Reached 89 + 27 = 116 of 356. Stopped at the deadline: the two record studies op
 - Paul Goldschmidt (the same author), Dictionary of Period Russian Names: List of Cities, 1996.
 - Paul Wickenden of Thanet, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia, undated.
 - Masha Gedilaghine Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997.
+- Wikipedia, List of cities and towns in Russia; List of cities and towns in Bulgaria; List of cities and towns in Serbia; List of cities and towns in Croatia; List of cities in Ukraine; List of cities and towns in Belarus; List of cities in Bosnia and Herzegovina; List of cities and towns in Slovenia; List of cities in North Macedonia; List of cities and towns in Montenegro; List of cities and towns in Poland; List of cities and towns in the Czech Republic; List of towns in Slovakia; List of urban-type settlements in Ukraine (encyclopaedia lists, consulted 2026; the Russian and Bulgarian lists read in part).
+- Mike Campbell, Behind the Name: feminine names of Serbian, Bulgarian, Russian, Ukrainian, Croatian, Macedonian, Belarusian and Slovene usage (names dictionary, consulted 2026).
+- Mike Campbell, Behind the Name: surnames of Serbian and Croatian usage (surname dictionary, consulted 2026).
 - Search results only (not opened): Behind the Name, Medieval Russian submitted names (Zvenislava); Volokolamsk encyclopaedia entry (1135, Volok na Lame); Kozhevnikov surname encyclopaedia entry; Pustozersk encyclopaedia entry; Kholmogory, Arkhangelsk Oblast entries (1335 charter form); Culture Trip, Russian last names and their meanings (page itself returned an error).
 
 ## Held out

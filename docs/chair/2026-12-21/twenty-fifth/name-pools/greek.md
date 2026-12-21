@@ -2,10 +2,11 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 46 counted (+1 FOR RULING, Agia; 7 ancient + 10 modern-only) | no: short by 74 |
-| settlementSuffixes (second halves) | 30 | 120 | 43 (7 ancient + 2 pre-Greek + 4 modern-only) | no: short by 77; ancient and pre-Greek alone, 39, short by 81 |
-| femaleNames (namingData greek) | 82 | 328 | 175 | no: paused, short by 153 (see below) |
-| the name pools (nicknames, families and the rest) | | | 0 | not begun |
+| settlementPrefixes (first halves) | 30 | 120 | 65 (26 ancient + 9 modern-only; 2 more FOR RULING) | no: short by 55; ancient alone, 56, short by 64 |
+| settlementSuffixes (second halves) | 30 | 120 | 61 (25 ancient + 2 pre-Greek + 4 modern-only) | no: short by 59; ancient and pre-Greek alone, 57, short by 63 |
+| femaleNames (namingData greek) | 82 | 328 | 299 (43 more FOR RULING) | no: paused, short by 29 (see below) |
+| surnames (namingData greek) | 68 | 272 | 68 (none added) | no: FOR RULING, see the section (the classical age bore no family names; today's list is Byzantine and dynastic) |
+| maleNames | | | | not this seat's (a helper seat has it) |
 
 ## Place halves
 
@@ -18,28 +19,68 @@ Today, second halves (30): polis, polis (twice), tion, ikon, eia, opolis, burg, 
 For the chair, three things:
 1. THE SOURCE KIND. No Modern Greek toponymy dictionary or place-name study could be opened in this sitting: the Balkan Studies article on Greek toponyms from geographical terms was blocked to automated access; the PCGN Greece Toponymic Factfile (2026) opened but holds no glossary of terms; a blog study of Greek toponyms was offline. Every element below therefore stands on gazetteer entries in an encyclopaedia (Wikipedia's place articles and disambiguation pages, which list the real villages and some give the meaning), not on the dictionary the order names. The chair may hold the whole section until a proper study is read (for instance Georgacas's work on Greek toponymy).
 2. THE LISTS TODAY hold rows that are no Greek place element: "burg" (German), and stems of persons' names cut short (Achil, Andron, Eleft, Evange, Filop, Ioanno, Nikeph and the like), and "polis" twice. Nothing is removed here; that is the builder's.
-3. SHORT. The search reached 7 ancient first halves, 7 ancient and 2 pre-Greek second halves, and 10 modern-only first and 4 modern-only second halves. Many more real elements surely exist (for example Elaio-, Petro-, Limno-, -kampos, -vouni, -lakkos, -ata, -anika); they are held below for want of a source shown, not rejected.
+3. SHORT. The search reached 26 ancient first halves, 25 ancient and 2 pre-Greek second halves, and 10 modern-only first and 4 modern-only second halves. Many more real elements surely exist (for example Elaio-, Petro-, Limno-, -kampos, -vouni, -lakkos, -ata, -anika); they are held below for want of a source shown, not rejected.
 
 ### Ancient elements (the classical age: the people's own)
 
-The people of this row is of the classical age. These elements stand on real ancient towns. The sense of each is given by L. A. Curchin, "Naming the landscape: How ancient places got their names", Labyrinth (University of Waterloo), 2009 (read in full), unless noted. The Inventory of Archaic and Classical Poleis (Hansen and Nielsen 2004), the Barrington Atlas (Talbert 2000) and Liddell and Scott could not be opened in this sitting.
+The people of this row is of the classical age. These elements stand on real ancient towns, shown in this sitting by the Pleiades gazetteer, which gives the Barrington Atlas (Talbert 2000) places; the sense of each word is from Curchin 2009 or another source where shown, else from recall and so marked (the sense is not the admitting evidence: the towns are). Hansen and Nielsen's Inventory (2004) and Liddell and Scott were not opened.
 
 | half | language | plain-letter spelling | first or second | two real places bearing it | source |
 |---|---|---|---|---|---|
-| Akra | Ancient Greek ("cape, height") | Akra | first | Akra Leuke; one place only shown | Curchin 2009 (one source). The second-half list already holds "akra" |
-| Kyno- | Ancient Greek ("dog's") | Kyno | first | Kynoskephalai; one place only shown | Curchin 2009 (one source) |
-| Niko- | Ancient Greek ("victory") | Niko | first | Nikopolis; one place only shown (the Epirote city; others of the name recalled) | Curchin 2009 (one source) |
-| Helio- | Ancient Greek ("sun") | Helio | first | Heliopolis; one place only shown | Curchin 2009 (one source). Flag: Helios is also a god's name |
-| Hiera- | Ancient Greek ("holy, sacred") | Hiera | first | Hierapolis (southwestern Asia Minor; several cities of the name in the Hellenistic world) | Wikipedia, "List of modern words formed from Greek polis" (one source; a second town not shown) |
-| Amphi- | Ancient Greek ("around, on both sides") | Amphi | first | Amphipolis; one place only shown | Names: A Journal of Onomastics (American Name Society), an overview of Greek toponyms glossing Amphipolis (search result); Pleiades gazetteer entry for Amphipolis |
-| Pan- | Ancient Greek ("all") | Pan | first | Panormos (Barrington Atlas 58 B1, by the Pleiades gazetteer); one place only shown | Pleiades gazetteer, citing Talbert, Barrington Atlas of the Greek and Roman World, 2000 (the name); the sense only in a news piece, so (one source) |
-| nesos | Ancient Greek ("island") | nesos | second | Chersonesos; Peloponnesos (Pelopos nesos) | Curchin 2009; Behind the Name, element "nesos" (search result) |
-| kephalai | Ancient Greek ("heads") | kephalai | second | Kynoskephalai; one place only shown | Curchin 2009 (one source) |
-| teichos | Ancient Greek ("wall, fortification") | teichos | second | Neon Teichos (recalled); no place shown | Trismegistos, glossary of place terms (search result) (one source; no town shown: the chair may hold it) |
-| pylai | Ancient Greek ("gates") | pylai | second | Thermopylai; one place only shown | Trismegistos, glossary of place terms (search result) (one source) |
-| emporion | Ancient Greek ("trading post") | emporion | second | Emporion; one place only shown, and as a whole name | Curchin 2009 (one source) |
-| ormos | Ancient Greek ("anchorage") | ormos | second | Panormos; one place only shown | Pleiades gazetteer, citing Talbert, Barrington Atlas, 2000 (the name); the sense in a news piece only (one source) |
-| leuke | Ancient Greek ("white", feminine) | leuke | second | Akra Leuke; one place only shown | Curchin 2009 (one source) |
+| Hiera | Ancient Greek ("holy") | Hiera | first | Hierapolis; Hierapytna | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Wikipedia, "List of modern words formed from Greek polis" (sense) |
+| Amphi | Ancient Greek ("around") | Amphi | first | Amphipolis; Amphikleia | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Names: A Journal of Onomastics, overview of Greek toponyms (sense, on Amphipolis) |
+| Anti | Ancient Greek ("opposite") | Anti | first | Antikyra; Antirrhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Elai | Ancient Greek ("olive") | Elai | first | Elaious; Elaioussa | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Melan | Ancient Greek ("black") | Melan | first | Melangeia; Melantioi Petrai | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Leuko | Ancient Greek ("white") | Leuko | first | Leukopetra (cape); Leukopetra (town) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 (Akra Leuke, "white cape") |
+| Oino | Ancient Greek ("wine") | Oino | first | Oinoe (Attica); Oinoussai (islands) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 (Oinoe, "wine place") |
+| Pityo | Ancient Greek ("pine") | Pityo | first | Pityous; Pityoussa | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Maratho | Ancient Greek ("fennel") | Maratho | first | Marathousa; Marathoussa (island) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Phoiniko | Ancient Greek ("palm") | Phoiniko | first | Phoinikous; Phoinikous Limen | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Thermo | Ancient Greek ("hot") | Thermo | first | Thermopylai; Thermon | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Eleuther | Ancient Greek ("free") | Eleuther | first | Eleutherai; Eleutherna | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Hal | Ancient Greek ("sea, salt") | Hal | first | Halonnesos; Halimous | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Kyno | Ancient Greek ("dog's") | Kyno | first | Kynoskephalai; Kynosoura; Kynossema | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
+| Pan | Ancient Greek ("all") | Pan | first | Panormos (Samos); Panormos (Naxos), and many more of the name | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one element in one name, borne by many towns) |
+| Akra | Ancient Greek ("cape, height") | Akra | first | Akra Leuke; Arktou Akra | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009. The second-half list holds "akra" |
+| Niko | Ancient Greek ("victory") | Niko | first | Nikopolis (Epirus); Nicopolis ad Istrum | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
+| Selino | Ancient Greek ("wild celery") | Selino | first | Selinous (settlement); Selinousia (lake); Selinous (river) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Hydro | Ancient Greek ("water") | Hydro | first | Hydroussa (island); Hydrous (Hydruntum) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Rhodo | Ancient Greek ("rose") | Rhodo | first | Rhodoussa (island); Rhodoussa (a second place); one name only | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name; sense from recall) |
+| Epi | Ancient Greek ("upon, at") | Epi | first | Epidauros; Epidamnos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Aig | Ancient Greek ("goat" (as the ancients read it)) | Aig | first | Aigai; Aigeira; Aigion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Kaine | Ancient Greek ("new") | Kaine | first | Kainepolis (two places of the name) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall; one name) |
+| Drym | Ancient Greek ("oak copse") | Drym | first | Drymaia; Drymos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Kalam | Ancient Greek ("reed") | Kalam | first | Kalamai; Kalamos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| Kren | Ancient Greek ("spring") | Kren | first | Krenides (Philippi); Krenides (a second place) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall; one name) |
+| nesos | Ancient Greek ("island") | nesos | second | Chersonesos; Prokonnesos; Halonnesos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
+| teichos | Ancient Greek ("wall, fort") | teichos | second | Neon Teichos; Teichos Dymaion; Phalerikon Teichos | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Trismegistos glossary (sense) |
+| limen | Ancient Greek ("harbour") | limen | second | Phoinikous Limen; Kalos Limen | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| akte | Ancient Greek ("shore, headland") | akte | second | Leuke Akte; Kale Akte (Calacte) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| leuke | Ancient Greek ("white") | leuke | second | Akra Leuke; Leuke (island, Achilleos Nesos) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
+| ous | Ancient Greek (an ending of place ("rich in")) | ous | second (an ending) | Pityous; Phoinikous; Kerasous | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| ai | Ancient Greek (the plural ending of town names) | ai | second (an ending) | Eleutherai; Kalamai; Erythrai | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Wikipedia, "Greek placenames" (the -ai to -es change) |
+| ormos | Ancient Greek ("anchorage") | ormos | second | Panormos (Samos); Panormos (Naxos), and many more | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| kephalai | Ancient Greek ("heads") | kephalai | second | Kynoskephalai; Kynos Kephale (cape) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Curchin 2009 |
+| pylai | Ancient Greek ("gates") | pylai | second | Thermopylai; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000); Trismegistos glossary (sense) (one place) |
+| emporion | Ancient Greek ("trading post") | emporion | second | Emporion; one place only shown | Curchin 2009 (one source) |
+| potamos | Ancient Greek ("river") | potamos | second | Ptolemaios Potamos; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
+| akron | Ancient Greek ("headland") | akron | second | Korax Akron; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
+| pegai | Ancient Greek ("springs") | pegai | second | Ammoniou Pegai; Pegai (Krenides) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| kome | Ancient Greek ("village") | kome | second | Hierakome; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
+| limne | Ancient Greek ("lake, marsh") | limne | second | Kalamon Limne; one place only shown | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one place; sense from recall) |
+| rhion | Ancient Greek ("headland") | rhion | second | Rhion; Antirrhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| stoma | Ancient Greek ("mouth" (of a river)) | stoma | second | Mega Stoma; Chrysoun Stoma | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (sense from recall) |
+| ene | Ancient Greek (an ending of town names) | ene | second (an ending) | Pellene; Priene; Kyllene (mountain) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
+| ope | Ancient Greek (an ending of town names) | ope | second (an ending) | Sinope; Kassope | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
+| ion | Ancient Greek (a neuter ending of place names) | ion | second (an ending) | Sounion (Attica; also Paros); Aigion; Rhion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000). Flag: the list holds the related "tion", "rion", "dion", "arion" |
+| oi | Ancient Greek (the masculine plural ending of town names) | oi | second (an ending) | Pyrgoi; Delphoi (Delphi) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
+| ine | Ancient Greek (an ending of town names) | ine | second (an ending) | Asine (several places of the name) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (one name) |
+| is | Ancient Greek (an ending of town names) | is | second (an ending) | Chalkis (Euboea); Aulis | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
+| ara | Ancient Greek (an ending of town names) | ara | second (an ending) | Megara; Phalara | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) |
+| Helio | Ancient Greek ("sun") | Helio | first | Heliopolis; one place only shown | Curchin 2009. (FOR RULING, not counted: Helios is a god's own name) |
+
+Ancient reached: first halves 26, second halves 25 (1 more FOR RULING).
 
 PRE-GREEK, tagged apart (the substrate under the classical tongue, not Greek in origin, but borne by classical Greek towns; the chair to choose):
 
@@ -48,7 +89,6 @@ PRE-GREEK, tagged apart (the substrate under the classical tongue, not Greek in 
 | nthos | pre-Greek ending | nthos | second | Korinthos; Zakynthos | Juan Luis Garcia Alonso, "Mount Parnassos and the Labyrinth: From Korinthos to Knossos, from Zakynthos to Halicarnassus", Voprosy Onomastiki, 2023 (search result); Wikipedia, "Pre-Greek substrate" |
 | ssos | pre-Greek ending | ssos | second | Knossos; Halikarnassos (also Parnassos) | the same two |
 
-Ancient reached: first halves 7, second halves 7, pre-Greek 2.
 
 ### Modern-only elements (tagged apart: the modern Greek village record, not the classical age)
 
@@ -67,9 +107,9 @@ The chair may strike this whole part for a people of the classical age.
 | Aspro- | Modern Greek ("white") | Aspro | first | Aspropyrgos (West Attica); Asprovalta (Thessaloniki) | Wikipedia, "Aspropyrgos" (gives the name from aspro, white, and pyrgos, tower); Wikipedia, "Asprovalta" |
 | Xiro- | Modern Greek ("dry") | Xiro | first | Xirokambi (Laconia); one place only shown | Wikipedia, "Xirokambi"; GeoNames entry (one place; the gloss is from recall, not shown) |
 | Megali | Modern Greek ("great", feminine) | Megali | first | Megali Vrysi (Pelion); Megali Panagia (Chalkidiki) | Wikipedia, "Neochori, Magnesia"; Wikipedia, "Palaiochori, Chalkidiki" |
-| Agia (FOR RULING, not counted: a saint-element) | Modern Greek ("holy", feminine) | Agia | first | Agia Varvara; Agia Paraskevi | Wikipedia, "Greek placenames" (one source). Flag: the list holds Agios and Agii; the chair may judge a saint-element a saint's name and strike it |
+| Agia (FOR RULING, not counted: a saint-element) | Modern Greek ("holy", feminine) | Agia | first | Agia Varvara; Agia Paraskevi | Wikipedia, "Greek placenames" (one source). Flag: the list holds Agios and Agii; the chair may judge a saint-element a saint's name and strike it (FOR RULING, not counted) |
 
-Reached, modern-only first halves: 10.
+Reached, modern-only first halves: 9 counted (Agia FOR RULING).
 
 ### Second halves (modern-only)
 
@@ -90,7 +130,7 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Demetria | Ancient Greek | Demetria | woman | LGPN relay (the commonest Attic woman's name in it); a British Museum grave stele for a Demetria (search result). Theophoric, flagged |
+| Demetria | Ancient Greek | Demetria | woman | LGPN relay (the commonest Attic woman's name in it); the British Museum grave stele (Pitt, AIUK 4.6, 2022) for a Demetria (search result). Theophoric, flagged |
 | Philoumene | Ancient Greek | Philoumene | woman | LGPN relay (one source) |
 | Sostrate | Ancient Greek | Sostrate | woman | LGPN relay (one source) |
 | Aristomache | Ancient Greek | Aristomache | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name) |
@@ -113,12 +153,12 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Hedeia | Ancient Greek | Hedeia | woman | LGPN relay; Frederik Poulsen, catalogue of the Ny Carlsberg Glyptotek, 1951 (a grave relief from Marousi naming Hedeia of Athmonia, search result) |
 | Aristagora | Ancient Greek | Aristagora | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name) |
 | Nikomache | Ancient Greek | Nikomache | woman | LGPN relay (one source) |
-| Kleo | Ancient Greek | Kleo | woman | LGPN relay; a British Museum grave stele for a Kleo (search result) |
+| Kleo | Ancient Greek | Kleo | woman | LGPN relay; the British Museum grave stele (Pitt, AIUK 4.6, 2022) for a Kleo (search result) |
 | Mnesistrate | Ancient Greek | Mnesistrate | woman | LGPN relay (one source) |
-| Timarete | Ancient Greek | Timarete | woman | a British Museum grave stele for a Timarete (search result); The New Historia, "Carving Her Name Into History: Women's Voices from Classical Greece" (an epitaph by a Timarete for her son) |
-| Choirine | Ancient Greek | Choirine | woman | a British Museum grave stele (search result) (one source) |
-| Hierokleia | Ancient Greek | Hierokleia | woman | a British Museum grave stele (search result) (one source) |
-| Klearete | Ancient Greek | Klearete | woman | a British Museum grave stele (search result) (one source) |
+| Timarete | Ancient Greek | Timarete | woman | the British Museum grave stele (Pitt, AIUK 4.6, 2022) for a Timarete (search result); The New Historia, "Carving Her Name Into History: Women's Voices from Classical Greece" (an epitaph by a Timarete for her son) |
+| Choirine | Ancient Greek | Choirine | woman | the British Museum grave stele (Pitt, AIUK 4.6, 2022) (catalogue opened) |
+| Hierokleia | Ancient Greek | Hierokleia | woman | the British Museum grave stele (Pitt, AIUK 4.6, 2022) (catalogue opened) |
+| Klearete | Ancient Greek | Klearete | woman | the British Museum grave stele (Pitt, AIUK 4.6, 2022) (catalogue opened) |
 | Phanylla | Ancient Greek | Phanylla | woman | Poulsen 1951, the same relief as Hedeia, of Athmonia (one source) |
 | Iphidike | Ancient Greek | Iphidike | woman | The New Historia, the same piece (a dedication to Athena Polias) (one source) |
 | Mynnia | Ancient Greek | Mynnia | woman | Jiri Frel, on the Attic grave stele of Mynnia in the J. Paul Getty Museum (search result) (one source) |
@@ -164,6 +204,23 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Synete | Ancient Greek | Synete | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a worthy nurse (F 92) (one source) |
 | Rode | Ancient Greek | Rode | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Gerenaios, on a family stele (F 98) (one source) |
 | Magadis | Ancient Greek | Magadis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: the mother of Malthake (F 133) (one source) |
+| Gnome | Ancient Greek | Gnome | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a stele (F 128) (one source) |
+| Pithane | Ancient Greek | Pithane | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: the stele of worthy Pithane, perhaps a slave (F 90) (one source) |
+| Silenis | Ancient Greek | Silenis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Boeotia (F 32) (one source) |
+| Polykratis | Ancient Greek | Polykratis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: the daughter of the proxenos from Megara (F 162) (one source) |
+| Hiero | Ancient Greek | Hiero | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: the mother on the stele of Agathokles (F 77) (one source) |
+| Manyka | Ancient Greek | Manyka | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: the wife of Artimas (F 125) (FOR RULING, not counted: perhaps of another people's stock) |
+| Amphikrateia | Ancient Greek | Amphikrateia | woman | Attic Inscriptions Online, in translation: Agora XVII 761, a lekythos of Demainete, Simon and Amphikrateia (one source) |
+| Amphinike | Ancient Greek | Amphinike | woman | Attic Inscriptions Online, in translation: Agora XVII 705, a lekythos of Amphinike and Xenokrateia, about 400-375 BC (one source) |
+| Kollion | Ancient Greek | Kollion | woman | Attic Inscriptions Online, in translation: AIUK 8 no. 1, the mother on a painted stele, after 350 BC (one source) |
+| Myttope | Ancient Greek | Myttope | woman | Attic Inscriptions Online, in translation: AIUK 2 no. 9, a funerary monument, Myttope with Myrrhine (one source) |
+| Smikythe | Ancient Greek | Smikythe | woman | Attic Inscriptions Online, in translation: IG I3 794, a dedication by Smikythe the washerwoman (one source) |
+| Syeris | Ancient Greek | Syeris | woman | Attic Inscriptions Online, in translation: IG II2 3464, a statue base for Syeris, attendant of the priestess Lysimache (one source) |
+| Philtera | Ancient Greek | Philtera | woman | Attic Inscriptions Online, IG II3 1 1272 and its notes: a base dedicated by Philtera, priestess of Athena Polias, about 130 BC (one source) |
+| Souroula | Ancient Greek | Souroula | woman | Attic Inscriptions Online, in translation: IG II2 12631, a kioniskos (FOR RULING, not counted: the stock of the name not clear) |
+| Telete | Ancient Greek | Telete | woman | Attic Inscriptions Online, in translation: IG II2 9160, an epitaph (FOR RULING, not counted: the age not seen) |
+| Prepousa | Ancient Greek | Prepousa | woman | Attic Inscriptions Online, in translation: AIUK 4.5 no. 19, Claudia Prepousa (FOR RULING, not counted: of the Roman age) |
+| Habroia | Ancient Greek | Habroia | woman | Attic Inscriptions Online, in translation: IG II2 3695, Flavia Habroia (FOR RULING, not counted: of the Roman age) |
 | Chreste | Ancient Greek | Chreste | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Epiktesis | Ancient Greek | Epiktesis | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Eumelia | Ancient Greek | Eumelia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
@@ -177,22 +234,188 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Nymphodora | Ancient Greek | Nymphodora | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Pherenike | Ancient Greek | Pherenike | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Polynike | Ancient Greek | Polynike | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
-| Theokleia | Ancient Greek | Theokleia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Theokleia | Ancient Greek | Theokleia | woman | IG II2 1034 + 1943 (Attic Inscriptions Online, Lambert); Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 ( a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Timo | Ancient Greek | Timo | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Timothea | Ancient Greek | Timothea | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Trophime | Ancient Greek | Trophime | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Xeno | Ancient Greek | Xeno | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 | Zenais | Ancient Greek | Zenais | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Aristophosa | Ancient Greek | Aristophosa | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a family stele (no. 1) (one source) |
+| Chairippe | Ancient Greek | Chairippe | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a name stele (no. 5) (one source) |
+| Baukis | Ancient Greek | Baukis | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: with Hippokrates (no. 3) (one source) |
+| Archagora | Ancient Greek | Archagora | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a naiskos and a lekythos (nos 30, 51) (one source) |
+| Aristeis | Ancient Greek | Aristeis | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a naiskos (no. 33) (one source) |
+| Epigona | Ancient Greek | Epigona | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a grave stele (no. 42) (one source) |
+| Agathemeris | Ancient Greek | Agathemeris | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a naiskos stele (no. 43) (one source) |
+| Mnesimede | Ancient Greek | Mnesimede | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a loutrophoros (no. 48) (one source) |
+| Philia | Ancient Greek | Philia | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a lekythos with Metrodora (no. 50) (one source) |
+| Tryphera | Ancient Greek | Tryphera | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a funerary monument (no. 76) (one source) |
+| Pithyllis | Ancient Greek | Pithyllis | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: the mourning woman beside Archagora (no. 30) (one source) |
+| Glykylla | Ancient Greek | Glykylla | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: a grave stele, of Greek but not Athenian work (no. 81) (one source) |
+| Hippostrate | Ancient Greek | Hippostrate | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: no. 37, the nurse Melitta's epitaph names her nursling Hippostrate (CEG 2 571) (one source) |
+| Ameinokleia | Ancient Greek | Ameinokleia | woman | Museum of Classical Archaeology, Cambridge, cast catalogue: grave stele, National Archaeological Museum Athens inv. 718, about 360 BC (search result) (one source) |
+| Phainippe | Ancient Greek | Phainippe | woman | the same catalogue: stele, National Archaeological Museum Athens inv. 719 (search result) (one source) |
+| Philotera | Ancient Greek | Philotera | woman | Stephen Lambert, Attic Inscriptions in UK Collections 1: Petworth House, 2018 (the roll of maidens who worked the robe of Athena, 108/7 BC): daughter of Philotheos of Kerameis, and two more of the name |
+| Diodora | Ancient Greek | Diodora | woman | Stephen Lambert, Attic Inscriptions in UK Collections 1: Petworth House, 2018 (the roll of maidens who worked the robe of Athena, 108/7 BC): daughter of Asklapos of Sphettos; Christopher de Lisle, AIUK 11: Ashmolean Museum (a monument of Diodora) |
+| Demonike | Ancient Greek | Demonike | woman | Stephen Lambert, Attic Inscriptions in UK Collections 1: Petworth House, 2018 (the roll of maidens who worked the robe of Athena, 108/7 BC): daughter of Dionysokles of Hekale (one source) |
+| Agathokleia | Ancient Greek | Agathokleia | woman | Stephen Lambert, Attic Inscriptions in UK Collections 1: Petworth House, 2018 (the roll of maidens who worked the robe of Athena, 108/7 BC): daughter of Biottos of Phlya (one source) |
+| Mneso | Ancient Greek | Mneso | woman | Stephen Lambert, Attic Inscriptions in UK Collections 1: Petworth House, 2018 (the roll of maidens who worked the robe of Athena, 108/7 BC): daughter of Asklepiades of Berenikidai (one source) |
+| Zopyra | Ancient Greek | Zopyra | woman | Stephen Lambert, Attic Inscriptions in UK Collections 1: Petworth House, 2018 (the roll of maidens who worked the robe of Athena, 108/7 BC); Stephen Lambert, AIUK 2: British School at Athens, 2018 |
+| Philostrate | Ancient Greek | Philostrate | woman | Peter Liddel and Polly Low, AIUK 4.5: British Museum, Dedications: daughter of Aphrodisios (one source) |
+| Melisto | Ancient Greek | Melisto | woman | Peter Liddel and Polly Low, AIUK 5: Lyme Park: the stele of Melisto and Epigenes (one source) |
+| Euphylla | Ancient Greek | Euphylla | woman | Peter Liddel and Polly Low, AIUK 8: Broomhall: daughter of Pindaros (one source) |
+| Kleno | Ancient Greek | Kleno | woman | Peter Liddel and Polly Low, AIUK 13: Mount Stewart: a named woman on a relief stele (one source) |
+| Phaino | Ancient Greek | Phaino | woman | the same: a named mature woman on the same stele (one source) |
+| Phanodike | Ancient Greek | Phanodike | woman | Peter Liddel and Polly Low, AIUK 15: Miscellaneous: the stele of Phanodike daughter of Agatharchos, IG II2 12868 (one source) |
+| Epilampsis | Ancient Greek | Epilampsis | woman | Stephen Lambert, AIUK 3: Fitzwilliam Museum, 2018: Aphrodisia also called Epilampsis (one source) |
+| Thrasikleia | Ancient Greek | Thrasikleia | woman | AIUK 15: a naiskos stele of Thrasikleia, perhaps a modern copy (FOR RULING, not counted: the stone may be modern) |
+| Akestion | Ancient Greek | Akestion | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Ameinonike | Ancient Greek | Ameinonike | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Aristo | Ancient Greek | Aristo | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Atheno | Ancient Greek | Atheno | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) Theophoric, flagged |
+| Dameion | Ancient Greek | Dameion | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Epainete | Ancient Greek | Epainete | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Erotion | Ancient Greek | Erotion | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Kallistarete | Ancient Greek | Kallistarete | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Ktesikleia | Ancient Greek | Ktesikleia | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Megiste | Ancient Greek | Megiste | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Mikkion | Ancient Greek | Mikkion | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Niko | Ancient Greek | Niko | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Panarista | Ancient Greek | Panarista | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Parion | Ancient Greek | Parion | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Phileto | Ancient Greek | Phileto | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Philoxena | Ancient Greek | Philoxena | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Thearis | Ancient Greek | Thearis | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Theogenis | Ancient Greek | Theogenis | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Timokrateia | Ancient Greek | Timokrateia | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (one source) |
+| Euterpe | Ancient Greek | Euterpe | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (FOR RULING, not counted: also a Muse's name) |
+| Peitho | Ancient Greek | Peitho | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (FOR RULING, not counted: also a goddess's name) |
+| Isidote | Ancient Greek | Isidote | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (FOR RULING, not counted: from a foreign goddess, Isis) |
+| Arsinoe | Ancient Greek | Arsinoe | woman | IG II2 1034 + 1943, the maidens who worked the robe of Athena, 103/2 BC, in the Attic Inscriptions Online translation (Stephen Lambert), each named "daughter of" her father (FOR RULING, not counted: in a reader's ear a queen's own) |
+| Arianthe | Ancient Greek | Arianthe | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1558, a textile worker of Melite (one source) |
+| Eukole | Ancient Greek | Eukole | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1555, a weaver (one source) |
+| Meso | Ancient Greek | Meso | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1559, a textile worker of Alopeke (one source) |
+| Okimon | Ancient Greek | Okimon | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1555, a textile worker of Iphistiadai (one source) |
+| Tachiste | Ancient Greek | Tachiste | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1554 and 1557, a textile worker of Kydathenaion (one source) |
+| Nikariste | Ancient Greek | Nikariste | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1557, a young girl (one source) |
+| Ariste | Ancient Greek | Ariste | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: IG II2 1559 (one source) |
+| Lampris | Ancient Greek | Lampris | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: a wet nurse of Skambonidai (one source) |
+| Menippe | Ancient Greek | Menippe | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: a textile worker (one source) |
+| Mnesithea | Ancient Greek | Mnesithea | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: a textile worker of Piraeus (one source) |
+| Onesime | Ancient Greek | Onesime | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: a dealer in sesame of Alopeke (one source) |
+| Philonike | Ancient Greek | Philonike | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: a textile worker of Leukonoion (one source) |
+| Krateia | Ancient Greek | Krateia | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: of Kydathenaion (one source) |
+| Olympis | Ancient Greek | Olympis | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: of Melite (one source) |
+| Parthenion | Ancient Greek | Parthenion | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: a textile worker (one source) |
+| Plinna | Ancient Greek | Plinna | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations: of Piraeus (one source) |
+| Chrysion | Ancient Greek | Chrysion | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations (FOR RULING, not counted: a young child, the sex not plain from the translation) |
+| Echo | Ancient Greek | Echo | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations (FOR RULING, not counted: also a nymph's name) |
+| Itame | Ancient Greek | Itame | woman | IG II2 1553-1578, the lists of freed slaves' silver bowls, Athens, about 330-320 BC, in the Attic Inscriptions Online translations (FOR RULING, not counted: the stock of the name not clear) |
+| Ameino | Ancient Greek | Ameino | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Diodote | Ancient Greek | Diodote | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Kleino | Ancient Greek | Kleino | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Mynnion | Ancient Greek | Mynnion | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Phanis | Ancient Greek | Phanis | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Simale | Ancient Greek | Simale | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Euphragora | Ancient Greek | Euphragora | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Horaia | Ancient Greek | Horaia | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Meneia | Ancient Greek | Meneia | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Nausikrate | Ancient Greek | Nausikrate | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Kteso | Ancient Greek | Kteso | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Theophane | Ancient Greek | Theophane | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (one source) |
+| Pasilea | Ancient Greek | Pasilea | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (FOR RULING, not counted: the stock of the name not clear) |
+| Klymene | Ancient Greek | Klymene | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (FOR RULING, not counted: also a heroine's name) |
+| Antigona | Ancient Greek | Antigona | woman | the inventories of the Athenian Asklepieion, IG II2 1533 (329/8 BC), 1537 and 1539, in the Attic Inscriptions Online translations (after Aleshire), a dedicant; sex by the feminine form of the name (FOR RULING, not counted: also a heroine's name) |
+| Epikratia | Ancient Greek | Epikratia | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Hedytion | Ancient Greek | Hedytion | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Kallisthena | Ancient Greek | Kallisthena | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Kallistion | Ancient Greek | Kallistion | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Mammarion | Ancient Greek | Mammarion | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Myllion | Ancient Greek | Myllion | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Pausimache | Ancient Greek | Pausimache | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Peristeris | Ancient Greek | Peristeris | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Satyra | Ancient Greek | Satyra | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Sosinike | Ancient Greek | Sosinike | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations, a dedicant; sex by the feminine form of the name (one source) |
+| Meidion | Ancient Greek | Meidion | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations: the wife of Glaukippos of Kollytos (one source) |
+| Mammia | Ancient Greek | Mammia | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations (FOR RULING, not counted: the stock of the name not clear) |
+| Admete | Ancient Greek | Admete | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations (FOR RULING, not counted: also a heroine's name) |
+| Praxagora | Ancient Greek | Praxagora | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations (FOR RULING, not counted: in a reader's ear the heroine of a comedy) |
+| Sibilla | Ancient Greek | Sibilla | woman | the Asklepieion inventories in Aleshire's numbering (Aleshire, The Athenian Asklepieion, 1989; Asklepieion inventories 1-9, 343/2 to 214/3 BC), in the Attic Inscriptions Online translations (FOR RULING, not counted: in a reader's ear the Sibyl) |
+| Aristandra | Ancient Greek | Aristandra | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 6027, the kioniskos of Aristandra of Eleusis (one source) |
+| Epikarpia | Ancient Greek | Epikarpia | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 9562, the kioniskos of Epikarpia of Miletos (one source) |
+| Epiphile | Ancient Greek | Epiphile | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 10608, a funerary table of Aischines and Epiphile (one source) |
+| Pasinika | Ancient Greek | Pasinika | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 9152a, the kioniskos of Pasinika of Lakedaimon (the Doric form) (one source) |
+| Philothea | Ancient Greek | Philothea | woman | Attic Inscriptions Online, funerary monuments in translation: Agora XVII 519, daughter of Adrastos of Kios (one source) |
+| Philte | Ancient Greek | Philte | woman | Attic Inscriptions Online, funerary monuments in translation: AIUK 2 no. 10, with Python of Oinoe (one source) |
+| Poa | Ancient Greek | Poa | woman | Attic Inscriptions Online, funerary monuments in translation: Agora XVII 519, daughter of Euaristos of Kios (one source) |
+| Sophrone | Ancient Greek | Sophrone | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 12755, a funerary cippus, third century BC (one source) |
+| Soso | Ancient Greek | Soso | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 7271, a kioniskos (one source) |
+| Kallis | Ancient Greek | Kallis | woman | Attic Inscriptions Online, funerary monuments in translation: Agora XVII 519, a daughter, of Kios (one source) |
+| Halimede | Ancient Greek | Halimede | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 7289 (FOR RULING, not counted: also a Nereid's name) |
+| Alexandra | Ancient Greek | Alexandra | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 6945 (FOR RULING, not counted: also a heroine's and queens' name) |
+| Dorothea | Ancient Greek | Dorothea | woman | Attic Inscriptions Online, funerary monuments in translation: IG II2 6419 (FOR RULING, not counted: the age not seen; a name of the Christian age too) |
+| Mousonia | Ancient Greek | Mousonia | woman | Attic Inscriptions Online, funerary monuments in translation: AIUK 4.6 no. 14 (FOR RULING, not counted: perhaps of Roman form) |
+| Megallis | Ancient Greek | Megallis | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 1115, daughter of Magas of Marathon (one source) |
+| Mnesiptoleme | Ancient Greek | Mnesiptoleme | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 902, a dedication to Asklepios and Amynos (one source) |
+| Sosibia | Ancient Greek | Sosibia | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 1147, daughter of Sosibios of Sounion, a priestess (one source) |
+| Sympherousa | Ancient Greek | Sympherousa | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 937, daughter of Hermeias of Marathon (one source) |
+| Areskousa | Ancient Greek | Areskousa | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 1068 (FOR RULING, not counted: of the Roman age (first century AD?)) |
+| Eisityche | Ancient Greek | Eisityche | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 861 (FOR RULING, not counted: of the Roman age, and from Isis) |
+| Eupraxis | Ancient Greek | Eupraxis | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 1249 (FOR RULING, not counted: a Zeus Hypsistos dedication, of the Roman age) |
+| Gamike | Ancient Greek | Gamike | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 1243 (FOR RULING, not counted: the same) |
+| Spendousa | Ancient Greek | Spendousa | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 1244 (FOR RULING, not counted: the same) |
+| Antikleia | Ancient Greek | Antikleia | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 742 (FOR RULING, not counted: also a heroine's name) |
+| Hekale | Ancient Greek | Hekale | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 853 (FOR RULING, not counted: also a heroine's and a deme's name) |
+| Hero | Ancient Greek | Hero | woman | Attic Inscriptions Online, private dedications in translation: IG II3 4 827 (FOR RULING, not counted: also a heroine's name) |
+| Arkesis | Ancient Greek | Arkesis | woman | Attic Inscriptions Online, in translation and notes: a funerary stele for a woman named Arkesis (AIUK) (one source) |
+| Isthmonike | Ancient Greek | Isthmonike | woman | Attic Inscriptions Online, in translation and notes: the daughter of Lysis, named for an Isthmian victory (one source) |
+| Kratesion | Ancient Greek | Kratesion | woman | Attic Inscriptions Online, in translation and notes: a dedicant with Boulostratos, wife or sister (IG II3 4 769) (one source) |
+| Lysippe | Ancient Greek | Lysippe | woman | Attic Inscriptions Online, in translation and notes: a woman on a family statue base (IG II2 3253 and others) (one source) |
+| Stratokleia | Ancient Greek | Stratokleia | woman | Attic Inscriptions Online, in translation and notes: a priestess of Athena (one source) |
+| Timokrite | Ancient Greek | Timokrite | woman | Attic Inscriptions Online, in translation and notes: a young woman on a grave relief, perhaps a wife (one source) |
+| Xenokrateia | Ancient Greek | Xenokrateia | woman | Attic Inscriptions Online, in translation and notes: the standing woman of a relief dedication (one source) |
+| Penteteris | Ancient Greek | Penteteris | woman | Attic Inscriptions Online, in translation and notes: daughter of Hierokles of Phlya, priestess, about 360 BC (one source) |
+| Timostrate | Ancient Greek | Timostrate | woman | Attic Inscriptions Online, in translation and notes: daughter of Pandaites of Prospalta, wife of Pasikles, on a base signed by Leochares, fourth century BC (one source) |
+| Danais | Ancient Greek | Danais | woman | Attic Inscriptions Online, in translation and notes (FOR RULING, not counted: husband and wife Meidias and Danais; also the name of the Danaids) |
+| Aristion | Ancient Greek | Aristion | woman | Attic Inscriptions Online, in translation and notes (FOR RULING, not counted: a woman on one stele, but mostly a man's name) |
+| Myrtale | Ancient Greek | Myrtale | woman | Attic Inscriptions Online, in translation and notes (FOR RULING, not counted: a hierophant's wife at Eleusis; also the girlhood name of one queen) |
+| Aristonoe | Ancient Greek | Aristonoe | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations: a woman freed and acquitted (the feminine participle apophugousa): IG II2 1575 (one source) |
+| Euboule | Ancient Greek | Euboule | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations: a woman freed and acquitted (the feminine participle apophugousa): IG II2 1567, living in Piraeus (one source) |
+| Melainis | Ancient Greek | Melainis | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations: a woman freed and acquitted (the feminine participle apophugousa): IG II2 1568, living in Piraeus (one source) |
+| Ergasion | Ancient Greek | Ergasion | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations (FOR RULING, not counted: the sex not plain) |
+| Kordype | Ancient Greek | Kordype | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations (FOR RULING, not counted: a young child, the sex not plain) |
+| Rhodia | Ancient Greek | Rhodia | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations (FOR RULING, not counted: an ethnic word, "the Rhodian woman") |
+| Lyde | Ancient Greek | Lyde | woman | IG II2 1553-1578, the freed slaves' bowls, in the Attic Inscriptions Online translations (FOR RULING, not counted: an ethnic word, "the Lydian woman") |
+| Mousis | Ancient Greek | Mousis | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: no. 39, first century AD (FOR RULING, not counted: of the Roman age) |
+| Mysta | Ancient Greek | Mysta | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: no. 70, first century AD? (FOR RULING, not counted: of the Roman age) |
+| Thalia | Ancient Greek | Thalia | woman | Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022: no. 61, a kioniskos, second or first century BC (FOR RULING, not counted: also a Muse's and a Grace's name) |
+| Polyxena | Ancient Greek | Polyxena | woman | National Archaeological Museum Athens inv. 723, a grave stele (search result) (FOR RULING, not counted: also a Trojan heroine's name) |
 
-Reached: 82 + 93 = 175 of 328. NOT WHOLE, PAUSED at 175, short by 153: the names are not short (LGPN holds thousands of ordinary women's names; LGPN I alone counts 2,621 female names and LGPN IV 1,793, by its own statistics pages, opened). The pause is the sources reached in this sitting: the LGPN search site did not answer, its statistics pages link their name lists to files not on the web, Bechtel's scan reads as garbage, and the Spanish Greek-names resource timed out. A sitting with LGPN Online or a clean Bechtel carries it on.
+Reached: 82 + 217 = 299 of 328 (43 more FOR RULING, not counted). NOT WHOLE, PAUSED at 299, short by 29: the names are not short (LGPN holds thousands of ordinary women's names; LGPN I alone counts 2,621 female names and LGPN IV 1,793, by its own statistics pages, opened). The pause is the sources reached in this sitting: the LGPN search site did not answer, its statistics pages link their name lists to files not on the web, Bechtel's scan reads as garbage, and the Spanish Greek-names resource timed out. A sitting with LGPN Online or a clean Bechtel carries it on.
 
-Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, Archippe, Eirene, Glykera, Lysistrate, Zosime, Demo, Melitta, Mika, Nikarete, Lysimache, Aristokleia, Phanostrate (already in the list, in that or another spelling); Melissa (a second spelling of Melitta); Kleopatra, Artemisia (in a reader's ear one famous queen's own); Euphrosyne (one of the Graces); Isias (from a foreign goddess, Isis, and of a later age). From Sawtell 2018: Erato (a Muse); Aspasia (one famous woman's own); Malicha, Mania, Ada, Syra, Thraitta, Konna, Siga (another people's names, or an ethnic word for a slave); Hieroklea (Hierokleia taken); Plangon, Herpyllis, Nikarete, Eirene, Theano, Hegeso (already in the list); Doris, Thettale, Persis, Sikelia (a nymph's name, or an ethnic word); Melita, Melitha (spellings of Melitta); Kallimache, Euphraxis (restored by the editor, not read whole); Karion, Hiero, Biounis (the sex not clear). From Behind the Name: names of myth, of goddesses or of one famous woman (Arsinoe, Berenike, Laodike, Olympias, Hypatia, Sappho, Lais, Thais, Xanthippe, Zenobia, Rhoxane, Rhodopis, Korinna, Glaphyra, Ptolemais, Nike, Tyche, Phoibe, Galene, Soteria, Elpis, Antigone, Kassandra, Nymphe); New Testament women (Euodia, Syntyche, Tryphaina, Tryphosa, Eunike) and Christian-age names (Agape, Aikaterine, Anastasia, Athanasia, Eudokia, Eulalia, Euphemia, Pelagia, Photine, Kyrilla, Dorothea, Euphrasia); names from foreign gods or of Anatolian stock (Isidora, Ammia); second spellings (Theophila, Rhode, Phile, Melissa). The Sawtell women are non-citizens of Athens, most of them Greek women of other cities, some slaves; their Greek names are ordinary women's names.
+Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, Archippe, Eirene, Glykera, Lysistrate, Zosime, Demo, Melitta, Mika, Nikarete, Lysimache, Aristokleia, Phanostrate (already in the list, in that or another spelling); Melissa (a second spelling of Melitta); Kleopatra, Artemisia (in a reader's ear one famous queen's own); Euphrosyne (one of the Graces); Isias (from a foreign goddess, Isis, and of a later age). From Sawtell 2018: Erato (a Muse); Aspasia (one famous woman's own); Malicha, Mania, Ada, Syra, Thraitta, Konna, Siga (another people's names, or an ethnic word for a slave); Hieroklea (Hierokleia taken); Plangon, Herpyllis, Nikarete, Eirene, Theano, Hegeso (already in the list); Doris, Thettale, Persis, Sikelia (a nymph's name, or an ethnic word); Melita, Melitha (spellings of Melitta); Kallimache, Euphraxis (restored by the editor, not read whole); Karion, Biounis (the sex not clear). From Behind the Name: names of myth, of goddesses or of one famous woman (Arsinoe, Berenike, Laodike, Olympias, Hypatia, Sappho, Lais, Thais, Xanthippe, Zenobia, Rhoxane, Rhodopis, Korinna, Glaphyra, Ptolemais, Nike, Tyche, Phoibe, Galene, Soteria, Elpis, Antigone, Kassandra, Nymphe); New Testament women (Euodia, Syntyche, Tryphaina, Tryphosa, Eunike) and Christian-age names (Agape, Aikaterine, Anastasia, Athanasia, Eudokia, Eulalia, Euphemia, Pelagia, Photine, Kyrilla, Dorothea, Euphrasia); names from foreign gods or of Anatolian stock (Isidora, Ammia); second spellings (Theophila, Rhode, Phile, Melissa). The Sawtell women are non-citizens of Athens, most of them Greek women of other cities, some slaves; their Greek names are ordinary women's names.
+
+## surnames (namingData greek)
+
+Today (68): Akropolites, Alexios, Angelos, Argyros, Attaleiates, Botaneiates, Bryennios, Chomatenos, Choniates, Chortasmenos, Chrysoberges, Comnenus, Dalassenos, Doukas, Drimys, Exazenos, Gabalas, Glabas, Gregoraios, Hexamilites, Hyaleas, Iasites, Kalojan, Kamytzes, Kantakouzenos, Kataphloron, Komnenos, Kontostephanos, Kurtikios, Kyriadotes, Laskaris, Lekapenos, Limniotes, Makrembolites, Melas, Melissenos, Mosele, Muzalon, Nestongos, Nikerites, Niketas, Oinaios, Palaiolagos, Palaiologos, Phakrases, Philanthropenos, Phokas, Photeinopoulos, Protostrator, Raoul, Rhangabe, Skleraina, Skleros, Strategopoulos, Synadenos, Tarchaneiotes, Tornikes, Tornikios, Triakontaphyllos, Vatatzes, Voulgaropoulos, Vryennios, Xerokampos, Xiphilinos, Zaoutzes, Zoe, Zonoras, Zotikos
+
+NOT BEGUN, FOR RULING. No row is added, and none is counted, for three reasons the chair must weigh:
+1. The people of this row is of the classical age, and the classical Greeks bore no family names: a man was named by his own name, his father's ("son of") and, at Athens, his deme ("of Kephisia"). The record opened in this sitting (the Attic inscriptions above) shows that and nothing else. A family name in the classical age would be invented.
+2. Today's list is of another age and another kind: the family names of Byzantium, and many of them are dynasties or emperors' houses (Komnenos and Comnenus, Doukas, Palaiologos, Angelos, Laskaris, Kantakouzenos, Phokas, Lekapenos, Vatatzes, Botaneiates and others), which the rules bar; some are titles or given names (Protostrator, Alexios, Niketas, Zoe).
+3. The nearest classical kinds, the sacred lineages of Athens (Eteoboutadai, Kerykes, Eumolpidai and the like), are a sacred lineage each, which the rules also bar.
+The chair may rule (a) to leave the list as it stands for a Byzantine row, (b) to give this classical row the father's-name and deme forms in place of a surname, which is a rule of the maker and not a name list, or (c) to seek Byzantine family names that are not dynasties' for a Byzantine row. Nothing is filled meanwhile.
 
 ## Sources opened
+
+- Pleiades: A Gazetteer of Past Places (Ancient World Mapping Center and Institute for the Study of the Ancient World), built on Talbert, Barrington Atlas of the Greek and Roman World, 2000 (its place search queried in this sitting).
 
 - Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018 (read: its catalogue of funerary monuments).
 - LGPN, "LGPN I: Some Statistics" and "LGPN IV: Some statistics" (opened; counts only).
 - Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (read).
+- Robert K. Pitt, Attic Inscriptions in UK Collections 4.6: British Museum, Funerary Monuments, 2022 (read: its catalogue).
+- Museum of Classical Archaeology, Cambridge, catalogue entries for Athens stelai inv. 718 and 719 (search results).
+- Attic Inscriptions in UK Collections (AIUK), the Attic Inscriptions Online papers series, volumes 1, 2, 3, 4.5, 5, 8, 11, 13, 15 (Lambert; Liddel and Low; de Lisle; 2018 onward) (read).
+- Attic Inscriptions Online (Stephen Lambert, ed.), translations of IG II2 1034 + 1943, IG II2 1060 + 1036, IG II2 1553-1578 and the Asklepieion inventories IG II2 1533, 1537, 1539 and Aleshire's Asklepieion inventories 1-9, its 218 funerary inscriptions and its 438 private dedications (read).
 - Pavlos, "The most popular names in classical Attica (girls)", Behind the Name forum, 2001 (read; stated to follow LGPN).
 - Friedrich Bechtel, Die attischen Frauennamen nach ihrem Systeme dargestellt, 1902 (scan opened; unusable text).
 - British Museum catalogue of Attic funerary stelai (search result listing stelai of Timarete, Choirine, Hierokleia, Klearete, Demetria, Kleo).
