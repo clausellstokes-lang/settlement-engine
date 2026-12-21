@@ -208,7 +208,7 @@ export function listedMakerOf(served, address = '') {
  * @returns {string}
  */
 export function servedMakerName(maker) {
-  return maker && typeof maker === 'object' && SERVED_MAKERS.has(maker) ? maker.displayName : '';
+  return maker && typeof maker === 'object' && SERVED_MAKERS.has(maker) ? /** @type {PublicIdentity} */ (maker).displayName : '';
 }
 
 /**
