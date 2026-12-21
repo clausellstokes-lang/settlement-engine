@@ -1,10 +1,11 @@
-# CRIME 1: STATE (lane/crime-2026-12-21, cut at 9dfdb81e17; written 2026-12-21 08:47 UTC)
+# CRIME 1: STATE (lane/crime-2026-12-21, cut at 9dfdb81e17; written 2026-12-21 08:53 UTC)
 
 ## BUILT, BY SHA
-- UNIT 1, THE MEASURE: measure.mjs and MEASURE.md (this commit). Nothing of src/ is changed.
+- UNIT 1, THE MEASURE: measure.mjs and MEASURE.md, eee7bb18. Headline sent to the chair.
+- UNIT 2 (i), THE CAPTURE AS ONE PURE SUM: src/generators/economy/criminalCapture.js :: criminalCaptureOf, with tests/generators/criminalCapture.test.js (6 cases; red on the base for want of the module, green after). The commit after eee7bb18. READ BY NOTHING YET: no figure and no page moves.
 
 ## RED AND WHY
-- Nothing run yet: no file of src/ or tests/ is touched. Before a file is touched, its named tests are run on the base and listed here.
+- Nothing red by name. Both files of step (i) are new; no standing file of src/ or tests/ is touched yet. Before one is touched, its named tests are run on the base and listed here.
 
 ## THE DESIGN'S TWO RECORDS, WHERE THEY DIFFER (AB-5 point 4 rules)
 - The powers' STATE adds, of a reader's page, that no line a reader sees moves with a lawful house's share to the criminal power; AB-5 says only that players are shown nothing new. Its line (1) (crime taken from order) is corrected by AB-5 (g): a multiplier.
@@ -31,6 +32,11 @@
 ## NOT FOUND
 - No lawful house that earns an income line backs the criminal power in any made town of the corpus: the lawful part of the capture is nought until a slider is moved.
 
+## READINGS MADE IN STEP (i)
+- The criminal house is the one detector's (domain/corruption.js :: isCriminalInstitution); the measure's prototype used the roster's list of names crime's strength reads today. The two differ in a few houses; the measure is not remade.
+- The criminal power is the criminal powers that do not hold the seat (domain/people/allegiance.js :: criminalPowersOf).
+- The take handed in replaces the stored criminal share; until step (ii) the stored share (the shadow figure) is what is counted.
+
 ## CHOICES NOT BUILT
 - A take that is a part of the opening even where every criminal house works (today's pool lets a few houses take it whole).
 - A floor of crime in a town with no criminal house above 2.
@@ -38,6 +44,8 @@
 ## RESUME PLAN
 1. Read the seating message (the chair's record), COMMON-TWENTY-FIFTH, AB-5 point 4, then MEASURE.md here.
 2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (five minutes), then report.
-3. Next: the security measure of (e), written here; then step (i), the capture as one pure sum in a new module under src/domain, red first.
-4. Then (ii) to (vii) in the order of the seating message, each pushed alone, STATE with each.
-5. The chair has the measure's headline by message; no answer is waited for.
+3. NEXT, before step (ii): the security measure of (e): under every eye, what a reader's page is served of the criminal line and of a lawful line's part (start at src/domain/display/veilWithheld.js, galleryVeil.js, shadowEconomyShown.js and tests/security/ledgerLeakCriminalIncome.test.js); write it here.
+4. Step (ii): the opening and the take. safetyProfile.js near 690 (the base read before the crisis multiplier), economicState.js 339 to 365 and incomeShares.js (the criminal row from the take, not held at the shadow figure); the take never above the opening; a stopped criminal house earns nothing. Red first; run the named tests of each touched file on the base first and list the reds here.
+5. Step (iii): the road, the dial in one named constant at 1, marked the owner's to strike; (iv) the brakes as multipliers and defenseGenerator.js near 418; (v) one crisis table; (vi) the rungs; (vii) an old town at its first edit (backsFeed.js is the precedent).
+6. THE KNOT OF (iii) and (iv): getInstFlags (priorityHelpers.js) knows only the config and the roster, and crime's new strength needs the made record (income, backing, the order score). Proposed smallest answer: a new reader of the settled record gives crime's strength; the making lays it in one fixed order (order before crime, crime, order after crime, the safety ratio, the rungs) in the pass that already lays the income shares last (weightPass.js).
+7. Each step pushed alone by git push origin HEAD:refs/heads/lane/crime-2026-12-21, one line to the chair a push. No pull request.
