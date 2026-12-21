@@ -20,8 +20,9 @@ import { publicProseOf } from '../../src/domain/display/publicProse.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
-import { townRumorsOf } from '../../src/domain/rumors/townRumors.js';
-import { townRumorWordsOf, rumorLiftable } from '../../src/domain/rumors/rumorWords.js';
+import { townRumorsOf, rumorFactsOf, deadWrongDrawOf } from '../../src/domain/rumors/townRumors.js';
+import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../src/domain/rumors/rumorWords.js';
+import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -132,6 +133,75 @@ describe('the maker\'s choices on the rumours, on every road', () => {
     for (const [road, row] of Object.entries(rows)) {
       const text = JSON.stringify(row);
       expect(text.includes(ADDED) || text.includes(OWN) || text.includes(TRUTHS[1]), `${road}: nothing of the removed rumour`).toBe(false);
+    }
+  }, 300_000);
+
+  // READER 4's cases (the chair's order of 23:3x UTC on 2026-12-21): an added rumour the maker opened is served nowhere where it names
+  // one who may not be named, is heard at a house the page withholds, or names one who does not stand on the share's page
+  /** An added rumour stored through the one door on a record, opened, on every road. @param {any} base @param {any} a */
+  async function openedAdded(base, a) {
+    const out = /** @type {any} */ (applyTownChange({ id: 'r', settlement: clone(base) }, { kind: 'edit-rumours', rumours: { added: [{ id: OWN, truth: TRUTHS[1], ...a }] } }));
+    expect(out.ok, JSON.stringify(out)).toBe(true);
+    const owner = out.town.settlement;
+    const telling = String(townRumorWordsOf(owner).find((w) => w.id === OWN)?.telling || '');
+    expect(telling, 'the maker\'s own page tells it').not.toBe('');
+    const { rows, pages } = await roads(owner, liftOf([OWN]));
+    return { owner, rows, pages, on: Object.entries(rows).filter(([, row]) => JSON.stringify(row).includes(JSON.stringify(telling).slice(1, -1))).map(([road]) => road) };
+  }
+
+  it('opened, an added rumour naming a person who may not be named is served nowhere, in a line of the pool and in the maker\'s words', async () => {
+    const may = deadWrongDrawOf(town);
+    const barred = [...rumorFactsOf(town).people.keys()].find((id) => !may.includes(id));
+    expect(barred).toBeTruthy();
+    for (const a of [{ pool: 'tell.cold-tie', line: 0, people: { person: may[0], other: barred } }, { words: ADDED, people: { person: barred } }]) {
+      const { on, rows } = await openedAdded(town, a);
+      expect(on, 'served nowhere').toEqual([]);
+      for (const [road, row] of Object.entries(rows)) expect(leaksOf(row), road).toEqual([]);
+    }
+    // THE CASE CAN FAIL: the same words with one who may be named are served at the site
+    expect((await openedAdded(town, { words: ADDED, people: { person: may[0] } })).on).toContain('gallery.rest');
+  }, 600_000);
+
+  it('opened, an added rumour heard at a house the page withholds is served nowhere', async () => {
+    const city = clone(generateSettlementPipeline(birthConfig({ settType: 'city', culture: 'germanic' }), null, { seed: 'rr-germanic-city-2', customContent: {} }));
+    const page = new Set((/** @type {any} */ (toPublicSafe(city, {})).institutions || []).map((/** @type {any} */ i) => i.name));
+    const crime = liveInstitutions(city).map((/** @type {any} */ i) => String(i.name)).find((n) => /black market/i.test(n));
+    const plain = [...page].find((n) => /fish market/i.test(String(n)));
+    expect([!!crime, !!plain]).toEqual([true, true]);
+    expect((await openedAdded(city, { words: ADDED, place: crime })).on, 'served nowhere').toEqual([]);
+    expect((await openedAdded(city, { words: ADDED, place: plain })).on, 'the same words at a house of the page are served').toContain('gallery.rest');
+  }, 600_000);
+
+  it('opened, a rumour naming one who does not stand on the share\'s page is served nowhere, in the maker\'s words too (a made-up record)', async () => {
+    const may = deadWrongDrawOf(town);
+    const made = clone(town);
+    // the page holds this person under another key than the rumour's: not on the page, by the rumour's key
+    const who = made.npcs.find((/** @type {any} */ n) => n.id === may[0]);
+    who.id = `${who.id} `;
+    expect(deadWrongDrawOf(made)).toContain(may[0]);
+    for (const a of [{ words: ADDED, people: { person: may[0] } }, { pool: 'tell.cold-tie', line: 0, people: { person: may[1], other: may[0] } }]) {
+      const { on, owner } = await openedAdded(made, a);
+      expect(rumorLiftable(owner, OWN), 'the lift itself admits it').toBe(true);
+      expect(rumourNamesOf(owner, OWN)?.people).toContain(may[0]);
+      expect(on, 'served nowhere').toEqual([]);
+    }
+    // an edited rumour in the maker's words, the same
+    const out = /** @type {any} */ (applyTownChange({ id: 'r', settlement: clone(made) }, { kind: 'edit-rumours', rumours: { edits: { [madeId]: { words: EDITED, people: { person: may[0] } } } } }));
+    expect(out.ok, JSON.stringify(out)).toBe(true);
+    const { rows } = await roads(out.town.settlement, liftOf([madeId]));
+    for (const [road, row] of Object.entries(rows)) expect(JSON.stringify(row).includes(EDITED), road).toBe(false);
+  }, 600_000);
+
+  it('a removed rumour whose showing was left behind: nothing of it is served on any road, the rest as it was', async () => {
+    const owner = edited({ added: false });
+    const { rows, pages } = await roads(owner, liftOf([madeId, OWN]));
+    for (const [road, row] of Object.entries(rows)) {
+      const text = JSON.stringify(row);
+      expect(text.includes(ADDED) || text.includes(TRUTHS[1]), `${road}: nothing of the removed rumour`).toBe(false);
+      expect(leaksOf(row), road).toEqual([]);
+    }
+    for (const [road, page] of Object.entries(pages)) {
+      expect((/** @type {any} */ (publicProseOf(page.settlement, SITE)) || []).map((/** @type {any} */ x) => x.telling), `${road} page`).toEqual([EDITED]);
     }
   }, 300_000);
 
