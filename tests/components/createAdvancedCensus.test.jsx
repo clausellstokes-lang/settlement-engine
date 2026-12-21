@@ -50,9 +50,15 @@ describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 38
   for (const tier of ['free', 'premium']) {
     test(`${tier}: every control, its kind, name, states, order and choices, folded and opened`, () => {
       const container = drawOf(seatOf(tier, []))();
-      expect(census(container, { advanced: true })).toEqual(EXPECTED[tier].folded);
+      // RE-AIMED (FIX 1; POP-UPS 4, the owner's order "Remove the ? And their associated text"; the form of the Basic census's
+      // re-aim): the six "Help: ..." rows left the form, so the census is the stored one less exactly those rows (free 49 and
+      // 386 less 6, premium 50 and 387 less 6); the stored file is read as it stands.
+      const isHelpRow = (r) => r.kind === 'button' && r.text === '?' && /^Help: /.test(r.name);
+      expect(EXPECTED[tier].folded.filter(isHelpRow).length).toBe(6);
+      expect(EXPECTED[tier].opened.filter(isHelpRow).length).toBe(6);
+      expect(census(container, { advanced: true })).toEqual(EXPECTED[tier].folded.filter((r) => !isHelpRow(r)));
       openSections(container, (b) => !notAChoice(b));
-      expect(census(container, { advanced: true })).toEqual(EXPECTED[tier].opened);
+      expect(census(container, { advanced: true })).toEqual(EXPECTED[tier].opened.filter((r) => !isHelpRow(r)));
     });
   }
 });
