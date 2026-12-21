@@ -76,10 +76,12 @@ describe('Rumors, with a saved row: the lift\'s eye on the maker\'s face in Edit
     cleanup();
     const box = drawn(KIT, {});
     expect(await screen.findAllByRole('button', { name: /^Show / })).toHaveLength(tellings.length);
-    const lift = /** @type {HTMLElement} */ (box.querySelector('[data-rumours-lift]'));
-    expect([...lift.children].map((c) => c.textContent)).toEqual(tellings.map((t) => expect.stringContaining(t)));
-    expect(lift.querySelectorAll('button')).toHaveLength(tellings.length);
-    lift.remove();
+    // RE-AIMED (O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture. Each hide button should be the eye outline."), the chair's order O2: was one section of eye rows ([data-rumours-lift]); now one eye in each liftable rumour's
+    // own entry, and nothing else: the markup equals the no-kit markup with each eye taken out
+    const eyes = [...box.querySelectorAll('[data-rumour-eye]')];
+    expect(eyes.map((e) => e.closest('[data-testid="town-rumor"]')?.querySelector('.lk-entry__name')?.textContent)).toEqual(tellings);
+    expect(box.querySelectorAll('button')).toHaveLength(tellings.length);
+    for (const e of eyes) e.remove();
     expect(box.innerHTML).toBe(bare);
   });
 });
