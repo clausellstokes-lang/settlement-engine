@@ -96,6 +96,11 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - Re-aims: 199f03ce nameRowsSouthAsian and e4a9a557 nameRowsMesoamerican: the ground check also reads the wired rows' wire files (WIRED_MEN/WOMEN; WIRED_EV, WIRED_HB), and the high-born pins equal the chronicles' names and the wired rows; ace359f5 nameRowsSteppe clans 80 to 77; 07ae37ab namesWired holds the held-out rows out.
 - After (iii): nameRowsMesoamerican green; Arabic and Latin grounds green; South Asian red only on Gautam (iv).
 
+## THE CHAIR'S RULINGS OF 22:15 UTC
+
+- TIMEOUTS, built: ecbea99a nameParts 'every culture's given names with every second name' 20000 to 900000 (measured alone 426.7 s); bebccc61 nameRowsSteppe 'one name alone' 50000 (23.4 s), 'the clan' 80000 (40.1 s), 'a trait in plain English of the pool' 60000 (30.3 s). Cause: the lists the owner ordered grown. No check changed.
+- NOT YET BUILT: THE 60 GREEK KINDREDS ARE NOT TO STAY OUT. Write each in the pool's Greek form ('-idai', k for kappa, the pool's own letters, as its first twenty: Philokratidai, Philoxenidai), wire them again (GREEK_KINDREDS, the namesOwnLanguage KINDREDS literal, nameRowsGreek 20 to 80, namesWired.heldOut.json less GREEK_KINDREDS); leave out only a row whose Greek form cannot be formed with confidence, named here. The same for any other (iv) row held out only for being printed in English. Rows with a stray sign lose the sign and stay: 'inn farmadr', 'inn lutandi' (NORSE_BYNAMES), 'inn hjaltlendingr' (NORSE_ORIGINS); take them out of namesWired.heldOut.json and the re-aims (namesOwnLanguage bynames 134 to 136, origins list, nameRowsNorse origin pattern); the wire files keep their rows as shown.
+
 ## KIND (iv), NAMES WIRE 2: rows held out (cfd6fad6be; namesWired.heldOut.json 639d1df843), FOR THE OWNER: pool, row, the rule it breaks
 
 - NORSE_BYNAMES: 'inn farmadr;', 'inn lutandi;' (a semicolon: plain letters; the born-name check); 'inn ungi' (the mark 'the Young', only where the father's name is his own).
@@ -133,7 +138,9 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 
 ## RESUME PLAN
 
-1. Fetch lane/names-wire-2026-12-21; read the seat page SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08, this file, WIRE.md.
-2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed); kind (ii); kind (iii); kind (iv). NEXT: (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files. Also the chair's ruling (2) (the freed weight's seam), with (vi).
-3. A commit a kind, red first where it is behaviour; re-aims listed above with file, old, new, cause.
-4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
+1. Fetch lane/names-wire-2026-12-21; read SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08 (the order), then this file. NAMES WIRE 2 closed at its context line at about 22:35 UTC on 2026-12-21.
+2. DONE: unit (0) the Welsh list; kinds (i), (ii), (iii), (iv); the chair's rulings 1 and the four timeouts.
+3. NEXT, IN ORDER: (a) the chair's ruling of 22:15 UTC on the Greek kindreds and the stray signs (above), a commit a list, re-aims each a commit; (b) the freed-weight seam (the chair's ruling 2, above under 21:2x): first count which cards in every culture lose freed weight, then cure at the seam, red first (nameRowsArabic 'a nickname is borne once' 0.1416 to below 0.132), a commit of its own; (c) (v) the 13 files of drawn names pinned by seed (listed under THE NAMED RUN); (d) (vi) the Celtic great kindred share (0.047, design 0.2 to 0.3), same seam family; (e) (vii) namesOffered alone; (f) (viii) the named run over the 153 files on the tip against edfe8a0b.
+4. Known still red, not yet traced: nameRowsSteppe 'one name and a tag in plain English' (a Middle Mongol trait without 'the', against namesOwnLanguage's rule): name to the chair in (viii) if red on the tip and green on the base.
+5. Run tests one file at a time, read logs from files; heavy files (nameParts about 8 min, namesOwnLanguage about 3 min) in the background.
+6. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
