@@ -11,6 +11,29 @@ the lists it names, AB-6 point 8). Updated 15:24 UTC on 2026-12-21. THE LIST IS 
    the two cases under tests/security. On the chair's word, build that one row, a commit of its own, run it by name, push.
 4. Left for a successor if the chair seats one: the edit corpus's four pins, draft-actions-box (5), pinned-footer (1),
    box-action-lines (3): each to trace first (below).
+5. THE CHAIR'S RULINGS, received by FIX 1 after its close (sent 14:14 to 14:57 UTC), NOT BUILT, in this order, each a commit of
+   its own, no check loosened:
+   (a) loadingNarrationRatchet: no pin raised. ReaderPreview and SharingPreview take the fallback PartyLinkView.jsx:48 prints
+       (its element and words "Opening the dossier" with the one-character ellipsis), letter for letter; measure whether
+       OutputContainer's new silent boundary paints anything while it waits (nothing: it stays null; perceptible: ask the
+       chair for words); then lower the pin to the printed count. One commit for the two previews and their pins; if a lane
+       changes either preview file, leave it and name the lane.
+   (b) dossierPhoneFloorAllViews: walk BOTH the maker's saved page (MIN_VIEWS 20) and the shared page (a new check at 19,
+       reason in the case); read each line's size from its class through routeSheetFloors' sheet reader; an unresolved size
+       FAILS, each view measures at least one line. Red first (the old walk measures nothing); a plant (a class sized under
+       the floor) must red the cure.
+   (c) vendorPdfLazy: BOOT 1's (houseState.js rides the town-weight chunk on its lane); left here.
+   (d) houseDescReadCensus: THE CHAIR'S NAMED RE-AIM, total 19 -> 21, its own commit, HELD for the second reader. First write
+       here the two readers the rows list (TownAddingPage.jsx institutionDescShown, TOWN PAGES 2 b132df7a6c;
+       institutionsView.js institutionDescription, LOOK HOUSES 1) with file and line; any reader not in the rows: STOP, tell
+       the chair.
+   (e) playerFilesAtRest (f): no re-aim, stays red and named. ledgerLeakCriminalIncome: nothing.
+   (f) Measure on join 27 and table if red: tests/security/traditionDescriptionSharedPage.test.js (red on the names lane;
+       propose only, write nothing there), handlerNotCrossed, bar3PeopleTies, handlerPoolAdmits, presumedThings.walker (on
+       lanes long-pages, ties already), w2FixData3Round.
+   (g) LAST: THE CHAIR'S NAMED CHANGE to tests/security/editPagePreview.test.jsx, a check ADDED, HELD: after the second
+       press, while its answer is pending, assert the error alert is gone (by role or class, never words). Red first: the
+       mutant (setError(null) taken out of openPreview in gallery/MakerSharing.jsx) green before, red after; restore it.
 
 ## TABLE (base = join 27, by my own run, one file at a time)
 Base counts are failed of total. "re-aimed" rows are green at the tip by name.
