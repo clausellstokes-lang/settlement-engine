@@ -48,6 +48,7 @@ import { RESOURCE_DATA, SPECIAL_RESOURCES } from '../../data/resourceData.js';
 import { TIER_ORDER } from '../../data/constants.js';
 import { MONSTER_THREAT_TIERS } from '../../data/monsterThreat.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { joinTownHalves } from '../../data/people/townNameJoin.js';
 
 /**
  * The read bag a pool is offered. EVERY field is optional and every absence is answered
@@ -211,7 +212,7 @@ export const POOLS = Object.freeze({
       const suffixes = bag.settlementSuffixes ?? [];
       return suffixes.length === 0
         ? prefixes
-        : prefixes.flatMap((prefix) => suffixes.map((suffix) => `${prefix}${suffix}`));
+        : prefixes.flatMap((prefix) => suffixes.map((suffix) => joinTownHalves(prefix, suffix)));
     },
   },
   'name.npc': {

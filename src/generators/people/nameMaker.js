@@ -16,6 +16,7 @@
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { NAMING_DATA } from '../../data/namingData.js';
 import { readNameParts } from '../../data/people/nameParts.js';
+import { joinTownHalves } from '../../data/people/townNameJoin.js';
 import {
   BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_GOVERNING_POWERS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
 } from '../../data/people/nameFormRows.js';
@@ -872,16 +873,13 @@ export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows =
   // today's two draws read within them; no draw more
   const own = townHalvesOf(prefixes, suffixes, culture, cast, rows);
   if (own) { i %= own.prefixes.length; j %= own.suffixes.length; prefixes = own.prefixes; suffixes = own.suffixes; }
-  // A SECOND HALF THAT IS A WORD OF ITS OWN (NAMES 4: the Arabic-inspired "Khan al-Hayr") is stored with its space; after a first
-  // half that already ends in the article it stands without its own ("Bab-al-Hayr")
-  const joined = (/** @type {string} */ a, /** @type {string} */ b) => (/al-$/i.test(a) && /^ al-/.test(b) ? `${a}${b.slice(4)}` : `${a}${b}`);
-  const drawn = joined(prefixes[i], suffixes[j]);
+  const drawn = joinTownHalves(prefixes[i], suffixes[j]);
   const borne = originPlacesOf(culture, cast, rows);
   if (!borne.has(drawn.toLowerCase())) return drawn;
   const n = prefixes.length * suffixes.length;
   for (let k = 1; k < n; k += 1) {
     const at = (i * suffixes.length + j + k) % n;
-    const name = joined(prefixes[Math.floor(at / suffixes.length)], suffixes[at % suffixes.length]);
+    const name = joinTownHalves(prefixes[Math.floor(at / suffixes.length)], suffixes[at % suffixes.length]);
     if (!borne.has(name.toLowerCase())) return name;
   }
   return drawn;
