@@ -136,8 +136,9 @@ describe('every pop-up has a door (ODQ §934.31)', () => {
     // dialogs. Floors tighten toward reality and are never relaxed to admit a budget.
     expect(FILES.length, 'the src tree is empty — has it moved?').toBeGreaterThanOrEqual(2200);
     // 25 -> 24 on 2026-12-21 (POP-UPS 7, K2): the export sheet renders no dialog now (a part of the page's flow).
+    // 24 -> 23 on 2026-12-21 (POP-UPS 7, K1): feedback and support is a page, no dialog.
     expect(DIALOGS.length, 'no rendered dialog was found — the role attribute shape changed')
-      .toBeGreaterThanOrEqual(24);
+      .toBeGreaterThanOrEqual(23);
   });
 
   it('every rendered dialog has a close control whose name says "Close"', () => {
