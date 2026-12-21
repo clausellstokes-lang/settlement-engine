@@ -129,7 +129,7 @@ const RENDERERS = Object.freeze({
       if (nameOnly) return { nameOnly };
       if (!npc) return null;
       const { town, reader, names } = ctx.page.people;
-      return { npc, settlement: ctx.page.record, town, reader, placeNames: names, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc };
+      return { npc, settlement: ctx.page.record, town, reader, placeNames: names, canAuthorNpc: !!ctx.npc.canAuthorNpc };
     },
   },
   // THE RESULTS WITHOUT BOXES (SB2): the Institutions page's own entry (InstitutionsTab.jsx :: House), found among the
@@ -287,7 +287,7 @@ function FoundGroup({ group, label, ctx, onOpenTab }) {
  *   tabs: Array<{ id: string, label: string }>,
  *   publicDossier?: boolean,
  *   playerView?: boolean,
- *   npcProps?: { pinnedIds?: Set<string>, onTogglePin?: ((id: string) => void) | null, canAuthorNpc?: boolean },
+ *   npcProps?: { canAuthorNpc?: boolean },
  *   onOpenTab: (tabId: string) => void,
  *   children?: import('react').ReactNode,
  * }} props  `children` is the tab body, kept in place while the query is still too short to search on.

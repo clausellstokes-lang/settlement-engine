@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPeopleRoll.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { ClerksWord, Fold, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
+import { Fold, Unfolded, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
 import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
@@ -20,7 +20,7 @@ import { personCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { slugify } from '../../../kernel/slugify.js';
-import { durableIdOf, groupsOf, personOf, pinKeyOf, uniqueIndexOf } from './peopleView.js';
+import { durableIdOf, groupsOf, personOf, uniqueIndexOf } from './peopleView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (1), by the kit's recipe): each person's marks and each of its fields'
 // words through the kit; inert on every other page (editKit/EditKitContext.jsx).
 import PartMarks, { FieldWords, SecretEye, useFieldStands } from '../../editKit/PartMarks.jsx';
@@ -40,10 +40,10 @@ const PARTS_DOT = <><span className="lk-people-dot">{' ·'}</span>{' '}</>;
  * A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE. A card's ties are read from the page's own town, the record
  * the page is handed, and printed on the owner's page alone; on a players' page a card prints no ties (E-70 point 7 (f)).
  *
- * THE FORMS: the head is the kit's section head with the "?" and the live help, the pinned tally a clerk's word, Reroll the
+ * THE FORMS: the head is the kit's section head with the "?" and the live help (no pin and no pinned tally: the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins."), Reroll the
  * kit's verb; no field of its own (the dossier's one search finds its people, the owner's word of 02:22 UTC on 2026-12-20); a group the kit's group label with its count, never a fold,
  * its address `groupAddressOf(label)`; a card one entry in the kit's small fold, shut at first paint, its lead "Name, role ·
- * house · standing" with the pin the kit's verb at its end, the house's mark and the person's own quote beneath (no byline
+ * house · standing", the house's mark and the person's own quote beneath (no byline
  * on a person's own card: E-83 ruling 1); opened, run-in lines whose labels end in the owner's one colon where their value
  * follows (his word of 2026-12-12, E-124 point 4; no word is exempt, E-129 point 4), printed by the kit's labelWords. Every link in the look's form
  * (`LOOK_LINK_STYLE`). THE AUTHOR'S TOOLS ARE MOUNTED LIVE, AS THEY ARE (E-70 point 7 (e)): the lifecycle panel, the
@@ -53,10 +53,6 @@ const PARTS_DOT = <><span className="lk-people-dot">{' ·'}</span>{' '}</>;
 /** A group's own address, built from the label the page prints. @param {string} label */
 export const groupAddressOf = (label) => `people-group-${slugify(label)}`;
 
-/** The live tally's title and the pin's two titles, word for word. */
-const TALLY_TITLE = 'The AI leaves pinned NPCs unchanged.';
-const PINNED_TITLE = 'The AI leaves this NPC unchanged.';
-const UNPINNED_TITLE = 'The AI leaves a pinned NPC unchanged.';
 
 /**
  * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Institutions twin's
@@ -88,7 +84,7 @@ function Line({ label, children, ...rest }) {
 }
 
 /** One person (NPCInlineCard) as an entry in the kit's small fold, shut at first paint. */
-export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onTogglePin, canAuthorNpc }) {
+export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc }) {
   const editMode = useStore((s) => s.editMode);
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
@@ -96,6 +92,10 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode });
   const selfId = entityIdFor('npc', npc);
   const [open, setOpen] = useState(false);
+  // NO FOLDS 1, THE ONE PLACE THAT DECIDES (the chair's ruling on the owner's words of about 21:42 UTC on 2026-12-21): on a
+  // desk and a tablet every card stands open, no press; on a phone (the site's own phone rule) a card keeps its one-line
+  // entry that opens on a press. The same words on both.
+  const folds = useIsMobile();
   // X-20 (c): a link to this person opens the card fully and scrolls it to the top.
   const { ref: focusRef } = useEntityFocus(selfId, () => setOpen(true));
   // THE FOLD'S STATE, READ FROM THE PAGE: the kit's <details> toggles itself; its toggle (which does not bubble) is caught
@@ -114,16 +114,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   const canEditSecret = c.authorEditMode && editIndex() >= 0;
   const onSaveSecret = (value) => { const idx = editIndex(); if (idx >= 0) applyUserEditAction('npc', idx, 'secret.what', value); };
   const onRevertSecret = () => { const idx = editIndex(); if (idx >= 0) revertUserEditAction('npc', idx, 'secret.what'); };
-  const pinKey = pinKeyOf(npc);
-  const pinAvailable = typeof onTogglePin === 'function' && pinKey != null;
-  const isPinned = pinAvailable && pinnedIds instanceof Set && pinnedIds.has(pinKey);
   const anchor = entityAnchor('npc', npc);
-  // THE PIN (E-70 point 7 (c)): the kit's verb at the lead's end, its word the state, its hint the live title; a press pins
-  // or unpins and neither opens nor shuts the card.
-  const pin = pinAvailable ? (
-    <> <Verb id={`${anchor}-pin`} hint={isPinned ? PINNED_TITLE : UNPINNED_TITLE}
-      onAction={(e) => { e?.preventDefault?.(); e?.stopPropagation?.(); onTogglePin(pinKey); }}>{isPinned ? 'Pinned' : 'Pin'}</Verb></>
-  ) : null;
   const ownWords = c.nativeRole || c.showRoleArchetype;
   // THE PERSON'S PART (EDIT TABS 1): its eye's address, the veil's own (`card:npc:<veil id>`); its one field the constraint, the
   // town's stored words printed on this card alone (domain/editKit/kinds/npcs.js; the chair's rule (m)). Its marks stand on the
@@ -150,7 +141,6 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
             {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail}</span>}
           </span>
         ) : null}
-        {pin}
         {address && <PartMarks address={address} label={npc.name || 'person'} eye quill={editable} />}
       </p>
       {c.hasSubline && c.houseMark && <p className="lk-people-mark lk-i">{c.houseMark}</p>}
@@ -161,7 +151,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   );
   return (
     <section ref={focusRef} id={anchor} className="lk-entry lk-people-person">
-      <Fold summary={summary} open={open}>
+      <PersonFold folds={folds} summary={summary} open={open}>
         <div className="lk-people-fold">
           {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
             <p className="lk-entry__line"><Verb onAction={() => focusEntity?.(String(npc.id))}>Inspect person</Verb></p>
@@ -209,7 +199,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
             <NpcLifecycleControls npc={npc} canAuthorNpc={canAuthorNpc} showEditor={c.authorEditMode} />
           )}
         </div>
-      </Fold>
+      </PersonFold>
     </section>
   );
 }
@@ -218,7 +208,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
  * The page. The live tab's props, and the live tab's reads in its order.
  * `placeNames`: the names of the places the record's whereabouts cite, handed by the page's maker with the record; read on
  * the owner's page alone (A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE).
- * @param {{ npcs: any[], onRerollNPCs?: any, settlement: any, narrativeNote?: any, pinnedIds?: Set<string>, onTogglePin?: any,
+ * @param {{ npcs: any[], onRerollNPCs?: any, settlement: any, narrativeNote?: any,
  *   canAuthorNpc?: boolean, saveId?: string|null, playerView?: boolean, publicDossier?: boolean,
  *   placeNames?: Record<string, string> | null }} props
  */
@@ -234,11 +224,10 @@ export function peoplePageOf(npcs, settlement, { publicDossier = false, playerVi
   return { reader, town: reader ? null : settlement, names: reader ? null : placeNames, groups: npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement) : [] };
 }
 
-export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedIds, onTogglePin, canAuthorNpc = false,
+export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, canAuthorNpc = false,
   saveId = null, playerView = false, publicDossier = false, placeNames = null }) {
   const root = useRef(null);
   const { reader, town, names, groups } = useMemo(() => peoplePageOf(npcs, settlement, { publicDossier, playerView, placeNames }), [npcs, settlement, publicDossier, playerView, placeNames]);
-  const pinnedCount = pinnedIds instanceof Set ? pinnedIds.size : 0;
   const unaffiliates = <UnaffiliatesSection saveId={saveId} settlement={settlement} playerView={playerView} publicDossier={publicDossier} />;
   if (!npcs?.length) {
     return (
@@ -255,7 +244,6 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
         <NarrativeNote note={narrativeNote} />
         <div className="lk-people-head">
           <SectionHead>{`${npcs.length} Key NPCs`}</SectionHead><AddMark kind="person" label={TOWN_PAGE_WORDS.addPerson} />
-          {pinnedCount > 0 && <span className="lk-people-tally" title={TALLY_TITLE}><ClerksWord>{pinnedCount} pinned</ClerksWord></span>}
           {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
         </div>
         {groups.map(({ label, members }) => {
@@ -266,7 +254,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
               <GroupLabel count={`(${shown.length})`}><span id={groupAddressOf(label)}>{label}</span></GroupLabel>
               {shown.map((npc, index) => (
                 <Person key={durableIdOf(npc) || `legacy-presentation-${index}`} npc={npc} settlement={settlement} town={town}
-                  reader={reader} placeNames={names} pinnedIds={pinnedIds} onTogglePin={onTogglePin} canAuthorNpc={canAuthorNpc} />
+                  reader={reader} placeNames={names} canAuthorNpc={canAuthorNpc} />
               ))}
             </div>
           );
@@ -279,6 +267,11 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
 }
 
 export default React.memo(NPCsTab);
+import useIsMobile from '../../../hooks/useIsMobile.js'; // NO FOLDS 1: the site's own phone rule; at the end of the file
+/** A person's card: the kit's fold on a phone, the kit's fold opened elsewhere (NO FOLDS 1). */
+function PersonFold({ folds, summary, open, children }) {
+  return folds ? <Fold summary={summary} open={open}>{children}</Fold> : <Unfolded summary={summary}>{children}</Unfolded>;
+}
 import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 4: the plus and the adding pages' door; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves
