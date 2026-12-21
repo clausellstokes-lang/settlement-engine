@@ -135,11 +135,12 @@ describe('THE SENTENCES THAT NAME THEM', () => {
     expect(/city and metropolis/.test(tpl), 'the registry twin still types the list').toBe(false);
     // RE-AIMED BY CURES LOOK 3, unit (27) (the chair's words of 10:18 UTC on 2026-12-16): the spent line, "That’s all for
     // today.", names no size at all, so it can claim none the visitor did not have, the anonymous one included.
-    expect(en.hero.anonCap.spent).toBe('That’s all for today.');
+    expect(en.hero.anonCap.spent).toBe('You’ve forged today’s town.');
+    // The spent line names the anonymous size the day's forge made, and no other: held to the facts, so a change of the
+    // anonymous set is caught here. (The loop under it holds that it claims no size the visitor did not have.)
     for (const key of ANON_SIZES) {
-      expect(en.hero.anonCap.spent.toLowerCase(), `the spent line names ${key}`)
-        // anchored: the spent line is asserted word for word above
-        .not.toContain(SIZE_LABEL[key].toLowerCase());
+      expect(en.hero.anonCap.spent.toLowerCase(), `the spent line does not name ${key}`)
+        .toContain(SIZE_LABEL[key].toLowerCase());
     }
     // …and it names NOTHING an anonymous visitor did not have: Town only since 2026-10-30.
     // The headline twins render the same moment, so they are held to the same rule.

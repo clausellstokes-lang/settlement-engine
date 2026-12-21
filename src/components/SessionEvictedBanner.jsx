@@ -40,9 +40,10 @@ export default function SessionEvictedBanner() {
       }}
     >
       <span>
-        You were signed out: your account signed in on another device. What is not saved yet is kept only
-        while this page is open. To keep it, sign in again here with your password, or open an emailed
-        sign-in link in another tab. Any other way of signing in reloads this page and loses it.
+        Signed out: your account signed in on another device.
+        Unsaved work stays only while this page is open.
+        To keep it, sign in here with your password, or open an emailed sign-in link in another tab;
+        any other way reloads the page and loses it.
       </span>
       <span style={{ flexShrink: 0 }}>
         <IconButton Icon={X} label="Dismiss" onClick={() => setDismissed(true)} size="md" />

@@ -161,11 +161,12 @@ export function signInUnlocksCustomize() {
  * @returns {string}
  */
 export function signInUnlocksClause() {
-  return oxfordList([
-    signInUnlocksSizes(),
-    signInUnlocksCustomize() ? 'to customize' : '',
+  const parts = [
+    signInUnlocksSizes() ? 'forge every size' : '',
+    signInUnlocksCustomize() ? 'make your own choices' : '',
     TIER_FACTS.free.saveLimit > 0 ? `save up to ${TIER_FACTS.free.saveLimit} drafts` : '',
-  ]);
+  ].filter(Boolean);
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts.join('');
 }
 
 // PDF-export posture (owner ruling 2026-07-13): only premium exports FREELY and

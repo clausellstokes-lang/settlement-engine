@@ -42,6 +42,7 @@ import { WizardLoadedBanners } from './generate/WizardLoadedBanners.jsx';
 import { WizardOutputToolbar } from './generate/WizardOutputToolbar.jsx';
 import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
 import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
+import { SIZE_LABEL } from '../config/tierFacts.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
 const OutputContainer = lazy(() => import('./OutputContainer'));
@@ -620,12 +621,12 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 size="sm"
                 onClick={() => setShowOutput(true)}
               >
-                View Settlement
+                Open the draft
               </Button>
             }
           >
             <ClerkNoteStrong>{settlement.name || 'Untitled'}</ClerkNoteStrong>
-            {' · '}{settlement.tier}
+            {', '}{SIZE_LABEL[settlement.tier] ? SIZE_LABEL[settlement.tier].toLowerCase() : settlement.tier}
           </ClerkNote>
 
           {/* Mode picker — let the user start fresh in either generation mode.
@@ -639,7 +640,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           }}>
             <div style={{ textAlign: 'center', marginBottom: SP.md }}>
               <div style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK, marginBottom: SP.xs }}>
-                Start a new settlement
+                Forge a new settlement
               </div>
             </div>
             <ModeSelector

@@ -82,6 +82,6 @@ describe('GalleryPage — feature error boundary wiring', () => {
     render(<GalleryPage onNavigate={() => {}} />);
     const alert = screen.getByRole('alert');
     expect(alert).toBeTruthy();
-    expect(alert.textContent).toContain('gallery dossier could not');
+    expect(alert.textContent).toContain('settlement could not be shown');
   });
 });

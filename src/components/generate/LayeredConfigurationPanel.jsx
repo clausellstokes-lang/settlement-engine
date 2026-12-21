@@ -198,7 +198,7 @@ function ConstraintFolds() {
   return (
     <>
       <div className="cr-search" ref={wrapRef}>
-        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" example={DESIGNER_SEARCH_EXAMPLE} />
+        <StripSearch search={typed} setSearch={onQuery} placeholder="Search this section" example={DESIGNER_SEARCH_EXAMPLE} />
       </div>
       <div className="cr-folds" ref={foldsRef}>
         {DEEP_SECTIONS.map((s) => (

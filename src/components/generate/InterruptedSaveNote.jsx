@@ -21,8 +21,8 @@ export default function InterruptedSaveNote({ draft, onRestore, onDiscard, onPap
     <div role="note" className={onPaper ? 'sg-save-paper' : 'sg-save-note'} style={onPaper ? undefined : { background: CARD }}>
       <p className="sg-save-rubric">A save was interrupted</p>
       <p className="sg-save-body">
-        Your unsaved {SIZE_LABEL[draft.tier] ? `${SIZE_LABEL[draft.tier].toLowerCase()} ` : ''}
-        {draft.name && draft.name !== 'Untitled Settlement' ? `"${draft.name}"` : 'settlement'} is still here.
+        Your unsaved {SIZE_LABEL[draft.tier] ? SIZE_LABEL[draft.tier].toLowerCase() : 'settlement'}
+        {draft.name && draft.name !== 'Untitled Settlement' ? ` "${draft.name}"` : ''} is still here.
       </p>
       <div className="sg-actions">
         <Button variant="secondary" size="sm" onClick={onRestore}

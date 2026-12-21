@@ -51,13 +51,6 @@
       "keeps": "the welcome card's own line (START-PLAIN-LAST-1 unit 6 (e), a STANDS row named by the chair)"
     },
     {
-      "rule": "app-we",
-      "file": "src/components/FeedbackWidget.jsx",
-      "text": "This note includes a reference to the settlement you are viewing, so we can find it.",
-      "count": 1,
-      "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
-    },
-    {
       "rule": "machinery",
       "file": "src/components/account/AccountAiKeysSection.jsx",
       "text": "Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored encrypted, read only on the server, and not shown again.",

@@ -52,7 +52,7 @@ test.describe('THE FOLDED BOX COVERS NO LETTER of the live Overview', () => {
   for (const size of ['Village', 'City']) {
     test(`a ${size.toLowerCase()}: at every width, folded, no letter under the box`, async ({ page }) => {
       await page.goto('/create');
-      const hero = page.locator('section[aria-label="Make a settlement"]').first(); // RE-AIMED BY FIRST SCREEN 5: the hero's own name today
+      const hero = page.locator('section[aria-label="Forge a settlement"]').first(); // RE-AIMED BY FIRST SCREEN 5: the hero's own name today
       await expect(hero).toBeVisible({ timeout: 10_000 });
       await hero.locator(`button[data-settlement-size="${size.toLowerCase()}"]`).click();
       await hero.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();

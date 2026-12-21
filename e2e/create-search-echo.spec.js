@@ -32,7 +32,7 @@
 
 import { test, expect } from '@playwright/test';
 
-const FIELD = 'Search institutions, services and goods';
+const FIELD = 'Search this section';
 const SECTION = 'section[aria-labelledby="cr-constraints"]';
 
 const MEMBER = {
@@ -96,7 +96,7 @@ function startFrames() {
     };
     const svc = sec.querySelector('[data-section-id="services"]');
     const inst = sec.querySelector('[data-section-id="institutions"]');
-    const svcHeads = svc ? [...svc.querySelectorAll('button[aria-label$=" services, collapse"], button[aria-label$=" services, expand"]')] : [];
+    const svcHeads = svc ? [...svc.querySelectorAll('button[aria-label$=" services"]')] : [];
     const instHeads = inst ? [...inst.querySelectorAll('button')].filter((b) => /[▴▾]$/.test(b.textContent.trim())) : [];
     const trade = sec.querySelector('[data-section-id="trade"]');
     const tradeHeads = trade ? [...trade.querySelectorAll('.cr-goods-head')] : [];
@@ -228,7 +228,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     }
     const inst = page.locator(`${SECTION} [data-section-id="institutions"] button`).filter({ hasText: /▴$/ });
     for (const k of [0, 1, 2, 3]) { await inst.nth(k).click(); await settle(page); }
-    const svc = page.locator(`${SECTION} [data-section-id="services"] button[aria-label$=" services, expand"]`);
+    const svc = page.locator(`${SECTION} [data-section-id="services"] button[aria-label$=" services"]`);
     for (const k of [0, 1, 2, 3]) { await svc.nth(k).click(); await settle(page); }
     await page.locator(`${SECTION} [data-section-id="trade"] .cr-goods-head`).first().click();
     await settle(page);

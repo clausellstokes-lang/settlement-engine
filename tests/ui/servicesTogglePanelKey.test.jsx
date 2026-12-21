@@ -111,7 +111,7 @@ describe('ServicesTogglePanel toggle-key contract', () => {
 
     // RS-20 (chair ruling 2026-10-30): the forced count is said ONCE per row (the duplicate
     // badge beside the name is cut), and each service shows the category it files under.
-    const rowHeader = screen.getByRole('button', { name: /services, expand$/ });
+    const rowHeader = screen.getByRole('button', { name: / services$/ });
     const forcedBadges = [...rowHeader.querySelectorAll('span')]
       .filter((el) => /^\d+ forced$/.test(el.textContent || ''));
     expect(forcedBadges, 'the row header says its forced count more than once').toHaveLength(1);

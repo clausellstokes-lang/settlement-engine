@@ -54,7 +54,7 @@ export default function PlaceInRegionCard() {
   const heading = (
     <h2 id="cr-place" className="cr-h2-hint">
       Place in region
-      <span className="cr-h2-note">premium</span>
+      <span className="cr-h2-note">Cartographer</span>
     </h2>
   );
 
@@ -69,7 +69,7 @@ export default function PlaceInRegionCard() {
         {/* THE LOCKED PURCHASE CONTROL keeps its act, its words and its gold exactly: a selling control. */}
         <div className="cr-line-tools">
           <span className="sg-help-line">
-            Assign this settlement to a campaign and a patron deity at birth, then advance the region for years.
+            Place this settlement in a campaign with a patron deity, then advance the region by years.
           </span>
           <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => setPurchaseModalOpen?.(true)} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
             Upgrade

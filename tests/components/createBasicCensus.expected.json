@@ -3,7 +3,7 @@
  "folded": [
   {
    "kind": "button",
-   "name": "Back to Forge",
+   "name": "Forge, back to Forge",
    "text": "Forge"
   },
   {
@@ -176,13 +176,13 @@
    "name": "Terrain",
    "options": [
     "From the trade route",
-    "Plains / farmland",
-    "Forest / woodland",
+    "Farmland",
+    "Forest",
     "Rolling hills",
     "River valley",
     "Coastal",
     "Mountain",
-    "Desert / arid"
+    "Desert"
    ],
    "value": "From the trade route"
   },
@@ -271,7 +271,7 @@
  "unfolded": [
   {
    "kind": "button",
-   "name": "Back to Forge",
+   "name": "Forge, back to Forge",
    "text": "Forge"
   },
   {
@@ -444,13 +444,13 @@
    "name": "Terrain",
    "options": [
     "From the trade route",
-    "Plains / farmland",
-    "Forest / woodland",
+    "Farmland",
+    "Forest",
     "Rolling hills",
     "River valley",
     "Coastal",
     "Mountain",
-    "Desert / arid"
+    "Desert"
    ],
    "value": "From the trade route"
   },

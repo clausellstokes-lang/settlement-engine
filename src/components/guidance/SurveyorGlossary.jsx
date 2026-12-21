@@ -58,7 +58,7 @@ function GlossaryNote({ id, entry }) {
         {entry.definition}
       </span>
       <a href={href} style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, textDecoration: 'underline', textUnderlineOffset: 3 }}>
-        Read more in the Compendium
+        Go to the Compendium
       </a>
     </span>
   );
@@ -75,13 +75,21 @@ export default function SurveyorGlossary({ id, children, style }) {
   const noteId = useId();
   const wordRef = useRef(/** @type {HTMLElement | null} */ (null));
   const entry = glossaryEntryFor(id);
-  // Escape folds the note, the writing mark on the word (as the card's Escape closed it and gave the mark back).
+  // Escape folds the note, the writing mark on the word (as the card's Escape closed it and gave the mark back). It is not a
+  // layer (POP-UPS 3, unit (a)): an Escape pressed inside another field does nothing to it and leaves the mark where it is.
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (event) => { if (event.key === 'Escape') { setOpen(false); wordRef.current?.focus?.(); } };
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      const t = event.target;
+      const elsewhere = t instanceof Element && t !== document.body && t !== wordRef.current && !document.getElementById(noteId)?.contains(t);
+      if (elsewhere) return;
+      setOpen(false);
+      wordRef.current?.focus?.();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, noteId]);
 
   // Honesty gate: no backing entry ⇒ plain text (or nothing).
   if (!entry) return children != null ? <span style={style}>{children}</span> : null;
@@ -100,7 +108,7 @@ export default function SurveyorGlossary({ id, children, style }) {
         ref={wordRef}
         aria-expanded={open}
         aria-controls={open ? noteId : undefined}
-        aria-label={`${typeof label === 'string' ? label : entry.term}, what is “${entry.term}”?`}
+        aria-label={`What is “${entry.term}”?`}
         style={{
           display: 'inline', minHeight: 0, padding: 0, border: 'none', background: 'transparent',
           color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit',

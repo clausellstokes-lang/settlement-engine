@@ -79,7 +79,7 @@ const NAME = 'Fen Hollow';
 const PUBLIC_ADDR = 'pubaddr0001a';
 const LINK_ADDR = 'lnkaddr0001b';
 const NEW_LINK = 'lnkaddr0002c';
-const PRESSES = ['Browse the Gallery', 'Try again'];
+const PRESSES = ['Go to the Gallery', 'Try again'];
 
 /** The settlement's row, as the server holds it, and the acts, as the SQL does them. */
 const fresh = (way) => ({ exists: true, id: 's-1', name: NAME, is_public: way === 'public', public_slug: PUBLIC_ADDR, unlisted_slug: way === 'link' ? LINK_ADDR : null, parked_unlisted_slug: null });
@@ -119,7 +119,7 @@ async function visit(address) {
   H.requests = [];
   render(<GalleryPage onNavigate={() => {}} routeSlug={address} />);
   await waitFor(() => expect(H.requests.map(([n]) => n)).toContain('get_gallery_dossier'));
-  await waitFor(() => expect(screen.queryByText('Opening settlement...')).toBeNull());
+  await waitFor(() => expect(screen.queryByText('Opening the settlement…')).toBeNull());
 }
 
 beforeEach(() => {

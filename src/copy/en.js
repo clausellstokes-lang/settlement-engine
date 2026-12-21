@@ -76,8 +76,8 @@ export const en = Object.freeze({
     // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two town forms); the
     // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
     ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser.',
-    note:       '{signin} to choose any size.',
-    noteSignin: 'Sign in',
+    note:       'To choose any size, {signin}.',
+    noteSignin: 'sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'Forge a settlement',
@@ -111,7 +111,7 @@ export const en = Object.freeze({
     // template carries a {signin} placeholder where that bold span renders.
     anonCap: {
       signin:    'Sign in (free)',
-      spent:     'That’s all for today.',
+      spent:     'You’ve forged today’s town.',
       // ⛔ THE SIZES ARE INTERPOLATED, NEVER TYPED (the owner, 2026-09-19). This twin
       // said "city and metropolis" and so did the sentence that renders (HomeHero) —
       // both owed the reader a THORPE as well, since the anonymous sizes are the three
@@ -382,8 +382,8 @@ export const en = Object.freeze({
   // that passes its own `sizes` still wins, because the gate's facts beat a default.
   refusals: {
     dailyCap: {
-      rubric: 'Free settlements',
-      body:   'That’s all for today. Sign in with a free account to keep forging and to reach {sizes}.',
+      rubric: 'Daily limit reached',
+      body:   'Sign in with a free account to keep forging and to reach {sizes}.',
     },
     // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
     // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
@@ -393,7 +393,7 @@ export const en = Object.freeze({
     // gate, which is the only place the tier is known, and derived in ONE home
     // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
     tier: {
-      rubric: 'A bigger settlement',
+      rubric: 'Size limit reached',
       body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
     },
     // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
@@ -403,14 +403,14 @@ export const en = Object.freeze({
     // its own sentence: what this size costs is an account, not an upgrade, and the
     // floor is named so the reader knows where the forge starts without one.
     tierTooSmall: {
-      rubric: 'A smaller settlement',
+      rubric: 'Size needs an account',
       body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
     },
     // The SAME "this account" defect as `tier` above, reached by the other door: this
     // is the sentence an anonymous visitor meets when a 'random' roll lands over the
     // ceiling, so it is cured in the same edit rather than left as the next lane's find.
     resolvedTier: {
-      rubric: 'A bigger settlement',
+      rubric: 'Size limit reached',
       body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
     },
     generationFailed: {
@@ -449,7 +449,7 @@ export const en = Object.freeze({
     // "Use my custom content" switch. lib/engineRefusal.js picks the KEYS in this order (neighbour,
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
-      rubric: 'Not available',
+      rubric: 'Not forged',
       body:   'A settlement cannot be forged {what}.',
       join:   ' and ',
       what: {
@@ -487,7 +487,7 @@ export const en = Object.freeze({
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
       rubric: 'Everything on random',
-      body:   'Without an account, every settlement is a town with every dial rolled. Sign in with a free account to name the settlement, set its dials and reach {sizes}.',
+      body:   'Without an account, every settlement is a town with every dial rolled. To name it, set its dials and reach {sizes}, sign in with a free account.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an
@@ -496,7 +496,7 @@ export const en = Object.freeze({
     // the same relational facts live on a phone rather than promising a map.
     realmNeedsTablet: {
       rubric: 'The Realm',
-      body:   'The realm map opens on a tablet or larger screen. Your world is saved and waiting, exactly here, when you next sit down at one.',
+      body:   'The realm map opens on a tablet or larger screen.',
     },
     // ⛔ THE NARRATIVE LAYER READS A TOWN, IT NEVER INVENTS ONE (REVIEW-P F4). The
     // landing's "Narrate" navigated to /create with nothing said and nothing forged.
@@ -973,7 +973,7 @@ export const en = Object.freeze({
     pageSubtitle: 'Settlements other DMs have shared. Click a tile to read its dossier.',
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
-    emptyTitle:   'No settlements yet.',
+    emptyTitle:   'No settlements shared yet.',
     emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match.',
     clearFilters: 'Clear filters',
@@ -993,9 +993,9 @@ export const en = Object.freeze({
   //    components/NotFoundPage.jsx: the title, the line, and its gold button's words for each of its doors. ──
   notFound: {
     title:     'Page not found',
-    body:      'The page you’re looking for can’t be found. Check the address and try again.',
-    toHome:    'Go to home',
-    toGallery: 'Browse the Gallery',
+    body:      'Check the address.',
+    toHome:    'Go to the home page',
+    toGallery: 'Go to the Gallery',
   },
 
   // ── Narrative drift modal — RETIRED. Its consumer (NarrativeDriftModal,
@@ -1084,7 +1084,7 @@ export const en = Object.freeze({
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'That dossier could not be loaded. Reload the page.',
-    generateFail: 'That settlement could not be forged. Try again.',
+    generateFail: 'Try again.',
     aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
@@ -1098,7 +1098,7 @@ export const en = Object.freeze({
     mapExport:         'The map could not be exported. Try again.',
     prefSave:          'That preference was not saved. Try again.',
     galleryCollection: 'This collection could not be shown.',
-    galleryDossier:    'This gallery dossier could not be shown.',
+    galleryDossier:    'This settlement could not be shown.',
     galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
@@ -1173,7 +1173,7 @@ export const en = Object.freeze({
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
-    civilityComment:     'That comment can’t be posted. Think this is wrong? Feedback & support.',
+    civilityComment:     'That comment can’t be posted. If this is wrong, write to Support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
@@ -1241,10 +1241,10 @@ export const en = Object.freeze({
   palette: {
     dialogLabel:  'Go to',
     inputLabel:   'Go to a page, a settlement or an NPC',
-    placeholder:  'Go to a page, a settlement or an NPC, e.g. Gallery',
+    placeholder:  'Search this site: Gallery',
     resultsLabel: 'Results',
-    pageHint:     'page',
-    goTo:         '{label} page, go to {label}',
+    pageHint:     'Page',
+    goTo:         'Go to {label}',
     emptyNoMatch: 'No page, settlement or NPC by that name.',
   },
 

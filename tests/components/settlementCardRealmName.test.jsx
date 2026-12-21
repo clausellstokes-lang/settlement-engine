@@ -56,7 +56,7 @@ describe('SettlementCard — the "name · world" line', () => {
     const { container } = render(
       <SettlementCard s={memberSave} {...baseProps} campaigns={campaigns} currentCampaignId="c-old" />,
     );
-    expect(worldLine(container)).toBe('· Instant Realm');
+    expect(worldLine(container)).toBe(', Instant Realm');
     expect(container.textContent.includes(TOKEN)).toBe(false);
   });
 
@@ -65,6 +65,6 @@ describe('SettlementCard — the "name · world" line', () => {
     const { container } = render(
       <SettlementCard s={memberSave} {...baseProps} campaigns={campaigns} currentCampaignId="c-typed" />,
     );
-    expect(worldLine(container)).toBe('· The Shattered Coast');
+    expect(worldLine(container)).toBe(', The Shattered Coast');
   });
 });

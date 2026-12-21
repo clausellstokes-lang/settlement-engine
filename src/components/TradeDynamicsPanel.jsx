@@ -242,7 +242,7 @@ function GoodsPanel({ query = '' } = {}) {
       {exportOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
-            ? <div className="cr-goods-none">No goods match "{search}"</div>
+            ? <div className="cr-goods-none">No goods match “{search}”</div>
             : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
           }
         </div>
@@ -252,7 +252,7 @@ function GoodsPanel({ query = '' } = {}) {
       {importOpen && (
         <div className="cr-goods-list">
           {sorted.length===0 && search
-            ? <div className="cr-goods-none">No goods match "{search}"</div>
+            ? <div className="cr-goods-none">No goods match “{search}”</div>
             : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
           }
         </div>
