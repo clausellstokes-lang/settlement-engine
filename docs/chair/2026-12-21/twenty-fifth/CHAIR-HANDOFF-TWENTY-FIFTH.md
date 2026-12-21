@@ -1686,3 +1686,41 @@ otherwise.
     across the site; the five long pages written whole; the parts behind closed doors in two groups, last asked and
     now under way. Each saves its files as it goes, so that a run cut off by the allowance is taken up from what is
     written.
+- **AB-13 EVERY SEAT ON THE NEWEST MODEL; MEND 1; WHAT THE READING RUNS FOUND SO FAR** (written 22:56 UTC on
+  2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-12. About 22:50 UTC: every seat still on the older model goes to the newest one,
+    now; and from the week's reset on, each kind of work goes to the model and the effort that does it best for its
+    cost. About 22:51 UTC: the effort for each model too. The table was told to the owner and stands in the chair's
+    own notes (no model's name goes into pushed text). Its first use after the reset is a trial on like pieces of
+    approved words: the cheaper for each finished piece keeps the work.
+  - 2. SEATS. CLOSED: CRIME 7 at `3f16fe14af6f5d3db8efe138b3b62aeba9ba46bc` (the line's cure is `56ee0a389b`; its
+    named run has the same red cases as its base, none re-aimed; for the owner to strike: the plain words also replace
+    the smuggling sentence). FIX 3 at `6d076e795d085918914e6cb7cec998418cddcd5f`. HANDING OVER to a successor on the
+    same lane, each told to push, bring STATE up to date and stop: FOLDS 1 to FOLDS 2, RUMOURS EDIT 1 to RUMOURS EDIT
+    2, FIX 3 to FIX 4, READER 2 and READER 3 to READER 4 (`seats/SEAT-FOLDS-2.txt`, `SEAT-RUMOURS-EDIT-2.txt`,
+    `SEAT-FIX-4.txt`, `SEAT-READER-4.txt`). GOING ON: LIFT 3, NAMES WIRE 3, MEND 1, READER 1.
+  - 3. MEND 1 (`seats/SEAT-MEND-1.txt`, `lane/mend-2026-12-21`): what the site says it does and does not do, as the
+    reading runs find it. (A) any saved settlement can be listed in the Gallery (every save is a draft since the
+    Canonize line was hidden, and the server refused drafts): migration 229; (B) the Summary on the Gallery's card,
+    which was drawn by nobody; (C) to (E) three small ones; (F1) to (F8), added at 22:54 UTC by message: the Support
+    page signed out draws no form (the server takes a message only from an account); an escape printed letter for
+    letter; the Library's search finds a size by its printed name; one date form; one "Exports" list, holding only
+    what the theme allows; "Place in region" speaks only of what it does; a campaign folder's links and "Import notes"
+    stand behind the Realm's closed door, and nothing of theirs is deleted. (A), (B) and (F1) are HELD for a second
+    reader.
+  - 4. LIFT 3: the last cure (H1) is built at `5cd76a6c8af7f490a6562f344466074ec7aba03e`, HELD READER 4; two more
+    units of the same kind (H2, H3) are ordered.
+  - 5. MIGRATIONS, none applied: 226 and 227 on the limits lane, 228 on the renaming chain, 229 on the mend lane, 230
+    and 231 on the First Hundred's and the makers' lanes, 232 on the fixing lane (the register's classes made true).
+    The next free number is 233.
+  - 6. NAMED CHANGES (the owner's signing of 19:28:49 UTC on 2026-12-20): NAMES WIRE 3 re-aims the Arabic nickname
+    count and the father's share to the grown pools, one commit, a consequence of the order for four times the names;
+    and the high's great kindred, the Celtic and the craft kindred and the noble's own house are drawn by their form
+    first, then by a name that can bear it. Its consequence, told: no noble is Welsh-named any more (one in twenty
+    was). MEND 1 re-aims one case of `logMask.pglite.test.js` to the last body before 229. FIX 4 lowers the register's
+    pinned set with 232.
+  - 7. FOR THE JOIN, beside AB-11 point 8: the home page's sample settlement (and About's) is made again once the
+    names are in, since the button forges what the sample shows; the eight figures the register guard unmasked are
+    measured once, on the merged copy.
+  - 8. THE READING RUNS stand in files of the chair's (every row with its page, its old and new words and its reason).
+    Rulings made on them so far bind every later writer. No row is built before the owner has had the sheet to strike.
