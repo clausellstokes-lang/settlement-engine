@@ -13,12 +13,10 @@ message alone.
 - UNIT (ii): not begun; taken from this seat by the second chair at 06:02 UTC.
 
 ## RED AND WHY
-- tests/security/closeHead214.pglite.test.js, two cases (server == client): its expected is the page's veil before the
-  page's printed figures, so it reds on the two born figures cures (1) and (3) take out. Green on the base. A STOP sent
-  to the second chair at 06:02 UTC on 2026-12-21; not re-aimed; UNIT (i) DOES NOT JOIN until it is ruled.
+- none of mine.
 
 ## RUN BY NAME (with 226)
-- the four new cases: green. 99 related standing files under tests/security: green but the file above, two reds
+- the four new cases: green. 99 related standing files under tests/security: green with the re-aim below, but two reds
   known before this lane (a hidden house's income figure; the census's pinned total), and one file that did not
   report (a worker exited; not yet named or run again).
 - not run: the old measure over the 36 towns under every eye, after the cure.
@@ -35,14 +33,17 @@ message alone.
 - a share figure the page takes again over its printed rows is not taken again on the hosted side.
 
 ## FOR STRIKING
-- tests/security/functionGrantClasses.js (a register, not a case): three rows added, NOBODY, for the three new
+- tests/security/functionGrantClasses.js (a register, not a case; in e2cbce6c5 with 226, pushed before the ruling
+  that asked a commit of its own): three rows added, NOBODY, for the three new
   helper signatures of 226; old: no row; new: a row each. A new function with no row reds the grants census.
 
 ## SIGNED BY THE SEAT
 - none.
 
 ## TESTS RE-AIMED
-- none.
+- tests/security/closeHead214.pglite.test.js (1894d3788, that file alone; the first chair's ruling (a)): the helper
+  pageHolds; old: the page's veil before its printed figures; new: the same less a power row's raw figure and an
+  income row's weight; cause: 226 no longer serves them.
 
 ## CHOICES NOT BUILT
 - one cut placed inside the sanitizer's root instead: it would reach the import read and could not see the veil's work.
@@ -50,7 +51,9 @@ message alone.
 ## RESUME PLAN
 1. Read the seating message (ask the second chair for it and for the particulars of unit (i), sent by message alone).
 2. Read COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; this STATE.
-3. Unit (i) stands in one commit on this lane, with one standing case red (RED AND WHY): await the second chair's ruling.
+3. FIRST, by label only: a person's card closed by its address: twin and chain serve alike (client twin only, red
+   first, a new case file). Unit (i) stands whole on this lane; the first chair reads it and seats a second reader.
+   The ties eye leaves a person's standing on the card's floor, as designed.
 4. If a reader finds a town where the served record still holds more than the page keeps: the method is the old
    measure's (lane/limits-2026-12-21 STATE); rebuild it git-excluded under tests/security, delete it before each push.
 5. NOT BUILT, the chain's second file, by label only: label 11 (THE POWERS' WANTS); the chain's half of (ix) and of
