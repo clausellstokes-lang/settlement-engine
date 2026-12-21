@@ -2,7 +2,7 @@
 
 Lane: lane/long-pages-2026-12-21. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
 Seat: LONG PAGES 1. Order: build every row of SHEET.md, in its order, a commit a row; HELD rows alone, "HELD" in the title.
-Updated: 2026-12-21 13:40 UTC.
+Updated: 2026-12-21 14:05 UTC.
 
 ## BUILT, by sha
 - 29e2fbe9 SHEET.md and this STATE.
@@ -15,6 +15,11 @@ Updated: 2026-12-21 13:40 UTC.
 - 4351205d A4.
 - 06c8169f A5 HELD (its "Support" half was already on the base).
 - A6: no commit; the sheet changes nothing now.
+- G1: NOT BUILT, waiting on the chair (see RED AND WHY); its change is G1-HELD.patch here.
+- c3f1db9b G2 HELD.
+- 6c240846 G3.
+- 3c2b13f2 G4 HELD.
+- d4aaa13e G5 HELD.
 
 ## RED ON THE BASE (before any change; 76 named files, 13 red)
 - tests/build/vendorPdfLazy.test.js (2 cases)
@@ -34,7 +39,7 @@ Updated: 2026-12-21 13:40 UTC.
 - tests/components/phoneChromeFloor.census.test.js (2), measured at A5 with About at the base
 
 ## RED AND WHY
-- none yet
+- G1 (asked of the chair 13:52 UTC): cutting the part greens tests/lint/guideControls.guard.test.js and reds 5 cases whose subject is the part: tests/components/handbookClaimsParity.test.js (the roster names Allied..Hostile; three anchors "A link adds each settlement to the other") and tests/ui/howToUseLivingWorld.test.jsx:114-115. The roster stands nowhere else in src. Proposed: the roster case turns to the Guide naming none of the seven; the four anchors and the toContain move to "Forced institutions stay, and excluded ones stay out, when the settlement is forged again." 
 
 ## NOT FOUND
 - none yet
@@ -52,6 +57,8 @@ Updated: 2026-12-21 13:40 UTC.
 - tests/lint/oneSpelling.register.json; the sampleSettlements 'harbor' row; removed (cured, shrink-only); H3
 - tests/lint/presumedThings.widened.register.json (1 'smith' row); "Homebrew rarely..." hash 6f4d7bb002f9c2c0; "Every settlement you forge is yours..." hash bbfe309e721f8490; A1
 - tests/ui/aboutManifesto.test.jsx, tests/copy/wordsBuildC.pins.test.js (PLAIN-REST-1 3595); "You can remove it at any time."; "You can remove it."; A3
+- tests/components/aboutCurrent.test.jsx; anchor '<Q>Edit Names</Q>'; '<Q>Export PDF</Q>'; G2
+- tests/components/doorsGuideHowToUse.test.jsx (2); anchor 'Edit Names'; 'Export a campaign as one PDF from its folder'; G2
 - tests/ui/aboutManifesto.test.jsx, tests/copy/wordsBuildC.pins.test.js (PLAIN-REST-1 3596); "The Surveyor answers..."; "The Surveyor is the AI you ask about a settlement. It answers..."; A4
 
 ## CHOICES NOT BUILT
