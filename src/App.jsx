@@ -47,7 +47,7 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import IconButton, { IconBlotContext } from './components/primitives/IconButton.jsx';
+import { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
 import { AppViews, Loading } from './AppViews.jsx';
@@ -58,7 +58,7 @@ const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
 import StaleDeployNotice from './components/StaleDeployNotice.jsx';
-import SiteNotices from './components/SiteNotices.jsx';
+import SiteNotices, { NoticeIconButton } from './components/SiteNotices.jsx';
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
@@ -799,7 +799,7 @@ export default function App() {
               }}>
                 <span>{checkoutToast.text}</span>
                 {checkoutToast.persistent && (
-                  <IconButton
+                  <NoticeIconButton
                     Icon={X}
                     label="Dismiss"
                     tone="ghost"

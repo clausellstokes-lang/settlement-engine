@@ -14,6 +14,7 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { CARD, SP } from './theme.js';
+import IconButton from './primitives/IconButton.jsx';
 
 /** The place the page on screen names, or null: { node, light }. */
 let head = null;
@@ -24,6 +25,16 @@ const setHead = (next) => { head = next; readers.forEach((f) => f()); };
 const Light = createContext(false);
 /** Whether the notices stand on a dark ground (the landing's hero): a notice hands its controls the light ink there. */
 export const useNoticeLight = () => useContext(Light);
+
+/**
+ * A notice's icon control (POP-UPS 10, (f3)): on a dark head (the landing's hero) it takes the inverse (light) tone, as
+ * the sync notice's control does; elsewhere the tone it is given.
+ * @param {{ tone?: string } & Record<string, any>} props the IconButton's own props
+ */
+export function NoticeIconButton({ tone, ...rest }) {
+  const light = useNoticeLight();
+  return <IconButton tone={light ? 'inverse' : tone} {...rest} />;
+}
 
 /**
  * A page's own place for the site's notices, at the head of its paper. It draws nothing of its own.
