@@ -6,7 +6,8 @@
 - THE SECURITY MEASURE of (e): served.mjs and the table below (the commit after bd828af3). No src changed.
 
 - UNIT 3 (CRIME 2), THE SECOND MEASURE (R1, R2): measure.mjs mode `second`, MEASURE.md section "THE SECOND MEASURE". No src changed. Headline sent to the chair.
-- THE SECOND MEASURE'S FIGURES: K 6.11; no town reads 100 (most 89.3; the besieged city 87.9); with no criminal house crime reads 2 / 10.6 / 27.5-most by S 0 / 0.25 / 0.55 middles 2 / 10.6 / 23.3; the safety word moves in 386 / 350 / 112 of 1,818.
+- THE SECOND MEASURE'S FIGURES: K 6.11; no town reads 100 (most 89.3; the besieged city 87.9). At S 0 / 0.25 / 0.55: crime with no criminal house, middle 2 / 10.6 / 23.3; the safety word moves in 386 / 350 / 112 of 1,818. Pushed at 3a6594e2.
+- UNIT 4 (CRIME 2), THE ROAD, THE BRAKES AND THE READING AS PURE RULES: src/generators/economy/criminalPower.js (crimePointsBoughtOf, watchLeavesOf, faithLeavesOf, crimeReadingOf with R1 and R2, orderAfterCrimeOf), with tests/generators/criminalPower.test.js (12 cases; red on the base for want of the module, green after). Every number is handed in; the file holds none. READ BY NOTHING YET: no figure and no page moves.
 
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
@@ -38,6 +39,8 @@
 - Crime against order: 0.4 x crime points taken; new: order x (1 - 0.4 x crime / 100).
 
 - R2 in the prototype (a gap closed with the smallest thing): where no criminal house works, the reading is the GREATER of the curve and S x dial x watch x faith (a town with stopped houses may still hold capture by a lawful line).
+
+- R3's ONE FILE OF NAMED CONSTANTS IS NOT YET WRITTEN, AND WHY: tests/lint/tuningRegister.walker.test.js reds a new `*_TUNING` table by id until it is registered by the refreeze ritual (rows land draft; signing is the owner's), and holds a new file's bare decimals at nought. PROPOSED SMALLEST ANSWER: src/data/criminalPowerTuning.js :: CRIMINAL_POWER_TUNING (the twelve numbers of the test's T), registered as a draft table by the ritual in a commit of its own; until then the rules of criminalPower.js take the numbers as given and the test and measure.mjs hold them.
 
 ## SECURITY CLASS (the design's (e)): WHAT IS SERVED TODAY, MEASURED (served.mjs; 120 towns, 15 born with a criminal line)
 | eye | criminal line | shadow figure | rung | lawful shares sum to 100 |
@@ -71,6 +74,6 @@
 2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (two minutes), then `second <file>` (it re-writes only the section THE SECOND MEASURE). Do NOT run `report`: it re-writes the whole of MEASURE.md.
 3. DONE: the security measure of (e), above. Remade by: node docs/chair/2026-12-21/twenty-fifth/crime/served.mjs 40.
 4. NEXT (nothing of the build is begun by CRIME 2 yet), step (ii): the opening and the take. safetyProfile.js near 690 (the base read before the crisis multiplier), economicState.js 339 to 365 and incomeShares.js (the criminal row from the take, not held at the shadow figure); the take never above the opening; a stopped criminal house earns nothing. Red first; run the named tests of each touched file on the base first and list the reds here.
-5. FIRST in the build, per R3: one file of named constants (K, S 0.25, ceiling 20 and step 5, watch 0.12 / 170, broken chain 0.5, faith 0.72 / 290, the cut of order 0.4, floor 2, dial 1), each marked the owner's to strike. Step (iii): the road, the dial in one named constant at 1, marked the owner's to strike; (iv) the brakes as multipliers and defenseGenerator.js near 418; (v) one crisis table; (vi) the rungs; (vii) an old town at its first edit (backsFeed.js is the precedent).
+5. FIRST in the build, per R3: the one file of named constants (K 6.11, S 0.25, ceiling 20 and step 5, watch 0.12 / 170, broken chain 0.5, faith 0.72 / 290, the cut of order 0.4, floor 2, dial 1), each marked the owner's to strike; see FOR STRIKING for the tuning walker's ritual it needs. The pure rules that read them are BUILT (criminalPower.js; exponentials by the kernel's detExp, the lint's rule). Step (iii): the road, the dial in one named constant at 1, marked the owner's to strike; (iv) the brakes as multipliers and defenseGenerator.js near 418; (v) one crisis table; (vi) the rungs; (vii) an old town at its first edit (backsFeed.js is the precedent).
 6. THE KNOT OF (iii) and (iv): getInstFlags (priorityHelpers.js) knows only the config and the roster, and crime's new strength needs the made record (income, backing, the order score). Proposed smallest answer: a new reader of the settled record gives crime's strength; the making lays it in one fixed order (order before crime, crime, order after crime, the safety ratio, the rungs) in the pass that already lays the income shares last (weightPass.js).
 7. Each step pushed alone by git push origin HEAD:refs/heads/lane/crime-2026-12-21, one line to the chair a push. No pull request.

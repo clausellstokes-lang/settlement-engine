@@ -1,0 +1,81 @@
+/**
+ * generators/economy/criminalPower.js: THE ROAD, THE BRAKES AND THE READING, AS PURE RULES (CRIME 2; the design the
+ * owner approved, the chair's record AB-5 point 4, as the chair's rulings R1 and R2 change it; the owner's words of
+ * 2026-12-21, 07:02 UTC: "Rather than subtract make it a multiplier by percentages of what crime power remains.").
+ * READ BY NOTHING YET.
+ *
+ * The fixed order: the capture (`criminalCapture.js`) buys points on the road; the watch and the faith each leave a
+ * share of them; what remains is read on the nought to 100 scale; that reading cuts order by a share.
+ *
+ * EVERY NUMBER IS HANDED IN (`t`), each the owner's to strike; this file holds none. They will stand in one file of
+ * named constants (the chair's ruling R3).
+ *
+ * Pure: no draw, no store, no write.
+ */
+import { detExp } from '../../kernel/detMath.js';
+
+/**
+ * @typedef {{ dial: number, ceilBase: number, ceilStep: number, watchFloor: number, watchSpan: number, brokenChain: number,
+ *   faithFloor: number, faithSpan: number, K: number, S: number, orderCut: number, floor: number }} CriminalPowerNumbers
+ */
+
+/**
+ * THE ROAD: the points of the hundred the capture buys. Par or less at the first point and less at each point after;
+ * never above the ceiling; wealth (the prosperity rung) raises the ceiling only.
+ * @param {number} capture points of the town's income the criminal power commands
+ * @param {number} rank the prosperity rung, nought upward
+ * @param {CriminalPowerNumbers} t
+ */
+export function crimePointsBoughtOf(capture, rank, t) {
+  const ceiling = t.ceilBase + t.ceilStep * Math.max(0, Number(rank) || 0);
+  const money = Math.max(0, Number(capture) || 0);
+  return ceiling * (1 - detExp((-t.dial * money) / ceiling));
+}
+
+/**
+ * THE WATCH'S BRAKE: the share of crime the watch leaves, read on the order score before crime. Never above the whole
+ * (the watch never lifts crime), never below its floor. The part of the guard that backs the criminal power does not
+ * cut; a broken chain of the watch halves the cut.
+ * @param {number} order the order score before crime
+ * @param {CriminalPowerNumbers} t
+ * @param {{ corrupt?: number, chainBroken?: boolean }} [at]
+ */
+export function watchLeavesOf(order, t, at = {}) {
+  const honest = 1 - Math.min(1, Math.max(0, Number(at.corrupt) || 0));
+  let leaves = Math.min(1, Math.max(t.watchFloor, 1 - (Math.max(0, Number(order) || 0) * honest) / t.watchSpan));
+  if (at.chainBroken) leaves = 1 - (1 - leaves) * t.brokenChain;
+  return leaves;
+}
+
+/**
+ * THE FAITH'S BRAKE: the share of crime the faith leaves, between its floor and the whole, never more.
+ * @param {number} religion the maker's religion dial
+ * @param {CriminalPowerNumbers} t
+ */
+export function faithLeavesOf(religion, t) {
+  return Math.min(1, Math.max(t.faithFloor, 1 - ((Number(religion) || 0) - 50) / t.faithSpan));
+}
+
+/**
+ * THE READING (nought to 100) defence and the safety word hold. No hard top: a curve that nears 100. Where no criminal
+ * house works, the maker's crime dial keeps its force: the greater of the curve and S times the dial through the
+ * brakes. Never below the floor.
+ * @param {{ points: number, working: boolean, dial: number, watch: number, faith: number }} town `points`: what remains
+ *   after the brakes; `working`: a criminal house works; `dial`: the maker's crime dial; `watch`, `faith`: what each leaves
+ * @param {CriminalPowerNumbers} t
+ */
+export function crimeReadingOf(town, t) {
+  let reading = 100 * (1 - detExp(-Math.max(0, Number(town.points) || 0) / t.K));
+  if (!town.working) reading = Math.max(reading, t.S * (Number(town.dial) || 0) * town.watch * town.faith);
+  return Math.max(t.floor, reading);
+}
+
+/**
+ * CRIME AGAINST ORDER: what remains of crime cuts order by a share; no points are taken.
+ * @param {number} order the order score before crime
+ * @param {number} crime the reading, nought to 100
+ * @param {CriminalPowerNumbers} t
+ */
+export function orderAfterCrimeOf(order, crime, t) {
+  return order * (1 - (t.orderCut * crime) / 100);
+}
