@@ -7,7 +7,7 @@
 | CELTIC_CRAFT_KINDREDS | 5 | 20 | 20 | yes |
 | CELTIC_BRITTONIC.givens | 7 | 28 | 28 | yes |
 | CELTIC_GREAT_KINDREDS | 8 | 32 | 32 | yes |
-| CELTIC_EPITHETS | 12 | 48 | 32 | no, not whole, paused for the place halves: stopped at the bynames the sources opened gloss; see below |
+| CELTIC_EPITHETS | 12 | 48 | 30 counted (+2 FOR RULING: the Lame, the Blind) | no, not whole, paused for the place halves: stopped at the bynames the sources opened gloss; see below |
 | CELTIC_KINDREDS | 15 | 60 | 42 | no, not whole, paused for the place halves: stopped at the surnames a search showed as Gaelic septs; see below |
 
 Source keys used in the tables (full entries under "Sources opened"):
@@ -130,9 +130,9 @@ Each row prints the English; the native form is the attested byname.
 | the Big | Irish Mor; Welsh Mawr | Mor / Mawr | byname | SG; J13 |
 | the Black | Irish Dubh; Welsh Du | Dubh / Du | byname | KMO; SG; J13 |
 | the One-eyed | Irish Caoch (Old Irish Caech) | Caoch | byname | KMO; Ulster University paper on Old Irish name elements |
-| the Lame | Irish Bacach | Bacach | byname | KMO (one source) |
+| the Lame (FOR RULING, not counted) | Irish Bacach | Bacach | byname | KMO (one source) |
 | the Rough | Irish Garbh | Garbh | byname | KMO (one source) |
-| the Blind | Irish Dall | Dall | byname | KMO (one source) |
+| the Blind (FOR RULING, not counted) | Irish Dall | Dall | byname | KMO (one source) |
 | the Freckled | Irish Ballach | Ballach | byname | KMO (one source) |
 | the Scarred | Irish Crosach | Crosach | byname | KMO (one source) |
 | the Brindled | Irish Riabhach | Riabhach | byname | KMO, citing Woulfe (one source) |
@@ -190,9 +190,9 @@ namingData key `celtic`. Today: settlementPrefixes 30 (Dun, Caer, Llan, Aber, Ar
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
 | settlementPrefixes | 30 | 120 | 120 | yes |
-| settlementSuffixes | 30 | 120 | 108 | no: stopped at the Irish elements the glossary shows in second place in two real names, not already a first half |
+| settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, counting only the Celtic halves (78 Irish, 42 Welsh); today's 30 English and Norse are not counted |
 
-Every element is spelt as the source's Irish headword with the accents dropped; the evidence names are the source's own Irish forms, accents dropped. Source key LOG = Placenames Database of Ireland (Fiontar and the Placenames Branch), glossary, consulted 2026. WT = Wikipedia contributors, Welsh toponymy, 2026 (one source; no Welsh place-name dictionary opened).
+Every element is spelt as the source's Irish headword with the accents dropped; the evidence names are the source's own Irish forms, accents dropped. Source key LOG = Placenames Database of Ireland (Fiontar and the Placenames Branch), glossary, consulted 2026. WG = Owen, Jones and Prys (Bangor University) with the Ordnance Survey, Glossary of Welsh place-name elements, as reproduced by the Royal Commission on the Ancient and Historical Monuments of Wales, consulted 2026. WT = Wikipedia contributors, Welsh toponymy, 2026 (one source; no Welsh place-name dictionary opened).
 
 ### First halves (new 90)
 
@@ -289,7 +289,7 @@ Every element is spelt as the source's Irish headword with the accents dropped; 
 | Ynys | Welsh | Ynys | first (island, river-meadow) | Ynys Mon; Ynys Enlli | WT |
 | Pont | Welsh | Pont | first (bridge) | Y Bont-faen; Pen-y-bont | WT |
 
-### Second halves (new 78)
+### Second halves (new 120)
 
 | half | language | plain-letter spelling | first or second (meaning) | two real place names bearing it | source |
 |---|---|---|---|---|---|
@@ -371,6 +371,48 @@ Every element is spelt as the source's Irish headword with the accents dropped; 
 | Lorgain | Irish | Lorgain | second (long low ridge) | Baile na Lorgan; An Lorga | LOG |
 | Scairt | Irish | Scairt | second (thicket) | Tigh na Scairte; Scairt na gClamhran | LOG |
 | Tonn | Irish | Tonn | second (bog, swamp) | Seantonnach; An Tonnaigh Dhubh | LOG |
+| Bach | Welsh | Bach | second (small) | Dre-fach; Cwm-bach Llechryd | WG |
+| Bychan | Welsh | Bychan | second (small, little) | Morfa Bychan; Llanfairfechan | WG |
+| Bras | Welsh | Bras | second (big, rich) | Bryn-bras; Maen Bras | WG |
+| Brith | Welsh | Brith | second (speckled) | Brithdir; Pontllan-fraith | WG |
+| Bedw | Welsh | Bedw | second (birch) | Craigyfedwen; Berthyfedwen | WG |
+| Blaidd | Welsh | Blaidd | second (wolf) | Cae'r-blaidd; Castell-y-blaidd | WG |
+| Bwlch | Welsh | Bwlch | second (gap, pass) | Tan-y-bwlch; Bwlch-y-groes | WG |
+| Cain | Welsh | Cain | second (fair) | Cilcain; Pistyll Cain | WG |
+| Cadarn | Welsh | Cadarn | second (strong) | Crucadarn; Twyn Cerrig-cadarn | WG |
+| Caled | Welsh | Caled | second (hard) | Sarn-y-bryn-caled; Cae Caled | WG |
+| Cam | Welsh | Cam | second (crooked) | Pengam; Camros | WG |
+| Canol | Welsh | Canol | second (middle) | Y Felin Ganol; Tircanol | WG |
+| Celyn | Welsh | Celyn | second (holly) | Llwyncelyn; Trecelyn | WG |
+| Coch | Welsh | Coch | second (red) | Penrhyn-coch; Bryn-coch | WG |
+| Cul | Welsh | Cul | second (narrow) | Cefn Cul; Esgair Gul | WG |
+| Clyd | Welsh | Clyd | second (sheltered) | Cwm-clyd; Lletty-clyd | WG |
+| Gwyn | Welsh | Gwyn | second (white) | Gaerwen; Bron-gwyn | WG |
+| Glas | Welsh | Glas | second (green, blue) | Bryn Glas; Glasallt-fawr | WG |
+| Garw | Welsh | Garw | second (rugged) | Blaengarw; Bryn Garw | WG |
+| Golau | Welsh | Golau | second (bright) | Alltgolau; Wernolau | WG |
+| Gwyrdd | Welsh | Gwyrdd | second (green) | Dolaugwyrddon; Dolwerdd | WG |
+| Gwern | Welsh | Gwern | second (alders, swamp) | Cilgwern; Pengwern | WG |
+| Gwynt | Welsh | Gwynt | second (wind) | Tre-gwynt; Moel y Gwynt | WG |
+| Grug | Welsh | Grug | second (heather) | Cefn-y-grug; Grugfryn | WG |
+| Gwair | Welsh | Gwair | second (hay) | Llwyngwair; Pant-y-gwair | WG |
+| Gof | Welsh | Gof | second (smith) | Bron-y-gof; Rhyd-y-gof-isaf | WG |
+| Mawr | Welsh | Mawr | second (big, great) | Llanbadarn Fawr; Waunfawr | WG |
+| Main | Welsh | Main | second (thin, narrow) | Gell-fain; Bylchau Rhos-fain | WG |
+| Melyn | Welsh | Melyn | second (yellow) | Trefelen; Melynllyn | WG |
+| Moel | Welsh | Moel | second (bare) | Nant-y-moel; Moelfre | WG |
+| Maen | Welsh | Maen | second (stone) | Rhyd-y-main; Pont-faen | WG |
+| March | Welsh | March | second (horse) | Rhos-meirch; Gelli-farch | WG |
+| Moch | Welsh | Moch | second (pig) | Mochdre; Crug-moch | WG |
+| Mynydd | Welsh | Mynydd | second (mountain) | Penmynydd; Gwernymynydd | WG |
+| Mynach | Welsh | Mynach | second (monk) | Ystradmynach; Capel Coed-y-mynach | WG |
+| Medd | Welsh | Medd | second (mead) | Nant-y-medd; Llanerchymedd | WG |
+| Mawn | Welsh | Mawn | second (peat) | Rhos-y-mawn; Waun Mawn | WG |
+| Coed | Welsh | Coed | second (wood) | Melin-coed; Byrgoed | WG |
+| Croes | Welsh | Croes | second (cross) | Pen-y-groes; Ty-croes | WG |
+| Celli | Welsh | Celli | second (grove) | Pencelli; Y Gelli Gandryll | WG |
+| Bre | Welsh | Bre | second (hill) | Pen-bre; Moelfre | WG |
+| Cors | Welsh | Cors | second (bog) | Llan-gors; Y Gors-las | WG |
 
 Held out (place halves): Coill, Coillin, Cillin (too near Kil); Doirin (Doire); Raithin (Rath); Goirtin (Gort); Rinn, Ros, Inis, Gleann, Droim, Binn, Srath, Teach, Maigh, Loch, Cnoc, Baile (already first halves in an anglicized or Irish form); Fionn as a second half (already a first half); Caoin, Cnocan, Glas (the glossary shows fewer than two bearing names); Welsh bryn, coed, rhyd, craig, rhos, din, croes, cil (one example name only in the source opened); Breatnach (a surname, not a place element); poiteal (borrowed from English).
 
@@ -378,7 +420,7 @@ Held out (place halves): Coill, Coillin, Cillin (too near Kil); Doirin (Doire); 
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
-| femaleNames | 80 | 320 | 268 | no: 107 Irish, 68 Welsh, 13 Breton and Cornish; stopped where the dictionaries opened ran out of women's names that are not variants of a name already in the list, word-names, saints', goddesses' or Arthurian names; O Corrain and Maguire 1990 and Morgan and Morgan 1985 could not be opened this session |
+| femaleNames | 80 | 320 | 279 | no: 118 Irish, 68 Welsh, 13 Breton and Cornish; stopped where the dictionaries opened ran out of women's names that are not variants of a name already in the list, word-names, saints', goddesses' or Arthurian names; O Corrain and Maguire 1990 and Morgan and Morgan 1985 could not be opened this session |
 
 Today (80): the namingData list as it stands (Aisling, Brigid, Ciara, Deirdre, Eileen and the rest); not repeated here. Names already in it in another spelling (Aoife and Aife, Brigid and Brigit, Ide and Ite, Sadhbh and Sadb, Bebinn, Etain, Eithne, Muirenn, Gobnat, Deirbhile and Derbiled, Aifric and Affraic) are not added again.
 
@@ -493,6 +535,17 @@ Today (80): the namingData list as it stands (Aisling, Brigid, Ciara, Deirdre, E
 | Poilin | Irish | Poilin | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
 | Rionann | Irish | Rionann | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
 | Stiofainin | Irish | Stiofainin | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Cacht | Irish | Cacht | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Cobhlaith | Irish | Cobhlaith | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Dubhchobhlaigh | Irish | Dubhchobhlaigh | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Forbflaith | Irish | Forbflaith | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Traoine | Irish | Traoine | woman | Wikipedia contributors, List of Irish-language given names, 2026; Woulfe, Irish Names for Children, 1923 |
+| Aignes | Irish | Aignes | woman | Wikipedia contributors, List of Irish-language given names, 2026; Woulfe, Irish Names for Children, 1923 (Aigneis) |
+| Riobhca | Irish | Riobhca | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Rut | Irish | Rut | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Naoimi | Irish | Naoimi | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Seacailin | Irish | Seacailin | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
+| Muinice | Irish | Muinice | woman | Wikipedia contributors, List of Irish-language given names, 2026 (one source) |
 
 ### Welsh
 
@@ -599,6 +652,7 @@ Held out (women): Fionnabhair (a woman of the tales), Bridin, Eimhear, Fionnuir,
 
 - Placenames Database of Ireland (Fiontar and the Placenames Branch), glossary, consulted 2026 (opened). [LOG]
 - Wikipedia contributors, Welsh toponymy, 2026 (opened). [WT]
+- Owen, Jones and Prys (Bangor University) with the Ordnance Survey, Glossary of Welsh place-name elements, as reproduced by the Royal Commission on the Ancient and Historical Monuments of Wales, consulted 2026 (opened, sections B, C, G, M). [WG]
 
 Opened (fetched) this session:
 - Heather Rose Jones (Tangwystyl verch Morgant Glasvryn), A Simple Guide to Constructing 13th Century Welsh Names (year not shown on the page), SCA College of Arms name articles. [J13]

@@ -7,8 +7,8 @@
 | SLAVIC_SEAT_PREFIXES | 15 | 60 | 17 | not whole, paused for the place halves |
 | SLAVIC_FOUNDER_HOUSES | 20 | 80 | 39 | not whole, paused for the place halves |
 | SLAVIC_NICKNAMES | 22 | 88 | 44 | not whole, paused for the place halves |
-| settlementPrefixes (place first halves) | 30 | 120 | 41 | not whole, short by 79 |
-| settlementSuffixes (place second halves) | 30 | 120 | 46 | not whole, short by 74 |
+| settlementPrefixes (place first halves) | 30 | 120 | 44 | not whole, short by 76 |
+| settlementSuffixes (place second halves) | 30 | 120 | 48 | not whole, short by 72 |
 | femaleNames (women's names) | 89 | 356 | 116 | not whole, short by 240 |
 
 The chair changed the order mid-sitting (place halves first), so the four short name pools are paused, not exhausted; none is filled. For the nickname and founder pools the next sitting has the material in hand: Wickenden's Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (both opened this session) list well over sixty dated period bynames of the nickname kind (Galkin, Grachev, Voronin, Skvortsov, Chizhov, Barsukov, Okunev and more) not yet entered here; they alone would carry SLAVIC_NICKNAMES to 88.
@@ -141,8 +141,11 @@ Every new half below is an element of real Rus' town names in Old Russian, each 
 | Gorod | Old Russian (gorod, fort, town) | Gorod | first | Gorodets Meshcherskii (before 1425); Gorodok Volynskii (1213) | Goldschmidt 1996 (one source) |
 | Verkh | Old Russian (verkh, upper reach) | Verkh | first | Verkhotur (before 1598); Verkhovsk (12th c.) | Goldschmidt 1996 (one source) |
 | Za | Old Russian (za, beyond) | Za | first | Zarechesk (1106); Zaporozhe (before 1609) | Goldschmidt 1996 (one source) |
+| Gornja | Croatian (gornji, upper) | Gornja | first | Gornja Stubica; Gornji Kuti | Dudukovic, study of Croatian settlement names with donji and gornji (Hrcak journal portal; shown in search, year not seen) (one source) |
+| Donja | Croatian (donji, lower) | Donja | first | Donja Stubica; Donje Petrcane | Dudukovic, study of Croatian settlement names with donji and gornji (Hrcak journal portal; shown in search, year not seen) (one source) |
+| Brod | Croatian (brod, ford) | Brod | first | Brod Moravice; Brod na Kupi | Croatian official naming guidance for settlements, shown in search (one source) |
 
-First halves reached: 30 + 11 = 41 of 120.
+First halves reached: 30 + 14 = 44 of 120 (the last three South Slavic, Croatian).
 
 ### Second halves
 
@@ -164,10 +167,12 @@ First halves reached: 30 + 11 = 41 of 120.
 | insk | Old Russian (-in- + -sk) | insk | second | Nerinsk (1147); Murovinsk (12th c.) | Goldschmidt 1996 (one source) |
 | elsk | Old Russian (-el- + -sk) | elsk | second | Kozelsk (1154); Sinelsk (12th c.) | Goldschmidt 1996 (one source) |
 | eisk | Old Russian (-ei- + -sk) | eisk | second | Serpeisk (before 1462); Suteisk (1097) | Goldschmidt 1996 (one source) |
+| brod | Serbo-Croatian (brod, ford) | brod | second | Slavonski Brod; Bosanski Brod (now Brod) | Brod, Bosnia and Herzegovina, encyclopaedia entry shown in search; Croatian official naming guidance, shown in search |
+| ica | Serbo-Croatian (-ica place suffix) | ica | second | Gornja Stubica; Donja Stubica | Serbian article on the suffixes -ina and -ica in geographical terminology (CEEOL, shown in search, "-ica somewhat more common in toponymy"); Dudukovic, study of Croatian settlement names with donji and gornji (Hrcak journal portal; shown in search, year not seen) |
 
-Second halves reached: 30 + 16 = 46 of 120 (counting today's 30 entries as listed, repeats included).
+Second halves reached: 30 + 18 = 48 of 120 (counting today's 30 entries as listed, repeats included).
 
-Stopped at 41 first halves and 46 second halves: these are all the elements in the one period city list (Goldschmidt 1996) that are borne by two distinct towns and do not repeat today's halves. Searches this sitting for a second study (Smilauer, Prirucka slovanske toponomastiky, 1970; Pospelov, Geograficheskie nazvaniya mira, 2001; South Slavic toponymy handbooks) found the titles only, never the element lists, so no half rests on them. Rospond's Slownik etymologiczny miast i gmin PRL (1984) is Polish, West Slavic, and the pool file keeps the West Slavs out of this row; the chair may rule whether the namingData list (which already mixes East and South Slavic halves) takes West Slavic elements. The women's list follows below. A second study (Vasmer's Etymological Dictionary of the Russian Language, or a regional toponymic dictionary) was not reached before the deadline. Held out: Kholmo, Pusto, Bogo, Ugle (one town each in the list); gory, luki, most, volochek (one town each); grad (already today's, and the South Slavs' form); "pole" is entered although "pol" stands today, since pole (field) is a different word from the Greek-derived "pol".
+Stopped at 44 first halves and 48 second halves (the Croatian rows above rest on search results only): the Rus' rows are all the elements in the one period city list (Goldschmidt 1996) that are borne by two distinct towns and do not repeat today's halves. Searches this sitting for a second study (Smilauer, Prirucka slovanske toponomastiky, 1970; Pospelov, Geograficheskie nazvaniya mira, 2001; South Slavic toponymy handbooks) found the titles only, never the element lists, so no half rests on them. Rospond's Slownik etymologiczny miast i gmin PRL (1984) is Polish, West Slavic, and the pool file keeps the West Slavs out of this row; the chair may rule whether the namingData list (which already mixes East and South Slavic halves) takes West Slavic elements. The women's list follows below. A second study (Vasmer's Etymological Dictionary of the Russian Language, or a regional toponymic dictionary) was not reached before the deadline. Held out: Kholmo, Pusto, Bogo, Ugle (one town each in the list); gory, luki, most, volochek (one town each); grad (already today's, and the South Slavs' form); "pole" is entered although "pol" stands today, since pole (field) is a different word from the Greek-derived "pol".
 
 ## Women's names (namingData slavic femaleNames)
 

@@ -4,8 +4,8 @@ By the chair's changed order the place halves come first. No personal name pool 
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 83 (C 55, J 22, K 6) | no: short by 37 |
-| settlementSuffixes (second halves) | 30 | 120 | 79 (C 56, J 18, K 5) | no: short by 41 |
+| settlementPrefixes (first halves) | 30 | 120 | 84 (C 55, J 23, K 6) | no: short by 36 |
+| settlementSuffixes (second halves) | 30 | 120 | 82 (C 56, J 20, K 6) | no: short by 38 |
 
 Tagging follows docs/chair/2026-12-19/twenty-fourth/names/ROWS-1.md parts (iv) and (v): C Chinese (pinyin, tones dropped), J Japanese (Hepburn, long marks dropped), K Korean (Revised Romanization). Today's thirty first halves are C but Kita and Nishi (J); today's thirty second halves are all C.
 
@@ -17,7 +17,7 @@ THE METHOD. Every element below is a toponymic element of that people's own plac
 
 THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictionary (none was opened this sitting; Skinner's table ends at the hundredth character, and characters there that mean a common word but no place element of their own, such as "select", "porcelain", "face", "net", were left out). The Japanese elements found end where the source list ends; Ainu and Okinawan elements in the same list belong to other peoples and are held out. The Korean stand on one list and its city table; no Korean toponymic dictionary was reached, so only elements with two real places shown are admitted.
 
-### First halves (settlementPrefixes): 53 new
+### First halves (settlementPrefixes): 54 new
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -67,6 +67,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Ta | Japanese | Ta | first | Tagawa, Tahara | Wikipedia, Place names in Japan (one source) |
 | Oka | Japanese | Oka | first | Okayama, Okazaki | Wikipedia, Place names in Japan (one source) |
 | Shima | Japanese | Shima | first | Shimabara, Shimada | Wikipedia, Place names in Japan (one source) |
+| Ura | Japanese | Ura (inlet) | first | Urawa, Urayasu | Guide to Japanese Place Name Kanji (a web guide shown in a search result) (one source) |
 | Hon | Japanese | Hon | first | Honjo, Hondo | Wikipedia, Place names in Japan (hon, moto: "original") (one source) |
 | Gwang | Korean | Gwang | first | Gwangju, Gwangmyeong | Wikipedia, Korean placename etymologies (one source) |
 | Cheong | Korean | Cheong | first | Cheongju, Cheongdo | Wikipedia, Korean placename etymologies (one source) |
@@ -75,7 +76,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Gyeong | Korean | Gyeong | first | Gyeongju, Gyeongsan | Wikipedia, Korean placename etymologies (one source) |
 | Hwa | Korean | Hwa | first | Hwaseong, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 
-### Second halves (settlementSuffixes): 49 new
+### Second halves (settlementSuffixes): 52 new
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -121,15 +122,20 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | juku | Japanese | juku | second | Shinjuku, Harajuku | Wikipedia, Place names in Japan (one source) |
 | izumi | Japanese | izumi | second | Hiraizumi, Oizumi | Wikipedia, Place names in Japan (one source) |
 | machi | Japanese | machi | second | Okachimachi, Fujikawaguchiko-machi | Wikipedia, Place names in Japan (one source) |
+| ya | Japanese | ya (valley, the tani of the list) | second | Shibuya, Setagaya | Wikipedia, Place names in Japan (tani, dani); a search result giving the -ya reading (one source) |
+| bashi | Japanese | bashi (hashi, bridge) | second | Nihonbashi, Shinbashi | Guide to Japanese Place Name Kanji (one source) |
 | no | Japanese | no (field) | second | Hirano, Ono | Wikipedia, Place names in Japan, as a search result gave it (no: "field") (one source) |
 | mura | Japanese | mura | second | Kamikuishiki-mura, Nakamura | Wikipedia, Place names in Japan (one source) |
 | ju | Korean | ju | second | Gwangju, Gyeongju | Wikipedia, Korean placename etymologies (one source) |
 | san | Korean | san | second | Busan, Ulsan | Wikipedia, Korean placename etymologies (one source) |
 | cheon | Korean | cheon | second | Incheon, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 | seong | Korean | seong | second | Anseong, Hwaseong | Wikipedia, Korean placename etymologies (one source) |
+| gok | Korean | gok (valley) | second | Chilgok, Sanggok-ri | Jung Chi-young, Korea Journal 52.1, 2012, as a search result quoted it (Sanggok-ri, back morpheme gok) (one source) |
 | won | Korean | won | second | Suwon, Changwon | Wikipedia, Korean placename etymologies (one source) |
 
 ## Sources opened
+
+- Anonymous web guide: Guide to Japanese Place Name Kanji, consulted 2026 (search result only; a hobbyist guide, weakest source here).
 
 - Wikipedia contributors: the entries of each example town (city, county, district and ward entries of China, Japan and South Korea), read by batch query to confirm the town and its character, 2026.
 
@@ -138,7 +144,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 - Wikipedia contributors: Place names in Japan, consulted 2026.
 - Wikipedia contributors: List of Korean placename etymologies, consulted 2026.
 - Park Byeong-cherl: The Development and Regional Distribution of Korean Toponymic Back Morphemes: With a Focus on Gogae-Related Toponyms, Korea Journal 52.1, 2012 (opened).
-- Jung Chi-young (nothing admitted on it): on the front and back morphemes of Korean village names before 1914, Korea Journal 52.1, 2012 (search result only).
+- Jung Chi-young (gok admitted on its quoted example Sanggok-ri): on the front and back morphemes of Korean village names before 1914, Korea Journal 52.1, 2012 (search result only).
 - Permanent Committee on Geographical Names (PCGN): Toponymic Factfile, Japan, 2026, and Toponymic Factfile, South Korea, 2026 (opened; no glossary of generic terms found in them).
 
 ## Held out
@@ -146,7 +152,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 - Korean pass endings in Park 2012 (gogae, jae, ryeong, hyeon, chi, jam, jeom): real back morphemes, but of passes and hills, not of towns; held for the chair. Korean ri (named in Park 2012 beside dong): two real towns bearing it were not sure to this seat.
 
 - Characters whose real places checked here proved to bear a different character of the same spelling, so the half was dropped short of two sure places: Tang (Tangshan is another tang), Gu, Cao, Xiao as first halves; ying as a second half (one sure place, Dongying).
-- Korean dong as a second half: its spelling is already admitted as the Chinese dong; Korean gok: one sure place (Chilgok) only. The grammar guide was a search result, not a toponymy source.
+- Korean dong as a second half: its spelling is already admitted as the Chinese dong; Korean gok: first held on one place, then admitted when a search quoted Jung 2012's Sanggok-ri. The grammar guide was a search result, not a toponymy source.
 
 - Ainu elements (betsu, nai, poro, shiri, uta) and Okinawan elements (gusuku, tan, iri, cha) in the Japanese list: another people.
 - Japanese administrative words standing as no town's own half (ken, to, fu, gun, shi, ku) and features naming no town (kaikyo, hanto, wan, nada, ko).

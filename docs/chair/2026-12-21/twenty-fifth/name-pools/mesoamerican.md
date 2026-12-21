@@ -281,7 +281,7 @@ The chair's order (the halves first): the key mesoamerican in namingData.js. The
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
 | settlementPrefixes (first halves) | 30 | 120 | 90 | NOT WHOLE: short |
-| settlementSuffixes (second halves) | 30 | 120 | 62 | NOT WHOLE: short |
+| settlementSuffixes (second halves) | 30 | 120 | 64 | NOT WHOLE: short |
 
 WHY SHORT: Starr's 278 place names and Penafiel's dictionary (1885, opened in full text) were searched; every element Starr glosses that stands in two real place names of either book is taken, less gods, peoples and fragments. Penafiel holds more names, but an element needs a gloss from a source opened here, and the time ran out. Not filled.
 
@@ -386,8 +386,10 @@ WHY SHORT: Starr's 278 place names and Penafiel's dictionary (1885, opened in fu
 | quemecan | Nahuatl (where they have capes: quemitl, -e and -can) | quemecan | second | Cuauhquemecan, Aztaquemecan | Penafiel, Nombres geograficos de Mexico, 1885 (the place names); Starr, Aztec Place-Names, 1920 (the element and its gloss) |
 | ixco | Nahuatl (before, at the edge, on the surface (ixco)) | ixco | second | Cuahuitlixco, Atlixco | Penafiel, Nombres geograficos de Mexico, 1885 (the place names); Starr, Aztec Place-Names, 1920 (the element and its gloss) |
 | xochitlan | Nahuatl (among the flowers: xochitl and -tlan) | xochitlan | second | Acatzochitlan, Xiloxochitlan | Penafiel, Nombres geograficos de Mexico, 1885 (the place names); Starr, Aztec Place-Names, 1920 (the element and its gloss) |
+| caltzinco | Nahuatl (at the little house: calli and -tzinco) | caltzinco | second | Mexicaltzinco, Teocaltzinco | Penafiel, Nombres geograficos de Mexico, 1885 (the place names); Starr, Aztec Place-Names, 1920 (the element and its gloss) |
+| xochic | Nahuatl (in the flowers: xochitl and -c) | xochic | second | Acaxochic, Macuilxochic | Penafiel, Nombres geograficos de Mexico, 1885 (the place names); Starr, Aztec Place-Names, 1920 (the element and its gloss) |
 
-Held out (halves): Eheca (the wind god's name), Acol (a people's name, Acolhua), Tla, Tzin, Hua, Tec (fragments, not elements standing alone), Acat and Tepetl (the same elements as Aca and Tepe), chco and nco (pieces of two elements), itlan and lan (the list's titlan and tlan already), Leon-Portilla's study of place names (seen in a search result only, not opened); Tonan and Xiuhtec (gods' names), Macuil, Mix, Ochpan (Penafiel's entries there are gods and feasts, not towns), Ahuaca, Camo, Huey, Epa, Tepex (one real town found or the reading unclear), malco, tenco, tizapan, nochco, huelic, pantla (a misread stem or two spellings of one town).
+Held out (halves): Eheca (the wind god's name), Acol (a people's name, Acolhua), Tla, Tzin, Hua, Tec (fragments, not elements standing alone), Acat and Tepetl (the same elements as Aca and Tepe), chco and nco (pieces of two elements), itlan and lan (the list's titlan and tlan already), Leon-Portilla's study of place names (seen in a search result only, not opened); Tonan and Xiuhtec (gods' names), Macuil, Mix, Ochpan (Penafiel's entries there are gods and feasts, not towns), Ahuaca, Camo, Huey, Epa, Tepex (one real town found or the reading unclear), malco, tenco, tizapan, nochco, huelic, pantla, pantepec, acalco, ayocan, amatitlan, itztlan, nochtitlan (a misread stem, two spellings of one town, or one famous city).
 
 ## namingData femaleNames (mesoamerican)
 

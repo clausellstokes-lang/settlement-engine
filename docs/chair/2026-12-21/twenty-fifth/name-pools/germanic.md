@@ -9,7 +9,7 @@ Research seat, 2026-12-21. Every new name below is a German surname of the pool'
 | GERMANIC_TRADES | 36 | 144 | 144 | yes |
 | settlementPrefixes (first halves) | 30 | 120 | 120 | yes |
 | settlementSuffixes (second halves) | 30 | 120 | 120 | yes |
-| femaleNames (women's names) | 103 | 412 | 412 | yes |
+| femaleNames (women's names) | 103 | 412 | 235 counted (+177 FOR RULING: sexed by the second element only) | no, pending the ruling |
 | surnames (family names) | 96 | 384 | 384 | yes |
 | maleNames (men's names) | 118 | 472 | 472 | yes |
 
@@ -471,7 +471,7 @@ Reached: first halves 120 of 120, second halves 120 of 120: whole. Every element
 
 ## Women's names
 
-Key `germanic`, femaleNames in src/data/namingData.js. Today 103, target 412. Reached 412: whole.
+Key `germanic`, femaleNames in src/data/namingData.js. Today 103, target 412. Reached 412, of which 177 are marked FOR RULING (sexed by the second element only) and not counted: 235 counted.
 
 Today (103): Adelheid, Brunhild, Cordula, Alberad, Elke, Frieda, Gertrud, Hedwig, Reinhed, Johanna, Klara, Liesel, Margarete, Ottilie, Herburg, Rosamund, Heidindrud, Trude, Ursula, Wilhelmina, Agnes, Berta, Christine, Dorothea, Elfriede, Franziska, Gisela, Hildegard, Herlinde, Josefine, Katharina, Luise, Maria, Isentrud, Ottilia, Regina, Sabine, Therese, Veronika, Walburga, Anna, Barbara, Elisabeth, Gertrude, Helena, Ilse, Judith, Kunigunde, Lena, Mathilde, Renate, Sophia, Ulrike, Waltraud, Adelinde, Berchta, Cunigund, Diemut, Ermintrude, Fastrada, Godela, Hadwig, Irmgard, Jutta, Kunizza, Luitgard, Mechthild, Notburga, Oda, Petrissa, Richardis, Salome, Thecla, Udelhild, Volkera, Wendelgard, Adela, Bertha, Caecilia, Diemoda, Binhild, Guta, Hadwige, Imma, Kunhild, Liutbirg, Mathildis, Nanthild, Osterhild, Peregrina, Roswitha, Swanhild, Theodelinde, Uta, Vilbirg, Waltrada, Gerhild, Hildeburg, Hildegund, Aleidis, Beatrix, Christiane, Bertrade
 
@@ -613,183 +613,183 @@ New (309):
 | Willibirg | Old High German | Willibirg | woman (marked fem. by Foerstemann) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
 | Wolfmota | Old High German | Wolfmota | woman (marked fem. by Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
 | Zamila | Old High German | Zamila | woman (marked fem. by Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Bilhild | Old High German | Bilhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Wisigard | Old High German | Wisigard | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Wielind | Old High German | Wielind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Waltrud | Old High German | Waltrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Ellenheid | Old High German | Ellenheid | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Argund | Old High German | Argund | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Augard | Old High German | Augard | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Austrud | Old High German | Austrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Socin 1903 |
-| Palswind | Old High German | Palswind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Baldsuind | Old High German | Baldsuind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Beringard | Old High German | Beringard | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Blidhild | Old High German | Blidhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Gunhild | Old High German | Gunhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Gotadrud | Old High German | Gotadrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Heildrud | Old High German | Heildrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Meridrud | Old High German | Meridrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Randrud | Old High German | Randrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Ferlind | Old High German | Ferlind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Froheid | Old High German | Froheid | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Grimhilt | Old High German | Grimhilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Baudegund | Old High German | Baudegund | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Rihgund | Old High German | Rihgund | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Hedelind | Old High German | Hedelind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Rumhild | Old High German | Rumhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856 (one source) |
-| Sundarhilt | Old High German | Sundarhilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Sunnihilt | Old High German | Sunnihilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Hiltrud | Old High German | Hiltrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Ruodlind | Old High German | Ruodlind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Madahilt | Old High German | Madahilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Reginlind | Old High German | Reginlind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Deotheid | Old High German | Deotheid | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 |
-| Willeburgis | Middle High German | Willeburgis | woman (feminine second element) | Socin 1903 (one source) |
-| Bildrud | Middle High German | Bildrud | woman (feminine second element) | Socin 1903 (one source) |
-| Spothild | Old High German | Spothild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Diezwib | Old High German | Diezwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Pachilt | Old High German | Pachilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Pechilt | Old High German | Pechilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Wilburgis | Middle High German | Wilburgis | woman (feminine second element) | Socin 1903 (one source) |
-| Gerlint | Old High German | Gerlint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Swanahilt | Old High German | Swanahilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Biligardis | Old High German | Biligardis | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Engilwib | Old High German | Engilwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Filuliub | Old High German | Filuliub | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Gerbirc | Old High German | Gerbirc | woman (feminine second element) | Foerstemann 1856; Socin 1903 |
-| Nadaltrudis | Old High German | Nadaltrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Abezwib | Old High German | Abezwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Azawib | Old High German | Azawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Diezewib | Middle High German | Diezewib | woman (feminine second element) | Socin 1903 (one source) |
-| Edillint | Middle High German | Edillint | woman (feminine second element) | Socin 1903 (one source) |
-| Ellewib | Middle High German | Ellewib | woman (feminine second element) | Socin 1903 (one source) |
-| Gezwib | Old High German | Gezwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Gnannawib | Old High German | Gnannawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Gnawib | Middle High German | Gnawib | woman (feminine second element) | Socin 1903 (one source) |
-| Kogezwib | Old High German | Kogezwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Meithildis | Middle High German | Meithildis | woman (feminine second element) | Socin 1903 (one source) |
-| Nortwib | Old High German | Nortwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Pezawib | Old High German | Pezawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Seliwib | Old High German | Seliwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Steinhilt | Middle High German | Steinhilt | woman (feminine second element) | Socin 1903 (one source) |
-| Trudwib | Old High German | Trudwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Werrun | Middle High German | Werrun | woman (feminine second element) | Socin 1903 (one source) |
-| Willebirgis | Middle High German | Willebirgis | woman (feminine second element) | Socin 1903 (one source) |
-| Willindrud | Old High German | Willindrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Alaliub | Old High German | Alaliub | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Azaliub | Old High German | Azaliub | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Azzaldrud | Old High German | Azzaldrud | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Emihilt | Old High German | Emihilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Engezwib | Old High German | Engezwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Geilwib | Old High German | Geilwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Hashilt | Old High German | Hashilt | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Hovawib | Old High German | Hovawib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Liuzewib | Old High German | Liuzewib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Manaliub | Old High German | Manaliub | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Mezhilda | Old High German | Mezhilda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Ohilt | Old High German | Ohilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Ozawib | Old High German | Ozawib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Rechilt | Old High German | Rechilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Steigunt | Old High German | Steigunt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Swabhilt | Old High German | Swabhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Weldhilt | Old High German | Weldhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Camarwib | Old High German | Camarwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Denihilt | Old High German | Denihilt | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Diezawib | Old High German | Diezawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Heilachsuind | Old High German | Heilachsuind | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Luzwib | Old High German | Luzwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Rathildis | Old High German | Rathildis | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Rinsuind | Old High German | Rinsuind | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Rizawib | Old High German | Rizawib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Wolfhilt | Old High German | Wolfhilt | woman (feminine second element) | Foerstemann 1856; Socin 1903 |
-| Ackahilt | Middle High German | Ackahilt | woman (feminine second element) | Socin 1903 (one source) |
-| Azetrud | Middle High German | Azetrud | woman (feminine second element) | Socin 1903 (one source) |
-| Chutrun | Middle High German | Chutrun | woman (feminine second element) | Socin 1903 (one source) |
-| Edelwib | Middle High German | Edelwib | woman (feminine second element) | Socin 1903 (one source) |
-| Ediltrudis | Middle High German | Ediltrudis | woman (feminine second element) | Socin 1903 (one source) |
-| Ellanswind | Old High German | Ellanswind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Elliswind | Middle High German | Elliswind | woman (feminine second element) | Socin 1903 (one source) |
-| Elliwib | Middle High German | Elliwib | woman (feminine second element) | Socin 1903 (one source) |
-| Emgunt | Middle High German | Emgunt | woman (feminine second element) | Socin 1903 (one source) |
-| Engeltrut | Middle High German | Engeltrut | woman (feminine second element) | Socin 1903 (one source) |
-| Enzewib | Middle High German | Enzewib | woman (feminine second element) | Socin 1903 (one source) |
-| Erintrudis | Middle High German | Erintrudis | woman (feminine second element) | Socin 1903 (one source) |
-| Fagund | Old High German | Fagund | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Frihgunt | Middle High German | Frihgunt | woman (feminine second element) | Socin 1903 (one source) |
-| Gnanewib | Middle High German | Gnanewib | woman (feminine second element) | Socin 1903 (one source) |
-| Gnanliub | Middle High German | Gnanliub | woman (feminine second element) | Socin 1903 (one source) |
-| Gruzwib | Middle High German | Gruzwib | woman (feminine second element) | Socin 1903 (one source) |
-| Gundhilt | Old High German | Gundhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Heizawib | Middle High German | Heizawib | woman (feminine second element) | Socin 1903 (one source) |
-| Hiziwib | Middle High German | Hiziwib | woman (feminine second element) | Socin 1903 (one source) |
-| Liuzwib | Middle High German | Liuzwib | woman (feminine second element) | Socin 1903 (one source) |
-| Plizewib | Middle High German | Plizewib | woman (feminine second element) | Socin 1903 (one source) |
-| Regenlint | Middle High German | Regenlint | woman (feminine second element) | Socin 1903 (one source) |
-| Richhildis | Middle High German | Richhildis | woman (feminine second element) | Socin 1903 (one source) |
-| Rizwib | Middle High German | Rizwib | woman (feminine second element) | Socin 1903 (one source) |
-| Rotrudis | Middle High German | Rotrudis | woman (feminine second element) | Socin 1903 (one source) |
-| Ruziliub | Middle High German | Ruziliub | woman (feminine second element) | Socin 1903 (one source) |
-| Swanehilda | Middle High German | Swanehilda | woman (feminine second element) | Socin 1903 (one source) |
-| Swinhilt | Middle High German | Swinhilt | woman (feminine second element) | Socin 1903 (one source) |
-| Uedelhildis | Middle High German | Uedelhildis | woman (feminine second element) | Socin 1903 (one source) |
-| Uunnihilt | Middle High German | Uunnihilt | woman (feminine second element) | Socin 1903 (one source) |
-| Agentrudis | Old High German | Agentrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Arohildis | Old High German | Arohildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Bilihilt | Old High German | Bilihilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Elisdrud | Old High German | Elisdrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Enzawib | Old High German | Enzawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Freigunt | Old High German | Freigunt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Hrodhildis | Old High German | Hrodhildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Ranigunda | Old High German | Ranigunda | woman (feminine second element) | Foerstemann 1900 (one source) |
-| Rothaid | Old High German | Rothaid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Thuonlind | Old High German | Thuonlind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Wieldrud | Old High German | Wieldrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Wolfgunda | Old High German | Wolfgunda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
-| Abachild | Old High German | Abachild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Albagunda | Old High German | Albagunda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Arhildis | Old High German | Arhildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Behhilt | Old High German | Behhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Bilechildis | Old High German | Bilechildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Biliheid | Old High German | Biliheid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Blathild | Old High German | Blathild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Blictrudis | Old High German | Blictrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Deotswind | Old High German | Deotswind | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Dunsuint | Old High German | Dunsuint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Emheid | Old High German | Emheid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Eodalburgis | Old High German | Eodalburgis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Eudalgardis | Old High German | Eudalgardis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Eurehildis | Old High German | Eurehildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Falgard | Old High German | Falgard | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Frahniu | Old High German | Frahniu | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Frehild | Old High German | Frehild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Frithurun | Old High German | Frithurun | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Frowinlint | Old High German | Frowinlint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Godelgardis | Old High German | Godelgardis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Godelint | Old High German | Godelint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Goderhildis | Old High German | Goderhildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Helidgund | Old High German | Helidgund | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Herlieb | Old High German | Herlieb | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Hilditrut | Old High German | Hilditrut | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Himiltrud | Old High German | Himiltrud | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Hizewib | Old High German | Hizewib | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Hogardis | Old High German | Hogardis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Hortrudis | Old High German | Hortrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Hrodlind | Old High German | Hrodlind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Inguhilt | Old High German | Inguhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Kilint | Old High German | Kilint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Mergardis | Old High German | Mergardis | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Nortrudis | Old High German | Nortrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Olburgis | Old High German | Olburgis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Podalheid | Old High German | Podalheid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Saislind | Old High German | Saislind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Samdrud | Old High German | Samdrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Seliub | Old High German | Seliub | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Sigihilda | Old High German | Sigihilda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Suanihilda | Old High German | Suanihilda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Tethildis | Old High German | Tethildis | woman (feminine second element) | Foerstemann 1900 (one source) |
-| Theothilda | Old High German | Theothilda | woman (feminine second element) | Foerstemann 1900; Socin 1903 |
-| Truandrud | Old High German | Truandrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
-| Wagarhilt | Old High German | Wagarhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Bilhild | Old High German | Bilhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Wisigard | Old High German | Wisigard | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Wielind | Old High German | Wielind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Waltrud | Old High German | Waltrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Ellenheid | Old High German | Ellenheid | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Argund | Old High German | Argund | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Augard | Old High German | Augard | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Austrud | Old High German | Austrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Palswind | Old High German | Palswind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Baldsuind | Old High German | Baldsuind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Beringard | Old High German | Beringard | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Blidhild | Old High German | Blidhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Gunhild | Old High German | Gunhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Gotadrud | Old High German | Gotadrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Heildrud | Old High German | Heildrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Meridrud | Old High German | Meridrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Randrud | Old High German | Randrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Ferlind | Old High German | Ferlind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Froheid | Old High German | Froheid | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Grimhilt | Old High German | Grimhilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Baudegund | Old High German | Baudegund | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Rihgund | Old High German | Rihgund | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Hedelind | Old High German | Hedelind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Rumhild | Old High German | Rumhild | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856 (one source) FOR RULING, not counted: sexed by the second element only |
+| Sundarhilt | Old High German | Sundarhilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Sunnihilt | Old High German | Sunnihilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Hiltrud | Old High German | Hiltrud | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Ruodlind | Old High German | Ruodlind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Madahilt | Old High German | Madahilt | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Reginlind | Old High German | Reginlind | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Deotheid | Old High German | Deotheid | woman (feminine second element; attested in Foerstemann) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Willeburgis | Middle High German | Willeburgis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Bildrud | Middle High German | Bildrud | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Spothild | Old High German | Spothild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Diezwib | Old High German | Diezwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Pachilt | Old High German | Pachilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Pechilt | Old High German | Pechilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Wilburgis | Middle High German | Wilburgis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Gerlint | Old High German | Gerlint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Swanahilt | Old High German | Swanahilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Biligardis | Old High German | Biligardis | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Engilwib | Old High German | Engilwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Filuliub | Old High German | Filuliub | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Gerbirc | Old High German | Gerbirc | woman (feminine second element) | Foerstemann 1856; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Nadaltrudis | Old High German | Nadaltrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Abezwib | Old High German | Abezwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Azawib | Old High German | Azawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Diezewib | Middle High German | Diezewib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Edillint | Middle High German | Edillint | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Ellewib | Middle High German | Ellewib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Gezwib | Old High German | Gezwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Gnannawib | Old High German | Gnannawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Gnawib | Middle High German | Gnawib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Kogezwib | Old High German | Kogezwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Meithildis | Middle High German | Meithildis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Nortwib | Old High German | Nortwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Pezawib | Old High German | Pezawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Seliwib | Old High German | Seliwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Steinhilt | Middle High German | Steinhilt | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Trudwib | Old High German | Trudwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Werrun | Middle High German | Werrun | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Willebirgis | Middle High German | Willebirgis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Willindrud | Old High German | Willindrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Alaliub | Old High German | Alaliub | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Azaliub | Old High German | Azaliub | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Azzaldrud | Old High German | Azzaldrud | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Emihilt | Old High German | Emihilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Engezwib | Old High German | Engezwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Geilwib | Old High German | Geilwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Hashilt | Old High German | Hashilt | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Hovawib | Old High German | Hovawib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Liuzewib | Old High German | Liuzewib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Manaliub | Old High German | Manaliub | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Mezhilda | Old High German | Mezhilda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Ohilt | Old High German | Ohilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Ozawib | Old High German | Ozawib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Rechilt | Old High German | Rechilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Steigunt | Old High German | Steigunt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Swabhilt | Old High German | Swabhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Weldhilt | Old High German | Weldhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Camarwib | Old High German | Camarwib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Denihilt | Old High German | Denihilt | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Diezawib | Old High German | Diezawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Heilachsuind | Old High German | Heilachsuind | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Luzwib | Old High German | Luzwib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Rathildis | Old High German | Rathildis | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Rinsuind | Old High German | Rinsuind | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Rizawib | Old High German | Rizawib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Wolfhilt | Old High German | Wolfhilt | woman (feminine second element) | Foerstemann 1856; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Ackahilt | Middle High German | Ackahilt | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Azetrud | Middle High German | Azetrud | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Chutrun | Middle High German | Chutrun | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Edelwib | Middle High German | Edelwib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Ediltrudis | Middle High German | Ediltrudis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Ellanswind | Old High German | Ellanswind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Elliswind | Middle High German | Elliswind | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Elliwib | Middle High German | Elliwib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Emgunt | Middle High German | Emgunt | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Engeltrut | Middle High German | Engeltrut | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Enzewib | Middle High German | Enzewib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Erintrudis | Middle High German | Erintrudis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Fagund | Old High German | Fagund | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Frihgunt | Middle High German | Frihgunt | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Gnanewib | Middle High German | Gnanewib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Gnanliub | Middle High German | Gnanliub | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Gruzwib | Middle High German | Gruzwib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Gundhilt | Old High German | Gundhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Heizawib | Middle High German | Heizawib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Hiziwib | Middle High German | Hiziwib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Liuzwib | Middle High German | Liuzwib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Plizewib | Middle High German | Plizewib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Regenlint | Middle High German | Regenlint | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Richhildis | Middle High German | Richhildis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Rizwib | Middle High German | Rizwib | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Rotrudis | Middle High German | Rotrudis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Ruziliub | Middle High German | Ruziliub | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Swanehilda | Middle High German | Swanehilda | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Swinhilt | Middle High German | Swinhilt | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Uedelhildis | Middle High German | Uedelhildis | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Uunnihilt | Middle High German | Uunnihilt | woman (feminine second element) | Socin 1903 (one source) FOR RULING, not counted: sexed by the second element only |
+| Agentrudis | Old High German | Agentrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Arohildis | Old High German | Arohildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Bilihilt | Old High German | Bilihilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Elisdrud | Old High German | Elisdrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Enzawib | Old High German | Enzawib | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Freigunt | Old High German | Freigunt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Hrodhildis | Old High German | Hrodhildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Ranigunda | Old High German | Ranigunda | woman (feminine second element) | Foerstemann 1900 (one source) FOR RULING, not counted: sexed by the second element only |
+| Rothaid | Old High German | Rothaid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Thuonlind | Old High German | Thuonlind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Wieldrud | Old High German | Wieldrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Wolfgunda | Old High German | Wolfgunda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Abachild | Old High German | Abachild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Albagunda | Old High German | Albagunda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Arhildis | Old High German | Arhildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Behhilt | Old High German | Behhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Bilechildis | Old High German | Bilechildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Biliheid | Old High German | Biliheid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Blathild | Old High German | Blathild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Blictrudis | Old High German | Blictrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Deotswind | Old High German | Deotswind | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Dunsuint | Old High German | Dunsuint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Emheid | Old High German | Emheid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Eodalburgis | Old High German | Eodalburgis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Eudalgardis | Old High German | Eudalgardis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Eurehildis | Old High German | Eurehildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Falgard | Old High German | Falgard | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Frahniu | Old High German | Frahniu | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Frehild | Old High German | Frehild | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Frithurun | Old High German | Frithurun | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Frowinlint | Old High German | Frowinlint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Godelgardis | Old High German | Godelgardis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Godelint | Old High German | Godelint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Goderhildis | Old High German | Goderhildis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Helidgund | Old High German | Helidgund | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Herlieb | Old High German | Herlieb | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Hilditrut | Old High German | Hilditrut | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Himiltrud | Old High German | Himiltrud | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Hizewib | Old High German | Hizewib | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Hogardis | Old High German | Hogardis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Hortrudis | Old High German | Hortrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Hrodlind | Old High German | Hrodlind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Inguhilt | Old High German | Inguhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Kilint | Old High German | Kilint | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Mergardis | Old High German | Mergardis | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Nortrudis | Old High German | Nortrudis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Olburgis | Old High German | Olburgis | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Podalheid | Old High German | Podalheid | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Saislind | Old High German | Saislind | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Samdrud | Old High German | Samdrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Seliub | Old High German | Seliub | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Sigihilda | Old High German | Sigihilda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Suanihilda | Old High German | Suanihilda | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Tethildis | Old High German | Tethildis | woman (feminine second element) | Foerstemann 1900 (one source) FOR RULING, not counted: sexed by the second element only |
+| Theothilda | Old High German | Theothilda | woman (feminine second element) | Foerstemann 1900; Socin 1903 FOR RULING, not counted: sexed by the second element only |
+| Truandrud | Old High German | Truandrud | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
+| Wagarhilt | Old High German | Wagarhilt | woman (feminine second element) | Foerstemann 1856; Foerstemann 1900 FOR RULING, not counted: sexed by the second element only |
 
 ### Women's names: held out
 

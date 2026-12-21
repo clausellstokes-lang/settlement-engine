@@ -3,10 +3,10 @@
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
 | STEPPE_CONSORT_CLANS | 2 | 8 | 4 | not whole, paused for the place halves (short on sources so far) |
-| STEPPE_TRAITS | 4 | 16 | 16 | yes |
+| STEPPE_TRAITS | 4 | 16 | 14 counted (+2 FOR RULING: the Fool, the Foul) | no, pending the ruling |
 | STEPPE_CLANS | 20 | 80 | 50 | not whole, paused for the place halves (short on sources so far) |
-| place halves: settlementPrefixes | 30 | 120 | 77 | no: short, see "Place halves" |
-| place halves: settlementSuffixes | 30 | 120 | 79 | no: short, see "Place halves" |
+| place halves: settlementPrefixes | 30 | 120 | 94 | no: short, see "Place halves" |
+| place halves: settlementSuffixes | 30 | 120 | 93 | no: short, see "Place halves" |
 | femaleNames (namingData) | 68 | 272 | 138 | no: short, see "femaleNames" |
 
 Spellings: the pool's own style is kept (the plural ending written -ud or -d, as "Taichiud", "Budaad", "Arulad"); the "native form" column gives the form as printed in de Rachewiltz's translation, with its diacritics dropped. Every clan name here is a Mongol clan of the age of the empire; no Turkic tribe was mixed in (see "Held out").
@@ -31,7 +31,7 @@ What it is: a name pool of bynames (T4, a trait printed in plain English: "Qutul
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
 | the One-eyed | Middle Mongol soqor | Soqor | byname, a man's (Du'a Soqor) | de Rachewiltz, The Secret History of the Mongols, 2015 (Du'a Soqor, "a single eye in the middle of his forehead"); Georges, Middle Mongol Grammar for SCA Names, 2024 (soqor: blind, one-eyed) |
-| the Fool | Middle Mongol mungqaq | Mungqaq | byname, a man's (Bodonchar Mungqaq) | de Rachewiltz, 2015 (note: "Bodonchar the Fool (or Simpleton)"); Georges, 2024 (mungqaq: the fool) |
+| the Fool (FOR RULING, not counted) | Middle Mongol mungqaq | Mungqaq | byname, a man's (Bodonchar Mungqaq) | de Rachewiltz, 2015 (note: "Bodonchar the Fool (or Simpleton)"); Georges, 2024 (mungqaq: the fool) |
 | the Old | Middle Mongol ebugen | Ebugen | byname, a man's (Old Charaqa of the Qongqotan; Old Shirgu'etu) | de Rachewiltz, 2015 ("Old Charaqa", "Old Shirgu'etu"); Georges, 2024 (ebugen: old man, elder) |
 | the Big | Middle Mongol yeke | Yeke | byname (Yeke Barula, "Big Barula") | de Rachewiltz, 2015 (index: Yeke Barula, "Big Barula"); Georges, 2024 (yeke: big) |
 | the Small | Middle Mongol uchugen | Uchugen | byname (Uchugen Barula, "Small Barula") | de Rachewiltz, 2015 (index: Uchugen Barula, "Small Barula"); Georges, 2024 (uchugen: small) |
@@ -39,7 +39,7 @@ What it is: a name pool of bynames (T4, a trait printed in plain English: "Qutul
 | the Valiant | Middle Mongol ba'atur | Ba'atur | byname, a man's (Bartan Ba'atur, Yisugei Ba'atur, Qabichi Ba'atur) | de Rachewiltz, 2015 (subject index, epithets: ba'atur "valiant") ; Atwood, article on names in the Secret History, as shown in a search result (ba'atur "knight, hero"; title not seen) (one source fully seen) |
 | the Stubborn | Middle Mongol qacha'u | Qacha'u | byname, a man's (Sali Qacha'u) | de Rachewiltz, 2015 (Sali Qacha'u); Georges, 2024 (qacha'u: obstinate, stubborn) |
 | the Silent | Middle Mongol sem | Sem | byname, a man's (Sem Sechule) | de Rachewiltz, 2015 (Sem Sechule); Georges, 2024 (sem: silent, taciturn) |
-| the Foul | Middle Mongol girte | Girte | byname, a man's (Todo'en Girte) | de Rachewiltz, 2015 (Todo'en Girte); Georges, 2024 (girte: the foul) |
+| the Foul (FOR RULING, not counted) | Middle Mongol girte | Girte | byname, a man's (Todo'en Girte) | de Rachewiltz, 2015 (Todo'en Girte); Georges, 2024 (girte: the foul) |
 | the Fair | Middle Mongol qo'a | Qo'a | byname, a woman's (Alan Qo'a) | de Rachewiltz, 2015 (Alan Qo'a, the ancestress); Georges, 2024 (qo'a: fair, beautiful) |
 | the Youngest | Middle Mongol otchigin | Otchigin | byname, a man's (Temuge Otchigin, Todo'en Otchigin, Daritai Otchigin: the youngest son, keeper of the hearth) | de Rachewiltz, 2015 (glossary: otchigin, "youngest son, custodian of the family fire") (one source) |
 
@@ -92,7 +92,7 @@ Today, first halves (30): Khan, Temur, Altai, Bayan, Buyan, Chinggis, Darhan, Er
 
 Today, second halves (30): abad, balik, baliq, bash, bulag, buurt, caravansarai, davan, gol, ger, han, hiid, iin, khurel, kotan, kol, kul, kum, khand, kher, nuur, obo, ordu, ortoo, saray, serai, shari, tala, tash, uud
 
-Held to the Mongol pool by the chair's word: only Mongolian elements, from place-name studies of Mongolian toponymy, with two real Mongolian place names each as evidence (the names taken from the Wikipedia articles on Mongolia's provinces and cities, 2026, opened this session). Romanization: the common modern Khalkha one, diacritics dropped. Reached 77 first halves and 79 second halves of 120 (four blocks below): STOPPED SHORT. In the time given only a few place-name studies could be opened, and most elements that real Mongolian place names bear (see "Held out" below) are not named in any of them. I did not fill the list from recall.
+Held to the Mongol pool by the chair's word: only Mongolian elements, from place-name studies of Mongolian toponymy, with two real Mongolian place names each as evidence (the names taken from the Wikipedia articles on Mongolia's provinces and cities, 2026, opened this session). Romanization: the common modern Khalkha one, diacritics dropped. Reached 94 first halves and 93 second halves of 120 (seven blocks below): STOPPED SHORT. In the time given only a few place-name studies could be opened, and most elements that real Mongolian place names bear (see "Held out" below) are not named in any of them. I did not fill the list from recall.
 
 | half | language | plain-letter spelling | first or second | two real place names | source |
 |---|---|---|---|---|---|
@@ -232,6 +232,66 @@ Second halves, 5 new:
 | jas ("monastery estate") | Khalkha Mongolian | jas | second | Darhan Jisa, Choyiin Jisa | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
 | arshaan ("mineral spring") | Khalkha Mongolian | arshaan | second | Heremiin Arshaan, Yoroogiin Haluun Arshaan | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
 | shiree ("table, altar-rock") | Khalkha Mongolian | shiree | second | Khany Shiree, Shovgor Shiree | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+
+### Place halves, fifth block (the same method)
+
+First halves, 10 new:
+
+| half | language | plain-letter spelling | first or second | two real place names | source |
+|---|---|---|---|---|---|
+| Khadat ("rocky") | Khalkha Mongolian | Khadat | first | Hadat Uul, Hadat Tolgoy | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Ovoot ("with cairns") | Khalkha Mongolian | Ovoot | first | Ovoot Tolgoy, Ovoot Had | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Gants ("lone, single") | Khalkha Mongolian | Gants | first | Gants Hudagiyn Tolgoy, Gants Modni Gol | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Emeel ("saddle") | Khalkha Mongolian | Emeel | first | Emeel Uul, Emeel Tolgoy | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Argalant ("of the argali") | Khalkha Mongolian | Argalant | first | Argalant Uul, Argalant Ulaan Els | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Burgast ("with willows") | Khalkha Mongolian | Burgast | first | Burgast Bulag, Burgast Salaa | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Khotol ("saddle, low pass") | Khalkha Mongolian | Khotol | first | Hotol Us, Hotol Hiid | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Chono ("wolf") | Khalkha Mongolian | Chono | first | Chono Gol, Chono Harayh Gol | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Buga ("deer, stag") | Khalkha Mongolian | Buga | first | Buga Uula, Buga | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Khonin ("sheep") | Khalkha Mongolian | Khonin | first | Honin Usni Hooloy, Gobi Honin Usa Hudag | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+
+Second halves, 7 new (Ulaan, Bayan and Altai already stand as first halves; here they are added as second halves, as the places bear them):
+
+| half | language | plain-letter spelling | first or second | two real place names | source |
+|---|---|---|---|---|---|
+| ulaan ("red") | Khalkha Mongolian | ulaan | second | Bayan-Ulaan, Dzuunbayan-Ulaan | GeoNames, the GeoNames geographical database, 2026 (gazetteer); the colour-term study, 2023, search result (red among the commonest) |
+| ovoot ("with cairns") | Khalkha Mongolian | ovoot | second | Baga Ovoot, Ulaan Ovoot | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| khadat ("rocky") | Khalkha Mongolian | khadat | second | Ih Hadat, Ovor Hadat | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| jargalan ("happiness") | Khalkha Mongolian | jargalan | second | Bayanjargalan, Dalanjargalan | Wikipedia contributors, articles on the provinces of Mongolia, 2026 (register of sums); GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| saikhan ("fine, fair") | Khalkha Mongolian | saikhan | second | Gurvansaikhan, Gurvan Sayhan Uul | Wikipedia contributors, articles on the provinces of Mongolia, 2026 (register of sums); GeoNames, the GeoNames geographical database, 2026 (gazetteer); a names reference, search result (Saikhan 'fine') |
+| bayan ("rich") | Khalkha Mongolian | bayan | second | Gurvan Bayan, Sayhan Bayan Suma | GeoNames, the GeoNames geographical database, 2026 (gazetteer); Georges, Middle Mongol Grammar for SCA Names, 2024 (bayan rich) |
+| altai ("golden mountains") | Khalkha Mongolian | altai | second | Govi-Altay, Mongol Altayn Nuruu | GeoNames, the GeoNames geographical database, 2026 (gazetteer); Molchanova, 2015 (on the name Altai) |
+
+### Place halves, sixth block (the same method)
+
+First halves, 7 new:
+
+| half | language | plain-letter spelling | first or second | two real place names | source |
+|---|---|---|---|---|---|
+| Zag ("saxaul") | Khalkha Mongolian | Zag | first | Dzag Nuur, Dzag Hudag | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Tsaidam ("salt marsh") | Khalkha Mongolian | Tsaidam | first | Tsaydam Nuur, Tsaydam Hudag | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Adag ("lower reach") | Khalkha Mongolian | Adag | first | Adag Bulag, Adag Shirdeg Sayr | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Khayaa ("edge, border") | Khalkha Mongolian | Khayaa | first | Hayaa Hudag, Hayaa Ulaan Nuur | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Tsakhir ("flint") | Khalkha Mongolian | Tsakhir | first | Tsahir Bulag, Tsahir Tolgoy | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Kholboo ("junction") | Khalkha Mongolian | Kholboo | first | Holboo Nuur, Holboo Tolgoy | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| Orgil ("summit") | Khalkha Mongolian | Orgil | first | Orgil Uul, Orgil | GeoNames, the GeoNames geographical database, 2026 (gazetteer); Zoltoeva, Geographical Terms in Mongolian, 2019 (orgil); Sodnompilova, 2020 (orgil) |
+
+Second halves, 3 new:
+
+| half | language | plain-letter spelling | first or second | two real place names | source |
+|---|---|---|---|---|---|
+| salaa ("branch, fork of a river") | Khalkha Mongolian | salaa | second | Baruun Salaa, Burgast Salaa | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| kholboo ("junction") | Khalkha Mongolian | kholboo | second | Baruun Holboo, Dund Holboo | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| khujir ("soda (saline) soil") | Khalkha Mongolian | khujir | second | Bayan Hujir, Bor Hujir | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+
+### Place halves, seventh block (second halves only, the same method)
+
+| half | language | plain-letter spelling | first or second | two real place names | source |
+|---|---|---|---|---|---|
+| tsav ("cleft, gully") | Khalkha Mongolian | tsav | second | Shar Tsav, Ulaan Tsav | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| khotgor ("depression, hollow") | Khalkha Mongolian | khotgor | second | Begeriyn Hotgor, Ih Nuuruudin Hotgor | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
+| tolgod ("hills (plural of tolgoi)") | Khalkha Mongolian | tolgod | second | Ereelengiyn Tolgod, Tolgontiyn Tolgod | GeoNames, the GeoNames geographical database, 2026 (gazetteer); the US gazetteer glossary, search result (tologoy hill) (gloss recalled; the element stands on the gazetteer) |
+| dov ("hillock") | Khalkha Mongolian | dov | second | Dzamin Dov, Senjitiyn Dov | GeoNames, the GeoNames geographical database, 2026 (gazetteer) (gloss recalled; the element stands on the gazetteer) |
 
 ### Place halves held out
 

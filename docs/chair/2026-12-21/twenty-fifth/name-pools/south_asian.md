@@ -2,11 +2,11 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes | 30 | 120 | 83 | no, short by 37 |
+| settlementPrefixes | 30 | 120 | 96 | no, short by 24 |
 | settlementSuffixes | 30 | 120 | 139 | yes, 19 over the target (kept, marked) |
 | femaleNames | 90 | 360 | 278 | no, short by 82: the one source read ran out; a second was not reached |
 
-The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves stop at 83 where the sources opened this session stopped (one sitting, about thirty minutes); the list is not filled. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
+The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves stop at 96 where the sources opened this session stopped (one sitting, about thirty minutes); the list is not filled. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
 
 The key covers the whole subcontinent, so each half is tagged with its own language (Sanskrit, Hindi, Rajasthani, Marathi, Gujarati, Odia, Bengali, Assamese, Punjabi, Sindhi, Urdu, Nepali, Gondi, Tamil, Telugu, Kannada, Malayalam, Sinhala). Four second halves (abad, ganj, bagh, and the first half dera) are Persian loans that became living place-name elements of Urdu and Hindustani; they are tagged so, and the chair may strike them if the key is meant to hold only Indic and Dravidian elements.
 
@@ -74,6 +74,19 @@ Today (30): Nava, Maha, Shri, Raji, Chandra, Surya, Ganga, Kashi, Puri, Deva, Vi
 | Narayan | Sanskrit and Hindi (Narayana, a name of the god Vishnu) | Narayan | first | Narayanpur; Narayanganj | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (Narayanpur, among names from gods); Wikipedia contributors, Narayanganj, 2026, shown in search |
 | Chak | Hindi and Punjabi (land division, village; Sanskrit chakra or Persian chak, disputed) | Chak | first | Chak Jalala; Chak Jamalpur Purwa (also Chak Bachur Purwa) | Wikipedia contributors, Oikonyms in West and South Asia (chak, a common prefix), 2026; Census 2011 village lists for Purwa, Unnao, shown in search |
 | Periya | Tamil (periya, big) | Periya | first | Periya Negamam; Periya Puliyampatti (also Peria Mangodu) | Tamil Nadu panchayat list and Census of India 1921 village statement, Aruppukottai, shown in search; Tamil Nadu fisheries notification shown in search |
+| Hari | Sanskrit and Hindi (Hari, a name of Vishnu) | Hari | first | Haridwar; Haripur | Search summary on Haridwar ("gateway to Hari") shown in search; Nepali place-name feature (Handigaun settled by people of Haripur) shown in search (no study opened) |
+| Kali | Hindi and Bengali (kali, black; also the goddess) | Kali | first | Kalimati; Kalighat | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (Kalimati, black soil); Wikipedia contributors, Kalighat, 2026, shown in search |
+| Madhu | Sanskrit and Indic (madhu, honey, sweet) | Madhu | first | Madhugiri; Madhubani (also Madhupatna) | Siddeshwar, Toponymy across Karnataka, 2017 (Madhugiri); Wikipedia contributors, Madhubani, 2026, and Odia place-name list (Madhupatna), shown in search |
+| Rai | Hindi and Punjabi (rai, chief, a title not a person) | Rai | first | Raikot; Raipur (also Naya Raipur) | Dawn, What is in a name? (Punjab place names: Raikot), year not shown, shown in search; Raipur in the Naya Raipur search result |
+| Son | Hindi and Odia (son, gold, from Sanskrit suvarna) | Son | first | Sonipat; Sonepur | Sonipat district government page (Sonpat, gold place), shown in search; Jatland, Sonepur (ancient Suvarnapura), shown in search |
+| Shanti | Sanskrit and Bengali (shanti, peace) | Shanti | first | Shantipur; Santiniketan | Monier-Williams, Sanskrit-English Dictionary, 1899, entry santi-pura, shown in search (wisdomlib); Wikipedia contributors, Santiniketan, 2026, shown in search |
+| Vadakku | Tamil (vadakku, north) | Vadakku | first | Vadakkuppatti; Vadakkupattu (also Vadakku Kuruvikulam, Vadakkupuliampatti) | Census of India 2011 village directory entries shown in search; Tamil Nadu gazette notification (Vadakku Kuruvikulam) shown in search |
+| Vadakke | Malayalam (vadakke, northern) | Vadakke | first | Vadakkekara; Vadakkekad | Wikipedia contributors, Vadakkekara and Vadakkekad, 2026, shown in search (one source; meaning from recall) |
+| Thekke | Malayalam (thekke, southern) | Thekke | first | Thekkekara; Thekke Vazhakulam (South Vazhakulam) | Wikipedia contributors, Thekkekara and South Vazhakulam, 2026, shown in search (one source) |
+| Bara | Hindi and Bengali (bara, big; in Baranagar disputed) | Bara | first | Baranagar; Bara Bazar | Wikipedia contributors, Baranagar (bara, big, one of several readings), 2026, shown in search; West Bengal place list (Bara Bazar) shown in search |
+| Juna | Gujarati and Marathi (juna, old, from Sanskrit jirna) | Juna | first | Junagadh; Junnar | Indian Antiquary vol. 59, note on the name Junagadh (from jirna, old), shown in search; Wikipedia contributors, Junagadh and Junnar (Jirnanagar, old city), 2026, shown in search |
+| Thulo | Nepali (thulo, big) | Thulo | first | Thulo Bharkhu; Thulo Shyaphru (also Thulo Bhawar) | Nepal village gazetteer listing (Bamwor, from GeoNames) shown in search (one source; meaning from recall) |
+| Sano | Nepali (sano, small) | Sano | first | Sano Bharkhu; Sano Bhawar (also Sano Sudha) | Nepal village gazetteer listing (Bamwor, from GeoNames) shown in search (one source; meaning from recall) |
 
 ### settlementSuffixes (second halves)
 
@@ -414,9 +427,9 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 - Naba (Bengali, new: Nabadwip, Nabagram): the Bengali form of Nava, already in the list.
 - padu, peta, kuppam (Telugu and Tamil): no two places shown with the element in a place-name source.
 - gad (Marathi fort), kundi, gere, gudu, eshwar, palli, valli, ooru, pattana, nagar, mangala, ghatta, samudra, vati (Karnataka survey): forms of halves already in the list or in this file. lim: Portuguese, not of this people. camp, cross, doab: English or Persian administrative words.
-- Vadakku, Therku, Keela (Tamil north, south, east) and Nagla, Nawada (Hindi): one place shown each as a first half; Mela is the full form of Mel, already added.
+- Therku, Keela (Tamil south, east), Padinjare, Kizhakke (Malayalam west, east), Uttar (Bengali north), Kotha (Telugu new: only Kothagudem, a name borne by two places), Hire (Kannada big: no place source shown) and Nagla, Nawada (Hindi): one place shown each as a first half; Mela is the full form of Mel, already added.
 - Ten (Tamil, south): only Ten-Kalavalinadu shown this session; Tenkasi recalled, not shown.
-- Dodda (Kannada, big): seen only on a low-grade site; Mel, Kil, Ten, Vada (Tamil directions), Bara, Purana: meanings recalled but no place-name source shown this session.
+- Dodda (Kannada, big): seen only on a low-grade site; Purana: meanings recalled but no place-name source shown this session.
 - Durga, Ananda, Sundar, Ram, Kanchi, Giri as first halves: only one place shown each.
 - pudi, valasa, waka, sara, pataka, paramba, pudur, nallur, kadavu, kurichi, medu, kodu, pakkam, padi, koil: one place shown each in the source.
 - Chor (Chorgaon, thief's village) and Thag: held out as opprobrious. Suraj, Malhar, Karan, Burhan, Sleeman: one place each, or a named person's own name.

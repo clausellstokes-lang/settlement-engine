@@ -2,8 +2,8 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 44 (4 ancient + 10 modern-only) | no: short by 76; ancient alone, 34, short by 86 |
-| settlementSuffixes (second halves) | 30 | 120 | 41 (5 ancient + 2 pre-Greek + 4 modern-only) | no: short by 79; ancient and pre-Greek alone, 37, short by 83 |
+| settlementPrefixes (first halves) | 30 | 120 | 46 counted (+1 FOR RULING, Agia; 7 ancient + 10 modern-only) | no: short by 74 |
+| settlementSuffixes (second halves) | 30 | 120 | 43 (7 ancient + 2 pre-Greek + 4 modern-only) | no: short by 77; ancient and pre-Greek alone, 39, short by 81 |
 | femaleNames (namingData greek) | 82 | 328 | 175 | no: paused, short by 153 (see below) |
 | the name pools (nicknames, families and the rest) | | | 0 | not begun |
 
@@ -18,7 +18,7 @@ Today, second halves (30): polis, polis (twice), tion, ikon, eia, opolis, burg, 
 For the chair, three things:
 1. THE SOURCE KIND. No Modern Greek toponymy dictionary or place-name study could be opened in this sitting: the Balkan Studies article on Greek toponyms from geographical terms was blocked to automated access; the PCGN Greece Toponymic Factfile (2026) opened but holds no glossary of terms; a blog study of Greek toponyms was offline. Every element below therefore stands on gazetteer entries in an encyclopaedia (Wikipedia's place articles and disambiguation pages, which list the real villages and some give the meaning), not on the dictionary the order names. The chair may hold the whole section until a proper study is read (for instance Georgacas's work on Greek toponymy).
 2. THE LISTS TODAY hold rows that are no Greek place element: "burg" (German), and stems of persons' names cut short (Achil, Andron, Eleft, Evange, Filop, Ioanno, Nikeph and the like), and "polis" twice. Nothing is removed here; that is the builder's.
-3. SHORT. The search reached 4 ancient first halves, 5 ancient and 2 pre-Greek second halves, and 10 modern-only first and 4 modern-only second halves. Many more real elements surely exist (for example Elaio-, Petro-, Limno-, -kampos, -vouni, -lakkos, -ata, -anika); they are held below for want of a source shown, not rejected.
+3. SHORT. The search reached 7 ancient first halves, 7 ancient and 2 pre-Greek second halves, and 10 modern-only first and 4 modern-only second halves. Many more real elements surely exist (for example Elaio-, Petro-, Limno-, -kampos, -vouni, -lakkos, -ata, -anika); they are held below for want of a source shown, not rejected.
 
 ### Ancient elements (the classical age: the people's own)
 
@@ -30,11 +30,16 @@ The people of this row is of the classical age. These elements stand on real anc
 | Kyno- | Ancient Greek ("dog's") | Kyno | first | Kynoskephalai; one place only shown | Curchin 2009 (one source) |
 | Niko- | Ancient Greek ("victory") | Niko | first | Nikopolis; one place only shown (the Epirote city; others of the name recalled) | Curchin 2009 (one source) |
 | Helio- | Ancient Greek ("sun") | Helio | first | Heliopolis; one place only shown | Curchin 2009 (one source). Flag: Helios is also a god's name |
+| Hiera- | Ancient Greek ("holy, sacred") | Hiera | first | Hierapolis (southwestern Asia Minor; several cities of the name in the Hellenistic world) | Wikipedia, "List of modern words formed from Greek polis" (one source; a second town not shown) |
+| Amphi- | Ancient Greek ("around, on both sides") | Amphi | first | Amphipolis; one place only shown | Names: A Journal of Onomastics (American Name Society), an overview of Greek toponyms glossing Amphipolis (search result); Pleiades gazetteer entry for Amphipolis |
+| Pan- | Ancient Greek ("all") | Pan | first | Panormos (Barrington Atlas 58 B1, by the Pleiades gazetteer); one place only shown | Pleiades gazetteer, citing Talbert, Barrington Atlas of the Greek and Roman World, 2000 (the name); the sense only in a news piece, so (one source) |
 | nesos | Ancient Greek ("island") | nesos | second | Chersonesos; Peloponnesos (Pelopos nesos) | Curchin 2009; Behind the Name, element "nesos" (search result) |
 | kephalai | Ancient Greek ("heads") | kephalai | second | Kynoskephalai; one place only shown | Curchin 2009 (one source) |
 | teichos | Ancient Greek ("wall, fortification") | teichos | second | Neon Teichos (recalled); no place shown | Trismegistos, glossary of place terms (search result) (one source; no town shown: the chair may hold it) |
 | pylai | Ancient Greek ("gates") | pylai | second | Thermopylai; one place only shown | Trismegistos, glossary of place terms (search result) (one source) |
 | emporion | Ancient Greek ("trading post") | emporion | second | Emporion; one place only shown, and as a whole name | Curchin 2009 (one source) |
+| ormos | Ancient Greek ("anchorage") | ormos | second | Panormos; one place only shown | Pleiades gazetteer, citing Talbert, Barrington Atlas, 2000 (the name); the sense in a news piece only (one source) |
+| leuke | Ancient Greek ("white", feminine) | leuke | second | Akra Leuke; one place only shown | Curchin 2009 (one source) |
 
 PRE-GREEK, tagged apart (the substrate under the classical tongue, not Greek in origin, but borne by classical Greek towns; the chair to choose):
 
@@ -43,7 +48,7 @@ PRE-GREEK, tagged apart (the substrate under the classical tongue, not Greek in 
 | nthos | pre-Greek ending | nthos | second | Korinthos; Zakynthos | Juan Luis Garcia Alonso, "Mount Parnassos and the Labyrinth: From Korinthos to Knossos, from Zakynthos to Halicarnassus", Voprosy Onomastiki, 2023 (search result); Wikipedia, "Pre-Greek substrate" |
 | ssos | pre-Greek ending | ssos | second | Knossos; Halikarnassos (also Parnassos) | the same two |
 
-Ancient reached: first halves 4, second halves 5, pre-Greek 2.
+Ancient reached: first halves 7, second halves 7, pre-Greek 2.
 
 ### Modern-only elements (tagged apart: the modern Greek village record, not the classical age)
 
@@ -62,7 +67,7 @@ The chair may strike this whole part for a people of the classical age.
 | Aspro- | Modern Greek ("white") | Aspro | first | Aspropyrgos (West Attica); Asprovalta (Thessaloniki) | Wikipedia, "Aspropyrgos" (gives the name from aspro, white, and pyrgos, tower); Wikipedia, "Asprovalta" |
 | Xiro- | Modern Greek ("dry") | Xiro | first | Xirokambi (Laconia); one place only shown | Wikipedia, "Xirokambi"; GeoNames entry (one place; the gloss is from recall, not shown) |
 | Megali | Modern Greek ("great", feminine) | Megali | first | Megali Vrysi (Pelion); Megali Panagia (Chalkidiki) | Wikipedia, "Neochori, Magnesia"; Wikipedia, "Palaiochori, Chalkidiki" |
-| Agia | Modern Greek ("holy", feminine) | Agia | first | Agia Varvara; Agia Paraskevi | Wikipedia, "Greek placenames" (one source). Flag: the list holds Agios and Agii; the chair may judge a saint-element a saint's name and strike it |
+| Agia (FOR RULING, not counted: a saint-element) | Modern Greek ("holy", feminine) | Agia | first | Agia Varvara; Agia Paraskevi | Wikipedia, "Greek placenames" (one source). Flag: the list holds Agios and Agii; the chair may judge a saint-element a saint's name and strike it |
 
 Reached, modern-only first halves: 10.
 
@@ -199,6 +204,9 @@ Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, 
 - L. A. Curchin, "Naming the landscape: How ancient places got their names", Labyrinth (University of Waterloo), 2009 (read in full).
 - Juan Luis Garcia Alonso, "Mount Parnassos and the Labyrinth: From Korinthos to Knossos, from Zakynthos to Halicarnassus", Voprosy Onomastiki, 2023 (search result).
 - Wikipedia, "Pre-Greek substrate" (search result).
+- Pleiades gazetteer, entries for Panormos and Amphipolis, citing Talbert, Barrington Atlas of the Greek and Roman World, 2000 (search results).
+- Names: A Journal of Onomastics, an overview of Greek toponyms (search result).
+- Wikipedia, "List of modern words formed from Greek polis" (search result).
 - Trismegistos, Places (GEO), glossary of place terms (search result).
 - Behind the Name, element "nesos" (search result).
 
@@ -210,7 +218,7 @@ Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, 
 
 ## Held out
 
-- Ancient: names from a god, a hero or a king (Athenai, Olympia, Apollonia, Herakleia, Aphrodisias, Philippoi, Demetrias, Pelops in Peloponnesos as a first half): one person's or one god's own name. Chalkis, Oinoe, Euboia, Erythrai: whole names, not halves, and a half cut from them would be built by rule. Hiera-, Amphi-, Epi-, Anti-, Therm-: no source shown in this sitting.
+- Ancient: names from a god, a hero or a king (Athenai, Olympia, Apollonia, Herakleia, Aphrodisias, Philippoi, Demetrias, Pelops in Peloponnesos as a first half): one person's or one god's own name. Chalkis, Oinoe, Euboia, Erythrai: whole names, not halves, and a half cut from them would be built by rule. Epi-, Anti-, Therm-, Leuk- (Leukas, sense not shown): no source shown in this sitting.
 
 - For want of a source shown in this sitting (not rejected): Elaio-, Petro-, Limno-, Platy-, Akro-; Petrochori, Limnochori (no entry shown); the endings -ata and -anika (named by the blog study as Ionian endings, but no place shown); -lakkos (glossed "pond" only in a papyrological list of the ancient age).
 - -poli (Alexandroupoli, Neapoli): the Demotic form of "polis", which the list holds twice; a second spelling.
