@@ -2,17 +2,15 @@
 
 Seat: FIX 1, seated by the twenty-fifth chair (SEAT-FIX-1.txt on the record branch). Base: lane/fifth-join-2026-12-13
 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27). Order: the record's lists to fix afterwards (AB-5 point 15 with
-the lists it names, AB-6 point 8). Updated 14:47 UTC on 2026-12-21.
+the lists it names, AB-6 point 8). Updated 15:24 UTC on 2026-12-21. THE LIST IS WORKED THROUGH; what stays red is named below with why.
 
 ## RESUME PLAN
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
-2. Step (a) is done: the TABLE below (base runs, one file at a time, logs read from files).
-3. Step (b) is done for every red row: "on lane X" rows are left.
-4. Step (c): take the next row marked "TO DO" in the TABLE, top down; one row a commit; run that file by name; push.
-5. Rows marked "QUESTION" are sent to the chair in one line each and left.
-6. Step (e): the browser specs of the pop-ups lane's STATE (its section "THE NINE BROWSER SPECS"), one file at a time,
-   by its set-up (dev server on 5173, scratch config on /opt/pw-browsers/chromium, traces off, never committed).
-7. Then one line to the chair that the list is done, with the tip.
+2. Steps (a), (b), (c), (d) and (e) are done; every row of the TABLE and of BROWSER is answered.
+3. Open, each waiting on the chair (sent by message): loadingNarrationRatchet, dossierPhoneFloorAllViews, vendorPdfLazy,
+   the two cases under tests/security. On the chair's word, build that one row, a commit of its own, run it by name, push.
+4. Left for a successor if the chair seats one: the edit corpus's four pins, draft-actions-box (5), pinned-footer (1),
+   box-action-lines (3): each to trace first (below).
 
 ## TABLE (base = join 27, by my own run, one file at a time)
 Base counts are failed of total. "re-aimed" rows are green at the tip by name.
@@ -52,7 +50,7 @@ Base counts are failed of total. "re-aimed" rows are green at the tip by name.
 | tests/components/kindClaimNotFlat.test.jsx | AB-6 8 (2) | green 5 | left (green) |
 | tests/components/pdfCureLeadingExportRoutes.test.jsx | AB-6 8 print's cure files (3) | 1 of 5 red | re-aimed, 5 of 5 |
 | tests/components/pdfCureStampServedExports.test.js, tests/domain/pdfCureExportGoodAsPrinted.test.js | AB-6 8 print's cure files | green | left (green) |
-| tests/property/editCorpusRatchet.test.js | AB-6 8 (4 of 8 pins) | not done in 10 min | RUNNING alone in the background (started 14:46 UTC) |
+| tests/property/editCorpusRatchet.test.js | AB-6 8 (4 of 8 pins) | 4 of 8 red (run alone, 866 s) | NOT RE-AIMED: not traced to one rule (below) |
 
 FOUND RED ON THE BASE, NOT ON THE RECORD'S LIST (named, not built; listed by the hooks seat's page or the words seats):
 magicMeasuresApart (1), upkeepVocation (1), economyReadModelCoverage.walker (1), institutionLabelSeam.census (1),
@@ -69,6 +67,7 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   (borderRadius re-aim); 74b6c25fac shareToGalleryReloadSeed; 4e7ccf519a deadOperationRatchet; 696f22b982
   powerKindNameReads; 51c6c519d3 journalMarksCrisisRows; eb86d50c75 pdfCureLeadingExportRoutes; 5042cf0227
   bar2ServicesRows.
+- d7e7a04353 e2e/phone-reads.spec.js (the die's names).
 - 6161c5e3d3, 3e05d02a3e, 04c74f0ec1 createAdvancedCensus (the curly mark; "Defence"; the Help rows); ec742352ac
   phoneChromeFloor.census; ae7a0c5f83, 7d994f9978 lookChromeIndexTabs (blot shapes; the panel's wait); be20de2053
   dossierFrameSwitch.
@@ -115,6 +114,20 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
 - dossierFrameSwitch: the owner's verbs counted more than three with the release's switches; purchases opened for the
   file (Edit, Export and Narrate are hidden until then, the owner's word of 2026-12-16) and the three verbs named
   ("Session mode", "Narrate with AI", "Export dossier").
+- e2e/phone-reads.spec.js: the rolls "Reroll" and "Regenerate"; the die's spoken "Regenerate NPCs" and "Regenerate
+  history" (the owner's order of 03:29 UTC on 2026-12-20; d50802d308).
+
+## BROWSER (step (e); the pop-ups lane's set-up: `npm run dev -- --mode e2e --port 5173`, a scratch config at the root on
+## /opt/pw-browsers/chromium, traces off, one file at a time, removed after; no spec on a lane)
+| spec | record (pop-ups STATE) | here, release set-up | note |
+|---|---|---|---|
+| e2e/box-action-lines.spec.js | 3 red | 3 of 6 red | red with purchases open too (a second server, VITE_PURCHASES_OPEN=true): NOT TRACED |
+| e2e/draft-share-line.spec.js | 2 red | 2 of 3 red | 3 of 3 green with purchases open: a free maker's saved page draws no action line while purchases are closed (the owner's word of 2026-12-16); left, named |
+| e2e/draft-actions-box.spec.js | 1 red, (5) | 1 of 10 red | the export's dialog is not at 10 and 40 px of the window (the chrome is); red with purchases open too: NOT TRACED |
+| e2e/blot-each.spec.js | 1 red | 5 of 5 green | left (green) |
+| e2e/phone-reads.spec.js | 2 red | 2 of 6 red | re-aimed (d7e7a04353), 6 of 6 |
+| e2e/pinned-footer.spec.js | 1 red | 1 of 21 red | the reveal is not what is painted at the Terms link; red with purchases open too: NOT TRACED |
+| change-settings-line, phone-reads-pages, phone-horizontal-overflow | green there | not run here | |
 
 ## RED, WHY
 - createFirstScreen.guards, the two markup snapshots of FoundingWorlds: moved by the blot, the font floors, "Visit" to
@@ -136,6 +149,14 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   roster (src/domain/goods.schema.js). The cure is a change to the first-paint graph (the seat of the first-paint
   budgets); proposed smallest answer: that seat moves the needs table's read off the eager path, and the roster gains the
   row it then derives.
+
+- editCorpusRatchet (run alone on this lane's tree, no src change of mine): A3 the instrument's idle count 327; 330. A4
+  E8 9; 10. A7 the edits that reach a reading [695, 275, 2179]; [692, 468, 2848]. A8 the witnessed scores [26, 32];
+  [24, 32]. Figures of generated towns; not traced to one ordered rule (each run takes 14 minutes); not re-aimed.
+- tests/security, run by name: houseDescReadCensus total 21 vs 19 (its rows already list TownAddingPage and
+  institutionsView: a re-aim 19 -> 21 PROPOSED to the chair, not written); playerFilesAtRest (f) holds
+  briefs/composers.js open by design (no re-aim proposed; a unit of its own); ledgerLeakCriminalIncome green 24 of 24.
+  Sent to the chair.
 
 ## NOT MINE (left, named)
 - tests/property/generatorGoldenMaster.test.js: stored reference towns, never recorded on a lane.
