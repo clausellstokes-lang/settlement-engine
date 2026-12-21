@@ -125,7 +125,7 @@ const KEEP = /** @type {const} */ ([
   // 'Contributes to Iron & Metalwork - 2% of income'] claimed a besieged forge at work, which no besieged town can bear under
   // BR11. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a state
   // that cuts no supply and stops no forge: r2r-city-6, no crisis, its iron its own (none bought in).
-  ['r2r-city-6', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 3% of income' }], // THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule)
+  ['r2r-city-6', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 4% of income' }], // THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
 ]);
 
 afterEach(cleanup);
