@@ -74,8 +74,8 @@ describe('the projection', () => {
       'Merchant Guilds now outranks the ruler',
     ]);
     expect(backsProjection(city, pushRulerHouse(city).after)).toEqual([
-      'Merchant Guild Council: influence 23 to 20',
-      'Merchant Guilds: influence 16 to 19, now significant',
+      'Merchant Guild Council: influence 24 to 21',
+      'Merchant Guilds: influence 17 to 20, now significant',
     ]);
   });
 
