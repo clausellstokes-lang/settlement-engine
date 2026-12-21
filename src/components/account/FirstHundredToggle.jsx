@@ -11,6 +11,7 @@
  *
  * THE WINDOW (HUNDRED 2; lib/launchGate.js firstHundredShown): once it is over the roll is not read; the switch is drawn
  * only for an account whose choice is on, so a person who is shown can always turn it off, and once off it is gone.
+ * A turn-off the server refuses keeps the switch drawn, its state unchanged, with the failure line (c2, the chair's ruling).
  */
 import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
@@ -21,6 +22,7 @@ export default function FirstHundredToggle() {
   const [shown, setShown] = useState(null); // null = unknown or not a holder, bool = known
   const [available, setAvailable] = useState(true); // false => read/column/RPC undeployed, or not a holder
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false); // a refused turn-off: the switch stays, with its failure line
   const cbId = useId();
 
   useEffect(() => {
@@ -50,13 +52,15 @@ export default function FirstHundredToggle() {
 
   const onChange = useCallback(async (next) => {
     setSaving(true);
+    setFailed(false);
     try {
       const { error } = await supabase.rpc('set_first_hundred_shown', { p_shown: next });
+      if (error && !next) { setFailed(true); return; } // a refused turn-off: stay drawn, unchanged, so it can be tried again
       if (error) { setAvailable(false); return; } // RPC undeployed -> hide gracefully
       setShown(next);
       if (!next && !firstHundredShown()) setAvailable(false); // window over: once off it is gone
     } catch {
-      setAvailable(false);
+      if (next) setAvailable(false); else setFailed(true);
     } finally {
       setSaving(false);
     }
@@ -75,6 +79,11 @@ export default function FirstHundredToggle() {
       <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
         Your public name and image appear on the First Hundred page.
       </span>
+      {failed && (
+        <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
+          That change could not be saved. Try again.
+        </span>
+      )}
     </div>
   );
 }

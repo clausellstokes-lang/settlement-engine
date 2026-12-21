@@ -9,6 +9,8 @@
  *   - gone once turned off.
  * Inside the window (no value, or a launch date whose window is open) nothing changes: the roll is read and a holder
  * sees the switch off, as tests/ui/firstHundredToggle.test.jsx holds.
+ * (c2, the chair's ruling): a turn-off the server refuses keeps the switch drawn, its state unchanged, with the line
+ * "That change could not be saved. Try again." under it, inside and outside the window alike.
  */
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor, act } from '@testing-library/react';
@@ -94,6 +96,27 @@ describe('inside the window nothing changes', () => {
       await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(true));
       fireEvent.click(screen.getByRole('checkbox'));
       await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(false));
+    });
+  }
+});
+
+describe('(c2) a refused turn-off keeps the switch drawn, unchanged, with the failure line', () => {
+  for (const [label, value] of [['outside the window', OVER], ['inside the window', undefined]]) {
+    test(label, async () => {
+      if (value) vi.stubEnv('VITE_LAUNCHED_ON', value);
+      rpc.mockImplementation(async (name) => (name === 'first_hundred_roll'
+        ? { data: { taken: 3, holder: true, shown: [] }, error: null }
+        : { error: { message: 'refused' } }));
+      maybeSingle.mockResolvedValue({ data: { first_hundred_shown: true }, error: null });
+      const Toggle = await importToggle();
+      const { container } = render(<Toggle />);
+      fireEvent.click(await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' }));
+      await waitFor(() => expect(rpc).toHaveBeenCalledWith('set_first_hundred_shown', { p_shown: false }));
+      await settle();
+      const box = screen.getByRole('checkbox', { name: 'Show my name and image on the First Hundred' });
+      expect(box.checked).toBe(true);
+      expect(box.disabled).toBe(false);
+      expect(container.textContent).toBe(`${WORDS}That change could not be saved. Try again.`);
     });
   }
 });
