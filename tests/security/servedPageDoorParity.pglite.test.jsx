@@ -58,7 +58,7 @@ function servedMore(servedRec, pageRec) {
 const rows = (v) => (Array.isArray(v) ? v.filter((r) => r && typeof r === 'object') : []);
 const nameOf = (f) => f.faction || f.name;
 
-/** @type {{ tier: string, rest: any[], eyes: Record<string, any[]> }[]} each town's reads: [road, served record, page record] */
+/** @type {{ tier: string, owner: any, rest: any[], eyes: Record<string, any[]> }[]} each town's stored record and its reads: [road, served record, page record] */
 const READS = [];
 let served;
 beforeAll(async () => {
@@ -97,7 +97,7 @@ beforeAll(async () => {
         ['member', m.settlement, atRestOfRoad('member', m).settlement],
       ];
     }
-    READS.push({ tier, rest, eyes });
+    READS.push({ tier, owner, rest, eyes });
   }
 }, PGLITE_BOOT_TIMEOUT_MS);
 
@@ -112,8 +112,10 @@ describe('226: the hosted side serves no more than the readers\' page keeps', ()
         seen += 1;
         expect(Object.keys(f).filter((k) => !(k in p)), `${tier} ${road}: ${nameOf(f)}`).toEqual([]);
       }
+      expect(seen, `${tier} ${road}: the read holds a power the page prints`).toBeGreaterThan(0);
+      seen = 0;
     }
-    expect(seen, 'the towns hold powers').toBeGreaterThan(0);
+    for (const { tier, owner } of READS) expect(rows(owner.powerStructure?.factions).some((f) => 'rawPower' in f), `${tier}: the stored town holds the born figure`).toBe(true);
   });
 
   it('P2: a person is served a standing in the powers only where the readers\' page shows one, whatever eye is closed', () => {
@@ -127,25 +129,30 @@ describe('226: the hosted side serves no more than the readers\' page keeps', ()
     expect(seen, 'at rest the towns\' people stand in powers').toBeGreaterThan(0);
   });
 
-  it('P3: no stamped prose of a grouping held back to start with is served; an income row carries no figure but what the page prints', () => {
-    let stamped = 0;
-    let income = 0;
-    for (const { tier, rest } of READS) for (const [road, rec, page] of rest) {
-      const blocks = rec?.publicProse?.blocks || {};
-      stamped += Object.keys(blocks).length;
-      for (const sites of Object.values(VEILED_PUBLIC_PROSE)) for (const [site, keys] of Object.entries(sites)) {
+  it('P3: no stamped prose of a grouping held back to start with is served, grouping by grouping', () => {
+    for (const [grouping, sites] of Object.entries(VEILED_PUBLIC_PROSE)) for (const [site, keys] of Object.entries(sites)) {
+      // the stored towns carry this grouping's stamped prose, so its absence below is the cut's work
+      const carriers = READS.filter(({ owner }) => { const b = owner.publicProse?.blocks?.[site]; return b && (keys === null || keys.some((k) => k in b)); });
+      expect(carriers.length, `${grouping}: a stored town carries ${site}`).toBeGreaterThan(0);
+      for (const { tier, rest } of carriers) for (const [road, rec] of rest) {
+        const blocks = rec?.publicProse?.blocks;
+        expect(blocks && typeof blocks === 'object', `${tier} ${road}: stamped prose is served`).toBe(true);
         if (keys === null) expect(site in blocks, `${tier} ${road}: ${site}`).toBe(false);
         else expect(Object.keys(blocks[site] || {}).filter((k) => keys.includes(k)), `${tier} ${road}: ${site}`).toEqual([]);
       }
-      const printed = rows(page?.economicState?.incomeSources);
-      const keysPrinted = new Set(printed.flatMap((r) => Object.keys(r)));
-      for (const r of rows(rec?.economicState?.incomeSources)) {
-        income += 1;
-        expect(Object.keys(r).filter((k) => !keysPrinted.has(k)), `${tier} ${road}: an income row`).toEqual([]);
+    }
+  });
+
+  it('P3: an income row carries no figure but what the page prints', () => {
+    for (const { tier, owner, rest } of READS) {
+      expect(rows(owner.economicState?.incomeSources).some((r) => 'weight' in r), `${tier}: the stored town holds the born figure`).toBe(true);
+      for (const [road, rec, page] of rest) {
+        const keysPrinted = new Set(rows(page?.economicState?.incomeSources).flatMap((r) => Object.keys(r)));
+        const sent = rows(rec?.economicState?.incomeSources);
+        expect(sent.length, `${tier} ${road}: income rows are served`).toBeGreaterThan(0);
+        for (const r of sent) expect(Object.keys(r).filter((k) => !keysPrinted.has(k)), `${tier} ${road}: an income row`).toEqual([]);
       }
     }
-    expect(stamped, 'the towns are served stamped prose').toBeGreaterThan(0);
-    expect(income, 'the towns are served income rows').toBeGreaterThan(0);
   });
 
   it('P4: by leaf, the served record holds nothing the readers\' page drops from it, at rest and under each closed eye', () => {
