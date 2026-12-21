@@ -7,10 +7,10 @@
 | CELTIC_CRAFT_KINDREDS | 5 | 20 | 20 | yes |
 | CELTIC_BRITTONIC.givens | 7 | 28 | 28 | yes |
 | CELTIC_GREAT_KINDREDS | 8 | 32 | 32 | yes |
-| CELTIC_EPITHETS | 12 | 48 | 34 counted (+3 FOR RULING: the Lame, the Blind, the Deaf) | no: stopped at the bynames the sources opened gloss; see below |
+| CELTIC_EPITHETS | 12 | 48 | 34 (the Lame, the Blind, the Deaf HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | no: stopped at the bynames the sources opened gloss; see below |
 | CELTIC_KINDREDS | 15 | 60 | 42 | no: every further sept name the dictionaries show is already taken by a list or pool; see below |
 | settlementPrefixes | 30 | 120 | 120 | yes |
-| settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, Celtic halves only |
+| settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, Celtic halves only; today's 30 leave the Celtic pool when it is wired (the chair's ruling of 13:49 UTC 2026-12-21) |
 | femaleNames | 80 | 320 | 320 | yes |
 | surnames | 88 | 352 | 352 | yes |
 | maleNames | 94 | 376 | 376 | yes |
@@ -135,9 +135,9 @@ Each row prints the English; the native form is the attested byname.
 | the Big | Irish Mor; Welsh Mawr | Mor / Mawr | byname | SG; J13 |
 | the Black | Irish Dubh; Welsh Du | Dubh / Du | byname | KMO; SG; J13 |
 | the One-eyed | Irish Caoch (Old Irish Caech) | Caoch | byname | KMO; Ulster University paper on Old Irish name elements |
-| the Lame (FOR RULING, not counted) | Irish Bacach | Bacach | byname | KMO (one source) |
+| the Lame (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | Irish Bacach | Bacach | byname | KMO (one source) |
 | the Rough | Irish Garbh | Garbh | byname | KMO (one source) |
-| the Blind (FOR RULING, not counted) | Irish Dall | Dall | byname | KMO (one source) |
+| the Blind (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | Irish Dall | Dall | byname | KMO (one source) |
 | the Freckled | Irish Ballach | Ballach | byname | KMO (one source) |
 | the Scarred | Irish Crosach | Crosach | byname | KMO (one source) |
 | the Brindled | Irish Riabhach | Riabhach | byname | KMO, citing Woulfe (one source) |
@@ -153,7 +153,7 @@ Each row prints the English; the native form is the attested byname.
 | the Gap-toothed | Irish Bearnach | Bearnach | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source) |
 | the Victorious | Irish Cernach | Cernach | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source) |
 | the Grim | Irish Gruamdha | Gruamdha | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source) |
-| the Deaf (FOR RULING, not counted) | Scottish Gaelic Bodhar | Bodhar | byname | Wikipedia contributors, Scottish Gaelic personal naming system, 2026 (Cailean Bodhar; one source) |
+| the Deaf (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | Scottish Gaelic Bodhar | Bodhar | byname | Wikipedia contributors, Scottish Gaelic personal naming system, 2026 (Cailean Bodhar; one source) |
 
 Second pass: 4 more counted (the Young, the Gap-toothed, the Victorious, the Grim) and one more FOR RULING (the Deaf), so 34 counted of 48 with 3 for ruling. Stopped again: the annals index pages could not be opened, and the searches gloss no further bynames whose English is not already in the pool or derogatory (Meairgeach, pock-marked; Penbras; Crach; Rhwth) or uncertain (Cuaran). Earlier note: reached 32 of 48. Stopped: the two byname studies that could be read gloss no further bynames whose English is not already in the pool (Ruadh, Donn, Fionn, Glas, Beag, Ban, Llwyd, Coch, Gwyn, Hir all repeat the Red, Brown, Fair, Grey, Little, Tall), and the rest of the annals index (Odhar, Mantach, Buidhe, Og, Cernach, Greannach) came back unglossed.
 
@@ -195,12 +195,12 @@ Reached 42 of 60 (second pass: no further kindred admitted). Stopped: every furt
 
 ## Place halves
 
-namingData key `celtic`. Today: settlementPrefixes 30 (Dun, Caer, Llan, Aber, Ard, Bal, Kil, Pen, Tre, Drum, Ben, Glen, Inver, Strath, Knock, Rath, Ring, Ross, Tigh, Cnoc, Bail, Cath, Doire, Eas, Fionn, Gort, Innis, Lough, Magh, Nead); settlementSuffixes 30 (wick, ford, mere, dale, glen, thorpe, leigh, ton, by, combe, shaw, wood, worth, ham, bury, hurst, field, bridge, cross, well, burn, beck, thwaite, garth, holme, sike, gill, fell, ness, heath). FLAG FOR THE CHAIR: the 30 second halves today (wick, ford, thorpe, by, thwaite and the rest) are English and Norse elements, not Celtic ones; the new second halves below are Irish. Whether the 30 stay is the chair's call.
+namingData key `celtic`. Today: settlementPrefixes 30 (Dun, Caer, Llan, Aber, Ard, Bal, Kil, Pen, Tre, Drum, Ben, Glen, Inver, Strath, Knock, Rath, Ring, Ross, Tigh, Cnoc, Bail, Cath, Doire, Eas, Fionn, Gort, Innis, Lough, Magh, Nead); settlementSuffixes 30 (wick, ford, mere, dale, glen, thorpe, leigh, ton, by, combe, shaw, wood, worth, ham, bury, hurst, field, bridge, cross, well, burn, beck, thwaite, garth, holme, sike, gill, fell, ness, heath). FLAG FOR THE CHAIR: the 30 second halves today (wick, ford, thorpe, by, thwaite and the rest) are English and Norse elements, not Celtic ones; the new second halves below are Irish. Whether the 30 stay is the chair's call. These 30 English and Norse second halves are marked to leave the Celtic pool when it is wired (the chair's ruling of 13:49 UTC 2026-12-21).
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
 | settlementPrefixes | 30 | 120 | 120 | yes |
-| settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, counting only the Celtic halves (78 Irish, 42 Welsh); today's 30 English and Norse are not counted |
+| settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, counting only the Celtic halves (78 Irish, 42 Welsh); today's 30 English and Norse are not counted, and are marked to leave the Celtic pool when it is wired (the chair's ruling of 13:49 UTC 2026-12-21) |
 
 Every element is spelt as the source's Irish headword with the accents dropped; the evidence names are the source's own Irish forms, accents dropped. Source key LOG = Placenames Database of Ireland (Fiontar and the Placenames Branch), glossary, consulted 2026. WG = Owen, Jones and Prys (Bangor University) with the Ordnance Survey, Glossary of Welsh place-name elements, as reproduced by the Royal Commission on the Ancient and Historical Monuments of Wales, consulted 2026. WT = Wikipedia contributors, Welsh toponymy, 2026 (one source; no Welsh place-name dictionary opened).
 

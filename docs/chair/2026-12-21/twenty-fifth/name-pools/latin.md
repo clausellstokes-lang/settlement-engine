@@ -10,8 +10,8 @@ Seat's note: every name below is a real Roman name read in a source opened this 
 | LATIN_THIRD_NAMES_WOMEN | 50 | 200 | 100 | no |
 | LATIN_THIRD_NAMES | 63 | 252 | 252 | yes |
 | LATIN_FAMILY_NAMES | 59 | 236 | 236 | yes |
-| settlementPrefixes (first halves) | 30 | 120 | 63 | no |
-| settlementSuffixes (second halves) | 28 | 120 | 53 | no |
+| settlementPrefixes (first halves) | 30 | 120 | 68 (5 Celtic or Iberian halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
+| settlementSuffixes (second halves) | 28 | 120 | 60 (7 Celtic halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
 | femaleNames | 85 | 340 | 340 | yes |
 | surnames | 84 | 336 | 336 | yes |
 | maleNames | 110 | 440 | 440 | yes |
@@ -580,8 +580,8 @@ Key `latin` in `src/data/namingData.js`. Today: settlementPrefixes 30, settlemen
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 63 | no |
-| settlementSuffixes (second halves) | 28 | 120 | 53 | no |
+| settlementPrefixes (first halves) | 30 | 120 | 68 (5 Celtic or Iberian halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
+| settlementSuffixes (second halves) | 28 | 120 | 60 (7 Celtic halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
 
 Today, first halves: Nova, Alta, Sancta, Magna, Alba, Porta, Villa, Aqua, Terra, Mons, Bella, Castellum, Castra, Insula, Ripa, Promontorium, Vallis, Silva, Portus, Campo, Arx, Turris, Caput, Lacus, Saltus, Forum, Collis, Fons, Pons, Litus.
 
@@ -647,18 +647,18 @@ Today, second halves: ium, orum, villa, mare, porta, castra, urbs, civitas, foru
 | ellum | Latin | ellum | second | Brixellum (Brescello); Labellum (Lavello) | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861) (one source) |
 | Legio | Latin | Legio | first | Legio VII Gemina (Leon); Legio (Lajjun, by Megiddo) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Wikipedia, Lajjun (search notice) |
 | maritima | Latin | maritima | second | Falconaria Maritima (Falconara Marittima); Maritima Avaticorum (Martigues, Barrington 15 E3), where the word stands first | Wikipedia, List of Latin place names in Italy (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer and ToposText (search notices) |
-| Novio | Gaulish in Latin dress | Novio | first | Noviomagus (Nijmegen, Noyon, Lisieux); Noviodunum (Isaccea) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| Eburo | Gaulish in Latin dress | Eburo | first | Eburodunum (Yverdon-les-Bains); Eburovices (Evreux); Eburacum (York) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| Duro | Gaulish and Brittonic in Latin dress | Duro | first | Durovernum (Canterbury); Durobrivae (Rochester) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994); Wikipedia, List of Latin place names in Britain (after Rivet and Smith 1979) (FOR RULING, not counted) |
-| Condate | Gaulish in Latin dress | Condate | first | Condate (Rennes); Condatomagus (Condom) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| Ili | Iberian in Latin dress | Ili | first | Iliturgi; Iliberris; Ilerda (Lleida) | Garcia Alonso, -Briga toponyms in the Iberian Peninsula, e-Keltoi 6, 2006, with Moralejo on the Iberian ili- names (search notices) (one source) (FOR RULING, not counted) |
-| magus | Gaulish in Latin dress | magus | second | Rotomagus (Rouen); Borbetomagus (Worms); Argentomagus (Argentan) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| dunum | Gaulish and Brittonic in Latin dress | dunum | second | Camulodunum (Colchester); Singidunum (Belgrade); Verodunum (Verdun) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| durum | Gaulish in Latin dress | durum | second | Divodurum (Metz); Vitudurum (Winterthur); Boiodurum (Passau) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| briga | Celtic (Gaulish, Celtiberian) in Latin dress | briga | second | Conimbriga (Coimbra); Boudobriga (Boppard); Mirobriga, Nemetobriga | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994); Garcia Alonso, -Briga toponyms in the Iberian Peninsula, e-Keltoi 6, 2006, with Moralejo on the Iberian ili- names (search notices) (FOR RULING, not counted) |
-| acum | Gaulish in Latin dress | acum | second | Moguntiacum (Mainz); Eburacum (York); Nemetacum (Arras) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| bona | Gaulish in Latin dress | bona | second | Vindobona (Vienna); Juliobona (Lillebonne) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
-| briva | Gaulish and Brittonic in Latin dress | briva | second | Briva (Brive-la-Gaillarde); Durobrivae (Rochester, Water Newton) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (FOR RULING, not counted) |
+| Novio | Gaulish in Latin dress | Novio | first | Noviomagus (Nijmegen, Noyon, Lisieux); Noviodunum (Isaccea) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| Eburo | Gaulish in Latin dress | Eburo | first | Eburodunum (Yverdon-les-Bains); Eburovices (Evreux); Eburacum (York) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| Duro | Gaulish and Brittonic in Latin dress | Duro | first | Durovernum (Canterbury); Durobrivae (Rochester) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994); Wikipedia, List of Latin place names in Britain (after Rivet and Smith 1979) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| Condate | Gaulish in Latin dress | Condate | first | Condate (Rennes); Condatomagus (Condom) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| Ili | Iberian in Latin dress | Ili | first | Iliturgi; Iliberris; Ilerda (Lleida) | Garcia Alonso, -Briga toponyms in the Iberian Peninsula, e-Keltoi 6, 2006, with Moralejo on the Iberian ili- names (search notices) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| magus | Gaulish in Latin dress | magus | second | Rotomagus (Rouen); Borbetomagus (Worms); Argentomagus (Argentan) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| dunum | Gaulish and Brittonic in Latin dress | dunum | second | Camulodunum (Colchester); Singidunum (Belgrade); Verodunum (Verdun) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| durum | Gaulish in Latin dress | durum | second | Divodurum (Metz); Vitudurum (Winterthur); Boiodurum (Passau) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| briga | Celtic (Gaulish, Celtiberian) in Latin dress | briga | second | Conimbriga (Coimbra); Boudobriga (Boppard); Mirobriga, Nemetobriga | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994); Garcia Alonso, -Briga toponyms in the Iberian Peninsula, e-Keltoi 6, 2006, with Moralejo on the Iberian ili- names (search notices) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| acum | Gaulish in Latin dress | acum | second | Moguntiacum (Mainz); Eburacum (York); Nemetacum (Arras) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| bona | Gaulish in Latin dress | bona | second | Vindobona (Vienna); Juliobona (Lillebonne) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
+| briva | Gaulish and Brittonic in Latin dress | briva | second | Briva (Brive-la-Gaillarde); Durobrivae (Rochester, Water Newton) | Wikipedia, Celtic toponymy (after Delamarre, Dictionnaire de la langue gauloise, 2003, and Lambert, La Langue gauloise, 1994) (one source) (ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) |
 
 FOR RULING: the rows marked so are Celtic or Iberian elements that Roman names carry in Latin dress (5 first halves, 7 second halves). The first brief bars another people's elements; the coordinator asked for them marked. If the chair rules them in, the counts become 68 first halves and 60 second halves.
 

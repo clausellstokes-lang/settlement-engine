@@ -2,7 +2,7 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| SLAVIC_SEAT_ENDINGS | 3 | 12 | 10 counted (+2 FOR RULING) | no, pending the ruling |
+| SLAVIC_SEAT_ENDINGS | 3 | 12 | 10 (bolotsky and kholmsky HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | no, short by 2 |
 | SLAVIC_TRADE_SONS | 8 | 32 | 32 | yes |
 | SLAVIC_SEAT_PREFIXES | 15 | 60 | 20 | not whole, short by 40 |
 | SLAVIC_FOUNDER_HOUSES | 20 | 80 | 80 | yes |
@@ -32,8 +32,8 @@ Each is the "-sky" adjective of a place word that ends a real Rus' town name, th
 | selsky | Old Russian (selo, village) | selsky | seat ending | Beloe Selo (before 1462); Igorevo Selo (12th c.) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wickenden, Locative Bynames (selo as place word) |
 | slobodsky | Old Russian (sloboda, free settlement) | slobodsky | seat ending | Aleksandrova Sloboda (before 1598); Borisoglebskaia Sloboda (before 1462) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996; Wikipedia, List of cities and towns in Russia (Krasnoslobodsk) |
 | borsky | Old Russian (bor, pine wood) | borsky | seat ending | Izborsk (862); Borovsk (before 1341) | Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 (one source) |
-| bolotsky (FOR RULING, not counted: an ending taken out of bynames) | Old Russian (boloto, swamp) | bolotsky | seat ending | the bynames Zabolotskoi and Zabolotskii, from places beyond the swamp | Wickenden, Locative Bynames in Medieval Russia (one source) |
-| kholmsky (FOR RULING, not counted: an ending taken out of bynames) | Old Russian (kholm, hill) | kholmsky | seat ending | Kholm (town) and the byname Kholmskii; Kholmogory (before 1533) | Wickenden, Locative Bynames in Medieval Russia; Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 |
+| bolotsky (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21): an ending taken out of bynames) | Old Russian (boloto, swamp) | bolotsky | seat ending | the bynames Zabolotskoi and Zabolotskii, from places beyond the swamp | Wickenden, Locative Bynames in Medieval Russia (one source) |
+| kholmsky (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21): an ending taken out of bynames) | Old Russian (kholm, hill) | kholmsky | seat ending | Kholm (town) and the byname Kholmskii; Kholmogory (before 1533) | Wickenden, Locative Bynames in Medieval Russia; Goldschmidt, Dictionary of Period Russian Names: List of Cities, 1996 |
 
 Reached 12 of 12: whole. The last two (bolotsky, kholmsky) are the period -skii bynames Wickenden's locative study gives on the place words boloto and kholm; pole and pogost endings are left for the chair ("pol" was ruled out of this pool before, and a pogost is a parish seat), and "grad" stays out as the South Slavs' form.
 
@@ -426,7 +426,7 @@ All new names are East Slavic (Rus'), each a woman's name as a woman's, attested
 | Dedenia | Old Russian (native) | Dedenia | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
 | Kosenila | Old Russian (native) | Kosenila | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
 | Negoshka | Old Russian (native) | Negoshka | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
-| Zvenislava (FOR RULING, not counted: user-submitted entry only) | Old Russian (native, dithematic) | Zvenislava | woman | Behind the Name, Medieval Russian submitted names (shown in search)  |
+| Zvenislava (HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21): user-submitted entry only) | Old Russian (native, dithematic) | Zvenislava | woman | Behind the Name, Medieval Russian submitted names (shown in search)  |
 
 ### Women's names, second round (South Slavic and Russian)
 
