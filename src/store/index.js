@@ -211,6 +211,8 @@ setCrashForensics(() => buildCrashForensics(useStore.getState()));
 export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
   registerHandler(INTENTS.SAVE_SETTLEMENT, async (payload, ctx) => {
     if (!payload || !payload.settlement) return null;
+    let raiseLine = () => {};
+    const lineRaised = new Promise((resolve) => { raiseLine = () => resolve(undefined); });
     try {
       const result = await savesService.save({
         name: payload.name || 'Untitled Settlement',
@@ -238,7 +240,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
       // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.
       import('./joinChosenCampaign.js')
-        .then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId: result, config: payload.config, store: useStore }))
+        .then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId: result, config: payload.config, store: useStore, name: payload.name, after: lineRaised }))
         .catch(() => { /* never block the save */ });
       // F34 — this is the REAL post-signup save chokepoint. Fire the
       // first_save/third_save pricing moment + 'saved' research capture here
@@ -268,7 +270,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
     } catch (e) {
       console.warn('[authIntent.save-settlement] failed:', e);
       return null;
-    }
+    } finally { raiseLine(); }
   });
 }
 

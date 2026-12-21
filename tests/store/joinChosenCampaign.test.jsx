@@ -31,7 +31,7 @@ beforeEach(async () => {
   await preloadCampaignRuntimeForStore(useStore);
   H.n = 0; H.saved = []; H.fail = false;
   useStore.setState((s) => ({ auth: { ...s.auth, tier: 'premium', user: { id: 'u1' } }, campaigns: [camp('c1'), camp('c2')], campaignsLoaded: true,
-    campaignMutationLocks: [], activeSaveId: null, savedSettlements: [] }));
+    campaignMutationLocks: [], onboardingNudge: null, activeSaveId: null, savedSettlements: [] }));
 });
 afterEach(() => cleanup());
 
@@ -61,6 +61,7 @@ describe('the campaign chosen on the Forge page', () => {
     await waitFor(() => expect(members('c1')).toEqual(['save-1']));
     expect(members('c2')).toEqual([]);
     expect(H.saved.length).toBe(1);
+    expect(useStore.getState().onboardingNudge ?? '').not.toMatch(/did not join/); // anchored: the member is counted above
   });
 
   test('a save made again joins nothing a second time', async () => {
@@ -93,6 +94,16 @@ describe('the campaign chosen on the Forge page', () => {
     expect(H.saved.length).toBe(1);
     expect(members('c2')).toEqual([]);
     expect(screen.queryByRole('alert')).toBeNull(); // anchored: the save itself is counted two lines above
+    expect(useStore.getState().onboardingNudge).toBe('Zq Ford was saved, but did not join its campaign. Add it from the Library.');
+  });
+
+  test.each(Object.keys(ROADS))('%s: the campaign refuses: the save stands, and the save\'s own line names it', async (road) => {
+    useStore.setState({ campaigns: [camp('c1', { worldState: { pausedAdvance: { id: 'p' } } })] });
+    await ROADS[road](forged());
+    await settle();
+    expect(H.saved.length).toBe(1);
+    expect(members('c1')).toEqual([]);
+    expect(useStore.getState().onboardingNudge).toBe('Zq Ford was saved, but did not join Campaign c1. Add it from the Library.');
   });
 
   test('the act\'s own refusals come back as its answer: a campaign gone, a campaign at work', async () => {
