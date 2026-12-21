@@ -243,10 +243,6 @@
   "count": 1,
   "reason": "behind a closed door: CUSTOM_CONTENT (CARDS 4: with the door closed the panel draws only for a town that already carries a patron or a cult, which no open road sets; its other mount is the map's)"
  },
- "components/townPages/townPages.css": {
-  "count": 1,
-  "reason": "another lane's: the town editor (TOWN SECOND)"
- },
  "styles/organicDevices.css": {
   "count": 1,
   "reason": "dead: no page draws it"
