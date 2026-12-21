@@ -21,6 +21,8 @@ Source keys used in the tables:
 - NRL: Lena Peterson, Nordiskt runnamnslexikon, 2007.
 - GFJ: Gillian Fellows-Jensen, Scandinavian Personal Names in Lincolnshire and Yorkshire, 1968.
 
+Checked by script (NAME POOLS 2, 2026-12-21): every row citing W, 1017, against W's two pages, accents, eth and thorn folded. W's own key reads FJ = Fellows-Jensen, written GFJ here (Finnur Jonsson's FJ elsewhere in this file is another work). Every name stands on W's pages; one correction: Ketilrid (W cites GB, NR, FJ), both rows.
+
 A row with FJ alone is marked "(one source)". The byname pools keep the pool's form (an English byname opening with "the", as the earlier chair ruling holds); each new row gives the native form, the English the row prints, and the bearers the source names.
 
 ## NORSE_ORIGINS
@@ -377,7 +379,7 @@ Each new name is a woman's name in the compilation's women's list, not marked th
 | Jodis | Old Norse | Jodis (normalized Jodis) | woman | W, citing GB, GFJ |
 | Jofrid | Old Norse | Jofrid (normalized Jofridr) | woman | W, citing GB, NRL, GFJ |
 | Joreid | Old Norse | Joreid (normalized Joreidr) | woman | W, citing GB, GFJ |
-| Ketilrid | Old Norse | Ketilrid (normalized Ketilridr) | woman | W, citing GB, GFJ |
+| Ketilrid | Old Norse | Ketilrid (normalized Ketilridr) | woman | W, citing GB, NRL, GFJ |
 | Kjalvor | Old Norse | Kjalvor (normalized Kjalvor) | woman | W, citing GB, NRL, GFJ |
 | Kolgrima | Old Norse | Kolgrima (normalized Kolgrima) | woman | W, citing GB, NRL, GFJ |
 | Koltherna | Old Norse | Koltherna (normalized Koltherna) | woman | W, citing GB, NRL, GFJ |
@@ -1079,7 +1081,7 @@ New names: the 228 sourced for NORSE_WOMEN above, 12 of the women's pool's own n
 | Ketiley | Old Norse | Ketiley (normalized Ketiley) | woman | W, citing NRL (one source) |
 | Ketilgerd | Old Norse | Ketilgerd (normalized Ketilgerdr) | woman | W, citing NRL (one source) |
 | Ketillaug | Old Norse | Ketillaug (normalized Ketillaug) | woman | W, citing NRL (one source) |
-| Ketilrid | Old Norse | Ketilrid (normalized Ketilridr) | woman | W, citing GB, GFJ |
+| Ketilrid | Old Norse | Ketilrid (normalized Ketilridr) | woman | W, citing GB, NRL, GFJ |
 | Ketilve | Old Norse | Ketilve (normalized Ketilve) | woman | W, citing NRL (one source) |
 | Kjalvor | Old Norse | Kjalvor (normalized Kjalvor) | woman | W, citing GB, NRL, GFJ |
 | Kolgrima | Old Norse | Kolgrima (normalized Kolgrima) | woman | W, citing GB, NRL, GFJ |
