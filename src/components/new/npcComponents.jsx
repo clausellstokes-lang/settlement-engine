@@ -3,7 +3,6 @@ import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLi
 import { Fragment, useState, useMemo } from 'react';
 import { FS, MUTED, swatch } from '../theme.js';
 import { edged } from '../../design/edgedBox.js';
-import { Pin } from 'lucide-react';
 import { catColor } from './design';
 import { serif } from './Primitives';
 import { EditableText } from '../primitives/EditableText.jsx';
@@ -78,8 +77,6 @@ export function NPCCategoryGroup({
   label,
   group,
   search,
-  pinnedIds,
-  onTogglePin,
   canAuthorNpc = false,
   settlement = null, reader = false, // MERGE-CAR: the tab's own settlement, for the place-guarded honorific (A-11); AR-4: a reader's page
 }) {
@@ -118,8 +115,6 @@ export function NPCCategoryGroup({
         <NPCInlineCard
           key={durableNpcId(npc) || `legacy-presentation-${index}`}
           npc={npc}
-          pinnedIds={pinnedIds}
-          onTogglePin={onTogglePin}
           canAuthorNpc={canAuthorNpc}
           settlement={settlement} reader={reader}
         />
@@ -238,8 +233,6 @@ export function houseMarkShown(npc, settlement) {
 // (BUILD-W2-SEARCH U2), which mounts a person through this same card.
 export function NPCInlineCard({
   npc,
-  pinnedIds,
-  onTogglePin,
   canAuthorNpc = false,
   settlement: placeSettlement = null, reader = false, // MERGE-CAR: the settlement the card is shown in (the tab's); the store's when absent; AR-4: a reader's page (the players' page or the owner's preview of it)
 }) {
@@ -396,21 +389,10 @@ export function NPCInlineCard({
     || (Array.isArray(handlerCard.memberships) && handlerCard.memberships.some((m) => m?.power === allegianceGuild)));
   const allegianceHandler = handlerOfHouse && handlerNameableOf(placeSettlement || settlement)(allegianceGuild, handlerCard) ? handlerCard?.name || null : null; // FAITH-CURE AR-28: nor where the handler leads or sits in another independent criminal power of the town (allegiance.js :: handlerNameableOf, the DM view's reader); the line reads whole without its "through"
 
-  // Pin UI is optional. When `onTogglePin` isn't provided (read-only views,
-  // unsaved settlements) the icon doesn't render at all. `pinnedIds` is a Set
-  // of pin keys; we compute isPinned against the same key the backend filters
-  // on so the UI state can't drift from the edge function's behaviour.
-  const pinKey = npcPinKey(npc);
-  const pinAvailable = typeof onTogglePin === 'function' && pinKey != null;
-  const isPinned = pinAvailable && pinnedIds instanceof Set && pinnedIds.has(pinKey);
-  const pinColor = swatch['#6A2A9A']; // purple — ties visually to the narrative accent.
-
   return (
     <div ref={focusRef} id={entityAnchor('npc', npc)} style={{
       background:swatch['#FAF8F4'],
-      // LONGHANDS ONLY — the shorthand varies with `isPinned`, and pinning a card is
-      // exactly the re-render on which React would reset the 3px accent beside it.
-      ...edged(`1px solid ${isPinned ? '#c8a8e8' : `${color}20`}`, `3px solid ${isPinned ? pinColor : color}`),
+      ...edged(`1px solid ${color}20`, `3px solid ${color}`),
       marginBottom:6,overflow:'hidden',
     }}>
       <button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'center',gap:8,padding: hasSubline ? '8px 12px 0' : '8px 12px',background:'none',border:'none',cursor:'pointer',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
@@ -420,28 +402,6 @@ export function NPCInlineCard({
             {!cardDoor && <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titleShownIn(npc.title, placeSettlement || settlement, npc.gender)}</span>}
           </div>
         </div>
-        {pinAvailable && (
-          <span
-            role="button"
-            tabIndex={0}
-            onClick={(e)=>{ e.stopPropagation(); onTogglePin(pinKey); }}
-            onKeyDown={(e)=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onTogglePin(pinKey); } }}
-            title={isPinned
-              ? 'Pinned. The AI will not rewrite this NPC.'
-              : 'Pin this NPC so the AI leaves it unchanged.'}
-            style={{
-              display:'inline-flex',alignItems:'center',justifyContent:'center',
-              width:22,height:22,flexShrink:0,
-              background: isPinned ? swatch['#F0EBFF'] : 'transparent',
-              border: `1px solid ${isPinned ? pinColor : 'transparent'}`,
-              color: isPinned ? pinColor : '#b8a898',
-              cursor:'pointer',
-              transition:'all 0.15s',
-            }}
-          >
-            <Pin size={12} fill={isPinned ? pinColor : 'none'} strokeWidth={isPinned ? 2 : 1.7}/>
-          </span>
-        )}
         <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,flexShrink:0}}>{open?'▾':'▴'}</span>
       </button>
       {/* THE CARD'S LINE, under the toggle (PEOPLE-6 LINKS): it holds the door back, a link, which
