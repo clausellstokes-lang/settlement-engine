@@ -124,4 +124,19 @@ describe('a save whose write fails leaves nothing of it behind', () => {
     expect(waiting()).toHaveLength(1);
     expect(saveWriteWaiting('save-1')).toBe(false);
   });
+
+  it('the lay-back after a failed write leaves a change another writer made to the library\'s row meanwhile', async () => {
+    const { get, set } = makeStore([ROW()]);
+    beginTownEdit(get, set, 'save-1');
+    await applyTownEditChange(get, set, { kind: 'paint-sign', words: 'Inn' }, { door: paintDoor });
+    const other = { ...TOWN(), signs: ['Another hand'] };
+    vi.mocked(saves.update).mockImplementationOnce(async () => {
+      get().updateSavedSettlement('save-1', { settlement: other });
+      throw new Error('offline');
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(await saveTownEdit(get, set)).toEqual({ ok: false, code: 'save_failed' });
+    warn.mockRestore();
+    expect(get().savedSettlements[0].settlement).toEqual(other);
+  });
 });

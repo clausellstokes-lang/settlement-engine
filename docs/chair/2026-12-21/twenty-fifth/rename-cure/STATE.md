@@ -61,9 +61,9 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 
 | label | state |
 | --- | --- |
-| M1 | the commit that carries this row: a waiting write of another column of the save is not called a write of the town. Case added to tests/store/townEditSaveFails, red first. 6 named files, 29 cases green |
+| M1 | d56854f8: a waiting write of another column of the save is not called a write of the town. Case added to tests/store/townEditSaveFails, red first. 6 named files, 29 cases green |
 | M2 | not begun: a parked earlier write of the town keeps every later Save told could-not-save |
-| M3 | not begun: the lay-back after a failed Save writes over a change another writer made to the library's row meanwhile |
+| M3 | the commit that carries this row: the lay-back after a failed Save leaves a change another writer made to the library's row (or the open town) meanwhile. Case added to tests/store/townEditSaveFails, red first. 18 named files (the shared Save, the three live pages and their two files under tests/security), 69 cases green |
 | M4 | not begun: the first-paint byte ratchet, after a build |
 
 ## NOT THIS LANE'S (they wait on a database file)

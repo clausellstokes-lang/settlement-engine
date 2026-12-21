@@ -347,9 +347,11 @@ export async function saveTownEdit(get, set) {
   }
   if (!ok && !landed) {
     withdrawSaveUpdate(row.id, { settlement }, earlier);
-    write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
+    // LAID BACK ONLY WHERE THIS SAVE'S RECORD STILL STANDS: a change another writer made meanwhile is left as it is
+    const stands = (/** @type {unknown} */ held) => held === settlement || JSON.stringify(held) === JSON.stringify(settlement);
+    if (stands(rowOf(get(), edit.saveId)?.settlement)) write(row.id, { settlement: row.settlement, timestamp: row.timestamp });
     set((draft) => {
-      if (draft.activeSaveId != null && String(draft.activeSaveId) === edit.saveId) draft.settlement = state.settlement;
+      if (draft.activeSaveId != null && String(draft.activeSaveId) === edit.saveId && stands(draft.settlement)) draft.settlement = state.settlement;
       const held = editOf(draft);
       if (held && held.saveId === edit.saveId) { held.inFlight = false; held.base = edit.base; }
     });
