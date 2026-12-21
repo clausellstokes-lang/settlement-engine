@@ -36,12 +36,33 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
   stored key match, every card of that kind on that read (fails closed); never by place. New case
   tests/security/cardEyeWholeSave.pglite.test.jsx (four: control, shape A, shape B, stored key): both shapes red before on both
   roads; plants: the old match on each road alone, the key branch; taken out. HELD for READER 1.
-- (1)(2) WHOLE. Next: C1, then M1, then the chronicle cut's forms, then label 11's one line (STOP).
+- (1)(2) WHOLE (tip 7460629be said to the chair).
+- C1, BUILT (the chair's ruling: rebuild the news id by each writer's format, equal only), 53518a336: chain (227 restates
+  225's _closed_chronicle_cut) and twin (src/domain/display/closedEventNews.js; publicSafe.js re-exports it; src/lib/gallery.js
+  applies it). New case tests/security/closedEventNewsLine.pglite.test.jsx (per kind the real writer's id equals the chain's and
+  the twin's; the roads); red first; plants per kind and the served form. HELD for READER 1.
+- the chair's named re-aims for C1, each alone, HELD with C1: b21eef9a6 (gallery_privacy.contract chronicle pin, stricter);
+  f7c39d131 (playerFilesAtRest (f) OWN_CHRONICLE row); a148cc225 (capturedHiddenPowerIds Gallery anchor, plus the closed card's
+  news line absent).
+- S8b-1, CURED, f3f3b74e3 (the second reader's finding on S8b; the chair's ruled cure): stored key first; keyless, own id only
+  where the kind is unchanged (same cards at same ids), else fail closed for the kind. Three cases added to cardEyeWholeSave
+  (the second reader's swap keyed and keyless; words edited); red first; plants: the words test, each road. HELD for READER 1.
+- M1: STOP, by the chair's ruling. LIMIT TO CURE BEFORE THE MAP'S SHARING DOOR OPENS: a shared map's member does not take the
+  Gallery's card cut at the ids the page draws a card by (S4's pass); the Gallery's pass is not a callable cut, and calling the
+  Gallery's road there would also change the member's own door. Not built.
 
 ## RED AND WHY (HIDING 3)
 - capturedHiddenPowerIds first case: was red at its join line; GREEN at 5c81abe8e (the chair's ruling).
 - hostedDefaultGrants "every function in public has a row": red with 86dfc7ae3; GREEN at 3b22f9d39 (the chair's order).
 - the docs and ops pins HIDING 2 named (the chain's head or count): not mine, unchanged.
+
+## LIMITS (HIDING 3)
+- S8b-1: on the keyless road, any change to a kind after the press withholds the whole kind, where a card of it is closed, until
+  the next press. The full cure is a stored key for every kind at a town's making (after, not now).
+- S8b-1, keyed: the base card cut by id (226's) may still withhold the copy's card that now holds the closed card's own id (hides
+  more only; not changed).
+- C1: a settlement's lifecycle line is not matched (its news id is not made from its history line).
+- M1: as above (the map member lacks S4's pass).
 
 ## QUESTIONS (HIDING 3)
 - F1 and the import read: RULED, left; named in 227's head (c694f16c2).
@@ -61,8 +82,8 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
    the map member road takes the same card cut the Gallery takes (S4, S8b, C1), red first, a plant; if it needs more than
    calling that cut, STOP and name M1 here as a limit to cure before the map's sharing door opens. Import: left.
 2. DONE: (2)(a)-(d); (3) F1 with its grants rows; the import line; the capture join; the private measure.
-3. OPEN: C1 (chronicle lines of a closed card's event, by the event's id, per road); M1 (the map member takes the Gallery's
-   cut); the chronicle cut by an exact list of forms, chain and twin; label 11 LAST (one line to the chair, then STOP).
+3. OPEN: the chronicle cut by an exact list of forms, chain and twin (measure first which forms the writers print); label 11
+   LAST (one line to the chair, then STOP). C1 and S8b-1 built; M1 a limit.
 5. Then (4): related tests/security files by name, each alone, one worker; the reds by name here.
 6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
