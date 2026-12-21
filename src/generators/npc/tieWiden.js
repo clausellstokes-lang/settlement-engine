@@ -70,6 +70,11 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   long_acquaintance: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(ageOf(a) - ageOf(b)) <= 5,
   }),
+  // K7: exactly one of them is of the religious category; the religious one is named first
+  conscience_counsel: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => (a?.category === 'religious') !== (b?.category === 'religious'),
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => a?.category === 'religious' && b?.category !== 'religious',
+  }),
 });
 
 const TABLE = /** @type {Record<string, any>} */ (STRESS_ECONOMIC_EFFECTS);

@@ -166,6 +166,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${r.name} has been keeping new company that ${s.name} does not care for, and ${s.name} has said so once.`,
     ]),
   }),
+  // K7 ({r} the religious one)
+  conscience_counsel: Object.freeze({
+    label: 'Counsel of Conscience',
+    type: 'respect',
+    desc: Object.freeze([
+      (r, s) => `${s.name} brings ${r.name} the troubles that cannot be told to anyone else. ${r.name} listens and keeps them.`,
+      (r, s) => `${r.name} has ${s.name}'s conscience in keeping, and ${s.name} seldom acts on a large matter without asking first.`,
+      (r, s) => `${s.name} goes to ${r.name} for plain advice from someone who wants nothing from ${s.name}, and has never come away without it.`,
+      (r, s) => `${r.name} once talked ${s.name} out of a great mistake. ${s.name} has listened to ${r.name} ever since.`,
+      (r, s) => `${r.name} says the hard thing to ${s.name} when nobody else dares, and ${s.name} takes it from ${r.name} alone.`,
+      (r, s) => `${s.name} gives to ${r.name}'s charities with an open hand, and asks only for ${r.name}'s honest opinion in return.`,
+      (r, s) => `${r.name} blessed ${s.name}'s household in a hard year, and has been welcome at its table ever since.`,
+      (r, s) => `${s.name} trusts ${r.name} to say what is right, and ${r.name} trusts ${s.name} to try to do it.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `${s.name} has told ${r.name} something that ${r.name} wishes had been kept back, and ${r.name} must now decide what a kept word is worth.`,
+      (r, s) => `${s.name} has acted on a large matter without asking. ${r.name} heard of it from someone else.`,
+      (r, s) => `${r.name} now wants something from ${s.name}: a favour for the faithful, asked gently. ${s.name} has not answered.`,
+      (r, s) => `${r.name} is trying to talk ${s.name} out of another, and this time ${s.name} is not listening.`,
+      (r, s) => `${r.name} said the hard thing in front of others last week. ${s.name} has not called since.`,
+      (r, s) => `${r.name}'s honest opinion of ${s.name}'s latest venture is a poor one, and the next gift is due.`,
+      (r, s) => `Something ${r.name} saw at ${s.name}'s table last month has troubled ${r.name}, and ${s.name} has noticed the change.`,
+      (r, s) => `${s.name} has asked ${r.name} whether a wrong done for a good reason is still a wrong. ${r.name} suspects the question is not idle.`,
+    ]),
+  }),
 });
 
 /**
@@ -174,10 +199,10 @@ export const WIDENED_TIE_LINES = Object.freeze({
  * @type {Readonly<Record<string, ReadonlyArray<string>>>}
  */
 export const TIE_WIDENS = Object.freeze({
-  mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel']),
+  mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel', 'conscience_counsel']),
   old_debt: Object.freeze(['patron_favour']),
   mutual_leverage: Object.freeze(['shared_allegiance']),
   wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance', 'long_acquaintance']),
-  genuine_respect: Object.freeze(['elder_counsel', 'long_acquaintance', 'shared_calling']),
+  genuine_respect: Object.freeze(['elder_counsel', 'long_acquaintance', 'conscience_counsel', 'shared_calling']),
   peer_rivalry: Object.freeze(['precedence_rivals']),
 });
