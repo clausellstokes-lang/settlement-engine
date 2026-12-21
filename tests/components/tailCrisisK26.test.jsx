@@ -23,9 +23,10 @@ import { cleanup, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
 import { stakeLines } from '../../src/pdf/lib/crisisPrint.js';
 import { PROSE_FORMS, powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
+import { powerNameInSentence } from '../../src/data/people/powerSentenceName.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { CrisisSections } from '../../src/pdf/sections/CrisisSections.jsx';
@@ -139,10 +140,13 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
       expectAbsentWithAnchor(journal, `- **${reformed.factionId}** ${word}: ${reformed.reason}.`, `- **${said}** ${word}: ${reformed.reason}.`, `${seed} journal`);
       // KEEP: where the same town prints a power already named, it prints under its own name on all three
       if (plain) {
-        const keep = `${plain.factionId} ${CRISIS_PAGE_COPY.stake[plain.stake]} · ${plain.reason}`;
-        expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(`${plain.factionId} ${CRISIS_PAGE_COPY.stake[plain.stake]}: ${plain.reason}`);
+        // BIRTHS d2: a simpler base name as the doors print it (its article at the head, its verb's number); any other name as before
+        const keepName = powerNameInSentence(plain.factionId, true);
+        const keepWord = CRISIS_PAGE_COPY.stake[stakeWordOf(plain.factionId, plain.stake)];
+        const keep = `${keepName} ${keepWord} · ${plain.reason}`;
+        expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(`${keepName} ${keepWord}: ${plain.reason}`);
         expect(pdf, `${seed} pdf keeps ${plain.factionId}`).toContain(keep);
-        expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(`- **${plain.factionId}** ${CRISIS_PAGE_COPY.stake[plain.stake]}: ${plain.reason}.`);
+        expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(`- **${keepName}** ${keepWord}: ${plain.reason}.`);
       }
     });
     expectNoSeedFailures(failures, 'each town prints its re-formed stake row by the leaf on every surface');
