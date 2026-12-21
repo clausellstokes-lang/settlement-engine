@@ -1,6 +1,6 @@
 # TIES 3: STATE (lane/ties-2026-12-21; TIES 1 closed at 76cb48c0, TIES 2 at 22c46d07; cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 16:33 UTC by TIES 3.
+Written 2026-12-21 16:52 UTC by TIES 3.
 
 ## BUILT, BY SHA
 - TIES 1: the sheet 1e60230e; the cap and the no-twice rule d9198110; update rows U1 to U8 and U10 3f7b2ea8;
@@ -38,9 +38,9 @@ Written 2026-12-21 16:33 UTC by TIES 3.
   words, every index kept (no stored tie's text moves): mentor_legacy f0414007, mutual_leverage a3039808, old_debt
   0ca5e3ae, wary_alliance aa4f20c6; pin (i) 7c894a29. The walker's corpus then reads 0 over. OPEN: mentor_legacy's
   ceiling now reads LOOSE (top5 0.5692 under 0.5994), a walker red; asked of the chair (its --tighten door).
-- MINE, owed now: the heads' new modulus moves the witnesses again: 23 cases red across bar3PeopleTies,
-  bar3People2Rows, bar2People2Trade, bar4PeopleKinds, tailTies2Batch1, reflexiveSlot (the base's own among them,
-  as listed above). Being re-aimed, a file a commit, as before (the chair's named change (iii)).
+- The witnesses the grown heads moved: RE-AIMED (TESTS RE-AIMED, change (iii)); only the base's own reds stay in
+  those files. generationForkCensus A6 green at the tip. The stored reference towns the heads move are NOT
+  recorded on this lane (the one re-record): goalSentencesOnceInTown and the 23 stored-town files as named below.
 
 - (c) THE 23 STORED-TOWN FILES (TIES 1's list), run by name on the base b81a15f60 and at 862def62's parent:
   all 23 files are red on the base too (59 cases on the base, 60 at the tip). Named apart by case name:
@@ -94,6 +94,11 @@ Written 2026-12-21 16:33 UTC by TIES 3.
   scripts/census/pool-dominance.register.json eb772bf5: nine new rows by --bank-new; no ceiling moved.
   bar3People2Rows c9ebaef5 (the chair's ruling of 14:24 UTC): row r2s-mass_migration-thorp-2 to r2r-village-35,
   every assertion kept.
+  CHANGE (iii), the grown heads (the chair's ruling (a)): bar3People2Rows: r2r-village-35 and r2r-village-23 keep
+  their pairs, the new line of each; tailTies2Batch1: r2r-thorp-8 to -106; bar4PeopleKinds: C41801 to
+  bar0-town-occupied-rand-5, KEEP r2r-hamlet-160 to -251; bar3PeopleTies: r2r-hamlet-161 to -87, -183 to -349,
+  -14 to -27, r2r-thorp-0 to -160, r2r-hamlet-12 to -20, KEEP -85 to -21, -147 to -158, -52 to -174, r2r-town-2
+  to -94; reflexiveSlot: dp-city-2 to dp-city-227. Each file a commit (tip 5a269df5).
   generationForkCensus 862def62: FNV_EXTERNAL_CALLS 54 to 110 with the register's fnv1a32External (+15 the
   widening's keyed choice, measured; +41 PLAUSIBLY the cap's re-picks); the observed site npcData.js:1686 to 1687
   (a pure line move).
@@ -104,9 +109,8 @@ Written 2026-12-21 16:33 UTC by TIES 3.
 
 ## RESUME PLAN
 1. K5 to K9 and the security case: DONE; K8, K9 read by the second reader and no longer held.
-2. The four pools: heads grown (see RED AND WHY). NOW: re-aim the witnesses again (a dump of the families at the
-   tip, the same rule: same seed where the claim stands, else the lowest of its family); then mentor_legacy's loose
-   ceiling as the chair rules. The walker takes about 15 minutes (two corpora).
+2. The four pools: heads grown, witnesses re-aimed. OPEN: mentor_legacy's loose ceiling (top5 0.5692 under 0.5994),
+   as the chair rules (its --tighten door, or named). The walker takes about 15 minutes (two corpora).
 3. (c): DONE (see RED AND WHY): one re-aim (A6); one stored reference left for the one re-record.
 4. U9 stays withheld. Nothing else is owed on this lane.
 5. A scratch dump harness (never committed): tests/_ties3scratch/, seeds in TIES3_SEEDS, out in TIES3_OUT.
