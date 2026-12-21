@@ -1,3 +1,28 @@
+# HIDING 3 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 763d63ccc3)
+
+Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes to the chair by message alone.
+
+## RED ON THE BASE, BEFORE ANY CHANGE (763d63ccc3; each file alone, one worker)
+- tests/security/partyLiveVersion.pglite.test.js: PRESENCE alone (1 of 35).
+- tests/security/capturedHiddenPowerIds.pglite.test.jsx: its first case (1 of 8), the anchor HIDING 2 named.
+- green: ledgerLeakSql (8 of 8), cardEyeBeforePress (2 of 2), cardEyeEveryDrawnId (2 of 2).
+
+## DONE (HIDING 3)
+- (2)(a) R226-3, CURED, c7f7f0206: 226 restates 225's _shared_veil_frozen, each return then through the listed read's cut;
+  head and rollback rewritten. New case file tests/security/frozenPageDoor.pglite.test.js (three cases): red before, green
+  with it; each of the two returns red alone under its own plant, the plants taken out. HELD for READER 1.
+- (2)(a) the chair's named change, 62e0e6de8: ledgerLeakSql "every anon answer is bare ..." and "LL-6 ...", each expected
+  record less exactly the two figures the door cuts (measured: nothing else differs); compare exact; a plant serving one cut
+  figure reds both; taken out. HELD for READER 1.
+- (1) S8b: waiting on the chair's particulars by message; begun after them.
+
+## RESUME PLAN (HIDING 3; supersedes HIDING 2's below)
+1. Seat page SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the particulars by message from the chair.
+2. Order: (1) S8b, HELD for READER 1; (2)(a) R226-3 cure, then the two ledgerLeakSql cases moved (HELD); (b) the capture
+   anchor (HELD); (c) PRESENCE names 227; (d) heads of 226 and 227 read again; (3) 227's rows (ix)+(xii) as F1, the chronicle
+   cut, label 11 last (one line to the chair first); (4) related tests/security files by name, each alone.
+3. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+
 # HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
 
 Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message alone.
