@@ -34,7 +34,7 @@ import { useStore } from '../../../store/index.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, Entry, GroupLabel, Fold } from '../../organic/Devices.jsx';
+import { SectionHead, Entry, GroupLabel } from '../../organic/Devices.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
@@ -51,6 +51,17 @@ const CONFIDENCE_LABEL = {
 };
 
 const FRESHNESS_LABEL = { fresh: 'fresh', recent: 'recent', old: 'old news' };
+
+/** O1 (the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): a rumour's DM truth stands open
+ *  under it, its "DM truth" a quiet label and never a toggle; no box, no border. @param {{ children: React.ReactNode }} props */
+function DmTruth({ children }) {
+  return (
+    <>
+      <div className="lk-rumors-truth__label" data-dm-truth-label="">DM truth</div>
+      <div className="lk-rumors-truth__body">{children}</div>
+    </>
+  );
+}
 
 /** One of the realm's rumors: the kit's entry, its freshness and distance run in after the headline, a major rumor the
  *  entry's one rubric rule; its detail and its confidence beneath; the DM truth the kit's fold, shut as before. */
@@ -71,7 +82,7 @@ function RumorCard({ rumor, nameFor }) {
       </p>
       {truth && (
         <div className="lk-rumors-truth">
-          <Fold summary="DM truth">
+          <DmTruth>
             {truth.trueHeadline && <div><strong className="lk-rumors-strong">What happened:</strong> {truth.trueHeadline}</div>}
             <div>
               <strong className="lk-rumors-strong">The road it took:</strong>{' '}
@@ -89,7 +100,7 @@ function RumorCard({ rumor, nameFor }) {
             {truth.divergence.length === 0 && (
               <div className="lk-rumors-quiet">The tale arrived true.</div>
             )}
-          </Fold>
+          </DmTruth>
         </div>
       )}
     </Entry>
@@ -235,10 +246,10 @@ function TownRumorCard({ words }) {
         {words.heard}
       </p>
       <div className="lk-rumors-truth">
-        <Fold summary="DM truth">
+        <DmTruth>
           <div><strong className="lk-rumors-strong">{words.kind}.</strong> {words.so}</div>
           <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>
-        </Fold>
+        </DmTruth>
       </div>
     </Entry>
   );
