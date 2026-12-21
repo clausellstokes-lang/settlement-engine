@@ -104,6 +104,16 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
     const theocratic = settleTheocraticFlag(settlement.economicState, settlement.powerStructure?.factions); // the third settler: one way, true to false alone
     if (theocratic !== settlement.economicState) settlement.economicState = theocratic;
   }
+  layDefenceAndRungs(settlement, held);
+  return settlement;
+}
+
+/**
+ * DEFENCE AND THE RUNGS, LAID AGAIN OVER A SETTLED RECORD, in place (CRIME 4, steps (iv) c and (vi); moved here whole by
+ * CRIME 5, step (vii), so the making and the town editor's step's end lay them by one function).
+ * @param {any} settlement @param {boolean} held the power structure is held (its pin): the rungs are not derived again
+ */
+export function layDefenceAndRungs(settlement, held) {
   // CRIME 4, step (iv) c (R6): defence's crime part reads the crime reading from the settled record (the income rows, the
   // powers, prosperity), so the profile is laid again over the weighed record by its one writer; where nothing moves,
   // nothing is written
