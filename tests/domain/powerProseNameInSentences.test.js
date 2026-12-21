@@ -25,7 +25,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { powerSentenceName, PROSE_FORMS } from '../../src/domain/display/powerSentenceName.js';
-import { crisisNoteFor } from '../../src/domain/dossier/powerStrata.js';
+import { crisisNoteFor, deciderOf } from '../../src/domain/dossier/powerStrata.js';
 import { governingFactionOf } from '../../src/domain/rulingPower.js';
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
@@ -68,7 +68,7 @@ const TWIN = 'r2r-village-18';
 
 /** The towns whose witness is the label "Military/Guard" printed by a reader of the record (the DM view, the people
  * headline): each read as the town stored before the simpler names. */
-const STORED_BEFORE = new Set(['r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-18']);
+const STORED_BEFORE = new Set(['r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-18', 'r2s-famine-village-1']);
 /**
  * A town as one stored before the simpler names: born now, then every string on the record that is exactly a simpler
  * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the
@@ -89,6 +89,23 @@ const asStoredBefore = (rec) => {
   return stored;
 };
 
+/**
+ * THE FAMINE WITNESS, CONSTRUCTED (the chair's ruling of 17:4x UTC on 2026-12-21 on the five reds, case 5; the owner's
+ * order of the simpler names). No stored town under tests/fixtures holds a crisis note. The case's own town, read as
+ * stored before, holds the claim on its governing power (Elder Council) and the label outranks it (`deciderOf`), but a
+ * relation row of the pair is the pair's one home (`crisisNoteFor`, BAR3-PEOPLE P2), so the note is silent. The witness is
+ * that town with the pair's relation rows taken off: the note's own writer, `crisisNoteFor`, then names the decider.
+ * @param {any} s @returns {any}
+ */
+const withoutDeciderRows = (s) => {
+  const gov = governingFactionOf(s)?.faction;
+  const decider = deciderOf(s);
+  const rows = s.powerStructure.factionRelationships || [];
+  s.powerStructure.factionRelationships = rows.filter((/** @type {any} */ r) => !(Array.isArray(r?.pair) && r.pair.includes(gov) && r.pair.includes(decider)));
+  return s;
+};
+const FAMINE = 'r2s-famine-village-1';
+
 /** @type {Record<string, any>} */
 const births = {};
 beforeAll(async () => {
@@ -96,6 +113,7 @@ beforeAll(async () => {
   for (const seed of [...Object.keys(TOWNS), KEEP, TWIN]) {
     const born = generateSettlementPipeline(cfgOf(seed), null, { seed, customContent: {} });
     births[seed] = STORED_BEFORE.has(seed) ? asStoredBefore(born) : born;
+    if (seed === FAMINE) births[seed] = withoutDeciderRows(births[seed]);
   }
 }, 300000);
 
