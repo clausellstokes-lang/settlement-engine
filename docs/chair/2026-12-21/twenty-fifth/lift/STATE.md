@@ -27,7 +27,11 @@ and a second reader.
   Files: src/hooks/useGalleryShareControls.js (the rows, read by a dynamic import), src/components/gallery/CurateMode.jsx,
   src/components/gallery/ManageGallery.jsx, src/components/ShareToGallery.jsx. Test tests/components/curateModeRumorLift.test.jsx
   NEW (red on the base, green after). Of the 33 test files naming those four files, 22 green; 11 red WITH THE FOUR FILES
-  AT THEIR BASE TOO (so not this unit's), listed under RED AND WHY.
+  AT THEIR BASE TOO (so not this unit's), listed under RED AND WHY. PUSHED at 182d9005.
+- (next) (c)5 A READER'S RUMOURS TAB prints the lifted rumours off the stamp's one site of the record it is handed
+  (src/components/new/tabs/RumorsTab.jsx), with tests/components/rumorsTabLifted.test.jsx NEW (red on the base, green
+  after). Of the 10 test files naming the tab, 9 green; tests/components/silentFamilyRenders.test.jsx red with the tab at
+  its base too (not this unit's).
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -57,10 +61,18 @@ and a second reader.
 - MAKER, Sharing, "Choose what's hidden", section "Rumours & News": old: one row ("What the DM knows to be true"); new:
   that row, then one row a liftable rumour: its telling over where it is heard, with the existing eye and its existing
   state words ("Hidden from readers, by default" / "Shown, by you"). No new words.
+- READER (the shared page on every road, and the player view), the Rumours tab: old: no rumour of the town; new: where
+  the maker lifted any, a section headed "Rumours in <town>" (the maker's own head, letter for letter) and one entry a
+  lifted rumour, its telling over where it is heard. No new words.
 - MAKER, Sharing, "Hidden from readers (N)": old: N and its list without rumours; new: each liftable rumour not lifted is
   a line, its telling and " (by default)", and is counted in N. No new words.
 
 ## NOT FOUND
+- Q1 (sent to the chair): the screen the design names for the press ("Choose what's hidden", src/components/gallery/
+  CurateMode.jsx, drawn by ShareToGallery.jsx) is mounted by nothing under src at this base; the live Sharing page is
+  MakerSharing.jsx, which draws no such screen. The rows are built where the design names them (step (c)4). PROPOSED
+  SMALLEST ANSWER: draw the same Rumours rows (the curate screen's own Row and eye, telling over where heard) on the live
+  Sharing page, writing the share's overrides as Done does today. Not built until ruled.
 ## NOT BUILT
 ## NOT RUN HERE
 - the first-paint byte ratchet (needs a build): src/lib/saves.js, in the first-paint chain, gains about 20 lines and no

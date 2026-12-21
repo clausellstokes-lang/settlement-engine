@@ -181,7 +181,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-        {includeGroundTruth && <TownRumors settlement={settlement} />}
+        {includeGroundTruth ? <TownRumors settlement={settlement} /> : <LiftedRumors settlement={settlement} />}
         <div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
           <p className="lk-rumors-teaser__words" style={{ margin: realmClosed ? 0 : '8px 0 0' }}>
@@ -194,7 +194,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth && <TownRumors settlement={settlement} />}
+      {includeGroundTruth ? <TownRumors settlement={settlement} /> : <LiftedRumors settlement={settlement} />}
       <p className="lk-rumors-line">
         What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
@@ -257,3 +257,30 @@ function TownRumors({ settlement }) {
 }
 
 import { townRumorWordsOf } from '../../../domain/rumors/rumorWords.js'; // RUMORS 1: at the end of the file, so no cited line moves
+import { publicProseOf } from '../../../domain/display/publicProse.js'; // THE LIFT: at the end of the file, so no cited line moves
+
+/**
+ * THE LIFT (N-145): on a reader's face, the rumours the maker lifted, read off the stamp's one site of the record the page
+ * is handed (`town:rumors`), and from nowhere else: one entry a rumour, its telling the entry's name and where it is heard
+ * its description, under the maker's own head. No kind, no truth, no fold. None lifted, nothing drawn.
+ * @param {{ settlement: any }} props
+ */
+function LiftedRumors({ settlement }) {
+  const site = publicProseOf(settlement, 'town:rumors');
+  const rows = (Array.isArray(site) ? site : []).filter((r) => r && typeof r.telling === 'string' && r.telling && typeof r.heard === 'string');
+  if (!rows.length) return null;
+  return (
+    <section data-testid="town-rumors" className="lk-rumors-block">
+      <SectionHead id="rumors-town" headCase="today">
+        {`Rumours in ${settlement?.name || 'this settlement'}`}
+      </SectionHead>
+      <div>
+        {rows.map((r) => (
+          <Entry key={r.telling} testId="town-rumor" className="lk-rumors-entry" name={r.telling}>
+            <p className="lk-rumors-detail">{r.heard}</p>
+          </Entry>
+        ))}
+      </div>
+    </section>
+  );
+}
