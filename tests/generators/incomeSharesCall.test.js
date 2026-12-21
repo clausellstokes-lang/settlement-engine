@@ -18,7 +18,7 @@ vi.mock('../../src/generators/economy/incomeShares.js', async (importOriginal) =
 });
 
 const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
-const { layIncomeShares, weighFinalRecord } = await import('../../src/generators/weightPass.js');
+const { layIncomeShares, weighFinalRecord, settleComplexityLabel } = await import('../../src/generators/weightPass.js');
 const { reckonIncomeShares, criminalTakeOf } = await import('../../src/generators/economy/incomeShares.js');
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -53,9 +53,10 @@ describe('INCOME SHARES unit 3: the reckoner in a town\'s making', () => {
     }
   });
 
-  it('nothing but the income rows\' shares and order moves: the powers, legitimacy and prosperity are equal to the byte', () => {
+  it('nothing but the income rows\' shares and order moves (and the complexity label its settler reads off them): the powers, legitimacy and prosperity are equal to the byte', () => {
     for (const { on, off, label } of PAIRS) {
-      expect(withoutIncome(on), label).toBe(withoutIncome(off));
+      const settled = settleComplexityLabel(JSON.parse(JSON.stringify({ ...off, economicState: { ...off.economicState, incomeSources: on.economicState.incomeSources } })), off.economicState.incomeSources);
+      expect(withoutIncome(on), label).toBe(withoutIncome(settled));
       expect(JSON.stringify(on.powerStructure), label).toBe(JSON.stringify(off.powerStructure));
       expect(on.economicState.prosperity, label).toBe(off.economicState.prosperity);
     }
