@@ -71,6 +71,17 @@ describe('226: the page\'s door, read by read', () => {
     expect(standing(link.npcs)).toEqual([]);
   });
 
+  it('D2: a person on a power\'s roster whose house an eye takes is sent no standing, on each read', async () => {
+    const slug = (await served.roads(TOWN())).gallery.public_slug;
+    expect(standing(roster((await listed(slug)).data)), 'before the hide, the roster\'s person stands in a power').toEqual(['Ila Roster']);
+    await hide(slug, writeShareVeil({}, TIES_CLOSED));
+    for (const [road, rec] of [['listed', (await listed(slug)).data], ['players', (await onLink(slug)).dossier], ['member', (await member(slug)).settlement]]) {
+      expect(roster(rec).map((n) => n.name), `${road}: the roster's person is sent`).toEqual(['Ila Roster']);
+      expect(roster(rec).filter((n) => n.institution != null), `${road}: the eye takes the house`).toEqual([]);
+      expect(standing(roster(rec)), road).toEqual([]);
+    }
+  });
+
   it('D3: the import read serves the figures a row is born with; the listed read does not', async () => {
     const slug = (await served.roads(TOWN())).gallery.public_slug;
     await served.q('update public.settlements set gallery_importable = true where public_slug = $1', [slug]);

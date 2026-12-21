@@ -45,6 +45,8 @@ as $$
 declare
   out jsonb := j;
   l jsonb;
+  k text;
+  hp text[];
 begin
   if jsonb_typeof(out) is distinct from 'object' then
     return out;
@@ -70,6 +72,28 @@ begin
                          and not coalesce(public._gallery_veil_card_id('npc', p.v) = any(kept), false)
                     then p.v - 'memberships' else p.v end order by p.n), '[]'::jsonb)
         from jsonb_array_elements(out -> 'npcs') with ordinality as p(v, n)));
+  end if;
+  -- (2) and a person on a power's roster likewise (the page's door reads a roster's member as a person)
+  if whole is not true then
+    foreach k in array array['powerStructure.factions', 'factions'] loop
+      hp := string_to_array(k, '.');
+      continue when jsonb_typeof(out #> hp) is distinct from 'array';
+      out := jsonb_set(out, hp, (
+        select coalesce(jsonb_agg(
+                 case when jsonb_typeof(f.v) = 'object' and jsonb_typeof(f.v -> 'members') = 'array'
+                      then jsonb_set(f.v, '{members}', (
+                             select coalesce(jsonb_agg(
+                                      case when jsonb_typeof(m.v) = 'object' and (m.v -> 'memberships') is not null
+                                  and not coalesce(jsonb_typeof(m.v -> 'institution') = 'object'
+                                                   and (m.v -> 'institution' ->> 'kind') in ('house', 'power')
+                                                   and coalesce(nullif(m.v -> 'institution' ->> 'key', ''), nullif(m.v -> 'institution' ->> 'name', '')) is not null
+                                                   and (m.v -> 'institution' -> 'veiled') = 'false'::jsonb, false)
+                                  and not coalesce(public._gallery_veil_card_id('npc', m.v) = any(kept), false)
+                                           then m.v - 'memberships' else m.v end order by m.n), '[]'::jsonb)
+                               from jsonb_array_elements(f.v -> 'members') with ordinality as m(v, n)))
+                      else f.v end order by f.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> hp) with ordinality as f(v, n)));
+    end loop;
   end if;
   -- (3) the stamped prose of a grouping held back leaves with it
   if 'block:defense.criminalStructure' = any(closed) and jsonb_typeof(out #> '{publicProse,blocks}') = 'object' then
