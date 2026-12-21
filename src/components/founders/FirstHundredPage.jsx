@@ -130,7 +130,7 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            Members appear by their public name and picture, never by their account.{roll && <> Places remaining: {remaining}.</>}
+            Members appear by their public name, never by their account.{roll && <> Places remaining: {remaining}.</>}
           </p>
         </div>
       </div>
