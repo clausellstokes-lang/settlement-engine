@@ -4,6 +4,8 @@ BUILT
 - Unit 1, the mint's length: 21a83389e0 (src/kernel/prng.js, tests/kernel/prngSeedEntropy.test.js). Test red first on the base, green after.
 - Unit 2, the manifest's eight rows: a8817fa4a0 (scripts/mutation-coverage-manifest.json). All eight proof files exist on this tree; none left out.
 
+- Unit 3, the two curation labels (approved by the first chair): 96a55c9e7f (src/domain/display/galleryVeil.js). No pin of either old wording exists; shareSettingsPanel, sectionLabelsBritish, shareHidingSaidPlainly, publicSafe green.
+
 PROOF, UNIT 1 (fixed-seed births equal before and after; same run set, same four reds, nothing new)
 - tests/property/rumorLedgerGolden, worldpulseSeasonsGolden, demographicsLifecycleGolden
 - tests/lint/goldenFreeze.walker
@@ -15,8 +17,6 @@ RED, ALIKE ON THE BASE (listed, left)
 - tests/lint/seedLoopTotality.walker: no NEW bare seed loop
 - tests/lint/mutationCoverageManifest totality: 96 files without an entry on the base; 104 before unit 2 (the eight rows now met)
 
-HELD
-- Unit 3, two curation labels: not built, awaiting approved words.
 
 NOT FOUND
 - A minted seed printed on a page or carried in a link: none (seedNeverRendered walker green; no seed in a location read).
@@ -32,6 +32,5 @@ TESTS RE-AIMED
 - none
 
 RESUME PLAN
-- Fetch lane/fifth-join-2026-12-13 and merge any tip the chair names.
-- Wait for the chair's approved words for the two labels of the curation list in src/domain/display/galleryVeil.js (section housekeeping).
-- Change the two labels and any pin of them in one commit; run tests naming galleryVeil or the labels by name; push by the refspec; one line to the chair.
+- All three units are done and pushed. Nothing is pending.
+- On the chair's word: fetch lane/fifth-join-2026-12-13 and merge the tip it names.
