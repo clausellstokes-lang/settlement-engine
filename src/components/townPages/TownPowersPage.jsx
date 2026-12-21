@@ -9,9 +9,8 @@ import { nameOf } from '../../domain/rulingPower.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
-import { setDossierEye } from '../../lib/dossierEdits.js';
 import { renameSaveCheck } from './renameHides.js';
-import { closedCardAddresses } from '../editKit/editKitState.js';
+import { closeCardEyes } from '../editKit/editKitState.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -105,20 +104,11 @@ export default function TownPowersPage({ saveId, onClose }) {
     const edit = get()[TOWN_EDIT_KEY];
     const check = renameSaveCheck(now?.gallery_member_overrides, edit?.base?.settlement ?? base, edit?.steps);
     if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
-    // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door and awaited, its answer laid on
-    // the store's row; CARRIED IS JUDGED BY RESULT: every new address must read closed in the last answer, or the Save is refused
-    let held = now?.gallery_member_overrides ?? null;
+    // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door (the kit's state calls it) and
+    // awaited, its answer laid on the store's row; CARRIED IS JUDGED BY RESULT: a throw refuses the Save
     try {
-      for (const address of check.close) {
-        if (closedCardAddresses(held).has(address)) continue;
-        const answer = await setDossierEye(String(saveId), address, true);
-        // an answer that is no row, or does not show this address closed, is not laid on the store's row: the Save is refused
-        if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
-        held = answer;
-        get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
-      }
-      const shut = closedCardAddresses(held);
-      if (check.close.some((a) => !shut.has(a))) throw new Error('not closed');
+      await closeCardEyes(saveId, check.close, now?.gallery_member_overrides ?? null,
+        { onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
     } catch {
       stop({ code: 'hides_not_carried' });
       return;
