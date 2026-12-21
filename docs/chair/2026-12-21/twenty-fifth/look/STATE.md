@@ -142,12 +142,23 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 
 ## LOOK 2: STOP
 
-- H4 previewFailed: its sentence is pinned letter for letter by an existing case under `tests/security`
-  (`editPagePreview.test.jsx`:233); not changed; sent to the chair.
+- H4 previewFailed: pinned by `tests/security/editPagePreview.test.jsx`:233; sent to the chair, who named the re-aim
+  (14:24 UTC). BUILT, HELD, alone: `a933d33d7` (sharing.js previewFailed and that line alone: "Could not open the
+  preview. Try again." -> "The preview did not open. Try again.").
+
+## LOOK 2: THE CHAIR'S RULINGS ON THE (c) ROWS (14:24 UTC), BUILT, FOR THE OWNER
+
+- D3, D4 `50e89e533`: "Dec 12, 2026, 03:45 PM" -> "12 Dec 2026, 15:45" (versionsView.js formatTs, which
+  VersionDiffView.jsx's stamp now reads); case `tests/components/onePassVersionsStamp.test.js`.
+- DossierAiConfirms.jsx:20 `34a7578a7`: "Could not connect. Check your connection and try again." -> "Not connected.
+  Check your connection, then try again."; case `tests/components/onePassConnectLine.test.jsx`.
+- en.js errors.dossierSection `b5c86ab87`: "This section of the dossier could not be displayed." -> "This section of
+  the dossier did not load."; case `tests/components/onePassSectionLine.test.js`; pin re-aimed
+  `tests/copy/firstDossierNoTeachingCard.test.jsx`:93 (the same sentence).
 
 ## RESUME PLAN
 
 1. Read SEAT-LOOK-2.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
-3. LOOK 2's list is DONE: the measure, F1 to F8, H1, H2, H3 and H4 built and pushed; previewFailed a STOP (sent);
-   the (c) rows left as written. Nothing owed but the chair's rulings.
+3. LOOK 2's list is DONE: the measure, F1 to F8, H1 to H4 (previewFailed by the chair's re-aim) and the chair's
+   three (c) rulings, built and pushed. HELD commits wait for a second reader. Nothing owed.
