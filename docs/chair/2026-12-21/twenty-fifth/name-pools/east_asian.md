@@ -7,7 +7,7 @@ By the chair's changed order the place halves come first, then women's names, th
 | settlementPrefixes (first halves) | 30 | 120 | 85 (C 55, J 24, K 6) | no: short by 35 |
 | settlementSuffixes (second halves) | 30 | 120 | 84 (C 58, J 20, K 6) | no: short by 36 |
 | maleNames | 110 | 440 | not done here | taken by another seat |
-| femaleNames | 84 | 336 | 286 (new: Japanese 167, Chinese 13, Korean 22) | no: short by 50 |
+| femaleNames | 84 | 336 | 297 (new: Japanese 167, Chinese 13, Korean 33) | no: short by 39 |
 | surnames | 82 distinct (84 entries) | 328 | 328 (new: Japanese 84, Korean 51, Chinese 111) | yes |
 
 Tagging follows docs/chair/2026-12-19/twenty-fourth/names/ROWS-1.md parts (iv) and (v): C Chinese (pinyin, tones dropped), J Japanese (Hepburn, long marks dropped), K Korean (Revised Romanization). Today's thirty first halves are C but Kita and Nishi (J); today's thirty second halves are all C.
@@ -372,6 +372,24 @@ Older-stock names from the same category (names in -e, -yo and plain names, and 
 | Sae | Japanese | Sae | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Shino | Japanese | Shino | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Sumika | Japanese | Sumika | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+
+### Korean women, a second reading: 11 new
+
+Read the same way (the name's own article showing it among girls' names). Chaewon and Haeun are names of this century, the rest of 1970 to 1990: for the chair's age ruling as above.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Chaewon | Korean | Chaewon (source spelling Chae-won) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 2013) (one source) |
+| Eunji | Korean | Eunji (source spelling Eun-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
+| Eunjeong | Korean | Eunjeong (source spelling Eun-jung) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1970) (one source) |
+| Haeun | Korean | Haeun (source spelling Ha-eun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 2011) (one source) |
+| Hyeonju | Korean | Hyeonju (source spelling Hyun-joo) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1970) (one source) |
+| Hyeonjeong | Korean | Hyeonjeong (source spelling Hyun-jung) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, the 1970s) (one source) |
+| Jieun | Korean | Jieun (source spelling Ji-eun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1980) (one source) |
+| Jihye | Korean | Jihye (source spelling Ji-hye) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1980 to 1990) (one source) |
+| Jihyeon | Korean | Jihyeon (source spelling Ji-hyun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
+| Jiyeong | Korean | Jiyeong (source spelling Ji-young) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, the 1970s) (one source) |
+| Minji | Korean | Minji (source spelling Min-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
 
 ## surnames (family names)
 
