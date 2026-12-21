@@ -198,6 +198,7 @@ export function refusalLine(code, town, detail) {
     case 'unknown_power': return `This power is no longer in ${town}.`;
     case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
+    case 'hides_owed': return 'Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';

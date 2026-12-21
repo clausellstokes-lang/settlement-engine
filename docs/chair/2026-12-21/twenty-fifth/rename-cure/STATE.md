@@ -74,6 +74,9 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 
 ## FOR STRIKING
 
+- NEW WORDS FOR THE OWNER (a held line, the chair's words of 2026-12-21, commit of its own): src/copy/townPages.js,
+  code hides_owed: "Saved. A hidden power is not yet hidden under its new name. Press Save again to finish."
+
 - S2 changes the working copy's Save that every town page shares (src/store/townEditSession.js :: saveTownEdit): old, a
   failed write stayed in the library's row and in the outbox; new, it is laid back and withdrawn
 - S2 adds to the store: outbox.js :: withdraw, campaignSliceShared.js :: withdrawSaveUpdate and saveWriteWaiting (first
