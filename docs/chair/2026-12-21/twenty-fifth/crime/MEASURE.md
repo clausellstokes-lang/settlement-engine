@@ -229,3 +229,33 @@ Three roads by which a crisis reaches crime: (A) the multiplier inside criminalE
 | mass_migration | 84 | 84 | 41 | 84 | 41 |
 
 READING: (B) and (C) reach the same figure (defence's crime part) in 297 towns: a double count. (A) moves another figure (criminalEffective) and doubles nothing of defence. Wartime is (A) and (B) alone.
+
+## THE FOURTH MEASURE AGAIN (CRIME 5, after step (v); measure-v.mjs 14 with the column (C applied): towns where defence lays a crisis row on its crime part, read from defence itself)
+
+BEFORE, at c93ecbfb (the tip before (v)):
+
+|  | towns |
+|---|---|
+| towns under a crisis (made, of 1218; 0 failed; 323 s) | 1218 |
+| (A) the multiplier moves criminalEffective | 882 (gap least / middle / most: -20 / 6.9 / 17.5) |
+| (B) the opening's lift moves the reading of the brakes | 338 (take gap 1 / 10 / 22; reading gap 0.3 / 24.9 / 59.6) |
+| (C) defence's row moves defence's crime | 798 (product 0.6 / 1.2 / 1.4) |
+| DOUBLE: (B) and (C) both reach defence's crime part | 297 |
+| (C applied) defence lays a crisis row on its crime part | 781 |
+| DOUBLE APPLIED: (B) and (C applied) | 296 |
+| (A) and (C) both move with a crisis (apart: different figures) | 798 |
+
+AFTER, at 45561963 (step (v) and its re-aims):
+
+|  | towns |
+|---|---|
+| towns under a crisis (made, of 1218; 0 failed; 269 s) | 1218 |
+| (A) the multiplier moves criminalEffective | 0 (gap least / middle / most: -) |
+| (B) the opening's lift moves the reading of the brakes | 336 (take gap 1 / 10 / 22; reading gap 0.3 / 24.9 / 59.6) |
+| (C) defence's row moves defence's crime | 798 (product 0.6 / 1.2 / 1.4) |
+| DOUBLE: (B) and (C) both reach defence's crime part | 295 |
+| (C applied) defence lays a crisis row on its crime part | 0 |
+| DOUBLE APPLIED: (B) and (C applied) | 0 |
+| (A) and (C) both move with a crisis (apart: different figures) | 0 |
+
+(C) counts the table's rows, kept as data; (C applied) counts what defence lays. DOUBLE APPLIED: 296 of 1,218 before, 0 of 1,218 after. (B) 338 -> 336: the opening's lift now reads crime without the multiplier.

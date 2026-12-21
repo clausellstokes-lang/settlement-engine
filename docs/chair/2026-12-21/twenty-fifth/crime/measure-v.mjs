@@ -9,6 +9,9 @@
 //       opening, so the lift reaches the reading of the brakes and defence's crime part;
 //   (C) DEFENCE'S ROWS (defenceWeights.js, the `crime` column of the one crisis table), laid on the reading in defence.
 // A DOUBLE COUNT is a figure reached by two roads: defence's crime part by (B) and (C); the reading by (A) is apart.
+// CRIME 5, step (v): (C) counts the table's rows; (C applied) counts the towns where defence's crime part is not the cut
+// by the bare reading (order before crime recomputed from the parts), i.e. where defence lays a row. DOUBLE APPLIED is
+// (B) and (C applied). Run on the tip before (v) and after it, the same tool.
 import { resolve } from 'node:path';
 const imp = (p) => import(resolve(process.cwd(), p));
 const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
@@ -16,6 +19,9 @@ const { getInstFlags } = await imp('src/generators/priorityHelpers.js');
 const { criminalTakeOf } = await imp('src/generators/economy/incomeShares.js');
 const { criminalBrakesOf } = await imp('src/generators/economy/criminalPower.js');
 const { DEFENCE_TUNING: W } = await imp('src/data/defenceWeights.js');
+const { crimeReadingAt } = await imp('src/generators/economy/crimeReading.js');
+const { defenceWillHoldOf } = await imp('src/generators/defenseGenerator.js');
+const { CRIMINAL_POWER_TUNING: CT } = await imp('src/data/criminalPowerTuning.js');
 const { STRESS_TYPE_MAP } = await imp('src/data/stressTypes.js');
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -48,8 +54,13 @@ for (const j of jobs) {
     const reading = criminalBrakesOf(s, { part: 'own' }).crime; const reading0 = criminalBrakesOf(unlifted, { part: 'own' }).crime;
     const rowsC = types.filter((k) => Object.hasOwn(W.crises, k) && Object.hasOwn(W.crises[k], 'crime')).map((k) => W.crises[k].crime);
     const product = rowsC.reduce((a, v) => a * v, 1);
+    const { parts } = defenceWillHoldOf(s);
+    const ob = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q.id === 'crime' ? 0 : (q.dims.int || 0)), 0)));
+    const bare = -(ob * CT.orderCut * crimeReadingAt(s, ob, { part: 'own' }).crime) / 100;
+    const laid = parts.find((q) => q.id === 'crime')?.dims.int ?? 0;
+    const Capplied = Math.abs(laid - (bare < 0 ? bare : 0)) > 1e-9;
     rows.push({ seed: j.seed, crisis: j.crisis, A: withC.criminalEffective !== without.criminalEffective, effGap: withC.criminalEffective - without.criminalEffective,
-      lift, B: reading !== reading0, takeGap: take - take0, readGap: reading - reading0, C: product !== 1, product });
+      lift, B: reading !== reading0, takeGap: take - take0, readGap: reading - reading0, C: product !== 1, product, Ca: Capplied });
   } catch { failed += 1; }
 }
 const n = rows.length;
@@ -62,6 +73,8 @@ console.log(`| (A) the multiplier moves criminalEffective | ${count((r) => r.A)}
 console.log(`| (B) the opening's lift moves the reading of the brakes | ${count((r) => r.B)} (take gap ${mid(rows.filter((r) => r.B).map((r) => r.takeGap))}; reading gap ${mid(rows.filter((r) => r.B).map((r) => r.readGap))}) |`);
 console.log(`| (C) defence's row moves defence's crime | ${count((r) => r.C)} (product ${mid(rows.filter((r) => r.C).map((r) => r.product))}) |`);
 console.log(`| DOUBLE: (B) and (C) both reach defence's crime part | ${count((r) => r.B && r.C)} |`);
+console.log(`| (C applied) defence lays a crisis row on its crime part | ${count((r) => r.Ca)} |`);
+console.log(`| DOUBLE APPLIED: (B) and (C applied) | ${count((r) => r.B && r.Ca)} |`);
 console.log(`| (A) and (C) both move with a crisis (apart: different figures) | ${count((r) => r.A && r.C)} |`);
 console.log('\n| crisis | towns | A | B | C | B and C |\n|---|---|---|---|---|---|');
 for (const [k, c] of Object.entries(byCrisis)) console.log(`| ${k} | ${c.n} | ${c.A} | ${c.B} | ${c.C} | ${c.BC} |`);
