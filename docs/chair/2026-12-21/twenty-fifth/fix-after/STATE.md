@@ -1,3 +1,18 @@
+# FIX 4 (after FIX 3, FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
+
+## FIX 4 (seated by the twenty-fifth chair, SEAT-FIX-4.txt; base 0fd2362253; two units, (8) and (9))
+### BUILT
+- 031f47f637 (9) HELD for READER 1: the guard holds the count of ANYONE rows (59) beside USER's pinned set, and calls every TRIGGER row
+  as anon and as authenticated. Two plants, each red, taken out; 62 of 62.
+### AT WORK
+- (8) supabase/migrations/232_register_classes_made_true.sql, the register's rows and the pins that move with it, one added file
+  under tests/security. HELD for READER 1. Not pushed yet. Applied by no seat: the owner applies it.
+### RESUME PLAN (FIX 4)
+1. Read SEAT-FIX-4.txt, COMMON-TWENTY-FIFTH.md and this section; `npm ci`; work at this lane's tip.
+2. Ask the chair for the words of (8) if it is not under BUILT; they are in its message alone.
+
+---
+
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
 ## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:48 UTC; FIX 3 closed at its context line)
