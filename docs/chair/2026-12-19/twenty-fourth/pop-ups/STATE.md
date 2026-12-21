@@ -26,6 +26,15 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
     page drawn, the bookmark's actions "Back" alone.
   - `e87274be` P1's re-aims (below). `3ccad4a3` the figure (below).
   - `1730350e` THE CHAIR'S NAMED RE-AIM, HELD: `tests/security/houseDescEyeClosed.test.jsx` cases 3 and 4 (below).
+  - `068ba30c` (c) MONEY $2, HELD ALONE (named to the chair): the founder's plate (`founders/ChairDrawer.jsx`, live on
+    /founders) unfolds under the roll in the Hall's flow (FoundersHallPage.jsx), word for word: "Chair {numeral}", the name or
+    "This chair is held", the ring, the seating year, the bio or "This founder has not written a line for their plate.",
+    "Nothing on this plate is shown without its holder's consent.", and "Close". No ground (and with it its spoken "Close this
+    founder's plate"), panel or dialog. The name and bio in the sheet's own inks (`--oc-ink-strong`, `--oc-ink-body`; the
+    panel's light inks stood on its dark ground). Close and Escape inside fold it; mark to the part, back to the plate. NEW
+    `tests/components/chairPlateInPlace.test.jsx` (3), red 2 of 3 on the base. `15a8368c` re-aims, `d5f3c57c` rows,
+    `faed514f` figure (below). PICTURES m2-old (`dd6e4167`), m2-new (`068ba30c`): the Hall's roll is served by the database,
+    so each tree ran with the configured seam and a stubbed roll of two sample chairs (sample words), plate VII pressed.
 - THE CASES THAT PIN WHAT A READER'S PAGE SHOWS (houseDescEyeClosed), before P1 and after, every audience the file
   renders (players' page: the eye closed, at rest, open, the spared house): case 1 (the Institutions tab and the search:
   no line under a closed eye) green, green; case 2 (a shown line printed) green, green; case 3 (closed eye: no line on a
@@ -43,7 +52,11 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
     `tests/design/organicHousesTowns.test.jsx`: the house link found by aria-haspopup; by `data-institution-link`.
     servicesBillProves (g): the live tab's card roundings above 0; 0 (no card drawn in the flow), anchored by its providers'
     links drawn above 0.
-  - `tests/lint/dialogExit.walker.test.js` floor 22; 21 (figure, its own commit).
+  - `tests/lint/dialogExit.walker.test.js` floor 22; 21 (figure, its own commit). $2: 21; 20.
+  - MONEY $2: `tests/components/foundersHallPage.test.jsx` (3): the dialog; the region named by the plate's heading.
+    Escape on the window; Escape inside the part. SIGNED BY THE SEAT: `tests/lint/bottomAnchoredChrome.walker.test.js`
+    EXEMPT loses the ChairDrawer row; `tests/design/boxedPanels.base.json` loses the ChairDrawer row (each by the one row $2
+    takes out).
   - `tests/security/houseDescEyeClosed.test.jsx` (the chair's named re-aim): the helper reads the page and presses Back;
     `tally` asserts a page for every trigger pressed (equal, above zero); names "popover" to "profile page" in cases 3
     and 4. BEYOND THE LETTER, NAMED TO THE CHAIR: `triggersIn` finds `button[data-institution-link]` (it found
@@ -57,12 +70,16 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
   institutionsRollProves, uiA11yContract.walker, lucideTotality, houseNamesNewBatchC, houseNamesPrimitives,
   institutionsInverted, townPagesConnections, dossierEntityLink, supplyLineWordSurfaces, houseDescReader.walker,
   ruinFilterRoster.walker, institutionProfile, houseBacksHiddenTie, houseDescEyeClosed.
-- FOR STRIKING: OLD a house's name opened its profile on a dimmed ground, a framed card with a Close mark; NEW the
+- RED ON THE BASE, the same after $2: boxedPanels (townPages.css listed 1, found 0).
+- FOR STRIKING: OLD a founder's plate opened a right-side panel on a dimmed Hall; NEW its words unfold under the roll.
+  OLD a house's name opened its profile on a dimmed ground, a framed card with a Close mark; NEW the
   profile is a page in the tab's place on the tab's paper, "Back" its one action in the bookmark.
 - CHOICES NOT BUILT: Escape as a way back from the profile page (not ordered).
 - RESUME PLAN (POP-UPS 9): (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
-  (3) NEXT (c) MONEY $2, $1, $5 as POP-UPS 8's resume plan point (4) gives, each word for word in a commit holding it
-  alone, with m2, m1, m5 pictures (old on `dd6e4167`), its old place, new place and words to the chair as built. (4)
+  (3) $2 BUILT (held). NEXT $1 then $5 as POP-UPS 8's resume plan point (4) gives, each word for word in a commit holding
+  it alone, with m1, m5 pictures (old on `dd6e4167`), its old place, new place and words to the chair as built. A roll or
+  account the local seam lacks: a configured dev server (the three variables of `playwright.config.js`'s second server)
+  and Playwright route stubs. (4)
   Pictures: `git archive <sha> | tar -x` into a scratch folder, link node_modules, `npx vite --mode e2e --port <n>`; a
   premium mock account (`settlement_mock_auth`, as e2e/flow-d-export.spec.js); 390 by 844, scale 2.
 
