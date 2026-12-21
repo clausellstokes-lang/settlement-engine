@@ -51,29 +51,54 @@ export function veilKeysMovedBy(before, after) {
 }
 
 /**
- * The overrides with every hidden address a rename re-keyed carried to its card's new key, the old kept.
+ * The overrides with every writing of a moved card carried to its new key, the old kept (H4, LIFT 3: a showing goes no further
+ * than the name it was made for). At a new key a hide always lands, whatever stood there; a showing already there stands only
+ * where the card's old key writes that same part shown too, else it is taken out.
+ * @param {unknown} memberOverrides the save row's `gallery_member_overrides`
+ * @param {Map<string, Iterable<string>>} moved each moved card, `${kind}\u0000${oldId}` to its new ids
+ * @param {{ showings?: boolean }} [opts] `showings` false carries the hides alone
+ * @returns {unknown} the overrides (the same object where nothing moves)
+ */
+export function carryWritingsTo(memberOverrides, moved, { showings = true } = {}) {
+  const veil = readShareVeil(memberOverrides);
+  if (!veil.deltas.length || !moved.size) return memberOverrides;
+  const written = new Map(veil.deltas.map((d) => [d.address, d.hidden]));
+  /** @type {Map<string, string[]>} a new key to the old keys that move to it */
+  const from = new Map();
+  for (const [old, ids] of moved) {
+    const [kind, id] = old.split('\u0000');
+    for (const next of ids) from.set(`${kind}\u0000${next}`, [...(from.get(`${kind}\u0000${next}`) || []), id]);
+  }
+  const at = (/** @type {{ type: string, kind: string, field?: string }} */ p, /** @type {string} */ id) => (p.type === 'card' ? `card:${p.kind}:${id}` : `field:${p.kind}:${id}:${p.field}`);
+  const cardOf = (/** @type {string} */ address) => { const p = parseVeilAddress(address); return p && (p.type === 'card' || p.type === 'field') ? p : null; };
+  const kept = veil.deltas.filter((d) => {
+    const p = d.hidden ? null : cardOf(d.address);
+    const olds = p && from.get(`${p.kind}\u0000${p.id}`);
+    return !p || !olds || olds.every((id) => written.get(at(p, id)) === false);
+  });
+  const now = new Map(kept.map((d) => [d.address, d.hidden]));
+  let changed = kept.length !== veil.deltas.length;
+  for (const d of veil.deltas) {
+    const p = d.hidden || showings ? cardOf(d.address) : null;
+    if (!p) continue;
+    for (const next of moved.get(`${p.kind}\u0000${p.id}`) || []) {
+      const address = at(p, next);
+      if (d.hidden ? now.get(address) === true : now.has(address)) continue;
+      now.delete(address);
+      now.set(address, d.hidden);
+      changed = true;
+    }
+  }
+  return changed ? writeShareVeil(memberOverrides, [...now].map(([address, hidden]) => ({ address, hidden }))) : memberOverrides;
+}
+
+/**
+ * The overrides across a rename: `carryWritingsTo` over the cards the rename re-keyed.
  * @param {unknown} memberOverrides the save row's `gallery_member_overrides`
  * @param {unknown} before @param {unknown} after
  * @returns {unknown} the overrides (the same object where nothing moves)
  */
 export function carryVeilAcrossRename(memberOverrides, before, after) {
-  const veil = readShareVeil(memberOverrides);
-  if (!veil.deltas.length) return memberOverrides;
-  const moved = veilKeysMovedBy(before, after);
-  if (!moved.size) return memberOverrides;
-  const held = new Set(veil.deltas.map((d) => d.address));
-  /** @type {Array<{ address: string, hidden: boolean }>} */
-  const added = [];
-  for (const d of veil.deltas) {
-    const p = parseVeilAddress(d.address);
-    if (!p || (p.type !== 'card' && p.type !== 'field')) continue;
-    const next = moved.get(`${p.kind}\u0000${p.id}`);
-    if (!next) continue;
-    const address = p.type === 'card' ? `card:${p.kind}:${next}` : `field:${p.kind}:${next}:${p.field}`;
-    if (held.has(address)) continue;
-    held.add(address);
-    added.push({ address, hidden: d.hidden });
-  }
-  if (!added.length) return memberOverrides;
-  return writeShareVeil(memberOverrides, [...veil.deltas, ...added]);
+  if (!readShareVeil(memberOverrides).deltas.length) return memberOverrides;
+  return carryWritingsTo(memberOverrides, new Map([...veilKeysMovedBy(before, after)].map(([old, next]) => [old, [next]])));
 }

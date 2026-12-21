@@ -4,13 +4,13 @@
  * the names and places a share's hides are keyed on. Where the active save holds share overrides and there is a cloud:
  *   (a) `closeShareFirst`, BEFORE anything is laid in the store or sent: the row is read as it stands and the closed set
  *       (`domain/display/veilClosedFirst.js`) is written to it and awaited; a refused read or write refuses the whole change;
- *   (b) `writeCarried`, after it: the row read again, and the carried overrides written with every hide it then holds; where
+ *   (b) `writeCarried`, after it, and only once the changed record has landed (H4): the row read again, and the carried overrides written with every hide it then holds; where
  *       that is refused the closed set stands on the row, which hides more and never less.
  * A row the read does not see refuses the change too: the save holds overrides, so its row is there, and only a session that
  * cannot see it (and whose hide would land nowhere) reads none. With no cloud nothing is read (the callers ask first).
  * Lazy: fetched at the action seam by both callers; it rides no first-paint byte.
  */
-import { closedSetOf, withRowHides } from '../domain/display/veilClosedFirst.js';
+import { closedSetOf, withRowHides, withoutShowingsNotHeld } from '../domain/display/veilClosedFirst.js';
 
 /** The last write still on its way, by save: a second change of the same save waits for it. @type {Map<string, Promise<void>>} */
 const onItsWay = new Map();
@@ -26,10 +26,12 @@ export async function closeShareFirst(saveId, overrides, carry) {
     const [{ updateGalleryMetadata }, { readRowOverrides }] = await Promise.all([import('../lib/gallery.js'), import('../lib/saves.js')]);
     const row = await readRowOverrides(String(saveId));
     if (row === undefined) return { ok: false };
-    const held = withRowHides(row, overrides, overrides);
+    // H4: the row rules: a showing it no longer holds is not carried, whatever the store's copy says
+    const mine = withoutShowingsNotHeld(row, overrides);
+    const held = withRowHides(row, mine, mine);
     const moved = carry(held);
     if (moved === held) return { ok: true, closed: null, carried: overrides };
-    const carried = withRowHides(row, overrides, moved);
+    const carried = withRowHides(row, mine, moved);
     const closed = closedSetOf(row, carried);
     await updateGalleryMetadata(/** @type {string} */ (saveId), { memberOverrides: closed });
     return { ok: true, closed, carried };
@@ -42,13 +44,18 @@ export async function closeShareFirst(saveId, overrides, carry) {
 /**
  * The carried overrides, written after the change: the store's row at once, then the cloud's (not awaited by the caller).
  * @param {() => any} get @param {string|number} saveId @param {unknown} before the overrides `next` was made from (the closed
- *   set where it was written first) @param {unknown} next @param {{ cloud: boolean, tag: string }} how
+ *   set where it was written first) @param {unknown} next @param {{ cloud: boolean, tag: string, record?: unknown }} how `record` is
+ *   the answer of the record's own save; with a cloud, anything but true leaves the closed set, on the row and in the store
  */
-export function writeCarried(get, saveId, before, next, { cloud, tag }) {
+export function writeCarried(get, saveId, before, next, { cloud, tag, record }) {
   get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
   const key = String(saveId);
   const write = (async () => {
     try {
+      if (cloud && (await record) !== true) {
+        get().updateSavedSettlement?.(saveId, { gallery_member_overrides: before });
+        return;
+      }
       const { updateGalleryMetadata } = await import('../lib/gallery.js');
       const row = cloud ? await (await import('../lib/saves.js')).readRowOverrides(key) : undefined;
       const kept = row === undefined ? next : withRowHides(row, before, next);

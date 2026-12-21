@@ -4,8 +4,9 @@
  * hidden, and what the maker showed or wrote passes to no other thing.
  *
  * Beside `veilRename.js`, and by its rule: every writing stays at its own address. A person the regeneration KEPT (the pipeline's
- * report, `preserved`: from the old id to the new) takes each writing of theirs to their new key too (a hide, and a secret's
- * writing), the old kept. A SHOWING stands only at a key where the regeneration kept the same person: a secret written shown,
+ * report, `preserved`: from the old id to the new) takes each writing of theirs to their new key too, the old kept. A SHOWING OF
+ * ANY PART is made for a person, never for the place they hold (H4, LIFT 3): it stands only at a key where the regeneration kept
+ * the same person; a hide lands at a new key whatever stood there: a part written shown,
  * and a person's entry holding the old switch's true (read as that secret's eye written shown), are taken out at every other
  * key, whether or not a person stood there before. A kept person who moved takes a showing along as the secret's eye written
  * shown at the new key, in the veil's spelling (the carry never writes a true), where no writing of that eye stands there.
@@ -52,7 +53,6 @@ export function carryVeilAcrossRegeneration(memberOverrides, _before, _after, re
   // the person at a key is still the person a writing was made on only where the regeneration kept that person at that key
   const samePerson = (/** @type {string} */ key) => keptTo.get(key) === key;
   const veil = readShareVeil(memberOverrides);
-  const held = new Set(veil.deltas.map((d) => d.address));
   /** @type {Array<{ address: string, hidden: boolean }>} */
   const added = [];
   const carry = (/** @type {string} */ address, /** @type {boolean} */ hidden) => {
@@ -62,15 +62,17 @@ export function carryVeilAcrossRegeneration(memberOverrides, _before, _after, re
   };
   let changed = false;
   /** @type {Array<{ address: string, hidden: boolean }>} */
-  const kept = [];
+  const kept = veil.deltas.filter((d) => {
+    const p = d.hidden ? null : parseVeilAddress(d.address);
+    return !p || (p.type !== 'card' && p.type !== 'field') || p.kind !== 'npc' || samePerson(String(p.id));
+  });
+  if (kept.length !== veil.deltas.length) changed = true;
+  const held = new Set(kept.map((d) => d.address));
   for (const d of veil.deltas) {
     const p = parseVeilAddress(d.address);
     const cardOrField = p && (p.type === 'card' || p.type === 'field') ? p : null;
     const person = cardOrField && cardOrField.kind === 'npc' ? String(cardOrField.id) : null;
     const field = cardOrField && cardOrField.type === 'field' ? cardOrField.field : null;
-    // a showing never passes: a secret written shown stands only where the same person was kept at its key
-    if (person && field === 'secret' && !d.hidden && !samePerson(person)) changed = true;
-    else kept.push(d);
     // a kept person takes their writings to their new key, the old kept
     const next = person ? keptTo.get(person) : undefined;
     if (next && next !== person) carry(field === null ? `card:npc:${next}` : `field:npc:${next}:${field}`, d.hidden);

@@ -3,7 +3,9 @@
  * every hide of both sides and only the showings that stand in both; the last write's set keeps every hide the row holds.
  */
 import { describe, expect, test } from 'vitest';
-import { closedSetOf, withRowHides } from '../../../src/domain/display/veilClosedFirst.js';
+import { closedSetOf, withRowHides, withoutShowingsNotHeld } from '../../../src/domain/display/veilClosedFirst.js';
+import { carryWritingsTo } from '../../../src/domain/display/veilRename.js';
+import { carryVeilAcrossRegeneration } from '../../../src/domain/display/veilRegeneration.js';
 import { readShareVeil, writeShareVeil, VEIL_MAX_DELTAS } from '../../../src/domain/display/galleryVeil.js';
 
 const A = 'field:faction:faction.a:description';
@@ -54,5 +56,32 @@ describe('the last write\'s set', () => {
     const lifted = of({ [RUMOUR]: false });
     expect(told(withRowHides(of({}), lifted, lifted))).toEqual({});
     expect(told(withRowHides(of({}), of({}), lifted))).toEqual({ [RUMOUR]: false });
+  });
+});
+
+describe('H4: a showing goes no further than the person or the name it was made for', () => {
+  const to = (/** @type {Record<string, string[]>} */ m) => new Map(Object.entries(m).map(([k, v]) => [`faction\u0000faction.${k}`, v.map((x) => `faction.${x}`)]));
+  test('at a moved card\'s new key a hide lands whatever stood there; a showing there stands only where the old key shows it too', () => {
+    expect(told(carryWritingsTo(of({ [B]: false, [A]: true }), to({ a: ['b'] })))).toEqual({ [A]: true, [B]: true });
+    expect(told(carryWritingsTo(of({ [B]: false }), to({ a: ['b'] })))).toEqual({});
+    const both = of({ [A]: false, [B]: false });
+    expect(carryWritingsTo(both, to({ a: ['b'] }))).toBe(both);
+    expect(told(carryWritingsTo(of({ [A]: false }), to({ a: ['b'] })))).toEqual({ [A]: false, [B]: false });
+    expect(told(carryWritingsTo(of({ [A]: false, [B]: true }), to({ a: ['b'] })))).toEqual({ [A]: false, [B]: true });
+  });
+  test('two cards that take each other\'s names each keep their own hide', () => {
+    expect(told(carryWritingsTo(of({ [A]: true, [B]: false }), to({ a: ['b'], b: ['a'] })))).toEqual({ [A]: true, [B]: true });
+  });
+  test('the store\'s copy keeps only the showings the row holds, a secret in either of its spellings', () => {
+    expect(told(withoutShowingsNotHeld(of({}), of({ [A]: false, [B]: true })))).toEqual({ [B]: true });
+    const mine = of({ [C]: false });
+    expect(withoutShowingsNotHeld(of({ [C]: false }), mine)).toBe(mine);
+    expect(withoutShowingsNotHeld({ 'zq-c': { revealDm: true } }, mine)).toBe(mine);
+    expect(told(withoutShowingsNotHeld(of({ [C]: true }), mine))).toEqual({});
+    expect(withoutShowingsNotHeld({}, { 'zq-c': { revealDm: true, allowImport: true }, p: { revealDm: false } })).toEqual({ 'zq-c': { allowImport: true }, p: { revealDm: false } });
+  });
+  test('the people: a kept person\'s hide lands at their new place whatever showing was left there', () => {
+    const o = of({ 'field:npc:x:goals': false, 'field:npc:a:goals': true });
+    expect(told(carryVeilAcrossRegeneration(o, null, null, { preserved: [{ fromId: 'a', id: 'x' }] }))).toEqual({ 'field:npc:a:goals': true, 'field:npc:x:goals': true });
   });
 });

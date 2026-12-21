@@ -126,7 +126,7 @@ describe('the share dialog\'s first export (ShareToGallery\'s publish)', () => {
 
 /** A small store holding one open town with a power, its people and its share overrides. @param {any} overrides */
 const storeOf = (overrides) => {
-  const persist = vi.fn();
+  const persist = vi.fn(async () => true);
   /** @type {any} */ let state;
   const set = (/** @type {(d: any) => void} */ fn) => { state = produce(state, fn); };
   state = { phase: 'draft', activeSaveId: 'zq-row', campaigns: [], locks: {}, persistActiveSaveEdit: persist,
@@ -141,7 +141,7 @@ describe('the carries across a rename and a regeneration', () => {
   const getOf = (spy) => () => ({ settlement: { name: 'Ashby' }, activeSaveId: 'zq-row', updateSavedSettlement: spy,
     savedSettlements: [{ id: 'zq-row', gallery_member_overrides: writeShareVeil({}, []) }] });
   test('the rename\'s carry keeps the row\'s hide beside the carried one', async () => {
-    await carryShareVeil(getOf(vi.fn()), 'zq-row', writeShareVeil({}, []), {});
+    await carryShareVeil(getOf(vi.fn()), 'zq-row', writeShareVeil({}, []), {}, null, true);
     await waitFor(() => expect(written().length).toBe(1));
     expect(hidden(written()[0], SECRET)).toBe(true);
     expect(hidden(written()[0], OTHER)).toBe(true);
@@ -158,14 +158,14 @@ describe('the carries across a rename and a regeneration', () => {
     expect(written()).toEqual([]);
   });
   test('the regeneration\'s carry keeps the row\'s hide beside the carried one', async () => {
-    await carryShareVeilAfterRegen(getOf(vi.fn()), {}, {});
+    await carryShareVeilAfterRegen(getOf(vi.fn()), {}, {}, null, true);
     await waitFor(() => expect(written().length).toBe(1));
     expect(hidden(written()[0], SECRET)).toBe(true);
     expect(hidden(written()[0], OTHER)).toBe(true);
   });
   test('the regeneration\'s carry: a refused read writes nothing to the row', async () => {
     H.failRead = true;
-    await carryShareVeilAfterRegen(getOf(vi.fn()), {}, {});
+    await carryShareVeilAfterRegen(getOf(vi.fn()), {}, {}, null, true);
     await new Promise((r) => setTimeout(r, 100));
     expect(written()).toEqual([]);
   });
@@ -174,13 +174,13 @@ describe('the carries across a rename and a regeneration', () => {
 describe('THE HIDE GOES FIRST (LIFT 3, unit H1): the closed set on the row before the change, and nothing moves without it', () => {
   const rename = (/** @type {any} */ t) => renameFactionImpl(t.get, t.set, 0, 'Zq New');
   const parts = () => ({ npcs: [{ id: 'npc_1', name: 'Tob' }] });
-  const fold = (/** @type {any} */ t) => foldRegeneratedRoster(t.get, t.set, parts(), { preserved: [] });
+  const fold = (/** @type {any} */ t) => foldRegeneratedRoster(t.get, t.set, parts(), { preserved: [] }, true);
   const powerOf = (/** @type {any} */ t) => t.get().settlement.powerStructure.factions[0].faction;
   const personOf = (/** @type {any} */ t) => t.get().settlement.npcs[0].name;
 
   test('the rename: the first write lands before the record is sent; the last keeps every hide', async () => {
     const t = storeOf(writeShareVeil({}, []));
-    t.persist.mockImplementation(() => { sent.push({ write: 'record', keys: [] }); });
+    t.persist.mockImplementation(() => { sent.push({ write: 'record', keys: [] }); return true; });
     expect((await rename(t)).changed).toBe(true);
     await waitFor(() => expect(written().length).toBe(2));
     expect(sent.map((x) => x.write)).toEqual(['settlements', 'record', 'settlements']);

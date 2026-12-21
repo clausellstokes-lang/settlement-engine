@@ -51,6 +51,6 @@ export async function renameHidesFirst({ saves, renamed, ids, hostId, ownerId, l
   if (!written || !current()) return;
   if (going.size < ids.length) refused();
   for (const { id, overrides, first } of going.values()) {
-    if (overrides && first.carried !== overrides) writeCarried(useStore.getState, id, first.closed, first.carried, { cloud: true, tag: 'rename' });
+    if (overrides && first.carried !== overrides) writeCarried(useStore.getState, id, first.closed, first.carried, { cloud: true, tag: 'rename', record: written });
   }
 }

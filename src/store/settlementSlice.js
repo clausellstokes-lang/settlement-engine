@@ -915,7 +915,7 @@ export const createSettlementSlice = (set, get) => ({
     if (typeof afterState.updateSavedSettlement === 'function') {
       afterState.updateSavedSettlement(activeSaveId, savePartial);
     }
-    persistSaveUpdate(activeSaveId, {
+    return persistSaveUpdate(activeSaveId, {
       settlement: savePartial.settlement,
       campaignState: savePartial.campaignState,
     });

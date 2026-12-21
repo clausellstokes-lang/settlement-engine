@@ -605,17 +605,18 @@ export async function foldRegenIdentityAfterRegen(get, set, preservation) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {Record<string, any>} parts  the regenerated roster fields
  * @param {{ preserved?: Array<{id?: string, fromId?: string, name?: string}> }|null|undefined} preservation
+ * @param {unknown} [record] the answer of the regenerated record's save, sent by the caller after the fold (H4)
  * @returns {Promise<boolean|undefined|{ refused: true }>} settles when the pin write and the
  *   world-identity fold have both landed; resolves to the pin persist's own result, or to
  *   `{ refused: true }` where the share's hides could not be written first (nothing landed)
  */
-export function foldRegeneratedRoster(get, set, parts, preservation) {
+export function foldRegeneratedRoster(get, set, parts, preservation, record = undefined) {
   const before = get().settlement;
   const land = (/** @type {{ closed: unknown, carried: unknown } | null} */ first) => {
     set(s => { Object.assign(s.settlement, parts); remapLocksAfterRegen(s, preservation); });
     const pins = remapPinnedNpcsAfterRegen(get, set, preservation);
     const identity = foldRegenIdentityAfterRegen(get, set, preservation);
-    const veil = carryShareVeilAfterRegen(get, before, preservation, first);
+    const veil = carryShareVeilAfterRegen(get, before, preservation, first, record);
     return Promise.all([pins, identity, veil]).then(([pinned]) => pinned);
   };
   // H1 (LIFT 3): THE HIDE GOES FIRST. Where the save holds share overrides and there is a cloud, the closed set is written to the
@@ -660,10 +661,10 @@ function heldShareOverrides(get) {
  * @param {() => any} get
  * @param {unknown} before the settlement before the roster landed
  * @param {{ preserved?: Array<{id?: string, fromId?: string}> }|null|undefined} preservation
- * @param {{ closed: unknown, carried: unknown } | null} [first]
+ * @param {{ closed: unknown, carried: unknown } | null} [first] @param {unknown} [record]
  * @returns {Promise<boolean>} true when the overrides moved
  */
-export async function carryShareVeilAfterRegen(get, before, preservation, first = null) {
+export async function carryShareVeilAfterRegen(get, before, preservation, first = null, record = undefined) {
   const held = heldShareOverrides(get);
   if (!held) return false;
   const { saveId, overrides } = held;
@@ -671,7 +672,7 @@ export async function carryShareVeilAfterRegen(get, before, preservation, first 
   const next = first ? first.carried : carryVeilAcrossRegeneration(overrides, before, get().settlement, /** @type {any} */ (preservation));
   if (next === overrides) return false;
   const { writeCarried } = await import('./shareVeilFirst.js');
-  writeCarried(get, saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'regenerate' });
+  writeCarried(get, saveId, first ? first.closed : overrides, next, { cloud: savesService.isConfigured, tag: 'regenerate', record });
   return true;
 }
 
