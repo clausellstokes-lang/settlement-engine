@@ -36,7 +36,7 @@ towns, (d) the simpler names only on the chair's ruling, (e) the legacy annotati
 | 4f | the comment of TAIL-POWERS-B-2 laid back (AA-18 point 4 (g)) | pushed, `36a1b286e` |
 | 4g | MEASURE ONLY: the legacy annotations the tail does not re-run | measured, see its section |
 | 6 | the re-record | only after the owner signs |
-| 7a | POWER LAW 4: the five reds of the call read (seating message 3 (a)) | read and sent to the chair; ONE IS A FAULT OF THE BASE (bar6, LAW 10f-backs), four move by the rule; NONE RE-AIMED, waiting on the chair's naming and its ruling on the fault |
+| 7a | POWER LAW 4: the five reds of the call read (seating message 3 (a)) | read and sent; ONE IS A FAULT OF THE BASE (bar6, LAW 10f-backs): the chair's ruling to come, NO CURE BUILT before it. The four NAMED by the chair (2026-12-21): (4) castPowers I-5 `0d2d22c8f8` and (3) criminalHouseNoDefault `2ed91b932b` built; (1) powerSupport and (2) castPowers Church Council HELD: each hides one more figure behind the first, asked of the chair (see 7a) |
 | 7b | POWER LAW 4: AA-20 point 10's list | pushed: `34ab4b9ab0` (the safety file), `d18b6543bc` (the merits file), this STATE |
 
 ### Unit 1, as built
@@ -338,6 +338,22 @@ pass leaves it and once with the score before the cut and its band; everything e
 | `tests/domain/dossier/criminalHouseNoDefault.test.js` rw3-city-infiltrated-1 "... keeps its other default houses" | a house lands on the seat by the default words | none by default | rule from above: every house owes 0.05, so it backs the ruler by the row. Re-aim: it still answers to the seat, by the part owed |
 | `tests/generators/people/castPowers.test.js` "a Church Council ... rule A" | Great cathedral: Religious Authorities 1 | 0.95, Church Council 0.05 | a faith council rules from above; owed 0.05 |
 
+THE RE-AIMS (the chair's naming of 2026-12-21, under the owner's signing; each a commit that changes its file alone):
+- (4) `castPowers` I-5 (`0d2d22c8f8`): the oracle gains the one rule, a noble body with no face of its own is faced by its
+  landed head (COHERENCE-POWERS-6 item 1; the landed families as literals), stated in the floor checker's head as item 2
+  is; towns 131 and 239 asserted (the oracle faced their Noble Houses by the head). Plant (the producer's noble-body face
+  off): I-5 red at five floors; restored, sha256 equal.
+- (3) `criminalHouseNoDefault` (`2ed91b932b`): "a house of no power's kind still answers to the seat" now reads a house
+  whose one backing is the ruler at `PART_OWED.above.far` (aligned), not the default words; every line about the criminal
+  house letter for letter. Plant (the far part 0): red; restored, sha256 equal.
+- (1) `powerSupport` "a merchant council that is the seat": HELD. Behind the docks' two figures (now Council 0.58, Guilds
+  0.42) a third line moves: with the council seated alone, the docks' phrase is `SUPPORT_BASIS.aligned.government`, was
+  `aligned.merchant` (the larger share lands first and keeps its phrase). Asked of the chair. The re-aim drafted is kept
+  outside the tree.
+- (2) `castPowers` "a Church Council ... rule A": HELD. Behind the cathedral's two figures (Religious Authorities 0.95,
+  Church Council 0.05) a third moves: after the deal, Parish church is Religious Authorities 0.95, Church Council 0.05
+  (was Religious Authorities 1). Asked of the chair.
+
 ### 7b, AA-20 POINT 10'S LIST (POWER LAW 4)
 
 - THE STORED BAND WHOLE AGAIN (`34ab4b9ab0`): in (d) FS4's arm, a case a town, the stored band tuple is the band of the
@@ -541,8 +557,8 @@ lane. Its whole rulebook: its seating message and `docs/chair/2026-12-21/twenty-
    voicePlan 1, generatorGoldenMaster 1, restoredSubsections 1, handlerNotCrossed 2); THE FIVE OF THE CALL (7a): one a
    fault of the base (bar6), four moving by the rule; none re-aimed.
 5. WHAT IS LEFT, in order:
-   (a) THE CHAIR'S RULING on the fault of 7a (bar6, LAW 10f-backs), then its cure, red first, with a plant; THE CHAIR'S
-   NAMING of the four of 7a, then each re-aim a commit of its own, every assertion kept.
+   (a) THE CHAIR'S RULING on the fault of 7a (bar6, LAW 10f-backs), then its cure, red first, with a plant. The re-aims
+   (1) and (2) of 7a, once the chair answers on the third figure each hides; each a commit of its own.
    (b) STOP AND SAY THE TIP: the chair shows the owner three towns old beside new before anything of the powers joins the
    combined copy. Run none for the owner.
    (c) THE BASE POWERS' SIMPLER NAMES (AA-20 point 12): NOT BEGUN until the chair sends its ruling by message (it holds
