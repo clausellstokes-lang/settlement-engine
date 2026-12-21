@@ -2,7 +2,7 @@
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
-FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:51 UTC on 2026-12-21.
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:55 UTC on 2026-12-21.
 
 ## RESUME PLAN (FIX 2, closed at its context line)
 1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
@@ -14,6 +14,17 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:51 UTC on 2026-1
    between 89f9858405 (green) and 9dfdb81e17 (red), first-parent. Re-aim only a move one ordered rule explains.
 5. draft-actions-box (5) and pinned-footer: traced to a mechanism, not to one rule (unit log); proposals sent to the chair.
 6. NOT MINE: vendorPdfLazy; playerFilesAtRest (f) stays red, named; the stored reference towns.
+7. THE CHAIR'S RULINGS RECEIVED AFTER FIX 2's CLOSE (15:37 and 16:02 UTC), NOT BUILT, in this order:
+   (b1) THE CAPTION IS THIS LANE'S: .lk-power-caption (PowerTab.jsx:256) takes the prose floor at a phone's width, nothing
+        else of the tab moves; a commit of its own, red first by the walk, and one crop at 390, old above new, in this lane.
+   (b2) a ruled short form's one line is measured whatever its length; DM notes and the empty Chronicle on the maker's
+        walk as SHORT_PANELS only if a SHORT_PANELS line is still measured against the floor, else measure their one line
+        as the short forms are.
+   (b3) then MOBILE_BASELINE and DESKTOP_BASELINE re-recorded and the desk anchor (sub14 > 0) re-aimed to 0, each a commit
+        of its own naming this ruling, old and new figures here; the 10px plant stays the walk's proof that it bites.
+   (f)  FIX 1's point 5 (f) below, the MEASURE (write nothing in those files): traditionDescriptionSharedPage (security),
+        handlerNotCrossed, bar3PeopleTies, handlerPoolAdmits, presumedThings.walker, w2FixData3Round: a table here, a
+        proposed smallest answer for each red, one line to the chair. Then point 4 above.
 
 ## FIX 2 UNIT LOG
 - base reds kept from FIX 1's TABLE below; loadingNarrationRatchet re-run on aa0c7a0bcf: 1 of 6 red (37 > 36).
