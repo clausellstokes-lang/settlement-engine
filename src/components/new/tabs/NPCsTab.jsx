@@ -1,8 +1,8 @@
-import React, { Fragment, useMemo, useRef } from 'react';
+import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPeopleRoll.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { ClerksWord, Unfolded, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
+import { ClerksWord, Fold, GroupLabel, SectionHead, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
 import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
@@ -95,9 +95,18 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   const focusEntity = useStore((s) => s.focusEntity);
   const c = personOf(npc, { page: settlement, town, reader, placeNames, canAuthorNpc, editMode });
   const selfId = entityIdFor('npc', npc);
-  // X-20 (c): a link to this person scrolls the card to the top; the card is always open (NO FOLDS 1; the owner's words of
-  // 2026-12-21: "Remember there are no collapsible in the dossier.").
-  const { ref: focusRef } = useEntityFocus(selfId);
+  const [open, setOpen] = useState(false);
+  // X-20 (c): a link to this person opens the card fully and scrolls it to the top.
+  const { ref: focusRef } = useEntityFocus(selfId, () => setOpen(true));
+  // THE FOLD'S STATE, READ FROM THE PAGE: the kit's <details> toggles itself; its toggle (which does not bubble) is caught
+  // on the way down, so a link to the person opens a card the reader shut.
+  useEffect(() => {
+    const el = focusRef.current;
+    if (!el) return undefined;
+    const onToggle = (e) => { if (e.target?.tagName === 'DETAILS' && e.target.parentElement?.parentElement === el) setOpen(e.target.open); };
+    el.addEventListener('toggle', onToggle, true);
+    return () => el.removeEventListener('toggle', onToggle, true);
+  }, [focusRef]);
   // THE EDIT'S TARGET (the old card's own resolution, carried at the switch by TABS SWITCH A 1, T-19 point 2 (c)): the edit
   // layer writes the store's record, so its index is resolved there; nothing of it prints.
   const editSettlement = useStore((s) => s.settlement);
@@ -152,7 +161,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
   );
   return (
     <section ref={focusRef} id={anchor} className="lk-entry lk-people-person">
-      <Unfolded summary={summary}>
+      <Fold summary={summary} open={open}>
         <div className="lk-people-fold">
           {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (
             <p className="lk-entry__line"><Verb onAction={() => focusEntity?.(String(npc.id))}>Inspect person</Verb></p>
@@ -200,7 +209,7 @@ export function Person({ npc, settlement, town, reader, placeNames, pinnedIds, o
             <NpcLifecycleControls npc={npc} canAuthorNpc={canAuthorNpc} showEditor={c.authorEditMode} />
           )}
         </div>
-      </Unfolded>
+      </Fold>
     </section>
   );
 }
