@@ -76,7 +76,7 @@ const EXEMPT = Object.freeze({
   'src/domain/facts/rulingBody.js': { count: 2, reason: `${ROUTED_K3('the ruling body (ruledByBodyOfLabel, 49): kind.body')}; a presence check (46): a blank label names no government, no word is read` },
   'src/domain/facts/tradeAtWork.js': { count: 1, reason: NOT_A_POWER },
   'src/domain/people/allegiance.js': { count: 1, reason: 'EXEMPT by measure (K3-2 (4), K3c8-MEASURE.md) — a criminal power by /thie/, after its category: with every power of 900 + 900 towns renamed it fires on 36 | 128 powers and moves on 0 | 0 (the category decides)' },
-  'src/domain/people/stressPowerFaces.js': { count: 2, reason: 'routed (K3-2 (7)) — the crisis face: kind.dmFace answers first (44); faceRowsOfName (64) is the name rule itself, the writer\'s input and the fallback for a power that holds no kind' },
+  'src/domain/people/stressPowerFaces.js': { count: 1, reason: 'routed (K3-2 (7)) — the crisis face: kind.dmFace answers first (44); faceRowsOfName is the name rule itself, the writer\'s input and the fallback for a power that holds no kind. 2 -> 1 on 2026-12-21: its roster read now asks by the born name (`bornNameOf`, the base powers\' simpler names), a shape this scan does not count; the read itself stands' },
   'src/domain/roles/roleClass.js': { count: 1, reason: IDENTITY },
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
   'src/domain/rulingPower.js': { count: 1, reason: 'routed (R5, the chair\'s ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat\'s form (keepsForm hands the incumbent\'s name to pairLicense): the incumbent\'s stored kind.form.pairs answer first' },
