@@ -76,7 +76,12 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
   A3 on first-parent 72b016e335..9dfdb81e17: 328 -> 329 at afa7f4c78a (FIFTH JOIN 19, lane/town-weight-2026-12-18 at
   b958f360e5; the lane's own commit queued), 329 -> 330 at b20888c25e (Join 27, the powers and the economy). A3 at 1909b5325d
   and 72b016e335 reads 328 (the side window to be confirmed by the queue).
-  Still to trace (queued in scratch): A7's later moves (to
+  A7 [E1, E5, E6] on first-parent 72b016e335..9dfdb81e17: [697, 282, 2791] -> [697, 285, 2793] at a49a1b3af5 (close2 third
+  join: faith) -> [693, 329, 2794] at 430b203cbf (fifth join 1: the trunk at c96026e7cf) -> [692, 329, 2796] at efcb252b1e
+  (fifth join 15: staple build) -> [692, 344, 2782] at afa7f4c78a (FIFTH JOIN 19: town-weight) -> [692, 468, 2848] at
+  b20888c25e (Join 27: the powers and the economy). Each a join of an ordered lane; the trunk's join (430b203cbf) is many
+  lanes at once and names no one rule: its own bisect is not queued.
+  Still to trace (queued in scratch): A7's side moves (to
   [697, 282, 2791] at 72b016e335, [692, 468, 2848] at join 27). Re-aim each pin only when every move is named.
 - (e3) A4 E8 9 -> 10 at 19a5855f35 (B1(i)c, G52 and G60: the Furrier's district stands where furs reach the place; parent
   9d22f040e4 reads 9), by value bisect in 1909b5325d..72b016e335; 72b016e335 and join 27 read {29, 10}. Re-aim next, after
