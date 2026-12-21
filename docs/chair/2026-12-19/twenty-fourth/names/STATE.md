@@ -16,6 +16,9 @@ BUILT, BY SHA:
   `townNameYielding`: the block read from the cast's names (no seed reaches the town's name; `assembleSettlement.js` not
   touched); the block's halves by `TOWN_HALF_BLOCKS` (ROWS-1 (v)); today's two draws read within them. Red first ("Ekpan" in a
   Nahua town); green by name: namesOwnLanguage, nameTownYields, nameOriginNotTown, nameRowsMesoamerican, nameMaker.
+- a38ea316ba, A TOWN'S NAME FROM ITS OWN BLOCK, the Slavic-inspired: the block whose own given names most of the cast bears;
+  `SLAVIC_TOWN_HALF_BLOCKS`. Red first ("Velikoozero" in a South town); green by name: namesOwnLanguage, nameRowsSlavic,
+  nameTownYields, nameOriginNotTown, namesOffered, addPersonBirthBlock.
 
 GREEN BY NAME after 3248ec44: namesOwnLanguage, nameRowsMesoamerican, nameParts, nameMaker, namesOffered,
 nameFormsGuarantee, namingDataCharset, namingDecontamination (re-aimed), namingSignedSwaps, oneWordNameTaken, nameMakerWiring,
@@ -48,13 +51,13 @@ THE TESTS RE-AIMED:
   to none; the reader's day names to the Nahuatl then the English.
 - `namingDecontamination.test.js`, e7942f5c: mesoamerican femaleNames 73 to 69 (4 leave, ROWS-1 (vi)).
 
-NOT BUILT: a town's name from its own block for the Slavic blocks ("Crnatsy"); the East-Asian; the Steppe clans; the wider sweeps.
+NOT BUILT: the East-Asian; the Steppe clans; the wider sweeps.
 
 RESUME PLAN (NAMES 5):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
 2. The split and the Zapotec names wait for rulings; build neither.
-3. Next: a town's name from its own block for the Slavic blocks (`townHalvesOf` is the pattern; ROWS-1 (v)'s E/S tags and
-   NAMES 3's new halves' tags from ROWS-1b).
+3. Next: the East-Asian (ROWS-1 (iv); the chair's ruling 5: nothing wired short; Chinese only when its women reach the count
+   by search; write the count).
 4. Then the East-Asian (the chair's ruling 5: nothing wired short; write its count), the Steppe clans (a second source
    each), then the wider sweeps of NAMES 4's plan point 2 and the tests that name 'mesoamerican'.
 5. Each: red first, its case in `namesOwnLanguage.test.js`, its count of names not in plain English letters here.
