@@ -2,11 +2,13 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes | 30 | 120 | 96 | no, short by 24 |
+| settlementPrefixes | 30 | 120 | 123 | yes, 3 over the target (kept, marked) |
 | settlementSuffixes | 30 | 120 | 139 | yes, 19 over the target (kept, marked) |
-| femaleNames | 90 | 360 | 278 | no, short by 82: the one source read ran out; a second was not reached |
+| femaleNames | 90 | 360 | 335 (90 today + 245 new rows, counted by script) | no, short by 25 |
+| surnames | 82 | 328 | 328 | yes |
+| maleNames | 100 | 400 | 422 (100 today + 322 new rows, counted by script) | yes |
 
-The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves stop at 96 where the sources opened this session stopped (one sitting, about thirty minutes); the list is not filled. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
+The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves reached 123 once a Tamil place-name study (Sethu Pillai) was opened; 3 are over the target and kept, marked. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
 
 The key covers the whole subcontinent, so each half is tagged with its own language (Sanskrit, Hindi, Rajasthani, Marathi, Gujarati, Odia, Bengali, Assamese, Punjabi, Sindhi, Urdu, Nepali, Gondi, Tamil, Telugu, Kannada, Malayalam, Sinhala). Four second halves (abad, ganj, bagh, and the first half dera) are Persian loans that became living place-name elements of Urdu and Hindustani; they are tagged so, and the chair may strike them if the key is meant to hold only Indic and Dravidian elements.
 
@@ -87,6 +89,33 @@ Today (30): Nava, Maha, Shri, Raji, Chandra, Surya, Ganga, Kashi, Puri, Deva, Vi
 | Juna | Gujarati and Marathi (juna, old, from Sanskrit jirna) | Juna | first | Junagadh; Junnar | Indian Antiquary vol. 59, note on the name Junagadh (from jirna, old), shown in search; Wikipedia contributors, Junagadh and Junnar (Jirnanagar, old city), 2026, shown in search |
 | Thulo | Nepali (thulo, big) | Thulo | first | Thulo Bharkhu; Thulo Shyaphru (also Thulo Bhawar) | Nepal village gazetteer listing (Bamwor, from GeoNames) shown in search (one source; meaning from recall) |
 | Sano | Nepali (sano, small) | Sano | first | Sano Bharkhu; Sano Bhawar (also Sano Sudha) | Nepal village gazetteer listing (Bamwor, from GeoNames) shown in search (one source; meaning from recall) |
+| Ratna | Sanskrit and Sinhala (ratna, gem) | Ratna | first | Ratnapura; Ratnagiri | Wikipedia contributors, Ratnapura and Ratnagiri, 2026, shown in search; wisdomlib Sanskrit dictionary entries for ratnapura and ratnagiri, shown in search |
+| Lakshmi | Sanskrit and Indic (goddess name, as Radha and Uma in the list) | Lakshmi | first | Laxmeshwara; Lakshmidanga | Siddeshwar, Toponymy across Karnataka, 2017 (Laxmeshwara); West Bengal village list (Lakshmidanga) shown in search |
+| Puli | Tamil and Malayalam (puli, tiger) | Puli | first | Pulikkal; Pulinkunnu | Wikipedia contributors, Place names in India (Kerala), 2026; Wikipedia contributors, Sri Lankan place name etymology (puli, tiger, a Tamil qualifier), 2026 |
+| Kovil | Tamil (kovil, temple) | Kovil | first | Kovilpatti; Kovilkotta (old name of Kozhikode) | Wikipedia contributors, Place names in India (Kovilpatti; koil, temple), 2026; Kerala town-name search result (Kozhikode from Kovilkotta) |
+| Chhui | Chhattisgarhi and Hindi (a soil name, not glossed in the source) | Chhui | first | Chhuiha; Chhuikhadan | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Puthen | Malayalam (puthen, new) | Puthen | first | Puthenthope; Puthenchira (also Puthencruz) | Wikipedia contributors, Puthenthope ("Puthen, new"), Puthenchira and Puthencruz, 2026, shown in search (one source) |
+| Gopal | Sanskrit and Bengali (Gopala, a name of Krishna, as Vishnu in the list) | Gopal | first | Gopalganj; Gopalpur (Nadia) | Wikipedia contributors, Gopalganj District and Gopalpur, Nadia, 2026, shown in search (one source) |
+| Mala | Malayalam (mala, hill) | Mala | first | Malappuram ("over the hill"); Malabar (region) | Wikipedia contributors, Malappuram and South Malabar (mala, hill), 2026; Malappuram district government history page, shown in search |
+| Fateh | Urdu and Punjabi (from Persian fath, victory) | Fateh | first | Fatehpur; Fatehpur Sikri | Wikipedia contributors, Fatehpur (disambiguation), 2026, shown in search (one source; meaning from recall) |
+| Di | Dimasa and Bodo (di, water; a Tibeto-Burman people of Assam, tagged so the chair may keep or strike) | Di | first | Diphu; Dimapur (also Dibrugarh) | Wikipedia contributors, Dimasa language (dzi, di, water, root of many river and town names), 2026; Central Institute of Indian Languages paper on Bodo-Garo di- prefix, citing Endle 1884, shown in search |
+| Poon | Tamil (poon, flower, fair) | Poon | first | Poonkundram; Poonthurai (also Poonkulam, Poomparai) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Perum | Tamil (perum, big) | Perum | first | Perunkulam; Perumpaalai (also Perumpuliyur) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Sem | Tamil (sem, red) | Sem | first | Sengulam; Semmadu (also Sembodai) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Vella | Tamil (vellai, white) | Vella | first | Vellakkaal; Vellakoil | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened; Wikipedia contributors, Place names in India (Vellakoil), 2026 |
+| Mayil | Tamil (mayil, peacock) | Mayil | first | Mayiladuthurai; Mayiloorani (also Mylapore) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Pal | Tamil (paal, milk) | Pal | first | Paaloodai; Paalamadai (also Palakkaal) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Thalai | Tamil (thalai, head, upper end) | Thalai | first | Thalaisolai; Thalaiyootru | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Karun | Tamil (karu, black) | Karun | first | Karunkulam; Karungaali | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Kal | Tamil (kal, stone) | Kal | first | Kalmadu; Kallaavi | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Then | Tamil (then, south) | Then | first | Thenkasi; Thenneri (also Thenkazhani, Thengur) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened; Epigraphia Indica, vol. 25 (Ten-Kalavalinadu), 1939-40, shown in search |
+| Aatru | Tamil (aaru, river) | Aatru | first | Aatrur; Aatrangarai | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Idai | Tamil (idai, middle) | Idai | first | Idaikkadu; Idaichuram (also Idaiyatrangudi) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Pazha | Tamil (pazha, old) | Pazha | first | Pazhavur; Pazhaiyarai | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Siru | Tamil (siru, small) | Siru | first | Sirukudi; Sirrur (also Siruvaayil) | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Nedu | Tamil (nedu, long, tall) | Nedu | first | Nedungalam; Needur | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Kuru | Tamil (kuru, short) | Kuru | first | Kurumpuliyur; Kurunkozhiyur | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
+| Mettu | Tamil (medu, raised ground) | Mettu | first | Mettur; Mettupalayam | Sethu Pillai, R. P., Tamilakam: Urum Perum (study of Tamil place names), year not shown on the page opened (one source) |
 
 ### settlementSuffixes (second halves)
 
@@ -211,26 +240,26 @@ Unless marked otherwise, the source for each row is Wikipedia contributors, Plac
 
 Today (90): Aarti, Aditi, Ananya, Anita, Anjali, Annapurna, Anuradha, Archana, Bhavana, Chhaya, Damayanti, Deepa, Devaki, Dhara, Diya, Durga, Esha, Ganga, Gayatri, Geetha, Girija, Hema, Indira, Jayanti, Jyoti, Kalpana, Kamala, Kavya, Kiran, Lakshmi, Lalita, Leela, Madhuri, Malati, Mamata, Mandakini, Manju, Meena, Meera, Mohini, Nalini, Nandini, Nirmala, Parvati, Pavithra, Pooja, Priya, Radha, Rajani, Rekha, Rohini, Savita, Shanti, Sharda, Sharada, Sheela, Shobha, Sita, Sneha, Sona, Sudha, Sumitra, Sunita, Supriya, Swati, Tara, Usha, Vandana, Vasudhara, Vijayalakshmi, Yamuna, Yashodha, Anusaya, Bharati, Chandravathi, Devayani, Ekaparnika, Gangamma, Hemavati, Indumati, Jambavati, Kaikeyyi, Lopamudra, Mandodari, Nalayani, Padmini, Renuka, Saraswati, Shakuntala, Suvarchala
 
-Every new name is tagged by the languages the source gives, so the chair can keep each people with its own; the rows tagged Urdu or Bengali with Arabic or Persian origin (46 in all) are Muslim names of Urdu and Bengali speakers (Arabic or Persian origin) and may be struck if the key is meant for Indic names only. The source's whole Indian feminine list (565 entries, A to Z) was read; the list stops at 278 because the rest are goddesses, one famous woman's name, names given as both men's and women's, or variants of names already in the list. A second names source (a census or names study) was not reached before the deadline, so every row stands on one source. Held out: goddess names and epithets (Devi, Devika, Gauri, Gowri, Aparna, Kamakshi, Meenakshi, Minakshi, Mahadevi, Indrani, Kaveri), one famous woman's own name (Gargi, Arundhati, Benazir, Jahanara, Urmila, Subhadra, Savitri, Razia, Zainab, Fatima; also Radhika, Shivani, Ramadevi, Sridevi, Vaishnavi, Shailaja, Rati, Reva, Urvashi, Rukmini, Satyavati as names of goddesses or epic figures), names the source gives as men's and women's both (Ezhil, Jothi, Kanta, Karuna, Kanchan, the Sikh names in -preet, -deep, -jeet), and spelling variants of names already in the list (Aarthi, Arati, Arti, Bhavna, Dipa, Dipali, Dipika, Dipti, Geeta, Gita, Gayathri, Jayanthi, Jyothi, Indumathi, Lalitha, Laxmi, Lila, Mamta, Kavitha, Mina, Mira, Nila, Pallabi, Rajni, Preethi, Priti, Puja, Punam, Seeta, Seetha, Shanthi, Shila, Sima, Sunitha, Susheela, Swathi, Rachna).
+Every new name is tagged by the languages the source gives, so the chair can keep each people with its own; the rows tagged Urdu or Bengali with Arabic or Persian origin (and Sumaiya, Shahla, Uzma) are Muslim names of Urdu and Bengali speakers (Arabic or Persian origin) and may be struck if the key is meant for Indic names only. The source's whole Indian feminine list (565 entries, A to Z) was read; the list stops at 278 because the rest are goddesses, one famous woman's name, names given as both men's and women's, or variants of names already in the list. A second source, Wikipedia's category of Indian feminine given names, was then read: it confirms the rows that name it, and adds the rows that stand on it alone (marked one source, with language tags from recall). Held out: goddess names and epithets (Devi, Devika, Gauri, Gowri, Aparna, Kamakshi, Meenakshi, Minakshi, Mahadevi, Indrani, Kaveri), one famous woman's own name (Gargi, Arundhati, Benazir, Jahanara, Urmila, Subhadra, Savitri, Razia, Zainab, Fatima; also Radhika, Shivani, Ramadevi, Sridevi, Vaishnavi, Shailaja, Rati, Reva, Urvashi, Rukmini, Satyavati as names of goddesses or epic figures), names the source gives as men's and women's both (Ezhil, Jothi, Kanta, Karuna, Kanchan, the Sikh names in -preet, -deep, -jeet), and spelling variants of names already in the list (Aarthi, Arati, Arti, Bhavna, Dipa, Dipali, Dipika, Dipti, Geeta, Gita, Gayathri, Jayanthi, Jyothi, Indumathi, Lalitha, Laxmi, Lila, Mamta, Kavitha, Mina, Mira, Nila, Pallabi, Rajni, Preethi, Priti, Puja, Punam, Seeta, Seetha, Shanthi, Shila, Sima, Sunitha, Susheela, Swathi, Rachna).
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
 | Abha | Hindi | Abha | woman, splendour | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Abhilasha | Hindi | Abhilasha | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Aishwarya | Hindi, Marathi, Kannada, Malayalam, Tamil | Aishwarya | woman, prosperity | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Aishwarya | Hindi, Marathi, Kannada, Malayalam, Tamil | Aishwarya | woman, prosperity | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Akanksha | Hindi | Akanksha | woman, desire | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Akhila | Telugu, Malayalam | Akhila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Akhila | Telugu, Malayalam | Akhila | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Amala | Tamil, Malayalam | Amala | woman, pure | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Amita | Hindi, Marathi, Nepali | Amita | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Amrita | Hindi, Punjabi, Bengali | Amrita | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Amita | Hindi, Marathi, Nepali | Amita | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Amrita | Hindi, Punjabi, Bengali | Amrita | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Anandi | Hindi | Anandi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Anika | Hindi | Anika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Anila | Hindi | Anila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Anima | Hindi | Anima | woman, minuteness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Anisha | Hindi | Anisha | woman, sleepless | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Ankita | Hindi, Marathi, Gujarati, Bengali | Ankita | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ankita | Hindi, Marathi, Gujarati, Bengali | Ankita | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Anuja | Hindi, Marathi | Anuja | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Anupama | Hindi | Anupama | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anupama | Hindi | Anupama | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Aparajita | Bengali, Hindi | Aparajita | woman, unconquered | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Aradhana | Hindi | Aradhana | woman, worship | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Arushi | Hindi | Arushi | woman, reddish | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
@@ -242,16 +271,16 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 | Chandrakanta | Hindi | Chandrakanta | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Chetana | Marathi, Hindi | Chetana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Darshana | Marathi | Darshana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Deepali | Hindi, Marathi | Deepali | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Deepika | Hindi, Marathi, Kannada, Malayalam, Tamil, Telugu | Deepika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Deepti | Hindi, Marathi, Kannada | Deepti | woman, brightness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Deepali | Hindi, Marathi | Deepali | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Deepika | Hindi, Marathi, Kannada, Malayalam, Tamil, Telugu | Deepika | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Deepti | Hindi, Marathi, Kannada | Deepti | woman, brightness | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Diksha | Hindi | Diksha | woman, preparation | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Disha | Hindi, Marathi | Disha | woman, direction | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Divya | Hindi, Marathi, Kannada, Tamil, Telugu, Malayalam | Divya | woman, divine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Drishti | Hindi | Drishti | woman, sight | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Grishma | Marathi | Grishma | woman, summer | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Harshada | Hindi, Marathi | Harshada | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Ila | Hindi | Ila | woman, earth | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ila | Hindi | Ila | woman, earth | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Ishani | Hindi | Ishani | woman, ruling | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Ishita | Hindi | Ishita | woman, supremacy | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Indu | Hindi | Indu | woman, moon | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
@@ -260,33 +289,33 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 | Kala | Tamil | Kala | woman, art | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Kalyani | Telugu, Tamil, Malayalam, Kannada, Bengali, Marathi, Hindi | Kalyani | woman, auspicious | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Kamini | Hindi | Kamini | woman, desirable | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Kanchana | Tamil | Kanchana | woman, golden | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kanchana | Tamil | Kanchana | woman, golden | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Karishma | Hindi | Karishma | woman, miracle | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Karthika | Tamil, Malayalam | Karthika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Kavita | Hindi, Marathi (Kavitha in Telugu, Tamil, Kannada) | Kavita | woman, poem | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Karthika | Tamil, Malayalam | Karthika | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Kavita | Hindi, Marathi (Kavitha in Telugu, Tamil, Kannada) | Kavita | woman, poem | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Khushi | Hindi | Khushi | woman, happiness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Kirtida | Hindi | Kirtida | woman, fame | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Kishori | Marathi | Kishori | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Kshitija | Marathi, Hindi | Kshitija | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Labanya | Bengali | Labanya | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Laboni | Bengali | Laboni | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Lata | Hindi, Marathi | Lata | woman, vine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Lata | Hindi, Marathi | Lata | woman, vine | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Lavanya | Hindi, Telugu, Tamil | Lavanya | woman, beauty | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Leelavathi | Kannada, Tamil, Telugu | Leelavathi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Lochana | Hindi | Lochana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Madhavi | Telugu, Marathi, Hindi | Madhavi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Malini | Hindi | Malini | woman, fragrant | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Mallika | Tamil, Malayalam, Kannada, Telugu, Bengali | Mallika | woman, jasmine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Manisha | Hindi, Marathi, Nepali | Manisha | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Manjula | Hindi, Telugu, Malayalam | Manjula | woman, pleasing | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Mallika | Tamil, Malayalam, Kannada, Telugu, Bengali | Mallika | woman, jasmine | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Manisha | Hindi, Marathi, Nepali | Manisha | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Manjula | Hindi, Telugu, Malayalam | Manjula | woman, pleasing | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Manjusha | Marathi, Hindi | Manjusha | woman, box | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Meghana | Marathi, Hindi, Bengali, Telugu, Kannada, Malayalam | Meghana | woman, cloud | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Meghana | Marathi, Hindi, Bengali, Telugu, Kannada, Malayalam | Meghana | woman, cloud | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Farhana | Urdu, Bengali (Arabic origin) | Farhana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Farzana | Urdu, Bengali, Pashto (Persian origin) | Farzana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Fahmida | Bengali, Urdu | Fahmida | woman, wise | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Farjana | Bengali | Farjana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Ferdousi | Bengali | Ferdousi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Hina | Urdu, Punjabi | Hina | woman, henna | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Hina | Urdu, Punjabi | Hina | woman, henna | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Humaira | Urdu (Arabic origin) | Humaira | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Bushra | Urdu (Arabic origin) | Bushra | woman, news | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Lubna | Urdu, Bengali (Arabic origin) | Lubna | woman, storax | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
@@ -298,35 +327,35 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 | Mridula | Hindi | Mridula | woman, soft, gentle | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Mukta | Hindi, Marathi | Mukta | woman, set free | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Namita | Bengali, Assamese, Odia, Hindi, Marathi | Namita | woman, bowed | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Namrata | Hindi, Marathi, Malayalam, Nepali | Namrata | woman, humility | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Nandita | Hindi, Marathi | Nandita | woman, joy | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Naila | Urdu (Arabic origin) | Naila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Namrata | Hindi, Marathi, Malayalam, Nepali | Namrata | woman, humility | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Nandita | Hindi, Marathi | Nandita | woman, joy | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Naila | Urdu (Arabic origin) | Naila | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Najma | Urdu (Arabic origin) | Najma | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nargis | Bengali, Urdu (Persian origin) | Nargis | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nasreen | Bengali, Urdu (Persian origin) | Nasreen | woman, wild rose | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Neela | Tamil, Hindi | Neela | woman, dark blue | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Neela | Tamil, Hindi | Neela | woman, dark blue | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Neelima | Marathi, Hindi, Telugu | Neelima | woman, dark blue | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Neha | Hindi, Marathi, Malayalam, Kannada, Punjabi, Gujarati, Bengali, Telugu | Neha | woman, tenderness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Neha | Hindi, Marathi, Malayalam, Kannada, Punjabi, Gujarati, Bengali, Telugu | Neha | woman, tenderness | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Nikhila | Telugu, Hindi | Nikhila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Nikita | Marathi, Hindi | Nikita | woman, dwelling | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nikita | Marathi, Hindi | Nikita | woman, dwelling | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Nirupama | Hindi, Kannada | Nirupama | woman, matchless | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Nisha | Hindi, Marathi, Kannada, Malayalam, Tamil, Telugu, Gujarati, Bengali, Nepali | Nisha | woman, night | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nisha | Hindi, Marathi, Kannada, Malayalam, Tamil, Telugu, Gujarati, Bengali, Nepali | Nisha | woman, night | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Nithya | Tamil, Kannada, Telugu, Malayalam | Nithya | woman, eternal | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nitika | Hindi | Nitika | woman, moral conduct | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Pallavi | Hindi, Marathi, Kannada, Telugu, Tamil | Pallavi | woman, young shoot | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Poonam | Hindi | Poonam | woman, full moon | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Pallavi | Hindi, Marathi, Kannada, Telugu, Tamil | Pallavi | woman, young shoot | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Poonam | Hindi | Poonam | woman, full moon | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Poornima | Tamil, Kannada, Hindi, Marathi | Poornima | woman, full moon | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Prachi | Hindi, Marathi, Gujarati | Prachi | woman, eastern | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Pratibha | Hindi, Marathi | Pratibha | woman, splendour, intelligence | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Pratibha | Hindi, Marathi | Pratibha | woman, splendour, intelligence | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Pratima | Hindi, Marathi | Pratima | woman, image | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Praveena | Tamil, Telugu, Malayalam, Kannada, Marathi | Praveena | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Preeti | Hindi, Marathi, Gujarati | Preeti | woman, love | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Preeti | Hindi, Marathi, Gujarati | Preeti | woman, love | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Prema | Tamil, Kannada, Marathi, Nepali, Hindi | Prema | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Priyanka | Hindi, Marathi, Telugu, Tamil, Malayalam, Kannada, Bengali | Priyanka | woman, amiable | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Priyanka | Hindi, Marathi, Telugu, Tamil, Malayalam, Kannada, Bengali | Priyanka | woman, amiable | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Rachana | Marathi, Hindi, Gujarati, Nepali | Rachana | woman, creation | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Rajkumari | Hindi | Rajkumari | woman, princess | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Rakhi | Hindi | Rakhi | woman, protecting band | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Rani | Telugu, Hindi, Marathi, Bengali, Malayalam | Rani | woman, queen | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rani | Telugu, Hindi, Marathi, Bengali, Malayalam | Rani | woman, queen | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Ranjana | Hindi, Marathi, Bengali, Assamese, Odia | Ranjana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Reena | Hindi, Marathi | Reena | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Reshma | Hindi, Marathi, Bengali, Telugu | Reshma | woman, silk | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
@@ -339,45 +368,45 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 | Sadhana | Bengali, Hindi, Marathi | Sadhana | woman, accomplishment | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Sakshi | Hindi, Marathi | Sakshi | woman, witness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Samira | Marathi, Hindi, Telugu | Samira | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Sandhya | Hindi, Marathi, Telugu, Tamil, Kannada, Malayalam | Sandhya | woman, twilight | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sandhya | Hindi, Marathi, Telugu, Tamil, Kannada, Malayalam | Sandhya | woman, twilight | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Sangeeta | Hindi, Marathi, Nepali (Sangita in Bengali, Assamese, Odia) | Sangeeta | woman, music | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Sanjana | Hindi, Marathi | Sanjana | woman, joining | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sanjana | Hindi, Marathi | Sanjana | woman, joining | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Sarala | Tamil, Telugu, Kannada | Sarala | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Sarika | Hindi, Marathi | Sarika | woman, myna bird | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Sarita | Hindi, Marathi, Nepali | Sarita | woman, flowing | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Seema | Hindi, Marathi | Seema | woman, boundary | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sarita | Hindi, Marathi, Nepali | Sarita | woman, flowing | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Seema | Hindi, Marathi | Seema | woman, boundary | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Shanta | Hindi, Marathi, Nepali | Shanta | woman, calm | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Sharmila | Tamil, Marathi, Bengali | Sharmila | woman, comfort, joy | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sharmila | Tamil, Marathi, Bengali | Sharmila | woman, comfort, joy | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Sharmin | Bengali | Sharmin | woman, modesty | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Shikha | Hindi | Shikha | woman, crest | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Shreya | Hindi, Marathi, Bengali, Gujarati | Shreya | woman, better | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Shweta | Marathi, Hindi, Gujarati | Shweta | woman, white | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shreya | Hindi, Marathi, Bengali, Gujarati | Shreya | woman, better | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Shweta | Marathi, Hindi, Gujarati | Shweta | woman, white | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Shyamala | Tamil, Telugu, Marathi | Shyamala | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Siddhi | Marathi | Siddhi | woman, attainment | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Sonal | Hindi, Marathi, Gujarati | Sonal | woman, gold | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Sujata | Hindi, Marathi, Bengali, Odia (Sujatha in Telugu, Malayalam, Tamil, Sinhala) | Sujata | woman, well-born | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sujata | Hindi, Marathi, Bengali, Odia (Sujatha in Telugu, Malayalam, Tamil, Sinhala) | Sujata | woman, well-born | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Sukanya | Bengali, Kannada, Tamil, Telugu | Sukanya | woman, girl | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Sulabha | Marathi | Sulabha | woman, easy, natural | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Sulochana | Marathi, Hindi, Odia, Telugu, Malayalam | Sulochana | woman, having beautiful eyes | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sulochana | Marathi, Hindi, Odia, Telugu, Malayalam | Sulochana | woman, having beautiful eyes | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Sumati | Hindi | Sumati | woman, good mind | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Suniti | Hindi | Suniti | woman, good conduct | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Swapna | Telugu, Marathi | Swapna | woman, dream | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Tamanna | Hindi, Bengali | Tamanna | woman, wish | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Tanu | Hindi | Tanu | woman, slender | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Tanvi | Hindi, Marathi, Gujarati | Tanvi | woman, slender woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Tejal | Marathi, Gujarati | Tejal | woman, brilliance | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tanvi | Hindi, Marathi, Gujarati | Tanvi | woman, slender woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Tejal | Marathi, Gujarati | Tejal | woman, brilliance | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Thamarai | Tamil | Thamarai | woman, lotus | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Trishna | Hindi | Trishna | woman, thirst, desire | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Upasana | Hindi | Upasana | woman, devotion | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Urvi | Marathi, Gujarati | Urvi | woman, wide | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Varsha | Hindi, Marathi, Gujarati, Tamil | Varsha | woman, rain | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Varsha | Hindi, Marathi, Gujarati, Tamil | Varsha | woman, rain | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Vasanti | Marathi | Vasanti | woman, of spring | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Vidya | Marathi, Hindi, Kannada, Telugu, Tamil | Vidya | woman, learning | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Vidya | Marathi, Hindi, Kannada, Telugu, Tamil | Vidya | woman, learning | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Vimala | Tamil | Vimala | woman, pure | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nazia | Urdu, Bengali | Nazia | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nida | Urdu (Arabic origin) | Nida | woman, call | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nilofar | Urdu (Indian Muslim, Persian origin) | Nilofar | woman, water lily | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
-| Rehana | Urdu, Bengali | Rehana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rehana | Urdu, Bengali | Rehana | woman | Campbell, Behind the Name, Indian feminine names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
 | Rukhsana | Urdu | Rukhsana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Saba | Urdu (Persian origin) | Saba | woman, soft breeze | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Sabiha | Urdu, Bengali (Arabic origin) | Sabiha | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
@@ -403,12 +432,663 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 | Nasima | Bengali (Arabic origin) | Nasima | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Taslima | Bengali (Arabic origin) | Taslima | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Rabeya | Bengali | Rabeya | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Aarohi | Hindi, Marathi (Sanskrit, ascending) (language tags from recall; the source gives none) | Aarohi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Anju | Hindi, Malayalam (language tags from recall; the source gives none) | Anju | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Anushree | Hindi, Bengali, Marathi (language tags from recall; the source gives none) | Anushree | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Arpita | Bengali, Hindi, Odia (language tags from recall; the source gives none) | Arpita | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Binita | Bengali, Nepali, Odia (language tags from recall; the source gives none) | Binita | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Chandrika | Hindi, Tamil, Kannada, Sinhala (moonlight) (language tags from recall; the source gives none) | Chandrika | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Gitanjali | Bengali, Hindi (song offering) (language tags from recall; the source gives none) | Gitanjali | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Haimanti | Bengali (of the late autumn) (language tags from recall; the source gives none) | Haimanti | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Harshita | Hindi, Telugu (language tags from recall; the source gives none) | Harshita | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Hemalata | Hindi, Marathi, Tamil, Telugu (golden creeper) (language tags from recall; the source gives none) | Hemalata | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Ishika | Hindi (language tags from recall; the source gives none) | Ishika | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Juhi | Hindi (jasmine) (language tags from recall; the source gives none) | Juhi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Kanika | Hindi, Bengali (language tags from recall; the source gives none) | Kanika | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Keerthi | Kannada, Telugu, Tamil, Malayalam (fame) (language tags from recall; the source gives none) | Keerthi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Kshama | Hindi, Marathi (forgiveness) (language tags from recall; the source gives none) | Kshama | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Kumudini | Bengali, Hindi, Telugu (lily) (language tags from recall; the source gives none) | Kumudini | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Latika | Hindi, Bengali (small creeper) (language tags from recall; the source gives none) | Latika | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Manorama | Hindi, Malayalam, Bengali (language tags from recall; the source gives none) | Manorama | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Moushumi | Bengali (monsoon) (language tags from recall; the source gives none) | Moushumi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Nidhi | Hindi, Marathi, Gujarati (treasure) (language tags from recall; the source gives none) | Nidhi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Niharika | Hindi, Telugu, Bengali (language tags from recall; the source gives none) | Niharika | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Nimisha | Hindi, Malayalam (language tags from recall; the source gives none) | Nimisha | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Nivetha | Tamil (language tags from recall; the source gives none) | Nivetha | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Nupur | Bengali, Hindi (anklet) (language tags from recall; the source gives none) | Nupur | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Palak | Hindi, Gujarati, Punjabi (language tags from recall; the source gives none) | Palak | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Papiya | Bengali (language tags from recall; the source gives none) | Papiya | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Poulomi | Bengali (language tags from recall; the source gives none) | Poulomi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Pranati | Bengali, Odia (language tags from recall; the source gives none) | Pranati | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Pratiksha | Hindi, Marathi (waiting) (language tags from recall; the source gives none) | Pratiksha | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Ragini | Hindi, Bengali, Marathi (melody) (language tags from recall; the source gives none) | Ragini | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Ramya | Kannada, Tamil, Telugu, Malayalam (pleasing) (language tags from recall; the source gives none) | Ramya | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Ritwika | Bengali (language tags from recall; the source gives none) | Ritwika | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Saloni | Hindi, Marathi, Gujarati (language tags from recall; the source gives none) | Saloni | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Saranya | Tamil, Malayalam (language tags from recall; the source gives none) | Saranya | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Sheetal | Hindi, Marathi, Gujarati, Punjabi (cool) (language tags from recall; the source gives none) | Sheetal | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Shilpa | Hindi, Marathi, Kannada, Telugu, Malayalam (art) (language tags from recall; the source gives none) | Shilpa | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Shubha | Kannada, Hindi, Marathi (auspicious) (language tags from recall; the source gives none) | Shubha | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Shubhangi | Marathi, Hindi (language tags from recall; the source gives none) | Shubhangi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Smita | Hindi, Marathi, Bengali, Odia (smiling) (language tags from recall; the source gives none) | Smita | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Sonali | Hindi, Marathi, Bengali (golden) (language tags from recall; the source gives none) | Sonali | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Sreelekha | Malayalam, Bengali (language tags from recall; the source gives none) | Sreelekha | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Suhani | Hindi, Gujarati (language tags from recall; the source gives none) | Suhani | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Sushma | Hindi, Marathi, Kannada, Telugu (language tags from recall; the source gives none) | Sushma | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Susmita | Bengali, Odia (language tags from recall; the source gives none) | Susmita | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Tanushree | Bengali, Hindi (language tags from recall; the source gives none) | Tanushree | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Tejaswini | Marathi, Hindi, Telugu, Kannada (language tags from recall; the source gives none) | Tejaswini | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Udita | Hindi, Bengali (language tags from recall; the source gives none) | Udita | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Vani | Tamil, Telugu, Kannada, Hindi (speech) (language tags from recall; the source gives none) | Vani | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Vibha | Hindi, Marathi (radiance) (language tags from recall; the source gives none) | Vibha | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Yamini | Hindi, Telugu, Tamil (night) (language tags from recall; the source gives none) | Yamini | woman | Wikipedia contributors, Category: Indian feminine given names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Neetu | Hindi, Punjabi (language tags from recall; the source gives none) | Neetu | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Neera | Hindi (language tags from recall; the source gives none) | Neera | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Uzma | Urdu (Arabic origin) (language tags from recall; the source gives none) | Uzma | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Shahla | Urdu (Persian origin) (language tags from recall; the source gives none) | Shahla | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Sriyani | Sinhala (from Sanskrit shreyas, best) | Sriyani | woman | Campbell, Behind the Name, Sinhalese feminine names, 2026 (one source) |
+| Thilini | Sinhala (tilinaya, gift) | Thilini | woman | Campbell, Behind the Name, Sinhalese feminine names, 2026 (one source) |
+| Sarojini | Tamil (lotus) | Sarojini | woman | Wikipedia contributors, Category: Tamil feminine given names, 2026 (one source) |
+
+## surnames
+
+Today (82): Acharya, Ahuja, Bajaj, Bakshi, Balan, Banerjee, Basu, Bhat, Bhatt, Chatterjee, Chaudhary, Choudhry, Das, Desai, Deshpande, Dixit, Dubey, Dutta, Ghosh, Goswami, Gupta, Iyer, Jain, Jha, Joshi, Kapoor, Kapur, Kaur, Khanna, Kulkarni, Kumar, Mehta, Mishra, Mukhopadhyay, Mukherjee, Nair, Naidu, Nayak, Panda, Pandey, Parekh, Patel, Patil, Pillai, Prasad, Rao, Reddy, Roy, Sahni, Sahu, Sarkar, Seth, Shah, Sharma, Shastri, Shrivastava, Singh, Sinha, Srinivasan, Subramanian, Thakur, Trivedi, Upadhyay, Varma, Verma, Yadav, Anand, Bose, Chakravarti, Devdas, Giri, Hazra, Iyengar, Khatri, Lal, Mahajan, Narayanan, Oommen, Pandya, Rajan, Tagore, Wali
+
+Each row is tagged by the language category its source files it under, so the chair can keep each people with its own. Held out: dynasty names (Chauhan, Chudasama, Bhonsle, Gaekwad, Malla, Vaghela, Solanki, Parmar, Tomar, Chavda), surnames known chiefly from one family or one famous person (Ambani, Modi, Godse, Mangeshkar, Bachchan, Gandhi, Akkineni, Daggubati, Nandamuri, Konidela, Ghattamaneni, Kalvakuntla, Kinjarapu), surnames that are a given name of the Prophet's family (Muhammad, Ali, Hassan, Fatima), and caste names that read as slurs or may wound (Chutia, Mahar, Pariyar, Chakali, Bauri). Variants of names already in the list (Chowdhury, Choudhary, Mukerjea) are left out.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Abhyankar | Marathi | Abhyankar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Achrekar | Marathi | Achrekar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Agarkar | Marathi | Agarkar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Agashe | Marathi | Agashe | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Apte | Marathi | Apte | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Atre | Marathi | Atre | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bapat | Marathi | Bapat | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bedekar | Marathi | Bedekar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bendre | Marathi | Bendre | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhagwat | Marathi | Bhagwat | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhalerao | Marathi | Bhalerao | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhandarkar | Marathi | Bhandarkar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhate | Marathi | Bhate | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhave | Marathi | Bhave | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhide | Marathi | Bhide | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Bhoite | Marathi | Bhoite | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Borade | Marathi | Borade | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Chandavarkar | Marathi | Chandavarkar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Damle | Marathi | Damle | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Deshmukh | Marathi | Deshmukh | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Devane | Marathi | Devane | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Gadgil | Marathi | Gadgil | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Gawande | Marathi | Gawande | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Ghorpade | Marathi | Ghorpade | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Godbole | Marathi | Godbole | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Gokhale | Marathi | Gokhale | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Jagtap | Marathi | Jagtap | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Kavthekar | Marathi | Kavthekar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Limaye | Marathi | Limaye | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Lokhande | Marathi | Lokhande | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Marathe | Marathi | Marathe | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Naik | Marathi | Naik | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Palekar | Marathi | Palekar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Paranjape | Marathi | Paranjape | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Parulekar | Marathi | Parulekar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Pawar | Marathi | Pawar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Pendharkar | Marathi | Pendharkar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Phatak | Marathi | Phatak | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Punekar | Marathi | Punekar | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Ranade | Marathi | Ranade | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Shinde | Marathi | Shinde | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Wagh | Marathi | Wagh | family name | Wikipedia contributors, Category: Marathi-language surnames, 2026 (one source) |
+| Chitnis | Marathi | Chitnis | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dhumal | Marathi | Dhumal | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Girkar | Marathi | Girkar | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dhavalikar | Marathi | Dhavalikar | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Nagarkar | Marathi | Nagarkar | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Tamboli | Marathi | Tamboli | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Biswas | Bengali | Biswas | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Ghoshal | Bengali | Ghoshal | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Majumdar | Bengali | Majumdar | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Malakar | Bengali | Malakar | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Mandal | Bengali | Mandal | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Nandy | Bengali | Nandy | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Sikdar | Bengali | Sikdar | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Tarafdar | Bengali | Tarafdar | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Ghatak | Bengali | Ghatak | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Gayen | Bengali | Gayen | family name | Wikipedia contributors, Category: Bengali-language surnames, 2026 (one source) |
+| Chakraborty | Bengali | Chakraborty | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Chattopadhyay | Bengali | Chattopadhyay | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Bhaduri | Bengali | Bhaduri | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Barman | Bengali | Barman | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Deb | Bengali | Deb | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Debnath | Bengali | Debnath | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dhar | Bengali | Dhar | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Bandyopadhyay | Bengali | Bandyopadhyay | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Bhattacharya | Bengali | Bhattacharya | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Adapa | Telugu | Adapa | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Alapati | Telugu | Alapati | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Alladi | Telugu | Alladi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Ambati | Telugu | Ambati | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Annam | Telugu | Annam | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Atluri | Telugu | Atluri | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Avasarala | Telugu | Avasarala | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Bandaru | Telugu | Bandaru | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Bathula | Telugu | Bathula | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Bendapudi | Telugu | Bendapudi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Bhamidipati | Telugu | Bhamidipati | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Bulusu | Telugu | Bulusu | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Chaganti | Telugu | Chaganti | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Challa | Telugu | Challa | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Chellapilla | Telugu | Chellapilla | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Chennupati | Telugu | Chennupati | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Cherukuri | Telugu | Cherukuri | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Chilukuri | Telugu | Chilukuri | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Chintala | Telugu | Chintala | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Dasari | Telugu | Dasari | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Devulapalli | Telugu | Devulapalli | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Dhulipalla | Telugu | Dhulipalla | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Dronamraju | Telugu | Dronamraju | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Duvvuri | Telugu | Duvvuri | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Emani | Telugu | Emani | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Garimella | Telugu | Garimella | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Gorantla | Telugu | Gorantla | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Gummadi | Telugu | Gummadi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Indraganti | Telugu | Indraganti | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Jandhyala | Telugu | Jandhyala | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Jonnalagadda | Telugu | Jonnalagadda | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kadiyala | Telugu | Kadiyala | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kakarla | Telugu | Kakarla | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kalidindi | Telugu | Kalidindi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kancharla | Telugu | Kancharla | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kandukuri | Telugu | Kandukuri | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kanneganti | Telugu | Kanneganti | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Karanam | Telugu | Karanam | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Katragadda | Telugu | Katragadda | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kidambi | Telugu | Kidambi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kocherlakota | Telugu | Kocherlakota | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kodali | Telugu | Kodali | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Kotikalapudi | Telugu | Kotikalapudi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Malladi | Telugu | Malladi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Mamidi | Telugu | Mamidi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Mantha | Telugu | Mantha | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Mullapudi | Telugu | Mullapudi | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Nadella | Telugu | Nadella | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Nimmagadda | Telugu | Nimmagadda | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Nookala | Telugu | Nookala | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Ogirala | Telugu | Ogirala | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Paruchuri | Telugu | Paruchuri | family name | Wikipedia contributors, Category: Telugu-language surnames, 2026 (one source) |
+| Korrapati | Telugu | Korrapati | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Vemulakonda | Telugu | Vemulakonda | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Nibhanupudi | Telugu | Nibhanupudi | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Bharucha | Gujarati | Bharucha | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Brahmbhatt | Gujarati | Brahmbhatt | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Dave | Gujarati | Dave | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Dholakia | Gujarati | Dholakia | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Jhaveri | Gujarati | Jhaveri | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Kapadia | Gujarati | Kapadia | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Lakhani | Gujarati | Lakhani | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Mistry | Gujarati | Mistry | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Nathwani | Gujarati | Nathwani | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Thakkar | Gujarati | Thakkar | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Vachani | Gujarati | Vachani | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Ganatra | Gujarati | Ganatra | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Divecha | Gujarati | Divecha | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026 (one source) |
+| Doshi | Gujarati | Doshi | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Chokshi | Gujarati | Chokshi | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Gadhavi | Gujarati | Gadhavi | family name | Wikipedia contributors, Category: Gujarati-language surnames, 2026; Campbell, Behind the Name, Indian surnames, 2026 |
+| Arora | Punjabi | Arora | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Atwal | Punjabi | Atwal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Aulakh | Punjabi | Aulakh | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Bhalla | Punjabi | Bhalla | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Bhatia | Punjabi | Bhatia | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Bhullar | Punjabi | Bhullar | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Bindra | Punjabi | Bindra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Brar | Punjabi | Brar | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Chawla | Punjabi | Chawla | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Dhaliwal | Punjabi | Dhaliwal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Dhillon | Punjabi | Dhillon | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Dhingra | Punjabi | Dhingra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Grewal | Punjabi | Grewal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Gujral | Punjabi | Gujral | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Gulati | Punjabi | Gulati | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Jaggi | Punjabi | Jaggi | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Kalra | Punjabi | Kalra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Khurana | Punjabi | Khurana | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Kohli | Punjabi | Kohli | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Lamba | Punjabi | Lamba | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Luthra | Punjabi | Luthra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Malhotra | Punjabi | Malhotra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Mehra | Punjabi | Mehra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Mehrotra | Punjabi | Mehrotra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Narula | Punjabi | Narula | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Oberoi | Punjabi | Oberoi | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Randhawa | Punjabi | Randhawa | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sabharwal | Punjabi | Sabharwal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sachdeva | Punjabi | Sachdeva | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sandhu | Punjabi | Sandhu | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sehgal | Punjabi | Sehgal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sethi | Punjabi | Sethi | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sidhu | Punjabi | Sidhu | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sodhi | Punjabi | Sodhi | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Sood | Punjabi | Sood | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Talwar | Punjabi | Talwar | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Tandon | Punjabi | Tandon | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Uppal | Punjabi | Uppal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Virk | Punjabi | Virk | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Walia | Punjabi | Walia | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Chopra | Punjabi | Chopra | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Duggal | Punjabi | Duggal | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Gill | Punjabi | Gill | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Malik | Punjabi | Malik | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Hegde | Kannada | Hegde | family name | Wikipedia contributors, Category: Kannada-language surnames, 2026 (one source) |
+| Hiremath | Kannada | Hiremath | family name | Wikipedia contributors, Category: Kannada-language surnames, 2026 (one source) |
+| Shetty | Kannada | Shetty | family name | Wikipedia contributors, Category: Kannada-language surnames, 2026 (one source) |
+| Adiga | Kannada | Adiga | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Kurup | Malayalam | Kurup | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Menon | Malayalam | Menon | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Nambiar | Malayalam | Nambiar | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Nambeesan | Malayalam | Nambeesan | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Panikkar | Malayalam | Panikkar | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Pisharody | Malayalam | Pisharody | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Nedungadi | Malayalam | Nedungadi | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Unni | Malayalam | Unni | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Valiathan | Malayalam | Valiathan | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Adiyodi | Malayalam | Adiyodi | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Chandy | Malayalam (Christian) | Chandy | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Cherian | Malayalam (Christian) | Cherian | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Kurian | Malayalam (Christian) | Kurian | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Kuruvilla | Malayalam (Christian) | Kuruvilla | family name | Wikipedia contributors, Category: Malayalam-language surnames, 2026 (one source) |
+| Aryal | Nepali | Aryal | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Basnet | Nepali | Basnet | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Bhattarai | Nepali | Bhattarai | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Bhusal | Nepali | Bhusal | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Bista | Nepali | Bista | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Chalise | Nepali | Chalise | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Chapagain | Nepali | Chapagain | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Dhakal | Nepali | Dhakal | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Dhungel | Nepali | Dhungel | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Gautam | Nepali | Gautam | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Ghimire | Nepali | Ghimire | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Gyawali | Nepali | Gyawali | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Kandel | Nepali | Kandel | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Khanal | Nepali | Khanal | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Khatiwada | Nepali | Khatiwada | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Lamichhane | Nepali | Lamichhane | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Lamsal | Nepali | Lamsal | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Mainali | Nepali | Mainali | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Niraula | Nepali | Niraula | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Parajuli | Nepali | Parajuli | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Regmi | Nepali | Regmi | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Subedi | Nepali | Subedi | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Upreti | Nepali | Upreti | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Devkota | Nepali | Devkota | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Pant | Nepali | Pant | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Thapa | Nepali | Thapa | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Gurung | Nepali | Gurung | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Tripathi | Hindi, Nepali | Tripathi | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Pathak | Hindi, Nepali | Pathak | family name | Wikipedia contributors, Category: Nepali-language surnames, 2026 (one source) |
+| Agrawal | Hindi | Agrawal | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Awasthi | Hindi | Awasthi | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Bansal | Hindi | Bansal | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dwivedi | Hindi | Dwivedi | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Garg | Hindi | Garg | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Gaur | Hindi | Gaur | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dhawan | Hindi | Dhawan | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dabral | Hindi | Dabral | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Gairola | Hindi | Gairola | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Dimri | Hindi | Dimri | family name | Wikipedia contributors, Category: Surnames of Indian origin (A to G page), 2026 (one source) |
+| Akhtar | Urdu, Bengali (Muslim, Persian origin) | Akhtar | family name | Campbell, Behind the Name, Indian surnames, 2026; Wikipedia contributors, Category: Bengali-language surnames, 2026 |
+| Abbasi | Urdu, Bengali (Muslim, Arabic or Persian origin) | Abbasi | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Khan | Urdu, Bengali (Muslim, Arabic or Persian origin) | Khan | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Ahmed | Urdu, Bengali (Muslim, Arabic or Persian origin) | Ahmed | family name | Campbell, Behind the Name, Indian surnames, 2026 (one source) |
+| Rai | Hindi, Bengali, Nepali, Punjabi | Rai | family name | Campbell, Behind the Name, Indian surnames, 2026; Wikipedia contributors, Category: Bengali-language surnames, 2026 |
+| Bhardwaj | Punjabi | Bhardwaj | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+| Khosla | Punjabi | Khosla | family name | Wikipedia contributors, Category: Punjabi-language surnames, 2026 (one source) |
+
+## maleNames
+
+Today (99): Aarav, Abhimanyu, Aditya, Akash, Amitabh, Anand, Arjun, Ashoka, Atharva, Bharat, Chandra, Daksha, Dev, Devraj, Dhruv, Ganesh, Gaurav, Gopal, Govind, Hari, Ishan, Jagdish, Jai, Jatin, Kailash, Karan, Krishna, Kumar, Laxman, Madhav, Mahesh, Manish, Mohan, Naresh, Nikhil, Om, Pankaj, Pradeep, Prakash, Prasad, Prashant, Prithvi, Raj, Rajan, Rajesh, Rakesh, Ram, Ramesh, Ravi, Rohit, Sanjay, Sanjiv, Santosh, Satish, Shashi, Shiv, Shyam, Siddharth, Suresh, Umesh, Uday, Varun, Vijay, Vikram, Vinod, Vipin, Vishnu, Vivek, Yash, Yogesh, Chandrasekhar, Dharmaraj, Gautam, Hemant, Ishwar, Jagannath, Kalyan, Lokesh, Narayanan, Pandit, Raghuvir, Satyajit, Tribhuvan, Udayan, Veerendra, Yudhisthir, Balarama, Chitragupta, Dayaram, Ekalavya, Harihara, Kapildev, Lakshmana, Murugan, Nagendra, Omkara, Parshuram, Ratnakara, Subramanya, Tukaram
+
+Every row is a name the source gives as a man's only, tagged by its languages; the rows tagged Urdu or Bengali with Arabic or Persian origin are Muslim names and may be struck if the key is meant for Indic names only. Held out: gods' names and epithets (Agni, Karthikeyan, Narasimha, Mahadev, Murugan, Rama, Ramachandra, Govinda, Indra), one famous man's own name (Jawaharlal, Mohandas, Aurangzeb, Babar, Akbar, Jahangir, Aurobindo, Chiranjeevi, Kalidas, Mahavir, Prahlad, Dushyant, Rabindra), the Prophet's name and his family's (Muhammad, Mohammad, Ali, Hasan, Hassan, Hussain, Haider), prophets' names (Ibrahim, Ismail, Musa, Ilyas), the names of God (Rahim, Rahman, Khaliq), names given as men's and women's both, and spelling variants of names already in the list (Ashok, Balaram, Bipin, Devaraj, Gobinda, Goutam, Jagadish, Kartik, Lakshman, Chandrashekhar, Dileep, Dipak, Pradip, Pravin, Punit, Rajiv, Ranjeet, Bharath). Further held out from S to Z: Rudra, Shambhu, Shiva, Siva, Shankar, Surya, Subrahmanya, Sitaram, Shriram, Vasu (gods and their epithets), Siddhartha, Shahjahan, Shahrukh, Saddam, Sikandar (one famous man's name), Rehman, Subhan (names of God), Umar, Usman, Yusuf, Yaqoob, Yaseen (caliphs' and prophets' names), Shantanu (a legendary king).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Abhay | Hindi, Marathi | Abhay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Abhijit | Hindi, Marathi, Bengali | Abhijit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Abhilash | Malayalam, Hindi | Abhilash | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Abhinav | Hindi, Marathi, Kannada, Telugu | Abhinav | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Abhishek | Hindi, Marathi, Gujarati, Punjabi, Bengali, Kannada, Telugu, Malayalam, Tamil | Abhishek | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ajay | Hindi, Marathi, Gujarati, Bengali, Telugu, Kannada, Malayalam, Tamil | Ajay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ajit | Hindi, Marathi, Punjabi, Bengali | Ajit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ajith | Tamil, Malayalam | Ajith | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Akhil | Hindi, Telugu, Malayalam | Akhil | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Akshay | Hindi, Marathi, Gujarati, Kannada | Akshay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Amar | Hindi, Marathi, Bengali, Punjabi | Amar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Amit | Hindi, Marathi, Bengali, Assamese, Odia, Punjabi, Malayalam, Kannada, Tamil, Telugu, Nepali | Amit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Amrit | Hindi | Amrit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anant | Hindi, Marathi | Anant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ananth | Tamil, Telugu, Kannada | Ananth | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anbu | Tamil | Anbu | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anik | Hindi, Bengali | Anik | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aniket | Hindi, Marathi | Aniket | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anil | Hindi, Marathi, Bengali, Punjabi, Gujarati, Telugu, Kannada, Malayalam, Tamil, Nepali | Anil | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anish | Hindi, Marathi | Anish | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anjan | Hindi, Nepali, Bengali, Assamese | Anjan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ankit | Hindi, Marathi, Gujarati, Bengali | Ankit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ankur | Hindi, Marathi | Ankur | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anoop | Hindi, Marathi, Bengali, Malayalam | Anoop | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anuj | Hindi, Marathi | Anuj | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anupam | Hindi, Bengali | Anupam | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Anurag | Hindi | Anurag | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Arabinda | Bengali, Odia | Arabinda | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aravind | Hindi, Marathi, Kannada, Tamil | Aravind | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Arijit | Bengali | Arijit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aritra | Bengali | Aritra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Arun | Hindi, Marathi, Bengali, Telugu, Tamil, Malayalam, Gujarati, Punjabi | Arun | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aryan | Hindi | Aryan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aseem | Hindi | Aseem | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Ashish | Hindi, Marathi, Bengali, Gujarati, Tamil, Kannada, Malayalam, Nepali | Ashish | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ashwin | Hindi, Marathi, Tamil, Telugu, Kannada | Ashwin | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Avinash | Hindi, Marathi, Telugu, Kannada | Avinash | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ayaan | Hindi | Ayaan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bahadur | Hindi, Nepali | Bahadur | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bal | Hindi, Marathi, Nepali | Bal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Balakrishna | Telugu, Kannada | Balakrishna | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Baldev | Hindi | Baldev | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Barun | Bengali | Barun | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Basant | Hindi | Basant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bhaskar | Hindi, Marathi, Telugu, Kannada | Bhaskar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bibek | Nepali, Bengali | Bibek | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bijay | Bengali, Odia, Nepali | Bijay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Binay | Bengali | Binay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Binod | Bengali, Assamese, Odia, Nepali | Binod | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bishal | Nepali, Bengali | Bishal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bishan | Hindi | Bishan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Brijesh | Hindi, Gujarati, Marathi | Brijesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Chand | Hindi | Chand | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Chandan | Hindi, Bengali, Odia | Chandan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Chandrakant | Marathi, Hindi | Chandrakant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Chetan | Hindi, Marathi, Gujarati, Kannada | Chetan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Chirag | Hindi, Marathi, Gujarati | Chirag | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Damodar | Hindi | Damodar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Darshan | Hindi, Marathi, Gujarati, Kannada | Darshan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Debdas | Bengali | Debdas | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Deepak | Hindi, Marathi, Bengali, Gujarati, Punjabi, Malayalam, Kannada, Tamil, Telugu, Nepali | Deepak | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Dhananjay | Hindi, Marathi | Dhananjay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Dhaval | Marathi, Gujarati | Dhaval | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Dilip | Hindi, Marathi, Gujarati, Bengali, Kannada, Tamil, Telugu, Malayalam | Dilip | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Dinesh | Hindi, Marathi, Tamil, Telugu, Malayalam, Kannada, Gujarati, Bengali, Punjabi, Nepali, Sinhala | Dinesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Durai | Tamil | Durai | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Gopinath | Tamil, Malayalam | Gopinath | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Gourab | Bengali | Gourab | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Girish | Hindi, Marathi, Kannada, Malayalam | Girish | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Gulshan | Hindi, Urdu | Gulshan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Harendra | Hindi | Harendra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Harish | Hindi, Marathi, Gujarati, Kannada, Tamil, Telugu, Malayalam | Harish | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Harsha | Kannada, Telugu | Harsha | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Harshad | Hindi, Marathi | Harshad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Harshal | Marathi, Gujarati | Harshal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Indrajit | Bengali, Hindi | Indrajit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jaidev | Hindi | Jaidev | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jayant | Hindi, Marathi | Jayant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jayendra | Hindi | Jayendra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jayesh | Hindi, Marathi, Gujarati | Jayesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jaywant | Marathi | Jaywant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jitendra | Hindi, Marathi, Gujarati | Jitendra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kamal | Hindi, Marathi, Gujarati, Punjabi, Nepali, Bengali, Tamil, Telugu, Kannada, Malayalam | Kamal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kannan | Tamil | Kannan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kapil | Hindi, Marathi | Kapil | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Karthik | Tamil, Telugu, Malayalam | Karthik | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Kavi | Hindi | Kavi | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kishan | Hindi, Gujarati | Kishan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kishore | Hindi, Marathi, Tamil, Telugu | Kishore | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kshitij | Hindi, Marathi | Kshitij | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kumaran | Tamil, Malayalam | Kumaran | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kunal | Hindi, Marathi, Bengali, Gujarati, Punjabi | Kunal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Lalit | Hindi, Marathi | Lalit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Lochan | Hindi | Lochan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Madan | Hindi, Marathi, Punjabi, Bengali, Odia, Assamese, Nepali | Madan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Madhukar | Hindi, Marathi | Madhukar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mahendra | Hindi, Marathi, Gujarati | Mahendra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Manas | Bengali, Assamese, Hindi | Manas | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mangal | Hindi, Marathi, Punjabi, Bengali | Mangal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mani | Tamil, Malayalam, Telugu, Kannada | Mani | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Manohar | Hindi, Marathi, Punjabi, Telugu | Manohar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Manoj | Hindi, Marathi, Bengali, Punjabi, Gujarati, Odia, Telugu, Tamil, Malayalam, Kannada | Manoj | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mayur | Hindi, Marathi, Gujarati | Mayur | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mitul | Gujarati, Hindi | Mitul | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mohit | Hindi, Punjabi, Bengali | Mohit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mukesh | Hindi, Marathi, Gujarati, Bengali | Mukesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mukul | Hindi | Mukul | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Murali | Tamil, Kannada, Telugu, Malayalam, Hindi | Murali | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nand | Hindi, Marathi, Punjabi | Nand | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Narayan | Hindi, Nepali, Marathi, Odia, Bengali | Narayan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Narendra | Hindi, Marathi, Gujarati, Telugu | Narendra | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Naveen | Hindi, Marathi, Kannada, Telugu, Tamil, Malayalam | Naveen | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Neeraj | Hindi, Marathi, Gujarati | Neeraj | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nihal | Hindi | Nihal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nilesh | Marathi | Nilesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ninad | Marathi | Ninad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Niraj | Hindi, Marathi, Gujarati, Nepali | Niraj | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nirav | Gujarati, Marathi | Nirav | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Nirmal | Hindi, Marathi, Tamil, Telugu, Kannada, Nepali | Nirmal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nishant | Hindi, Marathi, Gujarati | Nishant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nithin | Malayalam, Tamil, Kannada | Nithin | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nitin | Hindi, Marathi, Gujarati, Telugu, Kannada | Nitin | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nitish | Hindi, Punjabi, Bengali | Nitish | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Palash | Bengali | Palash | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pallab | Bengali | Pallab | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pallav | Hindi | Pallav | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Parth | Gujarati, Marathi, Hindi | Parth | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Partha | Bengali, Assamese | Partha | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pavan | Hindi, Nepali, Telugu, Kannada | Pavan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pitambar | Hindi | Pitambar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prabhakar | Kannada, Telugu, Tamil, Marathi, Hindi | Prabhakar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prabhat | Hindi | Prabhat | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prabhu | Tamil, Kannada | Prabhu | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prabodh | Hindi | Prabodh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pramod | Hindi, Marathi, Kannada | Pramod | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pran | Hindi | Pran | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pranab | Bengali, Assamese | Pranab | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pranav | Hindi, Marathi, Gujarati | Pranav | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Pranay | Hindi, Marathi | Pranay | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Prasanna | Tamil, Kannada, Telugu, Odia, Hindi | Prasanna | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prasenjit | Bengali | Prasenjit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pratap | Hindi, Marathi | Pratap | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prateek | Hindi, Marathi, Gujarati, Bengali | Prateek | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Praveen | Hindi, Marathi, Gujarati, Kannada, Telugu, Tamil, Malayalam | Praveen | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Prem | Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam, Nepali | Prem | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Pritam | Hindi, Marathi, Punjabi, Bengali | Pritam | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Puneet | Hindi, Marathi | Puneet | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Purushottam | Hindi, Marathi | Purushottam | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rabi | Bengali, Nepali | Rabi | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Raghu | Kannada, Telugu, Malayalam | Raghu | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rahul | Hindi, Marathi, Bengali, Assamese, Odia, Gujarati, Punjabi, Malayalam, Tamil, Kannada, Telugu | Rahul | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Raja | Tamil, Telugu, Malayalam, Kannada, Hindi, Marathi, Urdu | Raja | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rajaram | Hindi, Marathi | Rajaram | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rajeev | Hindi, Marathi, Malayalam, Tamil, Nepali | Rajeev | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rajendra | Hindi, Marathi, Gujarati, Telugu, Nepali | Rajendra | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Rajib | Bengali | Rajib | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rajneesh | Hindi | Rajneesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Raju | Hindi, Telugu, Tamil, Malayalam, Nepali | Raju | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ramakant | Hindi, Marathi, Odia | Ramakant | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Ramakrishna | Telugu, Kannada | Ramakrishna | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Raman | Tamil, Malayalam, Kannada, Hindi, Marathi, Punjabi | Raman | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rambabu | Telugu | Rambabu | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ramdas | Marathi, Hindi | Ramdas | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rameshwar | Hindi | Rameshwar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ramprasad | Bengali, Hindi, Marathi | Ramprasad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rana | Punjabi, Urdu, Bengali | Rana | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ranjan | Hindi, Marathi, Bengali, Assamese, Odia, Sinhala | Ranjan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ranjit | Hindi, Marathi, Bengali | Ranjit | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rasel | Bengali | Rasel | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ratan | Hindi, Marathi, Bengali | Ratan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ravindra | Hindi, Marathi, Telugu, Kannada | Ravindra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aamir | Urdu (Arabic origin) | Aamir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Abid | Urdu (Arabic origin) | Abid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Adil | Urdu (Arabic origin) | Adil | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Adnan | Urdu, Bengali (Arabic origin) | Adnan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Afzal | Urdu (Arabic origin) | Afzal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ahsan | Urdu, Bengali (Arabic origin) | Ahsan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Amjad | Urdu (Arabic origin) | Amjad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Anwar | Urdu (Arabic origin) | Anwar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Arif | Urdu, Bengali, Punjabi (Arabic origin) | Arif | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Arshad | Urdu (Arabic origin) | Arshad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Asad | Urdu (Arabic origin) | Asad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Asif | Urdu (Arabic origin) | Asif | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Atif | Urdu (Arabic origin) | Atif | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Ayub | Urdu, Bengali (Arabic origin) | Ayub | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Azhar | Urdu (Arabic origin) | Azhar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Aziz | Urdu (Arabic origin) | Aziz | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bashir | Urdu (Arabic origin) | Bashir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Bilal | Urdu (Arabic origin) | Bilal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Danish | Urdu | Danish | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Faheem | Urdu (Arabic origin) | Faheem | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Faisal | Urdu, Bengali (Arabic origin) | Faisal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Farhan | Urdu, Bengali (Arabic origin) | Farhan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Farid | Urdu, Bengali (Arabic origin) | Farid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Farooq | Urdu (Arabic origin) | Farooq | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Feroz | Urdu (Persian origin) | Feroz | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Habib | Urdu (Arabic origin) | Habib | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Hafeez | Urdu (Arabic origin) | Hafeez | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Hamid | Urdu (Arabic origin) | Hamid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Hanif | Urdu (Arabic origin) | Hanif | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Haroon | Urdu | Haroon | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Hashim | Urdu (Arabic origin) | Hashim | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Iqbal | Urdu, Bengali (Arabic origin) | Iqbal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Irfan | Urdu (Arabic origin) | Irfan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Irshad | Urdu (Arabic origin) | Irshad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Imran | Urdu, Punjabi, Bengali (Arabic origin) | Imran | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Imtiaz | Urdu (Arabic origin) | Imtiaz | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jamal | Urdu (Arabic origin) | Jamal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Jamil | Urdu, Bengali (Arabic origin) | Jamil | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Javed | Urdu (Persian origin) | Javed | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Junaid | Urdu, Bengali (Arabic origin) | Junaid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Kamran | Urdu (Persian origin) | Kamran | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Khalid | Urdu, Bengali (Arabic origin) | Khalid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Khurram | Urdu | Khurram | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Majid | Urdu (Arabic origin) | Majid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mansoor | Urdu (Arabic origin) | Mansoor | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Masood | Urdu (Arabic origin) | Masood | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mohsin | Urdu (Arabic origin) | Mohsin | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Mukhtar | Urdu (Arabic origin) | Mukhtar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Munir | Urdu (Arabic origin) | Munir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nadeem | Urdu (Arabic origin) | Nadeem | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Naeem | Urdu, Bengali (Arabic origin) | Naeem | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Nasir | Urdu, Bengali (Arabic origin) | Nasir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Naveed | Urdu (Persian origin) | Naveed | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Parvez | Bengali, Urdu (Persian origin) | Parvez | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Qasim | Urdu (Arabic origin) | Qasim | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rafiq | Urdu, Bengali (Arabic origin) | Rafiq | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rashid | Urdu (Arabic origin) | Rashid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rishi | Hindi, Marathi, Bengali, Nepali | Rishi | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rohan | Hindi, Marathi, Bengali, Kannada | Rohan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sachin | Hindi, Marathi, Gujarati, Telugu | Sachin | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sagar | Hindi, Marathi, Bengali, Gujarati, Odia, Punjabi | Sagar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sameer | Hindi, Marathi, Bengali, Gujarati | Sameer | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sampath | Kannada, Telugu, Tamil, Sinhala | Sampath | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sandeep | Hindi, Marathi, Bengali, Punjabi, Gujarati, Kannada, Malayalam, Telugu, Tamil, Nepali | Sandeep | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sanjeet | Hindi | Sanjeet | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sanjib | Bengali | Sanjib | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Saral | Hindi | Saral | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sarvesh | Hindi, Marathi | Sarvesh | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sekar | Tamil | Sekar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sekhar | Telugu, Bengali | Sekhar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sharad | Hindi, Marathi, Nepali | Sharad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shekhar | Hindi, Marathi, Punjabi, Gujarati | Shekhar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shresth | Hindi | Shresth | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shubham | Hindi, Marathi | Shubham | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shyamal | Bengali | Shyamal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Srinivas | Telugu, Kannada, Tamil | Srinivas | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Subhash | Hindi, Marathi, Gujarati, Bengali | Subhash | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sudarshan | Hindi, Marathi, Telugu, Tamil, Kannada | Sudarshan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sudhir | Marathi, Hindi, Kannada, Telugu | Sudhir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sujay | Bengali, Marathi | Sujay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sumantra | Bengali | Sumantra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sumit | Hindi, Marathi, Bengali, Punjabi | Sumit | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Sumon | Bengali | Sumon | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sundar | Tamil, Hindi | Sundar | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Sunil | Hindi, Marathi, Bengali, Assamese, Gujarati, Punjabi, Telugu, Tamil, Kannada, Malayalam, Nepali | Sunil | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Suraj | Hindi, Marathi, Gujarati, Bengali, Nepali | Suraj | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Surendra | Hindi, Marathi, Telugu, Nepali | Surendra | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sushil | Hindi, Marathi, Nepali | Sushil | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Swapan | Bengali | Swapan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Swapnil | Marathi, Hindi | Swapnil | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Tapan | Bengali, Odia, Assamese | Tapan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Tarun | Bengali, Assamese, Odia, Hindi, Punjabi | Tarun | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Tushar | Hindi, Marathi, Bengali, Gujarati | Tushar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Vasant | Marathi, Gujarati | Vasant | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Venkat | Telugu, Kannada, Tamil, Malayalam | Venkat | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Vihaan | Hindi | Vihaan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Vimal | Hindi, Marathi, Tamil | Vimal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Vinay | Hindi, Marathi, Kannada, Malayalam, Tamil | Vinay | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Vipul | Marathi, Gujarati, Hindi | Vipul | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Viraj | Marathi, Gujarati | Viraj | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Vishal | Hindi, Marathi, Gujarati, Punjabi, Telugu, Tamil, Kannada, Bengali | Vishal | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Zorawar | Punjabi | Zorawar | man | Campbell, Behind the Name, Indian masculine names, 2026; Wikipedia contributors, Category: Hindu given names, 2026 |
+| Zubin | Gujarati (Parsi) | Zubin | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Rizwan | Urdu (Arabic origin) | Rizwan | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sabir | Urdu (Arabic origin) | Sabir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sadiq | Urdu (Arabic origin) | Sadiq | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Saeed | Urdu (Arabic origin) | Saeed | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sajjad | Urdu, Bengali (Arabic origin) | Sajjad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Saleem | Urdu (Arabic origin) | Saleem | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Salman | Urdu, Bengali (Arabic origin) | Salman | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shafiq | Urdu, Bengali (Arabic origin) | Shafiq | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shahid | Urdu (Arabic origin) | Shahid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shahzad | Urdu (Persian origin) | Shahzad | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shakir | Urdu (Arabic origin) | Shakir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sharif | Urdu (Arabic origin) | Sharif | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Shaukat | Urdu | Shaukat | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Sohail | Urdu | Sohail | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Tahir | Urdu (Arabic origin) | Tahir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Tariq | Urdu (Arabic origin) | Tariq | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Waseem | Urdu (Arabic origin) | Waseem | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Zafar | Urdu (Arabic origin) | Zafar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Zahid | Urdu (Arabic origin) | Zahid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Zaheer | Urdu (Arabic origin) | Zaheer | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Yasir | Urdu (Arabic origin) | Yasir | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Waqar | Urdu (Arabic origin) | Waqar | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Tahmid | Bengali (Arabic origin) | Tahmid | man | Campbell, Behind the Name, Indian masculine names, 2026 (one source) |
+| Afifa | Bengali (Arabic origin) | Afifa | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Asma | Urdu, Bengali (Arabic origin) | Asma | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Farida | Urdu, Bengali (Arabic origin) | Farida | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Habiba | Bengali (Arabic origin) | Habiba | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Hamida | Bengali (Arabic origin) | Hamida | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Mansura | Bengali (Arabic origin) | Mansura | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Samia | Bengali (Arabic origin) | Samia | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sumaiya | Bengali | Sumaiya | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Zakia | Urdu, Bengali (Arabic origin) | Zakia | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Zinat | Bengali (Persian origin) | Zinat | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Areej | Urdu (Arabic origin) | Areej | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Inaya | Urdu (Arabic origin) | Inaya | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Parul | Hindi, Bengali (language tags from recall; the source gives none) | Parul | woman | Wikipedia contributors, Category: Hindu given names, 2026 (one source) |
+| Trisha | Hindi, Bengali, Tamil (language tags from recall; the source gives none) | Trisha | woman | Wikipedia contributors, Category: Hindu given names, 2026 (one source) |
+| Bipasha | Bengali (language tags from recall; the source gives none) | Bipasha | woman | Wikipedia contributors, Category: Hindu given names, 2026; Wikipedia contributors, Category: Indian feminine given names, 2026 |
+| Lakshanya | Tamil, Telugu (language tags from recall; the source gives none) | Lakshanya | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Ranjeeta | Hindi (language tags from recall; the source gives none) | Ranjeeta | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Ridhima | Hindi, Punjabi (language tags from recall; the source gives none) | Ridhima | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Sunila | Hindi, Malayalam (language tags from recall; the source gives none) | Sunila | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Himashree | Bengali, Assamese (language tags from recall; the source gives none) | Himashree | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Joshna | Odia, Bengali (language tags from recall; the source gives none) | Joshna | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Dhyani | Gujarati, Hindi (language tags from recall; the source gives none) | Dhyani | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Nairanjana | Bengali (language tags from recall; the source gives none) | Nairanjana | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Mithu | Bengali (language tags from recall; the source gives none) | Mithu | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
+| Tejaswi | Telugu, Kannada, Marathi (language tags from recall; the source gives none) | Tejaswi | woman | Wikipedia contributors, Category: Indian feminine given names, 2026 (one source) |
 
 ## Sources opened
 
 - Wikipedia contributors, Place names in India (online encyclopaedia article, with state tables; cites Southworth, Linguistic Archaeology of South Asia, 2005, and Sankalia, Studies in the Historical and Cultural Geography and Ethnography of Gujarat, 1949), read 2026.
 - Wikipedia contributors, Oikonyms in West and South Asia (online encyclopaedia article), read 2026.
+- Wikipedia contributors, Category: Marathi-, Bengali-, Telugu- (A to P page), Gujarati-, Punjabi-, Kannada-, Malayalam- and Nepali-language surnames, and Category: Surnames of Indian origin (A to G page), read 2026.
+- Campbell, Mike, Behind the Name, Indian masculine names listing (all three pages, A to Z), read 2026.
+- Campbell, Mike, Behind the Name, Indian surnames listing (67 entries), read 2026.
 - Campbell, Mike, Behind the Name (names dictionary), Indian feminine names listing, A to Z read, 2026.
+- Wikipedia contributors, Category: Hindu given names, read 2026.
+- Wikipedia contributors, Category: Tamil feminine given names, read 2026.
+- Campbell, Mike, Behind the Name, Sinhalese, Tamil and Bengali feminine names listings, read 2026.
+- Wikipedia contributors, Category: Indian feminine given names, 2026 (a list of given-name articles, each citing its own sources), read 2026.
+- Sethu Pillai, R. P., Tamilakam: Urum Perum, Tamil Wikisource edition, the chapters on place names by landscape (hill, forest, pasture, river, coast, desert) and on dwelling and fortification (Kudiyum Padaiyum): a Tamil place-name study, read 2026 (year of the book not shown on the page).
 - Hira Lal, Place Names, The Indian Antiquary, vol. 60 (October and November 1931), 1931: village names of the Central Provinces by tree, animal, water, soil, crop and title.
 - Siddeshwar, Toponymy across Karnataka (Journeys across Karnataka, a place-name survey with a table of about fifty Kannada elements and their towns), 2017.
 - Wikipedia contributors, Sri Lankan place name etymology (online encyclopaedia article; cites Kularatnam, Tamil Place Names in Ceylon, 1966, and Gnanaprakasar, A Critical History of Jaffna, 1928), read 2026.
@@ -428,7 +1108,7 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 - padu, peta, kuppam (Telugu and Tamil): no two places shown with the element in a place-name source.
 - gad (Marathi fort), kundi, gere, gudu, eshwar, palli, valli, ooru, pattana, nagar, mangala, ghatta, samudra, vati (Karnataka survey): forms of halves already in the list or in this file. lim: Portuguese, not of this people. camp, cross, doab: English or Persian administrative words.
 - Therku, Keela (Tamil south, east), Padinjare, Kizhakke (Malayalam west, east), Uttar (Bengali north), Kotha (Telugu new: only Kothagudem, a name borne by two places), Hire (Kannada big: no place source shown) and Nagla, Nawada (Hindi): one place shown each as a first half; Mela is the full form of Mel, already added.
-- Ten (Tamil, south): only Ten-Kalavalinadu shown this session; Tenkasi recalled, not shown.
+- Ten (Tamil, south): admitted instead in its other spelling Then, on Sethu Pillai.
 - Dodda (Kannada, big): seen only on a low-grade site; Purana: meanings recalled but no place-name source shown this session.
 - Durga, Ananda, Sundar, Ram, Kanchi, Giri as first halves: only one place shown each.
 - pudi, valasa, waka, sara, pataka, paramba, pudur, nallur, kadavu, kurichi, medu, kodu, pakkam, padi, koil: one place shown each in the source.

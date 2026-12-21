@@ -7,8 +7,8 @@
 | CELTIC_CRAFT_KINDREDS | 5 | 20 | 20 | yes |
 | CELTIC_BRITTONIC.givens | 7 | 28 | 28 | yes |
 | CELTIC_GREAT_KINDREDS | 8 | 32 | 32 | yes |
-| CELTIC_EPITHETS | 12 | 48 | 30 counted (+2 FOR RULING: the Lame, the Blind) | no, not whole, paused for the place halves: stopped at the bynames the sources opened gloss; see below |
-| CELTIC_KINDREDS | 15 | 60 | 42 | no, not whole, paused for the place halves: stopped at the surnames a search showed as Gaelic septs; see below |
+| CELTIC_EPITHETS | 12 | 48 | 34 counted (+3 FOR RULING: the Lame, the Blind, the Deaf) | no: stopped at the bynames the sources opened gloss; see below |
+| CELTIC_KINDREDS | 15 | 60 | 42 | no: every further sept name the dictionaries show is already taken by a list or pool; see below |
 | settlementPrefixes | 30 | 120 | 120 | yes |
 | settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, Celtic halves only |
 | femaleNames | 80 | 320 | 320 | yes |
@@ -149,8 +149,13 @@ Each row prints the English; the native form is the attested byname.
 | the Short | Welsh Cwtta | Cwtta | byname | J13 (one source) |
 | the Yellow | Welsh Melyn | Melyn | byname | J13 (one source) |
 | the Curly-headed | Welsh Pengrych | Pengrych | byname | J13 (one source) |
+| the Young | Irish Og (Old Irish Oc) | Og | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source), noted there for early saints |
+| the Gap-toothed | Irish Bearnach | Bearnach | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source) |
+| the Victorious | Irish Cernach | Cernach | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source) |
+| the Grim | Irish Gruamdha | Gruamdha | byname | O'Brien, Index of Names in Irish Annals: Descriptive Bynames (search result; one source) |
+| the Deaf (FOR RULING, not counted) | Scottish Gaelic Bodhar | Bodhar | byname | Wikipedia contributors, Scottish Gaelic personal naming system, 2026 (Cailean Bodhar; one source) |
 
-Reached 32 of 48. Stopped: the two byname studies that could be read gloss no further bynames whose English is not already in the pool (Ruadh, Donn, Fionn, Glas, Beag, Ban, Llwyd, Coch, Gwyn, Hir all repeat the Red, Brown, Fair, Grey, Little, Tall), and the rest of the annals index (Odhar, Mantach, Buidhe, Og, Cernach, Greannach) came back unglossed.
+Second pass: 4 more counted (the Young, the Gap-toothed, the Victorious, the Grim) and one more FOR RULING (the Deaf), so 34 counted of 48 with 3 for ruling. Stopped again: the annals index pages could not be opened, and the searches gloss no further bynames whose English is not already in the pool or derogatory (Meairgeach, pock-marked; Penbras; Crach; Rhwth) or uncertain (Cuaran). Earlier note: reached 32 of 48. Stopped: the two byname studies that could be read gloss no further bynames whose English is not already in the pool (Ruadh, Donn, Fionn, Glas, Beag, Ban, Llwyd, Coch, Gwyn, Hir all repeat the Red, Brown, Fair, Grey, Little, Tall), and the rest of the annals index (Odhar, Mantach, Buidhe, Og, Cernach, Greannach) came back unglossed.
 
 ## CELTIC_KINDREDS
 
@@ -158,35 +163,35 @@ Today (15): O'Kelly, O'Quinn, O'Byrne, O'Reilly, O'Daly, O'Farrell, O'Hennessy, 
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| O'Hara | Irish (native form struck: not verified this session) | O'Hara | kindred | LIC (one source) |
-| O'Keeffe | Irish (O Caoimh) | O'Keeffe | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacGrath | Irish (Mag Craith) | MacGrath | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacKenna | Irish (Mac Cionaodha) | MacKenna | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacLoughlin | Irish (Mac Lochlainn) | MacLoughlin | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacManus | Irish (Mac Maghnuis) | MacManus | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacCabe | Irish (Mac Caba) | MacCabe | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
+| O'Hara | Irish (O hEaghra) | O'Hara | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary) (Irish form too) |
+| O'Keeffe | Irish (O Caoimh) | O'Keeffe | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacGrath | Irish (Mag Craith) | MacGrath | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacKenna | Irish (Mac Cionaodha) | MacKenna | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacLoughlin | Irish (Mac Lochlainn) | MacLoughlin | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacManus | Irish (Mac Maghnuis) | MacManus | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacCabe | Irish (Mac Caba) | MacCabe | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
 | MacCann | Irish (Mac Cana) | MacCann | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
 | MacEvoy | Irish (Mac Fhiodhbhuidhe) | MacEvoy | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacGovern | Irish (Mag Shamhradhain) | MacGovern | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacHugh | Irish (Mac Aodha) | MacHugh | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
+| MacGovern | Irish (Mag Shamhradhain) | MacGovern | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacHugh | Irish (Mac Aodha) | MacHugh | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
 | MacNally | Irish (Mac an Fhailghigh) | MacNally | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacGee | Irish (Mag Aoidh) | MacGee | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacGuinness | Irish (Mag Aonghuis) | MacGuinness | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
-| MacAuley | Irish (Mac Amhalghadha) | MacAuley | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
+| MacGee | Irish (Mag Aoidh) | MacGee | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacGuinness | Irish (Mag Aonghuis) | MacGuinness | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| MacAuley | Irish (Mac Amhalghadha) | MacAuley | kindred | LIC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
 | MacDonagh | Irish (Mac Donnchadha) | MacDonagh | kindred | LIC (one source); Woulfe 1923 index (Irish form) |
 | MacGuigan | Irish (native form struck: not verified this session) | MacGuigan | kindred | LIC (one source) |
-| O'Flynn | Irish (O Floinn) | O'Flynn | kindred (Corca Laidhe cadet line) | CL (one source); Woulfe 1923 index (Irish form) |
-| O'Boyle | Irish (O Baoighill) | O'Boyle | kindred | MH (one source); search result pairing (Irish form) |
-| O'Flanagan | Irish (O Flannagain) | O'Flanagan | kindred | MH (one source); Woulfe 1923 index (Irish form) |
-| O'Malley | Irish (O Maille) | O'Malley | kindred | MH (one source); Woulfe 1923 index (Irish form) |
+| O'Flynn | Irish (O Floinn) | O'Flynn | kindred (Corca Laidhe cadet line) | CL; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| O'Boyle | Irish (O Baoighill) | O'Boyle | kindred | MH; Campbell, Behind the Name: Irish surnames (surname dictionary); search result pairing (Irish form) |
+| O'Flanagan | Irish (O Flannagain) | O'Flanagan | kindred | MH; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
+| O'Malley | Irish (O Maille) | O'Malley | kindred | MH; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
 | O'Lafferty | Irish (O Laithbheartaigh) | O'Lafferty | kindred (Tyrone) | MH (one source); Woulfe 1923 index (Irish form) |
 | O'Hanlon | Irish (O hAnluain) | O'Hanlon | kindred (Armagh) | IC (one source); Woulfe 1923 index (Irish form) |
 | O'Hart | Irish (O hArta) | O'Hart | kindred | IC (one source); Woulfe 1923 index (Irish form) |
-| O'Moran | Irish (O Morain) | O'Moran | kindred | IC (one source); search result pairing (Irish form) |
-| O'Mullan | Irish (O Maolain) | O'Mullan | kindred | IC (one source); Woulfe 1923 index (Irish form) |
+| O'Moran | Irish (O Morain) | O'Moran | kindred | IC; Campbell, Behind the Name: Irish surnames (surname dictionary); search result pairing (Irish form) |
+| O'Mullan | Irish (O Maolain) | O'Mullan | kindred | IC; Campbell, Behind the Name: Irish surnames (surname dictionary); Woulfe 1923 index (Irish form) |
 | O'Gara | Irish (O Gadhra) | O'Gara | kindred (Luighne, Connacht) | OG; IC (two); search result pairing (Irish form) |
 
-Reached 42 of 60. Stopped: the surnames the searches showed as Gaelic septs ran out once the great kindreds took the ruling lines and every name already in the namingData `celtic` surnames list was excluded (Murphy, Kennedy, Doherty, Gallagher, Nolan, Brennan, Kavanagh, Sheridan, Whelan, Treacy and the rest). Note (second pass): every Irish native form in the craft, great and kindred tables was checked this session against Woulfe's index headwords or a search result that paired it; the eight not found are struck (MacNamee, O'Dowd, O'Kennedy, O'Connell, O'Molloy, O'Gormley, O'Hara, MacGuigan) and those names stand on their English form's source alone. The Woulfe index gives Irish headwords only, so the pairing with the English form is by spelling. The popular surname sites (MyHeritage, IrishCentral) remain the only source for the English form of O'Boyle, O'Hanlon, O'Hart, O'Moran, O'Mullan, O'Flanagan, O'Malley, O'Lafferty; Woulfe now supports the Irish form of six of them.
+Reached 42 of 60 (second pass: no further kindred admitted). Stopped: every further Gaelic sept name the surname dictionaries show is already in the namingData surnames list, in another pool of this file, or among this file's proposed family names, so an O' or Mac form of it would duplicate. Sources: the popular surname sites are replaced by the Behind the Name surname dictionary where it shows the name (18 rows); O'Lafferty, O'Hanlon and O'Hart still stand on one popular site plus Woulfe's Irish headword. Earlier note: the surnames the searches showed as Gaelic septs ran out once the great kindreds took the ruling lines and every name already in the namingData `celtic` surnames list was excluded (Murphy, Kennedy, Doherty, Gallagher, Nolan, Brennan, Kavanagh, Sheridan, Whelan, Treacy and the rest). Note (second pass): every Irish native form in the craft, great and kindred tables was checked this session against Woulfe's index headwords or a search result that paired it; the eight not found are struck (MacNamee, O'Dowd, O'Kennedy, O'Connell, O'Molloy, O'Gormley, O'Hara, MacGuigan) and those names stand on their English form's source alone. The Woulfe index gives Irish headwords only, so the pairing with the English form is by spelling. The popular surname sites (MyHeritage, IrishCentral) remain the only source for the English form of O'Boyle, O'Hanlon, O'Hart, O'Moran, O'Mullan, O'Flanagan, O'Malley, O'Lafferty; Woulfe now supports the Irish form of six of them.
 
 ## Place halves
 
@@ -1303,6 +1308,8 @@ Today (94): the namingData list as it stands (Brennan, Cael, Declan, Eamon, Finn
 Held out (men): Dath (may stand for the king Dathi); Woulfe's saints', kings' and tale names (Adhamhnan, Eibhear, Eireamhon, Parthalan, Maeleachlainn) and his forms of names already admitted (Ceallachan, Cinneididh, Dubhghall, Lughaidh, Maodhog, Uileog); Iomhar and Muiredach (the Irish forms of Ivor and Murdoch, already in the list); saints' own names (Abban, Bairre, Breandan, Colum, Columban, Cainnech, Fechin, Finnian, Comgall, Iarlaith, Macdara, Mainchin, Kevin, Senan, Piran, Winoc, Jodoc, Corentin, Malo, Armel, Deiniol, Illtyd, Tudwal, Cynog); kings' and dynasties' names (Judicael, Toirdhealbhach, Maol Sheachlainn, Glyndwr); figures of the tales (Gwydion, Pryderi, Bedwyr, Taliesin, Myrddin, Geraint, Drystan, Naoise, Oisin, Nuadu); fictional (Cadfael); word-names (Afon, Haul, Celyn, Deryn, Aeron, Nollaig); either-sex names (Ailbhe, Ceri, Ciar); English or other non-Celtic forms on the lists (Christy, Paddy, Patsy, Gaelle, Loic, Pierrick, Yannick).
 
 ## Sources opened
+
+- Wikipedia contributors, Scottish Gaelic personal naming system, 2026 (opened; it cites Madeg, Far-ainmean Gaidhlig, Gairm, 1982 to 1985).
 
 - Patrick Woulfe, Irish Names for Children, 1923 (boys' names; opened as reproduced online).
 - Mike Campbell (ed.), Behind the Name: masculine names by usage, Irish, Old Irish, Welsh, Scottish Gaelic, Breton, Cornish (opened; year not shown).
