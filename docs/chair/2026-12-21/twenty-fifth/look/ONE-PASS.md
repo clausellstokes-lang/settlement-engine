@@ -1,0 +1,42 @@
+# THE ONE PASS (LOOK 1): one look and one language over the whole site, the rows left after the rulings
+
+The take: the base `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27), by the census seat's own tools copied to
+`census/` beside this file (`census.mjs take`, `report.mjs`, then `fixes.mjs` against census 3's table on the base;
+the open lanes of AB-8 read for HELD). The tools' own table and sheet are `census/FIXES.md` and `census/OWNER-SHEET.md`;
+this sheet is what is left of them once the look and the words AS BUILT AND RULED are read against each row.
+
+LIMITS: the base's build does not boot (its chunk cycle; STATE), so the take was made on the base's DEV SERVERS (the
+e2e one and the configured one), not a build: 232 states (census 3: 387; the walks reached fewer openers), 4 states
+failed (forge-basic at 390, the feedback panel at both widths, the report dialog at 390). A dev server draws a "flags"
+button of its own: its rows are not the site's.
+
+## THE ROWS
+
+Each row: the page; OLD; NEW; why. HELD: a line about money, sign-in, consent or what a share shows (a commit of its
+own, read by the chair and a second reader before it joins).
+
+| # | page | OLD | NEW | why | state |
+|---|---|---|---|---|---|
+| P1 | The Library (a saved settlement's line) | the band's word ("Vulnerable") at 12 px | 14 px | a sentence's floor of 14 (R3; the census's i-4, `HealthPip.jsx`) | TO BUILD |
+| P2 | Forge, the wizard's leave question (a signed-in maker, a draft not saved) | its confirm reads "Discard and go back" where the exit is "back", else "Discard and start new" | "Discard and start new" alone | the question's words as ruled ("Leave this draft?", "This draft is not saved and will be lost.", "Discard and start new", Cancel); the "back" road is drawn by no page (`DraftActions.jsx` takes `handleBack` and draws nothing), so the old words stand in code alone | TO BUILD |
+| P3 | The share box (`ShareToGallery.jsx`; no page mounts it) | the description's hint reads `W.descriptionNote`, a key `copy/shareSettings.js` never defines (nothing is printed) | the read taken out; nothing printed changes | a word read that does not exist | HELD (the share box) |
+| P4 | The vote control (`gallery/VoteButton.jsx`; mounted only by `GalleryCard.jsx`, which no page mounts) | "Sign in to like" (title and spoken name) | no change: the live control (`GalleryComments.jsx`) says the same | dead code holds the same words as the live page; its leaving is not this pass's | HELD (sign-in); NOTHING TO BUILD |
+| P5 | A settlement's page, the powers' sentences | "Religion" with no article and a singular verb ("Religion wants") | (the chair's ruling (c) of the twenty-fifth chair's file stands until the owner strikes it) | a forged sentence: not this pass's (the seating's NOT YOURS) | NOT BUILT |
+| P6 | A settlement's page, People and the search (the census's iii-12) | a link printing "Temple" spoken "Go to Temple" | (for the chair) | the twenty-fourth chair ruled it A FIX, but ruled the same form NOT A FIX for "Military/Guard" (iii-31): the two rulings meet; the smallest answer is to keep "Go to" and the printed words, as now | FOR THE CHAIR; NOT BUILT |
+
+## WHAT THE TABLE PROPOSES THAT THE RULINGS ALREADY ANSWER (no row)
+
+- The five look rows: built on this lane in unit (a) (the drop zone, the census's v-6; "Saved", i-8).
+- The colon after a label ("Defence:", "Prosperity:", "Economic resilience:", "Magical capability:", "Monster defence:",
+  iv-1 to iv-5): the owner's colon, printed by the kit's `labelWords` (E-124 point 4).
+- A paper with a straight edge (every vi row): each layer is the page's painted ground, window-wide (census 3's STATE).
+- The search fields' form (every ix row): the words lane's form as built ("Search this section: Allied"), its example
+  in the second ink.
+- The DM Screen's floors (i-1, i-2, i-3, i-5): `/screen` lands on the Library, a working page.
+- Data and privacy's two switches (v-1, v-2): consent switches, held for the owner (the twenty-third chair).
+- The phone bar's hairline before "Compendium" (v-4): the owner's section 934.26.
+- A fold's head with a rule under it (v-5): a rule below alone is not a box (the shared Button's own reading).
+- "Go to Crisis" and "Town Council" (iii-1, iii-2): the spoken name is "Go to" and the printed words; a power's name
+  keeps its capitals.
+- "flags" (v-3): the dev server's own panel, not the site's.
+- "Defense" (iv-46): cured on the base (proved by the tool).
