@@ -100,15 +100,17 @@ describe('LibraryToolbar — mobile filter sheet', () => {
     expect(screen.queryByRole('button', { name: 'Has neighbours' })).toBeNull();
     expect(screen.queryByTestId('library-filter-panel')).toBeNull();
     const trigger = screen.getByRole('button', { name: /Filters/i });
-    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
+    // RE-AIMED (POP-UPS 7, K4: the Filters row unfolds in place): was aria-haspopup "dialog"; now no pop-up, a closed fold.
+    expect(trigger.getAttribute('aria-haspopup')).toBeNull();
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
   });
 
   test('mobile: opening the Filters sheet reveals the phase lens + secondary chips', () => {
     setViewportWidth(360);
     render(<LibraryToolbar {...toolbarProps()} />);
     fireEvent.click(screen.getByRole('button', { name: /Filters/i }));
-    // The sheet is a modal dialog with the filter body inside.
-    expect(screen.getByRole('dialog')).toBeTruthy();
+    // RE-AIMED (POP-UPS 7, K4): was a modal dialog with the filter body inside; now no dialog, the row in the flow.
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByTestId('library-filter-panel')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'In crisis' })).toBeTruthy();
     // The phase lens (a Segmented control) is in the sheet too.
