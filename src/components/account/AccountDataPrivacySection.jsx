@@ -107,6 +107,9 @@ export default function AccountDataPrivacySection({
   const [importBusy, setImportBusy] = useState(false);
   const [importError, setImportError] = useState(null);
   const [importResult, setImportResult] = useState(null);
+  // Custom content left out by its closed door stands in the result's own sentence; a skip with a name stays a notice.
+  const leftOut = (importResult?.customContentSkipped || []).filter((entry) => !entry.name);
+  const namedSkips = (importResult?.customContentSkipped || []).filter((entry) => entry.name);
 
   // Bulk content deletion (confirmation-gated, one step of disclosure).
   const [confirmWipe, setConfirmWipe] = useState(null); // 'settlements' | 'campaigns' | null
@@ -513,9 +516,10 @@ export default function AccountDataPrivacySection({
                   {importResult?.customContentImportCounts?.revisions ? (
                     <> With their history: {importResult.customContentImportCounts.revisions} revision{importResult.customContentImportCounts.revisions === 1 ? '' : 's'}, {importResult.customContentImportCounts.archivedDefinitions || 0} archived item{importResult.customContentImportCounts.archivedDefinitions === 1 ? '' : 's'}, {importResult.customContentImportCounts.packs || 0} pack{importResult.customContentImportCounts.packs === 1 ? '' : 's'} and {importResult.customContentImportCounts.environments || 0} environment revision{importResult.customContentImportCounts.environments === 1 ? '' : 's'}.</>
                   ) : null}
+                  {leftOut.map((entry) => ` ${entry.reason}`)}
                   {(importResult?.settlementsSkipped?.length
                     || importResult?.campaignsSkipped?.length
-                    || importResult?.customContentSkipped?.length
+                    || namedSkips.length
                     || importResult?.settlementContentWarnings?.length
                     || importResult?.settlementRestoreNotices?.length
                     || importResult?.campaignContentWarnings?.length) ? (
@@ -524,7 +528,7 @@ export default function AccountDataPrivacySection({
                         {(
                           (importResult.settlementsSkipped?.length || 0)
                           + (importResult.campaignsSkipped?.length || 0)
-                          + (importResult.customContentSkipped?.length || 0)
+                          + namedSkips.length
                           + (importResult.settlementContentWarnings?.length || 0)
                           + (importResult.settlementRestoreNotices?.length || 0)
                           + (importResult.campaignContentWarnings?.length || 0)
@@ -537,7 +541,7 @@ export default function AccountDataPrivacySection({
                         {(importResult.campaignsSkipped || []).map((c, i) => (
                           <li key={`c-${i}`}>{c.name}: {c.reason}</li>
                         ))}
-                        {(importResult.customContentSkipped || []).map((entry, i) => (
+                        {namedSkips.map((entry, i) => (
                           <li key={`cc-${i}`}>{entry.name}: {entry.reason}</li>
                         ))}
                         {(importResult.settlementContentWarnings || []).map((entry, i) => (
