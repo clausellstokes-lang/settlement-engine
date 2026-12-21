@@ -18,7 +18,7 @@ THE OWNER (about 05:55 UTC, 2026-12-21): "Expand every name pool to quadruple I 
 - aa964d2c: NAME POOLS 2, step (a): the chair's rulings of 13:49 UTC marked in every file, row by row, ADMITTED or HELD OUT; counts brought up to date below.
 - e1c20164 to 89ee7c89: step (b), a commit a people: Slavic, Arabic, Greek, South Asian, Steppe, Norse, Latin, Mesoamerican, Celtic, East Asian.
 - this commit: Norse rows citing W checked by script against W's two pages (1017 rows; Ketilrid corrected; none missing; Vereid's GFJ stands by W's own key, FJ = Fellows-Jensen).
-- this commit: WIRE.md and wire/ (the chair's order of 14:56 UTC): 12439 rows to append over 96 lists against the NAMES tip 23ad9156, short by 726 in all; 10 Cornish rows apart, not wired. Regenerate if a list or the NAMES tip moves.
+- this commit: WIRE.md and wire/ (the chair's order of 14:56 UTC): 12402 rows to append over 96 lists against the NAMES tip 23ad9156, short by 730 in all; Cornish 10 and Breton 35 rows apart, not wired (the chair's word of 15:03 UTC). Regenerate if a list or the NAMES tip moves.
 - 0345d8d8: step (c), SHEET.md for the owner (one block a people, one line a list: today, now, four times, twelve new names evenly through the file).
 
 ## One line a people: names in hand against four times, list by list, and the kind of source

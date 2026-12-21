@@ -22,7 +22,7 @@ Made by script from this lane's people files (rows not HELD OUT, not FOR RULING,
 | NAMING_DATA.norse.maleNames | 99 | 297 | 396 | 400 | 4 |
 | CELTIC_BRITTONIC.fathers | 3 | 9 | 12 | 12 * | 0 |
 | CELTIC_CRAFT_KINDREDS | 5 | 15 | 20 | 20 * | 0 |
-| CELTIC_BRITTONIC.givens | 6 | 91 | 97 | 24 * | 0 |
+| CELTIC_BRITTONIC.givens | 6 | 58 | 64 | 24 * | 0 |
 | CELTIC_GREAT_KINDREDS | 8 | 24 | 32 | 32 * | 0 |
 | CELTIC_EPITHETS | 12 | 27 | 39 | 48 * | 9 |
 | CELTIC_BRITTONIC.nicknames | 12 | 12 | 24 | 48 * | 24 |
@@ -30,7 +30,7 @@ Made by script from this lane's people files (rows not HELD OUT, not FOR RULING,
 | NAMING_DATA.celtic.settlementPrefixes | 30 | 90 | 120 | 120 | 0 |
 | NAMING_DATA.celtic.settlementSuffixes | 30 | 104 | 134 | 120 | 0 |
 | GAELIC_WOMEN | 61 | 107 | 168 | 244 * | 76 |
-| NAMING_DATA.celtic.surnames | 88 | 261 | 349 | 352 | 3 |
+| NAMING_DATA.celtic.surnames | 88 | 257 | 345 | 352 | 7 |
 | GAELIC_MEN | 72 | 176 | 248 | 288 * | 40 |
 | SLAVIC_SEAT_ENDINGS | 3 | 9 | 12 | 12 * | 0 |
 | SLAVIC_TRADE_SONS | 8 | 24 | 32 | 32 * | 0 |
@@ -103,12 +103,13 @@ Made by script from this lane's people files (rows not HELD OUT, not FOR RULING,
 
 * not at join 27 (the people's own pools came later): four times its size at the NAMES tip.
 
-TOTALS: 12439 rows to add over 96 lists; short by 726 in all. CORNISH_APART.txt: 10 Cornish rows, listed apart and not wired, for the chair's word.
+TOTALS: 12402 rows to add over 96 lists; short by 730 in all. Apart, not wired, for the chair's word: CORNISH_APART.txt 10 rows, BRETON_APART.txt 35 rows.
 
-HOW THE CELTIC ROWS GO (the chair's word of 14:56 UTC 2026-12-21): Irish and Scottish Gaelic given names to GAELIC_MEN and GAELIC_WOMEN; Welsh and Breton given names to CELTIC_BRITTONIC.givens (Breton with Welsh, as the pool's own note sets the Welsh and the Breton apart together); Cornish apart. Bynames printed "Irish / Welsh" go in two: the Irish to CELTIC_EPITHETS, the Welsh to CELTIC_BRITTONIC.nicknames. Place halves and family names stay in NAMING_DATA.celtic (Cornish family names apart). NAMING_DATA.celtic.femaleNames and maleNames get no file.
+HOW THE CELTIC ROWS GO (the chair's word of 14:56 and 15:03 UTC 2026-12-21): Irish and Scottish Gaelic given names to GAELIC_MEN and GAELIC_WOMEN; Welsh given names alone to CELTIC_BRITTONIC.givens; Breton and Cornish rows (given and family names) to files apart, not wired (by the ruling of 13:03 UTC, Yves leaves the Welsh block and nothing takes its place). Bynames printed "Irish / Welsh" go in two: the Irish to CELTIC_EPITHETS, the Welsh to CELTIC_BRITTONIC.nicknames. Place halves and family names stay in NAMING_DATA.celtic. NAMING_DATA.celtic.femaleNames and maleNames get no file.
 
-FOR THE CHAIR (each the smallest reading, the chair's to strike):
-- NORSE_BYNAMES and NORSE_ORIGINS store the article (inn havi); each line is the row's form with "inn" before it. Their women's lists (NORSE_BYNAMES_WOMEN, NORSE_ORIGINS_WOMEN), CELTIC_EPITHETS_WOMEN and CELTIC_BRITTONIC.nicknamesWomen get no file: the women's forms are not in the rows, and none is built.
+THE CHAIR'S WORD (15:03 UTC 2026-12-21):
+- NORSE_BYNAMES and NORSE_ORIGINS keep the pool's own article: each line is the row's form with "inn" before it.
+- NORSE_BYNAMES_WOMEN, NORSE_ORIGINS_WOMEN, CELTIC_EPITHETS_WOMEN and CELTIC_BRITTONIC.nicknamesWomen get no file and stay as today: the rows hold no women's forms, and a man's form is never given to a woman.
 - GREEK_KINDREDS stores pairs; each line is "founder, kindred". GREEK_NEVER_ALONE gets none (no row).
 - The Gaelic lists stand in the early medieval standard forms; the rows give the forms their sources print (often the later Irish), compared only after folding.
 - No name is changed but for the article "inn" above.
