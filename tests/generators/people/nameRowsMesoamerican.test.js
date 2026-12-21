@@ -39,6 +39,12 @@ const DECLARED = { Maxixcatl: 'Maxixcatzin', Cacama: 'Cacamatzin', Huanitl: 'Hua
 const SIGNS = ['Crocodile', 'Wind', 'House', 'Lizard', 'Serpent', 'Death', 'Deer', 'Rabbit', 'Water', 'Dog', 'Monkey', 'Grass',
   'Reed', 'Jaguar', 'Eagle', 'Vulture', 'Movement', 'Flint', 'Rain', 'Flower'];
 const EV = P.NAHUA_EVERYONE; const HB = P.NAHUA_HIGH_BORN;
+/** THE WIRED ROWS' GROUNDS (NAMES WIRE 2, WIRE-STATE kind (iii)): a row the name pools wired stands on its row in the wire
+ * file, shown to the owner before it was wired; read here as the ground list, never a looser check. */
+const WIRE = new URL('../../../docs/chair/2026-12-21/twenty-fifth/name-pools/wire/', import.meta.url);
+const wired = (/** @type {string} */ id) => readFileSync(new URL(`${id}.txt`, WIRE), 'utf8').split('\n').filter(Boolean);
+const WIRED_EV = { male: wired('NAHUA_EVERYONE.male'), female: wired('NAHUA_EVERYONE.female') };
+const WIRED_HB = { male: wired('NAHUA_HIGH_BORN.male'), female: wired('NAHUA_HIGH_BORN.female') };
 const ALL = [...EV.male, ...EV.female, ...HB.male, ...HB.female];
 
 describe('the Mesoamerican-inspired pools: everyone\'s and the high-born\'s (T-2 point 8 (b))', () => {
@@ -53,12 +59,12 @@ describe('the Mesoamerican-inspired pools: everyone\'s and the high-born\'s (T-2
     expect([...EV.male, ...HB.male].filter((n) => [...EV.female, ...HB.female].includes(n))).toEqual(['Xochitl']);
   });
   it('no authored name: everyone\'s is the count\'s entries that stay and the census\'s; the high-born\'s the chronicles\' lords and ladies', () => {
-    for (const n of EV.male) expect(LISTS.maleNames.includes(n) || CENSUS_MEN.includes(n), n).toBe(true);
-    for (const n of EV.female) expect(LISTS.femaleNames.includes(n) || CENSUS_WOMEN.includes(n), n).toBe(true);
+    for (const n of EV.male) expect(LISTS.maleNames.includes(n) || CENSUS_MEN.includes(n) || WIRED_EV.male.includes(n), n).toBe(true);
+    for (const n of EV.female) expect(LISTS.femaleNames.includes(n) || CENSUS_WOMEN.includes(n) || WIRED_EV.female.includes(n), n).toBe(true);
     for (const n of CENSUS_MEN) expect(EV.male, n).toContain(n);
     for (const n of CENSUS_WOMEN) expect(EV.female, n).toContain(n);
-    expect([...HB.male].sort()).toEqual(CHRONICLE_MEN.filter((n) => !LEAVE.includes(n)).sort());
-    expect([...HB.female].sort()).toEqual([...CHRONICLE_WOMEN].sort());
+    expect([...HB.male].sort()).toEqual([...CHRONICLE_MEN.filter((n) => !LEAVE.includes(n)), ...WIRED_HB.male].sort());
+    expect([...HB.female].sort()).toEqual([...CHRONICLE_WOMEN, ...WIRED_HB.female].sort());
   });
   it('the women\'s birth-order names are everyone\'s', () => {
     expect(P.NAHUA_BIRTH_ORDER.length).toBeGreaterThan(0);
