@@ -15,7 +15,7 @@ import { chainDb } from './migrationChainPglite.js';
 import { servedRoads } from './servedRecordPglite.js';
 import { CARD_KINDS, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { expectPresentThenAbsent, expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const QUARREL = 'A quarrel over the hemp quay tolls.';
@@ -85,7 +85,7 @@ describe('S8b: a card\'s eye closed between a save and the next press holds what
       [slug, JSON.stringify(saved), JSON.stringify(writeShareVeil({}, eyeGuild(saved)))]);
     const shut = await read(slug);
     for (const rd of [0, 1]) {
-      expect(shut[rd], `stored key, road ${rd ? 'link' : 'gallery'}: the closed card`).not.toContain(GUILD);
+      expectAbsentWithAnchor(shut[rd], GUILD, COUNCIL, `stored key, road ${rd ? 'link' : 'gallery'}: the closed card`);
       expect(shut[rd], `stored key, road ${rd ? 'link' : 'gallery'}: an open card of the kind stays`).toContain('The council meets weekly.');
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
@@ -114,7 +114,7 @@ describe('S8b-1: a closed card found by its stored key first; with none, by its 
       const shut = await pressedThenSaved(keyed(TOWN(OLD)), SWAP, eyeSecond);
       for (const r of [0, 1]) {
         expect(shut[r], `${label}, road ${r ? 'link' : 'gallery'}: the town is served`).toContain(THESIS);
-        expect(shut[r], `${label}, road ${r ? 'link' : 'gallery'}: the closed card`).not.toContain(GUILD);
+        expectAbsentWithAnchor(shut[r], GUILD, THESIS, `${label}, road ${r ? 'link' : 'gallery'}: the closed card`);
       }
     }, PGLITE_BOOT_TIMEOUT_MS);
   }
@@ -123,7 +123,7 @@ describe('S8b-1: a closed card found by its stored key first; with none, by its 
     const shut = await pressedThenSaved(TOWN(OLD), edit, eyeSecond);
     for (const r of [0, 1]) {
       expect(shut[r], `road ${r ? 'link' : 'gallery'}: the town is served`).toContain(THESIS);
-      for (const line of [GUILD, COUNCIL]) expect(shut[r], `road ${r ? 'link' : 'gallery'}: ${line}`).not.toContain(line);
+      for (const line of [GUILD, COUNCIL]) expectAbsentWithAnchor(shut[r], line, THESIS, `road ${r ? 'link' : 'gallery'}: ${line}`);
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
 });
