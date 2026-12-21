@@ -352,7 +352,7 @@ function GalleryCards({ onNavigate }) {
     // the reserve never flashes. It is NOT warmed when real rows are expected, which
     // is what keeps the chunk off the common path in the first place.
     if (EXPECT_THIN_GALLERY) import('../generate/FoundingWorlds.jsx').catch(() => {});
-    fetchPublicGallery({ pageSize: COMMONS_SLOTS, sort: 'top_voted' })
+    fetchPublicGallery({ pageSize: COMMONS_SLOTS, sort: 'top_voted', summaries: false })
       .then((r) => { if (live) setTiles((r?.items || []).slice(0, COMMONS_SLOTS)); })
       .catch(() => { if (live) setTiles([]); });
     return () => { live = false; };
