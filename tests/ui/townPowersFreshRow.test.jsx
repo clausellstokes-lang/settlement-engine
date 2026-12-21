@@ -151,7 +151,7 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     server.hides = writeShareVeil(null, [{ address: cardOf(power), hidden: true }]);
     press(container);
     await waitFor(() => expect(kinds()).toContain('record'));
-    expect(kinds().filter((k) => k === 'read')).toHaveLength(2);
+    expect(kinds().filter((k) => k === 'read')).toHaveLength(3); // one at each press, and one after the record (S1)
     expect(server.calls).toContainEqual(['eye', `card:faction:${idOf('Qx Bloc')}`, true]);
     expect(closedCardAddresses(server.hides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
   });
@@ -163,7 +163,7 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     const container = draw();
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     await waitFor(() => expect(kinds()).toContain('record'));
-    expect(kinds()).toEqual(['read', 'record']);
+    expect(kinds()).toEqual(['read', 'record', 'read']); // the read after the record (S1) writes no eye either
     expect(closedCardAddresses(row().gallery_member_overrides).size).toBe(0);
   });
 });

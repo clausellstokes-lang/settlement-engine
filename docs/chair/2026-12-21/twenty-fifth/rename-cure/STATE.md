@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 09:17 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 09:21 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -26,8 +26,8 @@ named here by label only.
 | S2 | 33a499412a: a failed record write leaves nothing of the record behind (the library's row, the open town and the working copy's mark laid back; the waiting write withdrawn from the outbox), the next press writes afresh; a saved row that already holds the record this copy writes is not refused; a row that differs while a write of this device has not landed answers the could-not-save sentence. Cases: tests/store/townEditSaveFails (5), tests/ui/townPowersSaveFails (4), red first |
 | S3 | 1b25a1cfff: on the page's side as far as it can be made: where an eye's write fails part way, the eyes that press asked closed are asked open again through the same door, so the row's hides stand as before the press; the next press carries them all. Cases: tests/ui/townPowersEyeFails (3), red first. The 16 files under tests/security that read the kit's state: 301 cases run, 301 green |
 | S7 | 4720c54ef7 (the page's side) and 32a238a69b (the pins re-aimed): a Save asks closed only the addresses its carried cards have in the town it writes; a name held only between two steps is closed nowhere. Cases: tests/ui/renameHidesFinal (3), red first. NOT CURED HERE, by decision: taking the old address's hide away. The page cannot know when no served copy still holds the old address, so the taking away belongs to the database's press (row below); the particulars went to the chair by message |
-| S6 | cured in this commit: the saved row as read at the press is asked whether it is canon; a canon town is refused in place with the canon sentence, nothing written. Cases: tests/ui/townPowersCanonElsewhere (2), red first |
-| S1 | not begun |
+| S6 | ef980be7cc: the saved row as read at the press is asked whether it is canon; a canon town is refused in place with the canon sentence, nothing written. Cases: tests/ui/townPowersCanonElsewhere (2), red first |
+| S1 | cured on the page's side in the commit before this one, two counts moved in this one: once the record has landed the saved row is read again and a hide written at a card's old address since the first read is carried before the page closes; where that cannot be done the page stays, says the could-not-save sentence, and the next press does the carry alone. With S2 no write waits after a failure, so the time between a read and its record is one press's. Cases: tests/ui/townPowersLateHide (3), red first. NOT CURABLE HERE: a tab closed while the record is on its way (row below) |
 | S5 | not begun |
 | S9 | not begun |
 | S10 | not begun (a measure first) |
@@ -35,6 +35,8 @@ named here by label only.
 
 ## FOR THE SECOND CHAIN FILE
 
+- S1: the record's write made to hold only where the row's hides are the ones read (or the carry made with the record in
+  one call); the page's second read cannot run in a tab that has closed
 - S3: one call of the database that closes several addresses or none (the page's taking back can itself fail and is
   then left)
 - S7: at the press, a hide whose address names no card of the pressed record is taken away (the old address after a
@@ -62,6 +64,8 @@ named here by label only.
   old, the close list held every step's address (B and C; B, C and D; B and A; the quarrel's two); new, it is exactly the
   last step's (C; D; A; the quarrel's last). tests/ui/townPowersHides.test.jsx, one case (A to B, then B to A): old, B
   reads closed; new, B reads not closed. Cause: S7's cure
+- S1, a count moved by exactly the one read the cure adds, one commit: tests/ui/townPowersFreshRow.test.jsx, two
+  cases: the reads of two presses, old 2, new 3; the calls of one Save, old read then record, new read, record, read
 
 ## CHOICES NOT BUILT
 
