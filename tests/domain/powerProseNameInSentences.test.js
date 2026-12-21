@@ -14,6 +14,11 @@
  * carries a slash or a bracket; (2) the births, each town born as the census's 720 are: every goal, quarrel, quarrel hook,
  * standing, crisis note, DM-view patron line and the people headline (PDF, Foundry) names its power in the prose form (taken off: the label; kept: the line, anchored by count);
  * (3) KEEP: a town whose powers carry no slash prints its powers' names as the record holds them.
+ *
+ * THE OLD LABEL ON A TOWN STORED BEFORE (the chair's ruling of 2026-12-21, O labels): a birth now writes the simpler name
+ * "Military", never the label "Military/Guard", so a town whose label a reader prints is read as the town stored before
+ * the simpler names (`asStoredBefore`): the same seed born now, its simpler names written back as the old names on the
+ * record, and the birth's close run on it as it ran. The label stays readable for a town born before.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -25,6 +30,8 @@ import { governingFactionOf } from '../../src/domain/rulingPower.js';
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { npcsHeadline } from '../../src/pdf/lib/headlines.js';
+import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -46,7 +53,9 @@ const TOWNS = {
   'r2s-wartime-metropolis-1': 'goal, quarrel, quarrel hook, standing (a war)',
   'r2r-metropolis-8': 'goal, quarrel (Noble Claimant (Senior Line) / (Reform Line))',
   'r2r-metropolis-33': 'goal (Crown Creditors (Noble Coalition))',
-  'r2s-politically_fractured-metropolis-0': 'goal, standing (Third Bloc (Neutrals))',
+  // RE-ANCHORED 2026-12-21 (the births re-deal the same seed; the chair's ruling D): metropolis-0 no longer names the
+  // Neutrals in a sentence; the first of r2s-politically_fractured-metropolis 0 to 119 that does is metropolis-48 (a quarrel)
+  'r2s-politically_fractured-metropolis-48': 'quarrel (Third Bloc (Neutrals))',
   'r2r-hamlet-27': 'crisis note (a hamlet)',
   'r2s-famine-village-1': 'crisis note (a famine)',
   'r2r-hamlet-18': 'a patron line and the people headline (the PDF and the Foundry lede: "..., second of ..., carries the most weight"); the DM view: "holds a third share in ..., and that lends ..."; 56 souls, the smallest)',
@@ -57,11 +66,37 @@ const KEEP = 'r2r-hamlet-4'; // no slashed or bracketed power: names print as th
  * rename cascade moves the prose form with the label (domain/factionRename.js :: substituteName): no sentence says "The Guard". */
 const TWIN = 'r2r-village-18';
 
+/** The towns whose witness is the label "Military/Guard" printed by a reader of the record (the DM view, the people
+ * headline): each read as the town stored before the simpler names. */
+const STORED_BEFORE = new Set(['r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-18']);
+/**
+ * A town as one stored before the simpler names: born now, then every string on the record that is exactly a simpler
+ * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the
+ * town's size; "Military" as the declared label "Military/Guard"), and the birth's close run as it ran
+ * (`resolveFactionLabelsAtClose`: the label kept where a guard stands, its twin "Military Party" where none does).
+ * @param {any} rec @returns {any}
+ */
+const asStoredBefore = (rec) => {
+  const back = Object.fromEntries(Object.entries(BASE_POWER_RENAMES)
+    .filter(([old]) => old !== 'Military Party' && old !== (rec.tier === 'metropolis' ? 'Noble Families' : 'Noble Houses'))
+    .map(([old, now]) => [now, old]));
+  /** @param {any} v @returns {any} */
+  const walk = (v) => (typeof v === 'string' ? (Object.hasOwn(back, v) ? back[v] : v)
+    : Array.isArray(v) ? v.map(walk)
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [walk(k), walk(x)])) : v);
+  const stored = walk(rec);
+  resolveFactionLabelsAtClose(stored);
+  return stored;
+};
+
 /** @type {Record<string, any>} */
 const births = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of [...Object.keys(TOWNS), KEEP, TWIN]) births[seed] = generateSettlementPipeline(cfgOf(seed), null, { seed, customContent: {} });
+  for (const seed of [...Object.keys(TOWNS), KEEP, TWIN]) {
+    const born = generateSettlementPipeline(cfgOf(seed), null, { seed, customContent: {} });
+    births[seed] = STORED_BEFORE.has(seed) ? asStoredBefore(born) : born;
+  }
 }, 300000);
 
 /** Every `line` a DM-view object holds (data/people/dmPowerLines.js's sentences). @param {unknown} o @returns {string[]} */

@@ -15,6 +15,11 @@
  *       SERVER-VEIL 18 hold exactly the name it went through, and are then set aside);
  *   (b) READER 124d's witnesses, word for word (C dp-hamlet-0's goal; C dp-town-14's party roster on the way back);
  *   (c) a power born with its article ("The Highborn Circle", C dp-thorp-14): its head form is written once.
+ *
+ * THE OLD LABEL ON A TOWN STORED BEFORE (the chair's ruling of 2026-12-21, O labels): a birth now writes the simpler name
+ * "Military", never the label "Military/Guard", so (b)'s roster witness is C dp-town-14 read as the town stored before the
+ * simpler names (`asStoredBefore`): born now, its simpler names written back as the old names, and the birth's close run
+ * on it as it ran. The label stays readable, and renamable, for a town born before.
  */
 import { describe, test, expect, beforeAll } from 'vitest';
 import { create } from 'zustand';
@@ -22,6 +27,9 @@ import { immer } from 'zustand/middleware/immer';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
 
 const HEAVY = 600_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -68,13 +76,36 @@ const shapesOf = (p, t) => [
   ...(/^The /i.test(p) ? [] : [[`The ${p}`, /[Tt]he The /]]),
 ].map(([to, twice]) => /** @type {[string, RegExp]} */ ([String(to), /** @type {RegExp} */ (twice)]));
 
+/**
+ * A town as one stored before the simpler names: born now, then each simpler base name written back as the old name the
+ * birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the town's size; "Military" as the declared label
+ * "Military/Guard") through the converged rename cascade (`applyFactionRenameToSettlement`), so every copy of the name and
+ * its sentence form reads as the birth wrote it ("the Guard"), and the birth's close run as it ran
+ * (`resolveFactionLabelsAtClose`: the label kept where a guard stands, its twin "Military Party" where none does).
+ * @param {any} rec @returns {any}
+ */
+const asStoredBefore = (rec) => {
+  const back = Object.fromEntries(Object.entries(BASE_POWER_RENAMES)
+    .filter(([old]) => old !== 'Military Party' && old !== (rec.tier === 'metropolis' ? 'Noble Families' : 'Noble Houses'))
+    .map(([old, now]) => [now, old]));
+  const stored = clone(rec);
+  for (const now of (stored.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f.faction))) {
+    if (Object.hasOwn(back, now)) applyFactionRenameToSettlement(stored, now, back[now]);
+  }
+  resolveFactionLabelsAtClose(stored);
+  return stored;
+};
+
 /** @type {Record<string, any>} */
 const born = {};
+/** @type {any} C dp-town-14 as stored before the simpler names */
+let storedTown14;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [seed, settType] of [['dp-hamlet-0', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
     born[seed] = generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} });
   }
+  storedTown14 = asStoredBefore(born['dp-town-14']);
 }, HEAVY);
 
 describe('(a) the four containing shapes, every power of three corpus births, through the store', () => {
@@ -135,7 +166,7 @@ describe('(b) READER 124d\'s witnesses, word for word', () => {
   }, HEAVY);
 
   test('C dp-town-14: "Military/Guard" to "Military/Guard II" and back leaves the party roster as born', async () => {
-    const rec = born['dp-town-14'];
+    const rec = storedTown14; // stored before the simpler names (the chair's ruling of 2026-12-21, O labels)
     const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Military/Guard');
     expect(index).toBeGreaterThanOrEqual(0);
     const roster = (/** @type {any} */ r) => (r.history?.currentTensions || []).flatMap((/** @type {any} */ t) => t.factions || []);
