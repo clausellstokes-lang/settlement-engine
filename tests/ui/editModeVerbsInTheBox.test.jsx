@@ -99,8 +99,11 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
     const v = base({ canEdit: false, purchasesAreOpen: true });
     const open = editModeActs(v, [])[0];
     expect(open).toMatchObject({ disabled: false, launch: false });
+    // RE-AIMED (2026-12-21, POP-UPS 10, unit (e)): THE OWNER'S WORD on the "Buy credits" part, "Remove this entirely".
+    // OLD the press opened the purchase modal; NEW it goes to the pricing page, its words kept.
+    window.history.replaceState(null, '', '/');
     open.onAction();
-    expect(v.setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(window.location.pathname).toBe('/pricing');
     expect(v.toggleEditMode).not.toHaveBeenCalled();
   });
 });
