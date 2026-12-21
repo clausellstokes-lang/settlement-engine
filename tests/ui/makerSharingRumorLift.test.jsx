@@ -93,7 +93,7 @@ const memberOverridesSent = () => sent.filter((x) => x.write === 'settlements' &
 
 describe('the lift on the Sharing page', () => {
   // RE-AIMED (S, the owner's words of 2026-12-21, "So remove the rumors and news section from share"; LIFT 2): was a group "Rumours & News", one row a liftable rumour; now no such group and no rumour row on the page
-  test('draws a row a liftable rumour, its telling over where it is heard, hidden by default', async () => {
+  test('draws no "Rumours & News" group, no rumour row and no state words', async () => {
     render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={town} auth={ME} />);
     await new Promise((r) => setTimeout(r, 300));
     expect(screen.queryByRole('group', { name: 'Rumours & News' })).toBe(null);
