@@ -28,6 +28,7 @@ const PAIRS = /** @type {Record<string, { holds: [any, any], not: [any, any], di
   precedence_rivals: { holds: [card('higher', { memberships: [{ power: 'The Guilds', rank: 1 }] }), card('lower', { memberships: [{ power: 'The Guilds', rank: 2 }] })], not: [card('a', { memberships: [{ power: 'The Guilds', rank: 1 }] }), card('b', { memberships: [{ power: 'The Guilds', rank: 3 }] })] },
   long_acquaintance: { holds: [card('one', { physical: { age: 'late thirties' } }), card('two', { physical: { age: 'late thirties' } })], not: [card('a', { physical: { age: 'mid-twenties' } }), card('b', { physical: { age: 'mid-forties' } })] },
   conscience_counsel: { holds: [card('priest', { category: 'religious' }), card('smith', { category: 'economy' })], not: [card('a', { category: 'religious' }), card('b', { category: 'religious' })] },
+  money_on_account: { directed: true, holds: [card('debtor', { category: 'other' }), card('creditor', { category: 'economy' })], not: [card('a', { category: 'other' }), card('b', { category: 'economy', secret: { what: 'Owes a great deal to a moneylender in the city.', stakes: 'The shop.' } })] },
 });
 
 describe('the new kinds of tie', () => {

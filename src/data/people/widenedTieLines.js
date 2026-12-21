@@ -191,6 +191,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${s.name} has asked ${r.name} whether a wrong done for a good reason is still a wrong. ${r.name} suspects the question is not idle.`,
     ]),
   }),
+  // K8, HIDDEN by default ({r} the debtor, {s} the creditor)
+  money_on_account: Object.freeze({
+    label: 'Money on Account',
+    type: 'debtor_creditor',
+    desc: Object.freeze([
+      (r, s) => `${r.name} buys from ${s.name} on account and has not cleared the account in a long while. ${s.name} goes on serving ${r.name} and goes on writing it down.`,
+      (r, s) => `${r.name} owes ${s.name} money on a note that ${s.name} has renewed more than once. Each renewal has cost ${r.name} a little more.`,
+      (r, s) => `${s.name} lent ${r.name} the money for a venture that has not yet paid. ${s.name} asks after the venture whenever they meet.`,
+      (r, s) => `${r.name} pays ${s.name} a little every month against an old loan. The sum owed is smaller than it was, and still larger than ${r.name} likes.`,
+      (r, s) => `${s.name} holds ${r.name}'s pledge for a loan: a thing ${r.name} values and would not like to see sold.`,
+      (r, s) => `${r.name} borrowed from ${s.name} because ${s.name} asks no questions. The price of no questions is in the interest.`,
+      (r, s) => `${s.name} carries ${r.name}'s debt on the books and has never pressed for it. ${r.name} is careful to stay on ${s.name}'s good side.`,
+      (r, s) => `${r.name} owes ${s.name} for goods long since used up. ${s.name} is patient, and ${r.name} knows that patience is being counted too.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `${s.name} has sent ${r.name} the account, written out fair, for the first time.`,
+      (r, s) => `The note falls due again this season, and ${s.name} has said this renewal will be the last.`,
+      (r, s) => `${s.name} has stopped asking after the venture and started asking after the money.`,
+      (r, s) => `${r.name} has missed a month. ${s.name} has said nothing, and has written it down.`,
+      (r, s) => `${s.name} has had an offer for the pledge. ${r.name} has until the end of the month to redeem it.`,
+      (r, s) => `${s.name} has asked a question after all: what the money was for. ${r.name} has not answered.`,
+      (r, s) => `${s.name} needs coin this season, and ${r.name}'s is the largest debt on the books.`,
+      (r, s) => `${r.name} has come into some money. ${s.name} has heard, and is waiting to see where it goes first.`,
+    ]),
+  }),
 });
 
 /**
@@ -200,7 +225,7 @@ export const WIDENED_TIE_LINES = Object.freeze({
  */
 export const TIE_WIDENS = Object.freeze({
   mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel', 'conscience_counsel']),
-  old_debt: Object.freeze(['patron_favour']),
+  old_debt: Object.freeze(['money_on_account', 'patron_favour']),
   mutual_leverage: Object.freeze(['shared_allegiance']),
   wary_alliance: Object.freeze(['shared_calling', 'shared_allegiance', 'long_acquaintance']),
   genuine_respect: Object.freeze(['elder_counsel', 'long_acquaintance', 'conscience_counsel', 'shared_calling']),

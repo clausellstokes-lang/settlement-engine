@@ -28,6 +28,9 @@ const ageOf = (card) => {
 /** The powers a card belongs to by a membership that is not veiled, each with its rank. @param {Card} card @returns {Map<string, unknown>} */
 const openPowersOf = (card) => new Map((Array.isArray(card?.memberships) ? card.memberships : [])
   .filter((/** @type {any} */ m) => m && m.power && m.veiled !== true).map((/** @type {any} */ m) => [String(m.power), m.rank]));
+/** Whether a card's secret says the card owes (its words: owe, owes, owed, owing, debt, debts). @param {Card} card */
+const secretSaysOwes = (card) => /\b(owe|owes|owed|owing|debts?)\b/i.test(typeof card?.secret === 'string' ? card.secret
+  : `${String(card?.secret?.what ?? '')} ${String(card?.secret?.stakes ?? '')}`);
 /**
  * The two ranks of the first power both cards belong to openly (in the first card's order) where their ranks stand
  * one step apart; null where there is none. @param {Card} a @param {Card} b @returns {[number, number] | null}
@@ -74,6 +77,11 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   conscience_counsel: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => (a?.category === 'religious') !== (b?.category === 'religious'),
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => a?.category === 'religious' && b?.category !== 'religious',
+  }),
+  // K8: exactly one of them is of the economy category, and no secret says that one owes; the tie runs FROM the one
+  // who is not (the debtor, named first) TO the one who is (the creditor), so it holds in that direction alone
+  money_on_account: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => a?.category !== 'economy' && b?.category === 'economy' && !secretSaysOwes(b),
   }),
 });
 
