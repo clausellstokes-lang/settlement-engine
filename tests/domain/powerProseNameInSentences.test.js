@@ -119,9 +119,9 @@ describe('the births: every sentence of this lane names its power in the prose f
   it(`${TWIN} (KEEP, the twin): where no guard stands the power is "Military Party" in every sentence, never "The Guard"`, () => {
     const s = births[TWIN];
     const names = (s.powerStructure.factions || []).map((/** @type {any} */ f) => String(f.faction));
-    expect(names, 'anchored: the twin label').toContain('Military Party');
+    expect(names, 'anchored: the twin label').toContain('Military');
     const lines = sentencesOf(s);
-    expect(lines.filter((t) => t.includes('Military Party')).length, 'anchored: the sentences name the twin').toBeGreaterThan(0);
+    expect(lines.filter((t) => t.includes('Military')).length, 'anchored: the sentences name the twin').toBeGreaterThan(0);
     expect(lines.filter((t) => /The Guard|Military\/Guard/.test(t)), 'no sentence names a guard the town lacks').toEqual([]);
   });
 });

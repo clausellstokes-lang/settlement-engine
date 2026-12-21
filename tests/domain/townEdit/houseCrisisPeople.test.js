@@ -52,7 +52,7 @@ describe("the crisis's second unit", () => {
   it("a gone power's mint leaves by the people's removal (power_dropped), its power's lines not left hanging", () => {
     for (const [label, c] of [['thorp/plains/road', { kind: 'remove-crisis', type: 'indebted' }], ['town/riverside/road', { kind: 'add-crisis', type: 'under_siege' }]]) {
       const r = change(town(label), c, label);
-      const gone = label.startsWith('thorp') ? 'npc_power_creditor_s_representative' : 'npc_power_landed_gentry';
+      const gone = label.startsWith('thorp') ? 'npc_power_creditor_s_representative' : 'npc_power_gentry';
       expect(person(r.town.settlement, gone), label).toBeUndefined();
       expect(r.delta, label).toContainEqual({ op: 'remove', thing: { kind: 'person', id: gone }, cause: 'power_dropped' });
       const powers = new Set(r.town.settlement.powerStructure.factions.map((f) => f.faction));
@@ -73,7 +73,7 @@ describe("the crisis's second unit", () => {
 
   it('a power only a mint could face keeps power_faces_not_made, for that power alone', () => {
     const r = change(town('town/desert/crossroads'), { kind: 'remove-crisis', type: 'famine' });
-    expect(causes(r, 'power_faces_not_made')).toEqual([{ thing: { kind: 'power', name: 'Landed Gentry' }, cause: 'power_faces_not_made' }]);
+    expect(causes(r, 'power_faces_not_made')).toEqual([{ thing: { kind: 'power', name: 'Gentry' }, cause: 'power_faces_not_made' }]);
     // a power the houses face (a siege's War Council, a Thieves' Guild) is not listed
     const add = change(town('town/riverside/road'), { kind: 'add-crisis', type: 'under_siege' });
     expect(causes(add, 'power_faces_not_made')).toEqual([]);

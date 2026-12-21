@@ -89,7 +89,7 @@ describe('COHERENCE-POWERS-6 item 1: a noble power is faced by a noble', () => {
 
   it('the face of the lord\'s own house stays where its largest loyalty lands (the governor of Noble Families, rvw-city-20)', () => {
     const s = born('city', 'rvw-city-20');
-    const first = firstOf(s, 'Noble Families');
+    const first = firstOf(s, 'Nobility');
     expect(first?.title).toBe('the governor');
     expect(faceOf(firstOf(s, 'The Old Houses'))).toBe('the lord');
   });

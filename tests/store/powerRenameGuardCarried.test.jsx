@@ -106,7 +106,7 @@ describe('(2) the door refuses a bare word another entity\'s name carries, the c
     expect(withFactionRenamed(save, true, town.name, OWN, house)).toBe(save);
   }, HEAVY);
   it('the exact cases keep their kinds; a fresh name stays open', () => {
-    expect(powerNameHeldBy(town, OWN, 'Merchant Guilds')).toEqual({ kind: 'power', name: 'Merchant Guilds' });
+    expect(powerNameHeldBy(town, OWN, 'Merchants')).toEqual({ kind: 'power', name: 'Merchants' });
     expect(powerNameHeldBy(town, OWN, town.npcs[0].name)).toEqual({ kind: 'person', name: town.npcs[0].name });
     expect(powerNameHeldBy(town, OWN, 'Zyx Quorum')).toBe(null);
   });
@@ -235,7 +235,7 @@ describe('(6) a town already holding a carried name stays loadable, editable and
     const st = storeWith(stored);
     expect(st.getState().settlement.powerStructure.factions[i].faction).toBe('Guard');
     expect((await st.getState().renameFaction(i, 'Zyx Quorum')).changed).toBe(true);
-    const j = stored.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Merchant Guilds');
+    const j = stored.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Merchants');
     expect((await st.getState().renameFaction(j, 'Ashen Hand')).changed).toBe(true);
     expect((await st.getState().renameFaction(i, 'Guard')).refused?.kind).toBe('carried');
   }, HEAVY);

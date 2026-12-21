@@ -49,18 +49,18 @@ const CURED = [
   // quarrel at all (before: HIGH, "A broken promise of support"); its "stable" chip is now true, the cure's premise gone. Re-picked by this
   // row's own predicate (the record's conflicts hold the pair at HIGH, its Web row tense with the record's "escalating" chip), the lowest
   // r2s-occupied-town: town-16 (the first three: 16, 66, 180). Was r2s-occupied-town-3.
-  ['r2s-occupied-town-16', 'Merchant Guilds~Craft Guildsstable', 'Merchant Guilds~Craft Guildsescalating'],
-  ['r2r-city-1', 'Military City Council↓Merchant Guildsstable', 'Military City Council↓Merchant Guilds'],
-  ['r2r-city-10', 'Merchant Guild Council↔Merchant Guildsstable', 'Merchant Guild Council↔Merchant Guildsescalating'],
+  ['r2s-occupied-town-16', 'Merchants~Artisansstable', 'Merchants~Artisansescalating'],
+  ['r2r-city-1', 'Military City Council↓Merchantsstable', 'Military City Council↓Merchants'],
+  ['r2r-city-10', 'Merchant Guild Council↔Merchantsstable', 'Merchant Guild Council↔Merchantsescalating'],
 ];
 // [seed, the true sibling that must still print]
 const KEPT = [
-  ['r2r-city-1', 'Merchant Guilds~Craft Guildsstable'],
-  ['r2r-city-0', 'Merchant City Council⇌Military/Guardstable'],
+  ['r2r-city-1', 'Merchants~Artisansstable'],
+  ['r2r-city-0', 'Merchant City Council⇌Militarystable'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-31's Noble Houses and Royal Authority lit hold only a moderate quarrel, so the pair prints
   // "declining"; the lowest r2r-metropolis whose conflicts hold the pair at HIGH and print this line is metropolis-173 (the pair
   // at HIGH in 51 88 173 of 200; 51 and 88 are tense and subordinate rows)
-  ['r2r-metropolis-173', 'Noble Houses↔Royal Authorityescalating'],
+  ['r2r-metropolis-173', 'Nobility↔Royal Authorityescalating'],
   ['r2r-city-10', 'The Highborn Circle↔Merchant Guild Councildeclining'],
 ];
 const LINES = new Map();

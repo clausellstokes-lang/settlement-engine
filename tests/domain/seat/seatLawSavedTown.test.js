@@ -98,7 +98,7 @@ const CONFIG = Object.freeze({
  *  Guilds the dark kind read calls merchant and the lit one craft: the lit contest reads it apart from the dark one. */
 const SEED = 'saved-seat-12';
 const FORM = 'Town Council';
-const TAKER = 'Merchant Guilds';
+const TAKER = 'Merchants';
 
 // ── the two builds ─────────────────────────────────────────────────────────────────────────────────────────────
 

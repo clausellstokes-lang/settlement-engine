@@ -170,7 +170,7 @@ describe('ruling 9 AS AMENDED BY V-8 (7) (22:14 UTC): the card\'s own tier first
   it('C dp-city-39 (the reader\'s dp-city-32 re-pointed, point 124e U3): the Noble Families\' card is signed by one of its own members, not another power\'s', () => {
     const s = /** @type {Record<string, any>} */ (born32);
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
-    const card = plan.cards.find((c) => c.kind === 'power' && /noble families/i.test(String(c.power)));
+    const card = plan.cards.find((c) => c.kind === 'power' && /nobility/i.test(String(c.power)));
     expect(card, 'the Noble Families hold a card').toBeTruthy();
     const q = plan.quotes.get(`power:${card?.id}`);
     expect(q, 'the Noble Families\' card speaks').toBeTruthy();

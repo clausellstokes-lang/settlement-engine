@@ -63,7 +63,7 @@ function twoSaves(P, said) {
 }
 
 describe('a neighbour\'s AI copy takes only its keyed link', () => {
-  for (const [label, P, said, B] of [['(a)', 'Military/Guard', 'The Guard', 'Iron Watch'], ['(b)', 'Merchant Guilds', 'Merchant Guilds', 'Salt Guilds']]) {
+  for (const [label, P, said, B] of [['(a)', 'Military/Guard', 'The Guard', 'Iron Watch'], ['(b)', 'Merchants', 'Merchants', 'Salt Guilds']]) {
     it(`${label} C dp-town-14 renames "${P}" "${B}": C dp-town-15's copy keeps its own words; its link follows`, async () => {
       const fi = host.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === P);
       expect(fi, `the host holds ${P}`).toBeGreaterThanOrEqual(0);

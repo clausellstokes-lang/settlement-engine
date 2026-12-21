@@ -97,11 +97,11 @@ describe('POWERS-12 · the guard towns (the census\'s 720 shape)', () => {
   const CLAIMS = ['Major church institutions hold structural influence.', SAME_PEOPLE, GREAT, MILITARISED, ARMY];
   /** @type {Array<[string, string, string | undefined, string, string]>} seed, tier, stress, power, the rung it reads */
   const TOWNS = [
-    ['r2s-under_siege-city-2', 'city', 'under_siege', 'Religious Authorities', MARGINS],
-    ['r2s-famine-town-1', 'town', 'famine', 'Merchant Guilds', LOCAL],
-    ['r2s-under_siege-metropolis-0', 'metropolis', 'under_siege', 'Noble Houses', LESSER],
-    ['r2s-indebted-town-0', 'town', 'indebted', 'Landed Gentry', LESSER],
-    ['r2r-metropolis-36', 'metropolis', undefined, 'Military/Guard', WELL_FUNDED],
+    ['r2s-under_siege-city-2', 'city', 'under_siege', 'Religion', MARGINS],
+    ['r2s-famine-town-1', 'town', 'famine', 'Merchants', LOCAL],
+    ['r2s-under_siege-metropolis-0', 'metropolis', 'under_siege', 'Nobility', LESSER],
+    ['r2s-indebted-town-0', 'town', 'indebted', 'Gentry', LESSER],
+    ['r2r-metropolis-36', 'metropolis', undefined, 'Military', WELL_FUNDED],
   ];
   it('one town of each claim\'s cells reads its rung where the claim printed, and no power of the five prints a claim beside Minor or Suppressed', () => {
     expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, tier, stress, power, rung]) => {

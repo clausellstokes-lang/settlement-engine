@@ -96,7 +96,7 @@ describe('(2) every rule is asked, not one: the world pulse\'s and the ladder\'s
   it('two names alike in their first 80 slugged characters: one power, by stablePart and ladderFactionKey (not by factionIdFromName)', () => {
     const long = 'Merchant Guilds of the Long Northern Shore and the Seven Bridges of the River Ascent Company';
     const rec = clone(town);
-    rec.powerStructure.factions.find((/** @type {any} */ f) => f.faction === OTHER).faction = long;
+    rec.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants').faction = long;
     const to = `${long} Two`;
     expect(factionIdFromName(to)).not.toBe(factionIdFromName(long));
     expect(stablePart(to)).toBe(stablePart(long));
@@ -121,13 +121,13 @@ describe('(5) a stored town already holding two powers of one derived id', () =>
   it('loadable; the variant renames away; then both powers resolve in the dossier\'s index, no degraded collision', async () => {
     const stored = clone(town);
     const j = stored.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
-    stored.powerStructure.factions[j].faction = 'merchant guilds'; // a rename before the door
-    const collided = buildDossierEntityIndex(stored).resolve(factionIdFromName(OTHER));
+    stored.powerStructure.factions[j].faction = 'merchants'; // a rename before the door
+    const collided = buildDossierEntityIndex(stored).resolve(factionIdFromName('Merchants'));
     expect(collided?.identity?.state).toBe('degraded_collision');
     const st = storeWith(stored);
     expect((await st.getState().renameFaction(j, 'Zyx Quorum')).changed).toBe(true);
     const index = buildDossierEntityIndex(st.getState().settlement);
-    for (const name of [OTHER, 'Zyx Quorum']) {
+    for (const name of ['Merchants', 'Zyx Quorum']) {
       const e = index.resolve(factionIdFromName(name));
       expect(e, name).toBeTruthy();
       expect(e?.identity?.state, name).not.toBe('degraded_collision');

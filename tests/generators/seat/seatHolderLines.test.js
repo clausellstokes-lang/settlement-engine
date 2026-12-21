@@ -157,8 +157,8 @@ describe('U6 (1): FAULT (c), the power step reads the coup under the born law', 
     born('town', 'u6f-town-18');
     expect(sw.standingCalls.length, 'the power step annotated the roster').toBeGreaterThan(0);
     const law2 = { _seatLawVersion: 2 };
-    const witness = sw.standingCalls.find((c) => contestedByOf(c.roster, { publicLegitimacy: c.seat?.publicLegitimacy }) === 'Landed Gentry');
-    expect(witness, 'a power-step call where law 1 reads Landed Gentry contesting').toBeTruthy();
+    const witness = sw.standingCalls.find((c) => contestedByOf(c.roster, { publicLegitimacy: c.seat?.publicLegitimacy }) === 'Gentry');
+    expect(witness, 'a power-step call where law 1 reads Gentry contesting').toBeTruthy();
     expect(contestedByOf(witness.roster, { publicLegitimacy: witness.seat?.publicLegitimacy, config: law2 }), 'the law reads no contest there').toBe(null);
     for (const c of sw.standingCalls) {
       expect(seatLaw.seatsByHolder(c.seat?.config), 'the power step hands annotateFactionStanding the born config').toBe(true);
@@ -174,8 +174,8 @@ describe('U6 (2): a lit holder apart is the office, never under it', () => {
     const before = born('city', 'u6t-city-4');
     sw.off = false;
     const after = born('city', 'u6t-city-4');
-    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Merchant oligarchy') && r.pair.includes('Merchant Guilds'));
-    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchant Guilds');
+    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Merchant oligarchy') && r.pair.includes('Merchants'));
+    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(after.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).faction, 'the form').toBe('Merchant oligarchy');
     expect(row(after).narrative, 'W1 on the form<->holder row').toBe('Whoever comes before the Merchant oligarchy comes before the Merchant Guilds.');
     // anchored: the pre-U6 row said the holder works under the form's rules
@@ -191,7 +191,7 @@ describe('U6 (2): a lit holder apart is the office, never under it', () => {
     const before = born('town', 'u6t-town-22');
     sw.off = false;
     const after = born('town', 'u6t-town-22');
-    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchant Guilds');
+    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(holder(after).desc.startsWith('Established merchant community; fund civic works. '), 'the claim keeps its first clause, closed').toBe(true);
     expect(holder(after).desc, 'W3 on the holder row').toContain('They hold the Guild Council, and nothing it decides is decided without them.');
     // anchored: the pre-U6 holder row asked for access to the seat it holds
@@ -263,8 +263,8 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
     sw.off = false;
     const after = born('village', 'u6p-village-3');
     expect(holderOf(/** @type {any} */ (after), { audience: 'owner' }).rule, 'the holder is the person\'s first power (R2)').toBe('R2');
-    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchant Guilds'));
-    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchant Guilds');
+    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchants'));
+    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(row(after).narrative, 'W1, then the conflicts\' clause on the rewritten row')
       .toBe("The Elder Council's seats are filled by the Merchant Guilds. Even so, the two are now at odds over blame for a costly failure last season.");
     // anchored: the pre-U6 row had the seat need the holder's taxes and loans
@@ -283,7 +283,7 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
     const before = born('village', 'u6p-village-18');
     sw.off = false;
     const after = born('village', 'u6p-village-18');
-    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Military Party');
+    const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Military');
     expect(after.powerStructure.factions.indexOf(holder(after)), 'the holder stands at rank 2').toBe(2);
     expect(holder(after).desc, 'W3 at rank 2').toContain("They are the ones who sit in the Headman's Authority, and its word is theirs.");
     // anchored: the pre-U6 rank-2 holder was "always at the table"
@@ -370,9 +370,9 @@ describe('U6 (9): A NAMED GAP (E70 (b)): regenSection("npcs") re-runs no final-r
     // day it can, this arm reds on the holder below, and the lines would name the old holder.
     expect(sw.passCalls.length, 'the regen ran no final-record pass').toBe(0);
     const held = holderOf(/** @type {any} */ (after), { audience: 'owner' });
-    expect([held.rule, held.holderName], 'the regenerated people seat the same holder').toEqual(['R2', 'Merchant Guilds']);
-    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchant Guilds')).narrative;
-    const desc = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchant Guilds').desc;
+    expect([held.rule, held.holderName], 'the regenerated people seat the same holder').toEqual(['R2', 'Merchants']);
+    const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchants')).narrative;
+    const desc = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants').desc;
     expect(row(after), 'the form<->holder row is the birth\'s').toBe(row(birth));
     expect(desc(after), 'the holder row is the birth\'s').toBe(desc(birth));
     expect(desc(after), 'and it still says the holder holds the seat').toContain('They sit in the Elder Council themselves, and its rulings are their own.');

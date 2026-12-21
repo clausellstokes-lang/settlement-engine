@@ -156,9 +156,9 @@ describe('3 · a power with no old standing takes the final roster\'s sentence (
   /** @param {string} name */
   const power = (name) => (BORN.get('bar0-city-under_siege+famine-rand-31')?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
   it('POSITIVE: bar0-city-under_siege+famine-rand-31: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
-    const guard = power('Military/Guard');
+    const guard = power('Military');
     expect(guard, 'premise: the guard power stands').toBeTruthy();
-    expect(power('Religious Authorities'), 'premise: the religious authorities stand on the final roster').toBeTruthy();
+    expect(power('Religion'), 'premise: the religious authorities stand on the final roster').toBeTruthy();
     expect(String(guard.desc)).toMatch(/ They and the religious authorities both keep people in line\. /);
   });
   it('NEGATIVE: the Garrison Bloc\'s twin (no standing of its own) takes no sentence', () => {

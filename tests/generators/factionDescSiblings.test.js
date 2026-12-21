@@ -18,7 +18,7 @@ const config = { priorityMilitary: 50, priorityEconomy: 50, tradeRouteAccess: 'r
 /** @param {string} tier @param {Array<{name: string, category?: string}>} institutions */
 function militaryDesc(tier, institutions) {
   const { result, ledger } = withPresumptionLedger(() => generatePowerStructure(tier, { prosperity: 'Moderate' }, null, config, institutions));
-  const row = (result.factions || []).find((f) => f.faction === 'Military/Guard');
+  const row = (result.factions || []).find((f) => f.faction === 'Military');
   return { desc: row?.desc, ledger: ledger.filter((e) => e.pool === 'rulingStructure:FACTION_DESC_SIBLINGS') };
 }
 

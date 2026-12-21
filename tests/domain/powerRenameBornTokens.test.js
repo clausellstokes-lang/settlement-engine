@@ -30,8 +30,8 @@ function renamed(thesis) {
   copy.thesis = thesis;
   wrapEntityRefsInProse(copy);
   const rec = clone(town);
-  applyFactionRenameToSettlement(rec, 'Merchant Guilds', 'Zyx Quorum', { storeKind: true });
-  const ai = applyPowerRenameToAiData({ aiSettlement: copy, aiDailyLife: null }, powerRenameOfAiCopy(rec, 'Merchant Guilds', 'Zyx Quorum', { storeKind: true }));
+  applyFactionRenameToSettlement(rec, 'Merchants', 'Zyx Quorum', { storeKind: true });
+  const ai = applyPowerRenameToAiData({ aiSettlement: copy, aiDailyLife: null }, powerRenameOfAiCopy(rec, 'Merchants', 'Zyx Quorum', { storeKind: true }));
   return { before: copy.thesis, after: /** @type {any} */ (ai.aiSettlement).thesis };
 }
 
@@ -43,8 +43,8 @@ describe('124e-19 (3): the born token case', () => {
     expect(after).toBe(before);
   });
   test('a token whose words are the power\'s own name, case kept, still moves', () => {
-    const { before, after } = renamed('Ask the Merchant Guilds first.');
-    expect(before).toBe('Ask the ⟦entity:faction.merchant_guilds|Merchant Guilds⟧ first.');
+    const { before, after } = renamed('Ask the Merchants first.');
+    expect(before).toBe('Ask the ⟦entity:faction.merchants|Merchants⟧ first.');
     expect(after).toBe('Ask the ⟦entity:faction.zyx_quorum|Zyx Quorum⟧ first.');
   });
 });
