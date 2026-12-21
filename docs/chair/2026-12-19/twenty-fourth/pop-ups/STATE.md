@@ -153,7 +153,13 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
   gallery's Report form (`gallery/GalleryComments.jsx:64`, signed in) and @-mention list (`gallery/GalleryCommentLine.jsx:79`);
   paid or staff: `settlements/SettlementCard.jsx:644`, `settlements/BulkActionBar.jsx:110`; staff: `settlements/CampaignFolder.jsx:292`.
 - POP-UPS 9 CLOSES AT ITS LINE (16:20 UTC). RESUME PLAN (POP-UPS 9): (0) NEXT IS UNIT (e) as listed above (nothing begun in
-  code); the closing count is written above; (d) is WHOLE and pushed.
+  code); the closing count is written above; (d) is WHOLE and pushed. THE SECOND READER (16:15 UTC): $2 and $5 STAND, $1 is
+  superseded by (e). AFTER (e), each red first, a commit of its own: (f1) $2, `founders/ChairDrawer.jsx:50`: plate A open,
+  plate B pressed while A's part stands, folding returns the mark to A not B; cure: when the chair changes, take the active
+  element as the return mark if it is outside the part. (f2) $5: add to `tests/components/checkoutNoticeInPlace.test.js` the
+  case "Dismiss only on a waiting notice" (a mutant drawing Dismiss on a success reds it). (f3) $5's line inside the site's
+  notices on the landing's dark head (`HomeLanding.jsx:120`, NoticeHead light): confirm it takes the notices' light ink; if
+  dark on dark, cure by the notices' own ink rule. Then STATE and one line to the chair.
   (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
   (3) $2, $1 AND $5 BUILT (held); THE ORDER'S LIST IS DONE. Nothing is left to build. If the chair rules on the held
   pieces (P1, the re-aim's triggersIn line, $2, $1, $5), follow its word. A roll or account the local seam lacks: a
