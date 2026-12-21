@@ -6,6 +6,7 @@
  */
 import React from 'react';
 import { SHARING as W } from '../../copy/sharing.js';
+import { FS, MUTED, sans } from '../theme.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
@@ -14,7 +15,7 @@ const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
 export default function SharingPreview({ way, dossier, auth = null }) {
   return (
     <section className="ms-preview" aria-label={W.preview} data-sharing-preview={way}>
-      <React.Suspense fallback={null}>
+      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
         {way === 'gallery'
           ? <PublicDossierView dossier={dossier} showHeader={false} />
           : <PartyLinkView dossier={dossier} auth={auth} onReport={() => {}} reportBusy={false} />}

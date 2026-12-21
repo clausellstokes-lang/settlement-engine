@@ -81,7 +81,11 @@ const BARE_LOADING_PIN = 29;
 // LOWERED 37 → 36 on 2026-12-06 by SITE-DEFECTS B (the sixteenth chair's ruling): the
 // first-dossier teaching band left (row T) and its silent boundary in OutputContainer.jsx
 // went with it. Measured by this walk: 36.
-const NULL_FALLBACK_PIN = 36;
+// LOWERED 36 -> 35 on 2026-12-21 by FIX 2 (the twenty-fifth chair's answer (a)): gallery/ReaderPreview.jsx and
+// gallery/SharingPreview.jsx draw PartyLinkView.jsx's own fallback, "Opening the dossier" and its ellipsis. Still
+// silent and named: OutputContainer.jsx's editing-page boundary (EDIT KIT 2, K5), whose page cannot open at a phone's
+// width (no quill and no part is drawn there; measured on the maker's saved page at 390 px). Measured by this walk: 35.
+const NULL_FALLBACK_PIN = 35;
 
 const bareLoadingRe = () => /['"`>]Loading\b/g;
 const nullFallbackRe = () => /fallback=\{null\}/g;

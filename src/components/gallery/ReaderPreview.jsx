@@ -8,6 +8,7 @@
  */
 import React from 'react';
 import { PREVIEW_WORD, EXIT_PREVIEW } from '../../copy/sharing.js';
+import { FS, MUTED, sans } from '../theme.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
@@ -17,7 +18,7 @@ export default function ReaderPreview({ way, dossier, onExit }) {
   const acts = [{ id: 'exit-preview', words: EXIT_PREVIEW, onAction: onExit }];
   return (
     <div data-reader-preview={way}>
-      <React.Suspense fallback={null}>
+      <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the dossier…</p>}>
         {way === 'gallery'
           ? <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit: { acts } }} barWord={PREVIEW_WORD} />
           : <PartyLinkView dossier={dossier} auth={null} onReport={() => {}} reportBusy={false} preview={{ acts, barWord: PREVIEW_WORD }} />}

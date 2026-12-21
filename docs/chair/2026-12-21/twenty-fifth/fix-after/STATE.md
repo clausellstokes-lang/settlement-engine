@@ -1,10 +1,34 @@
-# FIX 1: STATE of lane/fix-after-2026-12-21
+# FIX 2 (after FIX 1): STATE of lane/fix-after-2026-12-21
 
-Seat: FIX 1, seated by the twenty-fifth chair (SEAT-FIX-1.txt on the record branch). Base: lane/fifth-join-2026-12-13
-at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27). Order: the record's lists to fix afterwards (AB-5 point 15 with
-the lists it names, AB-6 point 8). Updated 15:24 UTC on 2026-12-21. THE LIST IS WORKED THROUGH; what stays red is named below with why.
+Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
+close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 15:49 UTC on 2026-12-21.
 
-## RESUME PLAN
+## RESUME PLAN (FIX 2)
+1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip; units in order (a) to (e).
+2. (a) loadingNarrationRatchet: no raise; ReaderPreview and SharingPreview take PartyLinkView.jsx:48's fallback letter for
+   letter; OutputContainer's new silent boundary measured (FIX 2 UNIT LOG); the pin lowered to the count printed.
+3. (b) dossierPhoneFloorAllViews: walk the maker's saved page (MIN_VIEWS 20) and, ADDED, the shared page (floor 19); size by
+   class through routeSheetFloors' reader (imported); unresolved size FAILS; every view >= 1 line; red first, a plant, restored.
+4. (c) houseDescReadCensus 19 -> 21: list every reader its rows name (file:line) here first; an unlisted reader: STOP, tell
+   the chair; then the re-aim, a commit of its own, HELD.
+5. (d) editPagePreview: a check ADDED (failure line gone after a second press while the first is pending, by role and class);
+   red first by a mutant, restored; a commit of its own, HELD.
+6. (e) trace before moving: editCorpusRatchet's four pins (alone, ~14 min), e2e draft-actions-box (5), pinned-footer (1),
+   box-action-lines (3), by BROWSER's set-up below. One-rule reds re-aimed, a commit each; others: proposal here, one line.
+7. NOT MINE: vendorPdfLazy (first-paint seat); playerFilesAtRest (f) stays red, named; the stored reference towns.
+8. Then ONE line to the chair with the tip.
+
+## FIX 2 UNIT LOG
+- base reds kept from FIX 1's TABLE below; loadingNarrationRatchet re-run on aa0c7a0bcf: 1 of 6 red (37 > 36).
+- (a) DONE (this commit): ReaderPreview.jsx, SharingPreview.jsx draw PartyLinkView.jsx:48's fallback letter for letter (no
+  lane after join 27 changes either file: every lane fetched, none). OutputContainer.jsx:893 (EditingPage) MEASURED: at 390 px
+  the maker's saved page draws 0 quills, 0 parts (3 and 5 at 1440 and 820; dev server, e2e mode), so its page cannot open at
+  a phone's width: stays null, named in the pin's comment. Its chunks beyond the town page: 7 files, 23,345 bytes gzip. The
+  built copy here is blank (AB-9 3 (a), BOOT's lane), so the measure ran on the dev server. Pin 36 -> 35, printed 35; 6 of 6.
+  Run by name, green: dossierBarOneRow 8, security editPageNameOnly 29, editPageSharing 25, editPagePreview 17.
+
+## FIX 1's RESUME PLAN (superseded by FIX 2's above; kept for the record)
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
 2. Steps (a), (b), (c), (d) and (e) are done; every row of the TABLE and of BROWSER is answered.
 3. Open, each waiting on the chair (sent by message): loadingNarrationRatchet, dossierPhoneFloorAllViews, vendorPdfLazy,
@@ -34,6 +58,7 @@ the lists it names, AB-6 point 8). Updated 15:24 UTC on 2026-12-21. THE LIST IS 
    (g) LAST: THE CHAIR'S NAMED CHANGE to tests/security/editPagePreview.test.jsx, a check ADDED, HELD: after the second
        press, while its answer is pending, assert the error alert is gone (by role or class, never words). Red first: the
        mutant (setError(null) taken out of openPreview in gallery/MakerSharing.jsx) green before, red after; restore it.
+
 
 ## TABLE (base = join 27, by my own run, one file at a time)
 Base counts are failed of total. "re-aimed" rows are green at the tip by name.
@@ -96,6 +121,7 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
+- FIX 2 loadingNarrationRatchet NULL_FALLBACK_PIN: 36; 35; two silent boundaries narrated by the chair's answer (a).
 - createFirstOneControl, createFirstScreen.guards: the gold action read by `--sf-btn-bg`; read by `--blot-ink`; the
   shared Button draws a blot (BLOT EACH 1), whose ink token is `--blot-ink` and whose fill is `--blot-fill`.
 - createFormFrame: seven phone arms held the desk's form; on a phone no part of the form and the six sizes stand
