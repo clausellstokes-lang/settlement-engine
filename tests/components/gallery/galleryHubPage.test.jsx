@@ -114,7 +114,7 @@ describe('GalleryHubPage', () => {
   test('an unknown hub renders the in-page not-found with a way back', () => {
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy(); // RE-AIMED (NOT FOUND 1, n2): the site's page not found
-    fireEvent.click(screen.getByRole('button', { name: 'Browse the Gallery' })); // RE-AIMED (NOT FOUND 1, n2): was 'Go to the Gallery'
+    fireEvent.click(screen.getByRole('button', { name: 'Go to the Gallery' }));
     expect(mocks.nav.navigatePath).toHaveBeenCalledWith('/gallery'); // RE-AIMED (NOT FOUND 1, n2): the page takes an address
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalled();
   });

@@ -76,7 +76,7 @@ export const VIEW_DESCRIPTIONS = {
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
-  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities.',
+  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses and calamities.',
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
@@ -87,7 +87,7 @@ export const VIEW_DESCRIPTIONS = {
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
   'about-guide': doorClosed(DOOR.REALM) ? 'How to forge, keep and share settlements in SettlementForge.' : 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
-  howto:      'Why you can trust SettlementForge: a world simulator built to be checked.',
+  howto:      'What SettlementForge is: settlements forged from the conditions you set, where every fact has a cause.',
   gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).

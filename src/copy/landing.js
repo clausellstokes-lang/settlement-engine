@@ -117,7 +117,7 @@ export const landing = {
     // now lives on `forge.readOn`, where it is actually painted. Two unrendered
     // strings are the same rot as `realm.whyTraceTag`, caught in the same act.
     tabs:    ['Summary', 'Systems', 'World', 'Notes'],
-    population: 'Population {n}',
+    population: 'Population: {n}',
     more:    '{n} more in the dossier',
     save:     'Save to Library',
     // The one interactive artifact control (owner addition W-L2/5): replays the

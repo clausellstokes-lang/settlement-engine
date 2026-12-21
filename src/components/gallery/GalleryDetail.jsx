@@ -121,7 +121,7 @@ export default function GalleryDetail({
             1px rule already tells the eye where the plate ends. */}
         <div aria-hidden="true" style={{ border: `1px solid ${BORDER}`, background: CARD, minHeight: 310 }} />
         <div style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>
-          Opening settlement...
+          Opening the settlement…
         </div>
       </div>
     );
@@ -143,7 +143,7 @@ export default function GalleryDetail({
           <h1 className="gv-gone__title">{NOT_OPEN_TITLE}</h1>
           {line && <p className="gv-gone__line">{line}</p>}
           <p className="gv-gone__acts">
-            <Button variant="primary" onClick={onBack}>Browse the Gallery</Button>
+            <Button variant="primary" onClick={onBack}>Go to the Gallery</Button>
             <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>
           </p>
         </div>
@@ -164,7 +164,7 @@ export default function GalleryDetail({
       </>
     ) : null;
     return (
-      <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening settlement...</p>}>
+      <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening the settlement…</p>}>
         <PartyLinkView dossier={dossier} auth={auth} onReport={onReport} reportBusy={reportBusy} statusLine={statusLine} />
       </React.Suspense>
     );

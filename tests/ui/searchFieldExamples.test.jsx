@@ -105,7 +105,7 @@ describe('(P) the command palette', () => {
   it('says its words as they were, then ", e.g. Gallery"; the spoken name is unchanged; the example finds a page', () => {
     render(<CommandPalette onClose={() => {}} />);
     const input = screen.getByRole('combobox');
-    expect(input.getAttribute('placeholder')).toBe('Go to a page, a settlement or an NPC, e.g. Gallery');
+    expect(input.getAttribute('placeholder')).toBe('Search this site: Gallery');
     expect(input.getAttribute('aria-label')).toBe('Go to a page, a settlement or an NPC');
     fireEvent.change(input, { target: { value: 'Gallery' } });
     expect(screen.getAllByRole('option').length).toBeGreaterThan(0);

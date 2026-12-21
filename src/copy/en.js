@@ -494,7 +494,7 @@ export const en = Object.freeze({
     // the same relational facts live on a phone rather than promising a map.
     realmNeedsTablet: {
       rubric: 'The Realm',
-      body:   'The realm map opens on a tablet or larger screen. Your world is saved and waiting, exactly here, when you next sit down at one.',
+      body:   'The realm map opens on a tablet or larger screen.',
     },
     // ⛔ THE NARRATIVE LAYER READS A TOWN, IT NEVER INVENTS ONE (REVIEW-P F4). The
     // landing's "Narrate" navigated to /create with nothing said and nothing forged.
@@ -991,9 +991,9 @@ export const en = Object.freeze({
   //    components/NotFoundPage.jsx: the title, the line, and its gold button's words for each of its doors. ──
   notFound: {
     title:     'Page not found',
-    body:      'The page you’re looking for can’t be found. Check the address and try again.',
-    toHome:    'Go to home',
-    toGallery: 'Browse the Gallery',
+    body:      'Check the address.',
+    toHome:    'Go to the home page',
+    toGallery: 'Go to the Gallery',
   },
 
   // ── Narrative drift modal — RETIRED. Its consumer (NarrativeDriftModal,
@@ -1239,10 +1239,10 @@ export const en = Object.freeze({
   palette: {
     dialogLabel:  'Go to',
     inputLabel:   'Go to a page, a settlement or an NPC',
-    placeholder:  'Go to a page, a settlement or an NPC, e.g. Gallery',
+    placeholder:  'Search this site: Gallery',
     resultsLabel: 'Results',
-    pageHint:     'page',
-    goTo:         '{label} page, go to {label}',
+    pageHint:     'Page',
+    goTo:         'Go to {label}',
     emptyNoMatch: 'No page, settlement or NPC by that name.',
   },
 

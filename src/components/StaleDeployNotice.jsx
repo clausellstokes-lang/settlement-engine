@@ -36,7 +36,7 @@ if (typeof document !== 'undefined') import('../styles/staleDeployNotice.css').c
 export const STALE_DEPLOY_COPY = Object.freeze({
   message: 'SettlementForge was updated. Save what you want to keep, then reload.',
   reload: 'Reload',
-  dismiss: 'Not now',
+  dismiss: 'Dismiss',
 });
 
 /**

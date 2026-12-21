@@ -79,7 +79,7 @@ export const ROUTES = Object.freeze([
   // Map sub-tab. `/map` (and `?view=map`) redirect into `/realm` — see
   // LEGACY_VIEW_ALIASES + App's redirect effect.
   { view: 'realm',                 path: '/realm',                 title: 'Realm',                         nav: { label: 'Realm',      order: 40 } },
-  { view: 'map',                   path: '/map',                   title: 'World Map' },
+  { view: 'map',                   path: '/map',                   title: 'Realm' },
   { view: 'compendium',            path: '/compendium',            title: 'Compendium',                    nav: { label: 'Compendium', order: 50 } },
   // ── THE ABOUT FAMILY (docs/DESIGN_ABOUT_PAGES.md) ─────────────────────────
   // The old single About page (`howto` at /how-to, an accordion of two
@@ -98,9 +98,9 @@ export const ROUTES = Object.freeze([
   // Retired: the pre-split About page. Kept so old links resolve; the redirect
   // effect forwards it (with its ?tab= deep link translated to an anchor).
   { view: 'howto',                 path: '/how-to',                title: 'About' },
-  { view: 'workshop',              path: '/workshop',              title: 'Workshop' },
+  { view: 'workshop',              path: '/workshop',              title: 'Forge a settlement' },
   { view: 'account',               path: '/account',               title: 'Account',                       guard: 'auth' },
-  { view: 'admin',                 path: '/admin',                 title: 'Admin',                         guard: 'elevated' },
+  { view: 'admin',                 path: '/admin',                 title: 'Admin panel',                   guard: 'elevated' },
   { view: 'pricing',               path: '/pricing',               title: 'Pricing' },
   { view: 'gallery',               path: '/gallery',               title: 'Gallery',                       nav: { label: 'Gallery',    order: 60 } },
   // THE FOUNDERS' HALL — thirty numbered chairs, all by invitation, none ever

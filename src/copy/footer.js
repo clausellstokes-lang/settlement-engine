@@ -40,7 +40,7 @@ export const footer = {
   privacy:  'Privacy',
   terms:    'Terms',
   refunds:  'Refunds',
-  contact:  'Feedback & support',
+  contact:  'Support',
   copyright: '© {year} SettlementForge.',
 };
 // DELETED 2026-09-18 with the orphan-route sweep: `tagline`, `compendium`,
