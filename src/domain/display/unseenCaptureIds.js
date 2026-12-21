@@ -204,32 +204,7 @@ function oneRuleAt(overrides, record, served) {
   for (const from of [served, veil.snapshot]) {
     for (const kind of kinds) for (const card of veilCardsOf(from, kind)) { const id = veilCardId(kind, card); if (id !== null) shown.add(`${kind}:${id}`); }
   }
-  const hiddenSet = new Set(hidden);
-  const ps = record.powerStructure;
-  const live = record.neighborRelationship;
-  const kept = keptEntityIdsOf({
-    id: record.id, name: record.name,
-    npcs: recsOf(record.npcs).filter((n) => n.covert !== true).map((n) => ({ id: n.id, name: n.name })),
-    powerStructure: isRec(ps) && ps.covert !== true
-      ? { factions: recsOf(ps.factions).filter((f) => f.covert !== true && f.hidden !== true && !hiddenSet.has(factionDisplayNameOf(f))) } : undefined,
-    neighbourNetwork: recsOf(record.neighbourNetwork).filter((e) => e.covert !== true),
-    neighborRelationship: isRec(live) && live.covert !== true ? live : undefined,
-  });
-  const forms = doorSpeltNames(hidden); // 217 (19b): the names as the mask and the ids' decision read them
-  /** @param {string} s */
-  const words = (s) => maskText(unwrapUnkeptRefs(s, kept), forms);
-  /** @type {Array<{ k: string, t: string, s: string|null }>} */
-  const cards = [];
-  for (const kind of kinds) {
-    for (const card of veilCardsOf(record, kind)) {
-      const t = veilCardId(kind, card);
-      if (t === null) continue;
-      const servedWords = unseenCaptureIds(Object.fromEntries(Object.entries(card).map(([k, v]) => [k,
-        typeof v === 'string' ? (k === 'id' ? unwrapUnkeptRefs(v, kept) : words(v))
-          : Array.isArray(v) ? v.map((el) => (typeof el === 'string' ? words(el) : el)) : v])), forms, card);
-      cards.push({ k: kind, t, s: veilCardId(kind, servedWords) });
-    }
-  }
+  const cards = trueAndServedIds(record, hidden);
   const same = new Set(cards.filter((c) => c.s === c.t).map((c) => `${c.k}:${c.t}`));
   /** @type {Map<string, string>} each true id the page does not draw: the id it draws, or '' where none */
   const moved = new Map();
@@ -297,6 +272,57 @@ function oneRuleAt(overrides, record, served) {
   const out = { ...Object.fromEntries(Object.entries(overrides).filter(([k]) => !goneKeys.includes(k))), ...taken };
   if (marked && changed) out.$veil = { ...veil, deltas };
   return { out, at, shown };
+}
+
+/**
+ * THE ONE RULE's PAIRS (moved out of oneRuleAt UNCHANGED, TOWN SECOND 7, unit 7 (b); the chair's ruling of 22:40 UTC): each card of the
+ * record with its true id (`t`) and the id its served words mint (`s`), over every card kind. @param {Record<string, any>} record
+ * @param {string[]} hidden the names of the powers the record hides @returns {Array<{ k: string, t: string, s: string|null }>}
+ */
+function trueAndServedIds(record, hidden) {
+  const kinds = Object.keys(CARD_KINDS);
+  const hiddenSet = new Set(hidden);
+  const ps = record.powerStructure;
+  const live = record.neighborRelationship;
+  const kept = keptEntityIdsOf({
+    id: record.id, name: record.name,
+    npcs: recsOf(record.npcs).filter((n) => n.covert !== true).map((n) => ({ id: n.id, name: n.name })),
+    powerStructure: isRec(ps) && ps.covert !== true
+      ? { factions: recsOf(ps.factions).filter((f) => f.covert !== true && f.hidden !== true && !hiddenSet.has(factionDisplayNameOf(f))) } : undefined,
+    neighbourNetwork: recsOf(record.neighbourNetwork).filter((e) => e.covert !== true),
+    neighborRelationship: isRec(live) && live.covert !== true ? live : undefined,
+  });
+  const forms = doorSpeltNames(hidden); // 217 (19b): the names as the mask and the ids' decision read them
+  /** @param {string} s */
+  const words = (s) => maskText(unwrapUnkeptRefs(s, kept), forms);
+  /** @type {Array<{ k: string, t: string, s: string|null }>} */
+  const cards = [];
+  for (const kind of kinds) {
+    for (const card of veilCardsOf(record, kind)) {
+      const t = veilCardId(kind, card);
+      if (t === null) continue;
+      const servedWords = unseenCaptureIds(Object.fromEntries(Object.entries(card).map(([k, v]) => [k,
+        typeof v === 'string' ? (k === 'id' ? unwrapUnkeptRefs(v, kept) : words(v))
+          : Array.isArray(v) ? v.map((el) => (typeof el === 'string' ? words(el) : el)) : v])), forms, card);
+      cards.push({ k: kind, t, s: veilCardId(kind, servedWords) });
+    }
+  }
+  return cards;
+}
+
+/**
+ * THE IDS A CARD IS DRAWN UNDER FOR VISITORS, where they are not its true ids (TOWN SECOND 7, unit 7 (b)): `<kind>:<true id>` to the id
+ * the card's served words mint, read by THE ONE RULE's own pairs (trueAndServedIds); empty on a record that hides no power.
+ * @param {unknown} record @returns {Map<string, string>}
+ */
+export function servedCardIdsOf(record) {
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  if (!isRec(record)) return out;
+  const hidden = hiddenPowerNamesOf(record);
+  if (!hidden.length) return out;
+  for (const c of trueAndServedIds(record, hidden)) if (c.s !== null && c.s !== c.t) out.set(`${c.k}:${c.t}`, c.s);
+  return out;
 }
 
 /**

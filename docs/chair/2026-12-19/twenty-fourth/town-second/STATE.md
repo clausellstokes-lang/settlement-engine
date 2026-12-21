@@ -1,4 +1,10 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5)
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5, then TOWN SECOND 6, then TOWN SECOND 7)
+
+TOWN SECOND 7 SEATED at about 18:40 UTC on 2026-12-20 on the tip `4d4b452627ba3150dd5e4062d51c795927a5fee7` (equal, read by name), by the
+chair's seating message; the record at `b17e8460`; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 6 closed with unit 5 whole.
+
+TOWN SECOND 6 SEATED at about 17:30 UTC on 2026-12-20 on the tip `cdd1776885089afb42a08d44ecc774130eed973a` (equal, read by name), by the
+chair's seating message; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 5 closed at its context line at that tip.
 
 TOWN SECOND 5 SEATED at about 14:46 UTC on 2026-12-20 on the tip `1fd415e073a80ff941e3089d3186f7af121e3dc7` (equal, read by name), by
 the chair's seating message stamped 14:45 UTC; start file `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-5.txt` on the
@@ -438,9 +444,320 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   in `splitPoints` is also in `wholePoints`).
 - A TOWN WITH NO PUSH READS EQUAL TO THE BYTE: the reading, the shown reading, the Power page's web and the balance ledger, hashed on 18
   made towns (three of each size, seeds `ts5-<size>-<n>`), equal before and after.
+- UNIT 1 PUSHED at `da887fa8e6bb194df7d2d2b0c925864c6901c27a`. POWER LAW 1's two leaves MERGED at `0b8f7b1d` (plain, no meeting):
+  `src/domain/factions/rulerPlace.js`, `src/domain/institutions/houseState.js`, their cases and that lane's STATE; merge commit `5402d71b`.
+- UNIT 2, THE STEP: BUILT. `set-backs` takes `split` (`[name, share]` pairs, whole, 0 to 100, adding up to one hundred, a listed power left
+  out at nought) and stores the push: the split less the base points as the base stands at that save (`houseBackPointsOf`, whose base is
+  the town's own reckoning of the house, an old line of names being no base). A split equal to the base stores no push, and a line the
+  house held is let go. Refusals: `bad_change` (a share not whole in 0 to 100, a sum not 100, a name twice, not a list), `unknown_power`,
+  `hidden_power` (a hidden power named at any share, in any letter case). The `powers` change and every refusal of STEP 6 stand.
+  CASES: `tests/domain/townEdit/houseBacks.test.js` +4 (10), red first (4 red), five plants each red, sha256 equal. The town editor's
+  cases, the backs page's and the two leaves' (47 files, 684): green. The 18 towns' hashes: equal.
+- UNIT 2 PUSHED at `554c91541849c8f8e2039b4b839defabf8a2f78d`. POWER LAW 1's tip MERGED at `b09b400bc1bcb16c641e93f137521f81b05bfb33`
+  (the pure pass of the ruler's place, `src/domain/factions/legitimacyPlace.js`, descended from `c5fcbb98`; plain, no meeting; merge commit
+  `c4e6d33d`), by the chair's word of 15:53 UTC. The chair read unit 1 whole: it stands, and the re-pin below is signed by the chair.
+- UNIT 3, THE PAGE: BUILT. `townPages/TownBacksPage.jsx`: each listed power on one line, its name, one slider (the Create page's markup:
+  `cr-sliders`, `cr-slider`, a native range 0 to 100 by 1, its spoken name the power's, its spoken value the share) and its share as a bare
+  whole number, as the roster prints a share. It opens with the split as read now; the pressed blots left. A move follows
+  `townPages/backsSliders.js` (`moveShare`: the others above nought give way or take up in proportion, by the largest remainder, ties by
+  the page's order; a power at nought never moves by itself; the lone backer cannot be lowered by itself). Nothing is written until Save,
+  which is one `set-backs` step with the split, then the save. "As recorded" stays. The slider's four rules repeated in `townPages.css`.
+  CASES: `tests/ui/townBacksSliders.test.jsx` (6, new); `tests/ui/townBacksPage.test.jsx` (3) and `tests/components/institutionsInverted.test.jsx`
+  section 7 RE-AIMED (named below). RED FIRST: the four page cases red on the old page (the rule's own cases were written after the rule;
+  its red is shown by its plants). PLANTS, each red, sha256 equal: a power at nought moved (2 red); the lone backer lowered (2 red); the
+  remainder's ties reversed (1 red); Save without the step (1 red). The town pages' cases, their four security cases and the look-law
+  walkers that read these files (34 files): red only where the tip is red (six lint files, the same nine cases on the tip).
+- UNIT 3 PUSHED at `01e9bd66371f6cc4582184d08a76c639247ab782`. The chair read units 2 and 3 whole (16:19 UTC): they stand; the three re-aims
+  below are SIGNED BY THE CHAIR. THE LOOK'S CURE (the chair's 16:19 UTC, point 2), a commit of its own: the slider row's columns in
+  `townPages.css` are "11rem 1fr 3rem" (name, slider, share); a name longer than the column still wraps; no case for a style line.
+- MESSAGE TWO SENT (16:19 UTC), by message: the feed measured on a prototype in scratch, nothing of it built. The chair's 15:16 and 15:35
+  UTC messages reached this seat only after it; held. The step's end has one order at one call site (the door's run of a change, after a
+  kind succeeds): the seam of weight (inside its kinds), the feed, the pass (`withRulerPlaceCut`, POWER LAW 1's), then INCOME SHARES 1's
+  reckoner, its place a comment and no call. No second figure of legitimacy is stored: the pass's `place` row is it.
+- MESSAGE TWO RULED by the chair at 16:27 UTC. UNIT 4, THE FEED: BUILT. `src/domain/townEdit/backsFeed.js`: `BACKS_COUPLING` (one whole);
+  `backsParts` (the two sums: a house with no push read the same in both; a pushed house at its base points in the sum without and at
+  its split in the sum with, over the same part of the house, its weight times the share of it landing on the listed powers, so a lapsed
+  share does not come back by a push; each weight scaled by `houseStateFactor` in both sums and nowhere else; the base and the pushes read
+  once for the town); `feedBacks` (the shift is the difference of parts times the coupling; each listed share is its share less the shift
+  it carries, plus the shift, held at nought, brought to the listed total by the largest remainder; the shift carried on the row as
+  `backsShift`, whole, absent at nought; the word by `powerLabelOf` and the one Dominant by `keepOneDominant`, as the transfer ends; the
+  feed reads the powers the page lists alone); `stepEnd`, the one call site's order, called once by `door.js` after a kind succeeds:
+  the kind (the seam of weight inside its kinds), THE FEED, THE PASS (`withRulerPlaceCut`) where and only where the step moved a listed
+  share, the governing row or public legitimacy, then the place of INCOME SHARES 1's reckoner (a comment, no call). Two rules of the
+  step's end, each with its case: a kind that writes a listed share writes the roster afresh, so no row keeps the shift it carried (the
+  seam of weight keeps a row's other fields); a kind that changes the score lays it afresh, so the `place` row it carried over is taken
+  out before the pass (the crisis and institution steps lay legitimacy from the simulator's working by its parts).
+  CASES: `tests/domain/townEdit/backsFeed.test.js` (12, new), red on the previous tip `321f3e54` (the module absent); PLANTS, each red,
+  sha256 equal: the crisis's carried place row kept (1 red); the re-lay's carried shifts kept (1 red); the pass on every step (1 red);
+  the hidden rows read (1 red); a pushed house weighed whole (1 red); the shift not carried (3 red); the state factor dropped (1 red).
+  RE-AIMED: `tests/domain/townEdit/houseBacks.test.js` "a split is stored as the push": the powers' figures no longer stand still, by the
+  owner's word; the listed total holds, the share moves toward the pushed power, the seat and the hidden row stand.
+  THE RECEIPT (the town editor's R1): `stepEndLines` lists what the step's end changed (each power's row by its field, cause `maker_backs`;
+  public legitimacy as a part of `powerStructure`, cause `ruler_place`); the door appends the lines the kind did not list. The same case's
+  delta assertion RE-AIMED: the house's line first, then the powers the feed moved. A PLANT of the receipt reds `houseAbsorb`'s "removing
+  the larger form" (1 red). The feed passes a house through `isLiveInstitution` (the ruin filter's walker); a house that is not live
+  weighs nought by `houseStateFactor` besides, so no behaviour case reds without the check (named, not planted further).
+  THE RUNS: the town editor's and the town pages' cases, their four security cases, `houseBacksHiddenTie`, the place pass's cases and the
+  ruin filter's walker (67 files, 827): green. The 143 files of the set by name: red only where the tip is red, file for file, after the
+  two signed rows below. The 18 towns' hashes of the reading: equal. THE FIRST PAINT: 1,349,656 beside 1,349,656 (the entry 513,561, the
+  first style sheet 22,963), the page 7,257: NO RISE. No golden, snapshot or stored figure moves (no birth holds a push).
+- FOR THE LIST TO FIX AFTERWARDS (the chair's ruling of 16:27 UTC, points 6 and 8), NOT BUILT: (1) the stored lines a moved share or a moved
+  word of legitimacy can contradict stay as made: on the 18 made towns, 6 stored lines name a power beside a band's word (5 in
+  `powerStructure.factionRelationships[].narrative`, 1 a person's long goal), and the clergy's lines (`factions/clergyLines.js`), which
+  the making writes from the word, are not set again by the feed. (2) The rule of weight still reads the catalogue's rows where a maker
+  has pushed a house (`townWeight.js`; 0 of 18 made towns, after an edit only); nothing is changed in `townWeight.js`, `weightWorking.js`,
+  `weightSizes.js` or `weightSeam.js`. (3) The living world's passes re-lay neither the feed nor the cut.
+  (4) NAMED BY THE CHAIR (17:23 UTC), NOT BUILT: a town made before the making lays the cut takes it at its first step that moves power,
+  and keeps it after the push is taken back (told to the owner as strikeable). (5) NAMED BY THE CHAIR, NOT BUILT: `freshShares` sees a
+  re-lay only by a moved share, so a re-lay that lands on the same figures keeps the carried shift; rare; a successor measures it first.
+- UNIT 4 READ WHOLE BY THE CHAIR at `48571581` (17:23 UTC): it stands; the re-aims of `houseBacks.test.js` are signed by the chair. The
+  chair's own three towns at that sha are told to the owner, the coupling for striking.
+- THE RE-AIMS OF UNIT 3 (the owner's words: the blots became sliders, the list became a push; none dropped, none weakened):
+  `townBacksPage.test.jsx` case 1: the offered powers read from the sliders' spoken names; the press is a move, nothing is written before
+  Save, and the step at Save carries the split. `institutionsInverted.test.jsx` section 7 case 2: the chips' pressed states became the
+  sliders' values (100 and 0); the toggle became a move to 50; the stored line became the push "Merchant Council -50 · Town Council +50";
+  every other assertion stands. Case 3: a house backs nobody on the page never (the sliders always add up to a hundred), so the empty line
+  is written through the one door's `powers: []` (as the old inline editors still write it); every assertion after it stands.
 - THE SET BY NAME (every case file that reads `powerSupport.js`, `userEditLines.js`, the rename or the backs pages, 82 files, with the
   three domain ratchets): red only where the tip `1fd415e0` is red, file for file (the same 12 files, run on the tip by name) and case for
   case, after the one re-pin below. `domainAnyCastBaseline` stands red as at the tip: `powerSupport.js` holds the tip's own casts, none added.
+
+## TOWN SECOND 6: UNIT 5, THE PROJECTION
+
+- PART (a), THE PURE MODULE: BUILT. `src/components/townPages/backsProjection.js`: `backsProjection(before, after)` returns the lines,
+  each a difference of the Power page's own readings of the two records (`derivePowerStrata`'s roster: `power`, `powerLabel`,
+  `powerRole` 'contender' and `powerBound`; `rulerRiskOf`'s `label`; `outrankingRivalOf`; `powerStructure.publicLegitimacy`'s `score` and
+  `label`), naming only the powers `listedPowersOf` gives. Its words in `src/copy/townPages.js` (`PROJECTION_WORDS` and six line makers).
+  Nothing imports it yet (no first paint moves).
+- CASES: `tests/ui/townBacksProjection.test.js` (6, new), RED FIRST (the module absent: the file red). PLANTS, each red, sha256 equal:
+  the listed filter dropped (1 red); the one line where nothing changes dropped (1 red); the word printed where it did not change (2
+  red); the risk printed where it did not change (3 red); the contend line dropped (1 red); rises and falls reversed (2 red).
+- WHAT IT PRINTS on the three towns of message two (the ruler's weightiest house's whole share moved to the strongest rival):
+  THE VILLAGE (`ts5-village-0`) SHOWS THE MOST LINES (six): "Elder Council: influence 47 to 41, now strong"; "Religious Authorities:
+  influence 40 to 46, now dominant"; "Most influence: Religious Authorities"; "Risk to the seat: contested"; "Religious Authorities now
+  outranks the ruler"; "Legitimacy falls". The town (four lines: two shares, most influence, the rival). The city (two shares).
+  "Contends" was met on none of 18 made towns under that push; its case stands on a made town with its contenders' shares set to nought.
+- THE RUNS: the projection's cases, the town pages' four security cases, `houseBacksHiddenTie`, `houseBacks`, `backsFeed`, the backs page
+  and sliders, `townPagesChanged`, `goalPrintSites` and `ruinFilterRoster` walkers (14 files): green but `powerKindNameReads`, red as on
+  the tip (five unlisted files, none of this unit's).
+- PART (a) READ WHOLE BY THE CHAIR at `9224b12b` (17:45 UTC): IT STANDS. THE THREE TOWNS: this lane's cases make `ts5-<size>-0` with
+  culture 'germanic' and monsterThreat 'moderate' (village Farmland, town Town hall, city Mint); the chair's 17:23 UTC figures were made
+  by size alone under the same seeds, so they are other towns. Both sets stand; nothing to chase.
+- PART (b), THE DRAWING ON THE PAGE: BUILT. `TownBacksPage.jsx` draws "What changes" in the page's aside (`.tp-changes`, its head
+  `W.changes`, a list; `data-town-projection`): while a slider has moved, the pure module's lines for the working town against the one
+  door's answer for the held split (nothing stored, nothing sent); after a step (As recorded), the saved town to the working town;
+  nothing before a change. Its case `tests/ui/townBacksProjectionPage.test.jsx` (1, new), red on the tip; plants red (drawn before a
+  change; the two records swapped), sha256 equal. It was held as a patch first (`unit5-part-b.patch` beside this file, now applied; the
+  patch file is history).
+- THE MEETING WITH GUARD (a), RULED BY THE CHAIR AT 17:52 UTC: the preview goes by the one door, no second road. RE-AIMED, SIGNED BY THE
+  CHAIR AT 17:52 UTC: `tests/ui/townBacksPage.test.jsx`, guard (a), the page. OLD: `expect(watch.calls).toEqual([])` after the move
+  ("nothing is written until Save"), and at Save `watch.calls` equal to the one step. NEW: after the move, no watched call carries `at`,
+  the saved settlement is equal as JSON to what it was before the move, the house holds no `_userEdits`, and every watched call is
+  kind `set-backs`, house `Granary`, its split naming exactly `Merchant Council` and `Town Council` (the power stamped hidden in no
+  call); at Save, the calls that carry `at` equal the one step letter for letter. The comment kept, with one line added.
+- THE RUNS: the set by name (69 files: `tests/ui/townPages*`, `tests/ui/townBacks*`, `tests/security/townPages*` (the four),
+  `tests/domain/townEdit/*` (with `houseBacksHiddenTie`), `institutionsInverted`, the two walkers, `powerKindNameReads`): 823 of 824,
+  red only in `powerKindNameReads`, as on the tip. THE FIRST PAINT: 1,349,656 beside 1,349,656 (the entry 513,561, the first style sheet
+  22,963): EQUAL. The lazy adding page's chunk is 147,783 (not measured before; it is not first paint).
+- PART (b) READ WHOLE AND RUN BY THE CHAIR at `2a68dae7` (18:08 UTC): IT STANDS.
+- THE CHAIR'S MEASURE (17:54 UTC), on the e2e fixture village (Ashford: Elder Council 58, rules; Military Party 42; legitimacy 38,
+  Contested): the house Farmland, its whole share moved to the Military Party, before Save, draws five lines: "Elder Council: influence
+  58 to 41, now strong"; "Military Party: influence 42 to 59, now dominant"; "Most influence: Military Party"; "Military Party now
+  outranks the ruler"; "Legitimacy falls". The store is unchanged after the move. THIS IS THE CHAIR'S MEASURE, not this seat's.
+- PART (c), THE BROWSER CASE: BUILT. `e2e/town-backs-projection.spec.js` (2: at 1440 by 900 and at 820 by 1180): a forged town kept
+  by the maker, its Institutions page, the first Backs line's quill; nothing under "What changes" before a move; a slider moved draws
+  it, its head "What changes", at least one line, none with "leads"; the browser's saved towns equal before and after the move. Run
+  through a scratch config outside the tree (`/opt/pw-browsers/chromium` by the installed Playwright, traces off, one dev server on
+  5173, `--mode e2e`): 2 passed. PLANT: the drawing taken out (`false &&`): 2 red; sha256 equal.
+
+## TOWN SECOND 7: UNIT 6, RENAMING A TOWN'S POWERS (the owner's words of 2026-12-20, about 18:41 and 18:44 UTC, in the seating message)
+
+- THE MEASURE, NO BUILD, sent to the chair by one message (about 18:55 UTC). Where it touches what a shared copy or a player's page is
+  sent: MEASURED, BY MESSAGE. The rest, on the record:
+- (a) THE KEYS. The site's own cascade (`src/domain/factionRename.js :: applyFactionRenameToSettlement`, the maker's form with the
+  stored kind and the former name, as the store's rename calls it) moves every stored key of a power's name in the one record: its
+  declared list `FACTION_RENAME_SURFACES` (56 rows, 35 of them keys; pinned by `tests/domain/factionRename.test.js`), the maker's cast
+  edits, and the backs pushes (the line re-keyed, its points kept). Read afresh and following by themselves: the search, the printed
+  dossier, the Power page, the projection, the feed's joins. A power's KIND: the cascade stores the kind its old name read as before
+  the name moves; `powerKindNameReads` lists no unrouted classifier. Outside the one record: the neighbour saves and the save's narrative
+  copy (the door lists them, as the person's rename does).
+- THE PROBE (scratch, not kept): 18 made towns (`ts5-<size>-<n>`, six sizes, three each), each plain and with one house pushed, every
+  power renamed so that the A to Z order reverses, then the step's end: NO SHARE, WORD OR CARRIED SHIFT MOVED on any of 36.
+- A FAULT OF THIS LANE'S OWN FILE, FOR THE CHAIR'S RULING: `backsFeed.js :: powerMoved` compares the rows by name, so a rename alone
+  makes the step's end lay the ruler's place: on 4 of the 18 plain towns legitimacy fell (37 to 31, 9 to 3, 26 to 16, 37 to 34). The
+  smallest cure proposed: compare by position, the governing row with its name fields set aside.
+- (b) THE OLD EDITOR'S RENAMES (read at `918bfb8d`, not merged): its "Edit Names" row and the Workbench's field (behind its off flag)
+  leave with it; the cascade, the guard `src/domain/powerNameHeld.js` and the store's rename stay.
+- (c) THE CASES THAT PIN THE ABSENCE: named to the chair; NONE CHANGED.
+- (d) THE DESIGN PROPOSED (by message): one kind through the one door carrying the page's renames together; the cascade on the door's
+  copy; the guard and the typed name's refusals; the page and the quill as the seating message says. Awaiting the chair's ruling.
+- (f) THE BASE POWERS' SIMPLER NAMES (the owner's words of about 18:46 UTC; the chair's message of 18:48 UTC): MEASURED, sent as a second
+  message (about 19:05 UTC). Where each name is made and read by its letters; ROAD 1 (the making names anew) against ROAD 2 (a shown name
+  over the stored one): only ROAD 1 leaves a town reading one name everywhere; its files are the power law's lane's, none of this lane's
+  but `weightIncomeLines.js`. By letters, "Religion" and "Nobility" match no keyword of `inferFactionCategory`. Nothing built.
+
+- THE CHAIR'S RULING OF 19:03 UTC (by message), IN SHORT: (1) the kind as proposed, built now, pushed alone; (2) the quill (one line and
+  one import in `PowerTab.jsx`) and the page, built now, BUT THE PAGE'S SAVE IS PUSHED ONLY TOGETHER WITH THE HIDES' CARRY, in one commit;
+  (3) the hides and the cure of `powerMoved` HELD for the chair's security reading: nothing changed in `backsFeed.js`, no carry written
+  until its word; (4) G-T2 and `renameConsolidation` unchanged; (5) (f) is not this lane's.
+- THE KIND, BUILT: `src/domain/townEdit/powerRename.js`, `rename-powers`, `renames` a list of `[from, to]` pairs, one line in
+  `kindTable.js`. Each pair is the cascade on the door's copy with `storeKind` and `keepFormer`, in order, the guard asked of the town as
+  the earlier pairs left it. Refusals: `bad_change`, `unknown_power`, `bad_name`, `name_too_long` (60), `name_refused`, `not_an_option`
+  (nothing left, or the name it has; the person's code for the same), `name_held_<kind>`. Delta: one line a power renamed (cause
+  `power_renamed`), one a part the cascade moved (`name_followed`). Left: where the record still names an old name outside the former
+  names (a person rename's codes), the neighbour links (`neighbour_links_name_old`), the narrative copy (`leftOnRow`, `ai_copy_name_old`).
+  CASES: `tests/domain/townEdit/powerRename.test.js` (8, new), RED FIRST on the tip (the module absent); on the 18 made towns, plain and
+  pushed, every power renamed so the A to Z order reverses: no share, word, carried shift, seat or stamp moves, and a push keeps its
+  points; the kind's own result equal to the store's cascade and its legitimacy unmoved. The door-level legitimacy is NOT asserted: it
+  waits for the ruling on `powerMoved`. PLANTS, each red, sha256 equal: kind not stored, former name not kept, guard off, length off,
+  civility off, the first pair alone (4 red), not trimmed (2 red), a power twice. THE SET BY NAME (the town editor's cases, the session's,
+  `factionRename`, the four town pages security cases, the walkers and the lazy build case, 56 files, 782): red only in
+  `powerKindNameReads`, the same five unlisted files as on the tip.
+
+- THE KIND PUSHED at `9899eb4f0a64b55946c052560560c4eea48925f8`, its sha sent to the chair.
+- THE PAGE AND THE QUILL, BUILT AND HELD IN THE SEAT'S CHECKOUT UNTIL THE CARRY WAS RULED (the chair's ruling of 19:03 UTC, point 2: the
+  page's Save is pushed only in one commit with the hides' carry; it is, below). The files: `src/components/townPages/TownPowersPage.jsx` (new: every power of the
+  roster, the hidden one too, A to Z, each in its own field as written, `maxLength` 60; Save is one `rename-powers` step with the changed
+  fields together, then the save; Cancel; the leave question once; a refusal said in the aside), `src/components/townPages/PowersQuill.jsx`
+  (new: the kit's quill, spoken "Rename the powers", drawn where the Backs line's quill is), one route line and one import in
+  `TownAddingPage.jsx`, one line and one import in `PowerTab.jsx` (the first child of the roster's fold), and in `src/copy/townPages.js`
+  the page's head and four refusal lines. CASES: `tests/ui/townPowersPage.test.jsx` (3); PLANTS, each red, sha256 equal: no quill on the
+  tab (3 red), the phone draws it (1), the hidden power left out (1), Save without the step (2), the page not routed (2). THE SET BY NAME
+  (every case file that reads `PowerTab`, the town pages or their copy, with the town pages' and `editTabsPower` security cases: 86 files,
+  1,158): red only where the tip is red, case for case (16 cases in 9 files, the same on the tip `9899eb4f` run by name). THE BROWSER CASE
+  `e2e/town-powers-rename.spec.js` (2: 1440 by 900, 820 by 1180; a forged town kept by the maker, the Power tab's one quill, every power in
+  a field, nothing saved by typing, Save renames, the tab and the saved town carry the new name; at 820 the bookmark's fold is opened
+  first): 2 passed through a scratch config outside the tree; PLANT (the quill not drawn) 2 red, sha256 equal.
+- THE WORDS, FOR STRIKING (old: none; new): the quill's spoken name "Rename the powers"; the page's head "The Powers" (the Power tab's own
+  head); "Another power in {town} already has this name."; "Someone in {town} already has this name." (a person's own line, again);
+  "This name is already used in {town}. Pick another."; "This power is no longer in {town}.".
+- CHOICES, FOR STRIKING: the page lists the powers A to Z (the edit pages' order since TOWN SECOND 5), not the Power tab's order by share;
+  the quill stands as the first line inside the roster's fold, not in its head (a head is a string the fold cases); an empty field and
+  a field equal to the name are `not_an_option` (a person's code).
+
+- THE HIDES AND THE FEED: RULED, BY MESSAGE (the chair's 19:24 UTC, amended at 19:41 UTC). THE OWNER SIGNED EVERYTHING at 19:28:49
+  UTC ("I pre-sign everything and sign everything now"): a test re-aimed or a stored figure moved by a rule the owner ordered is signed,
+  each in a commit of its own, listed here old beside new; the chair reads each before the lane joins.
+- THE FEED'S CURE, BUILT (its own commit, before the page's Save): `stepEnd(before, after, renamed)` reads `before` through the step's
+  own renames (a copy with each pair laid by the same cascade, `throughRenames`), so `powerMoved` and `freshShares` compare by name with
+  an old name read as its new one, no field set aside; the kind hands its pairs to the door (`renamed` on its result) and the door
+  hands them to the step's end; a kind that hands none takes the old road, byte for byte. CASES (3 more in `powerRename.test.js`, 11):
+  a rename alone moves no share, word or legitimacy on the four towns where it fell; a rival named in the ruler's description is renamed
+  and the pass does not run; a step with no renames ends equal with and without the empty list. RED FIRST: 2 red on `d856acb8`. PLANTS,
+  each red, sha256 equal: the door hands no renames (2 red), `before` read through another cascade (1 red), `powerMoved` reading the raw
+  `before` (2 red); `freshShares` reading the raw `before` stays green BY CONSTRUCTION (a rename alone moves no share, so nothing is
+  stripped). THE SET BY NAME (the town editor's step cases, the session's, `factionRename`, the backs page, sliders and projection cases,
+  the four town pages security cases, the walkers, 60 files, 801): red only in `powerKindNameReads`, the same five files as on the tip.
+
+- THE PAGE WITH ITS SAVE, THE HIDES' CARRY, THE GUARD BEFORE THE DOOR AND THE QUILL, BUILT IN ONE COMMIT (the chair's ruling of 19:24
+  UTC as amended at 19:41 UTC, points 1, 3 and 6; ruled, by message). The page and the quill as listed above, and: the Save asks each new
+  name of the name guard with the row's narrative copy BEFORE the door (`powerNameHeldBy(record, old, new, row.aiData)`, as the library's
+  Edit Names row asks it) and refuses in place on a hold; then the one `rename-powers` step; then THE HIDES FIRST: the row's hides read
+  as they stand at Save, carried over each rename step of the working copy in order (`townPages/renameHides.js :: hidesToCarry`, the veil's
+  own `carryVeilAcrossRename`, each step with its own town before and after), each card address newly closed written through the eye's
+  one door (`setDossierEye`) and awaited, its answer laid on the store's row; a write that fails, or answers no row, REFUSES the Save
+  (`hides_not_carried`), the record unwritten and the working copy kept (a second Save carries again from the row as it then stands);
+  THEN the record. With no hide to carry no eye is written (the browser case, local mode). The quill is drawn by the Backs line's quill's
+  own hook (the town's door mounted, never at a phone's width). The Power tab's rule (m) comment restated (below).
+  CASES: `tests/ui/townPowersPage.test.jsx` (5: the page, a power's name refused, the guard with the narrative copy before the door, the
+  shared page and the players' page and a phone draw no quill, the widths and no door) and `tests/ui/townPowersHides.test.jsx` (5, new: a
+  power hidden by its eye keeps its hide under its new name, the address the served record gives it closed, written before the record; a
+  quarrel it is party to; two renames in one Save; a failed write refuses the Save, no record written, the working copy kept, the refusal
+  said; an eye moved since the page opened kept). PLANTS, each red, sha256 equal: the carry out (5 red), the record before the hides (6),
+  the quarrel skipped (1), a failed write let through (1), the guard before the door off (1); and the page's five of before. THE BROWSER
+  CASE: 2 passed again at 1440 and 820.
+  THE SET BY NAME (the 86 files of before with the two new case files, 88 files, 1,176): red only where the tip is red, case for case
+  (the same 16 cases in 9 files).
+- NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: measured, by message to the chair.
+- THE WORDS, FOR STRIKING, added: "A hidden power could not be kept hidden under its new name. Nothing was saved. Try again."
+- FOR THE OWNER'S STRIKING (signed by the owner's word of 19:28:49 UTC; the chair reads it): the Power tab's rule (m) comment in
+  `PowerTab.jsx`. OLD: "no quill (rule (m): its name stands everywhere; ...; its share is worked out)." NEW: "no quill on a power (rule
+  (m): its name stands everywhere; ...; its share is worked out), but for THE ONE RENAME QUILL of the roster (TOWN SECOND 7), drawn only
+  where the town's door is mounted, never at a phone's width." The security case G-T2 is unchanged and green.
+
+- NO HIDE LEFT BEHIND: RULED, BY MESSAGE (the chair's 20:55 UTC), BUILT. Before the door, the page asks the pure door for the renames
+  (nothing stored) and reads the row's hides as they stand: a hide whose address names the old id of a power being renamed, and which
+  the carry does not close again under its new address, REFUSES the Save in place as a name hold does: no step, no eye written, no record
+  written, the working copy kept (`townPages/renameHides.js :: hideLeftBehind`). A SHOWN EXCEPTION left behind does not refuse: it falls
+  back to the default, which hides more, not less. THE ADDRESS FORMS THAT CAN NAME A POWER'S ID, EACH COVERED: (1) the power's own
+  card, `card:faction:<its id>`: carried, not refused; (2) any field of the power's card, `field:faction:<its id>:<field>` (members,
+  goals, conflicts, description, any other): refused; (3) a card whose id is compound of the power's name (a quarrel by its parties, and
+  any other card kind a rename re-keys, found by the veil's own walk of the cards before and after, `veilKeysMovedBy`): its card address
+  carried, a field address on it refused; (4) any address holding the old name's written forms (the power's id, its snake form, its slug)
+  as a segment or inside a compound id: refused unless it is a re-keyed card's own address; (5) the older unmarked entries of the hides,
+  read by their keys the same way. The words: "Show the hidden details of {power} before renaming it." (for striking).
+  CASES (`tests/ui/townPowersHides.test.jsx`, 6 more, 11): a hide of the power's members, goals, conflicts and description field each
+  refuses; a field hide on a quarrel the power is party to refuses; a shown exception alone saves; the card hide alone still saves and
+  carries (as before). RED FIRST: the check off is the page at `c3c01c0f` (5 red). PLANTS, each red, sha256 equal: the check off (5 red),
+  description only (3), card addresses only (5), every parsed address passed (5), an exception read as a hide (1). Run with the cases
+  that read the page, the quill, the carry or the copy (20 files, 128): green.
+- RE-AIMED, SIGNED BY THE OWNER'S WORD OF 19:28 UTC (the chair reads it), in this commit because the case and the code move together:
+  `tests/ui/townPowersPage.test.jsx` case 1. OLD: one watched call of the door, the one step. NEW: the same one change asked twice (the
+  pure door's answer first, nothing stored, then the step), and the record renamed once.
+- NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: the server's own part of a rename (by message to the chair).
+
+- THE RULE AMENDED: RULED, BY MESSAGE (the chair's 21:02 and 21:13 UTC, replacing points (1) to (3) of 20:55): THE SAVE MOVES NO KEY
+  THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS. RED FIRST PUSHED at `e328972635ef096b2210dbe8fc73864ee9ed6c07`
+  (17 red on `808a10f4`); THE CURE in the commit after it. `townPages/renameHides.js` (rewritten): `movedKeys` reads the keys from the
+  RAW record (every card kind, each list the veil reads, by position; never a public projection), over EVERY rename step the working
+  copy holds; `writingsOf` reads the row's writings (the veil's deltas, and the older unmarked entries by their keys); `renameSaveCheck`
+  refuses where a moved key's OLD id holds any writing but a card hide (a field writing in either state, a shown card writing), or its
+  NEW id holds a SHOWN writing (card or field); a hide at the new id is no refusal. A card hide at an old id is carried: its new address
+  closed through the eye's one door, CARRIED AS JUDGED BY RESULT (every such address must read closed in the last answer, or the Save
+  refuses with no record written; an address already closed is a no-op). PLACEMENT: the step is taken into the UNSAVED working copy
+  (no dry run), then the check runs on EVERY press (the second press after a refusal included), before any eye is written and before the
+  record. The writings read are the store's row with each answer of the door laid on it; A FRESH READ OF THE SERVER'S ROW AT SAVE IS NOT
+  BUILT (it needs a read outside this lane's files): named as later work.
+  THE ADDRESS FORMS THAT CAN HOLD A MOVED KEY, IN THIS SEAT'S READING, EACH COVERED: (1) `card:faction:<power id>`: carried if a hide,
+  refused if shown; (2) `field:faction:<power id>:<field>`, any field (members, goals, conflicts, description, capture, a literal key):
+  refused in either state; (3) `card:` and `field:` of every other card kind whose id is minted from names and moved by the rename (a
+  quarrel by its parties, a tension, an event, a tie, found by the raw walk, never by the name's text): as (1) and (2); (4) any of these
+  at a moved key's NEW id: refused if shown; (5) the older unmarked entries keyed by address: read as the same writings. NOT A MOVED KEY:
+  a person's card under a power's members (its id is the person's own, never the power's name); a list whose length a step moved (no
+  rename moves one).
+  THE TWO FAIL-CLOSED HALF-STATES, LEFT AS THEY ARE (the chair's word): a later eye write that fails leaves the earlier ones written
+  (each closes a new address and opens nothing); a record save that fails after the writes leaves the new addresses closed under names
+  the record does not yet hold.
+  THE WORDS, FOR STRIKING: "{power} cannot be renamed yet because of how its details are shared." (replacing the 20:55 line, which is
+  gone).
+  CASES (`tests/ui/townPowersHides.test.jsx`, 23): refused: a writing of the power's members, goals, conflicts, description, capture and a
+  literal-key field; a quarrel's stakes, description and hooks; a shown card and a shown field writing at the old id; a shown card and a
+  shown field writing at the new id; the second press after a refusal; a two-step chain (A to B, then B to C); a HIDDEN power holding a
+  card hide and a field hide. Saved: a card hide alone (carried, reads closed), a quarrel's card hide, two renames, a hide already at the
+  new address, A to B then B to A on a power with a card hide (closed at both addresses); a failed write refuses; an eye moved since kept.
+  The 20:55 case "a shown exception alone saves" is REPLACED by 21:02 point (3)(a). `townPowersPage` case 1 RE-AIMED BACK to one watched
+  call (no dry run). PLANTS, each red, sha256 equal: the check off (16 red); description only (9); card addresses only (14); this press's
+  renames only (2, the chain); old ids only (2, the new-id cases); the check on the moved path only (1, the second press); the keys over
+  the public projection (1, the hidden power). With the cases that read the page, the quill, the carry or the copy (20 files, 140): green.
+- NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: what the chair holds by message.
+
+- UNIT 7 (a): RULED, BY MESSAGE (the chair's 22:23 UTC, after the second reading of `0e8964fa`), BUILT. THE GUARANTEE: A HIDE CARRIED BY
+  ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP. `renameSaveCheck` keeps each card hide a step carries as a writing at its new
+  id for the steps after it, added after that step's moves (a step sees the writings that stood before it). With it, the page lays an
+  eye's answer on the store's row only where the answer shows that address closed; any other answer refuses the Save
+  (`hides_not_carried`), the working copy kept. CASES: `tests/ui/renameHidesChain.test.js` (6, new: a power's card and a quarrel's card
+  through A to B to C; A to B to C to D closes B, C and D; A to B to A still saves; one step holding B to C and A to B with A alone
+  hidden closes B alone; two renames in one step save) and `tests/ui/townPowersHides.test.jsx` (4 more, 27: the power's and the
+  quarrel's chain at the page, the first eye write failing by a throw and by an answer that does not show it closed). RED FIRST on
+  `ef618a41`: 4 of the 6 and the 4 at the page. PLANTS, each red, sha256 equal: the carried writings added inside the move loop (1 red,
+  the same-step case); the carry not kept for later steps (8 red); the answer laid unchecked (2 red).
+  With the cases that read the page, the quill, the carry or the copy, and the players' page's source scan (22 files, 175): green but one
+  case of `townPagesPersonQuill` (the person page's "Add NPC"), red once under the three-worker run after the window was torn down and
+  green alone twice; that file reads nothing this unit changed.
+- UNIT 7 (a) READ BY THE CHAIR at `ba8627b4` (22:40 UTC): IT STANDS.
+- UNIT 7 (b): RULED, BY MESSAGE (the chair's 22:40 UTC), BUILT. THE GUARANTEE: A CARD'S HIDE FOLLOWS THE CARD THROUGH EVERY RENAME, UNDER
+  EVERY NAME THE CARD IS SHOWN BY. In `src/domain/display/unseenCaptureIds.js` (by the chair's word) the block of THE ONE RULE that builds
+  its pairs moved UNCHANGED into `trueAndServedIds(record, hidden)` (`diff` of the block before and after: empty), `oneRuleAt` calling
+  it, and `servedCardIdsOf(record)` exported (a card's true id to the id it is drawn under, where they differ). `movedKeys` counts a card
+  as moved where its true id OR its drawn id changes; `renameSaveCheck` reads a writing at either old id as at the old key and at either
+  new id as at the new key; (a) stands as it is. CASES: `tests/ui/renameHidesServed.pglite.test.jsx` (4, new, on both public roads of
+  the migration chain), `tests/ui/townPowersHides.test.jsx` (1 more, 28, at the page). PLANTS, each red, sha256 equal: the drawn ids
+  not compared (4 red: this is also the tip's behaviour, so it stands as the red first); the pairs' block changed in the move (3 red in
+  the four security cases the chair named). EVERY CASE UNDER `tests/security` (296 files, 3,653) after the move: red only in 4 cases,
+  each red on the tip `ba8627b4` run by name; one of them is this lane's own (below). The test walkers: red as on the tip, none of this
+  lane's files listed.
+- STOPPED, BY MESSAGE TO THE CHAIR: one case under `tests/security` red since `c3c01c0f` by this lane's page (measured; its cure is
+  outside this lane's files). UNIT 7 (c): STOPPED, by message (its measure found what the ruling names as a stop).
 
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
@@ -476,6 +793,15 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   allowed only the control's line and one import line in that file).
 
 ## CHOICES MADE, FOR STRIKING
+
+- TOWN SECOND 6, THE PROJECTION'S PHRASES, EACH FOR STRIKING (old: none; new): "{power}: influence {a} to {b}" with ", now {word}" where
+  the word changes; "Most influence: {power}" (none on a tie); "{power} now contends for the seat" / "{power} could now contend for the
+  seat" / "{power} no longer contends for the seat"; "Risk to the seat: {word}"; "{power} now outranks the ruler" (printed only where a
+  listed rival newly outranks; where none does any more, no line); "Legitimacy rises" / "Legitimacy falls" with ", now {word}"; "Nothing
+  changes in the town's powers." The page's words in lower case after "now" and after "Risk to the seat:".
+
+- TOWN SECOND 5: where no listed power stands above nought (a house the town ties to no one it lists, or an old line that cleared it), the
+  slider moved up takes the hundred. The page's share is the bare whole number, as the Power page's roster prints one.
 
 - (M-MARK) the lazy page's wait given 15 s (the case's own helper, every case of the file).
 - (T9) no walker row for the three files (they are COMPLIANT by the import); the name look-up's reason stands in no row.
@@ -519,6 +845,10 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 
 ## SIGNED BY THE SEAT (N-96)
 
+- TOWN SECOND 5, unit 4: `tests/lint/ruinFilterRoster.walker.test.js`, the pin of the raw roster's readers 139 to 140; cause: the feed's new
+  file, compliant (`isLiveInstitution`). `tests/architecture/powerKindNameReads.test.js`, a row for `src/domain/townEdit/backsFeed.js` (7
+  identity reads, the feed's join of the roster's rows to the listed powers and the two sums); cause: the feed's new file.
+
 - TOWN SECOND 5: `tests/architecture/powerKindNameReads.test.js`, the row of `src/domain/dossier/powerSupport.js`: count 6 to 7, its reason
   extended; cause: the base's tie to a hidden power kept beside a maker's push is one more identity read of the hidden set.
 
@@ -534,6 +864,30 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - none yet.
 
 ## RESUME PLAN
+
+TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
+RULED 19:03, 19:24, 19:41, 20:55, 21:02 AND 21:13 UTC (section TOWN SECOND 7). THE KIND (`9899eb4f`), THE FEED'S CURE (`58226d5c`), THE
+PAGE WITH ITS SAVE (`c3c01c0f`), NO HIDE LEFT BEHIND (`808a10f4`, superseded), THE AMENDED RULE'S RED CASES (`e3289726`) AND ITS CURE (the
+commit after it) ARE PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading. Named, not built: a fresh read of the
+server's row at Save; the server's part of a rename (a seat of the security class, by message); (f) the base names.
+TOWN SECOND 7 CLOSED at the chair's word of 23:14 UTC (the account's line). FOR A SUCCESSOR ON ANOTHER ACCOUNT, IN ORDER:
+(1) UNIT 7 (a): built at `ba8627b4`, read by the chair: STANDS. (2) UNIT 7 (b): BUILT at `ad6a5ef111c9d5378a0632ba9ce1f027a5ed331d`, its
+cases red first with their plants, every case under `tests/security` red only where `ba8627b4` is red; NOT YET READ by the chair and a
+second reader. (3) ONE CASE UNDER `tests/security`, red since `c3c01c0f` by this lane's page and named to the chair by message, awaits
+the chair's ruling on its cure (outside this lane's files); build nothing for it before that ruling. (4) UNIT 7 (c): LEFT as ordered at
+22:40 UTC; its measure was sent by message and awaits the chair's ruling; build nothing of it before. (5) THE PAGE'S SAVE JOINS THE
+COMBINED COPY ONLY WITH UNIT 7 (a), (b) AND (c) BUILT AND READ by the chair and a second reader. (6) THEN the plain merge of the combined
+tip named below. THE PAGE'S SAVE JOINS THE COMBINED COPY ONLY WITH UNIT 7 (a) TO (c) BUILT and read by the chair and a second
+reader. THE NEXT UNIT AFTER THAT (the chair's word of 21:35 UTC): AFTER THE SECOND READER'S VERDICT ON `0e8964fa`, a PLAIN MERGE of the next combined tip,
+`2f669b080f5314cfabc5b0c053f389409bec07a0` on `lane/fifth-join-2026-12-13` (merge 21: the old paid editor's removal and the spelling lane),
+not taken before that verdict. The page's Save joins the combined copy only with all three rulings built and read (19:24 as amended at
+19:41; 20:55 as amended at 21:02 and 21:13; and the feed's cure).
+
+TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) BUILT AND
+PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run; part (c), the browser case, BUILT AND PUSHED. UNIT 5 IS WHOLE. NEXT: nothing of unit 5; the
+sliders' build joins a merge only at a sha the chair names. Named and not built stays as listed (the rule of weight's reading of a
+pushed house, the living world's passes, the chair's two named items of 17:23 UTC). For history: the pure module and its cases stand. The chair's ruling of 16:27 UTC and its reading of unit 4 (17:23
+UTC) come to the seat by message; until a successor holds them, point 4b and the TOWN SECOND 5 section are what of them is on the record.
 
 TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
 1. Read COMMON-TWENTIETH.md and the four later COMMON files, `START-SUCCESSOR.txt` and `START-TOWN-SECOND-1.txt`, the filed seating
@@ -582,5 +936,37 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    others give way in proportion by the largest remainder, a power at nought never moves by itself, the lone backer cannot be lowered
    by itself, nothing written until a move and Save); then MESSAGE TWO ((e) to (l) of the start file, with the chair's B3 and B5 asks)
    and END THE TURN; units 4 (the feed, with E5 and the state factor in its two sums) and 5 (the projection) only on the chair's ruling.
+   AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent; RULED 16:27 UTC. UNIT 4 PUSHED at
+   `4857158111a3d1865a565d0ae45b3c51d489b460`, its sha sent. TOWN SECOND 5 CLOSED AT ITS CONTEXT LINE after it (about 17:35 UTC).
+   NEXT, UNIT 5, THE PROJECTION (the chair's ruling of 16:27 UTC, point 7, and 17:23 UTC: it states what Save would change and no more,
+   no line that explains; push it as soon as its cases pass, before its browser case), NOT BEGUN:
+   (a) A pure module `src/components/townPages/backsProjection.js`: `backsProjection(before, after)` returns the lines, each a DIFFERENCE OF
+       THE POWER PAGE'S OWN READINGS of the two records, naming only the powers the page lists (`listedPowersOf`): from `derivePowerStrata`
+       (`src/domain/dossier/powerStrata.js`: the roster's `power` and `powerLabel`; the `powers` with `role` 'contender' and `bound`), from
+       `rulerRiskOf` (`src/components/new/tabs/power/PowerStrata.jsx`, its `label`) and `outrankingRivalOf` (powerStrata.js), and from
+       `powerStructure.publicLegitimacy` (`score`, `label`). THE PHRASES, each FOR STRIKING, the words in `src/copy/townPages.js`:
+       (1) "{power}: influence {a} to {b}", with ", now {word}" where the word changes; (2) "Most influence: {power}" where that changes;
+       (3) "{power} now contends for the seat" / "{power} could now contend for the seat" (bound) / "{power} no longer contends for the seat";
+       (4) "Risk to the seat: {word}" where the page prints one and it changes; (5) "{power} now outranks the ruler" where that changes;
+       (6) "Legitimacy rises" / "Legitimacy falls", with ", now {word}" where the word changes; (7) where nothing changes, ONE line:
+       "Nothing changes in the town's powers." Never "leads"; never a figure the Power page prints nowhere; the words in lower case
+       after "now" (a choice FOR STRIKING).
+   (b) Drawn on `TownBacksPage.jsx` where and as `TownAddingPage.jsx` draws "What changes" (lines 425 to 433: `.tp-changes`, its head
+       `W.changes`, a list), in the page's aside: while a slider has moved, from the working town to the pure door's answer for the held
+       split (`applyTownChange({ ...row, settlement: town }, { kind: 'set-backs', house, split })`, nothing stored, nothing sent); after
+       "As recorded", from the saved town to the working town. Nothing drawn before a change.
+   (c) CASES, red first, each with a plant: each phrase on the three towns of message two (`ts5-village-0`, `ts5-town-0`, `ts5-city-0`,
+       the ruler's weightiest house's whole share moved to the strongest rival: helper `pushRulerHouse` in
+       `tests/domain/townEdit/backsFeed.test.js`); the one line where nothing changes; each line equal to the difference of the page's own
+       readings; silence about a power the page does not list. The village shows the most lines (shares, most influence, the rival
+       outranking, legitimacy falls): say so in the push line, the chair takes the pictures.
+   (d) Before the push: `houseBacksHiddenTie`, the town pages' four security cases and the set by name (the list is
+       every file that reads `powerSupport.js`, `userEditLines.js`, the rename or the backs pages, plus `tests/domain/townEdit/*`,
+       `tests/ui/townPages*`, `tests/ui/townBacks*`, `tests/security/townPages*`), red only where the tip is red; the first paint
+       (the js and css `dist/index.html` names: 1,349,656, the page 7,257) does not rise.
+   THEN the close line to the chair. The sliders' build joins a merge only at a sha the chair names. NEXT, ON THAT RULING: unit 4,
+   the feed (one new file under `src/domain/townEdit/`, its call in `door.js` after a kind succeeds, in the ruled order; the base read
+   once for the town; `houseStateFactor` in the two sums alone; the transfer's word ladder, `rulingPower.js` 645 to 656; the pass called,
+   never re-spelt); then unit 5, the projection. The sliders' build joins a merge only at a sha the chair names.
 5. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
    `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.

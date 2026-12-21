@@ -1,0 +1,168 @@
+/** @vitest-environment jsdom */
+/**
+ * THE POWER TAB'S QUILL AND THE TOWN'S POWERS PAGE (TOWN SECOND 7, unit 6; the chair's ruling of 19:03 UTC on 2026-12-20, point 2):
+ * every power of the roster, the hidden one too, A to Z, each in its own field as written; nothing is written until Save, which is ONE
+ * `rename-powers` step carrying the changed fields together; a refusal is said and nothing is saved; at a phone's width, and where the
+ * town's door does not stand, no quill is drawn.
+ */
+import React, { useState } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
+
+const watch = vi.hoisted(() => ({ calls: [] }));
+vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()), persistSaveUpdate: async () => true }));
+vi.mock('../../src/domain/townEdit/door.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, applyTownChange: (save, change) => { const result = real.applyTownChange(save, change); watch.calls.push(change); return result; } };
+});
+
+import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
+import DossierRail from '../../src/components/organic/DossierRail.jsx';
+import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
+import { useStore } from '../../src/store/index.js';
+
+const TOWN = () => ({
+  id: 'settlement.powers', name: 'Orderby', tier: 'village', population: 300,
+  institutions: [{ name: 'Granary', category: 'Economy', desc: 'Grain in, grain out.', factionSource: 'Merchant Council' }],
+  powerStructure: { factions: [
+    { faction: 'Merchant Council', category: 'merchant', power: 60 },
+    { faction: 'Town Council', category: 'government', power: 40, isGoverning: true },
+    { faction: 'The Quiet Hand', category: 'other', power: 15, hidden: true },
+  ] },
+});
+
+/** The width the page is drawn at: one list per query, as the browser keeps them (useIsMobile holds its list for good), each told
+ * when the width moves; at 600 px and under the phone's query answers. */
+const media = { width: 1440, lists: new Map() };
+window.matchMedia = (query) => {
+  if (!media.lists.has(query)) {
+    const max = /max-width:\s*(\d+)px/.exec(query);
+    const listeners = new Set();
+    media.lists.set(query, { media: query, listeners, get matches() { return max ? media.width <= Number(max[1]) : false; },
+      addEventListener: (_t, f) => listeners.add(f), removeEventListener: (_t, f) => listeners.delete(f), addListener: (f) => listeners.add(f), removeListener: (f) => listeners.delete(f) });
+  }
+  return media.lists.get(query);
+};
+/** @param {number} width */
+function atWidth(width) {
+  act(() => { media.width = width; for (const list of media.lists.values()) for (const f of list.listeners) f({ matches: list.matches }); });
+}
+
+function Live({ door = true }) {
+  const settlement = useStore((s) => s.savedSettlements?.[0]?.settlement || null);
+  const [page, setPage] = useState(null);
+  const open = React.useMemo(() => (door ? { saveId: 's1', open: setPage } : null), [door]);
+  return (
+    <EditKitContext.Provider value={{ ...INERT_KIT, owner: door, editing: door }}><TownPagesOpen.Provider value={open}>
+      <DossierRail name="Power" settlement={settlement}>
+        {page ? <TownAddingPage kind={page} saveId="s1" onClose={() => setPage(null)} /> : <PowerTab powerStructure={settlement?.powerStructure} settlement={settlement} narrativeNote={null} />}
+      </DossierRail>
+    </TownPagesOpen.Provider></EditKitContext.Provider>
+  );
+}
+
+beforeEach(() => {
+  watch.calls.length = 0;
+  act(() => {
+    const settlement = TOWN();
+    useStore.setState({ settlement, activeSaveId: 's1', townEdit: null,
+      savedSettlements: [{ id: 's1', name: settlement.name, timestamp: '2026-12-20T00:00:00.000Z', settlement }],
+      updateSavedSettlement: (id, partial) => {
+        useStore.setState((st) => ({ savedSettlements: st.savedSettlements.map((r) => (String(r.id) === String(id) ? { ...r, ...partial } : r)) }));
+        return { ok: true };
+      } });
+  });
+});
+afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, townEdit: null }); }); });
+
+const quillOf = (container) => within(container).queryByRole('button', { name: 'Rename the powers' });
+const saveOf = (container) => [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save');
+const saved = () => useStore.getState().savedSettlements[0].settlement;
+
+describe('the Power tab\'s quill and the town\'s powers page', () => {
+  test('every power, the hidden one too, A to Z, each as written; Save is one rename-powers step with the changed names', async () => {
+    atWidth(1440);
+    const { container } = render(<Live />);
+    expect(container.querySelectorAll('[data-town-powers-quill]').length).toBe(1);
+    fireEvent.click(quillOf(container));
+    const page = container.querySelector('[data-town-page="powers"]');
+    expect(page).not.toBeNull();
+    const fields = [...page.querySelectorAll('[data-town-power] textarea')];
+    expect(fields.map((f) => [f.getAttribute('aria-label'), f.value])).toEqual([
+      ['Merchant Council', 'Merchant Council'], ['The Quiet Hand', 'The Quiet Hand'], ['Town Council', 'Town Council']]);
+    expect(saveOf(container).disabled).toBe(true);
+    const before = JSON.stringify(saved());
+    fireEvent.change(within(page).getByRole('textbox', { name: 'The Quiet Hand' }), { target: { value: 'The Still Hand' } });
+    fireEvent.change(within(page).getByRole('textbox', { name: 'Town Council' }), { target: { value: '  Burgh   Council ' } });
+    expect(watch.calls).toEqual([]);
+    expect(JSON.stringify(saved())).toBe(before);
+    fireEvent.click(saveOf(container));
+    await waitFor(() => expect(container.querySelector('[data-town-page="powers"]')).toBeNull());
+    // RE-AIMED BACK (the chair's ruling of 21:13 UTC, point (C): the check runs after the step, no dry run): one watched call again
+    expect(watch.calls).toEqual([{ kind: 'rename-powers', renames: [['The Quiet Hand', 'The Still Hand'], ['Town Council', '  Burgh   Council ']] }]);
+    const rows = saved().powerStructure.factions;
+    expect(rows.map((f) => f.faction)).toEqual(['Merchant Council', 'Burgh Council', 'The Still Hand']);
+    expect(rows[2].hidden).toBe(true);
+    expect(rows[1].isGoverning).toBe(true);
+    expect(rows.map((f) => f.power)).toEqual([60, 40, 15]);
+  });
+
+  test('a name another power goes by is refused and said; nothing is saved', async () => {
+    atWidth(1440);
+    const { container } = render(<Live />);
+    fireEvent.click(quillOf(container));
+    const page = container.querySelector('[data-town-page="powers"]');
+    const before = JSON.stringify(saved());
+    fireEvent.change(within(page).getByRole('textbox', { name: 'Town Council' }), { target: { value: 'Merchant Council' } });
+    fireEvent.click(saveOf(container));
+    await waitFor(() => expect(page.querySelector('[data-town-refusal]')).not.toBeNull());
+    expect(page.querySelector('[data-town-refusal]').getAttribute('data-town-refusal')).toBe('name_held_power');
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe('Another power in Orderby already has this name.');
+    expect(JSON.stringify(saved())).toBe(before);
+  });
+
+  test('a name the row\'s narrative copy already holds is refused in place, before the door (the guard reads the copy as Edit Names does)', async () => {
+    atWidth(1440);
+    act(() => { useStore.setState((st) => ({ savedSettlements: st.savedSettlements.map((r) => ({ ...r, aiData: { aiSettlement: { summary: 'The Ferrymen Compact keeps the landing.' } } })) })); });
+    const { container } = render(<Live />);
+    fireEvent.click(quillOf(container));
+    const page = container.querySelector('[data-town-page="powers"]');
+    const before = JSON.stringify(saved());
+    fireEvent.change(within(page).getByRole('textbox', { name: 'Town Council' }), { target: { value: 'Ferrymen Compact' } });
+    fireEvent.click(saveOf(container));
+    await waitFor(() => expect(page.querySelector('[data-town-refusal]')).not.toBeNull());
+    expect(page.querySelector('[data-town-refusal]').getAttribute('data-town-refusal')).toBe('name_held_carried');
+    expect(watch.calls).toEqual([]);
+    expect(JSON.stringify(saved())).toBe(before);
+  });
+
+  test('the shared page and the players\' page draw no rename quill (no town door there), nor a phone\'s width', () => {
+    atWidth(1440);
+    const town = saved();
+    for (const props of [{ publicDossier: true }, { playerView: true }]) {
+      const { container, unmount } = render(<PowerTab powerStructure={town.powerStructure} settlement={town} narrativeNote={null} {...props} />);
+      expect(container.querySelector('.lk-power-roster'), 'anchored: the roster is drawn').not.toBeNull();
+      expect(quillOf(container)).toBeNull();
+      unmount();
+    }
+    atWidth(390);
+    const { container } = render(<Live />);
+    expect(container.querySelector('.lk-power-roster'), 'anchored: the roster is drawn').not.toBeNull();
+    expect(quillOf(container)).toBeNull();
+  });
+
+  test('at a desk and a tablet the quill stands; at a phone\'s width it is not drawn; with no town door there is none', () => {
+    for (const [width, drawn] of [[1440, true], [820, true], [601, true], [600, false], [390, false]]) {
+      atWidth(width);
+      const { container, unmount } = render(<Live />);
+      expect(!!quillOf(container), `at ${width} px`).toBe(drawn);
+      unmount();
+    }
+    atWidth(1440);
+    const { container } = render(<Live door={false} />);
+    expect(quillOf(container)).toBeNull();
+  });
+});

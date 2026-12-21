@@ -1,0 +1,126 @@
+/**
+ * townPages/renameHides.js: THE HIDES A RENAME CARRIES, AND THE WRITINGS IT CANNOT MOVE (TOWN SECOND 7, unit 6; the chair's rulings of
+ * 19:24 UTC as amended at 19:41 UTC, and of 20:55 UTC as amended at 21:02 and 21:13 UTC).
+ *
+ * A writing of the eye (a hide, or a shown exception) is kept on the saved row by an address, and a card's address takes its id from a
+ * name for several kinds: a power's own card, a quarrel's by its parties, and others. A rename gives such a card a new id. THE RULE: THE
+ * SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS.
+ *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads matched by
+ *     position (a rename renames in place); a card counts as moved where its true id OR the id it is drawn under for visitors changes,
+ *     so a card's hide follows the card through every rename, under every name the card is shown by; over EVERY rename step of the working copy, each with its own town before and after.
+ *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door; a hide carried by one rename
+ *     step stays carried through every later step.
+ *   - REFUSED: any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
+ *     moved key's new id. A hide at the new id is no reason to refuse: landing on a hide shows nothing more.
+ */
+import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../../domain/display/galleryVeil.js';
+import { nameOf } from '../../domain/rulingPower.js';
+import { servedCardIdsOf } from '../../domain/display/unseenCaptureIds.js';
+
+export const RENAME_STEP = 'rename-powers';
+
+/** @typedef {{ kind: string, oldId: string, newId: string, oldDrawn: string, newDrawn: string }} Move */
+/** @typedef {{ address: string, type: 'card' | 'field', kind: string, id: string, hidden: boolean }} Writing */
+
+/** Every record of a list, by its path in the raw record. @param {unknown} root @param {readonly string[]} path @returns {any[]} */
+function listAt(root, path) {
+  let cur = root;
+  for (const seg of path) cur = cur && typeof cur === 'object' && !Array.isArray(cur) ? /** @type {any} */ (cur)[seg] : undefined;
+  return Array.isArray(cur) ? cur.filter((x) => x && typeof x === 'object' && !Array.isArray(x)) : [];
+}
+
+/**
+ * The cards a step re-keyed, read from the raw records before and after it: every card kind, each list the veil reads, by position.
+ * @param {unknown} before @param {unknown} after @returns {Move[]}
+ */
+export function movedKeys(before, after) {
+  /** @type {Map<string, Move>} */
+  const out = new Map();
+  // the ids each card is drawn under for visitors, where they are not its true ids (THE ONE RULE's own pairs; unit 7 (b))
+  const drawnBefore = servedCardIdsOf(before);
+  const drawnAfter = servedCardIdsOf(after);
+  for (const [kind, spec] of Object.entries(CARD_KINDS)) {
+    for (const path of spec.lists) {
+      if (path.includes('*')) continue;
+      const was = listAt(before, path);
+      const now = listAt(after, path);
+      if (was.length !== now.length) continue;
+      for (let i = 0; i < was.length; i += 1) {
+        const oldId = spec.idOf(was[i]);
+        const newId = spec.idOf(now[i]);
+        if (!oldId || !newId) continue;
+        const oldDrawn = drawnBefore.get(`${kind}:${oldId}`) ?? oldId;
+        const newDrawn = drawnAfter.get(`${kind}:${newId}`) ?? newId;
+        if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
+      }
+    }
+  }
+  return [...out.values()];
+}
+
+/**
+ * Every writing on the row: the veil's own deltas, and the older unmarked entries read by their keys.
+ * @param {unknown} overrides @returns {Writing[]}
+ */
+export function writingsOf(overrides) {
+  const veil = readShareVeil(overrides);
+  /** @type {Array<{ address: string, hidden: boolean }>} */
+  const raw = veil.deltas.map((d) => ({ address: d.address, hidden: d.hidden === true }));
+  if (!veil.marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
+    for (const [key, entry] of Object.entries(overrides)) {
+      if (entry === true || entry === false) raw.push({ address: key, hidden: entry });
+      else if (entry && typeof entry === 'object' && 'hidden' in entry) raw.push({ address: key, hidden: /** @type {any} */ (entry).hidden === true });
+    }
+  }
+  /** @type {Writing[]} */
+  const out = [];
+  for (const w of raw) {
+    const p = parseVeilAddress(w.address);
+    if (p && (p.type === 'card' || p.type === 'field')) out.push({ address: w.address, type: p.type, kind: p.kind, id: p.id, hidden: w.hidden });
+  }
+  return out;
+}
+
+/**
+ * THE CHECK OF A SAVE THAT RENAMES, over every rename step of the working copy. Answers the power that cannot be renamed yet (the step's
+ * first renamed power, as it was named before that step), or the card addresses to close.
+ * @param {unknown} overrides the row's writings @param {unknown} baseTown the town the working copy began from
+ * @param {Array<{ change?: any, town?: { settlement?: unknown } }>} steps the working copy's steps, oldest first
+ * @returns {{ refuse: string } | { refuse: null, close: string[] }}
+ */
+export function renameSaveCheck(overrides, baseTown, steps) {
+  const writings = writingsOf(overrides);
+  /** @type {string[]} */
+  const close = [];
+  let before = baseTown;
+  for (const step of Array.isArray(steps) ? steps : []) {
+    const after = step?.town?.settlement ?? before;
+    if (step?.change?.kind === RENAME_STEP) {
+      const pairs = Array.isArray(step.change.renames) ? step.change.renames : [];
+      const power = String(pairs[0]?.[0] ?? '');
+      // A HIDE CARRIED BY ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP (unit 7 (a), the chair's ruling of 22:23 UTC): each
+      // card hide this step carries stands at its new id for the steps after it, and only after this step's moves (a step sees the
+      // writings that stood before it)
+      /** @type {Writing[]} */
+      const carried = [];
+      for (const m of movedKeys(before, after)) {
+        const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
+        const olds = new Set([m.oldId, m.oldDrawn]);
+        const news = new Set([m.newId, m.newDrawn]);
+        for (const w of writings) {
+          if (w.kind !== m.kind) continue;
+          if (olds.has(w.id) && !news.has(w.id)) {
+            if (w.type === 'card' && w.hidden) {
+              const address = `card:${m.kind}:${m.newId}`;
+              close.push(address);
+              carried.push({ ...w, address, id: m.newId });
+            } else return { refuse: named };
+          } else if (news.has(w.id) && !olds.has(w.id) && !w.hidden) return { refuse: named };
+        }
+      }
+      writings.push(...carried);
+    }
+    before = after;
+  }
+  return { refuse: null, close: [...new Set(close)] };
+}
