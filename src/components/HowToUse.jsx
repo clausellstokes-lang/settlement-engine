@@ -517,7 +517,7 @@ function Faq() {
   return (
     <p>
       <a href="/pricing">Pricing</a> answers the common questions. Your plan, credit
-      balance and billing portal are on your Account page.
+      balance and billing portal are on the Account page.
     </p>
   );
 }

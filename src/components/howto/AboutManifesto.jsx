@@ -163,10 +163,10 @@ export default function AboutManifesto() {
           yes without checking your notes.
         </p>
         <p>
-          Hand them the settlement itself. A private link opens the players&rsquo; page: the
-          settlement as a visitor knows it, its trade, its services, who governs, the faces worth
-          knowing. Your secrets are left out, and so is anything you choose to hide. The link stays
-          the same for the life of the settlement.
+          Hand your players the settlement. A private link opens their page: the settlement as a
+          visitor knows it, with its trade, its services, who governs and the faces worth knowing.
+          Your secrets are left out, and so is anything you hide. The link stays the same for the
+          life of the settlement.
         </p>
       </Band>
 

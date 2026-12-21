@@ -1,7 +1,7 @@
 Legal
-Terms of Service
+Terms of service
 The agreement between you and SettlementForge when you use the service.
-v2 · under review. This page is a working draft written from how the product actually behaves. It is not yet reviewed legal text. Last updated 2026-08-02.
+Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.
 The service
 SettlementForge is a tool for game masters that generates tabletop-RPG settlements from a constraint-based simulation and, optionally, runs them forward as a living world. Settlements are simulated from constraints. An optional Narrative Layer uses language synthesis, and it grounds itself in the simulator output.
 Your account
