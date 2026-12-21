@@ -44,7 +44,11 @@ RED, AND WHY (each red on the pushed tip ca88757d before the blocks, not re-aime
 - NAMES 3's list below, less the three unit (a) cured.
 - NOT RUN after the Arabic, Steppe and South-Asian blocks: the wider tests that name those cultures (a pinned person of an
   Arabic-inspired or Steppe-inspired town may have moved: the Arabic pools grew by one each, the Steppe men's fell by one).
-  The Norse block's wider sweep (67 files that name 'norse', on a clean copy of 43449b17) showed no red of its own.
+  The Norse block's wider sweep (67 files that name 'norse', on a clean copy of 43449b17) was STOPPED at this seat's line
+  after 24 files: 23 green, `proseWiringCensus.walker` red on the base too. THE 25TH,
+  `tests/property/editCorpusRatchet.test.js`, IS RED on 43449b17 (4 of 8 cases; one reads [26, 32] where it finds
+  [25, 32]; a 13-minute file) and WAS NOT RUN ON THE BASE: not traced, not re-aimed; a successor runs it on ca88757d first.
+  The 42 files after it were not run (the list: `grep -rln "'norse'" tests`, from `tests/data/arrivalPoolsDeepened` on).
 
 HELD, ASKED OF THE CHAIR (09:3x UTC; proposed smallest answer: hold until the owner has seen a Welsh pool):
 - THE CELTIC SPLIT into a Gaelic and a Welsh town's block, the 15 Welsh endings, a town's name from its own block: the Welsh
