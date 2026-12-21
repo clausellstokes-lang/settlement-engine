@@ -22,7 +22,16 @@ BUILT, by sha (the births are OFF on the lane's code: an old name reads through 
 - the sentence rule: `data/people/powerSentenceName.js :: powerNameWithArticle` (no article before Religion); `withoutBarredArticles` for a template that writes its own article (no caller yet)
 - the proof: `tests/generators/basePowerNamesSameDeal.test.js`, `tests/helpers/basePowerNamesSameDeal.js`, `tests/fixtures/base-power-names/same-deal-before.json` (30 same-seed births, their digests taken on the code before; green with the births off and with the births on; red with the held patch alone)
 
-HELD AS A PATCH, NOT ON THE LANE'S CODE: `POWER-LAW-5-BIRTHS-HELD.patch` beside this file, current (the births in `rulingStructure.js`; `tests/generators/basePowerNamesAtBirth.test.js`). The births are not pushed until the 80 files are re-aimed.
+STOPPED BY THE CHAIR (the allowance; its stops of 06:02, 06:13 and 06:37 UTC reached this seat at 07:02, after the push of `9b8a9f741`, which the chair then held). No re-aim is built.
+
+HELD AS A PATCH, NOT ON THE LANE'S CODE: `POWER-LAW-5-BIRTHS-HELD.patch` beside this file, current at the tip (the births in `rulingStructure.js`; `tests/generators/basePowerNamesAtBirth.test.js`; `tests/lint/namesInSentences.walker.test.js` taught that Religion takes no article, still red: see the fourth question). The births are not pushed until the 80 files are re-aimed.
+
+FOR THE NEXT CHAIR'S RULING (the powers' chair's lean for the successor, not a ruling, after each):
+1. The cases whose subject is the declared guard label at a birth (`factionLabelSiblings` (d), `factionLabelClose` (d), `powerRenameGuardCarried`, `powerRenameGuardKeys`, the anchors "the town has a slashed or bracketed power"): no birth writes "Military/Guard" now. Lean: keep them on a stored town, retire none.
+2. The faith's line of the page writes its own "the {faction}", so it would print "the Religion"; the filler is `stateProseKernel.js`, held by the composer's census. Lean: it waits for the composer's census.
+3. The three files under `tests/security` name an old name only in hand-made stored towns (`ledgerLeakCriminalIncome` line 161, `ledgerLeak` 559 to 562, `gallerySanitizer.pglite` 472 to 499); none pins a birth by name; NOT RUN with the births on. Lean: they stay unwritten.
+4. NOT YET RULED OR LEANT: "Merchants" and "Military" are also ordinary words, so `tests/lint/namesInSentences.walker.test.js` (CN1) reads 37 plain sentences as a power named without its article ("Merchants from distant regions.", "Military-grade work requires a skilled smith.", a power's own account "Merchants with local reach"). The walker's rule for a name that is a common word is the chair's.
+5. The people's ids keep the old name as a slug (`npc_power_landed_gentry`, `npc.religious_authorities_high_priestess_0`, their tie ids): matched and used as link anchors; no page found that prints one as words; an address and an export not checked.
 
 RED AND WHY: with the births off, nothing of this order: of the 164 test files that name a changed file or door, run by name, 129 green and 35 red, each of the 35 red on the lane's base `7bafeccaf` with the same cases (run on a second checkout of the base). With the patch applied: the 82 files of the list in the POWER LAW 5 section below, less the two now green (`generators/people/mintedFaceUnderworld`, `domain/people/patronageStyledTitle`); sorted next.
 
@@ -681,7 +690,7 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
 POWER LAW 6 (seated by THE POWERS CHAIR on 2026-12-21 at `7bafeccaf`). A successor starts here alone:
 1. READ the POWER LAW 6 section at the head, its seating message (ask the chair) and the common page. `npm ci`.
 2. AT THE TIP, green by name: `tests/data/basePowerNames.test.js`, `tests/domain/basePowerNamesSavedTown.test.js`, `tests/generators/basePowerNamesSameDeal.test.js`.
-3. APPLY the held patch (`git apply --unidiff-zero <the patch beside this file>`); run `tests/generators/basePowerNamesAtBirth.test.js` and the proof by name: both green.
+3. NO RE-AIM IS BUILT. APPLY the held patch (`git apply --unidiff-zero <the patch beside this file>`); run `tests/generators/basePowerNamesAtBirth.test.js` and the proof by name: both green.
 4. NO PERSON MOVES by the names (the proof; the hook corpus of 60 reads the same total with the births off and on): what is red is a pin of a name or of a sentence form, or the base's own.
 5. ASK THE CHAIR its word on the cases whose subject is the declared guard label at a birth.
 6. RE-AIM the rest by directory, a commit a group that changes test files alone; list each in TESTS RE-AIMED.

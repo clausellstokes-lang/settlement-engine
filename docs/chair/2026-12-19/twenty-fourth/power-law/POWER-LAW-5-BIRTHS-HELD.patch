@@ -31,6 +31,19 @@ index bfd9798e1..a1ab00ba0 100644
 @@ -650 +650 @@ export const generatePowerStructure = (
 -      faction: 'Arcane Orders',
 +      faction: 'Mages',
+diff --git a/tests/lint/namesInSentences.walker.test.js b/tests/lint/namesInSentences.walker.test.js
+index e9656eaf1..ca306bb01 100644
+--- a/tests/lint/namesInSentences.walker.test.js
++++ b/tests/lint/namesInSentences.walker.test.js
+@@ -34 +34 @@ import { powerNameInProse } from '../../src/domain/display/governanceAccount.js'
+-import { powerNameAfterArticle, powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
++import { powerNameAfterArticle, powerSentenceName } from '../../src/domain/display/powerSentenceName.js'; import { takesNoArticle, withoutBarredArticles } from '../../src/data/basePowerNames.js';
+@@ -114 +114,2 @@ describe('the pool (every twentieth row of the census\'s 720)', () => {
+-      const forms = powersOf(town).flatMap(formsOf);
++      // a name that takes no article by the names' home ("Religion wants") is held to the opposite rule: never after "the"
++      const forms = powersOf(town).filter((name) => !takesNoArticle(name)).flatMap(formsOf);
+@@ -116,0 +118 @@ describe('the pool (every twentieth row of the census\'s 720)', () => {
++        if (powersOf(town).some(takesNoArticle) && withoutBarredArticles(s) !== s) found.push(`${seed} ${path} [an article before a name that takes none] ${s}`);
 diff --git a/tests/generators/basePowerNamesAtBirth.test.js b/tests/generators/basePowerNamesAtBirth.test.js
 new file mode 100644
 index 000000000..63e8cb2e3
