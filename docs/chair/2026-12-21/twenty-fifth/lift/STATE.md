@@ -26,6 +26,20 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
   row's old overrides) reds it, taken out. ec079e5973 RE-AIMED tests/ui/makerSharingRumorLift.test.jsx, its "Hide all secrets"
   refused case (old: two writes, the take-back then the write-back; new: no write, the rumours stay shown, the alert, no press).
   The 13 files naming MakerSharing green.
+### R5 (a private link shows no rumour; the chair's ruling: the client cure, no migration)
+- d9be39580a the arm tests/security/privateLinkNoRumour.pglite.test.jsx ADDED: red on today's code 3 of 4 (the press to
+  private saved nothing and the link served the lifted rumours; a refused save did not refuse the press; a private row's save
+  stamped them), the control (a Gallery row's save stamps them) green.
+- 568881ee85 THE CURE (HELD): src/lib/saves.js :: rowHidesOf reads the row's way with its overrides (the way alone where the
+  save is handed overrides) and the stamp lifts no rumour on a private link or where the save is handed `privateLink`;
+  MakerSharing.jsx :: press, to the private way with a rumour lifted, saves first with `privateLink`, then moves the row, then
+  presses; a refused save refuses the press (the status reads SHARING.changes; on a town never shared the share's failure line).
+  update_shared_page and get_unlisted_dossier unchanged: THE SERVER SERVES WHAT THE MAKER'S OWN SAVE STAMPED. Arm 4 of 4; the
+  plant (the stamp whatever the way) reds the link's served copy and the private save, taken out.
+- 41cb7b66ae RE-AIMED tests/lib/saves.rumorLift.test.js: the select read (old 'gallery_member_overrides'; new
+  'gallery_member_overrides, is_public, public_slug, unlisted_slug'); with overrides handed (old: no select equal to
+  'gallery_member_overrides'; new: no select naming it). The 33 files naming saves.js's lift or the Sharing page green.
+- NOT RUN: the first-paint byte ratchet (saves.js gains about 12 lines, no import).
 ### U ("Remove under development from rumors tab")
 - the cure: src/components/new/tabs/RumorsTab.jsx, the teaser drawn only while the Realm's door is open (as it stood).
   Door registry, the mark, every other mark untouched.
@@ -250,8 +264,5 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1 DONE; S's fault cured. NEXT: R5 IN HAND, uncommitted at 95d65d7649+ (src/lib/saves.js rowHidesOf reads the way and, with
-   overrides handed, the way alone; MakerSharing.jsx press to private saves first with privateLink; new
-   tests/security/privateLinkNoRumour.pglite.test.jsx red 3 of 4 then green 4; plant red; tests/lib/saves.rumorLift.test.js line 44
-   pins the select string: re-aim owed). Then R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1, S's fault, R5 DONE. NEXT: E2. (Was: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
