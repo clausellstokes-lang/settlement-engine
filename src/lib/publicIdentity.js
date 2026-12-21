@@ -168,12 +168,10 @@ export function publicIdentityOf(profile) {
   const blank = { displayName: '', imageUrl: '', optedIn: false };
   if (!row) return blank;
 
-  const consent = row.public_identity_opt_in ?? row.publicIdentityOptIn;
-  if (consent !== true) return blank;
-
-  // external_name FIRST — see the header's precedence judgment.
-  const displayName = pick(row, 'external_name', 'externalName')
-    || pick(row, 'display_name', 'displayName');
+  // MAKERS 1, (R) (the owner's word of 2026-12-21; the chair's named change): 195's switch gates nothing, and the public name is
+  // read alone, never another name in its place; a blank public name is a blank identity, name and picture.
+  const displayName = pick(row, 'external_name', 'externalName').trim();
+  if (!displayName) return blank;
   const imageUrl = safeHttpUrl(pick(row, 'avatar_url', 'avatarUrl'));
 
   return { displayName, imageUrl, optedIn: true };

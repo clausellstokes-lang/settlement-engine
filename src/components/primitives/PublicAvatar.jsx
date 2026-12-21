@@ -62,8 +62,9 @@ export const ringOf = (ring) => {
 export default function PublicAvatar({
   identity, rung = 'standard', size, ring = 'plain', eager = false, square = false,
 }) {
-  // Consent off (or no identity at all) ⇒ render nothing. See the header.
-  if (!identity?.optedIn) return null;
+  // MAKERS 1, (R): no identity, or a blank one (no public name, as the resolver gives it) ⇒ render nothing. The old switch gates
+  // nothing; an identity a self view builds by hand (optedIn) draws as before.
+  if (!identity || (!identity.optedIn && !identity.displayName)) return null;
 
   const box = Number(size) || (rung === 'micro' ? AVATAR_RUNGS.micro : AVATAR_RUNGS.standard);
   const sources = avatarSources(identity.imageUrl, rung);
