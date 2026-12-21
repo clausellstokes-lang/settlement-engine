@@ -4,17 +4,31 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 `lane/long-pages-2026-12-21`, checked 16:31 UTC 2026-12-21). Order: SEAT-HUNDRED-1 on the record branch.
 
 ## BUILT (by sha)
+- (e) the page from the server's roll: `src/components/founders/FirstHundredPage.jsx`, `src/lib/firstHundredRoll.js`
+  (new; the page's lazy read), `src/config/firstHundred.js` (the hand list gone; helpers and cap kept),
+  `tests/components/firstHundredPage.test.jsx` (new, 7 cases: red 7/7 on base, green 7/7), the 2811 pin. HELD (sign-in
+  words). Sha in RESUME PLAN line 2.
 - (d) migration `supabase/migrations/228_first_hundred_roll.sql` and `tests/security/firstHundredRoll.pglite.test.js`:
   commit named in the RESUME PLAN line 1 (HELD for a second reader). Red first (no 228: 1 failed, 8 skipped), green 9/9;
   plants that each red it: staff let in (6 red), unshown holders served (5 red), setter holder check removed (1 red),
   an id served (2 red); each plant taken out.
 
 ## MEASURES
+- First paint (`tests/build/vendorPdfLazy.test.js`, VERIFY_DIST=1, the existing budget cases; red on base, over budget):
+  BEFORE (e) on the base: raw 4,914,009 / gzip 1,442,849 / Brotli 1,173,098. AFTER (e): raw 4,914,059 / gzip 1,442,844 /
+  Brotli 1,173,067. The +50 raw bytes are the entry's lazy-import table naming one more chunk (`avatarUpload` split into
+  its own chunk now that two lazy chunks import it); no module entered first paint (the closure's file list is the same
+  file for file; only the entry's size moved). A first try passed two props from `src/AppViews.jsx` (+89 raw, eager
+  code): taken out; the page reads the store itself.
 - Migration numbers on every lane (git ls-remote, 2100 heads, each tip's `supabase/migrations`): highest 227
   (`227_readers_page_door_second.sql`, also 226, both on `lane/limits-cure-2026-12-21` alone); every other lane 225
   or lower. So 228.
 
 ## RED AND WHY
+- Red on base, not mine, unchanged by (e): `tests/components/phoneChromeFloor.census.test.js` 2 of 9 (identical output
+  on base and lane); `tests/build/vendorPdfLazy.test.js` 5 of 59 without dist verification, 3 budget cases with it.
+- Red by (e), owed as the (f) re-aims (their own commit): `tests/design/firstHundredGrammar.test.jsx` 2 of 10 (it mocks
+  the hand list), `tests/config/firstHundred.test.js` 1 of 5 (it pins the hand list empty).
 - Red on base before any change: `profileColumnGrants.pglite` 6/6 green, `hostedDefaultGrants.pglite` 53/53 green.
 - STOP (d), sent to the chair: with 228, `tests/security/profileColumnGrants.pglite.test.js` reds (1: the new column
   `first_hundred_shown` has no class) and `tests/security/hostedDefaultGrants.pglite.test.js` reds (31: the two new
@@ -34,17 +48,24 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 - A holder who chose but has no public name (external_name empty) is counted and not drawn: old none / new not drawn.
 - Showing is gated by the new choice alone, not also by `public_identity_opt_in`: old none / new the switch is the consent.
 - Places do not leave out inactive (banned, disabled) accounts; the setter refuses an inactive account (as 170).
+- While the read is out, the page draws neither roll, notice nor count: old the hand list at once / new nothing until
+  the server answers.
+- On a failed read the closing line keeps its first sentence and drops "Places remaining: N.": old none / new so.
+- The image stands where the "Since" figure stood, at the right of the row (the roll form's second column), at the
+  standard rung's own size (128 px): old name and year / new name and image.
+- The roll's rows no longer carry a note or a year (the server serves neither): old Honoree note/since / new gone.
 
 ## SIGNED BY THE SEAT
 - (none)
 
 ## TESTS RE-AIMED
-- (none yet)
+- `tests/copy/wordsBuildC.pins.test.js` row 2811: NEW '...the first hundred people to make a home in SettlementForge.'
+  -> '...the first hundred people to sign in to SettlementForge.'; cause: the order's (e) sentence; in the (e) commit.
 
 ## RESUME PLAN
-1. (d) pushed: migration 228 + security file, HELD; STOP on the two registry cases until the chair names the rows.
-2. Next (e): `src/components/founders/FirstHundredPage.jsx` reads `first_hundred_roll` from its lazy chunk; words of (e).
-3. Then (c): `FirstHundredToggle.jsx` beside `FounderCreditToggle` in `AccountProfileSection.jsx`.
+1. (d) pushed `9b9a9d9a73`: migration 228 + security file, HELD; STOP on the two registry cases until the chair names the rows.
+2. (e) pushed (the commit after `9b9a9d9a73`), HELD.
+3. Next (c): `FirstHundredToggle.jsx` beside `FounderCreditToggle` in `AccountProfileSection.jsx`.
 4. Then (f) re-aims of `tests/config/firstHundred.test.js` and others, a commit of their own.
 5. Then (g) pictures at 390 px, OLD beside NEW.
-6. Measure first paint before (e) and after with the existing budget test.
+6. If the chair names the registry rows: one commit, `tests/security/functionGrantClasses.js` + `profileColumnGrants`.

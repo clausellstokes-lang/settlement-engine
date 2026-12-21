@@ -281,7 +281,9 @@ export const ROWS = [
   ['PLAIN-REST-1', '2809', 'src/components/founders/FirstHundredPage.jsx', 'while the world was still being built.</p>', null],
   ['PLAIN-REST-1', '2810', 'src/components/founders/FirstHundredPage.jsx', 'These are ours.', null],
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): licence, the noun, in its British form.
-  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you to the first hundred people to make a home in SettlementForge.'],
+  // RE-AIMED (HUNDRED 1, the owner's order of 2026-12-21, "For the first 100 it requires them to sign in."): NEW was
+  // '...the first hundred people to make a home in SettlementForge.', now the order's sentence, letter for letter.
+  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you to the first hundred people to sign in to SettlementForge.'],
   ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are separate:'],
   ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'remaining: {remaining}.'],
   ['PLAIN-REST-1', '2822', 'src/components/founders/FoundersHallPage.jsx', 'could carry itself.', null],
