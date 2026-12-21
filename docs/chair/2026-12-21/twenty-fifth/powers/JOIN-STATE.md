@@ -16,7 +16,10 @@ MERGES, in order (all plain, each its own commit; base b81a15f60)
 13. c167c8dc0 lane/income-shares-2026-12-20 at ea536a6 (both re-aims 63766f8, 1fa5068)
 14. b11527524 lane/powers-served-2026-12-21 at f51ca41
 
-NOT MERGED
+15. 982523687 lane/powers-served-2026-12-21 at b504221 (servedPowerRowKeys 10 of 10)
+16. 6c3e6d886 lane/powers-projection-2026-12-21 at 52ec5fa (clean; townBacks* 18 of 18)
+
+NOT MERGED (nothing now; the old note on projection is spent)
 - lane/powers-projection-2026-12-21 at 52ec5faea (take by plain merge; may meet the words lane in backsProjection.js; run tests/ui/townBacksProjection.test.js and the backs page's two test files, 18 cases)
 
 RED, BY NAME, AND ON WHICH PARENT
