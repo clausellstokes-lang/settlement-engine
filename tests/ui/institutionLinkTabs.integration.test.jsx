@@ -27,8 +27,9 @@ const city = generateSettlementPipeline(
 describe('PowerTab — faction institutions link to their profile', () => {
   test('a guild faction renders as an InstitutionLink and opens the card', () => {
     render(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
-    // "Merchant Guilds" resolves to the "Merchant guilds (...)" institution → a trigger.
-    const trigger = screen.getByRole('button', { name: 'Go to Merchant Guilds' });
+    // "Merchants" (a born town's name for the old "Merchant Guilds", POWER LAW 5) resolves to the
+    // "Merchant guilds (...)" institution → a trigger.
+    const trigger = screen.getByRole('button', { name: 'Go to Merchants' });
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
     fireEvent.click(trigger);
     const dialog = screen.getByRole('dialog');
