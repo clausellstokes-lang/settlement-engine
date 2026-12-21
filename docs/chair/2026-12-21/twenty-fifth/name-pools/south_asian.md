@@ -2,14 +2,15 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes | 30 | 120 | 47 | no, short by 73 |
-| settlementSuffixes | 30 | 120 | 87 | no, short by 33 |
+| settlementPrefixes | 30 | 120 | 81 | no, short by 39 |
+| settlementSuffixes | 30 | 120 | 139 | yes, 19 over the target (kept, marked) |
+| femaleNames | 90 | 360 | 179 | no, short by 181, paused at the deadline |
 
-The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. Both halves stop where the sources opened this session stopped (one sitting, about thirty minutes); neither list is filled.
+The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves stop at 81 where the sources opened this session stopped (one sitting, about thirty minutes); the list is not filled. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
 
-The key covers the whole subcontinent, so each half is tagged with its own language (Hindi, Marathi, Gujarati, Bengali or Assamese, Tamil, Telugu, Kannada, Malayalam, Punjabi or Urdu). Four second halves (abad, ganj, bagh, and the first half dera) are Persian loans that became living place-name elements of Urdu and Hindustani; they are tagged so, and the chair may strike them if the key is meant to hold only Indic and Dravidian elements.
+The key covers the whole subcontinent, so each half is tagged with its own language (Sanskrit, Hindi, Rajasthani, Marathi, Gujarati, Odia, Bengali, Assamese, Punjabi, Sindhi, Urdu, Nepali, Gondi, Tamil, Telugu, Kannada, Malayalam, Sinhala). Four second halves (abad, ganj, bagh, and the first half dera) are Persian loans that became living place-name elements of Urdu and Hindustani; they are tagged so, and the chair may strike them if the key is meant to hold only Indic and Dravidian elements.
 
-The sources are mostly general place-name surveys (encyclopaedia articles on Indian place names and on West and South Asian oikonyms, themselves built on Southworth 2005 and Sankalia 1949, which this seat did not open). That is the weak point of this list: no Indian toponymy dictionary was reachable in the time. A Tamil "Study of Place Names" (Tamil Digital Library) and a Sinhala village-name study were found but not opened.
+The strongest source is Hira Lal's place-name study of the Central Provinces (1931); the rest are general place-name surveys (encyclopaedia articles on Indian, Sri Lankan and Nepali place names and on West and South Asian oikonyms, themselves built on Southworth 2005, Sankalia 1949 and Kularatnam 1966, which this seat did not open), a Karnataka place-name survey (2017) and two Colombo place-name essays. No full Indian toponymy dictionary was reachable in the time; a Tamil "Study of Place Names" (Tamil Digital Library) and a Sinhala village-name study were found but not opened. Many rows stand on one source and are marked so.
 
 ## Place halves
 
@@ -20,7 +21,7 @@ Today (30): Nava, Maha, Shri, Raji, Chandra, Surya, Ganga, Kashi, Puri, Deva, Vi
 | new half | language | plain-letter spelling | first or second | two real places that bear it | sources |
 |---|---|---|---|---|---|
 | Thiru | Tamil (tiru, holy, sacred) | Thiru | first | Tiruchirappalli; Thiruvananthapuram | Wikipedia contributors, Tamil honorifics (tiru as prefix of many city names), 2026; Wikipedia contributors, Place names in India, 2026 |
-| Chikka | Kannada (chikka, small) | Chikka | first | Chikkaballapur; Chikkamagaluru | Asianet Newsable, Karnataka place names feature, c. 2024 (one source) |
+| Chikka | Kannada (chikka, small) | Chikka | first | Chikkaballapur; Chikkamagaluru | Asianet Newsable, Karnataka place names feature, year not shown (one source) |
 | Hosa | Kannada (hosa, new) | Hosa | first | Hosapete; Hosanagar (also Hosahalli) | Wikipedia contributors, Place names in India (Hosapete), 2026; encyclopaedia entries for Hosanagar and Hosahalli shown in search |
 | Pedda | Telugu (pedda, big) | Pedda | first | Peddapalli; Pedda Komera (also Peddapuram) | Wikipedia contributors, Pedda (disambiguation: Pedda Komera the major village beside Chinna Komera), 2026; Wikipedia contributors, Place names in India (Peddapalli), 2026 |
 | Chinna | Telugu (chinna, small) | Chinna | first | Chinna Komera; Chinna Erasala | Wikipedia contributors, Pedda (disambiguation), 2026; Census of India 1921, village list (Chinna Erasala) shown in search |
@@ -62,8 +63,15 @@ Today (30): Nava, Maha, Shri, Raji, Chandra, Surya, Ganga, Kashi, Puri, Deva, Vi
 | Dhan | Hindi (dhan, paddy) | Dhan | first | Dhanras; Dhanora | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
 | Rani | Hindi (rani, queen, a title not a person) | Rani | first | Ranisagar; Ranigaon | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
 | Raja | Hindi (raja, king, a title not a person) | Raja | first | Rajadih; Rajadhar | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
-| Kotta | Malayalam (kotta, fort) | Kotta | first | Kottayam; Kottakkal | Wikipedia contributors, Place names in India (Kottakkal), 2026; Better India feature on Kerala town names (Kottayam from kotta and akam), shown in search, 2017 |
+| Kotta | Malayalam (kotta, fort) | Kotta | first | Kottayam; Kottakkal | Wikipedia contributors, Place names in India (Kottakkal), 2026; Better India feature on Kerala town names (Kottayam from kotta and akam), shown in search, year not shown |
 | Lal | Hindi (lal, red; also prince) | Lal | first | Lalpur; Lalmati | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
+| Ane | Kannada (ane, elephant) | Ane | first | Anegundi; Anekal | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| Yera | Kannada and Telugu (not glossed in the source) | Yera | first | Yeragatti; Yeragunta | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| Kappa | Kannada (not glossed in the source) | Kappa | first | Kappathgudda; Kappagallu | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| Kanaka | Kannada and Sanskrit (kanaka, gold) | Kanaka | first | Kanakapura; Kanakanapalya | Siddeshwar, Toponymy across Karnataka, 2017; Place names in India (Kanakapura) |
+| Shira | Kannada (not glossed in the source) | Shira | first | Shirahatti; Shiralkoppa | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| Sita | Sanskrit and Hindi (goddess name, as Radha and Uma in the list) | Sita | first | Sitapur; Sitamarhi | Wikipedia contributors, Sitapur and Sitamarhi, 2026, shown in search (one source) |
+| Narayan | Sanskrit and Hindi (Narayana, a name of the god Vishnu) | Narayan | first | Narayanpur; Narayanganj | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (Narayanpur, among names from gods); Wikipedia contributors, Narayanganj, 2026, shown in search |
 
 ### settlementSuffixes (second halves)
 
@@ -154,24 +162,146 @@ Unless marked otherwise, the source for each row is Wikipedia contributors, Plac
 | bhata | Hindi and Chhattisgarhi (not glossed in the source) | bhata | second | Darrabhata; Gadhabhata | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
 | jhar | Hindi (spring, source) | jhar | second | Champajhar; Domjhar | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
 | dhara | Hindi (stream) | dhara | second | Panchdhara; Rajadhar (dhar form) | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (one source) |
-| mer | Rajasthani (hill, from meru) | mer | second | Ajmer; Barmer | What's in a name? Rajasthan (essay listing pur, mer, ner, gadh, dera, khedo as Rajasthani suffixes), shown in search, 2024; 1886 note on Merwara place names (meru, hill) shown in search |
+| mer | Rajasthani (hill, from meru) | mer | second | Ajmer; Barmer | What's in a name? Rajasthan (essay listing pur, mer, ner, gadh, dera, khedo as Rajasthani suffixes), shown in search, year not shown; 1886 note on Merwara place names (meru, hill) shown in search |
 | pada | Odia (quarter, hamlet) | pada | second | Kendrapada; Baripada (also Amalapada) | Place names in India (Odisha), shown in search (one source) |
 | gada | Odia (fort, form of garh) | gada | second | Rayagada; Potagada | Place names in India (Odisha: gada) (one source) |
 | danga | Bengali (high dry land) | danga | second | Lakshmidanga; Sabu Danga | West Bengal village lists shown in search (one source; meaning from recall) |
 | goth | Sindhi (village) | goth | second | Pir Jo Goth; Akbar Shah Jo Goth | Wikipedia contributors, Goth (village), 2026, shown in search; Wikipedia contributors, Pir Jo Goth, 2026, shown in search |
 | pakkam | Tamil (coastal township) | pakkam | second | Madipakkam; Tamaraipakkam | Place names in India (pakkam, port town; Madipakkam); Wikipedia contributors, Pakkam (Tamaraipakkam), 2026; Sriram V, on the etymology of Chennai place names, shown in search, 2015 |
 | nath | Sanskrit and Hindi (natha, lord, a shrine's god) | nath | second | Amarnath; Kedarnath (also Badrinath) | Indian place-name explainer shown in search (nath, a Hindu deity or shrine) (one source) |
+| konda | Telugu and Kannada (hill, hill fort) | konda | second | Penukonda; Golconda (also Palkonda, Devara Konda) | Siddeshwar, Toponymy across Karnataka, 2017; Wikipedia contributors, Palkonda Hills and Devara Konda, 2026, shown in search |
+| kere | Kannada (lake, tank) | kere | second | Arasikere; Tarikere (gere form: Davanagere) | Siddeshwar, Toponymy across Karnataka, 2017; Asianet Newsable feature on Karnataka place names shown in search |
+| kolla | Kannada (rock cleft with a shrine) | kolla | second | Siddana Kolla; Shabari Kolla | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| kadu | Kannada and Tamil (forest) | kadu | second | Talakadu; Yercaud | Siddeshwar, Toponymy across Karnataka, 2017; Place names in India (Yercaud, kaadu) |
+| durga | Kannada (hill fort) | durga | second | Chitradurga; Hosadurga (also Savanadurga) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| hatti | Kannada (hamlet) | hatti | second | Shirahatti; Hullollihatti | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| palya | Kannada (hamlet) | palya | second | Gummanayakanapalya; Kanakanapalya | Siddeshwar, Toponymy across Karnataka, 2017; Place names in India (Karnataka: palaya) |
+| koppa | Kannada (hamlet) | koppa | second | Shuntikoppa; Shiralkoppa (also Koppa) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gudda | Kannada (hill) | gudda | second | Kappathgudda; Bachingudda | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| betta | Kannada (hill) | betta | second | Chamundi Betta; Anjanadri Betta | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gund | Kannada (town beside hills) | gund | second | Navalgund; Naragund (also Hunagund) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gatti | Kannada (meeting platform, trading post) | gatti | second | Yeragatti; Kurubagatti (katti form: Hunashikatti) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gunta | Telugu and Kannada | gunta | second | Yeragunta; Chintalakunta | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| guppe | Kannada (heap, pile) | guppe | second | Bidaraguppe; Vandaraguppe | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| gundi | Kannada (pit, hollow) | gundi | second | Anegundi; Kemmanagundi (kundi form: Lakkundi) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| hole | Kannada (river, stream) | hole | second | Aihole; Yennehole (also Nagarahole) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| hal | Kannada (ruins) | hal | second | Budihal; Kanginhal (also Pashupatihal) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| kallu | Kannada and Telugu (stone) | kallu | second | Pattadakallu; Kappagallu (kal forms: Anekal, Ilkal) | Siddeshwar, Toponymy across Karnataka, 2017 (one source; kal row above is the Malayalam and Tamil form) |
+| gadde | Kannada (wet field, remote hamlet) | gadde | second | Mandagadde; Naradagadde | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| sandra | Kannada (not glossed in the source) | sandra | second | Kyathasandra; Thimmasandra (also Singasandra) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| god | Kannada (not glossed in the source) | god | second | Mundgod; Murgod | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+| bennur | Kannada (not glossed in the source) | bennur | second | Ranibennur; Santhebennur (also Motibennur) | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
+
+## femaleNames
+
+Today (90): Aarti, Aditi, Ananya, Anita, Anjali, Annapurna, Anuradha, Archana, Bhavana, Chhaya, Damayanti, Deepa, Devaki, Dhara, Diya, Durga, Esha, Ganga, Gayatri, Geetha, Girija, Hema, Indira, Jayanti, Jyoti, Kalpana, Kamala, Kavya, Kiran, Lakshmi, Lalita, Leela, Madhuri, Malati, Mamata, Mandakini, Manju, Meena, Meera, Mohini, Nalini, Nandini, Nirmala, Parvati, Pavithra, Pooja, Priya, Radha, Rajani, Rekha, Rohini, Savita, Shanti, Sharda, Sharada, Sheela, Shobha, Sita, Sneha, Sona, Sudha, Sumitra, Sunita, Supriya, Swati, Tara, Usha, Vandana, Vasudhara, Vijayalakshmi, Yamuna, Yashodha, Anusaya, Bharati, Chandravathi, Devayani, Ekaparnika, Gangamma, Hemavati, Indumati, Jambavati, Kaikeyyi, Lopamudra, Mandodari, Nalayani, Padmini, Renuka, Saraswati, Shakuntala, Suvarchala
+
+Every new name is tagged by the languages the source gives, so the chair can keep each people with its own; the last thirteen are Muslim names of Urdu and Bengali speakers (Arabic or Persian origin) and may be struck if the key is meant for Indic names only. Paused at the deadline (06:44 UTC) after the source's A to N names: not whole. Held out: goddess names and epithets (Devi, Devika, Gauri, Gowri, Aparna, Kamakshi, Meenakshi, Minakshi, Mahadevi, Indrani, Kaveri), one famous woman's own name (Gargi, Arundhati, Benazir, Jahanara), names the source gives as men's and women's both (Ezhil, Jothi, Kanta, Karuna, Kanchan, the Sikh names in -preet, -deep, -jeet), and spelling variants of names already in the list (Aarthi, Arati, Arti, Bhavna, Dipa, Dipali, Dipika, Dipti, Geeta, Gita, Gayathri, Jayanthi, Jyothi, Indumathi, Lalitha, Laxmi, Lila, Mamta, Kavitha, Mina, Mira).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Abha | Hindi | Abha | woman, splendour | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Abhilasha | Hindi | Abhilasha | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Aishwarya | Hindi, Marathi, Kannada, Malayalam, Tamil | Aishwarya | woman, prosperity | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Akanksha | Hindi | Akanksha | woman, desire | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Akhila | Telugu, Malayalam | Akhila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Amala | Tamil, Malayalam | Amala | woman, pure | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Amita | Hindi, Marathi, Nepali | Amita | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Amrita | Hindi, Punjabi, Bengali | Amrita | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anandi | Hindi | Anandi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anika | Hindi | Anika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anila | Hindi | Anila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anima | Hindi | Anima | woman, minuteness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anisha | Hindi | Anisha | woman, sleepless | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ankita | Hindi, Marathi, Gujarati, Bengali | Ankita | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anuja | Hindi, Marathi | Anuja | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Anupama | Hindi | Anupama | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Aparajita | Bengali, Hindi | Aparajita | woman, unconquered | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Aradhana | Hindi | Aradhana | woman, worship | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Arushi | Hindi | Arushi | woman, reddish | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Asha | Hindi, Marathi, Kannada, Malayalam | Asha | woman, hope | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Avani | Marathi, Gujarati, Hindi | Avani | woman, earth | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Avanti | Hindi | Avanti | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Basanti | Odia, Bengali, Assamese, Nepali | Basanti | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Chandana | Kannada, Telugu, Hindi, Bengali, Sinhala | Chandana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Chandrakanta | Hindi | Chandrakanta | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Chetana | Marathi, Hindi | Chetana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Darshana | Marathi | Darshana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Deepali | Hindi, Marathi | Deepali | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Deepika | Hindi, Marathi, Kannada, Malayalam, Tamil, Telugu | Deepika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Deepti | Hindi, Marathi, Kannada | Deepti | woman, brightness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Diksha | Hindi | Diksha | woman, preparation | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Disha | Hindi, Marathi | Disha | woman, direction | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Divya | Hindi, Marathi, Kannada, Tamil, Telugu, Malayalam | Divya | woman, divine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Drishti | Hindi | Drishti | woman, sight | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Grishma | Marathi | Grishma | woman, summer | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Harshada | Hindi, Marathi | Harshada | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ila | Hindi | Ila | woman, earth | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ishani | Hindi | Ishani | woman, ruling | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ishita | Hindi | Ishita | woman, supremacy | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Indu | Hindi | Indu | woman, moon | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Jayashri | Marathi | Jayashri | woman, victory | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Jyotsna | Hindi, Bengali | Jyotsna | woman, moonlight | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kala | Tamil | Kala | woman, art | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kalyani | Telugu, Tamil, Malayalam, Kannada, Bengali, Marathi, Hindi | Kalyani | woman, auspicious | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kamini | Hindi | Kamini | woman, desirable | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kanchana | Tamil | Kanchana | woman, golden | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Karishma | Hindi | Karishma | woman, miracle | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Karthika | Tamil, Malayalam | Karthika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kavita | Hindi, Marathi (Kavitha in Telugu, Tamil, Kannada) | Kavita | woman, poem | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Khushi | Hindi | Khushi | woman, happiness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kirtida | Hindi | Kirtida | woman, fame | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kishori | Marathi | Kishori | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kshitija | Marathi, Hindi | Kshitija | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Labanya | Bengali | Labanya | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Laboni | Bengali | Laboni | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Lata | Hindi, Marathi | Lata | woman, vine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Lavanya | Hindi, Telugu, Tamil | Lavanya | woman, beauty | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Leelavathi | Kannada, Tamil, Telugu | Leelavathi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Lochana | Hindi | Lochana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Madhavi | Telugu, Marathi, Hindi | Madhavi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Malini | Hindi | Malini | woman, fragrant | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Mallika | Tamil, Malayalam, Kannada, Telugu, Bengali | Mallika | woman, jasmine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Manisha | Hindi, Marathi, Nepali | Manisha | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Manjula | Hindi, Telugu, Malayalam | Manjula | woman, pleasing | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Manjusha | Marathi, Hindi | Manjusha | woman, box | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Meghana | Marathi, Hindi, Bengali, Telugu, Kannada, Malayalam | Meghana | woman, cloud | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Farhana | Urdu, Bengali (Arabic origin) | Farhana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Farzana | Urdu, Bengali, Pashto (Persian origin) | Farzana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Fahmida | Bengali, Urdu | Fahmida | woman, wise | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Farjana | Bengali | Farjana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ferdousi | Bengali | Ferdousi | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Hina | Urdu, Punjabi | Hina | woman, henna | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Humaira | Urdu (Arabic origin) | Humaira | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Bushra | Urdu (Arabic origin) | Bushra | woman, news | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Lubna | Urdu, Bengali (Arabic origin) | Lubna | woman, storax | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Maliha | Urdu, Bengali (Arabic origin) | Maliha | woman, elegant | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Mahbuba | Bengali (Arabic origin) | Mahbuba | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Masuda | Bengali (Arabic origin) | Masuda | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Kulsum | Urdu, Bengali | Kulsum | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Minali | Hindi | Minali | woman, fish catcher | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Mridula | Hindi | Mridula | woman, soft, gentle | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Mukta | Hindi, Marathi | Mukta | woman, set free | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Namita | Bengali, Assamese, Odia, Hindi, Marathi | Namita | woman, bowed | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Namrata | Hindi, Marathi, Malayalam, Nepali | Namrata | woman, humility | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nandita | Hindi, Marathi | Nandita | woman, joy | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Naila | Urdu (Arabic origin) | Naila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Najma | Urdu (Arabic origin) | Najma | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nargis | Bengali, Urdu (Persian origin) | Nargis | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nasreen | Bengali, Urdu (Persian origin) | Nasreen | woman, wild rose | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 
 ## Sources opened
 
 - Wikipedia contributors, Place names in India (online encyclopaedia article, with state tables; cites Southworth, Linguistic Archaeology of South Asia, 2005, and Sankalia, Studies in the Historical and Cultural Geography and Ethnography of Gujarat, 1949), read 2026.
 - Wikipedia contributors, Oikonyms in West and South Asia (online encyclopaedia article), read 2026.
+- Campbell, Mike, Behind the Name (names dictionary), Indian feminine names listing, A to N read, 2026.
 - Hira Lal, Place Names, The Indian Antiquary, vol. 60 (October and November 1931), 1931: village names of the Central Provinces by tree, animal, water, soil, crop and title.
+- Siddeshwar, Toponymy across Karnataka (Journeys across Karnataka, a place-name survey with a table of about fifty Kannada elements and their towns), 2017.
 - Wikipedia contributors, Sri Lankan place name etymology (online encyclopaedia article; cites Kularatnam, Tamil Place Names in Ceylon, 1966, and Gnanaprakasar, A Critical History of Jaffna, 1928), read 2026.
 - Devendra, Tissa, Woodland that became Colombo (essay on Colombo place names), 2017.
 - Rodrigo, Bernadine, What's in a name? (feature on Sri Lankan place names), 2020.
 - Wikipedia contributors, List of Nepal placename etymologies (cites Malla, From Literature to Culture, 2015), read 2026.
-- Shown in search results only: Epigraphia Indica, vol. 25 (Pandya district divisions Kil-, Mel-, Vada-, Ten-), 1939-40; Sunday Observer (Colombo), Sinhala place-name feature, 2008; Ekantipur, feature on Nepali place names (tar), 2026; Kathmandu Post, column on place names, 2020; Wikipedia contributors, Tamil honorifics (tiru), 2026; Wikipedia contributors, Pedda (disambiguation), 2026; Wikipedia contributors, Khurd and Kalan, 2026; Asianet Newsable, feature on the origins of Karnataka place names, c. 2024; Census of India 1921, village list (Chinna Erasala).
+- Shown in search results only: The Better India, feature on how fourteen Kerala towns got their names (Kottayam), year not shown; Dawn, What is in a name? (Punjab place names: wala, sar, kot), year not shown; Sadashree, What is in a name? Rajasthan (suffixes pur, mer, ner, gadh, dera, khedo), year not shown; Wikipedia contributors, Goth (village), Pir Jo Goth, Pokhara, Palkonda Hills, Devara Konda, Pakkam, Sitapur, Sitamarhi, Narayanganj, Hosanagar, Hosahalli, 2026; Sriram V, on the etymology of Chennai place names, 2015; West Bengal village lists (Lakshmidanga, Sabu Danga); Epigraphia Indica, vol. 25 (Pandya district divisions Kil-, Mel-, Vada-, Ten-), 1939-40; Sunday Observer (Colombo), Sinhala place-name feature, 2008; Ekantipur, feature on Nepali place names (tar), 2026; Kathmandu Post, column on place names, 2020; Wikipedia contributors, Tamil honorifics (tiru), 2026; Wikipedia contributors, Pedda (disambiguation), 2026; Wikipedia contributors, Khurd and Kalan, 2026; Asianet Newsable, feature on the origins of Karnataka place names, year not shown; Census of India 1921, village list (Chinna Erasala).
 
 ## Held out
 
@@ -181,10 +311,11 @@ Unless marked otherwise, the source for each row is Wikipedia contributors, Plac
 - khera, kheda, gadh, tal, gaun, pindi: variants of halves already in the list (kheta, garh, tala, gaon) or one place only. Umar, Imli, Hiran, Kusum, Champa, Marka, Kiri, Weli, Nuge, Kitul, Dehi: one place shown each.
 - patna, bandha (Odia): forms of pattana and bandh already in the list. sahi, Nua (Odia): one place shown.
 - Naba (Bengali, new: Nabadwip, Nabagram): the Bengali form of Nava, already in the list.
-- konda, padu, peta, kuppam (Telugu and Tamil): no two places shown with the element in a place-name source.
+- padu, peta, kuppam (Telugu and Tamil): no two places shown with the element in a place-name source.
+- gad (Marathi fort), kundi, gere, gudu, eshwar, palli, valli, ooru, pattana, nagar, mangala, ghatta, samudra, vati (Karnataka survey): forms of halves already in the list or in this file. lim: Portuguese, not of this people. camp, cross, doab: English or Persian administrative words.
 - Ten (Tamil, south): only Ten-Kalavalinadu shown this session; Tenkasi recalled, not shown.
 - Dodda (Kannada, big): seen only on a low-grade site; Mel, Kil, Ten, Vada (Tamil directions), Bara, Purana: meanings recalled but no place-name source shown this session.
-- Durga, Kanaka, Ananda, Sundar, Ram, Kanchi, Giri as first halves: only one place shown each.
+- Durga, Ananda, Sundar, Ram, Kanchi, Giri as first halves: only one place shown each.
 - pudi, valasa, waka, sara, pataka, paramba, pudur, nallur, kadavu, kurichi, medu, kodu, pakkam, padi, koil: one place shown each in the source.
-- Chor (Chorgaon, thief's village) and Thag: held out as opprobrious. Narayan, Suraj, Malhar, Karan, Burhan, Sleeman: one place each, or a named person's own name.
+- Chor (Chorgaon, thief's village) and Thag: held out as opprobrious. Suraj, Malhar, Karan, Burhan, Sleeman: one place each, or a named person's own name.
 - Hindu (Hindupur): held out as a religious label, not a place word.

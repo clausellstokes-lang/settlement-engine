@@ -7,6 +7,7 @@
 | STEPPE_CLANS | 20 | 80 | 50 | not whole, paused for the place halves (short on sources so far) |
 | place halves: settlementPrefixes | 30 | 120 | 77 | no: short, see "Place halves" |
 | place halves: settlementSuffixes | 30 | 120 | 79 | no: short, see "Place halves" |
+| femaleNames (namingData) | 68 | 272 | 138 | no: short, see "femaleNames" |
 
 Spellings: the pool's own style is kept (the plural ending written -ud or -d, as "Taichiud", "Budaad", "Arulad"); the "native form" column gives the form as printed in de Rachewiltz's translation, with its diacritics dropped. Every clan name here is a Mongol clan of the age of the empire; no Turkic tribe was mixed in (see "Held out").
 
@@ -241,7 +242,110 @@ Second halves, 5 new:
 
 Place-half sources opened: O. Molchanova, Toponyms with Mongolian Tribal Names in the Territory of Altai, Russian Federation, in Mongolyn gazryn zurag, gazryn ner sudlal, 2015; O. F. Zoltoeva, Mongolian Landscape Terms (water landscape terms), same volume, 2015; Olga Zoltoeva, Geographical Terms in Mongolian, Permanent International Altaistic Conference abstract, 2019; M. M. Sodnompilova, Orographic Objects of the Secret History of the Mongols in the Context of the Historical Geography of Inner Asia, Oriental Studies, 2020; Ts. Oyunchimeg, Toponomy of Mongolian Geographical Names, UNGEGN Working Paper 22, 2006; Wikipedia contributors, articles on the provinces of Mongolia and List of cities in Mongolia, 2026 (place names as evidence only); GeoNames, the GeoNames geographical database, 2026 (searched element by element; place names as evidence). Seen in search results only: a study of colour terms in 214,805 Mongolian toponyms, Voprosy onomastiki, 2023; a US gazetteer glossary of Mongolian generic terms (CIA reading room copy, title not seen); Lessing, Mongolian-English Dictionary, 1960 (cited, not opened).
 
+## femaleNames (namingData `steppe`): the women's list
+
+Today (68): Alaqai, Borte, Checheyigen, Dokuz, Ergene, Fatima, Guyuk, Hoelun, Ibaka, Jalayir, Khutulun, Liqian, Manduhai, Nomun, Oghul, Organa, Qutlugh, Regunjid, Sorghaghtani, Toragana, Ughul, Uljeytu, Vachir, Walun, Yesui, Yesulun, Zumur, Altan-Gua, Borchigid, Chino-Ujin, Dogshin, Erene, Gunji, Khatan, Monkhtsetseg, Narantuya, Otgontuya, Purevdorj, Solongo, Tserenpuntsag, Unurtsetseg, Vangchug, Yanzhima, Zolzaya, Altantsetseg, Burmaa, Chimgee, Dolgorsuren, Enkhjargal, Gereltsetseg, Khongorzul, Lkhagvajav, Monkhzul, Namsrai, Oyuntuya, Purevdulam, Selmeg, Tuyaa, Urangua, Yanjmaa, Zulzaga, Ariun, Bayarmaa, Enkhtuya, Gantuyaa, Khurelbaatar, Munkhtuya, Sarnai
+
+Target 272. Each new name is a woman's name borne by a woman in the record, and is not already in this list or in the pool's STEPPE_WOMEN (the 69 there are not repeated). No khatun's own famous name. Titles are dropped (Qo'a "fair", Qatun "lady", Ujin "lady", Beki, Eke "mother"), and the given name is kept. STOPPED SHORT: the count reached is in the table at the head of the file. Rashid al-Din (Thackston) could not be opened this session. Held out: Doregene/Toregene, Doquz, Kokochin, Bulughan, Padishah (famous khatuns' own names, or already in the pool); Chaqa (a Tangut princess, another people's); Maral (a man in the Secret History); Padishah, Abish, Malika, Sultan, Hudavend, Kawkabi, Shirin, Despina (Persian, Arabic, Turkish-Seljuk or Greek names); names in Miku that carry no source (Budan, Dagasi, Jaliqai, Tegusken); Alaq It (two words); Ibaqa, Alaqa, Qadaqan, Chotan, Orbei, Soqatai, Gurbesu, Temulun, Boroqchin, Qultaq, Qutui, Oljetei (already in the list or the pool); Chechak and Chechagan (forms of Jijek and Checheyigen); Tokuz (Dokuz); Qutiqta (Qutuqtai); Taraghai (a man's name elsewhere); Sebkine (of the Mekrin, "neither Mongol nor Uighur"); Ajuja (Chinese or Khitan); Armini (origin unclear); Baghdad, Dilshad, Hajji, Shah, Qutluqshah, Alam, Jamai, Baba, El, Aisha, Malik, Dunya, Dowlandi (Persian, Arabic or doubtful); Erkene, Karamun, Qutluq, Oljatai (forms of names already held); Soyurghatmish, Tegin (a man's name or a title elsewhere); Terken (a Khwarazmian queen); Shiriandali and Sugabal (forms of Shirindari and Sugabala, in the pool); Gi (a Korean empress); Chinese temple titles (Puxian, Wenxian and the like), not names.
+
+### Women's names, first block (the Secret History)
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Berude | Middle Mongol Berude (Beruede) | Berude | a woman's: second daughter of Jaqa Gambu, given in marriage (index: 2nd dau. of Jaqa Gambu) | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Berude") |
+| Ebegei | Middle Mongol Ebegei | Ebegei | a woman's: mother-in-law of Sacha Beki of the Jurkin | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Ebegei") |
+| Huja'ur | Middle Mongol Huja'ur (Huja'ur Ujin, 'Lady Huja'ur') | Huja'ur | a woman's: a daughter of Ong Qan, wife of Toqto'a of the Merkit | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Hujaghur") |
+| Qorijin | Middle Mongol Qorijin (Qorijin Qatun) | Qorijin | a woman's: of the Jurkin, a wife of Sorqatu Jurki | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Khorijin") |
+| Togei | Middle Mongol Togei | Togei | a woman's: a wife of Qudu, son of Toqto'a Beki | de Rachewiltz, The Secret History of the Mongols, 2015 (index) (one source) |
+| Qoluiqan | Middle Mongol Qoluiqan | Qoluiqan | a woman's: a granddaughter of Chinggis Qan (dim. of Qolui) | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Holuikhan") |
+| Nomolun | Middle Mongol Nomolun (Nomolun Eke) | Nomolun | a woman's: mother of Qaidu | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Nomolun") |
+| Barqujin | Middle Mongol Barqujin (Barqujin Qo'a) | Barqujin | a woman's: daughter of Barqudai Mergen, mother of Alan Qo'a | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Barghujin") |
+| Mongqoljin | Middle Mongol Mongqoljin (Mongqoljin Qo'a) | Mongqoljin | a woman's: an ancestress in the opening genealogy | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Mongoljin") |
+| Altani | Middle Mongol Altani | Altani | a woman's: wife of Boroqul, who saved the khan's young son (par. 214) | de Rachewiltz, 2015; Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 |
+| Qu'urchin | Middle Mongol Qu'urchin (Qu'urchin Qatun) | Qu'urchin | a woman's: a lady of the Jurkin | de Rachewiltz, The Secret History of the Mongols, 2015 (index); Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, 1998, web edition 2010 (as "Khugurchin") |
+
+### Women's names, second block (the Ilkhans' and the Golden Horde's households, after Rashid al-Din)
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Buchin | Mongol (Ilkhanate or Golden Horde record) | Buchin | a woman's: Buchin Khatun, of Abaqa's household | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Bulujin | Mongol (Ilkhanate or Golden Horde record) | Bulujin | a woman's: Bulujin Egachi, a consort of Abaqa | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Dorji | Mongol (Ilkhanate or Golden Horde record) | Dorji | a woman's: Dorji Khatun, a wife of Abaqa (a Buddhist name borne by Mongol women) | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Mertei | Mongol (Ilkhanate or Golden Horde record) | Mertei | a woman's: Mertei Khatun of the Qonggirad, a wife of Abaqa | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Taghai | Mongol (Ilkhanate or Golden Horde record) | Taghai | a woman's: Taghai Khatun, a daughter of the house | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Qaitmish | Mongol (Ilkhanate or Golden Horde record) | Qaitmish | a woman's: Qaitmish Egachi, of the Ongud, mother of Arghun | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Eltuzmish | Mongol (Ilkhanate or Golden Horde record) | Eltuzmish | a woman's: Eltuzmish Khatun of the Qonggirad (a Turkic name borne by a Mongol woman) | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Todogaj | Mongol (Ilkhanate or Golden Horde record) | Todogaj | a woman's: Todogaj Khatun, mother of Qutlugh Khatun of the Oirat | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Toghachaq | Mongol (Ilkhanate or Golden Horde record) | Toghachaq | a woman's: Toghachaq Khatun, a widow of Tekuder | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Argana | Mongol (Ilkhanate or Golden Horde record) | Argana | a woman's: Argana Aghachi, a consort of Arghun | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Tagtagai | Mongol (Ilkhanate or Golden Horde record) | Tagtagai | a woman's: Tagtagai Khatun, a wife of Berke | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+| Jijek | Mongol (Ilkhanate or Golden Horde record) | Jijek | a woman's: Jijek Khatun, a wife of Berke | Wikipedia contributors, Abaqa Khan; Arghun; Berke, 2026 (opened; the articles list the khans' wives after Rashid al-Din) (one source) |
+
+### Women's names, third block (the khans' households, the same kind of source)
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Sarqadaq | Turkic form borne by a Mongol royal woman | Sarqadaq | a woman's: daughter of Dawlat Shah of the Suldus, a wife of Abu Sa'id | Wikipedia contributors, Abu Sa'id Bahadur Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Konchak | Turkic form borne by a Mongol royal woman | Konchak | a woman's: Konchak Khatun, daughter of Tekuder | Wikipedia contributors, Abu Sa'id Bahadur Khan; Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Elchiqmash | Turkic form borne by a Mongol royal woman | Elchiqmash | a woman's: Elchiqmash Khatun, a wife of Ariq Boke | Wikipedia contributors, Ariq Boke, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Eshitai | Mongol (Ilkhanate or Yuan record) | Eshitai | a woman's: Eshitai Khatun, of Ariq Boke's household | Wikipedia contributors, Ariq Boke, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Iraghui | Mongol (Ilkhanate or Yuan record) | Iraghui | a woman's: Iraghui Khatun, of Ariq Boke's household | Wikipedia contributors, Ariq Boke, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Kurdujin | Mongol (Ilkhanate or Yuan record) | Kurdujin | a woman's: Kurdujin Khatun, a princess of the line, governor of Kerman | Wikipedia contributors, Baydu, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Arighan | Mongol (Ilkhanate or Yuan record) | Arighan | a woman's: Arighan Agachi, daughter of Tengiz Guregen | Wikipedia contributors, Hulegu Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Irqan | Mongol (Ilkhanate or Yuan record) | Irqan | a woman's: Irqan Agachi, a consort of Hulegu | Wikipedia contributors, Hulegu Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Manggugan | Mongol (Ilkhanate or Yuan record) | Manggugan | a woman's: Manggugan Khatun, a daughter of Hulegu | Wikipedia contributors, Hulegu Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Mangligach | Turkic form borne by a Mongol royal woman | Mangligach | a woman's: Mangligach Agachi, a consort of Hulegu | Wikipedia contributors, Hulegu Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Qutluqqan | Turkic form borne by a Mongol royal woman | Qutluqqan | a woman's: Qutluqqan Khatun, a daughter of Hulegu | Wikipedia contributors, Hulegu Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Asujin | Mongol (Ilkhanate or Yuan record) | Asujin | a woman's: Asujin Khatun, a wife of Qubilai | Wikipedia contributors, Kublai Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Dorbejin | Mongol (Ilkhanate or Yuan record) | Dorbejin | a woman's: Dorbejin Khatun of the Dorben, a wife of Qubilai | Wikipedia contributors, Kublai Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Hushijin | Mongol (Ilkhanate or Yuan record) | Hushijin | a woman's: Hushijin Khatun, daughter of Boroqul Noyan | Wikipedia contributors, Kublai Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Qoruqchin | Mongol (Ilkhanate or Yuan record) | Qoruqchin | a woman's: Qoruqchin Khatun of the Merkit, a wife of Qubilai | Wikipedia contributors, Kublai Khan, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Baytegin | Turkic form borne by a Mongol royal woman | Baytegin | a woman's: Baytegin Khatun of the Jalayir, a wife of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Kalturmish | Turkic form borne by a Mongol royal woman | Kalturmish | a woman's: Kalturmish Khatun, a daughter of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Kuchuk | Turkic form borne by a Mongol royal woman | Kuchuk | a woman's: Kuchuk Khatun, a daughter of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Maynu | Mongol (Ilkhanate or Yuan record) | Maynu | a woman's: Maynu Khatun, a daughter of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Qonqurchin | Mongol (Ilkhanate or Yuan record) | Qonqurchin | a woman's: Qonqurchin Agachi, a consort of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Qurquchin | Mongol (Ilkhanate or Yuan record) | Qurquchin | a woman's: Qurquchin Agachi, a consort of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Saylun | Mongol (Ilkhanate or Yuan record) | Saylun | a woman's: Saylun Khatun, a daughter of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+| Todegu | Mongol (Ilkhanate or Yuan record) | Todegu | a woman's: Todegu Khatun of the Qonggirad, a wife of Tekuder | Wikipedia contributors, Tekuder, 2026 (opened; the household lists follow Rashid al-Din) (one source) |
+
+### Women's names, fourth block (the khans' households, the same kind of source)
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Alqui | Mongol (imperial, Ilkhanate or Yuan record) | Alqui | a woman's: Alqui Khatun, a wife of Ogedei | Wikipedia contributors, Ogedei Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Jachin | Mongol (imperial, Ilkhanate or Yuan record) | Jachin | a woman's: Jachin Khatun, a wife of Ogedei | Wikipedia contributors, Ogedei Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Jujai | Mongol (imperial, Ilkhanate or Yuan record) | Jujai | a woman's: Jujai Khatun, a wife of Ogedei | Wikipedia contributors, Ogedei Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Kujulder | Mongol (imperial, Ilkhanate or Yuan record) | Kujulder | a woman's: Kujulder Khatun, a wife of Ogedei | Wikipedia contributors, Ogedei Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Gunjishkab | Mongol (imperial, Ilkhanate or Yuan record) | Gunjishkab | a woman's: Gunjishkab (Kunjuskab) Khatun, daughter of Shadai Guregen, a wife of Ghazan and Oljaitu | Wikipedia contributors, Ghazan; Oljaitu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Orghudaq | Mongol (imperial, Ilkhanate or Yuan record) | Orghudaq | a woman's: Orghudaq (Orqudaq) Khatun, daughter of Jumghur | Wikipedia contributors, Ghazan; Oljaitu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Qongtai | Mongol (imperial, Ilkhanate or Yuan record) | Qongtai | a woman's: Qongtai Khatun, daughter of Timur Kurkan, a wife of Oljaitu | Wikipedia contributors, Oljaitu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Terjughan | Mongol (imperial, Ilkhanate or Yuan record) | Terjughan | a woman's: Terjughan Khatun, daughter of Lagzi Guregen | Wikipedia contributors, Oljaitu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Tugha | Mongol (imperial, Ilkhanate or Yuan record) | Tugha | a woman's: Tugha Khatun, a lady of Oljaitu's court | Wikipedia contributors, Oljaitu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Dharmashiri | Mongol (imperial, Ilkhanate or Yuan record) | Dharmashiri | a woman's: Dharmashiri Khatun, a wife of Ayurbarwada (a Buddhist name borne by Mongol women) | Wikipedia contributors, Ayurbarwada Buyantu Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Dondi | Mongol (imperial, Ilkhanate or Yuan record) | Dondi | a woman's: Dondi Khatun, daughter of Aq Buqa of the Jalayir | Wikipedia contributors, Gaykhatu; Ghazan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Esan | Mongol (imperial, Ilkhanate or Yuan record) | Esan | a woman's: Esan Khatun, daughter of Beglamish of the Arulad | Wikipedia contributors, Gaykhatu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Nani | Mongol (imperial, Ilkhanate or Yuan record) | Nani | a woman's: Nani Agachi, a consort of Gaykhatu | Wikipedia contributors, Gaykhatu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Todegech | Mongol (imperial, Ilkhanate or Yuan record) | Todegech | a woman's: Todegech Khatun, a wife of Gaykhatu | Wikipedia contributors, Gaykhatu, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Eshil | Mongol (imperial, Ilkhanate or Yuan record) | Eshil | a woman's: Eshil Khatun, a wife of Ghazan | Wikipedia contributors, Ghazan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Kurtka | Mongol (imperial, Ilkhanate or Yuan record) | Kurtka | a woman's: Kurtka Khatun, daughter of Mongke Temur Guregen of the Taichiud | Wikipedia contributors, Ghazan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Chubei | Mongol (imperial, Ilkhanate or Yuan record) | Chubei | a woman's: Chubei Khatun, a wife of Mongke | Wikipedia contributors, Mongke Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Qoricha | Mongol (imperial, Ilkhanate or Yuan record) | Qoricha | a woman's: Qoricha Khatun of the Qorulas, a wife of Mongke | Wikipedia contributors, Mongke Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+| Yesu'er | Mongol (imperial, Ilkhanate or Yuan record) | Yesu'er | a woman's: Yesu'er Khatun, Qutai's younger sister, a wife of Mongke | Wikipedia contributors, Mongke Khan, 2026 (opened; the household lists follow Rashid al-Din, and the Yuan Shi for the Yuan) (one source) |
+
+### Women's names, fifth block (Yuan consorts)
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Babukhan | Mongol (Yuan record) | Babukhan | a woman's: Babukhan Khatun of the Qonggirad, empress of Yesun Temur | Wikipedia contributors, Yesun Temur (Yuan dynasty), 2026 (opened; the Yuan consorts after the Yuan Shi) (one source) |
+| Bihan | Mongol (Yuan record) | Bihan | a woman's: Bihan, of the Qonggirad, an empress of the Yuan | Wikipedia contributors, Yesun Temur (Yuan dynasty), 2026 (opened; the Yuan consorts after the Yuan Shi) (one source) |
+| Daritemish | Mongol (Yuan record) | Daritemish | a woman's: Daritemish of the Qonggirad, empress of Rinchinbal | Wikipedia contributors, Rinchinbal Khan, 2026 (opened; the Yuan consorts after the Yuan Shi) (one source) |
+| Radnashiri | Mongol (Yuan record) | Radnashiri | a woman's: Radnashiri Khatun of the Qonggirad, empress of Gegeen Khan (a Buddhist name borne by Mongol women) | Wikipedia contributors, Gegeen Khan, 2026 (opened; the Yuan consorts after the Yuan Shi) (one source) |
+| Sadabala | Mongol (Yuan record) | Sadabala | a woman's: Sadabala, of the Borjigin, a Yuan empress (a Buddhist name borne by Mongol women) | Wikipedia contributors, Jayaatu Khan Tugh Temur, 2026 (opened; the Yuan consorts after the Yuan Shi) (one source) |
+
 ## Sources opened
+
+- For the women's list: Linda M. Miku (Marta as tu Mika-Mysliwy), Mongolian Naming Practices, KWHS Proceedings, 1998, web edition 2010 (opened); Jessica Bonner, Mongol Women's Names, Academy of Saint Gabriel (opened; it added nothing new); Wikipedia contributors, articles on Ogedei, Guyuk, Mongke, Kublai, Hulegu, Abaqa, Arghun, Tekuder, Gaykhatu, Ghazan, Oljaitu, Abu Sa'id, Baydu, Ariq Boke, Berke, Ayurbarwada, Gegeen Khan, Yesun Temur, Rinchinbal, 2026 (opened). These lists of the khans' households rest on Rashid al-Din and the Yuan Shi. Thackston's translation itself was not opened, so every name from them is marked as standing on one source.
 
 - Igor de Rachewiltz, The Secret History of the Mongols: A Mongolian Epic Chronicle of the Thirteenth Century, shorter version ed. John C. Street, 2015 (open-access edition; read in full text this session, text, indexes and glossary).
 - Ursula Georges, Middle Mongol Grammar for SCA Names, SCA College of Arms, 2024 (byname glossary; opened).

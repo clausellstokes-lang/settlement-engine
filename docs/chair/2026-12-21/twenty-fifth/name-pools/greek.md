@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | settlementPrefixes (first halves) | 30 | 120 | 44 (4 ancient + 10 modern-only) | no: short by 76; ancient alone, 34, short by 86 |
 | settlementSuffixes (second halves) | 30 | 120 | 41 (5 ancient + 2 pre-Greek + 4 modern-only) | no: short by 79; ancient and pre-Greek alone, 37, short by 83 |
-| femaleNames (namingData greek) | 82 | 328 | 116 | no: short by 212 (see below) |
+| femaleNames (namingData greek) | 82 | 328 | 175 | no: paused, short by 153 (see below) |
 | the name pools (nicknames, families and the rest) | | | 0 | not begun |
 
 ## Place halves
@@ -88,16 +88,16 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Demetria | Ancient Greek | Demetria | woman | LGPN relay (the commonest Attic woman's name in it); a British Museum grave stele for a Demetria (search result). Theophoric, flagged |
 | Philoumene | Ancient Greek | Philoumene | woman | LGPN relay (one source) |
 | Sostrate | Ancient Greek | Sostrate | woman | LGPN relay (one source) |
-| Aristomache | Ancient Greek | Aristomache | woman | LGPN relay (one source) |
+| Aristomache | Ancient Greek | Aristomache | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name) |
 | Demostrate | Ancient Greek | Demostrate | woman | LGPN relay (one source) |
-| Aphrodisia | Ancient Greek | Aphrodisia | woman | LGPN relay (one source). Theophoric, flagged |
+| Aphrodisia | Ancient Greek | Aphrodisia | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name). Theophoric, flagged |
 | Dionysia | Ancient Greek | Dionysia | woman | LGPN relay (one source). Theophoric, flagged |
 | Nikostrate | Ancient Greek | Nikostrate | woman | LGPN relay (one source) |
 | Chairestrate | Ancient Greek | Chairestrate | woman | LGPN relay (one source) |
 | Hedyle | Ancient Greek | Hedyle | woman | LGPN relay (one source) |
-| Athenais | Ancient Greek | Athenais | woman | LGPN relay (one source). Theophoric, flagged |
+| Athenais | Ancient Greek | Athenais | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name). Theophoric, flagged |
 | Aristonike | Ancient Greek | Aristonike | woman | LGPN relay (one source) |
-| Malthake | Ancient Greek | Malthake | woman | LGPN relay (one source) |
+| Malthake | Ancient Greek | Malthake | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name) |
 | Hediste | Ancient Greek | Hediste | woman | LGPN relay (one source) |
 | Theophile | Ancient Greek | Theophile | woman | LGPN relay (one source) |
 | Eukleia | Ancient Greek | Eukleia | woman | LGPN relay (one source) |
@@ -106,7 +106,7 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Philippe | Ancient Greek | Philippe | woman | LGPN relay (one source) |
 | Apollonia | Ancient Greek | Apollonia | woman | LGPN relay (one source). Theophoric, flagged |
 | Hedeia | Ancient Greek | Hedeia | woman | LGPN relay; Frederik Poulsen, catalogue of the Ny Carlsberg Glyptotek, 1951 (a grave relief from Marousi naming Hedeia of Athmonia, search result) |
-| Aristagora | Ancient Greek | Aristagora | woman | LGPN relay (one source) |
+| Aristagora | Ancient Greek | Aristagora | woman | LGPN relay; Sawtell 2018 (a stele of a non-citizen woman of the name) |
 | Nikomache | Ancient Greek | Nikomache | woman | LGPN relay (one source) |
 | Kleo | Ancient Greek | Kleo | woman | LGPN relay; a British Museum grave stele for a Kleo (search result) |
 | Mnesistrate | Ancient Greek | Mnesistrate | woman | LGPN relay (one source) |
@@ -119,13 +119,75 @@ For the chair: the order names LGPN (1987 onward) and Bechtel, Die attischen Fra
 | Mynnia | Ancient Greek | Mynnia | woman | Jiri Frel, on the Attic grave stele of Mynnia in the J. Paul Getty Museum (search result) (one source) |
 | Phanagora | Ancient Greek | Phanagora | woman | Wikipedia, "List of archaeologically attested women from the ancient Mediterranean region" (an Athenian curse tablet, fifth century BC) (one source) |
 | Aristaineta | Ancient Greek | Aristaineta | woman | the same list (a family monument at Delphi, third century BC) (one source) |
+| Telexene | Ancient Greek | Telexene | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Thespiae, a mother (one source) |
+| Nikaso | Ancient Greek | Nikaso | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: from Aegina (F 27) (one source) |
+| Nikeso | Ancient Greek | Nikeso | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: from Olynthus (F 55) (one source) |
+| Phylako | Ancient Greek | Phylako | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: from Cyrene (F 111) (one source) |
+| Choregis | Ancient Greek | Choregis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a woman seated alone (F 23) (one source) |
+| Herseis | Ancient Greek | Herseis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: F 19 (one source) |
+| Klea | Ancient Greek | Klea | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: from Delphi (F 34) (one source) |
+| Pythokrate | Ancient Greek | Pythokrate | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Laodicea (F 160) (one source) |
+| Sime | Ancient Greek | Sime | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Plataea (F 60) (one source) |
+| Tito | Ancient Greek | Tito | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: from Samos (one source) |
+| Amphinoe | Ancient Greek | Amphinoe | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Thebes (F 103) (one source) |
+| Aristodike | Ancient Greek | Aristodike | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: F 67 (one source) |
+| Hermaia | Ancient Greek | Hermaia | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: F 70; theophoric, flagged (one source) |
+| Kypria | Ancient Greek | Kypria | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: F 22 (one source) |
+| Mnesippe | Ancient Greek | Mnesippe | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Megara (F 51) (one source) |
+| Moschine | Ancient Greek | Moschine | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a girl from Aspendos (F 28) (one source) |
+| Paideusis | Ancient Greek | Paideusis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a nurse (F 25) (one source) |
+| Oinanthe | Ancient Greek | Oinanthe | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Salamis (F 65) (one source) |
+| Myrtia | Ancient Greek | Myrtia | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Messenia (F 52) (one source) |
+| Lykophrone | Ancient Greek | Lykophrone | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Miletus, a mother (F 14; the thesis spells Lukophrone) (one source) |
+| Demokrita | Ancient Greek | Demokrita | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Korinth (F 10) (one source) |
+| Philiste | Ancient Greek | Philiste | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Elis (F 37) (one source) |
+| Theoxene | Ancient Greek | Theoxene | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a slave nurse (F 167) (one source) |
+| Chrysallis | Ancient Greek | Chrysallis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Plataea (F 58) (one source) |
+| Kosmia | Ancient Greek | Kosmia | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Kelainai (F 42) (one source) |
+| Timagora | Ancient Greek | Timagora | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a daughter, on her stele (one source) |
+| Theodote | Ancient Greek | Theodote | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a daughter, on her stele (one source) |
+| Korallion | Ancient Greek | Korallion | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a wife (one source) |
+| Phanion | Ancient Greek | Phanion | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Corinth (one source) |
+| Protonoe | Ancient Greek | Protonoe | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Lesbos, on a family stele (F 112) (one source) |
+| Nikippe | Ancient Greek | Nikippe | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: named worthy, beside Malthake (F 134) (one source) |
+| Archo | Ancient Greek | Archo | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Hephaistia, on a lekythos (F 156) (one source) |
+| Eutychis | Ancient Greek | Eutychis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: on two stelai (F 86, F 164) (one source) |
+| Agatheia | Ancient Greek | Agatheia | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Kalamyde (F 41) (one source) |
+| Protho | Ancient Greek | Protho | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Torone (F 71) (one source) |
+| Soteris | Ancient Greek | Soteris | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: worthy and just (F 89) (one source) |
+| Pyraichme | Ancient Greek | Pyraichme | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a worthy nurse (F 91) (one source) |
+| Synete | Ancient Greek | Synete | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: a worthy nurse (F 92) (one source) |
+| Rode | Ancient Greek | Rode | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: of Gerenaios, on a family stele (F 98) (one source) |
+| Magadis | Ancient Greek | Magadis | woman | Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018: the mother of Malthake (F 133) (one source) |
+| Chreste | Ancient Greek | Chreste | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Epiktesis | Ancient Greek | Epiktesis | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Eumelia | Ancient Greek | Eumelia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Eupraxia | Ancient Greek | Eupraxia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Eutychia | Ancient Greek | Eutychia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Herais | Ancient Greek | Herais | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Leontia | Ancient Greek | Leontia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Lysandra | Ancient Greek | Lysandra | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Menodora | Ancient Greek | Menodora | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Metrodora | Ancient Greek | Metrodora | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Nymphodora | Ancient Greek | Nymphodora | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Pherenike | Ancient Greek | Pherenike | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Polynike | Ancient Greek | Polynike | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Theokleia | Ancient Greek | Theokleia | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Timo | Ancient Greek | Timo | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Timothea | Ancient Greek | Timothea | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Trophime | Ancient Greek | Trophime | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Xeno | Ancient Greek | Xeno | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
+| Zenais | Ancient Greek | Zenais | woman | Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (one source; a general names dictionary, not LGPN; the age not given, some may be Hellenistic or Roman) |
 
-Reached: 82 + 34 = 116 of 328. NOT WHOLE, short by 212: the stop is the sources reached in this sitting, not the names (LGPN holds thousands of ordinary women's names); a sitting with LGPN or a clean text of Bechtel would carry it on.
+Reached: 82 + 93 = 175 of 328. NOT WHOLE, PAUSED at 175, short by 153: the names are not short (LGPN holds thousands of ordinary women's names; LGPN I alone counts 2,621 female names and LGPN IV 1,793, by its own statistics pages, opened). The pause is the sources reached in this sitting: the LGPN search site did not answer, its statistics pages link their name lists to files not on the web, Bechtel's scan reads as garbage, and the Spanish Greek-names resource timed out. A sitting with LGPN Online or a clean Bechtel carries it on.
 
-Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, Archippe, Eirene, Glykera, Lysistrate, Zosime, Demo, Melitta, Mika, Nikarete, Lysimache, Aristokleia, Phanostrate (already in the list, in that or another spelling); Melissa (a second spelling of Melitta); Kleopatra, Artemisia (in a reader's ear one famous queen's own); Euphrosyne (one of the Graces); Isias (from a foreign goddess, Isis, and of a later age).
+Held out (women): Myrrine, Kallisto, Phile, Eukoline, Kallistrate, Archestrate, Archippe, Eirene, Glykera, Lysistrate, Zosime, Demo, Melitta, Mika, Nikarete, Lysimache, Aristokleia, Phanostrate (already in the list, in that or another spelling); Melissa (a second spelling of Melitta); Kleopatra, Artemisia (in a reader's ear one famous queen's own); Euphrosyne (one of the Graces); Isias (from a foreign goddess, Isis, and of a later age). From Sawtell 2018: Erato (a Muse); Aspasia (one famous woman's own); Malicha, Mania, Ada, Syra, Thraitta, Konna, Siga (another people's names, or an ethnic word for a slave); Hieroklea (Hierokleia taken); Plangon, Herpyllis, Nikarete, Eirene, Theano, Hegeso (already in the list); Doris, Thettale, Persis, Sikelia (a nymph's name, or an ethnic word); Melita, Melitha (spellings of Melitta); Kallimache, Euphraxis (restored by the editor, not read whole); Karion, Hiero, Biounis (the sex not clear). From Behind the Name: names of myth, of goddesses or of one famous woman (Arsinoe, Berenike, Laodike, Olympias, Hypatia, Sappho, Lais, Thais, Xanthippe, Zenobia, Rhoxane, Rhodopis, Korinna, Glaphyra, Ptolemais, Nike, Tyche, Phoibe, Galene, Soteria, Elpis, Antigone, Kassandra, Nymphe); New Testament women (Euodia, Syntyche, Tryphaina, Tryphosa, Eunike) and Christian-age names (Agape, Aikaterine, Anastasia, Athanasia, Eudokia, Eulalia, Euphemia, Pelagia, Photine, Kyrilla, Dorothea, Euphrasia); names from foreign gods or of Anatolian stock (Isidora, Ammia); second spellings (Theophila, Rhode, Phile, Melissa). The Sawtell women are non-citizens of Athens, most of them Greek women of other cities, some slaves; their Greek names are ordinary women's names.
 
 ## Sources opened
 
+- Carrie Sawtell, Non-Citizen Commemoration in Fifth and Fourth Century BC Attica, PhD thesis, University of Sheffield, 2018 (read: its catalogue of funerary monuments).
+- LGPN, "LGPN I: Some Statistics" and "LGPN IV: Some statistics" (opened; counts only).
+- Behind the Name (Mike Campbell, ed.), names dictionary, "Ancient Greek" feminine names, accessed 2026 (read).
 - Pavlos, "The most popular names in classical Attica (girls)", Behind the Name forum, 2001 (read; stated to follow LGPN).
 - Friedrich Bechtel, Die attischen Frauennamen nach ihrem Systeme dargestellt, 1902 (scan opened; unusable text).
 - British Museum catalogue of Attic funerary stelai (search result listing stelai of Timarete, Choirine, Hierokleia, Klearete, Demetria, Kleo).

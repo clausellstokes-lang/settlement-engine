@@ -9,6 +9,7 @@
 | SLAVIC_NICKNAMES | 22 | 88 | 44 | not whole, paused for the place halves |
 | settlementPrefixes (place first halves) | 30 | 120 | 41 | not whole, short by 79 |
 | settlementSuffixes (place second halves) | 30 | 120 | 46 | not whole, short by 74 |
+| femaleNames (women's names) | 89 | 356 | 116 | not whole, short by 240 |
 
 The chair changed the order mid-sitting (place halves first), so the four short name pools are paused, not exhausted; none is filled. For the nickname and founder pools the next sitting has the material in hand: Wickenden's Zoological Bynames in Medieval Russia and Russian Ornithological Bynames (both opened this session) list well over sixty dated period bynames of the nickname kind (Galkin, Grachev, Voronin, Skvortsov, Chizhov, Barsukov, Okunev and more) not yet entered here; they alone would carry SLAVIC_NICKNAMES to 88.
 
@@ -166,7 +167,45 @@ First halves reached: 30 + 11 = 41 of 120.
 
 Second halves reached: 30 + 16 = 46 of 120 (counting today's 30 entries as listed, repeats included).
 
-Stopped at 41 first halves and 46 second halves: these are all the elements in the one period city list (Goldschmidt 1996) that are borne by two distinct towns and do not repeat today's halves. Searches this sitting for a second study (Smilauer, Prirucka slovanske toponomastiky, 1970; Pospelov, Geograficheskie nazvaniya mira, 2001; South Slavic toponymy handbooks) found the titles only, never the element lists, so no half rests on them. Rospond's Slownik etymologiczny miast i gmin PRL (1984) is Polish, West Slavic, and the pool file keeps the West Slavs out of this row; the chair may rule whether the namingData list (which already mixes East and South Slavic halves) takes West Slavic elements. No women's lists fall to this seat: none of its pools is a woman's. A second study (Vasmer's Etymological Dictionary of the Russian Language, or a regional toponymic dictionary) was not reached before the deadline. Held out: Kholmo, Pusto, Bogo, Ugle (one town each in the list); gory, luki, most, volochek (one town each); grad (already today's, and the South Slavs' form); "pole" is entered although "pol" stands today, since pole (field) is a different word from the Greek-derived "pol".
+Stopped at 41 first halves and 46 second halves: these are all the elements in the one period city list (Goldschmidt 1996) that are borne by two distinct towns and do not repeat today's halves. Searches this sitting for a second study (Smilauer, Prirucka slovanske toponomastiky, 1970; Pospelov, Geograficheskie nazvaniya mira, 2001; South Slavic toponymy handbooks) found the titles only, never the element lists, so no half rests on them. Rospond's Slownik etymologiczny miast i gmin PRL (1984) is Polish, West Slavic, and the pool file keeps the West Slavs out of this row; the chair may rule whether the namingData list (which already mixes East and South Slavic halves) takes West Slavic elements. The women's list follows below. A second study (Vasmer's Etymological Dictionary of the Russian Language, or a regional toponymic dictionary) was not reached before the deadline. Held out: Kholmo, Pusto, Bogo, Ugle (one town each in the list); gory, luki, most, volochek (one town each); grad (already today's, and the South Slavs' form); "pole" is entered although "pol" stands today, since pole (field) is a different word from the Greek-derived "pol".
+
+## Women's names (namingData slavic femaleNames)
+
+Today (89): Anastasia, Ekaterina, Irina, Natasha, Olga, Svetlana, Tatiana, Yelena, Galina, Ludmila, Marina, Vera, Zoya, Daria, Alyona, Angela, Anna, Bozhena, Darya, Emilia, Eva, Inna, Jana, Karolina, Kateryna, Kseniya, Larisa, Lesya, Liliya, Luba, Lyudmyla, Marta, Nataliya, Oksana, Olena, Olia, Polina, Raisa, Sofia, Sonya, Tanya, Uljana, Valentina, Varvara, Viktoriya, Vira, Yaroslava, Zhanna, Zina, Zorya, Agata, Bojana, Cveta, Dragana, Elica, Filomena, Gordana, Hristina, Iskra, Jagoda, Klara, Ljubica, Milena, Natasa, Olivera, Predojka, Radmila, Slavica, Tijana, Vesna, Zorica, Aneta, Biljana, Danica, Dubravka, Gordanka, Ivana, Jelena, Koviljka, Lidija, Mirjana, Nikoleta, Olivija, Petra, Rumena, Snezana, Teodora, Veronika, Zorana
+
+All new names are East Slavic (Rus'), each a woman's name as a woman's, attested in a dated Rus' record; none repeats the list above or the pool file's EAST_WOMEN. Spelling: plain transliteration, "-ia" for the ending (the pool file's convention).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Marfa | Russian (Christian) | Marfa | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1618); Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) |
+| Ogrofena | Russian (Christian, vernacular form) | Ogrofena | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1623) (one source) |
+| Makrina | Russian (Christian) | Makrina | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1570) (one source) |
+| Avdotia | Russian (Christian, vernacular form of Evdokia) | Avdotia | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1612) (one source) |
+| Nastasia | Russian (Christian, vernacular form) | Nastasia | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1623-4) (one source) |
+| Neonila | Russian (Christian) | Neonila | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1608) (one source) |
+| Matrena | Russian (Christian) | Matrena | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1618) (one source) |
+| Minodora | Russian (Christian) | Minodora | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1618) (one source) |
+| Evdoksia | Russian (Christian) | Evdoksia | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1617) (one source) |
+| Orina | Russian (Christian, vernacular form of Irina) | Orina | woman | Wickenden, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia (1566) (one source) |
+| Dominika | Old Russian (Christian) | Dominika | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Domna | Old Russian (Christian) | Domna | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (14th c.) (one source) |
+| Elizaveta | Old Russian (Christian) | Elizaveta | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Fekla | Old Russian (Christian) | Fekla | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Fetinia | Old Russian (Christian) | Fetinia | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (14th c.) (one source) |
+| Kharitania | Old Russian (Christian) | Kharitania | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Maremiana | Old Russian (Christian) | Maremiana | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Miropia | Old Russian (Christian) | Miropia | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Iarina | Old Russian (native) | Iarina | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (one source) |
+| Milka | Old Russian (native) | Milka | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
+| Nezhka | Old Russian (native) | Nezhka | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c.) (one source) |
+| Peredeslava | Old Russian (native, dithematic) | Peredeslava | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (14th c.); search summary of the same survey (one source) |
+| Nedelka | Old Russian (native) | Nedelka | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th and 13th c., in the text) (one source) |
+| Dedenia | Old Russian (native) | Dedenia | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
+| Kosenila | Old Russian (native) | Kosenila | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
+| Negoshka | Old Russian (native) | Negoshka | woman | Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997 (12th c., Staraia Russa) (one source) |
+| Zvenislava | Old Russian (native, dithematic) | Zvenislava | woman | Behind the Name, Medieval Russian submitted names (shown in search) (one source) |
+
+Reached 89 + 27 = 116 of 356. Stopped at the deadline: the two record studies opened were exhausted of names that do not repeat the list or the pool. Tupikov (1903) records only about 50 women's names in all, by a search summary, so the Rus' record is thin; the South Slavic and (if the chair admits them) West Slavic records were not reached. Held out: Akilina, Fevroniia, Fedosia, Iuliania, Irinia, Alena, Olena, Katerina (spellings of names already listed); Gostiata (Gostyata stands in the pool); Antonidka, Fedorka, Tanka, Irinka, Orenka, Katerinka, Chiudka, Deretka (diminutives; base forms not attested in the sources opened); Bezubaia ("toothless", a byname); every "wife of" form (Ivaniaia and the like).
 
 ## Sources opened
 
@@ -177,7 +216,9 @@ Stopped at 41 first halves and 46 second halves: these are all the elements in t
 - Paul Wickenden of Thanet, Zoological Bynames in Medieval Russia, undated (cites the 2000 Dictionary).
 - Paul Wickenden of Thanet, Russian Ornithological Bynames, undated.
 - Paul Goldschmidt (the same author), Dictionary of Period Russian Names: List of Cities, 1996.
-- Search results only (not opened): Volokolamsk encyclopaedia entry (1135, Volok na Lame); Kozhevnikov surname encyclopaedia entry; Pustozersk encyclopaedia entry; Kholmogory, Arkhangelsk Oblast entries (1335 charter form); Culture Trip, Russian last names and their meanings (page itself returned an error).
+- Paul Wickenden of Thanet, A Chicken Is Not A Bird: Feminine Personal Names in Medieval Russia, undated.
+- Masha Gedilaghine Holl, Russian Personal Names: Name Frequency in the Novgorod Birch-Bark Letters: Women's Names, 1997.
+- Search results only (not opened): Behind the Name, Medieval Russian submitted names (Zvenislava); Volokolamsk encyclopaedia entry (1135, Volok na Lame); Kozhevnikov surname encyclopaedia entry; Pustozersk encyclopaedia entry; Kholmogory, Arkhangelsk Oblast entries (1335 charter form); Culture Trip, Russian last names and their meanings (page itself returned an error).
 
 ## Held out
 

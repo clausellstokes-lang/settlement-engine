@@ -10,6 +10,8 @@ Research seat, 2026-12-21. Every new name below is a German surname of the pool'
 | settlementPrefixes (first halves) | 30 | 120 | 120 | yes |
 | settlementSuffixes (second halves) | 30 | 120 | 120 | yes |
 | femaleNames (women's names) | 103 | 412 | 412 | yes |
+| surnames (family names) | 96 | 384 | 384 | yes |
+| maleNames (men's names) | 118 | 472 | 472 | yes |
 
 Source shorthand in the tables: Heintze 1903, Moser 2023, Naumann 1994 (via Wikipedia de), Kunze 2000 (via Wikipedia de), Hornung 1989 (via Wien Geschichte Wiki); full titles under "Sources opened".
 
@@ -798,8 +800,686 @@ New (309):
 - Forms that are place names in Socin (Pruntrut, Burnentrud, Stuttgart, Weingart, Boumgart) and abstract nouns in -heit: held out.
 - Several hundred further headwords marked fem. by Foerstemann (for example Gelthilt, Goninhilt, Hlnalldrud): the scan garbled them, so the true spelling could not be read.
 
+## Family names
+
+Key `germanic`, surnames in src/data/namingData.js. Today 96, target 384. Reached 384: whole.
+
+Today (96): Mueller, Schmidt, Bauer, Wagner, Fischer, Weber, Meyer, Schneider, Richter, Koch, Becker, Schulz, Hoffmann, Schaefer, Klein, Wolf, Schroeder, Neumann, Braun, Werner, Zimmermann, Krause, Hartmann, Lange, Schwarz, Walter, Schmitt, Krueger, Lehmann, Koehler, Maier, Huber, Herrmann, Kaiser, Fuchs, Vogel, Jung, Schubert, Wirth, Ritter, Gruber, Keller, Berger, Steiner, Moser, Friedmann, Brauer, Pfeiffer, Schenk, Forster, Gaertner, Naumann, Dietrich, Wenzel, Goldstein, Eisenberg, Rosenfeld, Fischbach, Steinberg, Waldmann, Brandt, Engel, Frank, Graf, Haas, Ihle, Jaeger, Kern, Lenz, Mayer, Noll, Pfaff, Roth, Stahl, Theis, Uhl, Vogt, Weis, Zimmerer, Adler, Baum, Biber, Fink, Gross, Held, Kauf, Licht, Meister, Neu, Ott, Prinz, Reich, Sauer, Treue, Voll, Weise
+
+Every new name is a family name Heintze (1903) cites as one in his name dictionary (a headword of the family-name stratum, cited again in his text as a living family name), and none is in the culture's surname list or in any pool above (the pools as they stand today and as extended in this file). Names also found in Vilmar 1898, Steub 1870, Reichert 1908 or Kleemann 1891 name those sources; the rest stand on Heintze alone. Kohlheim (Duden Familiennamen, 2005) and Bahlow (Deutsches Namenlexikon, 1967) were not reachable in the time and were not opened; no name stands on them. Kinds are mixed (trade, dwelling, nickname, origin, sentence names), as the order asked.
+
+New (288):
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Stein | German | Stein | surname | Heintze 1903; Vilmar 1898; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Hammer | German | Hammer | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Bach | German | Bach | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Brand | German | Brand | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Nagel | German | Nagel | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Schuh | German | Schuh | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Bruch | German | Bruch | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Buerger | German | Buerger | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Burg | German | Burg | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Holz | German | Holz | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Korn | German | Korn | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Maus | German | Maus | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Pfennig | German | Pfennig | surname | Heintze 1903; Vilmar 1898; Steub 1870; Kleemann 1891 |
+| Pflug | German | Pflug | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Renner | German | Renner | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Schild | German | Schild | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Traeger | German | Traeger | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Wein | German | Wein | surname | Heintze 1903; Steub 1870; Reichert 1908; Kleemann 1891 |
+| Beck | German | Beck | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Berg | German | Berg | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Harnisch | German | Harnisch | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Lindner | German | Lindner | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Birnbaum | German | Birnbaum | surname | Heintze 1903; Vilmar 1898; Kleemann 1891 |
+| Koerner | German | Koerner | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Kranz | German | Kranz | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Reiter | German | Reiter | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Armbrust | German | Armbrust | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Bogen | German | Bogen | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Brueck | German | Brueck | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Kerner | German | Kerner | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Kessel | German | Kessel | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Scheide | German | Scheide | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Schlaechter | German | Schlaechter | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Schlegel | German | Schlegel | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Stadler | German | Stadler | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Stammler | German | Stammler | surname | Heintze 1903; Steub 1870; Kleemann 1891 |
+| Tischer | German | Tischer | surname | Heintze 1903; Reichert 1908; Kleemann 1891 |
+| Deichmann | German | Deichmann | surname | Heintze 1903; Kleemann 1891 |
+| Eisenhut | German | Eisenhut | surname | Heintze 1903; Kleemann 1891 |
+| Bayer | German | Bayer | surname | Heintze 1903; Steub 1870 |
+| Bergmann | German | Bergmann | surname | Heintze 1903; Kleemann 1891 |
+| Brachvogel | German | Brachvogel | surname | Heintze 1903; Kleemann 1891 |
+| Bucher | German | Bucher | surname | Heintze 1903; Steub 1870 |
+| Buergermeister | German | Buergermeister | surname | Heintze 1903; Kleemann 1891 |
+| Gausepohl | German | Gausepohl | surname | Heintze 1903; Kleemann 1891 |
+| Huebel | German | Huebel | surname | Heintze 1903; Kleemann 1891 |
+| Kiesewetter | German | Kiesewetter | surname | Heintze 1903; Kleemann 1891 |
+| Knieriem | German | Knieriem | surname | Heintze 1903; Kleemann 1891 |
+| Neubauer | German | Neubauer | surname | Heintze 1903; Kleemann 1891 |
+| Rauchhaupt | German | Rauchhaupt | surname | Heintze 1903; Kleemann 1891 |
+| Rosenbaum | German | Rosenbaum | surname | Heintze 1903; Kleemann 1891 |
+| Rothmaler | German | Rothmaler | surname | Heintze 1903; Kleemann 1891 |
+| Scheffler | German | Scheffler | surname | Heintze 1903; Kleemann 1891 |
+| Zoller | German | Zoller | surname | Heintze 1903; Kleemann 1891 |
+| Bauermeister | German | Bauermeister | surname | Heintze 1903; Kleemann 1891 |
+| Boeckler | German | Boeckler | surname | Heintze 1903; Kleemann 1891 |
+| Boehme | German | Boehme | surname | Heintze 1903; Kleemann 1891 |
+| Brach | German | Brach | surname | Heintze 1903; Kleemann 1891 |
+| Braunbehrens | German | Braunbehrens | surname | Heintze 1903; Kleemann 1891 |
+| Brueckmann | German | Brueckmann | surname | Heintze 1903; Kleemann 1891 |
+| Busenbaum | German | Busenbaum | surname | Heintze 1903; Steub 1870 |
+| Butterweck | German | Butterweck | surname | Heintze 1903; Steub 1870 |
+| Danhauer | German | Danhauer | surname | Heintze 1903; Kleemann 1891 |
+| Faehnrich | German | Faehnrich | surname | Heintze 1903; Kleemann 1891 |
+| Ferg | German | Ferg | surname | Heintze 1903; Steub 1870 |
+| Fernkorn | German | Fernkorn | surname | Heintze 1903; Steub 1870 |
+| Firnhaber | German | Firnhaber | surname | Heintze 1903; Steub 1870 |
+| Gebauer | German | Gebauer | surname | Heintze 1903; Reichert 1908 |
+| Gries | German | Gries | surname | Heintze 1903; Steub 1870 |
+| Gruetzner | German | Gruetzner | surname | Heintze 1903; Kleemann 1891 |
+| Habicht | German | Habicht | surname | Heintze 1903; Kleemann 1891 |
+| Hake | German | Hake | surname | Heintze 1903; Kleemann 1891 |
+| Hallbauer | German | Hallbauer | surname | Heintze 1903; Kleemann 1891 |
+| Hauber | German | Hauber | surname | Heintze 1903; Steub 1870 |
+| Hausmann | German | Hausmann | surname | Heintze 1903; Kleemann 1891 |
+| Hebenstreit | German | Hebenstreit | surname | Heintze 1903; Steub 1870 |
+| Hobein | German | Hobein | surname | Heintze 1903; Kleemann 1891 |
+| Hoepfner | German | Hoepfner | surname | Heintze 1903; Kleemann 1891 |
+| Hofmeister | German | Hofmeister | surname | Heintze 1903; Kleemann 1891 |
+| Holste | German | Holste | surname | Heintze 1903; Steub 1870 |
+| Kieser | German | Kieser | surname | Heintze 1903; Kleemann 1891 |
+| Kleinknecht | German | Kleinknecht | surname | Heintze 1903; Kleemann 1891 |
+| Klingspor | German | Klingspor | surname | Heintze 1903; Kleemann 1891 |
+| Klocke | German | Klocke | surname | Heintze 1903; Kleemann 1891 |
+| Knappe | German | Knappe | surname | Heintze 1903; Reichert 1908 |
+| Koether | German | Koether | surname | Heintze 1903; Kleemann 1891 |
+| Kuechenmeister | German | Kuechenmeister | surname | Heintze 1903; Kleemann 1891 |
+| Kuhle | German | Kuhle | surname | Heintze 1903; Kleemann 1891 |
+| Langner | German | Langner | surname | Heintze 1903; Kleemann 1891 |
+| Leberecht | German | Leberecht | surname | Heintze 1903; Kleemann 1891 |
+| Lernbecher | German | Lernbecher | surname | Heintze 1903; Steub 1870 |
+| Liebeneiner | German | Liebeneiner | surname | Heintze 1903; Kleemann 1891 |
+| Liesegang | German | Liesegang | surname | Heintze 1903; Kleemann 1891 |
+| Lilie | German | Lilie | surname | Heintze 1903; Kleemann 1891 |
+| Mahnkopf | German | Mahnkopf | surname | Heintze 1903; Kleemann 1891 |
+| Meixner | German | Meixner | surname | Heintze 1903; Steub 1870 |
+| Moldenhauer | German | Moldenhauer | surname | Heintze 1903; Kleemann 1891 |
+| Oehlschlaeger | German | Oehlschlaeger | surname | Heintze 1903; Kleemann 1891 |
+| Ohnesorge | German | Ohnesorge | surname | Heintze 1903; Kleemann 1891 |
+| Pfuhl | German | Pfuhl | surname | Heintze 1903; Kleemann 1891 |
+| Preister | German | Preister | surname | Heintze 1903; Kleemann 1891 |
+| Puchner | German | Puchner | surname | Heintze 1903; Kleemann 1891 |
+| Reuter | German | Reuter | surname | Heintze 1903; Kleemann 1891 |
+| Rothe | German | Rothe | surname | Heintze 1903; Kleemann 1891 |
+| Sandfuchs | German | Sandfuchs | surname | Heintze 1903; Kleemann 1891 |
+| Sanftleben | German | Sanftleben | surname | Heintze 1903; Kleemann 1891 |
+| Schellhorn | German | Schellhorn | surname | Heintze 1903; Steub 1870 |
+| Schellkopf | German | Schellkopf | surname | Heintze 1903; Steub 1870 |
+| Schiele | German | Schiele | surname | Heintze 1903; Kleemann 1891 |
+| Schneidewind | German | Schneidewind | surname | Heintze 1903; Kleemann 1891 |
+| Schnuphase | German | Schnuphase | surname | Heintze 1903; Kleemann 1891 |
+| Schuhmann | German | Schuhmann | surname | Heintze 1903; Kleemann 1891 |
+| Sommerlatte | German | Sommerlatte | surname | Heintze 1903; Kleemann 1891 |
+| Splittgerber | German | Splittgerber | surname | Heintze 1903; Kleemann 1891 |
+| Tauscher | German | Tauscher | surname | Heintze 1903; Kleemann 1891 |
+| Thuermer | German | Thuermer | surname | Heintze 1903; Kleemann 1891 |
+| Trompeter | German | Trompeter | surname | Heintze 1903; Steub 1870 |
+| Wadsack | German | Wadsack | surname | Heintze 1903; Kleemann 1891 |
+| Wagenknecht | German | Wagenknecht | surname | Heintze 1903; Kleemann 1891 |
+| Wedel | German | Wedel | surname | Heintze 1903; Reichert 1908 |
+| Weiler | German | Weiler | surname | Heintze 1903; Steub 1870 |
+| Winkler | German | Winkler | surname | Heintze 1903; Kleemann 1891 |
+| Zander | German | Zander | surname | Heintze 1903; Kleemann 1891 |
+| Streckfuss | German | Streckfuss | surname | Heintze 1903 (one source) |
+| Wiener | German | Wiener | surname | Heintze 1903 (one source) |
+| Ammann | German | Ammann | surname | Heintze 1903 (one source) |
+| Amthor | German | Amthor | surname | Heintze 1903 (one source) |
+| Baerenfaenger | German | Baerenfaenger | surname | Heintze 1903 (one source) |
+| Beinhauer | German | Beinhauer | surname | Heintze 1903 (one source) |
+| Bleudorn | German | Bleudorn | surname | Heintze 1903 (one source) |
+| Blumenschein | German | Blumenschein | surname | Heintze 1903 (one source) |
+| Bowenschulte | German | Bowenschulte | surname | Heintze 1903 (one source) |
+| Busboom | German | Busboom | surname | Heintze 1903 (one source) |
+| Felgenhauer | German | Felgenhauer | surname | Heintze 1903 (one source) |
+| Fetthake | German | Fetthake | surname | Heintze 1903 (one source) |
+| Fleuchaus | German | Fleuchaus | surname | Heintze 1903 (one source) |
+| Flurschuetz | German | Flurschuetz | surname | Heintze 1903 (one source) |
+| Fuerchtegott | German | Fuerchtegott | surname | Heintze 1903 (one source) |
+| Geelhaar | German | Geelhaar | surname | Heintze 1903 (one source) |
+| Gensfleisch | German | Gensfleisch | surname | Heintze 1903 (one source) |
+| Harnischfeger | German | Harnischfeger | surname | Heintze 1903 (one source) |
+| Hassdenpflug | German | Hassdenpflug | surname | Heintze 1903 (one source) |
+| Haube | German | Haube | surname | Heintze 1903 (one source) |
+| Hauenschild | German | Hauenschild | surname | Heintze 1903 (one source) |
+| Heinevetter | German | Heinevetter | surname | Heintze 1903 (one source) |
+| Heubaum | German | Heubaum | surname | Heintze 1903 (one source) |
+| Holtfreter | German | Holtfreter | surname | Heintze 1903 (one source) |
+| Huhn | German | Huhn | surname | Heintze 1903 (one source) |
+| Kaulfuss | German | Kaulfuss | surname | Heintze 1903 (one source) |
+| Leichtfuss | German | Leichtfuss | surname | Heintze 1903 (one source) |
+| Leiendecker | German | Leiendecker | surname | Heintze 1903 (one source) |
+| Nottebohm | German | Nottebohm | surname | Heintze 1903 (one source) |
+| Pfeilsticker | German | Pfeilsticker | surname | Heintze 1903 (one source) |
+| Platzfuss | German | Platzfuss | surname | Heintze 1903 (one source) |
+| Plumbohm | German | Plumbohm | surname | Heintze 1903 (one source) |
+| Rothschuh | German | Rothschuh | surname | Heintze 1903 (one source) |
+| Schipper | German | Schipper | surname | Heintze 1903 (one source) |
+| Schlegelmilch | German | Schlegelmilch | surname | Heintze 1903 (one source) |
+| Sedelmayer | German | Sedelmayer | surname | Heintze 1903 (one source) |
+| Stocker | German | Stocker | surname | Heintze 1903 (one source) |
+| Stolterfoth | German | Stolterfoth | surname | Heintze 1903 (one source) |
+| Taeglichsbeck | German | Taeglichsbeck | surname | Heintze 1903 (one source) |
+| Tellkampf | German | Tellkampf | surname | Heintze 1903 (one source) |
+| Tornedden | German | Tornedden | surname | Heintze 1903 (one source) |
+| Tremoehlen | German | Tremoehlen | surname | Heintze 1903 (one source) |
+| Utermoehlen | German | Utermoehlen | surname | Heintze 1903 (one source) |
+| Vasbender | German | Vasbender | surname | Heintze 1903 (one source) |
+| Weissermel | German | Weissermel | surname | Heintze 1903 (one source) |
+| Weisspfennig | German | Weisspfennig | surname | Heintze 1903 (one source) |
+| Wittkugel | German | Wittkugel | surname | Heintze 1903 (one source) |
+| Achternbosch | German | Achternbosch | surname | Heintze 1903 (one source) |
+| Allgaeuer | German | Allgaeuer | surname | Heintze 1903 (one source) |
+| Ameis | German | Ameis | surname | Heintze 1903 (one source) |
+| Anhuth | German | Anhuth | surname | Heintze 1903 (one source) |
+| Antenbrink | German | Antenbrink | surname | Heintze 1903 (one source) |
+| Auffenberg | German | Auffenberg | surname | Heintze 1903 (one source) |
+| Austermuehle | German | Austermuehle | surname | Heintze 1903 (one source) |
+| Averdieck | German | Averdieck | surname | Heintze 1903 (one source) |
+| Backfisch | German | Backfisch | surname | Heintze 1903 (one source) |
+| Backmeister | German | Backmeister | surname | Heintze 1903 (one source) |
+| Badstueber | German | Badstueber | surname | Heintze 1903 (one source) |
+| Baeumer | German | Baeumer | surname | Heintze 1903 (one source) |
+| Bardenheuer | German | Bardenheuer | surname | Heintze 1903 (one source) |
+| Barfuss | German | Barfuss | surname | Heintze 1903 (one source) |
+| Baurenfeind | German | Baurenfeind | surname | Heintze 1903 (one source) |
+| Beckenhube | German | Beckenhube | surname | Heintze 1903 (one source) |
+| Beerboom | German | Beerboom | surname | Heintze 1903 (one source) |
+| Bergamenter | German | Bergamenter | surname | Heintze 1903 (one source) |
+| Birkner | German | Birkner | surname | Heintze 1903 (one source) |
+| Bittenbinder | German | Bittenbinder | surname | Heintze 1903 (one source) |
+| Bleibtreu | German | Bleibtreu | surname | Heintze 1903 (one source) |
+| Bluehdorn | German | Bluehdorn | surname | Heintze 1903 (one source) |
+| Boeter | German | Boeter | surname | Heintze 1903 (one source) |
+| Bomheuer | German | Bomheuer | surname | Heintze 1903 (one source) |
+| Bovenkerk | German | Bovenkerk | surname | Heintze 1903 (one source) |
+| Bratengeiger | German | Bratengeiger | surname | Heintze 1903 (one source) |
+| Braunabend | German | Braunabend | surname | Heintze 1903 (one source) |
+| Brausewetter | German | Brausewetter | surname | Heintze 1903 (one source) |
+| Brunabend | German | Brunabend | surname | Heintze 1903 (one source) |
+| Brunn | German | Brunn | surname | Heintze 1903 (one source) |
+| Buchfeller | German | Buchfeller | surname | Heintze 1903 (one source) |
+| Buedenbaender | German | Buedenbaender | surname | Heintze 1903 (one source) |
+| Bungener | German | Bungener | surname | Heintze 1903 (one source) |
+| Bussin | German | Bussin | surname | Heintze 1903 (one source) |
+| Butendieck | German | Butendieck | surname | Heintze 1903 (one source) |
+| Capelle | German | Capelle | surname | Heintze 1903 (one source) |
+| Cattepoel | German | Cattepoel | surname | Heintze 1903 (one source) |
+| Diekgraeber | German | Diekgraeber | surname | Heintze 1903 (one source) |
+| Dillschneider | German | Dillschneider | surname | Heintze 1903 (one source) |
+| Eichholtz | German | Eichholtz | surname | Heintze 1903 (one source) |
+| Eichmann | German | Eichmann | surname | Heintze 1903 (one source) |
+| Einsiedel | German | Einsiedel | surname | Heintze 1903 (one source) |
+| Eisenmenger | German | Eisenmenger | surname | Heintze 1903 (one source) |
+| Euler | German | Euler | surname | Heintze 1903 (one source) |
+| Fahland | German | Fahland | surname | Heintze 1903 (one source) |
+| Fasslabend | German | Fasslabend | surname | Heintze 1903 (one source) |
+| Feierabend | German | Feierabend | surname | Heintze 1903 (one source) |
+| Fesenbeck | German | Fesenbeck | surname | Heintze 1903 (one source) |
+| Feuerrohr | German | Feuerrohr | surname | Heintze 1903 (one source) |
+| Findekeller | German | Findekeller | surname | Heintze 1903 (one source) |
+| Fliess | German | Fliess | surname | Heintze 1903 (one source) |
+| Freischmidt | German | Freischmidt | surname | Heintze 1903 (one source) |
+| Frischmuth | German | Frischmuth | surname | Heintze 1903 (one source) |
+| Fruechtenicht | German | Fruechtenicht | surname | Heintze 1903 (one source) |
+| Fruehbuss | German | Fruehbuss | surname | Heintze 1903 (one source) |
+| Fuerbringer | German | Fuerbringer | surname | Heintze 1903 (one source) |
+| Gambsjaeger | German | Gambsjaeger | surname | Heintze 1903 (one source) |
+| Gantenbrink | German | Gantenbrink | surname | Heintze 1903 (one source) |
+| Geldmacher | German | Geldmacher | surname | Heintze 1903 (one source) |
+| Gogrewe | German | Gogrewe | surname | Heintze 1903 (one source) |
+| Goldfinger | German | Goldfinger | surname | Heintze 1903 (one source) |
+| Gossenbrod | German | Gossenbrod | surname | Heintze 1903 (one source) |
+| Gottgetreu | German | Gottgetreu | surname | Heintze 1903 (one source) |
+| Greifzu | German | Greifzu | surname | Heintze 1903 (one source) |
+| Grieshaar | German | Grieshaar | surname | Heintze 1903 (one source) |
+| Grotefend | German | Grotefend | surname | Heintze 1903 (one source) |
+| Gugelfuss | German | Gugelfuss | surname | Heintze 1903 (one source) |
+| Haberecht | German | Haberecht | surname | Heintze 1903 (one source) |
+| Hachmeister | German | Hachmeister | surname | Heintze 1903 (one source) |
+| Hagemeister | German | Hagemeister | surname | Heintze 1903 (one source) |
+| Handschuh | German | Handschuh | surname | Heintze 1903 (one source) |
+| Haubenschmidt | German | Haubenschmidt | surname | Heintze 1903 (one source) |
+| Hebetanz | German | Hebetanz | surname | Heintze 1903 (one source) |
+| Hitzig | German | Hitzig | surname | Heintze 1903 (one source) |
+| Hoenerkopf | German | Hoenerkopf | surname | Heintze 1903 (one source) |
+| Hogenkamp | German | Hogenkamp | surname | Heintze 1903 (one source) |
+| Hollenweger | German | Hollenweger | surname | Heintze 1903 (one source) |
+| Holzsadel | German | Holzsadel | surname | Heintze 1903 (one source) |
+| Hudtwalcker | German | Hudtwalcker | surname | Heintze 1903 (one source) |
+| Ilgner | German | Ilgner | surname | Heintze 1903 (one source) |
+| Isenschmid | German | Isenschmid | surname | Heintze 1903 (one source) |
+| Kabelmacher | German | Kabelmacher | surname | Heintze 1903 (one source) |
+| Kaercher | German | Kaercher | surname | Heintze 1903 (one source) |
+| Kaltschmidt | German | Kaltschmidt | surname | Heintze 1903 (one source) |
+| Kampfenkel | German | Kampfenkel | surname | Heintze 1903 (one source) |
+| Kamphaus | German | Kamphaus | surname | Heintze 1903 (one source) |
+| Kassebaum | German | Kassebaum | surname | Heintze 1903 (one source) |
+| Kessebohm | German | Kessebohm | surname | Heintze 1903 (one source) |
+| Kieckebusch | German | Kieckebusch | surname | Heintze 1903 (one source) |
+| Kienbaum | German | Kienbaum | surname | Heintze 1903 (one source) |
+| Kliefoth | German | Kliefoth | surname | Heintze 1903 (one source) |
+| Kling | German | Kling | surname | Heintze 1903 (one source) |
+| Klingbeil | German | Klingbeil | surname | Heintze 1903 (one source) |
+| Klubeschedel | German | Klubeschedel | surname | Heintze 1903 (one source) |
+| Kopperschmidt | German | Kopperschmidt | surname | Heintze 1903 (one source) |
+| Kranefuss | German | Kranefuss | surname | Heintze 1903 (one source) |
+| Kreikenbaum | German | Kreikenbaum | surname | Heintze 1903 (one source) |
+| Kriechenbaum | German | Kriechenbaum | surname | Heintze 1903 (one source) |
+| Kruskop | German | Kruskop | surname | Heintze 1903 (one source) |
+| Kuehfaber | German | Kuehfaber | surname | Heintze 1903 (one source) |
+| Kuehnapfel | German | Kuehnapfel | surname | Heintze 1903 (one source) |
+| Landschade | German | Landschade | surname | Heintze 1903 (one source) |
+| Lersner | German | Lersner | surname | Heintze 1903 (one source) |
+| Luchterhand | German | Luchterhand | surname | Heintze 1903 (one source) |
+| Luettschwager | German | Luettschwager | surname | Heintze 1903 (one source) |
+| Maibaum | German | Maibaum | surname | Heintze 1903 (one source) |
+| Mautner | German | Mautner | surname | Heintze 1903 (one source) |
+| Mengelbier | German | Mengelbier | surname | Heintze 1903 (one source) |
+| Muehlenkampf | German | Muehlenkampf | surname | Heintze 1903 (one source) |
+| Musebrink | German | Musebrink | surname | Heintze 1903 (one source) |
+| Nachbauer | German | Nachbauer | surname | Heintze 1903 (one source) |
+| Nesensohn | German | Nesensohn | surname | Heintze 1903 (one source) |
+| Neumeister | German | Neumeister | surname | Heintze 1903 (one source) |
+| Oelhafen | German | Oelhafen | surname | Heintze 1903 (one source) |
+| Ohlenmacher | German | Ohlenmacher | surname | Heintze 1903 (one source) |
+| Olboeter | German | Olboeter | surname | Heintze 1903 (one source) |
+| Opfermann | German | Opfermann | surname | Heintze 1903 (one source) |
+| Pahnke | German | Pahnke | surname | Heintze 1903 (one source) |
+
+### Family names: held out
+
+- Latin and Greek humanist names and saints' or biblical given names (Osiander, Xylander, Avenarius, Johannes, Petrus and the like): one person's name or not of the people's own stock.
+- Noble houses and famous single bearers (Puttkamer, Vitzthum, Gutsmuths, Schopenhauer, Rothschild).
+- Devil and glutton names and other likely insults (Fressenteufel, Jageteufel, Fleischfresser, Schlauderaff, Gutschebauch, Langohr).
+- Names for other peoples or outsiders' terms (Czech, Nowack, Flemming, Wendland, Lamparter, Holland).
+- Variants of names already in the pools (Schultheiss, Suter, Schaeffer, Muellner, Hofmann, Foerster, Wagener, Faber, Sartor, Finke, Hase).
+- Place-name elements Heintze heads but which are not clearly family names (Land, Hand, Haus, Wand, Mund, Reut, Tann), and OCR-doubtful or unclear forms.
+
+## Men's names
+
+Key `germanic`, maleNames in src/data/namingData.js. Today 118, target 472. Reached 472: whole.
+
+Today (118): Aldric, Bertram, Conrad, Dietrich, Ernst, Friedrich, Gottfried, Heinrich, Ignatz, Johann, Klaus, Ludwig, Manfred, Otto, Reinhard, Siegfried, Theodor, Ulrich, Viktor, Wilhelm, Hermann, Zacharias, Albrecht, Burkhard, Clemens, Dietmar, Eckehart, Florentin, Gerhard, Hartmann, Ivo, Josef, Kaspar, Leonhard, Moritz, Nikolaus, Wigand, Philipp, Rudolf, Stefan, Tobias, Valentin, Wendelin, Felix, Gregor, Hans, Lorenz, Martin, Paul, Peter, Simon, Thomas, Andreas, Benedikt, Christoph, Dominik, Eberhard, Franz, Gunter, Herbert, Isidor, Joachim, Karl, Leopold, Mathias, Norbert, Ottmar, Rainer, Severin, Tassilo, Wulfram, Anselm, Balduin, Cyriak, Diebold, Erasmus, Gebhard, Hinrik, Kilian, Leupold, Megingoz, Notker, Ortwin, Pilgrim, Quirinus, Richar, Sigebert, Tangmar, Ulbrecht, Volker, Wolfhard, Adalbero, Bonifaz, Cuno, Dankward, Egilbert, Folker, Giselbert, Hademar, Ingelbert, Konrad, Liutgar, Meinhard, Notger, Ortlieb, Peppo, Radbot, Sigibald, Theotmar, Uto, Werner, Wicher, Wigbert, Wolfger, Arnold, Berenger, Dietwald, Emmerich
+
+Every new name is an Old High German or Middle High German man's name with a masculine second element (-bert, -bald, -hart, -her, -mar, -mund, -rich, -olf, -wald, -win, -ger, -frid, -helm, -wig, -rat, -bodo, -wart, -nand, -brand) on a native first element, found in Foerstemann (1856 or 1900) or Socin (1903), read from scanned texts. Excluded: kings', dukes', saints' and heroes' own names (Theudebert, Sigibert, Agilolf, Roderich, Baldwin, Willibald, Adalbert, Hildebrand, Walahfrid and the like), variants of names already in the list (Heinrich, Konrad, Dietrich, Ulrich, Werner, Rudolf, Burkhard forms), surnames and nouns that only end like names (-er, -inger, -man forms), and forms the scan garbled. Sex is taken from the second element, which is a man's in the naming system of the age.
+
+New (354):
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Ademar | Old High German | Ademar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ingold | Old High German | Ingold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Berthold | Old High German | Berthold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Bernold | Old High German | Bernold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Volmar | Old High German | Volmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Reinbolt | Old High German | Reinbolt | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Manegolt | Old High German | Manegolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Meinwart | Middle High German | Meinwart | man (masculine second element) | Socin 1903 (one source) |
+| Egelolf | Old High German | Egelolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Liutolt | Old High German | Liutolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Diethelm | Old High German | Diethelm | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Bernher | Old High German | Bernher | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Reinher | Old High German | Reinher | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Gerolt | Old High German | Gerolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Diether | Old High German | Diether | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Richer | Old High German | Richer | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wolfher | Old High German | Wolfher | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Heriger | Old High German | Heriger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Reinolt | Middle High German | Reinolt | man (masculine second element) | Socin 1903 (one source) |
+| Mangolt | Middle High German | Mangolt | man (masculine second element) | Socin 1903 (one source) |
+| Hunolt | Old High German | Hunolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Egilolf | Old High German | Egilolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hiltewin | Old High German | Hiltewin | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Hiltwin | Old High German | Hiltwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Volchart | Old High German | Volchart | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Eglolf | Middle High German | Eglolf | man (masculine second element) | Socin 1903 (one source) |
+| Baldemar | Old High German | Baldemar | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Bernhart | Middle High German | Bernhart | man (masculine second element) | Socin 1903 (one source) |
+| Ortolf | Old High German | Ortolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wigrich | Old High German | Wigrich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Adalbold | Old High German | Adalbold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ratolf | Old High German | Ratolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Volcwin | Old High German | Volcwin | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Nantwig | Middle High German | Nantwig | man (masculine second element) | Socin 1903 (one source) |
+| Sigebodo | Old High German | Sigebodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wigerich | Old High German | Wigerich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Gerwig | Old High German | Gerwig | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hartwic | Old High German | Hartwic | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Reginhart | Old High German | Reginhart | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Volcmar | Old High German | Volcmar | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Winhart | Old High German | Winhart | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Egenolf | Middle High German | Egenolf | man (masculine second element) | Socin 1903 (one source) |
+| Erlewin | Old High German | Erlewin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Liutwin | Old High German | Liutwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Reinmunt | Middle High German | Reinmunt | man (masculine second element) | Socin 1903 (one source) |
+| Bertolf | Old High German | Bertolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Herwig | Old High German | Herwig | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Isanhart | Old High German | Isanhart | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Otiwin | Old High German | Otiwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Otwin | Old High German | Otwin | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Hertrich | Old High German | Hertrich | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Regenolt | Old High German | Regenolt | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Wolfhelm | Old High German | Wolfhelm | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Engelwart | Middle High German | Engelwart | man (masculine second element) | Socin 1903 (one source) |
+| Hertwig | Old High German | Hertwig | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Isanger | Old High German | Isanger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Nordewin | Middle High German | Nordewin | man (masculine second element) | Socin 1903 (one source) |
+| Reinbot | Middle High German | Reinbot | man (masculine second element) | Socin 1903 (one source) |
+| Rodeger | Middle High German | Rodeger | man (masculine second element) | Socin 1903 (one source) |
+| Sigebrecht | Middle High German | Sigebrecht | man (masculine second element) | Socin 1903 (one source) |
+| Wolfwin | Old High German | Wolfwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Bernward | Old High German | Bernward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Meginbolt | Old High German | Meginbolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Sigewin | Old High German | Sigewin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hunfrid | Old High German | Hunfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Sigehard | Old High German | Sigehard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Uotmar | Old High German | Uotmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Adalwin | Old High German | Adalwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Arnolf | Old High German | Arnolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Folcmar | Old High German | Folcmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Gozbert | Old High German | Gozbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hiltebolt | Middle High German | Hiltebolt | man (masculine second element) | Socin 1903 (one source) |
+| Wichart | Old High German | Wichart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wigold | Old High German | Wigold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Ademunt | Old High German | Ademunt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Agiulf | Old High German | Agiulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Bernger | Old High German | Bernger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Gerbert | Old High German | Gerbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Gunderat | Old High German | Gunderat | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Hadebert | Old High German | Hadebert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Herolt | Old High German | Herolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Liutward | Old High German | Liutward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Merebodo | Old High German | Merebodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Paldewin | Old High German | Paldewin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Rumolt | Old High German | Rumolt | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Sigemar | Old High German | Sigemar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Sigimar | Old High German | Sigimar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Sigiwolf | Old High German | Sigiwolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Thancmar | Old High German | Thancmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wolfrat | Old High German | Wolfrat | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Adalhart | Old High German | Adalhart | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Aderich | Old High German | Aderich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Egmund | Old High German | Egmund | man (masculine second element) | Foerstemann 1900 (one source) |
+| Erkenfrid | Old High German | Erkenfrid | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Hadewic | Old High German | Hadewic | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Herhart | Old High German | Herhart | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Hugiwolf | Old High German | Hugiwolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Irminfrid | Old High German | Irminfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Marcwart | Old High German | Marcwart | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Sigmar | Old High German | Sigmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Waldold | Old High German | Waldold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Warnefrid | Old High German | Warnefrid | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Adalhoh | Old High German | Adalhoh | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Adalwalt | Old High German | Adalwalt | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Eghart | Middle High German | Eghart | man (masculine second element) | Socin 1903 (one source) |
+| Giselbrecht | Middle High German | Giselbrecht | man (masculine second element) | Socin 1903 (one source) |
+| Gundalmar | Old High German | Gundalmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Herwic | Middle High German | Herwic | man (masculine second element) | Socin 1903 (one source) |
+| Hiltibald | Middle High German | Hiltibald | man (masculine second element) | Socin 1903 (one source) |
+| Hiltibert | Middle High German | Hiltibert | man (masculine second element) | Socin 1903 (one source) |
+| Hiltibold | Middle High German | Hiltibold | man (masculine second element) | Socin 1903 (one source) |
+| Hiltmar | Middle High German | Hiltmar | man (masculine second element) | Socin 1903 (one source) |
+| Hunzolf | Old High German | Hunzolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Landolt | Middle High German | Landolt | man (masculine second element) | Socin 1903 (one source) |
+| Liubolf | Old High German | Liubolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Marolf | Middle High German | Marolf | man (masculine second element) | Socin 1903 (one source) |
+| Reginolf | Old High German | Reginolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Reinbrecht | Old High German | Reinbrecht | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Reinhold | Old High German | Reinhold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Sigbert | Old High German | Sigbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Theothart | Old High German | Theothart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Theuderulf | Old High German | Theuderulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Volfmar | Middle High German | Volfmar | man (masculine second element) | Socin 1903 (one source) |
+| Winand | Old High German | Winand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Winbolt | Middle High German | Winbolt | man (masculine second element) | Socin 1903 (one source) |
+| Burewart | Old High German | Burewart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Daganolt | Old High German | Daganolt | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Eburwin | Old High German | Eburwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Egilmar | Old High German | Egilmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Engilger | Old High German | Engilger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Engilrih | Old High German | Engilrih | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hartwig | Old High German | Hartwig | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Herger | Old High German | Herger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Herterich | Old High German | Herterich | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Hildulf | Old High German | Hildulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Liutfrid | Old High German | Liutfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Othart | Old High German | Othart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Reginger | Old High German | Reginger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Richwin | Old High German | Richwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Sigifrid | Old High German | Sigifrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Siginulf | Old High German | Siginulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Tagawart | Old High German | Tagawart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Taginrad | Old High German | Taginrad | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Widarolt | Old High German | Widarolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Willehart | Old High German | Willehart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Willolf | Old High German | Willolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wolfirmunt | Old High German | Wolfirmunt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wolfmund | Old High German | Wolfmund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Adelbrecht | Old High German | Adelbrecht | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Adenulf | Old High German | Adenulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Balderat | Old High German | Balderat | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Burgolt | Old High German | Burgolt | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Dietolf | Old High German | Dietolf | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Eggiolt | Old High German | Eggiolt | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Engilbert | Old High German | Engilbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Engilfrid | Old High German | Engilfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Engilheri | Old High German | Engilheri | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Engilhoh | Old High German | Engilhoh | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Gerinolt | Old High German | Gerinolt | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Gozbald | Old High German | Gozbald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gundalbert | Old High German | Gundalbert | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Herdegen | Old High German | Herdegen | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hildiward | Old High German | Hildiward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Osegar | Old High German | Osegar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Osterwald | Old High German | Osterwald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Otgar | Old High German | Otgar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Radulf | Old High German | Radulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ratfrid | Old High German | Ratfrid | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Reginbold | Old High German | Reginbold | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Ruodold | Old High German | Ruodold | man (masculine second element) | Foerstemann 1856; Socin 1903 |
+| Sigimund | Old High German | Sigimund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Tagembert | Old High German | Tagembert | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Taginbald | Old High German | Taginbald | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Uothwin | Old High German | Uothwin | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Volrat | Old High German | Volrat | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Waldolf | Old High German | Waldolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Willibert | Old High German | Willibert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Wolfrid | Old High German | Wolfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adalgar | Old High German | Adalgar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adalmar | Old High German | Adalmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Adelhart | Old High German | Adelhart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Aginulf | Old High German | Aginulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Baldamar | Middle High German | Baldamar | man (masculine second element) | Socin 1903 (one source) |
+| Egeheri | Middle High German | Egeheri | man (masculine second element) | Socin 1903 (one source) |
+| Eggehart | Middle High German | Eggehart | man (masculine second element) | Socin 1903 (one source) |
+| Egnolf | Middle High German | Egnolf | man (masculine second element) | Socin 1903 (one source) |
+| Egolf | Middle High German | Egolf | man (masculine second element) | Socin 1903 (one source) |
+| Egward | Middle High German | Egward | man (masculine second element) | Socin 1903 (one source) |
+| Engelbot | Middle High German | Engelbot | man (masculine second element) | Socin 1903 (one source) |
+| Engelhard | Old High German | Engelhard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ercanrad | Old High German | Ercanrad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Germar | Old High German | Germar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gerwin | Old High German | Gerwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gisulf | Old High German | Gisulf | man (masculine second element) | Foerstemann 1900 (one source) |
+| Gozolt | Old High German | Gozolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gundobert | Old High German | Gundobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gundulf | Old High German | Gundulf | man (masculine second element) | Foerstemann 1900 (one source) |
+| Hartolt | Middle High German | Hartolt | man (masculine second element) | Socin 1903 (one source) |
+| Helmold | Old High German | Helmold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hiltifrih | Old High German | Hiltifrih | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Hrodhard | Old High German | Hrodhard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hrodowald | Old High German | Hrodowald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Irminheri | Old High German | Irminheri | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Landirich | Old High German | Landirich | man (masculine second element) | Foerstemann 1900; Socin 1903 |
+| Liuderich | Old High German | Liuderich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Nantwic | Middle High German | Nantwic | man (masculine second element) | Socin 1903 (one source) |
+| Ortolt | Old High German | Ortolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Rimbert | Old High German | Rimbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Rodobert | Old High German | Rodobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigebolt | Middle High German | Sigebolt | man (masculine second element) | Socin 1903 (one source) |
+| Sigihard | Old High German | Sigihard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigihelm | Middle High German | Sigihelm | man (masculine second element) | Socin 1903 (one source) |
+| Walbert | Old High German | Walbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Warrat | Old High German | Warrat | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Wigbold | Old High German | Wigbold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Wigheri | Old High German | Wigheri | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Wilmar | Old High German | Wilmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Winibert | Old High German | Winibert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900; Socin 1903 |
+| Aganbert | Old High German | Aganbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Agomar | Old High German | Agomar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Egorbald | Old High German | Egorbald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Folcwin | Old High German | Folcwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Fridwald | Old High German | Fridwald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gerbodo | Old High German | Gerbodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gerhelm | Old High German | Gerhelm | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gundemar | Old High German | Gundemar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gundolf | Old High German | Gundolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gunthamund | Old High German | Gunthamund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Helmbald | Old High German | Helmbald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Herzrad | Old High German | Herzrad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hildigar | Old High German | Hildigar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hrodfrid | Old High German | Hrodfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hugibald | Old High German | Hugibald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hunimund | Old High German | Hunimund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ingomar | Old High German | Ingomar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Landebert | Old High German | Landebert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Landward | Old High German | Landward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Lantbert | Old High German | Lantbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Madalger | Old High German | Madalger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Marcamar | Old High German | Marcamar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Marhold | Old High German | Marhold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Nordobert | Old High German | Nordobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ostold | Old High German | Ostold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Reinger | Old High German | Reinger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Salderich | Old High German | Salderich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Walahmar | Old High German | Walahmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Walbodo | Old High German | Walbodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Waldobert | Old High German | Waldobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Walolf | Old High German | Walolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Weringer | Old High German | Weringer | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Wigfrid | Old High German | Wigfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Wigirich | Old High German | Wigirich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Williger | Old High German | Williger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adalbrand | Old High German | Adalbrand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adalger | Old High German | Adalger | man (masculine second element) | Foerstemann 1900 (one source) |
+| Adalher | Old High German | Adalher | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adalolt | Old High German | Adalolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adalrad | Old High German | Adalrad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Adelwin | Old High German | Adelwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Aderhold | Old High German | Aderhold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Agibert | Old High German | Agibert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Agihard | Old High German | Agihard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Agilbert | Old High German | Agilbert | man (masculine second element) | Foerstemann 1900 (one source) |
+| Agrebert | Old High German | Agrebert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Albarich | Old High German | Albarich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Alberad | Old High German | Alberad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Albolt | Old High German | Albolt | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Amalbert | Old High German | Amalbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ansiulf | Old High German | Ansiulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ansobert | Old High German | Ansobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Baldhard | Old High German | Baldhard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Baldobert | Old High German | Baldobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Baldomar | Old High German | Baldomar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Baldulf | Old High German | Baldulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Berafrid | Old High German | Berafrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Bernhelm | Old High German | Bernhelm | man (masculine second element) | Foerstemann 1900 (one source) |
+| Bernulf | Old High German | Bernulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Beroward | Old High German | Beroward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Burghold | Old High German | Burghold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Dagolf | Old High German | Dagolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Eginhard | Old High German | Eginhard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Eginolf | Old High German | Eginolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Engilhard | Old High German | Engilhard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ercanbald | Old High German | Ercanbald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ercanfrid | Old High German | Ercanfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ercangar | Old High German | Ercangar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ercanhart | Old High German | Ercanhart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Folcger | Old High German | Folcger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Folcward | Old High German | Folcward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Friderat | Old High German | Friderat | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Fridulf | Old High German | Fridulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gerbold | Old High German | Gerbold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gisalrich | Old High German | Gisalrich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Gozfrid | Old High German | Gozfrid | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hadamar | Old High German | Hadamar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hadebold | Old High German | Hadebold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hartnand | Old High German | Hartnand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hartomund | Old High German | Hartomund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Heilward | Old High German | Heilward | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Heredrich | Old High German | Heredrich | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Herinand | Old High German | Herinand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Herodhoh | Old High German | Herodhoh | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hildibodo | Old High German | Hildibodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hildiger | Old High German | Hildiger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hildirad | Old High German | Hildirad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hildiwin | Old High German | Hildiwin | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hildowald | Old High German | Hildowald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hrodhoh | Old High German | Hrodhoh | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hrodrad | Old High German | Hrodrad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hundulf | Old High German | Hundulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hunulf | Old High German | Hunulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Hunwald | Old High German | Hunwald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ingilbodo | Old High German | Ingilbodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Irminolf | Old High German | Irminolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Isanbald | Old High German | Isanbald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Landalbert | Old High German | Landalbert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Landbold | Old High German | Landbold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Landelhelm | Old High German | Landelhelm | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Landrobert | Old High German | Landrobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Liubirih | Old High German | Liubirih | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Liudbald | Old High German | Liudbald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Liudiger | Old High German | Liudiger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Marchard | Old High German | Marchard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Marulf | Old High German | Marulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Meinhold | Old High German | Meinhold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Nandulf | Old High German | Nandulf | man (masculine second element) | Foerstemann 1900 (one source) |
+| Odalgar | Old High German | Odalgar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Odalhard | Old High German | Odalhard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Osold | Old High German | Osold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Ostolf | Old High German | Ostolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Osulf | Old High German | Osulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Otacher | Old High German | Otacher | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Otnand | Old High German | Otnand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Radbrand | Old High German | Radbrand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Radelmund | Old High German | Radelmund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Radewald | Old High German | Radewald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Radiger | Old High German | Radiger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Radobert | Old High German | Radobert | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Raginmar | Old High German | Raginmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Reginhold | Old High German | Reginhold | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Rodewald | Old High German | Rodewald | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Rothard | Old High German | Rothard | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Rothmund | Old High German | Rothmund | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigebrand | Old High German | Sigebrand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigibodo | Old High German | Sigibodo | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Siginand | Old High German | Siginand | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigolf | Old High German | Sigolf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigulf | Old High German | Sigulf | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigurih | Old High German | Sigurih | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Sigwart | Old High German | Sigwart | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Swidaker | Old High German | Swidaker | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Swidiger | Old High German | Swidiger | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Tancrad | Old High German | Tancrad | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+| Teutmar | Old High German | Teutmar | man (masculine second element) | Foerstemann 1856; Foerstemann 1900 |
+
 ## Sources opened
 
+- August Friedrich Christian Vilmar, Deutsches Namenbuechlein: die Entstehung und Bedeutung der deutschen Familiennamen, 1898; Ludwig Steub, Die oberdeutschen Familiennamen, 1870; Hermann Reichert, Die deutschen Familiennamen, 1908; Selmar Kleemann, Die Familiennamen Quedlinburgs und der Umgegend, 1891 (scanned texts, family names cross-checked).
 - Ernst Foerstemann, Altdeutsches Namenbuch, volume 1: Personennamen, 1856, and second edition, 1900 (the scanned texts; women's names).
 - Albert Socin, Mittelhochdeutsches Namenbuch nach oberrheinischen Quellen des zwoelften und dreizehnten Jahrhunderts, 1903 (the scanned text; women's names).
 - Albert Heintze, Die deutschen Familiennamen, geschichtlich, geographisch, sprachlich, second enlarged edition, Halle, 1903 (the Project Gutenberg transcription; its name dictionary was searched headword by headword).

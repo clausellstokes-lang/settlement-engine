@@ -6,30 +6,38 @@ THE OWNER (about 05:55 UTC, 2026-12-21): "Expand every name pool to quadruple I 
 
 ## Done by sha
 
-- (this file and the table): see the commit that carries this line; each later push updates the list below.
+- 5d23e3da: this file and the table.
+- dba60db3: Arabic, Steppe and Latin small pools.
+- e3a6876d: every people's file as at 06:26 UTC.
+- the final push of the round: this STATE and every file as at about 06:46 UTC (its sha is in the report to the chair).
 
-## Per people: pools, today, target, reached
+## Per people: pools, today, target (four times), reached
 
-| people | file | pools in this round | reached | whole? |
-|---|---|---|---|---|
-| Arabic | arabic.md | NICKNAMES 3, FAMILIES 3, HOUSES 5, TRIBES 7, TRADES 14 | NICKNAMES 12, FAMILIES 12, HOUSES 14 (short: Bulliet 1972 names no other house that is not a town, dynasty, faith or lineage; al-Mikali held out as a dynasty), TRIBES 28, TRADES 56; most on one source (de Luna, Arabic Names from al-Andalus, 2008), marked | four of five whole |
-| Celtic | celtic.md | BRITTONIC fathers 3, givens 7, CRAFT_KINDREDS 5, GREAT_KINDREDS 8, EPITHETS 12, KINDREDS 15 | in work | no |
-| Steppe | steppe.md | CONSORT_CLANS 2, TRAITS 4, CLANS 20 | CONSORT_CLANS 4 (short: the other wife-giving houses are peoples), TRAITS 16 ("the Fool", "the Foul" flagged for the chair's tone check), CLANS 50 (short: Rashid al-Din's list not opened; Oghuz tribes not searched, the pool being Mongol) | one of three whole |
-| Slavic | slavic.md | SEAT_ENDINGS 3, TRADE_SONS 8, SEAT_PREFIXES 15, FOUNDER_HOUSES 20, NICKNAMES 22 | in work | no |
-| Germanic | germanic.md | DWELLINGS 8, NICKNAMES 26, TRADES 36 | in work | no |
-| Latin | latin.md | SINGLE_WOMEN 6, SINGLE_MEN 12, FORENAMES 16, THIRD_NAMES_WOMEN 50, FAMILY_NAMES 59, THIRD_NAMES 63 | SINGLE_WOMEN 24, SINGLE_MEN 48, FORENAMES 17 (closed set: Caeso alone added), THIRD_NAMES_WOMEN 100 (only feminines found written; none built from a man's name), THIRD_NAMES 252, FAMILY_NAMES 236; many on one source, marked | four of six whole |
-| Mesoamerican (Nahua block) | mesoamerican.md | BIRTH_ORDER 5, HIGH_BORN f 13, EVERYONE f 16, HIGH_BORN m 26, EVERYONE m 27 | in work | no |
-| Norse | norse.md | ORIGINS 4, BYNAMES_WOMEN 39, BYNAMES 40, WOMEN 76, MEN 77 | in work | no |
-| Greek | not begun | NEVER_ALONE f 22, m 27; KINDREDS 20 pairs | 0 | no |
-| South Asian | not begun | PLACE_PREFIXES 20, PLACE_ENDINGS 30, MEN 58, WOMEN 63 | 0 | no |
-| East Asian | not begun | namingData only (no row pool file) | 0 | no |
-| all eleven | not begun | namingData.js: 55 lists, 3,555 names (target 14,220) | 0 | no |
+Whole means four times reached on sources. Short means the seat stopped: either the record ran out after search (stated in the people's file) or the round's time ran out (marked "paused"). A short list is never filled.
+
+| people | file | pool: today -> reached (target) | whole |
+|---|---|---|---|
+| Germanic | germanic.md | DWELLINGS 8->32; NICKNAMES 26->104; TRADES 36->144; place first halves 30->120; second halves 30->120; femaleNames 103->412; surnames 96->384; maleNames 118->472 | WHOLE, every list |
+| Norse | norse.md | place first halves 30->120 (117 distinct: today's list holds three twice); second halves 30->120; NORSE_WOMEN 76->304; NORSE_MEN 77->308; ORIGINS 4->10 (16; six coined English rows struck); BYNAMES 40->87 (160); BYNAMES_WOMEN 39->86 (156); namingData femaleNames, maleNames, surnames not begun (surnames are patronymics built from given names: not grown by this method) | the halves and the row pools of women and men whole |
+| Celtic | celtic.md | BRITTONIC.fathers 3->12; CRAFT_KINDREDS 5->20; BRITTONIC.givens 7->28 (all Welsh); GREAT_KINDREDS 8->32; place first halves 30->120; second halves 30->108 (120); femaleNames 80->268 (320; Irish, Welsh, Breton and Cornish tagged apart); EPITHETS 12->32 (48, paused); KINDREDS 15->42 (60, paused); noForms is a rule list | five lists whole |
+| Latin | latin.md | SINGLE_WOMEN 6->24; SINGLE_MEN 12->48; THIRD_NAMES 63->252; FAMILY_NAMES 59->236; femaleNames 85->340; FORENAMES 16->17 (64; the praenomina are a closed set); THIRD_NAMES_WOMEN 50->100 (200; only feminines found written, none built from a man's name); place first halves 30->54 (120); second halves 28->38 (120) | five lists whole |
+| Arabic | arabic.md | NICKNAMES 3->12; FAMILIES 3->12; TRIBES 7->28; TRADES 14->56; HOUSES 5->14 (20; record short, al-Mikali held out as a dynasty); place first halves 30->47 (120); second halves 30->40 (120; Arabic seldom has fixed second elements) | four pools whole |
+| Mesoamerican (Nahua block) | mesoamerican.md | NAHUA_EVERYONE.female 16->64; BIRTH_ORDER 5->8 (20; closed by the language); HIGH_BORN.female 13->32 (52; record short); HIGH_BORN.male 26->68 (104); EVERYONE.male 27->104 (108); place first halves 30->90 (120); second halves 30->62 (120); namingData femaleNames 73->185 (292; the Maya women not filled, the record being short) | one pool whole |
+| Steppe | steppe.md | TRAITS 4->16; CONSORT_CLANS 2->4 (8; the other wife-giving houses are peoples); CLANS 20->50 (80; Rashid al-Din's list not opened; Oghuz tribes not searched, the pool being Mongol); place first halves 30->77 (120); second halves 30->79 (120); femaleNames 68->138 (272) | one pool whole |
+| Slavic | slavic.md | TRADE_SONS 8->32; SEAT_ENDINGS 3->6 (12); SEAT_PREFIXES 15->17 (60); FOUNDER_HOUSES 20->39 (80); NICKNAMES 22->44 (88); place first halves 30->41 (120); second halves 30->46 (120); femaleNames 89->116 (356) | one pool whole; the rest paused, not short in the record |
+| Greek | greek.md | place first halves 30->44 (120; ancient and modern-only tagged apart, ancient alone 34); second halves 30->41 (120; ancient and pre-Greek alone 37); femaleNames 82->175 (328, paused: LGPN holds many more); row pools not begun | none |
+| East Asian | east_asian.md | place first halves 30->83 (120; Chinese 55, Japanese 22, Korean 6); second halves 30->79 (120; C 56, J 18, K 5); example towns confirmed by search or the row marked and left out of the count | none |
+| South Asian | south_asian.md | place first halves 30->81 (120); second halves 30->139 (120: 19 over, the chair may cut the one-source rows; Persian loans tagged; Sinhala, Nepali, Sindhi and Gondi elements tagged by language) | the second halves |
+
+THE SOURCES ARE THINNER THAN TWO A NAME in many rows: every file marks "(one source)" where it is so, and several rest on an encyclopaedia list that cites the study rather than on the study opened (each file's "Sources opened" says which). Strongest first: Germanic (Foerstemann, Socin, Bahlow, Kohlheim), Norse (Lind, Rygh, Finnur Jonsson), Latin (Kajanto and Schulze through lists), Celtic (Woulfe; the Placenames Database of Ireland), then the rest.
+
+FOR THE CHAIR'S RULING: Steppe "the Fool" and "the Foul"; Greek "Agia" (a saint-element); Celtic "the Lame" and "the Blind" (Irish annals); Germanic women's names admitted by a feminine second element where Foerstemann does not mark the sex; Celtic today's 30 second halves are English and Norse, not Celtic; South Asian Persian loans; Arabic al-Hariri and al-Qushayri kept as nisbas borne by many.
 
 Not quadrupled, being rules, calendars or exclusion lists rather than draw pools: *_HELD_OUT, *_NOT_FORMED, *_NOT_DRAWN, *_FAMOUS_ALONE, *_HOUSES_NOT_BUILT, *_PAIRS_OF_HISTORY, *_REGNAL, NORSE_RULER_BYNAMES, NORSE_GENITIVE, TZIN, DAY_NUMBERS (13) and DAY_SIGNS (20), ARABIC_HONORIFICS, SLAVIC_ENDINGS.
 
 ## Sources that opened
 
-(filled per people at each push)
+Each people's file ends with "## Sources opened" (author, title, year, and what was reached: the work itself, or a list or search result citing it) and "## Held out" (names refused and why).
 
 ## The table: every pool as it stands at a54bbc1c
 
@@ -175,5 +183,11 @@ THE ORDER CHANGED (the first chair, by the second chair, 06:12 UTC): THE HALVES 
 
 1. Fetch lane/name-pools-2026-12-21; read this file and the people's file here.
 2. One seat a people. In each people's file, take the pool marked short of its target in the counts table, smallest first, and go on from its last admitted name. The method binds as in the seat's prompt: real names of that people in its own language, plain English letters (standard romanization), no invented or rule-built name, no English meaning as a name, no king's, dynasty's, saint's or one famous person's own name, women's names as women's, subcultures kept with their people, no slur, no outsiders' term; each name on a source opened or a search shown, two sources preferred, one-source names marked. Short of four times after honest research: stop and state the count.
-3. Peoples not begun, in this order (smallest pools first): Greek (row pools), South Asian (row pools), then the namingData.js lists of every people, settlementPrefixes and settlementSuffixes (30 each, the halves of a place's name) first, then surnames, femaleNames, maleNames. East Asian has only namingData lists; keep Chinese (pinyin), Japanese (Hepburn) and Korean (Revised Romanization) apart, as ROWS-1 (iv) of the twenty-fourth sitting tagged them.
+3. THE ORDER (the first chair's, 06:12 UTC): the halves of a place's name first, then the women's lists, then family, then men; the row pools last. What remains, in that order:
+   (a) place halves short of 120: Slavic (41, 46), Greek (44, 41), Arabic (47, 40), Latin (54, 38), Steppe (77, 79), East Asian (83, 79), South Asian (first 81), Mesoamerican (90, 62), Celtic (second 108). Seek a toponymy dictionary for each people (e.g. Rospond for Polish, Smilauer for Czech, Hansen and Nielsen for the Greek poleis, Rivet and Smith for Roman Britain, a Chinese, Japanese and Korean gazetteer).
+   (b) women's lists (namingData femaleNames): Slavic 116 of 356, Steppe 138 of 272, Greek 175 of 328, Mesoamerican 185 of 292, Celtic 268 of 320, and not begun: Arabic (87), Norse (86), East Asian (84), South Asian (90).
+   (c) family (namingData surnames): every people but Germanic; Norse surnames are patronymics and are not grown by this method.
+   (d) men (namingData maleNames): every people but Germanic.
+   (e) the paused row pools: Celtic EPITHETS and KINDREDS, Slavic SEAT_ENDINGS, SEAT_PREFIXES, FOUNDER_HOUSES, NICKNAMES, Steppe CLANS, Mesoamerican HIGH_BORN.male and EVERYONE.male, Norse BYNAMES, BYNAMES_WOMEN, Greek NEVER_ALONE and KINDREDS, South Asian MEN, WOMEN, PLACE_PREFIXES, PLACE_ENDINGS.
+   East Asian: keep Chinese (pinyin), Japanese (Hepburn) and Korean (Revised Romanization) apart, as ROWS-1 (iv) of the twenty-fourth sitting tagged them.
 4. Push each people's file when whole to lane/name-pools-2026-12-21 (plain push with the hook, never forced, never master, no pull request) and update this STATE in the same push.

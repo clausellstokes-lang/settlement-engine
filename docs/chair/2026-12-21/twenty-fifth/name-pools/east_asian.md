@@ -4,18 +4,20 @@ By the chair's changed order the place halves come first. No personal name pool 
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 82 (C 55, J 21, K 6) | no: short by 38 |
-| settlementSuffixes (second halves) | 30 | 120 | 78 (C 56, J 17, K 5) | no: short by 42 |
+| settlementPrefixes (first halves) | 30 | 120 | 83 (C 55, J 22, K 6) | no: short by 37 |
+| settlementSuffixes (second halves) | 30 | 120 | 79 (C 56, J 18, K 5) | no: short by 41 |
 
 Tagging follows docs/chair/2026-12-19/twenty-fourth/names/ROWS-1.md parts (iv) and (v): C Chinese (pinyin, tones dropped), J Japanese (Hepburn, long marks dropped), K Korean (Revised Romanization). Today's thirty first halves are C but Kita and Nishi (J); today's thirty second halves are all C.
 
 ## Place halves
 
+THE EXAMPLE TOWNS, VERIFIED. Every example town in the tables below was confirmed this session in one of two ways. (a) The source list names it as its own example for that element. (b) A lookup of the town's own encyclopaedia entry (Wikipedia, by batch query) shows it as a real city, county, district, ward, town or province of China, Japan or South Korea, and where the character mattered it shows the same character. No row stands on an example from recall alone. Examples that were not confirmed were replaced by a confirmed town (Asakawa, which the source gives but whose own entry is a surname, gave way to Ichikawa) or the row was dropped. Five examples stand on (a) only, because no entry of their own was found: Liugou, Liulintun, Okachimachi, Fujikawaguchiko-machi, Kamikuishiki-mura. Each row also carries a second example confirmed by (b), except the machi row, whose two examples are both the source's own.
+
 THE METHOD. Every element below is a toponymic element of that people's own place names, shown in a list of place-name elements or a frequency table of place-name characters: for Chinese, Skinner's count of the characters of 6,000 Chinese city names by their position in the name (first, second, third), as Henderson compiled it (1998), with the generic list of Chinese toponyms; for Japanese, the list of place-name elements in the article Place names in Japan; for Korean, the list of Korean place-name elements and city etymologies, with the Korea Journal studies of village names. The two place names that bear each are real towns, cities, counties, provinces or wards; where the source gives examples they are used first. Each half is placed first or second by where the source shows it standing (for Chinese, the position counts).
 
 THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictionary (none was opened this sitting; Skinner's table ends at the hundredth character, and characters there that mean a common word but no place element of their own, such as "select", "porcelain", "face", "net", were left out). The Japanese elements found end where the source list ends; Ainu and Okinawan elements in the same list belong to other peoples and are held out. The Korean stand on one list and its city table; no Korean toponymic dictionary was reached, so only elements with two real places shown are admitted.
 
-### First halves (settlementPrefixes): 52 new
+### First halves (settlementPrefixes): 53 new
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -65,6 +67,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Ta | Japanese | Ta | first | Tagawa, Tahara | Wikipedia, Place names in Japan (one source) |
 | Oka | Japanese | Oka | first | Okayama, Okazaki | Wikipedia, Place names in Japan (one source) |
 | Shima | Japanese | Shima | first | Shimabara, Shimada | Wikipedia, Place names in Japan (one source) |
+| Hon | Japanese | Hon | first | Honjo, Hondo | Wikipedia, Place names in Japan (hon, moto: "original") (one source) |
 | Gwang | Korean | Gwang | first | Gwangju, Gwangmyeong | Wikipedia, Korean placename etymologies (one source) |
 | Cheong | Korean | Cheong | first | Cheongju, Cheongdo | Wikipedia, Korean placename etymologies (one source) |
 | Dae | Korean | Dae | first | Daejeon, Daegu | Wikipedia, Korean placename etymologies (one source) |
@@ -72,7 +75,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Gyeong | Korean | Gyeong | first | Gyeongju, Gyeongsan | Wikipedia, Korean placename etymologies (one source) |
 | Hwa | Korean | Hwa | first | Hwaseong, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 
-### Second halves (settlementSuffixes): 48 new
+### Second halves (settlementSuffixes): 49 new
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
 |---|---|---|---|---|---|
@@ -102,7 +105,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | nan | Chinese | nan | second | Hunan, Hainan | Henderson 1998 (26 second); Wikipedia generic list |
 | bei | Chinese | bei | second | Hubei, Hebei | Henderson 1998 (12 second); Wikipedia generic list |
 | shi | Chinese | shi | second | Huangshi, Lishi | Henderson 1998 (42 second); Wikipedia generic list |
-| kawa | Japanese | kawa (gawa) | second | Shinagawa, Asakawa | Wikipedia, Place names in Japan (one source) |
+| kawa | Japanese | kawa (gawa) | second | Shinagawa, Ichikawa | Wikipedia, Place names in Japan (one source) |
 | yama | Japanese | yama | second | Okayama, Toyama | Wikipedia, Place names in Japan (one source) |
 | saki | Japanese | saki (zaki) | second | Nagasaki, Miyazaki | Wikipedia, Place names in Japan (one source) |
 | hara | Japanese | hara (bara, wara) | second | Matsubara, Shimabara | Wikipedia, Place names in Japan (one source) |
@@ -118,6 +121,7 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | juku | Japanese | juku | second | Shinjuku, Harajuku | Wikipedia, Place names in Japan (one source) |
 | izumi | Japanese | izumi | second | Hiraizumi, Oizumi | Wikipedia, Place names in Japan (one source) |
 | machi | Japanese | machi | second | Okachimachi, Fujikawaguchiko-machi | Wikipedia, Place names in Japan (one source) |
+| no | Japanese | no (field) | second | Hirano, Ono | Wikipedia, Place names in Japan, as a search result gave it (no: "field") (one source) |
 | mura | Japanese | mura | second | Kamikuishiki-mura, Nakamura | Wikipedia, Place names in Japan (one source) |
 | ju | Korean | ju | second | Gwangju, Gyeongju | Wikipedia, Korean placename etymologies (one source) |
 | san | Korean | san | second | Busan, Ulsan | Wikipedia, Korean placename etymologies (one source) |
@@ -126,6 +130,8 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | won | Korean | won | second | Suwon, Changwon | Wikipedia, Korean placename etymologies (one source) |
 
 ## Sources opened
+
+- Wikipedia contributors: the entries of each example town (city, county, district and ward entries of China, Japan and South Korea), read by batch query to confirm the town and its character, 2026.
 
 - Henderson, Mark (compiler), from data of G. William Skinner: Chinese Place Names (frequency of characters in 6,000 Chinese city names by position), China Historical GIS, Harvard University, 1998.
 - Wikipedia contributors: List of generic Chinese toponyms, consulted 2026.
