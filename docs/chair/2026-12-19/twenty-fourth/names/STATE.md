@@ -1,5 +1,25 @@
 # NAMES 1: STATE
 
+## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
+
+BUILT, BY SHA:
+- (this commit) (a) THE WELSH LIST, docs only: `WELSH.md` beside this file. 3 men, 2 women, 1 Breton (Yves, a question),
+  the particles ap and ferch, 8 epithets in Welsh (4 NOT FOUND), the mark Fychan, 5 first halves (2 shared, a question),
+  15 second halves; each with its source and its line. THE SPLIT IS NOT BUILT: the owner's word awaited.
+
+NOT FOUND (this seat's fetch): the Dictionary of Welsh Biography's articles on Owain Gwynedd and Gwalchmai (the pages did
+not answer); the two place-name glossaries of ROWS-1b could not be read again (their lines kept as ROWS-1b's).
+
+POOLS NOT FOUR TIMES THEIR OLD SIZE: the Welsh block, 3 men and 2 women (nothing invented to reach it).
+
+RESUME PLAN (NAMES 5):
+1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
+2. (a) is pushed; the split waits for the owner's word on `WELSH.md`.
+3. (b) NAMES 4's RESUME PLAN point 2 on: the Mesoamerican block, then the East-Asian, then the Steppe clans (a second
+   source each), then the wider sweeps; one block a commit, red first, each block's count of names not in plain English
+   letters written here.
+4. (c) each pool short of four times its old size, its count written here.
+
 ## NAMES 4 (the twenty-fifth chair's seat; seated 08:3x UTC on 2026-12-21 on a293684f12, checked equal to the remote)
 
 BUILT, BY SHA:
