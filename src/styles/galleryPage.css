@@ -65,9 +65,9 @@
 .sg .gx-card p { margin: 0; }
 .sg .gx-card .sg-card-meta { margin: 0; }
 .sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
-.sg .gx-desc, .sg .gx-summary { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
-.sg .gx-summary { overflow-wrap: anywhere; }
-.sg .gx-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sg .gx-summary { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); overflow-wrap: anywhere; }
+.sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .sg .gx-desc > * { margin: 0; }
 /* the foot holds one row at every width: the vote and 'Copy link' keep their width, 'Copy link' at the right end */
 .sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--oc-ink-hairline);

@@ -76,6 +76,7 @@ describe('the Summary on the Gallery card', () => {
     const rules = [...css.matchAll(/([^{}]*\.gx-summary[^{}]*)\{([^}]*)\}/g)];
     expect(rules.length).toBeGreaterThan(0);
     for (const [, , body] of rules) expect(body).not.toMatch(/line-clamp|overflow:|max-height/); // anchored: the rules are counted above
-    expect(rules[0][1]).toContain('.sg .gx-desc');
+    const type = (body) => ['font-family', 'font-size', 'line-height', 'color'].map((k) => new RegExp(`(?:^|[;\\s])${k}:\\s*([^;]+)`).exec(body)?.[1]);
+    expect(type(rules[0][2])).toEqual(type(/\.sg \.gx-desc \{([^}]*)\}/.exec(css)[1]));
   });
 });
