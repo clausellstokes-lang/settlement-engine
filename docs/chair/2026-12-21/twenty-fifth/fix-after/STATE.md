@@ -2,22 +2,18 @@
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
-FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:44 UTC on 2026-12-21.
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:51 UTC on 2026-12-21.
 
-## RESUME PLAN (FIX 2)
-1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip; units in order (a) to (e).
-2. (a) loadingNarrationRatchet: no raise; ReaderPreview and SharingPreview take PartyLinkView.jsx:48's fallback letter for
-   letter; OutputContainer's new silent boundary measured (FIX 2 UNIT LOG); the pin lowered to the count printed.
-3. (b) dossierPhoneFloorAllViews: walk the maker's saved page (MIN_VIEWS 20) and, ADDED, the shared page (floor 19); size by
-   class through routeSheetFloors' reader (imported); unresolved size FAILS; every view >= 1 line; red first, a plant, restored.
-4. (c) houseDescReadCensus 19 -> 21: list every reader its rows name (file:line) here first; an unlisted reader: STOP, tell
-   the chair; then the re-aim, a commit of its own, HELD.
-5. (d) editPagePreview: a check ADDED (failure line gone after a second press while the first is pending, by role and class);
-   red first by a mutant, restored; a commit of its own, HELD.
-6. (e) trace before moving: editCorpusRatchet's four pins (alone, ~14 min), e2e draft-actions-box (5), pinned-footer (1),
-   box-action-lines (3), by BROWSER's set-up below. One-rule reds re-aimed, a commit each; others: proposal here, one line.
-7. NOT MINE: vendorPdfLazy (first-paint seat); playerFilesAtRest (f) stays red, named; the stored reference towns.
-8. Then ONE line to the chair with the tip.
+## RESUME PLAN (FIX 2, closed at its context line)
+1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
+2. DONE: (a) b40a1eb92d; (c) 246259ed63 HELD; (d) 67776cd51b HELD; box-action-lines re-aim 2c219a6669 (6 of 6).
+3. (b) a5891135f4 BUILT, RED ON FINDINGS, a ruling asked (unit log): on the chair's word build its answer, then re-record
+   MOBILE_BASELINE and DESKTOP_BASELINE to the new walk and re-aim the desk anchor, each a commit of its own.
+4. editCorpusRatchet: bisect two windows on git-archive exports (never the lane's tree; ~14 min a probe, alone): A3, A4,
+   A7 between 1909b5325d (2026-11-25) and 72b016e335 (not on one first-parent line: use `git rev-list --bisect`); A8
+   between 89f9858405 (green) and 9dfdb81e17 (red), first-parent. Re-aim only a move one ordered rule explains.
+5. draft-actions-box (5) and pinned-footer: traced to a mechanism, not to one rule (unit log); proposals sent to the chair.
+6. NOT MINE: vendorPdfLazy; playerFilesAtRest (f) stays red, named; the stored reference towns.
 
 ## FIX 2 UNIT LOG
 - base reds kept from FIX 1's TABLE below; loadingNarrationRatchet re-run on aa0c7a0bcf: 1 of 6 red (37 > 36).
@@ -61,8 +57,15 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:44 UTC on 2026-1
   box-action-lines (3 of 6 red): TRACED to one ordered rule: "Share" left the reading pages (EDIT TABS 6 unit (c),
   e9741f017d, the owner's standard (viii) of 2026-12-19), and with purchases closed a free maker's saved page draws no
   action line (probe: aside.lk-dr holds "Jump to" alone). Re-aim next, a commit of its own.
-  draft-actions-box (1 of 10, the export sheet not topmost at 10 and 40 px) and pinned-footer (1 of 21): re-run, same reds;
-  tracing next.
+  draft-actions-box (5), NOT ONE RULE: the export's sheet (ExportSheet.jsx, fixed, z 1000, whole window) is mounted inside
+  the bookmark, under .lk-dr-frame and .oc-surface, whose `container: inline-size` (fb64925214, LOOK FRAME 7 R1, 2026-12-12)
+  makes a stacking context, so the header (sticky, z 50) paints over it at 10 and 40 px; the case was written after
+  (33d2c42b59, 2026-12-15). PROPOSED: the sheet drawn at the document's body (or in place, by the pop-ups lane); sent.
+  pinned-footer (1 of 21), NOT TRACED TO A RULE: at 375 main#main-content computes `isolation: isolate` (a stacking
+  context; its source rule not found in my budget), so the reveal's stand-in, a layer inside main at the reveal's z,
+  sits under the in-flow footer (relative, z 2, outside main). PROPOSED: find the isolate on main and judge it against
+  the reveal; no re-aim until then; sent.
+  OutputContainer and the corpus: no src touched by FIX 2 anywhere on this lane.
 
 ## FIX 1's RESUME PLAN (superseded by FIX 2's above; kept for the record)
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
@@ -157,6 +160,8 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
+- FIX 2 e2e/box-action-lines: the saved page's first action line waited on, and "Share" its positive control; the bookmark
+  stands with no action line (purchases closed); "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d).
 - FIX 2 houseDescReadCensus total: 19; 21; the chair's named re-aim, rows TownAddingPage and institutionsView (HELD).
 - FIX 2 loadingNarrationRatchet NULL_FALLBACK_PIN: 36; 35; two silent boundaries narrated by the chair's answer (a).
 - createFirstOneControl, createFirstScreen.guards: the gold action read by `--sf-btn-bg`; read by `--blot-ink`; the
