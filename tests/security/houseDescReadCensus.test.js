@@ -81,6 +81,8 @@ describe('every read of a house\'s description for printing is through the share
   });
 
   it('the census\'s pinned total, a recorded figure the owner signs', () => {
-    expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(19);
+    // 19 -> 21 (THE CHAIR'S NAMED RE-AIM, FIX 2, under the owner's signing of 19:28:49 UTC on 2026-12-20): the rows
+    // TownAddingPage.jsx institutionDescShown (TOWN PAGES 1) and institutionsView.js institutionDescription (LOOK HOUSES 1).
+    expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(21);
   });
 });
