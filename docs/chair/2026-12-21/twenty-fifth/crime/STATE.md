@@ -1,8 +1,9 @@
-# CRIME 1: STATE (lane/crime-2026-12-21, cut at 9dfdb81e17; written 2026-12-21 08:53 UTC)
+# CRIME 1: STATE (lane/crime-2026-12-21, cut at 9dfdb81e17; written 2026-12-21 08:59 UTC)
 
 ## BUILT, BY SHA
 - UNIT 1, THE MEASURE: measure.mjs and MEASURE.md, eee7bb18. Headline sent to the chair.
-- UNIT 2 (i), THE CAPTURE AS ONE PURE SUM: src/generators/economy/criminalCapture.js :: criminalCaptureOf, with tests/generators/criminalCapture.test.js (6 cases; red on the base for want of the module, green after). The commit after eee7bb18. READ BY NOTHING YET: no figure and no page moves.
+- UNIT 2 (i), THE CAPTURE AS ONE PURE SUM: src/generators/economy/criminalCapture.js :: criminalCaptureOf, with tests/generators/criminalCapture.test.js (6 cases; red on the base for want of the module, green after). The commit after eee7bb18. READ BY NOTHING YET: no figure and no page moves. bd828af3.
+- THE SECURITY MEASURE of (e): served.mjs and the table below (the commit after bd828af3). No src changed.
 
 ## RED AND WHY
 - Nothing red by name. Both files of step (i) are new; no standing file of src/ or tests/ is touched yet. Before one is touched, its named tests are run on the base and listed here.
@@ -23,8 +24,17 @@
 - Points of the hundred to the 0 to 100 crime reading: none; new: times 11 (the middle criminal town keeps today's 57.5 at the dial of 1).
 - Crime against order: 0.4 x crime points taken; new: order x (1 - 0.4 x crime / 100).
 
-## SECURITY CLASS (the design's (e))
-- Not yet measured: what a reader's page is served of the criminal line and of a lawful line's part, under every eye. Owed before step (ii).
+## SECURITY CLASS (the design's (e)): WHAT IS SERVED TODAY, MEASURED (served.mjs; 120 towns, 15 born with a criminal line)
+| eye | criminal line | shadow figure | rung | lawful shares sum to 100 |
+|---|---|---|---|---|
+| a reader, the live share at rest | 0 of 15 | 0 | 0 | 15 |
+| a reader, the frozen copy at rest | 0 of 15 | 0 | 0 | 15 |
+| a reader, the capture reading opened by the maker | 3 of 15 | 15 | 0 | 12 |
+| the maker's own record | 15 of 15 | 15 | 15 | 0 (they sum to 100 with the criminal line) |
+- GUARANTEED TODAY, and to be kept by every step: at rest a reader's page is served no criminal line, no shadow figure and no rung; its lawful lines are shared anew over the lines it prints.
+- The eye of a maker's share to a fellow maker is not measured to satisfaction by served.mjs (its row read as a reader's at rest); owed with step (ii).
+- One finding of the design itself (not of today's code) was sent to the chair by message; it bears on steps (iii) and (iv) and is not written here.
+- The cases that guard this: tests/security/ledgerLeakCriminalIncome.test.js (it pins two lists of shares), ledgerLeakCriminalIncomeRoads.test.jsx, incomeMixFollowsPrintedShares.test.js. Step (ii) will move born shares; a red there is a STOP for that step, named to the chair.
 
 ## SIGNED BY THE SEAT / TESTS RE-AIMED
 - None.
@@ -44,8 +54,8 @@
 ## RESUME PLAN
 1. Read the seating message (the chair's record), COMMON-TWENTY-FIFTH, AB-5 point 4, then MEASURE.md here.
 2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (five minutes), then report.
-3. NEXT, before step (ii): the security measure of (e): under every eye, what a reader's page is served of the criminal line and of a lawful line's part (start at src/domain/display/veilWithheld.js, galleryVeil.js, shadowEconomyShown.js and tests/security/ledgerLeakCriminalIncome.test.js); write it here.
-4. Step (ii): the opening and the take. safetyProfile.js near 690 (the base read before the crisis multiplier), economicState.js 339 to 365 and incomeShares.js (the criminal row from the take, not held at the shadow figure); the take never above the opening; a stopped criminal house earns nothing. Red first; run the named tests of each touched file on the base first and list the reds here.
+3. DONE: the security measure of (e), above. Remade by: node docs/chair/2026-12-21/twenty-fifth/crime/served.mjs 40.
+4. NEXT, step (ii): the opening and the take. safetyProfile.js near 690 (the base read before the crisis multiplier), economicState.js 339 to 365 and incomeShares.js (the criminal row from the take, not held at the shadow figure); the take never above the opening; a stopped criminal house earns nothing. Red first; run the named tests of each touched file on the base first and list the reds here.
 5. Step (iii): the road, the dial in one named constant at 1, marked the owner's to strike; (iv) the brakes as multipliers and defenseGenerator.js near 418; (v) one crisis table; (vi) the rungs; (vii) an old town at its first edit (backsFeed.js is the precedent).
 6. THE KNOT OF (iii) and (iv): getInstFlags (priorityHelpers.js) knows only the config and the roster, and crime's new strength needs the made record (income, backing, the order score). Proposed smallest answer: a new reader of the settled record gives crime's strength; the making lays it in one fixed order (order before crime, crime, order after crime, the safety ratio, the rungs) in the pass that already lays the income shares last (weightPass.js).
 7. Each step pushed alone by git push origin HEAD:refs/heads/lane/crime-2026-12-21, one line to the chair a push. No pull request.
