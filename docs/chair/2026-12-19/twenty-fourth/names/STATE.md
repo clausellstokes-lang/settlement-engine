@@ -1,5 +1,37 @@
 # NAMES 1: STATE
 
+## NAMES 4 (the twenty-fifth chair's seat; seated 08:3x UTC on 2026-12-21 on a293684f12, checked equal to the remote)
+
+BUILT, BY SHA:
+- 0179cdfe, LINE 0, unit 3 (a), PROVEN: the held patch as ruled (G and S both), with one line more: a name no word of
+  which is a whole name of the town is not read apart (the blank add reads the editor's whole pool through the rule; without
+  it the chained-add files ran past sixteen minutes). The case: `tests/generators/people/oneWordNameTaken.test.js`, red on
+  the base (9 towns of 200), green after (the one exempt pair pinned). Green by name, one at a time: removePerson (T4 nought,
+  its file untouched), addPersonOverlay, addPersonPasses (14 of 14 towns, no add refused for a taken name), addPerson,
+  personAttributeName, every `tests/generators/people/name*.test.js`. `held/` is emptied.
+- 2e6f569d1f, THE ADD'S BIRTH SEED: `addDrawnPerson` hands the maker `birth: settlement._seed`; nothing new stored. The
+  case: `tests/domain/townEdit/addPersonBirthBlock.test.js`, red first (the Slavic South block, the Mesoamerican day block).
+
+RED, AND WHY: as NAMES 3 lists below (not this seat's), less the three unit (a) cured.
+
+NOT BUILT:
+- The seven peoples after the Norse (RESUME PLAN).
+- FOUND, not ordered: letters that are not plain English letters in the naming lists of peoples already wired
+  (`namingData.js`: germanic 13 entries, slavic 35); proposed smallest answer: fold them as the Norse block's are folded.
+
+RESUME PLAN (NAMES 4):
+1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-3.txt`, the seating message of NAMES 4 (from the chair), this section.
+2. THE BLOCKS, a people a commit, the Norse first, then Celtic, Greek, Arabic, Steppe, South-Asian, Mesoamerican,
+   East-Asian: from ROWS-1, ROWS-1b and OWNER-NAMES beside this file, wired as seen; each its case appended to
+   `tests/generators/people/namesOwnLanguage.test.js`, red first; after each, the count of that people's names whose letters
+   are not plain English letters written here (it must be none).
+3. A byname with no "the" is declared to the one reader (`nameParts.js`, `nameForms.js`); NAMES 2's plan point 6 below.
+4. A pinned name an ordered list moved is re-aimed by name, each kind of move a commit of its own, listed here. The golden
+   master and the stored towns are not recorded again. A red under `tests/security` is a stop for that unit, named to the chair.
+5. Run files one at a time (`sh scripts/gate-tail.sh npx vitest run <file>`); never edit `src` while a run is going.
+6. The larger pools on `lane/name-pools-2026-12-21` are not wired and not read.
+7. Push: `git push origin HEAD:refs/heads/lane/names-1-2026-12-20`, the hook's end read through a file; no line to the chair.
+
 ## NAMES 3 (the twenty-fifth chair's seat; seated 05:1x UTC on 2026-12-21 on a54bbc1ce1, the base the chair named at 05:27 UTC)
 
 BUILT, BY SHA:
