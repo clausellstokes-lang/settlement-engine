@@ -22,44 +22,28 @@ RED, AND WHY (none by this seat; each equal on a clean copy of the base `1c54802
 NOT BUILT
 - Nothing ordered is left unbuilt.
 
+THE READINGS
+- Read by the powers chair and one second reader (its verdict sent by message): 7 (a) `ba8627b4`, 7 (b) `ad6a5ef1`, stop 1 `39ac34d50`, 7 (c) `d47166450`: STAND, with one finding, cured at `72357128d`.
+- STILL OWED, by the first chair's reader: the reading of `72357128d` (the finding's cure), `df778f2c8` (the safer reading of the check) and `7328fd751` (the one word); and one walk, signed in on a real saved town, of a Save pressed after another in-session write (sent by message; this seat may touch no hosted database).
+- The family does not join today; this lane goes to the next account as a lane.
+
+TOWN SECOND 8 CLOSED at the powers chair's word of 06:32 UTC on 2026-12-21 (the allowance).
+
 FOR STRIKING
 - The refusal a moved saved town takes at the press: `saved_town_moved`, "<town> was changed somewhere else. Cancel and open it again." (stood already; old: said only by the record's own write).
 - The refusal a failed read takes: `save_failed`, "Could not save this. Try again." (old: no read, no refusal; new: this line, which stood already).
 
 THE TESTS RE-AIMED: none (one pin of a sentence added, `tests/ui/townPowersPage.test.jsx`, old: none; new: "This name is already used in Orderby. Choose another."; the cause: the chair's word of 05:49 UTC). SIGNED BY THE SEAT: none.
 
-RESUME PLAN (TOWN SECOND 8)
-1. Rulebook: the seating message and `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on `lane/chair-2026-11-08`; report to the powers chair alone.
-2. Stand at the lane's tip; `npm ci`; push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`, with the hooks. No pull request.
-3. DONE AND PUSHED: stop 1, unit 7 (c), the cure of the second reader's one finding, the safer reading of the check and the one word (shas above). 7 (a), 7 (b), stop 1 and `saves.read` STAND by the second reading.
-4. NEXT: nothing in hand; stand for the chair's word. NOT THIS SEAT'S: `powerNameHeld.js` and `powerRename.js` (another seat tightens the name guard).
-5. No merge is taken unless the chair names one; a merging seat takes this lane into the family's lane.
-6. NOT THIS SEAT'S: the server's part of a rename; any file under `supabase/`; the base powers' simpler names; the sliders' strength.
-7. The page's Save joins the combined copy only with 7 (a), (b), (c) and the cure read by the chair and a second reader.
-
-TOWN SECOND 7 SEATED at about 18:40 UTC on 2026-12-20 on the tip `4d4b452627ba3150dd5e4062d51c795927a5fee7` (equal, read by name), by the
-chair's seating message; the record at `b17e8460`; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 6 closed with unit 5 whole.
-
-TOWN SECOND 6 SEATED at about 17:30 UTC on 2026-12-20 on the tip `cdd1776885089afb42a08d44ecc774130eed973a` (equal, read by name), by the
-chair's seating message; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 5 closed at its context line at that tip.
-
-TOWN SECOND 5 SEATED at about 14:46 UTC on 2026-12-20 on the tip `1fd415e073a80ff941e3089d3186f7af121e3dc7` (equal, read by name), by
-the chair's seating message stamped 14:45 UTC; start file `docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-5.txt` on the
-record at `ad09aa35`, sha256 `b45061a0...ab20`, equal. TOWN SECOND 4 closed at its context line at that tip.
-
-TOWN SECOND 3 CLOSED AT ITS CONTEXT LINE after STEP 5 (2026-12-20, at 10:29 UTC). TOWN SECOND 4 SEATED at about 10:35 UTC on the tip
-`0e378fc33903b5e716d17c30ce37466eb55d3cb8` (equal, read by name), by the chair's seating message (filed on the record when the chair files it);
-`START-SUCCESSOR.txt` sha256 equal.
-
-The town editor's second round (the twenty-fourth chair's AA-7 point 5 and AA-8 point 9; start file
-`docs/chair/2026-12-19/twenty-fourth/prompts/START-TOWN-SECOND-1.txt` on `lane/chair-2026-11-08` at `60ba965f`, sha256
-`b77ecef6...d434`, equal). Lane `lane/town-second-2026-12-20`, made at `9ba59548ee643c7d70ff034a61b32255bb25b89f` (the
-combined copy: the town merge with its STATE). Seated 2026-12-20 at about 04:42 UTC. TOWN SECOND 1 closed at
-`5f4af360abc7e4feb1c85fcb0b5b6171d6ea9275`. TOWN SECOND 2 seated at about 06:08 UTC on the same lane at that tip, by the
-twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7, summed below), start file
-`START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, equal) with its predecessor's. TOWN SECOND 2 closed at its context line at
-`8f812e5632b4db21e46184372bb7f679cc2d129a`. TOWN SECOND 3 seated at about 08:52 UTC on that tip (equal, read by name), by the chair's
-seating message of 08:49 UTC (its point 5 is the work list below, RESUME PLAN point 4); `START-SUCCESSOR.txt` sha256 equal.
+RESUME PLAN (TOWN SECOND 8, closed 06:32 UTC on 2026-12-21)
+1. Rulebook: your own seating message and the common page it names on `lane/chair-2026-11-08`; report to your chair alone.
+2. Stand at this lane's tip; `npm ci`; push only `git push origin HEAD:refs/heads/lane/town-second-2026-12-20`, with the hooks. No pull request, no merge unless the chair names one.
+3. DONE AND PUSHED (section above, by sha): stop 1; unit 7 (c); the cure of the second reader's finding; the safer reading of the check; the one word.
+4. NEXT: stand for the findings of the first chair's reader on `72357128d`, `df778f2c8` and `7328fd751`; build only what the chair orders of them, red first, a plant for each guard.
+5. The rename cases to run by name: `tests/ui/townPowersPage`, `townPowersHides`, `townPowersFreshRow`, `renameHidesChain`, `renameHidesWhole`, `renameHidesServed.pglite`, `savedRowRead`, `tests/security/editKitPage.test.jsx`, `e2e/town-powers-rename.spec.js`.
+6. Red on the base and not this lane's: the ten files listed above under RED, AND WHY; touch nothing for them.
+7. NOT THIS SEAT'S: the server's part of a rename; any file under `supabase/`; `powerNameHeld.js` and `powerRename.js` (another seat); the base powers' simpler names; the sliders' strength.
+8. The page's Save joins the combined copy only with every unit above read by the chair and a second reader.
 
 ## Pushes
 
