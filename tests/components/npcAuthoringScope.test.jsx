@@ -116,8 +116,9 @@ async function openMara() {
   // give the real lazy boundary an honest component-test budget. FPQ-86 (2026-10-02): 15 s, not 5 s —
   // the same 5 s budget behind a lazy boundary failed twice in the coverage-floors job, whose
   // instrumented runner ran that file about twice as slowly as the push run (realmHeraldGate).
-  const card = await screen.findByRole('button', { name: /Mara/i }, { timeout: 15000 });
-  fireEvent.click(card);
+  // RE-AIMED (NO FOLDS F5): the card was found as a control and pressed; on a desk it stands open and is no control.
+  const name = await screen.findByText('Mara', { selector: '.lk-entry__name' }, { timeout: 15000 });
+  expect(name.closest('.lk-people-person').querySelector(':scope > .lk-fold--open'), 'the card stands open').toBeTruthy();
   expect(await screen.findByText('She controls the old ferry.')).toBeTruthy();
 }
 
