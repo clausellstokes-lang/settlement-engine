@@ -6,6 +6,7 @@
  *   toggleShareEye(deltas, address, defaults)  the eye of "Choose what's hidden": a rumour's lifts it or takes it back
  *   curateModelWithRumors(copy, deltas, rows)  the screen's model, with a row a liftable rumour in the Rumours section
  *   overridesAfterLift(save, address)          a row's overrides after one rumour's eye, and whether it took one back
+ *   withLiftOf(from, to)                       `to` with every rumour `from` shows written shown again
  *
  * A share lifts a rumour by one stored row, `card:rumor:<id>` written shown; every rumour is hidden by default, and a
  * share that is not marked lifts none. The row is inert to the veil's cut (`galleryVeil.js :: resolveVeil` admits no such
@@ -90,4 +91,14 @@ export function overridesAfterLift(save, address) {
     overrides: clampHeldSnapshot(writeShareVeil(held, next), save?.gallery_share_dm === true),
     closing: [...before].some((id) => !now.has(id)),
   };
+}
+
+/**
+ * R's write-back: the overrides `to` with every rumour `from` shows written shown again (a switch's Yes whose save was refused
+ * leaves the stamp as it was, so the rows it took out go back and the switch draws No).
+ * @param {unknown} from @param {unknown} to @returns {unknown}
+ */
+export function withLiftOf(from, to) {
+  const back = [...liftedRumorIdsOf(from)].map((id) => ({ address: `${RUMOR_ADDRESS_PREFIX}${id}`, hidden: false }));
+  return back.length ? writeShareVeil(to, [...readShareVeil(to).deltas, ...back]) : to;
 }

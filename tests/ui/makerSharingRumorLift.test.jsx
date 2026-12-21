@@ -119,6 +119,18 @@ describe('the lift on the Sharing page', () => {
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
   }, 90_000);
+  test('"Hide all secrets" On whose save is refused: the rumours it took back are written back, the error line shows, nothing pressed', async () => {
+    const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    held.overrides = lifted;
+    held.failSave = true;
+    render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={town} auth={ME} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'On' }));
+    await waitFor(() => expect(memberOverridesSent().length).toBe(2), { timeout: 60_000 });
+    expect(memberOverridesSent()[0].patch.gallery_member_overrides.$veil.deltas).toEqual([]);
+    expect(held.overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
+  }, 90_000);
   test('a record with no liftable rumour draws no such group', async () => {
     render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={{ name: 'Zq Town', npcs: [] }} auth={ME} />);
     await new Promise((r) => setTimeout(r, 50));

@@ -55,7 +55,7 @@ import { t } from '../../copy/index.js';
 import './makerSharing.css';
 import { Row as CurateRow } from './CurateMode.jsx';
 import useLiftableRumorRows from '../../hooks/useLiftableRumorRows.js';
-import { liftedRumorIdsOf, overridesAfterLift, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
+import { liftedRumorIdsOf, overridesAfterLift, withLiftOf, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
 import { saves as savesService } from '../../lib/saves.js';
 
 /** THE LIFT (N-145): the rumours' section, by the curate screen's own printed label. */
@@ -195,6 +195,18 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           ? { gallery_share_dm: patch.gallery_share_dm, gallery_member_overrides: patch.gallery_member_overrides }
           : { gallery_share_dm: patch.gallery_share_dm });
       } catch { /* non-fatal */ }
+      // R: Yes took every shown rumour back, so the town is saved (its stamp composed again) and pressed where it is shared; a
+      // save refused writes the rumours back (the switch then draws No) and its error line stands
+      if (yes && overridesGo && liftedRumorIdsOf(overrides).size && settlement) {
+        try {
+          await savesService.update(saveId, { settlement });
+        } catch (e) {
+          const back = await updateGalleryMetadata(saveId, { memberOverrides: withLiftOf(overrides, next) });
+          try { updateSavedSettlement?.(saveId, { gallery_member_overrides: back.gallery_member_overrides }); } catch { /* non-fatal */ }
+          throw e;
+        }
+        if (way !== 'none') await updateSharedPage(saveId);
+      }
       if (live.current) setPending(null);
       await refresh();
     } catch (e) {

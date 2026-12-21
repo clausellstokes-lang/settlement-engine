@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
 import { CARD_KINDS, defaultVeilFor, resolveVeil, readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress, VEIL_OVERRIDE_KEY } from '../../domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
@@ -172,7 +173,8 @@ export function switchDrawn({ save, overrides, record, way }) {
   if (way !== 'public') return stored;
   if (stored === null) return null;
   if (stored === false) return false;
-  return !anySecretOpen(overrides, record, stored, 'public');
+  // R (the owner's words of 2026-12-21): while any rumour is shown, the switch draws No, so Yes can be pressed
+  return !anySecretOpen(overrides, record, stored, 'public') && !liftedRumorIdsOf(overrides).size;
 }
 
 /**
@@ -187,7 +189,10 @@ export function overridesAfterSwitch(overrides, hideAll) {
   const veil = readShareVeil(overrides);
   // HIDING ACTS AT ONCE, SHOWING WAITS FOR THE UPDATE (the chair's ruling of 01:41 UTC): Yes takes the shown writings and the old
   // trues out; No takes out only the hidden writings, so nothing leaves readers' pages before the next update
-  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => isSecretAddress(d.address) && (hideAll ? !d.hidden : d.hidden);
+  // R (the owner's words of 2026-12-21, "Rumors should be hidden all at once with hide all secrets"): Yes also takes out every
+  // rumour's writing that reads shown; No shows no rumour
+  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => (isSecretAddress(d.address) && (hideAll ? !d.hidden : d.hidden))
+    || (hideAll && d.address.startsWith(RUMOR_ADDRESS_PREFIX) && !d.hidden);
   const raw = veil.marked && Array.isArray(/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) ? /** @type {any[]} */ (/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) : [];
   const stored = raw.filter((d) => isObj(d) && typeof d.address === 'string' && typeof d.hidden === 'boolean');
   const dropDeltas = stored.some(goes);
