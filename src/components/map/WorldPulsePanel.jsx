@@ -15,6 +15,7 @@
  * prose-leak-allowance: tick 2
  */
 
+import '../../styles/organicMotion.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, BookMarked, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 

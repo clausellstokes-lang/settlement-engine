@@ -1,3 +1,4 @@
+import '../../styles/organicMotion.css';
 import {
   BLUE, BLUE_BG, BORDER, FS, GREEN, GREEN_BG, RED, RED_BG, R, SP,
   sans,

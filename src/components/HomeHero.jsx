@@ -18,6 +18,7 @@
  * the flat plate are the Deep Craft craft layer that sits on top.
  */
 
+import '../styles/organicMotion.css';
 import { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStore } from '../store/index.js';
