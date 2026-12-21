@@ -18,7 +18,7 @@
  */
 import { tokenCase } from '../labelLadder.js';
 import { FS, swatch, MUTED, GOLD_DEEP } from '../../theme.js';
-import { Section } from '../Primitives';
+import { SectionFold } from '../../organic/Devices.jsx';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 
@@ -100,7 +100,8 @@ export default function MarketPricesSection({ prices }) {
   const mobile = useIsMobile();
   if (!pricesMoved(prices)) return null;
   return (
-    <Section title="Market Prices" collapsible defaultOpen accent={GOLD_DEEP}>
+    // THE KIT'S SECTION, ALWAYS OPEN, NO BOX (NO FOLDS F12), as the ledger's other sections are.
+    <SectionFold head="Market Prices" id="economics-market-prices">
       {/* ON THE PAPER (CARDS 3, AA-9 point 4; the aside's form, the chair's ruling of 06:56 UTC): the crier's line is the kit's
           Quotation (organicDevices.css `.lk-quote`: indented italic, no rule at its left); its own size and ink kept. */}
       {prices.highlight && (
@@ -121,6 +122,6 @@ export default function MarketPricesSection({ prices }) {
       <p style={{fontSize:proseFontSize(FS.xxs, mobile),color:MUTED,fontStyle:'italic',margin:'8px 0 0',lineHeight:1.4}}>
         Dear or cheap against what things usually cost here, given what the roads are bringing in now. What a coin is worth is yours to set at the table.
       </p>
-    </Section>
+    </SectionFold>
   );
 }
