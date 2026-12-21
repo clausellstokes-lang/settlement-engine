@@ -112,6 +112,11 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
   - TIES CHECKED: a moved rule now loads after the global sheets; the only same-property rules on elements carrying a moved class are a11y.css's link-reach transition (higher specificity, wins as before) and dossierRail.css's .lk-dr animation (not a child the arrival selector reaches).
   - tests run by name, 91 files naming organic.css or a changed component: 12 files red, 39 cases, the SAME 39 red with the base sources (no new red). organicSamples' drift case red on the base and the same after.
 
+- (b) STOP 2, piece 2, c13619e7: a11y.css's rules no eager module names (LINK REACH 1: .lk-verb[aria-pressed], .lk-db__choice .lk-verb[aria-pressed], .lk-sl-list a[aria-current]; CURES LOOK B 1 (18): the blotgold rule) move whole to src/styles/a11yLazy.css, imported by HomeLanding, edit/CardEditorDialog, edit/EditModeShell, home/LandingBelowFold, organic/Devices, organic/Manuscript, organic/SectionList, organic/samples/look/LookRail, settlement/EditVerb. DecreeRegistryPage and DossierBar pin their own import lists: they take the sheet through their importers (EditModeShell, its one importer; OutputContainer -> DossierRail -> SectionList, and LookRail).
+  - render-blocking CSS 19,968 -> 19,684 (budget 19,800): GREEN. firstPaintNonJs 8/8. smoke:boot PASS. vendorPdfLazy the same 4 red.
+  - tests run by name, 79 files naming a11y.css or a changed component: the red files and cases the same as with the base sources (decreeRegistryPage A10 green again once its own import was taken back).
+  - (b) DONE.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -138,8 +143,8 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
-2. Order (seat BOOT 2): (a) done; (b) STOP 2 piece 1 done (19,968 of 19,800).
-3. (b) NEXT: a11y.css's rules only lazy modules name (lines of LINK REACH 1: .lk-verb[aria-pressed], .lk-db__choice .lk-verb[aria-pressed], .lk-sl-list a[aria-current]; CURES LOOK B 1 (18) blotgold) to a sheet imported by each module naming them; measure; if still over: stop, the figure and the remaining rules by sheet.
+2. Order (seat BOOT 2): (a) done; (b) STOP 2 done (19,684 of 19,800).
+3. (c) NEXT.
 4. (c) STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time, its chunk also fetched at idle once the first page has painted; a synchronously used action stays eager, listed with bytes. Measure; if over: stop, figure and eager list.
 5. (d) STOP 3: engine modules with consumers OUTSIDE the engine (FIX-B2 method), each such leaf pinned out; if 909,928 not reached: stop, the gap.
 6. Measure: VERIFY_DIST=1 tests/build/firstPaintNonJs.test.js, vendorPdfLazy.test.js; scratch chunk dump (a vite config spreading vite.config.js with a generateBundle plugin, never committed).
