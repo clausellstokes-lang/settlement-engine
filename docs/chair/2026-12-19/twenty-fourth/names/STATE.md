@@ -1,5 +1,58 @@
 # NAMES 1: STATE
 
+## NAMES 3 (the twenty-fifth chair's seat; seated 05:1x UTC on 2026-12-21 on a54bbc1ce1, the base the chair named at 05:27 UTC)
+
+BUILT, BY SHA:
+- 87796ecb80, unit 3 (c): `nameMaker.js :: namesOfferedFor`, read by `typedWords.js :: namePoolOf`. Offered: the names the
+  rules make for the town's own block, the person's sex and standing (a ruler's and a house's forms only to those who stand
+  so). `personAttribute.js :: nameOptions` leaves out what the site's rename would refuse for another person's sake. No draw
+  moved: the 200 towns' people (seeds names2-one-0 to -199) byte-equal before and after. Born names inside the offer: 487
+  of 487 on the fourteen towns (5 more cards bear a description, "The Veteran Soldier", no name the rules make); 5947 of
+  5947 on the 200. Cases: `tests/generators/people/namesOffered.test.js`, `personAttributeName.test.js` (its new case).
+- 0bfd520e89: the pin re-aimed (below).
+
+HELD, NOT COMMITTED (unit 3 (a) and (b); the facts sent to the chair, its ruling awaited):
+- The one rule (`nameMaker.js :: nameTakenInTown`, read by every maker and by the add) is written and kept as a patch off
+  the tree. With it: 21 towns of 200 holding a pair fall to 1; 47 people changed in 21 towns.
+- THREE DRAWS HAVE NO TRY TO SPEND, so the rule alone does not reach nought: the Germanic row (its given name is the
+  birth's draw); a ruler's one name (T4 stays 11); a Latin noble house's woman (names2-one-64).
+- TRIED IN SCRATCH: the Germanic row and the ruler re-pick the given name from the culture's own list where the name is
+  taken: fourteen towns 0 pairs, 2 people of 492 changed, removePerson T4 nought with its file untouched, both chained-add
+  files green (14 of 14). NOT BUILT until ruled.
+- The chained adds with the rule alone: 12 of 14 whole; a refused add is refused again at the same press, and the next add
+  too in 4 of 5 towns (the newcomer's id keys the same births).
+
+RED, AND WHY:
+- `tests/domain/townEdit/removePerson.test.js` T4 (11), `addPersonOverlay.test.js`, `addPersonPasses.test.js` (the chain,
+  hamlet add 19): as NAMES 2 left them; they wait for unit (a).
+- `tests/lint/writerReach.walker.test.js`: 9 red on the base a54bbc1ce1 itself (a frozen register); not this seat's.
+
+NOT BUILT: the add hands the maker no birth seed, so a newcomer in a town of a row with blocks is named by the row's first
+block (found, sent to the chair). The blocks still owed (NAMES 2's plan, point 6), none started.
+
+FOR STRIKING:
+- The editor's offer for a person: was a given name with a family name (1416 for a Germanic thorp); now every name the
+  rules make for that person (a townsman: Germanic 258184, Greek 85262, Steppe 74591, South-Asian 39324, Arabic 20161,
+  Celtic 19100, Norse 16093, Latin 9398, Slavic 2375 or 17739 by block, Mesoamerican 314; East-Asian as before, 5400).
+- A power's face is offered its row's house forms, whichever the power; a card's title is read as it was born
+  (`institution.title`).
+- `nameOptions` leaves out a one-word name that is a word of another person's name, and a name one of whose words is
+  another person's one-word name (the site's rename refuses both).
+
+THE TESTS RE-AIMED:
+- `tests/domain/townEdit/addPerson.test.js` line 170: old `expect(name).toMatch(/^\S+ \S+$/)`; new
+  `expect(namePoolOf(s, {})).toContain(name)`; the cause, unit (c): the pool is the rules' names, not two words. 0bfd520e89.
+
+RESUME PLAN:
+1. Read COMMON-TWENTY-FIFTH, the seating message of NAMES 3 (from the chair), this section, then NAMES 2's below.
+2. Unit (a): take the chair's ruling on the three draws with no try; the rule is `nameTakenInTown` in `nameMaker.js`, every
+   maker's `taken.has` routed through it, `addPerson.js` reading it at the clash and handing the town's names at the birth;
+   its case `tests/generators/people/oneWordNameTaken.test.js` (the 200 seeds, red at 21 on the base). One commit.
+3. Unit (b): after (a), run removePerson, addPersonOverlay, addPersonPasses by name; change no test; send the counts.
+4. Then the blocks owed, NAMES 2's plan point 6, with the chair's rulings (i) to (iii) of the seating message; the Norse
+   block's case also proves no thorn, no eth, no accent in a born name over the 200 seeds (the chair, 05:15 UTC).
+5. A scratch probe is never left under `tests/`: the push's hook lints it.
+
 ## NAMES 2 (the twenty-fifth chair's seat; paused at about 02:11 UTC, RELEASED at 04:40 UTC on 2026-12-21)
 
 THE SEAT: NAMES 2, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL). Seated about 01:50 UTC on
