@@ -35,7 +35,7 @@ export const pricingPage = {
     serviceLine: 'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor AI tasks',
-      lead: 'Comes with Cartographer.',
+      lead: 'Comes with Cartographer. Narration needs only credits, on any plan.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'Bring your own key: with your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
       menuLink: 'See the task menu',
