@@ -52,8 +52,8 @@ export function CurateEye({ hidden, label, onToggle }) {
   );
 }
 
-/** One fact row: words on the left, the eye in the slot on the right. */
-function Row({ eye, title, text, preview, onToggle, mobile }) {
+/** One fact row: words on the left, the eye in the slot on the right. THE LIFT (N-145): the Sharing page draws its rumour rows with it. */
+export function Row({ eye, title, text, preview, onToggle, mobile }) {
   if (preview && eye.hidden) return null;
   const note = stateWords(eye.hidden, eye.defaultHidden);
   return (

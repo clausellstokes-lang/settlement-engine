@@ -5,6 +5,7 @@
  *   liftedRumorIdsOf(memberOverrides)          the ids of the rumours a share lifts
  *   toggleShareEye(deltas, address, defaults)  the eye of "Choose what's hidden": a rumour's lifts it or takes it back
  *   curateModelWithRumors(copy, deltas, rows)  the screen's model, with a row a liftable rumour in the Rumours section
+ *   overridesAfterLift(save, address)          a row's overrides after one rumour's eye, and whether it took one back
  *
  * A share lifts a rumour by one stored row, `card:rumor:<id>` written shown; every rumour is hidden by default, and a
  * share that is not marked lifts none. The row is inert to the veil's cut (`galleryVeil.js :: resolveVeil` admits no such
@@ -12,7 +13,7 @@
  * (`components/new/publicProseCompose.js`), its telling and where it is heard alone, judged there by `rumorLiftable`.
  * @enforced-by tests/domain/display/rumorLift.test.js
  */
-import { readShareVeil, clampVeilDeltas, writeShareVeil, toggleVeilDelta, curateModelFor, CURATE_SECTIONS } from './galleryVeil.js';
+import { readShareVeil, clampVeilDeltas, writeShareVeil, toggleVeilDelta, curateModelFor, CURATE_SECTIONS, clampHeldSnapshot } from './galleryVeil.js';
 
 /** The address of a rumour of the town's own set in a share's veil. */
 export const RUMOR_ADDRESS_PREFIX = 'card:rumor:';
@@ -72,4 +73,21 @@ export function curateModelWithRumors(publicSettlement, deltas, rumors) {
   const mine = rows.filter((e) => e.hidden).map((e) => ({ address: e.address, text: e.label, byDefault: true }));
   const lines = at < 0 ? [...model.lines, ...mine] : [...model.lines.slice(0, at), ...mine, ...model.lines.slice(at)];
   return { ...model, sections, lines, count: lines.length };
+}
+
+/**
+ * One rumour's eye pressed on a saved row (the Sharing page): the row's overrides after it, written as the curate screen's
+ * Done writes them (the held copy clamped to the row's own switch), and whether the press took a lifted rumour back.
+ * @param {any} save the saved row @param {string} address a rumour's address
+ * @returns {{ overrides: unknown, closing: boolean }}
+ */
+export function overridesAfterLift(save, address) {
+  const held = save && typeof save === 'object' ? save.gallery_member_overrides : null;
+  const before = liftedRumorIdsOf(held);
+  const next = toggleShareEye(readShareVeil(held).deltas, address, []);
+  const now = liftedRumorIdsOf(writeShareVeil({}, next));
+  return {
+    overrides: clampHeldSnapshot(writeShareVeil(held, next), save?.gallery_share_dm === true),
+    closing: [...before].some((id) => !now.has(id)),
+  };
 }

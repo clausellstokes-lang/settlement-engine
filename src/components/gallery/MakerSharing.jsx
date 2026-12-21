@@ -53,6 +53,13 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
 import './makerSharing.css';
+import { Row as CurateRow } from './CurateMode.jsx';
+import useLiftableRumorRows from '../../hooks/useLiftableRumorRows.js';
+import { liftedRumorIdsOf, overridesAfterLift, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
+import { saves as savesService } from '../../lib/saves.js';
+
+/** THE LIFT (N-145): the rumours' section, by the curate screen's own printed label. */
+const RUMOURS = 'Rumours & News';
 
 /** The address a reader opens, for a slug (the share settings' own form). @param {string} slug */
 export function addressFor(slug) {
@@ -313,6 +320,30 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // words, states and handlers as they stood on the form's own row of presses, which is gone. The handlers are read when pressed.
   const stands = !!auth?.user && !!saveId;
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) the page is read: what is chosen, as words
+  // THE LIFT (N-145): one row a liftable rumour of the maker's record, the curate screen's own Row and eye, above a phone's width
+  const rumorRows = useLiftableRumorRows(settlement, stands && !phone);
+  const [lifting, setLifting] = useState(false);
+  const lifted = liftedRumorIdsOf(overrides);
+  /** An eye's press writes the share's overrides as the curate screen's Done does; a lifted rumour taken back is then saved
+   *  (its stamp composed again) and the shared page pressed, so it leaves the readers' page at once. */
+  const pickLift = async (/** @type {string} */ address) => {
+    if (lifting) return;
+    const { overrides: nextOverrides, closing } = overridesAfterLift(save, address);
+    setLifting(true); setError(null);
+    try {
+      const patch = await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides });
+      try { updateSavedSettlement?.(saveId, { gallery_member_overrides: patch.gallery_member_overrides }); } catch { /* non-fatal */ }
+      if (closing && way !== 'none' && settlement) {
+        await savesService.update(saveId, { settlement });
+        await updateSharedPage(saveId);
+      }
+      await refresh();
+    } catch (e) {
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    } finally {
+      if (live.current) setLifting(false);
+    }
+  };
   const onPrivateNow = choice === 'private';
   const latest = useRef({ press, openAsk, openPreview });
   useLayoutEffect(() => { latest.current = { press, openAsk, openPreview }; });
@@ -474,6 +505,17 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
             <Button variant="secondary" size="sm" aria-pressed={!narrated} onClick={() => pickNarrated(false)}>{W.no}</Button>
           </div>
           {narratedLine && <p className="ms-hint" data-sharing-narrated-line="">{narratedLine}</p>}
+        </div>
+      )}
+
+      {rumorRows.length > 0 && (
+        <div className="ms-group" role="group" aria-labelledby="ms-rumours" data-sharing-rumours="">
+          <span className="ms-label" {...head('ms-rumours', RUMOURS)}>{RUMOURS}</span>
+          {rumorRows.map((r) => {
+            const address = `${RUMOR_ADDRESS_PREFIX}${r.id}`;
+            return <CurateRow key={address} eye={{ address, hidden: !lifted.has(r.id), defaultHidden: true }} title={r.telling} text={r.heard}
+              preview={false} onToggle={pickLift} mobile={false} />;
+          })}
         </div>
       )}
 

@@ -10,7 +10,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { writeShareVeil, resolveVeil, defaultVeilFor, applyVeil, toggleVeilDelta } from '../../../src/domain/display/galleryVeil.js';
-import { liftedRumorIdsOf, toggleShareEye, curateModelWithRumors } from '../../../src/domain/display/rumorLift.js';
+import { liftedRumorIdsOf, toggleShareEye, curateModelWithRumors, overridesAfterLift } from '../../../src/domain/display/rumorLift.js';
 
 const A = 'rumor.1.0a0b0c0d';
 const B = 'rumor.2.1f2e3d4c';
@@ -64,5 +64,16 @@ describe('the screen that chooses what is hidden', () => {
     expect([eye.hidden, eye.defaultHidden]).toEqual([false, true]);
     const none = curateModelWithRumors({ name: 'Ashby' }, [{ address: at(B), hidden: false }], []);
     expect(none.sections.find((x) => x.id === 'rumors').groupings.some((/** @type {any} */ g) => g.address.startsWith('card:rumor:'))).toBe(false);
+  });
+});
+
+describe('one rumour\'s eye on a saved row', () => {
+  it('lifting writes one row shown and takes nothing back; taking it back says so and leaves the list as it was', () => {
+    const lift = overridesAfterLift({ gallery_member_overrides: writeShareVeil({}, []), gallery_share_dm: false }, at(A));
+    expect([...liftedRumorIdsOf(lift.overrides)]).toEqual([A]);
+    expect(lift.closing).toBe(false);
+    const back = overridesAfterLift({ gallery_member_overrides: lift.overrides, gallery_share_dm: false }, at(A));
+    expect(liftedRumorIdsOf(back.overrides).size).toBe(0);
+    expect(back.closing).toBe(true);
   });
 });
