@@ -63,6 +63,14 @@ const EXEMPT = Object.freeze({
   'src/domain/display/stateProse/generalStateProse.js': { count: 1, reason: THE_NAME },
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
   'src/domain/display/stateProse/magicFlagTruth.js': { count: 1, reason: `${IDENTITY} (a backer's category, looked up by its name: the K3-3 key form)` },
+  // LISTED BY FIX 1 (2026-12-21; AB-6 point 8 of the record, red on join 27): six files the scan found unlisted, each line read
+  // and each a join keyed by a power's name (which power), none a kind read off it.
+  'src/domain/display/unseenCaptureIds.js': { count: 1, reason: `${IDENTITY} (the hidden set's ids: a capture names the power it rides on, 81)` },
+  'src/domain/townEdit/addPerson.js': { count: 4, reason: `${IDENTITY} (a new person's ties kept to the powers the town holds and the veiled set, by name: 268, 269, 434, 435)` },
+  'src/domain/townEdit/townWeight.js': { count: 1, reason: `${IDENTITY} (each power's raw weight looked up by its name, 205)` },
+  'src/domain/townEdit/weightSeam.js': { count: 2, reason: `${IDENTITY} (the worked power and the kept share joined to their rows by name, 46 and 78)` },
+  'src/generators/economy/incomeShares.js': { count: 2, reason: `${IDENTITY} (the open powers' set and the income sums keyed by name, 147 and 148)` },
+  'src/generators/weightPass.js': { count: 1, reason: `${IDENTITY} (the kept share joined to its row by name, 71)` },
   'src/domain/townEdit/backsFeed.js': { count: 7, reason: `${IDENTITY} (the feed's join of the roster's rows to the powers the page lists and to the two sums, by name; TOWN SECOND 5)` },
   'src/domain/dossier/powerStrata.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype: kind.occupier')}; routed (R6, the chair's ruling of 20:40 UTC on 2026-11-29) — a vacant seat's claimants (CLAIMANT_NAMED): kind.claimant` },
   'src/domain/dossier/powerSupport.js': { count: 7, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form; the town's own tie to a power it keeps hidden, kept beside a maker's list by the hidden rows' folded names, TOWN SECOND 4; and beside a maker's push, TOWN SECOND 5)` },
