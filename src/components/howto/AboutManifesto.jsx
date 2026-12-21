@@ -149,9 +149,12 @@ export default function AboutManifesto() {
         <p>
           Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an
           economy, people with reasons and a history for each, all remembered when the party doubles
-          back a year later. Every settlement you forge is yours. Name it. Forge again if it does not
-          fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add your own
-          institutions and gods, and link your settlements as neighbours.
+          back a year later.
+        </p>
+        <p>
+          Every settlement you forge is yours. Name it, and rename anyone in it.
+          Forge again if it does not fit. Keep your own notes beside it. With Cartographer, add your
+          own institutions and gods, and link your settlements as neighbours.
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
