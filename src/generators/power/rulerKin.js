@@ -14,7 +14,7 @@
  */
 import { inferFactionCategory } from './factionCategories.js';
 import { faceBearingHouseNames, hasHouseOfKind } from '../people/representatives.js';
-import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
+import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { FACTION_LABEL_SIBLINGS } from '../../data/factionLabelSiblings.js';
 
 /**
@@ -90,7 +90,7 @@ export function settleHouselessPowers(factions, institutions) {
   const rulerKind = backingArchetypeOf(governing);
   const faced = faceBearingHouseNames(institutions);
   const housed = new Set();
-  for (const [house, list] of dealDoubledNiches(view, houseBacksOf(view))) {
+  for (const [house, list] of dealDoubledNiches(view, houseOwnBacksOf(view))) {
     if (faced.has(house)) for (const back of list) if (back.share > 0) housed.add(back.faction);
   }
   /** @type {string[]} */ const folded = [];

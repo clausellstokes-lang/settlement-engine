@@ -56,7 +56,7 @@ import { FACES_127 } from '../../data/officeHolderForms.js';
 import { themeOfText } from '../hookThemes.js';
 import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
-import { dealDoubledNiches, houseBacksOf } from '../dossier/powerSupport.js';
+import { dealDoubledNiches, houseOwnBacksOf } from '../dossier/powerSupport.js';
 import { birthFactsOf } from '../facts/factsOf.js';
 import { resolveGenerationContentProfile } from '../generationContentProfile.js';
 import { generateCrimeLevel, generateSingleNPC, getStressHistory, mergeNPCLists } from '../../generators/npcGenerator.js';
@@ -263,7 +263,7 @@ export function addDrawnPerson(settlement, change) {
     const powers = new Set(factions.map((f) => String(f.faction || '')));
     // the veil bit of each power, as the forge stamps it (castPowers.js :: landMemberships)
     const veiled = new Set(factions.filter((f) => isVeiledPower(f) || rec(stressPowerRowOf(settlement, f)).veiled === true).map((f) => String(f.faction || '')));
-    const backs = list(dealDoubledNiches(settlement, houseBacksOf(settlement)).get(String(houseName)) || []);
+    const backs = list(dealDoubledNiches(settlement, houseOwnBacksOf(settlement)).get(String(houseName)) || []);
     card.memberships = backs
       .filter((b) => Number(b.share) > 0 && powers.has(String(b.faction)))
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
@@ -429,7 +429,7 @@ function landMemberships(settlement, card, house, houseName, people, tier) {
     const factions = list(powerStructure.factions);
     const powers = new Set(factions.map((f) => String(f.faction || '')));
     const veiled = new Set(factions.filter((f) => isVeiledPower(f) || rec(stressPowerRowOf(settlement, f)).veiled === true).map((f) => String(f.faction || '')));
-    const backs = list(dealDoubledNiches(settlement, houseBacksOf(settlement)).get(String(houseName)) || []);
+    const backs = list(dealDoubledNiches(settlement, houseOwnBacksOf(settlement)).get(String(houseName)) || []);
     card.memberships = backs
       .filter((b) => Number(b.share) > 0 && powers.has(String(b.faction)))
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));

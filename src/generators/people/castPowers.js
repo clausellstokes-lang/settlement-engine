@@ -41,7 +41,7 @@
  */
 
 import { slugify } from '../../kernel/slugify.js';
-import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
+import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js';
@@ -233,7 +233,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   const rankStream = stream ? stream.fork('ranks') : null;
   // the minted faces' ONE hook each (PEOPLE-3 HOOKS): `people-powers::people-hooks::<card id>`
   const hookStream = stream ? stream.fork(HOOKS_FORK_LABEL) : null;
-  const byHouse = dealDoubledNiches(settlement, houseBacksOf(settlement));
+  const byHouse = dealDoubledNiches(settlement, houseOwnBacksOf(settlement)); // who is a member: the houses' own rows, before the base and any push
   const houseByName = new Map(institutions.map((inst) => [String(inst?.name || ''), inst]));
   const seat = seatHouseOf(institutions);
   const seatKey = seat ? String(seat.house.name || '') : null;

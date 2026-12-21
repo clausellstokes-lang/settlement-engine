@@ -228,6 +228,19 @@ export function houseBaseOf(settlement) {
 }
 
 /**
+ * WHO IS A MEMBER (the powers chair's ruling of 2026-12-21): each house's backs by ITS OWN ROW, read before the base of support
+ * and before any maker's push: the part owed the ruling seat, a crisis's lean and a push move influence and make no member. An
+ * old line of names alone, a founding mark and the default stand as in `houseBacksOf`. Read for membership alone, by the cast
+ * (`generators/people/castPowers.js`) and its three twins (`townEdit/addPerson.js`, `townEdit/houseCrisis.js`,
+ * `generators/power/rulerKin.js`); influence, the feed and every page read `houseBacksOf`.
+ * @param {SupportSettlement} settlement
+ * @returns {Map<string, HouseBack[]>}
+ */
+export function houseOwnBacksOf(settlement) {
+  return readBacks(settlement, false, false);
+}
+
+/**
  * WHOLE POINTS OF A HUNDRED by the largest remainder, ties by the order handed: all nought where nothing is above nought.
  * @param {readonly number[]} values each at nought or above @returns {number[]}
  */
@@ -319,9 +332,10 @@ export function housePushesOf(settlement) {
 /**
  * @param {SupportSettlement} settlement
  * @param {boolean} withPush false: every maker's push set aside (the base)
+ * @param {boolean} [withBase] false: each house's own row, the base of support not laid on it (`houseOwnBacksOf`)
  * @returns {Map<string, HouseBack[]>}
  */
-function readBacks(settlement, withPush) {
+function readBacks(settlement, withPush, withBase = true) {
   /** @type {Map<string, HouseBack[]>} */
   const byHouse = new Map();
   const factions = settlement?.powerStructure?.factions;
@@ -339,7 +353,7 @@ function readBacks(settlement, withPush) {
   // made them (TOWN SECOND 4, STEP 6, the chair's ruling of 11:19 UTC on 2026-12-20, 4 (c)): the town's ties, read once without
   // the makers' lists, where a house the maker spoke for is tied to a hidden power
   const hidden = hiddenPowerFolds(settlement);
-  const townTies = hidden.size && authoredBacks.size ? houseBacksOf(withoutBacksEdits(settlement)) : null;
+  const townTies = hidden.size && authoredBacks.size ? readBacks(withoutBacksEdits(settlement), true, withBase) : null;
   /** @type {Map<string, HouseBack[]> | null} the base, read once where a house carries a push */
   let base = null;
 
@@ -347,7 +361,7 @@ function readBacks(settlement, withPush) {
     const inst = institutions[index];
     const key = String(inst?.name || '');
     if (!key) continue;
-    const row = baseRowOf(backingRowFor(key), settlement, inst, backingArchetypeOf); // POWER LAW (unit 5; the chair's ruling of 20:24 UTC on 2026-12-20): the row's nature, the form of rule, the crises standing
+    const row = withBase ? baseRowOf(backingRowFor(key), settlement, inst, backingArchetypeOf) : backingRowFor(key); // POWER LAW (unit 5; the chair's ruling of 20:24 UTC on 2026-12-20): the row's nature, the form of rule, the crises standing
     const weight = row ? row.weight : 1;
     /** @type {HouseBack[]} */
     const list = [];
@@ -473,9 +487,9 @@ function withoutBacksEdits(settlement) {
  * Since the base of support (POWER LAW, the chair's ruling of 2026-12-21) the same reading holds for EVERY Government-shelf
  * house, as the law names the seat: in a crisis a government house's line shows the ruler alone; its lean stays in the
  * arithmetic.
- * ⛔ PRINT ONLY. `houseBacksOf` stays the birth's arithmetic: `generators/people/castPowers.js` (the memberships) and
- * `generators/power/rulerKin.js` deal the cast from it, so a change there re-draws people and ties (measured on the wide
- * read's 150: 50 towns moved). The page's readers read this one.
+ * ⛔ PRINT ONLY. `houseBacksOf` stays the birth's arithmetic, and `houseOwnBacksOf` the cast's: `generators/people/castPowers.js`
+ * (the memberships) and `generators/power/rulerKin.js` deal the cast from the houses' own rows, so a change there re-draws
+ * people and ties (measured on the wide read's 150: 50 towns moved). The page's readers read this one.
  * @param {SupportSettlement} settlement
  * @returns {Map<string, HouseBack[]>}
  */
