@@ -18,7 +18,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birth, ensureLaws } from '../../../scripts/audit/soak-review/corpus.mjs';
 import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../../src/domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../../src/data/institutionBacking.js';
-import { faceOfInstitution } from '../../../src/data/institutionalCatalog.js';
+import { faceOfInstitution, familyOfInstitution } from '../../../src/data/institutionalCatalog.js';
 import { FACTION_ARCHETYPES as A } from '../../../src/domain/factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../../../src/domain/rulingPower.js';
 import { OTHER_CARD_PREFIX, RANKS, assignCastPowers, rollWeightOf } from '../../../src/generators/people/castPowers.js';
@@ -210,11 +210,14 @@ describe('the people car — the powers\' people (step 3)', () => {
     };
     const before = houseBacksOf(church);
     // the raw landing is unchanged: a ruler competes for its own kind only when no other power of it is seated
-    expect(landingsOf(before, 'Great cathedral')).toEqual(['Religious Authorities:1']);
+    // POWER LAW (the base of support; the chair's naming of 2026-12-21): a faith council rules from above, so a house whose
+    // row gives the seat no share owes it 0.05. Was: Religious Authorities 1.
+    expect(landingsOf(before, 'Great cathedral')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
     const after = dealDoubledNiches(church, before);
     // weight order: Great cathedral 3, Parish church 2 (roster first), Parish churches 2 — the ruler picks first
     expect(landingsOf(after, 'Great cathedral')).toEqual(['Church Council:1']);
-    expect(landingsOf(after, 'Parish church')).toEqual(['Religious Authorities:1']);
+    // POWER LAW (the same cause): the parish church left to the rival keeps the 0.05 it owes the seat. Was: Religious Authorities 1.
+    expect(landingsOf(after, 'Parish church')).toEqual(['Religious Authorities:0.95', 'Church Council:0.05']);
     expect(landingsOf(after, 'Parish churches (2-5)')).toEqual(['Church Council:1']);
     expect(landingsOf(after, 'Mayor and council')).toEqual(['Church Council:1']);
     // a criminal ruler is not its kind's claimant (the veil; the chair's ruling of 2026-11-11)
@@ -333,6 +336,8 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
   const born = async () => { await ensureLaws(); for (const i of SLICE) if (!BORN.has(i)) BORN.set(i, birth(i).settlement); return SLICE.map((i) => ({ i, s: BORN.get(i) })); };
   const MAXIMAL = Object.freeze({ strength: 1e6, strengthFull: 30, organized: 1e6, max: 1e6 });
   const NONE = Object.freeze({ strength: 0, strengthFull: 30, organized: 0, max: 1 });
+  /** COHERENCE-POWERS-6 (item 1), the oracle's literals: the lord's own houses whose face heads a noble body */
+  const LANDED_FAMILIES = Object.freeze(["Lord's steward", "Lord's reeve", 'Royal seat']);
 
   /** Re-deal a born town's ranks under a push tuning: the cast's memberships re-landed, its allegiances kept. */
   async function redeal(s, i, tuning, drop = null) {
@@ -343,6 +348,8 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
     const landed = landMemberships(view, cast, createPRNG(`push-${i}`), s._seed);
     const plan = landed.plan;
     const floors = new Map();
+    /** @type {string[]} the noble bodies the oracle faced by their landed head */
+    const nobleFaced = [];
     if (plan) {
       for (const power of plan.powers) {
         const pool = plan.members.get(power);
@@ -356,7 +363,13 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
         const f1 = isGov
           ? (hatCard ? { card: hatCard } : pool.find((m) => (plan.seatKey ? m.card.institution?.key === plan.seatKey && m.card.institution?.kind === 'house' : m.card.id === SEAT_CARD_ID)))
           : pool.find((m) => m.card.institution?.kind === 'power' && m.card.institution?.key === power);
-        if (f1) picks.push(f1.card.id);
+        // COHERENCE-POWERS-6 (item 1): a noble body with no face of its own is faced by its landed house's head
+        const row = (view.powerStructure?.factions || []).find((f) => nameOf(f) === power);
+        const nobleBody = !isGov && !f1 && !!row && backingArchetypeOf(row) === 'noble' && !isVeiledPower(row) && stressPowerRowOf(view, row)?.claimant !== true;
+        const landed = nobleBody ? [...pool].sort((x, y) => x.at - y.at).find((m) => m.largest && m.card.institution?.kind === 'house'
+          && LANDED_FAMILIES.includes(String(familyOfInstitution({ name: m.card.institution.key })?.key || ''))) : null;
+        if (landed) nobleFaced.push(power);
+        if (f1 || landed) picks.push((f1 || landed).card.id);
         // FLOOR 2: a ruler of a kind whose first is not of its kind seats its heaviest kind house; else the landmark
         const kindOf = (m) => (m.card.institution?.kind === 'house' ? houseKindOf({ name: m.card.institution.key }) : null);
         const rk = rulerRow ? backingArchetypeOf(rulerRow) : null;
@@ -371,7 +384,7 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
       }
     }
     const out = rankPowers(view, landed, tuning);
-    return { out, floors, view };
+    return { out, floors, view, nobleFaced };
   }
   /** power -> [rank-1 id, rank-2 id, rank-3 id] */
   const ranksOf = (cards) => {
@@ -381,6 +394,11 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
   };
   /**
    * I-5 by the deal: every power's floor picks hold their ranks (FLOOR 1 rank 1; FLOOR 2 the next). COHERENCE-POWERS-6
+   * (item 1; POWER LAW, the chair's naming of 2026-12-21, by the owner's signing): a noble body (a noble power, not the
+   * governing one, not veiled, no claimant) with no face of its own is faced by its landed house's head, the first member
+   * by roster order whose largest loyalty lands on it and whose house is one of the lord's own (the literals above); the
+   * oracle's FLOOR 1 there is that head. Before the base of support it coincided with the landmark by share; under rule
+   * from above the part owed to the seat lowers the head's share below another house's (towns 131 and 239). COHERENCE-POWERS-6
    * (item 2): in a vacancy the keeper (the governing power's first) leads no contender and no succession power — its rank
    * there is re-dealt to the next member (keeperLeavesTheContest / keeperLeavesTheClaim). So a floor pick equal to the
    * keeper's own card, on such a power, is not required to hold: the oracle mirrors the ruled re-deal.
@@ -418,11 +436,13 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
     const rows = await born();
     let floorsSeen = 0; let moved = 0; const agentWeighted = { none: 0, max: 0 };
     const found = [];
+    const nobleFaced = new Set();
     for (const { i, s } of rows) {
       if (!(s.npcs || []).some((n) => n.allegiance)) continue;
       const max = await redeal(s, i, MAXIMAL);
       const none = await redeal(s, i, NONE);
       found.push(...floorFindings(max.out, max.floors, max.view).map((f) => `${i} ${f}`));
+      for (const power of max.nobleFaced) nobleFaced.add(`${i} ${power}`);
       floorsSeen += [...max.floors.values()].reduce((a, p) => a + p.length, 0);
       const rm = ranksOf(max.out); const rn = ranksOf(none.out);
       for (const [power, ids] of rm) if (JSON.stringify(ids) !== JSON.stringify(rn.get(power))) moved += 1;
@@ -431,6 +451,8 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
       agentWeighted.max += weighted(rm, max.floors); agentWeighted.none += weighted(rn, none.floors);
     }
     expect(found).toEqual([]);
+    // the noble-body floor is asserted, not left out: the two towns where the head and the landmark part
+    expect([...nobleFaced]).toEqual(expect.arrayContaining(['131 Noble Houses', '239 Noble Houses']));
     expect(floorsSeen).toBeGreaterThan(200);
     expect(moved, 'the maximal push moves some power\'s weighted ranks').toBeGreaterThan(5);
     expect(agentWeighted.max, 'agents hold more weighted ranks under the push').toBeGreaterThan(agentWeighted.none);

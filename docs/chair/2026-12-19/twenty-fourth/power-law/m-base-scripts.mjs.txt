@@ -1,0 +1,109 @@
+POWER LAW 3's scratch measures for unit 4 and (g), as run (outside the tree; the ledger script needs a scratch-only hook in houseBacksOf, never committed: the row read through globalThis.__PL3).
+=== corpus.mjs (node corpus.mjs run <dir> 1000 20)
+// POWER LAW 3 scratch measure: slim towns for the base leaf's yardstick, and (g) the legacy annotations.
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+const R = '/home/user/settlement-engine/src';
+const { generateSettlementPipeline } = await import(`${R}/generators/generateSettlementPipeline.js`);
+const { legitimacyBandFor } = await import(`${R}/generators/factionDynamics.js`);
+const { deriveLegacyAnnotations } = await import(`${R}/generators/legacyGenerator.js`);
+const { STRESS_TYPE_MAP } = await import(`${R}/data/stressTypes.js`);
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const [mode, out, nat, pairs, idx, cnt] = process.argv.slice(2);
+const crisisTypes = (s) => (Array.isArray(s?.stress) ? s.stress : s?.stress ? [s.stress] : []).map((e) => e?.type).filter(Boolean);
+function jobs() {
+  const j = [];
+  for (const tier of TIERS) for (let n = 0; n < +nat; n++) j.push({ kind: 'natural', tier, seed: `c24-${tier}-${n}` });
+  for (const crisis of Object.keys(STRESS_TYPE_MAP)) {
+    const min = STRESS_TYPE_MAP[crisis].requiresTier;
+    for (const tier of TIERS) {
+      if (min && TIERS.indexOf(tier) < TIERS.indexOf(min)) continue;
+      for (let n = 0; n < +pairs; n++) j.push({ kind: 'pair', tier, crisis, seed: `pl-${crisis}-${tier}-${n}` });
+    }
+  }
+  return j;
+}
+if (mode === 'run') {
+  const ps = [];
+  for (let i = 0; i < 4; i++) ps.push(new Promise((res) => spawn(process.execPath, [process.argv[1], 'shard', out, nat, pairs, String(i), '4'], { stdio: 'inherit' }).on('exit', res)));
+  console.log('exits', await Promise.all(ps));
+} else {
+  const file = `${out}/slim-${idx}.jsonl`; writeFileSync(file, '');
+  const all = jobs().filter((_, i) => i % +cnt === +idx);
+  for (const job of all) {
+    try {
+      const extra = job.kind === 'pair' ? { selectedStressesRandom: false, selectedStresses: [job.crisis] } : {};
+      const s = generateSettlementPipeline({ settType: job.tier, ...extra }, null, { seed: job.seed, customContent: {} });
+      const P = s.powerStructure; const L = P.publicLegitimacy; const place = L.breakdown?.place;
+      let legacy = null;
+      if (typeof place === 'number') {
+        const before = { ...L, score: L.score - place, ...legitimacyBandFor(L.score - place) };
+        const shape = (pl) => ({ powerStructure: { ...P, publicLegitimacy: pl }, economicState: s.economicState, tier: s.tier, institutions: s.institutions });
+        const a = deriveLegacyAnnotations(s.history, shape(before));
+        const b = deriveLegacyAnnotations(s.history, shape(L));
+        const keys = new Set();
+        for (let i = 0; i < Math.max(a.length, b.length); i++) for (const k of ['annotation', 'eventType', 'eventName', 'yearsAgo', 'severity']) if (JSON.stringify(a[i]?.[k]) !== JSON.stringify(b[i]?.[k])) keys.add(k);
+        if (a.length !== b.length) keys.add('count');
+        legacy = { moved: before.label !== L.label, differs: JSON.stringify(a) !== JSON.stringify(b), keys: [...keys], storedEqBefore: JSON.stringify(s.history?.legacyAnnotations || []) === JSON.stringify(a) };
+      }
+      const institutions = (s.institutions || []).map(({ desc, ...rest }) => rest);
+      appendFileSync(file, JSON.stringify({ ...job, crises: crisisTypes(s), legacy, s: { tier: s.tier, config: s.config, powerStructure: { factions: P.factions, publicLegitimacy: L }, institutions, stress: s.stress } }) + '\n');
+    } catch (e) { appendFileSync(file, JSON.stringify({ ...job, failed: String(e?.message || e).slice(0, 200) }) + '\n'); }
+  }
+  appendFileSync(file, JSON.stringify({ end: true }) + '\n');
+}
+=== ledger.mjs (node ledger.mjs <dir> '["leaf"]')
+// POWER LAW 3 scratch: the balance ledger over the slim corpus, today and with a base leaf (hook on a scratch-only edit).
+import { readFileSync, readdirSync } from 'node:fs';
+const R = '/home/user/settlement-engine/src';
+const { backingLedger, backingArchetypeOf } = await import(`${R}/domain/dossier/powerSupport.js`);
+const { baseContextOf, ruleFormOf } = await import(`${R}/domain/institutions/backingBase.js`);
+const { isCriminalInstitution } = await import(`${R}/domain/corruption.js`);
+const dir = process.argv[2];
+const variants = JSON.parse(process.argv[3] || '[]'); // [{name, above:{near,far}, one:{own,other}, leanScale}]
+const LEANS = (await import(`${R}/data/backingBase.js`)).CRISIS_LEANS;
+const towns = [];
+for (const f of readdirSync(dir).filter((f) => f.startsWith('slim-'))) for (const line of readFileSync(`${dir}/${f}`, 'utf8').split('\n')) { if (!line) continue; let r; try { r = JSON.parse(line); } catch { continue; } if (r.s) towns.push(r); }
+function split(shares, ctx, outlaw, v) {
+  if (outlaw) return shares;
+  let owed = 0; const form = ctx.form;
+  if (form?.family === 'above') owed = (shares.government || 0) > 0 ? v.above.near : v.above.far;
+  else if (form?.family === 'one-kind') { const top = Object.entries(shares).sort((x, y) => y[1] - x[1])[0]?.[0]; owed = top === form.kind ? v.one.own : v.one.other; }
+  const lean = {}; let leaned = 0;
+  for (const c of ctx.crises) for (const [k, w0] of Object.entries(LEANS[c] || {})) { if (!ctx.openKinds.has(k)) continue; const w = w0 * v.leanScale; lean[k] = (lean[k] || 0) + w; leaned += w; }
+  if (!owed && !leaned) return shares;
+  const sl = leaned > 1 ? 1 / leaned : 1, keep = 1 - leaned * sl; const out = {};
+  for (const [k, x] of Object.entries(shares)) out[k] = x * (1 - owed) * keep;
+  if (owed) out.government = (out.government || 0) + owed * keep;
+  for (const [k, w] of Object.entries(lean)) out[k] = (out[k] || 0) + w * sl;
+  return out;
+}
+const groups = (t) => { const fam = ruleFormOf((t.s.powerStructure.factions.find((f) => f.isGoverning) || {}).faction)?.family || 'UNPLACED'; return t.kind === 'natural' ? [`fam:${fam}`, `fam:${fam}:${t.crises.length ? 'crisis' : 'peace'}`, `nat:${t.crises.length ? 'crisis' : 'peace'}`, 'ALL natural'] : [`crisis:${t.crisis}`]; };
+function run(v) {
+  const acc = {};
+  for (const t of towns) {
+    let l;
+    if (!v) { globalThis.__PL3 = null; l = backingLedger(t.s); }
+    else if (v === 'leaf') { globalThis.__PL3 = 'leaf'; l = backingLedger(t.s); }
+    else { const ctx = baseContextOf(t.s, backingArchetypeOf); globalThis.__PL3 = (row, s, inst) => (row ? { ...row, shares: split(row.shares, ctx, isCriminalInstitution(inst), v) } : row); l = backingLedger(t.s); }
+    for (const g of groups(t)) { const a = (acc[g] ||= { n: 0, d: 0, r: 0, rn: 0 }); a.n++; a.d += l.distance; if (l.rank != null) { a.r += l.rank; a.rn++; } }
+  }
+  return acc;
+}
+const base = run(null);
+const outs = variants.map((v) => [v === 'leaf' ? 'leaf' : v.name, run(v)]);
+const keys = Object.keys(base).sort();
+console.log('group'.padEnd(30), 'n'.padStart(5), 'today'.padStart(14), ...outs.map(([n]) => n.padStart(16)));
+for (const k of keys) {
+  const f = (a) => `${(a.d / a.n).toFixed(1).padStart(6)} r${(a.rn ? a.r / a.rn : 0).toFixed(2)}`;
+  console.log(k.padEnd(30), String(base[k].n).padStart(5), f(base[k]).padStart(14), ...outs.map(([, o]) => f(o[k]).padStart(16)));
+}
+=== legacy.mjs (node legacy.mjs <dir>)
+import { readFileSync, readdirSync } from 'node:fs';
+const dir = process.argv[2]; const c = { towns: 0, withPlace: 0, moved: 0, differs: 0, differsMoved: 0, differsUnmoved: 0, storedEqBefore: 0, storedEqBeforeOfPlace: 0 }; const keys = {}; const byKind = {};
+for (const f of readdirSync(dir).filter((f) => f.startsWith('slim-'))) for (const line of readFileSync(`${dir}/${f}`, 'utf8').split('\n')) {
+  if (!line) continue; const r = JSON.parse(line); if (!r.s) continue; c.towns++;
+  const l = r.legacy; if (!l) continue; c.withPlace++; if (l.moved) c.moved++; if (l.storedEqBefore) c.storedEqBefore++;
+  if (l.differs) { c.differs++; l.moved ? c.differsMoved++ : c.differsUnmoved++; for (const k of l.keys) keys[k] = (keys[k] || 0) + 1; byKind[r.kind] = (byKind[r.kind] || 0) + 1; }
+}
+console.log(c, keys, byKind);

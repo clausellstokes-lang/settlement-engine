@@ -17,6 +17,7 @@ import {
   computePublicLegitimacy,
 } from '../../src/generators/factionDynamics.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { withRulerPlaceCut } from '../../src/domain/factions/legitimacyPlace.js';
 import { fingerprintPowerEconomyInput } from '../../src/data/economyFingerprint.js';
 import {
   assertPowerEconomyFreshness,
@@ -337,11 +338,19 @@ describe('bounded final economy -> power reconciliation', () => {
           first.tier,
         )).not.toThrow();
 
-        const expectedLegitimacy = computePublicLegitimacy(
-          first.economicState,
-          first.defenseProfile.readiness.label,
-          first.tier,
-        );
+        // POWER LAW (the chair's ruling of 17:10 UTC on 2026-12-20, SIGNED BY THE CHAIR): the re-derivation from the final
+        // inputs lays the cut of the ruler's rank by the pass itself, never a second spelling
+        const expectedLegitimacy = withRulerPlaceCut({
+          ...first,
+          powerStructure: {
+            ...first.powerStructure,
+            publicLegitimacy: computePublicLegitimacy(
+              first.economicState,
+              first.defenseProfile.readiness.label,
+              first.tier,
+            ),
+          },
+        }).powerStructure.publicLegitimacy;
         expect(first.powerStructure.publicLegitimacy).toEqual(
           expectedLegitimacy,
         );

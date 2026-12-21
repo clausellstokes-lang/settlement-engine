@@ -250,8 +250,10 @@ describe('(c) BORN, forced: six births, one a size', () => {
       const readiness = town.defenseProfile?.readiness?.label;
       expect(typeof readiness, `${seed}: a born town carries its readiness label`).toBe('string');
       expect(legitimacy.breakdown.defense, `${seed} at ${readiness}`).toBe(litDefence(readiness, tier));
-      const { prosperity, safety, defense, food } = legitimacy.breakdown;
-      expect(legitimacy.score).toBe(clamp(50 + prosperity + safety + defense + food, 0, 100));
+      // POWER LAW (the chair's ruling of 17:10 UTC on 2026-12-20, SIGNED BY THE CHAIR): the sum models the producer as
+      // V-LEGIT-SUM does: the clamp of 50 plus the fares, then the cut of the ruler's rank (`place`, absent where nought)
+      const { prosperity, safety, defense, food, place = 0 } = legitimacy.breakdown;
+      expect(legitimacy.score).toBe(Math.max(0, clamp(50 + prosperity + safety + defense + food, 0, 100) + place));
       expect(legitimacy.label).toBe(legitimacyBandFor(legitimacy.score).label);
     });
 

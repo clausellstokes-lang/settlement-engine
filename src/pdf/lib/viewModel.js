@@ -63,7 +63,7 @@ const LEGITIMACY_FACTOR_LABELS = {
   prosperity: 'Prosperity',
   safety:     'Safety',
   defense:    'Defense',
-  food:       'Food security',
+  food:       'Food security', place: "Ruler's rank", // POWER LAW (the chair's ruling of 15:34 UTC on 2026-12-20, point 6, for the owner to strike): the cut of the ruler's place never prints by its raw key
 };
 
 // ⚠ `thorp` READS AS "Thorpe" (ODQ §934.63 F14) — the same word the screen prints, for

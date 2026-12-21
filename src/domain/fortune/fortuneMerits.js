@@ -44,6 +44,7 @@
  * Pure. No RNG, no store, no wall clock. Imports only leaves.
  */
 import { FORTUNE_LAW_TUNING, isSizeRelativeFortune } from './fortuneLaw.js';
+import { PLACE_BREAKDOWN_KEY } from '../factions/legitimacyPlace.js';
 import { LEGITIMACY_CUTS } from '../../data/bandLadders.js';
 import { UNRESOLVED_LEGACY_WORDINGS } from '../../data/legacyUnresolvedWordings.js';
 
@@ -149,6 +150,14 @@ export function hasLasted(settlement) {
 const baseScoreOf = (legitimacy) => legitimacy.score - (legitimacy.breakdown?.merits ?? 0);
 
 /**
+ * The birth's own score for the merits' ELIGIBILITY (POWER LAW, the chair's ruling of 15:34 UTC on 2026-12-20, point
+ * 3): the score less the merits AND less the cut of the ruler's place (`place`, laid after the merits by
+ * `domain/factions/legitimacyPlace.js`), so the page's reason and the stored row read the same score. The arithmetic of
+ * `meritedLegitimacy` stays on `baseScoreOf`. @param {Legitimacy} legitimacy @returns {number}
+ */
+const birthScoreOf = (legitimacy) => baseScoreOf(legitimacy) - (legitimacy.breakdown?.[PLACE_BREAKDOWN_KEY] ?? 0);
+
+/**
  * The merits this record counts, by name, in the fixed order: none outside the fortune law, none below the Tolerated
  * cut (on the birth's own score), none with trouble of today about the ruler.
  * @param {MeritRecord|null|undefined} settlement @returns {MeritName[]}
@@ -157,7 +166,7 @@ export function meritsOf(settlement) {
   if (!settlement || !isSizeRelativeFortune(settlement)) return [];
   const legitimacy = settlement.powerStructure?.publicLegitimacy;
   if (!isLegitimacy(legitimacy)) return [];
-  if (baseScoreOf(legitimacy) < LEGITIMACY_CUTS.tolerated || rulerTroubled(settlement)) return [];
+  if (birthScoreOf(legitimacy) < LEGITIMACY_CUTS.tolerated || rulerTroubled(settlement)) return [];
   /** @type {MeritName[]} */
   const names = [];
   if (weatheredCatastrophe(settlement)) names.push(MERIT_NAMES[0]);

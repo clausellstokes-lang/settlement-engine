@@ -179,14 +179,18 @@ describe('houseBacksOf — the per-house truth (X-45)', () => {
       ] },
       institutions: [{ name: 'Docks/port facilities' }],
     };
+    // POWER LAW (the base of support; the chair's naming of 2026-12-21, by the owner's signing): a merchant council rules
+    // by one kind, and the docks' largest share is that kind, so the docks owe the seat 0.3, laid over the row (merchant
+    // 0.6 x 0.7, government 0.4 x 0.7 + 0.3). Was: Merchant Guilds 0.6, Merchant Guild Council 0.4.
     expect(houseBacksOf(two).get('Docks/port facilities').map((b) => [b.faction, b.share])).toEqual([
-      ['Merchant Guilds', 0.6], ['Merchant Guild Council', 0.4],
+      ['Merchant Guild Council', 0.58], ['Merchant Guilds', 0.42],
     ]);
     const one = { ...two, powerStructure: { factions: [two.powerStructure.factions[0]] } };
     const [only] = houseBacksOf(one).get('Docks/port facilities');
     expect(only.faction).toBe('Merchant Guild Council');
     expect(only.share).toBeCloseTo(1, 9);
-    expect(only.why).toBe(SUPPORT_BASIS.aligned.merchant); // the larger share lands first and keeps its phrase
+    // POWER LAW (the same cause): the government share (0.58) is now the larger, so its phrase is kept. Was: aligned.merchant.
+    expect(only.why).toBe(SUPPORT_BASIS.aligned.government); // the larger share lands first and keeps its phrase
   });
 
   test('no ruler, no default: a house with nothing landed backs nobody, and institutionBackers leaves it out', () => {
