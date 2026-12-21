@@ -8,25 +8,38 @@
 -- -- WHAT THIS DOES
 --   The readers' page passes every served record through its own door (publicSafe.js :: toPublicSafe, galleryVeil.js ::
 --   projectShareVeil, printedFigures.js :: withPrintedFigures). Three things that door takes out were still sent. One cut,
---   public._page_door_cut, now runs last on the listed read (get_gallery_dossier), the players' read (get_unlisted_dossier)
---   and a shared map's member (get_gallery_map):
+--   public._page_door_cut, now runs last on the served record of the listed read (get_gallery_dossier), the players' read
+--   (get_unlisted_dossier) and a shared map's member (get_gallery_map):
 --     (1) a power's row carries no figure but what the page prints (printedFigures.js :: BORN_POWER_FIGURES); a roster of
 --         the old shape passes as stored, as on the page;
---     (2) a person carries a standing in the powers only beside a house the page may name (publicSafe.js ::
---         NPC_HOUSE_KEYS, the rule 207 wrote into the sanitizer, held after the veil as before it): a house taken from a
---         person by any eye takes the standing with it. Not under Reveal DM. A copy from before 225 keeps a person an
---         entry reveals whole, as it serves that person today;
---     (3) the stamped prose of a grouping the share holds back (galleryVeil.js :: VEILED_PUBLIC_PROSE) leaves with its
---         grouping, wherever the cut already takes the grouping's rows; an income row carries no figure but what the page
---         prints (printedFigures.js :: BORN_INCOME_FIGURES).
+--     (2) a person of the town, and a person on a power's roster, carries a standing in the powers only beside a house the
+--         page may name (publicSafe.js :: NPC_HOUSE_KEYS, the rule 207 wrote into the sanitizer, held after the veil as
+--         before it): a house taken from a person by any eye takes the standing with it;
+--     (3) the stamped prose of the two groupings a share holds back to start with (galleryVeil.js :: VEILED_PUBLIC_PROSE)
+--         leaves with its grouping; an income row carries no figure but what the page prints (printedFigures.js ::
+--         BORN_INCOME_FIGURES).
 --   The cut only removes. No figure is taken again and no row moves.
+--
+-- -- READ BY READ
+--   The listed read: (1) and the income figure always. (2) not under the copy's secrets switch; on a copy from before 225 a
+--     person an entry reveals whole keeps a standing, as that person is served today. The prose of (3) leaves where
+--     _closed_cards names the grouping, which is on a copy pressed under the new rules.
+--   The players' read: (1), (2) and the income figure always, with no exemption (the players' page takes neither the
+--     switch nor an entry's reveal). The prose of (3) as on the listed read.
+--   A shared map's member: (1), (2), the income figure and the prose of (3) always, pressed or not.
 --
 -- -- WHAT THIS DOES NOT DO
 --   The import read serves what it served: it reads public._shared_veil_whole, 225's _shared_veil_now word for word.
---   The retiring frozen page a copy from before 225 may hold is served as 225 serves it.
---   No table, column, grant of a reader, trigger or stored row is touched.
+--   A SECOND RECORD the listed read may send inside the maker's hides (the retiring frozen page, which a copy from before
+--     225 or a copy taken by a share that began may hold until its maker presses) is served as 225 serves it: the cut does
+--     not reach it.
+--   On the listed read and the players' read, a copy NOT pressed under the new rules keeps the prose of (3) until its
+--     maker presses.
+--   No table, column or stored row is touched, and no reader's grant. ONE TRIGGER'S OUTCOME MOVES: the players' live
+--     stamp (_party_live_stamp) compares what the players' read sends before and after a write, and that now passes the
+--     cut, so a write that changes only something the cut removes no longer moves the stamp. It matches what is sent.
 --
--- @rollback: re-run 225's _shared_veil_now, _closed_cards_cut(jsonb, text[]) and
+-- @rollback: re-run 225's _shared_veil_now, _party_link_served, _closed_cards_cut(jsonb, text[]) and
 -- import_gallery_dossier; then drop function public._shared_veil_whole(jsonb, jsonb, jsonb, public.settlements),
 -- public._page_door_cut(jsonb, public.settlements), public._page_door_cut(jsonb, text[], boolean, text[]).
 -- -----------------------------------------------------------------------------
