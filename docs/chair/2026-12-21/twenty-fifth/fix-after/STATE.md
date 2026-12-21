@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 17:50 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 17:52 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -10,7 +10,7 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
    A3 and A7 in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335.
-6. THEN the chair's earlier (f) (FIX 2 point 7): the measure of six files, a table here, one line.
+6. (f) MEASURED (table below), one line sent.
 5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security.
 
 ### FIX 3 BUILT, by sha (dossierPhoneFloorAllViews 4 of 4 green by name; routeSheetFloors 4 of 4)
@@ -28,6 +28,16 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
   reads a NON_CASCADED surface. A8 green alone (run -t A8 on this lane).
 - 01a9b3b613 (b)(5) MOBILE_BASELINE re-recorded; e12c93f349 (b)(5) DESKTOP_BASELINE re-recorded; old and new per view in
   each note. No view's count under its floor rose (sub14 falls or holds everywhere; sub12 0; desk sub14 0).
+
+### FIX 3 (f) THE MEASURE (the chair's earlier answer, FIX 2 point 7; nothing written in these files), run by name on this lane
+| file | here | which lane already changes it (git log from the combined copy, by path) | proposed smallest answer |
+|---|---|---|---|
+| tests/security/traditionDescriptionSharedPage.test.js | 64 of 64 green | - | none (green) |
+| tests/components/handlerNotCrossed.test.jsx | 2 of 9 red (names: Owl Nauat absent) | names lanes, d163621fa2 NAME FORMS D 4 | re-run after the names lanes join |
+| tests/generators/bar3PeopleTies.test.js | 2 of 12 red (two anchors' twins absent) | names lanes 7526427a9a; ties d6f666a2ae TIES 3 | re-run after names and ties join |
+| tests/generators/people/handlerPoolAdmits.test.js | 1 of 3 red (the re-deals by name) | names lanes, e9b012e5a6 NAME FORMS BUILD 7 | re-run after the names lanes join |
+| tests/lint/presumedThings.walker.test.js | 3 of 47 red (52 undeclared, 1 stale, 5 strips) | long-pages and first-hundred b3239da772; ties 3f7b2ea8ce | re-run after those join; then the rest by line |
+| tests/data/w2FixData3Round.test.js | 3 of 3 green | - | none (green) |
 
 ### FIX 3 ANSWERS (written before each build)
 - (b)(1) a short form's panel is measured by its own text lines (the innermost elements carrying text), whatever their
