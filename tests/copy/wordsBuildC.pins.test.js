@@ -332,7 +332,7 @@ export const HAND_BANKED = {
   'after-base: words-2026-12': [
     // P13 (by message): re-keyed by identity from 1011d9def0e473a6; P12's row 3317f0f84e18e01b left with no successor
     // (its new title, "Market research", is under the walker's three-word floor and is not read).
-    ['src/components/PrivacySettings.jsx', 'market', '8275a63547c9e66d'],
+    ['src/components/PrivacySettings.jsx', 'market', '16345c6df416a581'],
   ],
   'after-base: site-verb-2026-12': [
     ['src/components/surveyor/ConstructionPanel.jsx', 'smith', '43af114b270a1472'],
