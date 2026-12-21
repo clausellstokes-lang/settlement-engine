@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 09:30 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 09:36 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -29,8 +29,8 @@ named here by label only.
 | S6 | ef980be7cc: the saved row as read at the press is asked whether it is canon; a canon town is refused in place with the canon sentence, nothing written. Cases: tests/ui/townPowersCanonElsewhere (2), red first |
 | S1 | ad619584b7 (the page's side) and 802987b8b2 (two counts moved): once the record has landed the saved row is read again and a hide written at a card's old address since the first read is carried before the page closes; where that cannot be done the page stays, says the could-not-save sentence, and the next press does the carry alone. With S2 no write waits after a failure, so the time between a read and its record is one press's. Cases: tests/ui/townPowersLateHide (3), red first. NOT CURABLE HERE: a tab closed while the record is on its way (row below) |
 | S5 | e3d317a073: the check reads one move for each card, so a hide at an address two cards shared is closed at each card's address after the rename. Cases: tests/ui/renameHidesTwoCards (4), red first. Whether a real town holds two such cards was NOT settled (no stored town was searched); the cure does not depend on it |
-| S9 | cured in this commit, three parts, on the page's side: (1) a record written to a row no longer there is not told as saved (the read after the record finds no row: the page stays with the could-not-save sentence; the library's writer itself is unchanged, its answer for a row that is gone serves other callers); (2) a refused Save lays nothing on the library's row, its hides too; (3) the new name is asked again of the saved row's own narrative copy as read at the press. Cases: tests/ui/townPowersSmallTruths (4), the three red on the base |
-| S10 | not begun (a measure first) |
+| S9 | 41a6551d3a: three parts, on the page's side: (1) a record written to a row no longer there is not told as saved (the read after the record finds no row: the page stays with the could-not-save sentence; the library's writer itself is unchanged, its answer for a row that is gone serves other callers); (2) a refused Save lays nothing on the library's row, its hides too; (3) the new name is asked again of the saved row's own narrative copy as read at the press. Cases: tests/ui/townPowersSmallTruths (4), the three red on the base |
+| S10 | measured first, on the chain (tests/security/servedBacksArticle.pglite, ADDED, 4 cases, both roads): the guarantee for readers HELD on the base; kept as a pin. Then cured in this commit: the store's guard reads each name by the one reading every road that names a power asks (src/domain/powerNameHidden.js). Case: tests/security/storeBacksLineArticle (ADDED, 3 cases, 1 red on the base). No existing case under tests/security was changed. src/store/settlementSlice.js rides first paint and now imports that leaf: the byte ratchet was NOT run here |
 | S8 | not begun (settled by a run; cured only on the page's and the store's side) |
 
 ## FOR THE SECOND CHAIN FILE
