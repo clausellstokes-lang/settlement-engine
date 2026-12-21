@@ -193,7 +193,7 @@ opens with the man's name "Bayan". (3) "Chagatai" stands as a man's name and is 
 
 ## THE ROWS RULED AND SHOWN (the chair's message after 13:21 UTC; N-143 point 6 (b) carries it): THE STRIKES, ONE COMMIT
 
-THE ROWS ARE RULED AND THE OWNER IS SHOWN THEM (his list went to him at 13:20 UTC). Struck in the data, the guard's counts moved
+THE ROWS ARE RULED AND THE OWNER IS SHOWN THEM (their list went to them at 13:20 UTC). Struck in the data, the guard's counts moved
 in the same commit, nothing wired. THE ARABIC-INSPIRED ROWS STAND BUT TWO: "al-Mujahid" (title of reign) and "al-Hallaj"
 (inherited trade: in a reader's ear one famous person's own) leave: titles of reign 5 and "al-Malika", inherited trades 14; the
 pair "al-Mujahid Shirkuh" leaves the guard list with its title. A tribe's word read as kin stands; the five houses, the eight

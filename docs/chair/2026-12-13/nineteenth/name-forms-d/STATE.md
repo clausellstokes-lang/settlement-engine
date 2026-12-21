@@ -71,7 +71,7 @@ commit restores it whole, its ten moved reds with it.
 
 ## THE CHAIR'S WORD ON THE ROWS (its message after 13:20 UTC; N-143 will carry it): THE WIRING RESTORED
 
-THE SOUTH-ASIAN-INSPIRED ROWS ARE RULED BY THE CHAIR AND THE OWNER IS SHOWN THEM (his list went to him after 13:20 UTC, with
+THE SOUTH-ASIAN-INSPIRED ROWS ARE RULED BY THE CHAIR AND THE OWNER IS SHOWN THEM (their list went to them after 13:20 UTC, with
 the ten people a tier below): THE POOLS STAND AS BUILT AT `10888ade24fd`; no row is struck. N-142 point 4 (b) is met for this
 row. ORDERED: the wiring restored by one revert of `78b35dbdd`. BUILT: the four files outside docs are byte for byte as at
 `7a6c61542` (each sha256 compared); the row's guarantee 17 of 17 and the Mesoamerican guard 6 of 6 by name; the edge guard 2
