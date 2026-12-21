@@ -140,6 +140,8 @@ describe('the register guard: every class known, and both client roles held to i
     expect(open.filter((sig) => sig in SIGNED_IN_ONLY)).toEqual([]);
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
     expect({ count: open.length, digest }).toEqual({ count: 58, digest: 'a3d0a5ad7d35cdc1bf24bedbf686fccb2f9cb735e6e18c0ab9d6d8ce35aae6dc' });
+    // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(59);
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.
@@ -149,10 +151,10 @@ describe('the register guard: every class known, and both client roles held to i
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows.filter((r) => triggers.includes(r.sig));
     expect(rows.length).toBe(triggers.length);
     expect(rows.filter((r) => !r.is_trigger).map((r) => r.sig)).toEqual([]);
-    const callAs = async (role) => {
+    const callAs = async (role, sig) => {
       try {
         await chain.db.exec(`set request.jwt.claim.role = '${role}'; set role ${role};`);
-        await chain.db.query('select public.update_updated_at()');
+        await chain.db.query(`select public.${sig}`);
         return 'executed';
       } catch (e) {
         return String(e?.message || e);
@@ -161,8 +163,14 @@ describe('the register guard: every class known, and both client roles held to i
       }
     };
     expect(FUNCTION_CLASSES['update_updated_at()']).toBe('TRIGGER');
-    expect(await callAs('anon')).toMatch(/trigger functions can only be called as triggers/);
-    expect(await callAs('authenticated')).toMatch(/trigger functions can only be called as triggers/);
+    expect(await callAs('anon', 'update_updated_at()')).toMatch(/trigger functions can only be called as triggers/);
+    expect(await callAs('authenticated', 'update_updated_at()')).toMatch(/trigger functions can only be called as triggers/);
+    // EVERY row of the class, by both roles: raised by the trigger rule itself, or by a grant that is closed.
+    const refused = /^trigger functions can only be called as triggers$|^permission denied for function /;
+    const answers = [];
+    for (const sig of triggers) for (const role of ['anon', 'authenticated']) answers.push([sig, role, await callAs(role, sig)]);
+    expect(answers.length).toBe(2 * triggers.length);
+    expect(answers.filter(([, , said]) => !refused.test(said)).map((a) => a.join(': '))).toEqual([]);
   });
 });
 
