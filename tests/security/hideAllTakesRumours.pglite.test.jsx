@@ -88,7 +88,7 @@ describe('the kit\'s functions', () => {
 });
 
 describe('the Sharing page\'s one update, then the save and the press', () => {
-  it('On with rumours shown: one update of the switch and the overrides with no rumour shown, then the save, then the press', async () => {
+  it('On with rumours shown: the save first with no rumour stamped, then one update of the switch and the overrides with no rumour shown, then the press', async () => {
     const ov = liftAll();
     held.overrides = ov;
     const save = { id: 'zq-row', gallery_member_overrides: ov, gallery_share_dm: false, gallery_share_narrated: false, gallery_title: 'Zq',
