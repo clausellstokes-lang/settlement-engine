@@ -45,7 +45,7 @@
  * moved there unchanged.
  */
 
-import { useState, useMemo, lazy, Suspense } from 'react';
+import { useState, useMemo, useRef, lazy, Suspense } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicVersions.css';
 import { useStore } from '../../store/index.js';
@@ -182,6 +182,7 @@ function VersionsTimeline({ save }) {
   const recordSnapshot = useStore(s => s.recordSnapshot);
   const [confirmRevert, setConfirmRevert] = useState(null);
   const [revertError, setRevertError] = useState(null);
+  const reverting = useRef(false);
   const [snapshotLabel, setSnapshotLabel] = useState('');
   const [snapshotError, setSnapshotError] = useState(null);
   // Ids of the snapshots picked for comparison, oldest pick first. Two is the
@@ -243,13 +244,20 @@ function VersionsTimeline({ save }) {
       setRevertError(t('errors.snapshotRestoreUnavailable'));
       return;
     }
-    const ok = revertToSnapshot({ saveId: save?.id || null, snapshotId });
-    if (!ok) {
-      setRevertError(t('errors.snapshotRestoreFail'));
-      return;
-    }
-    setConfirmRevert(null);
-    setRevertError(null);
+    const settle = (ok) => {
+      if (!ok) {
+        setRevertError(t('errors.snapshotRestoreFail'));
+        return;
+      }
+      setConfirmRevert(null);
+      setRevertError(null);
+    };
+    if (reverting.current) return;
+    const answer = revertToSnapshot({ saveId: save?.id || null, snapshotId });
+    if (typeof answer?.then !== 'function') { settle(answer); return; }
+    // H3 (LIFT 3): a shared town's hides are written before the restore, so the answer comes later; one restore at a time
+    reverting.current = true;
+    answer.catch(() => false).then((ok) => { reverting.current = false; settle(ok); });
   };
 
   if (!enabled) {

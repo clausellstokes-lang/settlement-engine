@@ -13,6 +13,7 @@
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { makeReceipt } from '../domain/trace.js';
 import { makeActionResult } from './actionResult.js';
+import { saves as savesService } from '../lib/saves.js';
 import {
   cloneJson, persistSaveUpdate, cappedVersionHistory, pickleCampaignState,
   snapshotSettlement, snapshotTargetMissingRefusal,
@@ -98,8 +99,10 @@ export function recordSnapshotAction(set, get, opts = {}) {
  * @param {StoreSet} set
  * @param {StoreGet} get
  * @param {{saveId?: string|null, snapshotId?: string}} opts
+ * @param {boolean} [closed] the share's hides went first (H3, `restoreClosedFirst` alone hands it)
+ * @returns {any} the envelope, or bare `false`; a promise of either where the share's hides go first
  */
-export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}) {
+export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, closed = false) {
   if (!snapshotId) return false;
   const state = get();
   const targetSaveId = saveId || state.activeSaveId || null;
@@ -111,6 +114,13 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}) {
   if (!Array.isArray(history)) return false;
   const target = history.find(s => s.id === snapshotId);
   if (!target?.settlement) return false;
+  // H3 (LIFT 3): THE HIDE GOES FIRST: a saved town that holds share overrides, with a cloud, closes its row before anything is
+  // restored. No overrides, or no cloud: at once, as before.
+  const row = targetSaveId ? state.savedSettlements.find(e => String(e.id) === String(targetSaveId)) : null;
+  const overrides = row?.gallery_member_overrides;
+  if (!closed && overrides && typeof overrides === 'object' && savesService.isConfigured) {
+    return restoreClosedFirst(set, get, { row, target, snapshotId });
+  }
   // Snapshot the pre-revert state so this action is non-destructive.
   try {
     const fn = get().recordSnapshot;
@@ -191,4 +201,28 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}) {
       ? [{ saveId: String(targetSaveId), kind: 'save-update', fields: activeTarget ? ['settlement', 'versionHistory', 'campaignState'] : ['settlement', 'versionHistory'] }]
       : [],
   });
+}
+
+/**
+ * H3 (LIFT 3; the chair's order of 22:57 UTC on 2026-12-21): the restore of a town that holds share overrides. The closed set for
+ * the restored record goes to the row and is awaited (`shareVeilFirst.js :: closeShareFirst`, `domain/display/veilRestore.js`);
+ * refused, or the town moved meanwhile, nothing is restored and no snapshot taken: the bare `false` of every failure. The last
+ * write follows the restore.
+ * @param {StoreSet} set @param {StoreGet} get @param {{ row: any, target: any, snapshotId: string }} what
+ * @returns {Promise<any>}
+ */
+async function restoreClosedFirst(set, get, { row, target, snapshotId }) {
+  const asked = get();
+  const [{ closeShareFirst, writeCarried }, { carryVeilAcrossRestore }] = await Promise.all([
+    import('./shareVeilFirst.js'), import('../domain/display/veilRestore.js'),
+  ]);
+  const overrides = row.gallery_member_overrides;
+  const live = String(row.id) === String(asked.activeSaveId) ? asked.settlement : row.settlement;
+  const first = await closeShareFirst(row.id, overrides, (o) => carryVeilAcrossRestore(o, live, target.settlement));
+  const now = get();
+  const still = now.savedSettlements.find(e => String(e.id) === String(row.id));
+  if (!first.ok || now.activeSaveId !== asked.activeSaveId || now.settlement !== asked.settlement || still?.settlement !== row.settlement) return false;
+  const answer = revertToSnapshotAction(set, get, { saveId: row.id, snapshotId }, true);
+  if (answer && first.carried !== overrides) writeCarried(get, row.id, first.closed, first.carried, { cloud: true, tag: 'restore' });
+  return answer;
 }
