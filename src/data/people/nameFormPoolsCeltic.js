@@ -63,12 +63,33 @@ const GAELIC_WOMEN = Object.freeze(['Brigit', 'Ciar', 'Derdriu', 'Grainne', 'Nia
   'Nandag', 'Oighrig', 'Raghnaid', 'Seonag', 'Seonaid', 'Sileas', 'Sineag', 'Tearlag', 'Teasag']);
 
 /**
+ * THE WELSH LIST (NAMES 6's GATHERED in WELSH.md, as the owner saw it at 14:41 UTC on 2026-12-21 and struck nothing; the
+ * chair's order of 17:01 UTC): the Welsh given names, men and women, each with its source of the age there. Brittonic given
+ * names are Welsh only: the Breton and the Cornish stand apart, and Yves leaves the block with nothing in its place (13:03 UTC).
+ */
+const WELSH_MEN = Object.freeze([
+  'Owain', 'Gwalchmai', 'Gwrtheyrn', 'Madog', 'Griffri', 'Einion', 'Ednowain', 'Iorwerth', 'Moriddig', 'Cydifor', 'Ieuan',
+  'Iago', 'Gronw', 'Iocyn', 'Ithel', 'Gwyn', 'Rhys', 'Cynwrig', 'Bleddyn', 'Cadwgan', 'Cyfnerth', 'Maredudd', 'Rhiryd',
+  'Gruffydd', 'Ieuaf', 'Tegwared', 'Ifor', 'Meilyr', 'Morfran', 'Ednyfed', 'Seisyll', 'Gwrgenau', 'Deheuwynt', 'Llywelyn',
+  'Gwasdewi', 'Gwion', 'Llygad', 'Hywel', 'Tuder', 'Hwfa', 'Heilyn', 'Ynyr', 'Cynddelw', 'Trahaearn', 'Madyn', 'Gwogan',
+  'Meurig', 'Idnerth', 'Llywarch', 'Gwilim', 'Adaf', 'Cadwaladr', 'Caradog', 'Rhydderch', 'Rodri', 'Kenvelin', 'Cadell',
+  'Cadwallon', 'Peredur', 'Sulien', 'Vrien', 'Wennunwen', 'Morgant', 'Elfin', 'Elisse', 'Kaswallaun', 'Brochfael',
+  'Riwallaun', 'Hodelew', 'Kengen', 'Arthfael', 'Bleddri']);
+const WELSH_WOMEN = Object.freeze([
+  'Rhiannon', 'Olwen', 'Angharad', 'Myfanwy', 'Gwenllian', 'Erdudfyl', 'Gwladus', 'Gwerydd', 'Dyddgu', 'Madrun', 'Lleucu',
+  'Perweur', 'Tangwystl', 'Generys', 'Genilles', 'Gwerfyl', 'Geneth', 'Morfudd', 'Gwir', 'Nest', 'Hunydd', 'Iwerydd',
+  'Gwen', 'Gwledyr', 'Morfyl', 'Goleu', 'Gwenhwyfar', 'Llewelydd', 'Dulon', 'Onbraust', 'Ourdilat', 'Branwen', 'Arianrhod',
+  'Blodeuwedd', 'Goewin', 'Cigfa', 'Penardun', 'Enid', 'Luned', 'Goleuddydd', 'Creiddylad', 'Teleri', 'Indeg', 'Eurolwen',
+  'Eurneid', 'Enrydreg', 'Tannwen', 'Ellylw', 'Essyllt', 'Erddudnid', 'Rathtyeu', 'Gwennwledyr', 'Eneuawc', 'Rhelemon',
+  'Gwennhwyach', 'Creirwy', 'Caridwen']);
+
+/**
  * THE WELSH AND THE BRETON NAMED (N-27 point 3 (b)): such a person bears the father's name with "ap" (a woman "ferch") or an
  * epithet, never a Gaelic kindred's name, a noble too. The fathers are the list's Welsh men; the block stands at what the record
  * gives (N-123 point 6 (b)): the report's authored Welsh block of about twenty is NAMED, NOT BUILT.
  */
 export const CELTIC_BRITTONIC = Object.freeze({
-  givens: Object.freeze(['Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves', 'Rhiannon', 'Olwen',
+  givens: Object.freeze([...WELSH_MEN, ...WELSH_WOMEN,
   'Lowri', 'Aled', 'Alun', 'Alwyn', 'Arwel', 'Arwyn', 'Berwyn', 'Brynmor', 'Caerwyn', 'Carwyn', 'Cledwyn', 'Colwyn', 'Cynfelyn',
   'Dafydd', 'Dilwyn', 'Eifion', 'Emlyn', 'Emrys', 'Emyr', 'Eurig', 'Gethin', 'Glyn', 'Goronwy', 'Gruffudd', 'Guto', 'Gwilym',
   'Gwynfor', 'Harri', 'Hefin', 'Idris', 'Idwal', 'Iestyn', 'Ifan', 'Iolo', 'Islwyn', 'Maldwyn', 'Meirion', 'Meredydd', 'Merfyn',
@@ -144,8 +165,8 @@ export const CELTIC_EPITHETS_WOMEN = Object.freeze(['Ruadh', 'Dhubh', 'Fhionn', 
 
 /** The pools of the Celtic-inspired row (`NameFormRow.pools`). It forms no place: no origin, and a house is a great kindred. */
 export const CELTIC_POOLS = Object.freeze({
-  givens: Object.freeze({ male: Object.freeze([...GAELIC_MEN, 'Owain', 'Gwalchmai', 'Gwrtheyrn', 'Yves']),
-    female: Object.freeze([...GAELIC_WOMEN, 'Rhiannon', 'Olwen']) }),
+  givens: Object.freeze({ male: Object.freeze([...GAELIC_MEN, ...WELSH_MEN]),
+    female: Object.freeze([...GAELIC_WOMEN, ...WELSH_WOMEN]) }),
   brittonic: CELTIC_BRITTONIC,
   tradeOf: CELTIC_TRADE_OF,
   trades: CELTIC_CRAFT_KINDREDS,

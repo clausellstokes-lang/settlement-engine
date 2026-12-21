@@ -158,6 +158,19 @@ describe('the name pools wired, list by list', () => {
       });
     }
   }
+  it('the Welsh list (WELSH.md GATHERED, as the owner saw it) is wired: each man in the drawn men and the Welsh block once, each woman in the drawn women and the Welsh block once', () => {
+    for (const [file, drawn] of /** @type {Array<[string, string[]]>} */ ([['WELSH_MEN', celtic.CELTIC_POOLS.givens.male], ['WELSH_WOMEN', celtic.CELTIC_POOLS.givens.female]])) {
+      const welsh = rows(file);
+      expect(welsh, file).toHaveLength(file === 'WELSH_MEN' ? 72 : 57);
+      for (const row of welsh) {
+        expect(drawn.filter((n) => n === row), `${file}: ${row} drawn`).toHaveLength(1);
+        expect(celtic.CELTIC_BRITTONIC.givens.filter((/** @type {string} */ n) => n === row), `${file}: ${row} Welsh`).toHaveLength(1);
+      }
+    }
+  });
+  it('the Brittonic given names are Welsh only: Yves (Breton) stands in no Celtic given list', () => {
+    for (const l of [celtic.CELTIC_POOLS.givens.male, celtic.CELTIC_POOLS.givens.female, celtic.CELTIC_BRITTONIC.givens]) expect(l).not.toContain('Yves');
+  });
   it('the Breton and Cornish rows stand apart: no Celtic list holds them', () => {
     const celticLists = [
       ...Object.values(/** @type {any} */ (NAMING_DATA).celtic).filter(Array.isArray),
