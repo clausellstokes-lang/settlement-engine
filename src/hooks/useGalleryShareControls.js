@@ -83,15 +83,27 @@ export default function useGalleryShareControls({
     return written;
   }
 
-  function handleMode(nextMode) {
+  /** L1f (READER 3): the row read as it stands just before a write, the hides it holds that this write did not open kept;
+   *  a refused read writes nothing (null, its line drawn). @param {any} next @returns {Promise<any>} */
+  async function withRowHides(next) {
+    if (!saveId) return next;
+    try {
+      const row = await readRowOverrides(saveId);
+      return row === undefined ? next : keepRowHides(row, memberOverrides, next);
+    } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return null; }
+  }
+
+  async function handleMode(nextMode) {
     if (nextMode === mode) return;
     setMode(nextMode);
     if (!isPublic) return; // before export the toggle only chooses
-    persistShare(writeShareVeil(memberOverrides, veil.deltas, modeRecord(nextMode)), nextMode === 'live' ? false : importable);
+    const next = await withRowHides(writeShareVeil(memberOverrides, veil.deltas, modeRecord(nextMode)));
+    if (next) persistShare(next, nextMode === 'live' ? false : importable);
   }
 
-  function handleRefreshSnapshot() {
-    persistShare(writeShareVeil(memberOverrides, veil.deltas, modeRecord(VEIL_MODES[0])), importable);
+  async function handleRefreshSnapshot() {
+    const next = await withRowHides(writeShareVeil(memberOverrides, veil.deltas, modeRecord(VEIL_MODES[0])));
+    if (next) persistShare(next, importable);
   }
 
   async function handleCurateDone(nextDeltas) {

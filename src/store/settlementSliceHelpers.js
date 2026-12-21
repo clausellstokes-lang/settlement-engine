@@ -646,8 +646,15 @@ export async function carryShareVeilAfterRegen(get, before, preservation) {
   const next = carryVeilAcrossRegeneration(overrides, before, get().settlement, /** @type {any} */ (preservation));
   if (next === overrides) return false;
   get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
-  import('../lib/gallery.js')
-    .then(({ updateGalleryMetadata }) => updateGalleryMetadata(saveId, { memberOverrides: next }))
+  // L1f (READER 3): the row read as it stands just before the write; the hides it holds that this carry did not open are kept;
+  // a refused read writes nothing to the cloud (the store keeps the carried copy, which the next share write sends)
+  Promise.all([import('../lib/gallery.js'), import('../lib/saves.js'), import('../domain/display/rumorLift.js')])
+    .then(async ([{ updateGalleryMetadata }, { readRowOverrides }, { keepRowHides }]) => {
+      const row = await readRowOverrides(saveId);
+      const kept = row === undefined ? next : keepRowHides(row, overrides, next);
+      if (kept !== next) get().updateSavedSettlement?.(saveId, { gallery_member_overrides: kept });
+      return updateGalleryMetadata(saveId, { memberOverrides: kept });
+    })
     .catch((e) => { if (!/not configured/i.test(String(e?.message || ''))) console.warn('[regenerate] the share\'s carried hides were not written to the cloud:', e?.message || e); });
   return true;
 }
