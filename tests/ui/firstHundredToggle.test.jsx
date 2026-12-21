@@ -1,13 +1,13 @@
 /** @vitest-environment jsdom */
 /**
- * firstHundredToggle.test.jsx: the Account page's First Hundred switch (HUNDRED 1, the owner's order of 2026-12-21; migration
- * 230). In the form of FounderCreditToggle, held the same way (tests/ui/foundersRoll.test.jsx):
- *   - shown ONLY to an account that holds a place (the server's first_hundred_roll answers holder: true);
- *   - its words are the order's, and it is off until the holder turns it on; turning it calls the holder-gated setter;
- *   - DORMANT-SAFE: it hides itself when the read, the column or the setter is undeployed.
+ * firstHundredToggle.test.jsx: THE ACCOUNT PAGE DRAWS NO FIRST HUNDRED SWITCH (RE-AIMED: MAKERS 1, THE CHAIR'S NAMED CHANGE, the
+ * owner's word of 2026-12-21: no show-me switch; the roll draws every active holder with a public name). Each row is one of
+ * this file's cases before the change, with its own setup (the holder or not, what the read and the profile answer); each
+ * asserts that the Account page's Profile section draws no First Hundred switch and none of its words. The steps that pressed
+ * the switch went with it.
  */
-import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
+import { describe, test, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, act } from '@testing-library/react';
 
 const rpc = vi.fn();
 const getUser = vi.fn();
@@ -19,68 +19,39 @@ vi.mock('../../src/lib/supabase.js', () => ({
     auth: { getUser: () => getUser() },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => maybeSingle() }) }) }),
   },
+  isConfigured: true,
 }));
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
-async function importToggle() { return (await import('../../src/components/account/FirstHundredToggle.jsx')).default; }
 const roll = (holder) => ({ data: { taken: 3, holder, shown: [] }, error: null });
+const PROPS = {
+  emailNotifications: false, setEmailNotifications: vi.fn(), modelPreference: '', setModelPreference: vi.fn(),
+  editingName: false, setEditingName: vi.fn(), nameInput: '', setNameInput: vi.fn(), nameSaving: false, handleSaveName: vi.fn(),
+  profileError: null, profileSaving: false, profileSaved: false, handleSaveProfilePreferences: vi.fn(),
+  auth: { displayName: 'Aldric', user: { id: 'u1', email: 'aldric@example.com' }, role: 'user', avatarUrl: '' },
+};
+const WORDS = /Show my name and image on the First Hundred|appear on the First Hundred page|That change could not be saved/;
 
-describe('FirstHundredToggle: holder-only, dormant-safe', () => {
-  beforeEach(() => {
-    rpc.mockReset(); getUser.mockReset(); maybeSingle.mockReset();
-    getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
-  });
+const ROWS = [
+  ['an account that holds no place', () => { rpc.mockResolvedValue(roll(false)); maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null }); }],
+  ['a holder, its choice off', () => { rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? roll(true) : { error: null })); maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null }); }],
+  ['the read undeployed', () => { rpc.mockResolvedValue({ data: null, error: { message: 'function first_hundred_roll does not exist' } }); }],
+  ['the column undeployed', () => { rpc.mockResolvedValue(roll(true)); maybeSingle.mockResolvedValue({ data: null, error: { message: 'column "first_hundred_shown" does not exist' } }); }],
+  ['the setter undeployed', () => { rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? roll(true) : { error: { message: 'function does not exist' } })); maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null }); }],
+];
 
-  test('renders NOTHING for an account that holds no place', async () => {
-    rpc.mockResolvedValue(roll(false));
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    await waitFor(() => expect(rpc).toHaveBeenCalledWith('first_hundred_roll'));
-    expect(screen.queryByRole('checkbox')).toBeNull();
-    expect(container.textContent).toBe('');
-  });
-
-  test('a holder sees the switch in the order\'s words, off; turning it on calls the setter', async () => {
-    rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? roll(true) : { error: null }));
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    const box = await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' });
-    expect(box.checked).toBe(false);
-    expect(container.textContent).toBe('Show my name and image on the First HundredYour public name and image appear on the First Hundred page.');
-    fireEvent.click(box);
-    await waitFor(() => expect(rpc).toHaveBeenCalledWith('set_first_hundred_shown', { p_shown: true }));
-    await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(true));
-  });
-
-  test('hides itself when the read is undeployed (feature-detect on error)', async () => {
-    rpc.mockResolvedValue({ data: null, error: { message: 'function first_hundred_roll does not exist' } });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    await waitFor(() => expect(rpc).toHaveBeenCalledWith('first_hundred_roll'));
-    expect(screen.queryByRole('checkbox')).toBeNull();
-    expect(container.textContent).toBe('');
-  });
-
-  test('hides itself when the column is undeployed (feature-detect on error)', async () => {
-    rpc.mockResolvedValue(roll(true));
-    maybeSingle.mockResolvedValue({ data: null, error: { message: 'column "first_hundred_shown" does not exist' } });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    await waitFor(() => expect(maybeSingle).toHaveBeenCalled());
-    expect(screen.queryByRole('checkbox')).toBeNull();
-    expect(container.textContent).toBe('');
-  });
-
-  test('hides itself when the setter is undeployed', async () => {
-    rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? roll(true) : { error: { message: 'function does not exist' } }));
-    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: false }, error: null });
-    const Toggle = await importToggle();
-    const { container } = render(<Toggle />);
-    fireEvent.click(await screen.findByRole('checkbox'));
-    await waitFor(() => expect(screen.queryByRole('checkbox')).toBeNull());
-    expect(container.textContent).toBe('');
-  });
+describe('the Account page draws no First Hundred switch', () => {
+  for (const [label, setup] of ROWS) {
+    test(label, async () => {
+      getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
+      setup();
+      const { default: AccountProfileSection } = await import('../../src/components/account/AccountProfileSection.jsx');
+      const { container } = render(<AccountProfileSection {...PROPS} />);
+      await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+      expect(container.textContent).toContain('Profile');
+      expect(screen.queryByRole('checkbox', { name: /First Hundred/ })).toBeNull(); // anchored: the section is drawn above
+      expect(container.textContent).not.toMatch(WORDS); // anchored: as above
+    });
+  }
 });
