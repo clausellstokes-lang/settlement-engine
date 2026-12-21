@@ -168,7 +168,10 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const section = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Archetype').parentElement;
       const chips = [...section.querySelectorAll('button[aria-pressed]')];
       expect(chips.length, 'the archetypes').toBeGreaterThanOrEqual(17);
-      const on = chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      const chosen = () => chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      expect(chosen(), 'on arrival the priorities are drawn by chance: none chosen (MEND 1 (D))').toEqual([]);
+      fireEvent.click(chips.find((b) => b.textContent === 'Balanced'));
+      const on = chosen();
       expect(on.map((b) => b.textContent), 'one chosen, printed bare').toEqual(['Balanced']);
       expect(on[0].style.fontWeight).toBe('800');
       for (const b of chips.filter((x) => x.getAttribute('aria-pressed') === 'false')) {
