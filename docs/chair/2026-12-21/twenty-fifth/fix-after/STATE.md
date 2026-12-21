@@ -4,12 +4,36 @@
 ### BUILT
 - 031f47f637 (9) HELD for READER 1: the guard holds the count of ANYONE rows (59) beside USER's pinned set, and calls every TRIGGER row
   as anon and as authenticated. Two plants, each red, taken out; 62 of 62.
+- 04d9a1aaed (8) HELD for READER 1: supabase/migrations/232_register_classes_made_true.sql (the file the chair named), with the register's
+  rows, the pins that move with it and tests/security/registerClassesMadeTrue.pglite.test.js (28 cases). Red first without 232; 14 plants,
+  each red on its own case, taken out. Applied by no seat: the owner applies it, after 226 to 231.
+- 319aeb0f3c (8) the re-aim by the chair's words of 23:10 and 23:22 UTC: two exact lists gain the two rows whose class changed.
 ### AT WORK
-- (8) supabase/migrations/232_register_classes_made_true.sql, the register's rows and the pins that move with it, one added file
-  under tests/security. HELD for READER 1. Not pushed yet. Applied by no seat: the owner applies it.
+- (10) supabase/migrations/233_shared_copy_follows_the_page.sql (the file the chair named) and src/domain/display/galleryVeil.js: the shared
+  copy keeps a crisis's parts back with the plot hooks. To be HELD for READER 1. Its words are in the chair's message of 23:14 UTC alone.
+### RED AND WHY (run by name on this lane)
+- Red on the base too: netCurrentExtractorAnchor.walker (six files, none of this seat); testRatchet's owner-gated row (the deploy guide's
+  head line); ops/migrationRehearsal (the wave manifest ends at 217).
+- Red by 232 until the join: docCounts and architectureFreshness (the migrations' count, 225 stated, 226 on this lane; the head, 225 stated);
+  migrationRehearsal also names the gap 225 to 232, which 226 to 231 fill from other lanes.
+- Green by name: the 97 other database files of tests/security and tests/ui that name these functions or read the chain, and 40 static files.
+### FOR THE JOIN
+- hostedDefaultGrants: the count of ANYONE rows is 58 here and 60 on the merged copy (the makers' and the first-hundred lanes add one each).
+- The stated migrations' count, head and wave manifest are made once, on the merged copy.
+### RE-AIMED (each kind)
+- hostedDefaultGrants: USER's visitor set 58 to 55 with its digest, ANYONE 59 to 58 (the chair's named change of 23:02 UTC, in (8)).
+- hostedDefaultGrants and migration213AccessClosures: two exact lists, two rows each (23:10 and 23:22 UTC), 319aeb0f3c.
+- migrationSearchPathPin: two names leave the baseline, one the ledger, both shrink-only (in (8)).
+### FOR STRIKING
+- A town's name with no title, and a realm's name, have no length in the site's own fields: served to 480, as a title is stored.
+### CHOICES NOT BUILT
+- The page's own text mask (src/domain/display/publicSafe.js) still writes the phrase as 217 did; it differs from 232's only where a hidden
+  name lies inside the phrase itself.
+- get_gallery_map reads a member list as before: one map's own page, not a list.
 ### RESUME PLAN (FIX 4)
 1. Read SEAT-FIX-4.txt, COMMON-TWENTY-FIFTH.md and this section; `npm ci`; work at this lane's tip.
-2. Ask the chair for the words of (8) if it is not under BUILT; they are in its message alone.
+2. (9), (8) and the re-aim are pushed and wait for READER 1.
+3. (10): ask the chair for its words (23:14 UTC); red first, a new file under tests/security and a parity case of page beside server.
 
 ---
 
