@@ -19,6 +19,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import {
   bootHostedChain, ENVIRONMENTAL_FAILURE, HOSTED_DEFAULTS_SQL, MIGRATIONS_DIR, migrationFiles, OWNER_DEFAULT_READ_SQL, splitSql, standingCheckSql,
 } from './hostedDefaultHarness.js';
@@ -110,9 +111,9 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
 const CLASS_MEANS = Object.freeze({
   SERVER: { anon: false, authd: false }, // granted to service_role alone
   NOBODY: { anon: false, authd: false }, // granted to no role; runs only inside SECURITY DEFINER functions
-  USER: { anon: false, authd: true }, // granted to authenticated by name: a signed-in user, never a visitor (the chair's order)
+  USER: { anon: null, authd: true }, // granted to authenticated by name; a visitor: the pinned set below (the chair's ruling on (7))
   ANYONE: { anon: true, authd: true }, // granted to anon or left to PUBLIC: a visitor, and so a signed-in user
-  TRIGGER: { anon: false, authd: false }, // a trigger function: never called directly, so by no client role
+  TRIGGER: { anon: null, authd: null }, // a trigger function: never called directly (held by its return type and a call, below)
   KEPT_OPEN: { anon: false, authd: false }, // server-only by grant (a user path needs it by another road: KEPT_OPEN_REASONS)
 });
 
@@ -120,14 +121,49 @@ describe('the register guard: every class known, and both client roles held to i
   it('every register row names one of the six known classes', () => {
     expect(Object.entries(FUNCTION_CLASSES).filter(([, c]) => !(c in CLASS_MEANS)).map(([k, c]) => `${k}: ${c}`)).toEqual([]);
   });
+  // A role the class does not decide (null) is held by its own case below, never left unheld.
+  const say = (v) => (v === null ? 'held below' : v ? 'may' : 'may not');
   for (const [klass, means] of Object.entries(CLASS_MEANS)) {
-    it(`every ${klass} function: anon ${means.anon ? 'may' : 'may not'} execute it, authenticated ${means.authd ? 'may' : 'may not'}`, () => {
+    it(`every ${klass} function: anon ${say(means.anon)}, authenticated ${say(means.authd)}`, () => {
       const rows = fns.filter((f) => FUNCTION_CLASSES[f.sig] === klass);
       expect(rows.length, `the ${klass} class is populated on the chain (no vacuous pass)`).toBeGreaterThan(0);
-      expect(rows.filter((f) => f.anon !== means.anon || f.authd !== means.authd)
+      expect(rows.filter((f) => (means.anon !== null && f.anon !== means.anon) || (means.authd !== null && f.authd !== means.authd))
         .map((f) => `${f.sig}: anon ${f.anon}, authenticated ${f.authd}`).sort()).toEqual([]);
     });
   }
+  // THE CHAIR'S RULING ON (7), point 1: the register's header keeps SIGNED_IN_ONLY rows closed to a visitor (the case above,
+  // 213) and lets the other USER rows stay permitted to one. Those a visitor may execute today are a PINNED SET that may shrink
+  // and never grow, held by its count and a digest (sha256 of the sorted signatures joined by a newline). A NEW USER ROW MUST BE
+  // CLOSED TO A VISITOR, or this case reds; a row that closes is re-pinned lower, in a commit of its own.
+  it('the USER rows a visitor may execute are the pinned set: it may shrink, never grow', () => {
+    const open = fns.filter((f) => FUNCTION_CLASSES[f.sig] === 'USER' && f.anon).map((f) => f.sig).sort();
+    expect(open.filter((sig) => sig in SIGNED_IN_ONLY)).toEqual([]);
+    const digest = createHash('sha256').update(open.join('\n')).digest('hex');
+    expect({ count: open.length, digest }).toEqual({ count: 58, digest: 'a3d0a5ad7d35cdc1bf24bedbf686fccb2f9cb735e6e18c0ab9d6d8ce35aae6dc' });
+  });
+  // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
+  // direct call raises as anon and as authenticated.
+  it('every TRIGGER row returns type trigger, and a direct call raises as anon and as authenticated', async () => {
+    const triggers = Object.keys(FUNCTION_CLASSES).filter((k) => FUNCTION_CLASSES[k] === 'TRIGGER');
+    const rows = (await chain.db.query(`select p.oid::regprocedure::text as sig, p.prorettype = 'trigger'::regtype as is_trigger
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows.filter((r) => triggers.includes(r.sig));
+    expect(rows.length).toBe(triggers.length);
+    expect(rows.filter((r) => !r.is_trigger).map((r) => r.sig)).toEqual([]);
+    const callAs = async (role) => {
+      try {
+        await chain.db.exec(`set request.jwt.claim.role = '${role}'; set role ${role};`);
+        await chain.db.query('select public.update_updated_at()');
+        return 'executed';
+      } catch (e) {
+        return String(e?.message || e);
+      } finally {
+        await chain.db.exec('reset role; reset request.jwt.claim.role;');
+      }
+    };
+    expect(FUNCTION_CLASSES['update_updated_at()']).toBe('TRIGGER');
+    expect(await callAs('anon')).toMatch(/trigger functions can only be called as triggers/);
+    expect(await callAs('authenticated')).toMatch(/trigger functions can only be called as triggers/);
+  });
 });
 
 describe('the three executed holes stay closed (CONFIRMED before 212 as anon / authenticated)', () => {
