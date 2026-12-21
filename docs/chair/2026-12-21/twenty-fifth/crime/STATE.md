@@ -14,6 +14,8 @@
 - NO STORED TOWN MOVES: the row's `source` and `desc`, the share, the take and the order are as they were. No golden row is named for the re-record.
 - NOT CHANGED, SEEN: the print keeps the red bar of the criminal line (its colour, no word); supabase/functions/generate-narrative/prompts.ts hands the stored name to the narrator (a guarded path).
 
+- READER 2: STAND on 56ee0a389b (the chair's message). Its note, the search: LEFT. The search holds no income line under any name (src/domain/dossier/dossierSearch.js has no such family; on c24-city-0 "Smuggling Network Revenue", "Guild Fees", "Property Rents" and "Gate Tolls" find nothing, on the old name as on the new), so finding "Underground Economy" is a new kind of result (its rows, its card, its veil), not a line in an index.
+
 ## CRIME 7, FOR STRIKING
 - The words where a guild's house named the line: "Guild-run fencing, extortion and black-market trade bring money in here, ..." -> "Untaxed trade, fencing and theft bring money in here, ..." (the making's own words for no one house; the rest of the sentence stands).
 - The words where a smuggling house named it: "Smuggling, contraband and protection rackets bring money in here, ..." -> the same plain words. They name a trade and not a house, but only a smuggling house gives them, and in the 12 towns that trade is stopped.
@@ -25,6 +27,8 @@
 
 ## CRIME 7, (d) THE PICTURE
 - crime/pictures/c24-city-0-line.png: Skaldtun at 390, the income lines, OLD 0fc7c3a19d above NEW the cure. The stored rows are equal on both sides, byte for byte.
+- crime/pictures/c24-city-0-line-both-widths.png (the chair's word of 22:14 UTC): the Economics tab of the same town from its head to the end of the income lines, OLD beside NEW, at 1440 and at 390. Taken in a window 2600 high, so that the page's foot is not drawn across the lines.
+- WHAT A PERSON SEES CHANGE: the first line's red "Criminal" and "Smuggling Network Revenue" become "Underground Economy", "Stopped by the siege." leaves it and its words are the plain ones; every share and every other line stands.
 
 
 ## BUILT, BY SHA
