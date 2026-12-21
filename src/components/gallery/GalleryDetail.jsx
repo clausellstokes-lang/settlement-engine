@@ -121,7 +121,7 @@ export default function GalleryDetail({
             1px rule already tells the eye where the plate ends. */}
         <div aria-hidden="true" style={{ border: `1px solid ${BORDER}`, background: CARD, minHeight: 310 }} />
         <div style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>
-          Opening settlement...
+          Opening settlement…
         </div>
       </div>
     );
@@ -164,7 +164,7 @@ export default function GalleryDetail({
       </>
     ) : null;
     return (
-      <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening settlement...</p>}>
+      <React.Suspense fallback={<p role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm, textAlign: 'center' }}>Opening settlement…</p>}>
         <PartyLinkView dossier={dossier} auth={auth} onReport={onReport} reportBusy={reportBusy} statusLine={statusLine} />
       </React.Suspense>
     );
@@ -286,7 +286,7 @@ export default function GalleryDetail({
         {ownedSave && (
           <div style={{ border: `1px solid ${GOLD}`, background: CARD_ALT, padding: SP.md, display: 'grid', gap: SP.sm }}>
             <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              Your gallery listing
+              Your Gallery listing
             </div>
             {/* EDIT PAGE 1 (U2b; the chair's ruling of 17:10 UTC, point 2): the old share panel goes, a second door with no press;
                 one press leads to the town's own page with the Community tab's Sharing open. */}

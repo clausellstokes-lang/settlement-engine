@@ -54,7 +54,9 @@ describe('the Traditions tab in the kit\'s devices, on every face', () => {
   it('NOT VACUOUS: every face prints traditions', () => {
     for (const [face, props] of Object.entries(FACES)) {
       const { container } = render(<TraditionsTab {...props()} />);
-      expect(container.textContent, face).toMatch(/traditions of/);
+      // RE-AIMED (WORDS 2, group B): the opening line is cut; each face prints its traditions' entries
+      expect(container.querySelectorAll('.lk-traditions-list > *').length, face).toBeGreaterThan(0);
+      expect(container.querySelector('.lk-traditions-intro'), face).toBeNull();
       cleanup();
     }
   });

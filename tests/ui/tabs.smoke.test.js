@@ -199,8 +199,10 @@ describe('InstitutionsTab shape (owner addendum T1-14, inverted by X-35 on 2026-
     expect(desc.textContent.length).toBeGreaterThan(10);
     expect(desc.compareDocumentPosition(card.querySelector('[data-testid="institution-services"]')) & 4).toBeTruthy();
     // X-38/X-42: the legend row is gone; the page's ? pill carries the badge key.
-    expect(container.textContent).not.toContain('= Historically required'); // anchored: the pill that replaced the legend is asserted present one line below
-    expect(container.querySelector('.lk-houses-head .lk-pill')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the kit's pill on the roll's head
+    expect(container.textContent).not.toContain('= Historically required'); // anchored: the roll's head is asserted present one line below
+    expect(container.querySelector('.lk-houses-head')).toBeTruthy();
+    // RE-AIMED (WORDS 2, group B): the Institutions "?" is cut; a "?" with no words left is not drawn
+    expect(container.querySelector('.lk-houses-head .lk-pill')).toBeNull();
   });
 
   test('a house with no service row still appears, with its description line', () => {
@@ -269,7 +271,7 @@ describe('DMCompassTab shape (chair ruling, RULINGS-T1 DM Compass)', () => {
       connectionsMap: [{ from: 'From fixture', nature: 'owes', to: 'To fixture' }],
     } }));
     const text = container.textContent || '';
-    for (const title of ['Guidance', 'Identity Markers', 'Friction Points', 'Connections Map']) expect(text).toContain(title);
+    for (const title of ['Guidance', 'Identity markers', 'Friction points', 'Connections map']) expect(text).toContain(title); // RE-AIMED (WORDS 2, group B)
     expectAbsentWithAnchor(text, 'DM Compass', 'Guidance', 'the section kept a second name for the tab');
     expectAbsentWithAnchor(text, 'Concrete details to drop into a scene', 'Marker fixture.', 'the Identity Markers caption is back');
     expectAbsentWithAnchor(text, 'Surface them in scenes', 'What fixture.', 'the Friction Points caption is back');

@@ -170,27 +170,27 @@ export function SettlementPDF({
   const showRumors = inc('rumors') && Array.isArray(townRumors) && townRumors.length > 0;
   const rumorsHead = `Rumours in ${safe.name || 'this settlement'}`; // SPELLING 3 (K): the tab's own head
   const tocEntries = [
-    inc('overview')            && { no: '01', title: 'Overview', note: useAi ? 'with narrative' : 'at a glance' },
-    inc('tonightAtTheTable')   && { no: '02', title: TONIGHT_COPY.title, note: 'quick prep' },
-    showState                  && { no: '03', title: 'Current State', note: stateCausalDetail ? 'state in full' : 'four measures' },
-    inc('plotHooks')           && { no: '04', title: 'Plot Hooks & Quests' },
-    inc('services')            && { no: '05', title: 'Services', note: 'what can be bought' },
-    inc('institutions')        && { no: '06', title: 'Institutions', note: 'who runs what' },
-    inc('economicsTrade')      && { no: '07', title: 'Economics & Trade' },
-    inc('resourcesProduction') && { no: '08', title: 'Resources & Production' },
-    inc('powerStructure')      && { no: '09', title: 'Power Structure' },
-    inc('defenseSecurity')     && { no: '10', title: 'Defence & Security' }, // SPELLING 3 (K)
-    inc('viabilityAssessment') && { no: '11', title: 'Viability Assessment' },
-    inc('npcQuickRef')         && { no: '12', title: 'NPC Quick Reference', note: 'index' },
-    inc('notableNpcs')         && { no: '13', title: 'Notable NPCs', note: 'detailed sheets' },
+    inc('overview')            && { no: '01', title: 'Overview' },
+    inc('tonightAtTheTable')   && { no: '02', title: TONIGHT_COPY.title },
+    showState                  && { no: '03', title: 'Current state' },
+    inc('plotHooks')           && { no: '04', title: 'Plot hooks & quests' },
+    inc('services')            && { no: '05', title: 'Services' },
+    inc('institutions')        && { no: '06', title: 'Institutions' },
+    inc('economicsTrade')      && { no: '07', title: 'Economics & trade' },
+    inc('resourcesProduction') && { no: '08', title: 'Resources & production' },
+    inc('powerStructure')      && { no: '09', title: 'Power structure' },
+    inc('defenseSecurity')     && { no: '10', title: 'Defence & security' }, // SPELLING 3 (K)
+    inc('viabilityAssessment') && { no: '11', title: 'Outlook' },
+    inc('npcQuickRef')         && { no: '12', title: 'NPC quick reference' },
+    inc('notableNpcs')         && { no: '13', title: 'Notable NPCs' },
     inc('relationships')       && { no: '14', title: 'Relationships' },
-    inc('identityDailyLife')   && { no: '15', title: 'Identity & Daily Life' },
-    showTraditions             && { no: '16', title: 'Traditions', note: 'festivals & rites' },
-    inc('historyFounding')     && { no: '17', title: 'History & Founding' },
+    inc('identityDailyLife')   && { no: '15', title: 'Identity & daily life' },
+    showTraditions             && { no: '16', title: 'Traditions' },
+    inc('historyFounding')     && { no: '17', title: 'History & founding' },
     showRumors                 && { no: '18', title: rumorsHead },
-    showFaithWar               && { no: '19', title: 'Faith & War', note: 'live campaign state' },
+    showFaithWar               && { no: '19', title: 'Faith & war' },
     showTimeline               && { no: '20', title: 'Timeline', note: `${eventLog.length} event${eventLog.length === 1 ? '' : 's'}` },
-    inc('aiAppendix')          && { no: '21', title: 'AI Appendix', note: 'compass + connections' },
+    inc('aiAppendix')          && { no: '21', title: 'AI appendix' },
   ].filter(Boolean);
 
   return (

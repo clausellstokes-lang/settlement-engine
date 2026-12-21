@@ -47,7 +47,7 @@ import {NarrativeNote} from '../NarrativeNote';
 import SteadingsSection from './SteadingsSection.jsx';
 import { TONIGHT_COPY } from '../../../domain/summary/tonightSheet.js'; // the trigger opens the one Tonight sheet (TRIM-2 request 4)
 // The pointer's label, inline: the crisis page's composer (crisisPage.js :: CRISIS_PAGE_COPY.pointer) is the tab's chunk.
-const CRISIS_POINTER = 'Open the Crisis tab';
+const CRISIS_POINTER = 'Go to Crisis';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 
 /**
@@ -72,11 +72,11 @@ import { SECTION_HELP } from '../../../copy/sectionHelp.js';
  */
 const SYSTEMS_HEALTH_ROWS = Object.freeze([
   { key: 'monster', label: 'Monster defence' },
-  { key: 'economic', label: 'Economic Resilience' },
+  { key: 'economic', label: 'Economic resilience' },
   // ⛔ THIS ROW IS THE WORLD'S MAGIC AS THE ENGINE SCORES IT, AND THAT IS A DIFFERENT FACT
   // FROM THE DEFENSE TAB'S ARCANE SUPPORT ROW (`scores.magical` is driven by the world magic
   // slider over a wide presence read). Two facts carry two names, and this row grades its own bar.
-  { key: 'magical', label: 'Magical Capability' },
+  { key: 'magical', label: 'Magical capability' },
 ]);
 
 /** A score row: the band word, and the bar's fill as the rating's level (the old ScoreRow's clamp, unchanged). */
@@ -289,7 +289,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     ...magicRowsGated(r, SYSTEMS_HEALTH_ROWS).map(({ label, key }) => scoreRowOf(label, scores[key])),
     // Owner order (2026-07-22): Food Security replaces the Enforcement Ratio. THE FOOD WORD HAS ONE HOME (SURFACES-2
     // item 1): the band the Tonight sheet, Daily Life and the PDF print; the bar keeps the resilience score's magnitude.
-    ...(foodWord ? [{ label: 'Food Security', word: statusCase(foodWord.label), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
+    ...(foodWord ? [{ label: 'Food security', word: statusCase(foodWord.label), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
   ];
 
   // EDIT TABS 1, unit (4): a tension's head (its eye and quill by its veil address, History's kind; its sentence through the kit,
@@ -303,8 +303,8 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   };
   const conflictHead = (c) => {
     const address = cardPartAddress('conflict', c);
-    const marks = address ? <PartMarks address={address} label={`${c.parties?.[0]} vs ${c.parties?.[1]}`} eye /> : null;
-    return <>{editing&&marks}{`${c.parties?.[0]} vs ${c.parties?.[1]}`}{!editing&&marks}</>;
+    const marks = address ? <PartMarks address={address} label={`${c.parties?.[0]} against ${c.parties?.[1]}`} eye /> : null;
+    return <>{editing&&marks}{`${c.parties?.[0]} against ${c.parties?.[1]}`}{!editing&&marks}</>;
   };
 
   return (
@@ -366,7 +366,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
 
       {/* ── CURRENT TENSIONS & CONFLICTS ── */}
       {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&(
-        <SectionFold head="Tensions & Conflicts" pill={SECTION_HELP.tensions} id="overview-tensions">
+        <SectionFold head="Tensions & Conflicts" id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={tensionHead(t)}>
               {t.factions?.length>0?<CommaLine items={t.factions}/>:null}

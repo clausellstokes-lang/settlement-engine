@@ -151,7 +151,7 @@ export function FaithWar({ settlement, narrativeMode, vm, stateProse }) {
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="19"
-        title="Faith & War"
+        title="Faith & war"
         accent={narrativeMode ? palette.ai : palette.bad}
         sub={lw.hasLive ? 'live campaign state' : 'pantheon'}
       />

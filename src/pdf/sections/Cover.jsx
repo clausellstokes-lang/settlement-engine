@@ -145,7 +145,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
   const situation = vm?.summary?.situation || {};
   const overview = vm?.overview || {};
 
-  const name = ident.name || settlement?.name || 'Unnamed Settlement';
+  const name = ident.name || settlement?.name || 'Unnamed settlement';
   const tier = ident.tier || (settlement?.tier ? cap(settlement.tier) : '');
   const race = ident.dominantRace || settlement?.dominantRace || settlement?.race || '';
   const region = ident.terrain || settlement?.terrain || settlement?.region || '';

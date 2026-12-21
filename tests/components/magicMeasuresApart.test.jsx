@@ -59,7 +59,7 @@ function overviewRead(t) {
   // each its label cell, its word, and (reliance) its note.
   const tag = container.querySelector('[data-testid="overview-magic-reliance"]')?.closest('tr') ?? null;
   const reliance = (tag?.cells[1]?.textContent || '').trim().toLowerCase();
-  const capRow = [...container.querySelectorAll('tr')].find((tr) => tr.cells[0]?.textContent === 'Magical Capability:');
+  const capRow = [...container.querySelectorAll('tr')].find((tr) => tr.cells[0]?.textContent === 'Magical capability:');
   const capability = (capRow?.cells[1]?.textContent || '').trim().toLowerCase();
   const line = tag?.querySelector('[data-testid="overview-magic-apart"]')?.textContent ?? null;
   const lines = container.querySelectorAll('[data-testid="overview-magic-apart"]').length;

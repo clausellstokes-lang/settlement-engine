@@ -413,7 +413,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
     // X-13 (2026-10-30): Military Might and Internal Security are cut (Foundations and the
     // Defense tab carry the same reading); the three below and Food Security remain.
     // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-    const BAR_LABELS = ['Monster defence', 'Economic Resilience', 'Magical Capability', 'Food Security'];
+    const BAR_LABELS = ['Monster defence', 'Economic resilience', 'Magical capability', 'Food security'];
     const towns = [
       SPEAKING,
       ...[['town', 'germanic'], ['city', 'norse'], ['village', 'celtic']].map(([settType, culture], i) => (
@@ -434,7 +434,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       // THE BARS AND THEIR LABELS STILL RENDER — the datum was never the stack.
       for (const label of BAR_LABELS.slice(0, 3)) expect(text, `${town.name}: the ${label} bar is gone`).toContain(label);
       for (const cut of ['Military Might', 'Internal Security']) expectAbsentWithAnchor(text, cut, 'Monster defence', `${town.name}: the ${cut} bar is back`);
-      if (town.economicState?.foodSecurity?.label) expect(text).toContain('Food Security');
+      if (town.economicState?.foodSecurity?.label) expect(text).toContain('Food security');
       // …AND NO SENTENCE LIST. Every DS-GEN-3 line was a <p> in this section; nothing else in
       // it is (the caption is a div, the badge is spans), so a returning stack reds here.
       expect(host.querySelectorAll('p').length, `${town.name}: a sentence list is back under the Systems Health bars`).toBe(0);
@@ -898,7 +898,7 @@ describe('THE PLOT HOOKS PAGE IS THE CARDS, GROUPED BY SOURCE PAGE (chair ruling
 
   test('F16 (R1): the empty state says what is absent and does not coach where hooks come from', () => {
     const { container } = render(e(PlotHooksTab, { settlement: { id: 'bare', name: 'Bare', history: {} }, publicDossier: false }));
-    expectAbsentWithAnchor(container.textContent || '', 'They are drawn from', 'This settlement has no plot hooks yet.', 'the coaching sentence is back');
+    expectAbsentWithAnchor(container.textContent || '', 'They are drawn from', 'No plot hooks yet.', 'the coaching sentence is back');
   });
 
   test('the ROUTER threads publicDossier to the plot-hooks tab', () => {

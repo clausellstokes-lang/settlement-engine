@@ -52,7 +52,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
     if (busy) return;
     setBusy(true); setErr(null);
     try { await onReport(comment.id, reason, body); setReporting(false); setBody(''); }
-    catch (e2) { setErr(e2?.message || 'Report could not be sent.'); }
+    catch (e2) { setErr(e2?.message || 'The report was not sent. Try again.'); }
     finally { setBusy(false); }
   };
 
@@ -179,7 +179,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         ingest(rows, false);
       })
       .catch((err) => {
-        if (!cancelled) setLoadError(err?.message || 'Comments could not be loaded.');
+        if (!cancelled) setLoadError(err?.message || 'Comments did not load. Try again.');
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -206,7 +206,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       const { replies } = await fetchGalleryCommentReplies(threadId, last ? { createdAt: last.createdAt, id: last.id } : null);
       setThreads((prev) => ({ ...prev, [threadId]: byId([...(prev[threadId] || []), ...replies]) }));
     } catch (err) {
-      setError(err?.message || 'Comments could not be loaded.');
+      setError(err?.message || 'Comments did not load. Try again.');
     }
   };
 
@@ -248,7 +248,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'Comment could not be posted.');
+      setError(err?.message || 'The comment was not posted. Try again.');
     } finally {
       setBusy(false);
     }
@@ -277,7 +277,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await reloadThread(threadId);
     } catch (err) {
-      setError(err?.message || 'Comment could not be posted.');
+      setError(err?.message || 'The comment was not posted. Try again.');
     } finally {
       setBusy(false);
     }
@@ -292,7 +292,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d - 1);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || 'Comment could not be deleted.');
+      setError(err?.message || 'The comment was not deleted. Try again.');
     } finally {
       setBusy(false);
     }
@@ -306,7 +306,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
       await loadFirst();
     } catch (err) {
-      setError(err?.message || (on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.'));
+      setError(err?.message || (on ? 'The comment was not pinned. Try again.' : 'The comment was not unpinned. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -334,11 +334,11 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     setVoteBusy(commentId);
     try {
       const { data, error: vErr } = await supabase.rpc('toggle_gallery_comment_vote', { target_comment_id: commentId });
-      if (vErr) throw new Error(vErr.message || 'Your like could not be saved.');
+      if (vErr) throw new Error(vErr.message || 'Your like was not saved. Try again.');
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch (err) {
-      setError(err?.message || 'Your like could not be saved.');
+      setError(err?.message || 'Your like was not saved. Try again.');
     } finally {
       setVoteBusy(null);
     }
@@ -361,7 +361,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     const { error: rErr } = await supabase.rpc('report_gallery_comment', {
       target_comment_id: commentId, report_reason: reason, report_body: body,
     });
-    if (rErr) throw new Error(rErr.message || 'Report failed');
+    if (rErr) throw new Error(rErr.message || 'The report was not sent. Try again.');
   }, []);
 
   const replyLine = (key) => (replyOpen?.key === key ? (
@@ -462,10 +462,10 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
               busy={busy}
               disabled={busy || !commentText.trim()}
             >
-              {busy ? 'Posting...' : 'Post comment'}
+              {busy ? 'Posting…' : 'Post comment'}
             </Button>
             <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
-              {commentText.length}/2000
+              {`${commentText.length.toLocaleString('en-GB')} / 2,000`}
             </span>
           </div>
         </div>

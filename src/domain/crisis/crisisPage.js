@@ -44,8 +44,8 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   // (an infiltration, whose infiltrator and recruits are the roster's secrets, or a war with no defender here) is not
   // a crisis that touches nobody: no one is yet NAMED for it. An empty `levers` list holds no institution: it says
   // nothing of a person who holds the cast's lever role (rww-thorp-monster_pressure-1's acting warden).
-  nobody: 'no one yet named',
-  noLevers: 'No house here holds what this crisis turns on.',
+  nobody: 'No one named yet.',
+  noLevers: 'No institution here holds what this crisis turns on.',
   edited: '✎ YOU',
   editedTitle: 'Named by you',
   edit: '✎ Edit',
@@ -54,7 +54,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
   cancel: 'Cancel',
   remove: 'Remove',
   add: 'Add',
-  pointer: 'Open the Crisis tab',
+  pointer: 'Go to Crisis',
   begunByYou: 'begun by your event',
   // SW-6 CRISIS-SURFACES (B3, A·C4: "split. not touched yet" contradicted itself on every untouched row): a power
   // the crisis has not touched prints as having no stake yet, never as split.

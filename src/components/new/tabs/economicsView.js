@@ -47,7 +47,7 @@ import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'
 /** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2); a line's state by cause has no entry: its word is the one function's (W2, `supplyLineWord.js`). */
 export const FLOW_STATUS_WORDS = Object.freeze({
   impaired: 'Supply disrupted', running: 'Running', entrepot: 'Entrepôt',
-  magically_sustained: '✦ Magically Sustained', operational: 'Operational',
+  magically_sustained: '✦ Magically sustained', operational: 'Operational',
 });
 /** F2 SHOWN A3: the food account's unit, printed once in its head (as Income sources prints "%"). */
 export const FOOD_UNIT = 'lbs/day';

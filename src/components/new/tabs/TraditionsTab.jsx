@@ -122,20 +122,13 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   if (!traditions || traditions.length === 0) {
     return (
       <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
-        <p className="lk-i lk-traditions-empty">{publicDossier ? <>No traditions are shared for {name}.</> : <>No traditions are recorded for {name} yet.</>}</p>
+        <p className="lk-i lk-traditions-empty">{publicDossier ? <>No traditions are shared for {name}.</> : <>No traditions recorded yet.</>}</p>
       </Surface>
     );
   }
 
   return (
     <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
-      <p className="lk-traditions-intro">
-        {preview ? (
-          <>The <strong>founding traditions</strong> of {name}.</>
-        ) : (
-          <>The traditions of {name}, as the years have shaped them.</>
-        )}
-      </p>
       <div className="lk-traditions-list">
         {traditions.map((rec, i) => (publicDossier
           ? <SharedTraditionRow key={rec.id || i} row={rec} />

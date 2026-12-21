@@ -26,7 +26,7 @@ describe('the owner’s choices: one place, the chair’s choices by default (20
     expect(DEVICE_CHOICES).toEqual({ accent: 'b', measure: 'rule', headCase: 'sentence', headOrder: 'today', terrainPlace: 'particulars', total: 'none', transitKey: 'dagger' });
     expect(TERRAIN_PLACES).toContain(DEVICE_CHOICES.terrainPlace);
     expect(TRANSIT_FORMS).toContain(DEVICE_CHOICES.transitKey);
-    expect(TRANSIT_KEYS.blue).toEqual({ mark: null, words: 'Blue = re-exported transit goods' });
+    expect(TRANSIT_KEYS.blue).toEqual({ mark: null, words: 'Blue: re-exported transit goods' });
     expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
     expect(ACCENTS).toContain(DEVICE_CHOICES.accent);
     expect(MEASURES).toContain(DEVICE_CHOICES.measure);

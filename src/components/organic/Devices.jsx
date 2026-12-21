@@ -50,7 +50,7 @@ export function SectionHead({ children, pill = null, as: Tag = 'h2', id, headCas
   return (
     <div className="lk-sechead">
       <Tag className="lk-sechead__text" id={id}>{typeof children === 'string' ? headIn(children, headCase) : children}</Tag>
-      {pill && <InfoPill text={pill} />}
+      {pill && <InfoPill text={pill} label={typeof children === 'string' ? `About ${headIn(children, headCase)}` : undefined} />}
     </div>
   );
 }
@@ -93,7 +93,7 @@ const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, just
  * inside the window (pillTipPlace). Nothing is stored. Typeset without a script (the sample pages), the sheet shows the
  * words on hover as before; the device takes them over once it runs.
  */
-export function InfoPill({ text }) {
+export function InfoPill({ text, label = 'What this shows' }) {
   const [open, setOpen] = useState(false);
   const running = useSyncExternalStore(NO_STORE, RUNNING, TYPESET); // true where the device runs, false when typeset
   const pinned = useRef(false);
@@ -147,7 +147,7 @@ export function InfoPill({ text }) {
 
   return (
     <span ref={ref} className={cx('lk-pill', running && 'lk-pill--running', open && 'lk-pill--open')}>
-      <Button className="lk-pill__press" style={AS_DRAWN} aria-label="What this shows" aria-describedby={id} aria-expanded={open}
+      <Button className="lk-pill__press" style={AS_DRAWN} aria-label={label} aria-describedby={id} aria-expanded={open}
         onClick={press} onMouseEnter={show} onMouseLeave={letGo} onFocus={show} onBlur={letGo}><span className="lk-pill__q">?</span></Button>
       <span className="lk-pill__tip" id={id} role="tooltip" ref={tipRef}>{text}</span>
     </span>
@@ -581,7 +581,7 @@ export function SectionFold({ head, pill = null, id, headCase = DEVICE_CHOICES.h
     <div className="lk-secfold">
       <div className="lk-sechead lk-secfold__summary">
         <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>
-        {pill && <InfoPill text={pill} />}
+        {pill && <InfoPill text={pill} label={typeof head === 'string' ? `About ${headIn(head, headCase)}` : undefined} />}
       </div>
       <div className="lk-secfold__body">{children}</div>
     </div>

@@ -203,7 +203,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                   size="md"
                   busy={busy}
                 >
-                  {busy ? 'Sending...' : 'Send report'}
+                  {busy ? 'Sending…' : 'Send report'}
                 </Button>
               </div>
             </div>

@@ -66,7 +66,7 @@ describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
       state.savedSettlements = [{ id: 's1', public_slug: 'x', is_public: true, settlement: { name: 'Xtown' } }];
       const GalleryDetail = (await import('../../src/components/gallery/GalleryDetail.jsx')).default;
       const view = render(<GalleryDetail dossier={baseDossier} auth={{ user: { id: 'u1' }, tier: 'premium' }} onNavigate={vi.fn()} onVote={vi.fn()} onOpen={vi.fn()} />);
-      expect(view.getByText('Your gallery listing'), 'anchored: the owner card is drawn').toBeTruthy();
+      expect(view.getByText('Your Gallery listing'), 'anchored: the owner card is drawn').toBeTruthy();
       expect(view.getByRole('button', { name: 'Sharing' })).toBeTruthy();
       expect(view.queryByTestId('share-to-gallery')).toBeNull();
       expect(view.queryByText(/Edit your listing on a larger screen/i)).toBeNull();

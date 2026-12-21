@@ -54,7 +54,7 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="11"
-        title="Viability Assessment"
+        title="Outlook"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={verdict.label}
       />

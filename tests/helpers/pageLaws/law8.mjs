@@ -295,8 +295,8 @@ export function law8(T, town) {
 
   // ---- 8c · A HARVEST OR A FOOD SOURCE SCARCE OR FAILED, on the rows that sell it and the exports that carry it
   const harvestScarce = T.all.find((x) => x.tab === 'Systems/Economics' && /^Harvest (Scarce in the famine|Stopped by the|Curtailed by the)/.test(x.text));
-  const failedLine = T.all.find((x) => /^✗ Failed this year · /.test(x.text));
-  const failed = failedLine ? lc(failedLine.text.replace(/^✗ Failed this year · /, '')).trim() : null;
+  const failedLine = T.all.find((x) => /^Failed this year · /.test(x.text));
+  const failed = failedLine ? lc(failedLine.text.replace(/^Failed this year · /, '')).trim() : null;
   const CROP = /\b(grain|harvest|wheat|barley|rye|oats|millet|rice|maize|dates?|desert grain|flour|produce|vegetables|fruits?|olives|palm sugar)\b/i;
   const FAILED_WORDS = { grain: /\b(grain|flour|wheat|barley)\b/i, livestock: /\b(livestock|cattle|herds?)\b/i, fish: /\b(fish|catch)\b/i };
   const cropAgainst = harvestScarce || (failed === 'grain' ? failedLine : null);
@@ -324,7 +324,7 @@ export function law8(T, town) {
     }
   }
   if (famine) {
-    const fam = T.all.find((x) => /^(Harvest Scarce in the famine|✗ Failed this year · )/.test(x.text)) || T.all.find((x) => /famine/i.test(x.text) && x.tab === 'Systems/Economics');
+    const fam = T.all.find((x) => /^(Harvest Scarce in the famine|Failed this year · )/.test(x.text)) || T.all.find((x) => /famine/i.test(x.text) && x.tab === 'Systems/Economics');
     for (const c of T.cards) {
       const l = c.lines.find((x) => /only runs when grain is in surplus/.test(x.text));
       if (l && bare(c.name) && fam) for (const at of houseSurfaces(T, c.name)) push('8c.surplus', at, { tab: fam.tab, i: fam.i, line: fam.text }, `${c.name} runs only on a grain surplus; the famine leaves none, and its rows carry no mark`, { thing: c.name });

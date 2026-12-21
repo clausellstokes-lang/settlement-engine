@@ -27,20 +27,11 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
  * is closed the sentence promises no re-judging. Both faces read this one constant, so the door's
  * opening brings today's sentence back to the pill and the document with no other change.
  */
-const VINTAGE_OPEN = 'As judged at the first survey · Food Security is re-judged as your campaign goes on.';
+const VINTAGE_OPEN = 'Judged at the first survey · Food Security is re-judged as your campaign goes on.';
 export const SYSTEMS_HEALTH_VINTAGE = doorClosed(DOOR.REALM) ? `${VINTAGE_OPEN.split(' · ')[0]}.` : VINTAGE_OPEN;
 
 /** @type {Readonly<Record<string, string>>} */
 export const SECTION_HELP = Object.freeze({
-  systemsHealth: `Safety, viability and defence. ${SYSTEMS_HEALTH_VINTAGE}`,
-  tensions: 'Who is at odds with whom, and how badly.',
-  foundations: 'What is holding up and what is under strain.',
-  // One line with the Realm closed or open (the owner's word of 2026-12-13, N-90 point 3 (a)): the sentence about the
-  // badge left, and with it the only words the door chose between, so the living world is named in neither form.
-  institutions: 'Each institution: what it is, who it backs, what it offers.',
-  services: 'What can be bought or hired here, and what is short.',
-  supplyChains: 'What is made here and what it depends on.',
-  rulers: 'Who holds power and how firmly.', // not `power`: the prose-numerics scanner reads a `.power` member as a figure
-  relationships: "The settlement's ties, inside and with its neighbours.",
-  npcs: 'The people worth knowing and what each one holds.',
+  // The owner's sheet of 2026-12-21: the other sections' notes are cut; Systems health keeps its "?".
+  systemsHealth: SYSTEMS_HEALTH_VINTAGE,
 });
