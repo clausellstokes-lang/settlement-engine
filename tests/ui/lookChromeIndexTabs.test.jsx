@@ -138,7 +138,9 @@ describe.each(FACES)('the index of tabs on $name', (face) => {
 
   test('(5) a group\'s press opens its first tab; a tab\'s press opens it; an arrow moves to the next', async () => {
     const { container } = await mount(face);
-    const panel = (id) => waitFor(() => expect(container.querySelector('[role="tabpanel"]')?.id).toBe(`sf-panel-${id}`));
+    // RE-AIMED (FIX 1): the tab's panel is a lazy chunk, which lands after 1 to 1.5 s in a whole-file run (measured), past
+    // waitFor's 1 s default; the wait is 10 s. The check is the same.
+    const panel = (id) => waitFor(() => expect(container.querySelector('[role="tabpanel"]')?.id).toBe(`sf-panel-${id}`), { timeout: 10000 });
     const selected = (name) => expect(screen.getByRole('tab', { name }).getAttribute('aria-selected')).toBe('true');
     fireEvent.click(screen.getByRole('tab', { name: 'Systems' }));
     selected('Systems');
