@@ -314,7 +314,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ? null
     : (readOnly && !saveId ? (propSettlement?.aiSettlement ?? null) : storeAi);
   const setAiSettlement = readOnly ? null : storeSetAi;
-  const onRegenerate = readOnly ? null : storeRegenerate;
+  const savedOnForge = useStore(s => s.activeSaveId != null); // MEND 2 (G): once saved, a section's dice would change the saved settlement at once, so they are drawn on an unsaved draft alone
+  const onRegenerate = readOnly || savedOnForge ? null : storeRegenerate;
   // P142 / D-6 — Table View overlay state. The trigger lives on the Overview since the DM
   // Summary tab was removed (X-5; routed through renderTab's onOpenTableView); this reads
   // the pref reactively so the overlay mounts/unmounts on toggle.
