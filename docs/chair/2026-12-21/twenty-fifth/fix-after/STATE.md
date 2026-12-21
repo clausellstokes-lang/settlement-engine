@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:11 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 22:16 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -10,22 +10,21 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 3. (e1) ON LANE pop-ups, left. (e2) TRACED, neither re-aim nor cure: a proposal sent (below).
 4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
-   A3, A4, A7: the first pins re-aimed (3 commits); run by name, the three arms are STILL RED on figures they masked:
+   A3, A4, A7: the first pins re-aimed (3 commits); run by name, the three arms are STILL RED on figures they masked (TABLE):
    A3 groups judged 139 -> 143 (line 411), A4 config escalations E7 23 -> 21 (476), A7 crisis cast [42, 0, 0] -> [43, 0, 0]
-   (648). EVERY red figure, by a soft-assert scratch copy (not kept), on this lane: A3 groups judged 139 -> 143 (411); A4
-   config E7 escalating rows 23 -> 21 (471, 476, 481: one tally thrice), escalations 92 -> 84 (480), live rows 27 -> 25 and
-   V-DEFENSE-INST 27 -> 25 (482, 483); A7 crisis cast [42, 0, 0] -> [43, 0, 0] (648), ride-along [129, 143] -> [131, 145]
-   (679). NOT YET TRACED: a full probe is about 10 min (no early stop), so a move costs about 1.5 h. PROPOSED: the same value
-   bisects on the joined line, now that unit 7 is done; sent. A soft probe per commit: copy the tree's own file with
-   expect -> expect.soft, read each figure by its message, else the tree's pin.
-6. (f) MEASURED (table below), one line sent.
+   (648). THE CHAIR'S RULING (22:14 UTC): these and the rest the three lines masked are NOT traced here; measured once on
+   the one merged copy and named there, each a commit of its own. Nothing loosened, skipped or re-aimed here. TABLE below.
 5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security (but 7).
+6. (f) MEASURED (table below), one line sent.
 7. DONE (d5819be8e8, HELD). ADDED BY THE CHAIR (message of about 19:20 UTC): THE REGISTER GUARD,
    tests/security/hostedDefaultGrants.pglite.test.js: ADD cases, none changed: (1) every register row's class is one of the
    six known; (2) each class's roles checked on the real grants with hosted defaults, anon and authenticated both, as the
    class means them. Red first by four plants (a USER row anon can run; authenticated's grant dropped from an ANYONE
    function; the public revoke dropped from a signed-in-only function; an unknown class), each taken out. A row red on
    today's base: REPORTED to the chair by name, never changed. A commit of its own, HELD for READER 1.
+
+8. LEFT, NO TRUE FAULT BUILDABLE HERE: (e2) pinned-footer waits on the chair's ruling (the proposal below); the masked
+   figures wait for the merged copy (TABLE); the guard's base reds wait on the chair's reading (sent by message). The list is done.
 
 ### FIX 3 BUILT, by sha (dossierPhoneFloorAllViews 4 of 4 green by name; routeSheetFloors 4 of 4)
 - 010d4ac73d (b)(1)(2)(6) the walk: short forms measured by their own lines; dm_notes and chronicle short panels on the
@@ -61,6 +60,20 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 | tests/generators/people/handlerPoolAdmits.test.js | 1 of 3 red (the re-deals by name) | names lanes, e9b012e5a6 NAME FORMS BUILD 7 | re-run after the names lanes join |
 | tests/lint/presumedThings.walker.test.js | 3 of 47 red (52 undeclared, 1 stale, 5 strips) | long-pages and first-hundred b3239da772; ties 3f7b2ea8ce | re-run after those join; then the rest by line |
 | tests/data/w2FixData3Round.test.js | 3 of 3 green | - | none (green) |
+
+### FIX 3 THE FIGURES THE THREE RE-AIMED LINES MASKED (tests/property/editCorpusRatchet.test.js; one soft-assert run on this
+### tip; not traced, by the chair's ruling of 22:14 UTC: measured once on the one merged copy)
+| arm, line | figure | old (pin) | this tip | likeliest cause |
+|---|---|---|---|---|
+| A3, 411 | declared groups judged | 139 | 143 | not traced |
+| A4, 471 | config rows escalating, by edit | {E7: 23, E8: 4} | {E7: 21, E8: 4} | one E7 shift, seen at 471, 476, 480 to 483; not traced |
+| A4, 476 | config rows EXHAUSTED, by edit | {E7: 23, E8: 4} | {E7: 21, E8: 4} | the same shift |
+| A4, 480 | config escalations, by edit | {E7: 92, E8: 16} | {E7: 84, E8: 16} | the same shift (four seats a row) |
+| A4, 481 | config rows escalating (second reading) | {E7: 23, E8: 4} | {E7: 21, E8: 4} | the same shift |
+| A4, 482 | rows with a live violation (EM-B2b seam) | 27 | 25 | the same shift |
+| A4, 483 | live violations by id | {V-DEFENSE-INST: 27} | {V-DEFENSE-INST: 25} | the same shift |
+| A7, 648 | crisis cast reach [role, dormant, ...] | [42, 0, 0] | [43, 0, 0] | not traced |
+| A7, 679 | ride-along chains and leaves | [129, 143] | [131, 145] | not traced (casts re-dealt, as its notes say of earlier moves) |
 
 ### FIX 3 ANSWERS (written before each build)
 - (b)(1) a short form's panel is measured by its own text lines (the innermost elements carrying text), whatever their
