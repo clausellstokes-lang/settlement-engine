@@ -66,6 +66,9 @@ Updated: 2026-12-21 (UTC), after groups C and D.
 - en.js errors.saveFailed: also prints in CampaignImportPanel.jsx.
 - en.js state.badges.raw: read only by DossierBar.jsx. en.js save.primary: read only by NextActionRail.jsx.
 
+## THE OWNER'S WORD OF ABOUT 04:56 UTC ("Remove the ? And their associated text")
+- No open row of this lane re-words a "?" note or its hover. Pushed rows of that kind (sectionHelp.js, Devices.jsx's "About {head}") stay; they leave at POP-UPS 4's join.
+
 ## FOR STRIKING
 - galleryUtils.js formatDate: a fixed three-letter month (Sep, not Sept), old "Dec 12, 2026" -> new "12 Dec 2026".
 - NotesTab.jsx counter (shared by both fields): old "90000/100000" -> new "90,000 / 100,000".
@@ -139,6 +142,6 @@ Updated: 2026-12-21 (UTC), after groups C and D.
 1. git fetch origin lane/words-b-2026-12-21 lane/fifth-join-2026-12-13; work on lane/words-b-2026-12-21.
 2. Read COMMON-TWENTY-FIFTH.md (record branch lane/chair-2026-11-08), the seating message's rules, and this file.
 3. Before a group: take the tip the chair names by a plain merge.
-4. Groups A to D are built and the chair's rulings are in. Next: whatever the chair sends; before it, merge the tip the chair names.
+4. Groups A to D are built, the chair's rulings are in, the lane is closed at this tip. A successor starts from the chair's next message.
 5. Each group: plain rows in one commit, held rows in a second; name rows here by file and old words only.
 6. Run the tests that name the changed words; push by HEAD:refs/heads/lane/words-b-2026-12-21; one line to the chair.
