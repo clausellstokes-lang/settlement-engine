@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
@@ -85,73 +85,47 @@ const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, just
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
 /**
- * The circled "?" pill, kept by the owner's ruling (X-42): the circle painted, the plain words in its tip. IT WORKS AS
- * THE LIVE "?" WORKS (primitives/InfoPill.jsx; E-38 point 3): a real button (the house's) the keyboard reaches; hover or focus shows
- * the words; a press toggles them (a phone has no hover); Escape and a press outside close them, however they were
- * opened; the words are its description, open or closed, under the name the live part spells from the same words. Opened,
- * the words are set in the page's top layer where the browser has one, so nothing of the page lies over them, and placed
- * inside the window (pillTipPlace). Nothing is stored. Typeset without a script (the sample pages), the sheet shows the
- * words on hover as before; the device takes them over once it runs.
+ * The circled "?" pill, kept by the owner's ruling (X-42): the circle painted, the plain words under it. THE WORDS UNFOLD IN PLACE
+ * (POP-UPS 3, N2; the owner's order of 13:01 UTC on 2026-12-20, "the only pop up in the whole site is now just the sign in", and
+ * the plan's line (3)): a real button (the house's) the keyboard reaches; a press unfolds the words right after the "?", in the
+ * page's own flow, no layer and no box; pressed again, or Escape on the "?" or inside the words, they fold and the writing mark is
+ * on the "?". Hover and focus open nothing and a press outside folds nothing (a note in the page's flow would move the page under
+ * the pointer). It is not a layer: Escape pressed in another field does nothing to it. The words are its description, open or
+ * closed. Nothing is stored. Typeset without a script (the sample pages), the sheet shows the words on hover as before.
  */
 export function InfoPill({ text }) {
   const [open, setOpen] = useState(false);
   const running = useSyncExternalStore(NO_STORE, RUNNING, TYPESET); // true where the device runs, false when typeset
-  const pinned = useRef(false);
   const ref = useRef(null);
-  const tipRef = useRef(null);
+  const pressRef = useRef(null);
   const id = `info-pill-${slugify(text, { max: 48 })}`;
-  const show = () => setOpen(true);
-  const close = () => { pinned.current = false; setOpen(false); };
-  const letGo = () => { if (!pinned.current) setOpen(false); };
-  const press = () => { if (pinned.current) close(); else { pinned.current = true; setOpen(true); } };
-
-  useLayoutEffect(() => {
-    if (!open) return undefined;
-    const onPointerDown = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('pointerdown', onPointerDown, true);
-    document.addEventListener('keydown', onKey);
-    const tip = tipRef.current;
-    const lifted = !!(tip && typeof tip.showPopover === 'function');
-    const place = () => {
-      if (!tip || !ref.current) return;
-      const q = ref.current.getBoundingClientRect();
-      if (!q.width) return; // no layout (a document without a window's boxes): nothing to place
-      tip.style.setProperty('--lk-pill-width', '');
-      const r = tip.getBoundingClientRect();
-      const at = pillTipPlace(q, { width: r.width, height: r.height }, { width: window.innerWidth, height: window.innerHeight });
-      tip.style.setProperty('--lk-pill-width', `${at.width}px`);
-      const h = tip.getBoundingClientRect().height;
-      const fit = pillTipPlace(q, { width: at.width, height: h }, { width: window.innerWidth, height: window.innerHeight });
-      tip.style.setProperty('--lk-pill-x', `${lifted ? fit.left : fit.left - q.left}px`);
-      tip.style.setProperty('--lk-pill-y', `${lifted ? fit.top : fit.top - q.top}px`);
-    };
-    if (lifted) {
-      tip.setAttribute('popover', 'manual');
-      try { tip.showPopover(); } catch { /* already shown */ }
-    }
-    place();
-    window.addEventListener('scroll', place, true);
-    window.addEventListener('resize', place);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown, true);
-      document.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', place, true);
-      window.removeEventListener('resize', place);
-      if (lifted) {
-        try { tip.hidePopover(); } catch { /* already hidden */ }
-        tip.removeAttribute('popover');
-      }
-    };
-  }, [open]);
+  useEffect(() => foldOnEscape(open, ref, pressRef, () => setOpen(false)), [open]);
 
   return (
     <span ref={ref} className={cx('lk-pill', running && 'lk-pill--running', open && 'lk-pill--open')}>
-      <Button className="lk-pill__press" style={AS_DRAWN} aria-label="What this shows" aria-describedby={id} aria-expanded={open}
-        onClick={press} onMouseEnter={show} onMouseLeave={letGo} onFocus={show} onBlur={letGo}><span className="lk-pill__q">?</span></Button>
-      <span className="lk-pill__tip" id={id} role="tooltip" ref={tipRef}>{text}</span>
+      <Button ref={pressRef} className="lk-pill__press" style={AS_DRAWN} aria-label="What this shows" aria-describedby={id} aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}><span className="lk-pill__q">?</span></Button>
+      <span className="lk-pill__tip" id={id} role="tooltip">{text}</span>
     </span>
   );
+}
+
+/**
+ * Escape folds an unfolded "?" when pressed on it or inside its words, the writing mark on the "?"; pressed elsewhere (another
+ * field), nothing (POP-UPS 3: it is not a layer). Shared by the section heads' "?" and an action line's (ActionLine.jsx).
+ * @param {boolean} open @param {{ current: any }} ref @param {{ current: any }} pressRef @param {() => void} fold
+ */
+export function foldOnEscape(open, ref, pressRef, fold) {
+  if (!open || typeof document === 'undefined') return undefined;
+  const onKey = (/** @type {KeyboardEvent} */ e) => {
+    if (e.key !== 'Escape') return;
+    const t = e.target;
+    if (t instanceof Element && t !== document.body && !ref.current?.contains(t)) return;
+    fold();
+    pressRef.current?.focus?.();
+  };
+  document.addEventListener('keydown', onKey);
+  return () => document.removeEventListener('keydown', onKey);
 }
 
 /** 2 · THE GROUP LABEL. Small capitals between two hairlines; a count, when the page prints one, after it. */

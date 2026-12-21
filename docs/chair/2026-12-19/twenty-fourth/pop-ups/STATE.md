@@ -5,6 +5,43 @@ Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
 faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
 
+## POP-UPS 3 CLOSES AT ITS LINE AFTER N2 AND N3 (written 04:27 UTC on 2026-12-21)
+
+- N2 AND N3 BUILT (one device, two copies): the section heads' "?" (`organic/Devices.jsx` `InfoPill`) and an action line's "?"
+  (`organic/ActionLine.jsx` `HelpMark`): a press unfolds the words right after the "?", in the page's own flow, no layer (no
+  popover, no absolute placing) and no box (no fill, no edge); pressed again, or Escape on the "?" or inside the words, they fold
+  and the mark is on the "?"; Escape pressed in another field does nothing (not a layer; one helper, `foldOnEscape`, in
+  Devices.jsx). Sheets: `src/styles/organicDevices.css` (the unfolded words in the flow under the "?", up to 18rem, never past
+  the line; the typeset sample pages keep their hover) and `organic/actionLine.css` (an action line with its words unfolded
+  wraps, the words a row of their own). `pillTipPlace` stays exported (the verb hint's `placeHint` reads it). The words' role
+  stays `tooltip` (the readers' selectors; a choice, below). WORDS: none changed.
+- FOR STRIKING (a gap closed by the smallest thing): OLD hover or focus showed the words and a press outside closed them; NEW
+  hover and focus open nothing and a press outside folds nothing, as the glossary note (N1): words in the flow opened by hover
+  or folded by a press elsewhere would move the page under the pointer.
+- CHOICES NOT BUILT: the words' role `tooltip` to `note` (kept for the readers' selectors).
+- RE-AIMED BY THE SEAT, in a commit of their own: `tests/ui/organicInfoPill.test.jsx` (2) OLD focus shows, leaving lets go; NEW
+  focus opens nothing, pressed open leaving does not fold. (3) OLD hover shows, leaving lets go; NEW hover opens nothing. (5) OLD
+  Escape closes however opened; NEW Escape on the "?" or inside the words folds, the mark on the "?", Escape in another field
+  leaves them. (6) OLD a press outside closes; NEW a press outside folds nothing; a press on the words does not (kept). NEW ARM
+  (12): unfolded, the words stand right after the "?", no popover, the open rule in the flow with no box. `e2e/box-action-lines.spec.js`
+  (4) OLD the hint shown under the pointer on its mark; NEW pressed, it unfolds (visible, its words letter for letter), pressed
+  again it folds. Every other assertion kept.
+- RUN BY NAME: the 23 unit readers of `lk-pill` and the tip (318 cases): green but four, RED ON THE TIP `d986dd40` TOO (a scratch
+  worktree, the same cases): phoneChromeFloor.census (2), peopleRollProves "each count at or below the live tab's",
+  editModeVerbsInTheBox "SettlementDetail draws no Back to list". Security editPagePreview and mapForkXssChain green.
+  organicInfoPill 12 of 12 green. BROWSER `e2e/box-action-lines.spec.js`: R2, R5 and R5 at 390 green; at 1440, at 1920 and R3
+  red at the saved page's actions (line 130/232), the base's own red recorded above, AFTER the re-aimed hint step passed.
+  `e2e/draft-share-line.spec.js` reads the words, not their showing: unchanged. THE LOOK NOT SEEN BY THE SEAT (a scratch
+  picture timed out): the chair to picture the unfolded "?" in a section head and in the box's Share line, at 1440 and 390.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch `lane/pop-ups-2026-12-20` (its tip carries this section) and merge the
+  combined copy's tip the chair names; (2) the chair's picture of N2 and N3; (3) N4 (`compendium/HelpPopover.jsx`, the config
+  fields' "?", flag `compendiumInlineHelp`; readers in the M-POP table) by the same form; (4) N6 (`settlements/CampaignImportPanel.jsx`,
+  "Import notes", a row that unfolds; its mount in `CampaignFolder.jsx`: read that line of the table first); (5) the units (7)
+  slips and notices (the 19:43 ruling: S2, S3, S4 a line at the top of the main column), (5) tools (K1 to K6; K4 and K5 at a
+  phone's width only), (4) the institution's profile (P1), (6) "Go to" (G1); (7) MONEY, unit (8), LAST: take the combined copy's
+  tip first and move each pop-up with the words it then finds; before any joins, send the chair each one's old and new place
+  and words (the chair pictures it for the owner). Cure 14's 11 px and Q22 to Q24 (the town lane's) stay with the chair.
+
 ## M-ACT (2)'S SHARED-PAGE MOUNT, POP-UPS 3 (written 03:58 UTC on 2026-12-21)
 
 - BUILT (`src/components/OutputContainer.jsx`): the read-only public dossier (the players' page, and the maker's "Preview as

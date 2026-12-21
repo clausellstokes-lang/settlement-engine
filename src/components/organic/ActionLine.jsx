@@ -1,6 +1,6 @@
-import { Children, isValidElement, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Children, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Button from '../primitives/Button.jsx';
-import { pillTipPlace } from './Devices.jsx';
+import { foldOnEscape } from './Devices.jsx';
 import './actionLine.css';
 
 /**
@@ -62,68 +62,24 @@ const TYPESET = () => false;
 
 /**
  * THE PAGE'S OWN HELP MARK with a spoken name of its own: the "?" drawn by the kit's own classes (`lk-pill`), working as the
- * section heads' mark works: hover or focus shows the words; a press toggles them (a phone has no hover); Escape and a press
- * outside close them; the words are its description; opened, they stand in the page's top layer where the browser has one,
- * placed inside the window.
+ * section heads' mark works (organic/Devices.jsx `InfoPill`; POP-UPS 3, N3): a press unfolds the words right after the "?", in the
+ * page's own flow, no layer; pressed again, or Escape on it or inside the words, they fold, the writing mark on the "?"; hover,
+ * focus and a press outside open and fold nothing; the words are its description.
  * @param {{ text: any, name: string }} props
  */
 export function HelpMark({ text, name }) {
   const [open, setOpen] = useState(false);
   const running = useSyncExternalStore(NO_STORE, RUNNING, TYPESET);
-  const pinned = useRef(false);
   const ref = useRef(/** @type {HTMLSpanElement | null} */ (null));
-  const tipRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
+  const pressRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   const id = `lk-act-help${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
-  const show = () => setOpen(true);
-  const close = () => { pinned.current = false; setOpen(false); };
-  const letGo = () => { if (!pinned.current) setOpen(false); };
-  const press = () => { if (pinned.current) close(); else { pinned.current = true; setOpen(true); } };
-
-  useLayoutEffect(() => {
-    if (!open) return undefined;
-    const onPointerDown = (/** @type {PointerEvent} */ e) => { if (ref.current && !ref.current.contains(/** @type {Node} */ (e.target))) close(); };
-    const onKey = (/** @type {KeyboardEvent} */ e) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('pointerdown', onPointerDown, true);
-    document.addEventListener('keydown', onKey);
-    const tip = tipRef.current;
-    const lifted = !!(tip && typeof tip.showPopover === 'function');
-    const place = () => {
-      if (!tip || !ref.current) return;
-      const q = ref.current.getBoundingClientRect();
-      if (!q.width) return;
-      tip.style.setProperty('--lk-pill-width', '');
-      const r = tip.getBoundingClientRect();
-      const view = { width: window.innerWidth, height: window.innerHeight };
-      const at = pillTipPlace(q, { width: r.width, height: r.height }, view);
-      tip.style.setProperty('--lk-pill-width', `${at.width}px`);
-      const fit = pillTipPlace(q, { width: at.width, height: tip.getBoundingClientRect().height }, view);
-      tip.style.setProperty('--lk-pill-x', `${lifted ? fit.left : fit.left - q.left}px`);
-      tip.style.setProperty('--lk-pill-y', `${lifted ? fit.top : fit.top - q.top}px`);
-    };
-    if (lifted && tip) {
-      tip.setAttribute('popover', 'manual');
-      try { tip.showPopover(); } catch { /* already shown */ }
-    }
-    place();
-    window.addEventListener('scroll', place, true);
-    window.addEventListener('resize', place);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown, true);
-      document.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', place, true);
-      window.removeEventListener('resize', place);
-      if (lifted && tip) {
-        try { tip.hidePopover(); } catch { /* already hidden */ }
-        tip.removeAttribute('popover');
-      }
-    };
-  }, [open]);
+  useEffect(() => foldOnEscape(open, ref, pressRef, () => setOpen(false)), [open]);
 
   return (
     <span ref={ref} className={cx('lk-pill', 'lk-act__help', running && 'lk-pill--running', open && 'lk-pill--open')}>
-      <Button className="lk-pill__press" style={AS_DRAWN} aria-label={name} aria-describedby={id} aria-expanded={open}
-        onClick={press} onMouseEnter={show} onMouseLeave={letGo} onFocus={show} onBlur={letGo}><span className="lk-pill__q" aria-hidden="true">?</span></Button>
-      <span className="lk-pill__tip" id={id} role="tooltip" ref={tipRef}>{text}</span>
+      <Button ref={pressRef} className="lk-pill__press" style={AS_DRAWN} aria-label={name} aria-describedby={id} aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}><span className="lk-pill__q" aria-hidden="true">?</span></Button>
+      <span className="lk-pill__tip" id={id} role="tooltip">{text}</span>
     </span>
   );
 }

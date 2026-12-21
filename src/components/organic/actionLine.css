@@ -26,6 +26,9 @@
   flex: none; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: normal; line-height: 1.35; color: var(--_ink-secondary);
 }
 .lk-act > .lk-act__help { flex: none; }
+/* AN UNFOLDED "?" (POP-UPS 3, N3): the line wraps and the words take a row of their own under it, in the flow. */
+.lk-act:has(> .lk-pill--open) { flex-wrap: wrap; }
+.lk-act > .lk-act__help.lk-pill--open { flex: 1 1 100%; }
 /* THE LAST RESORT: the quiet word on a second line under the words (a running action's progress words likewise); the mark stays
    after the words; the second line at the links' pitch (its own 0.3rem above and below, as a link's). */
 .lk-act[data-two] { flex-wrap: wrap; }
