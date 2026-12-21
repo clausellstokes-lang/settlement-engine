@@ -34,7 +34,7 @@ export const RULER_PLACE_CUTS = Object.freeze([0, 3, 6, 10, 15, 21]);
  * @param {unknown} power
  * @returns {boolean}
  */
-function countsOpenly(power) {
+export function countsOpenly(power) {
   if (!power || typeof power !== 'object') return false;
   if (/** @type {{ hidden?: unknown }} */ (power).hidden === true) return false;
   return factionArchetype(/** @type {Object} */ (power)) !== FACTION_ARCHETYPES.CRIMINAL;
