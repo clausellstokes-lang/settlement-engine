@@ -30,6 +30,7 @@ import { settleTheocraticFlag } from './safetyLineTruth.js';
 import { chooseOrPin } from './pipeline.js';
 import { criminalBrakesOf } from './economy/criminalPower.js';
 import { CRIME_READER_FROM_OWN_PART } from '../data/criminalPowerTuning.js';
+import { withHallCapture } from './narrativeGenerator.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
 /** @param {unknown} a @param {unknown} b */
@@ -178,22 +179,33 @@ export function layCriminalPower(settlement) {
   const factions = /** @type {any[]} */ (ps?.factions || []);
   // CRIME 3, step (iv) b: the points that remain after the brakes, from the criminal houses' own part (R5's switch)
   const road = criminalBrakesOf(settlement, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
-  const at = factions.findIndex((f) => road.power != null && String(f?.faction) === road.power && f?.isGoverning !== true);
-  if (at < 0 || factions[at]?.hidden === true) return settlement;
-  const open = factions.map((f, i) => ({ f, i })).filter(({ f, i }) => i !== at && f?.hidden !== true);
-  const pool = open.reduce((a, { f }) => a + (Number(f.power) || 0), 0) + (Number(factions[at].power) || 0);
+  if (road.power == null) return settlement;
+  // every criminal power that does not hold the seat and stands openly shares the points, in its present proportion
+  // (a gap of the order closed with the smallest thing: the design names one criminal power; FOR STRIKING)
+  const isCrim = (/** @type {any} */ f) => f?.isGoverning !== true && f?.hidden !== true && (f?.category === 'criminal' || String(f?.faction) === road.power);
+  const crims = factions.map((f, i) => ({ f, i })).filter(({ f }) => isCrim(f));
+  if (!crims.length) return settlement;
+  const open = factions.map((f, i) => ({ f, i })).filter(({ f }) => !isCrim(f) && f?.hidden !== true);
+  const sumOf = (/** @type {Array<{ f: any }>} */ list) => list.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
+  const pool = sumOf(open) + sumOf(crims);
   const power = Math.min(pool, Math.round(road.points));
-  const rest = pool - power;
-  const olds = open.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
-  const raw = open.map(({ f }) => (olds > 0 ? ((Number(f.power) || 0) * rest) / olds : 0));
-  const whole = raw.map(Math.floor);
-  let left = rest - whole.reduce((a, v) => a + v, 0);
-  const order = raw.map((v, k) => ({ k, r: v - whole[k] })).sort((a, b) => b.r - a.r || a.k - b.k);
-  for (const { k } of order) { if (left <= 0) break; whole[k] += 1; left -= 1; }
+  /** whole shares of `total` in the proportions of `list`'s powers (largest remainder, ties by their order) */
+  const shareOut = (/** @type {Array<{ f: any }>} */ list, /** @type {number} */ total) => {
+    const olds = sumOf(list);
+    const raw = list.map(({ f }) => (olds > 0 ? ((Number(f.power) || 0) * total) / olds : total / list.length));
+    const whole = raw.map(Math.floor);
+    let left = total - whole.reduce((a, v) => a + v, 0);
+    const order = raw.map((v, k) => ({ k, r: v - whole[k] })).sort((a, b) => b.r - a.r || a.k - b.k);
+    for (const { k } of order) { if (left <= 0) break; whole[k] += 1; left -= 1; }
+    return whole;
+  };
   const next = factions.slice();
-  next[at] = { ...factions[at], power };
-  open.forEach(({ f, i }, k) => { next[i] = { ...f, power: whole[k] }; });
+  shareOut(crims, power).forEach((v, k) => { next[crims[k].i] = { ...crims[k].f, power: v }; });
+  shareOut(open, pool - power).forEach((v, k) => { next[open[k].i] = { ...open[k].f, power: v }; });
   if (same(factions.map((f) => f.power), next.map((f) => f.power))) return settlement;
   settlement.powerStructure = { ...ps, factions: next };
+  // the rungs last, in the one fixed order (R6): the hall's capture state derived again over the laid powers by its ONE
+  // writer, as the section regeneration derives it (`withHallCapture`, `rederive`)
+  settlement.powerStructure = withHallCapture(settlement, /** @type {any[]} */ (settlement.npcs || []), { rederive: true });
   return settlement;
 }

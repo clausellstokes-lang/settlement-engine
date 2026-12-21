@@ -23,6 +23,8 @@
 
 - STEP (iv) b (CRIME 3), THE CRIMINAL POWER'S SHARE AFTER THE BRAKES: weightPass.js :: layCriminalPower lays round(criminalBrakesOf(town, own part).points); R5'S ONE SWITCH is src/data/criminalPowerTuning.js :: CRIME_READER_FROM_OWN_PART (true). tests/generators/criminalRoad.test.js re-aimed to the rule (own part, after the brakes; the bought points never below what remains). weightPass (i) and (iv) re-aimed in commits of their own.
 
+- STEP (iv) b, ITS COHERENCE CURE (CRIME 3): (1) the rungs last (R6): after the road moves the powers, the hall's capture state is derived again by its one writer (narrativeGenerator.js :: withHallCapture, rederive), as the section regen derives it; cures tests/generators/regenDerivedState.test.js (2 cases red with (iv) b: fsr-6 and fsr-15 read 'none' on regen where the making kept 'adversarial'). (2) SEVERAL CRIMINAL POWERS share the road's points in their present proportions (largest remainder); cures handlerNotCrossed's third case ("the house Backs lines are the record's": Uaxachuitz's smuggling house lost its backing of the Thieves' Guild when the first criminal power took every point). Named run: handlerNotCrossed back to its two base reds.
+
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
 - R2, THE MAKER'S CRIME DIAL KEEPS ITS FORCE (pri.criminal): where no working criminal house stands, crime's strength is S x the dial's reading through the new brakes, never below the floor of 2. S is ONE named constant: "none" 0, "as today" 0.55, the chair's setting "a little" 0.25.
@@ -94,6 +96,7 @@
 - tests/generators/weightPass.test.js (i), by step (iii) (the road laid after the weigher): CUT_OFF's powers, weighTown's figures but City-State Council 24 -> 23 and Thieves' Guild 6 -> 7. Commit of its own.
 - tests/generators/weightPass.test.js (i), by step (iv) b (the points after the brakes, own part): City-State Council 23 -> 25, Military/Guard 14 -> 15, Thieves' Guild 7 -> 4. Commit of its own.
 - tests/generators/weightPass.test.js (iv), signed by the seat, step (iv) b: the imports gain '../data/criminalPowerTuning.js'. Commit of its own.
+- tests/generators/weightPass.test.js (iv), signed by the seat, (iv) b's cure: the imports gain './narrativeGenerator.js'. Commit of its own.
 - tests/generators/weightPass.test.js (iv), signed by the seat (a list pin moved by exactly the import the change adds): the pass's imports gain './economy/criminalPower.js'. Commit of its own.
 
 ## NOT FOUND
@@ -105,6 +108,8 @@
 - The take handed in replaces the stored criminal share; until step (ii) the stored share (the shadow figure) is what is counted.
 
 ## FOR A RULING (proposed answer built; the chair's to strike)
+- SEVERAL CRIMINAL POWERS in one town (the design names one): they share the road's points in their present proportions. Old: one power, the first, took every point. New: shared.
+- THE RUNG AFTER THE ROAD: the earlier readers of the making (the relations, the structural pass) read the hall state derived before the road; only the stored state is derived again. Step (vi) is where the rungs are read from the new sum whole.
 - R5 READ WIDE: the Powers page serves the criminal power's share to a reader, so (iv) b lays that share from the criminal houses' own part (the switch), not the whole capture; the design's "one sum feeds the Powers page" holds for the maker's eyes only, which nothing draws yet. At birth the two are equal (R4: no backed part).
 
 ## CHOICES NOT BUILT
