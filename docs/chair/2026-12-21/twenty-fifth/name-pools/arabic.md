@@ -7,7 +7,7 @@
 | ARABIC_HOUSES | 5 | 20 | 14 | no: short by 6 |
 | ARABIC_TRIBES | 7 | 28 | 28 | yes |
 | ARABIC_TRADES | 14 | 56 | 56 | yes |
-| settlementPrefixes (first halves) | 30 | 120 | 87 | no: short by 33 |
+| settlementPrefixes (first halves) | 30 | 120 | 96 | no: short by 24 |
 | settlementSuffixes (second halves) | 30 | 120 | 120 | yes |
 | femaleNames (women's names) | 87 | 348 | 238 | no: short by 110 |
 | surnames (family names) | 68 | 272 | 272 | yes |
@@ -395,6 +395,23 @@ Reached: first halves 87 of 120 (NOT WHOLE, short by 33: Palmer's clean entries 
 | al-Mashati (the winter quarters) | Arabic | al-Mashati | second | Jebel el Meshaty; Wady el Meshaty | Palmer 1881 (one source) |
 
 Held out this sitting: al-Kalb, al-Khanzir (dog, swine: likely to read as insults), al-Jinn (demons), al-Qadi, al-Sultan, al-Amir, al-Mufti, al-Basha, al-Sharif (titles), al-Abd, al-Abid (slave), al-Qassis, al-Salib, al-Arbain, al-Nabi, al-Khidr (sacred), al-Arab, al-Ajami (peoples), al-Saba (lion or seven: Palmer gives both), and elements with one clean entry only.
+
+## Place halves, fourth sitting
+
+Same source and method (Palmer 1881). First halves reached 96 of 120 (one more row FOR RULING, not counted): NOT WHOLE, short by 24; the sitting ended at the hard stop. The spellings of the bearing places follow Palmer, read through a poor scan; where a letter was doubtful the most likely reading is given.
+
+| half | language | plain-letter spelling | first or second | two real places bearing it | source |
+|---|---|---|---|---|---|
+| Dabbat (plot of ground) | Arabic | Dabbat | first | Debbet ez Zater; Debbet el Mughr | Palmer 1881 (one source) |
+| Haql (field) | Arabic | Haql | first | Hakel Fenati; Hakul el Mugharah | Palmer 1881 (one source) |
+| Lahf (foot of a hill) | Arabic | Lahf | first | Lahf Abu Lozeh; Lahf Jadir | Palmer 1881 (one source) |
+| Bustan (garden) | Arabic | Bustan | first | Bestan el Akkad; Bestan el Fenish | Palmer 1881 (one source) |
+| Qurnat (peak, corner) | Arabic | Qurnat | first | Kurnet el Haramiyeh; Kurnet el Jazaliyeh | Palmer 1881 (one source) |
+| Marah (night fold for flocks) | Arabic | Marah | first | Marah Arrar; Marah Samar | Palmer 1881 (one source) |
+| Khirab (ruins) | Arabic | Khirab | first | Khurab Abu Gharib; Khurab Abu Zeid | Palmer 1881 (one source) |
+| Batn (knoll, belly of ground) | Arabic | Batn | first | Batn es Satah; Batn es Seina | Palmer 1881 (one source) |
+| Khashm (promontory) | Arabic | Khashm | first | Khashm Beiyud; Khashm Umm Deraj | Palmer 1881 (one source) |
+| Qubbat (dome; often a saint's shrine: FOR RULING, not counted) | Arabic | Qubbat | first | Kubbet Rahil; Kubbet Ruinmaneh | Palmer 1881 (one source) |
 
 ## Women's names
 
