@@ -23,60 +23,64 @@ import './galleryVisit.css';
 
 /**
  * CommentActions: AT EACH COMMENT'S END (GALLERY VISITOR 1; the twenty-first chair's X-5 point 2 (a)), "Report" as a line, and
- * the author's own "Delete" beside it; no menu. "Report" opens the same small form as before (its reason, its notes, "Send
- * report"); for a signed-out reader its press opens the sign-in pop-up that exists (the owner's rule for an action that needs an
- * account). E-I keyboard rules hold: each is a real button with its name; Escape closes the form.
+ * the author's own "Delete" beside it; no menu. "Report" unfolds the same small form as before (ReportForm below: its reason,
+ * its notes, "Send report"); for a signed-out reader its press opens the sign-in pop-up that exists (the owner's rule for an
+ * action that needs an account). E-I keyboard rules hold: each is a real button with its name; Escape closes the form.
  */
-function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
+function CommentActions({ comment, canReport, reporting, onToggleReport, onDelete, onSignIn }) {
+  if (!canReport && !onSignIn && !comment.canDelete) return null;
+  return (
+    <div className="gv-comment__acts">
+      {(canReport || onSignIn) && <ActionLine words="Report" onClick={() => (canReport ? onToggleReport() : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
+      {comment.canDelete && <ActionLine words="Delete" className="gv-comment__delete" onClick={() => onDelete(comment.id)} />}
+    </div>
+  );
+}
+
+/**
+ * ReportForm (POP-UPS 10, (g); the sign-in is the one pop-up the site keeps): the Report form UNFOLDS IN PLACE UNDER THE
+ * COMMENT, in the page's flow, with no box, as a reply's ruled line does (it was drawn absolute over the page in its own box).
+ * Its words, Escape, Cancel, Send report and its failure line unchanged.
+ */
+function ReportForm({ comment, onReport, onClose }) {
   const mobile = useIsMobile();
-  const [reporting, setReporting] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
-  const rootRef = useRef(null);
   const reasonId = useId();
 
   useEffect(() => {
-    if (!reporting) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setReporting(false); };
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [reporting]);
+  }, [onClose]);
 
-  if (!canReport && !onSignIn && !comment.canDelete) return null;
   const field = { border: `1px solid ${BORDER}`, background: CARD_ALT, color: INK, fontFamily: sans, fontSize: FS.sm, padding: '6px 8px' };
 
   const submitReport = async (e) => {
     e.preventDefault();
     if (busy) return;
     setBusy(true); setErr(null);
-    try { await onReport(comment.id, reason, body); setReporting(false); setBody(''); }
-    catch (e2) { setErr('The report was not sent. Try again.'); }
-    finally { setBusy(false); }
+    try { await onReport(comment.id, reason, body); setBody(''); onClose(); }
+    catch (e2) { setErr('The report was not sent. Try again.'); setBusy(false); }
   };
 
   return (
-    <div ref={rootRef} className="gv-comment__acts">
-      {(canReport || onSignIn) && <ActionLine words="Report" onClick={() => (canReport ? setReporting((r) => !r) : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
-      {comment.canDelete && <ActionLine words="Delete" className="gv-comment__delete" onClick={() => { setReporting(false); onDelete(comment.id); }} />}
-      {reporting && (
-        <form onSubmit={submitReport} style={{ position: 'absolute', right: 0, top: '100%', zIndex: 6, background: CARD, border: `1px solid ${BORDER}`, padding: SP.sm, width: 260, display: 'grid', gap: SP.sm }}>
-          {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
-          <label htmlFor={reasonId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>Reason</label>
-          <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
-            {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select>
-          <textarea aria-label="Report notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
-            placeholder="Notes" style={{ ...field, resize: 'vertical' }} />
-          {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans }}>{err}</p>}
-          <div style={{ display: 'flex', gap: SP.sm, justifyContent: 'flex-end' }}>
-            <Button variant="secondary" size="sm" onClick={() => setReporting(false)} disabled={busy}>Cancel</Button>
-            <Button type="submit" variant="primary" size="sm" busy={busy}>Send report</Button>
-          </div>
-        </form>
-      )}
-    </div>
+    <form onSubmit={submitReport} className="gv-comments__write gv-comments__write--reply">
+      {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
+      <label htmlFor={reasonId} style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>Reason</label>
+      <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
+        {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select>
+      <textarea aria-label="Report notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
+        placeholder="Notes" style={{ ...field, resize: 'vertical' }} />
+      {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans }}>{err}</p>}
+      <div style={{ display: 'flex', gap: SP.sm, justifyContent: 'flex-end' }}>
+        <Button variant="secondary" size="sm" onClick={onClose} disabled={busy}>Cancel</Button>
+        <Button type="submit" variant="primary" size="sm" busy={busy}>Send report</Button>
+      </div>
+    </form>
   );
 }
 
@@ -129,6 +133,9 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
   // button on an irreversible action is the exact case DeleteConfirmation guards
   // everywhere else in the app (P10 / P11 cross-surface consistency).
   const [confirmingId, setConfirmingId] = useState(null);
+  // Which comment's Report form is unfolded under it ((g): in the page's flow, as a reply's line).
+  const [reportingId, setReportingId] = useState(null);
+  const closeReport = useCallback(() => setReportingId(null), []);
 
   // THE COUNT (the chair's ruling (d)): comments and replies together. The stored count the bar prints is read once a settlement
   // and moved by this reader's own posts and deletes; with none stored, what is loaded.
@@ -387,7 +394,9 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       );
     }
     const actions = confirmingId !== comment.id && (
-      <CommentActions comment={comment} canReport={!!auth?.user} onDelete={setConfirmingId} onReport={reportComment} onSignIn={signIn} />
+      <CommentActions comment={comment} canReport={!!auth?.user} reporting={reportingId === comment.id}
+        onToggleReport={() => setReportingId((r) => (r === comment.id ? null : comment.id))}
+        onDelete={(cid) => { setReportingId(null); setConfirmingId(cid); }} onSignIn={signIn} />
     );
     const headed = place === 'head' || (comment.isPinned && !comment.replyToId);
     return (
@@ -424,6 +433,9 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           )}
           {mobile && actions}
         </div>
+        {auth?.user && reportingId === comment.id && confirmingId !== comment.id && (
+          <ReportForm comment={comment} onReport={reportComment} onClose={closeReport} />
+        )}
         {comment.canDelete && confirmingId === comment.id && (
           <DeleteConfirmation
             entityName="this comment"
