@@ -194,6 +194,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
+        {includeGroundTruth && <RumoursQuill />}
         {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
         {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
@@ -207,6 +208,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
+      {includeGroundTruth && <RumoursQuill />}
       {includeGroundTruth
         ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
         : <LiftedRumors settlement={settlement} />}
@@ -248,8 +250,8 @@ function TownRumorCard({ words, eye = null }) {
       {eye && <RumourEye telling={words.telling} shown={eye.shown} onPress={eye.onPress} />}
       <div className="lk-rumors-truth">
         <DmTruth>
-          <div><strong className="lk-rumors-strong">{words.kind}.</strong> {words.so}</div>
-          <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>
+          <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}{words.so}</div>
+          {words.card.tab && <div className="lk-rumors-quiet">{`${words.card.tab}: ${words.card.name}`}</div>}
         </DmTruth>
       </div>
     </Entry>
@@ -318,6 +320,7 @@ import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
 import { SHARING } from '../../../copy/sharing.js';
 import RumourEye from './RumourEye.jsx';
+import RumoursQuill from '../../townPages/RumoursQuill.jsx'; // RUMOURS EDIT 1: the one quill at the tab's head
 
 /**
  * THE LIFT'S EYES ON THE MAKER'S OWN PAGE (S; O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture.

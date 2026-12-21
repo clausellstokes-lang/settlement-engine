@@ -1,0 +1,108 @@
+/**
+ * domain/townEdit/rumourEdit.js: THE MAKER'S CHOICES ON THE TOWN'S RUMOURS THROUGH THE ONE DOOR (RUMOURS EDIT 1, unit (1); the
+ * owner's words of about 21:07 UTC on 2026-12-21; the chair's design and its ruling on where the choices are stored).
+ *
+ * ONE STEP, `edit-rumours`, carries the Rumours page's choices together: `rumours` is the whole overlay the page leaves
+ * (`rumourEdits.js`: `{ edits, added }`), written under the record's `dmNotes.rumours` in place of the one stored. The made set
+ * is not written: it is read at view time, and the overlay laid over it there (`rumorWords.js :: townRumorWordsOf`).
+ *
+ * REFUSALS, the record untouched: `bad_change` (no overlay, or more added rumours than ADDED_MAX, or an added id twice);
+ * `unknown_rumour` (an edit of no rumour the town makes); `unknown_person` (a person the set may not name); `unknown_house`;
+ * `bad_line` (no line of the rumour's own pool); `bad_pool` (an added rumour of no pool of ADDABLE_POOLS, or of none and no
+ * words); the maker's words' and truth's (`typedWords.js`): `bad_words`, `words_too_long`, `words_refused`.
+ */
+import { townRumorsOf, rumorFactsOf } from '../rumors/townRumors.js';
+import { rumorFrameOf } from '../rumors/rumorWords.js';
+import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { typedWords } from './typedWords.js';
+import { EDIT_RUMOURS, OWN_RUMOUR_ID, ADDABLE_POOLS, ADDED_MAX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
+
+/** @typedef {Record<string, any>} Rec */
+
+/** @param {unknown} v @returns {Rec | null} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : null);
+/** @param {string} pool @returns {Set<string>} the slots the pool's lines hold */
+const slotsOf = (pool) => new Set((RUMOR_LINES[pool] || []).flatMap((l) => [...l.text.matchAll(/\{([^}]*)\}/g)].map((m) => m[1])));
+
+/**
+ * One choice, read against the town: the stored form, or a refusal.
+ * @param {Rec} raw @param {string} pool @param {{ people: Map<string, unknown>, houses: Set<string> }} town
+ * @returns {{ code: string, detail?: number } | { choice: Rec }}
+ */
+function checked(raw, pool, town) {
+  /** @type {Rec} */ const out = {};
+  for (const [key, bound] of /** @type {const} */ ([['words', RUMOUR_WORDS_MAX], ['truth', RUMOUR_TRUTH_MAX]])) {
+    if (raw[key] === undefined) continue;
+    const typed = typedWords(raw[key], bound);
+    if ('code' in typed) return typed;
+    if (typed.words) out[key] = typed.words;
+  }
+  if (raw.line !== undefined) {
+    if (!Number.isInteger(raw.line) || raw.line < 0 || raw.line >= (RUMOR_LINES[pool] || []).length) return { code: 'bad_line' };
+    out.line = raw.line;
+  }
+  if (raw.people !== undefined) {
+    const people = rec(raw.people);
+    if (!people) return { code: 'bad_change' };
+    const slots = slotsOf(pool);
+    /** @type {Rec} */ const named = {};
+    for (const [slot, id] of Object.entries(people)) {
+      if (!PERSON_SLOTS.includes(slot) || !slots.has(slot)) return { code: 'bad_change' };
+      if (typeof id !== 'string' || !town.people.has(id)) return { code: 'unknown_person' };
+      named[slot] = id;
+    }
+    if (Object.keys(named).length) out.people = named;
+  }
+  if (raw.place !== undefined) {
+    if (typeof raw.place !== 'string' || (raw.place.trim() && !town.houses.has(raw.place.trim()))) return { code: 'unknown_house' };
+    out.place = raw.place.trim();
+  }
+  return { choice: out };
+}
+
+/**
+ * @param {Rec} settlement the door's copy @param {Rec} change `{ kind, rumours: { edits, added } }`
+ * @returns {{ ok: true, settlement: Rec, delta: import('./delta.js').DeltaLine[] } | { ok: false, code: string, detail?: number }}
+ */
+function apply(settlement, change) {
+  const next = rec(change.rumours);
+  if (!next) return { ok: false, code: 'bad_change' };
+  const edits = next.edits === undefined ? {} : rec(next.edits);
+  const added = next.added === undefined ? [] : next.added;
+  if (!edits || !Array.isArray(added) || added.length > ADDED_MAX) return { ok: false, code: 'bad_change' };
+  const made = new Map(townRumorsOf(settlement).map((r) => [r.id, r]));
+  const town = {
+    people: rumorFactsOf(settlement).people,
+    houses: new Set(liveInstitutions(settlement).map((i) => (typeof rec(i)?.name === 'string' ? String(rec(i)?.name).trim() : '')).filter(Boolean)),
+  };
+  /** @type {Rec} */ const storedEdits = {};
+  for (const [id, raw] of Object.entries(edits)) {
+    const r = made.get(id);
+    if (!r) return { ok: false, code: 'unknown_rumour' };
+    if (!rec(raw)) return { ok: false, code: 'bad_change' };
+    const frame = rumorFrameOf(settlement, r);
+    const got = checked(/** @type {Rec} */ (raw), frame?.pool || '', town);
+    if ('code' in got) return { ok: false, ...got };
+    if (Object.keys(got.choice).length) storedEdits[id] = got.choice;
+  }
+  /** @type {Rec[]} */ const storedAdded = [];
+  const ids = new Set();
+  for (const raw of added) {
+    const a = rec(raw);
+    if (!a || typeof a.id !== 'string' || !OWN_RUMOUR_ID.test(a.id) || ids.has(a.id)) return { ok: false, code: 'bad_change' };
+    ids.add(a.id);
+    const pool = a.pool === undefined ? '' : a.pool;
+    if (pool !== '' && !ADDABLE_POOLS.includes(/** @type {string} */ (pool))) return { ok: false, code: 'bad_pool' };
+    const got = checked(a, /** @type {string} */ (pool), town);
+    if ('code' in got) return { ok: false, ...got };
+    if (!pool && !got.choice.words) return { ok: false, code: 'bad_pool' };
+    if (pool && got.choice.line === undefined) return { ok: false, code: 'bad_line' };
+    storedAdded.push({ id: a.id, ...(pool ? { pool } : {}), ...got.choice });
+  }
+  const notes = rec(settlement.dmNotes) || {};
+  settlement.dmNotes = { ...notes, rumours: { edits: storedEdits, added: storedAdded } };
+  return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'part', name: 'dmNotes' }, field: 'rumours', cause: 'rumours_edited' }] };
+}
+
+export default { kind: EDIT_RUMOURS, apply };
