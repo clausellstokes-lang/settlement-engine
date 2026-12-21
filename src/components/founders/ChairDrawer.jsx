@@ -47,7 +47,11 @@ export default function ChairDrawer({ chair, onClose }) {
   // The mark to the part as it unfolds; back to the plate that opened it as it folds.
   useLayoutEffect(() => {
     if (open) {
-      if (!fromRef.current && document.activeElement instanceof HTMLElement) fromRef.current = document.activeElement;
+      // (f1): when the chair changes, the control last pressed outside the part is the return mark (plate B, not A).
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active !== document.body && !partRef.current?.contains(active)) {
+        fromRef.current = active;
+      }
       partRef.current?.focus();
     } else if (fromRef.current) {
       const from = fromRef.current;

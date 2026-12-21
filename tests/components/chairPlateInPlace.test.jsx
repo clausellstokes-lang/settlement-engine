@@ -65,4 +65,27 @@ describe('MONEY $2: the founder\'s plate unfolds in the page\'s flow', () => {
     expect(screen.queryByRole('region', { name: 'Elodie' })).toBeNull();
     expect(document.activeElement).toBe(plate);
   });
+
+  // (f1), POP-UPS 10 (the second reader's finding on $2): plate A open, plate B pressed while A's part stands; folding
+  // returns the mark to B, the plate last pressed, not to A.
+  test('a second plate pressed while the first stands: folding returns the mark to the second', async () => {
+    vi.spyOn(hall, 'fetchFounderChairs').mockResolvedValue([
+      { chair: 9, displayName: 'Elodie', bio: 'Keeps small towns and long winters.', seatedAt: '2026-01-01' },
+      { chair: 4, displayName: 'Marten', bio: 'Draws coasts.', seatedAt: '2026-01-01' },
+    ]);
+    render(<FoundersHallPage onNavigate={() => {}} />);
+    await act(async () => { await Promise.resolve(); });
+    await waitFor(() => expect(screen.getAllByRole('listitem').length).toBe(2));
+    const a = screen.getByRole('button', { name: /Elodie/ });
+    a.focus();
+    fireEvent.click(a);
+    expect(screen.getByRole('region', { name: 'Elodie' })).toBeTruthy();
+    const b = screen.getByRole('button', { name: /Marten/ });
+    b.focus();
+    fireEvent.click(b);
+    expect(screen.getByRole('region', { name: 'Marten' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('region', { name: 'Marten' })).toBeNull();
+    expect(document.activeElement).toBe(b);
+  });
 });
