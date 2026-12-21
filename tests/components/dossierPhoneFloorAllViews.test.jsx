@@ -250,8 +250,6 @@ function freshStore() {
     campaigns: [],
     eventLog: [],
     systemState: null,
-    pinNpc: vi.fn(),
-    unpinNpc: vi.fn(),
     queueEdit: vi.fn(),
     applyUserEditAction: vi.fn(),
     revertUserEditAction: vi.fn(),

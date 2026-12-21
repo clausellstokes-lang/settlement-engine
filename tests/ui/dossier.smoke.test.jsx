@@ -69,8 +69,6 @@ const storeState = {
   showNarrative: false,
   setShowNarrative: vi.fn(),
   savedSettlements: [],
-  pinNpc: vi.fn(),
-  unpinNpc: vi.fn(),
   queueEdit: vi.fn(),
   userPrefs: { tableViewOpen: false },
   setUserPref: vi.fn(),

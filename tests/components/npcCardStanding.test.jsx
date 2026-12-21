@@ -123,7 +123,7 @@ describe('1-2. THE CARD (fixtures): no dots, the fact under Standing, plain word
 
   it('3. THE NPCs TAB prints no influence tally and no influence filter', () => {
     act(() => { useStore.setState({ settlement: t, savedSettlements: [], editMode: false }); });
-    const { container } = render(<NPCsTab npcs={t.npcs} settlement={t} narrativeNote={null} pinnedIds={new Set()} />);
+    const { container } = render(<NPCsTab npcs={t.npcs} settlement={t} narrativeNote={null} />);
     const text = container.textContent || '';
     const anchor = '4 key NPCs'; // TABS SWITCH A 1: the head's case, ruled (E-70 point 7 (a))
     expect(text).toContain(anchor);

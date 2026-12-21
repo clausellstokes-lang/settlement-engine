@@ -85,8 +85,6 @@ function freshStore() {
     showNarrative: false,
     setShowNarrative: vi.fn(),
     savedSettlements: [{ id: 'save-1', settlement }],
-    pinNpc: vi.fn(),
-    unpinNpc: vi.fn(),
     queueEdit: mocks.queueEdit,
     applyUserEditAction: mocks.applyUserEditAction,
     revertUserEditAction: mocks.revertUserEditAction,
@@ -210,6 +208,24 @@ describe('OutputContainer NPC authoring scope', () => {
     await openMara();
     expect(screen.getByRole('combobox', { name: /set goal/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /inspect person/i })).toBeTruthy();
+  });
+});
+
+/**
+ * THE PINS LEFT (the owner's words of 22:31 UTC on 2026-12-21, "Please remove the pins."): a save may still hold the list
+ * it stored (`aiData.pinnedNpcs`); the owner's own dossier offers no Pin on a person and prints no tally of them.
+ */
+describe('a save that still holds old pins shows none of them', () => {
+  test('the owner\'s own dossier: no Pin on a person\'s row, no pin\'s title, no tally', async () => {
+    mocks.store.savedSettlements = [{ id: 'save-1', settlement, aiData: { pinnedNpcs: ['npc-1'] } }];
+    const { container } = render(<OutputContainer settlement={settlement} readOnly saveId="save-1" mapCanEdit canAuthorNpc />);
+    fireEvent.click(screen.getByRole('tab', { name: 'World' }));
+    // THE ANCHOR: the person whose id the save's list holds stands on the page, and so do the owner's controls
+    expect(await screen.findByText('Mara', { selector: '.lk-entry__name' }, { timeout: 15000 })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /inspect person/i })[0]).toBeTruthy();
+    const said = [...container.querySelectorAll('*')].flatMap((el) => [el.getAttribute('title'), el.getAttribute('aria-label'), el.id]).filter(Boolean);
+    expect(container.textContent).not.toMatch(/\b(Pin|Pinned|pinned)\b/);
+    expect(said.filter((w) => /\bpin(ned)?\b/i.test(w))).toEqual([]);
   });
 });
 
