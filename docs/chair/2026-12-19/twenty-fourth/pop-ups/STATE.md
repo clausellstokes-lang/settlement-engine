@@ -60,11 +60,11 @@ Seat now: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
   saveToLibraryImportFailure; terrainReaderRouting (2); terrainReadSingleSource; dossierFrameSwitch (2); partyLinkView;
   editModeVerbsInTheBox the host case; the walker's EXACT SET (`townPages/TownAddingPage.jsx`); vendorPdfLazy against a build:
   the engine chunk's size, the three first-paint budgets, the goods roster (`domain/townEdit/weightWorking.js`).
-- UNIT (e), N6 SEEN (07:00 UTC, a paid maker, a new campaign in the Library): at 1440 and 820 "Import notes" unfolds right
+- UNIT (e), N6 SEEN (about 06:57 UTC, a paid maker, a new campaign in the Library): at 1440 and 820 "Import notes" unfolds right
   under the campaign's head in the page's flow, the list under it pushed down; no dimmed page, no dialog, no frame, fill or
   shadow; nothing passes the window; Close and Escape inside fold it, the mark back on the opener. At 390 no opener. No fault.
   SEEN, AS BUILT, NOT CHANGED: after the press the focus stays on the opener and Escape pressed there folds nothing.
-- POP-UPS 5 CLOSES AT ITS LINE (written 07:10 UTC). NOT BUILT: units (f) and (g), nothing of them begun.
+- POP-UPS 5 CLOSES AT ITS LINE (written 07:01 UTC). NOT BUILT: units (f) and (g), nothing of them begun.
 - UNIT (7)'S MEASURE, for the successor (read, nothing built):
   - S2 `CampaignSyncBanner.jsx` (fixed under the header) and S4 `SessionEvictedBanner.jsx` (fixed at the top): both mounted in
     `App.jsx:612`, before the page's frame. S3 `StaleDeployNotice.jsx` (fixed at the bottom, torn edge): mounted in
