@@ -37,7 +37,8 @@ describe('InstitutionLink — trigger', () => {
     render(<InstitutionLink name="Mill" settlement={settlement} />);
     const trigger = screen.getByRole('button', { name: 'Go to Mill' });
     expect(trigger).toBeTruthy();
-    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
+    // RE-AIMED (POP-UPS 9, P1): the profile is a page in the tab's place; the trigger claims no pop-up.
+    expect(trigger.getAttribute('aria-haspopup')).toBeNull();
   });
 
   test('honesty gate: an unresolved name renders as plain text, not a link', () => {
@@ -54,26 +55,29 @@ describe('InstitutionLink — trigger', () => {
 
 describe('InstitutionLink — opens the card with derived content', () => {
   test('clicking the trigger opens the profile dialog with derived contributions', () => {
-    render(<InstitutionLink name="Mill" settlement={settlement} />);
-    expect(screen.queryByRole('dialog')).toBeNull();
+    // RE-AIMED (POP-UPS 9, P1): the profile is a page (no dialog, nothing modal) drawn in the name's own place where no tab
+    // hosts it; its way back is "Back", not Close.
+    const { container } = render(<InstitutionLink name="Mill" settlement={settlement} />);
+    expect(container.querySelector('[data-institution-page]')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Go to Mill' }));
 
-    const dialog = screen.getByRole('dialog');
+    const dialog = container.querySelector('[data-institution-page]');
     expect(dialog).toBeTruthy();
-    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(dialog.getAttribute('aria-modal')).toBeNull();
     expect(dialog.getAttribute('aria-label')).toMatch(/Mill/);
     // Derived-from-real-data content is present in the card.
     expect(screen.getByText('Milled flour')).toBeTruthy();
     expect(screen.getByText('Merchant Guilds')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
   });
 });
 
 describe('InstitutionCard — direct render', () => {
   test('renders the derived profile and the authored one-liner', () => {
-    render(<InstitutionCard open institution={mill} settlement={settlement} onClose={() => {}} />);
-    const dialog = screen.getByRole('dialog');
+    // RE-AIMED (POP-UPS 9, P1): the profile is a page, not a dialog.
+    const { container } = render(<InstitutionCard open institution={mill} settlement={settlement} onClose={() => {}} />);
+    const dialog = container.querySelector('[data-institution-page]');
     expect(dialog).toBeTruthy();
     // The Processes / Gates contributions render their derived detail.
     expect(screen.getByText('Milled flour')).toBeTruthy();

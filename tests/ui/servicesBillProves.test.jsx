@@ -260,7 +260,8 @@ function devicesOf(root) {
  * `aria-haspopup="dialog"`, and the card's `role="dialog"` with its `role="presentation"` ground; never by a style's
  * value: the chair's E-21 point 3), counted apart as `linkRounded` and held to the live tab's own count for the same town.
  */
-const ofTheLink = (el) => el.matches('[aria-haspopup="dialog"]') || !!el.closest('[role="dialog"], [role="presentation"]');
+// RE-AIMED (POP-UPS 9, P1): the trigger is known by its own mark (it claims no pop-up now; the profile is a page in the tab's place).
+const ofTheLink = (el) => el.matches('[data-institution-link]') || !!el.closest('[role="dialog"], [role="presentation"]');
 const FEIGNED_CAPS = [...readFileSync(join(ROOT, 'src/styles/organicDevices.css'), 'utf8').matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
 const PLAIN_HERE = []; // the bill's sheet sets no kit capitals back: the kit's labels are its labels
 /** The kit's own label classes the bill prints as the kit prints them. */
@@ -281,7 +282,7 @@ function tellsOf(root) {
 }
 
 describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab\'s record, per fixture town and state', () => {
-  const now = {}; const tells = {}; const liveLink = {}; const typed = {};
+  const now = {}; const tells = {}; const liveLink = {}; const liveLinks = {}; const typed = {};
   const record = JSON.parse(readFileSync(join(ROOT, 'tests', 'design', 'dossierDeviceCeilings.base.json'), 'utf8'));
   beforeAll(async () => {
     await ready();
@@ -293,6 +294,7 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
         const live = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(live.container);
         liveLink[`${t.seed} / ${state}`] = tellsOf(live.container).linkRounded;
+        liveLinks[`${t.seed} / ${state}`] = live.container.querySelectorAll('[data-institution-link]').length;
         cleanup();
         const view = await mount(page(ServicesTab, rec, props), rec, voices);
         await openEverything(view.container);
@@ -328,7 +330,10 @@ describe('(g) THE COUNTER: the bill\'s devices at or below the live Services tab
       if (k.pictographs || k.rounded || k.shadowed || k.otherRules || k.voiceRules || k.feigned.length || k.linkRounded !== liveLink[at]) left.push(`${at}: ${JSON.stringify(k)} (the live link's roundings ${liveLink[at]})`);
     }
     expect(FEIGNED_CAPS).toEqual(expect.arrayContaining(['lk-entry__key', 'lk-word']));
-    expect(liveLink['look-city / owner'], 'NON-VACUITY: the city\'s owner page opens its providers\' cards').toBeGreaterThan(0);
+    // RE-AIMED (POP-UPS 9, P1): a provider's profile is a page drawn in the tab's place, opened by no fold, so the live tab draws
+    // no card in its flow and no rounding of one; the carve-out's subject, the providers' links, is anchored as drawn below.
+    expect(liveLink['look-city / owner'], 'NON-VACUITY: the city\'s owner page opens its providers\' cards').toBe(0);
+    expect(liveLinks['look-city / owner'], 'NON-VACUITY: the city\'s owner page draws its providers\' links').toBeGreaterThan(0);
     for (const [at, { found, own }] of Object.entries(typed)) {
       if (own !== 0) left.push(`${at}: the page draws ${own} field or clear control(s) of its own`);
       if (!found.length) left.push(`${at}, the search typed: NOT VACUOUS: no service found`);
@@ -400,7 +405,7 @@ function AsTheApp({ settlement, viewer, children }) {
   return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
 }
 const offForm = (c) => {
-  const links = [...c.querySelectorAll('button[data-entity-type], button[aria-haspopup="dialog"]')];
+  const links = [...c.querySelectorAll('button[data-entity-type], button[data-institution-link]')]; // RE-AIMED (POP-UPS 9, P1): the house link's own mark
   return { links: links.length, off: links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || '')).map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
 };
 describe('(i) THE LINK\'S FORM: every link the bill draws reads the look\'s link form', () => {
