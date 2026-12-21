@@ -546,7 +546,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       drawsNothing(part(), 'Place in Region');
       // a campaign chosen: the outcome line is drawn, on the paper
       act(() => { useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }] }); useStore.getState().updateConfig({ targetCampaignId: 'c1' }); });
-      expect(card().querySelector('.cr-place-outcome')?.textContent).toBe('On save, this settlement will be offered to The Marches.');
+      expect(card().querySelector('.cr-place-outcome')?.textContent).toBe('Once saved, this settlement joins The Marches.');
       drawsNothing(part(), 'Place in Region, a campaign chosen');
       // the pages opened: the patron's field joins the grid, drawn the same way
       cleanup(); doors.open = true; seatTier(tier);
