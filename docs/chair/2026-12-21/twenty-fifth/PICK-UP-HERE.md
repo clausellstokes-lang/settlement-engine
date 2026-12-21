@@ -41,3 +41,22 @@ by itself; the next chair rules on each step.
    it. OWED TO THE OWNER: the three towns on a page, old above new; two one-line notes (AB-3 point 3 (i) and (j)); the
    one pass's sheet, after the census is taken again.
 
+6. (05:16 UTC on 2026-12-21, AB-4) THE COMBINED COPY IS `b81a15f603f7691cc4eb125c435e0a33ce4bf1f5` (joins 24 and 25
+   pushed together: the words of account, sign-in, plans and buying, of About, the Guide and the legal pages' own app
+   words, of a settlement's page in Read (first group), the census's cured look rows, the home page's one press, two
+   pop-up cures, and "Go to Forge" for a signed-in visitor). Read AB-4 first. THE OWNER'S ORDER OF ABOUT 04:27 UTC
+   GOVERNS (AB-4 point 1 (g)): build the pieces of N-145 but three, and the older joins, into as few joins as
+   possible; NOT BUILT by the owner's word: the one switch for debts and leverage, the dossier's frame; TABLED:
+   deleting a frozen save. And of about 04:56 UTC: every "?" mark leaves the site with its note. ONE JOIN takes
+   everything still being built (planned for about 09:00 UTC on 2026-12-21, of what stands whole and read by then);
+   then the one pass's fixes are the last. TWO HELPER CHAIRS run the larger pieces, each with a STATE and a RESUME
+   PLAN on a lane of its own: `lane/second-chair-2026-12-21` (the rumours and their lifting, the limits, the two
+   cultures) and `lane/powers-chair-2026-12-21` (the powers and the economy; the family's lane is
+   `lane/powers-economy-2026-12-21`). THE CHAIR'S OWN SEATS: POP-UPS 4 (`lane/pop-ups-2026-12-20`: the "?" marks
+   first), NAMES 3 (`lane/names-1-2026-12-20`), WORDS 2 closing (`lane/words-b-2026-12-21`; its held lines are owed
+   the chair's reading and one second reader). STANDING BY: WORDS 1, WORDS 3. STOPPED, kept for the census taken
+   again: CENSUS 3. THE OWNER HOLDS, each for striking: the three towns, old above new (nothing of the powers or the
+   economy joins before the owner's word; the rise in a power's members is named to them); twenty rumours, old above
+   new; the long pages' sheet (22 rows; "build the sheet" orders it). OWED TO THE OWNER: the sliders' page with every
+   power listed; the "?" marks gone, old beside new; each money pop-up before it joins; the cultures' lists before
+   they are wired; five look rows with pictures; the one pass's sheet.
