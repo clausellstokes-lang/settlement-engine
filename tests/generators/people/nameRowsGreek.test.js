@@ -78,12 +78,13 @@ describe('the guard\'s rows: one famous person\'s name, never drawn alone (N-41 
 });
 
 describe('the great kindred\'s name (GR-K2, N-34 point 4)', () => {
-  it('twenty founders, each once, each kindred in the histories\' English form and no real kindred\'s', () => {
-    // RE-AIMED 2026-12-21 by NAMES WIRE 2: 20 to 80 by the 60 pairs wired, then 80 to 20: all 60 wired kindreds print "-ids", not "-idai", and are held out
-    expect(GREEK_KINDREDS).toHaveLength(20);
+  it('seventy-nine founders, each once, each kindred in the histories\' English form and no real kindred\'s', () => {
+    // RE-AIMED 2026-12-21 by NAMES WIRE 2: 20 to 80 by the 60 pairs wired, then 80 to 20: all 60 wired kindreds print "-ids", not "-idai", and are held out;
+    // by NAMES WIRE 3, 20 to 79: 59 of the 60 written in the pool's own "-idai" (the chair's ruling of 22:15 UTC); Euthydemidai, a real kindred's, stays out
+    expect(GREEK_KINDREDS).toHaveLength(79);
     expect(GREEK_POOLS.kindreds).toBe(GREEK_KINDREDS);
-    expect(new Set(GREEK_KINDREDS.map(([f]) => f)).size).toBe(20);
-    expect(new Set(GREEK_KINDREDS.map(([, k]) => k)).size).toBe(20);
+    expect(new Set(GREEK_KINDREDS.map(([f]) => f)).size).toBe(79);
+    expect(new Set(GREEK_KINDREDS.map(([, k]) => k)).size).toBe(79);
     for (const [founder, kindred] of GREEK_KINDREDS) {
       expect(founder).toMatch(/^\p{Lu}\p{Ll}+$/u);
       // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): the kindred in the Greek plural "-idai" (was "-ids", "-iads");
