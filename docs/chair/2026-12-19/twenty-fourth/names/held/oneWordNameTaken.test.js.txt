@@ -7,6 +7,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import * as maker from '../../../src/generators/people/nameMaker.js';
 
@@ -22,14 +23,17 @@ const pairsOf = (names) => {
 describe('a one-word name beside the same given name', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  it('no town of the two hundred holds such a pair', () => {
-    /** @type {string[]} */ const held = [];
+  it('no town of the two hundred holds such a pair, but the one exempt shape, counted', () => {
+    // EXEMPT (the chair, 05:38 UTC on 2026-12-21): a woman of a Latin great house whose name is her house's own pair, handed
+    // with no try to spend, where an earlier person bears the pair's first word alone. COUNTED AND PINNED: a second is a red.
+    const great = new Set(NAME_FORM_ROWS.latin.pools.great.filter((/** @type {any} */ g) => g.woman).map((/** @type {any} */ g) => `${g.family.replace(/ius$/, 'ia')} ${g.woman}`));
+    /** @type {string[]} */ const held = []; /** @type {string[]} */ const exempt = [];
     for (let n = 0; n < 200; n += 1) {
       const town = generateSettlementPipeline(birthConfig({ settType: SIZES[n % 6] }), null, { seed: `names2-one-${n}`, customContent: {} });
-      const pairs = pairsOf((town.npcs || []).map((/** @type {any} */ p) => p.name));
-      if (pairs.length) held.push(`names2-one-${n}: ${pairs[0]}`);
+      for (const pair of pairsOf((town.npcs || []).map((/** @type {any} */ p) => p.name))) (great.has(pair) ? exempt : held).push(`names2-one-${n}: ${pair}`);
     }
     expect(held).toEqual([]);
+    expect(exempt).toEqual(['names2-one-64: Claudia Corva']);
   }, 600000);
 
   it('the rule, both ways round, in its one home', () => {

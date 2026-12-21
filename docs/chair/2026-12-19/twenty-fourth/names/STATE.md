@@ -56,7 +56,23 @@ THE TESTS RE-AIMED:
 - `tests/domain/townEdit/addPerson.test.js` line 170: old `expect(name).toMatch(/^\S+ \S+$/)`; new
   `expect(namePoolOf(s, {})).toContain(name)`; the cause, unit (c): the pool is the rules' names, not two words. 0bfd520e89.
 
+THE CHAIR'S RULINGS ON UNIT (a) (sent 05:38 to 06:25 UTC, reached the seat at 06:35 UTC, too late to prove green by 07:00):
+- G AND S: YES, BUILD BOTH as tried (the patch in `held/` holds both): where the name is taken the Germanic row picks the
+  given name again from its culture's own list (keyed, eight at most); a ruler's one name the same. Red first; the measure
+  in the commit (fourteen towns at nought, 2 people of 492 changed, chains 14 of 14).
+- THE LATIN GREAT HOUSE'S PAIR: exempt in the case, that one shape by name, COUNTED and pinned (names2-one-64, "Claudia
+  Corva"); the draw untouched. The case in `held/` already holds it.
+- Then say whether any add of the fourteen towns is still refused for a taken name: one left is a stop to the chair.
+- THE ADD HANDS NO BIRTH SEED: build only if the town's record already holds what the block is read from (it does:
+  `settlement._seed`, the `birth` the forge hands); red first: in a town of each block an added person bears a name of that
+  town's block. A new stored field: do not build, send what it would store.
+- The Norse block first among the blocks owed.
+- NOT PROVEN: with the patch applied on e7c4f0ca00 the eleven named files ran past sixteen minutes at three workers and
+  were stopped at the close; run them one or two at a time.
+
 RESUME PLAN:
+0. FIRST: unit (a), ruled above: `git apply` the patch in `held/`, copy the case to `tests/generators/people/`, run by name
+   `oneWordNameTaken`, `removePerson`, `addPersonOverlay`, `addPersonPasses`, `addPerson`, the `name*` files; one commit.
 1. Read COMMON-TWENTY-FIFTH, the seating message of NAMES 3 (from the chair), this section, then NAMES 2's below.
 2. Unit (a): take the chair's ruling on the three draws with no try (asked twice by NAMES 3, not answered when the seat
    closed at its line). Then `git apply docs/chair/2026-12-19/twenty-fourth/names/held/unit-a-held.patch.txt`, take out
