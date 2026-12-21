@@ -13,52 +13,35 @@
 --   public.update_shared_page (225's, restated) keeps every hide whose card a copy the press leaves holds, under its true id
 --   or under the id the page draws it by, and every hide it cannot judge; it takes away the rest. It only takes away hides
 --   that name no card; nothing a copy holds is opened.
+--   (S1) A HIDE THE MAKER SETS ON A CARD WHILE A RENAME IS SAVED HOLDS ON THE SHARED PAGE, WHATEVER THE ORDER OF THE WRITES AND
+--   WHEREVER THE MAKER STOPS: a trigger on the town's row carries, in the record's own write, every hide of a card the write
+--   moved (by the card's stored id, then a power's earlier names; where no key names it, onto every card of its kind the write
+--   made new or changed: it fails closed, never by place); the eye door and the list door (one press, public._eye_press)
+--   close a card named at its old address where the town holds it now, up to the next press, and refuse an address that
+--   neither the town nor any copy holds. It only adds hides.
 --
 -- -- WHAT THIS DOES NOT DO
 --   No served read is restated (227's stand as they are). No table, column or stored row is touched.
 --
--- @rollback: drop function public.press_dossier_eyes(uuid, text[], boolean); re-run 225's update_shared_page.
+-- @rollback: drop trigger trg_dossier_carry_cards on public.settlements; drop function public._dossier_carry_cards(),
+--   public.press_dossier_eyes(uuid, text[], boolean), public._eye_press(uuid, text[], boolean),
+--   public._hides_carried(jsonb, jsonb, text[]), public._card_ids_held(jsonb); re-run 225's update_shared_page and eye door.
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
 
 -- -- (S3) one press, several addresses, one write ---------------------------------------------------------------------------
 -- The maker alone, on a town that is active, as the eye door. Each address is held to the eye door's own test; the list holds
--- 1 to 64 of them; the overrides after the press are the eye door's writing of each, in the list's order, in one update.
+-- 1 to 64 of them; the overrides after the press are the eye door's writing of each, in the list's order, in one update
+-- (public._eye_press, below, which the eye door shares).
 create or replace function public.press_dossier_eyes(target_id uuid, addresses text[], closed boolean)
 returns jsonb
 language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
-declare
-  out jsonb;
-  a text;
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
-  if closed is null or addresses is null or cardinality(addresses) < 1 or cardinality(addresses) > 64
-     or array_ndims(addresses) <> 1 or array_position(addresses, null) is not null then
-    raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
-  end if;
-  foreach a in array addresses loop
-    if not (a ~ '^card:[^:]+:.+$' and public._veil_address_ok(a) or a ~ '^field:npc:.+:secret$' and public._veil_address_ok(a)) then
-      raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
-    end if;
-  end loop;
-  update public.settlements s
-     set gallery_member_overrides = (
-           with recursive fold(i, ov) as (
-             select 0, s.gallery_member_overrides
-             union all
-             select f.i + 1, public._eye_after(f.ov, addresses[f.i + 1], closed) from fold f where f.i < cardinality(addresses)
-           )
-           select ov from fold order by i desc limit 1)
-   where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
-     and s.access_state = 'active' -- a locked town is read-only until it is active again (102)
-  returning s.gallery_member_overrides into out;
-  if not found then raise exception 'Not found or not owned by caller'; end if;
-  return out;
+  return public._eye_press(target_id, addresses, closed);
 end;
 $$;
 revoke all on function public.press_dossier_eyes(uuid, text[], boolean) from public, anon;
@@ -147,3 +130,221 @@ end;
 $$;
 revoke all on function public.update_shared_page(uuid) from public, anon;
 grant execute on function public.update_shared_page(uuid) to authenticated;
+
+-- -- (S1) a hide set while a rename is saved holds, whatever the order of the writes -----------------------------------------
+-- The cards a record holds, as 'kind:id': each card's true id and the id the page draws it by (the public sanitizer's).
+create or replace function public._card_ids_held(rec jsonb)
+returns text[]
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select coalesce(array_agg(distinct x.kind || ':' || x.id) filter (where x.id is not null), '{}'::text[])
+    from (select v.kind, public._gallery_veil_card_id(v.kind, v.card) as id
+            from public._gallery_veil_cards(case when jsonb_typeof(rec) = 'object' then rec end) as v(kind, card)
+          union all
+          select v.kind, public._gallery_veil_card_id(v.kind, v.card)
+            from public._gallery_veil_cards(case when jsonb_typeof(rec) = 'object' then public._gallery_sanitize_public_json(rec) end) as v(kind, card)) as x;
+$$;
+revoke all on function public._card_ids_held(jsonb) from public, anon, authenticated;
+
+-- The addresses a write from `old_rec` to `new_rec` closes beside the hides `addrs` (card and field hides), so that each hidden
+-- card stays hidden. A card the write leaves as it was (the same words at the same id) carries nothing. A card follows the
+-- record's own key: its own stored id first (the card that bears it after the write), then, for a power, its earlier names
+-- (the card that names the hidden id among them). Where no key names it, the hide
+-- fails closed: it is carried to every card of its kind that the write made new or whose words it changed. Never by place.
+-- A person's hide is not carried here (225 carries it). It only adds hides.
+create or replace function public._hides_carried(old_rec jsonb, new_rec jsonb, addrs text[])
+returns text[]
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  om jsonb;
+  nm jsonb;
+  out text[] := '{}'::text[];
+  tg text[];
+  a text;
+  k text;
+  i text;
+  f text;
+  sid text;
+begin
+  if addrs is null or cardinality(addrs) = 0 then return out; end if;
+  select coalesce(jsonb_object_agg(y.key, y.card), '{}'::jsonb) into om
+    from (select distinct on (x.key) x.key, x.card
+            from (select v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card) as key, v.card, v.n
+                    from public._gallery_veil_cards(case when jsonb_typeof(old_rec) = 'object' then old_rec end) with ordinality as v(kind, card, n)) as x
+           where x.key is not null order by x.key, x.n) as y;
+  select coalesce(jsonb_object_agg(y.key, y.card), '{}'::jsonb) into nm
+    from (select distinct on (x.key) x.key, x.card
+            from (select v.kind || ':' || public._gallery_veil_card_id(v.kind, v.card) as key, v.card, v.n
+                    from public._gallery_veil_cards(case when jsonb_typeof(new_rec) = 'object' then new_rec end) with ordinality as v(kind, card, n)) as x
+           where x.key is not null order by x.key, x.n) as y;
+  foreach a in array addrs loop
+    k := substring(a from '^(?:card|field):([^:]+):');
+    if a ~ '^card:' then
+      i := substring(a from '^card:[^:]+:(.+)$');
+      f := null;
+    else
+      i := substring(a from '^field:[^:]+:(.+):[^:]+$');
+      f := substring(a from ':([^:]+)$');
+    end if;
+    continue when k is null or i is null or k not in ('institution', 'faction', 'event', 'tension', 'conflict', 'relationship');
+    continue when nm ? (k || ':' || i) and (nm -> (k || ':' || i)) = (om -> (k || ':' || i));
+    -- the card's own stored id (HIDING 3's S8b key): the card that bears it after the write
+    sid := nullif(btrim(case when jsonb_typeof(om -> (k || ':' || i) -> 'id') in ('string', 'number') then om -> (k || ':' || i) ->> 'id' end), '');
+    tg := case when sid is null then '{}'::text[] else coalesce((
+            select array_agg(distinct public._gallery_veil_card_id(k, v.card))
+              from public._gallery_veil_cards(case when jsonb_typeof(new_rec) = 'object' then new_rec end) as v(kind, card)
+             where v.kind = k and public._gallery_veil_card_id(k, v.card) is not null
+               and nullif(btrim(case when jsonb_typeof(v.card -> 'id') in ('string', 'number') then v.card ->> 'id' end), '') = sid), '{}'::text[]) end;
+    if cardinality(tg) = 0 and k = 'faction' then
+      tg := coalesce((select array_agg(distinct public._gallery_veil_card_id('faction', v.card))
+                        from public._gallery_veil_cards(case when jsonb_typeof(new_rec) = 'object' then new_rec end) as v(kind, card)
+                       where v.kind = 'faction' and jsonb_typeof(v.card -> 'formerNames') = 'array'
+                         and public._gallery_veil_card_id('faction', v.card) is not null
+                         and exists (select 1 from jsonb_array_elements(v.card -> 'formerNames') as e(nm)
+                                      where jsonb_typeof(e.nm) = 'string'
+                                        and public._gallery_veil_card_id('faction', jsonb_build_object('faction', e.nm)) = i)), '{}'::text[]);
+    end if;
+    if cardinality(tg) = 0 then
+      tg := coalesce((select array_agg(substr(e.key, char_length(k) + 2))
+                        from jsonb_each(nm) as e
+                       where e.key like k || ':%' and (om -> e.key) is distinct from e.value), '{}'::text[]);
+    end if;
+    out := out || coalesce((select array_agg(case when f is null then 'card:' || k || ':' || t else 'field:' || k || ':' || t || ':' || f end)
+                              from unnest(tg) as t where t is distinct from i), '{}'::text[]);
+  end loop;
+  return coalesce((select array_agg(distinct x) from unnest(out) as x), '{}'::text[]);
+end;
+$$;
+revoke all on function public._hides_carried(jsonb, jsonb, text[]) from public, anon, authenticated;
+
+-- (S1, its first part) THE RECORD'S WRITE CARRIES ITS OWN HIDES: whenever a write moves the town's record, each card hide and
+-- field hide of a card the write moved is carried in the same write (public._hides_carried), so no step lies between the
+-- record and the carry. Named to run before 225's carry of people and its guard. An eye's own write changes no record.
+create or replace function public._dossier_carry_cards()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  e text;
+begin
+  if tg_op = 'UPDATE' and current_setting('role', true) in ('anon', 'authenticated')
+     and new.data is distinct from old.data then
+    foreach e in array public._hides_carried(old.data, new.data, coalesce((
+        select array_agg(l.d ->> 'address')
+          from (select distinct on (d ->> 'address') d
+                  from jsonb_array_elements(public._veil_read(new.gallery_member_overrides)) with ordinality as t(d, n)
+                 order by d ->> 'address', n desc) as l
+         where (l.d -> 'hidden') = 'true'::jsonb and (l.d ->> 'address') ~ '^(card|field):'), '{}'::text[])) loop
+      new.gallery_member_overrides := public._eye_after(new.gallery_member_overrides, e, true);
+    end loop;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_carry_cards() from public, anon, authenticated;
+
+drop trigger if exists trg_dossier_carry_cards on public.settlements;
+create trigger trg_dossier_carry_cards
+  before update on public.settlements
+  for each row execute function public._dossier_carry_cards();
+
+-- (S1, its second part) THE EYE'S PRESS, ONE ADDRESS OR SEVERAL, ON THE ROW AS IT STANDS: each address held to the eye door's
+-- test, the list whole or nothing; on a closing, an address the town holds (as saved, as narrated whatever the narration switch
+-- reads, or in a frozen page) is
+-- written as it is; one only the shared page's copy still holds (a card renamed since the press) is written, and the card is
+-- closed too where the town holds it now (public._hides_carried, from the copy to the town); one that neither the town nor any
+-- copy holds is refused, and nothing is written. An opening is written as it is.
+create or replace function public._eye_press(target_id uuid, addresses text[], closed boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  r public.settlements;
+  out jsonb;
+  a text;
+  k text;
+  i text;
+  held text[];
+  copy_held text[];
+  copy_rec jsonb;
+  more text[] := '{}'::text[];
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if closed is null or addresses is null or cardinality(addresses) < 1 or cardinality(addresses) > 64
+     or array_ndims(addresses) <> 1 or array_position(addresses, null) is not null then
+    raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
+  end if;
+  foreach a in array addresses loop
+    if not (a ~ '^card:[^:]+:.+$' and public._veil_address_ok(a) or a ~ '^field:npc:.+:secret$' and public._veil_address_ok(a)) then
+      raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
+    end if;
+  end loop;
+  select s.* into r from public.settlements s
+   where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+     and s.access_state = 'active' -- a locked town is read-only until it is active again (102)
+     for update;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  if closed then
+    foreach a in array addresses loop
+      k := substring(a from '^(?:card|field):([^:]+):');
+      i := coalesce(substring(a from '^card:[^:]+:(.+)$'), substring(a from '^field:[^:]+:(.+):[^:]+$'));
+      continue when k is null or i is null
+                 or k not in ('npc', 'institution', 'faction', 'event', 'tension', 'conflict', 'relationship');
+      if held is null then
+        held := public._card_ids_held(r.data)
+                || public._card_ids_held(case when jsonb_typeof(r.ai_data -> 'aiSettlement') = 'object'
+                                              then public._gallery_unseen_powers(r.ai_data -> 'aiSettlement', r.data) end)
+                || public._card_ids_held(r.gallery_member_overrides #> '{$veil,snapshot}');
+        copy_rec := case when jsonb_typeof(r.shared_copy -> 'data') = 'object' then r.shared_copy -> 'data' end;
+        copy_held := public._card_ids_held(copy_rec)
+                || public._card_ids_held(case when jsonb_typeof(r.shared_copy #> '{ai_data,aiSettlement}') = 'object'
+                                              then public._gallery_unseen_powers(r.shared_copy #> '{ai_data,aiSettlement}', copy_rec) end)
+                || public._card_ids_held(r.shared_copy #> '{gallery_member_overrides,$veil,snapshot}');
+      end if;
+      continue when (k || ':' || i) = any(held);
+      if (k || ':' || i) = any(copy_held) then
+        more := more || public._hides_carried(copy_rec, r.data, array[a]);
+      else
+        raise exception 'An eye names no card this town or its shared page holds' using errcode = '22023';
+      end if;
+    end loop;
+  end if;
+  update public.settlements s
+     set gallery_member_overrides = (
+           with recursive todo(pos, addr) as (select w.pos, w.addr from unnest(addresses || more) with ordinality as w(addr, pos)),
+           fold(step, ov) as (
+             select 0::bigint, s.gallery_member_overrides
+             union all
+             select f.step + 1, public._eye_after(f.ov, t.addr, closed) from fold f join todo t on t.pos = f.step + 1
+           )
+           select fold.ov from fold order by fold.step desc limit 1)
+   where s.id = r.id
+  returning s.gallery_member_overrides into out;
+  return out;
+end;
+$$;
+revoke all on function public._eye_press(uuid, text[], boolean) from public, anon, authenticated;
+
+-- The eye door, one address: the same press (225's, restated to share it).
+create or replace function public.set_dossier_eye(target_id uuid, address text, closed boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  return public._eye_press(target_id, array[address], closed);
+end;
+$$;
+revoke all on function public.set_dossier_eye(uuid, text, boolean) from public, anon;
+grant execute on function public.set_dossier_eye(uuid, text, boolean) to authenticated;
