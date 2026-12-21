@@ -60,16 +60,17 @@ export const GREEK_NEVER_ALONE = Object.freeze({
 /**
  * THE GREAT KINDRED'S NAME (N-29 point 4 (c), built from NAME FORMS CHECK 2's table GR-K2 at `0fba2221f8d3`, accepted by
  * N-34 point 4): twenty founders, each a name a man of the polis's age is recorded bearing, none a god's, none a real
- * kindred's, dynasty's or people's founder; beside each its kindred's name in the histories' English form. THE FOUNDER'S
+ * kindred's, dynasty's or people's founder; beside each its kindred's name in the Greek plural "-idai", in English letters
+ * (NAMES 4, the owner's order of 18:39 UTC on 2026-12-20; ROWS-1 (iii): "of the Sostratidai"; was the histories' English form, "Sostratids"). THE FOUNDER'S
  * NAME NEVER PRINTS: the card prints "of the" and the kindred's name after the father's, for the houses of the noble
  * standing alone. Each row: [founder, the kindred as printed after "of the"].
  */
 export const GREEK_KINDREDS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ (/** @type {unknown} */ ([
-  ['Sostratos', 'Sostratids'], ['Nikostratos', 'Nicostratids'], ['Phormion', 'Phormionids'], ['Hipponikos', 'Hipponicids'],
-  ['Thrasyboulos', 'Thrasybulids'], ['Lysikles', 'Lysiclids'], ['Archestratos', 'Archestratids'], ['Xenokles', 'Xenoclids'],
-  ['Mnesikles', 'Mnesiclids'], ['Antiphon', 'Antiphontids'], ['Damon', 'Damonids'], ['Philon', 'Philonids'],
-  ['Euktemon', 'Euctemonids'], ['Lykon', 'Lyconids'], ['Kleon', 'Cleonids'], ['Nikias', 'Niciads'], ['Pasion', 'Pasionids'],
-  ['Charinos', 'Charinids'], ['Aristokles', 'Aristoclids'], ['Lampon', 'Lamponids'],
+  ['Sostratos', 'Sostratidai'], ['Nikostratos', 'Nikostratidai'], ['Phormion', 'Phormionidai'], ['Hipponikos', 'Hipponikidai'],
+  ['Thrasyboulos', 'Thrasyboulidai'], ['Lysikles', 'Lysiklidai'], ['Archestratos', 'Archestratidai'], ['Xenokles', 'Xenoklidai'],
+  ['Mnesikles', 'Mnesiklidai'], ['Antiphon', 'Antiphontidai'], ['Damon', 'Damonidai'], ['Philon', 'Philonidai'],
+  ['Euktemon', 'Euktemonidai'], ['Lykon', 'Lykonidai'], ['Kleon', 'Kleonidai'], ['Nikias', 'Nikiadai'], ['Pasion', 'Pasionidai'],
+  ['Charinos', 'Charinidai'], ['Aristokles', 'Aristoklidai'], ['Lampon', 'Lamponidai'],
 ].map((row) => Object.freeze(row)))));
 
 /**

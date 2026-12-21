@@ -85,10 +85,13 @@ describe('the great kindred\'s name (GR-K2, N-34 point 4)', () => {
     expect(new Set(GREEK_KINDREDS.map(([, k]) => k)).size).toBe(20);
     for (const [founder, kindred] of GREEK_KINDREDS) {
       expect(founder).toMatch(/^\p{Lu}\p{Ll}+$/u);
-      expect(kindred, founder).toMatch(/^\p{Lu}\p{Ll}+(?:ids|iads)$/u);
+      // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): the kindred in the Greek plural "-idai" (was "-ids", "-iads");
+      // a real kindred is still refused, read in the form the list above spells
+      expect(kindred, founder).toMatch(/^\p{Lu}\p{Ll}+(?:idai|iadai)$/u);
       expect(REAL_KINDREDS, kindred).not.toContain(kindred);
+      expect(REAL_KINDREDS, kindred).not.toContain(kindred.replace(/dai$/, 'ds'));
     }
-    expect(Object.fromEntries(GREEK_KINDREDS)).toMatchObject({ Sostratos: 'Sostratids', Nikias: 'Niciads', Antiphon: 'Antiphontids', Lysikles: 'Lysiclids' });
+    expect(Object.fromEntries(GREEK_KINDREDS)).toMatchObject({ Sostratos: 'Sostratidai', Nikias: 'Nikiadai', Antiphon: 'Antiphontidai', Lysikles: 'Lysiklidai' });
   });
 });
 
@@ -154,8 +157,8 @@ describe('the Greek-inspired row: the guarantee (the row wired)', () => {
   it('the kindred, "X son of Y of the Z", the noble\'s and the sovereign\'s alone, one per noble power; no trade, no house, no mark', () => {
     for (let i = 0; i < 300; i += 1) {
       const gender = i % 2 ? 'female' : 'male';
-      const lord = make({ id: `l${i}`, value: value(i), gender, houseKey: 'Noble governor', title: 'the governor', noblePower: 'Noble Governorship', seat: 'Sostratids' });
-      expect(lord.name, lord.name).toMatch(new RegExp(`^\\S+ ${gender === 'male' ? 'son' : 'daughter'} of \\S+ of the Sostratids$`));
+      const lord = make({ id: `l${i}`, value: value(i), gender, houseKey: 'Noble governor', title: 'the governor', noblePower: 'Noble Governorship', seat: 'Sostratidai' });
+      expect(lord.name, lord.name).toMatch(new RegExp(`^\\S+ ${gender === 'male' ? 'son' : 'daughter'} of \\S+ of the Sostratidai$`));
       const ruler = make({ id: `r${i}`, value: value(i), gender, houseKey: 'Royal seat', title: 'the monarch' });
       expect(KINDREDS, ruler.name).toContain(readNameParts(ruler.name).second);
     }

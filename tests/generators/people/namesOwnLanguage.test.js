@@ -324,3 +324,42 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
     expect(marked).toEqual([]);
   }, 120000);
 });
+
+describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).greek;
+  const pools = /** @type {any} */ (NAME_FORM_ROWS.greek.pools);
+  const KINDREDS = ['Sostratidai', 'Nikostratidai', 'Phormionidai', 'Hipponikidai', 'Thrasyboulidai', 'Lysiklidai', 'Archestratidai', 'Xenoklidai', 'Mnesiklidai', 'Antiphontidai',
+    'Damonidai', 'Philonidai', 'Euktemonidai', 'Lykonidai', 'Kleonidai', 'Nikiadai', 'Pasionidai', 'Charinidai', 'Aristoklidai', 'Lamponidai'];
+  it('the twenty great kindreds print in the Greek plural "-idai", after "of the"; read back as the house', () => {
+    expect(pools.kindreds.map((/** @type {[string, string]} */ k) => k[1])).toEqual(KINDREDS);
+    const seen = new Set();
+    for (let i = 0; i < 4000; i += 1) {
+      const gender = i % 2 ? 'female' : 'male';
+      const { name } = maker.makeName({ culture: 'greek', gender, given: 'Kallias', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `g${i}`, tier: 'city', houseKey: 'Noble governor', title: 'the governor' });
+      expect(name, name).not.toMatch(/ids$|iads$/);
+      const m = / of the (\S+)$/.exec(name);
+      if (!m) continue;
+      expect(KINDREDS, name).toContain(m[1]);
+      expect(readNameParts(name), name).toMatchObject({ reads: 'house', second: m[1] });
+      seen.add(m[1]);
+    }
+    expect(seen.size).toBeGreaterThan(10);
+  });
+  it('the town-name half of another tongue, the family names of other peoples and of the dynasties, and a title leave', () => {
+    expect(lists.settlementSuffixes).not.toContain('burg');
+    expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === 'oros')).toHaveLength(1);
+    for (const [gone, now] of [['Kalojan', 'Kamateros'], ['Zoe', 'Maleinos'], ['Alexios', 'Kourkouas'], ['Niketas', 'Gabras'], ['Comnenus', 'Branas'], ['Doukas', 'Taronites'],
+      ['Komnenos', 'Petraliphas'], ['Angelos', 'Kekaumenos'], ['Laskaris', 'Aspietes'], ['Palaiologos', 'Pakourianos'], ['Vatatzes', 'Diogenes']]) {
+      expect(lists.surnames, gone).not.toContain(gone);
+      expect(lists.surnames.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    }
+    expect(lists.surnames, 'Raoul, a family of the age, stays').toContain('Raoul');
+    expect(lists.surnames, 'Protostrator, a title, leaves').not.toContain('Protostrator');
+  });
+  it('every entry of the lists and the pools is written in plain English letters', () => {
+    const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : []);
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(pools).flatMap(strings)];
+    expect(entries.length).toBeGreaterThan(400);
+    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+  });
+});
