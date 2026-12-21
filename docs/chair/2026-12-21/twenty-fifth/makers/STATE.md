@@ -5,7 +5,9 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done: (b) 236ea1b1ad + 5448359b06 (HELD), (a) 93c9112a3f, (c) c660eba984 (HELD). Next: (d) surface by surface, then (f).
+0. Done: (b) 236ea1b1ad + 5448359b06, (a) 93c9112a3f, (c) c660eba984 (all STAND, READER 3); (d1) the maker's line.
+   Next: (d2) comment and reply heads ("Reply to {name}" per Q2's ruling), (d3) About credits, (d4) the players' link
+   page; then (f) the pictures. MakerLink.jsx is the one link; tests/ui/galleryMakerLinks.test.jsx grows per surface.
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
@@ -20,6 +22,11 @@ cut (checked 18:22 UTC). `npm ci` done.
   each with its proposed smallest answer above in CENSUS.
 
 ## RULINGS (the chair's, written here in its plain words)
+- Q2 ruled (about 18:58 UTC): the Hall's plates and drawer NOT linked; Replies and mentions NOT linked; "Reply to {name}"
+  linked, the name alone, where it heads a posted reply, NOT where it heads the box in which a reply is being written;
+  the About credits linked.
+- READER 3: (b), (a), (c) STAND. The title's words stay in the JSX: the hub pages' words are not in a copy file (their
+  titles in `src/lib/galleryHubs.js`, their lines in `GalleryHubPage.jsx`), so nothing moves.
 - A commenter who has not chosen to be shown as a maker leads to the title and the empty line: that is why (b)(i)
   answers whether a name is someone's public name. That a typed name exists is answered to anyone; the Account page's
   rename already says "That name is taken", so this tells nothing new.
@@ -51,6 +58,7 @@ cut (checked 18:22 UTC). `npm ci` done.
 - tests/config/viewPages.test.js (the /forge row of the equality arm)
 - tests/components/phoneChromeFloor.census.test.js (3: /feedback has no row; five floored figures moved)
 - tests/lint/sourceCitationIntegrity.walker.test.js (3: past-end citations)
+- tests/ui/dossierBarLive.test.jsx (2: the owner's face; the bar's users) and tests/ui/dossierFrameSwitch.test.jsx (2)
 - tests/build/vendorPdfLazy.test.js with VERIFY_DIST=1 (10: the first-paint closure far over its budget)
 
 ## RED BY THE RESERVED NUMBER (231 with 226 to 230 on other lanes; not re-aimed)
@@ -67,7 +75,7 @@ cut (checked 18:22 UTC). `npm ci` done.
 ## CENSUS (where a person's public name or picture is drawn for others)
 - The players' link page: the maker's name from its share; takes the link like every other place.
 - The campaigns gallery's "by" line: behind a closed door; CLOSED, left as it is.
-- The maker's line on a listed settlement's page (DossierBar, from GalleryDetail): name and picture together. TO LINK.
+- The maker's line on a listed settlement's page (DossierBar, from GalleryDetail): name and picture together. LINKED (d1).
 - A comment's head and a reply's head (GalleryComments, the author's public name). TO LINK; never "A DM", a hidden or
   removed comment, an @name in a comment's words.
 - A reply's head, "Reply to {name}" (the replied-to person's public name). Proposed: the name linked (Q2).
