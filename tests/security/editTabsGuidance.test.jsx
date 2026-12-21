@@ -18,6 +18,6 @@ noMarksCases({
   files: ['src/components/new/tabs/DMCompassTab.jsx'],
   recordKeys: ['dmCompass'],
   tier: 'city', seed: 'edit-tabs-ledgers-city-1',
-  control: /\S[\s\S]{40,}/,
+  control: /^No guidance yet\.$/, // the tab's own approved line for a town with no guidance (the owner's approved row; the old control was any 41 characters, met only by the old, longer line)
   draw: (s, props) => <DMCompassTab settlement={s} {...props} />,
 });
