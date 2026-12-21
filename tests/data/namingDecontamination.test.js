@@ -51,7 +51,7 @@ describe('[content-immersion-4] NAMING_DATA is decontaminated', () => {
     expect(ea.femaleNames.length).toBe(84);
     expect(ea.settlementSuffixes.length).toBe(30);
     expect(meso.maleNames.length).toBe(81);
-    expect(meso.femaleNames.length).toBe(73);
+    expect(meso.femaleNames.length).toBe(69); // NAMES 5: four Maya women's entries NOT FOUND leave with none in their place (ROWS-1 (vi))
     expect(meso.surnames.length).toBe(67);
     // the replacements themselves introduced no NEW duplicates (each appears once)
     const once = (arr, v) => arr.filter((x) => x === v).length;
