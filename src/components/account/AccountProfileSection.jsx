@@ -167,7 +167,7 @@ export default function AccountProfileSection({
         {/* Founder-only: opt in to the public credits roll (170). Self-gates +
             hides itself when the migration is undeployed. */}
         <FounderCreditToggle />
-        {/* First Hundred holders only: be shown on /first-hundred (228). Self-gates + hides itself when the migration is
+        {/* First Hundred holders only: be shown on /first-hundred (230). Self-gates + hides itself when the migration is
             undeployed, as the toggle above. */}
         <FirstHundredToggle />
         {/* Chair-holders only: the founder's own line on their plate in the

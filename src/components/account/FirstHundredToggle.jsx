@@ -1,5 +1,5 @@
 /**
- * FirstHundredToggle.jsx: a First Hundred holder's switch to be shown on /first-hundred (migration 228; HUNDRED 1, the
+ * FirstHundredToggle.jsx: a First Hundred holder's switch to be shown on /first-hundred (migration 230; HUNDRED 1, the
  * owner's order of 2026-12-21). Visible ONLY to an account that holds a place (the server's first_hundred_roll says so,
  * worked out on each read); toggles profiles.first_hundred_shown through the holder-gated set_first_hundred_shown RPC.
  * What appears on the page is the account's PUBLIC name and image, the same the Gallery shows for a maker. Off until the

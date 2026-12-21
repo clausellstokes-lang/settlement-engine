@@ -4,7 +4,7 @@
  * chair; the site roadmap's 4.I3 "Take out 2": the First Hundred's text comes off its painting onto the paper).
  *
  * What a visitor is promised, held on the page as it renders, in BOTH of its states (the roll is the server's,
- * migration 228, read through src/lib/firstHundredRoll.js; each state is a constructed read here):
+ * migration 230, read through src/lib/firstHundredRoll.js; each state is a constructed read here):
  *   (a) the page's root is the grammar's: `.sg`, holding one reading sheet (`.sg-sheet.sg-sheet--reading`);
  *   (b) its head is the grammar's head: the title as the h1 (its kicker went in the strict pass, unit H) (its deck went in PLAIN REST 1);
  *   (c) every word of the page's own stands in one of the grammar's devices (the head, prose, the ruled list

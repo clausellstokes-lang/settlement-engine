@@ -2,7 +2,7 @@
  * founders/FirstHundredPage.jsx — /first-hundred. THE FIRST HUNDRED honor roll.
  *
  * A quiet thank-you to the first hundred people to sign in to SettlementForge. It renders
- * ONLY the server's roll (migration 228, first_hundred_roll, read through
+ * ONLY the server's roll (migration 230, first_hundred_roll, read through
  * src/lib/firstHundredRoll.js): the holders who chose to be shown, by their public name and
  * image, in order of joining, and the count of places held (HUNDRED 1, the owner's order of
  * 2026-12-21). With no one shown it shows the "still being written" state, where the

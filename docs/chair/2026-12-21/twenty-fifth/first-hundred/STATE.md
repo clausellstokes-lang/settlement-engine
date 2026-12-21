@@ -11,8 +11,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   (new; the page's lazy read), `src/config/firstHundred.js` (the hand list gone; helpers and cap kept),
   `tests/components/firstHundredPage.test.jsx` (new, 7 cases: red 7/7 on base, green 7/7), the 2811 pin. HELD (sign-in
   words). Sha in RESUME PLAN line 2.
-- (d) migration `supabase/migrations/228_first_hundred_roll.sql` and `tests/security/firstHundredRoll.pglite.test.js`:
-  commit named in the RESUME PLAN line 1 (HELD for a second reader). Red first (no 228: 1 failed, 8 skipped), green 9/9;
+- (d) migration `supabase/migrations/230_first_hundred_roll.sql` (first pushed as 228) and `tests/security/firstHundredRoll.pglite.test.js`:
+  commit named in the RESUME PLAN line 1 (HELD for a second reader). Red first (no migration: 1 failed, 8 skipped), green 9/9;
   plants that each red it: staff let in (6 red), unshown holders served (5 red), setter holder check removed (1 red),
   an id served (2 red); each plant taken out.
 
@@ -35,7 +35,8 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   code): taken out; the page reads the store itself.
 - Migration numbers on every lane (git ls-remote, 2100 heads, each tip's `supabase/migrations`): highest 227
   (`227_readers_page_door_second.sql`, also 226, both on `lane/limits-cure-2026-12-21` alone); every other lane 225
-  or lower. So 228.
+  or lower. So 228 was taken first; THE NUMBER 230 WAS RESERVED BY THE CHAIR (HIDING 2 holds 226 to 229), and the file
+  was renamed to `230_first_hundred_roll.sql` by git mv in a commit of its own.
 
 ## RED AND WHY
 - Red on base, not mine, unchanged by (e): `tests/components/phoneChromeFloor.census.test.js` 2 of 9 (identical output
@@ -46,7 +47,7 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   (it mocked the hand list), now 10/10; `tests/config/firstHundred.test.js` was 1 of 5 red (it pinned the hand list
   empty), now 5/5.
 - Red on base before any change: `profileColumnGrants.pglite` 6/6 green, `hostedDefaultGrants.pglite` 53/53 green.
-- STOP (d), sent to the chair: with 228, `tests/security/profileColumnGrants.pglite.test.js` reds (1: the new column
+- STOP (d), sent to the chair: with the migration, `tests/security/profileColumnGrants.pglite.test.js` reds (1: the new column
   `first_hundred_shown` has no class) and `tests/security/hostedDefaultGrants.pglite.test.js` reds (31: the two new
   functions have no row in `tests/security/functionGrantClasses.js`). Proposed smallest answer: one class line
   `first_hundred_shown: 'SERVER'` and two register rows `first_hundred_roll()` ANYONE, `set_first_hundred_shown(boolean)`
@@ -89,7 +90,7 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
     Button (the word walk unchanged).
 
 ## RESUME PLAN
-1. (d) pushed `9b9a9d9a73`: migration 228 + security file, HELD; STOP on the two registry cases until the chair names the rows.
+1. (d) pushed `9b9a9d9a73`: migration (now 230) + security file, HELD; STOP on the two registry cases until the chair names the rows.
 2. (e) pushed `41c445c008`, HELD.
 3. (c) pushed `e23e0197e4`, HELD.
 4. (f) re-aims pushed `83dae7459d`.

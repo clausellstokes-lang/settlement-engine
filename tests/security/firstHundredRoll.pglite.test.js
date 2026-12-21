@@ -1,5 +1,5 @@
 /**
- * firstHundredRoll.pglite.test.js: EXECUTION tests for the First Hundred read and its setter (migration 228; HUNDRED 1, the
+ * firstHundredRoll.pglite.test.js: EXECUTION tests for the First Hundred read and its setter (migration 230; HUNDRED 1, the
  * owner's order of 2026-12-21: "For the first 100 it requires them to sign in." and "And it shows the avatars and names.").
  *
  * The whole migration chain under PGlite (`migrationChainPglite.js :: chainDb`), read as anon and as a signed-in caller.
@@ -19,7 +19,7 @@ import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
-const MIG_228 = resolve(MIGRATIONS_DIR, '228_first_hundred_roll.sql');
+const MIG_230 = resolve(MIGRATIONS_DIR, '230_first_hundred_roll.sql');
 
 const idOf = (/** @type {number} */ n) => `00000000-0000-0000-0000-${String(228_000_000_000 + n).padStart(12, '0')}`;
 const STAFF_DEV = '00000000-0000-0000-0000-0000000228d1';
@@ -43,8 +43,8 @@ const setShown = (/** @type {string} */ uid, /** @type {boolean} */ v) => as(uid
 const shownOf = async (/** @type {string} */ id) => (await q('select first_hundred_shown from public.profiles where id = $1', [id]))[0].first_hundred_shown;
 
 describe('the First Hundred migration is present (guards against a silent vacuous skip)', () => {
-  it('228_first_hundred_roll.sql is present', () => {
-    expect(existsSync(MIG_228)).toBe(true);
+  it('230_first_hundred_roll.sql is present', () => {
+    expect(existsSync(MIG_230)).toBe(true);
   });
 });
 

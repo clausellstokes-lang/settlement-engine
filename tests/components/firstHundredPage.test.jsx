@@ -3,7 +3,7 @@
  * firstHundredPage.test.jsx: the First Hundred drawn from the server's roll (HUNDRED 1, the owner's order of 2026-12-21:
  * "For the first 100 it requires them to sign in." and "And it shows the avatars and names.").
  *
- * The read (migration 228, first_hundred_roll) is mocked at the supabase client; the page's own reader
+ * The read (migration 230, first_hundred_roll) is mocked at the supabase client; the page's own reader
  * (src/lib/firstHundredRoll.js) and the avatar primitive run as they are. What is held:
  *   - signed out and no one shown: the one way onward is "Sign in", and it opens the sign-in (the top bar's way,
  *     setAuthModalOpen(true));

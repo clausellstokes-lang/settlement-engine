@@ -1,5 +1,5 @@
 -- ----------------------------------------------------------------------------
--- 228_first_hundred_roll.sql
+-- 230_first_hundred_roll.sql
 --
 -- THE FIRST HUNDRED FILLS ITSELF FROM ACCOUNTS (HUNDRED 1; the owner's order of 2026-12-21: "For the first 100 it requires
 -- them to sign in." and "And it shows the avatars and names.").
@@ -36,7 +36,7 @@ alter table public.profiles
   add column if not exists first_hundred_shown boolean not null default false;
 
 comment on column public.profiles.first_hundred_shown is
-  '228: a First Hundred holder''s choice (DEFAULT FALSE) to show their public name and image on first_hundred_roll(). Written only by set_first_hundred_shown (holder-gated).';
+  '230: a First Hundred holder''s choice (DEFAULT FALSE) to show their public name and image on first_hundred_roll(). Written only by set_first_hundred_shown (holder-gated).';
 
 -- 2. set_first_hundred_shown: the caller sets THEIR OWN choice. Holder-gated inside, account-active-gated, own row only.
 create or replace function public.set_first_hundred_shown(p_shown boolean)
@@ -82,7 +82,7 @@ revoke execute on function public.set_first_hundred_shown(boolean) from public;
 grant execute on function public.set_first_hundred_shown(boolean) to authenticated;
 
 comment on function public.set_first_hundred_shown(boolean) is
-  '228: holder-gated own-row toggle for the First Hundred. SECURITY DEFINER; the only writer of profiles.first_hundred_shown. A caller with no sign-in, an inactive account and a non-holder are refused.';
+  '230: holder-gated own-row toggle for the First Hundred. SECURITY DEFINER; the only writer of profiles.first_hundred_shown. A caller with no sign-in, an inactive account and a non-holder are refused.';
 
 -- 3. first_hundred_roll: the PUBLIC read. The holders are worked out here, on each read.
 create or replace function public.first_hundred_roll()
@@ -127,4 +127,4 @@ revoke execute on function public.first_hundred_roll() from public;
 grant execute on function public.first_hundred_roll() to anon, authenticated;
 
 comment on function public.first_hundred_roll() is
-  '228: the public First Hundred: the first 100 non-staff profiles by created_at (ties by id), worked out on each read. Returns taken, holder (the caller''s own), and the shown holders'' public name, picture object name (223''s rule) and a mark of the caller''s own row. No ids, no emails. anon-executable.';
+  '230: the public First Hundred: the first 100 non-staff profiles by created_at (ties by id), worked out on each read. Returns taken, holder (the caller''s own), and the shown holders'' public name, picture object name (223''s rule) and a mark of the caller''s own row. No ids, no emails. anon-executable.';

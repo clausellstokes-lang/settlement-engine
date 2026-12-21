@@ -20,7 +20,7 @@
  *   a place on this roll is not a claim on a chair, and holding a chair does not put a
  *   name here. Nothing in this file changes the chair count or implies a paid tier.
  *
- * CLAIMS-PARITY (the law): the roll is the server's (migration 228, first_hundred_roll): the
+ * CLAIMS-PARITY (the law): the roll is the server's (migration 230, first_hundred_roll): the
  *   first hundred accounts in the order they were made, staff left out, worked out on each read.
  *   A holder is drawn only when they chose to be shown, by their public name and image. There is
  *   no hand list and no placeholder person: the page renders the server's rows and nothing else
