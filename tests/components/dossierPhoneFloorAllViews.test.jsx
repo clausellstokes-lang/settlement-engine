@@ -797,6 +797,25 @@ const desktopShape = (perView) => Object.fromEntries(
 // ── RE-MEASURED 2026-11-20 (TRAD-1, CTR9): World/Traditions measured/sub14 1 -> 5. CAUSE: the description under each
 // tradition (domain/traditions/traditionDescription.js), one new prose line on each of the fixture's four cards; nothing
 // else moved.
+// -- RE-MEASURED 2026-12-21 (FIX 3, SEAT-FIX-3 (b)(5), each baseline a commit of its own; desk: measured/sub14): THE WALK CHANGED, no token moved by it.
+// The walk renders the maker's own saved page (FIX 2 (b)), reads a line's size by its class through the sheets (sheetReader),
+// and measures a ruled short form's own lines (FIX 3 (b)(1)); jsdom computes no case, tracking or weight from the sheets, so
+// every line is judged by its inline style and its marker, and chrome reads 0. The Power caption takes the prose floor at a
+// phone's width (FIX 3 (b)(3)); the desk floor of 14 (CURES LOOK 1 (12)) holds. No view's count under its floor rose.
+// Old -> new: Notes/AI notes (none) -> { measured: 1, sub14: 0 }; Notes/Chronicle { measured: 0, sub14: 0 } -> { measured: 1,
+// sub14: 0 }; Notes/DM notes (none) -> { measured: 2, sub14: 0 }; Notes/Versions (none) -> { measured: 2, sub14: 0 };
+// Summary/Crisis (none) -> { measured: 12, sub14: 0 }; Summary/Foundations { measured: 1, sub14: 1 } -> { measured: 1, sub14: 0
+// }; Summary/Overview { measured: 18, sub14: 17 } -> { measured: 17, sub14: 0 }; Summary/Plot hooks { measured: 89, sub14: 89 }
+// -> { measured: 88, sub14: 0 }; Systems/Defense { measured: 35, sub14: 35 } -> { measured: 33, sub14: 0 }; Systems/Economics {
+// measured: 44, sub14: 44 } -> { measured: 43, sub14: 0 }; Systems/Institutions { measured: 72, sub14: 72 } -> { measured: 162,
+// sub14: 0 }; Systems/Magic { measured: 4, sub14: 4 } -> { measured: 2, sub14: 0 }; Systems/Outlook { measured: 2, sub14: 2 }
+// -> { measured: 1, sub14: 0 }; Systems/Power { measured: 33, sub14: 32 } -> { measured: 47, sub14: 0 }; Systems/Resources {
+// measured: 1, sub14: 1 } -> { measured: 1, sub14: 0 }; Systems/Services { measured: 107, sub14: 107 } -> { measured: 105,
+// sub14: 0 }; World/Daily life { measured: 8, sub14: 8 } -> { measured: 8, sub14: 0 }; World/Faith { measured: 2, sub14: 2 } ->
+// { measured: 2, sub14: 0 }; World/History { measured: 18, sub14: 18 } -> { measured: 18, sub14: 0 }; World/NPCs { measured:
+// 294, sub14: 294 } -> { measured: 356, sub14: 0 }; World/Relationships { measured: 180, sub14: 178 } -> { measured: 180,
+// sub14: 0 }; World/Rumours & news { measured: 1, sub14: 1 } -> { measured: 11, sub14: 0 }; World/Traditions { measured: 7,
+// sub14: 7 } -> { measured: 8, sub14: 0 }; World/War { measured: 1, sub14: 1 } -> { measured: 1, sub14: 0 }.
 const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-TRAIN's final tip (2026-11-09, the allegiance train; BRIEF-MERGE-TRAIN §0.3, GREEN-BASE §4.4's form),
   // the same walk: World/NPCs 220 -> 284, bisected on the desktop walk at the merge points' stages — 220 at the base, CAR1 +3
@@ -806,17 +825,17 @@ const DESKTOP_BASELINE = Object.freeze({
   // (8dff691f3: World/NPCs 23 -> 220, World/Relationships 61 -> 178, Summary/Plot Hooks 37 -> 88 with the car's one hook per face)
   // and the wave's lines (Systems/Power 22 -> 30, Services 109 -> 104, Resources 2 -> 1, Outlook 1 -> 2; World/Daily Life 1 -> 0,
   // WAVE-RULINGS #37). Per-view attribution to single lanes is PLAUSIBLE (not bisected per view). No desktop FS token moved.
-  "Summary/Overview":    { measured: 18, sub14: 17 },
+  "Summary/Overview":    { measured: 17, sub14: 0 },
   // T2-25 measured it at 1 under Systems/Causes; X-12 moves it here (BUILD-T1), same count.
-  "Summary/Foundations": { measured: 1, sub14: 1 },
+  "Summary/Foundations": { measured: 1, sub14: 0 },
   // 37 -> 38 (2026-10-31, the G2 + W2-LINKS composition at the integration merge): one conflict line more in
   // the fixture now that conflict parties are power factions (X-26a); no token moved. Relationships likewise 59 -> 60.
 // ── RE-MEASURED 2026-11-10 (STYLE-2-MERGE-4, point 24; SW-8 RENAME-POWERS C9-6 d12e20112, the power generators):
 // Plot Hooks 88 -> 89 on both arms. Red on SW-8's own tip b951ce7da and unkeyed there; bisected over the lane: green at
 // c85fd3f85, red at d12e20112 (the conflict hooks reworded). No token moved; sub12 0.
-  "Summary/Plot hooks":  { measured: 89, sub14: 89 },
-  "Systems/Services":    { measured: 107, sub14: 107 }, // 103 -> 107 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each
-  "Systems/Institutions": { measured: 72, sub14: 72 }, // T1-14, measured 2026-10-30 by this walk; 62 → 71 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine face rows each gain the "Connection:" label, a line of its own
+  "Summary/Plot hooks":  { measured: 88, sub14: 0 },
+  "Systems/Services":    { measured: 105, sub14: 0 }, // 103 -> 107 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each
+  "Systems/Institutions": { measured: 162, sub14: 0 }, // T1-14, measured 2026-10-30 by this walk; 62 → 71 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine face rows each gain the "Connection:" label, a line of its own
   // 47 -> 40 (2026-10-30, UX consolidation U1, RULINGS-T2 T2-1..T2-8): no desktop token moved; the page lost
   // its duplicates (Economy/Food tiles, the Supply Chains rows, the Resource Exploitation chips, the plot hooks).
   // 46 -> 45 (2026-11-14, R2-CODE-B-7, the merge 0aa0cce00 of the line 976db5b19 into the lane), the two sides' moves composed
@@ -831,26 +850,26 @@ const DESKTOP_BASELINE = Object.freeze({
   // draws S-B2's debt line DS-ECO-1 C3 v5, "{settlement} earns a middling living, and what is left at the year's end goes to pay what
   // it owes." (probed: the line 45e4e1f93 prints no header sentence, the join prints C3 v5). One line more; sub14 and sub12 hold in
   // the mobile row and no floor is broken. No token moved.
-  "Systems/Economics":   { measured: 44, sub14: 44 },
+  "Systems/Economics":   { measured: 43, sub14: 0 },
   // 28 -> 22 (2026-10-30, UX consolidation U5, T2-17..T2-19): Current Tensions, Active Conflicts and the
   // duplicate governing rows left the page; no token moved.
-  "Systems/Power":       { measured: 33, sub14: 32 }, // 30 -> 29 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the vignette line and the DS-POW-1/2 readings became one paragraph
+  "Systems/Power":       { measured: 47, sub14: 0 }, // 30 -> 29 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the vignette line and the DS-POW-1/2 readings became one paragraph
   // 28 -> 27 (2026-10-30, UX consolidation U6, T2-20..T2-23): the duplicate order headline, the first-survey
   // beside line, the Economic Backing row and the empty-state line left the page; no token moved.
   // 27 -> 26 (2026-10-30, cure lane T11 U3, VERIFIER F11 / X-2): the fixture town's one order & crime plot
   // hook left the Defense page for the Plot Hooks tab; no token moved (bisected: 317307cc green, 987602c0 moves it).
   // 25 -> 26 (2026-11-04, REGISTERS-4 door 7, measured at the composed tip): DEFENSE-3's X-52 food endurance line
   // (8e9de64b9, the siege reading of the stores) adds one prose line on WIRING-2's re-measure; no token moved.
-  "Systems/Defense":     { measured: 35, sub14: 35 },
+  "Systems/Defense":     { measured: 33, sub14: 0 },
   // 5 -> 4 (2026-10-30, UX consolidation U2, T2-10): the "Depleted. Consumed locally, export potential
   // reduced" label shortened to "Depleted" and fell under the walk's measuring length; no token moved.
-  "Systems/Resources":   { measured: 1, sub14: 1 },
+  "Systems/Resources":   { measured: 1, sub14: 0 },
   // 4 -> 5 (2026-09-19, browser pass 3 car 4): the receipt strip's culture line now reads the
   // identity's LABEL ("South-Asian-inspired") instead of a key, so it crosses the walk's
   // forty-five characters and is measured — and it is prose, so it takes the prose floor.
   // 5 -> 2 (2026-10-30, UX consolidation U3, T2-11..T2-14): the coaching caption and the generation receipt
   // (moved to Versions) left the page; no token moved.
-  "Systems/Outlook":     { measured: 2, sub14: 2 },
+  "Systems/Outlook":     { measured: 1, sub14: 0 },
   // 1 -> 2 (2026-10-30, UX consolidation): the posture sentence became a word (T2-26) and the dependence
   // block arrived from Outlook (T2-15): its DS-DEF-9 line (prose) and its stamped title (chrome).
   // 0 -> 4 (2026-11-03, lane MAGIC, chair ruling 2): the dependence block reads the one reliance reading
@@ -858,21 +877,21 @@ const DESKTOP_BASELINE = Object.freeze({
   // (chrome), its static explanation and its chain notes (prose). No token moved.
   // 4 -> 5 (2026-11-12, W2-A-LEAVES, census row 3): the reliance line names its source (" · supplied by …"), so it
   // crosses the walk's forty-five characters and is measured; its 700 weight judges it chrome. No token moved.
-  "Systems/Magic":       { measured: 4, sub14: 4 },
+  "Systems/Magic":       { measured: 2, sub14: 0 },
   // 282 -> 280 (2026-11-13, R2-CODE-B item 1, composed at the merge 0aa0cce00): two NPC card lines name their house by the
   // seam's house label ("Merchant guilds", not "Merchant guilds (15-40)"), and the shorter line falls under the walk's MIN_CHARS. No token moved.
   // CULTURE-TRUE 127 (U5, the thirteenth chair's 127-2, row B3): the cathedral's label "Cathedral" -> "Great temple" (the NPC card's
   // "… · member of …" line of this city's bishop) measures one more line on the NPC tab; proved by the label alone: with
   // "Cathedral" restored the file passes, with "Great temple" it reads +1. No token moved.
-  "World/NPCs":          { measured: 294, sub14: 294 },
+  "World/NPCs":          { measured: 356, sub14: 0 },
   // 60 -> 61 / 58 -> 59 and mobile 58 -> 59 (2026-10-31, G3 at the merge, GS-1): the eight-variant tie lines wrap one
   // line longer in the fixture; no token moved.
   // 176 -> 180 / 174 -> 178 and mobile chrome 36 -> 40 (2026-11-30, CULTURE-TRUE 127, 127-16): this city's dean and bishop are
   // born in the mint forms (U3 (ii)), so eight tie rows name "the senior priest" and "the chief priestess" where they named "the
   // dean" and "the bishop", and the longer words wrap four more lines. Proved against the line 08bbea4e7's own birth of this
   // seed: the same 69 cards, the same 69 ties, the same government; the eight rows differ in those role words only.
-  "World/Relationships": { measured: 180, sub14: 178 },
-  "World/Faith":         { measured: 2, sub14: 2 },
+  "World/Relationships": { measured: 180, sub14: 0 },
+  "World/Faith":         { measured: 2, sub14: 0 },
   // RE-MEASURED 2026-11-22 (DAILY-PAGE-1, the owner's order: the button goes, the engine's lines print): World/Daily Life
   // measured/sub14 1 -> 4, the three engine lines (dawn work, gathering places, child warnings) at the narrative's FS 13.5.
   // RE-MEASURED 2026-11-22 (DAILY-4 unit P, the chair's E110: the page prints all eight public slots): measured/sub14
@@ -881,14 +900,18 @@ const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, the chair's ruling R24o (1)): measured/sub14 9 -> 8. The cause is R24h (A2's
   // fca95c197, "no food grievance where the page prints the place fed"; green at its parent, red at it, by run): one line, a
   // false food grievance on this fed city (the commoner-resentments slot), is no longer printed. No token moved; no other view moved.
-  "World/Daily life":    { measured: 8, sub14: 8 },
-  "World/Rumours & news": { measured: 1, sub14: 1 }, // X-7a launch teaser (BUILD-T1 registers it always)
-  "World/War":           { measured: 1, sub14: 1 }, // X-7a launch teaser, same
+  "World/Daily life":    { measured: 8, sub14: 0 },
+  "World/Rumours & news": { measured: 11, sub14: 0 }, // X-7a launch teaser (BUILD-T1 registers it always)
+  "World/War":           { measured: 1, sub14: 0 }, // X-7a launch teaser, same
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions measured/sub14 5 -> 7. CAUSE: the founding traditions key on the
   // town's id (genesis.js, a 0.10.0 birth): this fixed seed's town founds another set, with two more rites; nothing else moved.
-  "World/Traditions":    { measured: 7, sub14: 7 },
-  "World/History":       { measured: 18, sub14: 18 },
-  "Notes/Chronicle":     { measured: 0, sub14: 0 }, // 1 -> 0: the empty-state pitch cut (BUILD-T3 U4)
+  "World/Traditions":    { measured: 8, sub14: 0 },
+  "World/History":       { measured: 18, sub14: 0 },
+  "Notes/Chronicle":     { measured: 1, sub14: 0 }, // 1 -> 0: the empty-state pitch cut (BUILD-T3 U4)
+  "Summary/Crisis": { measured: 12, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/DM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/AI notes": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 /**
