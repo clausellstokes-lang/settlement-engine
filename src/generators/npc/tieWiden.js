@@ -11,7 +11,7 @@
  * `b` (absent: written as drawn). A kind whose type word gives each end a part every reader knows (a debt: `from`
  * owes) holds only in that direction, so no reader of the type is told the wrong end.
  */
-import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
+import { STRESS_ECONOMIC_EFFECTS, pairSharesTrade } from '../../data/npcData.js';
 import { TIE_WIDENS } from '../../data/people/widenedTieLines.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js';
@@ -37,6 +37,10 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   elder_counsel: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(ageOf(a) - ageOf(b)) >= 20,
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => ageOf(a) > ageOf(b),
+  }),
+  // K3: they share a trade (the store's own rule, `npcData.js :: pairSharesTrade`); written as drawn
+  shared_calling: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => pairSharesTrade(a, b),
   }),
 });
 

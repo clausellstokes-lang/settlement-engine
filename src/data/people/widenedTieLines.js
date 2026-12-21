@@ -66,6 +66,31 @@ export const WIDENED_TIE_LINES = Object.freeze({
       (r, s) => `${r.name} gave ${s.name}'s rival the same advice, word for word. ${s.name} has found out.`,
     ]),
   }),
+  // K3 (as drawn)
+  shared_calling: Object.freeze({
+    label: 'Shared Calling',
+    type: 'ally',
+    desc: Object.freeze([
+      (r, s) => `${r.name} and ${s.name} do the same work and have never undercut each other. Each sends the other what they cannot take on themselves.`,
+      (r, s) => `${r.name} and ${s.name} learned long ago that there is enough work here for both of them, and each speaks well of the other to anyone who asks.`,
+      (r, s) => `${r.name} covers for ${s.name} when ${s.name} is ill, and ${s.name} does the same for ${r.name}. Neither keeps a count.`,
+      (r, s) => `${r.name} and ${s.name} talk over the day's work most evenings. Each is the only one who understands what the other is complaining about.`,
+      (r, s) => `${r.name} and ${s.name} agree on how the work ought to be done, which few others in it do, and they back each other when the question comes up.`,
+      (r, s) => `When ${r.name} is asked for something outside ${r.name}'s skill, ${r.name} names ${s.name}. ${s.name} returns the courtesy.`,
+      (r, s) => `${r.name} and ${s.name} share what they hear about the work: who pays late, who cuts corners, who is not to be trusted.`,
+      (r, s) => `${r.name} and ${s.name} are in the same line of work and on the same side of most arguments in it. People who want one of them usually get both.`,
+    ]),
+    tension: Object.freeze([
+      (r, s) => `${r.name} has sent ${s.name} nothing for a month, and ${s.name} has started to count.`,
+      (r, s) => `There is less work this season than there was, and each of them has noticed the other noticing.`,
+      (r, s) => `${s.name} has been away twice this month, and ${r.name} has begun, against habit, to keep a count.`,
+      (r, s) => `${r.name} has been offered a place above ${s.name} in the same work, and has not yet told ${s.name}.`,
+      (r, s) => `${s.name} has taken a shortcut that ${r.name} has always spoken against. ${r.name} has seen the result and said nothing yet.`,
+      (r, s) => `Someone ${r.name} sent to ${s.name} has come back with a complaint, and ${r.name} does not know which of them to believe.`,
+      (r, s) => `${s.name} kept one piece of news back last week and did well by it. ${r.name} has worked out why the news came late.`,
+      (r, s) => `A newcomer to the work has asked ${r.name} to stand against ${s.name} on a small matter. ${r.name} has not refused.`,
+    ]),
+  }),
 });
 
 /**
@@ -76,5 +101,6 @@ export const WIDENED_TIE_LINES = Object.freeze({
 export const TIE_WIDENS = Object.freeze({
   mentor_legacy: Object.freeze(['patron_favour', 'elder_counsel']),
   old_debt: Object.freeze(['patron_favour']),
-  genuine_respect: Object.freeze(['elder_counsel']),
+  wary_alliance: Object.freeze(['shared_calling']),
+  genuine_respect: Object.freeze(['elder_counsel', 'shared_calling']),
 });
