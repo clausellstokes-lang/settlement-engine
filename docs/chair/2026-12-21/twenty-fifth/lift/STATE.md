@@ -4,6 +4,55 @@ Seat: LIFT 1, twenty-fifth chair. Base: lane/fifth-join-2026-12-13 at 9dfdb81e17
 Order: entry N-145, the lift (a maker may show players one rumour at a time). A HELD lane: joins only after the chair
 and a second reader.
 
+## LIFT 3 (seated 2026-12-21 22:08 UTC; base d56bbb23e2 checked; SEAT-LIFT-3.txt)
+Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last write reads the row again and takes out no hide).
+### H1 BUILT (HELD for READER 3)
+- 6c997cf924 THE CURE. src/store/shareVeilFirst.js NEW (lazy): closeShareFirst (read the row, write the closed set, await; a refused
+  read or write refuses the change), writeCarried (the last write). src/domain/display/veilClosedFirst.js NEW, pure: closedSetOf,
+  withRowHides; tests/domain/display/veilClosedFirst.test.js NEW (6). settlementRenameHelpers.js :: renameFactionImpl works the
+  rename on a copy and closes first; settlementSliceHelpers.js :: foldRegeneratedRoster closes first, answers { refused: true }.
+- 45db3e075d RE-AIMED alone: tests/ui/overridesWritersKeepRowHides.test.jsx "the rename's carry: a refused read writes nothing to the
+  row" (old: the record is sent and the row is not written; new: neither is). Cause: the chair's order H1.
+- 428f125e18 THE CASES: tests/security/hideGoesFirst.pglite.test.jsx ADDED (10), nine more in the UI file (19 in all).
+- FAILURE LINES, existing words: the rename, the queue's "Nothing was applied. The changes remain here for review."; the
+  regeneration, refusals.rerollFailed ("Reroll failed"), taken back by a later re-roll that lands, as the service's is.
+- RED ON THE BASE: the security file 6 of 10 (both roads: read refused, first write refused, last write refused then a press); the
+  two controls and the two cases of the amendment are green there. The UI file 8 of 19 at its first cut.
+- PLANTS, each in a scratch copy, each red by name, none in this tree: a refusal ignored (4, and 3 in the UI file); the closed set
+  without the new name (the rename's last write refused); the closed set keeping the row's showings (the regeneration's); the old
+  name's hide taken out, and the last write not reading the row (the amendment's two); no cloud not asked; the plain road made to
+  wait; the second rename not waiting; the town moved meanwhile, one on each road.
+- THE PLAIN ROAD: no share overrides, or no cloud: no read and no wait (the roster lands in the same turn), proved by case.
+### RED ON THE BASE, BEFORE ANY CHANGE (by name, 22:15 to 22:40 UTC)
+- tests/security/editKitCarryFold.test.js 1 of 3: red since L1f (its saves.js fixture has no cloud and no row read; L1f read
+  all the same). GREEN AFTER H1, the file untouched.
+- tests/build/engineServiceStoreParity.test.js 4 red; tests/lint/densityCreateBoundary.walker.test.js 1 red (townEditSession.js);
+  tests/lint/negativeAssertionAnchor.walker.test.js 2 red (none names this unit's files). Red here and on the base alike; the
+  parity file is the same 4 red after H1.
+- Green after H1: the 27 other files naming the two roads that were run (store, lib, lint, security, ui).
+### OTHER ROADS, LOOKED AT ONCE (a name or key a share's hide is keyed on)
+- A POWER RENAMED IN THE LIBRARY'S "Edit names" (SettlementsPanel.jsx :: applyRename): THE SAME SHAPE, AND NO CARRY AT ALL: the
+  record goes with the new name, the hide stays on the old. SHORTEST ORDER: before setSaves, for a power on a save with share
+  overrides, closeShareFirst with carryVeilAcrossRename, refuse on a refusal; writeCarried after persistBatch. NOT BUILT.
+- A SNAPSHOT RESTORED (settlementVersionHistoryActions.js :: revertToSnapshotAction): the same shape in part: a hide made BEFORE the
+  rename keeps the old name's address and still hides; a hide made AFTER it stands under the new name alone, so the old name comes
+  back uncovered. SHORTEST ORDER: the same close first, with the restored record as the after. NOT BUILT.
+- A person renamed: no; people are keyed by id (36 born towns, 1,254 people, none without one; no key moved). A person with no
+  id, in an old save, would be keyed by name: not measured.
+- A town renamed: no key moved in the same 36 towns. A house or a place renamed: no road renames one.
+- The renaming page's Save (TownPowersPage.jsx) on this tip: the hides go first, its own way. The rename lane has since moved it to
+  record first: that lane's matter and its reader's; not touched.
+- An import: it makes new rows, never writes over a saved town. No.
+### LIMITS AND FOR STRIKING
+- A town with share overrides that was never shared is closed first too (its first share would serve the words); a town never
+  shared that holds none is untouched.
+- A cloud read that sees NO row refuses the change (the save holds overrides, so its row is there and the session cannot see it).
+- The town moved while the row was written (another town opened, an edit, a canonization): the change is refused, nothing laid.
+- The last write also writes the showings the change carries (a kept person's, moved with them), as today; the closed set held them
+  back. A second change of the same save waits for the first's last write.
+- The condition is the store's copy: a hide set on another device, on a save whose copy here holds no overrides, is not carried.
+- The read then the write is still not one step (L1e's limit).
+
 ## LIFT 2 (seated 2026-12-21 about 17:20 UTC; base cc81b73e23a0f8dbb05d18de03455353cf26b968 checked; SEAT-LIFT-2.txt)
 Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 ### RED ON THE BASE cc81b73e, BEFORE ANY CHANGE (U's files, run by name 17:27 UTC)
@@ -338,14 +387,11 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
   mark alone, new the line then the mark); tests/components/dossierDepthTabs.test.jsx (the same, on a reader's two faces).
   Cause: the owner's order of 2026-12-21.
 
-## RESUME PLAN (LIFT 2, current at each push)
-1. Read SEAT-LIFT-2.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 2 section at the head of this file.
-2. LIFT 2's WHOLE LIST IS DONE AND PUSHED: R1, U, S, R5, E2 (the seat's order); READER 2's and READER 3's cures (S's fault, R5's
-   fault, (a), (b), L1d, L1e, L1e2, L1f); the owner's O1, O2, O3; every picture. Shas in the sections above.
-3. HELD for a reader, by sha in the sections above: READER 2 (G-T1 and its O2 re-aim, S's fault cure, R1's cure and (b), R5's
-   cure and its fail-closed cure, O3's arm); READER 3 (L1d, L1e, L1e2, L1f).
-4. OPEN, NEXT SEAT FIRST: FINDING (2) above, the order exists; build its proposed cure, red first, HELD READER 3. Also the
-   read-then-write limit (not atomic).
-5. Not run here: the first-paint byte ratchet (saves.js grew), the whole suite, the whole security run.
-6. Base reds: the LIFT 2 section's list and LIFT 1's RED AND WHY; none new from this lane by the runs named above.
-7. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
+## RESUME PLAN (LIFT 3, current at each push)
+1. Read SEAT-LIFT-3.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 3 and LIFT 2 sections at the head of this file.
+2. LIFT 2's list and LIFT 3's H1 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
+3. HELD for READER 3: H1 (6c997cf924, 428f125e18), and L1d, L1e, L1e2, L1f. HELD for READER 2: as the LIFT 2 section lists.
+4. OPEN, NAMED TO THE CHAIR, NOT ORDERED: the library's "Edit names" of a power, and a snapshot restored (OTHER ROADS above, each
+   with its shortest order; both would call src/store/shareVeilFirst.js).
+5. Not run here: the first-paint byte ratchet, the whole suite, the whole security run.
+6. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
