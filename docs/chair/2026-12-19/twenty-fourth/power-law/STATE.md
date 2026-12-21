@@ -1,5 +1,88 @@
 # POWER LAW: STATE (POWER LAW 1, then POWER LAW 2, POWER LAW 3, then POWER LAW 4)
 
+## POWER LAW 5 (seated by THE POWERS CHAIR, session_01FbPLbew7y7M3yVdaSrBPq1, on 2026-12-21 at `cda8c9163`): THE BASE POWERS GET SIMPLER NAMES
+
+Rulebook: the seating message and `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md`. Messages to the powers chair alone.
+
+THE MEASURE (sent 2026-12-21; corpus 1,296 births: 600 natural, 696 with a chosen crisis):
+- two old names folding into one new name in one town at a birth: 0 of 1,296 (the military twins exclude each other; the noble name is one a size)
+- a new name meeting a name already on the roster: 0
+- a base power in the governing seat at a birth: 0
+- writers at a birth: `rulingStructure.js` 6, `factionLabelSiblings.js` 3 (the declared label and its twin)
+- the stamp (`inferFactionCategory`): "Religion" and "Nobility" stamped 'other' before the cure (1,406 powers of the corpus); the other six keep
+- readers that lost a new name: generators 18 files, about 60 sites; domain 7 files
+- income lines: none is named from a power; every income line's words are fixed, untouched
+- `supabase/`: no sql in this checkout names an old name; four built bundles name them, not rebuilt, not written
+- tests naming an old name: 237 files (3 under `tests/security`, not written)
+
+BUILT, by sha:
+- `9727a6a7f` the one home `src/data/basePowerNames.js` (the closed list; `bornNameOf`, the readers' door); the stamp knows each new name by exact name; the readers taught (below); the saved-town case
+- readers taught (each reads a new name as its old name): `factionCategories.js`, `factionStanding.js`, `stressFactions.js`, `governanceNarrative.js`, `rulerKin.js`, `conflicts.js`, `mintTitles.js`, `factionDynamics.js`, `npcGenerator.js`, `historyGenerator.js`, `historyTemplate.js`, `historyEventStrands.js`, `narrativeGenerator.js`, `applyDensityLaw.js`, `factionArchetypes.js`, `facts/guild.js`, `facts/powerKind.js`, `people/stressPowerFaces.js`, `settlementQuickGuide.js`
+- cases: `tests/data/basePowerNames.test.js`; `tests/domain/basePowerNamesSavedTown.test.js` (four towns stored with the old names, `tests/fixtures/base-power-names/`, their readings taken on the code before: green on the base and on the build; the same towns with the new names written read the same kinds, legitimacy and income lines: red on the base, green on the build)
+
+HELD, NOT ON THE LANE'S CODE (for the chair's word on the sentence forms): the births write the new names. Kept as `POWER-LAW-5-BIRTHS-HELD.patch` beside this file: `rulingStructure.js` (eight literals, and "Military" in place of the declared label) and `tests/generators/basePowerNamesAtBirth.test.js` (red on the base, green with the patch). Apply by `git apply --unidiff-zero docs/chair/2026-12-19/twenty-fourth/power-law/POWER-LAW-5-BIRTHS-HELD.patch`.
+
+FOUND, AND SENT TO THE CHAIR:
+- THE SAME SEED DEALS DIFFERENT PEOPLE under the new names: a person's id and many draws are keyed on the power's name (the bought hall's precedent: a name used as a key may re-deal). The powers' shares, kinds, legitimacy, income lines and houses do not move (246 same-seed pairs, base beside build); the people, their ties and the quarrels drawn by name do. A trial that keyed the ids as the old name was keyed did not hold the deal (other draws are keyed on the name too): taken out, not built.
+- the sentence forms move with the names: "the Religion tells" (singular), "the Nobility", "the Merchants", "the Artisans", "the Mages", "the Gentry", "the Manor"; "the Guard" becomes "the Military" (the prose form was keyed on "Military/Guard")
+- the seat's mint title of "Military" falls to "the head of Military" (the table keys "Military/Guard" alone): a ruling asked
+
+THE GUARD SPLIT: `data/factionLabelSiblings.js` is untouched (the declared label, its twin, the close's rename), for a town born before. A birth writes "Military", which presumes no guard, so the close finds no declared label to resolve.
+
+THE GOLDEN MASTER: recorded again on no lane. Rows that move: every row whose town holds a base power (all but a thorp that holds none); the people of those rows move with them.
+
+TESTS RE-AIMED (file, old, new, cause): none yet.
+
+RED AND WHY: at the tip, by name, nothing of this order (the three cases of BUILT green; the lane's code writes no new name yet).
+
+RED WITH THE HELD PATCH APPLIED (the 229 test files outside `tests/security` that name an old name, run by name: 147 green, 82 red, 194 cases). To be read one by one: a birth pinned by name is re-aimed to the new name; a seeded person or figure moved by the re-deal is a figure in a commit of its own; a reader not yet taught is taught through `bornNameOf`. The base's reds are among them (`voicePlan`, `generatorGoldenMaster`, `powerEconomyFreshness`, `restoredSubsections`, `editCorpusRatchet`, `npcConstraintPools`, `handlerNotCrossed`). Under `tests/`:
+components/bar2ServicesRows.test.jsx components/handlerNotCrossed.test.jsx 
+components/npcCardAllegianceHandler.test.jsx components/tailCrisisK26.test.jsx 
+components/tailDisplayCivicBatch2.test.jsx data/catalogGuildTag.test.js data/factionLabelSiblings.test.js 
+data/foundingWorldBones.test.js domain/bar6PowersCards.test.js domain/crisisHooks.test.js domain/crisisPage.test.js 
+domain/people/patronageStyledTitle.test.js domain/powerProseNameInSentences.test.js 
+domain/powerRenameBornTokens.test.js domain/powerRenameWritesOnce.test.js domain/religionLegitimacyFactionKey.test.js 
+domain/roleHandOver127.test.js domain/seat/seatChainHolder.test.js domain/seat/seatLawSavedTown.test.js 
+domain/seat/seatTable.test.js domain/tailCrisisBatch3.test.js domain/tailCrisisBatch4.test.js 
+domain/tailCrisisBatch7.test.js domain/tailCrisisBatch8.test.js domain/tailDisplayCivic3V1.test.js 
+domain/tonightOwnGoal.test.js domain/townEdit/houseCrisisPeople.test.js domain/voices/voicePlan.test.js 
+domain/voices/voicesRulesHeld.test.js foundry/journalPrintsTheTabsLeaf.test.js 
+generators/arcaneAdvisoryNotOnHolder.test.js generators/bar3People2Rows.test.js generators/bar3PowersLines.test.js 
+generators/bar8People.test.js generators/blocLineSharedPower.test.js generators/census5cMilitiaReword.test.js 
+generators/claimsReadInHallForm.test.js generators/conflictRelationsTwin.test.js 
+generators/conflictRulingIssue.test.js generators/factionDescSiblings.test.js generators/factionLabelClose.test.js 
+generators/faultsWatch.test.js generators/generationForkCensus.test.js generators/hookThemeDraws.test.js 
+generators/nobleLineNamesTheSeat.test.js generators/people/castPowers.test.js 
+generators/people/mintedFaceUnderworld.test.js generators/people/nobleFaces.test.js 
+generators/people/npcConstraintPools.test.js generators/people/powerTextFinalRoster.test.js 
+generators/people/seatKeeperContender.test.js generators/placeNotTierGuilds.test.js 
+generators/power/bar2PeoplePowers.test.js generators/power/claimRungReadsRoster.test.js 
+generators/power/claimRungsCommanding.test.js generators/power/seatNamedAsItSits.test.js 
+generators/power/sovereignNoCrown.test.js generators/power/standingAgainstFigure.test.js 
+generators/power/tailPowers3Labels.test.js generators/powerDescClaimLabel.test.js 
+generators/powerEconomyFreshness.test.js generators/powersReadTheRosterP31.test.js 
+generators/powerVerbAgreement.test.js generators/relationLinesSayTheRecord.test.js 
+generators/riverPortPowerNarrative.test.js generators/seat/seatHolderLines.test.js 
+generators/seat/standingSaysSeated.test.js generators/standingReadsTheRivalItRead.test.js 
+lib/instantWorld/mundaneRealmAcceptance.test.js lint/namesInSentences.walker.test.js 
+lint/newsHeadlineContract.walker.test.js lint/proseNumerics.test.js pdf/restoredSubsections.test.js 
+pdf/tailExportsPdfBatch1.test.jsx property/editCorpusRatchet.test.js property/generatorGoldenMaster.test.js 
+store/locksEngine.test.js store/powerRenameAiCopySecondTarget.test.js store/powerRenameGuardCarried.test.jsx 
+store/powerRenameGuardKeys.test.jsx store/powerRenameNeighbourCopy.test.js 
+ui/institutionLinkTabs.integration.test.jsx
+
+NOT RUN: the three files under `tests/security` that name an old name (the whole security run is the first chair's); the tests that name no old name but read a seeded birth (they may move by the re-deal).
+
+FOR STRIKING: none.
+
+CHOICES NOT BUILT: keying a birth's draws on the old name so the same seed deals the same people (tried for the ids, not enough alone).
+
+THE LEGACY ANNOTATIONS AFTER THE JOIN (not run now):
+- the re-run of 4g stands as written (145 towns, signed), on the moved record after the lane has joined
+- a town born with the new names needs no annotation of its names: nothing stored is rewritten
+- the annotation reader must read a power by `bornNameOf(name)` wherever it matches a base name, so a town born after the join is annotated as a town born before
+- the count of towns to annotate is taken again after the join (the births of the combined copy hold the new names)
+
 Seat: POWER LAW 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane
 `lane/power-law-2026-12-20`, made at `1fd415e073a80ff941e3089d3186f7af121e3dc7` (the town editor's tip). Start file:
 `docs/chair/2026-12-19/twenty-fourth/prompts/START-POWER-LAW-1.txt` on the chair's record at
@@ -548,6 +631,19 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
   corpus. The Power tab pictures at 1440 by 900 are NOT made.
 
 ## RESUME PLAN
+
+POWER LAW 5 (seated by THE POWERS CHAIR, session_01FbPLbew7y7M3yVdaSrBPq1, on 2026-12-21 at `cda8c9163`) closed at its line. A successor starts here alone; the earlier plan stands below it for what is not of the names.
+
+1. READ the POWER LAW 5 section at the head, the seating message of POWER LAW 5 (ask the chair for it) and the common page of the twenty-fifth chair. `npm ci`.
+2. AT THE TIP, green by name: `tests/data/basePowerNames.test.js`, `tests/domain/basePowerNamesSavedTown.test.js`. The lane's code writes no new name yet.
+3. ASK THE CHAIR for its word on: the sentence forms ("the Religion tells", "the Military" where "the Guard" stood); the seat title of "Military"; the re-deal of the people (accept, or key the draws as the old name was).
+4. ON ITS WORD, apply `POWER-LAW-5-BIRTHS-HELD.patch` (beside this file; `git apply --unidiff-zero`), run `tests/generators/basePowerNamesAtBirth.test.js` by name, commit the two files, delete the patch.
+5. THEN the 82 red files listed at the head, one by one, by name: re-aim a pinned name; a moved figure or stored list in a commit of its own; teach a missed reader through `bornNameOf`. List each in TESTS RE-AIMED (file, old, new, cause).
+6. NOT TO BE WRITTEN: `tests/security/`, `supabase/`, the income lines' words, `data/factionLabelSiblings.js`, "Thieves' Guild". The golden master is recorded on no lane.
+7. To measure a same-seed pair, base beside build: a second checkout of the base (`git worktree add --detach <dir outside the tree> cda8c9163`) and one script that makes each seed on both.
+
+THE EARLIER PLAN (POWER LAW 4):
+
 
 POWER LAW 4 (seated by the twenty-fifth chair, session_01FbPLbfh7dQQL1Kuspv9seL, on 2026-12-21 at `b30142d49`) holds the
 lane. Its whole rulebook: its seating message and `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record
