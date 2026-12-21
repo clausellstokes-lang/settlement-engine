@@ -7,6 +7,9 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 .lk-power-page .lk-power-caption { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-secondary); margin: 0.2rem 0 0.5rem; }
+/* At a phone's width the caption is prose and takes the prose floor (14px): the reading size, --lk-t4. From 640px the
+   fifth size is 14px already, so the desk and the tablet do not move. */
+@media (max-width: 639.98px) { .lk-power-page .lk-power-caption { font-size: var(--lk-t4); } }
 .lk-power-page .lk-power-desk { font-size: var(--lk-t4); line-height: 1.6; font-style: italic; color: var(--_ink-body); margin: 0.3rem 0 0.6rem; }
 .lk-power-page .lk-power-account { font-size: var(--lk-t3); line-height: 1.65; color: var(--_ink-body); margin: 0.5rem 0 0.8rem; }
 .lk-power-page .lk-i { font-style: italic; }
