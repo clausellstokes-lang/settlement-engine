@@ -9,18 +9,18 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - (C) a forced service's words: BUILT.
 - (D) Basic shows no archetype while the priorities are random: BUILT.
 - (E) the campaign chosen on the Forge page: BUILT.
-- (F), the chair's message of 22:54 UTC on 2026-12-21; each its own commit with one plant, each told to the chair in one line when pushed:
-  - (F1) `src/components/FeedbackWidget.jsx`, signed out: no form; the mail address the page has, and "Sign in to send a message
-    here." with the sign-in link. The server's rule is not touched. HELD.
-  - (F2) `src/components/editKit/EditingPage.jsx` 263: the placeholder prints an escape letter for letter; print the sign; look for
-    other quoted JSX attributes with the fault.
-  - (F3) the Library's search (`src/components/library/LibraryToolbar.jsx` 113 to 127) also reads the size's printed name.
-  - (F4) a frozen campaign's date (`src/components/settlements/CampaignFolder.jsx` near 206) in the site's own form (21 Mar 2027).
-  - (F5) the custom form's trade panel (`src/components/TradeDynamicsPanel.jsx` 241 to 259): one list, "Exports".
-  - (F6) the same panel offers only the exports the chosen theme allows; if the generator already refuses it, only the list moves.
-  - (F7) "Place in region", while the deity's door is closed: only "Choose the campaign this settlement joins."
-  - (F8) a campaign's folder: while doorClosed(DOOR.REALM), `src/components/region/RegionalGraphSummary.jsx` and "Import notes" are
-    not drawn (nothing deleted); on a phone the empty folder's line loses "Add one from a settlement's Actions."
+- (F), the chair's message of 22:54 UTC on 2026-12-21, all BUILT, a case in each, red without its cure:
+  - (F1) signed out, `src/components/FeedbackWidget.jsx` draws no form: the site's support address (`src/copy/support.js`; the page
+    itself printed none) and "Sign in to send a message here." HELD. Picture `F1.jpg`.
+  - (F2) `src/components/editKit/EditingPage.jsx`: the sign is printed; the case reads every component, no other holds the fault.
+  - (F3) the Library's search also reads the size's printed name.
+  - (F4) a frozen campaign's date in the site's own form.
+  - (F5) one list, "Exports". The fold's own title still reads "Exports and imports" (asked of the chair).
+  - (F6) the panel offers what the chosen theme allows. MEASURED: the generator did NOT refuse a force (9 towns of 12 under the
+    first theme carried it), so `src/generators/steps/resolveConfig.js` drops a force of a catalogue's good the theme refuses.
+  - (F7) while the deity's door is closed: "Choose the campaign this settlement joins."
+  - (F8) while the Realm's door is closed neither the links' panel nor "Import notes" is drawn; on a phone the empty folder's line
+    is its first sentence alone.
   - Not faults, left: a drawn heresy that misses its number; the eleven traditions of the random draw.
 
 ## (A)
@@ -78,8 +78,33 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - `tests/components/createFormFrame.test.jsx`: the hint under "Services" (C), and the outcome line of "Place in region" (E), old and
   new the chair's words.
 
+- `tests/components/sectionSearch.test.jsx`: Trade's two lists are one (F5).
+- `tests/components/createAdvancedCensus.expected.json` and its head: the "Imports" head and its 57 presses out (F5); one good fewer,
+  57 to 56 allowed (F6).
+- `tests/fixtures/sectionSearchBase.json`: town's exports 16 to 15; `tests/components/toggleGridBulkControls.test.jsx`: the same good (F6).
+- `tests/components/createFormFrame.test.jsx`: the help line of "Place in region" (F7).
+- `tests/components/launchControlsHidden.library.test.jsx`: its cases read the Realm's door open (F8).
+- `tests/components/feedbackWidget.test.jsx` (signed out: no form), `tests/ui/dialogExit.test.jsx` (read signed in) (F1).
+
+## RED ON THIS LANE ALONE, GREEN AT THE JOIN
+
+- `tests/security/migrationSequenceAll.pglite.test.js`, "the chain is numerically GAPLESS": 226 to 228 stand on other lanes.
+
+## TOLD TO THE CHAIR, NOT BUILT
+
+- The Guide (`src/components/HowToUse.jsx`): its sharing entry still says a settlement is canonized before it is shared (untrue once 229
+  is applied), and its "Import notes" entry tells of a control (F8) no longer draws.
+- "Import notes" also compared settlements of an earlier export with the campaign; while the door is closed that is not offered either.
+
+## AT THE JOIN
+
+- (F1) meets `lane/makers-2026-12-21` in `src/components/FeedbackWidget.jsx` and its test: that lane makes the panel a page. Keep its
+  frame, and this lane's signed-out branch before `sent ?`; no email field, no `email` state.
+
 ## RED ON THE BASE
 
+- `tests/components/createAdvancedCensus.test.jsx` (both), `tests/components/campaignFolderAdvanceInterval.test.jsx`,
+  `tests/ui/libraryLivingSurface.test.jsx` (one): the same four on the base.
 - `tests/lint/moduleScopeCwdRatchet.test.js` A4: `tests/build` holds 30, banked at 29; no file of this lane stands there.
 - `tests/lint/netCurrentExtractorAnchor.walker.test.js`: six files of other seats under `tests/security`; none of this lane's.
 - `tests/lint/testRatchet.test.js`, the owner-gated row's grant: red in this shallow checkout.

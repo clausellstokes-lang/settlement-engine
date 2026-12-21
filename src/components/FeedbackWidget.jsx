@@ -164,10 +164,11 @@ export default function FeedbackWidget({ visible = true }) {
 
       {!signedIn ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, fontFamily: sans, fontSize: FS['14'], color: INK, lineHeight: 1.5 }}>
-          <a href={supportMailto()}>{SUPPORT_EMAIL}</a>
+          <a href={supportMailto()} style={{ color: 'inherit', textDecoration: 'underline' }}>{SUPPORT_EMAIL}</a>
           <span>
             <a
               href={viewToPath('signin')}
+              style={{ color: 'inherit', textDecoration: 'underline' }}
               onClick={(e) => {
                 if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
