@@ -15,6 +15,8 @@
 
 - STEP (ii) 1 (CRIME 3), THE OPENING READ BEFORE ANY CRISIS MULTIPLIER: src/generators/safetyProfile.js (baseShadowPercent from criminalPreStress, clamped 0 to 100; the lifts unchanged, one table); tests/generators/criminalOpening.test.js (3 cases; 2 red on the base, green after). Re-aim in the commit after it (below).
 
+- STEP (ii) 2 (CRIME 3), THE TAKE NEVER ABOVE THE OPENING: HELD, A STOP UNDER tests/security, NOT PUSHED AS CODE. The cure and its test are crime/HELD-ii2-take.patch (git apply it): incomeShares.js :: criminalTakeOf (the opening times the pool of the live criminal houses, never above the opening; the reckoner holds the row at the take and drops it at none) and tests/generators/criminalTake.test.js (7 cases red on the base by 5, green after; plus 3 cases of step (ii) 3, red, its cure not written). With it RED: tests/security/ledgerLeakCriminalIncome.test.js (LL-12 r2-8279: the lawful shares served move, [31,19,14,13,9,8,6] to [31,20,14,14,9,6,6]; no hidden row served); tests/generators/incomeSharesCall.test.js (2: the criminal row keeps its share to the byte; the byte-equal powers case); tailDefecon5 R2 rows that pin row == capture (village-21, indebted-hamlet-2, city-19). Named to the chair 14:25 UTC with the question: may the security pin be re-aimed. Proposed smallest answer: re-aim the pin to the new figures; the row-equals-capture pins re-aimed to "row never above capture".
+
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
 - R2, THE MAKER'S CRIME DIAL KEEPS ITS FORCE (pri.criminal): where no working criminal house stands, crime's strength is S x the dial's reading through the new brakes, never below the floor of 2. S is ONE named constant: "none" 0, "as today" 0.55, the chair's setting "a little" 0.25.
@@ -96,7 +98,7 @@
 - A floor of crime in a town with no criminal house above 2.
 
 ## RESUME PLAN
-0. CRIME 3's order (seats/SEAT-CRIME-3.txt on the record branch): (a) the third measure, DONE; (b) step (ii) below, R3's one file of named constants FIRST, then (iii) to (vii).
+0. CRIME 3's order (seats/SEAT-CRIME-3.txt on the record branch): (a) the third measure, DONE; R3's file DONE; (ii) 1 DONE; (ii) 2 HELD (patch, above) awaiting the chair; (ii) 3 after it; then (iii) to (vii).
 1. Read the seating message (the chair's record), COMMON-TWENTY-FIFTH, AB-5 point 4, then MEASURE.md here.
 2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (two minutes), then `second <file>` (it re-writes only the section THE SECOND MEASURE and what follows it) or `second <file> third` (it re-writes only THE THIRD MEASURE). Do NOT run `report`: it re-writes the whole of MEASURE.md.
 3. DONE: the security measure of (e), above. Remade by: node docs/chair/2026-12-21/twenty-fifth/crime/served.mjs 40.
