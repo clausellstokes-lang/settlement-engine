@@ -4,18 +4,20 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 ## THE LIST
 
-- (A) any saved settlement can be listed: BUILT (migration 229, the re-aim of logMask). HELD, READER 4: `bc8789f46b`, `02e6658762`, `a0cf3447d1`.
-- (B) the Summary on its card: BUILT. HELD, READER 4: `b3663e93b9`, `4c8a0c2605`. Picture `B.jpg`.
+- (A) any saved settlement can be listed: BUILT (migration 229, the re-aim of logMask). READ by READER 4, STANDS: `bc8789f46b`, `02e6658762`, `a0cf3447d1`.
+- (B) the Summary on its card: BUILT. READ by READER 4, STANDS: `b3663e93b9`, `4c8a0c2605`. Picture `B.jpg`.
 - (C) a forced service's words: BUILT, `5180e81391`. Picture `C.jpg` (the form is not drawn at 390).
 - (D) Basic shows no archetype while the priorities are random: BUILT, `0eea8cd4de`. Picture `D.jpg` (not drawn at 390).
+  OVERRULED by the owner at 23:48 UTC: AT THE JOIN the side of `lane/form-2026-12-21` stands over `0eea8cd4de` and its re-aims
+  `4c170d7d30` and `40b9cb69fc`.
 - (E) the campaign chosen on the Forge page: BUILT, `ec16a38d2b`, `27bc088ac0`. Picture `E.jpg`, with (F7). Tried whole in a browser: forged, saved, joined, once.
 - (F), the chair's message of 22:54 UTC on 2026-12-21, all BUILT, a case in each, red without its cure:
   - (F1) signed out, `src/components/FeedbackWidget.jsx` draws no form: the site's support address (`src/copy/support.js`; the page
-    itself printed none) and "Sign in to send a message here." HELD, READER 4: `90a3586e70`, `7117edabaa`. Picture `F1.jpg`.
+    itself printed none) and "Sign in to send a message here." READ by READER 4, STANDS: `90a3586e70`, `7117edabaa`. Picture `F1.jpg`.
   - (F2) `src/components/editKit/EditingPage.jsx`: the sign is printed; the case reads every component, no other holds the fault.
   - (F3) the Library's search also reads the size's printed name.
   - (F4) a frozen campaign's date in the site's own form. Picture `F8.jpg`.
-  - (F5) one list, "Exports". Picture `F5.jpg`, with (F6). The fold's own title still reads "Exports and imports" (asked of the chair).
+  - (F5) one list, "Exports". Picture `F5.jpg`, with (F6). The fold's own title still reads "Exports and imports" (ruled, below).
   - (F6) the panel offers what the chosen theme allows. MEASURED: the generator did NOT refuse a force (9 towns of 12 under the
     first theme carried it), so `src/generators/steps/resolveConfig.js` drops a force of a catalogue's good the theme refuses.
   - (F7) while the deity's door is closed: "Choose the campaign this settlement joins."
@@ -23,6 +25,8 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
     is its first sentence alone.
   - Not faults, left: a drawn heresy that misses its number; the eleven traditions of the random draw.
 
+- (J) the Library's card, the chair's message of 23:55 UTC: what a link does to a settlement and the counts of changes stand behind the
+  Realm's door, as the links do; no comma before a campaign's name. BUILT. Picture `J.jpg`.
 - The chair's message of 23:29 UTC, three more, all BUILT and HELD:
   - (G) the paid buyer's return: `8b67f98d23`. MONEY.
   - (H) what one bought PDF opens: `4f76fe2366`. PLANS.
@@ -127,6 +131,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
   answered beside them (B).
 - `tests/components/createFormFrame.test.jsx` (Basic) and `tests/components/createBasicCensus.expected.json`: "Balanced" not pressed on
   arrival, pressed once chosen (D). `tests/components/lookPanelsCreateFoldMark.test.jsx`: Trade's list heads 2 to 1 (F5).
+- `tests/components/settlementCardRealmName.test.jsx`: the campaign's name with no comma before it (J).
 - `tests/lib/gallery.test.js`, two metadata cases: the first read is the covers' (I).
 - `tests/components/feedbackWidget.test.jsx` (signed out: no form), `tests/ui/dialogExit.test.jsx` (read signed in) (F1).
 
@@ -135,11 +140,11 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 - `tests/docs/docCounts.test.js`: `ARCHITECTURE.md` counts 225 migrations; no lane that adds one moves it, so the join sets it once.
 - `tests/security/migrationSequenceAll.pglite.test.js`, "the chain is numerically GAPLESS": 226 to 228 stand on other lanes.
 
-## TOLD TO THE CHAIR, NOT BUILT
+## RULED, NOT THIS LANE'S
 
-- The Guide (`src/components/HowToUse.jsx`): its sharing entry still says a settlement is canonized before it is shared (untrue once 229
-  is applied), and its "Import notes" entry tells of a control (F8) no longer draws.
-- "Import notes" also compared settlements of an earlier export with the campaign; while the door is closed that is not offered either.
+- The title of the fold in (F5) becomes "Exports" from the Forge page's sheet; the Guide's two entries (sharing, "Import notes") are
+  rewritten whole by another run (23:41 UTC). The limit READER 4 named on (A) is cured in 233 by FIX 4; if 229 is touched again, one
+  line of its head names 233.
 
 ## AT THE JOIN
 
@@ -172,6 +177,5 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RESUME PLAN
 
 1. Read the seat page, COMMON-TWENTY-FIFTH.md and this file.
-2. The whole list is built and pushed. What is left: the second reader's findings on (A), (B), (F1), (G), (H) and (I), and the chair's word on the fold's
-   title in (F5) and on the Guide's two entries.
+2. The whole list is built and pushed. What is left: the second reader's findings on (G), (H) and (I).
 3. At the join: AT THE JOIN above, and the one line under (B).
