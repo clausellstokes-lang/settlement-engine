@@ -32,7 +32,11 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
 - the chair's named change (3)(a), 5c81abe8e: capturedHiddenPowerIds, the join check read on the same captured town served
   with its capture card left open; the check unchanged; 8 of 8; a plant reds it. HELD for READER 1.
 - the chair's private measure (3)(b): done, sent by message 18:26 UTC.
-- (1) S8b, the chronicle cut, label 11: the particulars received about 18:15 UTC; S8b next.
+- (1) S8b, CURED, ddae9e6d0: a closed card of the saved town is found in the copy by its own id, else its stored key; with no
+  stored key match, every card of that kind on that read (fails closed); never by place. New case
+  tests/security/cardEyeWholeSave.pglite.test.jsx (four: control, shape A, shape B, stored key): both shapes red before on both
+  roads; plants: the old match on each road alone, the key branch; taken out. HELD for READER 1.
+- (1)(2) WHOLE. Next: C1, then M1, then the chronicle cut's forms, then label 11's one line (STOP).
 
 ## RED AND WHY (HIDING 3)
 - capturedHiddenPowerIds first case: was red at its join line; GREEN at 5c81abe8e (the chair's ruling).
@@ -51,9 +55,14 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
    check unchanged; a commit of its own; a plant. (3)(b) a private measure, by message only. (4) the particulars received:
    S8b (two shapes, a stable key, fail closed by kind, never by position; both roads; a plant per road); the chronicle cut by
    an exact list of forms, chain and twin; label 11: one line to the chair, then STOP.
+1c. THE CHAIR'S RULINGS ON THE MEASURE: C1, after S8b: on every road that serves the chronicle, a chronicle line that belongs to a
+   closed card's event is withheld, matched by the event's own id exactly (never by words); the players' link serves none and
+   stays so; red first per road, a plant per road; a kind of line with no id to match is a STOP for that kind. M1, after C1:
+   the map member road takes the same card cut the Gallery takes (S4, S8b, C1), red first, a plant; if it needs more than
+   calling that cut, STOP and name M1 here as a limit to cure before the map's sharing door opens. Import: left.
 2. DONE: (2)(a)-(d); (3) F1 with its grants rows; the import line; the capture join; the private measure.
-3. OPEN, each on the chair's particulars: (1) S8b (two shapes, listed and players' read, fail closed by kind; HELD; build to
-   READER 1's case); (3) the chronicle cut and its looser forms, chain and twin; label 11 LAST (one line to the chair first).
+3. OPEN: C1 (chronicle lines of a closed card's event, by the event's id, per road); M1 (the map member takes the Gallery's
+   cut); the chronicle cut by an exact list of forms, chain and twin; label 11 LAST (one line to the chair, then STOP).
 5. Then (4): related tests/security files by name, each alone, one worker; the reds by name here.
 6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
