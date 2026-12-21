@@ -43,6 +43,12 @@ FOR STRIKING (HOOKS 3)
 - THE LARGER STORES (515c80a0 to the tip): 525 rows, the same five families as base to tip. The 94 secret rows move with the hook drawn (not traced further).
 - The named hook moves no row (never stored).
 
+HOOKS 3 CLOSED (13:47 UTC, the chair's word "CLOSE NOW"; the list whole)
+- TIP: this commit (the last push of HOOKS 3); the work before it at f293f72c.
+- HELD FOR THE SECOND READER: 36d2d2a8 (the chair's named re-aim of tests/security/finalGatesHeld.test.jsx) and the named hook (a9dad891, HOOKS 2's).
+- THE 4 ROWS NAMED, left as they are: tailTiesBatch2 fronts r2r-city-32, r2r-city-4; theatre r2s-occupied-metropolis-0, -2 (their words left the source).
+- 4cafa588 STAYS (a second witness, the chair's word). No further unit.
+
 RESUME PLAN (HOOKS 3; this one governs; HOOKS 2's below is history)
 1. Read SEAT-HOOKS-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08, then this block.
 2. (a) e6b574b5 and 5f653f1c; (b) 36d2d2a8 (HELD: a second reader); (c) the 4 rows left as ruled. 5f653f1c and 4cafa588 stand (the chair, 13:37 UTC, who also took the plant's correction). Nothing open.
