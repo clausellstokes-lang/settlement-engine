@@ -66,9 +66,56 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
 - P2 and P6 ruled as the smallest answers (left; kept), written into ONE-PASS.md. HELD: P3 `389fe18c6`, for the second
   reader. OWED: P7 and P8 (ONE-PASS.md), the chair's rows of 12:59 UTC, not measured. The tip: this push.
 
+## LOOK 2 (seat `seats/SEAT-LOOK-2.txt`): P7 AND P8, THE MEASURE (base `8bb3a98a`, 14:07 UTC)
+
+Forms given: failure "Your reaction was not saved. Try again." (what was not saved, then "Try again."); date "12 Dec
+2026"; counter "90,000 / 100,000". Scope: what a settlement's page draws in Read and Edit (the dossier, its tabs and
+edit kit, the town pages, the Gallery's settlement page). H = HELD (a commit of its own).
+
+| # | file:line | printed today | in form | NEW |
+|---|---|---|---|---|
+| P7 | src/hooks/useGalleryPageState.js:502 | Your reaction was not saved. Try again. | yes | - |
+| F1 | src/copy/townPages.js:227 | Could not save this. Try again. | no | This was not saved. Try again. |
+| F2 | src/copy/townPages.js:228 | Could not change this. Try again. | no | This was not changed. Try again. |
+| F3 | src/components/editKit/EditingPage.jsx:43 | Could not save this. Try again. | no | This was not saved. Try again. |
+| F4 | src/components/dossier/DossierAiConfirms.jsx:22 | The narrative layer could not be generated. Try again. | no | The narrative layer was not generated. Try again. |
+| F5 | src/copy/en.js:1194 (Notes) | Those notes could not be saved. Your text is still here. Try again. | no | Those notes were not saved. Your text is still here. Try again. |
+| F6 | src/copy/en.js:1196 (Versions) | Snapshot could not be restored. | no | The snapshot was not restored. Try again. |
+| F7 | src/copy/en.js:1198 (Versions) | That snapshot could not be recorded. Nothing changed. | no | That snapshot was not recorded. Nothing changed. Try again. |
+| F8 | src/copy/en.js:474 (a section's reroll) | The forge could not regenerate that section, so the settlement is unchanged. Try once more. | no | That section was not regenerated, so the settlement is unchanged. Try again. |
+| F9 | src/copy/en.js:1084 (Save) | Not saved. Your work is still on screen. Try again. | yes (WORDS 2) | - |
+| F10 | src/hooks/useGalleryPageState.js:477, 523 | Your like was not saved. Try again. / The report was not sent. Try again. | yes | - |
+| F11 | src/components/gallery/GalleryComments.jsx:55, 309; en.js:1119-1122 | (the comments' failures) | yes | - |
+| H1 | src/components/editKit/PartMarks.jsx:39 | Could not hide this. Try again. / Could not show this. Try again. | no | This was not hidden. Try again. / This was not shown. Try again. |
+| H2 | src/copy/en.js:1594 (BuyThisDossier) | Could not save this settlement. Please try again. | no | This settlement was not saved. Try again. |
+| H3 | src/copy/shareSettings.js:54, 55, 57 (MakerSharing, LockedShareStop) | Could not share it. / Could not save. / Could not stop sharing. (each then Try again.) | no | It was not shared. / It was not saved. / Sharing was not stopped. (each then Try again.) |
+| H4 | src/copy/sharing.js:65, 67 (MakerSharing) | Could not update the shared page. Try again. / Could not open the preview. Try again. | no | The shared page was not updated. Try again. / The preview did not open. Try again. |
+| D1 | src/components/SettlementDetail.jsx:526 (bar, Last updated) | 12 Dec 2026 (galleryUtils formatDate) | yes | - |
+| D2 | src/components/gallery/GalleryDetail.jsx:185; GalleryComments.jsx:409 | Shared 12 Dec 2026; 12 Dec 2026 | yes | - |
+| D3 | src/components/settlement/versionsView.js:19 (a moment's margin) | Dec 12, 2026, 03:45 PM | no | (c) below |
+| D4 | src/components/settlement/VersionDiffView.jsx:112 (the compare's stamps) | Dec 12, 2026, 03:45 PM | no | (c) below |
+| C1 | src/components/new/tabs/NotesTab.jsx:39 | 90,000 / 100,000 | yes | - |
+| C2 | src/components/gallery/DescriptionOnPaper.jsx:158; GalleryComments.jsx:470 | 1,234 / 4,000; 12 / 2,000 | yes | - |
+| C3 | src/components/gallery/MakerSharing.jsx:493; settlement/DeityAssignmentPanel.jsx:311 | 12 / 160; 2 / 3 | yes | - |
+
+NOT PRINTED (no page mounts them; no row): ChroniclePanel.jsx:70, settlement/NarrativeArchivePanel.jsx:69,
+settlement/ProvenanceBlock.jsx:69, settlement/Timeline.jsx:131 (dates); eventComposer/applyOutcome.js:31, 54 (the
+composer is mounted by no page); SettlementWorkbench.jsx:600 (flag settlementWorkbench off); townPages.js:200
+hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGallery alone, mounted by no page).
+
+(c) NO FORM GIVEN, LEFT (proposed smallest answer):
+- D3, D4: a date WITH its time. Proposed: "12 Dec 2026, 15:45" (the day form, then the 24-hour time).
+- DossierAiConfirms.jsx:20 "Could not connect. Check your connection and try again." (no thing was "not saved").
+  Proposed: "Not connected. Check your connection, then try again."
+- en.js:1127 "This section of the dossier could not be displayed." (its boundary draws its own "Try again" button).
+  Proposed: "This section of the dossier was not displayed."
+- The refusals a retry cannot cure (townPages.js "This ... is no longer in", en.js:1806 "could not be found, so
+  {field} is unchanged"): not failure lines of the form; left.
+
 ## RESUME PLAN
 
-1. Read SEAT-LOOK-1.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
+1. Read SEAT-LOOK-2.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
-3. CLOSED. Owed only P7 and P8 of ONE-PASS.md: measure on the base, add the rows, build each kind in a commit.
-4. Go on with the first unit of THE LIST not under BUILT.
+3. LOOK 2's order: the table above. Build F1-F8 (one commit, red first), then H1, H2, H3+H4 each alone (one line each to
+   the chair), then ONE line to the chair: list done, with the tip.
+4. The (c) rows are left, as written.

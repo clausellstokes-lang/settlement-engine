@@ -26,9 +26,10 @@ own, read by the chair and a second reader before it joins).
 
 ## OWED, NOT TAKEN (the chair's two rows of 12:59 UTC, read after the close was ordered)
 
-- P7 the reaction's failure line on a settlement's page, in the approved form of the failure lines: not measured.
+- P7 the reaction's failure line on a settlement's page, in the approved form of the failure lines: MEASURED by LOOK 2,
+  in form on the base (STATE, row P7); the page's other failure lines: STATE, rows F1 to F11 and H1 to H4.
 - P8 the dates and counters a settlement's page prints (labels and instructions only), each in its one approved form:
-  not measured.
+  MEASURED by LOOK 2 (STATE, rows D1 to D4 and C1 to C3); D3 and D4 (a date with its time) have no form given: left.
 
 ## WHAT THE TABLE PROPOSES THAT THE RULINGS ALREADY ANSWER (no row)
 
