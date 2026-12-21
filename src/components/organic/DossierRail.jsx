@@ -363,6 +363,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     : handlers;
 
   // THE FREE FIRST NARRATION (MEND 2 (D)): asked only where the press is drawn; its line then stands in the price's place.
+  const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
   const narrationFree = useFreeNarration({ asked: owner && !editMode && purchasesAreOpen, running: aiLoading });
 
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
@@ -385,7 +386,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-      purchasesAreOpen, exportIsPurchase, narrationFree,
+      purchasesAreOpen, exportIsPurchase, narrationFree, modelPreference,
     });
     const first = items.findIndex((it) => it.primary);
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
