@@ -270,7 +270,7 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     expect(JSON.stringify(row())).toBe(before);
   });
 
-  test('A to B, then B to A, on a power with a card hide, SAVES; the hide reads closed at both addresses', async () => {
+  test('A to B, then B to A, on a power with a card hide, SAVES; the hide reads closed at A, and B, a name no saved town held, is closed nowhere', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
     const A = nameOf(power);
@@ -286,7 +286,7 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     await waitFor(() => expect(order.calls.some(([k]) => k === 'record')).toBe(true));
     const shut = closedCardAddresses(row().gallery_member_overrides);
     expect(shut.has(`card:faction:${idOf(A)}`)).toBe(true);
-    expect(shut.has(`card:faction:${idOf('Qb Bloc')}`)).toBe(true);
+    expect(shut.has(`card:faction:${idOf('Qb Bloc')}`)).toBe(false);
     expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === A)).toBe(true);
   });
 

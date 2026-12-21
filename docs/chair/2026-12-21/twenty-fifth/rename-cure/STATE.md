@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 09:04 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 09:11 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -24,8 +24,8 @@ named here by label only.
 | --- | --- |
 | S4 | b7944a98ab: settled by a run at 08:37 UTC (tests/ui/renameCarryServed.pglite, on the chain, both roads, after a press): on the base the guarantee did NOT hold (1 of 2 cases red); cured on the page's side in this commit (the carry closes the card at every id it has after the step); 2 of 2 green after. The particulars were the chair's own message |
 | S2 | 33a499412a: a failed record write leaves nothing of the record behind (the library's row, the open town and the working copy's mark laid back; the waiting write withdrawn from the outbox), the next press writes afresh; a saved row that already holds the record this copy writes is not refused; a row that differs while a write of this device has not landed answers the could-not-save sentence. Cases: tests/store/townEditSaveFails (5), tests/ui/townPowersSaveFails (4), red first |
-| S3 | cured in this commit, on the page's side as far as it can be made: where an eye's write fails part way, the eyes that press asked closed are asked open again through the same door, so the row's hides stand as before the press; the next press carries them all. Cases: tests/ui/townPowersEyeFails (3), red first. The 16 files under tests/security that read the kit's state: 301 cases run, 301 green |
-| S7 | not begun |
+| S3 | 1b25a1cfff: on the page's side as far as it can be made: where an eye's write fails part way, the eyes that press asked closed are asked open again through the same door, so the row's hides stand as before the press; the next press carries them all. Cases: tests/ui/townPowersEyeFails (3), red first. The 16 files under tests/security that read the kit's state: 301 cases run, 301 green |
+| S7 | the page's side cured in the commit before this one, the pins re-aimed in this one: a Save asks closed only the addresses its carried cards have in the town it writes; a name held only between two steps is closed nowhere. Cases: tests/ui/renameHidesFinal (3), red first. NOT CURED HERE, by decision: taking the old address's hide away. The page cannot know when no served copy still holds the old address, so the taking away belongs to the database's press (row below); the particulars went to the chair by message |
 | S6 | not begun |
 | S1 | not begun |
 | S5 | not begun |
@@ -37,6 +37,8 @@ named here by label only.
 
 - S3: one call of the database that closes several addresses or none (the page's taking back can itself fail and is
   then left)
+- S7: at the press, a hide whose address names no card of the pressed record is taken away (the old address after a
+  rename), with what the finding names as following from it
 - S4, second part (no rename at all): the database's side of the same guarantee, for a card eye written by the kit; not
   cured here, no migration written
 
@@ -56,7 +58,10 @@ named here by label only.
 
 ## THE TESTS RE-AIMED
 
-- none
+- S7, one kind (the name between two steps is closed nowhere), one commit: tests/ui/renameHidesChain.test.js, four cases:
+  old, the close list held every step's address (B and C; B, C and D; B and A; the quarrel's two); new, it is exactly the
+  last step's (C; D; A; the quarrel's last). tests/ui/townPowersHides.test.jsx, one case (A to B, then B to A): old, B
+  reads closed; new, B reads not closed. Cause: S7's cure
 
 ## CHOICES NOT BUILT
 
