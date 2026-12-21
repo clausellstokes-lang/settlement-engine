@@ -8,6 +8,17 @@
   written, and a fresh read on another device (the list's and the one row's); a save made offline, the outbox's payload, the
   page reloaded, the replay and the row; the device's own library, saved and reloaded. Red 2 of 3 with `dmNotes` cut from
   the cloud write (a plant in lib/saves.js, taken out); the third road does not pass that line. No source file changed.
+- (4) THE PICTURES, from the site itself (the whole app on its dev server, a maker's stored save of the test town
+  rr-germanic-town-5, Niederbrunn; old 4634dfc17b, new this tip), in pictures/, old above new in one image:
+  tab-maker-edit (desk: the tab without and with its quill and "Add rumour"), tab-edited-rumour (desk: the first rumour in
+  the maker's words, the fourth with another person chosen), tab-maker (phone 390: no quill; the two are the same image,
+  byte for byte). The page has no old one: page-new, page-edited-new, page-add-rumour-new (desk).
+- FOUR FAULTS THE PICTURES SHOWED, CURED (TownRumoursPage.jsx, townPages.css): each rumour ran straight into the next (now
+  apart by the person's page's own gap); the search of people showed no words ("Search people", its label, now stands in
+  it); "Heard at" stood above its field where "Named" stands beside (now both beside); the pool's found lines stood centred
+  and bold, and its search drew the browser's own cross (now drawn as the person's page draws options and the adding page
+  its search). One case ADDED to tests/ui/townRumoursPage.test.jsx (a pool line found, pressed, added), 7 of 7 green.
+- tests/design/boxedPanels.test.js 1 red (townPages.css 0, listed 1): red the same at 4634dfc17b; not re-aimed.
 - THE RELOAD: the browser's persisted projection (persistProjection.js) holds no saved row; a reload reads the row again
   (saves.list) and replays the outbox. So the outbox and the row are the whole of it.
 
@@ -159,11 +170,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - none yet.
 
 ## NOT BUILT (CHOICES NOT BUILT)
-- (4) THE PICTURES: not begun beyond a scratch harness (not in the lane). Plan: two scratch trees (the base by git archive
-  of 4634dfc17b, the tip likewise), each with a small vite entry mounting RumorsTab or TownAddingPage('rumours') in the
-  EditKit, TownPagesOpen and DossierRail providers on the born town rr-germanic-town-5; vite started with configFile false
-  and the react plugin; playwright at 1280 (the tab with its quill, the page, an edited rumour) and 390x844 (the tab, no
-  quill); old above new stacked into one image each (PIL is installed); into pictures/ here.
+- none.
 
 ## FOR STRIKING (old beside new)
 - The pools an added rumour is picked from: none (new) / the eight whose every slot names a person: true.secret,
@@ -183,6 +190,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - A removed added rumour the share lifts: after the record's save, the lift's own order (save with the next overrides,
   then the row, then the press), as useRumorLiftPress takes a rumour back. A seventh writer of the overrides: told to the
   chair for LIFT 2's L1e2/L1f census.
+- On the page: a found pool line already added is shown chosen (none before); pressed again it adds another.
 - An added rumour's eye address reads `card:rumor:rumour.own.<hex>`, a form apart from a made rumour's: it tells a reader
   of the address that the maker added it, nothing of its kind or truth.
 
@@ -203,4 +211,4 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 1. (3)'s named run to its end (the 137 files naming publicProseCompose, rumorWords or liftedRumor, and the new security
    file) at 4c44c66305 in a tree of its own: AT WORK; record its reds here, each run by name on the base.
 2. One line to the chair: (3)'s commit a594282398 is HELD for READER 2 (a second reader has it already).
-3. (4) the pictures, as NOT BUILT describes; then the one-line word to the chair with the tip.
+3. (4) DONE. When point 1 is recorded: the one-line word to the chair with the tip.
