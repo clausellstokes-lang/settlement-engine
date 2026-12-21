@@ -35,6 +35,7 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
 | S3 | f0b8ec87e0 | one eye press over several addresses lands whole or not at all (a new list door, the maker alone) | chainEyePressWhole.pglite: red on the base 7 of 7, green 7 of 7; a plant that lands part of a list reds both roads, taken out byte for byte |
 | S3, the register | 167fd71d5b | the list door's row in the grants register, USER and signed-in only; the signed-in-only pin 9 to 10 (the chair's ruling (1)) | hostedDefaultGrants.pglite: 31 red without the row (every one the row), green with it |
 | S7 | 49f251f10e | at the press, a hide that no copy holds any longer is taken away; never one a copy holds, under its true id or the id the page draws it by; a hide it cannot judge is kept | chainPressRetiresStale.pglite: red on the base 2 of 6, green 6 of 6; a plant that reads true ids alone reds both roads, a plant that takes nothing away reds both roads; each taken out byte for byte |
+| S7, READER 3's fault | e22689fc1e | the narrated copy counts as a copy that holds cards whenever the row holds one, whatever the narration switch reads (the chair's ruling): a hide only it holds is kept at the press | chainPressRetiresStale.pglite, one case added: red on 49f251f10e on both roads, green 8 of 8; the switch test put back reds both roads, taken out byte for byte. HELD for READER 3 |
 
 ## NOT FOUND
 
@@ -80,7 +81,7 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
    each keeping its words, one closed: the closed one withheld.
 3. (2) S1 (b): up to the next press by the in-place match against the pressed copy; after it NO new table: the door refuses a
    hide at an address neither the town nor any copy holds; a kind that cannot be refused so: STOP, one line to the chair.
-4. Order left: S1 (a) and (b), then P2 (the door takes a power's field address as a card's; S1's late field hide then
+4. READER 3: S3 and its register row STAND; S7's fault CURED at e22689fc1e (HELD). Order left: S1 (a) and (b), then P2 (the door takes a power's field address as a card's; S1's late field hide then
    carries; more than the door's list and the carry: STOP). Its case is drafted: chainPowerFieldEye.pglite (not yet run).
 5. 228 restates no function 227 restates; no supabase command; nothing applied; POWERS_PAGE_OPEN stays false.
 6. Run by name the pglite cases that reach the press or the doors, one file at a time; a red under tests/security: STOP.
