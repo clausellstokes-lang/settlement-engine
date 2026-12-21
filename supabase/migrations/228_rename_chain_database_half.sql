@@ -19,6 +19,8 @@
 --   made new or changed: it fails closed, never by place); the eye door and the list door (one press, public._eye_press)
 --   close a card named at its old address where the town holds it now, up to the next press, and refuse an address that
 --   neither the town nor any copy holds. It only adds hides.
+--   (P2) A HIDE AT A POWER'S FIELD ADDRESS IS TAKEN BY THE EYE DOOR AS A CARD'S IS: its description, goals, quarrels or members,
+--   by the one door and the list door alike; so S1's carry and the door's old-address carry take a power's field hide too.
 --
 -- -- WHAT THIS DOES NOT DO
 --   No served read is restated (227's stand as they are). No table, column or stored row is touched.
@@ -285,7 +287,9 @@ begin
     raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
   end if;
   foreach a in array addresses loop
-    if not (a ~ '^card:[^:]+:.+$' and public._veil_address_ok(a) or a ~ '^field:npc:.+:secret$' and public._veil_address_ok(a)) then
+    -- (P2) a power's field (its description, goals, quarrels or members) is taken as a card's is
+    if not (a ~ '^card:[^:]+:.+$' and public._veil_address_ok(a) or a ~ '^field:npc:.+:secret$' and public._veil_address_ok(a)
+            or a ~ '^field:faction:.+:(description|goals|conflicts|members)$' and public._veil_address_ok(a)) then
       raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
     end if;
   end loop;
