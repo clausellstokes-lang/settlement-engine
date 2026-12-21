@@ -337,7 +337,7 @@ describe('EM-A2a — the pool machinery and the eleven TABLE pools', () => {
     expect(poolValues('worldFact.terrain', TOWN), 'the wizard menu and the generator table agree').toEqual(offered);
     expect(poolValues('worldFact.culture', TOWN), 'culture is the wizard own set at the domain address')
       .toEqual([...CULTURES].sort(compareCodepoint));
-    expect(poolValues('worldFact.culture', TOWN).length, 'eleven cultures').toBe(12); // RE-AIMED (CULTURES WIRE 1): the eleven and the West-African-inspired
+    expect(poolValues('worldFact.culture', TOWN).length, 'eleven cultures').toBe(13); // RE-AIMED (CULTURES WIRE 1): the eleven and the West- and East-African-inspired
     expect(poolValues('worldFact.monsterThreat', TOWN), 'the three canonical tiers, as a list and never as a length')
       .toEqual(['frontier', 'heartland', 'plagued']);
     expect(poolValues('worldFact.monsterThreat', TOWN), 'and never the generator weighted roll pool, which is a different set')
