@@ -206,7 +206,7 @@ export function addDrawnPerson(settlement, change) {
     const registry = heldLinesOf(people);
     const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
     const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: new Set(dealingHeld), naming: { takenNames: town.takenNames, takenGivens: town.takenGivens } },
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: new Set(dealingHeld), naming: { takenNames: town.takenNames, takenGivens: town.takenGivens, birth: settlement._seed } }, // the birth the forge hands (the record's seed): the newcomer is named by the town's own block
     )));
     settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)), dealingHeld); // 5c: the settle step holds the town's "How they deal" lines too
     card.id = id;
