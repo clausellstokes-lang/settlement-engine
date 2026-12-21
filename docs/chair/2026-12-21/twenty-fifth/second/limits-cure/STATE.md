@@ -16,33 +16,45 @@ Every particular goes to the chair by message alone.
     the open line not served reds it; C1's cut taken out reds it; both taken out. HELD for READER 1.
   - the walker after both: exactly these two files leave its list; the 108 of the base remain (not mine).
 
-- (2) THE CHRONICLE CUT'S FORMS, THE MEASURE (by label; particulars sent to the chair by message, 19:58 UTC): every writer's
-  generated road over a corpus (341 houses, 3,751 lines) run through the chain's real cut. Every line a writer prints from a
-  real road is already withheld on the chain, and the twin's forms match. The looser forms reach a line only in the maker's
-  own typed words. No measured form adds to the cut. NOT BUILT: the exact list is asked of the chair (QUESTIONS).
-- (3) LABEL 11: the one line sent to the chair (19:58 UTC): a cure would serve MORE. STOP for the chair's word.
+- (2) THE CHRONICLE CUT'S FORMS, THE MEASURE (by label; particulars sent to the chair by message): every writer's generated
+  road over a corpus (341 houses, 3,751 lines) through the chain's real cut: every line a writer prints from a real road was
+  already withheld on the chain and the twin. No measured form added to the cut; the list was the chair's to name.
+- (2) BUILT by the chair's ruling (the exact list, two forms), b79c422d0: 227's restated _closed_chronicle_cut and its twin
+  (galleryVeil.js veilChronicle; the forms on a mark of their own, src/domain/display/chronicleHouseForms.js) withhold a line
+  naming a house hidden whole by (i) its name with every apostrophe dropped and (ii) its slug printed as words; no other form.
+  New case tests/security/chronicleLooserForms.pglite.test.jsx (a case per form per road: the Gallery, a shared map's member,
+  the twin; each anchored on an open house's served line): red first 6 of 6, green 6 of 6. Plants: each form out of the chain
+  reds its two chain cases alone; each out of the twin reds its twin case alone; taken out. HELD for READER 1.
+- (2) the chair's named change, e74acdc8b: veilMarksPerProducer's pinned mark writers gain the forms' two rows, 4 to 6;
+  28 of 28. HELD for READER 1.
+- (3) LABEL 11: the chair's word: NO cure. Label 11 stays as it stands (the copy withholds more, never less): a limit kept.
 
 ## RED AND WHY (HIDING 4)
 - negativeAssertionAnchor walker: 108 files of other programs, red on the base, unchanged.
+- tests/security/playerFilesAtRest.test.js (f), by src/domain/briefs/composers.js: known, not mine (HIDING 3's list).
+- tests/lint/factLayers.walker.test.js (MagicTab.jsx readers) and tests/lint/moduleScopeCwdRatchet.test.js (tests/build
+  30 of 29): not mine; no file of this lane in either.
+
+## LIMITS (HIDING 4)
+- THE CHRONICLE'S LOOSER FORMS: every form of a hidden house's name but those the cut reads (the maker's own typed words
+  included) stays outside the cut (sent to the chair, by label).
+- LABEL 11: a limit kept, as it stands (a copy lacks a shown power's wants; it withholds more, never less).
 
 ## RE-AIMED (HIDING 4)
 - capturedHiddenPowerIds (the chair's named change, L1): bare not.toContain of the capture news id; now with a served anchor.
+- veilMarksPerProducer (the chair's named change, (2)): the mark writers' pin, 4 rows to 6 (the forms' mark: two writers).
 - cardEyeWholeSave (L1, the chair's ruling): three bare not.toContain; now each with a served anchor.
 
 ## QUESTIONS (HIDING 4)
-- (2): the exact list of forms, the measure adding none. Proposed smallest answer (sent): two named forms, chain and twin,
-  a case and a plant per form per road. Waits on the chair's word.
-- (3) label 11: STOP for the chair's word.
+- none open.
 
 ## RESUME PLAN (HIDING 4; supersedes HIDING 3's below)
 1. Read SEAT-HIDING-4.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the private particulars are by message only.
 2. DONE and HELD: L1 above, by sha.
-3. (2) MEASURED (above); the list waits on the chair's word. On the word: the named forms in 227's _closed_chronicle_cut
-   (section 5) and its twin (galleryVeil.js veilChronicle's forms); a new case under tests/security, a case and a plant per
-   form per road; a commit; HELD; one line to the chair with the tip.
-4. LABEL 11: the line is sent; STOP for the chair's word.
-5. The by-name runs of the related tests/security files, each alone, one worker.
-6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+3. (2) DONE and HELD (b79c422d0, e74acdc8b). (3) LABEL 11: no cure, by the chair's word.
+4. NEXT, (4): the related tests/security files by name, each alone, one worker (the list: files naming a served read, 226 or
+   227's helpers, the chronicle cut or its twin, or the grants register; 63 with the new case); the reds by name here.
+5. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
 # HIDING 3 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 763d63ccc3)
 
@@ -127,7 +139,7 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
 5. The by-name runs: the related tests/security files each alone, one worker (scratchpad list: files naming a served read,
    226/227's helpers or the register); reds by name in RED AND WHY. Known not mine: playerFilesAtRest by briefs/composers.js;
    layerBoundaries' cycle set; the docs and ops pins HIDING 2 named.
-6. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
+5. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
 # HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
 
