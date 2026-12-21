@@ -23,6 +23,7 @@ import SharingPress from './SharingPress.jsx';
 import GalleryComments from './GalleryComments.jsx';
 import FromTheMaker from './FromTheMaker.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
+import MakerLink from './MakerLink.jsx';
 import { SectionHead } from '../organic/Devices.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import ReadersSay from './ReadersSay.jsx';
@@ -187,7 +188,9 @@ export default function GalleryDetail({
     // (53) THE MAKER: "by", the public name and the picture, where the listed read serves a name the maker chose to show (lib/gallery.js,
     // by publicIdentityOf alone); else nothing, and the day, the views and the comments stand alone
     maker: dossier.maker?.displayName ? { name: dossier.maker.displayName,
-      mark: <PublicAvatar identity={dossier.maker} rung="micro" size={32} ring="gold" eager /> } : null,
+      mark: <PublicAvatar identity={dossier.maker} rung="micro" size={32} ring="gold" eager />,
+      // MAKERS 1 (d): the name and the picture together, ONE link to the person's settlements, in the bar's link form
+      link: (inner) => <MakerLink name={dossier.maker.displayName} className="lk-db__endlink">{inner}</MakerLink> } : null,
   };
 
   // Importing another DM's settlement is a premium feature (parity with map
