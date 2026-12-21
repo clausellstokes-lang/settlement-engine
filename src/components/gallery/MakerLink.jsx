@@ -14,14 +14,15 @@ const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey ||
 /** True when `name` is drawn as a link: a public name, and not the word "Creator". */
 export const linksToMaker = (name) => isPublicName(name) && name !== 'Creator';
 
-/** @param {{ name: string, children?: import('react').ReactNode, className?: string }} props */
-export default function MakerLink({ name, children, className }) {
+/** @param {{ name: string, children?: import('react').ReactNode, className?: string, style?: object }} props */
+export default function MakerLink({ name, children, className, style }) {
   const inner = children ?? name;
   if (!linksToMaker(name)) return <>{inner}</>;
   return (
     <a
       href={viewToPath('gallery', { maker: name })}
       className={className}
+      style={style}
       onClick={(e) => {
         if (!plainClick(e)) return;
         e.preventDefault();
