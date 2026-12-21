@@ -10,6 +10,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
+import { isCanonSave } from '../../domain/campaign/canon.js';
 import { saveWriteWaiting } from '../../store/campaignSliceShared.js';
 import { renameSaveCheck } from './renameHides.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
@@ -112,6 +113,9 @@ export default function TownPowersPage({ saveId, onClose }) {
     // ones judged and carried, never the ones this page was opened with, and are laid on the store's row so every eye agrees.
     const fresh = await saves.read(saveId).catch(() => null);
     if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+    // A TOWN THE SAVED ROW SHOWS CANON IS NOT CHANGED HERE, though this device's copy of the row does not show it yet: refused in
+    // place, before the check, with nothing written and the working copy kept
+    if (isCanonSave(fresh)) { stop({ code: 'canon_locked' }); return; }
     // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
     // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
     // place, before the check, with nothing written and the working copy kept

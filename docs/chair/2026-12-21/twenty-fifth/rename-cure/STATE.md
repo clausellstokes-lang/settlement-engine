@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 09:11 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 09:17 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -25,8 +25,8 @@ named here by label only.
 | S4 | b7944a98ab: settled by a run at 08:37 UTC (tests/ui/renameCarryServed.pglite, on the chain, both roads, after a press): on the base the guarantee did NOT hold (1 of 2 cases red); cured on the page's side in this commit (the carry closes the card at every id it has after the step); 2 of 2 green after. The particulars were the chair's own message |
 | S2 | 33a499412a: a failed record write leaves nothing of the record behind (the library's row, the open town and the working copy's mark laid back; the waiting write withdrawn from the outbox), the next press writes afresh; a saved row that already holds the record this copy writes is not refused; a row that differs while a write of this device has not landed answers the could-not-save sentence. Cases: tests/store/townEditSaveFails (5), tests/ui/townPowersSaveFails (4), red first |
 | S3 | 1b25a1cfff: on the page's side as far as it can be made: where an eye's write fails part way, the eyes that press asked closed are asked open again through the same door, so the row's hides stand as before the press; the next press carries them all. Cases: tests/ui/townPowersEyeFails (3), red first. The 16 files under tests/security that read the kit's state: 301 cases run, 301 green |
-| S7 | the page's side cured in the commit before this one, the pins re-aimed in this one: a Save asks closed only the addresses its carried cards have in the town it writes; a name held only between two steps is closed nowhere. Cases: tests/ui/renameHidesFinal (3), red first. NOT CURED HERE, by decision: taking the old address's hide away. The page cannot know when no served copy still holds the old address, so the taking away belongs to the database's press (row below); the particulars went to the chair by message |
-| S6 | not begun |
+| S7 | 4720c54ef7 (the page's side) and 32a238a69b (the pins re-aimed): a Save asks closed only the addresses its carried cards have in the town it writes; a name held only between two steps is closed nowhere. Cases: tests/ui/renameHidesFinal (3), red first. NOT CURED HERE, by decision: taking the old address's hide away. The page cannot know when no served copy still holds the old address, so the taking away belongs to the database's press (row below); the particulars went to the chair by message |
+| S6 | cured in this commit: the saved row as read at the press is asked whether it is canon; a canon town is refused in place with the canon sentence, nothing written. Cases: tests/ui/townPowersCanonElsewhere (2), red first |
 | S1 | not begun |
 | S5 | not begun |
 | S9 | not begun |
