@@ -103,6 +103,33 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
   });
 });
 
+// ADDED (FIX 3, the twenty-fifth chair's order of 2026-12-21: THE REGISTER GUARD; no case above changed). The cases above
+// hold a class to one role each; these hold EVERY class to BOTH client roles, on the real grants under the hosted default,
+// as the register's own header means each class, and refuse a class the register does not know.
+/** The six classes the register knows, and what each means for a visitor (anon) and a signed-in user (authenticated). */
+const CLASS_MEANS = Object.freeze({
+  SERVER: { anon: false, authd: false }, // granted to service_role alone
+  NOBODY: { anon: false, authd: false }, // granted to no role; runs only inside SECURITY DEFINER functions
+  USER: { anon: false, authd: true }, // granted to authenticated by name: a signed-in user, never a visitor (the chair's order)
+  ANYONE: { anon: true, authd: true }, // granted to anon or left to PUBLIC: a visitor, and so a signed-in user
+  TRIGGER: { anon: false, authd: false }, // a trigger function: never called directly, so by no client role
+  KEPT_OPEN: { anon: false, authd: false }, // server-only by grant (a user path needs it by another road: KEPT_OPEN_REASONS)
+});
+
+describe('the register guard: every class known, and both client roles held to it (FIX 3)', () => {
+  it('every register row names one of the six known classes', () => {
+    expect(Object.entries(FUNCTION_CLASSES).filter(([, c]) => !(c in CLASS_MEANS)).map(([k, c]) => `${k}: ${c}`)).toEqual([]);
+  });
+  for (const [klass, means] of Object.entries(CLASS_MEANS)) {
+    it(`every ${klass} function: anon ${means.anon ? 'may' : 'may not'} execute it, authenticated ${means.authd ? 'may' : 'may not'}`, () => {
+      const rows = fns.filter((f) => FUNCTION_CLASSES[f.sig] === klass);
+      expect(rows.length, `the ${klass} class is populated on the chain (no vacuous pass)`).toBeGreaterThan(0);
+      expect(rows.filter((f) => f.anon !== means.anon || f.authd !== means.authd)
+        .map((f) => `${f.sig}: anon ${f.anon}, authenticated ${f.authd}`).sort()).toEqual([]);
+    });
+  }
+});
+
 describe('the three executed holes stay closed (CONFIRMED before 212 as anon / authenticated)', () => {
   const callAs = async (role, sql) => {
     try {
