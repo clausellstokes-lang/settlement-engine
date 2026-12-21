@@ -120,7 +120,8 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     const { container } = render(<RumorsTab settlement={town()} saveId="home" {...FACES.maker} />);
     expect(container.querySelector(PAGE), 'the kit page').toBeTruthy();
     expect(heads(container)).toEqual(['Rumours in Homestead']);
-    expect(container.querySelector('[data-testid="rumors-teaser"] [data-under-development-mark]'), 'the launch skin\'s mark').toBeTruthy();
+    // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): no teaser and no mark while the Realm is closed. Was: the launch skin's mark drawn.
+    expect(container.querySelector('[data-testid="rumors-teaser"], [data-under-development-mark]'), 'no teaser, no mark').toBeNull();
     expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
     expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
   });
@@ -130,11 +131,13 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     it(`${face}: the teaser alone on a kit page, as before; no rumor, no head, no box of the old tab`, () => {
       const { container } = render(<RumorsTab settlement={town()} saveId="home" {...props} />);
       expect(container.querySelector(PAGE), 'the kit page').toBeTruthy();
-      expect(container.querySelector('[data-testid="rumors-teaser"] [data-under-development-mark]'), 'the launch skin\'s mark').toBeTruthy();
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): no teaser and no mark while the Realm is closed. Was: the launch skin's mark drawn.
+      expect(container.querySelector('[data-testid="rumors-teaser"], [data-under-development-mark]'), 'no teaser, no mark').toBeNull();
       expect(container.querySelector('[data-testid="town-rumors"]')).toBeNull();
       expect(heads(container)).toEqual([]);
       // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
-      expect(container.textContent).toBe('No rumours at present.Under development');
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): the line alone. Was: 'No rumours at present.Under development'.
+      expect(container.textContent).toBe('No rumours at present.');
       expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });

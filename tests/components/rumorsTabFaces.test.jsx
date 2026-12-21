@@ -48,7 +48,8 @@ describe('the Rumors tab: the maker\'s own page', () => {
       expect(card.querySelector('details')?.textContent).toContain(`${words[i].kind}. ${words[i].so}`);
       expect(card.querySelector('details')?.textContent).toContain(`${words[i].card.tab}: ${words[i].card.name}`);
     });
-    expect(screen.getByTestId('rumors-teaser').textContent).toBe(MARK);
+    // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): no teaser while the Realm is closed. Was: the teaser held the mark.
+    expect(screen.queryByTestId('rumors-teaser')).toBe(null);
     expect(tab.textContent).not.toContain(sentence()); // anchored: the same tab holds every card's telling and heard, asserted just above
     expect(tab.textContent).not.toContain(DM); // anchored: the same tab holds every card's telling and heard, asserted just above
   });
@@ -60,8 +61,9 @@ describe('the Rumors tab: a reader\'s face loses the sentence and gains nothing'
       const { container } = render(<RumorsTab settlement={town} saveId="rm-faces" {...props} />);
       // node for node: the tab (the kit's page, LOOK WORLD B 3), the teaser, its one paragraph, the mark
       // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
-      expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('article[rumors-tab](p(),div[rumors-teaser](p(span[mark]())))');
-      expect(container.textContent).toBe(`No rumours at present.${MARK}`);
+      // RE-AIMED (the owner's words of 2026-12-21, "Remove under development from rumors tab"; LIFT 2, unit U): the line alone. Was: the line, then the teaser holding the mark.
+      expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('article[rumors-tab](p())');
+      expect(container.textContent).toBe('No rumours at present.');
       expect(container.textContent).not.toContain(sentence()); // anchored: the face's whole text is the mark, asserted on the line above
       expect(screen.queryByTestId('town-rumors')).toBeNull();
       for (const w of townRumorWordsOf(town)) {
