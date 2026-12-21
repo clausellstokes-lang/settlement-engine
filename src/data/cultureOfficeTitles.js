@@ -224,6 +224,11 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
     assembly: ladder(null, null, null, 'Epistates', 'Epistates', 'Epistates'),
     military: ladder(null, null, null, 'Polemarch', 'Polemarch', 'Polemarch'),
   }),
+  // CULTURES WIRE 1 (the chair's ruling (b)): THE PLAIN ENTRY, written out because the table's walker demands a row and its
+  // `sovereign`. One culture, two peoples: each people's own title stands before the name (`nameMaker.js :: africanName`).
+  west_african: Object.freeze({
+    sovereign: ladder(null, null, null, null, null, null),
+  }),
 });
 
 /** @param {Readonly<Record<string, any>>} table @param {unknown} key @returns {any} */

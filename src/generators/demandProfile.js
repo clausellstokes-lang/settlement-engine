@@ -26,6 +26,7 @@ const FACTION_DEMAND = {
     south_asian:  [['Precious stones and gems', 'Fine cotton and muslin', 'Sandalwood and teak']],
     greek:        [['Fine wine and olive oil', 'Marble and bronze sculpture', 'Luxury ceramics']],
     mesoamerican: [['Quetzal feathers and jade', 'Fine cacao', 'Obsidian and turquoise work']],
+    west_african: [['Gold dust', 'Kola nuts', 'Fine woven cloth']], // CULTURES WIRE 1: PROFILE.md faction goods, government; STAPLES.md, kola
   },
   economy: {
     // Merchants, craft guilds, rising middle class — quality goods and tools of trade
@@ -40,6 +41,7 @@ const FACTION_DEMAND = {
     south_asian:  [['Cotton cloth in bulk', 'Iron and steel tools', 'Sesame oil and ghee']],
     greek:        [['Amphora and storage vessels', 'Quality wool cloth', 'Lead and tin']],
     mesoamerican: [['Cacao in bulk', 'Cotton cloth', 'Rubber and copal resin']],
+    west_african: [['Salt slabs', 'Copper', 'Shea butter in bulk']], // CULTURES WIRE 1: PROFILE.md faction goods, economy; STAPLES.md, shea butter
   },
   military: {
     // Guards, garrisons, mercenaries — weapons, provisions, equipment
@@ -54,6 +56,7 @@ const FACTION_DEMAND = {
     south_asian:  [['War elephants and fodder', 'Steel and iron', 'Dried rice and provisions']],
     greek:        [['Bronze armour components', 'Grain and olive oil', 'Horses and cavalry gear']],
     mesoamerican: [['Obsidian for macuahuitl', 'Cotton armour padding', 'Dried provisions and cacao']],
+    west_african: [['Horses from the north', 'Iron spearheads and arrows', 'Millet and dried fish']], // CULTURES WIRE 1: PROFILE.md and STAPLES.md, military
   },
   religious: {
     // Clergy, temples, shrines — ritual goods, sacred materials
@@ -68,6 +71,7 @@ const FACTION_DEMAND = {
     south_asian:  [['Sandalwood and camphor', 'Gold and silver leaf', 'Sacred river water vessels']],
     greek:        [['Fine pottery for libations', 'Olive oil for sacred lamps', 'Incense and myrrh']],
     mesoamerican: [['Copal resin incense', 'Jade and turquoise for ritual', 'Obsidian for sacrifice']],
+    west_african: [['Incense', 'Fine cloth for the shrines']], // CULTURES WIRE 1: PROFILE.md, religious: the plain word's goods (incense, cloth)
   },
   magic: {
     // Arcane orders, hedge wizards, alchemists — exotic reagents and materials
@@ -82,6 +86,7 @@ const FACTION_DEMAND = {
     south_asian:  [['Ritual metals and gemstones', 'Rare spices as reagents', 'Medicinal plants and oils']],
     greek:        [['Sulfur and brimstone', 'Rare earths and pigments', 'Bronze and electrum vessels']],
     mesoamerican: [['Obsidian mirrors', 'Rare feathers for ritual', 'Copal and rubber for sealing']],
+    west_african: [['Rare herbs and roots']], // CULTURES WIRE 1: the plain entry (PROFILE.md gives none; the table falls back to another culture's)
   },
   criminal: {
     // Thieves guilds, smugglers, black markets — contraband, easily fenced goods
@@ -98,6 +103,7 @@ const FACTION_DEMAND = {
     south_asian:  [['Stolen gems and spices', 'Opium and contraband', 'Forged merchant writs']],
     greek:        [['Stolen silver', 'Undeclared olive oil', 'Forged citizenship documents']],
     mesoamerican: [['Stolen jade and cacao', 'Contraband obsidian', 'Forged tribute records']],
+    west_african: [['Smuggled gold and salt']], // CULTURES WIRE 1: PROFILE.md faction goods, criminal
   },
 };
 

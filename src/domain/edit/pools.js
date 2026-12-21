@@ -42,7 +42,7 @@ import { getInstitutionalCatalog } from '../institutionLookups.js';
 import { FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { NPC_STATUS_VALUES } from '../entities/npcs.js';
 import { ENTITY_STATUS_VALUES } from '../entities/status.js';
-import { TERRAIN_WEIGHTS, CULTURES } from '../worldFactOptions.js';
+import { TERRAIN_WEIGHTS, CHOSEN_CULTURES } from '../worldFactOptions.js'; // CULTURES WIRE 1: a maker may set a chosen culture
 import { getCompatibleResources } from '../resourceTerrainCompatibility.js';
 import { RESOURCE_DATA, SPECIAL_RESOURCES } from '../../data/resourceData.js';
 import { TIER_ORDER } from '../../data/constants.js';
@@ -200,7 +200,7 @@ export const POOLS = Object.freeze({
   'npc.status': { values: NPC_STATUS_VALUES },
   'institution.state': { values: ENTITY_STATUS_VALUES },
   'worldFact.terrain': { read: () => TERRAIN_WEIGHTS.map(([terrain]) => terrain) },
-  'worldFact.culture': { values: CULTURES },
+  'worldFact.culture': { values: CHOSEN_CULTURES },
   'worldFact.monsterThreat': { values: MONSTER_THREAT_TIERS },
   'worldFact.stressors': { read: () => Object.keys(STRESS_TYPE_MAP) },
   'name.settlement': {

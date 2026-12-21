@@ -540,6 +540,52 @@ export const CULTURE_PROFILES = Object.freeze({
       keywords: { council: 1.08, market: 1.08, theater: 1.12, dock: 1.08, academy: 1.06 },
     },
   }),
+
+  // CULTURES WIRE 1 (N-145 point 8; the chair's ruling (c)): worded from the research's PROFILE.md and STAPLES.md alone
+  // (`docs/chair/2026-12-14/twentieth/africa-west/` on the cultures lane), each line true of both peoples the culture draws
+  // (the Hausa and the Yoruba); the row each line is drawn from is named beside it. Chosen only: never drawn, never blended.
+  west_african: profile({
+    key: 'west_african',
+    label: 'West-African-inspired',
+    scope: 'Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.', // builtForm, civicPattern
+    builtForm: [
+      'Rooms of earth, round and square, gather around the open yard of each household\'s compound.', // builtForm: compounds of round and square rooms about a yard
+      { text: 'An earth wall pierced by gates closes the town, its compounds, and its market.', needs: ['walls', 'market'] }, // builtForm: walled with gates; defensePattern: walled towns with gates
+    ],
+    civicPattern: [
+      'A ruler governs with a council of titled officers, each office holding its own place in the council\'s order.', // civicPattern: a king and his council of titled officers
+      'The titled officers advise the throne and, when they must, stand against it.', // civicPattern: Oyo's council checking the king; Kano's council in its order
+    ],
+    exchangePattern: [
+      { text: 'The town\'s markets gather farm produce, cloth, and wares carried from far away.', needs: ['market'] }, // exchangePattern: the markets of the walled towns
+      'Kola travels north from the forest, and salt, cloth, and copper come south in return.', // exchangePattern: the caravan trade
+    ],
+    foodways: [
+      'A stiff porridge of millet or sorghum with leaf sauces and shea butter, or pounded yam with palm oil, makes the daily meal.', // STAPLES: the foodways sentences
+      'Cowpeas, dried fish traded inland, and milk and meat from the herders round out the table.', // STAPLES: cowpea; fish dried and smoked; cattle, milk
+    ],
+    sacredLife: [
+      'Household shrines and the town\'s shrines keep the rites of the gods, each tended by its own keepers.', // sacredLife: household and town shrines
+      'The past is kept in words spoken aloud, and those who keep a family\'s words are honoured guests.', // sacredLife: the tellers of the house's words keep the past
+    ],
+    defensePattern: [
+      { text: 'Earth walls and guarded gates close the town at need.', needs: ['walls'] }, // defensePattern: walled towns with gates
+      { text: 'Bowmen muster from the quarters, and horsemen ride out where the open country allows.', needs: ['militia'] }, // defensePattern: horsemen in the grassland; bowmen
+    ],
+    socialTexture: [
+      'Praise names spoken aloud carry a person\'s standing and the deeds of their family.', // socialTexture: praise names spoken aloud
+      'The compound, its household head, and the titles held within it decide who is heard.', // builtForm: the compound; civicPattern: titled officers
+    ],
+    architecturalDetails: [
+      { text: 'a market spreads beneath shade trees at the heart of the town', needs: ['market'] }, // architecturalDetails: a market under shade trees
+      'compound walls of red earth enclose shaded yards', // builtForm: compounds of earth walls about courtyards
+      { text: 'the gates in the earth wall stand open by day', needs: ['walls'] }, // defensePattern: walled towns with gates
+    ],
+    institutionBias: { // institutionBias: markets, walls and gates, wells
+      categories: { Economy: 1.06, Defense: 1.04 },
+      keywords: { market: 1.1, wall: 1.08, gate: 1.08, well: 1.08 },
+    },
+  }),
 });
 
 /**
@@ -641,6 +687,11 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
 });
 
 export const CULTURE_PROFILE_KEYS = Object.freeze(Object.keys(CULTURE_PROFILES));
+
+/** THE CULTURES A MAKER CHOOSES AND THE ENGINE NEVER DRAWS (CULTURES WIRE 1, the chair's ruling (a)): not drawn, not blended. */
+export const CHOSEN_ONLY_CULTURES = Object.freeze(['west_african']);
+/** The blend's two draws read the eleven alone, so no stored blended town moves. */
+const BLEND_KEYS = Object.freeze(CULTURE_PROFILE_KEYS.filter((key) => !CHOSEN_ONLY_CULTURES.includes(key)));
 
 const CULTURE_ALIASES = Object.freeze({
   mediterranean: 'latin',
@@ -755,8 +806,8 @@ export function materializeCulturalIdentity(culture, rng = null, known = null) {
   const resolvedKey = resolveCultureProfileKey(culture);
   if (resolvedKey !== 'mixed') return materializeOne(resolvedKey, rng, known);
 
-  const firstKey = choose(CULTURE_PROFILE_KEYS, rng) || 'germanic';
-  const remaining = CULTURE_PROFILE_KEYS.filter((key) => key !== firstKey);
+  const firstKey = choose(BLEND_KEYS, rng) || 'germanic';
+  const remaining = BLEND_KEYS.filter((key) => key !== firstKey);
   const secondKey = choose(remaining, rng) || 'latin';
   const first = materializeOne(firstKey, rng, known);
   const second = materializeOne(secondKey, rng, known);

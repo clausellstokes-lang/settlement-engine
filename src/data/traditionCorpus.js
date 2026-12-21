@@ -132,6 +132,7 @@ export const TRADITION_CULTURE_FLAVOR = Object.freeze({
   mesoamerican: Object.freeze(['Sun', 'Feathered', 'Jade']),
   south_asian:  Object.freeze(['Saffron', 'Lantern', 'Monsoon']),
   steppe:       Object.freeze(['Horse', 'Wind', 'Open']),
+  west_african: Object.freeze(['Kola', 'Gold', 'Red Earth']), // CULTURES WIRE 1: PROFILE.md flavour words and exchangePattern (kola, gold)
   mixed:        Object.freeze(['Old', 'Elder', 'Great']),
   default:      Object.freeze(['Old', 'Elder', 'Great']),
 });
