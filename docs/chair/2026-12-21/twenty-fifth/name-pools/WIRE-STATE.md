@@ -175,11 +175,11 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - (e) FOUND, a fault for readers and not a slow test: namesOfferedFor built every name the rules can make (one man in a city, base then tip): Greek 85,262 to 5,446,812 (0.06 to 7.0 s, 16 to 643 MB); Germanic 258,184 to 4,057,194 (0.2 to 5.5 s, 39 to 524 MB); South Asian 39,324 to 2,989,320; Steppe 73,620 to 896,067. Opening a person's page alone built it. The chair's order of 23:04 UTC: cure it, one name at a time from the maker.
 
 - oneWordNameTaken: BUILT 2b63fd31 (the chair's word): the pin takes Julia Laeva beside Claudia Corva; a third is a red.
-- THE NAME DIE (the chair's ruling of 23:04 UTC): BUILT, HELD for READER 4: bcea233c (src and its own case, tests/generators/people/nameDie.test.js); b6cc88e7 the four tests that read the pool, every expectation kept.
+- THE NAME DIE (the chair's ruling of 23:04 UTC): BUILT; READ by READER 4 AND STANDS (the chair, 23:56 UTC): bcea233c (src and its own case, tests/generators/people/nameDie.test.js); b6cc88e7 the four tests that read the pool, every expectation kept.
   - A press makes ONE name by makeName, keyed by the birth, the person and the press (nameMaker.js drawOfferedName; typedWords.js drawPoolName); refused where the opening has shown it or a person bears it; tried again up to NAME_TRIES, 200, then "Nothing else fits here.". No list of whole names is built or held.
   - THE CHECK (nameIsOffered, isPoolName) runs the same rules that built the list, over only the parts that stand in the name asked about. Proved: on pools cut to be listed, every culture, both sexes and none, five standings; near misses of seven shapes; planted twice (a check that takes a part; a check that reads the name's start alone): both red. On the whole pools 3,000 names of the old list a culture: none refused.
   - No path that serves a share reads this check, on this lane or on the lift, rumours or limits lanes (searched): it is held all the same.
-  - AT THE JOIN: the lift, rumours and limits lanes still hold namePoolOf in addPerson.js, personAttribute.js and TownPersonPage.jsx: this lane's side stands.
+  - AT THE JOIN: the lift, rumours and limits lanes still hold namePoolOf in addPerson.js, personAttribute.js and TownPersonPage.jsx: this lane's side stands (the chair's word too). bcea233c and b6cc88e7 GO TOGETHER.
   - A mixed town's new person: the culture is drawn by the key first, then the name.
   - THE MEASURE, one man in a city; base and tip built the whole list for one press or one check, cured is the mean of 300:
 
@@ -204,5 +204,5 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 ## RESUME PLAN
 
 1. NAMES WIRE 3's order is SEAT-NAMES-WIRE-3.txt on lane/chair-2026-11-08; (a), (b), (c), (d), (f), (g2) are done (above).
-2. DONE: the name die (above), HELD for READER 4. NEXT: (g) part two, the first 540 of the 1,342 files (LC_ALL=C sort of the 73's pattern or generateSettlement) less the named ones, 502 files, tip against edfe8a0b; nameParts alone (about 8 minutes); then the one line to the chair: the list is done, the tip, three towns' names old beside new (seeds owner-celtic-1, owner-greek-1, owner-arabic-1, town, the census's dials).
+2. DONE: the name die (above), read and standing; THREE-TOWNS.md, the three towns for the owner. NEXT: (g) part two, the first 540 of the 1,342 files (LC_ALL=C sort of the 73's pattern or generateSettlement) less the named ones, 502 files, tip against edfe8a0b; nameParts alone (about 8 minutes); then the one line to the chair: the list is done, the tip, three towns' names old beside new (seeds owner-celtic-1, owner-greek-1, owner-arabic-1, town, the census's dials).
 3. Run tests by name, logs read from files; push by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
