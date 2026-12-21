@@ -12,6 +12,10 @@ BUILT, BY SHA:
   `namesOwnLanguage.test.js`, red first (6 of 6). MESOAMERICAN NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (lists, every pool;
   24 towns, seeds names5-meso-0 to -23).
 - e7942f5c, the count re-aimed (below).
+- 445f3799f2, A TOWN'S NAME FROM ITS OWN BLOCK, the Mesoamerican-inspired: `nameMaker.js :: townHalvesOf`, read by
+  `townNameYielding`: the block read from the cast's names (no seed reaches the town's name; `assembleSettlement.js` not
+  touched); the block's halves by `TOWN_HALF_BLOCKS` (ROWS-1 (v)); today's two draws read within them. Red first ("Ekpan" in a
+  Nahua town); green by name: namesOwnLanguage, nameTownYields, nameOriginNotTown, nameRowsMesoamerican, nameMaker.
 
 GREEN BY NAME after 3248ec44: namesOwnLanguage, nameRowsMesoamerican, nameParts, nameMaker, namesOffered,
 nameFormsGuarantee, namingDataCharset, namingDecontamination (re-aimed), namingSignedSwaps, oneWordNameTaken, nameMakerWiring,
@@ -33,6 +37,8 @@ FOR STRIKING (old beside new):
 - The four Nahua men of the age (Omacatl, Macuilmazatl, Matlacxochitl, Macuilcoatl) stand in the list, not in the row's pool.
 - A Maya lady (a noble's woman) bears "Ix" and a lineage, form `lineage`; a lord's name of the mother's line on men alone.
 - The lineage is a keyed pick per person (no family shares it), as every row's kindred.
+- A town-name half ROWS-1 (v) reads as of no block known (Chal, Kulub, chihua, ac, tzal) stands in both blocks; the day-name
+  block's town reads the whole lists; a town whose cast reads no block (none, or a tie) reads the whole lists.
 
 POOLS NOT FOUR TIMES THEIR OLD SIZE: the Welsh block (3 men, 2 women); the Maya women (12); the Zapotec day names (20,
 held). Nothing invented to reach it.
@@ -42,12 +48,13 @@ THE TESTS RE-AIMED:
   to none; the reader's day names to the Nahuatl then the English.
 - `namingDecontamination.test.js`, e7942f5c: mesoamerican femaleNames 73 to 69 (4 leave, ROWS-1 (vi)).
 
-NOT BUILT: a town's name from its own block (the Maya "Ekhuacan"); the East-Asian; the Steppe clans; the wider sweeps.
+NOT BUILT: a town's name from its own block for the Slavic blocks ("Crnatsy"); the East-Asian; the Steppe clans; the wider sweeps.
 
 RESUME PLAN (NAMES 5):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
 2. The split and the Zapotec names wait for rulings; build neither.
-3. Next: a town's name from its own block (Mesoamerican: Nahua and Maya halves by ROWS-1 (v)'s tags; the Slavic the same).
+3. Next: a town's name from its own block for the Slavic blocks (`townHalvesOf` is the pattern; ROWS-1 (v)'s E/S tags and
+   NAMES 3's new halves' tags from ROWS-1b).
 4. Then the East-Asian (the chair's ruling 5: nothing wired short; write its count), the Steppe clans (a second source
    each), then the wider sweeps of NAMES 4's plan point 2 and the tests that name 'mesoamerican'.
 5. Each: red first, its case in `namesOwnLanguage.test.js`, its count of names not in plain English letters here.
