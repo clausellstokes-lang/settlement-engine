@@ -112,6 +112,31 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 - The refusals a retry cannot cure (townPages.js "This ... is no longer in", en.js:1806 "could not be found, so
   {field} is unchanged"): not failure lines of the form; left.
 
+## LOOK 2: BUILT
+
+- the measure `10b654da0`; F1 to F8 `51dc91816` (red first: `tests/components/onePassFailureLines.test.jsx`).
+
+## LOOK 2: RED ON THE BASE (by name, before anything touched)
+
+- `tests/components/versionsTab.test.jsx`: "shows the flag-off notice when the feature flag is off"; "compares nothing on
+  one pick, then renders the comparison" (red run alone; green when run beside versionDiffView.test.jsx).
+- `tests/components/versionDiffView.test.jsx`: "refuses rather than half-renders when an entry carries no payload".
+
+## LOOK 2: TESTS RE-AIMED (each in its sentence's commit)
+
+- `tests/components/editKitPage.test.jsx`:91 and `tests/ui/townPowersFreshRow.test.jsx`:134: "Could not save this. Try
+  again." -> "This was not saved. Try again."; cause F3, F1.
+- `tests/ui/outputContainerFriendlyError.test.js`:29-31: /narrative layer could not be generated/ -> /narrative layer
+  was not generated/; cause F4.
+- `tests/components/versionsTab.test.jsx`:204: /could not be recorded/ -> /was not recorded/; cause F7.
+- `tests/lint/oneList.register.json`: the try-again-forms row of refusals.rerollFailed leaves (the register only
+  shrinks); cause F8.
+
+## LOOK 2: STOP
+
+- H4 previewFailed: its sentence is pinned letter for letter by an existing case under `tests/security`
+  (`editPagePreview.test.jsx`:233); not changed; sent to the chair.
+
 ## RESUME PLAN
 
 1. Read SEAT-LOOK-2.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
