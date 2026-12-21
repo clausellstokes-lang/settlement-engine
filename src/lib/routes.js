@@ -128,15 +128,15 @@ export const ROUTES = Object.freeze([
   // Legal / trust pages. Public + indexable (no nav block — they live in the
   // footer, not the top nav; no guard — anyone can read them). Content is
   // derived from the actual product behavior (see components/legal/*).
-  { view: 'terms',                 path: '/terms',                 title: 'Terms of Service' },
-  { view: 'privacy',               path: '/privacy',               title: 'Privacy Policy' },
+  { view: 'terms',                 path: '/terms',                 title: 'Terms of service' },
+  { view: 'privacy',               path: '/privacy',               title: 'Privacy policy' },
   { view: 'refunds',               path: '/refunds',               title: 'Refunds' },
   // RETIRED (the words rulings, RULED-4 1.2): the Portability Covenant and the
   // Contradiction Bounty pages are gone. The paths stay so an old link lands:
   // redirectForView forwards /covenant to the Privacy page (export and deletion)
   // and /bounty to About (its close carries the bounty's one sentence). Each title
   // is its destination's, for the one pre-redirect frame.
-  { view: 'covenant',              path: '/covenant',              title: 'Privacy Policy' },
+  { view: 'covenant',              path: '/covenant',              title: 'Privacy policy' },
   { view: 'bounty',                path: '/bounty',                title: 'About' },
   // V-18 — the DM Screen: an at-the-table DM tool (letter + dossier +
   // ledger + auspice) with a player-safe face. Reads the active settlement/
@@ -170,7 +170,7 @@ export const ROUTES = Object.freeze([
   // Titled as it opens, while the link is checked; the page names "Email confirmed"
   // through lib/seo.js setViewStateTitle once it is (P30).
   { view: 'confirm-email',         path: '/confirm-email',         title: 'Confirm your email',   feedback: false },
-  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
+  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase…', feedback: false },
 ]);
 
 // Param routes — matched after exact paths, IN ORDER. Each declares a matcher

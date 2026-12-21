@@ -306,12 +306,12 @@ export default function App() {
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
           const ref = (result.sessionId || '').slice(0, 12);
           setCheckoutToast({
-            text: `Payment received; the purchase is not confirmed yet. Reload later${ref ? ` (ref ${ref})` : ''}.`,
+            text: `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`,
             persistent: true,
           });
         } else {
           setCheckoutToast({
-            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through “Feedback & support”.',
+            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
             persistent: true,
           });
         }

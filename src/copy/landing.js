@@ -152,7 +152,7 @@ export const landing = {
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'AI writes the narration. You can remove it at any time.',
+    aiNote: 'AI writes the narration. You can remove it.',
     rawTag: 'As forged',
     // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
     // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
@@ -221,7 +221,7 @@ export const landing = {
     // launch lock stops being enforced without anyone deciding that it should.
     // Owner-gated (paid-surface behaviour); the chair rules. See .lane-resume.md.
     cta:   'See Cartographer',
-    micro: 'Turns on when you do. The free tier keeps working.',
+    micro: 'Turns on when you subscribe. Wanderer keeps working.',
     // The card's head names the span once (part two, row R3); the stamp "12 weeks in" left with it.
     whyTraceTitle: 'The first {week} weeks',
     // ⛔ `whyTraceTag` ('why-trace') IS DELETED (owner, 2026-09-19). The card

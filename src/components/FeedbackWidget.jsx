@@ -212,7 +212,7 @@ export default function FeedbackWidget({ visible = true }) {
 
           {generationRef && (
             <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
-              This note includes a reference to the settlement you are viewing, so we can find it.
+              Sent with a reference to the settlement you are viewing.
             </div>
           )}
 

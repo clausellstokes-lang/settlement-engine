@@ -380,8 +380,8 @@ export const en = Object.freeze({
   // that passes its own `sizes` still wins, because the gate's facts beat a default.
   refusals: {
     dailyCap: {
-      rubric: 'Free settlements',
-      body:   'That’s all for today. Sign in with a free account to keep forging and to reach {sizes}.',
+      rubric: 'Daily limit reached',
+      body:   'Sign in with a free account to keep forging and to reach {sizes}.',
     },
     // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
     // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
