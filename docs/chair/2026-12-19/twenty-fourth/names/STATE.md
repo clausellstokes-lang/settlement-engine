@@ -11,24 +11,70 @@ BUILT, BY SHA:
   personAttributeName, every `tests/generators/people/name*.test.js`. `held/` is emptied.
 - 2e6f569d1f, THE ADD'S BIRTH SEED: `addDrawnPerson` hands the maker `birth: settlement._seed`; nothing new stored. The
   case: `tests/domain/townEdit/addPersonBirthBlock.test.js`, red first (the Slavic South block, the Mesoamerican day block).
+- f676e9b9, THE NORSE-INSPIRED BLOCK: ROWS-1 (iii)'s 52 bynames ("inn" and the weak form for a man, "in" for a woman; a home
+  elsewhere and a ruler's byname each with its woman's form; the mark "inn ungi"); the trade stays English; "inn", "in"
+  declared particles, "skeggi", "skald" bynames declared whole (`nameForms.js` `bynames`, read by `nameParts.js`); ROWS-1b's 6
+  halves and 11 names, ROWS-1 (vi)'s 5; the row's pool: Einar for Amleth. NORSE NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (310
+  entries of the lists, every pool and mark; 24 towns' born names and town names, seeds names4-norse-0 to -23).
+- 2e3deb26, THE CELTIC-INSPIRED BLOCK, IN ITS ONE POOL: the 12 epithets in Irish (a woman's form) and in Welsh for the
+  Welsh-named (Brown, Strong, Quiet, Swift stay English there: NOT FOUND), declared whole to the reader; the marks "Og" and
+  "Fychan" (a mark's `people`); the 30 endings in Irish; ROWS-1b's 51 names, ROWS-1 (vi)'s 3; the row's pool: Fergal,
+  Amalgaid, Congalach for Alastair, Peadar, Pol; Isolde leaves. CELTIC NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (317 entries
+  of the lists, every pool and mark; 24 towns, seeds names4-celtic-0 to -23).
 
-RED, AND WHY: as NAMES 3 lists below (not this seat's), less the three unit (a) cured.
+RED, AND WHY (each red on the pushed tip ca88757d before the blocks, not re-aimed):
+- `tests/domain/tailCrisisBatch3.test.js` (r2r-thorp-1: "Julius Varus the Younger", the Latin block's; not the mark alone).
+- `tests/domain/personRenameReachesSentences.test.js` (2: dp-thorp-5200's premise, the Germanic block's).
+- `tests/generation.test.js` (village_riverside_river structure: a stored town, the join's).
+- NAMES 3's list below, less the three unit (a) cured.
+
+HELD, ASKED OF THE CHAIR (09:3x UTC; proposed smallest answer: hold until the owner has seen a Welsh pool):
+- THE CELTIC SPLIT into a Gaelic and a Welsh town's block, the 15 Welsh endings, a town's name from its own block: the Welsh
+  block holds 3 men's and 2 women's given names (Owain, Gwalchmai, Gwrtheyrn; Rhiannon, Olwen), a town of it would repeat them.
 
 NOT BUILT:
-- The seven peoples after the Norse (RESUME PLAN).
+- The six peoples after the Celtic (RESUME PLAN).
+- A town's name from its own block (the Slavic "Crnatsy", the Mesoamerican "Ekhuacan"): with each block's own unit.
+- The Norse and Celtic `titles` of `namingData.js` (an office's word, not a name) keep their marked letters.
 - FOUND, not ordered: letters that are not plain English letters in the naming lists of peoples already wired
   (`namingData.js`: germanic 13 entries, slavic 35); proposed smallest answer: fold them as the Norse block's are folded.
 
+FOR STRIKING (old beside new):
+- The Norse "the Skald": "skald" for a man and a woman (N-132: a woman bears it as a man); ROWS-1's "skaldkona" not wired.
+- ROWS-1 (vi) "Borkr", "Hallkell": "Bork", "Hallkel" (the row's one convention, as "Thorkel").
+- "Lofthaena" leaves with nothing in its place: its replacement Thurid already stands for Nerthus (ROWS-1b). The same for
+  the Celtic "Ruadh" (Flaithbertach stands for Murdoch) and "Waitling" (Fergal stands for Alastair).
+- The replacements whose old entry the row's own pool had already held out stand in the naming list alone (Norse: Thord,
+  Thorgeir, Grim, Eyvind, Thorbjorn, Kormak, Hallkel, Bork, Groa, Asgerd; the Celtic list's the same): not added to the pool.
+- Every marked letter folded: no accent; Norse "th", "d", "ae", "oe", "o" for o-slash; the Celtic daughter's "Ni" (was "Ni" with an accent).
+  Folding leaves three entries twice in the Celtic women's list (Una, Grainne, Orlaith) and "Vik" twice in the Norse halves.
+- The Gaelic "the Quiet": "Tostach" (ROWS-1 gives "Tostach / Ciuin"; the first taken).
+- The English bynames, marks and accented given names stay declared to the reader, so a stored name still reads.
+
+THE TESTS RE-AIMED:
+- `nameRowsNorse.test.js`, in f676e9b9: the ruler's byname `the ${second}` to the king's or the queen's list; "Skald" to
+  "skald"; the homes' words; the mark "the Young" to "inn ungi".
+- `councilSeatsOfTheKind.test.js`, 43449b17: "Jokull the Watchful" to "Jokull inn vakri", the same card.
+- `nameRowsCeltic.test.js`, in 2e3deb26: the accented "Ni" to "Ni"; "( the Younger)?" to "( Og)?" (2) and "( Fychan)?" (1).
+- `nameParts.test.js` line 104, e4b21690: the premise `!parts.particle` gains `&& !parts.reads` (an Irish epithet reads as a
+  byname with no particle).
+
 RESUME PLAN (NAMES 4):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-3.txt`, the seating message of NAMES 4 (from the chair), this section.
-2. THE BLOCKS, a people a commit, the Norse first, then Celtic, Greek, Arabic, Steppe, South-Asian, Mesoamerican,
-   East-Asian: from ROWS-1, ROWS-1b and OWNER-NAMES beside this file, wired as seen; each its case appended to
-   `tests/generators/people/namesOwnLanguage.test.js`, red first; after each, the count of that people's names whose letters
-   are not plain English letters written here (it must be none).
-3. A byname with no "the" is declared to the one reader (`nameParts.js`, `nameForms.js`); NAMES 2's plan point 6 below.
-4. A pinned name an ordered list moved is re-aimed by name, each kind of move a commit of its own, listed here. The golden
-   master and the stored towns are not recorded again. A red under `tests/security` is a stop for that unit, named to the chair.
-5. Run files one at a time (`sh scripts/gate-tail.sh npx vitest run <file>`); never edit `src` while a run is going.
+2. THE BLOCKS STILL OWED, a people a commit, in this order: Greek ("-idai" kindreds, ROWS-1b's half and 11 family names,
+   "Protostrator" leaves), Arabic (3 nicknames with the woman's forms, declared whole; the space before a second word; 16
+   halves, 9 leave; 8 names, 3 leave), Steppe (4 traits declared whole; 16 halves, 10 names; the 32 clans only with a second
+   source), South-Asian (6 halves; "Pandit" to "Somadeva"), Mesoamerican (Nahuatl day names in two words, "the Younger"
+   dropped; the Maya block; the Zapotec day names; 3 halves), East-Asian (nothing wired short). From ROWS-1, ROWS-1b,
+   OWNER-NAMES beside this file. Each: its case appended to `tests/generators/people/namesOwnLanguage.test.js`, red first;
+   then the count of that people's names not in plain English letters written above (it must be none).
+3. HOW A BLOCK WAS BUILT (the Norse, f676e9b9, is the pattern): the naming list edited in place, entry for entry; a byname
+   with a woman's form as a second pool beside the first, the same keyed pick; a byname with no particle in the reader's
+   `bynames`; the row's test re-aimed in the block's commit; any other pinned name in a commit of its own.
+4. After a block: run by name its row's test, `nameParts`, `nameMaker`, `namesOffered`, `nameFormsGuarantee`, the three
+   `tests/data/naming*.test.js`, and the tests that name that culture; a red is first run on a clean copy of the last pushed tip.
+5. Run files one at a time; never edit `src` while a run reads it. The golden master and the stored towns are not recorded
+   again. A red under `tests/security` is a stop for that unit, named to the chair.
 6. The larger pools on `lane/name-pools-2026-12-21` are not wired and not read.
 7. Push: `git push origin HEAD:refs/heads/lane/names-1-2026-12-20`, the hook's end read through a file; no line to the chair.
 
