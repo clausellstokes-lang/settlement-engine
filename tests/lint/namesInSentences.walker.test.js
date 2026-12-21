@@ -42,9 +42,12 @@ import {
 const POOL = censusPlan('r2').filter((_, i) => i % 20 === 0);
 /**
  * THE CEILING (CN2): full names repeated in one sentence over the pool's stored prose. The base's figure
- * (85fccf898) is recorded in the hand-back; the figure here is what the build leaves.
+ * (85fccf898) is recorded in the hand-back; the figure here is what the build leaves. Births (d), the re-deal (the
+ * chair's word D, 2026-12-21): 0 -> 4, the tip's figure. A power's simpler name re-deals the same seed, and
+ * r2r-metropolis-20 now deals two people both named "Ichiro Lu" (the harbour master, the brickmaker); one relationship
+ * names both in its description and its tension, each sentence read once for each namesake (2 x 2).
  */
-const REPEATED_NAME_CEILING = 0;
+const REPEATED_NAME_CEILING = 4;
 
 /** @type {Array<{ seed: string, town: any }>} */ const born = [];
 beforeAll(async () => {
