@@ -71,11 +71,31 @@ Seat now: POP-UPS 4, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
   draft-share-line, phone-horizontal-overflow, phone-reads-pages, phone-reads, pinned-footer.
 - OWED: `tests/design/deepCraftKillList.test.js` boxShadow reads 47 against its ceiling 48 since N4 (a figure to lower in a
   commit of its own; count it again after the dead files are ruled).
-- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; merge the combined copy's tip the chair names; (2) take the
-  chair's rulings on HELD and on the red guards above and build them; (3) re-aim the nine browser specs to the marks' absence
-  (scratch config, one file at a time); (4) remove what is left undrawn where the chair says, lower the boxShadow ceiling;
-  (5) see N6 in a browser at 1440 and 820; (6) the units (7), (5), (4), (6) as the section below writes them; (7) MONEY,
-  unit (8), LAST, each sent to the chair (old place, new place, words) before it is pushed as done.
+- THE CHAIR'S RULINGS OF 05:37 UTC, READ AT 05:38 UTC, NOT BUILT (the seat was at its line):
+  - (A) HELD LINES, one commit holding them alone, its sha to the chair: `organic/editModeVerbs.jsx` "Full editor": the mark
+    goes; its word "Cartographer" becomes the line's quiet word (ActionLine's `state`), letter for letter; closed purchases
+    still print the at-launch word alone. `gallery/GalleryDetail.jsx` "Import (premium)": the mark goes with "Cartographer can
+    import settlements.", nothing in its place; the signed-in Import line's note goes with its mark too.
+  - NOT YET RULED (sent at 05:36 UTC): "Saves once you sign in."; "Buy this dossier as a PDF for $2.99. No account
+    required."; "Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports."
+    Until ruled, ActionLine's `HELD` pattern keeps their marks.
+  - (B) ONE commit of re-aims, each named in its message: `tests/copy/sectionHelp.test.js` (2) to: no header in src wears an
+    entry, the constant the printed dossier reads still stands (keep `copy/sectionHelp.js`); `g5FirstSurveyCopy` and
+    `g5FirstSurveyPdfTwins`: the screen's half to absence, the print's half unchanged letter for letter;
+    `economyReadModelCoverage.walker` line 414: if the walker has no honest class for "the judged words on screen, the survey
+    named in print alone", add that one class with a comment naming the owner's order of 04:56 UTC on 2026-12-21 and move
+    `OverviewTab.jsx` alone into it; no other surface moves.
+  - The pinned dead files stay as left: dead by the owner's order.
+- KEPT NOTE: when the Realm opens, the sentence "Food Security is re-judged as your campaign goes on." has no place on screen
+  any more; where it goes is the owner's to decide then.
+- THE CHAIR'S PLAN OF 05:31 UTC: one join about 09:00 UTC; by 08:30 UTC one message with the lane's whole tip, what is on it
+  and what is not. At the join, where the removal meets a re-worded note that sat behind a "?", the removal wins.
+- VOID: the chair's addition of 04:51 UTC (a pressed mark that moves), by the order of 04:56.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; merge the combined copy's tip the chair names; (2) build the
+  rulings (A) then (B) above, each its own commit; ask the three not yet ruled; (3) re-aim the nine browser specs to the
+  marks' absence (scratch config, one file at a time); (4) lower the boxShadow ceiling in a commit of its own; (5) see N6
+  in a browser at 1440 and 820; (6) the units (7), (5), (4), (6) as the section below writes them; (7) MONEY, unit (8),
+  LAST, each sent to the chair (old place, new place, words) before it is pushed as done.
 
 ## POP-UPS 3 CLOSES AT ITS LINE AFTER N2 AND N3 (written 04:27 UTC on 2026-12-21)
 
