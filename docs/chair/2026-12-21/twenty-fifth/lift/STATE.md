@@ -36,7 +36,19 @@ and a second reader.
   stamp composed again from them), then presses the shared page, in that order (src/hooks/useGalleryShareControls.js),
   with tests/hooks/galleryShareClosingEye.test.jsx NEW (red on the base, green after). The 22 green files of (c)4 green
   again by name.
-- THE LIST (a) to (e) IS DONE at this commit; Q1 stands open (NOT FOUND).
+- d8bf5aab THE LIST (a) to (e) DONE; Q1 sent.
+- 9f9f98ed (c)7 Q1 AS THE CHAIR RULED: the Sharing page (src/components/gallery/MakerSharing.jsx) draws, with its other
+  choices and above a phone's width, a group "Rumours & News": one row a liftable rumour, the curate screen's own Row and
+  eye (Row now exported from CurateMode.jsx); an eye's press writes the share's overrides alone, as Done does; taking a
+  lifted rumour back then saves the town and presses. The rows are read by src/hooks/useLiftableRumorRows.js NEW (a
+  dynamic import); the overrides after a press by rumorLift.js :: overridesAfterLift, so the page holds no veil reading
+  of its own. Test tests/ui/makerSharingRumorLift.test.jsx NEW: red on the base (3 of 4), green after; THE PLANT (one
+  press lifts every rumour) reds it (2 of 4), taken out byte-identical. tests/security/editPageSwitch.test.jsx went red
+  on the first cut (the page read the veil itself) and is green on the cure as pushed; every file naming the page green
+  but tests/copy/sectionLabelsBritish.test.jsx (red before, the PDF's case).
+- (next) PICTURES, by the lane's dev server, the page mounted alone on a born town (rr-germanic-town-5), the Sharing form
+  only: docs/chair/2026-12-21/twenty-fifth/lift/pictures/sharing-{old,new}-{desk-1280,phone-390x844}.png. At a phone's
+  width old and new are byte-identical (the group is not drawn there).
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -67,6 +79,10 @@ and a second reader.
 - MAKER, Sharing, "Choose what's hidden", section "Rumours & News": old: one row ("What the DM knows to be true"); new:
   that row, then one row a liftable rumour: its telling over where it is heard, with the existing eye and its existing
   state words ("Hidden from readers, by default" / "Shown, by you"). No new words.
+- MAKER, the Sharing page above a phone's width: old: no rumours; new: after "Hide all secrets" (and the narration's
+  pair), a group headed "Rumours & News", one row a liftable rumour (its telling over where it is heard, the eye "Hidden" /
+  "Shown" and its state words); the bookmark's "Jump to" list gains "Rumours & News" as it holds the page's other groups.
+  At a phone's width nothing changes.
 - READER (the shared page on every road, and the player view), the Rumours tab: old: no rumour of the town; new: where
   the maker lifted any, a section headed "Rumours in <town>" (the maker's own head, letter for letter) and one entry a
   lifted rumour, its telling over where it is heard. No new words.
@@ -74,7 +90,7 @@ and a second reader.
   a line, its telling and " (by default)", and is counted in N. No new words.
 
 ## NOT FOUND
-- Q1 (sent to the chair): the screen the design names for the press ("Choose what's hidden", src/components/gallery/
+- Q1 ANSWERED by the chair (built at 9f9f98ed): the screen the design names for the press ("Choose what's hidden", src/components/gallery/
   CurateMode.jsx, drawn by ShareToGallery.jsx) is mounted by nothing under src at this base; the live Sharing page is
   MakerSharing.jsx, which draws no such screen. The rows are built where the design names them (step (c)4). PROPOSED
   SMALLEST ANSWER: draw the same Rumours rows (the curate screen's own Row and eye, telling over where heard) on the live
@@ -95,9 +111,10 @@ and a second reader.
 ## RESUME PLAN
 1. Read the seat file and COMMON-TWENTY-FIFTH on lane/chair-2026-11-08; the design is the chair's private message only.
 2. The list (a) to (e) is built and pushed; nothing is half made. Tip: this commit.
-3. Open: Q1 (NOT FOUND). On the chair's ruling, build its answer red first: a test, then the rows on the ruled page.
+3. Q1 is built (9f9f98ed). Nothing is open but the chair's and the second reader's reading.
 4. The arm: tests/security/liftedRumorServed.pglite.test.jsx (about one minute); green 4 of 4 at (c)2 and after.
 5. Per-step tests: tests/domain/display/rumorLift.test.js, tests/components/publicProseLift.test.js,
    tests/lib/saves.rumorLift.test.js, tests/components/curateModeRumorLift.test.jsx,
-   tests/components/rumorsTabLifted.test.jsx, tests/hooks/galleryShareClosingEye.test.jsx.
+   tests/components/rumorsTabLifted.test.jsx, tests/hooks/galleryShareClosingEye.test.jsx,
+   tests/ui/makerSharingRumorLift.test.jsx; the guarded case tests/security/editPageSwitch.test.jsx must stay green.
 6. Not written: the change under supabase above. Not run: the first-paint byte ratchet.
