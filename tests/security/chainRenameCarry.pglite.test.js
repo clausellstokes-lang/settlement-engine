@@ -169,6 +169,16 @@ describe('S1, the database\'s half: a hide set while a rename is saved holds on 
       expect(said(await t.read(), ['GUILDWORDS', 'WARDENWORDS AGAIN', 'COUNCILWORDS'])).toEqual(['WARDENWORDS AGAIN', 'COUNCILWORDS']);
     });
 
+    it(`${road}: a power's earlier names are a key: the hide follows it, and another power changed in the same write stays open`, async () => {
+      const t = await w.town(road);
+      await t.hide([GUILD]);
+      const next = renamed(TOWN, 'Old Guild', 'New Guild');
+      next.powerStructure.factions[2].description = 'WARDENWORDS ANEW'; // another power's words change in the same write
+      await t.save(next);
+      await t.press();
+      expect(said(await t.read(), ['GUILDWORDS', 'WARDENWORDS ANEW', 'COUNCILWORDS'])).toEqual(['WARDENWORDS ANEW', 'COUNCILWORDS']);
+    });
+
     it(`${road}: a reorder and a swap of same-count cards show no card the maker hid`, async () => {
       const t = await w.town(road);
       await t.hide([FLOOD, GUILD]);
