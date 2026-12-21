@@ -1,0 +1,330 @@
+Abbad
+Asbat
+Hashim
+Muflit
+Suktan
+Abd al-Azim
+Ashhab
+Hatim
+Muhallab
+Abd al-Aziz
+Aslam
+Haykal
+Muhammad
+Tahir
+Abd al-Baqi
+Atrad
+Mujahid
+Talha
+Abd al-Basir
+Ayyub
+Hunayn
+Mujariq
+Abd al-Gafur
+Imran
+Mulahhab
+Abd al-Gani
+Bakr
+Mundhir
+Tayyib
+Abd al-Hakim
+Balj
+Iyad
+Musab
+Abd al-Hamid
+Baqi
+Tammam
+Abd al-Haqq
+Barakat
+Muslim
+Abd al-Jabbar
+Mutarrif
+Thabit
+Abd al-Jalil
+Battal
+Ismail
+Tuways
+Abd al-Jaliq
+Bulqasim
+Jafar
+Ubada
+Abd al-Kabir
+Dimam
+Nafidh
+Abd al-Karim
+Darras
+Jahhaf
+Nafis
+Ubayd Allah
+Jahwar
+Ubayda
+Abd al-Majid
+Jalaf
+Ubaydun
+Abd al-Malik
+Dulaf
+Jalaf Allah
+Nizar
+Ulaym
+Abd al-Muti
+Jalhama
+Nudhayr
+Abd al-Munim
+Faraj
+Jalid
+Nuh
+Uqayl
+Abd al-Nur
+Farqad
+Jalil
+Urayb
+Abd al-Qadir
+Fath
+Abd al-Qahir
+Fulayh
+Jami
+Qatan
+Abd al-Qawi
+Fulays
+Jarir
+Qays
+Abd al-Rahim
+Jattab
+Wahb
+Abd al-Rahman
+Ganim
+Jayr
+Razin
+Abd al-Rauf
+Garib
+Jayrun
+Wasim
+Abd al-Salam
+Abd al-Wadud
+Habib
+Jubayr
+Safi
+Wathima
+Abd al-Wahid
+Hafs
+Juda
+Safwan
+Wazir
+Abd al-Wahhab
+Hajib
+Jumahir
+Sajr
+Yaish
+Abd al-Warith
+Hajjaj
+Juzayy
+Salih
+Adi
+Hakam
+Kathir
+Yabqa
+Affan
+Kaysan
+Sadan
+Aidh
+Hamdin
+Kulayb
+Hamdis
+Mabad
+Yaqut
+Ala
+Hamdun
+Man
+Sahl
+Yasin
+Ali
+Mahbub
+Salama
+Yasir
+Hammad
+Mahfuz
+Yaskar
+Hamza
+Mahmud
+Yazid
+Amr
+Majluf
+Salmun
+Aqil
+Makki
+Saqi
+Yunus
+Asim
+Sarur
+Yusr
+Atarid
+Hayyan
+Shabib
+Atiyya
+Hazm
+Shabtun
+Zaban
+Atiq
+Masud
+Zafir
+Ayshun
+Hizam
+Maslama
+Shith
+Ayyash
+Hubab
+Maymun
+Shuayb
+Hudayda
+Mirdas
+Shuba
+Aban
+Hurayth
+Misbah
+Shurayh
+Aflah
+Afnan
+Hani
+Mubarak
+Zuhayr
+Harith
+Mudrik
+Siraj
+Asbag
+Mufarrij
+Sufyan
+Zurar
+Abd al-Zahir
+Abdus
+Allan
+Alqamah
+Ammar
+Anas
+Arubah
+Ata
+Bakkar
+Bashshar
+Bishr
+Dabbah
+Daffafah
+Dahhak
+Damdam
+Dirar
+Durayd
+Farras
+Fudayl
+Ghassan
+Hamdan
+Harb
+Harthamah
+Hujr
+Humayd
+Iyas
+Jahm
+Khalaf
+Khalil
+Khattab
+Khuzaymah
+Labid
+Maqil
+Mishal
+Muadh
+Muammar
+Mughirah
+Munqidh
+Muqatil
+Muzahim
+Nafi
+Najdah
+Nusayr
+Qatadah
+Qurrah
+Qutaybah
+Rafi
+Ramadan
+Rawh
+Rubah
+Sadaqah
+Salm
+Sawwar
+Sayf
+Shahib
+Shaybah
+Shihab
+Shuqayr
+Sinan
+Sulaym
+Surayj
+Tawbah
+Thalab
+Thawabah
+Thawr
+Umarah
+Unaynah
+Urwah
+Utbah
+Wada
+Wasil
+Yamin
+Abd al-Latif
+Anbar
+Ayyad
+Farraj
+Firas
+Hanif
+Humam
+Jawhar
+Jamil
+Masruq
+Muqallad
+Murshid
+Nadr
+Radi
+Sayyar
+Shakir
+Wafid
+Wahib
+Yasar
+Adham
+Adib
+Afif
+Akif
+Akmal
+Alim
+Amjad
+Anis
+Ashraf
+Atif
+Ayman
+Azhar
+Baha
+Bahij
+Bashar
+Burhan
+Fadi
+Fahd
+Faiz
+Fakhri
+Farhan
+Fathi
+Fawzi
+Fikri
+Hadi
+Halim
+Hamdi
+Hasib
+Hilmi
+Ihab
+Ihsan
+Isam
+Jawad
+Mahir
+Majdi
+Muhsin
+Mukhtar
+Munir
+Nadir
+Naif
+Najib
+Nazih
+Nazim
