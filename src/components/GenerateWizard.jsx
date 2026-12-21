@@ -42,6 +42,7 @@ import { WizardLoadedBanners } from './generate/WizardLoadedBanners.jsx';
 import { WizardOutputToolbar } from './generate/WizardOutputToolbar.jsx';
 import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
 import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
+import { takeForgeAtOnce } from '../lib/forgeAtOnce.js';
 import { SIZE_LABEL } from '../config/tierFacts.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
@@ -122,6 +123,15 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // but a draft survives in localStorage. Read once at init; the restore banner
   // only renders in the empty state (no settlement), so no mount effect is needed.
   const [restorableDraft, setRestorableDraft] = useState(() => readDraft());
+  // THE HOME PAGE'S ONE PRESS (the owner, 2026-12-21): the intent is taken once, on arrival, whatever the page then shows, so it
+  // is spent by this one visit; the hero answers it by calling its own forge, unless a kept draft stands here.
+  const [forgeAtOnce, setForgeAtOnce] = useState(false);
+  const forgeIntentTaken = useRef(false);
+  useEffect(() => {
+    if (forgeIntentTaken.current) return;
+    forgeIntentTaken.current = true;
+    if (takeForgeAtOnce()) setForgeAtOnce(true);
+  }, []);
 
   // ── Analytics: wizard-funnel session bookkeeping ─────────────────────────
   // Plain refs so they never trigger renders. `generatedThisSession` flips only
@@ -383,6 +393,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             onSignIn={onSignIn}
             onNavigate={onNavigate}
             isMobile={isMobile}
+            forgeAtOnce={forgeAtOnce && !restorableDraft}
             onPaper
           />
           {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real

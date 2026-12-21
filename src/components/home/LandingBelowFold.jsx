@@ -32,6 +32,7 @@ import {
   FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
+import { requestForgeAtOnce } from '../../lib/forgeAtOnce.js';
 import { t } from '../../copy/index.js';
 import { DEFAULT_DAILY_FULL_CAP } from '../../lib/anonGenCounter.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -761,7 +762,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>
+            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => { if (!signedIn) requestForgeAtOnce(); onNavigate('generate'); }}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>
           </div>
         </div>
         <TierStrip />
