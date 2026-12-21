@@ -120,3 +120,23 @@ describe('(c2) a refused turn-off keeps the switch drawn, unchanged, with the fa
     });
   }
 });
+
+describe('(c2) the failure line clears at the next press', () => {
+  test('inside the window: a refused turn-off, then a successful one: the line is gone and the switch shows off', async () => {
+    let refuse = true;
+    rpc.mockImplementation(async (name) => {
+      if (name === 'first_hundred_roll') return { data: { taken: 3, holder: true, shown: [] }, error: null };
+      if (refuse) { refuse = false; return { error: { message: 'refused' } }; }
+      return { error: null };
+    });
+    maybeSingle.mockResolvedValue({ data: { first_hundred_shown: true }, error: null });
+    const Toggle = await importToggle();
+    const { container } = render(<Toggle />);
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Show my name and image on the First Hundred' }));
+    await waitFor(() => expect(container.textContent).toBe(`${WORDS}That change could not be saved. Try again.`));
+    expect(screen.getByRole('checkbox').checked).toBe(true);
+    fireEvent.click(screen.getByRole('checkbox'));
+    await waitFor(() => expect(screen.getByRole('checkbox').checked).toBe(false));
+    expect(container.textContent).toBe(WORDS);
+  });
+});

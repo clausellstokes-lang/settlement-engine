@@ -141,7 +141,10 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
   its state unchanged, with "That change could not be saved. Try again." under it (the chair's word on the line), inside
   and outside the window. Cases: 2 added to `tests/ui/firstHundredToggleWindow.test.jsx`: red 2/2 before the cure, green;
   the file 7/7, `firstHundredToggle` and `foundersRoll` green, unchanged. Plant (the refused-turn-off branch removed)
-  reds both by name; restored. Sha: the commit after `6b4aa38e5f`.
+  reds both by name; restored. Sha `2c4a6cad84`.
+- (c2) READER 1's nit, the chair's order: one case, the failure line clears at the next press (inside the window, a
+  refused turn-off then a successful one: line gone, switch off). Green at birth, file 8/8; plant (setFailed(false)
+  taken out) reds it by name; restored. Its own commit, after `2c4a6cad84`.
 
 ## MEASURES (HUNDRED 2)
 - (e) First paint, `tests/build/vendorPdfLazy.test.js` with VERIFY_DIST=1 after `npm run build`, each tree built alone:
@@ -175,5 +178,5 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
 ## RESUME PLAN (HUNDRED 2)
 1. (a) `f1160c2866` pushed. (b) `5bd3309fff` pushed.
 2. (c) `56aeeed361` pushed, HELD, told to the chair. (e) and (f) written in this file (the commit after (c)).
-3. (e)(f) `bb440fc576`. (c2) pushed, HELD for READER 1 (the commit after `6b4aa38e5f`).
+3. (e)(f) `bb440fc576`. (c2) `2c4a6cad84` stands (READER 1); its clearing case is the commit after it.
 4. The whole list is built. SEAT CLOSED.
