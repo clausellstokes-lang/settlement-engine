@@ -13,6 +13,7 @@ import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -341,6 +342,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     || save?.aiData?.aiSettlement || save?.aiData?.aiDailyLife
   );
   const purchasesAreOpen = purchasesOpen();
+  const phone = useIsMobile(601);
   const exportsOpen = exportsOpenFor({ staff: useStore(selectExportStaff) });
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
@@ -403,6 +405,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   }
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
+  // AT A PHONE'S WIDTH NO "Export dossier" (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
+  if (phone) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];
