@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { crimePointsBoughtOf, watchLeavesOf, faithLeavesOf, crimeReadingOf, orderAfterCrimeOf } from '../../src/generators/economy/criminalPower.js';
 
-const T = Object.freeze({ dial: 1, ceilBase: 20, ceilStep: 5, watchFloor: 0.12, watchSpan: 170, brokenChain: 0.5, faithFloor: 0.72, faithSpan: 290, K: 6.11, S: 0.25, orderCut: 0.4, floor: 2 });
+const T = Object.freeze({ dial: 1, ceilBase: 20, ceilStep: 5, watchFloor: 0.12, watchSpan: 170, brokenChain: 0.5, faithFloor: 0.72, faithSpan: 290, K: 6.11, S: 0.55, orderCut: 0.4, floor: 2 });
 
 describe('the road: money buys points at par or less', () => {
   it('no capture buys nothing', () => { expect(crimePointsBoughtOf(0, 3, T)).toBe(0); });
@@ -52,16 +52,20 @@ describe('the reading (nought to 100): no hard top, and the dial keeps its force
     expect(r).toBeGreaterThan(99);
   });
   it('where no criminal house works, the reading is S times the dial through the brakes', () => {
-    expect(crimeReadingOf({ points: 0, working: false, dial: 50, watch: 1, faith: 1 }, T)).toBeCloseTo(12.5, 10);
-    expect(crimeReadingOf({ points: 0, working: false, dial: 50, watch: 0.8, faith: 0.9 }, T)).toBeCloseTo(9, 10);
-    expect(crimeReadingOf({ points: 0, working: false, dial: 100, watch: 1, faith: 1 }, T)).toBeCloseTo(25, 10);
+    expect(crimeReadingOf({ points: 0, working: false, dial: 50, watch: 1, faith: 1 }, T)).toBeCloseTo(27.5, 10);
+    expect(crimeReadingOf({ points: 0, working: false, dial: 50, watch: 0.8, faith: 0.9 }, T)).toBeCloseTo(19.8, 10);
+    expect(crimeReadingOf({ points: 0, working: false, dial: 100, watch: 1, faith: 1 }, T)).toBeCloseTo(55, 10);
   });
-  it('where a criminal house works, the dial adds nothing to the curve', () => {
-    expect(crimeReadingOf({ points: 5.23, working: true, dial: 100, watch: 1, faith: 1 }, T)).toBe(crimeReadingOf({ points: 5.23, working: true, dial: 0, watch: 1, faith: 1 }, T));
+  it('the petty floor holds in every town: a town with a criminal house never reads less than the same town without one', () => {
+    for (const points of [0, 0.5, 2, 5.23, 30]) for (const dial of [0, 50, 100]) {
+      const at = { points, dial, watch: 0.8, faith: 0.9 };
+      expect(crimeReadingOf({ ...at, working: true }, T)).toBeGreaterThanOrEqual(crimeReadingOf({ ...at, points: 0, working: false }, T));
+    }
+    expect(crimeReadingOf({ points: 0.5, working: true, dial: 100, watch: 1, faith: 1 }, T)).toBeCloseTo(55, 10);
   });
   it('never below the floor, at S nought too', () => {
     expect(crimeReadingOf({ points: 0, working: false, dial: 50, watch: 1, faith: 1 }, { ...T, S: 0 })).toBe(T.floor);
-    expect(crimeReadingOf({ points: 0, working: true, dial: 50, watch: 1, faith: 1 }, T)).toBe(T.floor);
+    expect(crimeReadingOf({ points: 0, working: true, dial: 0, watch: 1, faith: 1 }, T)).toBe(T.floor);
   });
 });
 

@@ -57,16 +57,17 @@ export function faithLeavesOf(religion, t) {
 }
 
 /**
- * THE READING (nought to 100) defence and the safety word hold. No hard top: a curve that nears 100. Where no criminal
- * house works, the maker's crime dial keeps its force: the greater of the curve and S times the dial through the
- * brakes. Never below the floor.
+ * THE READING (nought to 100) defence and the safety word hold. No hard top: a curve that nears 100. The maker's crime
+ * dial keeps its force IN EVERY TOWN (the chair's ruling of 09:15 UTC on 2026-12-21): the greater of the curve and S
+ * times the dial through the brakes, so a town with a criminal house never reads less crime than the same town without
+ * one. Never below the floor.
  * @param {{ points: number, working: boolean, dial: number, watch: number, faith: number }} town `points`: what remains
- *   after the brakes; `working`: a criminal house works; `dial`: the maker's crime dial; `watch`, `faith`: what each leaves
+ *   after the brakes; `working`: a criminal house works (no longer read; kept for the callers to come); `dial`: the maker's crime dial; `watch`, `faith`: what each leaves
  * @param {CriminalPowerNumbers} t
  */
 export function crimeReadingOf(town, t) {
   let reading = 100 * (1 - detExp(-Math.max(0, Number(town.points) || 0) / t.K));
-  if (!town.working) reading = Math.max(reading, t.S * (Number(town.dial) || 0) * town.watch * town.faith);
+  reading = Math.max(reading, t.S * (Number(town.dial) || 0) * town.watch * town.faith);
   return Math.max(t.floor, reading);
 }
 
