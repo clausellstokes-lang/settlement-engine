@@ -36,14 +36,15 @@ message alone.
 ## RED AND WHY
 - tests/security/partyLiveVersion.pglite.test.js, "PRESENCE", one line: it pins the last file that states
   _party_link_served to 225; R226-1's cure states it again in 226. Green on the base. A STOP sent to the second chair
-  at 07:19 UTC on 2026-12-21; not re-aimed without its word.
+  at 07:19 UTC on 2026-12-21; RULED (b) by the first chair: it stays red, named here, no re-aim.
 
 ## RUN BY NAME (with 226 as it stands at the close)
 - the new cases (servedPageDoorParity P1 to P4, servedPageDoorReads D1 to D4, closedPersonCardTwin): green.
 - 101 files under tests/security by name: green but the case above and two reds known before this lane (a hidden
   house's income figure; the census's pinned total). A worker was killed by the machine's memory limit in each long
   run (three workers): no file is at fault, but one file's result is missing from each run; run it with two workers.
-- not run: the old measure over the 36 towns under every eye, after the cure.
+- not finished: the old measure over the 36 towns under every eye, on 226 (begun at 07:24 UTC, stopped at the
+  line).
 
 ## NOT FOUND
 - none.
@@ -75,7 +76,9 @@ message alone.
 ## RESUME PLAN
 0. 226 is written and applied nowhere; the chair's reader found R226-1 to R226-7 (the chair holds the particulars); each is cured red-first on this lane before the file joins, and the head's claims are rewritten to what the file then does
    STANDING AT THE CLOSE: cured R226-1, R226-2 (ii), R226-4, R226-6, R226-7; declared R226-2 (i), R226-5; R226-3
-   declared and NOT cured (BUILT says why). Below, by label only:
+   declared and NOT cured (BUILT says why). ONE STANDING CASE STAYS RED BY THE FIRST CHAIR'S RULING (b), no re-aim:
+   the PRESENCE pin of tests/security/partyLiveVersion.pglite.test.js (RED AND WHY), for the reader of the finished
+   file. THE FILE MUST BE READ AGAIN BY A CHAIR AND A FRESH READER BEFORE IT JOINS. Below, by label only:
    - the measure under every eye re-run on 226;
    - the unnamed standing file whose worker exited, named and run alone (the memory limit: run with two workers).
 1. Read the seating message (ask the second chair for it and for the particulars of unit (i), sent by message alone).
