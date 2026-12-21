@@ -20,6 +20,10 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   - `1c64640e` UNIT (5), K3: the cascade preview (`dossier/CascadePreviewPanel.jsx`) is a named part under the pending changes'
     line: no fixed layer, blurred dim, side panel, dialog or Close mark; words, Apply and Cancel unchanged; mark to its heading;
     Escape inside answers Cancel. NEW `tests/ui/cascadePreviewInPlace.test.jsx` (2), red on the base. `05ad0d05` its re-aims.
+  - `cff58ef4` UNIT (5), K2: the export sheet (`settlement/ExportSheet.jsx`) is a part of the flow where it is mounted (above the
+    dossier on a saved page; under the draft's Export button): no layer, dim, dialog, box or ground; a hairline above and below;
+    every word and control kept, the Close verb too; mark to its title (brought into view); Escape inside answers Close. NEW
+    `tests/ui/exportSheetInPlace.test.jsx` (2), red on the base. `28fe7f2d` its re-aims; `57644a56` and `15a7316f` two figures.
 - NOT FOUND LIVE: K5 (`gallery/GalleryFilterShell.jsx`'s sheet) is mounted only by `GalleryMapsSidebar.jsx`, drawn only on the
   Gallery's Maps and Campaigns tabs (doors closed). The Gallery's settlements list already folds its Filters in place. Left as it
   stands (the chair's ruling of 19:43 UTC: the dark ones are left).
@@ -28,14 +32,17 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
   `tests/components/phoneChromeFloor.census.test.js` (2, as POP-UPS 5 lists; its /settlements row not re-recorded here);
   `tests/components/settlementWorkbenchMount.test.jsx` (1 or 2 by the run: the lazy mount's wait times out; it mocks the
   cascade panel whole, so K3 cannot reach it); deepCraftKillList's rgbaLiterals now 109 (K3 took out the dim's one rgba;
-  the pin, 111, was already red at 110 on the base: not re-recorded).
+  the pin, 111, was already red at 110 on the base: not re-recorded); `tests/components/exportDraftButton.test.jsx` (1) and
+  `tests/components/doorsCuresShownTraditions.test.jsx` (2), red with K2's file at the base's.
   deepCraftKillList borderRadius 45 over 44 and rgbaLiterals 110 under 111 (as POP-UPS 6 lists).
 - RUN GREEN BY NAME after K6: galleryReportDialogLine, uiMiscHardening, galleryPage, warningsOnPaper, dialogExit.walker,
   uiA11yContract.walker, bottomAnchoredChrome.walker, reportInPlace. After K4: libraryMobile, mobilePrimitives,
   lookPanelsBottomSheet, lucideTotality, doorsCuresLibraryFilters, lookPanelsFoldMarks, wordsBuildC.pins, libraryToolbar,
   lookSiteLibraryFinds, libraryFiltersInPlace. After K3: cascadePreviewOnPaper, cascadePreviewHonesty, cascadePreviewLinkedSaves,
   dossierMobileGate, pendingChangesBarRefusal, pendingChangesBarScope, pendingNoticeOnPaper, dialogExit.walker,
-  uiA11yContract.walker, cascadePreviewInPlace.
+  uiA11yContract.walker, cascadePreviewInPlace. After K2: lookPanelsExportSheet, exportSheetStrandedPick, doorsCuresExportPicker,
+  actionsPanelRelocation, settlementDetailPdfThreading, dossierRailLive, editorOut, a11yNavigationWiring, dialogExit.walker,
+  rawColorLiteral, uiA11yContract.walker, foundryLazy, exportSheetInPlace.
 - NOT RUN: no browser case for K6.
 - THE TESTS RE-AIMED (file: old; new; cause K6):
   - `tests/components/uiMiscHardening.test.jsx`: role dialog, aria-modal "true", Escape on the window; role form, no aria-modal,
@@ -45,15 +52,23 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
     press; no dialog.
   - `tests/ui/cascadePreviewOnPaper.test.jsx` (1) and `tests/ui/cascadePreviewHonesty.test.jsx` (3) (K3): role dialog; role
     region named "Cascade preview".
+  - `tests/components/lookPanelsExportSheet.test.jsx` (K2): role dialog; region "Export dossier". The sheet's edge all round; a
+    hairline above and below.
+  - `tests/ui/a11yNavigationWiring.test.js` (K2): ExportSheet.jsx in the list of modals with trap and aria-modal; out of it, and a
+    case that it carries neither and no dialog role.
+  - `tests/lint/rawColorLiteral.test.js` (K2): BUDGET 849; 848 (the sheet's '#fffbf5' ground). SIGNED BY THE SEAT.
+  - `tests/lint/dialogExit.walker.test.js` (K2): the floor of rendered dialogs 25; 24 (the export sheet). SIGNED BY THE SEAT.
 - FOR STRIKING: OLD the report a plate on a dimmed page with a title bar and a Close mark; NEW a form in the page's flow under the
   press, its title and fields as before, no Close mark (Cancel does it).
   OLD the phone's Library Filters a sheet from the window's foot with a title and Close; NEW a row under the press, no title, no
   Close (a second press folds it).
   OLD the cascade preview a side panel over a blurred dim with a Close mark; NEW a part under the pending changes' line, its
   heading, lines, Apply and Cancel as before, no Close mark (Cancel does it).
+  OLD the export's choices a sheet on a dimmed page; NEW a part of the page: on a saved town's page above the dossier (where the
+  sheet was mounted; the Export line stays in the bookmark and the part is brought into view), under the Export button on a draft.
 - CHOICES NOT BUILT: none.
-- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) next: K2 (export), K1 (feedback: a page).
-  K6, K4, K3 built; K5 dark. (3) Then (4) P1 HELD, (6) G1, the small list
+- RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) next: K1 (feedback: a page, its own route).
+  K6, K4, K3, K2 built; K5 dark. (3) Then (4) P1 HELD, (6) G1, the small list
   (1), (4), (5) of POP-UPS 5, MONEY last (each to the chair first). (4) Browser set-up as POP-UPS 5's.
 
 ## POP-UPS 6 (begun 08:35 UTC on 2026-12-21)
