@@ -1,21 +1,16 @@
-import { Children, Suspense, lazy, useCallback, useEffect, useRef } from 'react';
+import { Children, useCallback, useEffect, useRef } from 'react';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { ActionLine, textOf } from './ActionLine.jsx';
 import { SaveToLibraryButton } from '../generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
 import ExportDraftButton from '../generate/ExportDraftButton.jsx';
-import { ForgeAgain, NewDraft } from '../generate/WizardOutputToolbar.jsx';
 import { hostDraftActions } from '../generate/draftActionsLead.js';
 import { useStore } from '../../store/index.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
-import { anonAtCap } from '../../lib/anonGenCounter.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { SHARE_ON_ARRIVAL } from '../settlementDetail/shareOnArrival.js';
 import './draftActions.css';
-
-// The drawer stays off the dossier's synchronous path, as it stayed off the bar's.
-const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
 
 /**
  * organic/DraftActions.jsx: A MADE DRAFT'S ACTIONS IN THE DOSSIER'S BOOKMARKS (DRAFT ACTIONS 1; the twentieth chair's T-35 point
@@ -27,13 +22,11 @@ const SimulationDrawer = lazy(() => import('../dossier/SimulationDrawer.jsx'));
  *   2. THE ONE-TIME PURCHASE (BuyThisDossier.jsx), a plain line by the kit's verb.
  *      Beside the save it draws no "save it first" line where a save is possible (T-39 point 5 (b)).
  *   3. THE EXPORT (generate/ExportDraftButton.jsx), a plain line by the kit's verb.
- *   4. THE DARK BAR'S THREE VERBS (the chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2), after the export in the bar's order:
- *      "How it was made" (dossier/SimulationDrawer.jsx), "Forge again" and "New Draft" (generate/WizardOutputToolbar.jsx's
- *      `ForgeAgain` and `NewDraft`), each a plain line; the mark that stood before "Forge again" left with the bar's box.
- *   5. "CHANGE SETTINGS" (DRAFT ACTIONS 8, S4 (i); the chair's ruling (A) of 20:46 UTC on 2026-12-15), after "Forge again" and before
- *      "Start over": Create's own way back to the form (`handleBack`, its confirm and its exit unchanged), handed ONLY where a form
- *      stands to go back to (a mode is set); a draft the landing's instant forge made has none, and "Start over" is its way back.
- *   6. "SHARE" (DRAFT ACTIONS 8, S4; the chair's seating order (f)), after the save's line, ONLY ON A JUST-SAVED DRAFT a signed-in
+ *   4. NO WAY ON FROM HERE (the owner's words of 2026-12-20, 19:43 and 19:48 UTC; the chair's M-ACT (1)): "Edit" (signed out),
+ *      "How it was made", "Forge again" and "Sign in to forge again", "Change settings" and "Start over" are drawn here no more,
+ *      for any visitor, and nothing stands in their place. The exports they used
+ *      (`ForgeAgain`, `NewDraft`, CHANGE_SETTINGS, SIGN_IN_TO_FORGE and their hints) stay, undrawn, on the cleanup list.
+ *   5. "SHARE" (DRAFT ACTIONS 8, S4; the chair's seating order (f)), after the save's line, ONLY ON A JUST-SAVED DRAFT a signed-in
  *      maker can share now (its own copy of the condition: signed in; an active save id; its listed row, if the list holds one,
  *      active): its press opens the saved page with its share panel open (settlementDetail/shareOnArrival.js: one press of the
  *      page's own control, read once). Nothing of the share itself moves.
@@ -121,22 +114,12 @@ export default function DraftActions({ draft, reveal }) {
     const row = Array.isArray(s.savedSettlements) ? s.savedSettlements.find((e) => String(e?.id) === String(s.activeSaveId)) : null;
     return !row || isSaveActive(row) ? String(s.activeSaveId) : null;
   });
-  const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate, handleGenerate, generating = false, handleNewSettlement, handleBack } = draft;
-  // The day's forge is spent (read at each render: a forge's own end re-renders this part, its `generating` turning back).
-  const anon = useStore((s) => s.auth?.tier === 'anon');
-  const daySpent = anon && !generating && anonAtCap();
+  const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate } = draft;
   return (
     <ul className="lk-dr__verbs lk-dr__verbs--draft" ref={listRef}>
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
         <SaveToLibraryButton settlement={settlement} canSave={canSave} isMobile={isMobile} onSignIn={onSignIn} as={BoxSave} />
       </li>
-      {/* EDIT MODE'S LINE, SIGNED OUT (EDIT KIT 1, unit K1; the design's point (1)): "Edit" opens the sign-in pop-up as the save
-          does; signed in, a town not yet saved has no Edit line (Edit mode keeps its words on the saved row). */}
-      {anon && (
-        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="edit">
-          <ActionLine words="Edit" onClick={() => onSignIn?.()} />
-        </li>
-      )}
       {shareId && (
         <li className="lk-dr__act lk-dr__act--draft" data-draft-action="share">
           <ActionLine words={SHARE} hint={SHARE_HINT} onClick={() => navigate('settlements', { params: { id: shareId }, search: SHARE_ON_ARRIVAL })} />
@@ -150,22 +133,6 @@ export default function DraftActions({ draft, reveal }) {
       )}
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
         <ExportDraftButton as={BoxVerb} />
-      </li>
-      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="made">
-        <Suspense fallback={null}><SimulationDrawer variant="toolbar" as={BoxVerb} /></Suspense>
-      </li>
-      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="forge">
-        {daySpent
-          ? <ActionLine words={SIGN_IN_TO_FORGE} hint={SIGN_IN_TO_FORGE_HINT} onClick={() => onSignIn?.()} />
-          : <ForgeAgain handleGenerate={handleGenerate} generating={generating} as={BoxVerb} />}
-      </li>
-      {handleBack && (
-        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="settings">
-          <ActionLine words={CHANGE_SETTINGS} hint={CHANGE_SETTINGS_HINT} onClick={() => handleBack()} />
-        </li>
-      )}
-      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="new">
-        <NewDraft handleNewSettlement={handleNewSettlement} as={BoxVerb} />
       </li>
     </ul>
   );

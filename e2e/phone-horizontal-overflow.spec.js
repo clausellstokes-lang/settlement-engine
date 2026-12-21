@@ -1051,7 +1051,7 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
 test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test('SIM-FOCUS: from the draft\'s menu the keyboard opens the panel, and Escape or its close hands the focus back', async ({ page }) => {
+  test('SIM-FOCUS: the draft\'s menu holds no "How it was made", and no panel of that name opens', async ({ page }) => {
     test.setTimeout(120_000);
     await page.addInitScript(() => {
       try {
@@ -1071,10 +1071,6 @@ test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 3
     await settle(page, '/create');
     await page.getByRole('button', { name: /^(Forge|Generate) a / }).first().click();
     await page.getByPlaceholder('Search this dossier').first().waitFor({ timeout: 60_000 });
-    const focused = () => page.evaluate(() => {
-      const a = document.activeElement;
-      return a === document.body ? 'the page\'s body' : (a?.getAttribute('aria-label') || a?.textContent || '').trim();
-    });
     const panel = page.getByRole('dialog', { name: 'How it was made' });
     // RE-AIMED (CURES BROWSER 1): on a phone the draft's actions stand in the docked row's "Actions" menu, the box's own
     // lines in the box's order (DRAFT ACTIONS 7 S3, X-4 point 2 (c); src/components/organic/DossierRail.jsx), where the
@@ -1086,20 +1082,12 @@ test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 3
     await page.keyboard.press('Enter');
     await expect(menu).toBeVisible();
     // The control is drawn lazily; the walk begins once it stands in the menu.
-    await expect(menu.getByRole('button', { name: 'How it was made' })).toBeVisible();
-    const lines = await menu.locator('button, a[href]').count();
-    for (let i = 0; i < lines && (await focused()) !== 'How it was made'; i += 1) await page.keyboard.press('Tab');
-    expect(await focused(), 'the keyboard does not reach the control from the menu').toBe('How it was made');
-
-    for (const shut of ['Escape', 'its close']) {
-      await page.keyboard.press('Enter');
-      await expect(panel, 'a press on the control did not open its panel').toHaveCount(1);
-      expect(await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]')), 'the focus did not enter the panel').toBe(true);
-      if (shut === 'Escape') await page.keyboard.press('Escape');
-      else await panel.getByRole('button', { name: 'Close', exact: true }).press('Enter');
-      await expect(panel, `${shut} did not shut the panel`).toHaveCount(0);
-      expect(await focused(), `when the panel shut by ${shut} the focus did not come back to the control`).toBe('How it was made');
-    }
+    // RE-AIMED BY POP-UPS 2 (the owner's word of 19:48 UTC on 2026-12-20; the chair's M-ACT (2)): "How it was made" leaves every
+    // page. The menu stands with its lines, and no control of that name nor its panel is there to reach.
+    await expect(menu.locator('.lk-act__press').first(), 'positive control: the menu draws its lines').toBeVisible();
+    await expect(menu.getByRole('button', { name: 'How it was made' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'How it was made' })).toHaveCount(0);
+    await expect(panel).toHaveCount(0);
   });
 });
 

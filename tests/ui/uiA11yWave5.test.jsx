@@ -162,7 +162,9 @@ describe('M13 — the glossary trap survives a background re-render', () => {
     render(<Harness />);
     // Open the card.
     fireEvent.click(screen.getByRole('button', { name: /What is/i }));
-    const dialog = screen.getByRole('dialog');
+    // RE-AIMED BY POP-UPS 1, unit (3): the note unfolds in place (the note the word controls); was: the dialog
+    const word = screen.getByRole('button', { name: /What is/i });
+    const dialog = document.getElementById(word.getAttribute('aria-controls'));
     // Move focus to the LAST focusable (the "Read more" link), not the first.
     const link = within(dialog).getByRole('link');
     link.focus();

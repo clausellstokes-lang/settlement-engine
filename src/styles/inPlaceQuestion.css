@@ -1,0 +1,7 @@
+/* A QUESTION BEFORE AN ACT, ASKED IN PLACE (POP-UPS 1, unit (2); primitives/InPlaceQuestion.jsx): the page's own ink in the
+   pressed line's place; no layer, no box, no edge, no fill. */
+/* THE BOOKMARK'S OWN SANS, title and body both (the chair's R5 of 21:17 UTC on 2026-12-20); where no bookmark stands, the same face. */
+.lk-question { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.35rem 0; min-width: 0; font-family: var(--_sans, 'Nunito', system-ui, sans-serif); }
+.lk-question__title { margin: 0; color: var(--oc-ink-strong); font-size: inherit; font-weight: 700; line-height: 1.3; }
+.lk-question__body { margin: 0; color: var(--oc-ink-body); font-size: 0.9em; line-height: 1.45; }
+.lk-question__answers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.15rem; }

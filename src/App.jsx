@@ -19,6 +19,7 @@
  *   account     — Full account page (post-auth)
  *   admin       — Developer admin panel (elevated roles only)
  */
+import { sendForgeFromBar } from './lib/forgeFromBar.js';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { X } from 'lucide-react';
 import useIsMobile from './hooks/useIsMobile';
@@ -569,6 +570,7 @@ export default function App() {
     // reset needs a store nonce that has not landed yet — a 4a follow-up — so a
     // Create re-click falls through to a normal re-nav for now.)
     if (id === view && id === 'settlements') { setView('settlements'); return; }
+    if (id === view && id === 'generate') sendForgeFromBar(); // M-ACT (3): Forge on Forge is the way back to the form
     setView(id);
     // Free wanderers clicking Realm see a Cartographer-upgrade pitch (cooldown 24h
     // via the moments library; premium auto-skipped; anon is handled richer on the

@@ -266,11 +266,12 @@ describe('each control the ruling moves or renames', () => {
     expect(pageOf.querySelector('#gallery-comments')).not.toBeNull();
   });
 
-  test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
+  // RE-AIMED BY POP-UPS 2 (the owner's word of 19:48 UTC on 2026-12-20; the chair's M-ACT (2)): "How it was made" leaves the line.
+  test('signed in on a plan, the actions in order: Import, Vote, Copy link, Report apart', async () => {
     vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
     onTestFinished(() => vi.unstubAllEnvs());
     const c = await page(SIGNED_IN);
-    expect(actionWords(c)).toEqual(['Import', 'Like', 'Copy link', 'How it was made', 'Report']);
+    expect(actionWords(c)).toEqual(['Import', 'Like', 'Copy link', 'Report']);
     // the like's mark (the owner's word of 2026-12-16: a thumbs-up outline, the up arrow being the fold's): the shared ink mark, unspoken
     const mark = [...box(c).querySelectorAll('.lk-dr__actions .lk-act__words')].find((w) => w.textContent === 'Like').querySelector('.sf-ink-mark.sf-ink-mark--thumb');
     expect(mark).not.toBeNull();
@@ -284,7 +285,7 @@ describe('each control the ruling moves or renames', () => {
   test('where the maker allows no copy there is no first line: the actions begin with Like, and none is "Forge your own"', async () => {
     for (const auth of [SIGNED_IN, SIGNED_OUT]) {
       const c = await page(auth, { ...FIXTURE, importable: false });
-      expect(actionWords(c)).toEqual(['Like', 'Copy link', 'How it was made', 'Report']);
+      expect(actionWords(c)).toEqual(['Like', 'Copy link', 'Report']); // RE-AIMED BY POP-UPS 2: "How it was made" leaves (M-ACT (2))
       // anchored: the actions are asserted exactly on the line above
       expect(c.container.textContent).not.toMatch(/forge your own/i);
       cleanup();

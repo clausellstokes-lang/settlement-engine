@@ -1,0 +1,558 @@
+# POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
+
+Seat: POP-UPS 2, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), the successor of POP-UPS 1 on this
+lane, seated at `62b846923952d211b7450f559c3425acc9249d5b` (checked letter for letter). Its seating message's point 5 is its order
+(filed by the chair as `seats/SEAT-POP-UPS-2.txt` when it files it). Base: `423a5ad83139913a15e21a9d7e52449c5321759e` (the
+combined copy).
+
+## WHERE IT STANDS (POP-UPS 2, written 21:58 UTC on 2026-12-20)
+
+THE CHAIR'S ORDER OF 21:36 UTC (by message): cures 1 to 3 with their pins (DONE, `67a8e417`, money lines sent); the plain merge of
+the combined tip `2f669b080f5314cfabc5b0c053f389409bec07a0` (merge 21 of `lane/fifth-join-2026-12-13`) (DONE, `200ceca8`, no other
+change; the shared test file merged cleanly, both sides' cases kept, green); M-ACT (3) (DONE in the commit after it, with Q1,
+below); then cures 4 to 17 (4 to 10 and 15 done; LEFT: 11 to 14, 16, 17, the RESUME PLAN).
+
+### THE CHAIR'S ONE CURE OF 22:03 UTC
+
+- `src/lib/forgeFromBar.js` head comment: OLD "and his \"Yes:\""; NEW "and their \"Yes:\"" (the owner is they). No other such word in
+  this lane's added lines (searched). The chair's reads of 21:44 and 22:03 UTC: cure 3's money lines, the merge, Q1 and M-ACT (3)
+  STAND; the press caught in `App.jsx` STANDS for the owner's striking.
+
+### CURES 9 AND 10 (MONEY): WHAT WAS BUILT
+
+- `organic/DossierRail.jsx`, one line after the handed actions are read: "Regenerate the narrative?" is put away when a page's
+  handed actions replace the rail's own (so it cannot come back unasked and take the mark when that page closes), and when the
+  narration turns busy (`aiLoading` or `aiRegenerating`, the rail's props), so its progress words show and "Regenerate" cannot be
+  pressed into a no-op that still raises the pricing moment.
+- RED FIRST: `tests/ui/questionsInPlace.test.jsx` "the regenerate question is put away (cures 9 and 10)": 2 of 2 red on the tip
+  (`251a7806`), green after; PLANTS, each half of the condition taken out: each reds its own case; restored, sha256 equal. Run by
+  name, green: questionsInPlace (12), dossierRailLive, libraryDetailNoApplyRegenerate, editKitPage, dossier.smoke,
+  security/editTabsBookmarkActions (71 cases).
+- The exact diff lines sent to the chair after the push (hazard (ii)).
+
+### CURES 5, 6 AND 15: WHAT WAS BUILT
+
+- CURE 5 (R2): BELOW 80REM THE QUESTION IS DRAWN INSIDE THE DOCKED ROW'S "ACTIONS" MENU (`.lk-dr-row__menu`), the phone's and the
+  tablet's menu, not a pop-up; the "no dialog, the point at the question's centre is the question's own" check passes there.
+  `e2e/questions-in-place.spec.js` `actions()` at 820 fails if the row's "Actions" does not stand (no falling back to the box),
+  and `askedInPlace` asserts below 80rem that the question's ancestor is `.lk-dr-row__menu`: the spec 5 of 5 green.
+- CURE 6 (R5): `src/styles/inPlaceQuestion.css` names no `--oc-type-ui`; `.lk-question` itself is set in the bookmark's sans,
+  `var(--_sans, 'Nunito', system-ui, sans-serif)` (the same face where no bookmark stands), so title and body follow.
+- CURE 15 (R6): the title is an `h2` of the group (the dialog's title was an `h2`), the group labelled by it; `font-size:
+  inherit` and no margin, so the look holds.
+- RED FIRST: `tests/ui/questionsInPlace.test.jsx` "the question's title and type": R6 and R5, both red before, green after. Run
+  by name, green: questionsInPlace, dossierRailLive, a11y.audit, editKitPage, createModeAsksBeforeDiscard, dossier.smoke,
+  uiA11yContract.walker (95 cases).
+
+### Q1 AND M-ACT (3): WHAT WAS BUILT (one commit: the two meet in `GenerateWizard.jsx`, a choice for striking)
+
+- R8 MEASURED: a three-dot diff of every open lane (`town-second`, `power-law`, `income-shares`, `cures-after`, `census`)
+  against `2f669b08` leaves `GenerateWizard.jsx`, `App.jsx` and `nav/ArrowHeader.jsx` untouched: Q1 RELEASED.
+- Q1 (`GenerateWizard.jsx`): "Leave this draft?" is asked in place (`primitives/InPlaceQuestion.jsx`): over the made town where it
+  is shown, else under the mode picker where the dialog stood. Words and answers letter for letter ("Leave this draft?", "This
+  draft is not saved and will be lost.", Cancel, "Discard and go back" / "Discard and start new"); each does what it did.
+- M-ACT (3) MEASURE FIRST (in the browser, 1440, a free maker): Designer mode, "Mining colony", size Town, name "Hollowmere",
+  forged; the road `doExit('new')` taken (the store's own moves); Designer mode opened again: "Mining colony" pressed, the size
+  and the name kept. THE SETTINGS SURVIVE THE ROAD: no STOP.
+- M-ACT (3): the site bar's Forge, pressed while Forge is the page and a made town is shown, takes Start over's road: an unsaved
+  town asks "Leave this draft?" in place first, SIGNED IN OR OUT (the old road let a signed-out visitor through unasked; this
+  road asks, as the chair's ruling says); a saved town leaves at once; with no town shown nothing changes; elsewhere the bar's
+  Forge does what it did. NEW `src/lib/forgeFromBar.js` (an event's name and its sender; no stored state); `App.jsx`
+  `handleNavClick` sends it on Forge pressed on Forge (one line and its import); the wizard listens.
+- FOR STRIKING: the chair named `nav/ArrowHeader.jsx`; the press is caught in `App.jsx`'s `handleNavClick` instead, which both
+  the top bar and the phone's bottom bar call, so the phone (which has no top bar) gets the same way back. `ArrowHeader.jsx` is
+  not changed.
+- RED FIRST: `tests/ui/createModeAsksBeforeDiscard.test.jsx`: the re-aimed P39 case red on the old wizard (a dialog stood), and
+  four new cases (M-ACT (3): an unsaved town anon and free, asked in place, Cancel keeps, "Discard and start new" starts new; a
+  saved town leaves at once; no town, nothing): PLANT, the wizard's listener taken out, 3 of 3 red; restored, sha256 equal.
+  BROWSER: `e2e/made-town-actions.spec.js` "THE SITE BAR'S FORGE ON A MADE TOWN" at 1440x900, 820x1180 and 390x844, signed out
+  and in: asked in place (no dialog, the mark on Cancel), Cancel keeps the town, "Discard and start new" back to Forge's first
+  screen: 6 of 6 green (the spec 15 of 15); with the listener planted out, red at 1440.
+- THE FLOW HALVES OWED BY `a711ffa5`, RE-AIMED to press the site bar's Forge, green: `e2e/draft-verbs-box.spec.js` (2) (asked,
+  then a fresh start), `e2e/change-settings-line.spec.js` (asked; confirmed, the form opened again keeps archetype, size and
+  name), `e2e/flow-a-generate-save-export.spec.js` (asked; confirmed, the hero). `tests/components/draftActionsInTheBox.test.jsx`
+  "nothing in the Actions forges" stays an absence: the bar's road is pinned in createModeAsksBeforeDiscard.
+- RE-AIMED BY THE SEAT: `tests/ui/createModeAsksBeforeDiscard.test.jsx` P39 "UNSAVED draft": OLD the question read from
+  `role="dialog"`; NEW no dialog, the question read from `[data-question]`; KEPT every word, answer and act.
+- WORDS: none changed.
+- RUN BY NAME on the merged tree, green: the lane's readers (135 cases) and every non-security unit file naming the wizard, the
+  nav handler or the new module, but eight RED ON THE MERGED COMBINED COPY TOO, the same 24 cases without this commit:
+  createAdvancedCensus, createBasicCensus, createFirstOneControl, createFirstScreen.guards, createFormFrame, deepCraftKillList,
+  presumptionClasses.walker, campaignRuntimeCallerCoverage.
+
+### THE CHAIR'S RULINGS ON THE SECOND READ (21:17 UTC; strikeable by the owner), set down as the chair's
+
+- R1. The keyboard: the question is reached and answered by keyboard; each time it appears the mark goes to its first answer
+  (folded part or not); Escape inside answers the safe choice; after "Keep editing" the mark goes back to where the person was
+  (the field) if still on the page, else to the line that raised it; after the other answer, as before. No Tab trap and no
+  Escape from outside: it is not a layer.
+- R2. The docked row's "Actions" menu at 820 and 390 is the phone's and the tablet's menu, not a pop-up: a question asked inside
+  it stands in place.
+- R3. The dialog's "Close" is struck (the dialog's frame, not the question's words).
+- R4. Ruling (D): `tests/components/libraryDetailNoApplyRegenerate.test.js` is the one file shared with `918bfb8d` (it edits the
+  first case, this lane the second; three clean merge trials); the merger runs the merged file once `918bfb8d` lands.
+- R5. The serif was not intended: the question uses the bookmark's own sans, title and body both.
+- R6. The question's title is a heading inside the group.
+- R7. The re-aims reader's run choices (a) to (e) are accepted.
+- R8. Q1 is released only if a three-dot diff of every open lane against the newest combined tip leaves `GenerateWizard.jsx`
+  untouched; otherwise it stays held with its true reason.
+
+### THE SECOND READ'S CURES: WHAT WAS BUILT (cures 1 to 4, and 8)
+
+- CURE 1 (`editKit/EditingPage.jsx`, `organic/DossierRail.jsx`): each held move has its own key, a counter bumped wherever the
+  page holds a move (the site's guard, the browser's Back, Cancel), carried on the question as `key`; the rail opens "Actions"
+  (the box's part, or the row's menu) on each new key, and the question is drawn under that key, so each move asks afresh and
+  takes the mark again. The key is a number, never the question's object rebuilt each render.
+- CURE 8, WITH IT (`primitives/InPlaceQuestion.jsx`): the mark goes to the first answer once the part is open (tried again over up
+  to four frames while the part opens); the question remembers what held the mark when it appeared and, after "Keep editing" or
+  Escape, gives it back there if it still stands (the page's body is no place), else to the line; after the other answer, to the
+  line, else there; put away unanswered (a newer question in its place) it moves nothing. Its head comment says R1.
+- CURE 2 (`editKit/EditingPage.jsx`): pressing Save puts away a question standing, so nothing discards under a save; after the
+  write the page closes only if it is still mounted and the kit's open part is still the one saved.
+- CURE 3 (`organic/DossierRail.jsx`, MONEY): "Regenerate the narrative?" is put away whenever the bookmark is handed another
+  town (`save.id`), inside the rail.
+- CURE 4, THE PINS: `tests/ui/questionsInPlace.test.jsx`, four cases on the real editing page inside the real bookmark and on the
+  real rail: A1 (Back twice, the part folded between: open again, the mark on "Keep editing" again), A2 (the same by site moves),
+  M (a save in flight: no discard under it; a page moved to another part is not closed by the first part's save), C (the
+  question gone when another town is handed). RED on the tip before the cures, 4 of 4, each for its own reason. PLANTS, one per
+  cure (the key reverted to one constant; the part check and the put-away on Save taken out; the town's reset taken out): each
+  reds its own case; restored, sha256 of the three files equal. BROWSER: `e2e/questions-in-place.spec.js` "at 1440 by 900,
+  'Actions' folded" ("Actions" folded through `sf:dossier:folds`; two rounds of Back, fold, Back): green; with cure 1 planted
+  out, red at the second Back. The spec's four older cases green.
+- RUN BY NAME, green: questionsInPlace, dossierRailLive, components/editKitPage, security/editKitPage,
+  libraryDetailNoApplyRegenerate, editTabsBookmarkActions, editKitBookmarkLine, dossier.smoke, a11y.audit, dialogExit,
+  dialogExit.walker (117 cases). Lint: no new warning in the three files. Both typecheck gates at their ceilings.
+- WORDS: none changed.
+
+## WHERE IT STOOD AT POP-UPS 1'S CLOSE (written 20:14 UTC on 2026-12-20)
+
+POP-UPS 1 CLOSES HERE at its context line (COMMON point 11): M-ACT is read and recorded in the RESUME PLAN, nothing of it
+built; the next seat starts there.
+
+UNIT 0 (M-POP) pushed at `305d7028`. THE CHAIR'S RULING of 19:43 UTC (by message): the owner signed everything at 19:28:49
+UTC ("I pre-sign everything and sign everything now"), so a case that pins a pop-up's presence is re-aimed by the seat in
+the unit's own commit and listed below; Q22 to Q24 are the town lane's; menus and drop lists are controls and stay; the
+sync, stale-deploy and signed-out notices become a line in the page's flow at the top of the main column; the two
+Filters sheets become a row that unfolds under the Filters control at a phone's width; the undo history is (9); none of
+the paper lane's three repairs is taken; the dark ones are left as they stand (the cleanup list); order (2), (3), (7),
+(5), (4), (6), (8) last. Start before the merge in files that neither `918bfb8d` nor `9c717e32` changes; take the plain
+merge of the combined copy's next tip at the sha the chair names BEFORE the first commit touching any file they change.
+
+UNIT (3), FIRST PART, BUILT: N1 (the glossary word, `guidance/SurveyorGlossary.jsx`) unfolds its note in place (below).
+
+UNIT (2), FIRST PART, BUILT: Q14 (the bookmark's "Regenerate the narrative?") and Q15 (the editing page's "Leave this
+edit?") are asked in the pressed line's place. Q1 (`GenerateWizard.jsx`, changed by `9c717e32`) WAITS FOR THE MERGE.
+
+## RESUME PLAN (for a successor on another account)
+
+M-ACT, A NEW ORDER JOINED TO THIS LANE (the chair's messages of 19:57, 20:01 and 20:09 UTC on 2026-12-20; READ BY POP-UPS 1,
+NOTHING OF IT BUILT). The owner's words, 19:43:58 UTC (with a picture of a signed-out visitor's new town whose Actions read
+"Save to Library ?, Edit, How it was made, Sign in to forge again ?, Start over ?"): "Why is edit, start over, and forge
+again in the action those should be removed entirely"; 19:48:48 UTC: "And remove how it was made." THE CHAIR'S RULING:
+(1) out of a made town's Actions (`src/components/organic/DraftActions.jsx`), every visitor and tier, desk, tablet and
+phone, nothing in their place: "Edit" (the signed-out line that opens the sign-in), "Forge again" and "Sign in to forge
+again", "Start over", "How it was made", and "Change settings" (the chair's addition, strikeable). Stay: the save, Share,
+the purchase (switched off), the export. Exports nothing draws any more (ForgeAgain, NewDraft, SIGN_IN_TO_FORGE,
+CHANGE_SETTINGS and their hints) stay undrawn, listed for the cleanup list; no file deleted. (2) "How it was made"
+LEAVES EVERY PAGE (not moved: it leaves unit (3)'s list, so N5 is void): the made town's Actions; the Gallery visitor's
+line (`gallery/GalleryDetail.jsx`); the shared and players' pages (`OutputContainer.jsx`'s mount of
+`dossier/PublicSimulationBand.jsx`); `DossierActionBand`'s drawer if any live page draws it (the measure's reader found
+none: drawn only where not embedded, and the band stands only on the made draft, embedded). The drawer's files stay
+undrawn on the cleanup list. `tests/security/` is never written: if a case there goes red (`editPagePreview` line 114;
+`simulationRailReadsThePage`), STOP with the case and its output. (3) THE GAP, confirmed by the owner at about 19:58 UTC
+("Yes:" above the chair's line): the top bar's "Forge" (`nav/ArrowHeader.jsx`), pressed while a made town is shown on
+Forge, takes Start over's road (`GenerateWizard.jsx`, `requestExit('new')`), its question first wherever an unsaved town
+would be lost, signed in or out, the question's words letter for letter ("Leave this draft?", "This draft is not saved
+and will be lost.", "Discard and start new", Cancel) in unit (2)'s form (`InPlaceQuestion`). MEASURE FIRST in STATE that a
+signed-in maker's chosen settings survive this road; if not, STOP. Elsewhere the top bar's Forge does what it does
+today. (4) ORDER: now, (1) and (2)'s Gallery line in one commit pushed alone (DraftActions.jsx and GalleryDetail.jsx are
+free of `918bfb8d` and `9c717e32`); after the merge of the tip the chair names: (2)'s shared-page mount and (3), one
+commit (`ArrowHeader.jsx` with (3)). (5) TESTS: re-aims by the seat, each in its own commit, listed; a case pinning a
+line's presence re-aimed to its absence, every other assertion kept; a flow that pressed "Start over" or "Forge again"
+re-aimed to press the top bar's Forge. The chair's grep of readers at `423a5ad8`, a start not the whole list: e2e
+box-action-lines, change-settings-line, draft-actions-box, draft-bar-name-first, draft-share-line, draft-verbs-box,
+flow-a-generate-save-export, phone-horizontal-overflow, sharing-jump-field-phone, signin-one-container; tests
+components/createWorkflowRail, dossierRegenerateRefusal, draftActionsInTheBox, libraryDetailNoApplyRegenerate,
+pdfCureRoutes3, simulationDrawerPresentation; copy/wordsBuildC.pins; design/deepCraftKillList; lib/anonGenCounter;
+lint/bottomAnchoredChrome.walker, refusalNoticeCoverage.walker, presumedThings.widened.register.json;
+store/anonOneForgeADay; ui/a11yNavigationWiring, createModeAsksBeforeDiscard, draftForgeAgainSignedOut,
+galleryVisitorGuarantee, wizardBackOrigin, wizardOutputToolbar; build/paperEdge. `tests/ui/dossier.smoke.test.jsx` by name
+before each push. (6) Browser cases at 1440x900, 820x1180 and 390x844: the made town's Actions hold none of the six
+lines; the Gallery visitor's page and a shared page draw no "How it was made"; the top bar's Forge on a made town returns
+to the form (signed out: after the question). No pictures from the seat. (7) One line to the chair per push. Money (8)
+stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.js` is changed by `918bfb8d` too: settle it
+at the merge, every assertion of both kept.
+
+POP-UPS 2 CLOSED AT ITS LINE (the chair's message of 22:15 UTC), tip `7fee0b5d3` plus this file. FOR THE SUCCESSOR, IN ORDER:
+LEFT: cures 11, 12, 13, 14 (12 to 14 measure first), 16 and 17 (each as written below); then M-ACT (2)'s shared-page mount (the
+public band's "How it was made"); then N2, N3, N4 and N6 (N5 is void) and the units (7), (5), (4), (6), (8) LAST. CURE 7 STANDS
+DONE: built with cure 8 at `67a8e417` (InPlaceQuestion.jsx's head comment states R1; STATE's R1 and cure 8 lines say the same).
+READ BY THE CHAIR AND STANDING: the money lines of cures 3, 9 and 10; Q1 and M-ACT (3); the plain merge of `2f669b08`; the
+pronoun cure asked at 22:03. PUSHED WITH THEIR PINS, FOR THE NEXT CHAIR'S READING AT THE JOIN: cures 1, 2, 4, 5, 6, 8 and 15.
+
+THE ORDER NOW (the chair's message of 21:36 UTC): cures 1 to 3 DONE; the merge of `2f669b08` DONE; M-ACT (3) DONE (with Q1);
+THEN THE SECOND READ'S CURES 4 TO 17 (4, 5, 6, 8, 9, 10 and 15 DONE). LEFT, in this order: 11, 12, 13, 14, 16, 17 (each as
+written here; DONE ones kept for the record): 5 (`e2e/questions-in-place.spec.js` `actions()`: at 820
+fail rather than fall back to the box, and assert the question's ancestor is `.lk-dr-row__menu`; STATE says below 80rem the
+question is drawn in that menu and the "no dialog + centre point" check passes there, R2); 6 (`src/styles/inPlaceQuestion.css:4`:
+drop `font-family: var(--oc-type-ui)`, set the rail's sans `var(--_sans)` on `.lk-question` itself, R5); 7 (the head comment and
+STATE say R1: DONE with 8); 9 (`DossierRail.jsx`: clear the regenerate question when handed actions replace the rail's own; pin
+it); 10 (MONEY, `DossierRail.jsx`: clear it when the narrate act turns busy, `aiLoading` or `aiRegenerating`; pin it; send the
+chair the exact diff lines after the push); 11 (questionsInPlace on the real editing page: popstate raises "Leave this edit?" in
+place, Escape answers "Keep editing", where the mark lands: largely in A1, finish it); 12, 13, 14 (MEASURE FIRST, cure only if
+reproduced: the row menu left open at 820 after the answer; the bookmark's fade hiding the question at 1440 after scrolling to the
+end, cure `.lk-dr:has([data-question]) { animation: none; }` in `inPlaceQuestion.css`; the quill at 844x390 and 740x360 and
+"Discard and go back" below the screen, cure a dvh max-height with `overflow-y: auto` on `.lk-dr-row__menu:has([data-question])`
+in the same file); 15 (the title a heading, R6; `tests/ui/dossierRailLive.test.jsx` reads the title by its words); 16 (STATE: the
+shared file of R4 (named above); quote the re-aimed dossierRailLive reading word for word and say it passes on the parent's code
+too, 24 of 24, so the form is pinned only by questionsInPlace and the browser spec; Q1 per R8 (named above)); 17 (at the cured
+head: `npm run check:tail` with its own exit code; then questionsInPlace, dossierRailLive, libraryDetailNoApplyRegenerate and
+editKitPage under the load bound; then the browser spec). ALSO STILL OPEN FROM THE PLAN: M-ACT (2)'s shared-page mount (the
+public band's "How it was made", `OutputContainer.jsx`'s mount of `dossier/PublicSimulationBand.jsx`; read the STOP rules on that
+file first); then N2, N3, N4, N6 and the units (7), (5), (4), (6), (8) LAST. HAZARD: never link another checkout's node_modules
+whole for the browser spec.
+
+ORDER FOR A SUCCESSOR: M-ACT (1)+(2 Gallery) first (free now): BUILT AND PUSHED BY POP-UPS 2; then at the chair's merge sha: the plain merge, Q1, M-ACT (2
+shared mount)+(3), N2, N3; then N4, N6; then units (7), (5), (4), (6), (8) by the ruling of 19:43.
+
+NOW: unit (2)'s first part is pushed (`5125390a`: Q14, Q15); unit (3)'s N1 is pushed after it. OPEN IN UNIT (3), each read in
+the measure's table: N2 and N3 (the "?" tips, `organic/Devices.jsx:152`, `organic/ActionLine.jsx:126`: their placing is in
+`src/styles/organicDevices.css`, which `9c717e32` changes, so AFTER THE MERGE); N4 (`compendium/HelpPopover.jsx`: plan,
+its host `display: contents` so the "?" and the note are items of the label row, the row let wrap by a `:has()` rule in
+a sheet of its own, the note `flex-basis: 100%`, no change to `ConfigurationPanel.jsx`; NOTE that
+`tests/components/helpPopoverName.test.jsx` compares the open markup with a stored copy, `helpPopoverName.base.json`,
+which is never re-recorded: its OPEN half is re-aimed to the note's words and href read from that stored copy, the closed
+half kept byte for byte); N5 (`dossier/SimulationDrawer.jsx`, "How it was made", torn edge off: unfolds in place after
+its line; its sheet `paperPop.css` is free); N6 (`settlements/CampaignImportPanel.jsx`, free; its mount in
+`CampaignFolder.jsx` is changed by `9c717e32`, so the row that unfolds goes in the panel alone or waits). THEN: wait for the chair to name the combined copy's next tip; merge it
+plainly; then Q1 (`src/components/GenerateWizard.jsx:635`, "Leave this draft?") by the same primitive
+(`src/components/primitives/InPlaceQuestion.jsx`), red first in `tests/ui/questionsInPlace.test.jsx`, a browser case in
+`e2e/questions-in-place.spec.js`; then units (3), (7), (5), (4), (6), (8) by the ruling above.
+
+1. Fetch `lane/pop-ups-2026-12-20`; its tip must be the commit that carries this file. Read COMMON (twentieth, then
+   twenty-first to twenty-fourth), the seat files `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-POP-UPS-1.txt` and
+   `SEAT-POP-UPS-2.txt` on the record (where not yet filed, your own seating message), then the chair's file
+   `CHAIR-HANDOFF-TWENTY-FOURTH.md` for entries newer than AA-18 that name POP-UPS (none stood at 20:20 UTC).
+   M-ACT (3)'S COMMIT OWES THE FLOW HALVES set down under "M-ACT (1) AND (2) GALLERY" below: each case that pressed "Start over",
+   "Forge again" or "Change settings" and was re-aimed to their absence gets its flow back pressing the top bar's Forge.
+2. If no ruling on M-POP stands there: wait for it (build nothing).
+3. If it stands: plain merge of the combined copy at the sha the ruling names, then the units in the ruling's order
+   (the plan's order otherwise: (2), (3), (7), (5), (4), (6), (8) last), each red first, browser case at 1440x900 and
+   820x1180 finding no layer above the page, `tests/ui/dossier.smoke.test.jsx` run by name before each push that
+   changes the dossier, each pushed alone with its sha told to the chair in one line.
+
+## M-ACT (1) AND (2) GALLERY: WHAT WAS BUILT (POP-UPS 2)
+
+- `src/components/organic/DraftActions.jsx`: a made town's Actions draw the save, Share (a just-saved draft a signed-in maker can
+  share), the purchase (switched off) and the export, and nothing else: "Edit" (signed out), "How it was made", "Forge again" and
+  "Sign in to forge again", "Change settings" and "Start over" are drawn no more, for every visitor and tier, at every width, and
+  nothing stands in their place. The imports they alone used are dropped (`ForgeAgain`, `NewDraft`, `anonAtCap`, the lazy drawer);
+  the head comment says so. Create still hands `handleGenerate`, `handleNewSettlement`, `handleBack` and `generating`
+  (`GenerateWizard.jsx`, changed by `9c717e32`, untouched): they are read no more here.
+- `src/components/gallery/GalleryDetail.jsx`: the visitor's line is Import (where allowed), Like, Copy link, Report apart; the
+  "How it was made" line and its lazy drawer and `SimLine` are gone from the file.
+- WORDS: none changed; six lines cut from a made town's Actions and one from the Gallery visitor's line, old beside new:
+  OLD (signed in, from the form) "Save to Library, Export, How it was made, Forge again, Change settings, Start over"; NEW "Save to
+  Library, Export" (Share after a save). OLD (signed out) "Save to Library, Edit, How it was made, Sign in to forge again / Forge
+  again, Start over"; NEW "Save to Library". OLD (Gallery) "Import, Like, Copy link, How it was made, Report"; NEW "Import, Like,
+  Copy link, Report".
+- RED FIRST: the re-aimed unit cases below, run on a clean worktree of `62b84692`: 9 of 9 red. PLANT: a "Forge again" line put back
+  in the Actions and a "How it was made" line in the Gallery's: 7 of 7 red; taken out, sha256 of both files equal.
+- BROWSER (scratch config outside the tree, the container's browser, traces off): NEW `e2e/made-town-actions.spec.js`, 9 of 9
+  green at 1440x900, 820x1180 and 390x844 (a made town's Actions, signed out and signed in, hold none of the six lines, the save
+  among them; the Gallery visitor's page draws no "How it was made"); with the base's two files under the same server, 9 of 9 red.
+- RUN BY NAME, green: `tests/ui/dossier.smoke.test.jsx` and every unit reader of the chair's list (createWorkflowRail,
+  dossierRegenerateRefusal, draftActionsInTheBox, libraryDetailNoApplyRegenerate, simulationDrawerPresentation, wordsBuildC.pins,
+  anonGenCounter, refusalNoticeCoverage.walker, security/editPagePreview, anonOneForgeADay, createModeAsksBeforeDiscard,
+  draftForgeAgainSignedOut, galleryVisitorGuarantee, wizardBackOrigin, wizardOutputToolbar, bottomAnchoredChrome.walker,
+  a11yNavigationWiring, paperEdge) and the readers of either file's source (galleryPageErrorBoundary, tierWord.census,
+  galleryCountWords, partyLivePrintedOnly, launchPillHostWrap.walker, premiumGateSingleSource, dossierBarOneRow,
+  galleryDetailRestore, galleryGoneRoads, galleryImportHidden, galleryNotOpenPage, makerCommunity, partyLiveInPlace).
+- RED ON THE BASE TOO, NOT THIS UNIT'S (the same cases and the same errors on a clean worktree of `62b84692`):
+  `tests/design/deepCraftKillList.test.js` (borderRadius 45 > 44, rgbaLiterals), `tests/components/pdfCureRoutes3.test.jsx` (its
+  `OutputContainer.jsx` line), `tests/components/launchLock.upsells.test.jsx` (GalleryDetail's Import (premium) step),
+  `tests/lib/terrainReaderRouting.test.jsx` (2), `tests/lint/terrainReadSingleSource.test.js` (GalleryDetail's terrain receivers),
+  `tests/ui/partyLinkView.test.jsx` (the listed page's chrome).
+- BROWSER, the re-aimed specs (the scratch config): `e2e/draft-verbs-box.spec.js`, `e2e/change-settings-line.spec.js`,
+  `e2e/flow-a-generate-save-export.spec.js`, `e2e/draft-bar-name-first.spec.js` whole, green; `e2e/draft-actions-box.spec.js`
+  green but (5); `e2e/box-action-lines.spec.js` (R2) and both (R5) green; `e2e/phone-horizontal-overflow.spec.js` SIM-FOCUS green.
+  RED ON THE BASE TOO, NOT THIS UNIT'S (run with the base's files under the same server): `e2e/box-action-lines.spec.js` at 1440
+  and at 1920 (the saved page's actions not found) and (R3); `e2e/draft-actions-box.spec.js` (5) (the site's header over the
+  export's sheet at 10 and 40 px; red twice on the base, once green there in a mixed run); `e2e/draft-share-line.spec.js` (2, the
+  saved page); `e2e/sharing-jump-field-phone.spec.js` (Edit mode not on for the maker).
+- THE FLOW HALVES OWED TO M-ACT (3) (a choice, for striking): the top bar's Forge on a made town does nothing today (`App.jsx`
+  `handleNavClick` sets the view it is already on), so a flow that pressed "Start over", "Forge again" or "Change settings" cannot
+  yet be re-aimed to press it. In this commit those flows find the lines absent; M-ACT (3)'s commit re-aims them to the top bar's
+  Forge: `e2e/draft-verbs-box.spec.js` (2) (the question "Leave this draft?" and a fresh start), `e2e/change-settings-line.spec.js`
+  (the form back with its settings kept: the measure (3) names), `e2e/flow-a-generate-save-export.spec.js` (a fresh state),
+  `tests/components/draftActionsInTheBox.test.jsx` "nothing in the Actions forges".
+- FOR THE CLEANUP LIST (undrawn, no file deleted): `generate/WizardOutputToolbar.jsx` `ForgeAgain` and `NewDraft`; in
+  `organic/DraftActions.jsx` `CHANGE_SETTINGS`, `CHANGE_SETTINGS_HINT`, `SIGN_IN_TO_FORGE`, `SIGN_IN_TO_FORGE_HINT`;
+  `dossier/SimulationDrawer.jsx` (still mounted by `dossier/PublicSimulationBand.jsx` on the shared pages until M-ACT (2)'s
+  shared-page commit, and by `DossierActionBand.jsx`, drawn on no live page).
+
+## M-POP: THE MEASURE
+
+Read at `423a5ad8` by the seat's own reading of the code (five read-only readers, one per group, each claim of
+reach spot-checked by the seat: the Chronicle panel's single mount, the unused Section help, the unmounted rail
+confirm, the hidden Surveyor tab, the dead drawer mount in the action band). A pop-up here is a thing drawn in a
+layer above the page: fixed or absolute over the page, a top-layer popover, or `role="dialog"`.
+
+`918bfb8d` (EDITOR OUT 1, stage one) is NOT an ancestor of the base; "LEAVES" is read from that commit's own tree.
+
+Widths: D = desk 1440, T = tablet 820, P = phone 600 and under. Shared = a page a visitor or a player sees (gallery
+detail, the party link, a public dossier view). DOORS CLOSED today (`src/lib/underDevelopment.js`): the Realm and the
+map, custom content, the gallery's Maps and Campaigns tabs and a campaign's party link.
+
+### COUNTS BY KIND (live = drawn in a default build at this base)
+
+| line | kind | live | dark (orphan, switch off, door closed) | leaves with the editor |
+|---|---|---|---|---|
+| (1) | the sign-in | 1 | 0 | 0 |
+| (2) | a question before an act | 3 mine + 3 in `townPages/` (not mine) | 6 | 5 |
+| (3) | a note | 6 | 1 | 1 |
+| (4) | an institution's profile | 1 | 0 | 0 |
+| (5) | a tool | 5 | 0 | 0 |
+| (6) | "Go to" | 1 | 0 | 0 |
+| (7) | a slip or a notice | 4 | 1 | 0 |
+| (8) | MONEY | 4 | 6 | 0 |
+| (9) | left alone: map / staff / switch off / dev | 0 to move | 17 map, 6 staff, 6 switch off, 2 dev | 0 |
+| ? | menus and drop lists (no line of the nine) | 6 | 0 | 0 |
+
+### THE TABLE
+
+Columns: id; layer file:line; what; opener and page; D/T/P; money; gate; shared; leaves; smallest move; tests that
+pin it (unit file::case, then browser cases).
+
+#### (2) QUESTIONS
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| Q1 | `GenerateWizard.jsx:635` (ConfirmDialog) | "Leave this draft?" | New / Back / mode picker on an unsaved signed-in draft; create page | D T P (New only at P) | none | no | no | (2) in place | `tests/ui/createModeAsksBeforeDiscard.test.jsx` (4 cases); e2e `draft-verbs-box.spec.js` (2), `change-settings-line.spec.js` |
+| Q14 | `organic/DossierRail.jsx:496` (ConfirmDialog) | "Regenerate the narrative?" | Regenerate line of a saved town's bookmark | D T P | none (spends credits; no price line) | no | no | (2) in place (bookmark file: fewest lines) | `dossierRailLive.test.jsx` THE CONFIRM (E-84 point 3), EACH ACTS AS LIVE |
+| Q15 | `editKit/EditingPage.jsx:270` (ConfirmDialog) | "Leave this edit?" | Cancel / navigation with a changed field on the editing page | D T | none | no | no | (2) in place | `editKitPage.test.jsx` (2 cases) |
+| Q22 | `townPages/TownAddingPage.jsx:441` | "Leave this edit?" | Cancel on an adding page | D T | none | no | no | STOP: `src/components/townPages/` is another lane's | none open it |
+| Q23 | `townPages/TownBacksPage.jsx:148` | "Leave this edit?" | Cancel on a backs page | D T | none | no | no | STOP: same | none |
+| Q24 | `townPages/TownPersonPage.jsx:456` | "Leave this edit?" | Cancel on a person page | D T | none | no | no | STOP: same | `tests/security/townPagesPersonOneDoor.test.jsx` Cancel throws every step away |
+| Q9 | `dossier/DossierAiConfirms.jsx:31` | "Send campaign context?" | no live opener found (the action band is drawn only on the made draft, where it is embedded) | - | none | mounted closed in the public view | no | dark: none, or (2) with Q10 if the chair holds it live | `publicChronicleTab.test.jsx` the pre-narration confirm speaks Campaign Context |
+| Q10 | `dossier/DossierAiConfirms.jsx:43` | "Regenerate the Narrative Layer?" | as Q9 | - | none | as Q9 | no | as Q9 | none found |
+| Q11 | `settlement/NextActionRail.jsx:110` | "Regenerate the narrative?" | the component is mounted nowhere | - | orphan | no | no | none | none open it |
+| Q21 | `settlementDetail/SettlementDossierHero.jsx:104` | "Mark settlement as canon?" | Canonize line, switched off (`config/bookmarkLines.js` CANONIZE_LINE_SHOWN=false) | - | switch off | no | no | none | none |
+| Q3 | `SettlementDetail.jsx:734` | "Revert to raw view?" | old paid editor's Revert line | D T | paid editor | no | LEAVES | none | `editModeVerbsInTheBox.test.jsx` (line only) |
+| Q12 | `settlement/PhaseBadge.jsx:89` | "Mark settlement as canon?" | old editor's verbs | D T | paid editor | no | LEAVES | none | `editModeVerbsInTheBox.test.jsx` a draft: Mark Canon |
+| Q13 | `settlement/PhaseBadge.jsx:98` | "Reset to draft?" | old editor's verbs | D T | paid editor | no | LEAVES | none | `editModeVerbsInTheBox.test.jsx` canon, not clock-bound |
+| Q25 | `StaleNarrativeModal.jsx:69` | "The narrative is now out of date." | after an applied event (EventComposer) | D T | paid editor | no | LEAVES | none | `eventComposerApplyFlow.test.jsx` (3), `a11y.audit.test.jsx` |
+| Q26 | `settlement/SuccessorPrompt.jsx:120` | "A leader is gone." | after a pillar's death (old editor) | D T | paid editor | no | LEAVES | none | `successorPromptNoPricingMoment.test.jsx`, `hamperInstitutionWord.test.jsx` (2) |
+
+The shared ConfirmDialog (`primitives/Dialog.jsx:41-60`) is inline, not portalled.
+
+#### (3) NOTES
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| N1 | `guidance/SurveyorGlossary.jsx:63` (modal) | a glossary word: term, definition, Compendium link | the health word on a Library card | D T P | none | no | no | (3) unfold in place | `surveyorGlossary.test.jsx` (2), `lookSiteLibraryList.test.jsx` (+3) |
+| N2 | `organic/Devices.jsx:152` (`.lk-pill__tip`, top layer) | a section's "?" line ("What this shows") | 9 section heads in 8 dossier tabs | D T P | none | YES (public dossier views) | no | (3) unfold in place | `organicInfoPill.test.jsx` (1)-(3), `servicesTabHeader.test.jsx`, +14 files read `lk-pill` |
+| N3 | `organic/ActionLine.jsx:126` (same tip) | an action line's hint ("About ...") | lines with a hint in the draft box and the bookmark | D T P | none | no | no | (3) unfold in place | `draftActionsInTheBox.test.jsx`, `editModeVerbsInTheBox.test.jsx`, `dossierRailLive.test.jsx`; e2e `box-action-lines.spec.js`, `change-settings-line.spec.js`, `draft-share-line.spec.js` (assert the tip's words) |
+| N4 | `compendium/HelpPopover.jsx:89` (tooltip) | a config field's Compendium help | "?" beside 8 config labels, create page | D T P? | flag `compendiumInlineHelp` ON | no | no | (3) unfold in place | `helpPopoverName.test.jsx`, `createFormFrame.test.jsx` (16), `compendiumWorldInputs.test.jsx` |
+| N5 | `dossier/SimulationDrawer.jsx:118` (drawer, TORN EDGE) | "How it was made" | made draft's box; gallery detail line; public dossier band | D T P | none | YES (gallery detail, public views) | no | (3) unfold in place; torn edge off | `simulationDrawerPresentation.test.jsx`, `galleryVisitorGuarantee.test.jsx`, `draftActionsInTheBox.test.jsx`, `wizardOutputToolbar.test.jsx` (+5); e2e `draft-verbs-box.spec.js` (2) opens it, `phone-horizontal-overflow.spec.js` SIM-FOCUS |
+| N6 | `settlements/CampaignImportPanel.jsx:191` (modal) | "Import notes" | the campaign folder's Import notes, Library | D T (hidden at P) | none | no | no | (3) or (5): a row that unfolds | `campaignImportPanel.test.jsx` (6), `launchControlsHidden.library.test.jsx`; e2e `phone-reads-pages.spec.js` (absence at P) |
+| N7 | `ChroniclePanel.jsx:189` (modal) | "Chronicle entry details" | an entry of the Chronicle panel (old editor only) | D T | paid editor | no | LEAVES | none | `chronicleSnapshotShape.test.jsx` (+12), `chronicleEditGate.test.js` |
+| N8 | `primitives/InfoPill.jsx:77` | "What this shows" | no caller passes `help` | - | orphan | no | no | none | `infoPill.test.jsx` (2), `doorsCuresSectionHelp.test.jsx` (3) |
+
+#### (4) THE PROFILE
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| P1 | `primitives/InstitutionCard.jsx:94`, opened by `InstitutionLink.jsx:126` | "(name) (institution profile)" | an institution's name on Services, Power (twice) and PowerStrata | D T P | none | YES (public dossier, `audience` prop) | no | (4) a page, the way back in the bookmark; the bookmark's files meet several lanes | `institutionLink.test.jsx` (7), `servicesInstitutionCardNesting.test.jsx`, `institutionLinkBlockContainer.test.jsx` (+13 files) |
+
+#### (5) TOOLS
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| K1 | `FeedbackWidget.jsx:133` (corner panel, TORN EDGE) | "Feedback & support" | the footer link, every page | D T P | none | YES (every page) | no | (5) a page; torn edge off | `feedbackWidget.test.jsx` (4 named, +17 files lint/footer); no browser case opens it |
+| K2 | `settlement/ExportSheet.jsx:108` (modal) | "Export dossier" | saved town's Export line; the made draft's Export | D T P | before launch: staff only (`exportLaunchGate.js`) | no | the edit face's mount (`SettlementDetail.jsx:583`) leaves, `:680` stays | (5) a row that unfolds | `lookPanelsExportSheet.test.jsx`, `exportSheetStrandedPick.test.jsx`, `actionsPanelRelocation.test.jsx`, `exportDraftButton.test.jsx` (+23 files); e2e `flow-d-export.spec.js` (2) |
+| K3 | `dossier/CascadePreviewPanel.jsx:163` (side dialog) | "Cascade preview" | "Preview cascade" in the pending-changes bar | D T (not P) | flag `inlineEdit` ON | no | no | (5) a row that unfolds | `cascadePreviewHonesty.test.jsx`, `cascadePreviewLinkedSaves.test.jsx`, `cascadePreviewOnPaper.test.jsx`, `dossierMobileGate.test.jsx` (+6) |
+| K4 | `primitives/BottomSheet.jsx:118` from `library/LibraryToolbar.jsx:391` | "Filters" (Library) | the Filters button | P only | none | no | no | (5) a row that unfolds: AT P ONLY, the chair's ruling | `mobilePrimitives.test.jsx`, `libraryMobile.test.jsx`, `lookPanelsBottomSheet.test.jsx` |
+| K5 | same, from `gallery/GalleryFilterShell.jsx:98` | "Filters" (Gallery list) | the Filters button | P only | none | YES (gallery list) | no | as K4 | `editorHalo.test.jsx` A2a (byte-identical gallery sheet), as K4 |
+| K6 | `gallery/GalleryReportDialog.jsx:102` (modal) | "Report settlement" | Report on gallery detail (signed in); party link footer (door closed) | D T P | signed in | YES | no | (5) a row that unfolds | `uiMiscHardening.test.jsx`, `partyLinkView.test.jsx`, `launchLock.upsells.test.jsx`, `galleryDetailRestore.test.jsx` (+7) |
+
+The undo history the plan names in (5) is drawn ONLY from the map's toolbar (`map/WorldMapToolbar.jsx:510`): it
+stands under (9).
+
+#### (6) "GO TO"
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| G1 | `CommandPalette.jsx:176` (TORN EDGE), host `CommandPaletteHost.jsx` | "Go to" | Ctrl/Cmd-K, every page | D T (keyboard) | none | YES (every page) | no | (6) leaves, unless the owner's word keeps it | `CommandPalette.test.jsx`, `CommandPaletteHost.test.jsx`, `paletteSignedOutContract.test.jsx` (+3 files); e2e `search-temp-text-fits.spec.js` the command palette's text fits whole, `signin-escape-and-new-password.spec.js` (Ctrl+K under the sign-in) |
+
+#### (7) SLIPS AND NOTICES
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | move | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | `App.jsx:993` (fixed) | "Saved to the Library as (name)." | a save fulfilled after sign-up | D T P | none | no | no | (7) said in place by the control | `onboardingNudge.test.js` (5) |
+| S2 | `CampaignSyncBanner.jsx:67` (fixed) | "Saving your changes..." / "Some changes could not be saved to your account." + Retry | writes in flight or failed, any page | D T P | none | YES (app-wide) | no | (7) said in place: CHAIR TO RULE where (it has no single control) | `campaignSyncChip.test.jsx` (6) |
+| S3 | `StaleDeployNotice.jsx:64` (fixed, TORN EDGE) | "SettlementForge was updated. Save what you want to keep, then reload." | a failed chunk after a deploy | D T P | none | YES | no | CHAIR TO RULE: a notice of the site, not a slip for an act | `staleDeployNotice.test.jsx` (8) |
+| S4 | `SessionEvictedBanner.jsx:33` (fixed) | "You were signed out: your account signed in on another device..." | eviction | D T P | none | YES | no | CHAIR TO RULE as S3 (it speaks of the sign-in; not under `auth/`) | `sessionEvictedBannerOneSentence.test.jsx`, `evictedSaveRenewalOrder.test.jsx` |
+| S5 | `primitives/Toast.jsx:44` | a toast | no user in `src` | - | orphan | - | no | none | `toastLiveRegion.test.jsx`, `a11y.audit.test.jsx` (2) |
+
+#### (8) MONEY (moved last, word for word)
+
+| id | layer | what | opener / page | D/T/P | gate | shared | leaves | pins |
+|---|---|---|---|---|---|---|---|---|
+| $1 | `PurchaseModal.jsx:143` (mount `App.jsx:897`) | "Buy credits" / "Credit packs" | Narrate, canonize, short credits, a locked destination, a Library tier refusal | D T | packs launch-locked | no | two openers leave (the free owner's "Full editor", the old editor's first AI use); the mount stays | `purchaseModal.test.jsx`, `pricingMomentRouting.test.jsx`, `actionsPanelRelocation.test.jsx`, `purchaseReferralRedeem` (5) (+6) |
+| $2 | `founders/ChairDrawer.jsx:69` | "Chair (n)" | a chair plate on /founders | D T P | none | no | no | `foundersHallPage.test.jsx` (3) |
+| $3 | `primitives/AvailableAtLaunchDialog.jsx:65` via `LaunchGatedExport.jsx:98` | "Available at launch" / "Exports open at launch. Your saved work stays in your Library." | live only from the made draft's Export (`generate/ExportDraftButton.jsx:96`); 13 other sites hidden while launch controls are hidden, one on the map | D T P | non-staff, purchases closed | no | no | `launchGatedExport.test.jsx` (+10), `launchControlsHidden.test.jsx`; e2e `flow-d-export.spec.js` |
+| $4 | `primitives/LaunchGatedExport.jsx:89` (tooltip pill) | "Available at launch" | hover or focus on a gated control | D T | as $3 | no | no | `launchGatedExport.test.jsx` (2) |
+| $5 | `App.jsx:939` (fixed) | checkout notices ("Confirming your purchase...", "Credits added." and four more) | the return from checkout | D T P | purchases closed | no | no | `checkoutTitleContract.test.jsx` (2); e2e `flow-e-checkout-reconcile.spec.js` (3) |
+| $6-$10 DARK | `dossier/ExportUnlockDialog.jsx:60` (two mounts), `dossier/DossierLadderModal.jsx:118`, `BuyThisDossier.jsx:257` caption, `App.jsx:973` claim slip | "Unlock all exports for this settlement · $2.99"; "How would you like your dossier?"; "One-time, no account needed."; "This settlement's PDF is yours..." | purchases closed (`VITE_PURCHASES_OPEN`) and `BUY_THIS_DOSSIER_ON=false` | - | switch off | no | no | `launchLock.dossier.test.jsx`, `actionsPanelRelocation.test.jsx`, `dossierLadderModal.test.jsx`, `dossierRetroClaim.test.jsx` |
+| $11 DARK | `pricing/PricingMomentCard.jsx:147` | a pricing moment | mounted nowhere | - | orphan | no | no | `pricingMomentRouting.test.jsx`, `launchControlsHidden.pricing.test.jsx` |
+
+#### (9) LEFT ALONE
+
+- MAP, all behind the closed Realm door (17): `MapOverlay.jsx:363`; `map/CausalityPopup.jsx:123`; `map/WorldMapOverlays.jsx:94` (toasts), `:125`, `:135`, `:184`, `:194`, `:218`; `map/WorldMapToolbar.jsx:139` (More menu); `UndoHistoryPanel.jsx:215`; `map/AutoplacementConsent.jsx:200`; `map/GatheredAdjudication.jsx:125`; `map/MapShareEditorOverlay.jsx:87`; `map/SimulationRulesDialog.jsx:341`; `map/WorldMapTour.jsx:82`; `map/IconButton.jsx:23` (launch pill); `instant/InstantWorldEntry.jsx:250` (ChoiceDialog).
+- STAFF ALONE (6): `admin/AdminTwoKeyDialog.jsx:66`, `admin/AdminDirectMessageDialog.jsx:93`, `admin/SupportQueuePanel.jsx:164`, `admin/AdminUsersPanel.jsx:251`; the card editor `edit/CardEditorDialog.jsx:514` (BottomSheet) and `:526` (PortablePopup).
+- SWITCH OFF (6): `TableView.jsx:127` (SESSION_VIEW_SHOWN=false); `session/SessionMode.jsx:237` (same); `dossier/SettlementWorkbench.jsx:272/282` (flag `settlementWorkbench` off); the Surveyor door's panel (`surveyor/SurveyorTextIntentShell.jsx:210`), `InterviewPanel.jsx:205`, `surveyor/SurveyorWorkshop.jsx:276` (tab hidden unless the build sets VITE_SURVEYOR_BUTTON_SHOWN; money).
+- DEV BUILD ONLY (2): `dev/DevEmailBanner.jsx:72`, `dev/DevFlagPanel.jsx:83`.
+
+#### ? MENUS AND DROP LISTS (no line of the nine: FOR THE CHAIR'S RULING)
+
+| id | layer | what | D/T/P | shared | pins |
+|---|---|---|---|---|---|
+| U1 | `AccountMenu.jsx:442` (role=menu) | the account plate's menu (Plan & credits, Upgrade, Sign out: money lines inside) | D T P | YES (header) | `accountMenuRows.test.jsx` (+17 files); e2e `arrow-header.spec.js` (2) |
+| U2 | `settlements/CampaignFolder.jsx:287` | "Books and export" (staff only before launch) | D T | no | `launchControlsHidden.library.test.jsx` |
+| U3 | `settlements/BulkActionBar.jsx:110` | "Add to campaign" | D T | no | `phoneLibraryBulk.test.jsx` (+9) |
+| U4 | `settlements/SettlementCard.jsx:644` (fixed) | "Actions for (name)" | D T | no | `libraryCardEmptyMenu.test.jsx` (+6); e2e `library-card-menu.spec.js` (3) |
+| U5 | `compendium/CompendiumGlobalSearch.jsx:150` | the Compendium search's results | D T P | public page | `compendiumGlobalSearch.test.jsx` (2) (+2) |
+| U6 | `gallery/GalleryCommentLine.jsx:79` | "People you can mention" | D T P | YES (gallery detail) | `galleryCommentThreads.test.jsx` |
+
+NOT POP-UPS, counted out: `App.jsx:861` (the corner's Back to top and Jump to bottom, fixed controls),
+`App.jsx:662` (the phone's bottom bar), `generate/PipelineReveal.jsx:217` (the forging screen, the page's own state),
+`EntityPicker.jsx:247` (in the page's flow), `InstitutionalGrid.jsx:325` (an inline row), the `sf-door-tab`.
+
+### THE PAPER LANE'S THREE REPAIRS (AA-16 point 4 (b)), against this plan
+
+- `5ebafaf4` (the cascade sheet drawn at the body, over the header): MOOT if K3 becomes a row in place.
+- `071a3c4e` (the shared ConfirmDialog drawn through a portal, cut by the bookmark's Actions mask below 1280): MOOT
+  for Q1, Q14, Q15 once they ask in place; STILL OWED where ConfirmDialog stays (Q22 to Q24 in `townPages/`, the map,
+  staff) if any of them is drawn under that mask: the chair's call.
+- `db277141` (the purchase pop-up's Close under key focus): OWED until $1 moves, as a cure of its own.
+
+### FOR THE CHAIR TO RULE (from the measure)
+
+1. Q22 to Q24 live in `src/components/townPages/` (another lane's): STOP for them; moved by that lane or by a
+   later grant.
+2. The menus and drop lists (U1 to U6): pop-ups or controls?
+3. S2 to S4: notices of the site, not slips for an act: which line?
+4. K4, K5: drawn at the phone's width alone; the seat's rule says the phone's read is unchanged unless ruled.
+5. The undo history the plan names is map-only: left alone under (9)?
+6. Dark items with no live opener (Q9, Q10, Q11, Q21, N8, S5, $11, the action band's drawer mount): left as they
+   stand, built over by nothing.
+
+## UNIT (2), FIRST PART: WHAT WAS BUILT
+
+- NEW `src/components/primitives/InPlaceQuestion.jsx` and its sheet `src/styles/inPlaceQuestion.css`: the question drawn
+  in the page's flow (`role="group"`, `data-question`), its title, body and two answers as the shared dialog's props; the
+  writing mark on the first answer at opening; Escape answers as the first answer; the mark back on the line after.
+- `src/components/organic/DossierRail.jsx` (a file several lanes meet; fewest lines): a line handed `ask` draws the
+  question in its place, in the copy that shows (the box, or the row's menu); asking unfolds the actions and opens the
+  row's menu; "Regenerate the narrative?" is handed to its own line (`regenerate` or `edit-regenerate`) instead of the
+  dialog; `useHandRailActions` returns whether a bookmark holds the page. The `<DossierRail` call and
+  `OutputContainer.jsx` are not touched.
+- `src/components/editKit/EditingPage.jsx`: "Leave this edit?" is handed to the Cancel line as `ask` (from Cancel, the
+  site's navigation and the browser's Back alike); where no bookmark holds the page it is asked at the page's head.
+- WORDS: none changed. Title, body and both answers letter for letter; each answer does what it did.
+- RED FIRST: `tests/ui/questionsInPlace.test.jsx` 4 of 4 red on the base (a dialog stood; `ask` unknown); green after.
+  PLANT: the bookmark's in-place drawing disabled, 4 of 4 red; taken out, sha256 equal.
+- BROWSER: `e2e/questions-in-place.spec.js`, 4 of 4 green at 1440x900 and 820x1180 (scratch config outside the tree,
+  the container's browser, traces off): no dialog, nothing modal, the point at the question's centre is the question's.
+- RUN BY NAME, green: the file above, `tests/ui/dossierRailLive.test.jsx`, `tests/components/editKitPage.test.jsx`,
+  `tests/security/editKitPage.test.jsx`, `tests/ui/dossier.smoke.test.jsx`, `tests/ui/a11y.audit.test.jsx`,
+  `tests/ui/dialogExit.test.jsx`, `tests/lint/dialogExit.walker.test.js`,
+  `tests/components/libraryDetailNoApplyRegenerate.test.js`, `tests/security/editTabsBookmarkActions.test.jsx`,
+  `tests/components/editKitBookmarkLine.test.jsx` (113 cases). RED ON THE BASE TOO, NOT THIS UNIT'S (run on a clean
+  worktree of `423a5ad8`): `tests/components/phoneChromeFloor.census.test.js` (2 cases),
+  `tests/ui/dossierFrameSwitch.test.jsx` (2), `tests/ui/editModeVerbsInTheBox.test.jsx` (the host case, 1).
+
+## UNIT (3), N1: WHAT WAS BUILT
+
+- `src/components/guidance/SurveyorGlossary.jsx`: the word's press unfolds the note right after it (`aria-expanded`,
+  `aria-controls`), no layer, no box, no fill, no shadow; its words as the card printed them ("What am I reading?", the
+  term, the definition, "Read more in the Compendium" and its address); pressed again or Escape, it folds, the writing
+  mark on the word; a press inside it is held from the Library card it stands in.
+- RED FIRST: `tests/ui/notesInPlace.test.jsx` (the in-place case red on the base: a dialog stood). PLANT: the hold of a
+  press inside the note taken out, red; restored, sha256 equal. BROWSER: `e2e/notes-in-place.spec.js` green at 1440x900
+  and 820x1180 (the Library's health word). RUN BY NAME, green: `tests/components/surveyorGlossary.test.jsx`,
+  `tests/ui/uiA11yWave5.test.jsx`, `tests/domain/guidanceRegistry.walker.test.js`,
+  `tests/lint/uiA11yContract.walker.test.js`, `tests/lint/dialogExit.walker.test.js`,
+  `tests/components/lookSiteLibraryList.test.jsx`. RED ON THE BASE TOO, NOT THIS UNIT'S: `tests/build/vendorPdfLazy.test.js`
+  (a goods roster row for `src/domain/townEdit/weightWorking.js`, another lane's file).
+
+## RE-AIMED BY THE SEAT (the owner's signing of 19:28:49 UTC, the chair's ruling (A))
+
+- `tests/components/surveyorGlossary.test.jsx` "opens a dialog with the code-truthful definition and a Compendium
+  deep-link" is now "unfolds its note in place with ..."; "Escape closes the dialog" is now "Escape folds the note". OLD,
+  the dialog by its role. NEW, the note the word controls. KEPT: the definition is the code's, the link's address, Escape
+  takes it away.
+- `tests/ui/uiA11yWave5.test.jsx` M13: OLD, the link read inside the dialog. NEW, inside the note the word controls. KEPT:
+  a parent's re-render leaves the writing mark on the link.
+
+- `tests/ui/dossierRailLive.test.jsx` THE CONFIRM (E-84 point 3) and EACH ACTS AS LIVE: OLD, the question read from a
+  dialog (`[role="dialog"], [role="alertdialog"]`), its close door "Close" read with it. NEW, the question read where it
+  stands (a dialog, or `[data-question]` in the line's place) by its title, body and two answers, the dialog's close door
+  not read on either side. KEPT: the bookmark's question equals the live panel's word for word; every press calls what the
+  live press calls, as often.
+- `tests/components/libraryDetailNoApplyRegenerate.test.js` the other verbs stay: OLD, DossierRail's source matches
+  `/confirmLabel="Regenerate"/`. NEW, it matches `/confirmLabel: 'Regenerate'/` (the answer handed as the question's
+  prop). KEPT: the bookmark's answer is "Regenerate".
+
+- M-ACT (1) AND (2) GALLERY (POP-UPS 2), each a line's presence re-aimed to its absence, every other assertion kept in meaning:
+  - `tests/ui/draftForgeAgainSignedOut.test.jsx` (3): OLD "Sign in to forge again" with its note opens the sign-in; "Forge again"
+    before the day is spent and signed in. NEW neither line and no note, in every state; KEPT: nothing in the Actions forges.
+  - `tests/components/draftActionsInTheBox.test.jsx` THE DARK BAR'S THREE VERBS (2): OLD the three verbs after the export with their
+    words and hints; each forges, starts over, opens the drawer; busy reads "Forging...". NEW none of the six lines nor their
+    `data-draft-action`; no press in the Actions forges or starts over; no drawer; no busy forge line. KEPT: the save first and
+    inert once saved; no drawn mark before a verb.
+  - `tests/ui/galleryVisitorGuarantee.test.jsx` (2): OLD the visitor's actions end "Copy link, How it was made, Report"; NEW "Copy
+    link, Report". KEPT: the order, the like's mark, Report apart, the count.
+  - `tests/components/pdfCureRoutes3.test.jsx` the players' surface: OLD DraftActions mounts the drawer as a box verb; NEW it mounts
+    no drawer. KEPT: every other line (the case is red on the base by its `OutputContainer.jsx` line, not this unit's).
+  - `e2e/draft-verbs-box.spec.js`: OLD each of the save and the three verbs reached, topmost, folded and open; (2) the drawer, a new
+    roll, the question then a fresh start. NEW the save reached the same way and the six lines absent; (2) none of them and no
+    drawer (its flow owed to M-ACT (3)).
+  - `e2e/draft-actions-box.spec.js`: OLD the save (and the staff's export) then the three verbs, at the phone and in the column
+    measure; NEW the save (and export) alone, the three absent. KEPT: order, topmost, inside the column, nothing cut.
+  - `e2e/change-settings-line.spec.js` (2): OLD "Change settings" between "Forge again" and "Start over", its hint, its question and
+    the form back with its settings; on the instant forge's draft "Start over" last with its hint. NEW on both roads none of the
+    three lines nor their hints, the save drawn (the settings-kept road owed to M-ACT (3)).
+  - `e2e/box-action-lines.spec.js` (4) and (R5) at 1,440 and at 390: OLD the acting line read was "Forge again" (its hint under the
+    pointer; its underline at rest, under the pointer, on the keyboard's focus, unavailable, disabled). NEW the acting line read is
+    the saved draft's "Share" (its hint "List it in the Gallery, or make a link for your players."), "Forge again" found absent; at
+    390 the save is pressed first so the menu holds "Share", and the menu's positive control counts more than one line (was more
+    than two: the menu holds the saved line and "Share" now). (R2): OLD the measure copied the first line with a help mark of the
+    unsaved draft's box; NEW the draft is saved first, so the line copied is "Share"'s. KEPT: every reading of the line's look.
+  - `e2e/flow-a-generate-save-export.spec.js`: OLD the dossier's signal was "Start over" seen; "How it was made" seen; "Start over"
+    pressed back to a fresh state. NEW the signal is the save's line; no "How it was made"; no "Start over" and the top bar's Forge
+    stands (its press owed to M-ACT (3)).
+  - `e2e/phone-horizontal-overflow.spec.js` SIM-FOCUS: OLD at 390 the keyboard reaches "How it was made" in the docked row's menu,
+    opens its panel, and the focus comes back on Escape and on its close. NEW the menu's lines stand and no such control nor panel.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/lint/refusalNoticeCoverage.walker.test.js` CAP_READERS_ADMITTED: OLD, a row for `src/components/organic/DraftActions.jsx`
+  (it read the visitor counter for "Sign in to forge again"); NEW, no row. CAUSE: the file reads the counter no more (M-ACT (1)), and
+  the walker's case 4 demands a stale row be deleted. The guard is tightened, not loosened.
+
+## CHOICES MADE, FOR STRIKING
+
+- The dialog's third control, its close door "Close", is not drawn with a question asked in place: the two answers stand,
+  and Escape answers as the first.
+- At a phone's width the bookmark's Regenerate line asks in its place in the row's "Actions" menu, as at the tablet (it
+  was the dialog there too); nothing else of the phone's page changes.
+- The glossary note drops the card's frame, fill, shadow and its "✦" mark; the note's words keep their sizes and inks.
+  At a phone's width the health word unfolds the same note (it was the dialog there too).
+- The question's look: the title in the strong ink, bold; the body in the body ink; the two answers the house's buttons;
+  no box, no edge, no fill (`src/styles/inPlaceQuestion.css`).
+
+## FOR THE OWNER'S SIGNING
+
+None.
