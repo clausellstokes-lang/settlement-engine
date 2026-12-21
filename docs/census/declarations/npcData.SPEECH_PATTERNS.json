@@ -7,7 +7,7 @@
     "colour": true,
     "crisisScoped": false,
     "keyDeclares": {},
-    "lines": 30,
+    "lines": 60,
     "declaring": 0,
     "note": "Speech patterns; every line is colour (#23 'the local traders know the tell' presumes ordinary trade, not a market)."
   },
@@ -247,6 +247,246 @@
     {
       "id": "#29",
       "text": "Ends disagreements by restating the other position, slightly wrong",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#30",
+      "text": "Starts every answer with a long breath, as if the question were heavy",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#31",
+      "text": "Speaks in lists of three, whether or not there are three things",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#32",
+      "text": "Opens with 'Well now' and closes with 'and there it is'",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#33",
+      "text": "Lowers their voice for names, any names",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#34",
+      "text": "Never says 'no': says 'not yet' or 'we shall see'",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#35",
+      "text": "Finishes a thought, then says it again in plainer words",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#36",
+      "text": "Asks the same question twice, a little differently, to see if the answer holds",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#37",
+      "text": "Talks through a mouthful whenever there is food to hand",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#38",
+      "text": "Leaves sentences for others to finish",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#39",
+      "text": "Gives the particulars of everything: who stood where, which way the door opened",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#40",
+      "text": "Speaks slowly and loudly to strangers, as if they were hard of hearing",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#41",
+      "text": "Laughs before the end of their own stories",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#42",
+      "text": "Uses old sayings, and gets half of them slightly wrong",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#43",
+      "text": "Says 'to be plain' before being anything but",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#44",
+      "text": "Speaks of the weather first, always, however urgent the business",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#45",
+      "text": "Agrees at length before adding the one word that undoes it: 'but'",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#46",
+      "text": "Counts off points on their fingers as they speak",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#47",
+      "text": "Keeps to the shortest words that will do the work",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#48",
+      "text": "Speaks of absent people as if they might be listening",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#49",
+      "text": "Corrects others' small errors of fact, gently and without fail",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#50",
+      "text": "Answers after a silence long enough to make the asker doubt the question",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#51",
+      "text": "Rounds every sum upward and every distance down",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#52",
+      "text": "Mutters the second half of a sentence to themselves",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#53",
+      "text": "Thanks people a little too often",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#54",
+      "text": "Speaks to children and to the powerful in exactly the same tone",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#55",
+      "text": "Turns orders into requests and requests into favours",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#56",
+      "text": "Remembers what was said, word for word, and quotes it back",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#57",
+      "text": "Swallows the ends of words when tired",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#58",
+      "text": "Says a person's name often when speaking to them, like a hand on the arm",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#59",
+      "text": "Breaks off to greet whoever passes, then picks up at the same word",
       "needs": [],
       "excludes": [],
       "crisis": [],

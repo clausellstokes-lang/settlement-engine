@@ -7,7 +7,7 @@
     "colour": true,
     "crisisScoped": false,
     "keyDeclares": {},
-    "lines": 28,
+    "lines": 56,
     "declaring": 0,
     "note": "Physical features; every line is colour."
   },
@@ -231,6 +231,230 @@
     {
       "id": "#27",
       "text": "eyes that never stop moving",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#28",
+      "text": "a chipped front tooth",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#29",
+      "text": "a nose broken once and set badly",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#30",
+      "text": "a pale burn scar across the back of one hand",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#31",
+      "text": "freckles thick across the nose and cheeks",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#32",
+      "text": "a gap between the front teeth",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#33",
+      "text": "one ear notched at the rim",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#34",
+      "text": "eyebrows that meet in the middle",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#35",
+      "text": "a mole high on one cheek",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#36",
+      "text": "hands that are never quite still",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#37",
+      "text": "a deep crease between the brows",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#38",
+      "text": "eyes set a little too close together",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#39",
+      "text": "a squint, as if always facing the sun",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#40",
+      "text": "a missing little finger",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#41",
+      "text": "a voice roughened as if by old smoke",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#42",
+      "text": "a thumbnail gone black from an old blow",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#43",
+      "text": "a pockmarked face",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#44",
+      "text": "a crooked smile that favours one side",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#45",
+      "text": "bitten fingernails",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#46",
+      "text": "a faded tattoo on one forearm",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#47",
+      "text": "ears that stick out",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#48",
+      "text": "a stiff shoulder they roll when they think no one is looking",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#49",
+      "text": "a white scar under the chin",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#50",
+      "text": "very pale eyes",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#51",
+      "text": "a dimple in one cheek only",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#52",
+      "text": "a slow blink that makes them look half asleep",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#53",
+      "text": "a small silver ring in one ear",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#54",
+      "text": "a knotted cord worn at the wrist",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#55",
+      "text": "a walking stick they lean on more than they admit",
       "needs": [],
       "excludes": [],
       "crisis": [],
