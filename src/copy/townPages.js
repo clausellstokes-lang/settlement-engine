@@ -194,7 +194,7 @@ export function refusalLine(code, town, detail) {
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
     case 'name_held_power': return `Another power in ${town} already has this name.`;
     case 'name_held_person': return `Someone in ${town} already has this name.`;
-    case 'name_held_carried': return `This name is already used in ${town}. Pick another.`;
+    case 'name_held_carried': return `This name is already used in ${town}. Choose another.`;
     case 'unknown_power': return `This power is no longer in ${town}.`;
     case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
