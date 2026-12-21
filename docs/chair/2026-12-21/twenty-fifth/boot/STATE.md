@@ -1,7 +1,7 @@
 # BOOT lane STATE (lane/boot-2026-12-21)
 
 Seat: BOOT 1. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
-Written 13:44 UTC 2026-12-21.
+Written 13:52 UTC 2026-12-21. THE LIST IS DONE.
 
 ## ORDER (the seating message, point 3)
 - (a) reproduce on the base: build, smoke:boot, the cycle read whole.
@@ -84,11 +84,12 @@ Written 13:44 UTC 2026-12-21.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
 - tests/build/engineChunkLazy.test.js: 5 failed. After: 2 failed (fortune-law and fortune-merits outside the entry closure), both also red on the base.
 - tests/build/firstPaintNonJs.test.js: 2 failed. After: 1 failed (render-blocking CSS), also red on the base.
-- the other build and architecture tests that read vite.config.js or the harness: being compared base beside cure (see RESUME PLAN 3).
+- the other 17 build and architecture tests that read vite.config.js or the harness, base beside cure (VERIFY_DIST=1): no case red on the cure that is green on the base. tests/architecture/engineCoreLazyEdge.test.js: 2 failed -> 0. Red on both, the same case: tests/build/cultureProfilesLazy.test.js (the corpus absent from the entry closure), tests/build/generationWorkerLazy.test.js (the worker's size ceiling). The other 14: green on both.
 
 ## BUILT, BY SHA
 - 4d1cd25e: this STATE, (a).
-- (c) and (d): the commit that carries this line.
+- 69f61ece: (c) the two pins in vite.config.js and (d) the harness gap in scripts/boot-smoke.mjs.
+- the commit that carries this line: the comparison in STATE.
 
 ## NOT FOUND
 ## NOT BUILT
@@ -104,7 +105,5 @@ Written 13:44 UTC 2026-12-21.
 
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
-2. (a), (b), (c), (d) are built; only the base-beside-cure comparison of the remaining build tests may be open.
-3. Those tests: tests/architecture/engineCoreLazyEdge, factHomesLazy; tests/build/campaignRuntimeLazy, ciGateHardening, cultureProfilesLazy, customContentCharsetLazy, engineAbsentWhenRemote, envoyPersistenceHydrationLazy, generationWorkerLazy, iconChunkSplit, livingContentSeamLazy, personRenameLazy, previewPersonaAbsent, sourcemapAbsence, supplyTablesLazy, townEditSessionLazy, voicesLinesChunk; each with VERIFY_DIST=1 on a base build (9dfdb81e) and on the tip; a cure-only red is a defect of this lane.
-4. Push by git push origin HEAD:refs/heads/lane/boot-2026-12-21; read the hook's end from a file.
-5. Then one line to the chair (session_01FbPLbfh7dQQL1Kuspv9seL) that the list is done, with the tip.
+2. (a), (b), (c), (d) are built and pushed; the comparison of the build tests is in RED ON THE BASE.
+3. Nothing of the order is open. Wait for the chair; build nothing else.
