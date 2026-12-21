@@ -87,7 +87,16 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 | --- | --- |
 | F1 (the kit, a live page) | a29f3f51: a show of a card drawn under more than one id lays each good answer on the row as it comes, so a show that fails part way leaves the page and the store reading what the row holds. Case: tests/ui/cardEyeShowFails (3; under two ids and under three, the door failing on its 2nd call; red on beb68193, the anchor green). 30 named files (415 cases; 3 chain files, one worker) green |
 | F2 (the closed page) | 7211e47a: while a hide is owed (the record landed), Cancel and leaving ask in the chair's words (the town saved, the hide not), in the dialog's form of today; otherwise unchanged. Words and their pin in one commit. Case added to tests/ui/townPowersLateHide (red on a29f3f51). 19 named files (121 cases: the copy file's, the copy walkers', the powers page's) green; tests/lint/oneSpelling.walker: the same 3 red on the base, the same files |
-| W1 (N1's case) | the commit that carries this row: tests/ui/renameHidesMeetingCards checks the second card's own drawn id too (green); a plant that keeps only a card's first drawn id reds it, taken out byte for byte. A check added, none loosened |
+| W1 (N1's case) | cba4342f: tests/ui/renameHidesMeetingCards checks the second card's own drawn id too (green); a plant that keeps only a card's first drawn id reds it, taken out byte for byte. A check added, none loosened |
+
+## THE RECORD-FIRST SAVE (the chair's named change of 2026-12-21; HELD for READER 3)
+
+- THE PAGE'S HIDING NOW RESTS ON 228'S CARRY IN THE RECORD'S OWN WRITE: the page opens only after 228 is applied
+- 5cb1edd6: the renaming page's Save closes no hide before the record's write; the carry after it stays as it was. Case:
+  tests/ui/townPowersHidesAfterRecord (1; an eye door that refuses an address the saved town does not hold; red on cba4342f)
+- re-aims, one commit a file: 02b0bcc3 (townPowersHides), da2bb1ef (townPowersFreshRow), a917013b (townPowersEyeFails)
+- run by name after: the 35 page files of (c), the two new cases' files, and four tests/security files that name the pages:
+  41 files, 190 green; houseDescReadCensus red as on the base
 
 ## NOT THIS LANE'S (they wait on a database file)
 
@@ -142,6 +151,21 @@ ad46957d89 (14:50 UTC on 2026-12-21).
   save_failed and a title saying could-not-save; new, hides_owed and a title saying the hide is still owed. NOT moved,
   though the ruling named it: townPowersSmallTruths' first case (a row gone after the write): its could-not-save is true
 
+- the record-first Save, by the chair's named change (each case: old truth; new truth):
+  - townPowersHides, "the hides are written before the record": old, the last eye before the record; new, the first eye after it
+    (its name says after)
+  - townPowersFreshRow, the carried hide's case: old, read, eye, then record; new, read, record, then eye (its eye check waits for
+    the eye, which now comes last)
+  - townPowersHides, "a hides write that fails refuses the Save": old, refused, no record, the step kept; new, the record written,
+    the hide owed and said, the next press carries it with no second record
+  - townPowersEyeFails, "the second eye failing": old, refused, no record, the hides as before; new, the record written, the hide
+    owed and said, the library's row holding what the server holds (3 closed), the working copy closed
+  - townPowersEyeFails, "the press after it": old, the next press writes the record and carries 4; new, the next press carries 4
+    and writes no second record
+  - townPowersHides, "A to B, then B to A" and "STAYS CARRIED" x4: every step and assertion kept; the first press refused by a
+    refused record write (save_failed; the double gains that refusal and a read that fails after it) in place of the refused eye.
+    The four rows' "throw" and "empty" no longer differ (the eye fails before no record now); kept as named, not deleted
+
 ## CHOICES NOT BUILT
 
 - none
@@ -150,7 +174,7 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed. "Thieves' Guild" keeps its name.
 2. Pushed and green by name: N1 to N5, S2, S1's page-side parts, S4's second part, M1, M2, M3, M4 (shas in the tables).
-3. (a) to (c) DONE and pushed; both named changes pushed alone, HELD. READER 3's F1, F2, W1 DONE and pushed (their table), HELD for READER 3; the one line SENT to the chair.
+3. (a) to (c) DONE and pushed; both named changes pushed alone, HELD. READER 3's F1, F2, W1 DONE, HELD. The record-first Save and its re-aims DONE, HELD (its section); one line SENT to the chair.
    A lane red under tests/security: STOP, tell the chair.
 4. townPowersSmallTruths' first case stays as RENAME 2 left it (above).
 5. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
