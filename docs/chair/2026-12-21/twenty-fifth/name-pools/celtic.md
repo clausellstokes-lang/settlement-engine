@@ -7,8 +7,8 @@
 | CELTIC_CRAFT_KINDREDS | 5 | 20 | 20 | yes |
 | CELTIC_BRITTONIC.givens | 7 | 28 | 28 | yes |
 | CELTIC_GREAT_KINDREDS | 8 | 32 | 32 | yes |
-| CELTIC_EPITHETS | 12 | 48 | 34 (the Lame, the Blind, the Deaf HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21)) | no: stopped at the bynames the sources opened gloss; see below |
-| CELTIC_KINDREDS | 15 | 60 | 42 | no: every further sept name the dictionaries show is already taken by a list or pool; see below |
+| CELTIC_EPITHETS | 12 | 48 | 48 (the Lame, the Blind, the Deaf HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21); nothing of a body in their place) | yes: NAME POOLS 2 added 14 glossed bynames from the annals index and the Welsh guide (one marked UNSURE) |
+| CELTIC_KINDREDS | 15 | 60 | 60 | yes: NAME POOLS 2 added 18 septs from Woulfe's entries and O'Hart's chiefs and clans |
 | settlementPrefixes | 30 | 120 | 120 | yes |
 | settlementSuffixes | 30 (none Celtic) | 120 Celtic | 120 Celtic | yes, Celtic halves only; today's 30 leave the Celtic pool when it is wired (the chair's ruling of 13:49 UTC 2026-12-21) |
 | femaleNames | 80 | 320 | 320 | yes |
@@ -157,6 +157,29 @@ Each row prints the English; the native form is the attested byname.
 
 Second pass: 4 more counted (the Young, the Gap-toothed, the Victorious, the Grim) and one more FOR RULING (the Deaf), so 34 counted of 48 with 3 for ruling. Stopped again: the annals index pages could not be opened, and the searches gloss no further bynames whose English is not already in the pool or derogatory (Meairgeach, pock-marked; Penbras; Crach; Rhwth) or uncertain (Cuaran). Earlier note: reached 32 of 48. Stopped: the two byname studies that could be read gloss no further bynames whose English is not already in the pool (Ruadh, Donn, Fionn, Glas, Beag, Ban, Llwyd, Coch, Gwyn, Hir all repeat the Red, Brown, Fair, Grey, Little, Tall), and the rest of the annals index (Odhar, Mantach, Buidhe, Og, Cernach, Greannach) came back unglossed.
 
+### CELTIC_EPITHETS, NAME POOLS 2 block
+
+Each row prints the English; the native form is the byname as the annals index or the Welsh guide gives it. Nothing derogatory of a body; no king's own epithet (Tadhg in Eich Gil, "of the White Steed", and Diarmaid na nGall, "of the Foreigners", left out as kings' bynames).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| the Bearded | Irish Greannach (hairy, bushy, bearded; Thomas, the long-bearded, annals 1464 and 1486) | Greannach | byname | KMO, entry Greannach (search result; one source) |
+| the Merry | Irish Sucach (Geralt Sucach, "the Merry") | Sucach | byname | KMO, entry Sucach (search result; one source) |
+| the Proud | Irish Sotal (proud, overbearing; Cernach Sotal, annals 665) | Sotal | byname | KMO, topic list (search result; one source) |
+| the Hospitable | Irish an Einigh ("of the hospitality, or the hospitable", annals 1338) | an Einigh | byname | KMO, entry an Einigh (search result; one source) |
+| the Pious | Irish Craibhdheach (Craibhtheach) | Craibhdheach | byname | KMO, topic list (search result; one source) |
+| the Comely | Irish Alainn (Aland, Alann; "the comely", annals 1491) | Alainn | byname | KMO, entry Aland, Alann (search result; one source) |
+| the Chief | Welsh Pen (head, chief) | Pen | byname | J13 (one source) |
+| of the Axe | Irish na Tuaighe (Pilib na Tuaighe Mag Uidhir; three men in the annals) | na Tuaighe | byname | KMO, entry na Tuaighe and topic list (search result; one source) |
+| of the Fleet | Irish an Chobhlaigh (a Brian, annals 1460) | an Chobhlaigh | byname | KMO, entry an Chobhlaigh (search result; one source) |
+| of the Iron | Irish an Iarrainn | an Iarrainn | byname | KMO, entry an Iarrainn (search result; one source) |
+| of the Onsets | Irish na nAmus ("of the onsets, attacks", after the Dictionary of the Irish Language) | na nAmus | byname | KMO, entry na nAmus (search result; one source) |
+| of the Fort | Irish an Dunaidh ("of the dun or fort, from residence in or thereby", after Woulfe) | an Dunaidh | byname | KMO, entry an Dunaidh (search result; one source) |
+| of the Plain | Irish an Mhachaire (four men in the annals, 1416 to 1578; "of the plain", Four Masters 1502; Woulfe "of the field") | an Mhachaire | byname | KMO, entry an Mhachaire and topic list (search result; one source) |
+| the Fruitful | Irish Clannach ("fruitful, prolific", the index's own reading, given with a hedge) | Clannach | byname (UNSURE: the gloss is hedged in the source) | KMO, entry Clannach (search result; one source) |
+
+Reached 48 of 48 (34 counted before, 14 here; the Lame, the Blind, the Deaf stay HELD OUT and nothing stands in their place for a body). The annals index pages still refuse a direct fetch; every gloss above is the index's own as the search results showed it.
+
 ## CELTIC_KINDREDS
 
 Today (15): O'Kelly, O'Quinn, O'Byrne, O'Reilly, O'Daly, O'Farrell, O'Hennessy, O'Lynch, O'Dwyer, O'Gorman, O'Halloran, O'Leary, O'Meara, O'Riordan, MacCormack
@@ -192,6 +215,33 @@ Today (15): O'Kelly, O'Quinn, O'Byrne, O'Reilly, O'Daly, O'Farrell, O'Hennessy, 
 | O'Gara | Irish (O Gadhra) | O'Gara | kindred (Luighne, Connacht) | OG; IC (two); search result pairing (Irish form) |
 
 Reached 42 of 60 (second pass: no further kindred admitted). Stopped: every further Gaelic sept name the surname dictionaries show is already in the namingData surnames list, in another pool of this file, or among this file's proposed family names, so an O' or Mac form of it would duplicate. Sources: the popular surname sites are replaced by the Behind the Name surname dictionary where it shows the name (18 rows); O'Lafferty, O'Hanlon and O'Hart still stand on one popular site plus Woulfe's Irish headword. Earlier note: the surnames the searches showed as Gaelic septs ran out once the great kindreds took the ruling lines and every name already in the namingData `celtic` surnames list was excluded (Murphy, Kennedy, Doherty, Gallagher, Nolan, Brennan, Kavanagh, Sheridan, Whelan, Treacy and the rest). Note (second pass): every Irish native form in the craft, great and kindred tables was checked this session against Woulfe's index headwords or a search result that paired it; the eight not found are struck (MacNamee, O'Dowd, O'Kennedy, O'Connell, O'Molloy, O'Gormley, O'Hara, MacGuigan) and those names stand on their English form's source alone. The Woulfe index gives Irish headwords only, so the pairing with the English form is by spelling. The popular surname sites (MyHeritage, IrishCentral) remain the only source for the English form of O'Boyle, O'Hanlon, O'Hart, O'Moran, O'Mullan, O'Flanagan, O'Malley, O'Lafferty; Woulfe now supports the Irish form of six of them.
+
+### CELTIC_KINDREDS, NAME POOLS 2 block
+
+Source keys for this block: WE = Woulfe, Irish Names and Surnames, 1923, the entry named in the row (each entry gives the Irish headword, the old and the modern anglicized forms and the family's seat; opened as reproduced online); OH = John O'Hart, Irish Pedigrees, 1892, the chapters on the chiefs and clans of each province after O'Dugan and O'Heerin (opened as reproduced online). Each name below is absent from the namingData surnames, from every pool and list of this file, and from its held-out lists, in its English and in its Irish form.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| O'Fogarty | Irish (O Fogartaigh) | O'Fogarty | kindred: chiefs of Eile Ui Fhogartaigh (Eliogarty), Tipperary | WE, O Fogartaigh; OH (O'Fogarty) |
+| O'Concannon | Irish (O Concheanainn) | O'Concannon | kindred: chiefs of Corca Mogha, Galway | WE, O Concheanainn; OH (O'Concannon, chiefs of Hy-Diarmada) |
+| O'Hanly | Irish (O hAinle) | O'Hanly | kindred: chiefs of Cinel Dobhtha, Roscommon | WE, O hAinle; OH (O'Hanley, chiefs of Cineal Dobhtha) |
+| O'Hehir | Irish (O hAichir) | O'Hehir | kindred: lords of Magh Adhair, Thomond | WE, O hAichir; OH (O'Hehir, chief of Hy-Flancha and Hy-Cormac) |
+| O'Muldoon | Irish (O Maolduin) | O'Muldoon | kindred: chiefs of Feara Luirg (Lurg), Fermanagh | WE, O Maolduin; OH (O'Muldoon, chief of Feara Luirg) |
+| O'Garvey | Irish (O Gairbheith) | O'Garvey | kindred: chiefs of Ui Eathach Cobha (Iveagh), Down | WE, O Gairbheith; OH (O'Garvey, chiefs of Hy-Eachach Coba) |
+| O'Healy | Irish (O hEaluighthe) | O'Healy | kindred: of Donoghmore, Muskerry, Cork | WE, O hEaluighthe; OH (O'Healy); LIC (Healy) |
+| O'Fahy | Irish (O Fathaigh) | O'Fahy | kindred: of Ui Maine, Galway | WE, O Fathaigh; OH (O'Fahy, a clan of Hy-Maine); LIC (Fahy) |
+| O'Hurley | Irish (O hUrthuile) | O'Hurley | kindred: Dalcassian, Thomond | WE, O hUrthuile; OH (O'Hurley); LIC (Hurley) |
+| O'Meagher | Irish (O Meachair) | O'Meagher | kindred: lords of Ui Cairin (Ikerrin), Tipperary | WE, O Meachair; OH (O'Meagher or Maher, chief of Crioch-ui-Cairin); LIC (Maher) |
+| O'Donegan | Irish (O Donnagain) | O'Donegan | kindred: of Tipperary and Limerick, and of Breasal Macha | WE, O Donnagain; OH (O'Donegan) |
+| O'Coffey | Irish (O Cobhthaigh) | O'Coffey | kindred: of Corca Laoighdhe, West Cork, and a branch of Ui Maine | WE, O Cobhthaigh; OH (O'Cobthaigh or O'Coffey, a branch of the O'Kellys of Hy-Maine) |
+| O'Connellan | Irish (O Conallain) | O'Connellan | kindred: of Roscommon | WE, O Conallain; OH (O'Connellan, chief of Bun-ui-Conniallan) |
+| O'Hegarty | Irish (O hEigceartaigh) | O'Hegarty | kindred: of Cinel Eoghain, Tyrone, Derry and Donegal | WE, O hEigceartaigh; LIC (Hegarty) |
+| O'Cronin | Irish (O Croinin) | O'Cronin | kindred: of Corca Laoighdhe, Cork | WE, O Croinin; LIC (Cronin) |
+| O'Dowling | Irish (O Dunlaing) | O'Dowling | kindred: once lords of Leix, Leinster | WE, O Dunlaing; LIC (Dowling) |
+| O'Duggan | Irish (O Dubhagain) | O'Duggan | kindred: of Fermoy, Cork | WE, O Dubhagain; LIC (Duggan) |
+| O'Kelleher | Irish (O Ceileachair) | O'Kelleher | kindred: Dalcassian, Cork and Kerry | WE, O Ceileachair; LIC (Kelleher) |
+
+Reached 60 of 60 (42 before, 18 here). Woulfe's entries (now opened whole, not only his index) and O'Hart's chapters on the chiefs and clans showed septs the earlier passes had not reached.
 
 ## Place halves
 
@@ -708,152 +758,152 @@ Today (88): the namingData list as it stands (O'Brien, MacCarthy, Fitzgerald, Bu
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Ahearn | Irish (anglicized Gaelic surname) | Ahearn | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Beirne | Irish (anglicized Gaelic surname) | Beirne | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Brady | Irish (anglicized Gaelic surname) | Brady | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Breen | Irish (anglicized Gaelic surname) | Breen | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Brogan | Irish (anglicized Gaelic surname) | Brogan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Buckley | Irish (anglicized Gaelic surname) | Buckley | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Callan | Irish (anglicized Gaelic surname) | Callan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Carmody | Irish (anglicized Gaelic surname) | Carmody | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Casey | Irish (anglicized Gaelic surname) | Casey | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Cassidy | Irish (anglicized Gaelic surname) | Cassidy | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Coghlan | Irish (anglicized Gaelic surname) | Coghlan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Coleman | Irish (anglicized Gaelic surname) | Coleman | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Collins | Irish (anglicized Gaelic surname) | Collins | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Conroy | Irish (anglicized Gaelic surname) | Conroy | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Cooney | Irish (anglicized Gaelic surname) | Cooney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Corcoran | Irish (anglicized Gaelic surname) | Corcoran | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Crowley | Irish (anglicized Gaelic surname) | Crowley | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Cullen | Irish (anglicized Gaelic surname) | Cullen | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Curran | Irish (anglicized Gaelic surname) | Curran | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Delaney | Irish (anglicized Gaelic surname) | Delaney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Dempsey | Irish (anglicized Gaelic surname) | Dempsey | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Devine | Irish (anglicized Gaelic surname) | Devine | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Dolan | Irish (anglicized Gaelic surname) | Dolan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Doran | Irish (anglicized Gaelic surname) | Doran | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Duffy | Irish (anglicized Gaelic surname) | Duffy | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Dunn | Irish (anglicized Gaelic surname) | Dunn | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Durnin | Irish (anglicized Gaelic surname) | Durnin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Fallon | Irish (anglicized Gaelic surname) | Fallon | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Finnegan | Irish (anglicized Gaelic surname) | Finnegan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Flannery | Irish (anglicized Gaelic surname) | Flannery | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Foley | Irish (anglicized Gaelic surname) | Foley | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Friel | Irish (anglicized Gaelic surname) | Friel | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Gilmore | Irish (anglicized Gaelic surname) | Gilmore | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Gilroy | Irish (anglicized Gaelic surname) | Gilroy | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Heffernan | Irish (anglicized Gaelic surname) | Heffernan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Hogan | Irish (anglicized Gaelic surname) | Hogan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Hynes | Irish (anglicized Gaelic surname) | Hynes | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Kane | Irish (anglicized Gaelic surname) | Kane | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Keegan | Irish (anglicized Gaelic surname) | Keegan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Keeley | Irish (anglicized Gaelic surname) | Keeley | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Lennon | Irish (anglicized Gaelic surname) | Lennon | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Madden | Irish (anglicized Gaelic surname) | Madden | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Madigan | Irish (anglicized Gaelic surname) | Madigan | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Ahearn | Irish (anglicized Gaelic surname) | Ahearn | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Eachthighearna (anglicized form listed there) |
+| Beirne | Irish (anglicized Gaelic surname) | Beirne | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Beirn (anglicized form listed there) |
+| Brady | Irish (anglicized Gaelic surname) | Brady | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Bradaigh (anglicized form listed there) |
+| Breen | Irish (anglicized Gaelic surname) | Breen | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Braoin (anglicized form listed there) |
+| Brogan | Irish (anglicized Gaelic surname) | Brogan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Brogain (anglicized form listed there) |
+| Buckley | Irish (anglicized Gaelic surname) | Buckley | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Buachalla (anglicized form listed there) |
+| Callan | Irish (anglicized Gaelic surname) | Callan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cathlain (anglicized form listed there) |
+| Carmody | Irish (anglicized Gaelic surname) | Carmody | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cearmada (anglicized form listed there) |
+| Casey | Irish (anglicized Gaelic surname) | Casey | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cathasaigh (anglicized form listed there) |
+| Cassidy | Irish (anglicized Gaelic surname) | Cassidy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Caiside (anglicized form listed there) |
+| Coghlan | Irish (anglicized Gaelic surname) | Coghlan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Cochlain (anglicized form listed there) |
+| Coleman | Irish (anglicized Gaelic surname) | Coleman | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Colmain (anglicized form listed there) |
+| Collins | Irish (anglicized Gaelic surname) | Collins | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Coileain (anglicized form listed there) |
+| Conroy | Irish (anglicized Gaelic surname) | Conroy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Conraoi (anglicized form listed there) |
+| Cooney | Irish (anglicized Gaelic surname) | Cooney | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cuana (anglicized form listed there) |
+| Corcoran | Irish (anglicized Gaelic surname) | Corcoran | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Corcrain (anglicized form listed there) |
+| Crowley | Irish (anglicized Gaelic surname) | Crowley | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cruadhlaoich (anglicized form listed there) |
+| Cullen | Irish (anglicized Gaelic surname) | Cullen | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cuileain (anglicized form listed there) |
+| Curran | Irish (anglicized Gaelic surname) | Curran | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Currain (anglicized form listed there) |
+| Delaney | Irish (anglicized Gaelic surname) | Delaney | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Dubhshlaine (anglicized form listed there) |
+| Dempsey | Irish (anglicized Gaelic surname) | Dempsey | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Diomasaigh (anglicized form listed there) |
+| Devine | Irish (anglicized Gaelic surname) | Devine | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Daimhin (anglicized form listed there) |
+| Dolan | Irish (anglicized Gaelic surname) | Dolan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Dubhlain (anglicized form listed there) |
+| Doran | Irish (anglicized Gaelic surname) | Doran | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Deoradhain (anglicized form listed there) |
+| Duffy | Irish (anglicized Gaelic surname) | Duffy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Dubhthaigh (anglicized form listed there) |
+| Dunn | Irish (anglicized Gaelic surname) | Dunn | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Duinn (anglicized form listed there) |
+| Durnin | Irish (anglicized Gaelic surname) | Durnin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Duirnin (anglicized form listed there) |
+| Fallon | Irish (anglicized Gaelic surname) | Fallon | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Fallamhain (anglicized form listed there) |
+| Finnegan | Irish (anglicized Gaelic surname) | Finnegan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Fionnagain (anglicized form listed there) |
+| Flannery | Irish (anglicized Gaelic surname) | Flannery | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Flannabhra (anglicized form listed there) |
+| Foley | Irish (anglicized Gaelic surname) | Foley | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Foghladha (anglicized form listed there) |
+| Friel | Irish (anglicized Gaelic surname) | Friel | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Firghil (anglicized form listed there) |
+| Gilmore | Irish (anglicized Gaelic surname) | Gilmore | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Giolla Mhuire (anglicized form listed there) |
+| Gilroy | Irish (anglicized Gaelic surname) | Gilroy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Giolla Ruaidh (anglicized form listed there) |
+| Heffernan | Irish (anglicized Gaelic surname) | Heffernan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O hIfearnain (anglicized form listed there) |
+| Hogan | Irish (anglicized Gaelic surname) | Hogan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O hOgain (anglicized form listed there) |
+| Hynes | Irish (anglicized Gaelic surname) | Hynes | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O hEidhin (anglicized form listed there) |
+| Kane | Irish (anglicized Gaelic surname) | Kane | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cathain (anglicized form listed there) |
+| Keegan | Irish (anglicized Gaelic surname) | Keegan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Aodhagain (anglicized form listed there) |
+| Keeley | Irish (anglicized Gaelic surname) | Keeley | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cadhla (anglicized form listed there) |
+| Lennon | Irish (anglicized Gaelic surname) | Lennon | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Leannain (anglicized form listed there) |
+| Madden | Irish (anglicized Gaelic surname) | Madden | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Madaidhin (anglicized form listed there) |
+| Madigan | Irish (anglicized Gaelic surname) | Madigan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Madagain (anglicized form listed there) |
 | Mallon | Irish (anglicized Gaelic surname) | Mallon | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Malone | Irish (anglicized Gaelic surname) | Malone | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Markey | Irish (anglicized Gaelic surname) | Markey | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Maguire | Irish (anglicized Gaelic surname) | Maguire | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McCreery | Irish (anglicized Gaelic surname) | McCreery | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McCrory | Irish (anglicized Gaelic surname) | McCrory | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McDevitt | Irish (anglicized Gaelic surname) | McDevitt | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McElligott | Irish (anglicized Gaelic surname) | McElligott | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McGrory | Irish (anglicized Gaelic surname) | McGrory | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McKee | Irish (anglicized Gaelic surname) | McKee | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McKeever | Irish (anglicized Gaelic surname) | McKeever | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McKinney | Irish (anglicized Gaelic surname) | McKinney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McNiven | Irish (anglicized Gaelic surname) | McNiven | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| McSheehy | Irish (anglicized Gaelic surname) | McSheehy | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Malone | Irish (anglicized Gaelic surname) | Malone | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoileoin (anglicized form listed there) |
+| Markey | Irish (anglicized Gaelic surname) | Markey | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Marcaigh (anglicized form listed there) |
+| Maguire | Irish (anglicized Gaelic surname) | Maguire | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mag Uidhir (anglicized form listed there) |
+| McCreery | Irish (anglicized Gaelic surname) | McCreery | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Ruidhri (anglicized form listed there) |
+| McCrory | Irish (anglicized Gaelic surname) | McCrory | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Ruaidhri (anglicized form listed there) |
+| McDevitt | Irish (anglicized Gaelic surname) | McDevitt | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Daibheid (anglicized form listed there) |
+| McElligott | Irish (anglicized Gaelic surname) | McElligott | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Uileagoid (anglicized form listed there) |
+| McGrory | Irish (anglicized Gaelic surname) | McGrory | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mag Ruaidhri (anglicized form listed there) |
+| McKee | Irish (anglicized Gaelic surname) | McKee | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Aodha (anglicized form listed there) |
+| McKeever | Irish (anglicized Gaelic surname) | McKeever | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Iomhair (anglicized form listed there) |
+| McKinney | Irish (anglicized Gaelic surname) | McKinney | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Cionaodha (anglicized form listed there) |
+| McNiven | Irish (anglicized Gaelic surname) | McNiven | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Naoimhin (anglicized form listed there) |
+| McSheehy | Irish (anglicized Gaelic surname) | McSheehy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Sithigh (anglicized form listed there) |
 | Magorian | Irish (anglicized Gaelic surname) | Magorian | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| MacCarrick | Irish (anglicized Gaelic surname) | MacCarrick | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| MacConnell | Irish (anglicized Gaelic surname) | MacConnell | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Kilduff | Irish (anglicized Gaelic surname) | Kilduff | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Davin | Irish (anglicized Gaelic surname) | Davin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Fannon | Irish (anglicized Gaelic surname) | Fannon | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| MacCarrick | Irish (anglicized Gaelic surname) | MacCarrick | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Conchairrge (anglicized form listed there) |
+| MacConnell | Irish (anglicized Gaelic surname) | MacConnell | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Conaill (anglicized form listed there) |
+| Kilduff | Irish (anglicized Gaelic surname) | Kilduff | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Giolla Dhuibh (anglicized form listed there) |
+| Davin | Irish (anglicized Gaelic surname) | Davin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Daimhin (anglicized form listed there) |
+| Fannon | Irish (anglicized Gaelic surname) | Fannon | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Fionnain (anglicized form listed there) |
 | Finnin | Irish (anglicized Gaelic surname) | Finnin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Hannigan | Irish (anglicized Gaelic surname) | Hannigan | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Hannigan | Irish (anglicized Gaelic surname) | Hannigan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O hAnnagain (anglicized form listed there) |
 | Killough | Irish (anglicized Gaelic surname) | Killough | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Connery | Irish (anglicized Gaelic surname) | Connery | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Connery | Irish (anglicized Gaelic surname) | Connery | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Conaire (anglicized form listed there) |
 | Meaney | Irish (anglicized Gaelic surname) | Meaney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Milligan | Irish (anglicized Gaelic surname) | Milligan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mohan | Irish (anglicized Gaelic surname) | Mohan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Moloney | Irish (anglicized Gaelic surname) | Moloney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Monaghan | Irish (anglicized Gaelic surname) | Monaghan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mooney | Irish (anglicized Gaelic surname) | Mooney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Moriarty | Irish (anglicized Gaelic surname) | Moriarty | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mulligan | Irish (anglicized Gaelic surname) | Mulligan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mulrennan | Irish (anglicized Gaelic surname) | Mulrennan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mulryan | Irish (anglicized Gaelic surname) | Mulryan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Nevin | Irish (anglicized Gaelic surname) | Nevin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Prunty | Irish (anglicized Gaelic surname) | Prunty | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Quigley | Irish (anglicized Gaelic surname) | Quigley | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Quinlan | Irish (anglicized Gaelic surname) | Quinlan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Quirk | Irish (anglicized Gaelic surname) | Quirk | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Rafferty | Irish (anglicized Gaelic surname) | Rafferty | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Regan | Irish (anglicized Gaelic surname) | Regan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Ruane | Irish (anglicized Gaelic surname) | Ruane | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Scully | Irish (anglicized Gaelic surname) | Scully | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Sheedy | Irish (anglicized Gaelic surname) | Sheedy | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Sheehy | Irish (anglicized Gaelic surname) | Sheehy | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Teahan | Irish (anglicized Gaelic surname) | Teahan | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Tierney | Irish (anglicized Gaelic surname) | Tierney | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Tighe | Irish (anglicized Gaelic surname) | Tighe | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Milligan | Irish (anglicized Gaelic surname) | Milligan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoileagain (anglicized form listed there) |
+| Mohan | Irish (anglicized Gaelic surname) | Mohan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Mochain (anglicized form listed there) |
+| Moloney | Irish (anglicized Gaelic surname) | Moloney | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoldhomhnaigh (anglicized form listed there) |
+| Monaghan | Irish (anglicized Gaelic surname) | Monaghan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Manachain (anglicized form listed there) |
+| Mooney | Irish (anglicized Gaelic surname) | Mooney | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maonaigh (anglicized form listed there) |
+| Moriarty | Irish (anglicized Gaelic surname) | Moriarty | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Muircheartaigh (anglicized form listed there) |
+| Mulligan | Irish (anglicized Gaelic surname) | Mulligan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maolagain (anglicized form listed there) |
+| Mulrennan | Irish (anglicized Gaelic surname) | Mulrennan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoilbhreanainn (anglicized form listed there) |
+| Mulryan | Irish (anglicized Gaelic surname) | Mulryan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoilriaghain (anglicized form listed there) |
+| Nevin | Irish (anglicized Gaelic surname) | Nevin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Cnaimhin (anglicized form listed there) |
+| Prunty | Irish (anglicized Gaelic surname) | Prunty | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Proinntighe (anglicized form listed there) |
+| Quigley | Irish (anglicized Gaelic surname) | Quigley | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Coigligh (anglicized form listed there) |
+| Quinlan | Irish (anglicized Gaelic surname) | Quinlan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Caoinleain (anglicized form listed there) |
+| Quirk | Irish (anglicized Gaelic surname) | Quirk | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cuirce (anglicized form listed there) |
+| Rafferty | Irish (anglicized Gaelic surname) | Rafferty | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Rabhartaigh (anglicized form listed there) |
+| Regan | Irish (anglicized Gaelic surname) | Regan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Riagain (anglicized form listed there) |
+| Ruane | Irish (anglicized Gaelic surname) | Ruane | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Ruadhain (anglicized form listed there) |
+| Scully | Irish (anglicized Gaelic surname) | Scully | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Scolaidhe (anglicized form listed there) |
+| Sheedy | Irish (anglicized Gaelic surname) | Sheedy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Sioda (anglicized form listed there) |
+| Sheehy | Irish (anglicized Gaelic surname) | Sheehy | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Sithigh (anglicized form listed there) |
+| Teahan | Irish (anglicized Gaelic surname) | Teahan | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Teachain (anglicized form listed there) |
+| Tierney | Irish (anglicized Gaelic surname) | Tierney | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Tighearnaigh (anglicized form listed there) |
+| Tighe | Irish (anglicized Gaelic surname) | Tighe | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Taidhg (anglicized form listed there) |
 | Quigg | Irish (anglicized Gaelic surname) | Quigg | family name | Campbell, Behind the Name: Irish surnames (one source) |
 
 ### Irish, in Irish-language form (no anglicized form already in the list or a pool)
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| O Bradain | Irish (Irish-language form) | O Bradain | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| O Bradain | Irish (Irish-language form) | O Bradain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Bradain (headword) |
 | O Caoimhain | Irish (Irish-language form) | O Caoimhain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Carra | Irish (Irish-language form) | O Carra | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Cathalain | Irish (Irish-language form) | O Cathalain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Cnaimhin | Irish (Irish-language form) | O Cnaimhin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Comhraidhe | Irish (Irish-language form) | O Comhraidhe | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Conaire | Irish (Irish-language form) | O Conaire | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Conghalaigh | Irish (Irish-language form) | O Conghalaigh | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Corra | Irish (Irish-language form) | O Corra | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Corraidhin | Irish (Irish-language form) | O Corraidhin | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| O Carra | Irish (Irish-language form) | O Carra | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Carra (headword) |
+| O Cathalain | Irish (Irish-language form) | O Cathalain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cathalain (headword) |
+| O Cnaimhin | Irish (Irish-language form) | O Cnaimhin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cnaimhin (headword) |
+| O Comhraidhe | Irish (Irish-language form) | O Comhraidhe | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Comhraidhe (headword) |
+| O Conaire | Irish (Irish-language form) | O Conaire | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Conaire (headword) |
+| O Conghalaigh | Irish (Irish-language form) | O Conghalaigh | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Conghalaigh (headword) |
+| O Corra | Irish (Irish-language form) | O Corra | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Corra (headword) |
+| O Corraidhin | Irish (Irish-language form) | O Corraidhin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Corraidhin (headword) |
 | O Cuaig | Irish (Irish-language form) | O Cuaig | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Cuidighthigh | Irish (Irish-language form) | O Cuidighthigh | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| O Cuidighthigh | Irish (Irish-language form) | O Cuidighthigh | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Cuidighthigh (headword) |
 | O Dubhshlain | Irish (Irish-language form) | O Dubhshlain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Fionnain | Irish (Irish-language form) | O Fionnain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Flannghaile | Irish (Irish-language form) | O Flannghaile | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O hEidin | Irish (Irish-language form) | O hEidin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Luain | Irish (Irish-language form) | O Luain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Madaidhin | Irish (Irish-language form) | O Madaidhin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Mainnin | Irish (Irish-language form) | O Mainnin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Manachain | Irish (Irish-language form) | O Manachain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Maoil Eoin | Irish (Irish-language form) | O Maoil Eoin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Maolagain | Irish (Irish-language form) | O Maolagain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Maol Dhomhnaigh | Irish (Irish-language form) | O Maol Dhomhnaigh | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Rinn | Irish (Irish-language form) | O Rinn | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Ruaidh | Irish (Irish-language form) | O Ruaidh | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Seanain | Irish (Irish-language form) | O Seanain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Seighin | Irish (Irish-language form) | O Seighin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Sioda | Irish (Irish-language form) | O Sioda | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Sluaghadhain | Irish (Irish-language form) | O Sluaghadhain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Suaird | Irish (Irish-language form) | O Suaird | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| O Tadhgain | Irish (Irish-language form) | O Tadhgain | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| O Fionnain | Irish (Irish-language form) | O Fionnain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Fionnain (headword) |
+| O Flannghaile | Irish (Irish-language form) | O Flannghaile | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Flannghaile (headword) |
+| O hEidin | Irish (Irish-language form) | O hEidin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O hEidin (headword) |
+| O Luain | Irish (Irish-language form) | O Luain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Luain (headword) |
+| O Madaidhin | Irish (Irish-language form) | O Madaidhin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Madaidhin (headword) |
+| O Mainnin | Irish (Irish-language form) | O Mainnin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Mainnin (headword) |
+| O Manachain | Irish (Irish-language form) | O Manachain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Manachain (headword) |
+| O Maoil Eoin | Irish (Irish-language form) | O Maoil Eoin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoileoin (headword) |
+| O Maolagain | Irish (Irish-language form) | O Maolagain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maolagain (headword) |
+| O Maol Dhomhnaigh | Irish (Irish-language form) | O Maol Dhomhnaigh | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Maoldhomhnaigh (headword) |
+| O Rinn | Irish (Irish-language form) | O Rinn | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Rinn (headword) |
+| O Ruaidh | Irish (Irish-language form) | O Ruaidh | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Ruaidh (headword) |
+| O Seanain | Irish (Irish-language form) | O Seanain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Seanain (headword) |
+| O Seighin | Irish (Irish-language form) | O Seighin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Seighin (headword) |
+| O Sioda | Irish (Irish-language form) | O Sioda | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Sioda (headword) |
+| O Sluaghadhain | Irish (Irish-language form) | O Sluaghadhain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Sluaghadhain (headword) |
+| O Suaird | Irish (Irish-language form) | O Suaird | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Suaird (headword) |
+| O Tadhgain | Irish (Irish-language form) | O Tadhgain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry O Tadhgain (headword) |
 | Mac an Aba | Irish (Irish-language form) | Mac an Aba | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac an tSagairt | Irish (Irish-language form) | Mac an tSagairt | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Cadain | Irish (Irish-language form) | Mac Cadain | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Mac an tSagairt | Irish (Irish-language form) | Mac an tSagairt | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac an tSagairt (headword) |
+| Mac Cadain | Irish (Irish-language form) | Mac Cadain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Cadain (headword) |
 | Mac Cleirich | Irish (Irish-language form) | Mac Cleirich | family name | Campbell, Behind the Name: Irish surnames (one source) |
 | Mac Cu Uladh | Irish (Irish-language form) | Mac Cu Uladh | family name | Campbell, Behind the Name: Irish surnames (one source) |
 | Mac Dhuibhinse | Irish (Irish-language form) | Mac Dhuibhinse | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Dhuibhshithe | Irish (Irish-language form) | Mac Dhuibhshithe | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Giolla Eoin | Irish (Irish-language form) | Mac Giolla Eoin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Giolla Fhaolain | Irish (Irish-language form) | Mac Giolla Fhaolain | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Mac Dhuibhshithe | Irish (Irish-language form) | Mac Dhuibhshithe | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Dhuibhshithe (headword) |
+| Mac Giolla Eoin | Irish (Irish-language form) | Mac Giolla Eoin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Giolla Eoin (headword) |
+| Mac Giolla Fhaolain | Irish (Irish-language form) | Mac Giolla Fhaolain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Giolla Fhaolain (headword) |
 | Mac Giolla Ri | Irish (Irish-language form) | Mac Giolla Ri | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Naoimhin | Irish (Irish-language form) | Mac Naoimhin | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Niadh | Irish (Irish-language form) | Mac Niadh | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Oda | Irish (Irish-language form) | Mac Oda | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Mac Naoimhin | Irish (Irish-language form) | Mac Naoimhin | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Naoimhin (headword) |
+| Mac Niadh | Irish (Irish-language form) | Mac Niadh | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Niadh (headword) |
+| Mac Oda | Irish (Irish-language form) | Mac Oda | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Oda (headword) |
 | Mac Reachtain | Irish (Irish-language form) | Mac Reachtain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Sithigh | Irish (Irish-language form) | Mac Sithigh | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Thaidhg | Irish (Irish-language form) | Mac Thaidhg | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mac Branain | Irish (Irish-language form) | Mac Branain | family name | Campbell, Behind the Name: Irish surnames (one source) |
-| Mag Eochadha | Irish (Irish-language form) | Mag Eochadha | family name | Campbell, Behind the Name: Irish surnames (one source) |
+| Mac Sithigh | Irish (Irish-language form) | Mac Sithigh | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Sithigh (headword) |
+| Mac Thaidhg | Irish (Irish-language form) | Mac Thaidhg | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Thaidhg (headword) |
+| Mac Branain | Irish (Irish-language form) | Mac Branain | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mac Branain (headword) |
+| Mag Eochadha | Irish (Irish-language form) | Mag Eochadha | family name | Campbell, Behind the Name: Irish surnames; Woulfe, Irish Names and Surnames, 1923, entry Mag Eochadha (headword) |
 | O Labhradha | Irish (Irish-language form) | O Labhradha | family name | Woulfe, Irish Names and Surnames, 1923, index of Irish surnames (one source) |
 | O Lachtnain | Irish (Irish-language form) | O Lachtnain | family name | Woulfe, Irish Names and Surnames, 1923, index of Irish surnames (one source) |
 | O Laidhin | Irish (Irish-language form) | O Laidhin | family name | Woulfe, Irish Names and Surnames, 1923, index of Irish surnames (one source) |
@@ -900,26 +950,26 @@ Today (88): the namingData list as it stands (O'Brien, MacCarthy, Fitzgerald, Bu
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Bevan | Welsh | Bevan | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Bowen | Welsh | Bowen | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Cadwallader | Welsh | Cadwallader | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Griffith | Welsh | Griffith | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Howell | Welsh | Howell | family name | Campbell, Behind the Name: Welsh surnames (one source) |
+| Bevan | Welsh | Bevan | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Bevan |
+| Bowen | Welsh | Bowen | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Bowen |
+| Cadwallader | Welsh | Cadwallader | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Cadwallader |
+| Griffith | Welsh | Griffith | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Griffith |
+| Howell | Welsh | Howell | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Howel, Howell |
 | Llewellyn | Welsh | Llewellyn | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Lloyd | Welsh | Lloyd | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Maddox | Welsh | Maddox | family name | Campbell, Behind the Name: Welsh surnames (one source) |
+| Lloyd | Welsh | Lloyd | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Lloyd |
+| Maddox | Welsh | Maddox | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Maddick (Maddox) |
 | Meyrick | Welsh | Meyrick | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Morgan | Welsh | Morgan | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Parry | Welsh | Parry | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Powell | Welsh | Powell | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Price | Welsh | Price | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Pritchard | Welsh | Pritchard | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Probert | Welsh | Probert | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Pugh | Welsh | Pugh | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Rees | Welsh | Rees | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Rhydderch | Welsh | Rhydderch | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Vaughan | Welsh | Vaughan | family name | Campbell, Behind the Name: Welsh surnames (one source) |
-| Gough | Welsh | Gough | family name | Campbell, Behind the Name: Welsh surnames (one source) |
+| Morgan | Welsh | Morgan | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Morgan |
+| Parry | Welsh | Parry | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Parry |
+| Powell | Welsh | Powell | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Powell |
+| Price | Welsh | Price | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Price |
+| Pritchard | Welsh | Pritchard | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Pritchard |
+| Probert | Welsh | Probert | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Probyn (Probert = Ap-Robert) |
+| Pugh | Welsh | Pugh | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Pugh |
+| Rees | Welsh | Rees | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Rees |
+| Rhydderch | Welsh | Rhydderch | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Rhydderch |
+| Vaughan | Welsh | Vaughan | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Vaughan |
+| Gough | Welsh | Gough | family name | Campbell, Behind the Name: Welsh surnames; Bardsley, A Dictionary of English and Welsh Surnames, 1901, entry Gough |
 | Glynn | Welsh | Glynn | family name | Campbell, Behind the Name: Welsh surnames (one source) |
 | Trevor | Welsh | Trevor | family name | Campbell, Behind the Name: Welsh surnames (one source) |
 | Blevins | Welsh | Blevins | family name | Campbell, Behind the Name: Welsh surnames (one source) |
@@ -930,68 +980,70 @@ Today (88): the namingData list as it stands (O'Brien, MacCarthy, Fitzgerald, Bu
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Blair | Scottish Gaelic (anglicized) | Blair | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Boyd | Scottish Gaelic (anglicized) | Boyd | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Brodie | Scottish Gaelic (anglicized) | Brodie | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Buchanan | Scottish Gaelic (anglicized) | Buchanan | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Cameron | Scottish Gaelic (anglicized) | Cameron | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Campbell | Scottish Gaelic (anglicized) | Campbell | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Craig | Scottish Gaelic (anglicized) | Craig | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| Blair | Scottish Gaelic (anglicized) | Blair | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Boyd | Scottish Gaelic (anglicized) | Boyd | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Brodie | Scottish Gaelic (anglicized) | Brodie | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Buchanan | Scottish Gaelic (anglicized) | Buchanan | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Cameron | Scottish Gaelic (anglicized) | Cameron | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Campbell | Scottish Gaelic (anglicized) | Campbell | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Craig | Scottish Gaelic (anglicized) | Craig | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | Coutts | Scottish Gaelic (anglicized) | Coutts | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | Gilchrist | Scottish Gaelic (anglicized) | Gilchrist | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Kinnaird | Scottish Gaelic (anglicized) | Kinnaird | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| Kinnaird | Scottish Gaelic (anglicized) | Kinnaird | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | Knox | Scottish Gaelic (anglicized) | Knox | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | Kyle | Scottish Gaelic (anglicized) | Kyle | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Lennox | Scottish Gaelic (anglicized) | Lennox | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Leslie | Scottish Gaelic (anglicized) | Leslie | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Logan | Scottish Gaelic (anglicized) | Logan | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| Lennox | Scottish Gaelic (anglicized) | Lennox | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Leslie | Scottish Gaelic (anglicized) | Leslie | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Logan | Scottish Gaelic (anglicized) | Logan | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | Moffett | Scottish Gaelic (anglicized) | Moffett | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | MacArthur | Scottish Gaelic (anglicized) | MacArthur | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | MacCallum | Scottish Gaelic (anglicized) | MacCallum | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacDougall | Scottish Gaelic (anglicized) | MacDougall | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacInnes | Scottish Gaelic (anglicized) | MacInnes | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacKay | Scottish Gaelic (anglicized) | MacKay | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacLeod | Scottish Gaelic (anglicized) | MacLeod | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacNab | Scottish Gaelic (anglicized) | MacNab | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| MacDougall | Scottish Gaelic (anglicized) | MacDougall | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| MacInnes | Scottish Gaelic (anglicized) | MacInnes | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| MacKay | Scottish Gaelic (anglicized) | MacKay | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| MacLeod | Scottish Gaelic (anglicized) | MacLeod | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| MacNab | Scottish Gaelic (anglicized) | MacNab | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | MacNaughton | Scottish Gaelic (anglicized) | MacNaughton | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacNeil | Scottish Gaelic (anglicized) | MacNeil | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacQueen | Scottish Gaelic (anglicized) | MacQueen | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| MacNeil | Scottish Gaelic (anglicized) | MacNeil | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| MacQueen | Scottish Gaelic (anglicized) | MacQueen | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | McKellar | Scottish Gaelic (anglicized) | McKellar | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | McKendrick | Scottish Gaelic (anglicized) | McKendrick | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacFarlane | Scottish Gaelic (anglicized) | MacFarlane | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| MacIver | Scottish Gaelic (anglicized) | MacIver | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| MacFarlane | Scottish Gaelic (anglicized) | MacFarlane | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| MacIver | Scottish Gaelic (anglicized) | MacIver | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | MacPhee | Scottish Gaelic (anglicized) | MacPhee | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | McCaig | Scottish Gaelic (anglicized) | McCaig | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Duncan | Scottish Gaelic (anglicized) | Duncan | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| Duncan | Scottish Gaelic (anglicized) | Duncan | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | Ferguson | Scottish Gaelic (anglicized) | Ferguson | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | Finlay | Scottish Gaelic (anglicized) | Finlay | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Cunningham | Scottish Gaelic (anglicized) | Cunningham | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Douglas | Scottish Gaelic (anglicized) | Douglas | family name | Campbell, Behind the Name: Scottish surnames (one source) |
-| Munro | Scottish Gaelic (anglicized) | Munro | family name | Campbell, Behind the Name: Scottish surnames (one source) |
+| Cunningham | Scottish Gaelic (anglicized) | Cunningham | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Douglas | Scottish Gaelic (anglicized) | Douglas | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Munro | Scottish Gaelic (anglicized) | Munro | family name | Campbell, Behind the Name: Scottish surnames; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | Orr | Scottish Gaelic (anglicized) | Orr | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | Roy | Scottish Gaelic (anglicized) | Roy | family name | Campbell, Behind the Name: Scottish surnames (one source) |
 | Bowie | Scottish Gaelic (anglicized) | Bowie | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
 | Clacher | Scottish Gaelic (anglicized) | Clacher | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
-| Balfour | Scottish Gaelic (anglicized) | Balfour | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
+| Balfour | Scottish Gaelic (anglicized) | Balfour | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | McNeilly | Scottish Gaelic (anglicized) | McNeilly | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
-| Mackintosh | Scottish Gaelic (anglicized) | Mackintosh | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
+| Mackintosh | Scottish Gaelic (anglicized) | Mackintosh | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 | Darrow | Scottish Gaelic (anglicized) | Darrow | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
 | Dallas | Scottish Gaelic (anglicized) | Dallas | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
 | MacEachern | Scottish Gaelic (anglicized) | MacEachern | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
-| Pollock | Scottish Gaelic (anglicized) | Pollock | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
-| Rattray | Scottish Gaelic (anglicized) | Rattray | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic (one source) |
+| Pollock | Scottish Gaelic (anglicized) | Pollock | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
+| Rattray | Scottish Gaelic (anglicized) | Rattray | family name | Campbell, Behind the Name: Scottish surnames, origin given as Gaelic; Wikipedia contributors, List of Scottish clans, 2026 (as a clan name) |
 
 ### Brittonic: Breton and Cornish
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Le Goff | Breton | Le Goff | family name | Campbell, Behind the Name: Breton surnames (one source) |
-| Morvan | Breton | Morvan | family name | Campbell, Behind the Name: Breton surnames (one source) |
+| Le Goff | Breton | Le Goff | family name | Campbell, Behind the Name: Breton surnames; MyHeritage (David Heffernan, main contributor), Breton surnames (opened) |
+| Morvan | Breton | Morvan | family name | Campbell, Behind the Name: Breton surnames; MyHeritage (David Heffernan, main contributor), Breton surnames (opened) |
 | Prigent | Breton | Prigent | family name | Campbell, Behind the Name: Breton surnames (one source) |
-| Tanguy | Breton | Tanguy | family name | Campbell, Behind the Name: Breton surnames (one source) |
-| Argall | Cornish | Argall | family name | Campbell, Behind the Name: Cornish surnames (one source) |
-| Couch | Cornish | Couch | family name | Campbell, Behind the Name: Cornish surnames (one source) |
-| Penrose | Cornish | Penrose | family name | Campbell, Behind the Name: Cornish surnames (one source) |
+| Tanguy | Breton | Tanguy | family name | Campbell, Behind the Name: Breton surnames; MyHeritage (David Heffernan, main contributor), Breton surnames (opened) |
+| Argall | Cornish | Argall | family name | Campbell, Behind the Name: Cornish surnames; Guild of One-Name Studies, Argall name profile (search result) |
+| Couch | Cornish | Couch | family name | Campbell, Behind the Name: Cornish surnames; Wikipedia contributors, Cornish surnames, 2026 (search result; another source gives the name an English origin) |
+| Penrose | Cornish | Penrose | family name | Campbell, Behind the Name: Cornish surnames; Wikipedia contributors, Cornish surnames, 2026 (search result) |
+
+Second sources (NAME POOLS 2, point (f)): 178 of the 264 one-source family-name rows now carry a second source: Irish rows Woulfe, Irish Names and Surnames, 1923, by the entry whose Irish headword or anglicized list carries the name (an anglicized form only where Woulfe lists it outside his brackets of assimilated forms); Welsh rows Bardsley, A Dictionary of English and Welsh Surnames, 1901, where his entry gives the name a Welsh origin; Scottish rows the Wikipedia list of Scottish clans where the clan bears the same spelling; Breton and Cornish rows as named in the row. Still on one source (86): the Irish Mallon, Magorian, Finnin, Killough, Meaney, Quigg (not found in Woulfe); the Irish forms O Caoimhain, O Cuaig, O Dubhshlain, Mac an Aba, Mac Cleirich, Mac Cu Uladh, Mac Dhuibhinse, Mac Giolla Ri, Mac Reachtain (no Woulfe headword of that spelling) and the 41 Woulfe-only Irish forms (no second source found); the Welsh Llewellyn, Meyrick, Glynn, Trevor, Blevins, Kendrick, Cecil (Bardsley silent or gives a non-Welsh origin); the Scottish rows whose clan spelling differs or is not listed; Prigent. FOR THE CHAIR: Woulfe shows that several Irish-form rows and anglicized rows of this section are one surname twice (Mac Sithigh and McSheehy; Mac Naoimhin and McNiven; O Madaidhin and Madden; O Maol Dhomhnaigh and Moloney; O Manachain and Monaghan; O Maolagain and Mulligan; O Maoil Eoin and Malone; O Conaire and Connery; O Fionnain and Fannon; O Sioda and Sheedy; O Cathalain and Callan), against the section's own rule; left as they stand.
 
 Held out (family names): Woulfe headwords whose anglicized forms are already in the list or a pool or admitted above (O Loingsigh, O Leannain, O Laoidhigh, O Laoghaire, O Laithbheartaigh, O Lorcain, O Logain, O Lochlainn, O Rabhartaigh, O Raghailligh, O Riagain, O Rioghbhardain, O Ruairc, O Ruadhain, O Luain); Irish forms whose anglicized form is already in the list or a pool, and anglicized forms of a kindred already in a pool (Molloy, Moran, Mullane, Sweeney, MacUlick, Mac Daibheid and the like); Mac an Ghoill (an outsiders' term in the name); Norman, English or other non-Celtic surnames on the dictionary's lists (Butler, Fitzpatrick, Fitzsimmons, Fitzwilliam, Joyce, Lane, Manning, Hughes, Key, Bruce, Fraser, Gibson, Hamilton, Henderson and the like); English-formed Welsh patronymics (Jones, Evans, Thomas, Davies, Morris, Samuel, Ellis); famous single bearers or dynasties (Bronte, Guinness, MacBeth); spelling variants of names admitted or already listed (Ahearne, Hearn, Byrnes, Burns, Callahan, Cavanagh, Keane, Kean, McGinnis, Dunne, Donne, Floyd, Reece, Rice, Pryce, Prichard); Le Gall (an outsiders' term, "the Frenchman"); Le Pen, Le Roux (a famous bearer; French form); Teague (Irish, not Cornish).
 
@@ -1352,6 +1404,15 @@ Shown in search results this session:
 - MyHeritage (David Heffernan, main contributor), Gaelic surnames (year not shown). [MH]
 - IrishCentral, The top 300 Irish surnames explained (year not shown). [IC]
 - Wikipedia contributors, O'Gara, 2026. [OG]
+
+NAME POOLS 2 (helper), opened or shown this session:
+- Patrick Woulfe, Irish Names and Surnames, 1923: every entry of the alphabetical index of Irish surnames and the index of Irish clan names, as reproduced online (opened). [WE]
+- John O'Hart, Irish Pedigrees, 5th ed., 1892: the chapters on the Irish chiefs and clans and the families of each province, as reproduced online (opened). [OH]
+- Charles Wareing Bardsley, A Dictionary of English and Welsh Surnames, 1901, scanned text (opened).
+- Wikipedia contributors, List of Scottish clans, 2026 (opened); Welsh surnames, 2026 (opened); Cornish surnames, 2026 (search result).
+- MyHeritage (David Heffernan, main contributor), Breton surnames (opened); Guild of One-Name Studies, Argall name profile (search result).
+- Tangwystyl verch Morgant Glasvryn (Heather Rose Jones), A Simple Guide to Constructing 13th Century Welsh Names, the descriptive nicknames (opened). [J13]
+- Kathleen M. O'Brien, Index of Names in Irish Annals: Masculine Descriptive Bynames, the topic list and the entries Greannach, Sucach, an Einigh, Aland, na Tuaighe, an Chobhlaigh, an Iarrainn, na nAmus, an Dunaidh, an Mhachaire, Clannach (search results; the pages refuse a direct fetch). [KMO]
 
 ## Held out
 
