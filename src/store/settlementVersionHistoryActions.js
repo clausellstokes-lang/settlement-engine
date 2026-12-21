@@ -99,10 +99,11 @@ export function recordSnapshotAction(set, get, opts = {}) {
  * @param {StoreSet} set
  * @param {StoreGet} get
  * @param {{saveId?: string|null, snapshotId?: string}} opts
- * @param {boolean} [closed] the share's hides went first (H3, `restoreClosedFirst` alone hands it)
+ * @param {{ record?: unknown } | null} [closed] the share's hides went first (H3, `restoreClosedFirst` alone hands it); it is told
+ *   the restored record's own save
  * @returns {any} the envelope, or bare `false`; a promise of either where the share's hides go first
  */
-export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, closed = false) {
+export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, closed = null) {
   if (!snapshotId) return false;
   const state = get();
   const targetSaveId = saveId || state.activeSaveId || null;
@@ -180,11 +181,12 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
         get().updateSavedSettlement(targetSaveId, { campaignState: afterCampaignState });
       }
     }
-    persistSaveUpdate(targetSaveId, {
+    const record = persistSaveUpdate(targetSaveId, {
       settlement: persistedSettlement,
       versionHistory: cappedVersionHistory(persistedHistory),
       ...(afterCampaignState ? { campaignState: afterCampaignState } : {}),
     });
+    if (closed) closed.record = record;
   }
   // Track K §C1 — ActionResult envelope on the SUCCESS path. The failure
   // fast-paths above deliberately keep returning bare `false`: VersionsTab
@@ -222,7 +224,9 @@ async function restoreClosedFirst(set, get, { row, target, snapshotId }) {
   const now = get();
   const still = now.savedSettlements.find(e => String(e.id) === String(row.id));
   if (!first.ok || now.activeSaveId !== asked.activeSaveId || now.settlement !== asked.settlement || still?.settlement !== row.settlement) return false;
-  const answer = revertToSnapshotAction(set, get, { saveId: row.id, snapshotId }, true);
-  if (answer && first.carried !== overrides) writeCarried(get, row.id, first.closed, first.carried, { cloud: true, tag: 'restore' });
+  /** @type {{ record?: unknown }} */
+  const closed = {};
+  const answer = revertToSnapshotAction(set, get, { saveId: row.id, snapshotId }, closed);
+  if (answer && first.carried !== overrides) writeCarried(get, row.id, first.closed, first.carried, { cloud: true, tag: 'restore', record: closed.record });
   return answer;
 }

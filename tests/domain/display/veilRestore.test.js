@@ -35,4 +35,22 @@ describe('the carry across a restore', () => {
     const o = of({ [hide('A')]: true, [secret('npc_1')]: false });
     expect(carryVeilAcrossRestore(o, town(['A'], [mara, tob]), town(['A'], [mara, tob]))).toBe(o);
   });
+
+  test('a showing left at the restored name is taken out, unless the name the power has now shows it too', () => {
+    expect(told(carryVeilAcrossRestore(of({ [hide('Old')]: false }), town(['New']), town(['Old'])))).toEqual({});
+    expect(told(carryVeilAcrossRestore(of({ [hide('Old')]: false, [hide('New')]: false }), town(['New']), town(['Old'])))).toEqual({ [hide('Old')]: false, [hide('New')]: false });
+  });
+  test('a hide that finds no card goes to every restored card of its kind the record as it stands does not hold', () => {
+    const o = of({ [hide('New')]: true });
+    expect(told(carryVeilAcrossRestore(o, town(['A', 'New']), town(['A', 'Old', 'Other', 'B'])))).toEqual({ [hide('New')]: true, [hide('Old')]: true, [hide('Other')]: true, [hide('B')]: true });
+    const quarrel = (/** @type {string} */ a) => ({ parties: [a, 'The Millers'], issue: 'the weir' });
+    const at = (/** @type {string} */ a) => `card:conflict:${CARD_KINDS.conflict.idOf(quarrel(a))}`;
+    expect(told(carryVeilAcrossRestore(of({ [at('New')]: true }), { ...town(['New']), conflicts: [quarrel('New'), quarrel('C')] }, { ...town(['Old']), conflicts: [quarrel('Old')] })))
+      .toEqual({ [at('New')]: true, [at('Old')]: true });
+  });
+  test('a name two people bear, in either record, is matched to neither', () => {
+    const o = of({ [secret('npc_1')]: false });
+    expect(told(carryVeilAcrossRestore(o, town([], [{ ...mara, id: 'npc_3' }, mara]), town([], [mara])))).toEqual({});
+    expect(told(carryVeilAcrossRestore(o, town([], [mara]), town([], [{ ...mara, id: 'npc_3' }, mara])))).toEqual({});
+  });
 });

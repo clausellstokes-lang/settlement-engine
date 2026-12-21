@@ -4,15 +4,17 @@
  * it, by the rules of the two carries beside this one:
  *   - a hide on a power or a conflict goes to the restored card at its place too (`veilRename.js :: veilKeysMovedBy`), and a
  *     power's to each name it carried before (`formerNames`) that the restored record holds; the address it had is kept;
+ *   - a hide on a power or a conflict that finds no such card goes to every restored card of its kind that the record as it stands
+ *     does not hold: which of them it was made for is not known, so none of them is left open;
  *   - the people by `veilRegeneration.js`, the same person being the one of the same name in both records, and only where one alone
  *     bears it: a hide follows them, a showing stands with them alone.
- * No showing of a power or a conflict is added. Pure; where nothing moves the overrides come back as they came.
+ * No showing of a power or a conflict is added, and one already at a restored key stands by `carryWritingsTo`'s rule. Pure; where nothing moves the overrides come back as they came.
  * @enforced-by tests/domain/display/veilRestore.test.js
  */
-import { CARD_KINDS, parseVeilAddress, readShareVeil, writeShareVeil } from './galleryVeil.js';
+import { CARD_KINDS, parseVeilAddress, readShareVeil } from './galleryVeil.js';
 import { galleryMemberKey } from './publicSafe.js';
 import { carryVeilAcrossRegeneration } from './veilRegeneration.js';
-import { veilKeysMovedBy } from './veilRename.js';
+import { carryWritingsTo, veilKeysMovedBy } from './veilRename.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @param {unknown} v @returns {Rec[]} */
@@ -35,18 +37,43 @@ function peopleByName(rec) {
   return out;
 }
 
-/** Each card a restore puts back under another key: `${kind}\u0000${key now}` to its keys there. @param {any} before @param {any} after */
-function keysBack(before, after) {
+/** The kinds whose card is known by a name: the name moves, and the key with it. */
+const NAMED = Object.freeze(['faction', 'conflict']);
+
+/** The keys of every card of a kind in a record. @param {any} rec @param {string} kind @returns {Set<string>} */
+function keysOf(rec, kind) {
+  /** @type {Set<string>} */ const out = new Set();
+  for (const path of CARD_KINDS[kind].lists) {
+    /** @type {any} */ let cur = rec;
+    for (const seg of path) cur = cur?.[seg];
+    for (const card of recs(cur)) out.add(CARD_KINDS[kind].idOf(card));
+  }
+  return out;
+}
+
+/**
+ * Each card a restore puts back under another key: `${kind}\u0000${key now}` to its keys there.
+ * @param {any} before @param {any} after @param {Array<{ address: string, hidden: boolean }>} deltas the share's writings
+ */
+function keysBack(before, after, deltas) {
   /** @type {Map<string, Set<string>>} */
   const out = new Map();
   const add = (/** @type {string} */ from, /** @type {string} */ to) => { out.set(from, (out.get(from) || new Set()).add(to)); };
-  for (const [from, to] of veilKeysMovedBy(before, after)) if (['faction', 'conflict'].includes(from.split('\u0000')[0])) add(from, to);
+  for (const [from, to] of veilKeysMovedBy(before, after)) if (NAMED.includes(from.split('\u0000')[0])) add(from, to);
   const there = new Map(powersOf(after).map((p) => [nameOf(p), CARD_KINDS.faction.idOf(p)]));
   for (const power of powersOf(before)) {
     for (const former of Array.isArray(power.formerNames) ? power.formerNames : []) {
       const to = there.get(nameOf(former && typeof former === 'object' ? former : { faction: former }));
       if (to && to !== CARD_KINDS.faction.idOf(power)) add(`faction\u0000${CARD_KINDS.faction.idOf(power)}`, to);
     }
+  }
+  const [held, back] = [before, after].map((rec) => new Map(NAMED.map((kind) => [kind, keysOf(rec, kind)])));
+  for (const d of deltas) {
+    const p = d.hidden ? parseVeilAddress(d.address) : null;
+    if (!p || (p.type !== 'card' && p.type !== 'field') || !NAMED.includes(p.kind)) continue;
+    const from = `${p.kind}\u0000${p.id}`;
+    if (out.has(from) || back.get(p.kind)?.has(p.id)) continue;
+    for (const id of back.get(p.kind) || []) if (!held.get(p.kind)?.has(id)) add(from, id);
   }
   return out;
 }
@@ -57,21 +84,7 @@ function keysBack(before, after) {
  */
 export function carryVeilAcrossRestore(overrides, before, after) {
   const { deltas } = readShareVeil(overrides);
-  const back = deltas.length ? keysBack(before, after) : new Map();
-  const shut = new Set(deltas.filter((d) => d.hidden).map((d) => d.address));
-  /** @type {Array<{ address: string, hidden: boolean }>} */
-  const added = [];
-  for (const d of deltas) {
-    const p = d.hidden ? parseVeilAddress(d.address) : null;
-    if (!p || (p.type !== 'card' && p.type !== 'field')) continue;
-    for (const to of back.get(`${p.kind}\u0000${p.id}`) || []) {
-      const address = p.type === 'card' ? `card:${p.kind}:${to}` : `field:${p.kind}:${to}:${p.field}`;
-      if (shut.has(address)) continue;
-      shut.add(address);
-      added.push({ address, hidden: true });
-    }
-  }
-  const carried = added.length ? writeShareVeil(overrides, [...deltas, ...added]) : overrides;
+  const carried = deltas.length ? carryWritingsTo(overrides, keysBack(before, after, deltas), { showings: false }) : overrides;
   const [was, now] = [peopleByName(before), peopleByName(after)];
   const preserved = [...now].filter(([name]) => was.has(name)).map(([name, id]) => ({ id, fromId: /** @type {string} */ (was.get(name)) }));
   return carryVeilAcrossRegeneration(carried, before, after, { preserved });
