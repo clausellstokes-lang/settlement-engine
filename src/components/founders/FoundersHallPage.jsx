@@ -122,6 +122,9 @@ export default function FoundersHallPage({ onNavigate }) {
             </ul>
           ) : null}
 
+          {/* MONEY $2 (POP-UPS 9): a plate pressed unfolds its words here, under the roll, in the page's flow. */}
+          <ChairDrawer chair={openChair} onClose={() => setOpenChair(null)} />
+
 
           <hr className="sg-rule" />
           <HallCovenant />
@@ -158,7 +161,6 @@ export default function FoundersHallPage({ onNavigate }) {
         </div>
       </div>
 
-      <ChairDrawer chair={openChair} onClose={() => setOpenChair(null)} />
     </>
   );
 }

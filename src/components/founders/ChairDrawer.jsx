@@ -18,11 +18,17 @@
  *
  * THE DEDICATION LINE stays PARKED (§9.3); the layout reserves its place under
  * the seating year rather than pretending the space was never designed.
+ *
+ * MOVED INTO THE PAGE (POP-UPS 9, MONEY $2; the owner's order of 13:01:52 UTC on 2026-12-20: the sign-in is the one pop-up
+ * the site keeps). It was a right-side panel on a dimmed ground (the ground a button spoken "Close this founder's plate"),
+ * a modal dialog. It is now a part of the Hall's sheet, drawn under the roll (FoundersHallPage.jsx), WORD FOR WORD: the
+ * numeral, the name or "This chair is held", the ring, the seating year, the bio or its absence line, the consent line,
+ * and its "Close". No ground, no panel, no dialog. Close and Escape inside fold it; the mark goes to the part as it
+ * unfolds and back to the plate that opened it.
  */
-import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
+import { useLayoutEffect, useRef } from 'react';
 import { HALL, RING_TONE, RING_LABEL, numeralStyle, covenantProseStyle, quietLineStyle } from './hallRegister.js';
 import { chairNumeral, seatedLabel } from '../../lib/foundersHall.js';
-import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { SP, FS, serif_, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -36,7 +42,19 @@ import { chromeFontSize } from '../../design/proseScale.js';
 export default function ChairDrawer({ chair, onClose }) {
   const mobile = useIsMobile();
   const open = Boolean(chair);
-  const dialogRef = useDialogFocusTrap(open, onClose);
+  const partRef = useRef(/** @type {HTMLElement | null} */ (null));
+  const fromRef = useRef(/** @type {HTMLElement | null} */ (null));
+  // The mark to the part as it unfolds; back to the plate that opened it as it folds.
+  useLayoutEffect(() => {
+    if (open) {
+      if (!fromRef.current && document.activeElement instanceof HTMLElement) fromRef.current = document.activeElement;
+      partRef.current?.focus();
+    } else if (fromRef.current) {
+      const from = fromRef.current;
+      fromRef.current = null;
+      if (from.isConnected) from.focus();
+    }
+  }, [open, chair?.chair]);
   if (!open) return null;
 
   const numeral = chairNumeral(chair.chair);
@@ -46,41 +64,20 @@ export default function ChairDrawer({ chair, onClose }) {
   const titleId = 'sf-hall-drawer-title';
 
   return (
-    <>
-      {/* The field dims behind the drawer. Click-to-close is a convenience on top
-          of Escape, never the only way out. */}
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-label="Close this founder's plate"
-        onClick={onClose}
-        style={{
-          position: 'fixed', inset: 0, zIndex: 300, minHeight: 0, padding: 0,  // Z_LAYERS.dialogScrim
-          // The scrim is the Hall's OWN dark ground at reduced opacity — a token
-          // plus a number, never a translucent-color literal. The deep-craft
-          // kill-list counts those washes as SaaS structure, and it is right to:
-          // a scrim built from the page's own ink belongs to the page.
-          background: HALL.ground, opacity: 0.72,
-          border: 'none', borderRadius: 0,
-        }}
-      />
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        tabIndex={-1}
-        style={{
-          position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 1000,  // Z_LAYERS.modal
-          width: 'min(420px, 100vw)',
-          boxSizing: 'border-box',
-          background: HALL.ground,
-          borderLeft: `2px solid ${HALL.gold}`,
-          padding: SP.xl,
-          overflowY: 'auto',
-          display: 'flex', flexDirection: 'column', gap: SP.md,
-        }}
-      >
+    // $2 IN PLACE: a part of the Hall's sheet; Escape inside it folds it, as the dialog's did.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+    <section
+      ref={partRef}
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      onKeyDown={(event) => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } }}
+      style={{
+        boxSizing: 'border-box',
+        padding: `${SP.md}px 0`,
+        display: 'flex', flexDirection: 'column', gap: SP.md,
+        outline: 'none',
+      }}
+    >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: SP.md }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, minWidth: 0 }}>
             <span style={numeralStyle(mobile)}>Chair {numeral}</span>
@@ -88,7 +85,8 @@ export default function ChairDrawer({ chair, onClose }) {
               id={titleId}
               style={{
                 margin: 0, fontFamily: serif_, fontSize: FS['22'], fontWeight: 700,
-                color: HALL.ink, lineHeight: 1.2,
+                // the sheet's own ink, as the plates' names (the panel's light ink stood on the dark ground it left)
+                color: 'var(--oc-ink-strong)', lineHeight: 1.2,
                 fontStyle: named ? 'normal' : 'italic',
               }}
             >
@@ -110,9 +108,9 @@ export default function ChairDrawer({ chair, onClose }) {
         <hr style={{ border: 0, borderTop: `1px solid ${HALL.rule}`, margin: 0, width: '100%' }} />
 
         {chair.bio ? (
-          <p style={covenantProseStyle}>{chair.bio}</p>
+          <p style={{ ...covenantProseStyle, color: 'var(--oc-ink-body)' }}>{chair.bio}</p>
         ) : (
-          <p style={{ ...covenantProseStyle, color: HALL.faint, fontStyle: 'italic' }}>
+          <p style={{ ...covenantProseStyle, color: 'var(--oc-ink-body)', fontStyle: 'italic' }}>
             This founder has not written a line for their plate.
           </p>
         )}
@@ -120,7 +118,6 @@ export default function ChairDrawer({ chair, onClose }) {
         <p style={{ ...quietLineStyle(mobile), color: HALL.faint, marginTop: 'auto' }}>
           Nothing on this plate is shown without its holder&rsquo;s consent.
         </p>
-      </div>
-    </>
+    </section>
   );
 }
