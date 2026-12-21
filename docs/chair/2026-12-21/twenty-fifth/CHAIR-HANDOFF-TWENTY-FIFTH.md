@@ -941,3 +941,153 @@ otherwise.
     the hooks' lists, the named hook after its measure, the ties' kinds and the quarrels' causes, the name pools to
     four times with each list shown first. (6) THEN, ONCE: the stored reference towns recorded again through the
     signed door (point 11), the whole suite once, the fix-afterwards list.
+
+
+- **AB-6 JOIN 27 IS PUSHED: THE POWERS AND THE ECONOMY ARE IN THE COMBINED COPY, THE RENAMES' PAGE CLOSED; A
+  CORRECTION TO AB-5 (JOIN 26'S SECURITY RUN WAS NOT WHOLE: A WORKER WAS KILLED AND 48 CASES DID NOT RUN; THEY HAVE
+  RUN SINCE); EVERY SEAT IS CLOSED AND ITS TIP IS HERE; THE NEXT ACCOUNT TAKES UP FROM POINT 9** (written 08:09 UTC on
+  2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-5, all on 2026-12-21, each answered and none an order.
+    - (a) At about 07:24 UTC: "Again what's all of our progress in percentages?". Answered work by work with the
+      chair's own estimates, and all together, weighed roughly by size: built about 65 in a hundred, joined about 45,
+      and about 55 once the powers joined. THE CHAIR CORRECTED ONE EARLIER FIGURE TO THE OWNER: the names in their own
+      language stand at about 40 built, not the 85 it had said at 06:09 (three peoples of eleven are wired).
+    - (b) At about 07:35 UTC: "So after all of this, how would you expect the experience of this website to be like?
+      Abd how carefully constructed does it feel to a regular human user?". Answered: more carefully made than its
+      kind in look and in words, and not yet evenly finished in four places (the first load, by a seat's report the
+      chair has not measured; the pop-ups left and the long pages' one story; a large town repeating itself until the
+      content joins; much depth met at once).
+    - (c) At about 07:39 UTC: "As a free tool do you think it is useful to DMs?". Answered from the plans' own table:
+      yes for one town or one session (every size, the maker's own choices, three saved towns that can be changed, a
+      players' page); held back for a campaign by the three saves while nothing can be bought, by the dossier staying
+      on the site, and by hiding not yet being protection.
+    - (d) TOLD FOR STRIKING, none struck: two "?" marks still stand, on the Realm's map tools, left by the pop-ups
+      seat because that work is closed ("those too" removes them).
+  - 2. JOIN 27 IS PUSHED, at about 08:05 UTC: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` on
+    `lane/fifth-join-2026-12-13`, made on the chair's machine upon join 26 by plain merges, no file meeting.
+    - (a) WHAT IT HOLDS. THE POWERS FAMILY at `5e5fb32f6fcf24c9855811b41cbd7e587c1e1662` (merge
+      `b20888c25e554f8da3efb568a8098ee63a69fd89`; what it brings is AB-5 point 5 and the merge's own message). THREE
+      SMALL COMMITS OF THE CHAIR'S upon it (point (b)). ONE PIN UNDER `tests/security` re-aimed (point (c)). THE
+      POP-UPS LANE'S LAST COMMIT (`3fd7c2deb250fde42ad8ea46010876f80bec63f3`): three phone guards in two browser specs
+      now also catch the new words of the same controls, a tightening.
+    - (b) ITS SHORT RUN of the 59 test files the merge touches: 841 cases, 13 red. NINE ARE RED ON JOIN 25 ITSELF (run
+      there to see). FOUR CAME WITH THE FAMILY, each run on the family's own tip and placed. (1) The guard that says
+      one file alone writes the place row read a tidy-up in the town editor's feed as a writer (a destructuring that
+      takes a carried row out, writing nothing). CURED IN SOURCE by the chair
+      (`9333419d609983cd5f646c10a23e16bf02e989db`): the file that owns the row exports the one way to take it out and
+      the feed calls it; what the site does is unchanged; the guard is green untouched. (2) The roster of files that
+      read a power's kind off its name held a stale row (2 where the scan finds 1). RE-AIMED by the chair
+      (`cf68c8dde13f3037bcac06e0e98e43cd02d3eef6`), its reason saying that the read itself stands and now asks by a
+      base power's born name, a shape the scan does not count. The other case of that file was red before the family
+      (five files not listed); the family adds a sixth, the income shares, whose two reads are of goods and of income
+      sources and not of a power. (3) A city's iron line prints 4 where the income lane had left its pin at 3: a
+      figure moved by the ordered rules with the lanes together. RE-AIMED by the chair
+      (`db66b172995671679c0bd8a2bc1b917608e99bc2`). (4) LEFT RED AND NAMED: one row of the journal's crisis marks (a
+      famine town's grain line; its anchor's figure moved again). That file is red by four other rows on join 25
+      itself.
+    - (c) ITS SECURITY RUN, WHOLE, EVERY CASE RUN: 07:31:04 to 08:03:38 UTC; 3,732 cases in three parts (1,193, 1,125
+      and 1,414), then lint (no error) and build (whole). No worker was killed; one case that needs a real database
+      server is skipped on this machine, as on every run before. THREE RED. Two were red before this chair's term (the
+      census of players' feeds; the pinned total of the readers of a house's description). ONE CAME WITH THE FAMILY
+      AND IS STALE IN THE SAFE DIRECTION: the page arm of the stored-receipt contract. That case plants a line on a
+      power's row to show why patronage is never stored; its page arm said the page's own press would carry the
+      planted line; with the gate's listed keys the page's press drops it. RE-AIMED BY THE CHAIR in a commit of its
+      own (`1c6cfa2d3871eb41f9d80009e6971f3466996a80`) to pin the drop; it fails if the listed keys are taken away;
+      the server arm and the counterforce beside it are untouched; 8 of 8 green alone afterwards. The stale array of
+      shares of AB-5 point 15 is green now (the income lane's re-aims). After the run only that test file and two
+      browser specs changed.
+    - (d) THE HELD THINGS IN IT: the gate (AB-5 point 5 (d)) was read by the chair and by a second reader; the commit
+      that closes the renames' page was read by the chair. THE OWNER HAD SEEN THE THREE TOWNS TWICE, old above new,
+      and struck nothing.
+  - 3. KNOWN AND TOLD TO THE OWNER WITH JOIN 27. The renames' page is closed until its Save is cured and read again
+    (AB-5 point 5 (f)). A town is not yet born under the simpler base names. After a house is added or removed in the
+    editor, the income lines are reckoned again and can move at that edit. On a players' page a house's push is not
+    shown. The besieged city's criminal line keeps its figure until the criminal design is built (AB-5 point 4). The
+    database's half of the gate is not written, and no page says "protected". NOT TOLD YET, for the next chair to
+    tell: a sentence with a simpler base name ("Religion") reads with no article; in about 4 of 1,400 edits a crisis
+    kind leaves income rows unreckoned until the next edit.
+  - 4. A CORRECTION TO AB-5 POINT 13 (c): JOIN 26'S SECURITY RUN WAS NOT WHOLE. In its second part the machine's
+    memory limit killed a worker, and 48 of the 163 cases of `tests/security/editModeSharedCopy.pglite.test.js` DID
+    NOT RUN. The chair had read the count of reds and not the count of cases run, and wrote "whole". FOUND BY THE
+    CHAIR at about 07:50 UTC, reading the skipped cases of the next run; told to the owner at the push of join 27.
+    SINCE: on join 27's tree the file ran whole inside the run of point 2 (c), 163 of 163 green; on join 26's own
+    tree, run alone afterwards: 163 of 163 green, at 08:09 UTC. THE LESSON: before a run is called whole, read the
+    count of cases run against the count of cases, and the run's own error lines.
+  - 5. EVERY SEAT IS CLOSED, each with its STATE and a RESUME PLAN pushed; nothing is left unpushed on a machine. THE
+    TIPS, read from the remote at 08:05 UTC.
+    - (a) Under this chair: the pop-ups `3fd7c2deb250fde42ad8ea46010876f80bec63f3` (all of it in join 27; its later
+      units and the money unit not begun); the hooks `750ab87291f9e0335a9098c19641a9b05be2cd20`; the ties
+      `76cb48c0750632443f671858f0372dffa25585db`; the names `a293684f12dd5d96e744523b6819a8c0f47df022`; the words
+      lanes as in AB-5 (all joined).
+    - (b) Under the powers chair (its STATE `c6f7870bbae285bba084e7215f17e76e315f3adc` on
+      `lane/powers-chair-2026-12-21`, with the RESUME PLAN in the order of point 9 (4)): the family
+      `5e5fb32f6fcf24c9855811b41cbd7e587c1e1662` (joined); `lane/town-second-2026-12-20`
+      `4e9fa8b348144188ba10e993dabcd60ef4d5df2d`; `lane/income-shares-2026-12-20`
+      `ea536a636307c1d3b939b1430255cdc3343ecace`; `lane/power-law-2026-12-20`
+      `f9528b63b2e8f2d3ee4aba6b202261d3a6ca1aa1`; `lane/powers-members-2026-12-21`
+      `ab55134564b32c668f242a1f26f3e4fa84dadb00`; `lane/powers-projection-2026-12-21`
+      `52ec5faeab8d0e25a26f2a30e8b86e9af819de2b`; `lane/powers-served-2026-12-21`
+      `94fc769debc8a43a0a211ec71afd3a21d8482c70`. THE SERVED LANE HOLDS TWO CURES BEYOND THE JOIN (F3 and F6 of the
+      gate's seven: one reading of a hidden name asked first on every renaming road; the gate's case files completed),
+      red first, NOT YET READ BY A CHAIR: they ride the next join after that reading. One more finding of that seat on
+      the store's side stays open, by label, in the private hand-over.
+    - (c) Under the second chair (its STATE `700e4060b0d4b0deeca2fec567c4512b1b561a32` on
+      `lane/second-chair-2026-12-21`): `lane/limits-cure-2026-12-21` `47f8dd26ef03bf13a11f2c140b7b88f385d37dcd`, WHICH
+      DOES NOT JOIN: of the seven findings on the database file 226 (AB-5 point 10 (b)), cured red first, each in a
+      commit of its own with a plant: R226-1, R226-2 in part, R226-4, R226-6, R226-7; declared in the file's rewritten
+      head and not cured: the other part of R226-2, and R226-5; NOT CURED: R226-3 (when its cure was tried, two cases
+      of another security file went red: a stop left for the next chair's word); one pin stays red and named by the
+      chair's ruling (it names the last file to define one function, and moves with the finished file); the measure
+      under every eye on the final file was begun and not finished. THE FILE IS READ AGAIN BY A CHAIR AND A FRESH
+      READER BEFORE IT JOINS. `lane/players-gain-2026-12-21` `49d5fa98943459b33028cba8441c7520cbbc41ac` (the lift NOT
+      BUILT; its plan in its STATE; its measure was made on the rumours before their redesign);
+      `lane/limits-2026-12-21` `118e2eeb382002e5bad56cce9f72e98f470323cb`; `lane/print-2026-12-21`
+      `0a8e3a274efcc698a4519d9a0ba77e43b7a74205`; the three cultures lanes `55147020ae6b01ae9ee7ea05899031485763ab69`,
+      `50e358b8bea091ff164b4ccfb535ae5d3427f40e`, `0983f75319965abff7d4d1706d54520c8350e363` (documents);
+      `lane/name-pools-2026-12-21` `79ca1917771c5278021c333cb2e6e91f4e6b4a90` (documents, a file a people).
+  - 6. THE CONTENT WORK AT THE CLOSE.
+    - (a) HOOKS (AB-5 point 3 (a)): the second sheets are written on the lane and NOT WIRED (34 features, 30 tells and
+      30 ways of speaking, each store to ninety; 40 more hooks for people of no power, to 120). The dominance ceilings
+      moved through the walker's own door for the one store the chair named; the door also lowered 67 other rows,
+      which the seat put back, since they were not named. SENT TO THE OWNER at about 07:39 UTC for striking: the 110
+      hooks they had not seen and the second sheets.
+    - (b) TIES (AB-5 point 3 (b)): WIRED ON THE LANE: the cap and the no-twice rule; nine update rows; the forty new
+      causes (84 in the store; droppable by reverting the lane's last two commits). ONLY ON THE SHEET: the nine new
+      kinds and their security case. NOT BUILT, AND NOT ON THE SHEET: the root the chair ruled at 06:13 UTC (the two
+      forced tests giving way to the weighted table); it is item 1 of the lane's RESUME PLAN. THE SHEET WAS SENT TO
+      THE OWNER AGAIN at about 07:39 UTC as it now stands, its changes named at its head: three causes with a second
+      hook reworded, one cause replaced (a right of way across private land, where grazing rights on common land
+      stood), one theme reworded, two rules at its foot reworded. The seat reworded them because a walker read a
+      presumed thing in the first wordings.
+    - (c) NAME POOLS: in hand of four times, by the seat's own count. Germanic whole but its women (235 of 412).
+      Norse, Celtic, Slavic and South Asian: halves, women and men at four times. Latin and East Asian: people at four
+      times, halves short. Steppe: all but the family names. Greek: women 320 of 328, family names held for a ruling.
+      Nahua and Arabic: short in several lists. THE SECOND CHAIR DOES NOT VOUCH FOR THE LISTS: thousands of rows were
+      gathered in under two hours, many on one source, some from pages anyone may write. A CHECKING SEAT SAMPLES EVERY
+      LIST AGAINST ITS SOURCE BEFORE THE OWNER SEES IT. Nothing of them is wired.
+  - 7. THREE LESSONS OF THE SEATS' CLOSING MESSAGES, for a next chair. (1) MESSAGES REACHED SEATS UP TO AN HOUR LATE
+    more than once today, and three seats acted against rulings they had not yet received: a stop is not held until
+    the seat says so; rule early, and ask each seat to confirm a stop. (2) The powers chair's own reading and its
+    second reader PASSED the rename's Save in which this chair's reader then found nine faults: no earlier reading of
+    that page is cover. (3) One commit on the power-law lane (`cab43a502c16b661d00d20702d6b73337c1fb4b8`: the birth
+    key, births off) was pushed against a stop that reached its seat late: read it as unread code, not as a ruled
+    unit.
+  - 8. FIX AFTERWARDS, added to AB-5 point 15. With join 27: the journal's famine row of 2 (b); the income shares'
+    file unlisted in the kind-by-name roster, and that roster's scan not seeing a read made through the born name; the
+    browser case of the renames' quill, red while that page is closed. Red on join 25 itself and found today: the
+    premise case of the store's dead-operation ratchet. REPORTED BY THE POWERS CHAIR AND NOT RUN BY THIS CHAIR (no
+    whole-suite run was made on any tip of the family): two cases of the kind-claim file, three of the print's cure
+    files, and four of eight of the edit corpus's count pins on the gate's lane, inherited or not unknown. The gate's
+    seven for afterwards (F1 to F7) and the rename's nine (S1 to S9), by label; the particulars are in the private
+    hand-over.
+  - 9. FOR THE NEXT CHAIR, IN THE OWNER'S ORDER (it replaces AB-5 point 18). (1) THE LOOK: the pop-ups left (the
+    profile, tools, "go to", slips and notices; the money ones last, each shown to the owner first); the one pass for
+    a consistent look and language; the five look rows with pictures. (2) THE WORDS: the long pages on the owner's
+    strike. (3) N-145 AS ORDERED AT 04:27 UTC: the lift (measured again on the redesigned rumours first); 226 cured
+    and read again; the second chain file, with the database's half of the powers' gate in it; the cultures on the
+    owner's word. (4) THE POWERS, NOW JOINED: the rename's Save cured, read by a fresh reader, then its page opened in
+    a commit of its own; THE CRIMINAL DESIGN of AB-5 point 4 as the first new unit, measured first, three towns to the
+    owner before it joins; the births under the simpler names; the served lane's two cures read and joined. (5) THE
+    NAMES to whole. (6) THE CONTENT WORK on the owner's strike of the sheets, the name lists checked against their
+    sources first. (7) THEN, ONCE: the stored reference towns recorded again through the signed door, the whole suite
+    once, the fix-afterwards lists. THE PRIVATE HAND-OVER for the next account is with the owner.

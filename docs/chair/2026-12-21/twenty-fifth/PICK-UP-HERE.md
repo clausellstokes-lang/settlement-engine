@@ -74,3 +74,9 @@ by itself; the next chair rules on each step.
    DATABASE FILES: 225 final and applied nowhere; 226 written and NOT FIT TO APPLY until its seven findings are cured
    and read again; the database's half of the powers' gate not written. NO PAGE SAYS "protected". THE ORDER OF WORK is
    AB-5 point 18. The private hand-over to the next account holds what no pushed file may.
+
+8. (08:09 UTC on 2026-12-21, AB-6) THE COMBINED COPY IS `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27: the
+   powers and the economy, with the renames' page closed). READ AB-6 FIRST, then AB-5. EVERY SEAT IS CLOSED; every
+   lane's tip is in AB-6 point 5. AB-6 point 4 corrects AB-5: join 26's security run was not whole, and the cases that
+   did not run have run since. THE ORDER OF WORK is AB-6 point 9; it replaces AB-5 point 18. The owner holds the
+   sheets unstruck (AB-5 point 3, AB-6 point 6) and the private hand-over for the next account.
