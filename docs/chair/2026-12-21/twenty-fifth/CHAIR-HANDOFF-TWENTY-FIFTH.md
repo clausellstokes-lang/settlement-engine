@@ -124,3 +124,111 @@ otherwise.
   - 7. THE SEATS: WORDS 2 and WORDS 3 are filed with this entry under `seats/` and are seated when it is pushed, each
     on a lane of its own made at join 22. If a later entry follows this one, it governs.
 
+
+- **AB-3 THE WORDING PASS AT ITS FIRST PUSHES: THREE HELD COMMITS UNDER READING, THE LONG PAGES' SHEET SENT, A FOURTH
+  SEAT FILED (written 03:15 UTC on 2026-12-21)**
+  - 1. NO WORD OF THE OWNER'S has come since 02:12:55 UTC on 2026-12-21. This entry is a checkpoint, made so that
+    another account could pick up from the record alone.
+  - 2. THE SEATS. WORDS 2 and WORDS 3 were seated at 02:36 UTC, each on a lane of its own made at join 22
+    (`lane/words-b-2026-12-21`, `lane/words-c-2026-12-21`). CENSUS 3 was seated at 02:44 UTC on
+    `lane/census-rows-2026-12-21`, made at join 22; its seat file is filed with this entry under `seats/`. It builds
+    the census's look rows (the floors of class (i), the boxes that become blots of class (v), the paper's edges of
+    class (vi)) from the public sheet at `e5f7d2e834a3f946cd8856f76a8853a773d6308a`, and then takes the census again
+    with that lane's own tools: the second take is the table of the one pass (the owner's point 5). By its own count
+    it takes 55 rows and leaves 36: the 26 colon rows of point 3 (a), the word rows (they go to the words seats), and
+    two rows tabled with the map. FOUR SEATS ARE AT WORK: WORDS 1, WORDS 2, WORDS 3, CENSUS 3. POWER LAW 4 closed at
+    `cda8c916379064ef16466acf49e3889fe6af48e2` with STATE and a resume plan at its tip; its two re-aims are
+    `2a1e9e85ba3915645bbb65557e132e62da0086cb` and `607fa3b9ce9ec45581d8a5069b0c5156a2fac918`, and its cure of the
+    crier's line is `90688d8d4a001c4cbf57e32909d0f2fa7cf832ca`; the chair reads the three when that lane joins.
+  - 3. THE CHAIR'S RULINGS ON THE ROWS. Each is told to the owner for striking, or is owed to the owner as one line
+    where marked OWED.
+    - (a) The census's 26 rows that cut the colon after a label are NOT BUILT: the house rule joins a label and its
+      value by a colon, and the later sheet kept the colons over the census. Told ("cut the colons" strikes it).
+    - (b) One of a thing reads in the singular (one view, one hand edit, one event). Told.
+    - (c) A consent line changes its words only: the consent's version figure stays as it is. Told.
+    - (d) The forms in -ize are kept (rule N1 of the twenty-fourth chair's file; AA-22 point 4): the census's row
+      "Exit customisation" stays struck and goes to no seat. Told.
+    - (e) "Dossier tabs" becomes "Dossier pages" in ONE commit of its own on WORDS 2's lane, with the selectors of
+      seven files under `tests/security` re-aimed to the new name and named in that commit: dailyLifeReadsThePage,
+      campaignPartsReadThePage, cardFocusReadsThePage, editPageNameOnly, editPagePreview, openingTabReadsThePage,
+      sessionNoticesReadThePage. Not yet received.
+    - (f) On the Forge page the note of the Threat dial is NOT BUILT: the approved split makes four sentences, and
+      `tests/copy/sectionHelp.test.js` holds each help note to two. The old words stay and the test is not loosened.
+      Told ("four is fine" lifts it for that note).
+    - (g) An outer section of the Forge page keeps its only spoken name (WORDS 1,
+      `54ea556997d9ac44161360e8b1485d488c121e45`): the row that cut it left the landmark with no name. Told.
+    - (h) The two grey examples in the fields of "Set a new password" stay: no label stands above those fields on this
+      base. Told.
+    - (i) The link to the support mail that stands inside three sentences of the legal text is NOT BUILT: the drafted
+      words do not read in the sentence, and a legal sentence is the owner's alone. OWED.
+    - (j) Two approved rows give one line two wordings (the line under the fields of the support form, opened from a
+      settlement). The first sheet's row is built; the other row is not. OWED.
+    - (k) The footer's press is renamed "Support" by an approved row; so the Guide's row for it and About's sentence
+      that names it follow that name (WORDS 3, group B), though the approved row for the Guide kept the old label. On
+      the long pages' sheet as rows G9 and A5.
+    - (l) The Guide's four names for a dossier's pages follow the tabs' approved names (WORDS 3, group B; the sheet's
+      row G8).
+  - 4. THE HELD COMMITS. Each is read by the chair and by one second reader before it joins.
+    - (a) WORDS 1, group 1 (the home page, the bars, the footer): held commit
+      `5417a0f1197faf68e1aff4b42acc34057973527b` upon the plain rows `8a27cf004114aaf40ba69f49619c858fd9ae3d28`.
+      Twelve held rows, letter for letter; nothing else changed. ONE FAULT, found by the second reader and confirmed
+      by the chair in the code: two re-aimed checks had moved from a body sentence to the rubric above it, which the
+      line before already checked. CURED in `d4e26e9035b0683fca624519c0165862d58b19f0`, the two test files alone. The
+      rule given to every seat after it: a check moves to the new words of the SAME line it checked, never to a looser
+      one.
+    - (b) WORDS 1, group 2 (the Forge page): plain rows `21b4b8658d29babf7fba90bd6de72b1762b1b351`, held commit
+      `11534db9cf6571893c237d3edacec75404fc849c`. The chair's reading: ten rows, letter for letter. ONE FAULT, the
+      chair's find: in `tests/copy/signInUnlocks.test.js` a re-aimed loop was left to run over nothing. Ordered cured
+      in a commit of its own (the line is held to the anonymous sizes the code names, so a changed set is caught). Its
+      second reader was at work at this writing.
+    - (c) WORDS 3, group A (account, sign-in, plans and buying; 53 rows, all held):
+      `7b10c057bceac8f9a2b02a6b31204e8d45b21a04`, the lane's tip `5f1e79f5f41618c6cae0bca78a59b1a866f72842`. The
+      chair's reading of the source: it follows the rows; the consent's version figure is unchanged. Its second reader
+      was at work at this writing.
+    - (d) NO WORDS COMMIT HAS JOINED YET. JOIN 23 takes WORDS 1's lane whole (groups 1 and 2 with their cures) and the
+      pop-ups lane at `598a9b6becb7b705faafbefa0195911d27877858`. Tried in memory at
+      `d4e26e9035b0683fca624519c0165862d58b19f0` and that tip: nothing meets.
+  - 5. THE LONG PAGES (the owner's point 6). The chair read whole, on the combined copy at join 22, the home page,
+    About, the Guide, the Founders' Hall, the First Hundred, the Roadmap and pricing, after reading the house rules
+    for writing and the lessons for a landing page, a pricing page and a guide. A SHEET OF 22 ROWS, 10 OF THEM HELD,
+    went to the owner at 03:02 UTC for striking, old beside new, the old side being the page with the approved rows
+    in. NOTHING OF IT IS BUILT. It is in the chair's private state as LONG-PAGES-SHEET.md; its rows are H1 to H3, A1
+    to A6, G1 to G10, P1, P2 and F1. WHAT IT FOUND:
+    - (a) THE GUIDE TEACHES TWO CONTROLS THAT LEFT THE SITE with the old paid editor (the press that links two
+      settlements as neighbours, and the names' editor), and the Library's line there still promises both.
+      `tests/lint/guideControls.guard.test.js` is RED on the combined copy for the first (1 failed, 8 passed, run
+      alone at join 22). It joins the list to fix afterwards unless rows G1 and G2 are built sooner. No control links
+      two settlements today: the store's own notes say those verbs were retired.
+    - (b) PRICING lists narration in the menu of tasks, under the line that the tasks come with the paid plan. The
+      narration service asks for credits alone, and a first narration is free; the other tasks ask for the plan. Row
+      P1, held.
+    - (c) ABOUT says renaming needs the paid plan. Edit mode is free for any signed-in maker of a saved town. Row A1,
+      held.
+    - (d) THE REST: one paragraph moved in About; two steps moved in the Guide, and the order of one of its parts; the
+      order of the paid plan's five lines on pricing (what stands today first); one clause added to the First Hundred
+      from the page's own notes; a few cuts. The Founders' Hall and the Roadmap are left as they are.
+    - (e) ABOUT'S PART ON LEGITIMACY tells the law as it was before the owner's orders of 2026-12-20. It is rewritten
+      when the powers join, and shown with the three towns (row A6, a note that changes nothing now).
+    - (f) LEFT FOR THE OWNER, as legal text: the privacy text names the generator where the approved consent line says
+      the forge; the Terms name the Narrative Layer where the tab becomes Narrative.
+    - (g) LEFT OPEN: the Guide says nothing of the eye that hides a part from a shared page. It was not asked, so it
+      was not drafted. Told.
+  - 6. CARRIED TO THE ONE PASS (the owner's point 5): one word for a dossier's parts (the Guide says tab, page and
+    section; the bookmark prints Pages); the two names of the export press (the Library's card and the page's own
+    box); what is left of the footer press's old name (four of the staff's message templates).
+  - 7. PICTURES SENT TO THE OWNER at 03:10 UTC, old above new at 1,440 wide, the new halves taken on the combined copy
+    at join 22 and the old halves on the copy before it (`2f669b080f5314cfabc5b0c053f389409bec07a0`): a new town's
+    Actions (the save alone stands; the four lines the owner ordered out are gone), and the top bar's Forge pressed on
+    an unsaved town (the old did nothing; the new asks in place, with no dialog). STILL OWED: the three towns on a
+    page, old above new.
+  - 8. REDS THE SEATS NAME ON THE BASE, not verified by the chair, for the list to fix afterwards. WORDS 1: viewPages
+    (the Forge address), the phone chrome floor's census, loadingNarrationRatchet, createFirstScreen.guards (4),
+    createFormFrame (7), the census's apostrophe, createFirstOneControl (2), bar2ServicesRows (1). WORDS 3: eight
+    files, named in its STATE, the same failures and counts as on the base.
+  - 9. WHAT COMES NEXT, IN ORDER: join 23; group 3 of WORDS 1 (the Gallery, the Compendium and the lists; sent at
+    about 03:05 UTC) and its one census word row; group B of WORDS 3 (About, the Founders' Hall, the Guide, the legal
+    pages' own app words; sent at about 03:12 UTC); groups B, C and D of WORDS 2; the look rows; then the census taken
+    again and the one pass; the owner's strikes on the long pages' sheet, and then its rows built (About, the Guide,
+    the First Hundred and pricing by WORDS 3; the home page by WORDS 1), each held row with its second reader. If a
+    later entry follows this one, it governs.
+

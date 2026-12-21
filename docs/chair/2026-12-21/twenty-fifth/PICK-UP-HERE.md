@@ -29,3 +29,15 @@ by itself; the next chair rules on each step.
    pictures of a new town's Actions, old above new; the three towns on a page, old above new; the two readings' sheets
    (the one pass; the long pages).
 
+
+5. (03:15 UTC on 2026-12-21, AB-3) WHERE THE WORDING PASS STANDS. Read AB-3 first, then AB-2. Four seats build: WORDS
+   1 (`lane/words-a-2026-12-21`: groups 1 and 2 pushed and read, one cure owed for group 2, group 3 sent), WORDS 2
+   (`lane/words-b-2026-12-21`: a settlement's page; nothing pushed yet), WORDS 3 (`lane/words-c-2026-12-21`: account,
+   sign-in, plans and buying pushed at `7b10c057bceac8f9a2b02a6b31204e8d45b21a04`, under reading; its second group
+   sent), CENSUS 3 (`lane/census-rows-2026-12-21`: the look rows, then the census again; nothing pushed yet). NO WORDS
+   COMMIT HAS JOINED: the combined copy is still join 22, `d11b07462b409c46026431d2bb60310ca32ff3ce`. JOIN 23 is next
+   (WORDS 1's lane whole and the pop-ups lane at `598a9b6becb7b705faafbefa0195911d27877858`). THE OWNER HOLDS A SHEET
+   of the long pages read whole (22 rows, 10 held; AB-3 point 5): nothing of it is built until the owner has struck
+   it. OWED TO THE OWNER: the three towns on a page, old above new; two one-line notes (AB-3 point 3 (i) and (j)); the
+   one pass's sheet, after the census is taken again.
+
