@@ -10,9 +10,25 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   kindTable.js); the overlay's reader and the truth reader (src/domain/rumors/rumourEdits.js); laid over the made set at
   view time in rumorWords.js :: townRumorWordsOf (fill extracted to fillOf, no line of the made words changed); the made
   set (townRumors.js) untouched. tests/domain/rumors/rumourEdits.test.js NEW: red 8 of 9 on the base (unknown_kind), green
-  9. The sha is in the next push's STATE.
+  9. aeba4109d7.
+- (1b) the added rumour's id form (rumourEdits.js OWN_RUMOUR_ID: the prefix and up to 32 small letters and digits); the
+  door refuses another (bad_change). With (2).
+- (2) THE PAGE AND THE QUILL: src/components/townPages/TownRumoursPage.jsx (NEW), RumoursQuill.jsx (NEW), rumourTakeBack.js
+  (NEW); TownAddingPage.jsx routes `rumours` and `rumours:add`; AddMark.jsx: "Add rumour" with the adding actions on the
+  Rumours tab; copy/townPages.js: the drafted words below. tests/ui/townRumoursPage.test.jsx NEW, green 6; red 2 with the
+  quill taken out of the tab (a plant), put back. RumorsTab.jsx in ONE SMALL COMMIT of its own: the quill at the tab's head
+  on the maker's face, and Q3 (the truth leaves out an empty kind and an empty card line).
+- (3) THE SHARE (HELD for READER 2, a commit of its own): rumorWords.js :: rumorLiftable judges an added rumour (told, each
+  person chosen one the lift's name check admits) and an edited one (the same of its chosen people); rumourNamesOf (NEW)
+  reads what a rumour names after the maker's choices; publicProseCompose.js :: liftedRumorRowsOf stamps from the told
+  words (the maker's where edited, an added rumour at its own address) where all it names stands on the share's page.
+  tests/security/rumourEditsServed.pglite.test.jsx ADDED. NOT YET PUSHED at this STATE.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (4634dfc17b; the 82 files naming rumorWords, townRumors.js, kindTable or door.js)
+- (2)'s 55 files (naming RumorsTab, AddMark, TownAddingPage, copy/townPages): red, each traced to the base: proseNumerics 3,
+  playerFilesAtRest (f), noClampOnDossierText ARM 2b, silentFamilyRenders (LIFT 2's base list); houseDescReadCensus pinned
+  total (its own table sums 21 against the pin 19 at the base); soakProseRepetition sourcePoolOf (the sentence it seeks is
+  not in RumorsTab.jsx at the base).
 - tests/copy/sectionLabelsBritish.test.jsx: 1 red (the PDF arm: "Defence & Security" count 0). Every other file green.
 - After (1): the same 82 plus the new file: only that red.
 
@@ -87,6 +103,17 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   reads "Nothing stands against <a>." with the kind False.
 - A rumour in the maker's own words: its fold's kind empty, its truth the maker's (Q3 asks how the tab draws it).
 - An added rumour naming a person who has left the town is not told (the made-set rumour goes back to the town's own).
+- New words (copy/townPages.js), none before: rumoursHeading "Rumours"; rumoursQuill "Edit the rumours"; actRumour "Add
+  rumour"; rumourWords "Words"; rumourLine "Another line" (the die); rumourNamed "Named"; rumourAlsoNamed "Also named";
+  rumourHeard "Heard at"; rumourTruth "DM truth" (the tab's own label); rumourFromPool "From the pool"; rumourOwnWords
+  "Your own words"; findRumour "Search the pool"; searchRumours "Search this list: debt"; findPerson "Search people";
+  rumourRemove "Remove".
+- A pool pick fills its people slots with the town's first people A to Z (the maker then chooses).
+- A removed added rumour the share lifts: after the record's save, the lift's own order (save with the next overrides,
+  then the row, then the press), as useRumorLiftPress takes a rumour back. A seventh writer of the overrides: told to the
+  chair for LIFT 2's L1e2/L1f census.
+- An added rumour's eye address reads `card:rumor:rumour.own.<hex>`, a form apart from a made rumour's: it tells a reader
+  of the address that the maker added it, nothing of its kind or truth.
 
 ## RE-AIMED TESTS
 - none.
