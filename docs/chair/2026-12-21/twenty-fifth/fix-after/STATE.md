@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 17:52 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 18:31 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -65,6 +65,11 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
   dossier), the expectations unchanged; or the chair rules the reveal's own layer drawn at the body. Sent; not built.
 - (e3) A3, A4, A7: at 1909b5325d A3 (328) and A7 ([695, 284, 2795]) ALREADY red, A4 green; at a989e4d4cb all three green
   (probe 538 s). So A3 and A7 moved in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335: bisect those.
+- (e3) A3 327 -> 328 AND A7 E5 275 -> 278 at 3e1eb04c40 (GOALS-1 builder 5: the 13 approved tie pairs into the five
+  archetypes' reserves, src/data/npcData.js; parent 9c3b836700 reads 327 and 275), by value bisect in a989e4d4cb..1909b5325d.
+  Still to trace (queued in scratch): A3 328 -> 330 on first-parent 72b016e335..9dfdb81e17; A7's later moves (to
+  [697, 282, 2791] at 72b016e335, [692, 468, 2848] at join 27); A4 E8 9 -> 10 in 1909b5325d..72b016e335. Re-aim each pin
+  only when every move is named.
 - (e3) A8 [26, 32] -> [24, 32], bisected first-parent 89f9858405..9dfdb81e17 (an A8-only probe per commit, 12 s):
   26 -> 25 at efcb252b1e (fifth join 15: lane/staple-build-2026-12-12 at fe0d2ea972; parent b595eb48f1 reads 26);
   25 -> 24 at b20888c25e (Join 27: the powers and the economy, "the ruler's place cuts legitimacy"; parent 9bee5aa375 reads 25).
