@@ -19,9 +19,9 @@ sent to the second chair by message for ruling.
 
 | people | men | women | family or lineage | place halves (first, second) | house counterparts | titles | doubts held |
 |---|---|---|---|---|---|---|---|
-| the highland kingdom's people | 13 | 12 (11 ROYAL KIN) | none owed: the father's given name | 2, 1 | 2 | 3 | 3 men |
-| the Nile kingdoms' people | 0 | 4 | none owed: the father's name | 0, 0 | 0 | 0 | none |
-| the coast's towns | 0 (search pass dry) | 0 | | 0, 0 | 0 | 0 | none |
+| the highland kingdom's people | 13 dated, 6 NOT DATED | 12 dated (11 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 2, 1 | 2 | 3 | none |
+| the Nile kingdoms' people | 0 | 4 dated | none owed: the father's name | 0, 0 | 0 | 0 | 1 woman |
+| the coast's towns | 3 NOT DATED (2 shared with the women) | 4 NOT DATED | none owed: the father's name | 0, 2 | 0 | 0 | none |
 
 AGAINST THE BAR (70 a sex) AND THE FLOOR (53 men, 30 women) OF THE 2026-12-14 SITTINGS: every list is short. Against the
 research's counted figures (highland 58 men and 31 women; Nile 9 and 14), the fall is the rulings': rows held FROM
@@ -149,16 +149,34 @@ Every other office prints the plain word, as `TITLES.tsv`; a faith's office prin
 | Negest | title | 6 | NOT SHOWN on 2026-12-14; a woman sovereign prints the plain word |
 | Dhow harbour | house | people | the coast's word, not this people's; "dhow" never shown as the coast's own |
 
-## DOUBTS HELD, NOT COUNTED (sent to the second chair by message)
+## LEFT OUT BY THE SECOND CHAIR'S RULING OF 04:57 UTC
 
-The four doubts of the first message are ruled (LEFT OUT above). Held now, by the chair's words "not saints' or one famous
-person's own":
-
-| row | list | sources | the doubt |
+| row | list | ruling failed | one line |
 |---|---|---|---|
-| Absadi | men | the encyclopaedia's articles on Absadi and on Debre Bizen | a saint's name, no other bearer shown |
-| Basalota Mikael | men | the encyclopaedia's article on Amda Seyon I; the life of Abba Giorgis of Gascha | a saint's name, no other bearer shown |
-| Iyasus Moa | men | R1: the acts of Iyasus Moa; the encyclopaedia's article on Iyasus Mo'a and the African Christian biography's entry | a saint's name, no other bearer shown |
+| Absadi, Basalota Mikael, Iyasus Moa | men | 4 (the chair's ruling 2) | saints' own names, no other bearer shown |
+
+## NOT DATED: TRADITIONAL GIVEN NAMES OF THE PEOPLE'S OWN LANGUAGE (the second chair's ruling 3 of 04:57 UTC)
+
+Admitted on two independent sources shown by search, at least one a dictionary, a grammar, an ethnography or a scholar's
+study; marked NOT DATED and counted apart, so the owner may strike the class whole. The dictionary below is the open
+multilingual dictionary; the second source is a name dictionary of meanings (a popular list, never alone).
+
+| name | list | language | first source (dictionary) | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| Abebe | men | Amharic | the dictionary's entry "Abbabee": borrowed from the Amharic male given name; its appendix of male given names | a name dictionary: from Amharic 'ababa', "flower" | NOT DATED |
+| Tesfaye | men | Amharic | the dictionary's entry: from Amharic 'tasfaye' (carried abroad as a surname, the father's given name) | a name dictionary: from 'tasfa', "hope"; an ethnographic guide: "my hope" | NOT DATED |
+| Tadesse | men | Amharic | the dictionary's entry: a male given name from Amharic | a name dictionary: "revived" | NOT DATED |
+| Kebede | men | Amharic | the dictionary's entry: from Amharic (as a surname, the father's given name) | a name dictionary: masculine, "heavy, serious" | NOT DATED |
+| Bekele | men | Amharic | the dictionary's entry: from Amharic (as a surname, the father's given name) | a name dictionary: masculine, "grow, flourish" | NOT DATED |
+| Alemu | men | Amharic | the dictionary's entry: from Amharic (as a surname, the father's given name) | a name dictionary: masculine, from 'alam', "world" | NOT DATED |
+| Desta | women | Amharic | the dictionary's entry: from Amharic (as a surname, the father's given name) | a name dictionary: "joy"; a name list: a common name for girls | NOT DATED |
+| Asmeret | women | Tigrinya | the dictionary's entry: a female given name | a name dictionary: Tigrinya, "united, unity" | NOT DATED; the dictionary says Amharic, the name dictionary Tigrinya |
+
+THE PASS, BY THE NEW READING (about 12 searches): the scholars' studies of Amhara names (Zelealem Leyew 2003; a study of
+names as blessings and acts; a study of names and retaliation) were shown, with few names in their summaries: "Asnake"
+and "Manderefro" on one source each. Names shown on name dictionaries alone (Mulugeta, Getachew, Tigist, Meseret, Hiwot)
+were not admitted. "Almaz" leaves: a Persian word. "Genet" (the dictionary: a Tigrinya female given name from Aramaic
+by way of Ge'ez) has one source. Search ran dry at 6 men and 2 women.
 
 ## THE SEARCH PASS FOR ORDINARY NAMES (the second chair's order; about 6 searches for this people)
 
@@ -205,7 +223,9 @@ The titles "Eparch" and "Domestikos" are Greek, not Old Nubian, and leave with t
   four men) were shown again, but R1 was that same index: a restatement, not a second source. None gained a second.
 - ORDINARY NAMES: one more woman, "Aroumi", on one source (a study of women in finance in Christian Nubia): not admitted.
 - PLACE HALVES: the studies of Nubian toponymy say few Old Nubian place names have plausible meanings: none shown.
-- THE PASS RAN DRY at 0 men and 4 women.
+- THE SECOND PASS (the chair's ruling of 04:57 UTC): a study drawn from Ruffini's work names "Kapopi, whose name means
+  'pearl' in Old Nubian": HELD AS A DOUBT, a second source for R1's woman "Kapopa" in another spelling, its bearer's
+  sex not shown. No dictionary of Old Nubian given names was reached. THE PASS RAN DRY at 0 men and 4 women.
 
 ## LEFT OUT, THE NILE PEOPLE
 
@@ -220,7 +240,7 @@ The titles "Eparch" and "Domestikos" are Greek, not Old Nubian, and leave with t
 
 No names list, as 2026-12-14 found and ruled: the rulers' names of the age are the Arabic names of the Islamic world, the
 Arabic-inspired culture's stock. By A PEOPLE STAYS WITH ITS PEOPLE, the coast's words go with no other people of this
-culture: none stands here.
+culture. The second pass found NOT DATED Swahili names and two second halves (below).
 
 ## THE SEARCH PASS (about 4 searches, made first)
 
@@ -231,12 +251,34 @@ culture: none stands here.
 - PLACE HALVES: the study of the Swahili toponymy of past towns (Baumanova and Tramutoli, 2022) was shown, its glosses
   not; it says the age of most town names cannot be traced. "Mvita" with two folk meanings: no half admitted.
 - HOUSE COUNTERPARTS: none shown.
-- THE PASS RAN DRY at 0 men, 0 women.
+- THE PASS RAN DRY at 0 men, 0 women (dated).
+
+## NOT DATED, BY THE SECOND CHAIR'S RULING 3 (the second pass, about 6 searches)
+
+Swahili names by order or day of birth. Day names whose word is wholly Arabic (Juma, Khamisi) leave as another people's
+tongue; a name built in Swahili on a borrowed day word stands, named among the doubts.
+
+| name | list | language | first source | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| Pili | men and women | Swahili | the open dictionary's entry: a unisex given name for a second-born child, from 'pili', "two" | name lists: "second born" | NOT DATED |
+| Tatu | men and women | Swahili | the open dictionary's lists of Swahili male and female given names | name lists: "third born" | NOT DATED |
+| Jumaane | men | Swahili | a scholar's study of Meru names: "the Swahili of East Africa had names like ... Jumaane born on Tuesday" | a study of Hehe personal names from registers: day names "Jumanne 'Tuesday'" | NOT DATED; 'juma' a borrowed word, 'nne' Swahili "four" |
+| Mwajuma | women | Swahili | the open dictionary's entry: a female given name, "born on Friday", maybe from Mwanajuma | the study of Meru names: "Mwajuma born on Friday" | NOT DATED; 'mwana', child |
+| Mosi | women | Swahili | the open dictionary's list of Swahili female given names | name lists: "first child" | NOT DATED; not the Swahili numeral 'moja' (a doubt) |
+
+## PLACE HALVES (the second pass)
+
+| half | position | language | first source | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| mnara | second | Swahili | the open dictionary: 'mnara', tower (borrowed from Arabic long since) | the encyclopaedia's and the heritage list's Songo Mnara, a town of the 14th century | tower |
+| kisiwani | second | Swahili | the open dictionary: 'kisiwa', island ('-ni', at) | the heritage list's Kilwa Kisiwani, the medieval town | on the island |
+
+No first half was shown (Ras, the old towns' first words: none). No house counterpart was shown.
 
 ## LEFT OUT, THE COAST
 
 | row | list | ruling failed | one line |
 |---|---|---|---|
 | Fumo, Mwana | titles | people | the coast's, no people of this culture's names; one source each (R1) |
-| Ras, mnara, kisiwani, pwani | place halves | people, and 5 or 6 | the coast's; Ras, kisiwani and pwani KNOWN only, mnara one source |
+| Ras, pwani | place halves | 5 and 6 | KNOWN only on 2026-12-14; pwani shown once (the open dictionary), Ras not at all |
 | Dhow harbour | house | people | as in part 1 |
