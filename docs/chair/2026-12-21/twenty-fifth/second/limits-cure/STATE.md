@@ -14,7 +14,19 @@ Seated 2026-12-21 at 17:39 UTC (page SEAT-HIDING-3.txt). Every particular goes t
 - (2)(a) the chair's named change, 62e0e6de8: ledgerLeakSql "every anon answer is bare ..." and "LL-6 ...", each expected
   record less exactly the two figures the door cuts (measured: nothing else differs); compare exact; a plant serving one cut
   figure reds both; taken out. HELD for READER 1.
+- (2)(b) the chair's named change, 8abb75a30: capturedHiddenPowerIds first case, the players' link's liveness anchor on the
+  depth of an event card the maker leaves open; other roads and every exclusion unchanged; a plant (that card closed too) reds
+  it; taken out. HELD for READER 1. THE CASE STAYS RED at its next line (see RED AND WHY): a STOP sent to the chair 18:09 UTC.
+- (2)(c) the chair's named change, fa6752ca9: partyLiveVersion PRESENCE names 227 for _party_link_served (old 225); 35 of 35.
+- (2)(d) the heads read again, read by read: 226's matches its file after c7f7f0206's rewrite; 227's matches as written
+  (its frozen page is read as 226 reads it, which is now cut). No change.
 - (1) S8b: waiting on the chair's particulars by message; begun after them.
+
+## RED AND WHY (HIDING 3)
+- tests/security/capturedHiddenPowerIds.pglite.test.jsx, first case: after the named anchor move it reds at "every reference
+  still joins" (the Gallery's history line of the capture, which the maker closes, is no longer served with 227; green with 227
+  set aside). A STOP, sent; proposed: read the join from a road that still serves it, or a capture card left open.
+- the docs and ops pins HIDING 2 named (the chain's head or count): not mine, unchanged.
 
 ## RESUME PLAN (HIDING 3; supersedes HIDING 2's below)
 1. Seat page SEAT-HIDING-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the particulars by message from the chair.
