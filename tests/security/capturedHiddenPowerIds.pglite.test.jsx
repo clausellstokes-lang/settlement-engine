@@ -137,8 +137,12 @@ describe('(a) a captured hidden power on every road, by the real writers', () =>
       const openCard = rec.history.historicalEvents.find((e) => e.name === 'The Great Fire').description.toLowerCase(); // its depth
       for (const [road, v] of Object.entries(roads)) {
         const text = JSON.stringify(v).toLowerCase();
-        for (const form of minted) expectAbsentWithAnchor(text, form, road === 'link' ? openCard : UNSEEN, `${h} on ${road}: ${form}`);
+        // RE-AIMED (C1, the chair's named re-aim (3) of 2026-12-21): the Gallery's anchor moves to the open card's depth too (C1
+        // withholds the capture card's own news line, which carried the old anchor there)
+        for (const form of minted) expectAbsentWithAnchor(text, form, road === 'link' || road === 'gallery' ? openCard : UNSEEN, `${h} on ${road}: ${form}`);
       }
+      // ADDED (the same re-aim): the closed capture card's own news line is not served on the Gallery
+      expect(roads.gallery.chronicle.map((e) => e.id), `${h}: the closed capture card's news line`).not.toContain(`wizard_news.3.faction_capture.${saveId}:${UNSEEN}`);
       // every reference still joins: the history line's id and the news line's id name the same new faction id
       // RE-AIMED (the chair's named change (3)(a) of 2026-12-21): read on the same captured town served with its capture card left
       // open (227 sends no card the maker closes); the check itself unchanged
