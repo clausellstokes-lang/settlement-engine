@@ -206,4 +206,25 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         "Qongli'ud", 'Golden Kin']),
     }),
   }),
+  // CULTURES WIRE 1: the West-African-inspired peoples (the Hausa, the Yoruba): the father's in plain English; each people's title
+  // before the name (ROWS west, Titles); the Yoruba praise names (oriki), which stand after the given name with no particle
+  west_african: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'son of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
+    ]),
+    leading: Object.freeze(['Sarki', 'Oba', 'Baale', 'Bashorun', 'Ajele']),
+    bynames: Object.freeze(['Akanni', 'Adigun', 'Ajadi', 'Ariyo', 'Ajani', 'Ajala', 'Adio', 'Ajoke', 'Adunni', 'Abebi', 'Abeke', 'Ajike',
+      'Asake', 'Abike', 'Arike', 'Akanke', 'Ayoka', 'Atunke', 'Alake', 'Apeke', 'Amoke', 'Agbeke', 'Anike']),
+  }),
+  // CULTURES WIRE 1: the East-African-inspired highland people: the father's in plain English; the ruler's and the
+  // commander's titles before the name; the given names of two words, read as one (ROWS east, 1)
+  east_african: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'son of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
+    ]),
+    leading: Object.freeze(['Negusa Nagast', 'Negus', 'Azmach']),
+    compoundGiven: Object.freeze(['Gabra Iyasus', 'Gabra Masqal', 'Habta Maryam', 'Takla Hawaryat', 'Tasfa Seyon', 'Tsaga Zaab', 'Gabra Krestos', 'Gabra Amlak', 'Gabra Masih', 'Gabra Selus', 'Gabra Heywat', 'Gabra Maryam', 'Takla Iyasus', 'Takla Maryam', 'Takla Giyorgis', 'Tasfa Hawaryat', 'Walda Gaber', 'Walda Gabreel', 'Walda Giyorgis', 'Walda Maryam', 'Zara Seyon', 'Zara Buruk', 'Bakuera Seyon', 'Tansea Krestos', 'Tawalda Madhen', 'Samra Krestos', 'Amda Mikael', 'Za Amanuel', 'Egzi Kebra', 'Masqal Kebra', 'Bilen Saba', 'Lazab Warqa', 'Berhan Zamada', 'Madhin Zamada', 'Seble Maryam', 'Del Debaba', 'Del Samra', 'Rom Ganayala', 'Amata Giyorgis', 'Ehta Krestos', 'Walatta Giyorgis', 'Walatta Dengel', 'Walatta Maryam']),
+  }),
 });

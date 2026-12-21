@@ -531,6 +531,20 @@ export const ARRIVAL_PEOPLE = Object.freeze({
     { text: () => 'Members of some association walk together, each wearing the same small badge, and greet one another by it.', crisis: ['any'] },
     { text: () => 'A list of who paid for the last festival is painted on a wall, the largest givers first.', crisis: ['any'] },
   ],
+  // CULTURES WIRE 1: the West-African-inspired culture's lines, from the research's PROFILE.md arrival facts (each named beside it)
+  west_african: [
+    { text: () => "A singer stands at a compound's gate and calls out a family's praise names until someone inside sends out a gift.", crisis: ['any'] }, // a family's praise sung
+    { text: () => 'Kola nuts are broken and shared round before anyone speaks of business.', needs: ['market'] }, // kola shared before business
+    { text: () => "A woman sells shea butter by the scoop from a mat beneath the market's shade tree.", needs: ['market'], excludes: ['crisis: hunger'] }, // shea butter at a market under a tree
+    { text: () => 'Pack animals are unloaded in a yard, and slabs of salt are stacked against its wall.', excludes: ['crisis: under_siege', 'route: isolated'] }, // a caravan unloading salt
+  ],
+  // CULTURES WIRE 1: the East-African-inspired culture's lines, from the research's PROFILE.md arrival beats (each named beside it)
+  east_african: [
+    { text: () => 'People come down from the hills for the weekly market, their loads on their backs.', needs: ['market'], excludes: ['crisis: under_siege'] }, // weekly market
+    { text: () => 'Bars of salt are counted out on a cloth, one by one, before the bargain is struck.', needs: ['market'] }, // salt bars counted out
+    { text: () => 'Horns of honey wine pass round a household that is keeping a feast.', excludes: ['crisis: hunger'] }, // honey wine at a feast
+    { text: () => 'Elders sit in the shade of a tree, hearing out a quarrel between two neighbours.', crisis: ['any'] }, // elders under a tree
+  ],
   mixed: [
     { text: () => 'You hear three languages in as many steps, and nobody seems to find it strange.', crisis: ['any'] },
     { text: () => 'People here greet newcomers with open curiosity, and ask where you have come from before your name.', excludes: ['crisis: threat', 'crisis: plague_onset', 'crisis: recently_betrayed', 'crisis: infiltrated'], crisis: ['any'] },

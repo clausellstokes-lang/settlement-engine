@@ -63,7 +63,7 @@ describe('TITLES-1 · the table\'s shape', () => {
   });
 
   it('no culture holds a faith row (CT4) or a criminal row (the chair\'s hold pending the owner)', () => {
-    expect(Object.keys(CULTURE_OFFICE_TITLES)).toHaveLength(11);
+    expect(Object.keys(CULTURE_OFFICE_TITLES)).toHaveLength(13); // RE-AIMED (CULTURES WIRE 1): the West- and East-African-inspired rows' plain entries
     for (const rows of Object.values(CULTURE_OFFICE_TITLES)) {
       expect(Object.keys(rows)).toContain('sovereign');
       expect(Object.keys(rows)).not.toContain('faith'); // anchored: the same keys hold 'sovereign' (asserted above), for all eleven cultures

@@ -1,4 +1,5 @@
 // namingData.js - extracted from bundle
+import { EAST_AFRICAN_PEOPLES, WEST_AFRICAN_PEOPLES, peopleGivens } from './people/nameFormPoolsAfrican.js';
 // De-minified from original minified identifiers
 
 export const NAMING_DATA = {
@@ -13388,5 +13389,29 @@ export const NAMING_DATA = {
       alchemist: "Alchemikos",
       sorcerer: "Goetes"
     }
+  },
+  // CULTURES WIRE 1 (N-145 point 8): the West-African-inspired culture, chosen only and never blended (`blend: false`). Its
+  // lists are its peoples' lists joined, each name once, for the birth's draw; the row (`nameFormRows.js`) names each person by
+  // the town's one people. No family names (the peoples' own rule) and no role titles (each people's word is the row's).
+  west_african: {
+    name: "West-African-inspired",
+    description: "The Hausa and the Yoruba, one people a town",
+    blend: false,
+    settlementPrefixes: [...WEST_AFRICAN_PEOPLES.hausa.prefixes, ...WEST_AFRICAN_PEOPLES.yoruba.prefixes],
+    settlementSuffixes: [...WEST_AFRICAN_PEOPLES.hausa.suffixes, ...WEST_AFRICAN_PEOPLES.yoruba.suffixes],
+    maleNames: [...new Set([...peopleGivens(WEST_AFRICAN_PEOPLES.hausa, 'male'), ...peopleGivens(WEST_AFRICAN_PEOPLES.yoruba, 'male')])],
+    femaleNames: [...new Set([...peopleGivens(WEST_AFRICAN_PEOPLES.hausa, 'female'), ...peopleGivens(WEST_AFRICAN_PEOPLES.yoruba, 'female')])],
+    surnames: []
+  },
+  // CULTURES WIRE 1: the East-African-inspired culture, chosen only and never blended; the highland people alone.
+  east_african: {
+    name: "East-African-inspired",
+    description: "The highland people",
+    blend: false,
+    settlementPrefixes: [...EAST_AFRICAN_PEOPLES.highland.prefixes],
+    settlementSuffixes: [...EAST_AFRICAN_PEOPLES.highland.suffixes],
+    maleNames: peopleGivens(EAST_AFRICAN_PEOPLES.highland, 'male'),
+    femaleNames: peopleGivens(EAST_AFRICAN_PEOPLES.highland, 'female'),
+    surnames: []
   }
 };

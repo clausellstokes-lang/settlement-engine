@@ -1,0 +1,23 @@
+PEOPLE hausa; seed "sample-west-2"; culture west_african; tier town
+TOWN: Garin-kuka
+  Baiwa daughter of Shekarau (Mayor)
+  Nuhu son of Danjuma (the watch captain)
+  Danasabe son of Nuhu (the dean)
+  Maitama son of Dogo (the harbour master)
+  Lamis daughter of Abdulahi (the cooper)
+  Shekarau son of Umaru (the smelt master)
+  Maitama son of Abubakar (the cartographer)
+  Danladi son of Abubakar (the charter master)
+  Maryamu daughter of Danlami (the master of the hunt)
+  Dogo son of Danlami (the senior craft-guild master)
+  Mariamma daughter of Umaru (the wharfinger)
+  Saratu daughter of Balarabe (the granary reeve)
+LINES: label West-African-inspired; scope: Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.
+  built: An earth wall pierced by gates closes the town, its compounds, and its market.
+  civic: A ruler governs with a council of titled officers, each office holding its own place in the council's order.
+  exchange: Kola travels north from the forest, and salt, cloth, and copper come south in return.
+  food: The herds' milk and mutton and fish from the local waters anchor the table. Cowpeas, dried fish traded inland, and milk and meat from the herders round out the table.
+  sacred: Household shrines and the town's shrines keep the rites of the gods, each tended by its own keepers.
+  defence: Bowmen muster from the quarters, and horsemen ride out where the open country allows.
+  social: Praise names spoken aloud carry a person's standing and the deeds of their family.
+  detail: compound walls of red earth enclose shaded yards
