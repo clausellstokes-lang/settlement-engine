@@ -366,8 +366,17 @@ describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).greek;
   const pools = /** @type {any} */ (NAME_FORM_ROWS.greek.pools);
   const KINDREDS = ['Sostratidai', 'Nikostratidai', 'Phormionidai', 'Hipponikidai', 'Thrasyboulidai', 'Lysiklidai', 'Archestratidai', 'Xenoklidai', 'Mnesiklidai', 'Antiphontidai',
-    'Damonidai', 'Philonidai', 'Euktemonidai', 'Lykonidai', 'Kleonidai', 'Nikiadai', 'Pasionidai', 'Charinidai', 'Aristoklidai', 'Lamponidai'];
-  it('the twenty great kindreds print in the Greek plural "-idai", after "of the"; read back as the house', () => {
+    'Damonidai', 'Philonidai', 'Euktemonidai', 'Lykonidai', 'Kleonidai', 'Nikiadai', 'Pasionidai', 'Charinidai', 'Aristoklidai', 'Lamponidai',
+    // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the chair's ruling of 22:15 UTC): 20 to 79, the wired kindreds in the pool's own Greek form, in their order, less Euthydemidai (a real kindred's)
+    'Philokratidai', 'Timokratidai', 'Menekratidai', 'Aristokratidai', 'Chariadai', 'Epigenidai', 'Ameinoklidai', 'Anaxikratidai',
+    'Androsthenidai', 'Antigenidai', 'Antiklidai', 'Antikratidai', 'Antiphilidai', 'Aristonymidai', 'Aristophontidai', 'Archedemidai',
+    'Deinokratidai', 'Deinostratidai', 'Demoklidai', 'Demophilidai', 'Epiklidai', 'Euthyklidai', 'Hippoklidai', 'Kalliklidai',
+    'Kalliphontidai', 'Kallixenidai', 'Kleainetidai', 'Kleandridai', 'Kleiniadai', 'Kleonymidai', 'Ktesippidai', 'Lysistratidai',
+    'Menexenidai', 'Mnesarchidai', 'Neoklidai', 'Nikarchidai', 'Nikeratidai', 'Pasiklidai', 'Thrasyllidai', 'Sosiadai', 'Sosigenidai',
+    'Timodemidai', 'Timoxenidai', 'Timosthenidai', 'Philoxenidai', 'Charidemidai', 'Chariklidai', 'Demostratidai', 
+    'Kallistratidai', 'Nikomachidai', 'Epikratidai', 'Lysaniadai', 'Ameiniadai', 'Philoklidai', 'Kallippidai', 'Antimachidai', 'Eudemidai',
+    'Kallikratidai', 'Glaukonidai'];
+  it('the seventy-nine great kindreds print in the Greek plural "-idai", after "of the"; read back as the house', () => {
     expect(pools.kindreds.map((/** @type {[string, string]} */ k) => k[1])).toEqual(KINDREDS);
     const seen = new Set();
     for (let i = 0; i < 4000; i += 1) {
