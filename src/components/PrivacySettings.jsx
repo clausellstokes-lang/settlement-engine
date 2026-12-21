@@ -158,7 +158,7 @@ export default function PrivacySettings({ bare = false }) {
       };
 
   return (
-    <section aria-label="Privacy &amp; data" style={sectionStyle}>
+    <section aria-label="Privacy and analytics" style={sectionStyle}>
       {bare ? (
         // Inline keyword-row title — sits level with the sibling sub-group
         // headers ("Export my data" / "Delete content") in
@@ -173,9 +173,9 @@ export default function PrivacySettings({ bare = false }) {
         </h3>
       )}
       <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
-        Usage and the <em>structure</em> of settlements improve the generator. Your campaign text and
-        notes are not collected. Research is pseudonymous and off until you turn it on; turn it off at
-        any time.
+        Usage and the <em>structure</em> of settlements improve the forge. Your campaign text and
+        notes are not collected. Research is pseudonymous and off until you turn it on. You can turn it
+        off at any time.
       </p>
 
       {dnt && (
@@ -191,14 +191,14 @@ export default function PrivacySettings({ bare = false }) {
         onToggle={update}
       />
       <Row
-        id="research" title="Generator research"
-        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off until you turn it on."
+        id="research" title="Forge research"
+        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write. It is off until you turn it on."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="market" title="Market research"
-        desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default."
+        desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared."
         on={consent.market} disabled={dnt}
         onToggle={update}
       />

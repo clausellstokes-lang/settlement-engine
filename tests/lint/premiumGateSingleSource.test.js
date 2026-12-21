@@ -129,7 +129,8 @@ const EXEMPTIONS = {
   // tab's presence onto the embed and the view, so the read is DELETED and the file is a
   // plain consumer of the single source (asserted below). The census shrinks by one.
   'src/components/PricingPage.jsx': 'sell-to-the-tier',
-  'src/components/PurchaseModal.jsx': 'sell-to-the-tier',
+  // The words pass of 2026-12-21 (group A) cut the dialog's upsell, its one raw premium comparison: PurchaseModal's row
+  // left the census.
   'src/components/SettlementsPanel.jsx': 'campaign-or-import-entitlement',
   'src/components/account/AccountDataPrivacySection.jsx': 'quota-or-limit',
   'src/components/account/AccountSubscriptionSection.jsx': 'sell-to-the-tier',

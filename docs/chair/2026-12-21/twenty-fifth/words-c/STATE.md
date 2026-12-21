@@ -1,0 +1,62 @@
+# WORDS 3 (lane/words-c-2026-12-21) STATE
+
+Base: d11b07462b409c46026431d2bb60310ca32ff3ce (tip of lane/fifth-join-2026-12-13). Updated 2026-12-21 (UTC, see each push).
+
+## BUILT
+- Group A (account, sign-in messages, plans and buying): commit named to the chair at push.
+
+## RED AND WHY
+- Red on the base already, not mine, unchanged by group A (same failures, same counts, run on an export of the base):
+  tests/build/vendorPdfLazy.test.js; tests/copy/voiceMechanics.test.js; tests/lint/loadingNarrationRatchet.test.js
+  (silent boundaries 37 vs 36); tests/lint/presumedThings.walker.test.js (ARM 1 x2, ARM 3; base debt only);
+  tests/lint/sovereigntyLightingContract.walker.test.js; tests/store/campaignRuntimeCallerCoverage.test.js;
+  tests/ui/forgotPasswordFlow.test.jsx (email placeholder /email address/); tests/ui/pricingPageBands.test.jsx.
+
+## NOT FOUND
+- Data, delete content failures: "library" found in 3 of the 7 lines (src/components/AccountPage.jsx), not 4; the 3 built.
+
+## NOT BUILT
+- Set a new password, the two placeholders "New password" / "Confirm new password" (src/components/auth/SetNewPasswordPage.jsx:158 and :166): no label is drawn above either field on this base, so the placeholder is the field's only visible name (the chair's ruling).
+
+## FOR STRIKING
+- Support choices: a label map in src/components/account/AccountTickets.jsx (CATEGORY_LABEL, PRIORITY_LABEL); values sent and stored unchanged (lower case).
+- Reset waits: auth.button.working replaced by three keys in src/copy/en.js (findingAccount, checkingAnswer, settingPassword); the step 1 and step 2 words do not depend on the answer.
+
+## CHECKS NAMED BY THE ORDER
+- Consent: CONSENT_MODEL_VERSION at src/lib/consent.js:68 stays 3, unchanged; no switch's text or title is stored or sent (the stored keys 'research' and 'market' are unchanged). The privacy text (src/components/legal/PrivacyPage.jsx:31) untouched.
+- Left: the unused full-card heading "Privacy &amp; data" (src/components/PrivacySettings.jsx, the h3 drawn only when not `bare`; the Account draws it `bare`); the row is the section's spoken name.
+- Profile: "The image did not upload. Try again." unchanged (the chair's ruling on "(the same)").
+- Support mail subject "Settlement bundle not confirmed" at both links of SingleDossierSuccessPage.jsx; src/lib/routes.js /checkout/success title 'Confirming your purchase...' (the chair's rulings).
+- Still off at the start: save-my-card box src/components/PurchaseModal.jsx:47 useState(false); auto-reload src/lib/autoReloadClient.js:21 enabled: false; market research src/lib/consent.js:80 MARKET_INSIGHTS_DEFAULT = false.
+- Auto-reload switch: the "Available at launch" mark and the closed state unchanged (AccountAutoReloadPanel.jsx, the label's pill and `disabled`).
+- Subscribing still offered: the plans page (src/components/PricingPage.jsx, the Cartographer button of the plan table) and the Account (src/components/account/AccountSubscriptionSection.jsx, "See Cartographer", which opens the plans page).
+- Config value nothing prints now: `discount` of each pack in src/config/pricing.js (left as is).
+- Dates: en-GB, same instant, same time zone handling: SingleDossierSuccessPage.jsx (receipt), AccountSecuritySection.jsx (signed in), AccountSeatTransferPanel.jsx, AccountMessagesSection.jsx.
+- Left: src/components/account/GalleryCommentNoticeList.jsx:13 prints its own date with 'en' (no row).
+- Left: "Cartographer has unlimited saves." in src/components/account/AccountDataPrivacySection.jsx (the import note; the row is the Subscription's).
+- Left: src/lib/avatarUpload.js and src/lib/imageUpload.js keep their own error sentences (the rows are the en.js keys the Profile prints).
+- "Messages did not load.": both throws feed the Account's Messages page only (src/lib/operatorMessages.js, src/lib/galleryCommentReplies.js).
+- Sign-in provider buttons: the cut hover note leaves the visible name, which is the button's name.
+
+## TESTS RE-AIMED (file: old -> new, cause: group A rows; quoted words in ASCII here, letter for letter in the files)
+- tests/copy/copy.test.js: auth.button.working 'Working...' -> the three step keys and their words.
+- tests/ui/checkoutTitleContract.test.jsx: 'Confirming your purchase' -> 'Confirming your purchase...'.
+- e2e/flow-f-single-dossier.spec.js: /Your dossier is ready/i -> /The dossier is ready/i (x2).
+- tests/design/signinSheet.test.jsx: 'Email confirmed. You can close this tab.' -> 'Email confirmed. Your original window is signing you in.'
+- tests/copy/wordsBuildC.pins.test.js: ID4 and SQ2 -> null (cut); SB6, E1, E2, AR2, D15 -> the new words.
+- tests/ui/accountSubscriptionSectionCta.test.jsx: '...unlimited saves.' -> '...unlimited saved settlements.'
+- tests/components/accountRuled8Reads.test.jsx, tests/components/launchLock.account.test.jsx, tests/components/accountAutoReload.test.jsx: 'Enable auto-reload' -> 'Reload credits automatically'; 'Loading...' -> 'Loading auto-reload...'.
+- tests/components/founderChairBio.test.jsx: non-vacuity 'optional' -> 'it appears on your chair's plate'.
+- tests/components/purchaseModal.test.jsx (2 cases) and tests/components/launchLock.pricing.test.jsx (1 case): the upsell blocked -> no subscription offered in the dialog at all (the upsell was cut).
+- tests/lint/launchPillHostWrap.walker.test.js: PurchaseModal hosts 3 -> 2 (the upsell's link button cut).
+- tests/lint/premiumGateSingleSource.test.js: PurchaseModal's census row out (its one raw premium comparison was the upsell's).
+- tests/lint/presumedThings.widened.register.json: 3 AccountPage rows re-keyed to the "Library" text and its hash; the PrivacySettings market row re-keyed (its whole line changed); 2 PrivacySettings rows added under the reason "after-base: site-verb-2026-12" (the walker reads the site's word "forge" as a smithy).
+- tests/lint/appVoice.register.json: the two PrivacySettings rows ("Generator research"; the consents' line with "the generator") out: the lines no longer hold the word.
+- tests/copy/wordsBuildC.pins.test.js: P6, P10, P11, P13 -> the new title and lines.
+- tests/ui/privacySettings.test.jsx, tests/ui/privacyDefaultWordsContract.test.jsx, tests/components/lookSiteAccount.test.jsx: 'Generator research' -> 'Forge research'; 'under a pseudonymous id' -> 'under a pseudonym, to make the forge better'; the lead's 'turn it off at any time' -> 'You can turn it off at any time'.
+
+## RESUME PLAN
+1. Read COMMON-TWENTY-FIFTH (record branch lane/chair-2026-11-08) and this file.
+2. Group A: built and pushed (sha in BUILT); it joins after the chair's and a second reader's reading.
+3. Next group: wait for its rows by message; fetch lane/fifth-join-2026-12-13 and merge the tip the chair names first.
+4. Group B and C come by message after the push; take the tip the chair names by a plain merge first.

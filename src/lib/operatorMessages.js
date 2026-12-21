@@ -64,7 +64,7 @@ function newestFirst(a, b) {
 
 function requireClient() {
   if (!isConfigured || !supabase) {
-    throw new Error('Messages are unavailable in this environment.');
+    throw new Error('Messages did not load.');
   }
   return supabase;
 }

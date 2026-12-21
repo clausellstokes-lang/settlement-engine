@@ -170,7 +170,7 @@ export const ROUTES = Object.freeze([
   // Titled as it opens, while the link is checked; the page names "Email confirmed"
   // through lib/seo.js setViewStateTitle once it is (P30).
   { view: 'confirm-email',         path: '/confirm-email',         title: 'Confirm your email',   feedback: false },
-  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
+  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase…', feedback: false },
 ]);
 
 // Param routes — matched after exact paths, IN ORDER. Each declares a matcher

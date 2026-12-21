@@ -12,7 +12,7 @@
  * "Available at launch" pill (inside the control, or beside the checkbox label), and a
  * click must reach no purchase path:
  *   - AccountSubscriptionSection: "See Cartographer" and every inline credit-pack tile;
- *   - AccountAutoReloadPanel: the "Enable auto-reload" checkbox and "Save auto-reload",
+ *   - AccountAutoReloadPanel: the "Reload credits automatically" checkbox and "Save auto-reload",
  *     ONE-WAY: an account whose stored auto-reload is already on can still switch it OFF
  *     and save that, because turning it off authorises no charge;
  *   - AccountSeatTransferPanel: the nominee's "Accept: email me a code" and
@@ -176,9 +176,9 @@ describe('launch lock: AccountSubscriptionSection', () => {
 });
 
 describe('launch lock: AccountAutoReloadPanel', () => {
-  test('"Enable auto-reload" is a disabled checkbox with the pill beside its label, and no enabled setting can be saved', async () => {
+  test('"Reload credits automatically" is a disabled checkbox with the pill beside its label, and no enabled setting can be saved', async () => {
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    const toggle = await screen.findByLabelText(/enable auto-reload/i);
+    const toggle = await screen.findByLabelText(/reload credits automatically/i);
     expect(toggle.type).toBe('checkbox');
     expect(toggle.checked).toBe(false);
     expect(toggle.disabled).toBe(true);
@@ -196,7 +196,7 @@ describe('launch lock: AccountAutoReloadPanel', () => {
 
   test('"Save auto-reload" is disabled with the pill inside it, and a click saves nothing', async () => {
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByLabelText(/enable auto-reload/i);
+    await screen.findByLabelText(/reload credits automatically/i);
     // Nothing is saving, so the gate is the only reason the button is disabled.
     const save = screen.getByRole('button', { name: /save auto-reload/i });
     expectLockedWithPill(save);
@@ -212,7 +212,7 @@ describe('launch lock: auto-reload is a ONE-WAY lock (turning it off is never a 
   test('a stored auto-reload can be switched off and saved while purchases are closed', async () => {
     mocks.fetchSettings.mockResolvedValue(STORED_ON);
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    const toggle = await screen.findByLabelText(/enable auto-reload/i);
+    const toggle = await screen.findByLabelText(/reload credits automatically/i);
     expect(toggle.checked).toBe(true);
     expect(toggle.disabled, 'a stored-on toggle must be untickable').toBe(false);
     // Still ticked: saving would re-authorise charges, so the save stays locked with the pill.
@@ -231,7 +231,7 @@ describe('launch lock: auto-reload is a ONE-WAY lock (turning it off is never a 
   test('after switching off and saving, it cannot be switched back on until launch', async () => {
     mocks.fetchSettings.mockResolvedValue(STORED_ON);
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    const toggle = await screen.findByLabelText(/enable auto-reload/i);
+    const toggle = await screen.findByLabelText(/reload credits automatically/i);
     fireEvent.click(toggle);
     fireEvent.click(screen.getByRole('button', { name: /save auto-reload/i }));
     await waitFor(() => expect(mocks.saveSettings).toHaveBeenCalledTimes(1));

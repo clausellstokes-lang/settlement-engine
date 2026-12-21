@@ -190,7 +190,7 @@ describe('AccountSubscriptionSection — the save-cap nudge sells only what Cart
       <AccountSubscriptionSection {...BASE_PROPS} activeSaves={2} auth={{ tier: 'free' }} isElevated={false} onNavigatePricing={vi.fn()} />,
     );
     const text = container.textContent || '';
-    expect(text).toContain('Room for one more. Cartographer has unlimited saves.');
+    expect(text).toContain('Room for one more. Cartographer has unlimited saved settlements.');
     expect(text).not.toMatch(/cloud sync/i); // anchored: the nudge is asserted present on the line above
   });
 });

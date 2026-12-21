@@ -40,20 +40,20 @@
    [
     "house: library",
     "family",
-    "Your account changed before deletion could start. Review the current library and try again.",
-    "d19c95ee49e1cc72"
+    "Your account changed before deletion could start. Review the current Library and try again.",
+    "6ad0a10ea16bc581"
    ],
    [
     "house: library",
     "family",
-    "They remain in your library. Try again.",
-    "b208fda8fb27ec99"
+    "They remain in your Library. Try again.",
+    "b89e357e99a21d6b"
    ],
    [
     "house: library",
     "family",
-    "Your account changed while deletion was running. Review the current library before trying again.",
-    "1bfc525b635aaef3"
+    "Your account changed while deletion was running. Review the current Library before trying again.",
+    "3043477adfefbc01"
    ]
   ],
   "src/components/CommandPalette.jsx": [
@@ -123,7 +123,19 @@
     "market",
     "after-base: words-2026-12",
     "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed",
-    "8275a63547c9e66d"
+    "16345c6df416a581"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "of settlements improve the forge. Your campaign text and notes are not collected. Research is pseudonymous and off until",
+    "57cac159f32da71f"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ",
+    "cbb6390a1936348d"
    ]
   ],
   "src/components/ShareToGallery.jsx": [

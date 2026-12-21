@@ -170,7 +170,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
           onKeyDown={onEnter(handleVerify)}
         />
         <AuthCTAButton onClick={handleVerify} disabled={loading || rateLimited || !answer.trim()}>
-          {loading ? t('auth.button.working') : t('auth.recovery.verifyCta')}
+          {loading ? t('auth.button.checkingAnswer') : t('auth.recovery.verifyCta')}
         </AuthCTAButton>
         <PlainButton onClick={startOver} full>
           {t('auth.recovery.startOver')}
@@ -192,7 +192,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
         onKeyDown={onEnter(handleLookup)}
       />
       <AuthCTAButton onClick={handleLookup} disabled={loading}>
-        {loading ? t('auth.button.working') : t('auth.recovery.lookupCta')}
+        {loading ? t('auth.button.findingAccount') : t('auth.recovery.lookupCta')}
       </AuthCTAButton>
       <PlainButton onClick={onBackToSignIn} full>
         {t('auth.button.backToSignIn')}

@@ -147,7 +147,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
           {hasMore && (
             <div style={{ marginTop: SP.md }}>
               <Button variant="secondary" size="sm" onClick={showEarlier} disabled={loadingMore}>
-                {loadingMore ? 'Loading…' : 'Show earlier'}
+                {loadingMore ? 'Loading earlier purchases…' : 'Show earlier purchases'}
               </Button>
             </div>
           )}

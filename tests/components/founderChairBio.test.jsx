@@ -133,6 +133,6 @@ describe('THE BAND (§2 — a plate is not a blog)', () => {
     for (const claim of ['moderated', 'reviewed before', 'screened', 'filtered']) {
       expect(text.includes(claim), `the bio editor claims "${claim}"`).toBe(false);
     }
-    expect(text).toContain('optional'); // non-vacuity: the copy this pin read is present
+    expect(text).toContain('it appears on your chair’s plate'); // non-vacuity: the copy this pin read is present
   });
 });
