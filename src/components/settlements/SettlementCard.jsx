@@ -179,7 +179,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       // HERE, before the exporter's dynamic import, so a chunk that never loads
       // still counts as an export the user asked for.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'settlement' });
-      await generateSettlementPDF(s.settlement, {
+      // The library holds nothing of a frozen settlement: this press alone asks for its one record, and keeps none of it.
+      const record = s.settlement || await import('../../lib/saves.js').then(({ saves }) => saves.readForExport(s.id));
+      if (!record) throw new Error('the frozen settlement could not be read');
+      await generateSettlementPDF(record, {
         phase: canonPhaseOf(s),
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
       });
