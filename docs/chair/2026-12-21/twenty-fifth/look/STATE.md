@@ -20,7 +20,17 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
   `tests/ui/lookRowDoorInk.test.jsx`).
 - L2 `87e87e42`: the ledger's chosen filter wears the chosen blot (class sf-blot, Button's chosen ink), its underline off;
   `.lk-ledger-filter` kept (red first: `tests/ui/lookRowLedgerFilter.test.jsx`).
-- `pictures.mjs` (this folder): the tool of the OLD and NEW pictures, at 390 by 844, scale 2.
+- L3 `b81e43bb`: the cover picture's drop zone is a blot (sepia ink, line and fill off; dragged over, the ink deepens a
+  step) (red first: `tests/components/gallery/lookRowCoverDropZone.test.jsx`).
+- L4 `b68b369d`: `.sg .sg-plate-ring` border 0, background none, padding kept (red first:
+  `tests/design/lookRowPlateRing.test.js`); its re-aim `10321ca5` (below).
+- L5 `b5866cc0`: `.lk-db` names `--oc-entry` as `--lk-db-gold`, so "Saved" on the dark bar reads #D9B566 (red first:
+  `tests/components/lookRowSavedInk.test.jsx`).
+- L2 (2) `2435d012`: the chosen filter's patch reaches past its word (side padding, the same negative margin).
+- THE PICTURES: `pictures/L1-old.png` .. `pictures/L5-new.png`; OLD on the base's dev server, NEW on the base plus the
+  row's commit alone (L2 NEW with both its commits). 390 by 844, scale 2, but L3 at 1440 by 900 (the drop zone is not
+  drawn at a phone: the Sharing form is read there). A dev server draws a "flags" button bottom left: not the product's.
+  Tool: `pictures.mjs` (this folder).
 
 ## RED ON THE BASE (before anything touched; by name)
 
@@ -30,16 +40,24 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
   chunks, "Cannot access 'Kc' before initialization" (coherence-lazy); every page blank in a browser. Not mine.
   So the pictures are taken on each tree's DEV SERVER (`vite --mode e2e`), not a build.
 
-## NOT FOUND / NOT BUILT / FOR STRIKING / CHOICES NOT BUILT
+## FOR STRIKING
 
-- (none yet)
+- L1: the cure is EntityLink's default, so every door with no ink of its caller's moves from the gold to #6B5340, not
+  "Military/Guard" alone (old: the gold, 3.62 to 1).
+- L5: inside the dark bar every reader of `--oc-entry` takes the bar's gold, not the chip alone (old: #6A511F).
+
+## CHOICES NOT BUILT
+
+- "Canon" on the dark bar is `--oc-ink-deepest` on #1B1408 (dark on dark); not a row of the sheet.
 
 ## TESTS RE-AIMED
 
-- (none yet)
+- `10321ca5` `e2e/gallery-listing-form.spec.js` lines 77 and 106: the ring's top border '1px' -> '0px'; cause L4.
 
 ## RESUME PLAN
 
 1. Read SEAT-LOOK-1.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
-3. Go on with the first unit of THE LIST not under BUILT.
+3. (a) is built and its pictures are sent; (b) is next: the census tools of `census-3/` need a build that boots; until the
+   base's chunk cycle is cured, take it on a dev server (`--url`, as `pictures.mjs` does) or say so to the chair.
+4. Go on with the first unit of THE LIST not under BUILT.
