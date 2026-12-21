@@ -1,5 +1,25 @@
 # NAMES 1: STATE
 
+## NAMES 6 (the twenty-fifth chair's seat; seated 14:1x UTC on 2026-12-21 on 3a4befdcf2, by the chair's word of 14:22 UTC)
+
+BUILT, BY SHA:
+- (this commit), (a) THE WELSH GATHERED SECTION, docs only: `WELSH.md`, section GATHERED. Men 72 of 72; women 57 of 61,
+  SHORT BY 4. Sources: the 1292-3 Merioneth roll (J13), the Ystrad Marchell charters 1176-1283, the Llandaff acta
+  1146-1286, the Llandav charters, the 16th-century women's list (J16), the Mabinogion (Guest). NOTHING WIRED.
+
+NOT CHECKED: celtic.md's modern Welsh names resting on one names website's lists (its masculine page did not answer); listed
+apart in GATHERED, not counted.
+
+FOR STRIKING: in GATHERED's NOTES (names held out on the name-pools lane gathered here from the roll; women of the tales).
+
+RESUME PLAN (NAMES 6):
+1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-6.txt`, this section, then NAMES 5's.
+2. (a) done. The split, Yves, Din and Rhos, "ab" wait for the owner's sight of GATHERED.
+3. Next: (b) NAMES 5's RESUME PLAN point 3 on: the tests that name 'slavic' one at a time (a red run again on a clean
+   copy of the lane's base, named, not traced, not re-aimed); then the Steppe clans (a second independent source each);
+   then NAMES 4's sweeps. One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
+4. (c) The East-Asian waits for NAME POOLS 2's women. (d) Pools not four times their size: counts in NAMES 5's section.
+
 ## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
 
 BUILT, BY SHA:
