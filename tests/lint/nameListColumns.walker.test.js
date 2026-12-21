@@ -171,8 +171,6 @@ const RULED = Object.freeze({
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
   'src/components/new/tabs/RumorsTab.jsx :: words':
     'card — a TownRumorCard carries one of the town\'s own rumors, where it is heard and the maker\'s fold.',
-  'src/components/new/tabs/RumorsTab.jsx :: rows':
-    'card — the lift\'s row (LIFT 2, S): the curate screen\'s own Row, a rumour\'s telling over where it is heard with its eye and state words.',
   'src/components/new/tabs/TraditionsTab.jsx :: traditions':
     'card — a TraditionRow: the motif, the window it is kept in, its owner and its last outcome.',
   'src/components/new/tabs/UnaffiliatesSection.jsx :: rows.roaming':

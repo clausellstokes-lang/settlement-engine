@@ -82,13 +82,16 @@ describe('S: the eye on the maker\'s own Rumours tab in Edit', () => {
   test('in Edit, above a phone\'s width: one row a liftable rumour, its telling over where it is heard, hidden by default', async () => {
     mountTab({}, true);
     await waitFor(() => expect(eyes()).toHaveLength(rows.length));
+    // RE-AIMED (O2, the owner's words of 2026-12-21: "Also remove the hide section in the picture. Each hide button should be the eye outline."): was one row a rumour (telling, heard, the state words 'Hidden from readers, by default'); now the eye stands in the
+    // rumour's own entry (its telling and heard), closed, and no state words are drawn
     for (const r of rows) {
       const eye = screen.getByRole('button', { name: `Show ${r.telling}` });
-      const line = /** @type {HTMLElement} */ (eye.parentElement);
+      const line = /** @type {HTMLElement} */ (eye.closest('[data-testid="town-rumor"]'));
       expect(within(line).getByText(r.telling)).toBeTruthy();
       expect(within(line).getByText(r.heard)).toBeTruthy();
-      expect(within(line).getByText('Hidden from readers, by default')).toBeTruthy();
+      expect(eye.classList.contains('ek-mark--closed')).toBe(true);
     }
+    expect(screen.queryByText('Hidden from readers, by default')).toBe(null);
   });
   test('an eye lifts a rumour: the overrides alone are written, one row shown; nothing saved, nothing pressed', async () => {
     mountTab({}, true);
