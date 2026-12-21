@@ -34,7 +34,7 @@ whether the family joined; if it did, steps 2 and 3 of the plan below are done a
 
 | Lane | Tip | State |
 |---|---|---|
-| lane/powers-economy-2026-12-21 (the family's; cut at the combined copy b81a15f6) | 60b42efb5 (see JOIN-STATE.md on it) | holds every row below except where NOT MERGED; the tip named to the chair above for the join |
+| lane/powers-economy-2026-12-21 (the family's; cut at the combined copy b81a15f6) | 5e5fb32f6 (the renames' page closed; merges through 60b42efb5 are in JOIN-STATE.md on it) | holds every row below except where NOT MERGED; the tip named to the chair above for the join |
 | lane/town-second-2026-12-20 | 7328fd751bcf or later (STATE) | merged at 7328fd75 |
 | lane/income-shares-2026-12-20 | ea536a636307 | merged; the seat closed |
 | lane/power-law-2026-12-20 | 9b8a9f741 or later | the readers taught, merged at 7bafeccaf5; the birth key `cab43a502` (births off) pushed and NOT MERGED; the births held as a patch |
@@ -182,6 +182,21 @@ the share of crime's strength that remains. (c) Nothing falls below nought; the 
 crisis's share of what it added.
 The owner also asked for the design in plain words at about 06:50 UTC and got it (votes for honest powers, coins
 for crime, one scale of a hundred); no change to the design.
+
+## THE RENAMES' PAGE IS CLOSED (07:14 UTC on 2026-12-21)
+
+- The chair above's second reader on the rename's Save came back with findings that touch what a players' page is
+  sent (labels S1 to S9; their substance is held by the chair above and went by message only). THE PAGE DOES NOT
+  JOIN OPEN. On the family's lane, commit `5e5fb32f6` (made by this chair, on `60b42efb5`): one constant,
+  `POWERS_PAGE_OPEN = false`, in `src/components/townPages/powersPageOpen.js`; the quill on the Power tab, the one
+  way into the page, is not drawn; the page and its cases untouched; `tests/ui/townPowersPage.test.jsx` opens it by
+  a module double; new `tests/ui/powersPageClosed.test.jsx` (closed; the quill the one way in).
+- The browser case `e2e/town-powers-rename.spec.js` presses the real quill and is red while the page is closed:
+  not skipped, not changed; the chair above rules it.
+- THE NEXT SEAT OF THE RENAME (security class) takes S1 to S9 from the chair above by message, cures each red
+  first, and only then sets the constant true, with a second reading. The older rename roads are not this lane's.
+- This chair's own reading and its second reader passed the Save before that reading found S1 to S9: a third
+  reader was right to be seated.
 
 ## THE SECOND READING OF THE GATE (07:01 UTC; particulars sent by message, held by the chair above)
 
