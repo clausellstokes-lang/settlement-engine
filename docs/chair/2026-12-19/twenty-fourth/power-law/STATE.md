@@ -1,5 +1,51 @@
 # POWER LAW: STATE (POWER LAW 1, then POWER LAW 2, POWER LAW 3, then POWER LAW 4)
 
+## POWER LAW 6 (seated by THE POWERS CHAIR on 2026-12-21 at `7bafeccaf`): THE BIRTHS, WHOLE OR NOT AT ALL
+
+RULED BY THE CHAIR (each strikeable above it):
+- in a sentence a power is named as the roster lists it with "the"; Religion takes no article and a singular verb
+- every title keeps the words it had under the old name: looked up by the power's birth key
+- the re-deal is not accepted: every draw, id and name-drawn quarrel keyed on a power's name is keyed on its birth key
+
+THE MEASURE (2026-12-21):
+- draw and id sites keyed on the name: 6 in 3 files (`castPowers.js` 3: the mint's id, the mint's fork, the rank's fork; `factionRoles.js` 1: the office's id; `conflicts.js` 2: the issue's key, the hook's hash)
+- a reader not yet taught: `rareSecrets.js` (the noble pattern); title lookups: `mintTitles.js` 2
+- same-seed pairs, the code before beside the build with the births on: 114 of 114 equal in people, ties, quarrels, shares, kinds, legitimacy and income lines, but for the printed names
+- the held patch alone: 67 sections of 30 towns differ (people 26, ties 25, quarrels 16); with the birth key: 0
+- of the 82 red files, still red with the birth key and the births on: 80 files, 189 cases
+
+BUILT, by sha (the births are OFF on the lane's code: an old name reads through every door unchanged):
+- `cab43a502` `birthKeyOf(name, tier)` in `src/data/basePowerNames.js`, the one door; the sentence rule's one table (`BASE_POWER_NO_ARTICLE`, `takesNoArticle`, `withoutBarredArticles`)
+- keyed on the birth key: `castPowers.js` (id, mint fork, rank fork), `factionRoles.js` (office id), `conflicts.js` (issue key, hook hash; the size handed by `generateSettlementPipeline.js` and `steps/assembleSettlement.js`)
+- titles by the birth key: `mintTitles.js` (the seat's, the other mint's)
+- taught: `rareSecrets.js` (the noble pattern reads a new name as its old name)
+- the sentence rule: `data/people/powerSentenceName.js :: powerNameWithArticle` (no article before Religion); `withoutBarredArticles` for a template that writes its own article (no caller yet)
+- the proof: `tests/generators/basePowerNamesSameDeal.test.js`, `tests/helpers/basePowerNamesSameDeal.js`, `tests/fixtures/base-power-names/same-deal-before.json` (30 same-seed births, their digests taken on the code before; green with the births off and with the births on; red with the held patch alone)
+
+HELD AS A PATCH, NOT ON THE LANE'S CODE: `POWER-LAW-5-BIRTHS-HELD.patch` beside this file, current (the births in `rulingStructure.js`; `tests/generators/basePowerNamesAtBirth.test.js`). The births are not pushed until the 80 files are re-aimed.
+
+RED AND WHY: with the births off, nothing of this order: of the 164 test files that name a changed file or door, run by name, 129 green and 35 red, each of the 35 red on the lane's base `7bafeccaf` with the same cases (run on a second checkout of the base). With the patch applied: the 82 files of the list in the POWER LAW 5 section below, less the two now green (`generators/people/mintedFaceUnderworld`, `domain/people/patronageStyledTitle`); sorted next.
+
+RED WITH THE PATCH, SORTED (80 files, 189 cases):
+- pinned by a birth's old name or its sentence form (to re-aim to the new name): about 170 cases, 75 files
+- the base's own reds: `voicePlan`, `generatorGoldenMaster`, `powerEconomyFreshness`, `restoredSubsections`, `editCorpusRatchet`, `npcConstraintPools`, `handlerNotCrossed`
+- `tests/generators/hookThemeDraws.test.js`: red on the lane's base too (the corpus hook total reads 2123 at `7bafeccaf` with the births off, and 2123 with them on: no card moves by the names); the figure is not this order's
+- a case whose subject is the declared guard label at a birth (`factionLabelSiblings`, `factionLabelClose`, `powerRenameGuardCarried`, `powerRenameGuardKeys`, "the town has a slashed or bracketed power"): no birth writes that label now; each needs the chair's word before a re-aim (a stored town, or the case kept for towns born before)
+
+NOT FOUND: a page that prints a person's id as words (the ids keep the old name as a slug; they are matched and used as anchors).
+
+NOT BUILT:
+- the births (held)
+- the article struck where a state-prose pool writes its own "the {faction}" (the faith's line of the page): the filler is `stateProseKernel.js`, held by the composer's census; a change there needs the census taken again, which is the chair's to name
+- the article struck in the seat's own templates ("the {seat}", `seatHolderLines.js`, `holderOfSeat.js`, `rulingPower.js`): no birth seats Religion
+- the trace's power ids (`faction.<slug>`) follow the printed name, as every reader derives them
+
+FOR STRIKING:
+- the birth key takes the town's size: `birthKeyOf(name, tier)` (old: one name; new: "Nobility" is "Noble Houses" in a metropolis, "Noble Families" elsewhere; "Military" is "Military/Guard", the label a birth wrote)
+- a fallback title "the head of <name>" prints the power's printed name (old: the old name; new: the new name)
+
+TESTS RE-AIMED (file, old, new, cause): none yet.
+
 ## POWER LAW 5 (seated by THE POWERS CHAIR, session_01FbPLbew7y7M3yVdaSrBPq1, on 2026-12-21 at `cda8c9163`): THE BASE POWERS GET SIMPLER NAMES
 
 Rulebook: the seating message and `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md`. Messages to the powers chair alone.
@@ -631,6 +677,19 @@ Unit 1 adds four new files and touches no existing one. The state leaf imports `
   corpus. The Power tab pictures at 1440 by 900 are NOT made.
 
 ## RESUME PLAN
+
+POWER LAW 6 (seated by THE POWERS CHAIR on 2026-12-21 at `7bafeccaf`). A successor starts here alone:
+1. READ the POWER LAW 6 section at the head, its seating message (ask the chair) and the common page. `npm ci`.
+2. AT THE TIP, green by name: `tests/data/basePowerNames.test.js`, `tests/domain/basePowerNamesSavedTown.test.js`, `tests/generators/basePowerNamesSameDeal.test.js`.
+3. APPLY the held patch (`git apply --unidiff-zero <the patch beside this file>`); run `tests/generators/basePowerNamesAtBirth.test.js` and the proof by name: both green.
+4. NO PERSON MOVES by the names (the proof; the hook corpus of 60 reads the same total with the births off and on): what is red is a pin of a name or of a sentence form, or the base's own.
+5. ASK THE CHAIR its word on the cases whose subject is the declared guard label at a birth.
+6. RE-AIM the rest by directory, a commit a group that changes test files alone; list each in TESTS RE-AIMED.
+7. PUSH the births only when the 229 named files show no red beyond the base's seven; delete the patch in that commit.
+8. NOT TO BE WRITTEN: `tests/security/`, `supabase/`, the income lines' words, `data/factionLabelSiblings.js`, "Thieves' Guild".
+9. To measure a same-seed pair: a second checkout of the base outside the tree, one script that makes each seed on both.
+
+THE EARLIER PLAN (POWER LAW 5):
 
 POWER LAW 5 (seated by THE POWERS CHAIR, session_01FbPLbew7y7M3yVdaSrBPq1, on 2026-12-21 at `cda8c9163`) closed at its line. A successor starts here alone; the earlier plan stands below it for what is not of the names.
 
