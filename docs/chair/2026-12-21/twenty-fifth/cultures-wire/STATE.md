@@ -47,9 +47,10 @@ culture list; the rest walk it without a count and are run by name at each step.
 ## RED AND WHY (on the tip)
 
 - `tests/property/generatorGoldenMaster.test.js` "covers the full corpus": the corpus (`tests/helpers/goldenMasterCorpus.js`)
-  walks CULTURE_PROFILE_KEYS, so it gains the West's 42 rows (the East's 42 more); recording is not done on a lane. STOP sent
-  to the chair. Proposed smallest answer: the chair records the new rows at the join, or the corpus is held to the drawn
-  eleven. MEASURED: all 525 existing rows hash byte for byte the same on the base and the tip (a hash of every row on both).
+  walks CULTURE_PROFILE_KEYS, so it gains the West's 42 rows and the East's 42 (609 rows). THE CHAIR'S RULING (21:2x UTC): the
+  corpus stays whole; the 84 new rows are recorded at the program's one re-record at the end, as new rows only; until then
+  this case stays red here. MEASURED (a hash of every existing row on the base and on the tip): after the West, 525 of 525
+  byte for byte the same; after the East, 525 of 525 the same. No stored town moves.
 - "byte-identical to the golden master": red on the base already (the lane's unsigned goldens), the same 525 rows listed.
 - namingDecontamination and namesOffered: as RED ON THE BASE.
 
@@ -59,7 +60,12 @@ culture list; the rest walk it without a count and are run by name at each step.
 - THE WEST (step 1): `f745e1b986` the key `west_african`, its label, profile's lines and tables, the chosen list (ruling a;
   `tests/generators/culturesChosenOnly.test.js`, 3 of 5 red on the base); `3da32b5c4e` the Hausa and the Yoruba from `wire/`
   (`tests/generators/people/culturesAfrican.test.js`, red on the base: its module absent); the maker in
-  `src/generators/people/africanName.js` (nameMaker.js stays under its 800 lines); re-aims `50b117bb7f` to `c1ebaaffa0`.
+  `src/generators/people/africanName.js` (nameMaker.js stays under its 800 lines); re-aims `50b117bb7f` to `c1ebaaffa0`;
+  the row type's two fields `301c988a9b` (pushed).
+- THE EAST (step 2): `33ad6cf493` the key `east_african`, its label, profile's lines, tables, the highland's two houses (Katama the
+  royal seat, Gebeya the market square), the faith's shrine cells; `04d36ed35e` the highland people from `wire/` (49 and 6 men, 15
+  and 2 women; one class a name, ruling 4; Negus at a city, Negusa Nagast at a metropolis, a man's alone; Azmach the
+  commander; the town Adi-, Amba-, May-, Enda- with "gebeya"); re-aims 1d665a1258, 322b6a8fd7, 6360e1e9b4, 6ba2b469b4, be167878bc, c4beb7a097.
 
 ## NOT FOUND
 
@@ -86,6 +92,10 @@ culture list; the rest walk it without a count and are run by name at each step.
 - The faith's houses print "Shrine", "Shrines", "Access to a shrine" (the chair's ruling (b)); the research's second
   sitting had "Temple". Their two lines twinned with "shrine".
 - The faction goods' magic row: "Rare herbs and roots" (the plain entry; the table otherwise falls to the Latin row).
+- The East's ruler's title only at a city (Negus) and a metropolis (Negusa Nagast), as the rows size them; below, the plain
+  word. A woman sovereign bears no title (the rows: "Negest" not shown, the plain word).
+- The East's two parts: no comma ("Abebe son of Kebede"), as OWNER-CULTURES.md writes it.
+- The East's office table holds the plain entry, like the West's: its titles stand in the name, one rule for both cultures.
 
 ## SIGNED BY THE SEAT (re-aims; a file a commit)
 
@@ -97,12 +107,15 @@ culture list; the rest walk it without a count and are run by name at each step.
   data and domain lists still against the drawn eleven.
 - `tests/domain/settlementQuickGuide.test.js`: 11 -> 12 (twice); the article list + "a West-African-inspired"; the scope
   digest 05b9e6d78861 -> 88e0e1bf1cd4 (the West's scope added).
+- THE EAST, the same six files again, a commit each: 12 -> 13; the Druid Circle row + `east_african`; the article list +
+  "an East-African-inspired"; the scope digest 88e0e1bf1cd4 -> abdc5f6d8e0a.
 
 ## RESUME PLAN
 
 1. Read the seating page (record branch, `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-CULTURES-WIRE-1.txt`) and this file.
-2. Step 1, the West: DONE at the tip (see BUILT). Pattern for the East: `nameFormPoolsAfrican.js` (pools),
+2. Steps 1 and 2, the West and the East: DONE (see BUILT). Pattern for the East: `nameFormPoolsAfrican.js` (pools),
    `nameFormRows.js` (a row; one people, so no blocks), `nameForms.js` (declarations: compoundGiven for two-word names),
    `namingData.js` (`blend: false`), `cultureProfiles.js` (+ CHOSEN_ONLY_CULTURES), `domain/worldFactOptions.js`.
-3. Step 2, the East (highland): titles Negus (city), Negusa Nagast (metropolis), Azmach; houses Katama, Gebeya; ruling 4.
-4. Step 3, the samples. Tests: run by name; namesOffered is red on the base (timeouts).
+3. Step 3, the samples: one town a people (Hausa, Yoruba, highland) from a fixed seed with its culture chosen; STATE text
+   (name, ruler, twelve persons, the culture's lines) and a 390-wide picture of the town's page top and its people.
+4. Tests: run by name. Tests: run by name; namesOffered is red on the base (timeouts).
