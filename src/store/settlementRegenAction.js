@@ -27,7 +27,7 @@
  */
 
 import { makeActionResult } from './actionResult.js';
-import { refusalOf } from '../lib/refusalReasons.js';
+import { refusalOf, REFUSAL_REASONS } from '../lib/refusalReasons.js';
 import { sectionRerollRefusalOf, SECTION_REROLL_REFUSAL_REASONS, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
@@ -50,6 +50,7 @@ import {
  *   activeSaveId?: string | number | null,
  *   editedAt?: string,
  *   lastRegenerationDelta?: unknown,
+ *   lastRefusal?: unknown,
  *   setActivePricingMoment: (content: unknown) => void,
  *   updateSavedSettlement?: (id: string | number, partial: Record<string, unknown>) => void,
  * }} RegenState
@@ -131,10 +132,7 @@ async function remoteRegenPartsSaid(set, get, section, settlement, cfg, locks, r
     // record is unkeyed, so every surface says it, and it must not outlive the reroll that
     // cured it. Only this lane's own kind of record is cleared (an unkeyed engine reason); a
     // refusal another lane raised, or one keyed to a surface, is left exactly as it was.
-    set((s) => {
-      const said = s.lastRefusal;
-      if (said && !said.at && ENGINE_REASONS.has(said.reason)) s.lastRefusal = null;
-    });
+    clearSaidReroll(set);
     return { parts };
   } catch (error) {
     // A SESSION ANOTHER DEVICE HAS CLAIMED is the store's eviction to say (ENGINE-CURE 5, B1):
@@ -157,6 +155,14 @@ async function remoteRegenPartsSaid(set, get, section, settlement, cfg, locks, r
       }),
     };
   }
+}
+
+/** A re-roll that landed takes back the failure this lane said (FU-2, above). @param {(fn: (s: any) => void) => void} set */
+function clearSaidReroll(set) {
+  set((s) => {
+    const said = s.lastRefusal;
+    if (said && !said.at && ENGINE_REASONS.has(said.reason)) s.lastRefusal = null;
+  });
 }
 
 /** The active save's row in the library, or null. @param {() => any} get */
@@ -255,7 +261,13 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     const result = eng ? eng.regenNPCsPipeline(settlement, cfg, { locks }) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { _preservation, ...parts } = result;
     preservation = _preservation;
-    await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation));
+    const landed = await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation));
+    // H1 (LIFT 3): the share's hides could not be written first, so nothing landed: this lane's own failure line, nothing written
+    if (landed && typeof landed === 'object') {
+      set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.REROLL_FAILED); });
+      return makeActionResult('regenSection', { ok: false, before: { reason: REFUSAL_REASONS.REROLL_FAILED, section, code: 'hides_not_written' } });
+    }
+    clearSaidReroll(set);
   } else if (section === 'history') {
     // This branch still assigns the whole history object, but the pipeline now
     // carries the parts a reroll has no business discarding, so the assignment

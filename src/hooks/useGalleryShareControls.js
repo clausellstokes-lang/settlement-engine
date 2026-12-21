@@ -7,12 +7,16 @@
  * "Stop sharing" ends a share and clears no other choice (migration 222, G8 and G9).
  */
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { updateGalleryMetadata } from '../lib/gallery.js';
 import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
+import { SHARING } from '../copy/sharing.js';
 import {
-  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, clampHeldSnapshot, VEIL_MODES,
+  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
+import { curateModelWithRumors, liftedRumorIdsOf, keepRowHides } from '../domain/display/rumorLift.js';
+import { saves, readRowOverrides } from '../lib/saves.js';
+import { updateSharedPage } from '../lib/sharedPage.js';
 
 export default function useGalleryShareControls({
   saveId, settlement, shareDm, savedShareDm = false, memberOverrides, setMemberOverrides, importable, setImportable,
@@ -28,9 +32,20 @@ export default function useGalleryShareControls({
   const visitorCopy = useMemo(() => (
     watching && settlement ? galleryPayloadFor(settlement, { shareDm, memberOverrides }) : null
   ), [watching, settlement, shareDm, memberOverrides]);
+  // THE LIFT (N-145): the liftable rumours of the maker's own record, told, read while "Hidden from readers" is drawn; the
+  // rumours' words are reached by a dynamic import alone, so the dialog's chunk does not carry them
+  const [rumorRows, setRumorRows] = useState(/** @type {Array<{ id: string, telling: string, heard: string }>} */ ([]));
+  useEffect(() => {
+    let live = true;
+    if (!watching || !settlement) return undefined;
+    import('../domain/rumors/rumorWords.js').then(({ townRumorWordsOf, rumorLiftable }) => {
+      if (live) setRumorRows(townRumorWordsOf(settlement).filter((w) => rumorLiftable(settlement, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
+    }).catch(() => { if (live) setRumorRows([]); });
+    return () => { live = false; };
+  }, [watching, settlement]);
   const veilModel = useMemo(() => (
-    visitorCopy && veil.marked ? curateModelFor(visitorCopy, veil.deltas) : null
-  ), [visitorCopy, veil]);
+    visitorCopy && veil.marked ? curateModelWithRumors(visitorCopy, veil.deltas, rumorRows) : null
+  ), [visitorCopy, veil, rumorRows]);
   /**
    * The mode record a write carries: the mode, now, and (snapshot) the frozen copy.
    * 6e (the ledger-leak cure): the copy is frozen by the switch the ROW HOLDS, `savedShareDm`,
@@ -47,9 +62,10 @@ export default function useGalleryShareControls({
     };
   }
 
-  /** Persist a share change at once (curate Done, mode, refresh): overrides and import. */
+  /** Persist a share change at once (curate Done, mode, refresh): overrides and import. True once written. */
   async function persistShare(nextOverrides, nextImportable) {
     setBusy(true); setError(null);
+    let written = false;
     try {
       await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides, importable: nextImportable });
       setMemberOverrides(nextOverrides);
@@ -58,35 +74,80 @@ export default function useGalleryShareControls({
         updateSavedSettlement?.(saveId, { gallery_member_overrides: nextOverrides, gallery_importable: nextImportable });
       } catch { /* non-fatal */ }
       onSaved?.();
+      written = true;
     } catch (e) {
       setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }
+    return written;
   }
 
-  function handleMode(nextMode) {
+  /** L1f (READER 3): the row read as it stands just before a write, the hides it holds that this write did not open kept;
+   *  a refused read writes nothing (null, its line drawn). @param {any} next @returns {Promise<any>} */
+  async function withRowHides(next) {
+    if (!saveId) return next;
+    try {
+      const row = await readRowOverrides(saveId);
+      return row === undefined ? next : keepRowHides(row, memberOverrides, next);
+    } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return null; }
+  }
+
+  async function handleMode(nextMode) {
     if (nextMode === mode) return;
     setMode(nextMode);
     if (!isPublic) return; // before export the toggle only chooses
-    persistShare(writeShareVeil(memberOverrides, veil.deltas, modeRecord(nextMode)), nextMode === 'live' ? false : importable);
+    const next = await withRowHides(writeShareVeil(memberOverrides, veil.deltas, modeRecord(nextMode)));
+    if (next) persistShare(next, nextMode === 'live' ? false : importable);
   }
 
-  function handleRefreshSnapshot() {
-    persistShare(writeShareVeil(memberOverrides, veil.deltas, modeRecord(VEIL_MODES[0])), importable);
+  async function handleRefreshSnapshot() {
+    const next = await withRowHides(writeShareVeil(memberOverrides, veil.deltas, modeRecord(VEIL_MODES[0])));
+    if (next) persistShare(next, importable);
   }
 
-  function handleCurateDone(nextDeltas) {
+  async function handleCurateDone(nextDeltas) {
     setCurating(false);
+    // THE CLOSING EYE (N-145): a lifted rumour taken back would stay on the readers' page until the next save and press, so
+    // once the overrides are written the town is saved (its stamp composed again from them) and the page pressed, in order
+    const now = liftedRumorIdsOf(writeShareVeil({}, nextDeltas));
+    const closing = [...liftedRumorIdsOf(writeShareVeil({}, veil.deltas))].some((id) => !now.has(id));
     // LL-6: the held copy rides forward clamped to the switch (never re-taken from the town).
     // 6m (6e's sibling): Done writes only the share's overrides, never the switch, so it clamps by
     // the switch the ROW HOLDS (`savedShareDm`), never by an unsaved tick of the form: a tick not
     // saved neither keeps a DM-wide copy under a row that is off nor clamps a DM share's copy.
-    persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm)), importable);
+    const pageNext = /** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm));
+    // L1e: the row read as it stands; the hides this page did not open are kept. A refused read writes nothing.
+    let nextOverrides = pageNext;
+    if (saveId) {
+      try {
+        const row = await readRowOverrides(saveId);
+        if (row !== undefined) nextOverrides = /** @type {any} */ (keepRowHides(row, memberOverrides, pageNext));
+      } catch (e) { setError(shareErrorWords(e, W.saveFailed)); return; }
+    }
+    // L1c: a take-back saves FIRST, its stamp composed from the next overrides; refused, nothing is written
+    if (closing && saveId && settlement) {
+      setBusy(true);
+      try { await saves.update(saveId, { settlement, memberOverrides: nextOverrides }); } catch (e) {
+        setError(shareErrorWords(e, W.saveFailed)); setBusy(false); return;
+      }
+      setBusy(false);
+    }
+    const written = await persistShare(nextOverrides, importable);
+    if (!written || !closing || !saveId || !settlement) return;
+    setBusy(true);
+    try {
+      await updateSharedPage(saveId);
+    } catch {
+      // L1d (READER 3): the save and the row both landed; a refused press says the press's own line (the dialog draws no status)
+      setError(SHARING.updateFailed);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel,
+    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   };
 }

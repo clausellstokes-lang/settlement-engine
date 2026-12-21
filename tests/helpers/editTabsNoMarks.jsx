@@ -62,9 +62,11 @@ const lookWordsOf = (s) => (s?.npcs || []).flatMap((n) => [
 
 /**
  * @param {{ name: string, files: string[], recordKeys: string[], tier: string, seed: string, stress?: string, control: RegExp,
- *   draw: (settlement: any, props: Record<string, unknown>) => React.ReactElement }} spec
+ *   draw: (settlement: any, props: Record<string, unknown>) => React.ReactElement, kitImport?: string|null }} spec
+ *   `kitImport`: the one line of the kit a tab's files may hold (the Rumours tab alone, by the chair's named change under the
+ *   owner's words of 2026-12-21, "So remove the rumors and news section from share"); none given, no line of the kit at all.
  */
-export function noMarksCases({ name, files, recordKeys, tier, seed, stress = null, control, draw }) {
+export function noMarksCases({ name, files, recordKeys, tier, seed, stress = null, control, draw, kitImport = null }) {
   let town;
   beforeAll(async () => { await loadGenerationLawPayloads(); town = await forgedTown(tier, seed, stress); }, 180_000);
   afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -87,7 +89,9 @@ export function noMarksCases({ name, files, recordKeys, tier, seed, stress = nul
       }
     });
     it('the tab\'s files import nothing of the kit', () => {
-      for (const f of files) expect(readFileSync(f, 'utf8')).not.toMatch(/editKit\//);
+      // RE-AIMED (the chair's named change, LIFT 2's S): was no line naming the kit; now exactly the lines `kitImport` names (none
+      // for every tab but the Rumours tab, so the same as before for them)
+      for (const f of files) expect(readFileSync(f, 'utf8').split('\n').filter((l) => /editKit\//.test(l))).toEqual(kitImport ? [kitImport] : []);
     });
   });
 

@@ -19,7 +19,7 @@
 
 import { useMemo, useState } from 'react';
 import Button from '../primitives/Button.jsx';
-import { curateModelFor, toggleVeilDelta } from '../../domain/display/galleryVeil.js';
+import { curateModelWithRumors, toggleShareEye } from '../../domain/display/rumorLift.js';
 import { BORDER2, CARD, CARD_ALT, INK, BODY, MUTED, RED, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -52,8 +52,8 @@ export function CurateEye({ hidden, label, onToggle }) {
   );
 }
 
-/** One fact row: words on the left, the eye in the slot on the right. */
-function Row({ eye, title, text, preview, onToggle, mobile }) {
+/** One fact row: words on the left, the eye in the slot on the right. THE LIFT (N-145): the Sharing page draws its rumour rows with it. */
+export function Row({ eye, title, text, preview, onToggle, mobile }) {
   if (preview && eye.hidden) return null;
   const note = stateWords(eye.hidden, eye.defaultHidden);
   return (
@@ -100,7 +100,7 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
     <section aria-label={sectionPrinted(section.label)} style={{ display: 'grid', gap: SP.xs, paddingTop: SP.sm, borderTop: `1px solid ${BORDER2}` }}>
       <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile), fontWeight: 900 }}>{sectionPrinted(section.label)}</h4>
       {section.groupings.map(g => (
-        <Row key={g.address} eye={g} title={g.label} text="" preview={preview} onToggle={onToggle} mobile={mobile} />
+        <Row key={g.address} eye={g} title={g.label} text={g.text || ''} preview={preview} onToggle={onToggle} mobile={mobile} />
       ))}
       {section.switches.map(sw => (
         <Row key={sw.address} eye={sw} title={`${sw.label}, for everyone`} text="" preview={preview} onToggle={onToggle} mobile={mobile} />
@@ -123,14 +123,15 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
  *   deltas: ReadonlyArray<{ address: string, hidden: boolean }>,
  *   onDone: (deltas: Array<{ address: string, hidden: boolean }>) => void,
  *   onCancel: () => void,
- * }} props
+ *   rumors?: ReadonlyArray<{ id: string, telling: string, heard?: string }>,
+ * }} props `rumors`: THE LIFT (N-145), the liftable rumours of the maker's record, one row each in the Rumours section
  */
-export default function CurateMode({ payload, deltas, onDone, onCancel }) {
+export default function CurateMode({ payload, deltas, onDone, onCancel, rumors = [] }) {
   const mobile = useIsMobile();
   const [draft, setDraft] = useState(() => [...(deltas || [])]);
   const [preview, setPreview] = useState(false);
-  const model = useMemo(() => curateModelFor(payload, draft), [payload, draft]);
-  const toggle = (address) => setDraft(d => toggleVeilDelta(d, address, model.defaults));
+  const model = useMemo(() => curateModelWithRumors(payload, draft, rumors), [payload, draft, rumors]);
+  const toggle = (address) => setDraft(d => toggleShareEye(d, address, model.defaults));
 
   return (
     <div role="region" aria-label="Choose what’s hidden" style={{
