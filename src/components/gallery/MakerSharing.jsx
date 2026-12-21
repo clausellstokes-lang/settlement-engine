@@ -338,24 +338,24 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const lifted = liftedRumorIdsOf(overrides);
   /** An eye's press writes the share's overrides as the curate screen's Done does; a lifted rumour taken back is then saved
    *  (its stamp composed again) whether or not the town is shared, and the shared page pressed where it is. */
+  /** The press after a take-back; refused, the page says the shared page does not show the latest changes (its own words)
+   *  and the press's own failure line, and the press stays the bookmark's Update. @returns {Promise<boolean>} pressed */
+  const pressOrSayStale = async () => {
+    try { await updateSharedPage(saveId); return true; } catch {
+      if (live.current) { setAnswer(false); setFromBefore(false); setError(W.updateFailed); }
+      return false;
+    }
+  };
   const pickLift = async (/** @type {string} */ address) => {
     if (lifting) return;
     const { overrides: nextOverrides, closing } = overridesAfterLift(save, address);
     setLifting(true); setError(null);
     try {
+      // L1c: a take-back SAVES FIRST, its stamp composed from the next overrides; the row is written only after; then the press
+      if (closing && settlement) await savesService.update(saveId, { settlement, memberOverrides: nextOverrides });
       const patch = await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides });
       try { updateSavedSettlement?.(saveId, { gallery_member_overrides: patch.gallery_member_overrides }); } catch { /* non-fatal */ }
-      if (closing && settlement) {
-        try {
-          await savesService.update(saveId, { settlement });
-        } catch (e) {
-          // L1b: a save refused leaves the stamp as it was, so the lift is written back and the eye tells the truth
-          const back = await updateGalleryMetadata(saveId, { memberOverrides: overrides });
-          try { updateSavedSettlement?.(saveId, { gallery_member_overrides: back.gallery_member_overrides }); } catch { /* non-fatal */ }
-          throw e;
-        }
-        if (way !== 'none') await updateSharedPage(saveId);
-      }
+      if (closing && settlement && way !== 'none' && !(await pressOrSayStale())) return;
       await refresh();
     } catch (e) {
       setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));

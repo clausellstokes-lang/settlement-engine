@@ -286,7 +286,8 @@ async function publicProseForRow(entry) {
   if (!isRecord(settlement) && !isRecord(aiSettlement)) return null;
   try {
     const { composePublicProse } = await loadPublicProseCompose();
-    const memberOverrides = await rowHidesOf(entry?.id);
+    // L1c: overrides handed to the save (the next ones, before the row is written) are read in place of the row's
+    const memberOverrides = entry && Object.hasOwn(entry, 'memberOverrides') ? entry.memberOverrides : await rowHidesOf(entry?.id);
     return {
       data: isRecord(settlement) ? composePublicProse(settlement, { memberOverrides }) : null,
       ai: isRecord(aiSettlement) ? composePublicProse(aiSettlement, { memberOverrides }) : null,

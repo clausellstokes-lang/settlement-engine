@@ -13,7 +13,7 @@ import { cleanup, render, fireEvent, screen, waitFor, within } from '@testing-li
 
 /** @type {any[]} */ const sent = [];
 /** The overrides the row holds, as the last write left them (the save reads them back before it stamps). */
-const held = vi.hoisted(() => ({ overrides: /** @type {any} */ (null), failSave: false }));
+const held = vi.hoisted(() => ({ overrides: /** @type {any} */ (null), failSave: false, failOverrides: false, failPress: false }));
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (/** @type {string} */ table) => {
     /** @type {any} */ const b = { table };
@@ -21,12 +21,18 @@ vi.mock('../../src/lib/supabase.js', () => {
     b.maybeSingle = () => Promise.resolve({ data: null, error: null });
     b.update = (/** @type {any} */ patch) => {
       sent.push({ write: table, keys: Object.keys(patch).sort(), patch });
-      if (patch.gallery_member_overrides) held.overrides = patch.gallery_member_overrides;
-      b.saving = !!patch.data;
+      b.patch = patch;
       return b;
     };
-    b.then = (/** @type {any} */ resolve) => resolve(held.failSave && b.saving ? { data: null, error: { message: 'refused' } }
-      : { data: [{ id: 'zq-row', gallery_member_overrides: held.overrides }], error: null, count: 0 });
+    b.then = (/** @type {any} */ resolve) => {
+      const p = b.patch;
+      if (p && ((held.failSave && p.data) || (held.failOverrides && p.gallery_member_overrides && !p.data))) {
+        sent.push({ refused: p.data ? 'save' : 'overrides' });
+        return resolve({ data: null, error: { message: 'refused' } });
+      }
+      if (p?.gallery_member_overrides) held.overrides = p.gallery_member_overrides;
+      return resolve({ data: [{ id: 'zq-row', gallery_member_overrides: held.overrides }], error: null, count: 0 });
+    };
     return b;
   };
   return {
@@ -35,7 +41,8 @@ vi.mock('../../src/lib/supabase.js', () => {
       from: (/** @type {string} */ t) => builder(t),
       rpc: (/** @type {string} */ name) => {
         if (name === 'shared_page_status') return Promise.resolve({ data: null, error: null });
-        sent.push({ rpc: name }); return Promise.resolve({ data: '2026-12-21T00:00:00Z', error: null });
+        sent.push({ rpc: name });
+        return Promise.resolve(held.failPress && name === 'update_shared_page' ? { data: null, error: { message: 'refused' } } : { data: '2026-12-21T00:00:00Z', error: null });
       },
       auth: {
         getUser: () => Promise.resolve({ data: { user: { id: 'zq-maker' } } }),
@@ -46,6 +53,14 @@ vi.mock('../../src/lib/supabase.js', () => {
 });
 
 const { default: MakerSharing } = await import('../../src/components/gallery/MakerSharing.jsx');
+const { useStore } = await import('../../src/store/index.js');
+const { SHARING } = await import('../../src/copy/sharing.js');
+/** The page as the app mounts it: its row read from the store, so the eye draws what was written. @param {any} row @param {any} settlement */
+function mountRow(row, settlement) {
+  useStore.setState({ savedSettlements: [row] });
+  const Host = () => <MakerSharing saveId="zq-row" save={useStore((st) => st.savedSettlements.find((x) => x.id === 'zq-row'))} settlement={settlement} auth={ME} />;
+  return render(<Host />);
+}
 const { townRumorWordsOf, rumorLiftable } = await import('../../src/domain/rumors/rumorWords.js');
 const { writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
 
@@ -59,7 +74,7 @@ beforeAll(async () => {
   town = JSON.parse(JSON.stringify(pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-5', customContent: {} })));
   rows = townRumorWordsOf(town).filter((w) => rumorLiftable(town, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard }));
 }, 120_000);
-beforeEach(() => { sent.length = 0; held.overrides = null; held.failSave = false; });
+beforeEach(() => { sent.length = 0; held.overrides = null; held.failSave = false; held.failOverrides = false; held.failPress = false; });
 afterEach(cleanup);
 
 /** @param {any} overrides */
@@ -86,16 +101,18 @@ describe('the lift on the Sharing page', () => {
     expect(memberOverridesSent()[0].patch.gallery_member_overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     expect(sent.some((x) => x.rpc === 'update_shared_page' || (x.write && x.keys.includes('data')))).toBe(false);
   });
-  test('an eye takes a lifted rumour back: the overrides, then the save, then the press', async () => {
+  // RE-AIMED (L1c, the chair's order of 2026-12-21: a take-back saves first): was the overrides, then the save, then the press
+  test('an eye takes a lifted rumour back: the save, then the overrides, then the press', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={town} auth={ME} />);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     await waitFor(() => expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(true), { timeout: 60_000 });
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
-    expect(order).toEqual(['overrides', 'save', 'update_shared_page']);
+    expect(order).toEqual(['save', 'overrides', 'update_shared_page']);
     expect(memberOverridesSent()[0].patch.gallery_member_overrides.$veil.deltas).toEqual([]);
   }, 90_000);
-  test('taken back while the share is off: the overrides, then the save, whose stamp no longer carries it; nothing pressed', async () => {
+  // RE-AIMED (L1c): was the overrides, then the save
+  test('taken back while the share is off: the save, whose stamp no longer carries it, then the overrides; nothing pressed', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     const off = { ...row(lifted), is_public: false, public_slug: null, visibility: 'public', unlisted_slug: null };
@@ -103,21 +120,45 @@ describe('the lift on the Sharing page', () => {
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
     await waitFor(() => expect(sent.some((x) => x.write === 'settlements' && x.keys.includes('data'))).toBe(true), { timeout: 60_000 });
     const order = sent.filter((x) => x.rpc === 'update_shared_page' || x.write === 'settlements').map((x) => x.rpc || (x.keys.includes('data') ? 'save' : 'overrides'));
-    expect(order).toEqual(['overrides', 'save']);
+    expect(order).toEqual(['save', 'overrides']);
     const stamp = sent.find((x) => x.write === 'settlements' && x.keys.includes('data')).patch.data.publicProse;
     expect(JSON.stringify(stamp?.blocks?.['town:rumors'] ?? null).includes(rows[0].telling)).toBe(false);
   }, 90_000);
-  test('taken back, and the save that follows refused: the lift is written back to the row, the error line shows, nothing pressed', async () => {
+  // RE-AIMED (L1c): was the lift written back after the overrides; now the save comes first and a refusal writes nothing
+  test('L1c, the save refused: nothing is written, the eye reads shown on the page, the error line shows, nothing pressed', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     held.failSave = true;
-    render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={town} auth={ME} />);
+    mountRow(row(lifted), town);
     fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
-    await waitFor(() => expect(memberOverridesSent().length).toBe(2), { timeout: 60_000 });
-    expect(memberOverridesSent()[1].patch.gallery_member_overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
-    expect(held.overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
-    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
+    expect(memberOverridesSent()).toEqual([]);
+    expect(held.overrides).toBe(lifted);
+    expect(screen.getByRole('button', { name: `Hide ${rows[0].telling}` }), 'the eye reads shown').toBeTruthy();
     expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
+  }, 90_000);
+  test('L1c, the overrides write refused after a good save: the stamp is clean, the eye reads shown, the error line shows, nothing pressed', async () => {
+    const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    held.overrides = lifted;
+    held.failOverrides = true;
+    mountRow(row(lifted), town);
+    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
+    const saved = sent.find((x) => x.write === 'settlements' && x.keys.includes('data'));
+    expect(JSON.stringify(saved.patch.data.publicProse?.blocks?.['town:rumors'] ?? null).includes(rows[0].telling), 'the stamp is clean').toBe(false);
+    expect(held.overrides).toBe(lifted);
+    expect(screen.getByRole('button', { name: `Hide ${rows[0].telling}` }), 'the eye reads shown').toBeTruthy();
+    expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
+  }, 90_000);
+  test('L1c, the press refused: the eye reads hidden, the page says the shared page does not show the latest changes', async () => {
+    const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    held.overrides = lifted;
+    held.failPress = true;
+    mountRow(row(lifted), town);
+    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    expect(await screen.findByText(SHARING.changes, {}, { timeout: 60_000 })).toBeTruthy();
+    expect(screen.getByRole('button', { name: `Show ${rows[0].telling}` }), 'the eye reads hidden').toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toBe(SHARING.updateFailed);
   }, 90_000);
   test('"Hide all secrets" On whose save is refused: the rumours it took back are written back, the error line shows, nothing pressed', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);

@@ -27,10 +27,11 @@ const hookWith = (deltas) => renderHook(() => useGalleryShareControls({
 beforeEach(() => { H.calls = []; });
 
 describe('the closing eye', () => {
-  it('Done that takes a lifted rumour back writes the overrides, then saves the town, then presses', async () => {
+  // RE-AIMED (L1c, the chair's order of 2026-12-21: a take-back saves first): was the overrides, then the save, then the press
+  it('Done that takes a lifted rumour back saves the town, then writes the overrides, then presses', async () => {
     const { result } = hookWith([{ address: A, hidden: false }, { address: B, hidden: false }]);
     await act(async () => { await result.current.handleCurateDone([{ address: B, hidden: false }]); });
-    expect(H.calls).toEqual(['overrides', 'save:row-1', 'press:row-1']);
+    expect(H.calls).toEqual(['save:row-1', 'overrides', 'press:row-1']);
   });
   it('Done that lifts, or leaves every lifted rumour lifted, saves and presses nothing', async () => {
     const { result } = hookWith([{ address: A, hidden: false }]);

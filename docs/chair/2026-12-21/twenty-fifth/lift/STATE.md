@@ -83,12 +83,24 @@ and a second reader.
   refused writes the rumours back (rumorLift.js :: withLiftOf) so the switch draws Off and the error line stands. THE ARM
   GREEN 4 of 4; the write-back case in tests/ui/makerSharingRumorLift.test.jsx red at its base, green after; every file
   naming the kit or the Sharing page green (34), the guarded Sharing cases among them. No word changed. HELD.
-- (next) R's PICTURES at a desk's width, by the lane's dev server, the Sharing form alone on a born town with one rumour
+- 0fad4060 R's PICTURES at a desk's width, by the lane's dev server, the Sharing form alone on a born town with one rumour
   shown (STALE: not the combined site; the third is the row as a successful On leaves it, drawn, not pressed live):
   pictures/sharing-hideall-old-desk-1280.png (switch On), sharing-hideall-new-desk-1280.png (switch Off),
   sharing-hideall-new-after-on-desk-1280.png (the rumour hidden, switch On).
 - R (5) MEASURED, nothing built: on a private link the switch reads On and cannot be pressed, AND A SHOWN RUMOUR IS SERVED
   there (the first arm reads the site on the private link's road). Told to the chair before any cure.
+- (next) L1c (guarantee: whatever write is refused, the eye never reads hidden while players are served the rumour): a
+  take-back SAVES FIRST, its stamp composed from the next overrides handed to the save (src/lib/saves.js reads them in
+  place of the row's); the row is written only after; then the press; a press refused sets the page's own status "Your
+  shared page does not show your latest changes." and the press's own failure line (no new words). L1b's write-back is
+  gone (dead). The Sharing page and the dialog's closing eye alike. Cases, red at the base (6 of 9), green after: the
+  save refused, the overrides write refused after a good save, the press refused, each reading the eye on the page.
+  Re-aimed in this commit (order pins, the chair's order): makerSharingRumorLift two order cases and L1b's case;
+  tests/hooks/galleryShareClosingEye.test.jsx (save, overrides, press; was overrides, save, press).
+- STOP (R in L1c's order): tests/security/hideAllTakesRumours.pglite.test.jsx pins the switch's update before the save;
+  moving the save first reds that existing case, so R keeps its pushed order until the chair rules. Told to the chair.
+- STOP (R (5), the private link): the link's copy is made by the server's press and served by its reader, both last
+  defined in 225 here and on HIDING 2's lane (226 and 227 do not touch them). Nothing built. Told to the chair.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)

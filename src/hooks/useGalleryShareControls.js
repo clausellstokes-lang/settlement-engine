@@ -103,11 +103,19 @@ export default function useGalleryShareControls({
     // 6m (6e's sibling): Done writes only the share's overrides, never the switch, so it clamps by
     // the switch the ROW HOLDS (`savedShareDm`), never by an unsaved tick of the form: a tick not
     // saved neither keeps a DM-wide copy under a row that is off nor clamps a DM share's copy.
-    const written = await persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm)), importable);
+    const nextOverrides = /** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm));
+    // L1c: a take-back saves FIRST, its stamp composed from the next overrides; refused, nothing is written
+    if (closing && saveId && settlement) {
+      setBusy(true);
+      try { await saves.update(saveId, { settlement, memberOverrides: nextOverrides }); } catch (e) {
+        setError(shareErrorWords(e, W.saveFailed)); setBusy(false); return;
+      }
+      setBusy(false);
+    }
+    const written = await persistShare(nextOverrides, importable);
     if (!written || !closing || !saveId || !settlement) return;
     setBusy(true);
     try {
-      await saves.update(saveId, { settlement });
       await updateSharedPage(saveId);
     } catch (e) {
       setError(shareErrorWords(e, W.saveFailed));
