@@ -32,7 +32,10 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
   drawn at a phone: the Sharing form is read there). A dev server draws a "flags" button bottom left: not the product's.
   Tool: `pictures.mjs` (this folder).
 
-- (b) THE ONE PASS: `ONE-PASS.md` (6 rows: P1 and P2 to build, P3 and P4 HELD, P5 not built, P6 for the chair); the
+- (c) P1 `ff6c7d717` (the band's word at 14 px; red first `tests/components/onePassBandWord.test.jsx`); P3 HELD, alone,
+  `389fe18c6` (the share box's undefined read out; red first `tests/components/onePassShareWordsRead.test.js`).
+- (b) THE ONE PASS: `ONE-PASS.md` (6 rows: P1 built, P2 for the chair, P3 HELD built, P4 HELD nothing to build, P5 not
+  built, P6 for the chair); the
   census tools copied to `census/` (dev servers by `--url-e2e`, `--url-configured`; `fixes.mjs` reads census 3's table
   and the AB-8 lanes); its `FIXES.md` and `OWNER-SHEET.md`. The take's data (17 MB) is not pushed.
 
@@ -62,5 +65,5 @@ message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record
 
 1. Read SEAT-LOOK-1.txt and COMMON-TWENTY-FIFTH.md on the record branch, then this file.
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
-3. (a) and (b) are done and sent. (c): build ONE-PASS's rows P1, P2 (a commit each), P3 (a HELD commit alone).
+3. (a), (b) and (c) are done; P2 and P6 wait on the chair (ONE-PASS.md). On a ruling: build it, a commit alone.
 4. Go on with the first unit of THE LIST not under BUILT.
