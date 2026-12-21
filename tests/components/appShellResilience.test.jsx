@@ -22,7 +22,7 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 // vi.mock factories are hoisted above all top-level `const`s, so every value a
@@ -252,26 +252,26 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
   });
 });
 
-describe('(3) onboarding nudge dismiss prevents default on Space', () => {
-  test('Space keydown dismisses and calls preventDefault (no page scroll)', () => {
-    const clearOnboardingNudge = vi.fn();
-    H.storeState = makeState({ onboardingNudge: 'Saved as Westhollow', clearOnboardingNudge });
+// RE-AIMED (POP-UPS 6, unit (7), S1): the shell drew the nudge as a fixed, pressable slip (Space and Enter dismissed it and
+// prevented the page's scroll). The save's slip is said under its control (tests/components/saveToLibrarySlip.test.jsx);
+// the shell draws no slip, so no key press on one can scroll the page, and it still clears the sentence after eight seconds.
+describe('(3) the shell draws no slip for the nudge, and still clears it', () => {
+  test('a sentence in the nudge channel is drawn by no layer of the shell; the shell clears it after eight seconds', () => {
+    vi.useFakeTimers();
+    try {
+      const clearOnboardingNudge = vi.fn();
+      H.storeState = makeState({ onboardingNudge: 'Saved as Westhollow', clearOnboardingNudge });
 
-    render(<App />);
+      const { container } = render(<App />);
 
-    const toast = screen.getByText('Saved as Westhollow').closest('[role="button"]');
-    expect(toast).toBeTruthy();
-
-    // fireEvent.keyDown returns false when a handler called preventDefault.
-    const notPrevented = fireEvent.keyDown(toast, { key: ' ', code: 'Space' });
-    expect(clearOnboardingNudge).toHaveBeenCalledTimes(1);
-    expect(notPrevented).toBe(false); // preventDefault was called
-
-    // Enter also dismisses + prevents default.
-    clearOnboardingNudge.mockClear();
-    const enterNotPrevented = fireEvent.keyDown(toast, { key: 'Enter', code: 'Enter' });
-    expect(clearOnboardingNudge).toHaveBeenCalledTimes(1);
-    expect(enterNotPrevented).toBe(false);
+      expect(container.querySelector('main#main-content')).not.toBeNull(); // presence control: the shell is drawn
+      expect(screen.queryByText('Saved as Westhollow')).toBeNull();
+      expect(clearOnboardingNudge).not.toHaveBeenCalled();
+      act(() => { vi.advanceTimersByTime(8000); });
+      expect(clearOnboardingNudge).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

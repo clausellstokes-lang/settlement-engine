@@ -8,33 +8,49 @@ Seat now: POP-UPS 6 (its section is the first below). Before it: POP-UPS 5, a bu
 
 - SEATED at `3fd7c2de` (checked); the lane fast-forwarded to the combined copy's tip `9dfdb81e` before any commit.
 - BUILT, by sha (this list grows at each push):
-  - UNIT (7), S2 AND S3 (this commit): the sync notice and the stale-deploy notice are lines in the page's flow.
+  - `8ef95228` UNIT (7), S2 AND S3: the sync notice and the stale-deploy notice are lines in the page's flow.
     NEW `src/components/SiteNotices.jsx`: `App.jsx` mounts it as main's first child, outside the route's boundary; it draws
     the notices in one node. On a page on the wash the node takes the sheet's column and head room and the paper is main's
     (`styles/siteWash.css`, the last section). A page may name a place at the head of its own sheet (`NoticeHead`): a
     settlement's page under its dark bar (`OutputContainer.jsx`), the landing inside its hero (`HomeLanding.jsx`, the
     light ink). The node is moved, never made again: a dismissed notice stays dismissed. `main.jsx` mounts no notice.
     The stale notice's strip, torn edge and sheet (`styles/staleDeployNotice.css`) are gone. No word changed.
-  - SEEN in the browser at 1440 and 390 (the sync notice raised by hand): terms, the Library, a made town, the landing.
+  - `009d4250` UNIT (7), S4, HELD LINE ALONE: the signed-out notice is a line in the same host, first of the three. Its
+    sentence is untouched, letter for letter (pinned whole by `sessionEvictedBannerOneSentence` and the new case). Its
+    strip (ink ground, hairline, fixed at the window's top) is gone; on the landing its Dismiss takes the light ink.
+  - UNIT (7), S1 (this commit): "Saved to the Library as (name)." is printed under the Save line as a status
+    (`generate/SaveToLibraryButton.jsx`); the fixed slip left `App.jsx`, which still clears the sentence after 8 seconds.
+    UNIT (7) IS WHOLE.
+  - SEEN in the browser at 1440 and 390 (the signed-out and sync notices raised by hand): terms, the Library, a made town, the landing.
 - RED ON THE BASE, NOT BY THIS LANE (run on an untouched copy of `9dfdb81e`): tests/lint/styleShorthandLonghand.walker
   (105 under 186); tests/lint/negativeAssertionAnchor.walker (2 cases); tests/components/welcomeJourney (See Cartographer);
   tests/property/dmLayerGoldenIsolation (A7); tests/domain/titleKeyDoor127 (the guard). And POP-UPS 5's list below.
-- NOT RUN: tests/build/vendorPdfLazy (needs a build); no browser spec yet for unit (7).
+  tests/ui/evictedSaveRenewalOrder (5 cases, the same 5 on the base copy); tests/design/deepCraftKillList borderRadius 45
+  over 44 and rgbaLiterals 110 under 111 (unchanged by S1).
+- NOT RUN: tests/build/vendorPdfLazy (needs a build); no browser spec for unit (7); S1 not seen in a browser.
 - THE TESTS RE-AIMED (file: old; new; cause):
   - `tests/components/staleDeployNotice.test.jsx`: a strip fixed at the foot with a torn top; a line in the flow, no strip,
     no sheet (S3's move). The other cases unchanged.
   - `tests/lint/bottomAnchoredChrome.walker.test.js`: EXEMPT held `StaleDeployNotice.jsx` (1); the row left (fixed nowhere).
     SIGNED BY THE SEAT (a count's pin moved by the row the change takes out).
-- NEW CASES: `tests/ui/siteNoticesInFlow.test.jsx` (7). Red on the base by its source (the host absent, each notice fixed).
+  - `tests/lint/bottomAnchoredChrome.walker.test.js`: LIFTED `src/App.jsx` 3; 2 (the nudge's layer left). SIGNED BY THE SEAT.
+  - `tests/components/appShellResilience.test.jsx` case (3): Space and Enter on the shell's slip dismiss it; the shell
+    draws no slip and still clears the sentence after 8 seconds (S1's move).
+- NEW CASES: `tests/components/saveToLibrarySlip.test.jsx` (3); `tests/ui/siteNoticesInFlow.test.jsx` (8). Red on the base by its source (the host absent, each notice fixed).
 - FOR STRIKING: OLD the sync notice a framed chip under the header, the stale notice a paper strip at the window's foot;
   NEW each a plain line at the head of the page's sheet, in the page's ink, its blots unchanged.
   OLD on the landing nothing named a place; NEW the lines stand inside the hero above its title, in the light ink.
+  OLD the signed-out notice an ink strip across the window's top; NEW a plain line, first at the head of the sheet.
+  OLD the save's slip on any page, pressed away; NEW under the Save line alone (a page that draws no Save line says
+  nothing), cleared after 8 seconds, not pressable.
 - CHOICES NOT BUILT: none.
-- RESUME PLAN (POP-UPS 6): (1) fetch the lane; its tip carries this file. (2) UNIT (7) still owed: S4 (the signed-out
-  notice: move its mount into `<SiteNotices>` in `App.jsx`, its root to a line, WORDS LETTER FOR LETTER, a held commit
-  alone); S1 (the save slip said under the Save line, `generate/SaveToLibraryButton.jsx`; the fixed layer leaves
-  `App.jsx`; re-aim `appShellResilience` case (3) and the walker's `src/App.jsx: 3` to 2). (3) Then units (5), (4), (6),
-  the small list (1), (4), (5), and MONEY last, as the seating message orders. (4) The browser set-up as POP-UPS 5's.
+- RESUME PLAN (POP-UPS 6): (1) fetch the lane; its tip carries this file. (2) UNIT (7) is whole. (3) NEXT, UNIT (5), the
+  tools, each a commit: K1 feedback (a page; torn edge off), K2 export (a row that unfolds), K3 cascade preview (a row),
+  K4 and K5 the two Filters sheets (a row under the Filters control, at a phone's width only), K6 report (a row); the
+  measure's table below names each layer and its pins. (4) Then UNIT (4) the profile P1 (a page; what a reader's page
+  shows must not grow), UNIT (6) "Go to" G1 (leaves), the small list (1), (4), (5) of POP-UPS 5, and MONEY last, each
+  money pop-up word for word in a commit alone, its old place, new place and words to the chair. (5) The browser set-up
+  as POP-UPS 5's: `npm run dev -- --mode e2e --port 5173`, a scratch script on the installed chromium.
 
 ## POP-UPS 5 (begun 05:50 UTC on 2026-12-21)
 

@@ -992,38 +992,9 @@ export default function App() {
         </div>
       )}
 
-      {/* ── Onboarding nudge toast (post-tour tips + intent toasts) ────
-          This channel is overloaded — authIntents.SAVE_SETTLEMENT uses it to
-          surface "Saved as {name}" after a signup-save flow, so it must survive. */}
-      {onboardingNudge && (
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={clearOnboardingNudge}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearOnboardingNudge(); } }}
-          style={{
-            position: 'fixed',
-            bottom: aboveFooter(isMobile ? 92 : aboveBottomNav(SP.xxl)),
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 2000,
-            maxWidth: 480,
-            padding: `${SP.md}px ${SP.lg}px`,
-            background: 'linear-gradient(135deg, #fef9ee 0%, #fdf3d8 100%)',
-            border: `1.5px solid ${GOLD}`,
-            borderLeft: `5px solid ${GOLD}`,
-            color: INK,
-            borderRadius: R.lg,
-            fontSize: FS.sm,
-            fontFamily: sans,
-            boxShadow: '0 4px 24px rgba(0,0,0,0.35)',
-            cursor: 'pointer',
-            lineHeight: 1.5,
-          }}
-        >
-          {onboardingNudge}
-        </div>
-      )}
+      {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the
+          Save line (generate/SaveToLibraryButton.jsx), in the page's flow; no layer here draws it. The effect above still clears
+          the sentence after eight seconds. */}
 
       {/* DEV-only panels: the feature-flag panel and the send-email
           "unconfigured" banner. DEV-gated so their modules never enter the

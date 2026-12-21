@@ -44,6 +44,14 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   // press creates a second saved settlement (savesService.save is a create), so while this draft is the active saved settlement
   // (the id stamped below; a new draft clears it, store/settlementSlice.js) the control is the quiet state "Saved to Library".
   const activeSaveId = useStore(s => s.activeSaveId);
+  // THE SAVE'S SLIP IS SAID HERE, BY THE CONTROL (POP-UPS 6, unit (7), S1; it was a layer fixed at the window's foot, App.jsx):
+  // the sentence a save fulfilled after sign-up leaves in the store (store/index.js; App.jsx clears it after eight seconds).
+  const slip = useStore(s => s.onboardingNudge);
+  const said = slip ? (
+    <div role="status" style={{ color: 'var(--oc-ink-secondary)', fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+      {slip}
+    </div>
+  ) : null;
 
   const handleSave = async () => {
     if (!settlement || savingRef.current) return;
@@ -157,6 +165,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
             ? t('save.signupButton', { tierNoun: tierNounFor(settlement?.tier) || 'settlement' })
             : 'Save to Library'}
         </Control>
+        {said}
         {saveError && (
           <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
             {saveError}
@@ -177,6 +186,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       >
         {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving…' : 'Save to Library'}
       </Control>
+      {said}
       {saveError && (
         <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
           {saveError}

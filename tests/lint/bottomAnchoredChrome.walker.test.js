@@ -69,8 +69,9 @@ const BAR_RE = /\baboveBottomNav\(|\bBOTTOM_NAV_H\b/;
 
 /** Lifted sites per file (they compose aboveFooter or FOOTER_INSET). */
 const LIFTED = Object.freeze({
-  // the scroll-button stack (the owner's square arrow), the dossier-claim toast, the onboarding nudge
-  'src/App.jsx': 3,
+  // the scroll-button stack (the owner's square arrow), the dossier-claim toast. The onboarding nudge LEFT (POP-UPS 6, unit
+  // (7), S1): the save's slip is said under its control, fixed nowhere.
+  'src/App.jsx': 2,
   'src/components/FeedbackWidget.jsx': 1,
   'src/components/InterviewPanel.jsx': 1,
   'src/components/map/WorldMapOverlays.jsx': 1,
