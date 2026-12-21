@@ -321,3 +321,11 @@ by itself; the next chair rules on each step.
    page-level read of the long pages (AA-21 point 7, strikeable). (4) Two seats closed after AA-20 with their notes
    alone (AA-21 point 1); the combined copy is unchanged. Everything else in point 25 stands. If a later entry follows
    this one, it governs.
+
+27. AT AA-22 (written 01:31 UTC on 2026-12-21): the owner approved the second sheet of the strict pass whole (all 140
+   changes, the 23 held lines among them), as they had the first; the chair reads their words as covering the census's
+   sheet of 91 too. Every approved row is built as drafted, page by page, with a second reader for every line about
+   money, sign-in, consent or what a share shows. The chair's two guards (AA-22 point 3, strikeable) bind every later
+   pass of words, not the approved rows; a second reader confirms that reading before a row a guard would touch is
+   built. Otherwise the order of work is AA-20 point 13, PICK-UP point 25 and AA-21 point 8. If a later entry follows
+   this one, it governs.

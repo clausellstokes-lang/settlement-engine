@@ -4384,3 +4384,28 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     money, sign-in, consent or what a share shows; then the page-level read of point 7. If a later entry follows this
     one, it governs.
 
+- **AA-22 THE OWNER ASKS WHETHER THE STRICT PASS IS THE RIGHT DISCIPLINE; THE CHAIR ANSWERS YES FOR THE WORKING WORDS
+  AND ADDS TWO GUARDS FOR LATER PASSES; THE OWNER APPROVES THE SECOND SHEET WHOLE (written 01:31 UTC on 2026-12-21)**
+  - 1. THE OWNER'S WORDS, letter for letter (UTC, 2026-12-21): "Is the apple pass the right discipline?" and, after an
+    interruption, "Continue". Then, at 01:23:09, after the chair's answer: "Also I approve of all the edits".
+  - 2. THE CHAIR'S ANSWER, in short: yes for the site's working words (labels, actions, errors, waits, money and
+    consent lines): its rules are the common standard of interface writing, and they cure the site's chief fault in
+    words, many hands writing in many ways. Not as the site's whole voice: the site's own controls (the quill, the
+    eye, the die, the bookmark's actions) are new to every visitor, and the site speaks as a game master's dossier,
+    not in a neutral voice.
+  - 3. DECIDED BY THE CHAIR, STRIKEABLE BY THE OWNER, binding every pass of words after the two sheets (the page-level
+    read of AA-21 point 7, new pages, the town editor's pages, any line on no sheet): GUARD 1, the words that teach
+    the site's own controls stay: their hover notes, their spoken names and any "?" note that explains one of them.
+    GUARD 2, plain words on working pages; where the site speaks as itself (empty pages, waits, refusals, the home
+    page, the Guide), short and in the site's own voice, as the owner ruled for the Crisis tab's empty line (05:37 UTC
+    on 2026-12-20). A row a guard would change is shown to the owner, old beside new, before it is built.
+  - 4. RULED BY THE OWNER at 01:23:09, after reading the guards: the second sheet of the strict pass is APPROVED
+    WHOLE, all 140 changes, the 23 held lines among them. The chair reads "all the edits" as every row of both sheets
+    and of the census's sheet of 91, each as drafted, and the guards as not reopening an approved row. So the eight
+    "?" notes the second sheet cuts go: each describes its section and teaches no control, and the chair withdraws the
+    recommendation in its answer to keep them. The two rows the chair struck to keep the -ize spellings stay struck.
+    Building still takes a second reader for every line about money, sign-in, consent or what a share shows (AA-21
+    point 8). The words can be read two ways (the other reading: the guards also amend approved rows), so a second
+    reader confirms this reading before a row a guard would touch is built. If a later entry follows this one, it
+    governs.
+
