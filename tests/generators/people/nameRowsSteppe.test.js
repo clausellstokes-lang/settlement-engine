@@ -102,7 +102,7 @@ const STANDINGS = /** @type {Array<Record<string, any>>} */ ([
   { tier: 'city', title: 'the castellan' }, { houseKey: "Lord's steward", title: 'the steward', heldSeats: HELD },
   { houseKey: 'Noble governor', noblePower: 'the Ordu', seat: 'Qatagin' }, { houseKey: 'Royal seat' },
 ]);
-const TAGS = /^(of the |son of |daughter of |of |the |(Sechen|Mergen|Boke|Bayan)$)/; // RE-AIMED (NAMES 4): a trait is its own word, no "the"
+const TAGS = /^(of the |son of |daughter of |of |the |(Sechen|Mergen|Boke|Bayan|Soqor|Mungqaq|Ebugen|Yeke|Uchugen|Kuluk|Sem|Girte|Otchigin|Doqshin)$)/; // RE-AIMED (NAMES 4): a trait is its own word, no "the"; 2026-12-21 by NAMES WIRE 3: 4 to 14, by exactly the 10 rows wired
 
 describe('the Steppe-inspired row, wired: the guarantee', () => {
   it('the row stands in the table and reads the pools; the two given names of two words are never drawn', () => {
