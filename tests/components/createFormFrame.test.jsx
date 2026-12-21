@@ -17,7 +17,7 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 const M = vi.hoisted(() => ({ mobile: false }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => M.mobile, getIsMobile: () => M.mobile }));
 vi.mock('../../src/lib/analytics.js', () => ({
-  track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+  track: vi.fn(), Funnel: { track: vi.fn(), homepageView: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 // (f): the Realm and custom content pages are closed in this release (src/lib/underDevelopment.js); an arm that sets
 // `doors.open = true` reads them opened by the shared helper (tests/helpers/openDoors.js), so Place in Region's locked
@@ -47,6 +47,19 @@ function seat(mode) {
   }, true);
 }
 
+// RE-AIMED (FIX 1; PHONE VIEW 1, GenerateWizard.jsx: at a phone's width Designer mode is not drawn, the pick of a size and
+// the one button stay; the form of POP-UPS 8's re-aim of createBasicCensus): each phone arm held the desk's form on the
+// phone; on the phone no part of either form is drawn and the six sizes stand. The desk arms are as they were.
+function phoneDrawsNoForm(container) {
+  expect(container.querySelector('.cr-modes'), 'no mode line on the phone').toBeNull();
+  expect(container.querySelectorAll('select').length, 'no field of the form on the phone').toBe(0);
+  expect(container.querySelector('[data-testid="pre-gen-options"]'), 'no part of Advanced on the phone').toBeNull();
+  const sizes = [...container.querySelectorAll('button, [role="radio"]')]
+    .map((el) => (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim())
+    .filter((n) => /^(Thorpe|Hamlet|Village|Town|City|Metropolis)\d/.test(n));
+  expect(sizes.length, 'the six sizes stand on the phone').toBe(6);
+}
+
 describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash', () => {
   for (const mode of ['basic', 'advanced']) {
     for (const mobile of [false, true]) {
@@ -54,6 +67,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         M.mobile = mobile;
         seat(mode);
         const { container } = render(<GenerateWizard isMobile={mobile} />);
+        if (mobile) { phoneDrawsNoForm(container); return; }
         const root = container.firstElementChild;
         expect(root.classList.contains('sg'), 'the page\'s root is the grammar\'s').toBe(true);
         const sheet = root.querySelector(':scope > .sg-sheet');
@@ -103,6 +117,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       M.mobile = mobile;
       seat('basic');
       const { container, getByText } = render(<GenerateWizard isMobile={mobile} />);
+      if (mobile) { phoneDrawsNoForm(container); return; }
       const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Archetype');
       expect(h2, 'Archetype is the grammar\'s h2').toBeTruthy();
       expect(h2.parentElement.matches('.sg-sheet section.cr-section')).toBe(true);
@@ -127,6 +142,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       M.mobile = mobile;
       seat('basic');
       const { container } = render(<GenerateWizard isMobile={mobile} />);
+      if (mobile) { phoneDrawsNoForm(container); return; }
       const sheet = container.querySelector('.sg-sheet');
       const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Foundations');
       expect(h2, 'Foundations is the grammar\'s h2').toBeTruthy();
@@ -165,6 +181,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       M.mobile = mobile;
       seat('basic');
       const { container } = render(<GenerateWizard isMobile={mobile} />);
+      if (mobile) { phoneDrawsNoForm(container); return; }
       const section = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Archetype').parentElement;
       const chips = [...section.querySelectorAll('button[aria-pressed]')];
       expect(chips.length, 'the archetypes').toBeGreaterThanOrEqual(17);
@@ -563,6 +580,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         M.mobile = mobile;
         seatTier(tier);
         const { container } = render(<GenerateWizard isMobile={mobile} />);
+        if (mobile) { phoneDrawsNoForm(container); return; }
         const closeout = () => container.querySelector('[role="group"][aria-label="Your choices"]');
         expect(closeout().matches('.sg-sheet section.cr-section'), 'the close-out is a section of the sheet').toBe(true);
         expect([closeout().firstElementChild.tagName, closeout().firstElementChild.textContent]).toEqual(['H2', 'Your choices']);
