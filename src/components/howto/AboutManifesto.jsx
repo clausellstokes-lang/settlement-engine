@@ -258,7 +258,7 @@ export default function AboutManifesto() {
           AI writes the narration from the settlement&rsquo;s dossier. You can remove it.
         </p>
         <p>
-          The Surveyor answers from the settlement&rsquo;s own facts.
+          The Surveyor is the AI you ask about a settlement. It answers from the settlement&rsquo;s own facts.
         </p>
       </Band>
 
