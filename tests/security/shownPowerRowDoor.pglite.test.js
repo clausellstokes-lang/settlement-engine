@@ -15,6 +15,7 @@ import { servedRoads } from './servedRecordPglite.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
+const PGLITE_BOOT_HOOK_TIMEOUT_MS = 360_000; // the boot hook's guard: PGLITE_BOOT_TIMEOUT_MS * 2, in the walker's shape
 
 // THE CHAIN'S LIST, written letter for letter from the twin on the combined copy (join 27, publicSafe.js :: READER_POWER_KEYS);
 // the parity of chain against twin is checked again at the join.
@@ -49,7 +50,7 @@ let served;
 beforeAll(async () => {
   const { db } = await chainDb();
   served = await servedRoads(db);
-}, PGLITE_BOOT_TIMEOUT_MS * 2);
+}, PGLITE_BOOT_HOOK_TIMEOUT_MS);
 
 const rowsOf = (rec) => rec?.powerStructure?.factions || [];
 /** Each road's served record: the listed read, the players' read, a shared map's member. */
