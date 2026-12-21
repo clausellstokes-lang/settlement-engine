@@ -7,7 +7,7 @@
     "colour": true,
     "crisisScoped": false,
     "keyDeclares": {},
-    "lines": 60,
+    "lines": 90,
     "declaring": 0,
     "note": "Mannerisms; every line is colour."
   },
@@ -487,6 +487,246 @@
     {
       "id": "#59",
       "text": "keeps their voice level and lets their hands do the shouting",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#60",
+      "text": "taps the side of their nose when they think they know something",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#61",
+      "text": "pulls at a sleeve cuff until it frays",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#62",
+      "text": "yawns when nervous, not when tired",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#63",
+      "text": "chews on a twig, a straw or the end of a cord",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#64",
+      "text": "shuts their eyes to listen",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#65",
+      "text": "touches wood, or iron, whenever luck is mentioned",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#66",
+      "text": "presses two fingers to their brow when the talk turns to money",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#67",
+      "text": "stands a half-step further off than is comfortable",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#68",
+      "text": "picks up whatever is nearest and puts it down somewhere else",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#69",
+      "text": "breathes out through the nose instead of laughing",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#70",
+      "text": "says nothing until they have sat down",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#71",
+      "text": "watches people's feet as they leave",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#72",
+      "text": "rubs thumb and forefinger together when a price is named",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#73",
+      "text": "goes on nodding a little after the other person has stopped speaking",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#74",
+      "text": "tidies their own clothes before giving an order or an opinion",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#75",
+      "text": "points with the whole hand, never one finger",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#76",
+      "text": "keeps the sun, or the lamp, behind them when they can",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#77",
+      "text": "hides a smile behind a hand",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#78",
+      "text": "shifts from foot to foot when made to wait",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#79",
+      "text": "raises one eyebrow and leaves it there until answered",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#80",
+      "text": "sniffs before disagreeing",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#81",
+      "text": "looks at the ceiling when remembering and at the floor when inventing",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#82",
+      "text": "offers their left hand first and corrects it",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#83",
+      "text": "stops whatever their hands are doing when a certain name is spoken",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#84",
+      "text": "wets their lips before asking for anything",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#85",
+      "text": "hooks a thumb in their belt when they feel sure of themselves",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#86",
+      "text": "laughs a beat late, after checking who else is laughing",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#87",
+      "text": "turns their back to think and turns round again with the answer",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#88",
+      "text": "keeps glancing at the same empty chair",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#89",
+      "text": "bows their head a fraction to anyone older",
       "needs": [],
       "excludes": [],
       "crisis": [],
