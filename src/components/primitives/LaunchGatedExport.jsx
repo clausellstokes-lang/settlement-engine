@@ -10,14 +10,17 @@
  *     the control is described by that pill (`aria-describedby`), so a screen reader announces
  *     "Export PDF, available at launch";
  *   - a click (any device, touch included) is caught in the capture phase before the control's
- *     own handler, which never fires, and opens AvailableAtLaunchDialog.
+ *     own handler, which never fires, and unfolds AvailableAtLaunchDialog's words UNDER THE
+ *     CONTROL, IN THE PAGE'S FLOW (POP-UPS 8, MONEY $3: it was a pop-up on a dimmed ground). A
+ *     press inside the unfolded part is the part's own: it neither reopens it nor reaches the
+ *     control's handler. OK or Escape inside folds it, and the mark comes back to the control.
  *
  * Whether it is gated is exportLaunchGate.js :: exportsOpenFor's answer for this viewer (a
  * staff account, the gallery's own export, or a launched build: open), read here so every call
  * site asks the same question; `gated` overrides it (tests, a host that already knows).
  * Not gated: the child renders exactly as given.
  *
- * Contract for a non-Button child: forward `aria-describedby`, `aria-haspopup`,
+ * Contract for a non-Button child: forward `aria-describedby`, `aria-expanded`,
  * `data-launch-gated` and `launch` to the real <button>.
  */
 import { Children, cloneElement, isValidElement, useId, useRef, useState } from 'react';
@@ -39,6 +42,7 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
   const gated = typeof gatedOverride === 'boolean' ? gatedOverride : !exportsOpenFor({ staff, gallery });
   const pillId = useId();
   const wrapRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
+  const partRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
   const [hover, setHover] = useState(false);
   const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
@@ -54,21 +58,29 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
   const own = /** @type {{ 'aria-describedby'?: string }} */ (child.props)['aria-describedby'];
   const gatedChild = cloneElement(/** @type {import('react').ReactElement<any>} */ (child), {
     'aria-describedby': own ? `${own} ${pillId}` : pillId,
-    'aria-haspopup': 'dialog',
+    'aria-expanded': open,
     'data-launch-gated': '',
     ...(child.type === Button ? { variant: 'launch' } : { launch: true }),
   });
 
   /** @param {import('react').SyntheticEvent} event */
   const intercept = (event) => {
-    // Only a press on the control itself; the dialog is portalled, but React still bubbles
-    // its events through this tree, and they must reach the dialog untouched.
+    // Only a press on the control itself; a press inside the unfolded part is the part's own and
+    // must reach it untouched.
     const node = wrapRef.current;
     if (!node || !(event.target instanceof Node) || !node.contains(event.target)) return;
+    if (partRef.current?.contains(event.target)) return;
     event.preventDefault();
     event.stopPropagation();
     setHover(false);
     setOpen(true);
+  };
+
+  // Folded by OK or Escape: the mark goes back to the control (the first focusable inside the wrapper, before the part).
+  const fold = () => {
+    setOpen(false);
+    const control = wrapRef.current?.querySelector('button, [href], [tabindex]:not([tabindex="-1"])');
+    if (control instanceof HTMLElement && !partRef.current?.contains(control)) control.focus();
   };
 
   return (
@@ -76,7 +88,7 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
       ref={wrapRef}
       role="presentation"
       data-launch-gate=""
-      style={{ position: 'relative', display: block ? 'block' : 'inline-flex', width: block ? '100%' : undefined }}
+      style={{ position: 'relative', display: block ? 'block' : 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', width: block ? '100%' : undefined }}
       onClickCapture={intercept}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -95,7 +107,9 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
       >
         <AvailableAtLaunchPill />
       </span>
-      <AvailableAtLaunchDialog open={open} onClose={() => setOpen(false)} {...(sentence ? { sentence } : {})} />
+      <span ref={partRef} style={{ display: 'block' }}>
+        <AvailableAtLaunchDialog open={open} onClose={fold} {...(sentence ? { sentence } : {})} />
+      </span>
     </span>
   );
 }
