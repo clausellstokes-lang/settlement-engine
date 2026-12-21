@@ -160,7 +160,8 @@ function SpatialCanonGate({ campaign, canWrite }) {
             // in which every settlement sat on map cell 0.
             : result.reason === 'spatial_placements_unresolved'
               ? 'These settlements aren’t anchored to this map yet. Drag one into place, then map geography.'
-              : result.reason === 'not_entitled' ? '' // handled by the locked reach
+              // G1 (2), the chair's ruling: the refusal says it, in LockedDestination's own words (the locked reach also leads on)
+              : result.reason === 'not_entitled' ? 'Cartographer feature locked'
                 : result.reason === 'not_generated_map' ? 'Only generated maps can be mapped.'
                   : 'Could not map geography.',
         );

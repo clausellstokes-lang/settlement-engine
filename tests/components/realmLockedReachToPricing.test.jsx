@@ -7,7 +7,7 @@
  * on: the moment where it shows, else the pricing page.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 let state = {};
 vi.mock('../../src/store/index.js', () => {
@@ -63,6 +63,23 @@ describe('G1: every press on a Realm locked reach leads on', () => {
       state.setActivePricingMoment = vi.fn(() => { throw new Error('no moment'); });
       fireEvent.click(reach());
       expect(window.location.pathname).toBe('/pricing');
+    });
+  }
+
+  // G1 (2), the chair's ruling (17:19 UTC): the server's not_entitled refusal of "Map geography" says "Cartographer feature
+  // locked", letter for letter as LockedDestination says it (it said nothing and left the statement to the part).
+  for (const privateMode of [false, true]) {
+    test(`"Map geography" refused not_entitled ${privateMode ? 'in private mode' : 'inside the cooldown'} says the refusal`, async () => {
+      if (privateMode) {
+        vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('private'); });
+        vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('private'); });
+      } else {
+        window.localStorage.setItem('sf:pricing_moment:map_realm_teaser', String(Date.now()));
+      }
+      state.canonizeCampaignWorldSpatial = vi.fn(async () => ({ ok: false, reason: 'not_entitled' }));
+      render(<LivingWorldGates campaign={campaign} canWrite />);
+      await act(async () => { fireEvent.click(screen.getByTestId('spatial-canon-gate')); });
+      expect(screen.getByText('Cartographer feature locked')).toBeTruthy();
     });
   }
 });
