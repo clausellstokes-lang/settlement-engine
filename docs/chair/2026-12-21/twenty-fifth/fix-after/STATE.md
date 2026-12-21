@@ -5,7 +5,8 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 
 ### RESUME PLAN (FIX 3)
 1. Read SEAT-FIX-3.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
-2. (b) DONE, six commits (BUILT below). Not done: the chair's earlier (b1) crop at 390 (old above new), not in SEAT-FIX-3.
+2. (b) DONE, six commits (BUILT below); the chair's (b1) crop at 390, old above new: power-caption-390-old-above-new.png here
+   (a saved town on the dev server, e2e mode; old by the old rule injected: 12.0167px, new 14.0334px; scratch spec, not kept).
 3. (e1) ON LANE pop-ups, left. (e2) TRACED, neither re-aim nor cure: a proposal sent (below).
 4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
