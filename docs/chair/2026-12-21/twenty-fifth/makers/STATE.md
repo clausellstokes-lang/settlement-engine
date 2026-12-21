@@ -5,8 +5,8 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done: (b), (a), (c) (STAND, READER 3); (d1) to (d4), (d2b), (d1b) (READER 1's rule); (f) the pictures. The whole
-   list is built. Left: the chair's join and second readers; nothing else is owed.
+0. Done: (b), (a), (c), (d1) to (d4), (d2b), (d1b), the re-aim (all STAND); (f); (T) READER 1's nit (HELD). The whole
+   list is built. STANDING BY for the chair's word; nothing else is owed.
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
@@ -21,6 +21,11 @@ cut (checked 18:22 UTC). `npm ci` done.
   each with its proposed smallest answer above in CENSUS.
 
 ## RULINGS (the chair's, written here in its plain words)
+- THE OWNER'S WORD (about 19:47 UTC on 2026-12-21), overriding the chair's fault F-M1: "This is fine, if they chose to
+  reply they chose to show there name in that single instance". So the link appears wherever the person's public name
+  already prints (the comment head, the reply head, the players' link page keep their links); the person's page lists
+  only what they chose to show. F-M1's (A) was built and never pushed: discarded on the chair's order; (B) not begun.
+- (T) READER 1's nit: a removed or moderated comment's or reply's head draws no link even if a name arrives with it.
 - Q2 ruled (about 18:58 UTC): the Hall's plates and drawer NOT linked; Replies and mentions NOT linked; "Reply to {name}"
   linked, the name alone, where it heads a posted reply, NOT where it heads the box in which a reply is being written;
   the About credits linked.
@@ -64,6 +69,8 @@ cut (checked 18:22 UTC). `npm ci` done.
   every row is a sample (names Ashen_Quill, Ben_Hill, Quiet_Hand; three sample settlements with the stock paintings); the
   comments are drawn alone on the Gallery's sheet, not inside the settlement's page; OLD for the two new pages is the
   base's page not found (the base's router names nothing at that address); the pinned reply's head is not pictured.
+- (T): the removed row keeps no name (normalizeGalleryCommentRow) and its head draws words; red 1/5, green 5/5; plant
+  reds. HELD for READER 1.
 - (c) THE BUDGET (tests/build/vendorPdfLazy.test.js, VERIFY_DIST=1 after a fresh build; red on base 10/59 both times):
   before (at (a)) closure 4,913,129 B, gzip 1,442,595 B, Brotli 1,173,205 B; after (c) 4,913,161 B, 1,442,630 B,
   1,173,112 B. +32 B raw: the one prop `routeMaker` in the app's eager view switch; the page is its own chunk.
