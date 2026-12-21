@@ -1358,7 +1358,7 @@ export function projectShareVeil(publicSettlement, memberOverrides, { pressed = 
   // B2 (EDIT MODE 10): on a copy pressed under the new rules with the switch at No, the default rows that hold back what the switch
   // governs give way (isSwitchGovernedDefault); every other default row stands; a written hide still hides. Else, as it stands.
   const defaults = pressed && full ? defaultVeilFor(publicSettlement).filter((d) => !isSwitchGovernedDefault(d.address)) : defaultVeilFor(publicSettlement);
-  const veiled = applyVeil(publicSettlement, resolveVeil(defaults, deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+  const veiled = closedPeopleCut(applyVeil(publicSettlement, resolveVeil(defaults, deltas)), memberOverrides); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
 }
 
 /**
@@ -1386,7 +1386,7 @@ function withVeilMarksOf(from, to) {
   return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
-import { dropHeldHouseLines } from './veilHeldHouseLines.js'; // (TW): at the end, so no cited line moves
+import { dropHeldHouseLines } from './veilHeldHouseLines.js'; import { closedPeopleCut } from './closedPeopleCut.js'; // (TW): at the end, so no cited line moves; a closed person's card, likewise
 
 /**
  * VEIL-CURE: every form the product prints for a house: its stored name, its label (the display seam), and the label the
