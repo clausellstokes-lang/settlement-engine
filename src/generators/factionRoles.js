@@ -20,7 +20,7 @@ import { factionArchetype, FACTION_ARCHETYPES as FA } from '../domain/factionArc
 import {
   nativeSemanticName,
 } from '../domain/content/customContentSemanticAuthority.js';
-import { factionDisplayNameOf, factionRefOf } from '../domain/factionRefs.js';
+import { factionDisplayNameOf, factionRefOf } from '../domain/factionRefs.js'; import { birthKeyOf } from '../data/basePowerNames.js';
 import { resolveGenerationWorldLaw } from './generationContext.js';
 import { firstRankMembershipOf } from '../domain/people/membership.js';
 import { rollsRegisterVii } from '../domain/density/densityLaw.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // COHERENCE-PRESUME: one line, so no cited line moves
@@ -202,7 +202,7 @@ export function matchFactionArchetype(faction) {
 export function generateFactionStructuralNpcs(
   faction,
   institutions = [],
-  generationContext = null,
+  generationContext = null, tier = null,
 ) {
   const arch = matchFactionArchetype(faction);
   if (!arch) return [];
@@ -246,7 +246,7 @@ export function generateFactionStructuralNpcs(
       : null;
     const linkedInstId = linkedInst ? (linkedInst.id || linkedInst.name) : null;
     return {
-      id: `npc.${slug(factionName)}_${slug(def.role)}_${i}`, // the office's identity stays its declared title's, whichever title it falls to
+      id: `npc.${slug(birthKeyOf(factionName, tier))}_${slug(def.role)}_${i}`, // the office's identity stays its declared title's, whichever title it falls to
       name: nameTemplateFor(role),
       role,
       importance: def.importance,
@@ -369,7 +369,7 @@ export function ensureFactionStructuralNpcs(
     const structural = generateFactionStructuralNpcs(
       seat,
       settlement.institutions || [],
-      worldLaw,
+      worldLaw, settlement.tier,
     );
     if (!structural.length) continue;
     additions.push(...structural);

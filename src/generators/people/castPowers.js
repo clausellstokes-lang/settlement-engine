@@ -40,7 +40,7 @@
  * the same roster, powers and stream give the same memberships and ranks.
  */
 
-import { slugify } from '../../kernel/slugify.js';
+import { slugify } from '../../kernel/slugify.js'; import { birthKeyOf } from '../../data/basePowerNames.js';
 import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
@@ -140,7 +140,7 @@ export function guildPushOf(card, settlement, opts = {}) {
   return Math.max(1, Math.min(T.max, raw));
 }
 
-const powerSlug = (name) => slugify(name, { sep: '_', max: 60, fallback: 'power', empty: 'power' });
+const powerSlug = (name, tier) => slugify(birthKeyOf(name, tier), { sep: '_', max: 60, fallback: 'power', empty: 'power' }); // the birth key (data/basePowerNames.js): a simpler name deals the people its old name dealt
 const round4 = (x) => Math.round(x * 10000) / 10000;
 
 /**
@@ -277,8 +277,8 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   // FIX-PUBLIC-VEIL (the second seat): a hidden or criminal power's face is born with the opaque id
   // of people/cardVeil.js (salted by the record's seed), so its slug never names the power publicly.
   const mintIdOf = (/** @type {Record<string, unknown>} */ f) => (isVeiledPower(f)
-    ? veiledCardIdFor(seed, `power_${powerSlug(nameOf(f))}`)
-    : `${OTHER_CARD_PREFIX}${powerSlug(nameOf(f))}`);
+    ? veiledCardIdFor(seed, `power_${powerSlug(nameOf(f), settlement?.tier)}`)
+    : `${OTHER_CARD_PREFIX}${powerSlug(nameOf(f), settlement?.tier)}`);
   // COHERENCE-POWERS item 3 (the chair's ruling of 2026-11-12): two more powers mint their one face. An APPOINTED
   // stress power (the occupation authority) is the occupier's man, whatever house lands on it (one hat); a criminal
   // power no house of its own stands behind (a small place's protection operation) has its master, veiled.
@@ -339,7 +339,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       const row = stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f) ? CLAIMANT_FACE
         : isCriminalPower(f) && otherMintRowFor(name).fallback ? HOUSELESS_CRIMINAL_FACE : otherMintRowFor(name);
       const draw = () => mintPowerFace(row, mintCtx, { hook: false });
-      const card = mintStream ? onStream(mintStream.fork(powerSlug(name)), draw) : draw();
+      const card = mintStream ? onStream(mintStream.fork(powerSlug(name, tier)), draw) : draw();
       // COHERENCE-POWERS-7 (leftover 1): a late face's secret names no thieves' guild the town lacks (the rule
       // mergeNPCLists runs on the roster's cards; crimeSignal.js :: withTownsOwnUnderworld), after the draw
       if (card.secret && typeof card.secret === 'object') {
@@ -462,7 +462,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     // the roll, without replacement, on the power's own fork — each agent's weight × the guild's push in a
     // legitimate power (car 2, J-11: the floors above sorted on raw house weight and never read it)
     const floored = chosen.length; // FAITH-CURE D-4 (b), the floor fix: the seats the floors gave, which the pass below never takes
-    const fork = rankStream ? rankStream.fork(powerSlug(power)) : null;
+    const fork = rankStream ? rankStream.fork(powerSlug(power, settlement?.tier)) : null;
     const pushed = !criminalPowers.has(power);
     while (chosen.length < RANKS && remaining.length) {
       const weights = remaining.map((m) => Math.max(rollWeightOf(m.share, m.weight) * (pushed ? pushOf(m.card) : 1), 1e-6));

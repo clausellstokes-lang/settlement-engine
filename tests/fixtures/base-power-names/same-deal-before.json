@@ -1,0 +1,272 @@
+{
+ "c24-thorp-0": {
+  "people": "ea2d1e269b737f1d",
+  "ties": "4f53cda18c2baa0c",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "b4f734576724e8c8",
+  "kinds": "2135de8305c322e5",
+  "legitimacy": "5a2418e9ac5df1a0",
+  "incomeLines": "084ee1ddb9318dc4"
+ },
+ "c24-thorp-1": {
+  "people": "b76e865e6279b615",
+  "ties": "4f06c9161b2addcd",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "d823e84c14bf4e82",
+  "kinds": "8117b270cbe1cd63",
+  "legitimacy": "df395dbcb1ca783c",
+  "incomeLines": "6a765a29fd7405b8"
+ },
+ "c24-thorp-2": {
+  "people": "6ca5cf1042954778",
+  "ties": "4f53cda18c2baa0c",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "0a36da6677d72161",
+  "kinds": "83e0a21f0f0ed4e4",
+  "legitimacy": "044c697bf0c81410",
+  "incomeLines": "084ee1ddb9318dc4"
+ },
+ "c24-thorp-3": {
+  "people": "3b0b5a9418bc1877",
+  "ties": "10edc9bae38dd811",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "4786b05cdf44b0d2",
+  "kinds": "c87284eb539c9cab",
+  "legitimacy": "5a2418e9ac5df1a0",
+  "incomeLines": "5202ac467e9f1446"
+ },
+ "c24-hamlet-0": {
+  "people": "3696ee91cd118953",
+  "ties": "fc7501f85a9bae8d",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "1294a8eaeaffd57c",
+  "kinds": "5739a5b3069b59a9",
+  "legitimacy": "8a4ffbbe6a05f65a",
+  "incomeLines": "c7022ca55afd0619"
+ },
+ "c24-hamlet-1": {
+  "people": "b2b701b3d809a1d6",
+  "ties": "31f4810d55096566",
+  "quarrels": "d4d66108b04cd090",
+  "shares": "2c6a82e620737f02",
+  "kinds": "0a1d3a1e1f93eed5",
+  "legitimacy": "20c4b3c2be3531ea",
+  "incomeLines": "6101e3a48d712026"
+ },
+ "c24-hamlet-2": {
+  "people": "27fb92ae79824d04",
+  "ties": "dd5c2be80169a866",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "37d397f359a05d59",
+  "kinds": "4c55e73216e0b371",
+  "legitimacy": "359513500be119ea",
+  "incomeLines": "2d18f0fe4494e84b"
+ },
+ "c24-hamlet-3": {
+  "people": "a55b266a5d307da8",
+  "ties": "2a8e80644cd0fe91",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "94726f53b784fcda",
+  "kinds": "3fad52348d91988a",
+  "legitimacy": "7e4bd09b5ce0aa2a",
+  "incomeLines": "2d18f0fe4494e84b"
+ },
+ "c24-village-0": {
+  "people": "2f6ea4a065ed5630",
+  "ties": "22b8cf32ddec1c89",
+  "quarrels": "e6642c750c89da56",
+  "shares": "83fcd95673c4dce5",
+  "kinds": "fe0c29be5a074b2a",
+  "legitimacy": "80b7636cab4a0642",
+  "incomeLines": "db68ee5d6f54b9a0"
+ },
+ "c24-village-1": {
+  "people": "c20c84cf7f0e2ac4",
+  "ties": "ad554a5c5938e9a9",
+  "quarrels": "c3b28ca81d8de874",
+  "shares": "e9d506a210a23da2",
+  "kinds": "7a632b473d5628dd",
+  "legitimacy": "71b479e11886da6e",
+  "incomeLines": "4e92b5eb1775fb94"
+ },
+ "c24-village-2": {
+  "people": "31f63fb42efcd929",
+  "ties": "5cdf1e6a61a23448",
+  "quarrels": "e5292cf23ecd3c09",
+  "shares": "95b3a1a0b5e83011",
+  "kinds": "fb6fbdec5b8c4c35",
+  "legitimacy": "4d7e1256f461eb5f",
+  "incomeLines": "aebee8a318692134"
+ },
+ "c24-village-3": {
+  "people": "0b9cc390e3ecf0f7",
+  "ties": "dfdbf3fe27a342f1",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "e7b27f8906270acf",
+  "kinds": "3a5fb9ebb7640976",
+  "legitimacy": "4d7e1256f461eb5f",
+  "incomeLines": "4e92b5eb1775fb94"
+ },
+ "c24-town-0": {
+  "people": "1ad0cbd12f9670c4",
+  "ties": "04b65e184b42bd97",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "76636934ccd59bc4",
+  "kinds": "ae3679c1ccc968c5",
+  "legitimacy": "63affb2e65c00792",
+  "incomeLines": "6b6b473ac09ff2f8"
+ },
+ "c24-town-1": {
+  "people": "27878817c08a8535",
+  "ties": "6244674f2673ac94",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "8ee49a84f82531b3",
+  "kinds": "63da399734f87892",
+  "legitimacy": "e076217fa0b73912",
+  "incomeLines": "b2d3d4a29c582a04"
+ },
+ "c24-town-2": {
+  "people": "bb010a39fdcfdde6",
+  "ties": "7ca917dd05c909d1",
+  "quarrels": "e791cc12a5aedb5e",
+  "shares": "519bf9dfccd0a7e0",
+  "kinds": "05a5a08b984e997b",
+  "legitimacy": "46f1c94291dd2b40",
+  "incomeLines": "c32a435375b9b8ce"
+ },
+ "c24-town-3": {
+  "people": "1f22c8a4ddbab75b",
+  "ties": "7ada4ccee2d6af5c",
+  "quarrels": "d02afaa86c208492",
+  "shares": "e8816151ced7c99a",
+  "kinds": "63da399734f87892",
+  "legitimacy": "bb20b8944d7430a2",
+  "incomeLines": "dbdb30f60a02ba98"
+ },
+ "c24-city-0": {
+  "people": "3e5e18ea9476fe44",
+  "ties": "7bd49bb48704ea46",
+  "quarrels": "1e3cf1ade5f13b84",
+  "shares": "68a6c158910d3efb",
+  "kinds": "ad2fa7fe0b9506a2",
+  "legitimacy": "451d846f3aa70c9d",
+  "incomeLines": "b97fffcf17b9c97c"
+ },
+ "c24-city-1": {
+  "people": "ee88617e415580b3",
+  "ties": "0e7016c4b3d4a471",
+  "quarrels": "00309348a7340fa6",
+  "shares": "b91520c68de4ccf8",
+  "kinds": "d74039c54fb855cc",
+  "legitimacy": "f06288461c34dfa4",
+  "incomeLines": "ee1f6378b58364e2"
+ },
+ "c24-city-2": {
+  "people": "4032c478470bdba8",
+  "ties": "ddc3b765ffada6c9",
+  "quarrels": "09b31f6403811daf",
+  "shares": "3f0332a1497d761b",
+  "kinds": "ae7d19cc822e58f8",
+  "legitimacy": "70b46a29efa7d969",
+  "incomeLines": "e9de99c3f534d2b0"
+ },
+ "c24-city-3": {
+  "people": "63fa6ed90de8f4be",
+  "ties": "0a8c3634214bff25",
+  "quarrels": "0ea3e2fa970a3b67",
+  "shares": "a2b9ae62eba7efd0",
+  "kinds": "8e213c3e07577e3d",
+  "legitimacy": "c2bacc5b4517a9a0",
+  "incomeLines": "5820a6e91b99de06"
+ },
+ "c24-metropolis-0": {
+  "people": "21a522e431bd643a",
+  "ties": "9ef30378dd8efd8a",
+  "quarrels": "aa64643d13249685",
+  "shares": "d92346724502f513",
+  "kinds": "7dc25ca3ee226086",
+  "legitimacy": "f06288461c34dfa4",
+  "incomeLines": "0830a8a38f3ea95f"
+ },
+ "c24-metropolis-1": {
+  "people": "563ea003deaa0e59",
+  "ties": "b5641f2002cd1deb",
+  "quarrels": "7abe1764313f6c37",
+  "shares": "6bb2970150b5d8a0",
+  "kinds": "6ea479c5519e24ad",
+  "legitimacy": "f06288461c34dfa4",
+  "incomeLines": "636b74e6b5a2873d"
+ },
+ "c24-metropolis-2": {
+  "people": "7d9c6d9bd713ee9b",
+  "ties": "02c88d9b05996a92",
+  "quarrels": "577ad3182edab201",
+  "shares": "3fb9622ddd4904f3",
+  "kinds": "ccf41bba90fc0faf",
+  "legitimacy": "f06288461c34dfa4",
+  "incomeLines": "388e262104aa38f4"
+ },
+ "c24-metropolis-3": {
+  "people": "fab1ca6fee061c5b",
+  "ties": "08eeb4ca6de7b915",
+  "quarrels": "4a15d876927718f2",
+  "shares": "d92346724502f513",
+  "kinds": "7dc25ca3ee226086",
+  "legitimacy": "f06288461c34dfa4",
+  "incomeLines": "8cdbb893f7d704d9"
+ },
+ "pl-occupied-town-0": {
+  "people": "a66012b9340adfff",
+  "ties": "e28594d5e7458e3d",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "623101f7fbef28ed",
+  "kinds": "0b0274bbaed3fed2",
+  "legitimacy": "33de2ccf8103a9fa",
+  "incomeLines": "7a0f5d218eb313c2"
+ },
+ "pl-politically_fractured-city-0": {
+  "people": "186058b9754754d3",
+  "ties": "e4ce437207cef63b",
+  "quarrels": "21d0c2e72d3d3363",
+  "shares": "c8e7574537911a59",
+  "kinds": "0ab9a7db15eb064b",
+  "legitimacy": "a2ad279a0010906f",
+  "incomeLines": "904e116c6785468d"
+ },
+ "pl-succession_void-town-1": {
+  "people": "94ae41554a39f340",
+  "ties": "bcba5ec4c697d22b",
+  "quarrels": "ce66a66b020a7734",
+  "shares": "5d1efaf8bedcecb3",
+  "kinds": "9ca179111de5ebe3",
+  "legitimacy": "27a6ad33435eb5a2",
+  "incomeLines": "1573b731717de134"
+ },
+ "pl-wartime-hamlet-0": {
+  "people": "721770e264c73c64",
+  "ties": "0b06bcdf5512cece",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "24d36b7b4c96a859",
+  "kinds": "9ed5bfb1221fcadc",
+  "legitimacy": "a8a4abc6600f4cca",
+  "incomeLines": "12e81c0368ccf7dc"
+ },
+ "pl-indebted-village-0": {
+  "people": "82da868786b23f0a",
+  "ties": "bb9aa5aa1fb55ec1",
+  "quarrels": "4f53cda18c2baa0c",
+  "shares": "b3a7dcf1b70956ea",
+  "kinds": "4830bfcc2da06054",
+  "legitimacy": "1e14c947e4cf91ad",
+  "incomeLines": "26262a98d17ace5f"
+ },
+ "pl-religious_conversion-metropolis-0": {
+  "people": "d5ebdbe6243e988d",
+  "ties": "8de89ef20604dff4",
+  "quarrels": "60e31c2feb40e8f1",
+  "shares": "ffbce136a22018cb",
+  "kinds": "49ae42380e6092b9",
+  "legitimacy": "e6d0321df0bca660",
+  "incomeLines": "b1739d40ce811259"
+ }
+}

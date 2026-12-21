@@ -2,7 +2,7 @@
  * power/conflicts.js — the standing quarrels between power factions, grounded in
  * the rival and enemy ties that cross them, plus the per-conflict plot-hook builder.
  */
-import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { birthKeyOf, bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { getInstFlags, getStressFlags, pick, randInt } from '../helpers.js';
 import { createGenerationWorldLaw } from '../generationContext.js';
 import { nameOf } from '../../domain/rulingPower.js';
@@ -35,9 +35,9 @@ export const UNPAID_GUARD_HOOK_PAID_TWIN = String(lineText({ text: 'The guard is
 //   instFlags          — institution flags (gov power name, criminal score)
 //   stressFlags        — active stress flags
 //   facts              — the town's facts, for a hook that declares a thing
-const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, stressFlags, facts = null, pay = null) => {
+const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, stressFlags, facts = null, pay = null, tier = null) => {
   // ONE HASH PER QUARREL: it picks the hook and the offer's wording, so no other draw moves.
-  const seedKey = `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::${conflict?.id ?? conflict?.issue}`; // COHERENCE-POWERS-8 (#337): the issue's stable id (its text, for every issue but a reworded one)
+  const seedKey = `${getActiveRng()?.seed ?? ''}::${birthKeyOf(factionA.name, tier)}>${birthKeyOf(factionB.name, tier)}::${conflict?.id ?? conflict?.issue}`; // COHERENCE-POWERS-8 (#337): the issue's stable id (its text, for every issue but a reworded one)
   const seedHash = fnv1a32(seedKey);
   const flagHooks = [];
   if (stressFlags.merchantCriminalBlur)
@@ -174,7 +174,7 @@ export function carryBornQuarrels(born, regen) {
   return { conflicts: [...kept, ...drawn], drawn };
 }
 
-export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null) => { // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
+export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, tier = null) => { // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
   const named = (Array.isArray(powers) ? powers : [])
     .map((row) => ({ name: nameOf(row), category: row?.category, isGoverning: row?.isGoverning === true }))
     .filter((row) => row.name !== '');
@@ -226,7 +226,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
       castFree = applicableTemplates.filter((template) => !template.cast.length),
       offered = castOpen.length ? castOpen : castFree.length ? castFree : applicableTemplates.length ? applicableTemplates : issueTemplates,
       chosen = drawDeclared(offered, {
-        draw: (pool) => pick(pool), facts, key: `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`,
+        draw: (pool) => pick(pool), facts, key: `${getActiveRng()?.seed ?? ''}::${birthKeyOf(factionA.name, tier)}>${birthKeyOf(factionB.name, tier)}::conflict-issue`,
         poolId: 'conflicts:ISSUES', surface: 'power', drawKind: 'R', keepRefused: true,
       }).line || offered[0],
       intensity = ties > 1 ? 'high' : 'moderate';
@@ -246,7 +246,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
       // POWERS-16 (the chair's ruling (r2)): the powers named in the sentence take their prose form, from one leaf; NAMES-1
       // (CN1, the seventh chair's ruling of 2026-11-20): with its article, "The Elder Council and the Craft Guilds are …"
       desc: `${powerNameWithArticle(factionA.name, true)} and ${powerNameWithArticle(factionB.name)} are in ${intensity} conflict over ${chosen.issue.toLowerCase()}. The stakes are ${chosen.stakes.toLowerCase()}.${touched ? ` It reaches ${powerNameWithArticle(touched.name)} too, who are not a party to it.` : ''}`,
-      plotHooks: buildConflictPlotHooks(factionA, factionB, chosen, instFlags, stressFlags, facts, pay),
+      plotHooks: buildConflictPlotHooks(factionA, factionB, chosen, instFlags, stressFlags, facts, pay, tier),
     });
   }
   return conflicts;

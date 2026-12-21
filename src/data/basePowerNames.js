@@ -61,6 +61,45 @@ export function bornNameOf(name) {
   return typeof name === 'string' && Object.hasOwn(BORN_NAME, name) ? BORN_NAME[/** @type {keyof typeof BORN_NAME} */ (name)] : name;
 }
 
+/** The new name -> the old name a birth wrote in its place (the military name is the declared label; the noble name is one a size). */
+const BIRTH_KEY = Object.freeze({ ...BORN_NAME, Military: 'Military/Guard' });
+
+/**
+ * THE BIRTH KEY, THE ONE DOOR OF EVERY DRAW, ID AND TITLE KEYED ON A POWER'S NAME: the old name a birth of this size
+ * wrote where it writes the new name now, so the same seed deals the same people, ties, quarrels and titles under the
+ * simpler names (the owner ordered simpler names, not other people). Every other value, an old name among them, as it is.
+ * The printed name is never this: a page prints the power's own name.
+ * @template T @param {T} name @param {unknown} [tier] the town's size, where the caller holds it @returns {T | string}
+ */
+export function birthKeyOf(name, tier) {
+  if (typeof name !== 'string' || !Object.hasOwn(BIRTH_KEY, name)) return name;
+  if (name === 'Nobility' && tier === 'metropolis') return 'Noble Houses';
+  return BIRTH_KEY[/** @type {keyof typeof BIRTH_KEY} */ (name)];
+}
+
+/**
+ * HOW A BASE POWER SITS IN A SENTENCE (the owner's order, ruled by the powers' chair): each is named as the roster lists
+ * it, after "the" ("the Nobility", "the Merchants", "the Artisans", "the Mages", "the Gentry", "the Manor", "the
+ * Military"), but for the names listed here, which take NO ARTICLE and a SINGULAR verb ("Religion wants", "the Merchants
+ * and Religion vote together", "at odds with Religion"). The one table; `data/people/powerSentenceName.js` reads it.
+ */
+export const BASE_POWER_NO_ARTICLE = Object.freeze(['Religion']);
+
+/** Whether a power's name takes no article in a sentence. @param {unknown} name @returns {boolean} */
+export function takesNoArticle(name) {
+  return typeof name === 'string' && BASE_POWER_NO_ARTICLE.includes(name.trim());
+}
+
+/**
+ * A composed sentence with the article struck before each name that takes none ("the Religion" -> "Religion", "The
+ * Religion" -> "Religion"), for a template whose own text writes the article before its slot. @param {unknown} text @returns {string}
+ */
+export function withoutBarredArticles(text) {
+  let out = String(text ?? '');
+  for (const name of BASE_POWER_NO_ARTICLE) out = out.replace(new RegExp(`\\b[Tt]he ${name}\\b`, 'g'), name);
+  return out;
+}
+
 /**
  * Every old name a name stands for: for a new base name, itself and each old name that became it; for any other name, itself.
  * @param {string} name @returns {string[]}

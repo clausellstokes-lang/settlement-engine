@@ -12,7 +12,7 @@
  * @enforced-by tests/domain/powerSentenceName.test.js
  */
 
-import { boughtHallOldName } from '../boughtHallNames.js';
+import { boughtHallOldName } from '../boughtHallNames.js'; import { takesNoArticle } from '../basePowerNames.js';
 
 /**
  * Every power name the estate writes with a slash or a bracket, and its prose form (the record's label is untouched).
@@ -62,7 +62,7 @@ export function powerNameAfterArticle(name) {
  */
 export function powerNameWithArticle(name, start = false) {
   const body = powerNameAfterArticle(String(name ?? '').trim());
-  if (!body) return '';
+  if (!body) return ''; if (takesNoArticle(body)) return body; // the names' home: "Religion wants", no article
   return `${start ? 'The' : 'the'} ${body}`;
 }
 

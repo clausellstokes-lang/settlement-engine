@@ -51,7 +51,7 @@ import { governingFactionOf } from '../../domain/rulingPower.js';
 import { governingNameOf, powerNameOf } from '../../domain/people/cardPowers.js';
 import { criminalPowersOf } from '../../domain/people/allegiance.js';
 import { membersByRank, membershipIn, powerOrderOf, powersByRankOf } from '../../domain/people/membership.js';
-import { fnv1a32 } from '../../kernel/proseHash.js';
+import { fnv1a32 } from '../../kernel/proseHash.js'; import { bornNameOf } from '../../data/basePowerNames.js'; // a base power's simpler name reads as its old name
 import { resolveGenerationWorldLaw } from '../generationContext.js';
 import { cultureTrueFaceOfRole, cultureTrueFaceOfTitle } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 
@@ -191,7 +191,7 @@ const isHead = (card, place) => !!place.governing && membershipIn(card, place.go
 function isHereditary(card, place) {
   if (BLOOD_TITLE.test(str(cultureTrueFaceOfRole(card)).trim()) || BLOOD_TITLE.test(str(cultureTrueFaceOfTitle(card)).trim())) return true; // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (cultureTrueFaceOfRole/cultureTrueFaceOfTitle, TAIL-TITLES K-C's law), today's answers kept
   if (place.lordly && isHead(card, place)) return true;
-  return powersByRankOf(card, place.order).some((m) => NOBLE_POWER.test(str(m.power)));
+  return powersByRankOf(card, place.order).some((m) => NOBLE_POWER.test(str(bornNameOf(m.power))));
 }
 /** AMENDMENT 2: first of a power the engine reads as the underworld's (`allegiance.js`'s one reading). @param {Rec} card @param {Place} place */
 const isUnderworldHead = (card, place) => arr(card.memberships).some((m) => rec(m).rank === 1 && place.underworld.has(str(rec(m).power)));
