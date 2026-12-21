@@ -135,7 +135,7 @@ describe('a hide written at a card\'s old address between the read and the recor
     expect(kinds().lastIndexOf('read')).toBeGreaterThan(kinds().indexOf('record'));
   });
 
-  test('where the read after the record fails the page stays and says it could not save; the next press carries the late hide', async () => {
+  test('where the read after the record fails the page stays and says the hide is still owed; the next press carries the late hide', async () => {
     const town = clone(MADE);
     const power = rivals(town)[0];
     seat(town, null, null);
@@ -147,7 +147,7 @@ describe('a hide written at a card\'s old address between the read and the recor
         <DossierRail name="Power" settlement={row().settlement}><TownAddingPage kind="powers" saveId="s1" onClose={() => { closed += 1; }} /></DossierRail>
       </EditKitContext.Provider>);
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
-    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="save_failed"]')).not.toBeNull());
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
     await settle();
     expect(closed).toBe(0);
     expect(shut(server.hides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(false);
@@ -170,5 +170,27 @@ describe('a hide written at a card\'s old address between the read and the recor
     const after = server.calls.slice(kinds().indexOf('record'));
     expect(after.filter(([k, , closed]) => k === 'eye' && closed === true).length).toBeGreaterThan(0);
     expect(after.filter(([k, , closed]) => k === 'eye' && closed === false)).toEqual([]);
+  });
+
+  test('once the record has landed and a hide is still owed, the page says so, Cancel asks, and the names cannot be changed', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, null, null);
+    server.lateHide = cardOf(power);
+    server.failReadAt = 2;
+    let closed = 0;
+    const { container } = render(
+      <EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}>
+        <DossierRail name="Power" settlement={row().settlement}><TownAddingPage kind="powers" saveId="s1" onClose={() => { closed += 1; }} /></DossierRail>
+      </EditKitContext.Provider>);
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault="hides_owed"]')).not.toBeNull());
+    expect(pageOf(container).querySelector('[data-town-save-fault]').textContent)
+      .toBe('Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.');
+    for (const field of pageOf(container).querySelectorAll('textarea')) expect(field.disabled).toBe(true);
+    fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Cancel'));
+    await settle();
+    expect(closed).toBe(0);
+    expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).not.toBeNull();
   });
 });

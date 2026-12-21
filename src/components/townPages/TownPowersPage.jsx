@@ -94,20 +94,21 @@ export default function TownPowersPage({ saveId, onClose }) {
   // THE LEAVE GUARD: while a name is changed and not saved, the site's own navigation asks once
   const clearGuard = useRef(() => {});
   useEffect(() => {
-    if ((!moved && !count) || working) return undefined;
+    if ((!moved && !count && !owed) || working) return undefined;
     const clear = setLeaveGuard((go) => { setAsking(() => () => { closedRef.current = true; cancelTownEdit(get, set); go(); }); return false; });
     clearGuard.current = clear;
     return clear;
-  }, [moved, working]);
+  }, [moved, working, owed]);
 
   // THE SAVED ROW READ AGAIN ONCE THE RECORD HAS LANDED: a hide written at a card's old address since the press's first read is carried
-  // to the card's address in the town just written, through the eye's one door; true where nothing is left to carry
+  // to the card's address in the town just written, through the eye's one door; true where nothing is left to carry, 'gone' where the
+  // read finds no row
   const carryLate = async () => {
     const due = owedRef.current;
     if (!due) return true;
     try {
       const again = await saves.read(saveId);
-      if (!again || typeof again !== 'object') return false;
+      if (!again || typeof again !== 'object') return 'gone';
       const late = again.gallery_member_overrides ?? null;
       const check = renameSaveCheck(late, due.baseTown, due.steps);
       if (check.refuse !== null) return false;
@@ -134,7 +135,7 @@ export default function TownPowersPage({ saveId, onClose }) {
       const done = await carryLate();
       setWorking(false);
       setSaving(false);
-      if (!done) { setSaveFault('save_failed'); return; }
+      if (done !== true) { setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
       setOwed(false);
       finish();
       return;
@@ -205,10 +206,11 @@ export default function TownPowersPage({ saveId, onClose }) {
     const done = await carryLate();
     setWorking(false);
     setSaving(false);
-    if (!done) { setOwed(true); setSaveFault('save_failed'); return; }
+    // THE RECORD HAS LANDED: told as saved with the hide still owed, unless the read found no row
+    if (done !== true) { setOwed(true); setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
     finish();
   };
-  const onCancel = () => { if (moved || count) setAsking(() => close); else close(); };
+  const onCancel = () => { if (moved || count || owed) setAsking(() => close); else close(); };
 
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
@@ -232,7 +234,7 @@ export default function TownPowersPage({ saveId, onClose }) {
           <div className="tp-list">
             {powers.map((name) => (
               <div key={name} className="tp-part tp-namerow" data-town-power={name}>
-                <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working}
+                <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working || owed}
                   value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
               </div>
             ))}

@@ -42,20 +42,19 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | --- | --- | --- |
 | N2 | 1 | 11409670:  a write of the town made earlier on this device that waits to land still lands after a Save that fails. Case: tests/store/townEditSaveKeepsEarlier (2, red first, the real outbox). The three live pages' 16 named files: 62 cases green |
 | N3 | 2 | a5265c71, re-aim d351a621: a Save whose record the server holds is told as saved, on the three live pages and the powers page alike; one it does not hold is not; a row that holds the record this device wrote is not called changed somewhere else. Cases: tests/store/townEditSaveLanded (3, red first; a server double that stamps the record), tests/ui/townPowersSaveFails (its double now stamps the record, by the chair's ruling; one case added, red first). 25 named files, 118 cases green, the old lost-answer case aside, then re-aimed: 5 of 5 green |
-| N4 | 3 | BLOCKED on a ruling (below, QUESTIONS); N1 and N5 worked meanwhile |
+| N4 | 3 | held line 8e3cc3f5 (the chair's words); the commit that carries this row: once the record has landed and a hide is still owed, the page says so in that line, Cancel and leaving ask, the name fields are off; a read that finds no row still says could-not-save (true). Case added to tests/ui/townPowersLateHide, red first. 11 named files, 73 cases green |
 | N1 | 4 | 2f867e8c: a carried hide is closed at every id its card has after the rename, where cards meet under one true id. Case: tests/ui/renameHidesMeetingCards (2, red first; a plant reds it again, taken out). 17 named files (104 cases) and the two chain cases (6, one worker) green |
 | N5 | 5 | 7507f6e6: once the record has landed, a late carry that fails part way asks no address open. Case: tests/ui/townPowersLateHide, one case added (its double now takes two late hides and a failing eye), red first; a plant reds it again, taken out. 27 named files (235 cases, the 14 non-chain files under tests/security that read the kit's state among them) and the two chain files under tests/security (177 cases, one worker) green |
 | S2 | 6 | its two open parts cured as N2 (11409670) and N3 (a5265c71); 8426f62e makes the Cancel case of tests/store/townEditSaveFails strict, by the chair's ruling: the outbox's retries wired and run, nothing written after (a plant that keeps the failed write waiting reds it, taken out). 3 named files, 10 cases green |
-| S1 | 7 | the page's side: the leaving and Cancel while a carry is owed go with N4 (blocked, above); a late field writing: a question below; the rest is the database's (below) |
+| S1 | 7 | leaving and Cancel while a carry is owed: cured with N4; a late field writing: ruled, next; the rest is the database's (below) |
 | S4, second part | 8 | 2853b75b, the page's side: the kit's card eye is written (closed all or none, opened each) at every id the card is shown by. Case: tests/ui/cardEyeDrawnServed.pglite (3, on the chain, both roads, the kit's own eye pressed; red first; a plant reds it again, taken out). 27 named files (235 cases, the 14 non-chain kit files under tests/security among them) and 4 chain files (183 cases, one worker; the 2 chain kit files under tests/security among them) green |
 
 ## QUESTIONS, BY LABEL
 
-- N4: its cure needs a sentence of its own, and the order gives no words. PROPOSED (code hides_owed): "Saved. A hidden
-  power is not yet hidden under its new name. Press Save to finish." Sent to the chair; N4 is built whole on the answer
+- N4: RULED (the chair's words, one word added); built
 
 - S1, a late field writing at a card's old address once the record has landed: the late carry refuses it, so the carry stays
-  owed for ever. PROPOSED smallest answer: the card is closed at its new addresses (hides more) and the carry is done. Not built
+  owed for ever. RULED YES: the card is closed at its new addresses (hides more) and the carry is done
 
 ## THE MINOR ITEMS (the chair's ruling: after N1 to N5; labelled M1 to M4 here)
 
@@ -102,6 +101,10 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 - N3, one commit (d351a621): tests/ui/townPowersSaveFails.test.jsx, the lost-answer case: old, the press was told
   could-not-save and the next press wrote; new, the press is told saved (the working copy closed, no fault line, one failed
   answer). Cause: N3's cure
+
+- N4, in its cure's commit (the chair's ruling): tests/ui/townPowersLateHide.test.jsx, the third case: old, the fault
+  save_failed and a title saying could-not-save; new, hides_owed and a title saying the hide is still owed. NOT moved,
+  though the ruling named it: townPowersSmallTruths' first case (a row gone after the write): its could-not-save is true
 
 ## CHOICES NOT BUILT
 
