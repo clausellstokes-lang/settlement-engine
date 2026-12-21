@@ -35,10 +35,24 @@ export const GERMANIC_OFFICE_OF = Object.freeze({ 'the steward': 'Meyer', 'the r
 export const GERMANIC_TRADES = Object.freeze(['Müller', 'Schmidt', 'Bauer', 'Wagner', 'Fischer', 'Weber', 'Meyer', 'Schneider',
   'Richter', 'Koch', 'Becker', 'Schulz', 'Hoffmann', 'Schäfer', 'Schröder', 'Zimmermann', 'Krüger', 'Köhler', 'Maier', 'Huber',
   'Wirth', 'Keller', 'Brauer', 'Pfeiffer', 'Schenk', 'Forster', 'Gärtner', 'Jäger', 'Vogt', 'Zimmerer', 'Meister', 'Schmitt',
-  'Mayer', 'Schubert', 'Lehmann', 'Stahl']);
+  'Mayer', 'Schubert', 'Lehmann', 'Stahl',
+  'Ackermann', 'Armbruster', 'Bader', 'Baumann', 'Becherer', 'Beutler', 'Binder', 'Bogner', 'Brenner', 'Buettner', 'Decker',
+  'Drechsler', 'Dreher', 'Drescher', 'Droste', 'Falkner', 'Fiedler', 'Fuhrmann', 'Faehrmann', 'Gerber', 'Glaser', 'Gloeckner',
+  'Grapengiesser', 'Guertler', 'Hafner', 'Hirte', 'Kannengiesser', 'Kastner', 'Kaufmann', 'Kellner', 'Kirchner', 'Knochenhauer',
+  'Kretschmer', 'Kraemer', 'Kaemmerer', 'Koerber', 'Kuefer', 'Kuerschner', 'Kuester', 'Lederer', 'Leitgeb', 'Laeufer', 'Maler',
+  'Marschall', 'Maurer', 'Metzger', 'Maelzer', 'Muenzer', 'Pauker', 'Pelzer', 'Pfister', 'Pflueger', 'Pfoertner', 'Rademacher',
+  'Riemer', 'Salzer', 'Sattler', 'Sauter', 'Scherer', 'Schiffer', 'Schlosser', 'Schnitter', 'Schreiber', 'Schumacher',
+  'Schuster', 'Schuetze', 'Seiler', 'Singer', 'Spengler', 'Sporer', 'Steinhauer', 'Steinmetz', 'Stellmacher', 'Taschner',
+  'Toepfer', 'Vogler', 'Walker', 'Weissgerber', 'Waechter', 'Zehender', 'Zeidler', 'Zoellner', 'Truchsess', 'Messner',
+  'Weinmann', 'Fleischmann', 'Wollenweber', 'Schwerdtfeger', 'Kleinschmidt', 'Messerer', 'Huter', 'Boettcher', 'Kuebler',
+  'Holzschuher', 'Schindler', 'Plattner', 'Fleischer', 'Fleischhauer', 'Tischler', 'Goldschmidt', 'Messerschmidt', 'Hufschmidt',
+  'Kupferschmied', 'Schnitzer', 'Kessler', 'Weingaertner', 'Kalkbrenner', 'Wamser']);
 
 /** G4, WHERE THE HOUSE STANDS: the naming list's names of a place or a dwelling. */
-export const GERMANIC_DWELLINGS = Object.freeze(['Gruber', 'Berger', 'Steiner', 'Moser', 'Baum', 'Brandt', 'Fischbach', 'Waldmann']);
+export const GERMANIC_DWELLINGS = Object.freeze(['Gruber', 'Berger', 'Steiner', 'Moser', 'Baum', 'Brandt', 'Fischbach', 'Waldmann',
+  'Hofer', 'Pichler', 'Busch', 'Dorn', 'Hagedorn', 'Backhaus', 'Bruehl', 'Brink', 'Horst', 'Kamp', 'Pohl', 'Teichmann',
+  'Bachmann', 'Brinkmann', 'Lindemann', 'Grundmann', 'Steinweg', 'Buschmann', 'Kirchhof', 'Baumgarten', 'Strauch', 'Angermann',
+  'Thalmann', 'Eichler']);
 
 /**
  * G5, A NICKNAME: the naming list's nicknames, less the one a modern reader takes as a disparaging word for a priest (named for the
@@ -46,7 +60,13 @@ export const GERMANIC_DWELLINGS = Object.freeze(['Gruber', 'Berger', 'Steiner', 
  */
 export const GERMANIC_NICKNAMES = Object.freeze(['Klein', 'Wolf', 'Braun', 'Krause', 'Lange', 'Schwarz', 'Fuchs', 'Vogel', 'Jung',
   'Haas', 'Fink', 'Adler', 'Groß', 'Roth', 'Weis', 'Weise', 'Held', 'Reich', 'Sauer', 'Licht', 'Neumann', 'Naumann', 'Biber',
-  'Kern', 'Engel', 'Friedmann']);
+  'Kern', 'Engel', 'Friedmann',
+  'Kraushaar', 'Haupt', 'Wrede', 'Herbst', 'Schilling', 'Vetter', 'Hahn', 'Hirsch', 'Holzapfel', 'Sonntag', 'Kranich', 'Specht',
+  'Storch', 'Geier', 'Sperling', 'Taube', 'Gans', 'Ochs', 'Bock', 'Kalb', 'Hecht', 'Froehlich', 'Freund', 'Gut', 'Kopf', 'Bart',
+  'Frosch', 'Schwan', 'Sommer', 'Winter', 'Schnee', 'Freitag', 'Apfel', 'Pfeffer', 'Stolz', 'Riese', 'Koenig', 'Vater', 'Oheim',
+  'Wurm', 'Sonne', 'Hering', 'Kahle', 'Loewe', 'Habenicht', 'Biedermann', 'Falke', 'Ostertag', 'Pfau', 'Senf', 'Brot', 'Bier',
+  'Schenkel', 'Wurst', 'Schaf', 'Duerr', 'Kurz', 'Glatz', 'Klug', 'Baer', 'Pilz', 'Wind', 'Nebel', 'Sturm', 'Hornung', 'Pfund',
+  'Ehrlich', 'Schaden', 'Spatz', 'Wunderlich', 'Fruehauf', 'Stiefel', 'Korb', 'Huebsch', 'Mock', 'Mueck', 'Bruder', 'Sohn']);
 
 /**
  * THE ORNAMENTAL SHAPE OF A LATER AGE IS NOT FORMED (N-38 point 6 (f), reading N-21 point 3 (d) for the maker's own compounds): a
