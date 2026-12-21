@@ -62,6 +62,8 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  * daughter's form ("O'Reilly", "Ní Reilly"; "MacQuarrie", "NicQuarrie"; NAME FORMS B 1, N-27 point 3 (a)). `woman: 'table'` is the
  * Slavic-inspired woman's form, by the endings' table where it holds the word, else by rule (NAME FORMS B 2, N-28 point 3 (d)).
  * A row with `blocks` names its people by one block a town, keyed by the birth: each block's columns stand in the row's place.
+ * `blockLabel`: the keyed hash's own label (default 'block'); `strictHalves`: the town's name never joins two blocks' halves
+ * (CULTURES WIRE 1: one people a town).
  * @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' | 'daughter' | 'table', particle?: string, womanParticle?: string }} FormColumns
  */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
@@ -73,7 +75,8 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
  *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean, people?: 'gaelic' | 'brittonic' }>,
  *   numbers: { words: string[], share: number }, pools: Record<string, any>, guard: { shorterThan: number, words: string[] },
  *   blocks?: Readonly<Record<string, { share: number, forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>,
- *   alone: Record<string, number>, pools: Record<string, any>, marks?: NameFormRow['marks'] }>>, houseAlone?: boolean }} NameFormRow
+ *   alone: Record<string, number>, pools: Record<string, any>, marks?: NameFormRow['marks'] }>>, houseAlone?: boolean,
+ *   blockLabel?: string, strictHalves?: boolean }} NameFormRow
  */
 
 /**
