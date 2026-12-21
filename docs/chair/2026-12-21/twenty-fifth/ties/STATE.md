@@ -1,6 +1,6 @@
 # TIES 1: STATE (lane/ties-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 07:04 UTC.
+Written 2026-12-21 07:15 UTC.
 
 ## BUILT, BY SHA
 - (a) MEASURE: sent to the chair by message (24 towns, 692 ties, 22 quarrels). No file.
@@ -11,11 +11,13 @@ Written 2026-12-21 07:04 UTC.
   the rule on the base are forged letter for letter (the whole record's hash); the 16 outside it move, and all 36
   stand inside the rule after.
 
-- (d) UPDATE ROWS U1 to U8 and U10: this commit (src/data/npcData.js, src/data/tensionCauses.js and their pins).
+- (d) UPDATE ROWS U1 to U8 and U10: 3f7b2ea8 (src/data/npcData.js, src/data/tensionCauses.js and their pins).
+- (d) CAUSES C1 to C40: 73db64ed (src/generators/power/conflictIssues.js; 44 causes are 84). The 24 towns still stand
+  inside both rules after it.
 
 ## NOT BUILT YET
 - (d) U9 (a stored, matched word: left letter for letter, the chair to rule).
-- (d) kinds K1 to K9, causes C1 to C40, the security case for K8 and K9.
+- (d) kinds K1 to K9 and the security case for K8 and K9: NOT WIRED. No kind's line is in the store yet.
 
 ## RED AND WHY
 - none of mine by name.
@@ -43,11 +45,16 @@ Written 2026-12-21 07:04 UTC.
 - see NEW-LINES.md part D (four lines).
 
 ## TESTS RE-AIMED
+- tests/generators/conflictRulingIssue.test.js (4b629882, the file alone): the witness rr2s-town-calm-rand-1 (the Military
+  Council and the Merchant Guilds) is now rr2s-town-calm-rand-169 (the Arcane Council and the Guard), with the cause's
+  other own hook. Cause: the pool the pick reads is forty longer.
 - with the update rows, in their commit: tests/generators/bar3People2Rows.test.js (the KEEP row of r2r-village-29: old
   "paid ... bail eleven years ago", new "once paid a fine that would have ruined ..."); tests/domain/tensionCauses.test.js
   (crime_wave digest de7d5b90d47f4378 to 5aeaeec5a4be932a, row U10); tests/lint/samenessHideable.houseReadings.json (three
   shas of the three shrine lines of U6, U7, U8); tests/lint/presumedThings.widened.register.json (the same three lines'
   text and hash); docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json (the ledger text of U1 to U8).
+- RED ON THE BASE TOO among the tests the causes name, not mine: architecture/powerKindNameReads (five files
+  unlisted, none mine), lint/presumptionClasses.walker (two cases, no line of mine in them).
 - RED ON THE BASE TOO among the tests these rows name, not mine: lint/presumedThings.walker (three cases),
   lint/oneSpelling.walker (three), lint/samenessHideable.walker (TOTALITY), domain/display/tensionCause (payCut),
   generators/bar3People2Rows (r2s-religious_conversion-village-0).
@@ -60,17 +67,20 @@ Written 2026-12-21 07:04 UTC.
 - a tenth kind, a courtship (the standing type word "lover" has no kind): not ordered, not built.
 
 ## RESUME PLAN
-1. Read the seating message's unit (d) and NEW-LINES.md whole; (a), (b), (c) are done and pushed.
-2. Owed for (c), if the chair asks: run the 114 stored-town test files on the base (b81a15f60) and take the
-   difference from the 23 listed above. Record none of them again.
-3. (d) the update rows are done but U9; next the causes C1 to C40, then each kind a commit of its own.
-4. A new kind is a new key in STRESS_ECONOMIC_EFFECTS (src/data/npcData.js) with a STANDING type word; the hiding
-   reads the type. It is dealt by widening after the roll (NEW-LINES.md part A), keyed, in src/generators/npc/tieKind.js.
-5. A kind that names one card first needs its order: see how mentor ties are written elder first in
-   src/generators/power/relationshipArchetypes.js (REVERSED_TIE), and do the same by the kind's own fact.
-6. Readers to teach per kind: THEME_OF_REL_ARCHETYPE in src/domain/hookThemes.js (a walker holds it), TIE_TEMPER,
-   CAP_REPICK_KEYS in ties.js if the kind fits any pair, the pool census registers under tests/lint and scripts/census.
-7. K8 and K9: red first, a NEW case under tests/security, a plant on a scratch copy; no standing file there changes.
-8. Causes: rows in BASE_ISSUES (src/generators/power/conflictIssues.js); tests/generators/conflictCast.test.js holds them.
-9. Tests by name through sh scripts/gate-tail.sh; push by git push origin HEAD:refs/heads/lane/ties-2026-12-21.
-10. One line to the chair for each push; no pull request.
+1. Done and pushed: (a), (b), (c), (d) update rows but U9, (d) the forty causes. Left: the nine kinds, all of them.
+2. Read NEW-LINES.md parts A and B whole: the lines, the fact each kind is read from, who is named first.
+3. Lines: a new data file beside src/data/people/handlerTieLines.js, wrapped by pairProse in src/data/npcData.js and
+   joined INTO STRESS_ECONOMIC_EFFECTS (archetypeKeyOf, the hook-theme walker and the pool ids read that table).
+4. Dealing: after tieArchetype in src/generators/people/ties.js (first pass), widen by key
+   (fnv1a32 of seed, pair, "kind") among the rolled kind and its new kinds whose fact holds; part A has the table.
+5. Order: where a kind names one card first, write it so by REVERSED_TIE as the mentor tie is written elder first
+   (src/generators/power/relationshipArchetypes.js, the block that reads archetype.type === 'mentor_student').
+6. Teach per kind, in its commit: THEME_OF_REL_ARCHETYPE (src/domain/hookThemes.js), TIE_TEMPER if warm or cold,
+   CAP_REPICK_KEYS (ties.js) only for a kind any pair can hold, docs/census/declarations ledger, the registers a
+   walker names. The type word is a STANDING one, so pages, the dossier and the hiding need nothing.
+7. K8 (debtor_creditor) and K9 (political) are of the hidden class by their type word: red first, a NEW case file
+   under tests/security, a plant on a scratch copy; change no standing file there.
+8. Each kind moves towns: prove the 24 seeds owner-typical-<tier>-<1..4> stay inside both rules; re-aim a moved
+   witness town in a commit of its own; record no stored town again.
+9. Tests by name through sh scripts/gate-tail.sh; base reds are listed above, do not chase them.
+10. Push by git push origin HEAD:refs/heads/lane/ties-2026-12-21; one line to the chair; no pull request.
