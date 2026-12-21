@@ -56,6 +56,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { DOOR, openDoors } from './support/openDoors.js';
+import { makeSettlement, saveRecord, stillInit, seedOf, AUTH } from './support/pageProof.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium suite: it sets its own viewports');
 
@@ -645,11 +646,19 @@ async function paintedOverRevealAtTerms(page, z) {
   }, { paintedAtSrc: PAINTED_AT, zIndex: z });
 }
 
+// FIX 3 (e2), RULED BY THE CHAIR: the stand-in moved from /terms to a made settlement's page. SITE-GROUND 1's wash isolates
+// main#main-content on every wash page but the dossier sheet (src/styles/siteWash.css:49, 0e723c7391, an ordered look rule),
+// and /terms is on the wash, so a stand-in inside main there is held under the footer. The real reveal renders only with a
+// made settlement (GenerateWizard.jsx), whose page is the dossier sheet, where main is not isolated: the probe stands there.
+// Old place: /terms. New place: a saved settlement's page (/settlements/proof-save-1, data-sheet dossier). Expectations unchanged.
 test('the generation reveal covers the in-flow phone footer; the desktop band shows over it like the header', async ({ page }) => {
   const z = revealLayerZ();
   await freshPage(page);
+  const town = await makeSettlement(process.cwd());
+  await page.addInitScript(stillInit, { seed: seedOf('pinned-footer-reveal'), storage: { settlement_mock_auth: JSON.stringify(AUTH.free), dnd_settlement_saves: JSON.stringify([saveRecord(town)]) } });
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/terms', { waitUntil: 'domcontentloaded' });
+  await page.goto('/settlements/proof-save-1', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.page-wash[data-sheet="dossier"] main#main-content'), 'presence control: the page is the dossier sheet').toHaveCount(1);
   await settleChrome(page, { pinned: false });
   // The collapsed page sits scrolled to its end while the reveal plays, so the footer is in view.
   await scrollToY(page, 'max');
