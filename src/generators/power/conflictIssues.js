@@ -46,7 +46,7 @@ const RULE = Object.freeze(['governing', 'government', 'council']);
  * A declared hook (BAR2-PEOPLE, PP10): a line that moves something by road or water `excludes` the siege, and its twin
  * (`twinOf` its text, `crisis` the siege) says the same quarrel with nothing moving; the twin is reached only by
  * resolution, so no draw moves (drawDeclared.js).
- * @typedef {{ text: string, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string>, twinOf?: string }} ConflictHook
+ * @typedef {{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string>, twinOf?: string }} ConflictHook
  */
 /** UNDER A SIEGE nothing comes in or goes out by road, gate or water (the chair's law). */
 const NOT_UNDER_SIEGE = Object.freeze(['crisis: under_siege']);
@@ -247,6 +247,175 @@ export const BASE_ISSUES = Object.freeze(/** @type {Array<Omit<ConflictIssue, 'i
   { id: 'A ruling one power refuses to obey', issue: 'A ruling that one power refuses to obey', stakes: 'Authority', flag: null, cast: [[...RULE]], hooks: [
     'The ruling was given in writing, and the copy that was posted is not the one that was signed.',
     'A man sent to enforce the ruling was turned away, and has asked for others to go with him.',
+  ] },
+  // ── TIES 1 (the owner's order of 2026-12-21, "Update and expand ties and quarrels"): forty more causes ──────────
+  // The sheet: docs/chair/2026-12-21/twenty-fifth/ties/NEW-LINES.md part C (C1 to C40), for the owner to strike. Each
+  // declares its cast and what the town must have; a hook that names a thing of the town declares it too.
+  // any two powers
+  { issue: 'Credit for a success both claim', stakes: 'Credit', flag: null, cast: [], hooks: [
+    'Both sides have paid for a stone to mark the deed, and the carver has been told to cut two different names.',
+    'A clerk who kept the record of who did what has been offered money by each side to remember it their way.',
+  ] },
+  { issue: 'An insult given in public and not withdrawn', stakes: 'Honour', flag: null, cast: [], hooks: [
+    'The words were said before a full room, and three of the people who heard them now tell three different versions.',
+    'An apology has been written out, and the go-between carrying it has been stopped twice on the way.',
+  ] },
+  { issue: 'A boundary between their holdings', stakes: 'Ground', flag: null, cast: [], hooks: [
+    'A marker post was moved in the night, and the only person who saw it done wants paying before he talks.',
+    'An old man remembers where the line ran, and both sides have sent someone to sit with him.',
+  ] },
+  { issue: 'A marriage between the two camps that one side opposes', stakes: 'Alliance', flag: null, cast: [], hooks: [
+    'The couple mean to marry whatever is decided, and want someone to carry letters between them.',
+    "One family has hidden the bride's portion, and the other wants it found before the day.",
+  ] },
+  { issue: 'A death that each side blames on the other', stakes: 'Justice', flag: null, cast: [], hooks: [
+    'The body was moved before anyone in authority saw it, and someone knows where it first lay.',
+    'A witness saw who was in the lane that night and has told nobody, because both sides would want the answer changed.',
+  ] },
+  { issue: 'The keeping of a fund the two hold in common', stakes: 'Money held in common', flag: null, cast: [], hooks: [
+    'The chest has two locks and two keyholders, and it was found open with neither key used.',
+    'The tally of what was paid in does not match what is there, and each side has its own copy of the tally.',
+  ] },
+  { issue: 'Who is to host an important visitor', stakes: 'Prestige', flag: null, cast: [], hooks: [
+    "The visitor's servant has been taking gifts from both sides and promising each the same thing.",
+    'Rooms have been made ready in two houses, and the visitor has not yet said which.',
+  ] },
+  { issue: 'An old feud between their founders', stakes: 'Inherited honour', flag: null, cast: [], hooks: [
+    "A letter from the founders' day has turned up, and it tells the story differently from either side.",
+    'The grave of one founder has been defaced, and the other side swears it had no hand in it.',
+  ] },
+  { issue: 'Rumours spread by one about the other', stakes: 'Good name', flag: null, cast: [], hooks: [
+    'The rumour has been traced as far as one kitchen door, and nobody will say who stood at it.',
+    'Someone is being paid by the week to repeat it, and has started to add details of their own.',
+  ] },
+  // trade
+  { issue: 'Debased coin passed in trade', stakes: 'Sound money', flag: null, cast: [['economy']], hooks: [
+    'A purse of light coin has been traced back two hands, and the third hand will not be named.',
+    'Someone has a set of honest scales and has been warned not to bring them out.',
+  ] },
+  { issue: 'Wages held back from hired hands', stakes: 'Labour', flag: null, cast: [['economy']], hooks: [
+    'The hands have stopped work and are sitting in the yard, and someone has been sent to learn who put them up to it.',
+    "A paymaster's book shows wages paid that the hands say they never saw.",
+  ] },
+  { issue: 'A craft secret carried from one shop to the other', stakes: 'Trade knowledge', flag: null, cast: [['economy']], hooks: [
+    "A journeyman changed masters, and a month later the new shop was making the old shop's best piece.",
+    'The pattern book is missing, and whoever has it has offered it to both sides.',
+  ] },
+  { issue: 'Spoiled goods sold as sound', stakes: 'Trust in trade', flag: null, cast: [['economy']], hooks: [
+    'A family fell ill after buying, and the seller says the goods were sound when they left the shop.',
+    'The spoiled stock was to be burned, and somebody sold it instead.',
+  ] },
+  { issue: 'Use of a shared yard and cart-way', stakes: 'Access', flag: null, cast: [['economy']], hooks: [
+    'A cart was left across the way overnight, and by morning its wheels were off.',
+    'Each side has a paper giving it the right of way, and the two papers bear the same seal.',
+  ] },
+  { issue: 'A contract awarded without open bidding', stakes: 'Fair dealing', flag: null, cast: [['economy', ...RULE]], hooks: [
+    'The losing bidder has learned the winning price, and it was higher than his own.',
+    'The clerk who opened the bids has bought a new house.',
+  ] },
+  { issue: 'Hoarding against a rise in price', stakes: 'Supply and price', flag: null, cast: [['economy']], hooks: [
+    'A locked store is said to be full while the shops are empty, and someone wants it opened before witnesses.',
+    'A buyer is going from door to door paying over the price for everything that will keep.',
+  ] },
+  { issue: 'Strangers trading without paying their dues', stakes: 'Local privilege', flag: null, cast: [['economy']], needs: ['market'], hooks: [
+    { text: 'A stall with no token has traded three market days running, and nobody will say who lets it stand.', needs: ['market'] },
+    "A stranger's goods were seized for unpaid dues, and the stranger turns out to have a friend on one side.",
+  ] },
+  { issue: 'Mooring rights at the quay', stakes: 'Access to the water', flag: null, requires: 'water_trade', cast: [['economy', ...RULE]], needs: ['docks'], hooks: [
+    { text: 'A boat was cut loose from its mooring in the night and found adrift, unharmed.', needs: ['docks'] },
+    { text: 'The best berth has been promised to two masters, and both have paid for it.', needs: ['docks'] },
+  ] },
+  { issue: 'A partnership dissolved in anger', stakes: 'Shared assets', flag: null, cast: [['economy'], ['economy']], hooks: [
+    "The partnership's stock was divided on paper, and half of it cannot be found.",
+    'A customer owes the old partnership money, and both sides have told him to pay them.',
+  ] },
+  { issue: "A maker's mark copied", stakes: 'Reputation of the work', flag: null, cast: [['economy'], ['economy']], hooks: [
+    "Poor work is turning up under a good maker's mark, and the maker wants to know whose punch struck it.",
+    'A die-cutter was paid to copy a mark and was told it was for the owner.',
+  ] },
+  { issue: 'A bequest left to both and worded badly', stakes: 'An inheritance', flag: null, cast: [['religious'], ['economy', 'noble']], hooks: [
+    'The will names "my brothers", and both sides claim the word.',
+    "The dead man's servant heard what he meant, and has gone to stay with relations.",
+  ] },
+  { issue: 'Goods taken and offered back for a price', stakes: 'Ransom of goods', flag: null, cast: [['criminal'], ['economy']], hooks: [
+    'The price has been named, and the owner wants to know whether the goods are still whole before he pays it.',
+    'A go-between is carrying offers both ways and keeping a part of each.',
+  ] },
+  { issue: 'A gaming debt that one side will not honour', stakes: 'Debts of the table', flag: null, cast: [['criminal']], hooks: [
+    'The loser says the dice were false, and the dice have since been lost.',
+    'The debt has been sold on to someone harder, who means to collect it this week.',
+  ] },
+  { issue: 'A stolen thing that both sides want returned quietly', stakes: 'Discretion', flag: null, cast: [['criminal']], hooks: [
+    'The thing has changed hands twice since it was taken, and the second buyer does not know what he holds.',
+    'One side wants it back; the other wants it never to have been taken at all.',
+  ] },
+  // arms and order
+  { issue: 'Billeting of armed men on households', stakes: 'Hearth and purse', flag: null, cast: [['military']], needs: ['soldiers'], hooks: [
+    'A household has barred its door against those sent to lodge there, and the neighbours are bringing it food.',
+    "A billeting list was drawn up, and every house on it belongs to the other side's friends.",
+  ] },
+  { issue: 'Arms kept by those with no right to bear them', stakes: 'Who may go armed', flag: null, cast: [['military', ...RULE]], hooks: [
+    'A cellar of pikes has been found, and nobody admits to owning the cellar.',
+    'Someone has been handing out arms by night and will not say on whose word.',
+  ] },
+  { issue: 'Who holds the keys to the gate at night', stakes: 'Control of coming and going', flag: null, cast: [['military', ...RULE]], needs: ['gate'], hooks: [
+    { text: 'The gate was opened after dark last week, and neither keyholder admits to it.', needs: ['gate'] },
+    'A copy of the key has been cut, and the one who cut it remembers who ordered it but is afraid to say.',
+  ] },
+  { issue: 'Rough handling of local people by the watch', stakes: 'Trust in the watch', flag: null, cast: [['military']], needs: ['watch'], hooks: [
+    { text: 'A man was beaten by the watch and let go without charge, and he can name the one who did it.', needs: ['watch'] },
+    { text: 'The watch says he fell. Two people saw otherwise, and one has already changed her story.', needs: ['watch'] },
+  ] },
+  { issue: 'Repairs to the walls, and who must pay for them', stakes: 'Defence and its cost', flag: null, cast: [['military', ...RULE]], needs: ['walls'], hooks: [
+    { text: 'A stretch of wall has been cracked since spring, and the money set aside to mend it cannot be found.', needs: ['walls'] },
+    { text: 'A workman says the wall could be mended for half the sum, and has been told to keep quiet.', needs: ['walls'] },
+  ] },
+  // faith
+  { issue: 'A burial ground that is nearly full', stakes: 'The dead and their fees', flag: null, cast: [['religious']], hooks: [
+    'A grave was opened for a new burial and found occupied, and the family of the first wants to know who sold the plot twice.',
+    'Ground has been offered for a new yard, at a price, by someone who stands to gain from the quarrel.',
+  ] },
+  { issue: 'The keeping of a holy thing', stakes: 'Sanctity', flag: null, cast: [['religious']], hooks: [
+    'The thing was carried in procession last year by one side, and has not been seen in its place since.',
+    'A copy has been made, and nobody is now sure which is the copy.',
+  ] },
+  { issue: 'The teaching of children', stakes: 'The next generation', flag: null, cast: [['religious', ...RULE]], hooks: [
+    "A teacher was dismissed for what was said in a lesson, and the pupils' parents are divided over it.",
+    'A primer has been written by one side, and the other wants every copy gathered in.',
+  ] },
+  { issue: 'Alms, and who decides who receives them', stakes: 'Charity and influence', flag: null, cast: [['religious']], hooks: [
+    'A family was struck from the alms list after being seen with the wrong people.',
+    'The alms were given out twice last month to the same doors, and not at all to others.',
+  ] },
+  { issue: 'Sanctuary given to a wanted person', stakes: 'Law against mercy', flag: null, cast: [['religious'], ['military', ...RULE]], hooks: [
+    'The fugitive is inside and will not come out, and someone is taking in food by night.',
+    'Those waiting outside have been told to do nothing, and one of them does not mean to obey.',
+  ] },
+  // land
+  { issue: 'A right of way across private land', stakes: 'Custom and passage', flag: null, cast: [['noble']], hooks: [
+    'A path people have walked for generations was fenced last month, and the fence was down by morning.',
+    'An old charter grants the right "for ever", and the page that says to whom has been torn.',
+  ] },
+  { issue: 'An inheritance with two claimants', stakes: 'Title and land', flag: null, cast: [['noble']], hooks: [
+    'A claimant has come forward with papers and a likeness to the dead man, and one side would like both examined closely.',
+    'The nurse who knew which child was the elder is still alive, and both sides have learned where.',
+  ] },
+  { issue: 'Service owed by tenants, and how much', stakes: 'Labour on the land', flag: null, cast: [['noble']], hooks: [
+    'The tenants have sent a spokesman, and the spokesman has since been offered a better holding.',
+    "A custom roll says three days' work a season, and the tenants are being asked for five.",
+  ] },
+  // rule
+  { issue: 'A curfew, and who is exempt from it', stakes: 'Freedom after dark', flag: null, cast: [[...RULE, 'military']], hooks: [
+    'A man of one side was taken up after the bell while men of the other walked past.',
+    'Passes for the night hours are being sold, and nobody admits to signing them.',
+  ] },
+  { issue: 'The upkeep of the roads', stakes: 'Common works', flag: null, cast: [[...RULE]], hooks: [
+    'A cart went through a rotten plank last week, and the carter means to be paid by someone.',
+    'The money for the work was collected a year ago, and the work has not begun.',
+  ] },
+  { issue: 'A privilege that one side says has lapsed', stakes: 'Standing rights', flag: null, cast: [[...RULE]], hooks: [
+    'The charter was to be renewed on a certain day, and the day passed while its keeper was away.',
+    "Two readings of one clause are in dispute, and the only scholar who could settle it is in one side's pay.",
   ] },
 ]).map((row) => Object.freeze({ id: row.issue, ...row })));
 
