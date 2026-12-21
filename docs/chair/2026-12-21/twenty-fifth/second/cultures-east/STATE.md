@@ -15,7 +15,9 @@
 - The ruling of 05:01 UTC (Kapopi leaves; the rest stands) and the close: `7b630802fb`.
 - CULTURES EAST 4, the coast redone with its sources OPENED (eleven works read whole; ROWS.md part 3, OWNER-PART.md coast): `baac526d0`.
 - The highland redone with its sources OPENED (charters, the monks' acts, three chronicles; 35 men, 3 women, 2 place halves added): `d7b124d6c`.
-- The Nile redone with the Warsaw database OPENED (281 names' attestations read; 43 men, 27 women): the commit that carries this line.
+- The Nile redone with the Warsaw database OPENED (281 names' attestations read; 43 men, 27 women): `6dc684b7d`.
+- STATE and RESUME PLAN brought current for CULTURES EAST 4: the commit that carries this line.
+- COUNTS NOW (dated / NOT DATED): highland men 48/6, women 15 (12 ROYAL KIN)/2; Nile men 43, women 27; coast men 0/4, women 0/5.
 
 ## RED AND WHY
 
@@ -54,15 +56,21 @@
 
 - none.
 
+## DOUBTS SENT (CULTURES EAST 4, held for the second chair)
+
+- Coast: Swahili forms of Arabic names (Shomari, Mbaraka, Hamisi, Abedi, Fatuma); BORROWED house words (Soko, Baraza, Bandari).
+- Highland: Liber Axumae and the Vitae share an editor; Zamikael; Dabra; Gabra Krestos and Takla Giyorgis.
+- Nile: one database read as many witnesses (separate texts); Kapopi (ruled out at 05:01 UTC on a ground now cured).
+
 ## RESUME PLAN
 
-1. Read the start file named above whole, then COMMON-TWENTY-FIFTH.md on `lane/chair-2026-11-08`, then this file.
-2. CLOSED at the second chair's word (05:01 UTC): all rulings applied; the peoples' fate is the owner's, through the chair.
-3. A row stands on two search-shown sources; R1 is the 2026-12-14 recorded search. Doubts are held, not counted.
-4. Doubts go to the second chair by message, five lines at most each.
-5. Push by `git push origin HEAD:refs/heads/lane/cultures-east-2026-12-21`, the hook's end read through a file.
-6. One line to the second chair per push (the sha).
-7. If the chair rules a doubt in, move its row from DOUBTS into its list and bump THE COUNTS.
-8. More searches only for a row lacking its second source; the hosts that would open the records are in the 2026-12-14 STATE.
-9. No source address in pushed text; plain ASCII; no long dash.
+1. Read the start file named above, COMMON-TWENTY-FIFTH.md on `lane/chair-2026-11-08`, then this file.
+2. All three peoples are redone from opened sources; the lists are closed at the bar or where the sources ran out.
+3. If the second chair rules a doubt in or out, move the rows named in ROWS.md and redo the counts in both files.
+4. Downloads are not kept: fetch again from the archive of digitized books (the works are named in ROWS.md).
+5. Nile places: the Warsaw database's place index (not read) is the next source; 74 men's names wait there too.
+6. Highland women: the manuscripts persons' database sits behind a browser check; do not pass it.
+7. Coast: the old dictionaries are read out; a newer open study of Swahili names is the only further hope.
+8. Push by `git push origin HEAD:refs/heads/lane/cultures-east-2026-12-21`, the hook's end read through a file.
+9. One line to the second chair per push; doubts in five lines; no source address in pushed text; plain ASCII.
 10. At "stop": push what stands, this plan current, say the tip.
