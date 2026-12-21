@@ -78,7 +78,7 @@ const CURED = [
   ['r2r-town-7', 'The hall is at odds with the Military/Guard.', 'The hall is at odds with the Military.'],
   // point 124 (the arrangement keys on the town's id): r2r-village-50 now names its two estranged powers as the subject; the pair
   // in that arrangement (was 'The hall is at odds with the Military/Guard and the Religious Authorities.' / '... the Guard and ...')
-  ['r2r-village-50', 'The Military/Guard and the Religious Authorities are at odds with it.', 'The Military and the Religion are at odds with it.'],
+  ['r2r-village-50', 'The Military/Guard and the Religious Authorities are at odds with it.', 'The Military and Religion are at odds with it.'], // RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
   // point 124: r2r-town-27 and r2r-hamlet-128 swapped DS-POW-6's two forms under the id key; each row keeps its own form and moves
   // to the town that prints it (was r2r-town-27 here, r2r-hamlet-128 in the "answers to" row below)
   ['r2r-hamlet-128', POW6('Military/Guard'), POW6(powerNameWithArticle('Military'))], // NAMES-1 (CN1): the article
