@@ -1,0 +1,222 @@
+-- -----------------------------------------------------------------------------
+-- 226_readers_page_door_parity.sql
+--
+-- THE HOSTED SIDE SERVES NO MORE THAN THE READERS' PAGE KEEPS. Joins after 225.
+--
+-- WRITTEN 2026-12-21, APPLIED NOWHERE: the owner applies it by hand after 225.
+--
+-- -- WHAT THIS DOES
+--   The readers' page passes every served record through its own door (publicSafe.js :: toPublicSafe, galleryVeil.js ::
+--   projectShareVeil, printedFigures.js :: withPrintedFigures). Three things that door takes out were still sent. One cut,
+--   public._page_door_cut, now runs last on the listed read (get_gallery_dossier), the players' read (get_unlisted_dossier)
+--   and a shared map's member (get_gallery_map):
+--     (1) a power's row carries no figure but what the page prints (printedFigures.js :: BORN_POWER_FIGURES); a roster of
+--         the old shape passes as stored, as on the page;
+--     (2) a person carries a standing in the powers only beside a house the page may name (publicSafe.js ::
+--         NPC_HOUSE_KEYS, the rule 207 wrote into the sanitizer, held after the veil as before it): a house taken from a
+--         person by any eye takes the standing with it. Not under Reveal DM. A copy from before 225 keeps a person an
+--         entry reveals whole, as it serves that person today;
+--     (3) the stamped prose of a grouping the share holds back (galleryVeil.js :: VEILED_PUBLIC_PROSE) leaves with its
+--         grouping, wherever the cut already takes the grouping's rows; an income row carries no figure but what the page
+--         prints (printedFigures.js :: BORN_INCOME_FIGURES).
+--   The cut only removes. No figure is taken again and no row moves.
+--
+-- -- WHAT THIS DOES NOT DO
+--   The import read serves what it served: it reads public._shared_veil_whole, 225's _shared_veil_now word for word.
+--   The retiring frozen page a copy from before 225 may hold is served as 225 serves it.
+--   No table, column, grant of a reader, trigger or stored row is touched.
+--
+-- @rollback: re-run 225's _shared_veil_now, _closed_cards_cut(jsonb, text[]) and
+-- import_gallery_dossier; then drop function public._shared_veil_whole(jsonb, jsonb, jsonb, public.settlements),
+-- public._page_door_cut(jsonb, public.settlements), public._page_door_cut(jsonb, text[], boolean, text[]).
+-- -----------------------------------------------------------------------------
+
+set local lock_timeout = '5s';
+
+-- -- 1. the cut ---------------------------------------------------------------
+-- `closed`: the closed cards and blocks as _closed_cards lists them. `whole`: the share is Reveal DM. `kept`: the keys of
+-- the people an entry serves whole.
+create or replace function public._page_door_cut(j jsonb, closed text[], whole boolean, kept text[])
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := j;
+  l jsonb;
+begin
+  if jsonb_typeof(out) is distinct from 'object' then
+    return out;
+  end if;
+  -- (1) a power's row: no figure but the printed share (a roster whose every row holds its share as a word is the old shape)
+  l := out #> '{powerStructure,factions}';
+  if jsonb_typeof(l) = 'array'
+     and exists (select 1 from jsonb_array_elements(l) as f(v)
+                  where not coalesce(jsonb_typeof(f.v) = 'object' and jsonb_typeof(f.v -> 'power') = 'string', false)) then
+    out := jsonb_set(out, '{powerStructure,factions}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(f.v) = 'object' then f.v - 'rawPower' else f.v end order by f.n), '[]'::jsonb)
+        from jsonb_array_elements(l) with ordinality as f(v, n)));
+  end if;
+  -- (2) a person's standing rides only beside a house the page may name (217's house_is_public, read after the veil)
+  if whole is not true and jsonb_typeof(out -> 'npcs') = 'array' then
+    out := jsonb_set(out, '{npcs}', (
+      select coalesce(jsonb_agg(
+               case when jsonb_typeof(p.v) = 'object' and (p.v -> 'memberships') is not null
+                         and not coalesce(jsonb_typeof(p.v -> 'institution') = 'object'
+                                          and (p.v -> 'institution' ->> 'kind') in ('house', 'power')
+                                          and coalesce(nullif(p.v -> 'institution' ->> 'key', ''), nullif(p.v -> 'institution' ->> 'name', '')) is not null
+                                          and (p.v -> 'institution' -> 'veiled') = 'false'::jsonb, false)
+                         and not coalesce(public._gallery_veil_card_id('npc', p.v) = any(kept), false)
+                    then p.v - 'memberships' else p.v end order by p.n), '[]'::jsonb)
+        from jsonb_array_elements(out -> 'npcs') with ordinality as p(v, n)));
+  end if;
+  -- (3) the stamped prose of a grouping held back leaves with it
+  if 'block:defense.criminalStructure' = any(closed) and jsonb_typeof(out #> '{publicProse,blocks}') = 'object' then
+    out := out #- array['publicProse', 'blocks', 'defense:criminal'];
+  end if;
+  if 'block:power.criminalUnderside' = any(closed) and jsonb_typeof(out #> array['publicProse', 'blocks', 'power:desk']) = 'object' then
+    out := jsonb_set(out, array['publicProse', 'blocks', 'power:desk'],
+             (out #> array['publicProse', 'blocks', 'power:desk']) - 'legitimacyReading' - 'captureReading' - 'operationReading' - 'gmAdvisory');
+  end if;
+  -- (3) an income row: no figure but the printed share
+  if jsonb_typeof(out #> '{economicState,incomeSources}') = 'array' then
+    out := jsonb_set(out, '{economicState,incomeSources}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(r.v) = 'object' then r.v - 'weight' else r.v end order by r.n), '[]'::jsonb)
+        from jsonb_array_elements(out #> '{economicState,incomeSources}') with ordinality as r(v, n)));
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public._page_door_cut(jsonb, text[], boolean, text[]) from public, anon, authenticated;
+
+-- The cut over a laid row: its closed cards, its switch, and, on a copy from before 225, the people an entry reveals.
+create or replace function public._page_door_cut(j jsonb, s public.settlements)
+returns jsonb
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select public._page_door_cut(j, public._closed_cards(s), s.gallery_share_dm is true,
+    case when (s.shared_copy -> 'before_225') = 'true'::jsonb and jsonb_typeof(s.gallery_member_overrides) = 'object'
+         then array(select e.key from jsonb_each(s.gallery_member_overrides) as e
+                     where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'true'::jsonb)
+         else '{}'::text[] end);
+$$;
+revoke all on function public._page_door_cut(jsonb, public.settlements) from public, anon, authenticated;
+
+-- -- 2. 225's _shared_veil_now, word for word, under the name the import read keeps ---------------------------
+create or replace function public._shared_veil_whole(served jsonb, stored jsonb, record jsonb, s public.settlements)
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := served;
+begin
+  -- a row read as stored is not cut again; nor one whose joined hides are the copy's own, word for word (no hide written
+  -- since the press, or none at all), nor one whose joined hides take nothing back (each hide of the copy is then one of
+  -- theirs, by the joining above), which the reads have already applied
+  if (s.shared_copy -> '$laid') is distinct from 'true'::jsonb
+     or jsonb_typeof(s.shared_copy -> 'gallery_member_overrides') is distinct from 'object' or jsonb_typeof(out) is distinct from 'object'
+     or (s.gallery_member_overrides #> '{$veil,deltas}') is not distinct from (s.shared_copy #> '{gallery_member_overrides,$veil,deltas}')
+     or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
+                                                            then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
+                     where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
+    return public._closed_cards_cut(out || jsonb_build_object('goneInstitutions', public._gone_houses(s)), public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
+  end if;
+  out := public._gallery_veil_fields(out, stored,
+           public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, out, null), false);
+  -- (F2-B) on a copy pressed under the new rules, placed; (5) (EDIT MODE 16) the gone houses laid for the cut alone
+  return public._closed_cards_cut(out || jsonb_build_object('goneInstitutions', public._gone_houses(s)), public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
+end;
+$$;
+revoke all on function public._shared_veil_whole(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
+
+-- -- 3. the page roads: the same veil, then the cut -------------------------------------------------------
+create or replace function public._shared_veil_now(served jsonb, stored jsonb, record jsonb, s public.settlements)
+returns jsonb
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select public._page_door_cut(public._shared_veil_whole(served, stored, record, s), s);
+$$;
+revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
+
+-- the shared map's member: 225's cut as every read before the new rules sends it, then the cut (no entry reveals there)
+create or replace function public._closed_cards_cut(served jsonb, closed text[])
+returns jsonb
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select public._page_door_cut(public._closed_cards_cut(served, closed, false), closed, false, '{}'::text[]);
+$$;
+revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon, authenticated;
+
+-- -- 4. the import read: 225's body, reading the veil without the page's cut ------------------------------------
+create or replace function public.import_gallery_dossier(dossier_slug text)
+returns table (
+  id uuid,
+  name text,
+  tier text,
+  data jsonb
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    s.id,
+    s.name,
+    s.tier,
+    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)
+    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes
+    public._shared_veil_whole(public._secrets_by_eye(public._gallery_veil_fields(imp.j, base.j,
+      -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by
+      public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end, imp.j, null),
+      false), base.j, s, true), base.j, case when s.gallery_share_dm then null else base.j end, s) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
+  from public.settlements s0
+  cross join lateral public._shared_row(s0) s
+  cross join lateral (
+    select case
+      when s.gallery_share_narrated
+        and s.ai_data is not null
+        and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
+      -- 217 (14): a narrated copy taken before the hide is read with the stored town's hidden powers marked (12)
+      then case when s.gallery_share_dm then s.ai_data -> 'aiSettlement'
+                else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
+      else s.data
+    end as j
+    -- 217 (15): the share is not Reveal DM and an entry of the maker's carries a reveal
+    , (s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides) = 'object'
+       and exists (select 1 from jsonb_each(s.gallery_member_overrides) as e(k, v)
+                    where jsonb_typeof(e.v) = 'object' and e.v -> 'revealDm' is not null
+                      and e.v -> 'revealDm' <> 'false'::jsonb)) as reveals
+  ) base
+  -- the copy the import serves, read once (131's, with 217 (15))
+  cross join lateral (
+    select public._gallery_apply_member_overrides(
+      case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
+      -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
+      case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
+      s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, true
+    ) as j
+    offset 0
+  ) imp
+  where s.public_slug = dossier_slug
+    and s.is_public = true
+    and s.gallery_importable = true
+    and s0.public_slug = dossier_slug and s0.is_public -- 225 (3b): the row's own columns beside the laid ones, so a read of one row computes one row
+    and s0.shared_copy is not null -- 225: nothing is served before the first press
+    and auth.uid() is not null
+    -- -- mig 120: IMPORT is premium (server-authoritative). Free/anon → 0 rows. --
+    and public.current_user_has_premium_access()
+  limit 1;
+$$;
+
+comment on function public._page_door_cut(jsonb, text[], boolean, text[]) is
+  '226: the readers'' page''s own door, held on the hosted side: a power''s row and an income row carry no figure but the printed share; a person''s standing rides only beside a house the page may name; the stamped prose of a grouping held back leaves with it. Only removes.';

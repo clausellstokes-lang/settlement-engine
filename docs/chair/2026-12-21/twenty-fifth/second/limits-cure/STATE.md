@@ -1,0 +1,57 @@
+# LIMITS CURE 1: STATE (a builder of the second chair, SECURITY CLASS; lane/limits-cure-2026-12-21)
+
+Cut at lane/fifth-join-2026-12-13, b81a15f603f7691cc4eb125c435e0a33ce4bf1f5. Every particular went to the second chair by
+message alone.
+
+## BUILT
+- UNIT (i), one commit (the three cures share one cut and cannot be parted): this commit.
+  - supabase/migrations/226_readers_page_door_parity.sql: NEW, written 2026-12-21, applied nowhere. No older file touched.
+  - tests/security/servedPageDoorParity.pglite.test.jsx: NEW, four cases (P1, P2, P3, P4), each red on the base, green
+    with 226, each of P1 to P3 red again under its own plant (P4 red under each), the plants taken out.
+- UNIT (ii): not begun.
+
+## RED AND WHY
+- tests/security/closeHead214.pglite.test.js, two cases (server == client): its expected is the page's veil before the
+  page's printed figures, so it reds on the two born figures cures (1) and (3) take out. Green on the base. A STOP sent
+  to the second chair at 06:02 UTC on 2026-12-21; not re-aimed; UNIT (i) DOES NOT JOIN until it is ruled.
+
+## RUN BY NAME (with 226)
+- the four new cases: green. 99 related standing files under tests/security: green but the file above, two reds
+  known before this lane (a hidden house's income figure; the census's pinned total), and one file that did not
+  report (a worker exited; not yet named or run again).
+- not run: the old measure over the 36 towns under every eye, after the cure.
+
+## NOT FOUND
+- none.
+
+## NOT BUILT
+- the import read is not cut: it serves what it served (it has no page door).
+- the retiring frozen page a copy from before 225 may hold is not cut: standing cases pin it as 225 serves it.
+- a copy from before 225: a person an entry reveals whole keeps a standing as served today; the stamped prose of a
+  grouping leaves only where the hosted cut already takes the grouping's rows.
+- a roster under a power (members) is not cut: no generator writes one.
+- a share figure the page takes again over its printed rows is not taken again on the hosted side.
+
+## FOR STRIKING
+- tests/security/functionGrantClasses.js (a register, not a case): three rows added, NOBODY, for the three new
+  helper signatures of 226; old: no row; new: a row each. A new function with no row reds the grants census.
+
+## SIGNED BY THE SEAT
+- none.
+
+## TESTS RE-AIMED
+- none.
+
+## CHOICES NOT BUILT
+- one cut placed inside the sanitizer's root instead: it would reach the import read and could not see the veil's work.
+
+## RESUME PLAN
+1. Read the seating message (ask the second chair for it and for the particulars of unit (i), sent by message alone).
+2. Read COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; this STATE.
+3. Unit (i) stands in one commit on this lane, with one standing case red (RED AND WHY): await the second chair's ruling.
+4. If a reader finds a town where the served record still holds more than the page keeps: the method is the old
+   measure's (lane/limits-2026-12-21 STATE); rebuild it git-excluded under tests/security, delete it before each push.
+5. Unit (ii), label 11 (the powers' wants at a copy): its own commit, red first, page and twin, no chain.
+6. Before unit (ii) is pushed: one line to the second chair on what a reader sees more or less; more is a STOP.
+7. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, with the hook, never forced.
+8. No pull request. No supabase command. Nothing deployed.
