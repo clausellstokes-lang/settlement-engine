@@ -112,8 +112,9 @@ export default function TownPowersPage({ saveId, onClose }) {
       const check = renameSaveCheck(late, due.baseTown, due.steps);
       if (check.refuse !== null) return false;
       get().updateSavedSettlement?.(saveId, { gallery_member_overrides: late });
+      // THE RECORD HAS LANDED: the cards stand at these addresses now, so nothing this carry closed is asked open again
       await closeCardEyes(saveId, check.close, late,
-        { onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
+        { takeBack: false, onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
     } catch {
       return false;
     }

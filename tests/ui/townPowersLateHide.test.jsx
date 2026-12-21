@@ -8,7 +8,7 @@ import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 
-const server = vi.hoisted(() => ({ calls: [], hides: null, town: null, failWrites: 0, lostAnswers: 0, waiting: false, lateHide: null, failReadAt: 0, reads: 0 }));
+const server = vi.hoisted(() => ({ calls: [], hides: null, town: null, failWrites: 0, lostAnswers: 0, waiting: false, lateHide: null, failReadAt: 0, reads: 0, failEye: null }));
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()),
   saveWriteWaiting: () => server.waiting,
@@ -17,7 +17,8 @@ vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ .
     // another device closes an eye at an old address while this write is on its way
     if (server.lateHide) {
       const { readShareVeil, writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
-      server.hides = writeShareVeil(server.hides, [...readShareVeil(server.hides).deltas, { address: server.lateHide, hidden: true }]);
+      const late = Array.isArray(server.lateHide) ? server.lateHide : [server.lateHide];
+      server.hides = writeShareVeil(server.hides, [...readShareVeil(server.hides).deltas, ...late.map((address) => ({ address, hidden: true }))]);
       server.lateHide = null;
     }
     server.town = JSON.parse(JSON.stringify(partial.settlement));
@@ -41,6 +42,7 @@ vi.mock('../../src/lib/dossierEdits.js', async (importOriginal) => {
   const { readShareVeil, writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
   return { ...real, setDossierEye: async (_id, address, closed) => {
     server.calls.push(['eye', address, closed]);
+    if (server.failEye === address && closed === true) throw new Error('network');
     server.hides = writeShareVeil(server.hides, [...readShareVeil(server.hides).deltas.filter((d) => d.address !== address), { address, hidden: closed === true }]);
     return server.hides;
   } };
@@ -101,7 +103,7 @@ async function renameAndSave(container, pairs) {
 }
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 100)); });
 
-beforeEach(() => { server.calls.length = 0; server.hides = null; server.town = null; server.failWrites = 0; server.lostAnswers = 0; server.waiting = false; server.lateHide = null; server.failReadAt = 0; server.reads = 0; });
+beforeEach(() => { server.calls.length = 0; server.hides = null; server.town = null; server.failWrites = 0; server.lostAnswers = 0; server.waiting = false; server.lateHide = null; server.failReadAt = 0; server.reads = 0; server.failEye = null; });
 afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, [TOWN_EDIT_KEY]: null }); }); });
 
 const pageOf = (container) => container.querySelector('[data-town-page="powers"]');
@@ -153,5 +155,20 @@ describe('a hide written at a card\'s old address between the read and the recor
     await waitFor(() => expect(closed).toBe(1));
     expect(shut(server.hides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
     expect(kinds().filter((k) => k === 'record').length).toBe(1);
+  });
+
+  test('once the record has landed, a late carry that fails part way asks no address open', async () => {
+    const town = clone(MADE);
+    const [one, two] = rivals(town);
+    seat(town, null, null);
+    server.lateHide = [cardOf(one), cardOf(two)];
+    server.failEye = `card:faction:${idOf('Qy Bloc')}`;
+    const container = draw();
+    await renameAndSave(container, [[nameOf(one), 'Qx Bloc'], [nameOf(two), 'Qy Bloc']]);
+    await waitFor(() => expect(pageOf(container).querySelector('[data-town-save-fault]')).not.toBeNull());
+    await settle();
+    const after = server.calls.slice(kinds().indexOf('record'));
+    expect(after.filter(([k, , closed]) => k === 'eye' && closed === true).length).toBeGreaterThan(0);
+    expect(after.filter(([k, , closed]) => k === 'eye' && closed === false)).toEqual([]);
   });
 });

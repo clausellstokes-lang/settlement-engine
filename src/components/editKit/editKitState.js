@@ -225,12 +225,13 @@ export function cardEyeState({ overrides, record, address }) {
  * address must read closed in the last answer, or it throws. Each good answer is handed to `onAnswer` as it comes.
  * ALL OR NONE, AS FAR AS THIS SIDE CAN MAKE IT: where it throws, each address this call asked closed is asked open again through the
  * same door, last first (an address that stood closed before the call is never asked), each answer handed to `onAnswer`; the row's
- * hides then stand as they stood before the call. A taking back that fails is left; the throw is the first failure's.
+ * hides then stand as they stood before the call. A taking back that fails is left; the throw is the first failure's. With
+ * `takeBack: false` (a caller whose cards already stand at these addresses) nothing is asked open: what was closed stays closed.
  * @param {string|number} saveId @param {readonly string[]} addresses card addresses to close @param {unknown} overrides the row's hides
- * @param {{ setEye?: typeof setDossierEye, onAnswer?: (answer: object) => void }} [how]
+ * @param {{ setEye?: typeof setDossierEye, onAnswer?: (answer: object) => void, takeBack?: boolean }} [how]
  * @returns {Promise<unknown>} the row's hides after the last write
  */
-export async function closeCardEyes(saveId, addresses, overrides, { setEye = setDossierEye, onAnswer } = {}) {
+export async function closeCardEyes(saveId, addresses, overrides, { setEye = setDossierEye, onAnswer, takeBack = true } = {}) {
   let held = overrides ?? null;
   /** @type {string[]} */
   const asked = [];
@@ -247,7 +248,7 @@ export async function closeCardEyes(saveId, addresses, overrides, { setEye = set
     if (addresses.some((a) => !shut.has(a))) throw new Error('not closed');
     return held;
   } catch (failure) {
-    for (const address of asked.reverse()) {
+    for (const address of takeBack ? asked.reverse() : []) {
       try {
         const answer = await setEye(String(saveId), address, false);
         // an answer is taken for the row only where it shows this address open and every other hide still closed
