@@ -8,6 +8,8 @@ Keys: `west_african` ("West-African-inspired"), `east_african` ("East-African-in
 
 - `tests/data/namingDecontamination.test.js` "pool sizes are preserved": east_asian femaleNames is not 84 (the names-wire
   lane's own wiring; not this lane's).
+- `tests/generators/people/namesOffered.test.js` "every name the maker makes lies inside what is offered" and "the editor's
+  pool reads it": both time out at 20 s on the base itself (359 s and 296 s, measured in a base worktree, 20:40 UTC).
 
 ## THE MEASURE (step 0, on the base)
 
@@ -22,8 +24,8 @@ Keys: `west_african` ("West-African-inspired"), `east_african` ("East-African-in
 | 6 | given names, second names, town halves, role titles | `src/data/namingData.js :: NAMING_DATA` | -> germanic | two entries |
 | 6b | the blend's name draw | `src/generators/npcGenerator.js :: CULTURE_KEYS` (keys of NAMING_DATA) | n/a | held to the 11 |
 | 7 | the name forms | `src/data/people/nameFormRows.js`, `src/generators/people/nameMaker.js` | today's rule (given + second) | two rows; the West in two blocks (Hausa, Yoruba) keyed by the birth |
-| 8 | office titles by size | `src/data/cultureOfficeTitles.js :: CULTURE_OFFICE_TITLES` | base ladder / today's | see NOT BUILT (one culture, two peoples) |
-| 9 | face honorifics | `src/data/faceHonorifics.js :: FACE_HONORIFICS_BY_CULTURE` | the registry | as 8 |
+| 8 | office titles by size | `src/data/cultureOfficeTitles.js :: CULTURE_OFFICE_TITLES` | base ladder / today's | the plain entry (its walker demands a row with `sovereign`) |
+| 9 | face honorifics | `src/data/faceHonorifics.js :: FACE_HONORIFICS_BY_CULTURE` | the registry | nothing: each people's title stands before the name, in the maker |
 | 10 | house words | `src/data/houseNamesByCulture.js` | the stored label | the faith's three cells; the highland's two |
 | 10b | renamed houses' lines, role words | `houseNameLinesByCulture.js`, `houseRoleWordsByCulture.js` | none / the stored | written only where 10 renames |
 | 10c | the door's culture list | `src/domain/display/churchLinesElsewhere.js :: EVERY_CULTURE` (by hand) | a form not listed | the two keys (the security case's list) |
@@ -42,20 +44,65 @@ WALKER CASES THAT PIN THE COUNT OR THE LIST (re-aimed, a file a commit): `tests/
 digest), `tests/pdf/headlinesStanding.walker.test.js` (its own list of 11, read at the build). 109 test files read a
 culture list; the rest walk it without a count and are run by name at each step.
 
+## RED AND WHY (on the tip)
+
+- `tests/property/generatorGoldenMaster.test.js` "covers the full corpus": the corpus (`tests/helpers/goldenMasterCorpus.js`)
+  walks CULTURE_PROFILE_KEYS, so it gains the West's 42 rows (the East's 42 more); recording is not done on a lane. STOP sent
+  to the chair. Proposed smallest answer: the chair records the new rows at the join, or the corpus is held to the drawn
+  eleven. MEASURED: all 525 existing rows hash byte for byte the same on the base and the tip (a hash of every row on both).
+- "byte-identical to the golden master": red on the base already (the lane's unsigned goldens), the same 525 rows listed.
+- namingDecontamination and namesOffered: as RED ON THE BASE.
+
 ## BUILT
 
-- (none yet)
+- the measure: `66dfb563e1`.
+- THE WEST (step 1): `f745e1b986` the key `west_african`, its label, profile's lines and tables, the chosen list (ruling a;
+  `tests/generators/culturesChosenOnly.test.js`, 3 of 5 red on the base); `3da32b5c4e` the Hausa and the Yoruba from `wire/`
+  (`tests/generators/people/culturesAfrican.test.js`, red on the base: its module absent); the maker in
+  `src/generators/people/africanName.js` (nameMaker.js stays under its 800 lines); re-aims `50b117bb7f` to `c1ebaaffa0`.
 
 ## NOT FOUND
 
+- No atlas was read for a joined West town name: only "Okiti-pupa" (the research's one named whole) is refused.
+
 ## NOT BUILT
 
-## FOR STRIKING
+- The compendium's culture list (`scripts/generate-compendium-data.mjs`): not named in the order.
+- The Mande, the coast, the Nile people (the chair's rulings 1 to 3).
 
-## SIGNED BY THE SEAT (re-aims)
+## FOR STRIKING (old beside new, one line each)
+
+- The Hausa second part: "Umaru, son of Dauda" (OWNER-CULTURES.md) prints "Umaru son of Dauda": the name reader splits on
+  spaces, and a comma would break every reading of the given name.
+- Where a second part is needed: the father's always, but a countryfolk person whose given name no one of the town bears
+  bears it alone (no source gives a share).
+- The two peoples share a West town half and half (no source gives a share); keyed by the town's birth under 'people'.
+- The Hausa pair within a class (DATED with DATED), as the owner's twelve examples show; ruling 4 named the highland only.
+- The Yoruba given name is drawn from the rows not marked oriki; the praise name from the oriki of the sex; the ruler and
+  the council's first bear the title and the given name alone ("Oba Ajayi", "Bashorun Kolade"), the headman and the
+  governor the whole ("Baale Idowu Adigun").
+- The people's title stands in the name (by the face's title: the lord, the monarch, the headman, the mayor, the first
+  councillor, the governor, the royal governor), not in the culture-keyed title tables (one culture, two peoples).
+- The faith's houses print "Shrine", "Shrines", "Access to a shrine" (the chair's ruling (b)); the research's second
+  sitting had "Temple". Their two lines twinned with "shrine".
+- The faction goods' magic row: "Rare herbs and roots" (the plain entry; the table otherwise falls to the Latin row).
+
+## SIGNED BY THE SEAT (re-aims; a file a commit)
+
+- `tests/domain/cultureProfiles.test.js`: 11 -> 12 profiles; the West-African-inspired added.
+- `tests/data/cultureOfficeTitles.test.js`: 11 -> 12 rows; the West's plain entry.
+- `tests/domain/display/churchLinesElsewhere.test.js`: the Druid Circle row + `west_african: 'Grove Circle'`.
+- `tests/domain/editPools.test.js`: the culture pool's source CULTURES -> CHOSEN_CULTURES; 11 -> 12.
+- `tests/components/gallery/facetAlignment.test.js`: the facet and NAMING_DATA against CHOSEN_CULTURES; 11 -> 12; the
+  data and domain lists still against the drawn eleven.
+- `tests/domain/settlementQuickGuide.test.js`: 11 -> 12 (twice); the article list + "a West-African-inspired"; the scope
+  digest 05b9e6d78861 -> 88e0e1bf1cd4 (the West's scope added).
 
 ## RESUME PLAN
 
 1. Read the seating page (record branch, `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-CULTURES-WIRE-1.txt`) and this file.
-2. Step 1, the West: keys and labels; ruling (a) case red first; Hausa, Yoruba rows; profile lines; walkers green.
-3. Step 2, the East (highland). Step 3, the samples.
+2. Step 1, the West: DONE at the tip (see BUILT). Pattern for the East: `nameFormPoolsAfrican.js` (pools),
+   `nameFormRows.js` (a row; one people, so no blocks), `nameForms.js` (declarations: compoundGiven for two-word names),
+   `namingData.js` (`blend: false`), `cultureProfiles.js` (+ CHOSEN_ONLY_CULTURES), `domain/worldFactOptions.js`.
+3. Step 2, the East (highland): titles Negus (city), Negusa Nagast (metropolis), Azmach; houses Katama, Gebeya; ruling 4.
+4. Step 3, the samples. Tests: run by name; namesOffered is red on the base (timeouts).
