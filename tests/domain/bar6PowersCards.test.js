@@ -92,7 +92,10 @@ const FIRED_MEMBERS = Object.freeze([
 ]);
 
 /** the wide read's C102099: the ruler's own seat (Guild consortium) printed backing the ruler and its high rival at afa46d644 */
-const SEAT_TOWN = 'bar0-metropolis-calm-rand-28';
+// RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal -28's quarrels (its seat's house still
+// backs the Merchants, but the ruler's quarrel with them is now moderate); bar0-metropolis-calm-rand-8 is the lowest of its family
+// of 200 whose seat's house backs a power the ruler holds at a HIGH quarrel (the Merchants beside the Grand Merchant Oligarchy)
+const SEAT_TOWN = 'bar0-metropolis-calm-rand-8';
 /** @type {Record<string, any>} */
 const towns = {};
 beforeAll(async () => {

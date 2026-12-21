@@ -42,7 +42,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit); THE SEAT LANE'S ROW (its FLIP-LIST's born fixtures): r2r-town-34's HIGH quarrel lit is the Guild Council's
   // with the Craft Guilds, not the merchants', so the pair votes together; the lowest r2r-town after town-29 whose conflicts hold
   // the merchants and the craft guilds at HIGH is town-30 (29 30 40 54 125 168 of 200 print "at odds over")
-  ['r2r-town-30', 'The Merchant Guilds and the Craft Guilds vote together whenever trade is at stake', 'The Merchant Guilds and the Craft Guilds are at odds over control of the market licensing process'], // NAMES-1 (CN1): the article
+  // RE-PICKED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-30's quarrels (the Merchants and the
+  // Artisans now at moderate); the lowest r2r-town of 200 but town-29 whose conflicts hold the Merchants and the Artisans at HIGH is
+  // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
+  ['r2r-town-48', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over who buys the raw materials first'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,
@@ -50,7 +53,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // level lit, and of the r2s metropolises 0..11 of every crisis only r2s-politically_fractured-metropolis-3 does
   ['r2s-politically_fractured-metropolis-3', 'Three powers stand almost level here', 'Five powers stand almost level here, and no one leads'],
   // (5) a HIGH quarrel between the seat and the faith; an occupation
-  ['r2r-metropolis-15', 'Each props up the other. Even so', 'long told people that'],
+  // RE-PICKED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal metropolis-15's quarrels (its HIGH quarrel
+  // is now the seat's with the Merchants, not the faith); the lowest r2r-metropolis of 200 whose conflicts hold the seat and
+  // Religion at HIGH beside their "ordained" row is metropolis-102 (was metropolis-15)
+  ['r2r-metropolis-102', 'Each props up the other. Even so', 'long told people that'],
   ['r2s-occupied-town-2', 'holds the seat and collects the taxes', 'The Guild Council holds the seat; Religion tells people'], // NAMES-1 (CN1): the article; RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
   // (6) the thieves' guild in wartime: its own card (CARD_ROWS)
 ]);

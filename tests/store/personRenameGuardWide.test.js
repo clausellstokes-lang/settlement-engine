@@ -232,15 +232,19 @@ describe('K12-S32: THE TEXT ARM SKIPS THE HOMES THAT SAY BY ID THEY MEAN HIM (a 
     }
   });
   it('ONE LIST: the cascade reads the same keys (a production-shaped edge, `npc1Id` / `npc2Id`, is keyed in the cascade too: the factor\'s drop beside the brewer moves his edges as K12-S6 moves the line\'s)', () => {
-    const FACTOR = 'Masao Deng (the warehouse factor)';
+    // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal this town's ties, and no edge of the
+    // warehouse factor's holds the possessive form any more; the brewer's does (his edge with Lingling Zhang: "Masao Deng the
+    // brewer's bail"), so the same town's other twin drops his bracket beside the factor. `FACTOR` names the one renamed (was
+    // the warehouse factor), `brewer` the twin left beside him (was the brewer)
+    const FACTOR = 'Masao Deng (the brewer)';
     const rec = asProduction(born.town2, '\u0001none', '\u0001none', 'production');
-    const factor = rec.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = rec.npcs.find((/** @type {any} */ n) => n.name === 'Masao Deng (the brewer)');
+    const factor = rec.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = rec.npcs.find((/** @type {any} */ n) => n.name === 'Masao Deng (the warehouse factor)');
     const mine = (/** @type {any} */ r) => (r.relationships || []).filter((/** @type {any} */ e) => [e.npc1Id, e.npc2Id].includes(factor.id) && ![e.npc1Id, e.npc2Id].includes(brewer.id));
     expect(mine(rec).some((/** @type {any} */ e) => e.description.includes(FACTOR)), 'the premise: his own edges name him in full').toBe(true);
     const out = clone(rec); applyNpcRenameToSettlement(out, FACTOR, 'Masao Deng');
     // each form of his name follows him: the full bracketed name, and (since FAITH-CURE D-4 re-dealt this town's ties: Saburo
     // Lin's edge) the bracket's later possessive, "Masao Deng the warehouse factor's", which K12-S3 reads as his
-    const POSSESSIVE = "Masao Deng the warehouse factor's";
+    const POSSESSIVE = "Masao Deng the brewer's"; // was "Masao Deng the warehouse factor's" (the re-anchoring above)
     // re-aimed (JOIN CURES 7, 2026-12-14, row J): the staple's births (merge 15) re-dealt this town's ties again, and the
     // possessive now prints in his edge's tension (Saburo Lin's), not its description: the edge's two sentences are read
     /** an edge's own sentences @param {any} e */ const said = (e) => [e.description, e.tension || ''].join('\n');

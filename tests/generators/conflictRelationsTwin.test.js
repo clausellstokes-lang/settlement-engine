@@ -25,11 +25,15 @@ function born(seed) {
 /** [town, the pair the conflicts hold at HIGH] — the readers' rows 09930..10588 (WORKLIST-DISPLAY-CIVIC) */
 const REFUSED = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-monster_pressure-metropolis-0', 'Grand Merchant Senate', 'Military/Guard'],
-  ['r2s-insurgency-metropolis-3', 'Ducal Governorship', 'Military/Guard'],
+  // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): a town born now names its military power
+  // "Military", and the births re-deal the quarrels; each row below is the lowest of its family of 200 whose conflicts hold the
+  // seat and the Military at HIGH beside a symbiotic or dependent row (was r2s-insurgency-metropolis-3, Ducal Governorship ~
+  // Military/Guard, and r2s-religious_conversion-metropolis-4, Grand Guild Consortium ~ Military/Guard)
+  ['r2s-insurgency-metropolis-61', 'Grand Merchant Oligarchy', 'Military'],
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT): r2s-religious_conversion-metropolis-1's Grand Merchant
   // Oligarchy ~ Military/Guard row is drawn 'competitive' lit; metropolis-4 is the lowest of its family (of 200, lit) whose
   // conflicts hold the seat and the Military/Guard at HIGH beside a symbiotic or dependent row (the premise's own predicate)
-  ['r2s-religious_conversion-metropolis-4', 'Grand Guild Consortium', 'Military/Guard'],
+  ['r2s-religious_conversion-metropolis-13', 'City-State Council', 'Military'],
 ]);
 /** @type {Record<string, any>} */
 const births = {};
@@ -51,7 +55,8 @@ describe('TAIL-POWERS-B-2 · P19: a pair at HIGH conflict is not called a stable
       expect(row.direction).not.toBe('stable');
       expect(row.direction).toBe('escalating');
       expect(row.narrative).toContain(`Even so, the two are now at odds over ${quarrel.issue.toLowerCase()}.`);
-      expect(row.narrative).toMatch(/gives the orders and the Guard carries them out/); // KEEP: the bargain stands // NAMES-1 (CN1): the article
+      // births (d) (2026-12-21): a born "Military" is the twin that presumes no guard, so the bargain names it (was "the Guard")
+      expect(row.narrative).toMatch(/gives the orders and the Military carries them out/); // KEEP: the bargain stands // NAMES-1 (CN1): the article
     });
   }
   // RE-KEYED TO BAR3-POWERS (the flip, 2026-11-23, CLOSE-5 F-SEAT; the census's cause): the seam twins a bargain beside a

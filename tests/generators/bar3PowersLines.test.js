@@ -60,7 +60,10 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   ['C21481', 'r2r-town-1', (t) => relationOf(t, 'Arcane Council', 'Religion'), 'Each props up the other.', 'but the two are now at odds over'],
   // the bargain may still be told, but it does not END the row: the quarrel follows it (' ‖' marks the row's end)
   ['C31100', 'r2s-occupied-hamlet-1', accountOf, 'Nothing large is settled in the hall without bargaining', 'Nothing large is settled in the hall until the occupiers have approved it.'],
-  ['C51168', 'r2r-town-9', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
+  // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
+  // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
+  // "each needs the other to stay strong" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
+  ['C51168', 'r2r-town-34', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */
 const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ ([
