@@ -1,3 +1,26 @@
+# HIDING 2 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 47f8dd26ef)
+
+Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message alone.
+
+## RED ON THE BASE, BEFORE ANY CHANGE (47f8dd26ef)
+- tests/security/partyLiveVersion.pglite.test.js: PRESENCE alone (1 of 35), as named below.
+- tests/security/ledgerLeakSql.pglite.test.js: green (8 of 8).
+
+## DONE
+- (a) R226-3: the two cases the tried cure reds are traced and sent to the chair (13:10 UTC): both in
+  tests/security/ledgerLeakSql.pglite.test.js ("every anon answer is bare ..." and "LL-6 ..."). The cure takes from what
+  they pin only figures the readers' page drops on every share; nothing a reader with the right is owed. The cure is NOT
+  committed: it waits on the chair's word on those two existing cases (a STOP for that unit).
+- (b) the related files under tests/security by name, on 226 as it stands, each file ALONE with one worker (52 files that
+  name a served read, a helper 226 states, the chain's served fixture, or the grants register): 51 green; 1 red, the
+  PRESENCE pin named below. No worker exited: the earlier missing file was the memory limit of three workers.
+- (b) the measure over the 36 towns under every eye: RUNNING (13:57 UTC).
+
+## OWED
+- (e): the particulars of its labels were asked of the chair (13:15 UTC); S8 and S4's second part are held.
+
+# LIMITS CURE 1 (the previous seat, as it closed)
+
 # LIMITS CURE 1: STATE (a builder of the second chair, SECURITY CLASS; lane/limits-cure-2026-12-21)
 
 Cut at lane/fifth-join-2026-12-13, b81a15f603f7691cc4eb125c435e0a33ce4bf1f5. Every particular went to the second chair by
