@@ -31,6 +31,7 @@ not written; a hooked letter is written plain.
 | people | men | women | lineage or clan | place halves | own titles | house counterparts |
 |---|---|---|---|---|---|---|
 | Hausa | 11 (of 54) | 24 (of 33) | none: no family name in the age | 6 prefixes (of 10), 5 suffixes (of 13) | 2 | none |
+| Yoruba | 13 (of 56) | 21 (16 of 24, and 5 new) | none: no surname in the age | 3 prefixes (of 7), 1 suffix (of 2) | 4 | none |
 
 ---
 
@@ -143,3 +144,112 @@ guild, the military.
 | Foreign merchants' quarter | house | another people's: al-Bakri's Ghana (the Soninke) |
 | Hall of music, Praise-singers' school, Great assembly | house | another people's: the Mande griots and assembly |
 | House of manuscripts, Copying house | house | another place's: Timbuktu's scholars |
+
+---
+
+## YORUBA
+
+THE LANGUAGE: Yoruba. THE AGE: the birth-circumstance names and the oriki (praise names) the scholars hold old, first
+written in the 19th and 20th centuries. THE RULE OF NAMING (NAMING-RULES.md): a given name, often a birth-circumstance
+name (twins, feet first, the cord about the neck), and an oriki of the person's sex; a ruler or chief bears the title
+before the name. No family surname in the age; the lineage's praise (orile) names a real town and leaves. The family
+names list is empty by the people's own rule, not short.
+
+THE WOMEN'S SITTING OWED (the research STATE's RESUME PLAN: the Yoruba women first): done by search this sitting; five
+women's names new, each with two sources (marked NEW).
+
+### Men's given names (13)
+
+| name | language | as the sources write it | source 1 | source 2 | what the name is |
+|---|---|---|---|---|---|
+| Ojo | Yoruba | Ojo | Akinnaso, The Sociolinguistic Basis of Yoruba Personal Names (1980); Oduyoye (1972) (earlier sitting) | two names pages: a boy born with the cord about his neck (this sitting) | birth-circumstance |
+| Ajayi | Yoruba | Ajayi | Akinnaso (1980) (earlier sitting) | two names pages: born face down (this sitting) | birth-circumstance |
+| Ige | Yoruba | Ige | Akinnaso (1980) (earlier sitting) | NAMES SITE: born feet first (this sitting) | birth-circumstance; both sexes |
+| Taiwo | Yoruba | Taiwo | Akinnaso (1980) (earlier sitting) | ENC "Yoruba name"; a list of circumstantial names (this sitting) | the first-born twin; both sexes |
+| Kehinde | Yoruba | Kehinde | Akinnaso (1980) (earlier sitting) | ENC "Yoruba name" (this sitting) | the second-born twin; both sexes |
+| Akanni | Yoruba | Akanni | the scholars' lists of oriki (earlier sitting) | ENC "Akanni": an oriki (this sitting) | an oriki, a man's |
+| Adigun | Yoruba | Adigun | the scholars' lists of oriki (earlier sitting) | ENC "Adigun" (this sitting) | an oriki, a man's |
+| Ajadi | Yoruba | Ajadi | the scholars' lists of oriki (earlier sitting) | NAMES SITE, an oriki list (this sitting) | an oriki, a man's |
+| Ariyo | Yoruba | Ariyo | the scholars' lists of oriki (earlier sitting) | ENC "Ariyo" (this sitting) | an oriki, a man's |
+| Dada | Yoruba | Dada | Folami and Akande, Identity and Culture of Naming among the Yoruba (2024) (earlier sitting) | NAMES SITE: knotted hair (this sitting) | birth-circumstance; both sexes |
+| Idowu | Yoruba | Idowu | a names page: born after twins (this sitting) | NAMES SITE: born after twins (this sitting) | birth-circumstance; both sexes |
+| Alaba | Yoruba | Alaba | a names page: born after Idowu (this sitting) | NAMES SITE: second child after twins (this sitting) | birth-circumstance; both sexes |
+| Ilori | Yoruba | Ilori | a names page: conceived before the courses returned (this sitting) | a second names page (garbled gloss) (this sitting) | birth-circumstance; the gloss for the eye |
+
+### Women's given names (21)
+
+| name | language | as the sources write it | source 1 | source 2 | what the name is |
+|---|---|---|---|---|---|
+| Aina | Yoruba | Aina | Akinnaso (1980) (earlier sitting) | two names pages: a girl born with the cord about her neck (this sitting) | birth-circumstance |
+| Ige | Yoruba | Ige | as the men's row | as the men's row | both sexes |
+| Taiwo | Yoruba | Taiwo | as the men's row | as the men's row | both sexes |
+| Kehinde | Yoruba | Kehinde | as the men's row | as the men's row | both sexes |
+| Talabi | Yoruba | Talabi | Akinnaso (1980) (earlier sitting) | a names page: born in the caul (this sitting) | birth-circumstance |
+| Ajoke | Yoruba | Ajoke | the scholars' lists of oriki (earlier sitting) | ENC "Ajoke" (this sitting) | an oriki, a woman's |
+| Adunni | Yoruba | Adunni | the scholars' lists of oriki (earlier sitting) | ENC "Adunni": an oriki, "pleasant to have" (this sitting) | an oriki, a woman's |
+| Abebi | Yoruba | Abebi | NAMES SITE: "begged to be born" (this sitting) | a names blog: "begged for her" (this sitting) | an oriki, a woman's |
+| Abeke | Yoruba | Abeke | NAMES SITE (this sitting) | a names blog (this sitting) | an oriki, a woman's |
+| Ajike | Yoruba | Ajike | a names blog (this sitting) | a second names page (this sitting) | an oriki, a woman's |
+| Asake | Yoruba | Asake | a names blog (this sitting) | a social post's list of girls' oriki (this sitting) | an oriki, a woman's |
+| Abike | Yoruba | Abike | a names blog (this sitting) | the same social post (this sitting) | an oriki, a woman's |
+| Arike | Yoruba | Arike | NAMES SITE: "seen and cared for" (this sitting) | a names blog; the social post (this sitting) | an oriki, a woman's |
+| Awero | Yoruba | Awero | a names blog (this sitting) | the social post (this sitting) | an oriki, a woman's |
+| Ayinke | Yoruba | Ayinke | a names blog (this sitting) | a second names page; the social post (this sitting) | an oriki, a woman's |
+| Asabi | Yoruba | Asabi | a names blog (this sitting) | the social post (this sitting) | an oriki, a woman's |
+| Akanke | Yoruba | Akanke | NAMES SITE, a submitted listing: "especially cared for" (this sitting) | an oriki blog; the social post (this sitting) | NEW; an oriki, a woman's |
+| Ayoka | Yoruba | Ayoka | an oriki blog: "one who causes joy" (this sitting) | a submitted listing; the social post (this sitting) | NEW; an oriki, a woman's |
+| Aduke | Yoruba | Aduke | a submitted listing (this sitting) | an oriki post; the social post (this sitting) | NEW; an oriki, a woman's |
+| Atunke | Yoruba | Atunke | an oriki post (this sitting) | the social post (this sitting) | NEW; an oriki, a woman's |
+| Abosede | Yoruba | Abosede | ENC "Abosede": born on the week's first day, an oruko abiso (this sitting) | a list of circumstantial names (this sitting) | NEW; birth-circumstance |
+
+### Family or lineage names
+
+None, by the people's own rule (no surname in the age; the orile names a real town and leaves).
+
+### Place names (halves; a Yoruba second half is a name, often a real town's, so a whole is checked before it prints)
+
+| half | language | form | what it is | source 1 | source 2 |
+|---|---|---|---|---|---|
+| prefix | Yoruba | Ile- | the house, the home of | Johnson, The History of the Yorubas (1921) (earlier sitting) | Yoruba Toponyms in Nigeria; Ojebode and Odebode on Yoruba onomastics (earlier sitting) |
+| prefix | Yoruba | Oke- | the hill of | Yoruba Toponyms in Nigeria: Oke-Igbo (earlier sitting) | a Yoruba names dictionary site: "hill, mountain, height", places so named (this sitting) |
+| prefix | Yoruba | Okiti- | the hillock of | Yoruba Toponyms in Nigeria (earlier sitting) | ENC "Okitipupa": okiti, hilly (this sitting) |
+| suffix | Yoruba | pupa | red | Yoruba Toponyms in Nigeria (earlier sitting) | ENC "Okitipupa": pupa, red (this sitting) |
+
+"Okiti-" with "pupa" makes a real town whole: the builder bars that pair (research, for the builder).
+
+### House counterparts
+
+None of this people (as the Hausa: the culture's plain rows are plain English; the research's counterparts are another
+people's or another place's).
+
+### Titles
+
+| office | language | title | source 1 | source 2 |
+|---|---|---|---|---|
+| sovereign, the lord, the monarch (town and up) | Yoruba | Oba | Johnson (1921) (earlier sitting) | Akintoye, A History of the Yoruba People (earlier sitting) |
+| appointed; the governor | Yoruba | Ajele | Johnson (1921) (earlier sitting) | the scholars of Oyo's provincial government (earlier sitting) |
+| headman; the mayor | Yoruba | Baale | Johnson (1921) (earlier sitting) | Akintoye (earlier sitting) |
+| council | Yoruba | Bashorun | Johnson (1921) (earlier sitting) | Akintoye (earlier sitting) |
+
+Every other office prints the plain word (TITLES.tsv; "Iyaloja" not shown).
+
+### LEFT OUT, YORUBA, one line each
+
+| row | list | the ruling it failed |
+|---|---|---|
+| Ajaka, Kori, Oluaso, Onigbogi, Ofinran, Eguguoju, Ajiboyede, Abipa, Obalokun, Ajagbo, Odarawu, Kanran, Jayin, Ayibi, Osinyago, Ojigi, Gberu, Oluodo, Amuniwaiye, Onisile, Majeogbe, Awole, Makua (23) | men | a king's own name: kings of Oyo |
+| Lajamisan, Lajodogun, Lafogido, Osinkola, Ogboru, Giesi, Ojigidiri, Akinmoyero (8) | men | a king's own name: rulers of Ife |
+| Abiodun | men | a king's own name: shown at either sitting only as a king of Oyo |
+| Gaa | men | one famous person's own name: the Bashorun of Oyo's history |
+| Jambu | men | a second source: Johnson alone |
+| Alabi, Ajani, Akanbi, Ajala, Alani (5) | men | a second source: one oriki site each |
+| Ayinla, Ajamu, Akande, Babatunde (4) | men | only search admits: not shown at either sitting |
+| Oranyan | men | one famous person's own name (earlier sitting) |
+| Orompoto | women | a king's own name: a ruler of Oyo |
+| Iyayun | women | a ruler's own name: regent of Oyo for her son (for the chair's eye: also ROYAL KIN) |
+| Alake, Apeke, Iyabo (3) | women | only search admits: not shown at this sitting (Alake, Apeke one source at the earlier) |
+| Amoke | women | a second source: this sitting's source spells "Amope" |
+| Atinuke, Yetunde (2) | women | a second source: one each |
+| Isale-, Oja-, Odo- | place prefixes | only search admits: not shown |
+| Ita- | place prefix | a second source: one blog |
+| dudu | place suffix | a second source: one |

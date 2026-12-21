@@ -45,3 +45,41 @@ against the floor of 53 and 30. A short list is not filled.
 16 of the 24 women are kings' mothers or wives,
 for your eye. If kings' own names may stand where no
 king is famous, 32 men's names come back (the chair rules).
+
+## Yoruba
+
+A Yoruba person bears a given name, often one that
+tells the birth (twins, feet first, the cord about the
+neck), and a praise name (oriki) of a man or a woman.
+A ruler's or a chief's title stands before the name.
+No family name.
+
+      Ojo Akanni
+      Aina Abike
+      Oba Ajayi                        (the ruler)
+      Kehinde Ajoke                    (a woman)
+      Taiwo Ariyo                      (a man)
+      Talabi Asake
+      Baale Idowu Adigun               (the headman)
+      Abosede Ayinke
+      Ige Ajadi                        (a man)
+      Alaba Adunni                     (a woman)
+      Bashorun Ilori                   (of the council)
+      Dada                             (a woman: one name)
+
+Counts: 13 men's names (of 56), 21 women's (16 of 24,
+and 5 found this sitting), 3 place prefixes and 1 suffix,
+4 titles, no house of its own.
+
+Left out:
+- 31 men's names and 2 women's: each a king's or a
+  ruler's own name, of Oyo or Ife ("Abipa", "Orompoto").
+- "Abiodun": shown only as a king of Oyo.
+- "Gaa" and "Oranyan": one famous person's each.
+- 10 men's and 6 women's names: one source, or none.
+- 4 place prefixes and 1 suffix: one source, or none.
+
+Short of the bar: the men stand at 13 and the women at 21,
+against the floor of 53 and 30. A short list is not filled.
+If kings' own names may stand where no king is famous,
+31 men's names come back (the chair rules).
