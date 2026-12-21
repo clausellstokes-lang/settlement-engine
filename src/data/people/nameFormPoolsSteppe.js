@@ -55,18 +55,26 @@ export const STEPPE_NOT_DRAWN = Object.freeze(['Sati Beg', 'Bayan Qutugh']);
  */
 export const STEPPE_CLANS = Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus',
   'Mangghud', 'Noyakin', 'Besud', 'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin",
-  'Yorqin', 'Jirgin', 'Barlas']);
+  'Yorqin', 'Jirgin', 'Barlas',
+  'Belgunud', 'Bugunud', "Je'ured", 'Adargin', "Uru'ud", 'Oronar', 'Qongqotan', 'Qabturqas', 'Jurkin', 'Qorilar', 'Ikires',
+  'Saqayid', 'Qorulas', "Toqura'ud", 'Tarqud', 'Uduyid', "U'as", "Qa'ad", "Duta'ud", 'Alchi', 'Aruqai', "Ayiri'ud", "Buiru'ud",
+  'Dongqayid', 'Tubegen', 'Chinos', 'Sukeken', 'Nichugud', 'Guchugud', "Qarta'ad", 'Kingqiyadai', 'Eljigin', "Jarchi'ud",
+  'Buyant', 'Dughlat', 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi', "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud",
+  'Mudan', 'Tudaqlin', 'Albad', "Toba'ud", "Changshi'ud", 'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin',
+  'Ildurgin', 'Qaranud', "Ja'uriyad", "Qongli'ud"]);
 /** T8: the ruling house and its blood kin (N-34 point 3 (b)); a wife keeps her birth clan. */
 export const STEPPE_GOLDEN_KIN = 'of the Golden Kin';
 /** A NOBLE WIFE'S CONSORT CLAN (N-20 point 4 (d)), of the clans above: the measure asks 6; 2 stand. */
-export const STEPPE_CONSORT_CLANS = Object.freeze(['Qonggirad', "Olqunu'ud"]);
+export const STEPPE_CONSORT_CLANS = Object.freeze(['Qonggirad', "Olqunu'ud",
+  'Ikires', 'Merkit', 'Jalayir', 'Suldus', 'Taichiud', 'Qorulas']);
 /**
  * T4, A TRAIT (N-20 point 4 (a)); no colour word (N-20 point 3 (h)). The measure asks about 12; 4 stand. IN MIDDLE MONGOL, IN
  * ENGLISH LETTERS (NAMES 4; the owner's order of 18:39 UTC on 2026-12-20; ROWS-1 (iii), as the owner saw it: "Onggur Sechen",
  * "Chaur Boke"): the Wise, the Clever, the Strong, the Rich; the same for a man and a woman; each declared whole to the reader as
  * a byname (`nameForms.js`).
  */
-export const STEPPE_TRAITS = Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan']);
+export const STEPPE_TRAITS = Object.freeze(['Sechen', 'Mergen', 'Boke', 'Bayan',
+  'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', "Ba'atur", "Qacha'u", 'Sem', 'Girte', "Qo'a", 'Otchigin', 'Doqshin']);
 
 /** THE GROUNDS of every authored word (N-138 point 4 (a) (ii)); web content read as data. */
 export const STEPPE_GROUNDS = Object.freeze({

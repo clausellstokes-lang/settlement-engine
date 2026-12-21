@@ -40,6 +40,9 @@ const fold = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerC
 
 /** THE FAMILIES WIRED SO FAR: each unit adds its own. */
 const WIRED = /** @type {string[]} */ ([
+  'STEPPE_CLANS',
+  'STEPPE_CONSORT_CLANS',
+  'STEPPE_TRAITS',
   'SOUTH_ASIAN_MEN',
   'SOUTH_ASIAN_PLACE_ENDINGS',
   'SOUTH_ASIAN_PLACE_PREFIXES',
