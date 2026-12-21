@@ -93,3 +93,12 @@ by itself; the next chair rules on each step.
    had closed at its context line) were interrupted, no join made. READ AB-8 FIRST (the six lanes' tips), then AB-7,
    AB-6, AB-5. Each lane's STATE at its tip is its hand-over. THE COMBINED COPY STAYS at
    `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`. Nothing joins until the owner says the building is done.
+
+11. (13:00 UTC on 2026-12-21) BUILDING RESUMED IN THIS ACCOUNT at 12:41 UTC, by the owner's word, after the stop of
+   point 10; the one global stop stands. ELEVEN SEATS, each on its own lane, no join; each seating message is filed
+   under `seats/` (commits `dd8ea671f8`, `de6fc4f2ca`, `bf18e51c9f`): TIES 3, CRIME 3, POP-UPS 7, RENAME 2, HOOKS 3,
+   NAMES 5 on their lanes' tips of AB-8; HIDING 2 on `lane/limits-cure-2026-12-21`; LOOK 1 (`lane/look-2026-12-21`),
+   LONG PAGES 1 (`lane/long-pages-2026-12-21`), BIRTHS 1 (`lane/births-2026-12-21`) and LIFT 1
+   (`lane/lift-2026-12-21`) on new lanes cut from `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`. The security class's
+   particulars went to RENAME 2, HIDING 2 and LIFT 1 by message only. Each lane's STATE at its tip is its hand-over.
+   THE COMBINED COPY STAYS at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84`.
