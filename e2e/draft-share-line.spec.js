@@ -1,7 +1,9 @@
 /**
  * "SHARE" ON A JUST-SAVED DRAFT (DRAFT ACTIONS 8, S4): among a made draft's actions, after the save's line, ONLY once the draft is a
- * signed-in maker's active save, the line "Share", its explanation behind the "?" ("List it in the Gallery, or make a link for your
- * players.", the saved page's own); pressed, the saved page opens with its share panel open. Before the save no such line stands.
+ * signed-in maker's active save, the line "Share"; pressed, the saved page opens with its share panel open. Before the save no such
+ * line stands. RE-AIMED (2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their associated text"): OLD the line's
+ * explanation behind its "?" ("List it in the Gallery, or make a link for your players."); NEW the line draws no "?" and the
+ * explanation is said nowhere in the box.
  * RE-AIMED (EDIT PAGE 2, the RESUME PLAN's point 3 (2); old beside new in the lane's STATE): the share panel is now the Community
  * tab's "Sharing" (EDIT PAGE 1, U2; the owner's design): "the share panel open" reads the Sharing form drawn, with the Community
  * tab and its "Sharing" chosen; the draft's "Share" is the one way in (the rail's next-action "Share" stays gone, the owner's word
@@ -34,7 +36,9 @@ test('a just-saved draft draws "Share" after the save\'s line; pressed, the save
   const lines = await linesOf(page);
   expect(lines.indexOf('Share'), 'after the save\'s line').toBe(lines.indexOf('Saved to Library') + 1);
   const line = page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-act', { hasText: /^Share/ });
-  await expect(line.locator('.lk-pill__tip')).toHaveText('List it in the Gallery, or make a link for your players.');
+  await expect(line.locator('.lk-act__press'), 'positive control: the line is drawn').toHaveText('Share');
+  await expect(line.locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note on the line').toHaveCount(0);
+  await expect(page.locator('aside.lk-dr').getByText('List it in the Gallery, or make a link for your players.'), 'the explanation is said nowhere in the box').toHaveCount(0);
   const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
   expect(id, 'positive control: the draft was saved').toBeTruthy();
   await line.locator('.lk-act__press').click();

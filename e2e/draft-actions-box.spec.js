@@ -68,7 +68,9 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     expect(row.length, 'positive control: the save is on the page').toBeGreaterThan(0);
     expect(row.filter((c) => !c.inBookmarks), 'no control of the row outside the bookmarks').toEqual([]);
     // S3 (X-4 point 2 (c)): the save is a line like every other, no filled button (it was "the one filled control"); the lines'
-    // own presses are read (a line's help mark is no action)
+    // own presses are read. RE-AIMED (2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their associated text"): OLD "a
+    // line's help mark is no action" (a "?" stood beside a line); NEW no line of the box draws a "?" or a note.
+    await expect(actions.locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note in the box').toHaveCount(0);
     const drawn = await actions.locator('.lk-act__press').evaluateAll((bs) => bs.map((b) => ({ words: b.textContent.trim(), fill: getComputedStyle(b).backgroundColor })));
     expect(drawn[0].words).toBe('Save to Library');
     for (const d of drawn) expect(d.fill, `${d.words}: a plain line`).toBe('rgba(0, 0, 0, 0)');
@@ -123,8 +125,10 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
       await expect(more).toHaveJSProperty('open', false);
       for (const w of words) await expect(more.getByRole('button', { name: w, exact: true }), `${w}: folded away`).toBeHidden();
       await more.locator('summary').click();
-      // the lines' own presses (S3): a line's help mark ("?") is no action
+      // the lines' own presses (S3). RE-AIMED (2026-12-21, POP-UPS 5): OLD "a line's help mark ("?") is no action"; NEW the menu
+      // draws no "?" and no note beside any line.
       const drawn = await more.locator('.lk-dr-row__menu .lk-act__press').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
+      await expect(more.locator('.lk-dr-row__menu').locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note in the menu').toHaveCount(0);
       expect(drawn, 'the order: the save first').toEqual(words);
       for (const w of BAR_VERBS) await expect(more.getByRole('button', { name: w, exact: true }), `no "${w}"`).toHaveCount(0);
       for (const w of words) {

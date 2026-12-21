@@ -46,6 +46,9 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     expect(lines, 'positive control: the draft\'s lines are drawn').toContain('Save to Library');
     for (const w of ['Change settings', 'Forge again', 'Start over']) expect(lines, `no "${w}" (${lines.join(' | ')})`).not.toContain(w);
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-pill__tip', { hasText: HINT })).toHaveCount(0);
+    // RE-AIMED (2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their associated text"): OLD the line's explanation
+    // absent from behind a "?"; NEW, besides, no line of the draft draws a "?" at all.
+    await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft').locator('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no "?" on any line').toHaveCount(0);
     // THE WAY BACK (M-ACT (3)): the site bar's Forge asks first (an unsaved draft of a signed-in maker); confirmed, the draft is
     // gone, and the form, opened again, stands with its settings kept
     await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
@@ -68,5 +71,6 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     expect(lines).not.toContain('Change settings');
     expect(lines).not.toContain('Start over');
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-pill__tip', { hasText: 'Back to the start of Forge. The current draft is discarded.' })).toHaveCount(0);
+    await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft').locator('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no "?" on any line (RE-AIMED, POP-UPS 5)').toHaveCount(0);
   });
 });
