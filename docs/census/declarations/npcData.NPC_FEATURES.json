@@ -7,7 +7,7 @@
     "colour": true,
     "crisisScoped": false,
     "keyDeclares": {},
-    "lines": 56,
+    "lines": 90,
     "declaring": 0,
     "note": "Physical features; every line is colour."
   },
@@ -455,6 +455,278 @@
     {
       "id": "#55",
       "text": "a walking stick they lean on more than they admit",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#56",
+      "text": "a streak of white in otherwise dark hair",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#57",
+      "text": "a split lip long since healed crooked",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#58",
+      "text": "a tooth they worry with their tongue",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#59",
+      "text": "one shoulder carried higher than the other",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#60",
+      "text": "a nose that whistles faintly when they breathe",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#61",
+      "text": "thick wrists",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#62",
+      "text": "a neck that cracks when they turn their head",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#63",
+      "text": "a birthmark the colour of wine at the throat",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#64",
+      "text": "a gaze that settles a little to one side of whoever they face",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#65",
+      "text": "reddened knuckles",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#66",
+      "text": "deep-set eyes under a heavy brow",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#67",
+      "text": "a pale patch on one cheek",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#68",
+      "text": "a thin white line across the bridge of the nose",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#69",
+      "text": "one eyelid that droops",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#70",
+      "text": "hair tied back so tightly it pulls at the brow",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#71",
+      "text": "a chin they lift when spoken to",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#72",
+      "text": "a rash of small burns up one forearm",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#73",
+      "text": "a wide mouth, quick to move",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#74",
+      "text": "a little finger that will not straighten",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#75",
+      "text": "a habit of blinking hard, as if clearing dust",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#76",
+      "text": "a frown line on one side only",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#77",
+      "text": "a tongue that shows between the teeth when they concentrate",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#78",
+      "text": "nails cut very short and very clean",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#79",
+      "text": "an ear pierced twice with nothing in it",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#80",
+      "text": "a broad, flat thumb",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#81",
+      "text": "a hoarse laugh",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#82",
+      "text": "lips that move slightly when they read or count",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#83",
+      "text": "a long neck",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#84",
+      "text": "a smell of woodsmoke that follows them",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#85",
+      "text": "a tuft of hair that will not lie flat",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#86",
+      "text": "a head held a little to one side, as if listening",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#87",
+      "text": "a thread tied round one finger",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#88",
+      "text": "a wart beside the nose",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": true
+    },
+    {
+      "id": "#89",
+      "text": "a grip that is firmer than it needs to be",
       "needs": [],
       "excludes": [],
       "crisis": [],
