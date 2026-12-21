@@ -176,7 +176,7 @@ describe('defence is the sum of its parts', () => {
   // SCORE IS A ROW OF THE ONE CRISIS TABLE. The Crime part reads crime before the stress multiplier; what a
   // crisis did to crime through that multiplier is its table row's `crime`, at the size it had (so no
   // famine or siege rating moves); wartime has no such row (its one row is the supply drain).
-  test('RED-FIRST: the Crime part answers to the crisis table alone, and wartime adds nothing to crime', () => {
+  test('RED-FIRST: the Crime part reads no stress multiplier, the record shows no crisis\'s share of crime, and wartime adds nothing to crime', () => {
     let attributed = 0;
     for (const [key, s] of Object.entries(births)) {
       const forced = rows.find((r) => r.key === key).stress;
