@@ -1603,7 +1603,7 @@ otherwise.
       the open form) and its other re-aims, listed in its STATE.
     - BIRTHS and TIES: by sha in their STATE.
   - 6. HELD FOR A SECOND READER BEFORE ANY JOIN: LIFT 3's cure (READER 3); FIX 3's register guard, two commits (READER
-    1, with one reading of the open rows); RUMOURS EDIT 1's file under `tests/security` and what a reader is served of
+    1); RUMOURS EDIT 1's file under `tests/security` and what a reader is served of
     an edited or an added rumour (READER 2); NO FOLDS' change to `cardFocusReadsThePage` (READER 3). Everything else
     named in point 3 as read, stands.
   - 7. THE SECOND PASS OVER EVERY WORD, under way, on THE READING COPY: a scratch copy on the chair's machine, never
@@ -1665,3 +1665,24 @@ otherwise.
     lane; NOTHING JOINS until the owner says the building is done; point 10 replaces the stop. Read this entry, then
     AB-10 and AB-9; each lane's STATE at its tip is its hand-over. THE COMBINED COPY STAYS at join 27
     (`9dfdb81e176e7555b9c8b749e53b877ba3c72d84`).
+- **AB-12 THE PINS LEAVE; NO STOP; NAMES WIRE 3 SEATED; THREE READING RUNS AT WORK** (written 22:37 UTC on 2026-12-21)
+  - 1. THE OWNER'S WORDS SINCE AB-11, letter for letter.
+    - (a) About 22:24 UTC, the word that lifted the stop (AB-11 point 10) also said that the owner has a weekly reset
+      in hand: when the allowance runs out the owner uses it and writes one word; the chair then wakes every seat and
+      takes the runs up where they stood.
+    - (b) About 22:31 UTC: "Please remove the pins." Read: the "Pin" beside each person in the People tab and the
+      "pinned" count at its head leave, with what they did behind the page: the store's two actions, and the pins
+      carried by the two narration requests, so that a person pinned earlier is treated like every other (the padlock
+      went the same way before it). The list already stored in a save, its remap after a reroll, import, export and
+      the server are not touched. Ordered to FOLDS 1, before its People unit. NOT read into it, and told to the owner:
+      a comment's Pin in the Gallery stays.
+  - 2. SEATS. NAMES WIRE 2 closed at its context line at `a24cac89867ed4bb741c546dc013745eac440439`; NAMES WIRE 3
+    carries the same lane on (`seats/SEAT-NAMES-WIRE-3.txt`): the Greek kindreds in Greek form, the freed weight,
+    kinds (v) to (viii), then three towns' names for the owner. FIX 3's list is done at
+    `725bc8d1967e1221621d4558d039535cf416f18f`: the register guard by the chair's ruling (`d5819be8e8` and
+    `2cc1fea50a`, HELD READER 1) and the pinned footer's page (`5edd93b534`). CRIME 7's picture is with the owner; its
+    search note is answered in STATE (the search has never found an income line under any name; left).
+  - 3. THE SECOND PASS (AB-11 point 7) runs as three readings at once: every open page in seventeen groups and then
+    across the site; the five long pages written whole; the parts behind closed doors in two groups, last asked and
+    now under way. Each saves its files as it goes, so that a run cut off by the allowance is taken up from what is
+    written.
