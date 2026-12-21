@@ -1014,6 +1014,27 @@ const DESKTOP_BASELINE = Object.freeze({
 // headline's caption, now at proseFontSize, so the floors arm reads zero violations). Chrome, sub14 and sub12 hold in every view.
 // ── RE-MEASURED 2026-11-20 (TRAD-1, CTR9): World/Traditions prose 1 -> 5 (sub14 0, sub12 0: every new line clears the
 // floor). CAUSE: the description under each tradition, one prose line on each of the fixture's four cards.
+// -- RE-MEASURED 2026-12-21 (FIX 3, SEAT-FIX-3 (b)(5), each baseline a commit of its own): THE WALK CHANGED, no token moved by it.
+// The walk renders the maker's own saved page (FIX 2 (b)), reads a line's size by its class through the sheets (sheetReader),
+// and measures a ruled short form's own lines (FIX 3 (b)(1)); jsdom computes no case, tracking or weight from the sheets, so
+// every line is judged by its inline style and its marker, and chrome reads 0. The Power caption takes the prose floor at a
+// phone's width (FIX 3 (b)(3)); the desk floor of 14 (CURES LOOK 1 (12)) holds. No view's count under its floor rose.
+// Old -> new: Notes/AI notes (none) -> { prose: 1, chrome: 0, sub14: 0, sub12: 0 }; Notes/Chronicle { prose: 0, chrome: 0,
+// sub14: 0, sub12: 0 } -> { prose: 1, chrome: 0, sub14: 0, sub12: 0 }; Notes/DM notes (none) -> { prose: 2, chrome: 0, sub14:
+// 0, sub12: 0 }; Notes/Versions (none) -> { prose: 2, chrome: 0, sub14: 0, sub12: 0 }; Summary/Crisis (none) -> { prose: 11,
+// chrome: 0, sub14: 0, sub12: 0 }; Summary/Overview { prose: 14, chrome: 4, sub14: 3, sub12: 0 } -> { prose: 17, chrome: 0,
+// sub14: 0, sub12: 0 }; Summary/Plot hooks { prose: 88, chrome: 1, sub14: 1, sub12: 0 } -> { prose: 88, chrome: 0, sub14: 0,
+// sub12: 0 }; Systems/Defense { prose: 34, chrome: 1, sub14: 1, sub12: 0 } -> { prose: 33, chrome: 0, sub14: 0, sub12: 0 };
+// Systems/Economics { prose: 38, chrome: 6, sub14: 6, sub12: 0 } -> { prose: 43, chrome: 0, sub14: 0, sub12: 0 };
+// Systems/Institutions { prose: 71, chrome: 1, sub14: 0, sub12: 0 } -> { prose: 162, chrome: 0, sub14: 0, sub12: 0 };
+// Systems/Magic { prose: 2, chrome: 2, sub14: 1, sub12: 0 } -> { prose: 2, chrome: 0, sub14: 0, sub12: 0 }; Systems/Outlook {
+// prose: 2, chrome: 0, sub14: 0, sub12: 0 } -> { prose: 1, chrome: 0, sub14: 0, sub12: 0 }; Systems/Power { prose: 32, chrome:
+// 1, sub14: 0, sub12: 0 } -> { prose: 47, chrome: 0, sub14: 0, sub12: 0 }; Systems/Services { prose: 106, chrome: 1, sub14: 0,
+// sub12: 0 } -> { prose: 105, chrome: 0, sub14: 0, sub12: 0 }; World/History { prose: 16, chrome: 2, sub14: 2, sub12: 0 } -> {
+// prose: 18, chrome: 0, sub14: 0, sub12: 0 }; World/NPCs { prose: 293, chrome: 1, sub14: 0, sub12: 0 } -> { prose: 356, chrome:
+// 0, sub14: 0, sub12: 0 }; World/Relationships { prose: 140, chrome: 40, sub14: 40, sub12: 0 } -> { prose: 180, chrome: 0,
+// sub14: 0, sub12: 0 }; World/Rumours & news { prose: 1, chrome: 0, sub14: 0, sub12: 0 } -> { prose: 11, chrome: 0, sub14: 0,
+// sub12: 0 }; World/Traditions { prose: 7, chrome: 0, sub14: 0, sub12: 0 } -> { prose: 8, chrome: 0, sub14: 0, sub12: 0 }.
 const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-TRAIN's final tip (2026-11-09, the allegiance train; BRIEF-MERGE-TRAIN §0.3, GREEN-BASE §4.4's form),
   // the same walk: World/NPCs 219 -> 283, bisected on the desktop walk at the merge points' stages — 220 at the base, CAR1 +3
@@ -1022,22 +1043,22 @@ const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-WAVE's GREEN-BASE point (2026-11-08, GREEN-BASE §4.4), the same walk at 375px: the people car's
   // rows (8dff691f3) and GREEN-BASE's 27b858fd9 (the car's rows on the PROSE floor) with the wave's lines; World/Relationships
   // chrome 3 -> 39 (the car's tie cards' chrome rows, all >= 12px). sub12 stays 0 in every view; the floors arm reads 0 violations.
-  "Summary/Overview":    { prose: 14, chrome: 4, sub14: 3, sub12: 0 },
+  "Summary/Overview":    { prose: 17, chrome: 0, sub14: 0, sub12: 0 },
   "Summary/Foundations": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // 37 -> 38 and Relationships 57 -> 58 (2026-10-31, the G2 + W2-LINKS composition at the merge): one conflict
   // line more (X-26a); both sub-floor counts stay where they were.
-  "Summary/Plot hooks":  { prose: 88, chrome: 1, sub14: 1, sub12: 0 },
-  "Systems/Services":    { prose: 106, chrome: 1, sub14: 0, sub12: 0 }, // 102 -> 106 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each; both clear the floor
-  "Systems/Institutions": { prose: 71, chrome: 1, sub14: 0, sub12: 0 }, // 61 → 70 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine "Connection:" labels, each at the prose floor
+  "Summary/Plot hooks":  { prose: 88, chrome: 0, sub14: 0, sub12: 0 },
+  "Systems/Services":    { prose: 105, chrome: 0, sub14: 0, sub12: 0 }, // 102 -> 106 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each; both clear the floor
+  "Systems/Institutions": { prose: 162, chrome: 0, sub14: 0, sub12: 0 }, // 61 → 70 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine "Connection:" labels, each at the prose floor
   // prose 39 -> 33 (2026-10-30, UX consolidation U1): the duplicate blocks left the page; no floor moved.
   // chrome 7 -> 6, sub14 7 -> 6 (2026-11-14, R2-CODE-B-7, the merge 0aa0cce00), composed from the base's 39/8/8: the line's
   // chrome 8 -> 7 (point 47, e382be4b3) and the lane's prose 39 -> 40 -> 39, chrome 8 -> 7 (R2-CODE-B-3 item 2a, the stores
   // line; the side items 1 and 2: the upstream note (prose) and the "Import:" From line (chrome) left the card). sub12 holds 0.
   // prose 38 -> 37 (RULING 122-B-2 unit 1, b5753e7cc): the header's refused C3 v1 beside the fixture city's debt (above).
   // prose 37 -> 38 (SURVEY S-B2, 4c0d73d1c, at the survey's join): the header's debt line C3 v5 fills the slot (DESKTOP_BASELINE's note).
-  "Systems/Economics":   { prose: 38, chrome: 6, sub14: 6, sub12: 0 },
+  "Systems/Economics":   { prose: 43, chrome: 0, sub14: 0, sub12: 0 },
   // prose 27 -> 21 (2026-10-30, UX consolidation U5): tensions, conflicts and the duplicate rows left.
-  "Systems/Power":       { prose: 32, chrome: 1, sub14: 0, sub12: 0 }, // 29 -> 28 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the governance block is one paragraph
+  "Systems/Power":       { prose: 47, chrome: 0, sub14: 0, sub12: 0 }, // 29 -> 28 OWNER-WORDS-DOSSIER item 3 (2026-11-09): the governance block is one paragraph
   // prose 27 -> 25, chrome 1 -> 2 (2026-10-30, UX consolidation U6): the criminal faction is now one
   // name-and-band chrome line (12px floor, lawful) instead of a description paragraph.
   // prose 25 -> 24 (2026-10-30, cure lane T11 U3, VERIFIER F11 / X-2): the inline order & crime hook is cut.
@@ -1049,24 +1070,24 @@ const MOBILE_BASELINE = Object.freeze({
   // Gangs" operation taking its own gang note (C1) where it shared the catch-all (not bisected);
   // sub12 stays 0 and the floors arm reads 0 violations.
   // STYLE-2-MERGE point 24: composed with SW-B7b's Defense +10 (33 at point 23): prose 33 -> 34, chrome 1, sub14 1.
-  "Systems/Defense":     { prose: 34, chrome: 1, sub14: 1, sub12: 0 },
+  "Systems/Defense":     { prose: 33, chrome: 0, sub14: 0, sub12: 0 },
   // chrome 1 -> 0 (2026-10-30, UX consolidation U2): the long Depleted label is now one word.
   "Systems/Resources":   { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // prose 5 -> 2 (2026-10-30, UX consolidation U3): the caption and the receipt left the page.
-  "Systems/Outlook":     { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
+  "Systems/Outlook":     { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // prose 1, chrome 0 -> 1 (2026-10-30, UX consolidation): the dependence block's line and its title.
   // prose 0 -> 3, chrome 0 -> 1 (2026-11-03, lane MAGIC, chair ruling 2): the dependence block reads the one
   // reliance reading; its title is the 12px chrome line, its explanation and chain notes take the prose floor.
   // chrome 1 -> 2 (2026-11-12, W2-A-LEAVES, census row 3): the reliance line names its source, crosses the walk's
   // forty-five characters and is measured, chrome by its 700 weight at the prose size (sub14 and sub12 hold).
-  "Systems/Magic":       { prose: 2, chrome: 2, sub14: 1, sub12: 0 },
+  "Systems/Magic":       { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
   // prose 281 -> 279 (2026-11-13, R2-CODE-B item 1, composed at the merge 0aa0cce00): the same two NPC card lines, shorter by
   // the count range, fall under MIN_CHARS; sub12 stays 0 and the floors arm reads 0 violations.
   // CULTURE-TRUE 127 (U5, the thirteenth chair's 127-2, row B3): the cathedral's label "Cathedral" -> "Great temple" (the NPC card's
   // "… · member of …" line of this city's bishop) measures one more line on the NPC tab; proved by the label alone: with
   // "Cathedral" restored the file passes, with "Great temple" it reads +1. No token moved.
-  "World/NPCs":          { prose: 293, chrome: 1, sub14: 0, sub12: 0 },
-  "World/Relationships": { prose: 140, chrome: 40, sub14: 40, sub12: 0 }, // 36 -> 40 (CULTURE-TRUE 127): the desktop row's note
+  "World/NPCs":          { prose: 356, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Relationships": { prose: 180, chrome: 0, sub14: 0, sub12: 0 }, // 36 -> 40 (CULTURE-TRUE 127): the desktop row's note
   "World/Faith":         { prose: 2, chrome: 0, sub14: 0, sub12: 0 },
   // RE-MEASURED 2026-11-22 (DAILY-PAGE-1): World/Daily Life prose 1 -> 4, the three engine lines at proseFontSize (sub14 0,
   // sub12 0: every new line clears the floor).
@@ -1075,12 +1096,16 @@ const MOBILE_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, R24o (1)): prose 9 -> 8. The cause is R24h (fca95c197): the false food grievance
   // leaves the commoner-resentments slot; sub14 0 and sub12 0 hold; no other view moved.
   "World/Daily life":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
-  "World/Rumours & news": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Rumours & news": { prose: 11, chrome: 0, sub14: 0, sub12: 0 },
   "World/War":           { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions prose 5 -> 7, sub14 and sub12 still 0. CAUSE: as DESKTOP_BASELINE's.
-  "World/Traditions":    { prose: 7, chrome: 0, sub14: 0, sub12: 0 },
-  "World/History":       { prose: 16, chrome: 2, sub14: 2, sub12: 0 },
-  "Notes/Chronicle":     { prose: 0, chrome: 0, sub14: 0, sub12: 0 }, // 1 -> 0: the pitch cut (BUILD-T3 U4)
+  "World/Traditions":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
+  "World/History":       { prose: 18, chrome: 0, sub14: 0, sub12: 0 },
+  "Notes/Chronicle":     { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // 1 -> 0: the pitch cut (BUILD-T3 U4)
+  "Summary/Crisis": { prose: 11, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/DM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/AI notes": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "Notes/Versions": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
 describe('THE PHONE FLOORS — every dossier view', () => {
