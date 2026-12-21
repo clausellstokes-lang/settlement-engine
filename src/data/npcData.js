@@ -2258,9 +2258,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} signed a pact after their last quarrel cost them both. They keep to its terms exactly.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} are allies with separate interests. They meet to coordinate and leave by different doors.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} and ${s.name} want the same thing for the settlement, for different reasons, and keep their reasons to themselves.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} and ${s.name} are allies on one matter only, agreed in plain terms, and never stretch it to anything else.`, colour: true },
     ]),
@@ -2278,9 +2278,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} both want the same office, and the alliance cannot survive one of them winning it.`, colour: true },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} for those reasons at last, and ${r.name} has not decided how much to say.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to stretch the alliance to a second matter. ${r.name} has not said yes or no.`, colour: true },
     ]),
