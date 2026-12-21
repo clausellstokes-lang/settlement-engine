@@ -170,16 +170,17 @@ describe('the lift on the Sharing page', () => {
     expect(screen.getByRole('button', { name: `Show ${rows[0].telling}` }), 'the eye reads hidden').toBeTruthy();
     expect(screen.getByRole('alert').textContent).toBe(SHARING.updateFailed);
   }, 90_000);
-  test('"Hide all secrets" On whose save is refused: the rumours it took back are written back, the error line shows, nothing pressed', async () => {
+  // RE-AIMED (R1, the chair's ruling: R follows L1c's order, the save first): was the take-back written, then the lift written
+  // back (two writes of the overrides); now the refused save comes first and nothing is written
+  test('"Hide all secrets" On whose save is refused: nothing is written, the rumours stay shown, the error line shows, nothing pressed', async () => {
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
     held.overrides = lifted;
     held.failSave = true;
     render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={town} auth={ME} />);
     fireEvent.click(await screen.findByRole('button', { name: 'On' }));
-    await waitFor(() => expect(memberOverridesSent().length).toBe(2), { timeout: 60_000 });
-    expect(memberOverridesSent()[0].patch.gallery_member_overrides.$veil.deltas).toEqual([]);
+    expect(await screen.findByRole('alert', {}, { timeout: 60_000 })).toBeTruthy();
+    expect(memberOverridesSent()).toEqual([]);
     expect(held.overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
-    expect(await screen.findByRole('alert')).toBeTruthy();
     expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
   }, 90_000);
   test('a record with no liftable rumour draws no such group', async () => {
