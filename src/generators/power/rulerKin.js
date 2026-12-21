@@ -12,9 +12,10 @@
  *   THE FOLD AND THE POWER WITH NO ONE ON THE PAGE (`settleHouselessPowers`, called by
  *   density/applyDensityLaw.js :: resizePoliticalRoster, where the roster is last built and the houses are final).
  */
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { inferFactionCategory } from './factionCategories.js';
 import { faceBearingHouseNames, hasHouseOfKind } from '../people/representatives.js';
-import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
+import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { FACTION_LABEL_SIBLINGS } from '../../data/factionLabelSiblings.js';
 
 /**
@@ -90,14 +91,14 @@ export function settleHouselessPowers(factions, institutions) {
   const rulerKind = backingArchetypeOf(governing);
   const faced = faceBearingHouseNames(institutions);
   const housed = new Set();
-  for (const [house, list] of dealDoubledNiches(view, houseBacksOf(view))) {
+  for (const [house, list] of dealDoubledNiches(view, houseOwnBacksOf(view))) {
     if (faced.has(house)) for (const back of list) if (back.share > 0) housed.add(back.faction);
   }
   /** @type {string[]} */ const folded = [];
   /** @type {string[]} */ const dropped = [];
   for (const f of view.powerStructure.factions) {
     if (f.isGoverning || housed.has(f.faction)) continue;
-    if (!BASE_ROSTER_NAMES.includes(f.faction) && !f.contestsNiche) continue;
+    if (!BASE_ROSTER_NAMES.includes(bornNameOf(f.faction)) && !f.contestsNiche) continue;
     const kind = backingArchetypeOf(f);
     if (kind === 'other' || kind === 'criminal') continue;
     (RULER_KINDS.includes(rulerKind) && kind === rulerKind ? folded : dropped).push(f.faction);

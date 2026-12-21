@@ -590,6 +590,25 @@ async function supabaseList() {
   return admitted.entries;
 }
 
+/** The full read's columns, for the read of one row: the list's own, the edits' column with them (held equal to the list's by tests/ui/savedRowRead.test.js). */
+const ROW_COLUMNS = `${LIST_COLUMNS_BEFORE_225}, dossier_edits`;
+
+/**
+ * THE READ OF ONE SAVED ROW (TOWN SECOND 8, unit 7 (c)): the row of that id, from the table and by the columns the list reads, through
+ * the list's own admission to the list's own entry, so a page that must judge by the row as it stands now reads that one row and
+ * never the whole library. No such row (or one the admission turns away) answers null; a failure throws; a table the edits' column has
+ * not reached is read again without it, as the list is.
+ * @param {string|number} id @returns {Promise<Record<string, any>|null>}
+ */
+async function supabaseRead(id) {
+  const ask = (columns) => supabase.from('settlements').select(columns).eq('id', id).limit(1);
+  const first = await ask(ROW_COLUMNS);
+  const { data, error } = editsColumnMissing(first.error) ? await ask(LIST_COLUMNS_BEFORE_225) : first;
+  if (error) throw error;
+  const admitted = await admitSupabaseSavedSettlementRows(Array.isArray(data) ? data : []);
+  return admitted.entries.find((entry) => String(entry?.id) === String(id)) || null;
+}
+
 /**
  * F42: metadata-only projection for painting the library grid. Selects ONLY the
  * light columns needed for cards + access/gallery state — deliberately NONE of
@@ -976,6 +995,11 @@ async function localList() {
   return (await localLoad()).map(entry => ({ accessState: ACTIVE_SAVE_STATE, ...entry })).map(migrateSaveToV2).map(migrateSettlementShape);
 }
 
+/** The read of one saved row on the device's own library: the list's own entry of that id, or null. @param {string|number} id */
+async function localRead(id) {
+  return (await localList()).find((entry) => String(entry?.id) === String(id)) || null;
+}
+
 /**
  * F42: local-mode mirror of supabaseListMeta — same light envelope with blob
  * fields stripped and the `isMeta` flag set, so both backends expose one meta
@@ -1223,6 +1247,8 @@ async function localMutateBatch(
 
 export const saves = {
   list:     isConfigured ? supabaseList     : localList,
+  /** The one saved row of an id, read fresh (the list's own table, columns and entry); null where there is none. */
+  read:     isConfigured ? supabaseRead     : localRead,
   /** F42: metadata-only library projection (no blob columns) for grid paint. */
   listMeta: isConfigured ? supabaseListMeta : localListMeta,
   save:     isConfigured ? supabaseSave     : localSaveEntry,

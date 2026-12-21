@@ -15,6 +15,7 @@
  *   applyLegitimacyMultipliers → mutates faction array in place
  */
 
+import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { LEGITIMACY_CUTS, READINESS_BANDS, legitimacyBandOf } from '../data/bandLadders.js'; import { STRESS_POWER_FACES } from '../data/stressPowerFaces.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../domain/display/powerSentenceName.js'; import { pluralPowerName } from '../domain/display/governanceAccount.js'; /** TAIL-POWERS-B (P3 + the agreement law): a power in a relation line takes its prose form (`say`) and the verb its number (`verb`). NAMES-1 (CN1): the form with its article, "the Elder Council" (`opening` raises a sentence's first "the"), and its possessive "the Guard's" (`sayOf`). @param {{faction?: string} | null | undefined} f */ const say = (f) => powerNameWithArticle(f?.faction); /** @param {{faction?: string}} f @param {string} one @param {string} many */ const verb = (f, one, many) => (pluralPowerName(say(f)) ? many : one); /** @param {{faction?: string}} f */ const sayOf = (f) => `the ${powerPossessive(powerNameAfterArticle(f?.faction))}`; /** @param {unknown} t @returns {any} */ const opening = (t) => (typeof t === 'string' ? t.replace(/(^|[.!?]\s+)the /g, '$1The ') : t); import { DEFAULT_FORTUNE_LAW_VERSION, FORTUNE_LAW_TUNING, SIZE_RELATIVE_FORTUNE_LAW_VERSION, readFortuneLawVersion } from '../domain/fortune/fortuneLaw.js'; // one line: the holder census keys this file by line (FORTUNE-1 U3: the fortune law's import rides it, and its helpers sit below computePublicLegitimacy)
 // ── Public legitimacy contributions ──────────────────────────────────────────
 // Prosperity → ±20
@@ -582,14 +583,14 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
   // Helper: find faction by category or name keywords (EXCLUDING the governing faction
   // when looking for secondary factions, to prevent self-relationships)
   const find = (...keys) => factions.find(f => {
-    const n = governmentMatchName(f.faction || '').toLowerCase();
+    const n = governmentMatchName(bornNameOf(f.faction || '')).toLowerCase();
     const c = (f.category || '').toLowerCase();
     return keys.some(k => n.includes(k) || c.includes(k));
   });
   // Find a faction that is NOT the governing authority
   const findNonGov = (...keys) => factions.find(f => {
     if (f.isGoverning) return false;
-    const n = governmentMatchName(f.faction || '').toLowerCase();
+    const n = governmentMatchName(bornNameOf(f.faction || '')).toLowerCase();
     const c = (f.category || '').toLowerCase();
     return keys.some(k => n.includes(k) || c.includes(k));
   });
@@ -859,7 +860,7 @@ export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
   const POWER_FLOOR = 5;
 
   factions.forEach(f => {
-    const n = governmentMatchName(f.faction || '').toLowerCase();
+    const n = governmentMatchName(bornNameOf(f.faction || '')).toLowerCase();
     const isGov   = f.isGoverning;
     const isCrim  = n.includes('thiev') || n.includes('criminal') || n.includes('underworld') || f.category === 'criminal';
     const isMil   = n.includes('military') || n.includes('guard');

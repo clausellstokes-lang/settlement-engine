@@ -751,7 +751,7 @@ export const createSettlementSlice = (set, get) => ({
       if (!state.settlement) return;
       if (!isEditablePath(kind, path)) return;  // strict registry gate
       const entity = _resolveEntity(state.settlement, kind, entityIndex);
-      if (!entity) return;
+      if (!entity || backsLineNamesHidden(state.settlement, kind, path, value)) return; // a house's backs line never holds a power the town keeps hidden: guarded here as at the door
       domainApplyUserEdit(entity, path, value);
       changed = true;
     });
@@ -1652,3 +1652,19 @@ export const createSettlementSlice = (set, get) => ({
     } catch { /* retro claim must never throw */ }
   },
 });
+
+/**
+ * THE STORE'S GUARD OF A HOUSE'S BACKS LINE: whether this write is a house's `backs` line that names a power the town keeps
+ * hidden, in any letter case, with '_' read as a space, in the old form or the pushed one (`userEditLines.js :: backsNamesOf`,
+ * the one list a refusal reads). The door's write (`townEdit/houseBacks.js`) and the page's refuse the same line; this is the
+ * same refusal at the store's own action, read from the light leaves so the store's first paint carries no reckoning of support.
+ * @param {any} settlement @param {string} kind @param {string} path @param {unknown} value @returns {boolean}
+ */
+function backsLineNamesHidden(settlement, kind, path, value) {
+  if (kind !== 'institution' || path !== BACKS_PATH) return false;
+  const spelt = (/** @type {unknown} */ name) => String(name ?? '').trim().toLowerCase().replaceAll('_', ' ');
+  const rows = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
+  const hidden = new Set(rows.filter((/** @type {any} */ f) => f && f.hidden === true).map((/** @type {any} */ f) => spelt(f.faction || f.name)).filter(Boolean));
+  return hidden.size > 0 && backsNamesOf(value).some((name) => hidden.has(spelt(name)));
+}
+import { BACKS_PATH, backsNamesOf } from '../domain/userEditLines.js'; // a leaf (at the end of the file, so no cited line moves)

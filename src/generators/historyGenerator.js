@@ -9,6 +9,7 @@
  *  - pickRandom2/random01 were local re-implementations; now imported from helpers
  */
 
+import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { resolvePrimaryStress } from './stressPriority.js';
 import { deriveTradeCommodity } from './tradeCommodity.js';
 import { buildCurrentTensionTokens, renderHistoryTemplate } from './historyTemplate.js';
@@ -391,17 +392,17 @@ const buildHistoricalEvent = (
   const secFaction = (powersStrongestFirst(factions).find(f => !f.isGoverning) || powersStrongestFirst(factions)[1])?.faction || 'the merchant class'; // D4 (RULING G4): a regenerated history reads a stored roster, not always strongest-first
   const altFaction = powersStrongestFirst(factions)[1]?.faction || 'the merchant class';
   const crimeFaction =
-    factions.find(f => f.faction?.toLowerCase().includes('thieves') || f.faction?.toLowerCase().includes('criminal'))
+    factions.find(f => bornNameOf(f.faction)?.toLowerCase().includes('thieves') || bornNameOf(f.faction)?.toLowerCase().includes('criminal'))
       ?.faction || null;
   const milFaction =
     factions.find(
       f =>
-        f.faction?.toLowerCase().includes('military') ||
-        f.faction?.toLowerCase().includes('guard') ||
-        f.faction?.toLowerCase().includes('war council'),
+        bornNameOf(f.faction)?.toLowerCase().includes('military') ||
+        bornNameOf(f.faction)?.toLowerCase().includes('guard') ||
+        bornNameOf(f.faction)?.toLowerCase().includes('war council'),
     )?.faction || null;
   const relFaction =
-    factions.find(f => f.faction?.toLowerCase().includes('religious') || governmentMatchName(f.faction).toLowerCase().includes('church'))
+    factions.find(f => bornNameOf(f.faction)?.toLowerCase().includes('religious') || governmentMatchName(f.faction).toLowerCase().includes('church'))
       ?.faction || null;
   // R6 (soak 1000 rung 1, kind 4): with no military faction, the enforcing party is the force
   // the place's record holds, in safetyProfile.js's own words (its `lawRef`), never a garrison

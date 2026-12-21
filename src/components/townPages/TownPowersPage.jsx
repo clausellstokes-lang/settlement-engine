@@ -1,0 +1,181 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import { Surface } from '../organic/Manuscript.jsx';
+import { useStore } from '../../store/index.js';
+import { setLeaveGuard } from '../../hooks/useRoute.js';
+import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { nameOf } from '../../domain/rulingPower.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
+import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
+import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
+import { saves } from '../../lib/saves.js';
+import { renameSaveCheck } from './renameHides.js';
+import { closeCardEyes } from '../editKit/editKitState.js';
+import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
+import '../../styles/editKit.css';
+import '../../styles/editKitPage.css';
+import './townPages.css';
+
+/**
+ * townPages/TownPowersPage.jsx: THE TOWN'S POWERS BY NAME (TOWN SECOND 7, unit 6; the owner's words of 2026-12-20, about 18:41 UTC: "A
+ * user should be able to rename the town's power.", and 18:44 UTC: "one quill placed in the powers tab for a page that lists all of the
+ * powers out as they are written with some form to edit them"; the chair's ruling of 19:03 UTC, point 2). Drawn by the adding pages'
+ * frame (TownAddingPage.jsx) in the tab's place, as `powers`, from the quill on the Power tab (PowersQuill.jsx), on the maker's own page,
+ * at a desk's and a tablet's width.
+ *
+ * EVERY POWER OF THE ROSTER, A HIDDEN ONE TOO, A TO Z, its name as written in its own field. Nothing is written until Save: each new name
+ * asked of the name guard with the row's narrative copy; ONE step through the working copy's door (`rename-powers`, the changed fields
+ * together, kept in the unsaved working copy); THEN, ON EVERY PRESS, the saved row read fresh (a failed read refuses; a saved town that
+ * has moved since this page opened refuses) and the check of
+ * every rename step against that row's writings
+ * (renameHides.js: a writing it cannot move whole refuses in place); THEN THE HIDES, each card hide closed again under its new address
+ * through the eye's one door and awaited, carried as judged by the answer, a failure refusing the Save with the working copy kept;
+ * THEN the record. Cancel throws it all away; with a change
+ * waiting, leaving asks once.
+ */
+
+const get = () => useStore.getState();
+const set = (fn) => useStore.setState(fn);
+/** A typed name as the door reads it: trimmed, its runs of spaces made one. @param {string} v */
+const settled = (v) => v.trim().replace(/ {2,}/g, ' ');
+/** A record with every object's keys in one order, so two copies of one record read alike however each was stored. @param {unknown} v */
+const ordered = (v) => (Array.isArray(v) ? v.map(ordered)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(/** @type {any} */ (v)[k])])) : v);
+/** Whether two records are the same record. @param {unknown} a @param {unknown} b */
+const sameRecord = (a, b) => a === b || JSON.stringify(ordered(a)) === JSON.stringify(ordered(b));
+
+/** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
+export default function TownPowersPage({ saveId, onClose }) {
+  const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
+  const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
+  const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
+  const [working, setWorking] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
+  const [typed, setTyped] = useState(/** @type {Record<string, string>} */ ({}));
+  const closedRef = useRef(false);
+
+  const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
+  const steps = useMemo(() => (held && Array.isArray(held.steps) ? held.steps : []), [held]);
+  const count = steps.length;
+  const town = count ? steps[count - 1].town?.settlement || base : base;
+  const townName = town?.name || '';
+  // EVERY POWER, A HIDDEN ONE TOO, A TO Z
+  const powers = useMemo(() => {
+    const rows = Array.isArray(town?.powerStructure?.factions) ? town.powerStructure.factions : [];
+    return orderByName([...new Set(rows.map((f) => nameOf(f)).filter((n) => typeof n === 'string' && n))], (n) => n);
+  }, [town]);
+  const renames = powers.filter((n) => typeof typed[n] === 'string' && settled(typed[n]) !== n).map((n) => [n, typed[n]]);
+  const moved = renames.length > 0;
+
+  // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
+  useEffect(() => {
+    const begun = beginTownEdit(get, set, saveId);
+    if (!begun.ok) Promise.resolve().then(() => setOpenFault(begun.code));
+    return () => { if (!closedRef.current) cancelTownEdit(get, set); };
+  }, [saveId]);
+
+  const close = useCallback(() => { closedRef.current = true; cancelTownEdit(get, set); onClose(); }, [onClose]);
+  // THE LEAVE GUARD: while a name is changed and not saved, the site's own navigation asks once
+  const clearGuard = useRef(() => {});
+  useEffect(() => {
+    if ((!moved && !count) || working) return undefined;
+    const clear = setLeaveGuard((go) => { setAsking(() => () => { closedRef.current = true; cancelTownEdit(get, set); go(); }); return false; });
+    clearGuard.current = clear;
+    return clear;
+  }, [moved, working]);
+
+  const onSave = async () => {
+    if (working || (!moved && !count)) return;
+    setWorking(true);
+    setSaving(true);
+    setSaveFault(null);
+    setRefused(null);
+    const stop = (/** @type {{ code: string, detail?: unknown }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
+    if (moved) {
+      // THE GUARD BEFORE THE DOOR (the chair's ruling of 19:41 UTC, point 3): each new name asked of the town and of the row's narrative
+      // copy, as the library's Edit Names row asks it; a hold is refused in place
+      for (const [from, to] of renames) {
+        const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
+        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+      }
+      const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
+      if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+      setTyped({});
+    }
+    // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
+    // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
+    // ones judged and carried, never the ones this page was opened with, and are laid on the store's row so every eye agrees.
+    const fresh = await saves.read(saveId).catch(() => null);
+    if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+    // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
+    // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
+    // place, before the check, with nothing written and the working copy kept
+    const edit = get()[TOWN_EDIT_KEY];
+    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base)) { stop({ code: 'saved_town_moved' }); return; }
+    const writings = fresh.gallery_member_overrides ?? null;
+    get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
+    // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept
+    // in the unsaved working copy, before any eye is written and before the record; the row's writings as just read
+    const check = renameSaveCheck(writings, edit?.base?.settlement ?? base, edit?.steps);
+    if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
+    // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door (the kit's state calls it) and
+    // awaited, its answer laid on the store's row; CARRIED IS JUDGED BY RESULT: a throw refuses the Save
+    try {
+      await closeCardEyes(saveId, check.close, writings,
+        { onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
+    } catch {
+      stop({ code: 'hides_not_carried' });
+      return;
+    }
+    const result = await saveTownEdit(get, set);
+    setWorking(false);
+    setSaving(false);
+    if (!result.ok) { setSaveFault(result.code); return; }
+    clearGuard.current();
+    closedRef.current = true;
+    onClose();
+  };
+  const onCancel = () => { if (moved || count) setAsking(() => close); else close(); };
+
+  const blocked = openFault;
+  // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
+  const saveOff = working || (!moved && !count) || !!blocked;
+  const acts = useMemo(() => [
+    ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
+    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
+  ], [saving, saveOff, working, count, held, blocked, moved, typed]);
+  useHandRailActions(acts);
+
+  const heading = W.powersHeading;
+  return (
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="powers">
+      <div className="ek-page__top">
+        <h2 className="ek-page__heading">{heading}</h2>
+        {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
+      </div>
+      {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
+        <div className="tp-body">
+          <div className="tp-list">
+            {powers.map((name) => (
+              <div key={name} className="tp-part tp-namerow" data-town-power={name}>
+                <textarea className="tp-line-edit" rows={1} aria-label={name} maxLength={TYPED_NAME_MAX} disabled={working}
+                  value={typed[name] ?? name} onChange={(e) => setTyped({ ...typed, [name]: e.target.value.replace(/\n/g, '') })} />
+              </div>
+            ))}
+          </div>
+          <aside className="tp-pick" aria-live="polite">
+            {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
+          </aside>
+        </div>
+      )}
+      <ConfirmDialog open={!!asking} tone="warning" title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
+        onCancel={() => setAsking(null)}
+        onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />
+    </Surface>
+  );
+}

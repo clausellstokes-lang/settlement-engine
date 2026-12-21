@@ -13,8 +13,20 @@
  * prosperity figure and nothing else.
  * A HELD POWER STRUCTURE (a re-derive under pins that hold it) keeps its powers as held, so weight never counts twice;
  * the incomes and the prosperity are weighed. Draws nothing; reads no clock, store, browser or network.
+ *
+ * HOW LARGE EACH INCOME LINE IS (INCOME SHARES, unit 3; the owner's "Build it." of 2026-12-20 and the chair's ruling of
+ * 16:04 UTC): last, after the powers and the weigher's income rows are laid, the reckoner
+ * (`economy/incomeShares.js :: reckonIncomeShares`) reads the record and answers each row's share and the order; a line
+ * whose houses stand and none works goes. Each row keeps its other fields (its stored `weight` among them): only the
+ * share and the order are written, so laying it twice equals laying it once. It writes no power, no legitimacy and no
+ * prosperity; an institution's own line keeps the weigher's share and the criminal row is held. No pin of a run holds the
+ * economy's rows, so the reckoner lays them under every pin.
  */
 import { weighTown } from '../domain/townEdit/townWeight.js';
+import { reckonIncomeShares } from './economy/incomeShares.js';
+import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLineSiblings.js';
+import { deriveEconomicComplexity } from './economy/prosperity.js';
+import { settleTheocraticFlag } from './safetyLineTruth.js';
 import { chooseOrPin } from './pipeline.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
@@ -78,5 +90,74 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
     if (prosperityMoves) next.prosperity = w.prosperity.after;
     settlement.economicState = next;
   }
+  const entry = settlement.economicState.incomeSources;
+  layIncomeShares(settlement);
+  if (settlement.economicState.incomeSources !== entry) {
+    settleTithesLine(settlement);
+    settleComplexityLabel(settlement, entry);
+    const theocratic = settleTheocraticFlag(settlement.economicState, settlement.powerStructure?.factions); // the third settler: one way, true to false alone
+    if (theocratic !== settlement.economicState) settlement.economicState = theocratic;
+  }
+  return settlement;
+}
+
+/**
+ * THE TITHES LINE'S SENTENCE, SETTLED ON THE FINAL ROWS (INCOME SHARES, the first settler; the chair's ruling of 16:04
+ * UTC): the church's tithes-and-rents row says it dominates the economy only where it is the first row, as the making's
+ * own `trueIncomeDesc` words it (`top`); elsewhere its plain twin. Only the two sentences are read and written; any
+ * other sentence is left as it stands. Draw-free; where nothing moves, nothing is written.
+ * @param {any} settlement
+ */
+export function settleTithesLine(settlement) {
+  const eco = settlement?.economicState;
+  const rows = /** @type {any[]} */ (eco?.incomeSources || []);
+  let moved = false;
+  const next = rows.map((r, i) => {
+    if (r?.desc !== TITHES_RENTS_LINE && r?.desc !== TITHES_RENTS_PLAIN_LINE) return r;
+    const want = i === 0 ? TITHES_RENTS_LINE : TITHES_RENTS_PLAIN_LINE;
+    if (r.desc === want) return r;
+    moved = true;
+    return { ...r, desc: want };
+  });
+  if (moved) settlement.economicState = { ...eco, incomeSources: next };
+  return settlement;
+}
+
+/**
+ * THE COMPLEXITY LABEL, SETTLED ON THE FINAL ROWS (INCOME SHARES, the second settler): `deriveEconomicComplexity` asked
+ * again with the final rows, its other inputs read from the record (the tier, the exports' count, a market house on the
+ * roster, the food record). It is written only where the same inputs with the rows the reckoner was handed give the
+ * stored label back: a label the record cannot reproduce is left as made. Draw-free; where nothing moves, nothing is
+ * written.
+ * @param {any} settlement @param {ReadonlyArray<any>} entryRows the rows the reckoner was handed
+ */
+export function settleComplexityLabel(settlement, entryRows) {
+  const eco = settlement?.economicState;
+  if (!eco || typeof eco.economicComplexity !== 'string') return settlement;
+  const names = /** @type {any[]} */ (settlement.institutions || []).map((i) => String(i?.name ?? '').toLowerCase());
+  const market = ['market', 'trading', 'merchant', 'guild'].some((k) => names.some((n) => n.includes(k)));
+  const exportsCount = Array.isArray(eco.primaryExports) ? eco.primaryExports.length : 0;
+  const label = (/** @type {ReadonlyArray<any>} */ rows) => deriveEconomicComplexity(String(settlement.tier ?? eco.tier ?? ''), rows.length, exportsCount, market, eco.foodSecurity?.foodRecord ?? null, rows);
+  if (label(entryRows) !== eco.economicComplexity) return settlement;
+  const now = label(eco.incomeSources || []);
+  if (now !== eco.economicComplexity) settlement.economicState = { ...eco, economicComplexity: now };
+  return settlement;
+}
+
+/**
+ * Lays the reckoner's shares and order onto the record's income rows, in place; where nothing moves, nothing is written.
+ * @param {any} settlement
+ */
+export function layIncomeShares(settlement) {
+  const eco = settlement?.economicState;
+  const now = /** @type {any[]} */ (eco?.incomeSources || []);
+  if (!now.length) return settlement;
+  const { rows } = reckonIncomeShares(settlement);
+  if (same(now.map((l) => [l.source, l.percentage]), rows.map((r) => [r.source, r.percentage]))) return settlement;
+  const at = new Map(rows.map((r, i) => [r.source, [r.percentage, i]]));
+  const laid = now.filter((l) => at.has(String(l.source)))
+    .map((l) => ({ ...l, percentage: /** @type {[number, number]} */ (at.get(String(l.source)))[0] }))
+    .sort((a, b) => /** @type {[number, number]} */ (at.get(String(a.source)))[1] - /** @type {[number, number]} */ (at.get(String(b.source)))[1]);
+  settlement.economicState = { ...eco, incomeSources: laid };
   return settlement;
 }

@@ -32,6 +32,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   coreTitle: 'Always appears at this size.',
   sizes: 'Sizes',
   changes: 'What changes',
+  powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',
@@ -113,6 +114,31 @@ export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
 export const newPersonLine = (name, role) => `${name}, ${role}`;
 
+/**
+ * THE PROJECTION (TOWN SECOND 6, unit 5; the owner's words of 13:13 UTC on 2026-12-20; the chair's ruling of 16:27 UTC): what Save
+ * would change among the town's powers, each a difference of the Power page's own readings. EACH PHRASE IS FOR STRIKING.
+ */
+export const PROJECTION_WORDS = Object.freeze({
+  nothing: "Nothing changes in the town's powers.",
+  legitimacyRises: 'Legitimacy rises',
+  legitimacyFalls: 'Legitimacy falls',
+});
+/** @param {string} word the page's own word @returns {string} ", now {word}", the word in lower case */
+const nowWord = (word) => `, now ${String(word).toLowerCase()}`;
+/** (1) @param {string} power @param {number} a @param {number} b @param {string | null} word the new word where it changes */
+export const influenceLine = (power, a, b, word) => `${power}: influence ${a} to ${b}${word ? nowWord(word) : ''}`;
+/** (2) @param {string} power */
+export const mostInfluenceLine = (power) => `Most influence: ${power}`;
+/** (3) @param {string} power @param {'contends' | 'could' | 'none'} stand the power's stand after the change */
+export const contendLine = (power, stand) => (stand === 'contends' ? `${power} now contends for the seat`
+  : stand === 'could' ? `${power} could now contend for the seat` : `${power} no longer contends for the seat`);
+/** (4) @param {string} word */
+export const seatRiskLine = (word) => `Risk to the seat: ${String(word).toLowerCase()}`;
+/** (5) @param {string} power */
+export const outranksLine = (power) => `${power} now outranks the ruler`;
+/** (6) @param {boolean} rises @param {string | null} word the new word where it changes */
+export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legitimacyRises : PROJECTION_WORDS.legitimacyFalls}${word ? nowWord(word) : ''}`;
+
 /** @param {string} label an export's label @returns {string} */
 export const exportLine = (label) => `Export: ${label}`;
 /** @param {string} label an import's label @returns {string} */
@@ -165,6 +191,13 @@ export function refusalLine(code, town, detail) {
     case 'bad_name': return 'This name has a character that cannot be used.';
     case 'unknown_person': return `This person is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Choose another.';
+    // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
+    case 'name_held_power': return `Another power in ${town} already has this name.`;
+    case 'name_held_person': return `Someone in ${town} already has this name.`;
+    case 'name_held_carried': return `This name is already used in ${town}. Choose another.`;
+    case 'unknown_power': return `This power is no longer in ${town}.`;
+    case 'shared_details': return `${typeof detail === 'string' && detail ? detail : 'This power'} cannot be renamed yet because of how its details are shared.`;
+    case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
     case 'words_refused': return 'These words cannot be used. Choose others.';

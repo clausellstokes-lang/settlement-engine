@@ -24,6 +24,7 @@ import { ACCESS_ONLY } from './institutions.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { isCommerceGuild } from '../institutions/institutionCategory.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { powerKindOf } from './powerKind.js'; // POINT 124b R1: a renamed power's stored guild verdict
 
 /** The word a guild POWER is named by (the power structure carries names, not catalogue rows). */
@@ -32,7 +33,7 @@ const GUILD_RE = /\bguilds?\b/i;
 const CRIMINAL_GUILD_RE = /\b(?:thie(?:f|ves)|assassin|beggar|smuggler|criminal)/i;
 
 /** @param {unknown} name @returns {boolean} */
-const namesGuild = (name) => typeof name === 'string' && GUILD_RE.test(name) && !CRIMINAL_GUILD_RE.test(name);
+const namesGuild = (name) => typeof name === 'string' && GUILD_RE.test(bornNameOf(name)) && !CRIMINAL_GUILD_RE.test(name);
 
 /**
  * THE ONE READER.

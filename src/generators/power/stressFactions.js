@@ -3,6 +3,7 @@
  * stress type (siege, occupation, famine, insurgency, wartime, …): reweighting
  * existing factions and injecting the crisis-specific ones.
  */
+import { bornNameOf, oldNamesOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { random as _rng } from '../../kernel/rngContext.js';
 import { getInstFlags } from '../helpers.js';
 import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; // F1
@@ -30,7 +31,7 @@ const nameKey = (name) => String(name || '').trim().toLowerCase().replace(/^the\
  * @returns {string | null}
  */
 const firstUnusedPoolName = (factions, category) => {
-  const used = new Set(factions.map((f) => nameKey(f.faction)));
+  const used = new Set(factions.flatMap((f) => oldNamesOf(f.faction)).map(nameKey)); // POWER LAW 5: a new base name holds each old name it stands for
   const pool = [...(FACTION_DESCRIPTORS[category] || []), ...(FACTION_DESCRIPTORS_EXTRA[category] || [])];
   const name = pool.find((n) => !used.has(nameKey(n))) ?? null;
   noteDeclared(name, FACTION_NAME_SIBLINGS, { poolId: `powerData:FACTION_DESCRIPTORS.${category}`, surface: 'power', drawKind: 'T' }); // CENSUS-1f: declared, carried, never pre-filtered (the self-check judges it)
@@ -59,10 +60,10 @@ const MIGRATION_GOVERNING_DAMP = 0.85;
 export const applyStressEventFactions = (factions, ke, P, S, config, institutions, _stressEntries = []) => { /* MERGE-R2: the direction is W0's config projection now (the entries kept for the call's shape) */ const force = forceWordsOf(defenseFactsOf({ institutions: institutions || [] })), soldiersStand = force.members === 'soldiers'; // F1 (rung 1B): the force words read the record
   (ke('under_siege') &&
     (factions.forEach((N) => {
-      ((N.faction.toLowerCase().includes('military') || N.faction.toLowerCase().includes('guard')) &&
+      ((bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
         (N.power = Math.round(N.power * 2)),
         N.isGoverning && (N.power = Math.round(N.power * 1.5)),
-        (N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('guild')) &&
+        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
           (N.power = Math.round(N.power * 0.5)));
     }),
     factions.push({
@@ -73,15 +74,15 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
     ke('occupied') &&
       (factions.forEach((N) => {
         (N.isGoverning && ((N.modifiers = [...(N.modifiers || []), 'occupied']), (N.power = Math.round(N.power * 0.6))),
-          (N.faction.toLowerCase().includes('military') || N.faction.toLowerCase().includes('guard')) &&
+          (bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
             (N.power = Math.round(N.power * 0.3)),
           !N.isGoverning &&
             N.faction !== 'Occupation Authority' &&
             N.faction !== 'Resistance Network' &&
-            !N.faction.toLowerCase().includes('military') &&
-            !N.faction.toLowerCase().includes('guard') &&
+            !bornNameOf(N.faction).toLowerCase().includes('military') &&
+            !bornNameOf(N.faction).toLowerCase().includes('guard') &&
             (N.power = Math.round(N.power * 0.82)),
-          (N.faction === 'Noble Families' || N.faction === 'Noble Houses' || N.faction === 'Landed Gentry') &&
+          (bornNameOf(N.faction) === 'Noble Families' || bornNameOf(N.faction) === 'Noble Houses' || bornNameOf(N.faction) === 'Landed Gentry') &&
             ((N.power = Math.round(N.power * 0.7)),
             (N.desc =
               (N.desc || '') +
@@ -101,7 +102,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       (factions.forEach((N) => {
         (N.isGoverning &&
           ((N.power = Math.round(N.power * 0.4)), (N.modifiers = [...(N.modifiers || []), 'contested'])),
-          (N.faction === 'Noble Families' || N.faction === 'Noble Houses' || N.faction === 'Landed Gentry') &&
+          (bornNameOf(N.faction) === 'Noble Families' || bornNameOf(N.faction) === 'Noble Houses' || bornNameOf(N.faction) === 'Landed Gentry') &&
             (N.power = Math.round(N.power * 1.4)));
       }),
       P && P.includes('Royal Authority')
@@ -130,11 +131,11 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             : 'Resident agent of the external creditor; formally an observer, in practice a veto on fiscal decisions.',
       }),
       factions.forEach((N) => {
-        ((N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('guild')) &&
+        ((bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
           (N.power = Math.round(N.power * 1.3)),
           P &&
             P.includes('Royal Authority') &&
-            (N.faction === 'Noble Families' || N.faction === 'Noble Houses') &&
+            (bornNameOf(N.faction) === 'Noble Families' || bornNameOf(N.faction) === 'Noble Houses') &&
             ((N.power = Math.round(N.power * 1.5)),
             (N.desc = (N.desc || '') + ' Several of these houses hold crown debt and are positioning accordingly.')));
       })),
@@ -161,10 +162,10 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
     ke('succession_void') &&
       (factions.forEach((N) => {
         (N.isGoverning && ((N.power = Math.round(N.power * 0.5)), (N.modifiers = [...(N.modifiers || []), 'vacant'])),
-          (N.faction === 'Noble Families' ||
-            N.faction === 'Noble Houses' ||
-            N.faction === 'Landed Gentry' ||
-            N.faction === 'Manor Household') &&
+          (bornNameOf(N.faction) === 'Noble Families' ||
+            bornNameOf(N.faction) === 'Noble Houses' ||
+            bornNameOf(N.faction) === 'Landed Gentry' ||
+            bornNameOf(N.faction) === 'Manor Household') &&
             ((N.power = Math.round(N.power * 1.8)),
             (N.desc =
               (N.desc || '') +
@@ -190,7 +191,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
         desc: 'Whoever controls the remaining food reserves holds more real power than any formal authority.',
       }),
       factions.forEach((N) => {
-        N.faction.toLowerCase().includes('religious') && (N.power = Math.round(N.power * 1.4));
+        bornNameOf(N.faction).toLowerCase().includes('religious') && (N.power = Math.round(N.power * 1.4));
       })),
     ke('plague_onset') &&
       (factions.push({
@@ -199,13 +200,13 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
         desc: 'Healers, clerics, and pragmatists with emergency health powers. Unpopular. Probably right.',
       }),
       factions.forEach((N) => {
-        (N.faction.toLowerCase().includes('religious') && (N.power = Math.round(N.power * 1.5)),
-          (N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('trade')) &&
+        (bornNameOf(N.faction).toLowerCase().includes('religious') && (N.power = Math.round(N.power * 1.5)),
+          (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('trade')) &&
             (N.power = Math.round(N.power * 0.7)));
       })),
     ke('monster_pressure') &&
       (factions.forEach((N) => {
-        (N.faction.toLowerCase().includes('military') || N.faction.toLowerCase().includes('guard')) &&
+        (bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
           (N.power = Math.round(N.power * 1.6));
       }),
       factions.push({
@@ -226,9 +227,9 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             (De.isGoverning &&
               ((De.power = Math.round(De.power * 0.72)),
               (De.modifiers = [...(De.modifiers || []), 'contested legitimacy'])),
-              (De.faction.toLowerCase().includes('thieves') || De.faction.toLowerCase().includes('criminal')) &&
+              (bornNameOf(De.faction).toLowerCase().includes('thieves') || bornNameOf(De.faction).toLowerCase().includes('criminal')) &&
                 (De.power = Math.round(De.power * 1.3)),
-              (De.faction.toLowerCase().includes('religious') || governmentMatchName(De.faction).toLowerCase().includes('church')) &&
+              (bornNameOf(De.faction).toLowerCase().includes('religious') || governmentMatchName(De.faction).toLowerCase().includes('church')) &&
                 ((De.power = Math.round(De.power * 1.15)),
                 (De.desc =
                   (De.desc || '') +
@@ -266,14 +267,14 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
               desc: 'The incoming population has begun self-organising. Informal leadership, mutual aid networks, collective negotiation with landlords and employers. Not yet a formal political force, but cohesive enough to matter.',
             }),
             factions.forEach(function (he) {
-              ((he.faction.toLowerCase().includes('religious') ||
+              ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
                 governmentMatchName(he.faction).toLowerCase().includes('church') ||
-                he.faction.toLowerCase().includes('monastery')) &&
+                bornNameOf(he.faction).toLowerCase().includes('monastery')) &&
                 ((he.power = Math.round(he.power * 1.3)),
                 (he.desc =
                   (he.desc || '') +
                   " The institution's charitable work among new arrivals has dramatically expanded its community standing.")),
-                (he.faction.toLowerCase().includes('craft') || he.faction.toLowerCase().includes('guild')) &&
+                (bornNameOf(he.faction).toLowerCase().includes('craft') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
                   ((he.power = Math.round(he.power * 0.85)),
                   (he.desc =
                     (he.desc || '') +
@@ -309,14 +310,14 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           // ("No higher lord, no external charter": the roster's City-state government) has no crown to appoint or command
           sovereign = (institutions || []).some((i) => /^city-state government$/i.test(String(i?.name || '')));
         (factions.forEach(function (he) {
-          ((he.faction.toLowerCase().includes('military') ||
-            he.faction.toLowerCase().includes('guard') ||
-            he.faction.toLowerCase().includes('garrison')) &&
+          ((bornNameOf(he.faction).toLowerCase().includes('military') ||
+            bornNameOf(he.faction).toLowerCase().includes('guard') ||
+            bornNameOf(he.faction).toLowerCase().includes('garrison')) &&
             ((he.power = Math.round(he.power * 1.5)),
             (he.desc =
               (he.desc || '') +
               (sovereign ? WARTIME_SOVEREIGN_MILITARY.text : ' Wartime has turned this power from a civic institution into an arm of the war. Crown authority over the war flows through military channels now.'))), // BAR3-POWERS (C9941): no rank the final roster may deny ("a primary power centre" printed beside a Minor power)
-            (he.faction.toLowerCase().includes('merchant') || he.faction.toLowerCase().includes('guild')) &&
+            (bornNameOf(he.faction).toLowerCase().includes('merchant') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
               (ye
                 ? ((he.power = Math.round(he.power * 1.2)),
                   (he.desc =
@@ -330,7 +331,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                     (isCriminalOrThievesPower(he) // the crime home's reader (TAIL-CLOSE-SRC-4)
                       ? ' Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'
                       : ' Trade disruption and requisition are hurting the bottom line. The power is lobbying for compensation and receiving promises.')))),
-            (he.faction.toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&
+            (bornNameOf(he.faction).toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&
               ((he.power = Math.round(he.power * 1.2)),
               (he.desc =
                 (he.desc || '') +
@@ -363,9 +364,9 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             ).faction || null,
           ye = N ? N.length % 3 : Math.floor(_rng() * 3);
         (factions.forEach(function (he) {
-          ((he.faction.toLowerCase().includes('religious') ||
+          ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
             governmentMatchName(he.faction).toLowerCase().includes('church') ||
-            he.faction.toLowerCase().includes('clergy') ||
+            bornNameOf(he.faction).toLowerCase().includes('clergy') ||
             governmentMatchName(he.faction).toLowerCase().includes('temple')) &&
             ((he.power = Math.round(he.power * (ye === 2 ? 0.5 : 0.7))),
             (he.modifiers = [...(he.modifiers || []), 'contested legitimacy']),
@@ -381,7 +382,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
               (he.desc =
                 (he.desc || '') +
                 ' Under pressure from both sides of the faith to make a formal declaration of support. Has so far avoided doing so.')),
-            (he.faction.toLowerCase().includes('thieves') || he.faction.toLowerCase().includes('criminal')) &&
+            (bornNameOf(he.faction).toLowerCase().includes('thieves') || bornNameOf(he.faction).toLowerCase().includes('criminal')) &&
               (he.power = Math.round(he.power * 1.25)));
         }),
           ye === 0
@@ -421,19 +422,19 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
               (N.desc =
                 (N.desc || '') +
                 ' Says in public that the revolt is under control; in private it can barely keep it from spreading.')),
-              (N.faction.toLowerCase().includes('military') ||
-                N.faction.toLowerCase().includes('guard') ||
-                N.faction.toLowerCase().includes('garrison')) &&
+              (bornNameOf(N.faction).toLowerCase().includes('military') ||
+                bornNameOf(N.faction).toLowerCase().includes('guard') ||
+                bornNameOf(N.faction).toLowerCase().includes('garrison')) &&
                 ((N.power = Math.round(N.power * 1.5)),
                 (N.desc =
                   (N.desc || '') +
                   ` Fully deployed for containment. ${force.members[0].toUpperCase()}${force.members.slice(1)} are being asked to do things that will complicate their relationship with the civilian population.`)),
-              (N.faction.toLowerCase().includes('merchant') || N.faction.toLowerCase().includes('guild')) &&
+              (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
                 ((N.power = Math.round(N.power * 0.85)),
                 (N.desc =
                   (N.desc || '') +
                   ' The revolt has disrupted labour supply and market operations. The power is divided between those demanding immediate suppression and those quietly calculating whether a negotiated settlement might be cheaper.')),
-              (N.faction.toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&
+              (bornNameOf(N.faction).toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&
                 ((N.power = Math.round(N.power * 1.2)),
                 (N.desc =
                   (N.desc || '') +

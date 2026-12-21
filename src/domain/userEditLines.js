@@ -85,6 +85,51 @@ export function formatBacksValue(names) {
 }
 
 /**
+ * THE MAKER'S PUSH (TOWN SECOND 5; the owner's words of 2026-12-20: sliders over the powers that add up to one hundred, on a
+ * base that changes with the situation). The same `backs` line carries it as the powers' names, each with its whole points above
+ * or below nought: "Merchant Council -40 · Town Council +40". A part of nought is not written. The points are the maker's push
+ * on the town's own reckoning of the house (powerSupport.js :: houseBacksOf), never the split itself.
+ */
+const PUSH_PART = /^(.*\S)\s+([+-]\d{1,3})$/;
+
+/**
+ * The push a line carries, power by power in the line's order, or null where the line is not a push: an old line of names
+ * alone. A line whose every part is a name the roster holds (`isName`, read whole) is an old line, whatever its names end in;
+ * only otherwise is every part read as a name with its signed points. A name named twice is no push.
+ * @param {unknown} value @param {(name: string) => boolean} isName @returns {Map<string, number> | null}
+ */
+export function parseBacksPush(value, isName) {
+  if (typeof value !== 'string') return null;
+  const parts = value.split(/[·\n]/).map((p) => p.trim()).filter(Boolean);
+  if (!parts.length || parts.every((p) => isName(p))) return null;
+  /** @type {Map<string, number>} */
+  const push = new Map();
+  const seen = new Set();
+  for (const part of parts) {
+    const m = PUSH_PART.exec(part);
+    if (!m || seen.has(m[1].toLowerCase())) return null;
+    seen.add(m[1].toLowerCase());
+    const points = Number(m[2]);
+    if (points) push.set(m[1], points);
+  }
+  return push.size ? push : null;
+}
+
+/**
+ * Every name a line could be read to name, either way: each part whole, and each part's name before its points. The one list
+ * a refusal reads, so the new form is refused as surely as the old. @param {unknown} value @returns {string[]}
+ */
+export function backsNamesOf(value) {
+  return parseBacksValue(value).flatMap((part) => { const m = PUSH_PART.exec(part); return m ? [part, m[1]] : [part]; });
+}
+
+/** @param {ReadonlyArray<readonly [string, number]>} entries the powers with their points, in the order written @returns {string} */
+export function formatBacksPush(entries) {
+  return entries.filter(([, points]) => Number.isInteger(points) && points !== 0)
+    .map(([name, points]) => `${name} ${points > 0 ? '+' : '-'}${Math.abs(points)}`).join(BACKS_SEPARATOR);
+}
+
+/**
  * The DM's backing line with the renamed power re-spelled. Case-folded, because the reader
  * resolves each name case-folded against the roster (powerSupport.js :: houseBacksOf), so a
  * name the DM typed in another case named this power and must follow it. A line where nothing
@@ -98,6 +143,14 @@ export function formatBacksValue(names) {
 export function rekeyBacksLine(value, oldName, newName) {
   if (typeof value !== 'string' || !oldName || !newName || oldName === newName) return value;
   const folded = oldName.trim().toLowerCase();
+  // a part named whole by the old name moves as before; a pushed part keeps its points with its power (TOWN SECOND 5)
+  const parts = value.split(BACKS_SEPARATOR);
+  if (!parts.some((p) => p.trim().toLowerCase() === folded) && parts.some((p) => PUSH_PART.exec(p.trim())?.[1].toLowerCase() === folded)) {
+    return parts.map((p) => {
+      const m = PUSH_PART.exec(p.trim());
+      return m && m[1].toLowerCase() === folded ? `${newName} ${m[2]}` : p;
+    }).join(BACKS_SEPARATOR);
+  }
   const names = parseBacksValue(value);
   if (!names.some((n) => n.toLowerCase() === folded)) return value;
   return formatBacksValue(names.map((n) => (n.toLowerCase() === folded ? newName : n)));

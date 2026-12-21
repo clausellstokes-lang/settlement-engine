@@ -379,3 +379,27 @@ export function settleClaimsToFinalLabel(factions, moved, tier, instNames) {
   for (const f of factions) if (moved.has(f) || (!!seat && moved.has(seat))) settleUnderworldToSeat(f, seatRank);
 }
 
+
+/**
+ * THE SEAT UNDER A CRISIS, ALONE (POWER LAW, the tail of the ruler's place; the chair's ruling of 15:34 UTC on
+ * 2026-12-20, point 4 (b)): where the stored legitimacy is in crisis, the governing seat's respect line takes its twin
+ * (SEAT_UNDER_CRISIS), as `settleClaimsToLabel` does first, and nothing else moves. Draw-free and pure: a new power
+ * structure where a line moves, the same object where none does (so a second run moves nothing). At the END of the file
+ * so no cited line moves.
+ * @template {{ factions?: Array<Record<string, any>>, publicLegitimacy?: { isLegitimacyCrisis?: boolean } }} P
+ * @param {P} powerStructure @returns {P}
+ */
+export function withSeatUnderCrisis(powerStructure) {
+  const factions = Array.isArray(powerStructure?.factions) ? powerStructure.factions : null;
+  if (!factions || powerStructure?.publicLegitimacy?.isLegitimacyCrisis !== true) return powerStructure;
+  let moved = false;
+  const next = factions.map((f) => {
+    if (!f?.isGoverning || typeof f.desc !== 'string') return f;
+    for (const [line, twin] of SEAT_UNDER_CRISIS) {
+      const span = typeof line === 'string' ? (f.desc.startsWith(line) ? line.length : -1) : (line.exec(f.desc)?.[0].length ?? -1);
+      if (span > 0) { moved = true; return { ...f, desc: twin + f.desc.slice(span) }; }
+    }
+    return f;
+  });
+  return moved ? { ...powerStructure, factions: next } : powerStructure;
+}

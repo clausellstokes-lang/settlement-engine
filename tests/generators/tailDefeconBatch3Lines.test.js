@@ -74,7 +74,10 @@ const KEEP = [
   ['07231', 'r2r-town-13', 'Entrepôt Trade :: Transit duties, warehouse fees, and re-export premiums from goods passing through the crossroads.'],
   ['11808', 'r2r-metropolis-10', 'International Commerce :: Revenue from international trade: licensing fees, currency exchange, and commodity brokerage.'],
   ['20893', 'r2r-town-1', 'The iron carts are three weeks late'],
-  ['10700', 'r2r-city-18', 'Economic complexity :: Highly diversified — multiple major revenue streams'],
+  // RE-KEYED BY IDENTITY 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares, and the second
+  // settler asks the label again on the final rows): r2r-city-18's Market Taxes 19% -> 22%, no broad spread, so it reads "Diversified
+  // - broad institutional economic base" now; r2r-city-49 is the first city of its case (a broad spread, its leader at 19%)
+  ['10700', 'r2r-city-49', 'Economic complexity :: Highly diversified — multiple major revenue streams'],
 ];
 
 const towns = {};

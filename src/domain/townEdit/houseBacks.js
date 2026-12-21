@@ -12,15 +12,18 @@
  * The edit is the one the X-45 line has always written (`userEdits.js` :: `applyUserEdit`, the `institution` field `backs`),
  * so every reader of `houseBacksOf` follows it by itself. NOTHING ELSE OF POWER MOVES: no figure, no rank, no legitimacy.
  *
+ * `{ kind: 'set-backs', house, split, at? }` (TOWN SECOND 5) carries the sliders' split and stores the maker's push on the town's
+ * own reckoning of the house (`applySplit` below).
+ *
  * REFUSALS: `bad_change`, `unknown_house`, `unknown_power` (a name the roster does not carry, letter for letter),
  * `hidden_power` (a power stamped hidden, in any letter case: guard (a) of the chair's ruling, at the write), `nothing_to_change`.
  * A maker's list of whom a house backs never holds a power the town keeps hidden; the town's own hidden ties stay as the town
  * made them.
  */
 import { applyUserEdit, getEditRecord, revertUserEdit } from '../userEdits.js';
-import { formatBacksValue } from '../userEditLines.js';
+import { formatBacksPush, formatBacksValue } from '../userEditLines.js';
 import { nameOf } from '../rulingPower.js';
-import { backsLineHoldsHidden } from '../dossier/powerSupport.js';
+import { backsLineHoldsHidden, houseBackPointsOf } from '../dossier/powerSupport.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 export const SET_BACKS = 'set-backs';
@@ -45,6 +48,7 @@ function apply(settlement, change) {
     revertUserEdit(house, 'backs');
     return { ok: true, settlement, delta: delta('as_recorded') };
   }
+  if (change.split !== undefined) return applySplit(settlement, house, change, delta);
   if (!Array.isArray(change.powers) || change.powers.some((p) => typeof p !== 'string')) return { ok: false, code: 'bad_change' };
   const roster = list(settlement.powerStructure?.factions).filter((f) => f && typeof f === 'object' && nameOf(f));
   if (backsLineHoldsHidden(settlement, formatBacksValue(change.powers))) return { ok: false, code: 'hidden_power' };
@@ -56,6 +60,37 @@ function apply(settlement, change) {
   const chosen = new Set(change.powers);
   const value = formatBacksValue([...new Set(roster.map((f) => nameOf(f)))].filter((n) => chosen.has(n)));
   const now = getEditRecord(house, 'backs');
+  if (now && now.value === value) return { ok: false, code: 'nothing_to_change' };
+  applyUserEdit(house, 'backs', value, { editedAt: typeof change.at === 'string' && change.at ? change.at : NO_TIME });
+  return { ok: true, settlement, delta: delta('maker_backs') };
+}
+
+/**
+ * THE SPLIT THE SLIDERS SET (TOWN SECOND 5, unit 2): `split` is each listed power with its whole share, `[name, share]`, adding up to
+ * one hundred (a listed power left out is at nought). The push stored is that split less the base points as the base stands at this
+ * save (`houseBackPointsOf`); the base is never stored, and a split equal to it stores no push (a line the house held is let go).
+ * @param {Record<string, any>} settlement @param {Record<string, any>} house @param {Record<string, any>} change
+ * @param {(cause: string) => unknown[]} delta
+ */
+function applySplit(settlement, house, change, delta) {
+  const pairs = change.split;
+  if (!Array.isArray(pairs) || pairs.some((p) => !Array.isArray(p) || p.length !== 2 || typeof p[0] !== 'string'
+    || !Number.isInteger(p[1]) || p[1] < 0 || p[1] > 100)) return { ok: false, code: 'bad_change' };
+  if (new Set(pairs.map((p) => p[0].toLowerCase())).size !== pairs.length) return { ok: false, code: 'bad_change' };
+  if (pairs.reduce((acc, p) => acc + p[1], 0) !== 100) return { ok: false, code: 'bad_change' };
+  if (backsLineHoldsHidden(settlement, formatBacksValue(pairs.map((p) => p[0])))) return { ok: false, code: 'hidden_power' };
+  const points = houseBackPointsOf(settlement, house.name);
+  if (!points) return { ok: false, code: 'unknown_house' };
+  const shares = new Map(pairs.map((p) => [p[0], p[1]]));
+  for (const name of shares.keys()) if (!points.listed.includes(name)) return { ok: false, code: 'unknown_power' };
+  const push = points.listed.map((n, i) => /** @type {[string, number]} */ ([n, (shares.get(n) || 0) - points.base[i]]));
+  const value = formatBacksPush(push);
+  const now = getEditRecord(house, 'backs');
+  if (!value) {
+    if (!now) return { ok: false, code: 'nothing_to_change' };
+    revertUserEdit(house, 'backs');
+    return { ok: true, settlement, delta: delta('maker_backs') };
+  }
   if (now && now.value === value) return { ok: false, code: 'nothing_to_change' };
   applyUserEdit(house, 'backs', value, { editedAt: typeof change.at === 'string' && change.at ? change.at : NO_TIME });
   return { ok: true, settlement, delta: delta('maker_backs') };

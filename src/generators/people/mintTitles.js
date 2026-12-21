@@ -102,7 +102,7 @@ const OTHER_FALLBACK = Object.freeze({ role: 'Leader', category: 'other', titleK
  */
 export function seatMintTitleFor(power) {
   const name = String(power || '').trim();
-  const title = SEAT_MINT_TITLES[currentGovernmentName(name)]; // CULTURE-TRUE 127 (U6b): an old name reads as the new (the head's line prints the name it holds)
+  const title = SEAT_MINT_TITLES[bornNameOf(currentGovernmentName(name))]; // CULTURE-TRUE 127 (U6b): an old name reads as the new (the head's line prints the name it holds)
   return title ? { title, fallback: false } : { title: headOf(name || 'the seat'), fallback: true };
 }
 
@@ -121,4 +121,5 @@ export function otherMintRowFor(power) {
   return { title: headOf(name || 'the power'), ...OTHER_FALLBACK, fallback: true };
 }
 
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table

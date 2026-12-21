@@ -1,0 +1,1640 @@
+[
+ {
+  "label": "town pl-succession_void-town-1",
+  "readings": {
+   "powers": [
+    {
+     "name": "Religious Authorities",
+     "stamp": "religious",
+     "archetype": "religious",
+     "archetypeOfName": "religious",
+     "archetypeOfBareRow": "religious",
+     "printedArchetype": "religious",
+     "backing": "religious",
+     "backingOfBareRow": "religious",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Religious Authorities",
+     "saidWithArticle": "the Religious Authorities",
+     "plural": true,
+     "possessive": "Religious Authorities'",
+     "seatTitle": {
+      "title": "the high priest",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Merchant Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "merchant",
+     "archetypeOfBareRow": "merchant",
+     "printedArchetype": "merchant",
+     "backing": "merchant",
+     "backingOfBareRow": "merchant",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Merchant Guilds",
+     "saidWithArticle": "the Merchant Guilds",
+     "plural": true,
+     "possessive": "Merchant Guilds'",
+     "seatTitle": {
+      "title": "the guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Landed Gentry",
+     "stamp": "noble",
+     "archetype": "noble",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "noble",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": false,
+      "dmFace": [],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": true,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Landed Gentry",
+     "saidWithArticle": "the Landed Gentry",
+     "plural": false,
+     "possessive": "Landed Gentry's",
+     "seatTitle": {
+      "title": "the head of Landed Gentry",
+      "fallback": true
+     }
+    },
+    {
+     "name": "Town Mayor",
+     "stamp": "other",
+     "archetype": "other",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "other",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Town Mayor",
+     "saidWithArticle": "the Town Mayor",
+     "plural": false,
+     "possessive": "Town Mayor's",
+     "seatTitle": {
+      "title": "the head of Town Mayor",
+      "fallback": true
+     }
+    },
+    {
+     "name": "Military/Guard",
+     "stamp": "military",
+     "archetype": "military",
+     "archetypeOfName": "military",
+     "archetypeOfBareRow": "military",
+     "printedArchetype": "military",
+     "backing": "military",
+     "backingOfBareRow": "military",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "The Guard",
+     "saidWithArticle": "the Guard",
+     "plural": false,
+     "possessive": "The Guard's",
+     "seatTitle": {
+      "title": "the commander",
+      "fallback": false
+     }
+    },
+    {
+     "name": "The Highborn Circle",
+     "stamp": "other",
+     "archetype": "noble",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "noble",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": true,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": 22,
+     "said": "The Highborn Circle",
+     "saidWithArticle": "the Highborn Circle",
+     "plural": false,
+     "possessive": "The Highborn Circle's",
+     "seatTitle": {
+      "title": "the circle's first",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Craft Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "craft",
+     "archetypeOfBareRow": "craft",
+     "printedArchetype": "craft",
+     "backing": "craft",
+     "backingOfBareRow": "craft",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": true,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Craft Guilds",
+     "saidWithArticle": "the Craft Guilds",
+     "plural": true,
+     "possessive": "Craft Guilds'",
+     "seatTitle": {
+      "title": "the craft-guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "The Peerage",
+     "stamp": "other",
+     "archetype": "noble",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "noble",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": true,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": 22,
+     "said": "The Peerage",
+     "saidWithArticle": "the Peerage",
+     "plural": false,
+     "possessive": "The Peerage's",
+     "seatTitle": {
+      "title": "the head of The Peerage",
+      "fallback": true
+     }
+    }
+   ],
+   "guild": true,
+   "rulerPlace": 3,
+   "legitimacy": {
+    "score": 40,
+    "label": "Contested",
+    "color": "#8a4010",
+    "bg": "#fdf6ec",
+    "breakdown": {
+     "prosperity": 8,
+     "safety": -12,
+     "defense": 0,
+     "food": 0,
+     "place": -6
+    },
+    "govMultiplier": 0.8,
+    "crimMultiplier": 1.15,
+    "isEndorsed": false,
+    "isApproved": false,
+    "isTolerated": false,
+    "isContested": true,
+    "isLegitimacyCrisis": false,
+    "governanceFractured": false
+   },
+   "incomeLines": [
+    {
+     "source": "Market Taxes",
+     "share": 26
+    },
+    {
+     "source": "Guild Fees",
+     "share": 20
+    },
+    {
+     "source": "Church Tithes",
+     "share": 15
+    },
+    {
+     "source": "Court Fees & Fines",
+     "share": 11
+    },
+    {
+     "source": "Property Rents",
+     "share": 11
+    },
+    {
+     "source": "Wool & Textile Trade",
+     "share": 9
+    },
+    {
+     "source": "Timber Trade",
+     "share": 8
+    }
+   ],
+   "backing": {
+    "rows": [
+     {
+      "faction": "Religious Authorities",
+      "archetype": "religious",
+      "governing": false,
+      "generated": 18,
+      "backed": 5.135,
+      "implied": 11.411111111111111
+     },
+     {
+      "faction": "Merchant Guilds",
+      "archetype": "merchant",
+      "governing": false,
+      "generated": 16,
+      "backed": 6.081899999999999,
+      "implied": 13.515333333333334
+     },
+     {
+      "faction": "Landed Gentry",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 13,
+      "backed": 16.979499999999998,
+      "implied": 37.73222222222222
+     },
+     {
+      "faction": "Town Mayor",
+      "archetype": "government",
+      "governing": true,
+      "generated": 11,
+      "backed": 6.2073,
+      "implied": 13.794000000000004
+     },
+     {
+      "faction": "Military/Guard",
+      "archetype": "military",
+      "governing": false,
+      "generated": 11,
+      "backed": 2.3199,
+      "implied": 5.155333333333334
+     },
+     {
+      "faction": "The Highborn Circle",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 11,
+      "backed": 0,
+      "implied": 0
+     },
+     {
+      "faction": "Craft Guilds",
+      "archetype": "craft",
+      "governing": false,
+      "generated": 10,
+      "backed": 8.2764,
+      "implied": 18.392000000000007
+     },
+     {
+      "faction": "The Peerage",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 10,
+      "backed": 0,
+      "implied": 0
+     }
+    ],
+    "distance": 35.91822222222223,
+    "rank": 0.19141638334617353,
+    "houses": 33,
+    "weighed": 45,
+    "lapsed": 0
+   },
+   "standing": [
+    "",
+    "The gap between them and the Religious Authorities is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "They are always at the table, but cannot set their own terms. The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.",
+    "",
+    "They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+    "",
+    "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
+    ""
+   ]
+  }
+ },
+ {
+  "label": "city c24-city-0",
+  "readings": {
+   "powers": [
+    {
+     "name": "Merchant Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "merchant",
+     "archetypeOfBareRow": "merchant",
+     "printedArchetype": "merchant",
+     "backing": "merchant",
+     "backingOfBareRow": "merchant",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Merchant Guilds",
+     "saidWithArticle": "the Merchant Guilds",
+     "plural": true,
+     "possessive": "Merchant Guilds'",
+     "seatTitle": {
+      "title": "the guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Religious Authorities",
+     "stamp": "religious",
+     "archetype": "religious",
+     "archetypeOfName": "religious",
+     "archetypeOfBareRow": "religious",
+     "printedArchetype": "religious",
+     "backing": "religious",
+     "backingOfBareRow": "religious",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Religious Authorities",
+     "saidWithArticle": "the Religious Authorities",
+     "plural": true,
+     "possessive": "Religious Authorities'",
+     "seatTitle": {
+      "title": "the high priest",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Noble Families",
+     "stamp": "noble",
+     "archetype": "noble",
+     "archetypeOfName": "noble",
+     "archetypeOfBareRow": "noble",
+     "printedArchetype": "noble",
+     "backing": "noble",
+     "backingOfBareRow": "noble",
+     "kind": {
+      "families": true,
+      "dmFace": [],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": true,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": null,
+     "said": "Noble Families",
+     "saidWithArticle": "the Noble Families",
+     "plural": true,
+     "possessive": "Noble Families'",
+     "seatTitle": {
+      "title": "the lord",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Merchant Guild Council",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "merchant",
+     "archetypeOfBareRow": "merchant",
+     "printedArchetype": "merchant",
+     "backing": "merchant",
+     "backingOfBareRow": "merchant",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Merchant Guild Council",
+     "saidWithArticle": "the Merchant Guild Council",
+     "plural": false,
+     "possessive": "Merchant Guild Council's",
+     "seatTitle": {
+      "title": "the head of Merchant Guild Council",
+      "fallback": true
+     }
+    },
+    {
+     "name": "Military/Guard",
+     "stamp": "military",
+     "archetype": "military",
+     "archetypeOfName": "military",
+     "archetypeOfBareRow": "military",
+     "printedArchetype": "military",
+     "backing": "military",
+     "backingOfBareRow": "military",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "The Guard",
+     "saidWithArticle": "the Guard",
+     "plural": false,
+     "possessive": "The Guard's",
+     "seatTitle": {
+      "title": "the commander",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Arcane Orders",
+     "stamp": "magic",
+     "archetype": "arcane",
+     "archetypeOfName": "arcane",
+     "archetypeOfBareRow": "arcane",
+     "printedArchetype": "arcane",
+     "backing": "arcane",
+     "backingOfBareRow": "arcane",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Arcane Orders",
+     "saidWithArticle": "the Arcane Orders",
+     "plural": true,
+     "possessive": "Arcane Orders'",
+     "seatTitle": {
+      "title": "the magister",
+      "fallback": false
+     }
+    },
+    {
+     "name": "The Highborn Circle",
+     "stamp": "other",
+     "archetype": "noble",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "noble",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": true,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": 22,
+     "said": "The Highborn Circle",
+     "saidWithArticle": "the Highborn Circle",
+     "plural": false,
+     "possessive": "The Highborn Circle's",
+     "seatTitle": {
+      "title": "the circle's first",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Craft Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "craft",
+     "archetypeOfBareRow": "craft",
+     "printedArchetype": "craft",
+     "backing": "craft",
+     "backingOfBareRow": "craft",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": true,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Craft Guilds",
+     "saidWithArticle": "the Craft Guilds",
+     "plural": true,
+     "possessive": "Craft Guilds'",
+     "seatTitle": {
+      "title": "the craft-guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "The Peerage",
+     "stamp": "other",
+     "archetype": "noble",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "noble",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": true,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": 22,
+     "said": "The Peerage",
+     "saidWithArticle": "the Peerage",
+     "plural": false,
+     "possessive": "The Peerage's",
+     "seatTitle": {
+      "title": "the head of The Peerage",
+      "fallback": true
+     }
+    },
+    {
+     "name": "Thieves' Guild",
+     "stamp": "criminal",
+     "archetype": "criminal",
+     "archetypeOfName": "criminal",
+     "archetypeOfBareRow": "criminal",
+     "printedArchetype": "criminal",
+     "backing": "criminal",
+     "backingOfBareRow": "criminal",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Thieves' Guild",
+     "saidWithArticle": "the Thieves' Guild",
+     "plural": false,
+     "possessive": "Thieves' Guild's",
+     "seatTitle": {
+      "title": "the guildmaster",
+      "fallback": false
+     }
+    }
+   ],
+   "guild": true,
+   "rulerPlace": 3,
+   "legitimacy": {
+    "score": 57,
+    "label": "Tolerated",
+    "color": "#a0762a",
+    "bg": "#faf8ec",
+    "breakdown": {
+     "prosperity": 15,
+     "safety": -12,
+     "defense": 10,
+     "food": 0,
+     "place": -6
+    },
+    "govMultiplier": 1,
+    "crimMultiplier": 1,
+    "isEndorsed": false,
+    "isApproved": false,
+    "isTolerated": true,
+    "isContested": false,
+    "isLegitimacyCrisis": false,
+    "governanceFractured": false
+   },
+   "incomeLines": [
+    {
+     "source": "Market Taxes",
+     "share": 29
+    },
+    {
+     "source": "Guild Fees",
+     "share": 12
+    },
+    {
+     "source": "Banking Fees",
+     "share": 9
+    },
+    {
+     "source": "Property Rents",
+     "share": 9
+    },
+    {
+     "source": "Church Tithes",
+     "share": 8
+    },
+    {
+     "source": "Court Fees & Fines",
+     "share": 6
+    },
+    {
+     "source": "Gate Tolls",
+     "share": 6
+    },
+    {
+     "source": "Iron & Metalwork",
+     "share": 5
+    },
+    {
+     "source": "Wool & Textile Trade",
+     "share": 5
+    },
+    {
+     "source": "Grain Sales",
+     "share": 4
+    },
+    {
+     "source": "Spellcasting Services",
+     "share": 4
+    },
+    {
+     "source": "Apothecary & Alchemy",
+     "share": 3
+    }
+   ],
+   "backing": {
+    "rows": [
+     {
+      "faction": "Merchant Guilds",
+      "archetype": "merchant",
+      "governing": false,
+      "generated": 16,
+      "backed": 13.64883,
+      "implied": 9.962649635036497
+     },
+     {
+      "faction": "Religious Authorities",
+      "archetype": "religious",
+      "governing": false,
+      "generated": 14,
+      "backed": 9.0288,
+      "implied": 6.59036496350365
+     },
+     {
+      "faction": "Noble Families",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 12,
+      "backed": 49.79736000000002,
+      "implied": 36.34843795620439
+     },
+     {
+      "faction": "Merchant Guild Council",
+      "archetype": "government",
+      "governing": true,
+      "generated": 10,
+      "backed": 25.07372999999998,
+      "implied": 18.30199270072991
+     },
+     {
+      "faction": "Military/Guard",
+      "archetype": "military",
+      "governing": false,
+      "generated": 9,
+      "backed": 7.712100000000001,
+      "implied": 5.629270072992702
+     },
+     {
+      "faction": "Arcane Orders",
+      "archetype": "arcane",
+      "governing": false,
+      "generated": 9,
+      "backed": 3.950100000000001,
+      "implied": 2.8832846715328473
+     },
+     {
+      "faction": "The Highborn Circle",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 9,
+      "backed": 0,
+      "implied": 0
+     },
+     {
+      "faction": "Craft Guilds",
+      "archetype": "craft",
+      "governing": false,
+      "generated": 8,
+      "backed": 18.226889999999994,
+      "implied": 13.304299270072988
+     },
+     {
+      "faction": "The Peerage",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 8,
+      "backed": 0,
+      "implied": 0
+     },
+     {
+      "faction": "Thieves' Guild",
+      "archetype": "criminal",
+      "governing": false,
+      "generated": 5,
+      "backed": 9.562190000000001,
+      "implied": 6.979700729927007
+     }
+    ],
+    "distance": 39.934430656934296,
+    "rank": 0.3426187038378264,
+    "houses": 83,
+    "weighed": 137,
+    "lapsed": 8.881784197001252e-16
+   },
+   "standing": [
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "The gap between them and the Merchant Guilds is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.",
+    "Three powers stand almost level here, and no one leads; every council vote has to be bargained for. The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.",
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken. They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.",
+    "",
+    "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
+    "",
+    "They are roughly even with the military: the garrison can arrest their people, and the guild can make every investigation costly."
+   ]
+  }
+ },
+ {
+  "label": "metropolis c24-metropolis-0",
+  "readings": {
+   "powers": [
+    {
+     "name": "Grand Council",
+     "stamp": "government",
+     "archetype": "government",
+     "archetypeOfName": "government",
+     "archetypeOfBareRow": "government",
+     "printedArchetype": "government",
+     "backing": "government",
+     "backingOfBareRow": "government",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Grand Council",
+     "saidWithArticle": "the Grand Council",
+     "plural": false,
+     "possessive": "Grand Council's",
+     "seatTitle": {
+      "title": "the head of Grand Council",
+      "fallback": true
+     }
+    },
+    {
+     "name": "Merchant Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "merchant",
+     "archetypeOfBareRow": "merchant",
+     "printedArchetype": "merchant",
+     "backing": "merchant",
+     "backingOfBareRow": "merchant",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Merchant Guilds",
+     "saidWithArticle": "the Merchant Guilds",
+     "plural": true,
+     "possessive": "Merchant Guilds'",
+     "seatTitle": {
+      "title": "the guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Military/Guard",
+     "stamp": "military",
+     "archetype": "military",
+     "archetypeOfName": "military",
+     "archetypeOfBareRow": "military",
+     "printedArchetype": "military",
+     "backing": "military",
+     "backingOfBareRow": "military",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "The Guard",
+     "saidWithArticle": "the Guard",
+     "plural": false,
+     "possessive": "The Guard's",
+     "seatTitle": {
+      "title": "the commander",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Religious Authorities",
+     "stamp": "religious",
+     "archetype": "religious",
+     "archetypeOfName": "religious",
+     "archetypeOfBareRow": "religious",
+     "printedArchetype": "religious",
+     "backing": "religious",
+     "backingOfBareRow": "religious",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Religious Authorities",
+     "saidWithArticle": "the Religious Authorities",
+     "plural": true,
+     "possessive": "Religious Authorities'",
+     "seatTitle": {
+      "title": "the high priest",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Arcane Orders",
+     "stamp": "magic",
+     "archetype": "arcane",
+     "archetypeOfName": "arcane",
+     "archetypeOfBareRow": "arcane",
+     "printedArchetype": "arcane",
+     "backing": "arcane",
+     "backingOfBareRow": "arcane",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Arcane Orders",
+     "saidWithArticle": "the Arcane Orders",
+     "plural": true,
+     "possessive": "Arcane Orders'",
+     "seatTitle": {
+      "title": "the magister",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Noble Houses",
+     "stamp": "noble",
+     "archetype": "noble",
+     "archetypeOfName": "noble",
+     "archetypeOfBareRow": "noble",
+     "printedArchetype": "noble",
+     "backing": "noble",
+     "backingOfBareRow": "noble",
+     "kind": {
+      "families": true,
+      "dmFace": [],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": true,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": null,
+     "said": "Noble Houses",
+     "saidWithArticle": "the Noble Houses",
+     "plural": true,
+     "possessive": "Noble Houses'",
+     "seatTitle": {
+      "title": "the lord",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Craft Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "craft",
+     "archetypeOfBareRow": "craft",
+     "printedArchetype": "craft",
+     "backing": "craft",
+     "backingOfBareRow": "craft",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": true,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Craft Guilds",
+     "saidWithArticle": "the Craft Guilds",
+     "plural": true,
+     "possessive": "Craft Guilds'",
+     "seatTitle": {
+      "title": "the craft-guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Thieves' Guild",
+     "stamp": "criminal",
+     "archetype": "criminal",
+     "archetypeOfName": "criminal",
+     "archetypeOfBareRow": "criminal",
+     "printedArchetype": "criminal",
+     "backing": "criminal",
+     "backingOfBareRow": "criminal",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Thieves' Guild",
+     "saidWithArticle": "the Thieves' Guild",
+     "plural": false,
+     "possessive": "Thieves' Guild's",
+     "seatTitle": {
+      "title": "the guildmaster",
+      "fallback": false
+     }
+    }
+   ],
+   "guild": true,
+   "rulerPlace": 1,
+   "legitimacy": {
+    "score": 75,
+    "label": "Endorsed",
+    "color": "#1a5a28",
+    "bg": "#f0faf4",
+    "breakdown": {
+     "prosperity": 15,
+     "safety": 0,
+     "defense": 10,
+     "food": 0
+    },
+    "govMultiplier": 1.3,
+    "crimMultiplier": 0.75,
+    "isEndorsed": true,
+    "isApproved": true,
+    "isTolerated": false,
+    "isContested": false,
+    "isLegitimacyCrisis": false,
+    "governanceFractured": false
+   },
+   "incomeLines": [
+    {
+     "source": "Market Taxes",
+     "share": 25
+    },
+    {
+     "source": "Guild Licensing",
+     "share": 16
+    },
+    {
+     "source": "Financial Services",
+     "share": 13
+    },
+    {
+     "source": "Property Rents",
+     "share": 10
+    },
+    {
+     "source": "Arcane Industry",
+     "share": 6
+    },
+    {
+     "source": "Court Fees & Fines",
+     "share": 6
+    },
+    {
+     "source": "Iron & Metalwork",
+     "share": 5
+    },
+    {
+     "source": "Wool & Textile Trade",
+     "share": 5
+    },
+    {
+     "source": "Spellcasting Services",
+     "share": 4
+    },
+    {
+     "source": "Timber Trade",
+     "share": 4
+    },
+    {
+     "source": "Apothecary & Alchemy",
+     "share": 3
+    },
+    {
+     "source": "Grain Sales",
+     "share": 3
+    }
+   ],
+   "backing": {
+    "rows": [
+     {
+      "faction": "Grand Council",
+      "archetype": "government",
+      "governing": true,
+      "generated": 27,
+      "backed": 36.4,
+      "implied": 20.11049723756906
+     },
+     {
+      "faction": "Merchant Guilds",
+      "archetype": "merchant",
+      "governing": false,
+      "generated": 14,
+      "backed": 39.5,
+      "implied": 21.823204419889503
+     },
+     {
+      "faction": "Military/Guard",
+      "archetype": "military",
+      "governing": false,
+      "generated": 13,
+      "backed": 13.8,
+      "implied": 7.624309392265194
+     },
+     {
+      "faction": "Religious Authorities",
+      "archetype": "religious",
+      "governing": false,
+      "generated": 12,
+      "backed": 16.9,
+      "implied": 9.337016574585634
+     },
+     {
+      "faction": "Arcane Orders",
+      "archetype": "arcane",
+      "governing": false,
+      "generated": 10,
+      "backed": 11.2,
+      "implied": 6.187845303867403
+     },
+     {
+      "faction": "Noble Houses",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 10,
+      "backed": 9.400000000000002,
+      "implied": 5.193370165745857
+     },
+     {
+      "faction": "Craft Guilds",
+      "archetype": "craft",
+      "governing": false,
+      "generated": 9,
+      "backed": 31.799999999999997,
+      "implied": 17.56906077348066
+     },
+     {
+      "faction": "Thieves' Guild",
+      "archetype": "criminal",
+      "governing": false,
+      "generated": 5,
+      "backed": 22,
+      "implied": 12.154696132596685
+     }
+    ],
+    "distance": 23.546961325966848,
+    "rank": 0.3712641411931103,
+    "houses": 100,
+    "weighed": 181,
+    "lapsed": 0
+   },
+   "standing": [
+    "",
+    "They operate in the shadow of the governing council, close enough to matter and too far behind to lead. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "They are always at the table, but cannot set their own terms. A slow war with the guild: arrests are made, the gangs rebuild, deals are struck and quietly broken. They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+    "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved.",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly.",
+    "The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.",
+    "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
+    "They are roughly even with the military: the garrison can arrest their people, and the guild can make every investigation costly."
+   ]
+  }
+ },
+ {
+  "label": "village c24-village-0",
+  "readings": {
+   "powers": [
+    {
+     "name": "Elder Council",
+     "stamp": "government",
+     "archetype": "government",
+     "archetypeOfName": "government",
+     "archetypeOfBareRow": "government",
+     "printedArchetype": "government",
+     "backing": "government",
+     "backingOfBareRow": "government",
+     "kind": {
+      "families": true,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": true,
+     "crisisRow": null,
+     "said": "Elder Council",
+     "saidWithArticle": "the Elder Council",
+     "plural": false,
+     "possessive": "Elder Council's",
+     "seatTitle": {
+      "title": "the eldest",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Merchant Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "merchant",
+     "archetypeOfBareRow": "merchant",
+     "printedArchetype": "merchant",
+     "backing": "merchant",
+     "backingOfBareRow": "merchant",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Merchant Guilds",
+     "saidWithArticle": "the Merchant Guilds",
+     "plural": true,
+     "possessive": "Merchant Guilds'",
+     "seatTitle": {
+      "title": "the guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Religious Authorities",
+     "stamp": "religious",
+     "archetype": "religious",
+     "archetypeOfName": "religious",
+     "archetypeOfBareRow": "religious",
+     "printedArchetype": "religious",
+     "backing": "religious",
+     "backingOfBareRow": "religious",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Religious Authorities",
+     "saidWithArticle": "the Religious Authorities",
+     "plural": true,
+     "possessive": "Religious Authorities'",
+     "seatTitle": {
+      "title": "the high priest",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Military Party",
+     "stamp": "military",
+     "archetype": "military",
+     "archetypeOfName": "military",
+     "archetypeOfBareRow": "military",
+     "printedArchetype": "military",
+     "backing": "military",
+     "backingOfBareRow": "military",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Military Party",
+     "saidWithArticle": "the Military Party",
+     "plural": false,
+     "possessive": "Military Party's",
+     "seatTitle": {
+      "title": "the head of Military Party",
+      "fallback": true
+     }
+    },
+    {
+     "name": "Craft Guilds",
+     "stamp": "economy",
+     "archetype": "merchant",
+     "archetypeOfName": "craft",
+     "archetypeOfBareRow": "craft",
+     "printedArchetype": "craft",
+     "backing": "craft",
+     "backingOfBareRow": "craft",
+     "kind": {
+      "families": false,
+      "dmFace": [
+       6,
+       22
+      ],
+      "occupier": false,
+      "craftPower": true,
+      "dmCreditor": false,
+      "commerceGuild": true,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Craft Guilds",
+     "saidWithArticle": "the Craft Guilds",
+     "plural": true,
+     "possessive": "Craft Guilds'",
+     "seatTitle": {
+      "title": "the craft-guild master",
+      "fallback": false
+     }
+    },
+    {
+     "name": "Manor Household",
+     "stamp": "noble",
+     "archetype": "noble",
+     "archetypeOfName": "other",
+     "archetypeOfBareRow": "other",
+     "printedArchetype": "other",
+     "backing": "noble",
+     "backingOfBareRow": "other",
+     "kind": {
+      "families": false,
+      "dmFace": [],
+      "occupier": false,
+      "craftPower": false,
+      "dmCreditor": false,
+      "commerceGuild": false,
+      "estate": false,
+      "claimant": false
+     },
+     "families": false,
+     "crisisRow": null,
+     "said": "Manor Household",
+     "saidWithArticle": "the Manor Household",
+     "plural": false,
+     "possessive": "Manor Household's",
+     "seatTitle": {
+      "title": "the head of Manor Household",
+      "fallback": true
+     }
+    }
+   ],
+   "guild": true,
+   "rulerPlace": 1,
+   "legitimacy": {
+    "score": 47,
+    "label": "Tolerated",
+    "color": "#a0762a",
+    "bg": "#faf8ec",
+    "breakdown": {
+     "prosperity": 0,
+     "safety": 0,
+     "defense": -3,
+     "food": 0
+    },
+    "govMultiplier": 1,
+    "crimMultiplier": 1,
+    "isEndorsed": false,
+    "isApproved": false,
+    "isTolerated": true,
+    "isContested": false,
+    "isLegitimacyCrisis": false,
+    "governanceFractured": false
+   },
+   "incomeLines": [
+    {
+     "source": "Harvest",
+     "share": 69
+    },
+    {
+     "source": "Market Taxes",
+     "share": 23
+    },
+    {
+     "source": "Iron & Metalwork",
+     "share": 8
+    }
+   ],
+   "backing": {
+    "rows": [
+     {
+      "faction": "Elder Council",
+      "archetype": "government",
+      "governing": true,
+      "generated": 22,
+      "backed": 3.4,
+      "implied": 16.19047619047619
+     },
+     {
+      "faction": "Merchant Guilds",
+      "archetype": "merchant",
+      "governing": false,
+      "generated": 21,
+      "backed": 4,
+      "implied": 19.047619047619047
+     },
+     {
+      "faction": "Religious Authorities",
+      "archetype": "religious",
+      "governing": false,
+      "generated": 19,
+      "backed": 4,
+      "implied": 19.047619047619047
+     },
+     {
+      "faction": "Military Party",
+      "archetype": "military",
+      "governing": false,
+      "generated": 15,
+      "backed": 0.9,
+      "implied": 4.285714285714286
+     },
+     {
+      "faction": "Craft Guilds",
+      "archetype": "craft",
+      "governing": false,
+      "generated": 14,
+      "backed": 4,
+      "implied": 19.047619047619047
+     },
+     {
+      "faction": "Manor Household",
+      "archetype": "noble",
+      "governing": false,
+      "generated": 9,
+      "backed": 4.7,
+      "implied": 22.380952380952383
+     }
+    ],
+    "distance": 18.476190476190478,
+    "rank": -0.5161002296110788,
+    "houses": 20,
+    "weighed": 21,
+    "lapsed": 0
+   },
+   "standing": [
+    "",
+    "The gap between them and the governing council is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions. The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not.",
+    "Three powers stand almost level here, and no one leads; every council vote has to be bargained for.",
+    "They and the religious authorities both keep people in line. The garrison deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+    "The merchants consistently outvote them on pricing and labour standards, so craft masters now win what they can by adding their own conditions to each deal.",
+    "The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down."
+   ]
+  }
+ }
+]
