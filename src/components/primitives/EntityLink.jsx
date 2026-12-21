@@ -100,10 +100,11 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
         font: 'inherit',
         // FIXES 7, i-30 to i-32: never under 12 px (a door inside a smaller line stood at 11); where the line is 12 or more, as it was.
         fontSize: 'max(1em, 12px)',
-        color: swatch['#A0762A'],
+        // LOOK 1, row L1 (the census's owner sheet, i-14 and i-15): the house's quiet ink, 6.31 to 1 on the paper, not the gold (3.62).
+        color: swatch['#6B5340'],
         fontWeight: 700,
         textDecoration: 'underline',
-        textDecorationColor: `${swatch['#A0762A']}80`,
+        textDecorationColor: `${swatch['#6B5340']}80`,
         textUnderlineOffset: 2,
         cursor: 'pointer',
         WebkitTapHighlightColor: 'transparent',

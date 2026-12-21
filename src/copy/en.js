@@ -471,7 +471,7 @@ export const en = Object.freeze({
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
       rubric: 'Reroll failed',
-      body:   'The forge could not regenerate that section, so the settlement is unchanged. Try once more.',
+      body:   'That section was not regenerated, so the settlement is unchanged. Try again.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
@@ -1124,7 +1124,7 @@ export const en = Object.freeze({
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
-    dossierSection:      'This section of the dossier could not be displayed.',
+    dossierSection:      'This section of the dossier did not load.',
     exportFail:          '{kind} export failed: {detail}',
     libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
     reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
@@ -1191,11 +1191,11 @@ export const en = Object.freeze({
     avatarUploadFail:    'The image did not upload. Try again.',
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
-    notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
+    notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',
     snapshotRestoreUnavailable: 'Snapshot restore is unavailable.',
-    snapshotRestoreFail: 'Snapshot could not be restored.',
+    snapshotRestoreFail: 'The snapshot was not restored. Try again.',
     snapshotRecordUnavailable: 'Taking a snapshot is unavailable.',
-    snapshotRecordFail: 'That snapshot could not be recorded. Nothing changed.',
+    snapshotRecordFail: 'That snapshot was not recorded. Nothing changed. Try again.',
     timelineUndoBlocked: 'The latest mechanical timeline entry cannot be undone.',
     timelineUndoUnavailable: 'No undoable timeline event is available.',
     customContentSampleFail: 'The sample settlement could not be forged. Nothing was saved.',
@@ -1591,7 +1591,7 @@ export const en = Object.freeze({
       // dossier; the button label carries the meaning. `atCap` is a save-limit
       // warning, not an export pitch, so it stays.
       atCap:    'Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports.',
-      error:    'Could not save this settlement. Please try again.',
+      error:    'This settlement was not saved. Try again.',
     },
     // Anonymous pre-checkout ladder popup.
     ladder: {

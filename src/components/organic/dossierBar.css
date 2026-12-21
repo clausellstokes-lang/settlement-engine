@@ -17,6 +17,7 @@
   --lk-db-ink: #F3E7C6;
   --lk-db-gold: #D9B566;
   --lk-db-quiet: #C0AE8A;
+  --oc-entry: var(--lk-db-gold); /* on the dark ground the entry ink (the phase's chip "Saved", PhaseBadge) is the bar's state-word ink (LOOK 1, row L5) */
   --lk-t3: var(--oc-type-body);
   --lk-t5: var(--oc-type-uiS);
   --_sans: 'Nunito', system-ui, sans-serif;

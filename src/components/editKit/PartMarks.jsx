@@ -36,7 +36,7 @@ export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefi
 export const HELD_BACK = 'Hidden from readers to start with';
 
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
-export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.', show: 'Could not show this. Try again.' });
+export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
 export default function PartMarks({ address, label, eye = false, quill: asksQuill = false, spoken = null }) {
   const kit = useEditKit();

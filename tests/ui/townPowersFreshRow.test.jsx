@@ -131,7 +131,7 @@ describe('the Save of a rename reads the saved row fresh at every press', () => 
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     const page = container.querySelector('[data-town-page="powers"]');
     await waitFor(() => expect(page.querySelector('[data-town-refusal="save_failed"]')).not.toBeNull());
-    expect(page.querySelector('[data-town-refusal]').textContent).toBe('Could not save this. Try again.');
+    expect(page.querySelector('[data-town-refusal]').textContent).toBe('This was not saved. Try again.');
     await settle();
     expect(kinds()).toEqual(['read']);
     expect(JSON.stringify(row())).toBe(before);
