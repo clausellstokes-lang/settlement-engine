@@ -128,3 +128,44 @@ Rungs, today and after:
 | criminal power, place | none -> none | 10 -> 10 | 7 -> 4 |
 | at the three dials: points / place | none / none; none / none; none / none | 2 / 10; 3 / 10; 4 / 10 | 8 / 6; 11 / 4; 13 / 4 |
 
+## THE SECOND MEASURE (CRIME 2; the chair's rulings R1 and R2; the dial at 1)
+
+R1, no hard top: the crime reading (0 to 100) is 100 x (1 - e^(-points / K)), where the first measure took the points times 11, cut at 100. K = 6.11: set so that the middle town with a criminal house (744 towns; middle 5.2 points of the hundred) keeps today's middle reading of 57.5.
+
+R2, the maker's crime dial keeps its force: where no working criminal house stands, the reading is the greater of the curve and S x the dial x what the watch leaves x what the faith leaves, never below the floor of 2. Every town of the corpus is made with the dial at its resting 50.
+
+Over the 1074 towns with no criminal house (today crime reads 16.5 / 31.6 / 37.1; the first measure laid all at 2):
+
+|  | S 0 | S 0.25 | S 0.55 |
+|---|---|---|---|
+| crime strength, least / middle / most | 2 / 2 / 2 | 5.5 / 10.6 / 12.5 | 12.2 / 23.3 / 27.5 |
+| order score moves in | 1041 of 1074 | 1041 of 1074 | 1041 of 1074 |
+| order after less order today, least / middle / most | 0 / 11 / 15 | 0 / 10 / 15 | 0 / 9 / 13 |
+| safety word moves in | 369 of 1074 | 333 of 1074 | 96 of 1074 |
+
+Over all 1818 towns:
+
+|  | S 0 | S 0.25 | S 0.55 |
+|---|---|---|---|
+| safety word moves in | 386 of 1818 | 350 of 1818 | 112 of 1818 |
+| the most crime any town reads | 89.3 (pl-under_siege-city-2) | 89.3 (pl-under_siege-city-2) | 89.3 (pl-under_siege-city-2) |
+| towns that read 100 | 0 | 0 | 0 |
+| crime with a criminal house, least / middle / most | 2 / 57.5 / 89.3 | 6.6 / 57.5 / 89.3 | 14.6 / 57.5 / 89.3 |
+| order after less order today, least / middle / most | -11 / 10 / 25 | -11 / 9 / 24 | -11 / 8 / 23 |
+| rung of capture moves in | 472 of 1818 | 472 of 1818 | 472 of 1818 |
+
+The same three towns, old beside new, at S 0.25 (today -> the first measure -> the second):
+
+|  | Qaryatzamin (town, pl-occupied-town-13) | Bregko (city, pl-politically_fractured-city-0) | Skaldtun (city, c24-city-0) |
+|---|---|---|---|
+| crisis | occupied | politically_fractured | under_siege |
+| criminal houses (stopped) | 0 (0) | 2 (0) | 4 (1) |
+| crime strength | 16.5 -> 2 -> 10.5 | 50 -> 44.8 -> 48.6 | 62.5 -> 100 -> 87.9 |
+| order score | 20 -> 27 -> 26 | 55 -> 61 -> 60 | 55 -> 48 -> 52 |
+| the ladder's safety word | Moderate -> Moderate -> Moderate | Moderate -> Moderate -> Moderate | Moderate -> Moderate -> Moderate |
+| rung | none -> none -> none | adversarial -> none -> none | equilibrium -> corrupted -> corrupted |
+| criminal power, points | none -> none -> none | 7 -> 4 -> 4 | 7 -> 13 -> 13 |
+| criminal power, place | none -> none -> none | 10 -> 10 -> 10 | 7 -> 4 -> 4 |
+
+The shadow figure, the criminal income line, the criminal power's points and the rules of table 2 are as in the first measure: R1 and R2 change only the 0 to 100 reading and what is reckoned from it (order, the safety ratio, the rungs).
+

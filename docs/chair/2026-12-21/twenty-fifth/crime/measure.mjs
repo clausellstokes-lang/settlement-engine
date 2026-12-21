@@ -45,6 +45,10 @@ export const PROTO = Object.freeze({
   /** points of the hundred to the 0-100 reading the old readers hold: set so the middle town with a criminal house
    * keeps today's strength at the dial of 1 (57.5 over 5.23 points); the floor of 2 is today's */
   scale: 11, floor: 2,
+  /** THE SECOND MEASURE (the chair's rulings R1 and R2). R1: no hard top; the 0-100 reading is 100 x (1 - e^(-points / K)),
+   * K reckoned in the report so the middle town with a criminal house keeps today's middle reading. R2: where no working
+   * criminal house stands, crime's strength is S times the maker's dial through the new brakes, never below the floor. */
+  sSettings: Object.freeze([0, 0.25, 0.55]), sChair: 0.25,
 });
 
 const CRIM_NAMES = ["thieves' guild", 'black market', 'smuggling', 'assassins', 'street gang', 'front business', 'gambling den', 'underground city', 'multiple criminal'];
@@ -156,19 +160,23 @@ function measureTown(s) {
     today, twice, orderBefore: Math.round(orderBefore), orderToday: Math.round(orderToday), corrupt: Math.round(corrupt * 100) / 100, watchChainBroken,
     watch: Math.round(watch * 100) / 100, faith: Math.round(faith * 100) / 100, opening, take, capture: Math.round(capture * 10) / 10,
     lawfulCaptured: Math.round(lawfulCaptured * 10) / 10, crimOnLawful: Math.round(crimOnLawful * 10) / 10, ceil,
-    raw: { capture, watch, faith, orderBefore, mil: flags.militaryEffective, crime: flags.criminalEffective, floorWord, crimAt: crimF ? factions.indexOf(crimF) : -1,
+    raw: { dialCrime: pri.criminal, capture, watch, faith, orderBefore, mil: flags.militaryEffective, crime: flags.criminalEffective, floorWord, crimAt: crimF ? factions.indexOf(crimF) : -1,
       factions: factions.map((f) => ({ faction: f.faction, category: f.category, isGoverning: f.isGoverning === true, hidden: f.hidden === true, power: Number(f.power) || 0 })) },
   };
 }
 
 /** THE ROAD, THE BRAKES AND WHAT REMAINS for one measured town at one setting of the dial (the fixed order: order before
  * crime, crime, order after crime, the safety ratio, the rungs). */
-function afterOf(r, dial) {
-  const { capture, watch, faith, orderBefore, mil: mil0, crime: crime0, floorWord, crimAt, factions } = r.raw;
+function afterOf(r, dial, second = null) {
+  const { dialCrime, capture, watch, faith, orderBefore, mil: mil0, crime: crime0, floorWord, crimAt, factions } = r.raw;
   const placeOf = (list, f) => (f ? 1 + list.filter((g) => g !== f && g.power > f.power).length : null);
   const bought = r.ceil * (1 - Math.exp(-dial * capture / r.ceil)); // par or less at the first point, each further point less
   const points = bought * watch * faith; // on the hundred the listed powers share
-  const crime = clamp(points * PROTO.scale, PROTO.floor, 100); // the same figure as the old readers hold it
+  let crime = clamp(points * PROTO.scale, PROTO.floor, 100); // the same figure as the old readers hold it
+  if (second) { // R1: the curve that nears 100 and never reaches it; R2: the dial's force where no criminal house works
+    crime = Math.max(PROTO.floor, 100 * (1 - Math.exp(-points / second.K)));
+    if (r.crimHouses - r.stopped <= 0) crime = Math.max(crime, second.S * dialCrime * watch * faith);
+  }
   const order = Math.round(clamp(orderBefore * (1 - W.crime.int * crime / 100)));
   const ratio = (mil0 * degrade(crime) / degrade(crime0)) / Math.max(8, crime);
   let place = null; let power = null; let next = factions;
@@ -182,7 +190,7 @@ function afterOf(r, dial) {
     if (!factions[crimAt].hidden) place = placeOf(next.filter((f) => !f.hidden), next[crimAt]);
   }
   const rung = computeCriminalCaptureState(next, ratio, {});
-  return { dial, points: Math.round(points * 10) / 10, crime: Math.round(crime * 10) / 10, order, ratio, word: wordOf(Math.max(ratio, floorWord)), rung, power, place };
+  return { dial, pts: points, points: Math.round(points * 10) / 10, crime: Math.round(crime * 10) / 10, order, ratio, word: wordOf(Math.max(ratio, floorWord)), rung, power, place };
 }
 
 const THREE = [
@@ -327,5 +335,62 @@ if (mode === 'run') {
     ['at the three dials: points / place', ...three.map((r) => r.after.map((a) => `${cell(a.power)} / ${cell(a.place)}`).join('; '))],
   ]);
   writeFileSync(resolve(process.cwd(), 'docs/chair/2026-12-21/twenty-fifth/crime/MEASURE.md'), L.join('\n') + '\n');
+  console.log(L.join('\n'));
+}
+
+if (mode === 'second') {
+  // THE SECOND MEASURE: appended under the first tables of MEASURE.md (which stay); the dial at 1.
+  const all = JSON.parse(readFileSync(rowsPath, 'utf8')).filter((r) => !r.error);
+  const three = all.filter((r) => r.kind === 'three');
+  const rows = all.filter((r) => r.kind !== 'three');
+  const f1 = (v) => Math.round(v * 10) / 10;
+  const mid = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  const q = (a) => { if (!a.length) return '-'; const s = [...a].sort((x, y) => x - y); return `${f1(s[0])} / ${f1(s[Math.floor(s.length / 2)])} / ${f1(s[s.length - 1])}`; };
+  const withHouse = rows.filter((r) => r.crimHouses);
+  const midToday = mid(withHouse.map((r) => r.today.crime));
+  const midPts = mid(withHouse.map((r) => afterOf(r, 1).pts));
+  const K = Math.round((-midPts / Math.log(1 - midToday / 100)) * 100) / 100;
+  const bare = rows.filter((r) => !r.crimHouses && !r.backing);
+  const L = ['## THE SECOND MEASURE (CRIME 2; the chair\'s rulings R1 and R2; the dial at 1)', ''];
+  const table = (head, body) => { L.push(`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`); for (const r of body) L.push(`| ${r.join(' | ')} |`); L.push(''); };
+  L.push(`R1, no hard top: the crime reading (0 to 100) is 100 x (1 - e^(-points / K)), where the first measure took the points times ${PROTO.scale}, cut at 100. K = ${K}: set so that the middle town with a criminal house (${withHouse.length} towns; middle ${f1(midPts)} points of the hundred) keeps today's middle reading of ${midToday}.`, '');
+  L.push('R2, the maker\'s crime dial keeps its force: where no working criminal house stands, the reading is the greater of the curve and S x the dial x what the watch leaves x what the faith leaves, never below the floor of ' + PROTO.floor + '. Every town of the corpus is made with the dial at its resting 50.', '');
+  const A = (S) => new Map(rows.concat(three).map((r) => [r, afterOf(r, 1, { K, S })]));
+  const SS = PROTO.sSettings; const maps = SS.map(A);
+  const cnt = (list, m, fn) => `${list.filter((r) => fn(r, m.get(r))).length} of ${list.length}`;
+  L.push(`Over the ${bare.length} towns with no criminal house (today crime reads ${q(bare.map((r) => r.today.crime))}; the first measure laid all at ${PROTO.floor}):`, '');
+  table(['', ...SS.map((S) => `S ${S}`)], [
+    ['crime strength, least / middle / most', ...maps.map((m) => q(bare.map((r) => m.get(r).crime)))],
+    ['order score moves in', ...maps.map((m) => cnt(bare, m, (r, a) => a.order !== r.today.order))],
+    ['order after less order today, least / middle / most', ...maps.map((m) => q(bare.map((r) => m.get(r).order - r.today.order)))],
+    ['safety word moves in', ...maps.map((m) => cnt(bare, m, (r, a) => a.word !== r.today.word))],
+  ]);
+  L.push(`Over all ${rows.length} towns:`, '');
+  const top = (m) => { const r = rows.reduce((b, x) => (m.get(x).crime > m.get(b).crime ? x : b)); return `${f1(m.get(r).crime)} (${r.seed})`; };
+  table(['', ...SS.map((S) => `S ${S}`)], [
+    ['safety word moves in', ...maps.map((m) => cnt(rows, m, (r, a) => a.word !== r.today.word))],
+    ['the most crime any town reads', ...maps.map(top)],
+    ['towns that read 100', ...maps.map((m) => String(rows.filter((r) => m.get(r).crime >= 99.95).length))],
+    ['crime with a criminal house, least / middle / most', ...maps.map((m) => q(withHouse.map((r) => m.get(r).crime)))],
+    ['order after less order today, least / middle / most', ...maps.map((m) => q(rows.map((r) => m.get(r).order - r.today.order)))],
+    ['rung of capture moves in', ...maps.map((m) => cnt(rows, m, (r, a) => a.rung !== r.today.rung))],
+  ]);
+  const m = maps[SS.indexOf(PROTO.sChair)]; const cell = (v) => (v == null ? 'none' : String(v));
+  L.push(`The same three towns, old beside new, at S ${PROTO.sChair} (today -> the first measure -> the second):`, '');
+  const tri = (r, fn) => `${fn(r.today)} -> ${fn(afterOf(r, 1))} -> ${fn(m.get(r))}`;
+  table(['', ...three.map((r) => `${r.name} (${r.tier}, ${r.seed})`)], [
+    ['crisis', ...three.map((r) => r.stresses.join(', '))],
+    ['criminal houses (stopped)', ...three.map((r) => `${r.crimHouses} (${r.stopped})`)],
+    ['crime strength', ...three.map((r) => tri(r, (a) => f1(a.crime)))],
+    ['order score', ...three.map((r) => tri(r, (a) => a.order))],
+    ['the ladder\'s safety word', ...three.map((r) => tri(r, (a) => a.word))],
+    ['rung', ...three.map((r) => tri(r, (a) => a.rung))],
+    ['criminal power, points', ...three.map((r) => tri(r, (a) => cell(a.power)))],
+    ['criminal power, place', ...three.map((r) => tri(r, (a) => cell(a.place)))],
+  ]);
+  L.push('The shadow figure, the criminal income line, the criminal power\'s points and the rules of table 2 are as in the first measure: R1 and R2 change only the 0 to 100 reading and what is reckoned from it (order, the safety ratio, the rungs).', '');
+  const path = resolve(process.cwd(), 'docs/chair/2026-12-21/twenty-fifth/crime/MEASURE.md');
+  const old = readFileSync(path, 'utf8'); const at = old.indexOf('\n## THE SECOND MEASURE');
+  writeFileSync(path, (at < 0 ? old.replace(/\n*$/, '\n') : old.slice(0, at)) + '\n' + L.join('\n') + '\n');
   console.log(L.join('\n'));
 }
