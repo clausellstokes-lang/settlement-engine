@@ -44,7 +44,7 @@ FOUND: in a town of a small pool the veiled card's collision epithet ("Pelopa th
 the row's mark; not changed.
 
 FOR STRIKING (old beside new):
-- Zapotec "Pelaqueça", "Piñopija" folded: "Pelaqueca", "Pinopija" (in the lists and the held data).
+- Zapotec day names with a c-cedilla and an n-tilde folded: "Pelaqueca", "Pinopija" (in the lists and the held data).
 - The four Nahua men of the age (Omacatl, Macuilmazatl, Matlacxochitl, Macuilcoatl) stand in the list, not in the row's pool.
 - A Maya lady (a noble's woman) bears "Ix" and a lineage, form `lineage`; a lord's name of the mother's line on men alone.
 - The lineage is a keyed pick per person (no family shares it), as every row's kindred.
