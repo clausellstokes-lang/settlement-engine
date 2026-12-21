@@ -186,13 +186,13 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
     expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
   });
   it('a byname is Old Norse: "inn" and the weak form for a man, "in" for a woman; the trade alone stays English; each reads back as a byname, never a family', () => {
-    expect(pools.bynames).toHaveLength(137); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired
+    expect(pools.bynames).toHaveLength(134); expect(pools.bynamesWomen).toHaveLength(39); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 40 to 137, by exactly the 97 rows wired; 137 to 134, the three held out (kind (iv))
     expect(pools.bynames.slice(0, 3)).toEqual(['inn havi', 'inn litli', 'inn kyrri']);
     expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in hava', 'in litla', 'in kyrra']);
     expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/);
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the 12 wired origins follow, in their order
     expect([pools.origins, pools.originsWomen]).toEqual([['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski',
-      'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski', 'inn hjaltlendingr;', 'inn graenlendingr',
+      'inn danski', 'inn norraeni', 'inn gauzki', 'inn juzki', 'inn friski', 'inn sudreyski', 'inn faereyski',
       'inn gotneski', 'inn egdski', 'inn raudsenzki'], ['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']]);
     expect([pools.rulerBynames, pools.rulerBynamesWomen]).toEqual([['inn riki', 'inn godi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn rettlati'], ['in rika', 'in goda', 'in milda', 'in fridsama', 'in stranga', 'in rettlata']]);
     const trades = new Set(Object.values(pools.tradeBynameOf));
@@ -258,7 +258,7 @@ describe('the Celtic-inspired block, in its one pool (ROWS-1 (iii) and (vi); ROW
   // the four with no Welsh form of the age found stay as they are (ROWS-1 (iii): NOT FOUND)
   const WELSH = [['Goch', 'Ddu', 'Gwyn', 'Bach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Doeth',
     // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-    'Moel', 'Chwith', 'Mawr', 'Du', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen'],
+    'Moel', 'Chwith', 'Mawr', 'Cryg', 'Hen', 'Cethin', 'Bongam', 'Cwtta', 'Melyn', 'Pengrych', 'Pen'],
     ['Goch', 'Ddu', 'Wen', 'Fach', 'Hir', 'Llwyd', 'the Brown', 'the Strong', 'the Quiet', 'the Swift', 'Hael', 'Ddoeth']];
   const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'celtic', gender: 'male', given: 'Brian', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
   const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `c${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
@@ -366,15 +366,7 @@ describe('the Greek-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
   const lists = /** @type {any} */ (NAMING_DATA).greek;
   const pools = /** @type {any} */ (NAME_FORM_ROWS.greek.pools);
   const KINDREDS = ['Sostratidai', 'Nikostratidai', 'Phormionidai', 'Hipponikidai', 'Thrasyboulidai', 'Lysiklidai', 'Archestratidai', 'Xenoklidai', 'Mnesiklidai', 'Antiphontidai',
-    'Damonidai', 'Philonidai', 'Euktemonidai', 'Lykonidai', 'Kleonidai', 'Nikiadai', 'Pasionidai', 'Charinidai', 'Aristoklidai', 'Lamponidai',
-    // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-    'Philocratids', 'Timocratids', 'Menecratids', 'Aristocratids', 'Chariads', 'Epigenids', 'Aminoclids', 'Anaxicratids', 'Androsthenids',
-    'Antigenids', 'Anticlids', 'Anticratids', 'Antiphilids', 'Aristonymids', 'Aristophontids', 'Archedemids', 'Dinocratids',
-    'Dinostratids', 'Democlids', 'Demophilids', 'Epiclids', 'Euthyclids', 'Hippoclids', 'Calliclids', 'Calliphontids', 'Callixenids',
-    'Cleaenetids', 'Cleandrids', 'Cliniads', 'Cleonymids', 'Ctesippids', 'Lysistratids', 'Menexenids', 'Mnesarchids', 'Neoclids',
-    'Nicarchids', 'Niceratids', 'Pasiclids', 'Thrasyllids', 'Sosiads', 'Sosigenids', 'Timodemids', 'Timoxenids', 'Timosthenids',
-    'Philoxenids', 'Charidemids', 'Chariclids', 'Demostratids', 'Euthydemids', 'Callistratids', 'Nicomachids', 'Epicratids', 'Lysaniads',
-    'Aminiads', 'Philoclids', 'Callippids', 'Antimachids', 'Eudemids', 'Callicratids', 'Glauconids'];
+    'Damonidai', 'Philonidai', 'Euktemonidai', 'Lykonidai', 'Kleonidai', 'Nikiadai', 'Pasionidai', 'Charinidai', 'Aristoklidai', 'Lamponidai'];
   it('the twenty great kindreds print in the Greek plural "-idai", after "of the"; read back as the house', () => {
     expect(pools.kindreds.map((/** @type {[string, string]} */ k) => k[1])).toEqual(KINDREDS);
     const seen = new Set();
@@ -500,7 +492,7 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): 26 of the 
   it('a trait is Middle Mongol, in English letters, after the given name; read back as a byname; never "Bayan Bayan"', () => {
     expect(pools.traits).toEqual(['Sechen', 'Mergen', 'Boke', 'Bayan',
       // RE-AIMED 2026-12-21 by NAMES WIRE 2 (the owner's order to quadruple the pools; WIRE-STATE kind (i)): the wired rows follow, in their order
-      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', "Ba'atur", "Qacha'u", 'Sem', 'Girte', "Qo'a", 'Otchigin', 'Doqshin']);
+      'Soqor', 'Mungqaq', 'Ebugen', 'Yeke', 'Uchugen', 'Kuluk', 'Sem', 'Girte', 'Otchigin', 'Doqshin']);
     const seen = new Set();
     for (let i = 0; i < 30000; i += 1) {
       const { name, form } = maker.makeName({ culture: 'steppe', gender: i % 2 ? 'female' : 'male', given: 'Temur', second: 'Today', value: (i * 7919) % 10007 / 10007, id: `s${i}`, tier: 'city', title: 'the tailor' });
