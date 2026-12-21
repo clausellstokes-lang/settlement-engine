@@ -404,7 +404,10 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // mixedOutside and settledLive measured empty after.
     // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 332 -> 327, measured
     // by this arm's own census at the golden's tree 8c11f73ea: the round's re-drawn casts (a face for every seat of power) and economy fields.
-    expect(census().rows.filter((row) => row.takenLive > 0).length, 'the instrument is not idle').toBe(327);
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); value bisects on git-archive exports, first-parent on the joined line): 327 -> 328
+    // at 31a0534450 (goals-3 point 84, carrying GOALS-1 builder 5 3e1eb04c40: the 13 approved tie pairs into the archetypes'
+    // reserves) -> 329 at afa7f4c78a (FIFTH JOIN 19, lane/town-weight) -> 330 at b20888c25e (Join 27, the powers and the economy).
+    expect(census().rows.filter((row) => row.takenLive > 0).length, 'the instrument is not idle').toBe(330);
     expect(census().rows.filter((row) => row.groupsJudged > 0).length, 'declared groups ARE judged').toBe(139); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 133 -> 139, measured by this file's own census at the golden's tree 8c11f73ea
     // THE POSITIVE CONTROL, CONSTRUCTED: one object holding a leaf taken from R1 beside a leaf kept
     // where the record had settled away from R0 IS a MIXED object, and enclosingGroup classes it.
