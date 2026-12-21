@@ -61,6 +61,13 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
   Sharing page), each check unchanged. 9 of 9.
 - Of the 39 files naming the changed files: green but the base's reds (proseNumerics, playerFilesAtRest (f), noClamp ARM 2b,
   silentFamilyRenders, and on the base copy also red: soakProseRepetition, sectionLabelsBritish (the PDF), dossierPhoneFloorAllViews).
+- READER 2 on S: 3a76d68bbd STANDS; 72ac881f15 STANDS with a nit; 70679dfcea a FAULT (the press saved the record the tab was
+  shown, the narrated copy when the narrated view is on). CURED 95d65d7649 (HELD for READER 2): LiftEyes reads the store row's
+  own stored record for its rows and its press. Red first: tests/ui/rumorsTabLiftEye.test.jsx, two cases ADDED (the tab shown
+  "ZQ NARRATED COPY": the data written equals the stored record; and the narrated view off); red with the copy, green after; the
+  plant (the shown copy handed again) reds it, taken out. Fixtures given the stored record a saved row holds, no check changed:
+  tests/security/editTabsRumors.test.jsx (its saved-row arms' ROW), tests/ui/makerSharingRumorLift.test.jsx (mountTab).
+  45e683012e THE NIT: that file's first case retitled for what it asserts.
 - FOR STRIKING: in Edit the rumour's telling stands twice on the maker's tab (its entry, then its eye's row), as the order
   gives "the same row". CHOICES NOT BUILT: the eye inside each rumour's entry.
 
@@ -243,5 +250,8 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 4. S: DONE (3a76d68bbd HELD for READER 2, 70679dfcea, 72ac881f15). Was: The Sharing page's rumours group goes; the same CurateRow and eye on the maker's Rumours tab in Edit (kit owner and
    editing, not at a phone's width), by useRumorLiftPress (pickLift moved whole). Red first: tests/ui/rumorsTabLiftEye.test.jsx.
    Re-aim tests/ui/makerSharingRumorLift.test.jsx: the group's cases to its absence; the press cases mounted on the tab.
-5. R1 DONE. NEXT: R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
+5. R1 DONE; S's fault cured. NEXT: R5 IN HAND, uncommitted at 95d65d7649+ (src/lib/saves.js rowHidesOf reads the way and, with
+   overrides handed, the way alone; MakerSharing.jsx press to private saves first with privateLink; new
+   tests/security/privateLinkNoRumour.pglite.test.jsx red 3 of 4 then green 4; plant red; tests/lib/saves.rumorLift.test.js line 44
+   pins the select string: re-aim owed). Then R5 (private link stamps no rumour; red in the pglite harness), then E2, then the pictures, then one line with the tip.
 6. Base reds: the LIFT 2 section's list. Run by name; heavy files in the background.
