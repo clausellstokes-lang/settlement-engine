@@ -117,6 +117,17 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
   - tests run by name, 79 files naming a11y.css or a changed component: the red files and cases the same as with the base sources (decreeRegistryPage A10 green again once its own import was taken back).
   - (b) DONE.
 
+- (c) STOP 1 (ii): STOPPED, nothing built. MEASURE (scratch build, the module graph from main.jsx, rendered bytes before minifying): the store's static edges into the event lanes (settlementSlice.js -> domain/events/*, -> canonEventCommandEntry.js; settlementLifecycleHelpers.js -> domain/events/*; canonEventCommandTransaction.js -> domain/events/*) hold 1,153,857 of the 3,885,084 rendered bytes main.jsx reaches. The campaign helpers' event edges add none (already off first paint).
+  - THE RULING'S CONDITION ADMITS NO LANE: every action that reads a lane is synchronous and has a caller that uses it at once, unawaited. THE EAGER LIST (lane: action; a synchronous caller; rendered bytes that edge alone holds):
+    - applyEvent.js (with eventPipeline, canonRelationshipLinkage, mutate.js, authoritativeCanonEventTypes, canonEventCommandEntry, lifecycle helpers' partyEventLinkage): applyEvent; EventComposer.jsx:408 "const entry = applyEvent(...)", settlementDeityHelpers.js (five returns), settlementPendingEditWriters.js:290, settlementSlice.js:1300; alone 3,321 (+2,893 entry, +1,184 types, +7,560 lifecycle).
+    - previewEvent.js, stalenessKey.js: previewEvent; EventComposer.jsx:323 and 366 (not awaited; the preview is read from the store at the next render); 2,284 and 1,673.
+    - batch.js: previewEventBatch, applyEventBatch; EventComposer.jsx:773, 778 (result read at once); 22,863.
+    - undoEvent.js: undoLastEvent; Timeline.jsx:36 (result read at once); shared, 0 alone.
+    - mutateEntities.js: destroySavedSettlement; DestroySettlementControl.jsx:91 (result read at once); shared, 0 alone.
+    - If every lane but applyEvent went lazy, 195,782 rendered bytes would leave; all of them, 1,153,857.
+  - FIGURES at 68f48c01 (unchanged by (c)): closure raw 1,227,156 (budget 1,175,492; RED, 51,664 over); gzip 389,163 (373,999; RED); Brotli 326,522 (313,994; RED). (Raw was 1,227,065 at BOOT 1's s1i: +91 from (b)'s sheet imports, the entry's list of lazy sheets.)
+  - PROPOSED SMALLEST ANSWER (the chair's): the store's event actions become async with every caller awaiting (EventComposer, Timeline, DestroySettlementControl, the deity and pending-edit writers): a change of behaviour, so not built.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -144,7 +155,7 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
 2. Order (seat BOOT 2): (a) done; (b) STOP 2 done (19,684 of 19,800).
-3. (c) NEXT.
+3. (c) STOPPED (no lane qualifies; eager list above). (d) NEXT.
 4. (c) STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time, its chunk also fetched at idle once the first page has painted; a synchronously used action stays eager, listed with bytes. Measure; if over: stop, figure and eager list.
 5. (d) STOP 3: engine modules with consumers OUTSIDE the engine (FIX-B2 method), each such leaf pinned out; if 909,928 not reached: stop, the gap.
 6. Measure: VERIFY_DIST=1 tests/build/firstPaintNonJs.test.js, vendorPdfLazy.test.js; scratch chunk dump (a vite config spreading vite.config.js with a generateBundle plugin, never committed).
