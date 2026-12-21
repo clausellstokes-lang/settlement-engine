@@ -129,7 +129,26 @@ export const GREEK_KINDREDS = Object.freeze(/** @type {ReadonlyArray<readonly [s
   ['Mnesikles', 'Mnesiklidai'], ['Antiphon', 'Antiphontidai'], ['Damon', 'Damonidai'], ['Philon', 'Philonidai'],
   ['Euktemon', 'Euktemonidai'], ['Lykon', 'Lykonidai'], ['Kleon', 'Kleonidai'], ['Nikias', 'Nikiadai'], ['Pasion', 'Pasionidai'],
   ['Charinos', 'Charinidai'], ['Aristokles', 'Aristoklidai'], ['Lampon', 'Lamponidai'],
-  
+  // WIRED 2026-12-21 (the chair's ruling of 22:15 UTC): 59 of the 60 wired founders (Euthydemos's is a real kindred's), each kindred written in the pool's own Greek form
+  ['Philokrates', 'Philokratidai'], ['Timokrates', 'Timokratidai'], ['Menekrates', 'Menekratidai'],
+  ['Aristokrates', 'Aristokratidai'], ['Charias', 'Chariadai'], ['Epigenes', 'Epigenidai'],
+  ['Ameinokles', 'Ameinoklidai'], ['Anaxikrates', 'Anaxikratidai'], ['Androsthenes', 'Androsthenidai'],
+  ['Antigenes', 'Antigenidai'], ['Antikles', 'Antiklidai'], ['Antikrates', 'Antikratidai'],
+  ['Antiphilos', 'Antiphilidai'], ['Aristonymos', 'Aristonymidai'], ['Aristophon', 'Aristophontidai'],
+  ['Archedemos', 'Archedemidai'], ['Deinokrates', 'Deinokratidai'], ['Deinostratos', 'Deinostratidai'],
+  ['Demokles', 'Demoklidai'], ['Demophilos', 'Demophilidai'], ['Epikles', 'Epiklidai'], ['Euthykles', 'Euthyklidai'],
+  ['Hippokles', 'Hippoklidai'], ['Kallikles', 'Kalliklidai'], ['Kalliphon', 'Kalliphontidai'],
+  ['Kallixenos', 'Kallixenidai'], ['Kleainetos', 'Kleainetidai'], ['Kleandros', 'Kleandridai'],
+  ['Kleinias', 'Kleiniadai'], ['Kleonymos', 'Kleonymidai'], ['Ktesippos', 'Ktesippidai'],
+  ['Lysistratos', 'Lysistratidai'], ['Menexenos', 'Menexenidai'], ['Mnesarchos', 'Mnesarchidai'],
+  ['Neokles', 'Neoklidai'], ['Nikarchos', 'Nikarchidai'], ['Nikeratos', 'Nikeratidai'], ['Pasikles', 'Pasiklidai'],
+  ['Thrasyllos', 'Thrasyllidai'], ['Sosias', 'Sosiadai'], ['Sosigenes', 'Sosigenidai'], ['Timodemos', 'Timodemidai'],
+  ['Timoxenos', 'Timoxenidai'], ['Timosthenes', 'Timosthenidai'], ['Philoxenos', 'Philoxenidai'],
+  ['Charidemos', 'Charidemidai'], ['Charikles', 'Chariklidai'], ['Demostratos', 'Demostratidai'],
+  ['Kallistratos', 'Kallistratidai'], ['Nikomachos', 'Nikomachidai'],
+  ['Epikrates', 'Epikratidai'], ['Lysanias', 'Lysaniadai'], ['Ameinias', 'Ameiniadai'], ['Philokles', 'Philoklidai'],
+  ['Kallippos', 'Kallippidai'], ['Antimachos', 'Antimachidai'], ['Eudemos', 'Eudemidai'],
+  ['Kallikrates', 'Kallikratidai'], ['Glaukon', 'Glaukonidai'],
 ].map((row) => Object.freeze(row)))));
 
 /**

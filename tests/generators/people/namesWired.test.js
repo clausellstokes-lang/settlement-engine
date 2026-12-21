@@ -27,6 +27,9 @@ const TAKEN_OUT = JSON.parse(fs.readFileSync(path.resolve(HERE, 'namesWired.take
 /** THE ROWS HELD OUT (NAMES WIRE 2, WIRE-STATE kinds (iii) and (iv)): a wired row with no ground, or one that breaks its pool's own
  * form rule, comes out of that pool, never re-spelled and the rule never loosened; each is named in WIRE-STATE for the owner. */
 const HELD_OUT = /** @type {Record<string, string[]>} */ (JSON.parse(fs.readFileSync(path.resolve(HERE, 'namesWired.heldOut.json'), 'utf8')));
+/** THE ROWS WRITTEN IN THEIR LIST'S OWN FORM (NAMES WIRE 3, the chair's ruling of 22:15 UTC on 2026-12-21): the wire file keeps the row as it
+ * was shown; the list holds it as this file writes it (a kindred printed in English in the pool's Greek "-idai"; a stray sign gone). */
+const WRITTEN = /** @type {Record<string, Record<string, string>>} */ (JSON.parse(fs.readFileSync(path.resolve(HERE, 'namesWired.written.json'), 'utf8')));
 const POOLS = /** @type {Record<string, any>} */ ({ ...arabic, ...celtic, ...germanic, ...greek, ...latin, ...meso, ...norse, ...slavic, ...southAsian, ...steppe,
   NAMING_DATA, GAELIC_MEN: celtic.CELTIC_POOLS.fathers, GAELIC_WOMEN: celtic.CELTIC_POOLS.givens.female });
 
@@ -146,17 +149,19 @@ describe('the name pools wired, list by list', () => {
     it(`${id} holds each of its wired rows once`, () => {
       const held = list(id);
       for (const row of rows(id).filter((r) => !(HELD_OUT[id] || []).includes(r))) {
+        const written = WRITTEN[id]?.[row] ?? row;
         if (id === 'GREEK_KINDREDS') {
-          const [founder, kindred] = row.split(',').map((x) => x.trim());
+          const [founder, kindred] = written.split(',').map((x) => x.trim());
           expect(held.filter((/** @type {string[]} */ p) => p[0] === founder && p[1] === kindred), `${id}: ${row}`).toHaveLength(1);
         } else {
-          expect(held.filter((/** @type {string} */ n) => n === row), `${id}: ${row}`).toHaveLength(1);
+          expect(held.filter((/** @type {string} */ n) => n === written), `${id}: ${row}`).toHaveLength(1);
         }
       }
     });
     if (HELD_OUT[id]) {
       it(`${id} holds none of its held-out rows`, () => {
-        for (const row of HELD_OUT[id]) expect(list(id), `${id}: ${row}`).not.toContain(row);
+        const held = new Set(list(id).map((/** @type {string | string[]} */ n) => (Array.isArray(n) ? n[0] : n)));
+        for (const row of HELD_OUT[id]) expect(held.has(id === 'GREEK_KINDREDS' ? row.split(',')[0] : row), `${id}: ${row}`).toBe(false);
       });
     }
     if (TAKEN_OUT[id]) {
