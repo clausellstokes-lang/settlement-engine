@@ -75,4 +75,17 @@ describe('the heads of comments and replies', () => {
     expect(head.textContent).toBe('Reply to Ben_Hill');
     expect([...head.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['Ben_Hill', '/gallery/by/Ben_Hill']]);
   });
+
+  // READER 1's nit (the chair's (T)): a removed or moderated comment's or reply's head draws no link to a person's page even if a
+  // name arrives with it (the server sends none today): the row keeps no name, and the head links none
+  test('a removed comment and a removed reply that arrive with a name: no name kept, no link', async () => {
+    const { normalizeGalleryCommentRow } = await import('../../src/lib/galleryCommentReplies.js');
+    const removed = normalizeGalleryCommentRow({ id: 'c8', moderated: true, author_label: 'Ben_Hill', body: null, created_at: '2026-12-01T00:00:00Z' });
+    const removedReply = normalizeGalleryCommentRow({ id: 'r8', moderated: true, author_label: 'Ben_Hill', reply_to_id: 'c1', thread_id: 'c1', created_at: '2026-12-01T00:00:00Z' });
+    expect([removed.authorLabel, removedReply.authorLabel]).toEqual(['', '']);
+    const { container } = await mount([row('c1', { replyCount: 1 }), removedReply, removed]);
+    expect(screen.getAllByText('Removed by moderation.')).toHaveLength(2);
+    expect(container.textContent).not.toContain('Ben_Hill'); // anchored: the two tombstones are found above
+    expect(makerLinks(container)).toEqual([['Ann_Writes', '/gallery/by/Ann_Writes']]);
+  });
 });

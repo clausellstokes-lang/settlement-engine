@@ -141,7 +141,8 @@ export function normalizeGalleryCommentRow(row) {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     canDelete: !!row.can_delete,
-    authorLabel: row.author_label || (row.moderated ? '' : 'A DM'),
+    // A removed row keeps no name, even if one arrives (MAKERS 1, READER 1's nit): its head names and links no one.
+    authorLabel: row.moderated ? '' : (row.author_label || 'A DM'),
     replyToId: row.reply_to_id || null,
     threadId: row.thread_id || null,
     isMaker: !row.moderated && row.is_maker === true,

@@ -412,7 +412,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
           <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
             {/* MAKERS 1 (d): the commenter's public name, one link ("A DM" and "Creator" stay words) */}
-            <MakerLink name={comment.authorLabel} />
+            {comment.moderated ? comment.authorLabel : <MakerLink name={comment.authorLabel} />}
           </span>
           {comment.isMaker && <span className="gv-comment__maker">Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
