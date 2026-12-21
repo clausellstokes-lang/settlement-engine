@@ -86,8 +86,8 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 | label | state |
 | --- | --- |
 | F1 (the kit, a live page) | a29f3f51: a show of a card drawn under more than one id lays each good answer on the row as it comes, so a show that fails part way leaves the page and the store reading what the row holds. Case: tests/ui/cardEyeShowFails (3; under two ids and under three, the door failing on its 2nd call; red on beb68193, the anchor green). 30 named files (415 cases; 3 chain files, one worker) green |
-| F2 (the closed page) | the commit that carries this row: while a hide is owed (the record landed), Cancel and leaving ask in the chair's words (the town saved, the hide not), in the dialog's form of today; otherwise unchanged. Words and their pin in one commit. Case added to tests/ui/townPowersLateHide (red on a29f3f51). 19 named files (121 cases: the copy file's, the copy walkers', the powers page's) green; tests/lint/oneSpelling.walker: the same 3 red on the base, the same files |
-| W1 (N1's case) | NOT BEGUN: the second card's check |
+| F2 (the closed page) | 7211e47a: while a hide is owed (the record landed), Cancel and leaving ask in the chair's words (the town saved, the hide not), in the dialog's form of today; otherwise unchanged. Words and their pin in one commit. Case added to tests/ui/townPowersLateHide (red on a29f3f51). 19 named files (121 cases: the copy file's, the copy walkers', the powers page's) green; tests/lint/oneSpelling.walker: the same 3 red on the base, the same files |
+| W1 (N1's case) | the commit that carries this row: tests/ui/renameHidesMeetingCards checks the second card's own drawn id too (green); a plant that keeps only a card's first drawn id reds it, taken out byte for byte. A check added, none loosened |
 
 ## NOT THIS LANE'S (they wait on a database file)
 
@@ -150,7 +150,7 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed. "Thieves' Guild" keeps its name.
 2. Pushed and green by name: N1 to N5, S2, S1's page-side parts, S4's second part, M1, M2, M3, M4 (shas in the tables).
-3. (a) to (c) DONE and pushed; both named changes pushed alone, HELD. NOW: READER 3's F1, F2, W1 in that order (their table); then one line to the chair.
+3. (a) to (c) DONE and pushed; both named changes pushed alone, HELD. READER 3's F1, F2, W1 DONE and pushed (their table), HELD for READER 3; the one line SENT to the chair.
    A lane red under tests/security: STOP, tell the chair.
 4. townPowersSmallTruths' first case stays as RENAME 2 left it (above).
 5. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.

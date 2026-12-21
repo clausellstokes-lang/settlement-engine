@@ -50,8 +50,10 @@ describe('a carried hide is closed at every id its card has, where cards meet un
     const first = TOWN().conflicts[0];
     const check = renameSaveCheck(writeShareVeil(null, [{ address: `card:conflict:${idOf(first)}`, hidden: true }]), TOWN(), [step]);
     expect(check.refuse).toBe(null);
-    const [a] = step.town.settlement.conflicts;
+    const [a, b] = step.town.settlement.conflicts;
     expect(check.close).toContain(`card:conflict:${idOf(a)}`);
     expect(check.close).toContain(`card:conflict:${drawnOf(a)}`);
+    // the second card under the same true id is drawn apart: its own drawn id is closed too
+    expect(check.close).toContain(`card:conflict:${drawnOf(b)}`);
   });
 });
