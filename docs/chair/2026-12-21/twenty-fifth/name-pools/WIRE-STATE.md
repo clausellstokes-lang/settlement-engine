@@ -96,6 +96,20 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - Re-aims: 199f03ce nameRowsSouthAsian and e4a9a557 nameRowsMesoamerican: the ground check also reads the wired rows' wire files (WIRED_MEN/WOMEN; WIRED_EV, WIRED_HB), and the high-born pins equal the chronicles' names and the wired rows; ace359f5 nameRowsSteppe clans 80 to 77; 07ae37ab namesWired holds the held-out rows out.
 - After (iii): nameRowsMesoamerican green; Arabic and Latin grounds green; South Asian red only on Gautam (iv).
 
+## KIND (iv), NAMES WIRE 2: rows held out (cfd6fad6be; namesWired.heldOut.json 639d1df843), FOR THE OWNER: pool, row, the rule it breaks
+
+- NORSE_BYNAMES: 'inn farmadr;', 'inn lutandi;' (a semicolon: plain letters; the born-name check); 'inn ungi' (the mark 'the Young', only where the father's name is his own).
+- NORSE_ORIGINS: 'inn hjaltlendingr;' (a semicolon), 'inn graenlendingr' (the chair's list; the pinned set).
+- LATIN_THIRD_NAMES: Tertius (no third name ends -ius). LATIN_THIRD_NAMES_WOMEN: Ianuaria (no woman's third name ends -ia).
+- SLAVIC_NICKNAMES (and so SLAVIC_FOUNDER_HOUSES): Kuritsyn, Ptitsyn, Kunitsyn (a nickname ends -ov, -ev, -in). SLAVIC_TRADE_SONS: Kozhemiakin (a trade's son ends -ov, -ev); Kozhevnikov (the test's never-a-pool-name: 'not found' by its reading).
+- STEPPE_TRAITS: Ba'atur, Qacha'u, Qo'a (a trait is one capital and lower-case letters); their grounds and declaration out with them.
+- GAELIC_MEN: Cu Uladh, Giolla Bhearaigh, Giolla Dhe, Giolla Easpuig, Giolla Iosa, Giolla na Naomh; GAELIC_WOMEN: Bean Mhidhe, Bean Mhumhan (given names of two words not declared whole: the reader reads the first word).
+- GREEK_KINDREDS: ALL 60 wired pairs (each kindred prints the English '-ids', e.g. Philocratids; the pool's rule is the Greek '-idai'). The pool stands at its 20.
+- NAMING_DATA.arabic.maleNames: 34 of two words (Abd al-..., Ubayd Allah, Jalaf Allah) and Atiyya (a man's name never ends -iyya); femaleNames: 7 of two words (Amat al-...). Out of the lists, since the test holds every unmarked list name in its pool.
+- NAMING_DATA.south_asian.surnames: Gautam (a given name of the list: no second name serves as a label). NAMING_DATA.germanic.surnames: Bach (read as the Welsh epithet Bach).
+- CELTIC_BRITTONIC.nicknames: Du (an East Asian family name: 'Bao Du' read as a byname once the epithet was declared; Ddu stands for 'the Dark').
+- Re-aims: nameRowsGreek kindreds 80 to 20 (title back to twenty); namesOwnLanguage Norse bynames 137 to 134, origins less the 2, Welsh epithets less Du, Greek kindreds back to the 20, Steppe traits less the 3; nameRowsNorse the men's origins 4 to 14 (the 12 wired less the 2).
+
 ## THE CHAIR'S RULINGS OF 21:2x UTC
 
 - (1) b7143b3a nameRowsArabic 'declared whole' case: timeout 20000 to 120000; measured alone 59.9 s. No check changed.
@@ -120,6 +134,6 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 ## RESUME PLAN
 
 1. Fetch lane/names-wire-2026-12-21; read the seat page SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08, this file, WIRE.md.
-2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed); kind (ii); kind (iii). NEXT: (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files. Also the chair's ruling (2) (the freed weight's seam), with (vi).
+2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed); kind (ii); kind (iii); kind (iv). NEXT: (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files. Also the chair's ruling (2) (the freed weight's seam), with (vi).
 3. A commit a kind, red first where it is behaviour; re-aims listed above with file, old, new, cause.
 4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
