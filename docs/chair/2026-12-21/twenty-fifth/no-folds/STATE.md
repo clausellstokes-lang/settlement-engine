@@ -50,21 +50,20 @@ Marginalia (samples only).
 
 - `dab2de96e7` the census.
 - `69aaa81c90` F1 War DM truth opened; the kit's open form `Unfolded` (Devices.jsx) and its sheet (organicDevices.css).
+- `3b0eaceea9` F5 first form (open at every width), taken out at `d40b03e105` on the STOP.
+- `835a8e572e` THE CHAIR'S NAMED CHANGE under `tests/security`: `cardFocusReadsThePage.test.jsx` line 59 old
+  `... "Search results"] [aria-expanded]` new `... "Search results"] .lk-entry`; lines 119 and 149 old `> details[open]`
+  new `> .lk-fold--open`. Lines 120 and 150 (a power row) move with F10. PLANT, run and taken out (not committed): in
+  `DossierSearchResults.jsx` a line printing the store's `focusedEntity.id` inside the results region; the three
+  reader-face cases ("what prints and scrolls in every state of the store") went red, 3 of 7; taken out, 7 of 7 green.
+- `7057e2ee85` F2 to F4 Relationships opened (the held patch applied).
+- `355b236144` F5 People by the chair's ruling: open on a desk and a tablet; on a phone (`useIsMobile`, the site's rule)
+  the one-line entry that opens on a press. One place decides: `const folds = useIsMobile();` in `Person`.
 
 ## HELD (a STOP named to the chair)
 
-- F5 People: built at `3b0eaceea9`, taken out at `d40b03e105` (a revert), kept whole in `held/F5-people.patch`.
-  `tests/security/cardFocusReadsThePage.test.jsx` (existing) goes red, 4 cases: it reads an opened card as
-  `[id=<anchor>] > details[open]` (lines 119, 149) and an opened power row as `details[open] > summary[aria-label=...]`
-  (lines 120, 150; F10 will meet these). Green on the base. Proposed: the opened card read as `> .lk-fold--open`.
-  Its own re-aims, once ordered (red under F5, fewer or none on the base): `tests/components/npcLifecycleControls.test.jsx`
-  (4 red, 1 on base), `tests/components/npcRowLockToggle.test.jsx` (1, 0 on base), `tests/ui/peopleRollProves.test.jsx`
-  (3, 1 on base), `tests/ui/dossierWordsHold.test.jsx` (1).
-
-- F2 to F4 Relationships: `tests/security/cardFocusReadsThePage.test.jsx` (existing) goes red: its search helper waits
-  for `[aria-expanded]` in the results, which only a tie's press gave. Proposed: re-aim that wait to `.lk-entry`. The
-  unit is kept whole in `held/F2-F4-relationships.patch` (apply with `git apply`); its own re-aims, once ordered:
-  `tests/ui/relationshipsLookMount.test.jsx` (3) and `tests/ui/neighbourMirrorLine.test.js` (1).
+- (none now) F2 to F4 and F5 were held under `tests/security/cardFocusReadsThePage.test.jsx`; both STOPs ruled YES by
+  the chair (see BUILT and TESTS RE-AIMED). The patches in `held/` are history.
 
 ## RED ON THE BASE, before any change (run in a worktree at the base)
 
@@ -92,6 +91,11 @@ Marginalia (samples only).
 
 ## FOR STRIKING
 
+## RED NOW, owed re-aims (F5, by the desk's open form, a commit a kind)
+
+- `tests/components/npcLifecycleControls.test.jsx` 4 (1 on base); `tests/components/npcRowLockToggle.test.jsx` 1;
+  `tests/ui/peopleRollProves.test.jsx` 3 (1 on base); `tests/ui/dossierWordsHold.test.jsx` 1.
+
 ## TESTS RE-AIMED
 
 - `1cf1652b54` `tests/ui/warLookMount.test.jsx:118`: old `details.lk-fold [data-testid="war-unit-truth"]`, new
@@ -99,11 +103,9 @@ Marginalia (samples only).
 
 ## RESUME PLAN
 
-0. Chair ruled the F2 to F4 stop (21:2x UTC): commit the re-aim of that case's `searched` wait (`[aria-expanded]` to
-   `.lk-entry`) alone, then a plant (reader search results made to depend on the store) that must red the three
-   reader cases, taken out, written here; then `git apply held/F2-F4-relationships.patch` as its own commit; one line to
-   the chair. NOT YET DONE.
+0. Unit P (the owner's 22:31 UTC words "Please remove the pins."): P1 page, P2 store, P3 tests, by the chair's order;
+   then the four F5 re-aims and a phone case for F5; then F6 to F12.
 1. `git fetch origin lane/no-folds-2026-12-21 && git checkout -B lane/no-folds-2026-12-21 FETCH_HEAD`; `npm ci`.
-2. Open F6 to F12 in order (F5 held), a commit a tab, via the kit's open form in `src/components/organic/Devices.jsx`.
+2. Open F6 to F12 in order, a commit a tab, via the kit's open form in `src/components/organic/Devices.jsx`.
 3. Re-aim each pinning test in a commit of its own; list under TESTS RE-AIMED.
 4. Pictures old beside new, phone 390 then desk 1280, into `pictures/`; then one line to the chair with the tip.
