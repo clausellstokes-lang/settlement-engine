@@ -14,7 +14,8 @@ import { beforeAll, describe, expect, test } from 'vitest';
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
-const { personAttributeOptions, namePoolOf } = await import('../../../src/domain/townEdit/personAttribute.js');
+const { personAttributeOptions, drawNameOption, isNameOption } = await import('../../../src/domain/townEdit/personAttribute.js');
+const { isPoolName } = await import('../../../src/domain/townEdit/typedWords.js');
 const { wholeNameTest } = await import('../../../src/domain/townEdit/removePerson.js');
 const { TYPED_NAME_MAX } = await import('../../../src/domain/townEdit/addPerson.js');
 const { applyPersonRename } = await import('../../../src/domain/factionRename.js');
@@ -74,7 +75,8 @@ describe('town editor: a person\'s name, another option', () => {
       for (const card of town.settlement.npcs) {
         // a stand-in whose name is a description ("The Veteran Soldier") bears no name the rules make
         if (/^The\s/.test(bare(card.name))) { described += 1; continue; }
-        expect(namePoolOf(town.settlement, card), `${town.label} ${card.id}`).toContain(bare(card.name));
+        // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the twenty-fifth chair, 23:04 UTC): the rule asked, no list built
+        expect(isPoolName(town.settlement, card, bare(card.name)), `${town.label} ${card.id}`).toBe(true);
         named += 1;
       }
     }
@@ -93,17 +95,22 @@ describe('town editor: a person\'s name, another option', () => {
         expect(first.ok, `${label}: ${first.code}`).toBe(true);
         expect(personAttributeOptions(s, card.id, 'name'), label).toEqual(first);
         expect(first.current, label).toBe(bare(card.name));
-        expect(namePoolOf(s, card), `${label}: the born name is of the pool`).toContain(bare(card.name));
+        expect(isPoolName(s, card, bare(card.name)), `${label}: the born name is of the pool`).toBe(true);
         const carried = new Set(s.npcs.map((/** @type {any} */ p) => bare(p.name)));
-        expect(first.options.filter((/** @type {string} */ o) => carried.has(o)), `${label}: a carried name offered`).toEqual([]);
+        // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the twenty-fifth chair, 23:04 UTC): the options are drawn one at a time, never listed; twelve presses
+        /** @type {Set<string>} */ const options = new Set();
+        for (let press = 0; press < 12; press += 1) options.add(String(drawNameOption(s, card.id, press, options)));
+        expect(options.size, `${label}: no name shown twice`).toBe(12);
+        expect([...options].filter((o) => !isNameOption(s, card.id, o)), `${label}: each is an option`).toEqual([]);
+        expect([...carried].filter((/** @type {string} */ o) => isNameOption(s, card.id, o)), `${label}: a carried name offered`).toEqual([]);
         const old = wholeNameTest(bare(card.name));
-        for (const change of [{ value: first.options[first.options.length - 1] }, { ask: 2 }, { value: `Quill${k} Ashgrove` }]) {
+        for (const change of [{ value: [...options][options.size - 1] }, { ask: 2 }, { value: `Quill${k} Ashgrove` }]) {
           const out = applyTownChange(save, { kind: 'set-person-attribute', id: card.id, attribute: 'name', ...change });
           expect(out.ok, `${label}: ${out.code}`).toBe(true);
           const a = out.town.settlement;
           const after = a.npcs.find((/** @type {any} */ p) => p.id === card.id);
           if ('value' in change) expect(after.name, label).toBe(change.value);
-          else expect(first.options, label).toContain(after.name);
+          else expect(isNameOption(s, card.id, after.name), label).toBe(true);
           expect(after.id, label).toBe(card.id);
           expect(out.delta[0], label).toEqual({ op: 'change', thing: { kind: 'person', id: card.id }, field: 'name', cause: 'attribute_set' });
           // ONE WRITER: the town after is the site's own rename's on the same town
