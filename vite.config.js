@@ -384,6 +384,10 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/townEdit/weightIncomeLines.js', // only, rode EAGER engine-core by the derivation and made the whole engine eager (first paint 1,325,518 -> 4,887,850 B raw);
   '/src/domain/townEdit/weightSizes.js', // excised AND PINNED to its own `town-weight` chunk below.
   '/src/domain/townEdit/weightWorking.js',
+  // BOOT 1 (e2, 2026-12-21): the state leaf of POWER LAW 1 reads the rule of weight; a generator imports it, so the
+  // derivation seeded it EAGER and walked through it into weightWorking.js and data/economicData.js (filed eager `data`).
+  // No first-paint module reaches it. Excised AND PINNED to `town-weight` (manualChunks below), with the rule it reads.
+  '/src/domain/institutions/houseState.js',
 ];
 // FIRSTPAINT-2 (LANDING-6, 2026-11-05; the chair's ruling on vendorPdfLazy x4, "a cure, not a rise"). The rung-1
 // window's lanes (CRISIS, the coherence findings of TRUTH / SELF-VOUCH / F1 / F3 / F9 / F10, PLACE-NOT-TIER's sea

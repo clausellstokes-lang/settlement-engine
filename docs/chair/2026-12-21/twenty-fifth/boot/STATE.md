@@ -85,6 +85,11 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) IN HAND (the chair's order of
   - engine chunk 961,986 -> 961,991 (909,928; RED). CSS 22,963 (19,800; RED).
   - turned green: engineChunkLazy (33/33), cultureProfilesLazy (5/5), vendorPdfLazy's two prose-leaf rows. smoke:boot PASS.
 
+- e2 (vite.config.js): domain/institutions/houseState.js EXCISED from the derived eager list (it was pinned only), the house convention; the derivation no longer files data/economicData.js eager.
+  - closure raw 1,363,223 -> 1,346,515; gzip 427,008 -> 422,904; Brotli 357,021 -> 354,285 (all RED). data chunk 273,090 -> 256,382.
+  - turned green: vendorPdfLazy "every chains-half table stays out of the first-paint graph". smoke:boot PASS. engineChunkLazy 33/33.
+  - still red, NOT a budget, red on the base: vendorPdfLazy's goods roster wants a row for src/domain/townEdit/weightWorking.js in src/domain/goods.schema.js (R | l | chains | direct); not built (outside (e)).
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -112,5 +117,5 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) IN HAND (the chair's order of
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
 2. (a) to (d) done. (e) the chair's order of 13:53 UTC, word for word in substance: bring the first-paint closure (raw, gzip, Brotli), the render-blocking CSS and the engine chunk under their pinned budgets by the smallest changes that keep every page's behaviour (lazy imports where the entry pulls what first paint does not need; the chunk lists of vite.config); NO budget moves; one change a commit; after each, smoke:boot PASS and figures old beside new here; a budget that cannot be met without changing a page: stop that one, write why and the smallest answer, go on; then one line with the tip.
-3. Done in (e): e1. Next: the closure's remaining excess (measure what entry, engine-core, data carry that first paint does not need), then the CSS, then the engine chunk.
+3. Done in (e): e1, e2. Next: the closure's remaining excess (measure what entry, engine-core, data carry that first paint does not need), then the CSS, then the engine chunk.
 4. Measure with the scratch closure walk (scripts/boot-smoke.mjs exports) and VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js, firstPaintNonJs.test.js.
