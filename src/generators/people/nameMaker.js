@@ -688,7 +688,7 @@ function steppeName(row, input, standing, tier, rows) {
   let form = entries[entries.length - 1][0];
   for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
   const town = String(input.townName || '').toLowerCase();
-  const places = formedCompounds(p, 'origin').filter((w) => w.toLowerCase() !== town);
+  const places = form === 'town' ? formedCompounds(p, 'origin').filter((w) => w.toLowerCase() !== town) : []; // formed for the one form that reads them
   const clans = p.clans.filter((/** @type {string} */ c) => !held.has(c));
   const house = form === 'house' ? (standing === 'noble' && input.seat) || seatsFor(input.culture, [String(input.id)], rows, held, input.birth).get(String(input.id)) : null;
   /** @type {string | null} */ let first = null;
