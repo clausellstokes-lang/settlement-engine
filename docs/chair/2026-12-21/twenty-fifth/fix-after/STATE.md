@@ -1,6 +1,6 @@
 # FIX 3 (after FIX 2, FIX 1): STATE of lane/fix-after-2026-12-21
 
-## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 18:31 UTC)
+## FIX 3 (seated by the twenty-fifth chair, SEAT-FIX-3.txt; base 680f24503d, the chair's word of 17:06 UTC; updated 21:36 UTC)
 Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 7 built with it, the seat page ruling.
 
 ### RESUME PLAN (FIX 3)
@@ -10,7 +10,9 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 3. (e1) ON LANE pop-ups, left. (e2) TRACED, neither re-aim nor cure: a proposal sent (below).
 4. (e3) bisect on git-archive exports in scratch (export the sha, symlink node_modules, run the file with -t "A3|A4|A7",
    about 1 min a red probe, 9 min a green one; `git bisect start --no-checkout` in a shared clone): A8 DONE (2 re-aims);
-   A3 and A7 in a989e4d4cb..1909b5325d, A4 in 1909b5325d..72b016e335.
+   A3, A4, A7: the first pins re-aimed (3 commits); run by name, the three arms are STILL RED on figures they masked:
+   A3 groups judged 139 -> 143 (line 411), A4 config escalations E7 23 -> 21 (476), A7 crisis cast [42, 0, 0] -> [43, 0, 0]
+   (648). NEXT: every red figure of the three at once by a soft-assert scratch copy (not kept), then the same value bisects.
 6. (f) MEASURED (table below), one line sent.
 5. NOT MINE: vendorPdfLazy, playerFilesAtRest (f), the stored reference towns, tests/security (but 7).
 7. ADDED BY THE CHAIR (message of about 19:20 UTC), AFTER the bisects: THE REGISTER GUARD,
@@ -30,6 +32,8 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
 - e8565da0fd (b)(4) RE-AIM: the desk anchor sub14 > 0 -> === 0.
 - a8a53d5ae4 (e3) RE-AIM: editCorpusRatchet A8 witnessed legitimacy 26 -> 24 (8a002f4e11 STAPLE BUILD 2 U4, a shortfall
   lowers food security 5 points a kind; b20888c25e Join 27, the ruler's place cuts legitimacy).
+- 3ae2c0072b (e3) RE-AIM: A3 327 -> 330; 8c25b3b6db (e3) RE-AIM: A4 E8 9 -> 10; dc3ec8e148 (e3) RE-AIM: A7 [695, 275, 2179]
+  -> [692, 468, 2848]; every move named in each note (the joined line's first parents, value bisects).
 - d51e178f8e (e3) RE-AIM: A8 factionRename.js src importers 5 -> 8 (unmasked by the line above): the town editor's three
   doors, townEdit/personAttribute.js 12cd8b0fd8, townEdit/powerRename.js 9899eb4f0a, townEdit/backsFeed.js 58226d5cde; none
   reads a NON_CASCADED surface. A8 green alone (run -t A8 on this lane).
@@ -81,7 +85,13 @@ Order: SEAT-FIX-3 point 3, (b) then (e1), (e2), (e3); FIX 2's RESUME PLAN point 
   (fifth join 15: staple build) -> [692, 344, 2782] at afa7f4c78a (FIFTH JOIN 19: town-weight) -> [692, 468, 2848] at
   b20888c25e (Join 27: the powers and the economy). Each a join of an ordered lane; the trunk's join (430b203cbf) is many
   lanes at once and names no one rule: its own bisect is not queued.
-  Still to trace (queued in scratch): A7's side moves (to
+  EARLY WINDOW, first-parent 13e1cf0342 (the first join holding a989e4d4cb) .. 72b016e335: A3 327 -> 328 at 31a0534450
+  (goals-3 point 84, carrying 3e1eb04c40). A7 -> [695, 278, 2179] 31a0534450; [695, 278, 2177] e7096fe969 (prose-3 point
+  89); [695, 278, 2183] 822d514b6a (place-3 point 91); [695, 284, 2795] c3cf5f65da (point 117, the close's first hand-in);
+  [695, 282, 2797] 072e6da09c (point 118); [697, 282, 2791] 7d8b79401b (point 119). A4 {32, 10} -> {29, 9} c3cf5f65da (the
+  pin re-keyed there by 1909b5325d) -> {29, 10} 7d8b79401b (carrying 19a5855f35). Composite joins (the trunk 430b203cbf,
+  the close's hand-ins c3cf5f65da and 072e6da09c) are named by the join, not by one unit inside: FOR STRIKING.
+  (The earlier side-window bisects over the lane graph read values that bounce between lanes; stopped, superseded.) (to
   [697, 282, 2791] at 72b016e335, [692, 468, 2848] at join 27). Re-aim each pin only when every move is named.
 - (e3) A4 E8 9 -> 10 at 19a5855f35 (B1(i)c, G52 and G60: the Furrier's district stands where furs reach the place; parent
   9d22f040e4 reads 9), by value bisect in 1909b5325d..72b016e335; 72b016e335 and join 27 read {29, 10}. Re-aim next, after
@@ -264,6 +274,8 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   dossierFrameSwitch.
 
 ## RE-AIMS (file: old; new; cause)
+- FIX 3 editCorpusRatchet A3 idle count: 327; 330. A4 declared-only: {29, 9}; {29, 10}. A7 reach a reading: [695, 275,
+  2179]; [692, 468, 2848]. Causes: the joins named above and in each note.
 - FIX 3 editCorpusRatchet A8 witnessed sets: [26, 32]; [24, 32]; STAPLE BUILD 2 U4 then Join 27 (bisected, above).
 - FIX 3 editCorpusRatchet A8 importers of factionRename.js: 5; 8; the town editor's three doors (above).
 - FIX 3 dossierPhoneFloorAllViews one-at-a-time: > 0; === 0; the Power tab switched to the register (76976ceea8).
@@ -368,6 +380,8 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   stale title (not found by name).
 
 ## FOR STRIKING
+- FIX 3 (e3): three moves of A7 (and A4's re-key) sit at composite joins (fifth join 1, the trunk; points 117 and 118, the
+  close's hand-ins); re-aimed naming the join, the unit inside not bisected.
 - FIX 3 (b): the walk's one-at-a-time check re-aimed > 0 -> === 0 (not named in SEAT-FIX-3; the same line's new value,
   traced to 76976ceea8). FIX 3 (b)(3): the caption's phone size is --lk-t4, the sheet's own reading size (old --lk-t5).
 - FIX 2 (b): routeSheetFloors' reader functions moved, unchanged, to tests/helpers/sheetReader.js (old: inside the test,
