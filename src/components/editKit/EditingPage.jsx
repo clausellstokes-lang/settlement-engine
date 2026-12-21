@@ -39,7 +39,7 @@ export const PAGE_WORDS = Object.freeze({
   leaveTitle: 'Leave this edit?',
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
-  discard: 'Discard and go back',
+  discard: 'Discard edit',
   refused: 'Could not save this. Try again.',
 });
 const FACE_NAMES = Object.freeze({ lora: 'Lora', nunito: 'Nunito' });

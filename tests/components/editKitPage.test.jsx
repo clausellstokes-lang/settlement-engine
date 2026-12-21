@@ -137,7 +137,7 @@ describe('Cancel, Back and the leave question', () => {
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     expect(saveEdits).not.toHaveBeenCalled();
   });
-  it('a field changed: Cancel asks once in the drawing\'s words; "Keep editing" stays, "Discard and go back" returns', async () => {
+  it('a field changed: Cancel asks once in the drawing\'s words; "Keep editing" stays, "Discard edit" returns (RE-AIMED, WORDS 2, group C)', async () => {
     const { saveEdits, container } = await openFlood();
     type(field('Name'), 'Changed');
     await act(async () => { fireEvent.click(pressOf('Cancel')); });
@@ -146,7 +146,7 @@ describe('Cancel, Back and the leave question', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Keep editing' })); });
     expect(field('Name').textContent).toBe('Changed');
     await act(async () => { fireEvent.click(pressOf('Cancel')); });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard and go back' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard edit' })); });
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     expect(saveEdits).not.toHaveBeenCalled();
   });
@@ -159,7 +159,7 @@ describe('Cancel, Back and the leave question', () => {
     expect(screen.getByText('Leave this edit?')).toBeTruthy();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Keep editing' })); });
     await act(async () => { fireEvent.click(pressOf('Cancel')); });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard and go back' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Discard edit' })); });
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     await act(async () => { navigate('account'); });
     expect(window.location.pathname).not.toBe(before);

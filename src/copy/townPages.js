@@ -39,7 +39,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   leaveTitle: 'Leave this edit?',
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
-  discard: 'Discard and go back',
+  discard: 'Discard edit',
   customContent: 'This settlement holds custom content, so nothing can be added here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
   addPerson: 'Add an NPC',
