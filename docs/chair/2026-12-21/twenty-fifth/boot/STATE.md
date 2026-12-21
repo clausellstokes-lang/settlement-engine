@@ -1,6 +1,6 @@
 # BOOT lane STATE (lane/boot-2026-12-21)
 
-Seat: BOOT 1. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
+Seat: BOOT 2 (after BOOT 1; BOOT 2's base 7fc5855d by the chair's word). Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
 Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOUT A CHANGE OF BEHAVIOUR: three stops, each with its smallest answer.
 
 ## ORDER (the seating message, point 3)
@@ -104,6 +104,14 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 
 - roster (the chair's item of 14:56 UTC, from FIX 1): AT THIS TIP data/economicData.js reaches first paint by NO road (vendorPdfLazy "every chains-half table stays out of the first-paint graph" green since e2; houseState.js excised and pinned to town-weight). weightWorking.js DID need its row: added to the roster in src/domain/goods.schema.js, "R | l | chains | direct | src/domain/townEdit/weightWorking.js" (a row added, none taken out). vendorPdfLazy's goods-roster case now green whole (missing, stale and wrong all empty), so the limit noted at s1i is closed. vendorPdfLazy: 4 red (engine size; raw, gzip, Brotli). tests/joins/goods.test.js and undercityStrataExistence.test.js green.
 
+## BOOT 2 (seated 2026-12-21; order: (a) roster row, (b) STOP 2, (c) STOP 1 (ii), (d) STOP 3)
+- (a) DONE by BOOT 1's 7fc5855d (the chair's word). Checked by name on 7fc5855d: build 0; smoke:boot PASS (634/634); vendorPdfLazy 4 red (engine size; raw, gzip, Brotli), the roster case green; firstPaintNonJs 1 red (render-blocking CSS 22,963).
+- (b) STOP 2, piece 1, b4e8b3dd: organic.css's motion rules no eager module names (laydown, unfold, ruledraw, inkdarken, slipin, pageturn, impress, inkpulse, draftsettle, tallystrike, the arrival) move whole and in their order to src/styles/organicMotion.css; press, warm-dim and the reduced-motion block stay (eager users: Button.jsx, IconButton.jsx, theme.js). Imported first by each module that names a moved class: HomeHero, gallery/GalleryCard, GenerateWizard, map/AdvanceReport, primitives/Toast, map/WorldPulsePanel, organic/HouseColophon, map/PlacementsLayer.
+  - render-blocking CSS 22,963 -> 19,968 (budget 19,800; RED, 168 over). smoke:boot PASS (634/634).
+  - METHOD: a scratch build dumping each chunk's modules; eager = modules in the entry's static chunk closure (8 chunks); each rule of the five global sheets classed by a whole-token search of every class it names over src (js, jsx, ts, html): eager user, lazy users only, or none. NO rule of the five sheets is used by nothing in src (so none goes).
+  - TIES CHECKED: a moved rule now loads after the global sheets; the only same-property rules on elements carrying a moved class are a11y.css's link-reach transition (higher specificity, wins as before) and dossierRail.css's .lk-dr animation (not a child the arrival selector reaches).
+  - tests run by name, 91 files naming organic.css or a changed component: 12 files red, 39 cases, the SAME 39 red with the base sources (no new red). organicSamples' drift case red on the base and the same after.
+
 ## RED ON THE BASE (before any change), the tests run
 - smoke:boot (above). tests/build/bootSmoke.test.js: 1 failed.
 - tests/build/vendorPdfLazy.test.js: 10 failed (engine absent from closure; FIX-B2 chunks absent; engine size; raw, gzip, Brotli budgets; chains-half tables; goods roster; two prose-leaf rows). After: 8 failed, each also red on the base (engine-absent and FIX-B2-absent turn green).
@@ -126,14 +134,13 @@ Written 13:52 UTC 2026-12-21. (a) to (d) DONE; (e) DONE AS FAR AS IT GOES WITHOU
 ## SIGNED BY THE SEAT
 - none.
 ## TESTS RE-AIMED
-- none.
+- BOOT 2, each a commit of its own (cause: STOP 2 moved the rules they read; the same checks, none loosened): tests/design/organicMotion.test.js 917660a4 (old: reads organic.css; new: organicMotion.css then organic.css); tests/design/deepCraftArrival.test.js 67d9acce (the same); tests/design/organicSamples.test.js 3e848ba9 (old: organic.css; new: the two sheets set back in their places, byte for byte the old sheet).
 
 ## RESUME PLAN
 1. git fetch origin lane/boot-2026-12-21; check it out; npm ci; npm run build; npm run smoke:boot (expect PASS).
-2. (a) to (d) done; (e) e1, e2, e3 done; STOP 1, 2, 3 above.
-3. THE CHAIR'S RULINGS OF 14:44 UTC (in substance): no budget moves, ever; one change a commit; smoke:boot PASS and figures old beside new after each. ORDER: STOP 1 (i), STOP 2, STOP 1 (ii), STOP 3; one line to the chair at each stop or at the end, with the tip.
-4. STOP 1 (i): DONE (s1i above).
-5. STOP 2 (CSS): rules ONLY a lazily loaded page draws move out of the global sheets into a sheet that page's own module imports; rules nothing in src uses go (each proved by a search, in STATE); rules any eagerly drawn page uses stay. Measure; if still over: stop, the figure and the remaining rules by sheet.
-6. STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time (like settlementGenerateAction.js), and its chunk is also fetched at idle time once the first page has painted. A synchronously used action stays eager: list those with their bytes. Measure; if still over: stop, the figure and the eager list.
-7. STOP 3 (engine): measure engine modules with consumers OUTSIDE the engine (the FIX-B2 method); pin each such leaf out; if 909,928 is not reached: stop, write the gap.
-8. Measure with the scratch closure walk (boot-smoke.mjs exports) and VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js, firstPaintNonJs.test.js; before a commit, the 11 files red at c97bd625 stay the same and no other build file goes red.
+2. Order (seat BOOT 2): (a) done; (b) STOP 2 piece 1 done (19,968 of 19,800).
+3. (b) NEXT: a11y.css's rules only lazy modules name (lines of LINK REACH 1: .lk-verb[aria-pressed], .lk-db__choice .lk-verb[aria-pressed], .lk-sl-list a[aria-current]; CURES LOOK B 1 (18) blotgold) to a sheet imported by each module naming them; measure; if still over: stop, the figure and the remaining rules by sheet.
+4. (c) STOP 1 (ii): ONLY an event lane whose action every caller already awaits loads at action time, its chunk also fetched at idle once the first page has painted; a synchronously used action stays eager, listed with bytes. Measure; if over: stop, figure and eager list.
+5. (d) STOP 3: engine modules with consumers OUTSIDE the engine (FIX-B2 method), each such leaf pinned out; if 909,928 not reached: stop, the gap.
+6. Measure: VERIFY_DIST=1 tests/build/firstPaintNonJs.test.js, vendorPdfLazy.test.js; scratch chunk dump (a vite config spreading vite.config.js with a generateBundle plugin, never committed).
+7. Then ONE line to the chair: list done, the tip, the figures against their pins.
