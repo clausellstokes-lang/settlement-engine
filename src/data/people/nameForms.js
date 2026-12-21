@@ -23,6 +23,8 @@
  *     chair's T-12 point 4 (c)): each of its words with each name after it ("of the Jalayir"), read as kin is (a father's reading:
  *     never a later mention's word, the given name's possessive, N-20 point 6 (c) and (d)). A name whose part after "of the" is
  *     no declared name reads as before ("Grim of the Fjords").
+ *   - `bynames`: A BYNAME THAT STANDS AFTER THE GIVEN NAME WITH NO PARTICLE, declared whole (NAMES 4; the twenty-fifth chair's
+ *     ruling (ii) of 2026-12-21): "Thord skeggi". Read as a byname: never a family name, never a later mention's word.
  * `shared` holds what every culture reads: the veiled card's epithets (`generators/npcDisplayNames.js`), which today
  * already follow a name.
  */
@@ -31,7 +33,7 @@
 /**
  * @typedef {{ particles?: ReadonlyArray<NameParticle>, marks?: ReadonlyArray<string>, numbers?: boolean, compoundGiven?: ReadonlyArray<string>,
  *   dayNames?: { numbers: ReadonlyArray<string>, signs: ReadonlyArray<string> },
- *   leading?: ReadonlyArray<string>, kunya?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> },
+ *   leading?: ReadonlyArray<string>, kunya?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> }, bynames?: ReadonlyArray<string>,
  *   kin?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> } }} NameDeclarations
  */
 
@@ -48,8 +50,12 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
     particles: Object.freeze([
       Object.freeze({ words: 'of', reads: 'place', plain: true }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
+      // NAMES 4: the Old Norse byname's own particle, a man's and a woman's ("Asmund inn kati", "Groa in sudroena")
+      Object.freeze({ words: 'inn', reads: 'byname' }),
+      Object.freeze({ words: 'in', reads: 'byname' }),
     ]),
-    marks: Object.freeze(['the Young', 'the Old']),
+    marks: Object.freeze(['inn ungi', 'the Young', 'the Old']), // NAMES 4: the mark in Old Norse; the English ones stay read for a stored name
+    bynames: Object.freeze(['skeggi', 'skald']), // NAMES 4: the bynames that stand after the given name with no particle
   }),
   celtic: Object.freeze({
     particles: Object.freeze([

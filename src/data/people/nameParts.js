@@ -14,7 +14,7 @@
  *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
  *      with none, the rest of the name is the second part; a father's particle with a house's after it ("son of Hipponikos of the
  *      Sostratids") reads the house as the second part, the later mention the father's form's (NAME FORMS B 4); a part declared
- *      whole as kin ("of the Jalayir") is read as a father's;
+ *      whole as kin ("of the Jalayir") is read as a father's; a byname declared whole ("skeggi") is read as a byname;
  *   6. THE LATER MENTION'S WORDS (N-19 point 8 (i)): a second part opened by a particle of a father, a place or a byname
  *      gives the given name alone; a house's ("von") gives the house's last word, then the given name; a second part with no
  *      particle gives its last word, then the given name, exactly as today's rule; one name alone gives none (it prints
@@ -51,6 +51,7 @@ function closedSetsOf(table) {
   /** @type {Set<string>} */ const daySigns = new Set();
   /** @type {Set<string>} */ const leads = new Set();
   /** @type {Map<string, string>} */ const kin = new Map();
+  /** @type {Set<string>} */ const bynames = new Set();
   for (const row of Object.values(table)) {
     for (const w of row.dayNames?.numbers || []) dayNumbers.add(w);
     for (const w of row.dayNames?.signs || []) daySigns.add(w);
@@ -59,6 +60,7 @@ function closedSetsOf(table) {
     for (const g of row.compoundGiven || []) compounds.add(g);
     for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))]) leads.add(l);
     for (const w of row.kin?.words || []) for (const n of row.kin?.names || []) kin.set(`${w} ${n}`, w);
+    for (const b of row.bynames || []) bynames.add(b);
   }
   const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
   return {
@@ -69,6 +71,7 @@ function closedSetsOf(table) {
     daySigns,
     leads: [...leads].sort(byLength),
     kin,
+    bynames,
   };
 }
 
@@ -116,6 +119,8 @@ export function readNameParts(name, table) {
   // 5. a part declared whole as kin ("of the Jalayir", NAME FORMS C 4), read as a father's; else a declared particle opens the second part
   const kin = sets.kin.get(rest.join(' '));
   if (kin) return { ...out, particle: kin, reads: 'father', second: rest.slice(kin.split(' ').length).join(' '), later: [out.given] };
+  // 5b. a byname declared whole, standing with no particle ("Thord skeggi", NAMES 4): a byname's reading, the given name alone at a later mention
+  if (sets.bynames.has(rest.join(' '))) return { ...out, reads: 'byname', second: rest.join(' '), later: [out.given] };
   const particle = sets.particles.find((p) => { if (p.after) return false; const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
   if (particle) {
     out.particle = particle.words;

@@ -120,10 +120,10 @@ const GERMANIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} *
 /**
  * THE NORSE-INSPIRED ROW (NAME FORMS BUILD 8): NAME FORMS MEASURE 1's table as N-18 point 5 accepted it and N-25 point 4, N-26
  * point 6 and N-27 point 4 amend it. N1 the father's name with "-son" or "-dottir", kept in marriage; N2 a byname in plain
- * English; N3 the mother's name, one in a hundred (N-25 point 4 (c)); N4 the trade or a home elsewhere; N5 the ruler's byname, no
+ * English (NAMES 4: in Old Norse, English letters; the trade alone stays English); N3 the mother's name, one in a hundred (N-25 point 4 (c)); N4 the trade or a home elsewhere; N5 the ruler's byname, no
  * number. No form implies nobility: the noble's byname one in four of those with a second part (N-25 point 4 (b)). THE ONE NAME
  * ALONE at every standing (N-25 point 4 (a)): the countryfolk by the town's size, as N-18 point 3 (c) words it; every other
- * standing one in five; the ruler keeps the ruler's form. THE MARK "the Young" only where the father's name is his own, a man of
+ * standing one in five; the ruler keeps the ruler's form. THE MARK "inn ungi" (the Young) only where the father's name is his own, a man of
  * the middling or the noble (NAME FORMS MEASURE 1; N-26 point 6 (a): rare). The given names are the row's own (the pools).
  */
 const NORSE_MIDDLING = Object.freeze({ father: 74, byname: 13, mother: 1, tradeOrigin: 12 });
@@ -148,7 +148,7 @@ const NORSE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
   alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
   aloneElse: 1 / 5,
   womanEnding: 0,
-  marks: [{ mark: 'the Young', share: 1, standings: ['middling', 'noble'], sex: 'male', sameFather: true }],
+  marks: [{ mark: 'inn ungi', share: 1, standings: ['middling', 'noble'], sex: 'male', sameFather: true }], // NAMES 4: "the Young" in Old Norse, English letters (ROWS-1 (iii))
   numbers: { words: [], share: 0 },
   pools: NORSE_POOLS,
   guard: { shorterThan: 4, words: ['Bard', 'Finn', 'Pall', 'Aslaug'] },

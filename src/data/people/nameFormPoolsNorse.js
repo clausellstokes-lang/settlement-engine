@@ -12,12 +12,12 @@
  * thorn, "d" for the eth, the nominative "-r" dropped. The naming lists themselves stay the cultures' builder's.
  */
 
-/** THE MEN'S GIVEN NAMES: the people's own, 77 (the list's 100 less 19 marked, Domald of legend, and three second spellings). */
+/** THE MEN'S GIVEN NAMES: the people's own, 77 (the list's 100 less 19 marked, Domald of legend, and three second spellings; NAMES 4: Amleth, a name of one legend in Latin, leaves for Einar, ROWS-1b). */
 export const NORSE_MEN = Object.freeze(['Bjorn', 'Gunnar', 'Harald', 'Ivar', 'Knut', 'Leif', 'Magnus', 'Olaf', 'Ragnar', 'Sigurd',
   'Thorvald', 'Vidar', 'Rorik', 'Hakon', 'Brynjar', 'Birger', 'Dag', 'Egil', 'Finn', 'Gorm', 'Halfdan', 'Ingvar', 'Ketil', 'Ljot',
   'Mord', 'Njal', 'Orm', 'Palnatoke', 'Rognvald', 'Sigvald', 'Snorri', 'Ulf', 'Asmund', 'Bard', 'Eindride', 'Floki', 'Grettir',
   'Heidrek', 'Hrafn', 'Inge', 'Jormund', 'Kolbein', 'Leidolf', 'Nori', 'Randver', 'Sigmund', 'Styrkar', 'Thorir', 'Asgaut',
-  'Bodvar', 'Eirik', 'Folki', 'Gudmund', 'Helgi', 'Lodmund', 'Nidud', 'Pall', 'Ref', 'Thorkel', 'Ubbi', 'Vagn', 'Amleth', 'Birkir',
+  'Bodvar', 'Eirik', 'Folki', 'Gudmund', 'Helgi', 'Lodmund', 'Nidud', 'Pall', 'Ref', 'Thorkel', 'Ubbi', 'Vagn', 'Einar', 'Birkir',
   'Eyjolf', 'Frodi', 'Gisli', 'Hrolf', 'Illugi', 'Jokull', 'Kari', 'Myrkjartan', 'Ogmund', 'Raud', 'Thorstein', 'Ulfhedin', 'Vifil',
   'Yngvi']);
 
@@ -47,16 +47,23 @@ export const NORSE_GENITIVE = Object.freeze({
 });
 
 /**
- * N2, A BYNAME IN PLAIN ENGLISH (NAME FORMS MEASURE 1: "Ulf the Quiet"; authored, each searched for a modern derogatory sense
- * before it was written, N-25 point 9; no famous king's). Every one opens with "the", so the one reader reads it as a byname and no
- * byname reads as a family. "the Bearded" is a man's alone.
+ * N2, A BYNAME IN THE PEOPLE'S OWN LANGUAGE, IN ENGLISH LETTERS (NAMES 4; the owner's order of 18:39 UTC on 2026-12-20; ROWS-1
+ * (iii), as the owner saw it in OWNER-NAMES: "Asmund inn kati"). The weak form of the word after "inn" for a man and "in" for a
+ * woman, in the row's one convention (no accent, "th", "d", "ae", "oe"); the reader reads "inn" and "in" as a byname's particle,
+ * and "skeggi", which stands with none and is a man's alone, as a byname declared whole (`nameForms.js`). In the order of the
+ * English bynames they stand for ("the Tall", "the Little", "the Quiet", and on), so a card keeps its own word.
  */
-export const NORSE_BYNAMES = Object.freeze(['the Tall', 'the Little', 'the Quiet', 'the Strong', 'the Fair', 'the Stately',
-  'the Lucky', 'the Learned', 'the Far-Travelled', 'the Bearded', 'the Wise', 'the Wealthy', 'the Eloquent', 'the Cheerful',
-  'the Hardy', 'the Handsome', 'the Slender', 'the Sly', 'the Steadfast', 'the Mild', 'the Well-liked', 'the Shrewd', 'the Calm',
-  'the Swift', 'the Hasty', 'the Proud', 'the Gentle', 'the Fierce', 'the Keen', 'the Unruly', 'the Merry', 'the Faithful',
-  'the Truthful', 'the Patient', 'the Watchful', 'the Thrifty', 'the Sturdy', 'the Restless', 'the Fearless', 'the Stubborn']);
-export const NORSE_BYNAMES_WOMEN = Object.freeze(NORSE_BYNAMES.filter((b) => b !== 'the Bearded'));
+export const NORSE_BYNAMES = Object.freeze(['inn havi', 'inn litli', 'inn kyrri', 'inn sterki', 'inn fagri', 'inn prudi', 'inn heppni', 'inn frodi',
+  'inn vidforli', 'skeggi', 'inn spaki', 'inn audgi', 'inn malsnjalli', 'inn gladi', 'inn hardgorvi', 'inn vaeni',
+  'inn mjovi', 'inn sloegi', 'inn stadfasti', 'inn blidi', 'inn vinsaeli', 'inn radugi', 'inn roi', 'inn skjoti',
+  'inn bradi', 'inn storlati', 'inn hogvaeri', 'inn oargi', 'inn hvassi', 'inn baldni', 'inn kati', 'inn tryggvi',
+  'inn sannsogli', 'inn tholinmodi', 'inn vakri', 'inn sparsami', 'inn trausti', 'inn oroi', 'inn ottalausi',
+  'inn thrai']);
+export const NORSE_BYNAMES_WOMEN = Object.freeze(['in hava', 'in litla', 'in kyrra', 'in sterka', 'in fagra', 'in pruda', 'in heppna', 'in froda', 'in vidforla',
+  'in spaka', 'in audga', 'in malsnjalla', 'in glada', 'in hardgorva', 'in vaena', 'in mjova', 'in sloega',
+  'in stadfasta', 'in blida', 'in vinsaela', 'in raduga', 'in roa', 'in skjota', 'in brada', 'in storlata',
+  'in hogvaera', 'in oarga', 'in hvassa', 'in baldna', 'in kata', 'in tryggva', 'in sannsogla', 'in tholinmoda',
+  'in vakra', 'in sparsama', 'in trausta', 'in oroa', 'in ottalausa', 'in thraa']);
 
 /** N4, THE TRADE: the face's own trade by its title, in plain English (searched as N2's are). */
 export const NORSE_TRADE_BYNAME_OF = Object.freeze({
@@ -66,11 +73,13 @@ export const NORSE_TRADE_BYNAME_OF = Object.freeze({
   'the head shepherd': 'the Shepherd', 'the woodcarver': 'the Carver',
 });
 
-/** N4, A HOME ELSEWHERE: of a people or a land, never "of the Fjords" (N-25 point 4 (e)). */
-export const NORSE_ORIGINS = Object.freeze(['the Easterner', 'the Westerner', 'the Southerner', 'the Islander']);
+/** N4, A HOME ELSEWHERE: of a people or a land, never "of the Fjords" (N-25 point 4 (e)); the Easterner, the Westerner, the Southerner, the Islander (NAMES 4). */
+export const NORSE_ORIGINS = Object.freeze(['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski']);
+export const NORSE_ORIGINS_WOMEN = Object.freeze(['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']);
 
-/** N5, THE RULER: a byname, never a number (N-26 point 6 (a)); no famous king's. */
-export const NORSE_RULER_BYNAMES = Object.freeze(['the Mighty', 'the Good', 'the Generous', 'the Peaceful', 'the Stern', 'the Just']);
+/** N5, THE RULER: a byname, never a number (N-26 point 6 (a)); no famous king's; the Mighty, the Good, the Generous, the Peaceful, the Stern, the Just (NAMES 4). */
+export const NORSE_RULER_BYNAMES = Object.freeze(['inn riki', 'inn godi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn rettlati']);
+export const NORSE_RULER_BYNAMES_WOMEN = Object.freeze(['in rika', 'in goda', 'in milda', 'in fridsama', 'in stranga', 'in rettlata']);
 
 /** The pools of the Norse-inspired row (`NameFormRow.pools`). */
 export const NORSE_POOLS = Object.freeze({
@@ -82,10 +91,12 @@ export const NORSE_POOLS = Object.freeze({
   bynames: NORSE_BYNAMES,
   bynamesWomen: NORSE_BYNAMES_WOMEN,
   tradeBynameOf: NORSE_TRADE_BYNAME_OF,
-  /** "the Skald", rarely, within N4, borne by a woman as by a man (N-25 point 4 (e) as N-132 point 2 (c) amends it: no "the Poetess") */
-  skald: Object.freeze({ byname: 'the Skald', share: 1 / 20 }),
+  /** "skald", rarely, within N4, borne by a woman as by a man (N-25 point 4 (e) as N-132 point 2 (c) amends it: no "the Poetess"); declared whole to the reader */
+  skald: Object.freeze({ byname: 'skald', share: 1 / 20 }),
   origins: NORSE_ORIGINS,
+  originsWomen: NORSE_ORIGINS_WOMEN,
   rulerBynames: NORSE_RULER_BYNAMES,
+  rulerBynamesWomen: NORSE_RULER_BYNAMES_WOMEN,
   tradeOf: Object.freeze({}),
   officeOf: Object.freeze({}),
   originPrefixes: Object.freeze([]),

@@ -225,7 +225,7 @@ function secondOf(row, kind, input, k) {
       const own = input.veiled ? null : p.tradeBynameOf[String(input.title || '')];
       if (!k && own) return own;
       if (!k && keyed(input.value, input.id, 'skald') < p.skald.share) return p.skald.byname;
-      return pickAt(p.origins, at('home'));
+      return pickAt(input.gender === 'female' && p.originsWomen ? p.originsWomen : p.origins, at('home')); // the woman's form of the same word (NAMES 4)
     }
     case 'dwelling': return pickAt(p.dwellings, at('dwelling'));
     case 'nickname': return pickAt(p.nicknames, at('nickname'));
@@ -295,7 +295,7 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   const kind = columns.kind;
   if (kind === 'alone') return { name: given, form };
   if (kind === 'sovereign') {
-    if (row.pools.rulerBynames) return { name: `${given} ${pickAt(row.pools.rulerBynames, at('ruler'))}`, form };
+    if (row.pools.rulerBynames) return { name: `${given} ${pickAt((female && row.pools.rulerBynamesWomen) || row.pools.rulerBynames, at('ruler'))}`, form }; // the woman's form of the same word (NAMES 4)
     const numbered = !female && at('number') < row.numbers.share;
     const ruler = numbered ? `${given} ${pickAt(row.numbers.words, at('number-word'))}` : given;
     return again(ruler) ? makeName(input, rows, retry + 1) : { name: ruler, form };
@@ -878,7 +878,7 @@ function offerByForms(row, sex, forms, standing, drawn, out) {
       case 'origin': return formedCompounds(p, 'origin').map((place) => (p.originBare ? place : /e$/.test(place) ? `${place}r` : `${place}er`));
       case 'mother': return p.mothers.map((/** @type {string} */ m) => `${genitiveOf(m, 'female', p.genitive)}${p.patronymic[sex]}`);
       case 'byname': return female ? p.bynamesWomen : p.bynames;
-      case 'tradeOrigin': return [...own(p.tradeBynameOf), p.skald.byname, ...p.origins];
+      case 'tradeOrigin': return [...own(p.tradeBynameOf), p.skald.byname, ...(female && p.originsWomen ? p.originsWomen : p.origins)];
       case 'dwelling': return p.dwellings || [];
       case 'nickname': return p.nicknames || [];
       case 'office': return own(p.officeOf);
@@ -895,7 +895,7 @@ function offerByForms(row, sex, forms, standing, drawn, out) {
       if (brittonic ? brittonic.noForms.includes(form) || !(forms.has(form) || form === 'father' || form === 'nickname') : !forms.has(form)) continue;
       const kind = columns.kind;
       if (kind === 'alone') { bare.push(''); continue; }
-      if (kind === 'sovereign') { bare.push(...(p.rulerBynames || ['', ...(female ? [] : row.numbers?.words || [])])); continue; }
+      if (kind === 'sovereign') { bare.push(...((female && p.rulerBynamesWomen) || p.rulerBynames || ['', ...(female ? [] : row.numbers?.words || [])])); continue; }
       const womans = (/** @type {string} */ second) => (!female || !columns.woman ? [second] : [second, columns.woman === 'daughter' ? withDaughtersForm(second)
         : columns.woman === 'table' ? withTableWoman(second, p) : withWomansEnding(second)]);
       const lead = brittonic && kind === 'father' ? (female ? brittonic.womanParticle : brittonic.particle) : (female ? columns.womanParticle ?? columns.particle : columns.particle);

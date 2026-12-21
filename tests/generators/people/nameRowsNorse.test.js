@@ -69,9 +69,11 @@ describe("the Norse-inspired row's own rules", () => {
     for (const r of nobles) { expect(['alone', 'father', 'byname']).toContain(r.form); expect(r.name).not.toMatch(/Hohenburg|\bvon\b/); }
   });
   it('the ruler bears a ruler\'s byname, never a number, king and queen alike', () => {
-    for (const r of many(600, (i) => ({ houseKey: 'Royal seat', title: 'the monarch', gender: i % 2 ? 'female' : 'male' }))) {
+    for (const [i, r] of many(600, (j) => ({ houseKey: 'Royal seat', title: 'the monarch', gender: j % 2 ? 'female' : 'male' })).entries()) {
       expect(r.form).toBe('sovereign');
-      expect(ROW.pools.rulerBynames).toContain(`the ${readNameParts(r.name).second}`);
+      // RE-AIMED (NAMES 4, the owner's order of 18:39 UTC on 2026-12-20): the byname in Old Norse, "inn" for a king and "in" for a queen (was `the ${second}` of one list)
+      const p = readNameParts(r.name);
+      expect(/** @type {any} */ (ROW.pools)[i % 2 ? 'rulerBynamesWomen' : 'rulerBynames']).toContain(`${p.particle} ${p.second}`);
       expect(r.name).not.toMatch(/\b[IVX]+$/);
     }
   });
@@ -81,21 +83,22 @@ describe("the Norse-inspired row's own rules", () => {
       if (r.form !== 'tradeOrigin') continue;
       const second = String(readNameParts(r.name).second);
       if (second === 'Smith') trades += 1;
-      if (second === 'Skald') skalds += 1;
+      if (second === 'skald') skalds += 1; // RE-AIMED (NAMES 4): was 'Skald', after "the"
     }
     expect(trades).toBeGreaterThan(300); expect(skalds).toBe(0);
     const potter = many(8000, (i) => ({ title: 'the abbot', gender: i % 2 ? 'female' : 'male' })).filter((r) => r.form === 'tradeOrigin');
-    const skaldShare = potter.filter((r) => /the Skald$/.test(r.name)).length / potter.length;
+    const skaldShare = potter.filter((r) => / skald$/.test(r.name)).length / potter.length; // RE-AIMED (NAMES 4): was /the Skald$/
     // the row's own share, 1/20 of the trade-or-home draws; a woman bears it as a man does (N-132 point 2 (c)), so the mixed sample
     // sits at the row's figure (was more than 0.01 and less than 0.05, when the women bore none)
     expect(skaldShare).toBeGreaterThan(0.035); expect(skaldShare).toBeLessThan(0.065);
-    for (const r of potter) expect(r.name).toMatch(/ the (Skald|Easterner|Westerner|Southerner|Islander)$/);
+    // RE-AIMED (NAMES 4): was / the (Skald|Easterner|Westerner|Southerner|Islander)$/
+    for (const r of potter) expect(r.name).toMatch(/ (skald|inn (austroeni|vestroeni|sudroeni|eyverski)|in (austroena|vestroena|sudroena|eyverska))$/);
     for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) expect(r.name).not.toMatch(/the Smith/);
   });
   it('a woman bears "the Skald" as a man does, and as rarely (N-132 point 2 (c), amending N-25 point 4 (e)); no "the Poetess"', () => {
     for (const gender of ['female', 'male']) {
       const sample = many(8000, () => ({ title: 'the abbot', gender })).filter((r) => r.form === 'tradeOrigin');
-      const share = sample.filter((r) => /the Skald$/.test(r.name)).length / sample.length;
+      const share = sample.filter((r) => / skald$/.test(r.name)).length / sample.length; // RE-AIMED (NAMES 4): was /the Skald$/; "skald" for a woman as for a man
       expect(share, gender).toBeGreaterThan(0.035); expect(share, gender).toBeLessThan(0.065);
       for (const r of sample) expect(r.name).not.toMatch(/Poetess/);
     }
@@ -103,10 +106,10 @@ describe("the Norse-inspired row's own rules", () => {
   it('the mark "the Young" only on a man of the middling or the noble whose father\'s name is his own', () => {
     let marked = 0;
     for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
-      if (!/ the Young$/.test(r.name)) continue;
+      if (!/ inn ungi$/.test(r.name)) continue; // RE-AIMED (NAMES 4): the mark "the Young" in Old Norse
       marked += 1;
       const p = readNameParts(r.name);
-      expect(p.mark).toBe('the Young');
+      expect(p.mark).toBe('inn ungi');
       expect(p.second).toBe(`${maker.genitiveOf(p.given, 'male', ROW.pools.genitive)}son`);
     }
     expect(marked).toBeGreaterThan(0);
@@ -117,7 +120,7 @@ describe("the Norse-inspired row's own rules", () => {
       expect(r.name.startsWith(`${p.given}`)).toBe(true);
       expect([...ROW.pools.givens.male, ...ROW.pools.givens.female]).toContain(p.given);
       if (['byname', 'tradeOrigin', 'sovereign', 'alone'].includes(String(r.form))) expect(familyNameOf(r.name), r.name).toBe('');
-      if (r.form === 'father' || r.form === 'mother') expect(familyNameOf(r.name.replace(/ the Young$/, '')), r.name).toBe(p.second);
+      if (r.form === 'father' || r.form === 'mother') expect(familyNameOf(r.name.replace(/ inn ungi$/, '')), r.name).toBe(p.second);
     }
   });
 });

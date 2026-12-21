@@ -11,6 +11,7 @@ import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 import { GERMANIC_NICKNAMES } from '../../../src/data/people/nameFormPoolsGermanic.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import * as maker from '../../../src/generators/people/nameMaker.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 
 describe('the Germanic-inspired block (ROWS-1b; ROWS-1 (iii))', () => {
   const lists = /** @type {any} */ (NAMING_DATA).germanic;
@@ -126,4 +127,97 @@ describe('the Slavic-inspired blocks (ROWS-1b; ROWS-1 (iii))', () => {
     expect([parts.given, parts.second, parts.mark]).toEqual(['Yaropolk', 'Petrov', 'Molodoy']);
     expect(readNameParts('Ivan Petrov the Younger').mark, 'a stored name still reads').toBe('the Younger');
   });
+});
+
+describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).norse;
+  const pools = /** @type {any} */ (NAME_FORM_ROWS.norse.pools);
+  const PLAIN = /^[A-Za-z' -]+$/;
+  const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'norse', gender: 'male', given: 'Ragnar', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+  const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `n${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+
+  it("another people's names and the meanings used as names leave; each replacement is the people's own", () => {
+    const replaced = /** @type {Array<[string, string, string]>} */ ([
+      ['maleNames', 'Conan', 'Thord'], ['maleNames', 'Cormac', 'Kormak'], ['maleNames', 'Oswald', 'Thorgeir'], ['maleNames', 'Wiglaf', 'Grim'],
+      ['maleNames', 'Amleth', 'Einar'], ['maleNames', 'Ulfric', 'Eyvind'], ['maleNames', 'Idunn', 'Thorbjorn'], ['maleNames', 'Drengr', 'Hallkel'],
+      ['maleNames', 'Jorvik', 'Bork'], ['femaleNames', 'Walpurga', 'Groa'], ['femaleNames', 'Nerthus', 'Thurid'], ['femaleNames', 'Víðr', 'Hallveig'],
+      ['femaleNames', 'Mörnir', 'Asgerd'], ['surnames', 'Andersson', 'Thordarson'], ['surnames', 'Svensson', 'Asmundarson'],
+    ]);
+    for (const [list, gone, now] of replaced) {
+      expect(lists[list], `${list}: ${gone} leaves`).not.toContain(gone);
+      expect(lists[list].filter((/** @type {string} */ n) => n === now), `${list}: ${now} once`).toHaveLength(1);
+    }
+    expect(lists.maleNames, 'Jarl, a title, leaves').not.toContain('Jarl');
+    for (const gone of ['Nott', 'Lofthæna', 'Lofthaena']) expect(lists.femaleNames, `${gone} leaves`).not.toContain(gone);
+    expect(pools.givens.male, 'the row draws no Amleth').not.toContain('Amleth');
+    expect(pools.givens.male.filter((/** @type {string} */ n) => n === 'Einar')).toHaveLength(1);
+  });
+  it('the town-name halves of other tongues leave for Old Norse', () => {
+    for (const [gone, now] of [['Raven', 'Hrafn'], ['Eis', 'Is'], ['Frost', 'Svart'], ['Storm', 'Breid'], ['Tyr', 'Lang']]) {
+      expect(lists.settlementPrefixes, gone).not.toContain(gone);
+      expect(lists.settlementPrefixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    }
+    expect(lists.settlementSuffixes).not.toContain('thorpe');
+    expect(lists.settlementSuffixes).toContain('thorp');
+  });
+  it('every entry of the lists and the pools is written in plain English letters', () => {
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames,
+      ...pools.givens.male, ...pools.givens.female, ...pools.bynames, ...pools.bynamesWomen, ...pools.origins, ...(pools.originsWomen || []),
+      ...pools.rulerBynames, ...(pools.rulerBynamesWomen || []), pools.skald.byname, ...Object.values(pools.tradeBynameOf), ...NAME_FORM_ROWS.norse.marks.map((m) => m.mark)];
+    expect(entries.filter((e) => !PLAIN.test(e))).toEqual([]);
+  });
+  it('a byname is Old Norse: "inn" and the weak form for a man, "in" for a woman; the trade alone stays English; each reads back as a byname, never a family', () => {
+    expect(pools.bynames).toHaveLength(40); expect(pools.bynamesWomen).toHaveLength(39);
+    expect(pools.bynames.slice(0, 3)).toEqual(['inn havi', 'inn litli', 'inn kyrri']);
+    expect(pools.bynamesWomen.slice(0, 3)).toEqual(['in hava', 'in litla', 'in kyrra']);
+    expect(pools.bynames).toContain('skeggi'); expect(pools.bynamesWomen.join(' ')).not.toMatch(/skegg/);
+    expect([pools.origins, pools.originsWomen]).toEqual([['inn austroeni', 'inn vestroeni', 'inn sudroeni', 'inn eyverski'], ['in austroena', 'in vestroena', 'in sudroena', 'in eyverska']]);
+    expect([pools.rulerBynames, pools.rulerBynamesWomen]).toEqual([['inn riki', 'inn godi', 'inn mildi', 'inn fridsami', 'inn strangi', 'inn rettlati'], ['in rika', 'in goda', 'in milda', 'in fridsama', 'in stranga', 'in rettlata']]);
+    const trades = new Set(Object.values(pools.tradeBynameOf));
+    const seen = new Set();
+    for (const r of many(12000, (i) => ({ gender: i % 2 ? 'female' : 'male', title: ['the smith', 'the abbot', 'the guild master'][i % 3], houseKey: i % 40 ? null : 'Royal seat' }))) {
+      if (!['byname', 'tradeOrigin', 'sovereign'].includes(String(r.form))) continue;
+      const p = readNameParts(r.name);
+      expect(p.reads, r.name).toBe('byname');
+      expect(p.later, r.name).toEqual([p.given]);
+      const tail = r.name.slice(p.given.length + 1);
+      if (trades.has(tail)) continue; // a person's trade stays in English, by the rule
+      expect(tail, r.name).toMatch(/^(inn [a-z]+|in [a-z]+|skeggi|skald)$/);
+      seen.add(tail.split(' ')[0]);
+    }
+    expect([...seen].sort()).toEqual(['in', 'inn', 'skald', 'skeggi']);
+    for (const [i, r] of many(4000, (j) => ({ gender: j % 2 ? 'female' : 'male', title: 'the abbot' })).entries()) {
+      if (/ in [a-z]+$/.test(r.name)) expect(i % 2, `${r.name}: "in" on a woman alone`).toBe(1);
+      if (/ (inn [a-z]+|skeggi)$/.test(r.name)) expect(i % 2, `${r.name}: "inn" on a man alone`).toBe(0);
+    }
+    expect(readNameParts('Asmund inn kati')).toMatchObject({ given: 'Asmund', particle: 'inn', reads: 'byname', second: 'kati', later: ['Asmund'] });
+    expect(readNameParts('Groa in sudroena')).toMatchObject({ given: 'Groa', particle: 'in', reads: 'byname', second: 'sudroena', later: ['Groa'] });
+    expect(readNameParts('Thord skeggi')).toMatchObject({ given: 'Thord', reads: 'byname', second: 'skeggi', later: ['Thord'] });
+    expect(readNameParts('Asmund the Merry').reads, 'a stored English byname still reads').toBe('byname');
+  });
+  it('the mark of a generation is "inn ungi", on a man whose father\'s name is his own; read back by the one reader', () => {
+    expect(NAME_FORM_ROWS.norse.marks.map((m) => `${m.sex}:${m.mark}`)).toEqual(['male:inn ungi']);
+    let marked = 0;
+    for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
+      expect(r.name, 'no English mark').not.toMatch(/ the (Young|Old)$/);
+      if (/ inn ungi$/.test(r.name)) marked += 1;
+    }
+    expect(marked).toBeGreaterThan(0);
+    const parts = readNameParts('Njal Njalsson inn ungi');
+    expect([parts.given, parts.second, parts.mark]).toEqual(['Njal', 'Njalsson', 'inn ungi']);
+    expect(readNameParts('Njal Njalsson the Young').mark, 'a stored English mark still reads').toBe('the Young');
+  });
+  it('no born name and no town\'s name of twenty-four Norse-inspired towns holds a thorn, an eth, an accent or an English byname', () => {
+    const english = /\bthe (Tall|Little|Quiet|Strong|Fair|Stately|Lucky|Learned|Far-Travelled|Bearded|Wise|Wealthy|Eloquent|Cheerful|Hardy|Handsome|Slender|Sly|Steadfast|Mild|Well-liked|Shrewd|Calm|Swift|Hasty|Proud|Gentle|Fierce|Keen|Unruly|Merry|Faithful|Truthful|Patient|Watchful|Thrifty|Sturdy|Restless|Fearless|Stubborn|Easterner|Westerner|Southerner|Islander|Mighty|Good|Generous|Peaceful|Stern|Just|Young|Skald)\b/;
+    /** @type {string[]} */ const marked = []; let people = 0;
+    for (let n = 0; n < 24; n += 1) {
+      const town = generateSettlementPipeline({ settType: ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'][n % 6], culture: 'norse' }, null, { seed: `names4-norse-${n}`, customContent: {} });
+      for (const name of [town.name, ...(town.npcs || []).map((/** @type {any} */ p) => p.name)]) {
+        people += 1;
+        if (!/^[A-Za-z' ()-]+$/.test(String(name)) || english.test(String(name))) marked.push(`names4-norse-${n}: ${name}`);
+      }
+    }
+    expect(people).toBeGreaterThan(400);
+    expect(marked).toEqual([]);
+  }, 120000);
 });
