@@ -70,12 +70,16 @@ describe('the maker\'s line on a listed settlement\'s page', () => {
 
   // READER 1's rule (the chair, 2026-12-21): the link takes the public name alone; a maker built from a whole profile row, whose
   // public name is empty and whose display name is shaped like a public name, opens no one's page
-  test('a maker built from a profile row with no public name: the name drawn, no link', async () => {
+  // RE-AIMED (MAKERS 1, (R), THE CHAIR'S NAMED CHANGE: the resolver reads the public name alone, never a display name): the
+  // resolver now gives such a row a blank identity, so the page draws no maker's line at all, and no link
+  test('a maker built from a profile row with no public name: no maker\'s line, no link, no other name', async () => {
     const maker = publicIdentityOf({ external_name: '', display_name: 'Ashen_Quill', public_identity_opt_in: true });
-    expect(maker.displayName).toBe('Ashen_Quill');
+    expect(maker.displayName).toBe('');
     const c = await page({ ...FIXTURE, maker });
-    const line = c.container.querySelector('[data-dark-bar] .lk-db__maker');
-    expect(line.textContent).toContain('Ashen_Quill');
-    expect(line.querySelector('a')).toBeNull(); // anchored: the line is found and read above
+    const bar = c.container.querySelector('[data-dark-bar]');
+    expect(bar).toBeTruthy();
+    expect(bar.querySelector('.lk-db__maker')).toBeNull(); // anchored: the bar is found above
+    expect(bar.textContent).not.toContain('Ashen_Quill'); // anchored: as above
+    expect(bar.querySelector('a[href^="/gallery/by/"]')).toBeNull(); // anchored: as above
   });
 });
