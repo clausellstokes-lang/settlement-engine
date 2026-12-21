@@ -6,8 +6,19 @@ and a second reader.
 
 ## BUILT, BY SHA
 - aeab3b00 the lane opened, STATE
-- (next commit) (b) the arm, tests/security/liftedRumorServed.pglite.test.jsx, NEW: RED ON THE BASE (2 of 4 red: no lifted
+- 87a79d54 (b) the arm, tests/security/liftedRumorServed.pglite.test.jsx, NEW: RED ON THE BASE (2 of 4 red: no lifted
   rumour is served; the cases that nothing unlifted is served and the address's one form are green)
+- b163c2d6 (c)1 src/domain/display/rumorLift.js NEW (which rumours a share lifts; the eye; the screen's rows), with
+  tests/domain/display/rumorLift.test.js NEW (red on the base: no module; 7 green after). galleryVeil.js is untouched (its
+  line cap): the lift's veil code stands in the new file.
+- (next) the arm corrected: it read the stamp off the page's wrapper, not the page's record, so its two "no site" checks
+  could not fail; now read off the record. Stronger, not looser.
+- (next) (c)2 the stamp's site `town:rumors` in src/components/new/publicProseCompose.js, with
+  tests/components/publicProseLift.test.js NEW (red on the base, green after). THE ARM GREEN, 4 of 4. THE PLANT (the
+  composer stamps every rumour whatever the lift and the judge) reds the arm by name (an unlifted rumour served on the
+  gallery road); taken out, the file byte-identical. Also green by name: tests/domain/publicProse.test.js (10),
+  tests/components/publicProseVeilInvariance.test.js (4), tests/components/pdfCureBoughtInRoutes.test.js (5),
+  tests/domain/corpusCureGuards.test.js (118).
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -22,7 +33,7 @@ and a second reader.
   1,276 of 2,811 rumours liftable; 373 of 528 towns hold one. Equal to the design's figure.
 
 ## RED AND WHY
-- tests/security/liftedRumorServed.pglite.test.jsx: red by design until step (c) 2 (the stamp's site) and (c) 3 (the save)
+- (none)
 
 ## NEEDS A CHANGE UNDER supabase (for the owner's hand; not written here)
 - (none yet)
@@ -33,6 +44,9 @@ and a second reader.
 ## NOT FOUND
 ## NOT BUILT
 ## FOR STRIKING
+- The stamp fails closed beyond the judge: a lifted rumour is stamped only where every person, power and house it names
+  stands on the page the share serves (old: no rumour served; new: this). The judge's own text leaves that check to the
+  save; it is the smallest closure of it.
 ## CHOICES NOT BUILT
 ## TESTS RE-AIMED
 - (none)
