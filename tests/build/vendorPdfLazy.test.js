@@ -1256,12 +1256,32 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
     ).toHaveLength(0);
   });
 
-  it.skipIf(!requireDistRead)('the guidance registry sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
-    const carriers = readdirSync(assetsDir)
-      .filter(f => f.endsWith('.js'))
-      .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_REGISTRY_LAZY_SENTINEL'));
+  // THE WORLD THESE TWO SENTINELS STAND IN (RE-AIMED 2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their associated
+  // text"). The form's "?" (HelpPopover) and the Library's health word's note (SurveyorGlossary) are mounted by no file any
+  // more, so the registry and the glossary they read ship in no chunk. OLD: each sentinel PRESENT in some lazy chunk, always.
+  // NEW, by the idiom this file already uses for SurveyorNote below: the world is read live from the tree; while the
+  // component is mounted by no file its sentinel is in NO chunk, and once a file mounts it the presence check applies as it
+  // always stood. The absence-from-first-paint guards are untouched.
+  const importersOf = (name) => walkSourceFiles(resolve(process.cwd(), 'src'))
+    .filter((f) => !f.endsWith(`${name}.jsx`))
+    .filter((f) => new RegExp(`(?:\\bfrom\\s*|\\bimport\\s*\\(\\s*|(?:^|[;{}])\\s*import\\s*)['"][^'"]*\\/${name}(?:\\.jsx)?['"]`, 'm')
+      .test(readFileSync(f, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')));
+  const HELP_POPOVER_MOUNTED = importersOf('HelpPopover').length > 0;
+  const SURVEYOR_GLOSSARY_MOUNTED = importersOf('SurveyorGlossary').length > 0;
+  const chunksCarrying = (sentinel) => readdirSync(assetsDir)
+    .filter(f => f.endsWith('.js'))
+    .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes(sentinel));
+
+  it.skipIf(!requireDistRead || HELP_POPOVER_MOUNTED)('while HelpPopover is mounted by no file: the guidance registry sentinel is in NO chunk (the registry does not ship)', () => {
     expect(
-      carriers.length,
+      chunksCarrying('GUIDANCE_REGISTRY_LAZY_SENTINEL'),
+      'the guidance registry ships while no file mounts HelpPopover: something else reaches the retained GUIDANCE_REGISTRY object, so its lazy-leaf guard must be re-read',
+    ).toEqual([]);
+  });
+
+  it.skipIf(!requireDistRead || !HELP_POPOVER_MOUNTED)('once HelpPopover is mounted: the guidance registry sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
+    expect(
+      chunksCarrying('GUIDANCE_REGISTRY_LAZY_SENTINEL').length,
       'the guidance registry sentinel was tree-shaken out of every chunk: the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GUIDANCE_REGISTRY object (HelpPopover does, through whisperById).',
     ).toBeGreaterThan(0);
   });
@@ -1294,11 +1314,18 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
       .test(readFileSync(f, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')));
   const SURVEYOR_NOTE_MOUNTED = surveyorNoteImporters().length > 0;
 
-  it('the world is read live: the importer scan finds a mounted component\'s importers, and SurveyorNote.jsx exists', () => {
-    expect(existsSync(resolve(process.cwd(), 'src/components/guidance/SurveyorNote.jsx'))).toBe(true);
-    const helpPopoverImporters = walkSourceFiles(resolve(process.cwd(), 'src'))
-      .filter((f) => /['"][^'"]*\/HelpPopover(?:\.jsx)?['"]/.test(readFileSync(f, 'utf-8')));
-    expect(helpPopoverImporters.length, 'the scan finds no importer of a mounted component: its reading of the world is vacuous').toBeGreaterThan(0);
+  // RE-AIMED (2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their associated text"). OLD: the scan's positive
+  // control was HelpPopover's importers (the form's "?", mounted then). NEW: HelpPopover is mounted by no file, so the
+  // positive control is a part that is mounted today, the action line (organic/ActionLine.jsx); the three components whose
+  // worlds this file reads still exist as files.
+  it('the world is read live: the importer scan finds a mounted component\'s importers, and the three components read exist', () => {
+    for (const rel of ['src/components/guidance/SurveyorNote.jsx', 'src/components/compendium/HelpPopover.jsx', 'src/components/guidance/SurveyorGlossary.jsx']) {
+      expect(existsSync(resolve(process.cwd(), rel)), rel).toBe(true);
+    }
+    const mountedImporters = walkSourceFiles(resolve(process.cwd(), 'src'))
+      .filter((f) => /['"][^'"]*\/ActionLine(?:\.jsx)?['"]/.test(readFileSync(f, 'utf-8')));
+    expect(mountedImporters.length, 'the scan finds no importer of a mounted component: its reading of the world is vacuous').toBeGreaterThan(0);
+    expect(importersOf('ActionLine').length, 'the stricter scan the worlds are read with finds them too').toBeGreaterThan(0);
   });
 
   it.skipIf(!requireDistRead || SURVEYOR_NOTE_MOUNTED)('while SurveyorNote is mounted by no file: the guidance notes sentinel is in NO chunk (the sidecar does not ship)', () => {
@@ -1338,12 +1365,17 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
     ).toHaveLength(0);
   });
 
-  it.skipIf(!requireDistRead)('the glossary sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
-    const carriers = readdirSync(assetsDir)
-      .filter(f => f.endsWith('.js'))
-      .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GLOSSARY_LAZY_SENTINEL'));
+  // RE-AIMED (2026-12-21, POP-UPS 5), split by the world as the guidance registry's above: SurveyorGlossary is mounted by no file.
+  it.skipIf(!requireDistRead || SURVEYOR_GLOSSARY_MOUNTED)('while SurveyorGlossary is mounted by no file: the glossary sentinel is in NO chunk (it does not ship)', () => {
     expect(
-      carriers.length,
+      chunksCarrying('GLOSSARY_LAZY_SENTINEL'),
+      'the glossary sentinel ships while no file mounts SurveyorGlossary: something else retains the GLOSSARY object, so its lazy-leaf guard must be re-read',
+    ).toEqual([]);
+  });
+
+  it.skipIf(!requireDistRead || !SURVEYOR_GLOSSARY_MOUNTED)('once SurveyorGlossary is mounted: the glossary sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
+    expect(
+      chunksCarrying('GLOSSARY_LAZY_SENTINEL').length,
       'the glossary sentinel was tree-shaken out of every chunk — the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GLOSSARY object (SurveyorGlossary → HealthPip does).',
     ).toBeGreaterThan(0);
   });

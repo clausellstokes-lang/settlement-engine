@@ -332,7 +332,9 @@ const CEILINGS = Object.freeze({
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 48,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 47,        // print has no z-axis — depth is ink, never elevation
+                        // (48->47 on 2026-12-21, POP-UPS 5: the form's "?" note lost its box and its shadow at N4,
+                        // compendium/HelpPopover.jsx, commit `2260a574`; one line left the count; win locked)
                         // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
                         // base stood at 60, one over its ceiling, from another lane; win locked)
                         // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)

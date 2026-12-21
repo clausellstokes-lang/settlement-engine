@@ -1,9 +1,87 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 4, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
-`9baf923ab25749f02060d774d88d8cfa526e143f` (checked). Its order is its seating message's point 3: (a) N4 then N6; (b) the units (7),
-(5), (4), (6); (c) money, unit (8), last, each sent to the chair first. Its rulebook is
-`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 3, seated at `0a38e54b`.
+Seat now: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+`0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
+`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 5 (begun 05:50 UTC on 2026-12-21)
+
+- BUILT, by sha:
+  - `5a890f2f` the plain merge of `lane/words-b-2026-12-21` at `fc53a5d4`. Met in `organic/Devices.jsx`: the removal wins.
+    `OverviewTab.jsx` keeps that lane's "Go to Crisis" and reads `SECTION_HELP` no more; `ServicesTab.jsx` keeps "Custom content".
+  - `430b0e65` UNIT (a), HELD LINES ALONE: the five marks POP-UPS 4 held are gone; no action line draws a "?".
+    "Full editor": "Cartographer" is the line's quiet word (edit mode's list and the read page's rail), at-launch word alone
+    while purchases are closed. "Import (premium)": no note; the press leads to the pricing page. "Save to Library": no note; a
+    press while signed out opens the sign-in (read in the code, pinned). The buying line: "$2.99" its quiet word, no sentence.
+    "Export" at the save limit: its sentence letter for letter under the line in the quiet ink (ActionLine's `reason`).
+  - `de6aa383` UNIT (b): the four guards re-aimed (below).
+  - `fde04c63` UNIT (c): four browser specs re-aimed (below).
+  - `308adb8c` UNIT (d): the box-shadow ceiling 48 to 47. `aae45ac0` UNIT (d): `tests/build/vendorPdfLazy.test.js` (below).
+- DRAWN TODAY of the five: "Save to Library" (signed out). DARK: "Full editor" (FULL_EDITOR_LINE_SHOWN off); "Import
+  (premium)" (purchases closed); the buying line and "Export" at the save limit (BUY_THIS_DOSSIER_ON off).
+- KEPT NOTE (the chair's order): "No account required." is no longer said at the buying line; it is the owner's to place when
+  buying opens.
+- KEPT NOTE: the buying control drawn as the house button (not a line, no "?") keeps its hover title unchanged.
+- KEPT NOTE: a signed-in free maker at the save limit who presses "Save to Library" gets the sign-in pop-up; so before, not
+  changed; sent to the chair.
+- A "?" STILL STANDS, listed and left: `settlements/LivingWorldGates.jsx:365` and `map/WorldMapToolbar.jsx:547` (both behind
+  the Realm's door). None else is drawn. No control lost its only name.
+- FOR STRIKING: OLD "Full editor"'s plan word behind its "?"; NEW the line's quiet word, in both sources of the line.
+  OLD the save-limit sentence behind "Export"'s "?"; NEW a row of the line under it (`.lk-act__reason`), the quiet ink.
+- DELETED with their last reader: `HelpMark`, `ABOUT` and the held pattern (`organic/ActionLine.jsx`); `foldOnEscape`
+  (`organic/Devices.jsx`).
+- NOT BUILT: the prose of `src/domain/display/economyFreshness.js` still lists the Overview under FRAMED (a comment; the
+  walker is the authority). The signed-in Import line's unread `hint` and the other lines' unread hints stay in their data.
+- THE TESTS RE-AIMED (file: old; new; cause):
+  - `tests/components/draftActionsInTheBox.test.jsx`: the save-limit sentence behind its "?"; in plain sight with the line.
+    The visitor's save note behind its mark; no mark, no note. Two new cases (the buying line's price; its at-launch word).
+  - `tests/ui/dossierRailLive.test.jsx`: the plan's word behind the "?"; the line's quiet word. No explanation is held.
+  - `tests/ui/editModeVerbsInTheBox.test.jsx`: `hint: 'Cartographer'`; `state: 'Cartographer'`.
+  - `tests/copy/sectionHelp.test.js`: every entry worn by one header; no header wears an entry (the removal). "The nine";
+    the one entry left (the words lane cut eight and left the pin red).
+  - `tests/components/g5FirstSurveyCopy.test.js`, `g5FirstSurveyPdfTwins.test.js`: the screen's half to absence; the copy's
+    and the print's halves unchanged.
+  - `tests/lint/economyReadModelCoverage.walker.test.js`: a fifth class, SURVEY_NAMED_IN_PRINT_ALONE, with its own case;
+    `OverviewTab.jsx` alone moves into it from FRAMED.
+  - `e2e/draft-share-line.spec.js`, `box-action-lines.spec.js`, `change-settings-line.spec.js`, `draft-actions-box.spec.js`:
+    a "?" read or pressed; its absence at the same place.
+  - `tests/design/deepCraftKillList.test.js`: boxShadow 48; 47 (N4, `2260a574`). SIGNED BY THE SEAT.
+  - `tests/build/vendorPdfLazy.test.js`: the importer scan's control HelpPopover; ActionLine. The registry's and the
+    glossary's sentinels PRESENT always; split by the world read live (no file mounts the component: in NO chunk).
+- THE NINE BROWSER SPECS, run here one file at a time (the installed chromium, a scratch config, never committed):
+  - re-aimed: change-settings-line 2 of 2; draft-actions-box 9 of 10; box-action-lines 3 of 6; draft-share-line 1 of 3.
+  - read no "?" at all, nothing to re-aim: blot-each 4 of 5; phone-reads-pages 17 of 17; phone-reads 4 of 6; pinned-footer
+    20 of 21; phone-horizontal-overflow 51 of 51.
+  - RED, AT NO MARK, not re-aimed: box-action-lines (3) and draft-share-line (2) wait for an action line on the saved page
+    of a free maker, which draws none while purchases are closed; draft-actions-box (5) the export's sheet over the chrome;
+    blot-each (1) "/" after a reload; phone-reads (2) the rolls at 601 and 1440; pinned-footer (1) the reveal at the Terms link.
+- RED AND NOT BY THIS LANE (the same before unit (a), at `5a890f2f`): deepCraftKillList borderRadius 45 over 44 and
+  rgbaLiterals 110 under 111 (both on `9baf923a` too); launchLock.upsells (Gallery Import); phoneChromeFloor.census (2);
+  saveToLibraryImportFailure; terrainReaderRouting (2); terrainReadSingleSource; dossierFrameSwitch (2); partyLinkView;
+  editModeVerbsInTheBox the host case; the walker's EXACT SET (`townPages/TownAddingPage.jsx`); vendorPdfLazy against a build:
+  the engine chunk's size, the three first-paint budgets, the goods roster (`domain/townEdit/weightWorking.js`).
+- UNIT (e), N6 SEEN (about 06:57 UTC, a paid maker, a new campaign in the Library): at 1440 and 820 "Import notes" unfolds right
+  under the campaign's head in the page's flow, the list under it pushed down; no dimmed page, no dialog, no frame, fill or
+  shadow; nothing passes the window; Close and Escape inside fold it, the mark back on the opener. At 390 no opener. No fault.
+  SEEN, AS BUILT, NOT CHANGED: after the press the focus stays on the opener and Escape pressed there folds nothing.
+- POP-UPS 5 CLOSES AT ITS LINE (written 07:01 UTC). NOT BUILT: units (f) and (g), nothing of them begun.
+- UNIT (7)'S MEASURE, for the successor (read, nothing built):
+  - S2 `CampaignSyncBanner.jsx` (fixed under the header) and S4 `SessionEvictedBanner.jsx` (fixed at the top): both mounted in
+    `App.jsx:612`, before the page's frame. S3 `StaleDeployNotice.jsx` (fixed at the bottom, torn edge): mounted in
+    `src/main.jsx:184`, OUTSIDE App, eager on purpose (a stale tab loads no lazy chunk); `FeatureErrorBoundary.jsx:97` draws
+    nothing where it is shown. S1 the slip "Saved to the Library as (name)." is one of `App.jsx`'s fixed layers (lines 942 to 1001).
+  - Under the wash `main` has no padding of its own (`styles/siteWash.css`): "the top of the main column" differs by sheet.
+  - Pins: tests/ui/campaignSyncChip, sessionEvictedBannerOneSentence, evictedSaveRenewalOrder; tests/components/
+    staleDeployNotice, appShellResilience, featureErrorBoundary, routeErrorTitleContract, realmDoorPitch; tests/store/
+    sessionEvictionWorkKept; tests/lint/bottomAnchoredChrome.walker, guidanceOrigin.walker, lucideTotality; tests/copy/
+    wordsBuildC.pins; tests/build/vendorPdfLazy (the first-paint budgets, over today). S4 speaks of the sign-in: a held line.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; its tip carries this file. (2) UNIT (f): the units (7), (5), (4),
+  (6) as "WHERE IT STOOD AT POP-UPS 1'S CLOSE" rules them (the ruling of 19:43 UTC: the sync, stale-deploy and signed-out
+  notices a line in the page's flow at the top of the main column; the two Filters sheets a row that unfolds at a phone's
+  width) and the measure's table lists them; unit (7) from the measure above, S4's words letter for letter. (3) UNIT (g),
+  MONEY, unit (8), LAST: each money pop-up word for word in a commit of its own; its old place, new place and words to the
+  chair BEFORE it is pushed as done. (4) The browser set-up: a scratch config at the repository's root pointing at
+  `/opt/pw-browsers/chromium`, traces off, a dev server started by hand (`npm run dev -- --mode e2e --port 5173`).
 
 ## POP-UPS 4 (begun 04:51 UTC on 2026-12-21)
 
@@ -91,7 +169,7 @@ Seat now: POP-UPS 4, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
 - THE CHAIR'S PLAN OF 05:31 UTC: one join about 09:00 UTC; by 08:30 UTC one message with the lane's whole tip, what is on it
   and what is not. At the join, where the removal meets a re-worded note that sat behind a "?", the removal wins.
 - VOID: the chair's addition of 04:51 UTC (a pressed mark that moves), by the order of 04:56.
-- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; merge the combined copy's tip the chair names; (2) build the
+- SUPERSEDED BY POP-UPS 5'S SECTION ABOVE (its points (1) to (4) are done). WAS: RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; merge the combined copy's tip the chair names; (2) build the
   rulings (A) then (B) above, each its own commit; ask the three not yet ruled; (3) re-aim the nine browser specs to the
   marks' absence (scratch config, one file at a time); (4) lower the boxShadow ceiling in a commit of its own; (5) see N6
   in a browser at 1440 and 820; (6) the units (7), (5), (4), (6) as the section below writes them; (7) MONEY, unit (8),

@@ -5,11 +5,13 @@
  *   (1) the actions' pitch equals the section links' pitch within 1 px (each line one line: no line taller than one link);
  *   (2) no line passes the box's own line on either side;
  *   (3) the save is a line like every other, first; once saved it reads "Saved to Library", inert, and stays so past 3 s;
- *   (4) no hint line stands under any action at rest; an explanation shows under the pointer on its help mark.
+ *   (4) no hint line stands under any action at rest. RE-AIMED (2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their
+ *       associated text"): OLD an explanation unfolded when a line's help mark was pressed, and the lines were measured with their
+ *       marks; NEW no line of the box draws a "?" or an explanation, and the lines are measured without one.
  * THE CHAIR'S RULING OF 20:17 UTC ON S3 (the ellipsis struck), proved below: (R2) the box takes up to 13.5rem wherever the margin
  * beside the sheet holds it, covering nothing of the sheet, at 1,280, 1,440 and 1,920; (R3) where a line still does not fit, only its
- * quiet word goes to a second line under the words, at the links' pitch, the words and the mark whole on the first; (R4) at the save
- * limit the line is "Export", unavailable, with "Save first", the save-limit sentence whole behind its "?". No action's words are cut.
+ * quiet word goes to a second line under the words, at the links' pitch, the words whole on the first; (R4) at the save
+ * limit the line is "Export", unavailable, with "Save first" (its sentence is pinned in tests/components/draftActionsInTheBox.test.jsx). No action's words are cut.
  * THE CHAIR'S RULING OF 20:46 UTC (the owner's words: the actions "should be consistent with the section links above in format"),
  * proved by (R5): AN ACTION LINE IS DRAWN AS A SECTION LINK IS: no underline at rest; under the pointer and on the keyboard's focus
  * the links' own underline (the hairline colour, the 0.16em offset); a quiet line and a line that cannot be pressed never underlined.
@@ -114,14 +116,12 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       await page.waitForTimeout(3300);
       await expect(save).toHaveText('Saved to Library');
       await expect(save).toBeDisabled();
-      // (4) an explanation unfolds in place when its help mark is pressed, and folds when pressed again (RE-AIMED BY POP-UPS 3,
-      // N3: the words unfold in the page's flow, no layer; was: shown under the pointer on its help mark)
+      // (4) RE-AIMED (2026-12-21, POP-UPS 5): no line draws a "?" and no explanation is said in the box (was: the "Share" line's
+      // explanation unfolded in place when its help mark was pressed, and folded when pressed again)
       const share = page.locator('.lk-dr__actions .lk-act', { hasText: 'Share' });
-      await share.locator('.lk-act__help button').click();
-      await expect(share.locator('.lk-pill__tip')).toBeVisible();
-      await expect(share.locator('.lk-pill__tip')).toHaveText('List it in the Gallery, or make a link for your players.');
-      await share.locator('.lk-act__help button').click();
-      await expect(share.locator('.lk-pill__tip')).toBeHidden();
+      await expect(share.locator('.lk-act__press'), 'positive control: the "Share" line is drawn').toHaveText('Share', { timeout: 10_000 });
+      await expect(page.locator('.lk-dr__actions').locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note in the box').toHaveCount(0);
+      await expect(page.locator('.lk-dr__actions').getByText('List it in the Gallery, or make a link for your players.'), 'the explanation is said nowhere in the box').toHaveCount(0);
       await page.mouse.move(0, 0);
       await read('the draft saved');
       const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
@@ -144,13 +144,17 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
-    // RE-AIMED BY POP-UPS 2 (M-ACT (1)): the lines with a help mark the measure copies ("Forge again" and the like) are drawn no more;
-    // the draft is saved first, so its "Share" line, which carries one, stands in the box
+    // RE-AIMED BY POP-UPS 2 (M-ACT (1)): the lines the measure copies ("Forge again" and the like) are drawn no more;
+    // the draft is saved first, so its "Share" line, an acting line, stands in the box.
+    // RE-AIMED (2026-12-21, POP-UPS 5; the owner's order "Remove the ? And their associated text"): OLD the line copied was the one
+    // carrying a help mark, and three of the four were measured with a mark; NEW the line copied is the acting "Share" line, which
+    // draws no mark, and each of the four is measured as it is drawn now: its words and its quiet word, no mark.
     await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
-    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act', { hasText: 'Share' }).locator('.lk-act__help')).toHaveCount(1, { timeout: 10_000 });
-    // THE FOUR REAL LINES THE SEAT NAMED, each as the part draws it (words, quiet word, mark), set into a line of the box: each must be
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act', { hasText: 'Share' })).toHaveCount(1, { timeout: 10_000 });
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__help'), 'no line of the box draws a "?"').toHaveCount(0);
+    // THE FOUR REAL LINES THE SEAT NAMED, each as the part draws it (words, quiet word), set into a line of the box: each must be
     // whole on one line in the box's line at every width
-    const FOUR = [['Narrate again', '5 credits', true], ['Buy this dossier', 'At launch', false], ['Apply an event', null, true], ['Export', 'Save first', true]];
+    const FOUR = [['Narrate again', '5 credits', false], ['Buy this dossier', 'At launch', false], ['Apply an event', null, false], ['Export', 'Save first', false]];
     for (const width of [1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(800);
@@ -158,7 +162,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
         const box = document.querySelector('aside.lk-dr'); const sheet = document.querySelector('.lk-sheet-place') || document.querySelector('.lk-dossier-card');
         const b = box.getBoundingClientRect(); const s = sheet.getBoundingClientRect();
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const src = [...box.querySelectorAll('.lk-act')].find((l) => l.querySelector('.lk-act__help'));
+        const src = [...box.querySelectorAll('.lk-act')].find((l) => l.querySelector('.lk-act__words')?.textContent === 'Share');
         const ul = src.closest('ul');
         const fits = four.map(([w, st, mk]) => {
           const li = document.createElement('li'); li.className = 'lk-dr__act'; const line = src.cloneNode(true); li.appendChild(line); ul.appendChild(li);
@@ -219,7 +223,8 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     }
   });
 
-  test('(R3) where a line still does not fit, only its quiet word takes a second line under the words, at the links\' pitch; the words and the mark whole on the first', async ({ page }) => {
+  // RE-AIMED (2026-12-21, POP-UPS 5): OLD "the words and the mark whole on the first"; NEW no line carries a mark (`mark: false`).
+  test('(R3) where a line still does not fit, only its quiet word takes a second line under the words, at the links\' pitch; the words whole on the first, no "?"', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/create');
@@ -241,7 +246,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
         const p = l.querySelector('.lk-act__press').getBoundingClientRect(); const st = l.querySelector('.lk-act__state').getBoundingClientRect();
         const mark = l.querySelector('.lk-act__help')?.getBoundingClientRect() ?? null; const press = l.querySelector('.lk-act__press');
         return { words: l.querySelector('.lk-act__words').textContent, two: l.hasAttribute('data-two'), cut: press.scrollWidth > press.clientWidth + 0.5,
-          under: st.top >= p.bottom - 1, pitch: st.height, left: Math.abs(st.left - p.left), markOnFirst: mark ? mark.top < p.bottom : true };
+          under: st.top >= p.bottom - 1, pitch: st.height, left: Math.abs(st.left - p.left), mark: !!mark };
       }) };
     });
     if (!PURCHASES_OPEN) {
@@ -252,7 +257,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     }
     expect(m.lines.length, 'positive control: lines with a quiet word').toBeGreaterThan(0);
     for (const l of m.lines) {
-      expect(l, l.words).toMatchObject({ two: true, cut: false, under: true, markOnFirst: true });
+      expect(l, l.words).toMatchObject({ two: true, cut: false, under: true, mark: false });
       expect(Math.abs(l.pitch - m.link), `${l.words}: the second line at the links' pitch`).toBeLessThanOrEqual(1);
       expect(l.left, `${l.words}: under the words`).toBeLessThanOrEqual(1);
     }
