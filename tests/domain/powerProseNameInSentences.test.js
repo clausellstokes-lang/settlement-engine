@@ -32,6 +32,11 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { npcsHeadline } from '../../src/pdf/lib/headlines.js';
 import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
 import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
+import { createPRNG } from '../../src/kernel/prng.js';
+import { setActiveRng } from '../../src/kernel/rngContext.js';
+import { dealGoals } from '../../src/generators/people/goals.js';
+import { generateConflicts } from '../../src/generators/powerGenerator.js';
+import { settleStandingToRoster, standingRosterOf, standingForceOf } from '../../src/generators/power/rosterText.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -106,6 +111,32 @@ const withoutDeciderRows = (s) => {
 };
 const FAMINE = 'r2s-famine-village-1';
 
+/**
+ * THE SENTENCES WRITTEN AGAIN ON A TOWN STORED BEFORE (the chair's ruling of 17:5x UTC on 2026-12-21, cases 3 and 4; the
+ * owner's order of the simpler names). A birth writes the goals, the quarrels, their hooks and the standings with the
+ * simpler name ("the Military"), so the case's own town read as stored before still says "the Military" there. The
+ * witness is that town, its power carrying the old name "Military/Guard" as a saved town's does, with those sentences
+ * written again by the writers that write them at birth: the quarrels (`generateConflicts`, on the town's own powers,
+ * ties and cast), the goals (`dealGoals`, over the new quarrels), the standings (`settleStandingToRoster`, from the born
+ * roster to the stored one). Each draw is on the witness's own stream. No sentence is written by the test.
+ * r2s-wartime-metropolis-1 has no such witness: its quarrels are drawn over the three pairs its rival ties cross most
+ * (the draw's cap), and both pairs of the Guard hold one tie each and rank fourth and fifth, so no quarrel names it.
+ * @param {string} seed @param {any} born the town born now @param {any} s the same town read as stored before
+ * @returns {any}
+ */
+const writtenAgain = (seed, born, s) => {
+  const prev = setActiveRng(createPRNG(`${seed}:witness`));
+  try {
+    const conflicts = generateConflicts(s.powerStructure.factions, s.relationships || [], s.config, s.institutions || [], s.npcs || [], s.defenseProfile);
+    const npcs = dealGoals({ ...s, conflicts }, s.npcs, s.relationships || [], createPRNG(`${seed}:witness-goals`));
+    const ps = settleStandingToRoster(s.powerStructure, standingRosterOf(born.powerStructure.factions), standingForceOf(s.institutions));
+    return { ...s, npcs, conflicts, powerStructure: { ...ps, conflicts } };
+  } finally {
+    setActiveRng(prev);
+  }
+};
+const WRITTEN_AGAIN = new Set(['r2r-town-39']);
+
 /** @type {Record<string, any>} */
 const births = {};
 beforeAll(async () => {
@@ -114,6 +145,7 @@ beforeAll(async () => {
     const born = generateSettlementPipeline(cfgOf(seed), null, { seed, customContent: {} });
     births[seed] = STORED_BEFORE.has(seed) ? asStoredBefore(born) : born;
     if (seed === FAMINE) births[seed] = withoutDeciderRows(births[seed]);
+    if (WRITTEN_AGAIN.has(seed)) births[seed] = writtenAgain(seed, born, asStoredBefore(born));
   }
 }, 300000);
 
@@ -162,6 +194,17 @@ describe('the births: every sentence of this lane names its power in the prose f
       expect(lines.filter((t) => forms.some((f) => t.toLowerCase().includes(f))).length, 'kept: the sentences still name the power').toBeGreaterThan(0);
     });
   }
+  it('the witness written again (r2r-town-39): its goal, quarrel and standing each name the Guard', () => {
+    const s = births['r2r-town-39'];
+    const kinds = {
+      goal: (s.npcs || []).flatMap((/** @type {any} */ n) => [n.goal?.short, n.goal?.long]),
+      quarrel: (s.powerStructure.conflicts || []).map((/** @type {any} */ c) => c.desc),
+      standing: (s.powerStructure.factions || []).map((/** @type {any} */ f) => f.desc),
+    };
+    for (const [kind, lines] of Object.entries(kinds)) {
+      expect(lines.filter((t) => typeof t === 'string' && /\bthe Guard\b/i.test(t)).length, `anchored: a ${kind} names the Guard`).toBeGreaterThan(0);
+    }
+  });
   it(`${KEEP} (KEEP): a town with no slashed power prints its powers' names as the record holds them`, () => {
     const s = births[KEEP];
     const names = (s.powerStructure.factions || []).map((/** @type {any} */ f) => String(f.faction));
