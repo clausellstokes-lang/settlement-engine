@@ -48,7 +48,7 @@ describe('the share dialog: the private link (row (e))', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy());
     expect(gallery.shareSettlementUnlisted).toHaveBeenCalledWith('s1');
     expect(gallery.publishSettlement).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^make new link$/i })).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Stop sharing' })).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/An unlisted link is for your players|Rotate it to get a new link|at the same time/);
   });
@@ -62,7 +62,7 @@ describe('the share dialog: one way at a time (row (g), as ruled on 2026-12-16)'
     // RE-AIMED to the ruled line (row 37 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
     expect(screen.getByText('It leaves the Gallery, and its Gallery address stops working.')).toBeTruthy();
     fireEvent.click(applyButton('Switch to private link'));
-    await waitFor(() => expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('button', { name: /^make new link$/i })).toBeTruthy());
     expect(gallery.shareSettlementUnlisted).toHaveBeenCalledWith('s1');
     expect(gallery.unpublishSettlement).not.toHaveBeenCalled();
     const patch = storeState.updateSavedSettlement.mock.calls.at(-1)[1];
@@ -78,7 +78,7 @@ describe('the share dialog: one way at a time (row (g), as ruled on 2026-12-16)'
     expect(screen.queryByRole('checkbox', { name: 'Reveal DM-private content' })).toBeNull();
     choose('Public');
     expect(screen.getByText('Your private link will open the public page.')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^new link$/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^make new link$/i })).toBeNull();
     expect(applyButton('Switch to Public')).toBeTruthy();
     expect(screen.queryByText(/at the same time/)).toBeNull();
   });

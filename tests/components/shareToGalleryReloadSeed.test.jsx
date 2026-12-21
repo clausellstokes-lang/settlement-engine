@@ -176,7 +176,7 @@ describe('ShareToGallery — reload preserves UNLISTED (party-link) state', () =
     );
 
     // The active party-link bar is shown …
-    expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^make new link$/i })).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Private link' }).checked).toBe(true);
     expect(screen.getByRole('radio', { name: 'Stop sharing' })).toBeTruthy(); // SHARE MODEL: stopping is a choice
     // … and the re-mint affordance (which would rotate the slug) is absent.
