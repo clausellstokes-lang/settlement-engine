@@ -255,7 +255,7 @@ export default function AboutManifesto() {
       <Band id={anchorFor('ai')} title="Where the AI fits">
         {/* The strict pass, unit H, rows 41 to 43, ruled by the chair. */}
         <p>
-          AI writes the narration from the settlement&rsquo;s dossier. You can remove it at any time.
+          AI writes the narration from the settlement&rsquo;s dossier. You can remove it.
         </p>
         <p>
           The Surveyor answers from the settlement&rsquo;s own facts.
