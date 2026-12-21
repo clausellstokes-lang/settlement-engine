@@ -52,7 +52,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
     if (busy) return;
     setBusy(true); setErr(null);
     try { await onReport(comment.id, reason, body); setReporting(false); setBody(''); }
-    catch (e2) { setErr('Report could not be sent.'); }
+    catch (e2) { setErr('The report was not sent. Try again.'); }
     finally { setBusy(false); }
   };
 
@@ -179,7 +179,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         ingest(rows, false);
       })
       .catch((err) => {
-        if (!cancelled) setLoadError('Comments could not be loaded.');
+        if (!cancelled) setLoadError(t('errors.commentsLoadFail'));
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -206,7 +206,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       const { replies } = await fetchGalleryCommentReplies(threadId, last ? { createdAt: last.createdAt, id: last.id } : null);
       setThreads((prev) => ({ ...prev, [threadId]: byId([...(prev[threadId] || []), ...replies]) }));
     } catch (err) {
-      setError('Comments could not be loaded.');
+      setError(t('errors.commentsLoadFail'));
     }
   };
 
@@ -248,7 +248,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await loadFirst();
     } catch (err) {
-      setError('Comment could not be posted.');
+      setError(t('errors.commentPostFail'));
     } finally {
       setBusy(false);
     }
@@ -277,7 +277,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       await reloadThread(threadId);
     } catch (err) {
-      setError('Comment could not be posted.');
+      setError(t('errors.commentPostFail'));
     } finally {
       setBusy(false);
     }
@@ -292,7 +292,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d - 1);
       await loadFirst();
     } catch (err) {
-      setError('Comment could not be deleted.');
+      setError(t('errors.commentDeleteFail'));
     } finally {
       setBusy(false);
     }
@@ -306,7 +306,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
       await loadFirst();
     } catch (err) {
-      setError(on ? 'Comment could not be pinned.' : 'Comment could not be unpinned.');
+      setError(on ? 'The comment was not pinned. Try again.' : 'The comment was not unpinned. Try again.');
     } finally {
       setBusy(false);
     }
@@ -338,7 +338,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       const row = Array.isArray(data) ? data[0] : data;
       setVotes(v => ({ ...v, [commentId]: { count: Number(row?.vote_count) || 0, voted: !!row?.voted } }));
     } catch (err) {
-      setError('Your like could not be saved.');
+      setError(t('errors.commentLikeFail'));
     } finally {
       setVoteBusy(null);
     }
@@ -381,7 +381,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       return (
         <article aria-label="Removed comment">
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
-            This comment was removed by moderation.
+            Removed by moderation.
           </p>
         </article>
       );
@@ -429,7 +429,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
             entityName="this comment"
             quoted={false}
             confirmLabel="Delete comment"
-            details="This permanently removes the comment from the public discussion."
+            details="This removes the comment for every reader. It cannot be undone."
             onConfirm={() => remove(comment.id)}
             onCancel={() => setConfirmingId(null)}
           />
@@ -467,7 +467,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
               {busy ? 'Posting…' : 'Post comment'}
             </Button>
             <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
-              {commentText.length}/2000
+              {`${commentText.length.toLocaleString('en-GB')} / 2,000`}
             </span>
           </div>
         </div>

@@ -1115,6 +1115,11 @@ export const en = Object.freeze({
     galleryLoadFail: 'The Gallery could not be loaded.',
     signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
+    // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
+    commentsLoadFail:  'Comments did not load. Try again.',
+    commentPostFail:   'The comment was not posted. Try again.',
+    commentDeleteFail: 'The comment was not deleted. Try again.',
+    commentLikeFail:   'Your like was not saved. Try again.',
     pdfExportFail:  'The PDF was not made. Try again.',
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n

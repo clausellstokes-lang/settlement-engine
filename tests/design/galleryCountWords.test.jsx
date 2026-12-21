@@ -52,10 +52,10 @@ describe('P24: the Gallery counts in words', () => {
     expect(head.textContent).toContain('population 2,392');
     // anchored: the line above holds the head to the population 2,392 form
     expect(head.textContent).not.toMatch(/2\.4k|Population/);
-    const boxes = screen.getAllByRole('button', { name: /^(Like|Sign in to like) \(/ });
+    const boxes = screen.getAllByRole('button', { name: /^(Like|Like, sign in to like) \(/ });
     expect(boxes.length, 'the like is drawn').toBeGreaterThan(0);
     for (const box of boxes) {
-      expect(box.getAttribute('aria-label')).toBe('Sign in to like (0 likes)');
+      expect(box.getAttribute('aria-label')).toBe('Like, sign in to like (0 likes)'); // RE-AIMED (WORDS 2, group D, held)
       expect(box.textContent).toBe('Like');
       expect(box.closest('.lk-act')?.querySelector(':scope > .lk-act__state')?.textContent, 'the count beside it').toBe('0');
     }

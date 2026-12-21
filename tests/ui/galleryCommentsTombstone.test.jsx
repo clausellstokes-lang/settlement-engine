@@ -55,7 +55,7 @@ describe('GalleryComments — moderation tombstone', () => {
     const GalleryComments = await importComments();
     render(<GalleryComments dossier={{ id: 'd1' }} auth={null} />);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/Comments could not be loaded\./);
+    expect((await screen.findByRole('alert')).textContent).toBe('Comments did not load. Try again.') /* RE-AIMED (WORDS 2, group B2) */;
     expect(screen.queryByText(/no comments yet/i)).toBeNull();
   });
 

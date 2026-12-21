@@ -173,7 +173,7 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
           <Fold summary={lead} open={!!isExp}>
             {/* The event's plot hooks live on the Plot Hooks tab (X-2). Printed while the card is open, as before. */}
             {isExp&&<p className="lk-entry__line">
-              <span className="lk-entry__label">{labelWords('Lasting Effects')}</span> {address
+              <span className="lk-entry__label">{labelWords('Lasting effects')}</span> {address
                 ? v.effects.map((x, j) => <React.Fragment key={j}>{j > 0 && ' · '}<FieldWords part={address} field={['lastingEffects', j]}><HistoryMentions text={x} selfId={evtId}/></FieldWords></React.Fragment>)
                 : <HistoryMentions text={v.effects.join(' · ')} selfId={evtId}/>}
             </p>}
@@ -202,7 +202,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
   if (!r?.history) {
     return (
       <Surface as="article" className="lk-page lk-history-page">
-        <p className="lk-history-empty">No historical data available.</p>
+        <p className="lk-history-empty">No history recorded.</p>
       </Surface>
     );
   }

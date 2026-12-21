@@ -44,7 +44,7 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="04"
-        title="Plot Hooks & Quests"
+        title="Plot hooks & quests"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={`${hooks.length} hook${hooks.length === 1 ? '' : 's'}`}
       />

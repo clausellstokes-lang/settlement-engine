@@ -89,7 +89,7 @@ function CompassPanel({ compass }) {
 function IdentityMarkersPanel({ markers }) {
   if (!Array.isArray(markers) || !markers.length) return null;
   return (
-    <Panel id="guidance-identity-markers" title="Identity Markers">
+    <Panel id="guidance-identity-markers" title="Identity markers">
       {markers.map((m, i) => (
         <Line key={i}>{m}</Line>
       ))}
@@ -100,7 +100,7 @@ function IdentityMarkersPanel({ markers }) {
 function FrictionPointsPanel({ points }) {
   if (!Array.isArray(points) || !points.length) return null;
   return (
-    <Panel id="guidance-friction-points" title="Friction Points">
+    <Panel id="guidance-friction-points" title="Friction points">
       {points.map((p, i) => (
         <Entry key={i} name={p.who}><p>{p.what}</p></Entry>
       ))}
@@ -111,7 +111,7 @@ function FrictionPointsPanel({ points }) {
 function ConnectionsMapPanel({ edges }) {
   if (!Array.isArray(edges) || !edges.length) return null;
   return (
-    <Panel id="guidance-connections-map" title="Connections Map">
+    <Panel id="guidance-connections-map" title="Connections map">
       {edges.map((e, i) => (
         <p key={i} className="lk-guidance-edge">
           <span className="lk-strong">{e.from}</span>
@@ -146,7 +146,7 @@ export default function DMCompassTab({ settlement: s }) {
     // gentle empty state just in case.
     return (
       <Surface as="article" className="lk-page lk-guidance-page" data-testid="dm-compass-tab">
-        <p className="lk-guidance-none">No guidance yet. Run the Narrative Layer to draw it out.</p>
+        <p className="lk-guidance-none">No guidance yet.</p>
       </Surface>
     );
   }

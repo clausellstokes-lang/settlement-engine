@@ -32,8 +32,9 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
     // the register surface + the preview voice (textContent is robust to the
     // mixed-content intro paragraph's text-node splitting)
     const container = screen.getByTestId('traditions-tab');
-    expect(container.textContent).toMatch(/founding traditions/i);
-    expect(container.textContent).toMatch(/Briarwatch/);
+    // RE-AIMED (WORDS 2, group B): the page's opening line ("The founding traditions of {name}.") is cut
+    expect(container.querySelector('.lk-traditions-intro')).toBeNull();
+    expect(container.querySelector('.lk-traditions-list')).not.toBeNull();
 
     // every derived tradition renders by name, with its window phrase
     for (const rec of expected) {
@@ -53,7 +54,7 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
     for (const rec of expected) {
       if (rec.expression?.epithet) expectAbsentWithAnchor(text, rec.expression.epithet, anchor, 'preview epithet');
     }
-    expect(text).toMatch(/The founding traditions of Briarwatch\./);
+    expectAbsentWithAnchor(text, 'The founding traditions of', anchor, 'the cut opening line'); // RE-AIMED (WORDS 2, group B)
   });
 
   it('the motif chip names the element; the act already ends the generated name', () => {
@@ -71,7 +72,7 @@ describe('TraditionsTab — preview mode (draft settlement)', () => {
   it('renders an empty-state for a null settlement without throwing', () => {
     render(<TraditionsTab settlement={null} />);
     expect(screen.getByTestId('traditions-tab')).toBeTruthy();
-    expect(screen.getByText(/No traditions are recorded/i)).toBeTruthy();
+    expect(screen.getByText('No traditions recorded yet.')).toBeTruthy();
   });
 
   it('renders the engine mirror verbatim when present (forward-compat for T-2)', () => {

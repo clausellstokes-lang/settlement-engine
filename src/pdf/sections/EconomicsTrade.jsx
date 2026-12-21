@@ -74,7 +74,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="07"
-        title="Economics & Trade"
+        title="Economics & trade"
         accent={narrativeMode ? palette.ai : palette.gold}
       />
 

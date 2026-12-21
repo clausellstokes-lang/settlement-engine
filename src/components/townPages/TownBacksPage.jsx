@@ -137,7 +137,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
                   </li>
                 ))}
               </ul>
-              {authored && <p className="tp-act"><Button variant="secondary" size="sm" data-town-backs-recorded="" disabled={working} onClick={asRecorded}>As recorded</Button></p>}
+              {authored && <p className="tp-act"><Button variant="secondary" size="sm" data-town-backs-recorded="" disabled={working} onClick={asRecorded}>Put back the original</Button></p>}
             </section>
           </div>
           <aside className="tp-pick" aria-live="polite">

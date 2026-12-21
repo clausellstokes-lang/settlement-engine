@@ -50,7 +50,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="08"
-        title="Resources & Production"
+        title="Resources & production"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={r.terrain ? cap(r.terrain) : null}
       />
@@ -144,10 +144,10 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
             RESOURCE CHAINS
           </Text>
           {fullRows.length > 0 && (
-            <ChainGroup title="Fully Exploited" tone="good" rows={fullRows} />
+            <ChainGroup title="Fully exploited" tone="good" rows={fullRows} />
           )}
           {partialRows.length > 0 && (
-            <ChainGroup title="Partially Exploited" tone="warn" rows={partialRows} />
+            <ChainGroup title="Partially exploited" tone="warn" rows={partialRows} />
           )}
           {unexpRows.length > 0 && (
             <ChainGroup title="Unexploited" tone="bad" rows={unexpRows} />

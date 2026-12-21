@@ -65,7 +65,7 @@ describe('"Add an institution": the field', () => {
     // field is named by its label and shows its temporary text alone
     expect(container.querySelector('.tp-find__label').classList.contains('sr-only'), 'the label is not drawn').toBe(true);
     expect(field(container).getAttribute('aria-labelledby')).toBe(container.querySelector('.tp-find__label').id);
-    expect(field(container).getAttribute('placeholder')).toBe('Search institutions, e.g. blacksmith');
+    expect(field(container).getAttribute('placeholder')).toBe('Search this list: blacksmith');
     type(container, 'blacksmith');
     expect(names(container).length).toBeGreaterThan(0);
     expect(names(container)[0]).toMatch(/blacksmith/i);
@@ -105,7 +105,7 @@ describe('"Add a trade good": the field', () => {
     // field is named by its label and shows its temporary text alone
     expect(container.querySelector('.tp-find__label').classList.contains('sr-only'), 'the label is not drawn').toBe(true);
     expect(field(container).getAttribute('aria-labelledby')).toBe(container.querySelector('.tp-find__label').id);
-    expect(field(container).getAttribute('placeholder')).toBe('Search trade goods, e.g. salt');
+    expect(field(container).getAttribute('placeholder')).toBe('Search this list: salt');
     type(container, 'salt');
     expect(names(container).length).toBeGreaterThan(0);
     for (const n of names(container)) expect(n).toMatch(/salt/i);

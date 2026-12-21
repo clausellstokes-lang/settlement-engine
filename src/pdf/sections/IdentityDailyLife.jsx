@@ -62,7 +62,7 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="15"
-        title="Identity & Daily Life"
+        title="Identity & daily life"
         accent={accent}
         sub={id.tier || null}
       />
@@ -344,7 +344,7 @@ function CultureRows({ culture, rawRows, foodwaysLine, architectureLine }) {
     ['Exchange', raw.get('Exchange')],
     ['Foodways', foodwaysLine || culture.foodways],
     ['Sacred life', raw.get('Sacred life')],
-    ['Defense', raw.get('Defense')],
+    ['Defence', raw.get('Defense')],
     ['Social texture', raw.get('Social texture')],
     ['Architecture', architectureLine],
   ].filter(([, value]) => value);

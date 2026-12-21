@@ -41,7 +41,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
   const { posture } = m;
 
   if (!posture.available) {
-    return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">Magic not assessed for this settlement.</p></Surface>;
+    return <Surface as="article" className="lk-page lk-magic-page" data-testid="magic-tab"><p className="lk-magic-line">Magic not assessed.</p></Surface>;
   }
   const { reliance, supply, relyFor, headlineScope, magicLine, magicFrozen, deity, magicCoupling } = m;
 

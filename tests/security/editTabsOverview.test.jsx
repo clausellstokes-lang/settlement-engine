@@ -107,8 +107,8 @@ describe('G-T2: the census of the tab\'s parts', () => {
       const el = container.querySelector(`[data-edit-kit-part="${a}"]`);
       expect(el.closest('.lk-entry__name').firstElementChild).toBe(el);
     }
-    expect(container.querySelector('[aria-label="Edit The settlement"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Hide Council vs Guild"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit the settlement"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Hide Council against Guild"]')).not.toBeNull();
     // the bare-sentence tension stands, with no mark
     expect(container.textContent).toContain('An old grudge between the drover families.');
   });

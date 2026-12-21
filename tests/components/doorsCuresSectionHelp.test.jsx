@@ -13,7 +13,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
-import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 
@@ -41,21 +40,24 @@ beforeEach(() => { H.open = null; });
 afterEach(cleanup);
 
 describe('(b) row 8: the Institutions help', () => {
-  test('the one place the words are made, and the Institutions tab reads that place', () => {
+  // RE-AIMED (WORDS 2, group B, the owner's sheet of 2026-12-21): the Institutions "?" is cut, its words with it; a "?" with no
+  // words left is not drawn. The guarantee re-aimed: no face draws the Institutions help, the Realm closed or opened.
+  test('the one place the words were made holds none, and the Institutions tab draws no "?"', () => {
     const tab = readFileSync('src/components/new/tabs/InstitutionsTab.jsx', 'utf8');
-    expect(tab).toContain('<InfoPill text={SECTION_HELP.institutions} />');
+    expect(tab, 'positive control: the head the "?" stood in').toContain('<div className="lk-houses-head">');
+    expect(tab).not.toContain('SECTION_HELP.institutions');
+    expect(tab).not.toContain('<InfoPill');
   });
 
-  test('the Realm closed: the help leaves the living world out', () => {
-    expect(SECTION_HELP.institutions).toBe(LINE);
+  test('the Realm closed: no help, and a pill handed none draws nothing', () => {
+    expect(SECTION_HELP.institutions).toBeUndefined();
     const { container } = render(<InfoPill text={SECTION_HELP.institutions} />);
-    const words = pillWords(container).toLowerCase();
-    expect(words).toContain(LINE.toLowerCase());
-    expectAbsentWithAnchor(words, 'living world', 'who it backs', 'the Institutions help');
+    expect(pillWords(container).trim()).toBe('');
+    expect(Object.values(SECTION_HELP).join(' ')).not.toContain(LINE);
   });
 
-  test('the Realm opened by the helper: the same one line', () => {
+  test('the Realm opened by the helper: still none', () => {
     H.open = ['realm'];
-    expect(SECTION_HELP.institutions).toBe(LINE);
+    expect(SECTION_HELP.institutions).toBeUndefined();
   });
 });

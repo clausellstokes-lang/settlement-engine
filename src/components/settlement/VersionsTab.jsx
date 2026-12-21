@@ -100,7 +100,7 @@ export function buildVersionTimeline(save) {
     entries.push({
       id: 'canonized',
       ts: cs.canonizedAt,
-      label: 'Canonized. Every event from here forward joins the campaign log',
+      label: 'Canonized. Every event from here joins the campaign log.',
       kind: 'canonize',
       revertable: false,
     });
@@ -255,11 +255,7 @@ function VersionsTimeline({ save }) {
   if (!enabled) {
     return (
       <Surface as="article" className="lk-page lk-versions-page">
-        <p className="lk-versions-line">
-          Version history is currently behind the
-          <code className="lk-versions-code">versionHistory</code>
-          {' '}flag. Flip the flag to preview.
-        </p>
+        <p className="lk-versions-line">Under development</p>
       </Surface>
     );
   }
@@ -332,7 +328,7 @@ function VersionsTimeline({ save }) {
                 confirmRevert === e.id && !phone ? (
                   <p className="lk-versions-actions">
                     <span className="lk-versions-confirm">
-                      Confirm? Reverting creates a new snapshot first.
+                      Revert to this snapshot? A new snapshot is taken first.
                     </span>
                     <Verb onAction={() => handleRevert(e.id)}>Revert</Verb>
                     <Verb onAction={() => setConfirmRevert(null)}>Cancel</Verb>

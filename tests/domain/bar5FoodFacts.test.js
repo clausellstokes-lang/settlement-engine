@@ -62,7 +62,7 @@ function pageOf(s, raw) {
     return [`${h.name} · Economy`, ...(chips.length ? [`Services · ${chips.join(' · ')}`] : [])];
   });
   return [
-    '== Systems/Resources ==', ...(failed ? [`✗ Failed this year · ${failed.charAt(0).toUpperCase()}${failed.slice(1)}`] : []),
+    '== Systems/Resources ==', ...(failed ? [`Failed this year · ${failed.charAt(0).toUpperCase()}${failed.slice(1)}`] : []),
     'Commodities available', items.join(' · '),
     '== Systems/Economics ==', ...(fishMark ? [`Fish & Maritime Produce ${fishMark}`] : []), food,
     '== Systems/Institutions ==', ...cards,

@@ -45,7 +45,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="09"
-        title="Power Structure"
+        title="Power structure"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={p.governmentType ? cap(p.governmentType) : undefined}
       />

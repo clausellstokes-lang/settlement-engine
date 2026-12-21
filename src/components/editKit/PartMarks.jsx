@@ -23,7 +23,8 @@ import '../../styles/editKit.css';
  * THAT FAILS SAYS SO: the eye returns to what the row holds, and one line by the part says what happened and the one thing
  * to do, said politely to a screen reader; the line leaves at the next press of any of the kit's marks.
  *
- * @param {{ address: string, label: string, eye?: boolean, quill?: boolean }} props
+ * @param {{ address: string, label: string, eye?: boolean, quill?: boolean, spoken?: string }} props  `spoken`: a heading's name as the
+ *   quill says it in the middle of a sentence ("Edit the settlement"); a name is said as `label`
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
 const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
@@ -37,7 +38,7 @@ export const HELD_BACK = 'Hidden from readers to start with';
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.', show: 'Could not show this. Try again.' });
 
-export default function PartMarks({ address, label, eye = false, quill: asksQuill = false }) {
+export default function PartMarks({ address, label, eye = false, quill: asksQuill = false, spoken = null }) {
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
@@ -49,7 +50,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
   const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
   if (kit.editing) {
     const eyeName = heldBack ? HELD_BACK : `${hidden ? 'Show' : 'Hide'} ${label}`;
-    const quillName = `Edit ${label}`;
+    const quillName = `Edit ${spoken ?? label}`;
     const failed = eye ? kit.failedEye(address) : null;
     return (
       <>

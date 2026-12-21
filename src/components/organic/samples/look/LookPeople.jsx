@@ -106,7 +106,7 @@ function PersonLine({ p }) {
     <p className="lk-entry__lead lk-people-line">
       <a className="lk-entry__name" href={`#${p.id}`}>{p.name}</a>
       {p.role && <span className="lk-people-role">{p.role}</span>}
-      {p.house && <span className="lk-people-house"><a href={`#institution-${slug(p.house)}`}>{p.house}</a></span>}
+      {p.house && <span className="lk-people-house"><a href={`#institution-${slug(p.house)}`} aria-label={`Go to ${p.house}`}>{p.house}</a></span>}
       {p.dot && <> <span className="lk-people-dot">{p.dot}</span> <span className="lk-people-standing">{p.standing}</span></>}
     </p>
   );

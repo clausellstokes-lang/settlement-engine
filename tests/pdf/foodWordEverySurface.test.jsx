@@ -62,7 +62,7 @@ const disagreements = (town) => {
   // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the Overview's Food Security is a row of the kit's situation register, which
   // prints the band's word in the page's ink and draws no colour of its own; so the row's word is the band, and no element
   // of the row carries a colour that could disagree with it.
-  const ovRow = [...overview.container.querySelectorAll('th')].find((th) => th.textContent === 'Food Security:')?.parentElement;
+  const ovRow = [...overview.container.querySelectorAll('th')].find((th) => th.textContent === 'Food security:')?.parentElement;
   const ovWord = ovRow?.querySelector('.lk-rating__word')?.textContent?.trim();
   const ovColours = ovRow ? [...ovRow.querySelectorAll('*')].map((el) => /** @type {HTMLElement} */ (el).style.color).filter(Boolean) : [];
   if (ovWord !== statusCase(want.label)) out.push(`overview: ${ovWord} / ${statusCase(want.label)}`);

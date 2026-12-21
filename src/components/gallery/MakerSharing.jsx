@@ -494,7 +494,6 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </label>
         <div className="ms-field">
           <span className="ms-label" {...part('description', W.description, choice === 'public')}>{W.description}</span>
-          <span className="ms-hint" data-sharing-note="description">{SHARE_SETTINGS.descriptionNote}</span>
           <DescriptionOnPaper value={description} onChange={setDescription} />
         </div>
         <div className="ms-field">
