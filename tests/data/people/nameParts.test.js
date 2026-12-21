@@ -142,7 +142,7 @@ describe('a name of today\'s shape reads exactly as today', () => {
       }
     }
     expect(read).toBeGreaterThan(100000);
-  });
+  }, 900000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling of 22:15 UTC): the lists the owner ordered grown; measured alone 426.7 s; was the default 20000
 });
 
 describe('a culture\'s rows join as data, with no change of code (N-19 point 8 (l))', () => {
