@@ -21,7 +21,7 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 const M = vi.hoisted(() => ({ mobile: false }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => M.mobile, getIsMobile: () => M.mobile }));
 vi.mock('../../src/lib/analytics.js', () => ({
-  track: vi.fn(), Funnel: {}, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+  track: vi.fn(), Funnel: { homepageView: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 
 import { useStore } from '../../src/store/index.js';
@@ -63,6 +63,16 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         seat({ tier });
         const { container } = render(<GenerateWizard isMobile={mobile} />);
         const rows = census(container);
+        // RE-AIMED (POP-UPS 8, the small list's point (5); PHONE VIEW 1, GenerateWizard.jsx: at a phone's width Designer mode is
+        // not drawn, the pick of a size and the one button stay): was the same 30 and 36 rows as the desk; on the phone no row of
+        // Basic's form is drawn and nothing unfolds, and the six sizes stand.
+        if (mobile) {
+          const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+          expect(container.querySelectorAll('select').length).toBe(0);
+          expect(rows.filter((r) => EXPECTED.folded.some((e) => same(e, r)))).toEqual([]);
+          expect(rows.filter((r) => /^(Thorpe|Hamlet|Village|Town|City|Metropolis)\d/.test(r.name)).length).toBe(6);
+          return;
+        }
         // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the six "Help: ..." rows left the form, so the census is the stored one less exactly those rows (36 less 6, 42 less 6); the stored file is read as it stands.
         expect(EXPECTED.folded.filter(isHelpRow).length).toBe(6);
         expect(EXPECTED.unfolded.filter(isHelpRow).length).toBe(6);
@@ -116,7 +126,9 @@ describe('Create, Basic: every select is named by the label it prints (the chair
       seat({ tier: 'premium' });
       const { container } = render(<GenerateWizard isMobile={mobile} />);
       const sels = [...container.querySelectorAll('select')];
-      expect(sels.length).toBe(8);
+      // RE-AIMED (POP-UPS 8, point (5); PHONE VIEW 1): was 8 on the phone too; the phone draws Basic's form no more, so no select.
+      expect(sels.length).toBe(mobile ? 0 : 8);
+      if (mobile) return;
       const rows = sels.map((s) => ({ label: printedLabel(s).replace(/\?$/, ''), name: nameOf(s) }));
       expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Themes', 'Age', 'Regional threat', 'Magic in the world']);
       for (const r of rows) expect(r.name, `the select under "${r.label}"`).toBe(r.label);
@@ -138,6 +150,8 @@ describe('Create, Basic: every "?" mark is spoken "Help: " + the label its field
       expect(controls.filter((el) => /^Help:/.test(nameOf(el)) || /^Help:/.test(el.getAttribute('aria-label') || ''))).toEqual([]);
       expect(container.querySelector('[role="tooltip"]')).toBeNull();
       const labels = [...container.querySelectorAll('select')].map((s) => printedLabel(s));
+      // RE-AIMED (POP-UPS 8, point (5); PHONE VIEW 1): on the phone no label of Basic's form prints (no select stands).
+      if (mobile) { expect(labels).toEqual([]); return; }
       for (const label of ['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic in the world?']) expect(labels).toContain(label);
     });
   }
