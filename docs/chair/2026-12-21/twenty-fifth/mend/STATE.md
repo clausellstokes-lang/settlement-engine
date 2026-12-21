@@ -81,6 +81,7 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 ## RED ON THE BASE
 
 - `tests/lint/moduleScopeCwdRatchet.test.js` A4: `tests/build` holds 30, banked at 29; no file of this lane stands there.
+- `tests/lint/netCurrentExtractorAnchor.walker.test.js`: six files of other seats under `tests/security`; none of this lane's.
 - `tests/lint/testRatchet.test.js`, the owner-gated row's grant: red in this shallow checkout.
 
 ## FOR STRIKING

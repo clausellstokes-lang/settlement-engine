@@ -139,8 +139,9 @@ describe('229 on the whole chain', () => {
     const text = (n) => {
       const file = readdirSync(MIGRATIONS_DIR).find((f) => f.startsWith(`${n}_`));
       const txt = readFileSync(join(MIGRATIONS_DIR, file), 'utf8');
-      const at = txt.lastIndexOf('create or replace function public.publish_settlement(');
-      expect(at, file).toBeGreaterThan(-1);
+      const named = txt.lastIndexOf('function public.publish_settlement(target_id uuid)');
+      expect(named, file).toBeGreaterThan(-1);
+      const at = txt.lastIndexOf('\n', named) + 1; // the statement's own line, whole
       return txt.slice(at, txt.indexOf('\n$$;', at) + 4);
     };
     const old = text(225);
