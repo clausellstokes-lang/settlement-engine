@@ -487,8 +487,19 @@ function Reference() {
       ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
     ]}]),
   ];
+  // THE LONG PAGES' ROW G7 (2026-12-21): the site's pages, a dossier, the Library and the Gallery first; the Compendium
+  // after them; the account last.
+  const account = sections.findIndex((s) => s.heading === 'Manage your account');
+  const drawSection = (s) => (
+    <Fragment key={s.heading}>
+      {s.lead && <SubHead>{s.lead}</SubHead>}
+      {s.leadLine && <p>{s.leadLine}</p>}
+      <RefSection heading={s.heading} caps={s.caps} rows={s.rows} mark={s.mark} />
+    </Fragment>
+  );
   return (
     <>
+      {sections.slice(0, account).map(drawSection)}
       {/* Reference lookups delegate to the Compendium — the live catalog spine. */}
       <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
@@ -505,13 +516,7 @@ function Reference() {
           </p>
         )}
       </div>
-      {sections.map((s) => (
-        <Fragment key={s.heading}>
-          {s.lead && <SubHead>{s.lead}</SubHead>}
-          {s.leadLine && <p>{s.leadLine}</p>}
-          <RefSection heading={s.heading} caps={s.caps} rows={s.rows} mark={s.mark} />
-        </Fragment>
-      ))}
+      {sections.slice(account).map(drawSection)}
     </>
   );
 }
