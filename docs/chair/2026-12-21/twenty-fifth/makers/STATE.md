@@ -5,9 +5,8 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done and pushed: (b), (a), (c), (d), (T), (f), (P), (Q) (on lane/first-hundred-2026-12-21, its STATE), (R) 4f8d95c5db
-   and its re-aims (HELD READER 1). The chair's last word on (Q): the closing line becomes "Members appear by their
-   public name, never by their account." on lane/first-hundred, its pin with it, HELD READER 1. Then stand by.
+0. SEAT CLOSED by the chair: every unit STANDS (READER 1 and READER 3), (R) and the First Hundred line and disabled case
+   included. Nothing more is ordered. The deepCraftKillList red is on the chair's list for the join.
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
