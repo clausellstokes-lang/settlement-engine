@@ -10,10 +10,18 @@ BUILT, BY SHA:
   of 487 on the fourteen towns (5 more cards bear a description, "The Veteran Soldier", no name the rules make); 5947 of
   5947 on the 200. Cases: `tests/generators/people/namesOffered.test.js`, `personAttributeName.test.js` (its new case).
 - 0bfd520e89: the pin re-aimed (below).
+- 9cf36a4307, THE SLAVIC-INSPIRED BLOCKS (the chair's ruling (i)): in `namingData.js` (slavic) 10 men's and 4 women's names
+  of other peoples replaced, 6 already held leave (104 men, 89 women); the halves "burg" (2), "nick" (2), "pol", "vich" to
+  "ozero", "luki", "pole", "gora", "brod", "sad"; "Raven" to "Crna"; "Stred" leaves (29 first halves). Each block its own
+  mark: `rowOfTown` reads `block.marks ?? row.marks`; the East block "Molodoy" on a man, the South block none; "Molodoy"
+  declared to the reader in `nameForms.js` (the English mark stays read). Its case in `namesOwnLanguage.test.js`, red first.
+  NOT MEASURED: how many of the 200 towns' names it moved.
 
 HELD, NOT COMMITTED (unit 3 (a) and (b); the facts sent to the chair, its ruling awaited):
-- The one rule (`nameMaker.js :: nameTakenInTown`, read by every maker and by the add) is written and kept as a patch off
-  the tree. With it: 21 towns of 200 holding a pair fall to 1; 47 people changed in 21 towns.
+- The one rule (`nameMaker.js :: nameTakenInTown`, read by every maker and by the add) is written and kept OFF THE TREE,
+  beside this file: `held/unit-a-held.patch.txt` (it applies on 9cf36a4307 by `git apply`; it holds the rule, the add's
+  reading of it, AND the two re-picks tried in scratch, not ruled) and `held/oneWordNameTaken.test.js.txt` (its red case,
+  for `tests/generators/people/`). With it: 21 towns of 200 holding a pair fall to 1; 47 people changed in 21 towns.
 - THREE DRAWS HAVE NO TRY TO SPEND, so the rule alone does not reach nought: the Germanic row (its given name is the
   birth's draw); a ruler's one name (T4 stays 11); a Latin noble house's woman (names2-one-64).
 - TRIED IN SCRATCH: the Germanic row and the ruler re-pick the given name from the culture's own list where the name is
@@ -26,9 +34,14 @@ RED, AND WHY:
 - `tests/domain/townEdit/removePerson.test.js` T4 (11), `addPersonOverlay.test.js`, `addPersonPasses.test.js` (the chain,
   hamlet add 19): as NAMES 2 left them; they wait for unit (a).
 - `tests/lint/writerReach.walker.test.js`: 9 red on the base a54bbc1ce1 itself (a frozen register); not this seat's.
+- Red on 08411ca0a2 before the Slavic block and the same after, not this seat's: `tests/generators/bar3PeopleTies.test.js`
+  (3), `institutionBudgetPromise.test.js`, `x46NpcBand.test.js`, `tests/domain/traditionDescription.test.js`,
+  `tests/domain/summary/inlandScopePhrases.test.js` (stored towns and pinned names, the join's).
 
 NOT BUILT: the add hands the maker no birth seed, so a newcomer in a town of a row with blocks is named by the row's first
-block (found, sent to the chair). The blocks still owed (NAMES 2's plan, point 6), none started.
+block (found, sent to the chair). The blocks still owed (NAMES 2's plan, point 6) but the Slavic: the bynames with no
+"the" (ruling (ii)), the Norse block and its letters, the Celtic split, a town's name from its own block, the Arabic space,
+the Irish spelling, the Steppe clans, the Maya block, the day names, the Greek "-idai", the rest of ROWS-1 (vi) and ROWS-1b.
 
 FOR STRIKING:
 - The editor's offer for a person: was a given name with a family name (1416 for a Germanic thorp); now every name the
@@ -45,11 +58,13 @@ THE TESTS RE-AIMED:
 
 RESUME PLAN:
 1. Read COMMON-TWENTY-FIFTH, the seating message of NAMES 3 (from the chair), this section, then NAMES 2's below.
-2. Unit (a): take the chair's ruling on the three draws with no try; the rule is `nameTakenInTown` in `nameMaker.js`, every
-   maker's `taken.has` routed through it, `addPerson.js` reading it at the clash and handing the town's names at the birth;
-   its case `tests/generators/people/oneWordNameTaken.test.js` (the 200 seeds, red at 21 on the base). One commit.
+2. Unit (a): take the chair's ruling on the three draws with no try (asked twice by NAMES 3, not answered when the seat
+   closed at its line). Then `git apply docs/chair/2026-12-19/twenty-fourth/names/held/unit-a-held.patch.txt`, take out
+   what was not ruled (the two re-picks are the lines with `drawn` in `makeName` and the ruler's `again(ruler)`), copy the
+   case from `held/` into `tests/generators/people/oneWordNameTaken.test.js`, bring it to the ruling, one commit. Also
+   `personAttribute.js :: nameOptions` may then read the one rule.
 3. Unit (b): after (a), run removePerson, addPersonOverlay, addPersonPasses by name; change no test; send the counts.
-4. Then the blocks owed, NAMES 2's plan point 6, with the chair's rulings (i) to (iii) of the seating message; the Norse
+4. Then the blocks owed (the Slavic is DONE), NAMES 2's plan point 6, with the chair's rulings (ii) and (iii); the Norse
    block's case also proves no thorn, no eth, no accent in a born name over the 200 seeds (the chair, 05:15 UTC).
 5. A scratch probe is never left under `tests/`: the push's hook lints it.
 
