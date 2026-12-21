@@ -2,35 +2,106 @@
 
 Seat: FIX 1, seated by the twenty-fifth chair (SEAT-FIX-1.txt on the record branch). Base: lane/fifth-join-2026-12-13
 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27). Order: the record's lists to fix afterwards (AB-5 point 15 with
-the lists it names, AB-6 point 8). Updated 13:56 UTC on 2026-12-21.
+the lists it names, AB-6 point 8). Updated 14:24 UTC on 2026-12-21.
 
 ## RESUME PLAN
-1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`.
-2. The base run of the listed files is in the TABLE below (step (a)); rows marked "to run" are not yet run.
-3. Step (b): for each red row, check the live lanes (`lane/*-2026-12-2*`) for the same path; mark "on lane X".
-4. Step (c): the rest, one item a commit, smallest change; re-aims listed below.
-5. Step (e): browser specs one file at a time by the pop-ups lane's set-up.
-6. Then one line to the chair that the list is done, with the tip.
+1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
+2. Step (a) is done: the TABLE below (base runs, one file at a time, logs read from files).
+3. Step (b) is done for every red row: "on lane X" rows are left.
+4. Step (c): take the next row marked "TO DO" in the TABLE, top down; one row a commit; run that file by name; push.
+5. Rows marked "QUESTION" are sent to the chair in one line each and left.
+6. Step (e): the browser specs of the pop-ups lane's STATE (its section "THE NINE BROWSER SPECS"), one file at a time,
+   by its set-up (dev server on 5173, scratch config on /opt/pw-browsers/chromium, traces off, never committed).
+7. Then one line to the chair that the list is done, with the tip.
 
-## TABLE (base state by my own run, one file at a time)
-| file | record says | base |
-|---|---|---|
-| (run in progress) | | |
+## TABLE (base = join 27, by my own run, one file at a time)
+Base counts are failed of total. "re-aimed" rows are green at the tip by name.
 
-## BUILT, by sha
-(none yet)
+| file | record says | base | now |
+|---|---|---|---|
+| tests/components/createFirstOneControl.test.jsx | AB-4 9 (2) | 2 of 7 red | re-aimed, 7 of 7 |
+| tests/components/createFirstScreen.guards.test.jsx | AB-4 9 (4) | 4 of 28 red | 2 re-aimed; 2 snapshot cases ON LANE long-pages (see RED, WHY) |
+| tests/components/createFormFrame.test.jsx | AB-4 9 (7) | 7 of 33 red | re-aimed, 33 of 33 |
+| tests/ui/galleryCommentsTombstone.test.jsx | AB-4 9 (1) | 1 of 5 red | re-aimed, 5 of 5 |
+| tests/ui/lookChromeIndexTabs.test.jsx | AB-4 9 tabs' index (4 left) | 5 of 21 red | TO DO |
+| tests/domain/coherence/readerBattery.test.js | AB-4 9 Defence row's battery (1) | green 42 | left (green) |
+| tests/components/dossierPhoneFloorAllViews.test.jsx | AB-4 9 phone floor (2) | 2 of 3 red | TO DO |
+| tests/components/exportDraftButton.test.jsx | AB-4 9 export press (1) | 1 of 5 red | re-aimed, 5 of 5 |
+| tests/ui/dossierBarLive.test.jsx | AB-4 9 dossier's bar (2) | 2 of 20 red | re-aimed, 20 of 20 |
+| tests/ui/dossierFrameSwitch.test.jsx | AB-4 9 frame's switch (2) | 2 of 6 red | TO DO |
+| tests/ui/editModeVerbsInTheBox.test.jsx | AB-4 9 edit verbs' host (1) | 1 of 12 red | re-aimed, 12 of 12 |
+| tests/components/welcomeJourney.test.jsx | AB-4 9 welcome page's controls (1) | 1 of 4 red | re-aimed, 4 of 4 |
+| tests/lint/presumedThings.walker.test.js | AB-4 9 the walker (3) | 3 of 47 red | ON LANES long-pages, ties (its register) |
+| tests/lint/guideControls.guard.test.js | AB-4 9 Guide's guard (1) | 1 of 9 red | TO DO |
+| tests/lint/errorCopyBaseline.test.js | AB-4 9 error-copy guard (2) | green 2 | left (green) |
+| tests/config/viewPages.test.js | AB-3 8 (the Forge address) | 1 of 290 red | ON LANE pop-ups (viewPages.today.json) |
+| tests/components/phoneChromeFloor.census.test.js | AB-3 8 | 2 of 9 red | TO DO |
+| tests/lint/loadingNarrationRatchet.test.js | AB-3 8 | 1 of 6 red (37 > 36) | QUESTION (see RED, WHY) |
+| tests/components/createBasicCensus.test.jsx | AB-3 8 apostrophe; AB-5 13 (b) four phone cases | 4 of 9 red | ON LANE pop-ups (re-aimed there, fd98d6d6) |
+| tests/components/createAdvancedCensus.test.jsx | AB-3 8 apostrophe | 2 of 4 red (2 skipped) | TO DO |
+| tests/components/bar2ServicesRows.test.jsx | AB-3 8 (1) | 1 of 5 red | TO DO |
+| tests/build/vendorPdfLazy.test.js | AB-4 15 (d) | 2 of 59 red (32 skipped: need a build) | TO DO |
+| tests/components/shareToGalleryReloadSeed.test.jsx | AB-5 13 (b) share box's mounts (1)? | 1 of 7 red | TO DO (to confirm it is the case named) |
+| tests/components/lookPanelsSharePanel.test.jsx, shareSettingsPanel.test.jsx | (searched for the share box's mounts) | green | left (green) |
+| tests/design/boxedPanels.test.js | AB-5 13 (b) design census figures? | 1 of 4 red | TO DO (to confirm) |
+| tests/design/deepCraftKillList.test.js | AB-5 13 (b) design census figures? | 2 of 4 red | TO DO (to confirm) |
+| tests/build/supplyTablesLazy.test.js | AB-5 13 (b) goods roster against a build? | 4 green, 2 skipped (need a build) | not runnable here (build) |
+| tests/foundry/journalMarksCrisisRows.test.js | AB-6 8 journal's famine row | 5 of 16 red | TO DO |
+| tests/architecture/powerKindNameReads.test.js | AB-6 8 kind-by-name roster | 1 of 3 red | TO DO |
+| tests/store/deadOperationRatchet.test.js | AB-6 8 premise case | 1 of 10 red | TO DO |
+| tests/components/kindClaimNotFlat.test.jsx | AB-6 8 (2) | green 5 | left (green) |
+| tests/components/pdfCureLeadingExportRoutes.test.jsx | AB-6 8 print's cure files (3) | 1 of 5 red | TO DO |
+| tests/components/pdfCureStampServedExports.test.js, tests/domain/pdfCureExportGoodAsPrinted.test.js | AB-6 8 print's cure files | green | left (green) |
+| tests/property/editCorpusRatchet.test.js | AB-6 8 (4 of 8 pins) | not done in 10 min | TO RUN alone in the background |
 
-## RE-AIMS (file, old, new, cause)
-(none yet)
+FOUND RED ON THE BASE, NOT ON THE RECORD'S LIST (named, not built; listed by the hooks seat's page or the words seats):
+magicMeasuresApart (1), upkeepVocation (1), economyReadModelCoverage.walker (1), institutionLabelSeam.census (1),
+proseNumerics (3), restoredSubsections (1), powerTabSwitch (3), campaignFolderAdvanceInterval (1), compendiumGrammar
+(2), libraryLivingSurface (1), launchLock.upsells (1). Green on the base: finalRecordCensus, journalChainStateIsTheCards,
+journalForcesNoProvenance, accountShareTakeDown, organicIndexTabs, indexTabsRowAlone, coherenceBattery,
+defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pageCensus.walker, dossierDeviceCeilings.
+
+## BUILT, by sha (each a test re-aim in a commit of its own)
+- 6ff6b6b487 createFirstOneControl; 982c708783 createFirstScreen.guards (gold probe); a692a6c8b2 createFormFrame;
+  e5fb33b6b7 exportDraftButton; 70c309f611 welcomeJourney; 44faf1defa dossierBarLive; 67d8149ce5 editModeVerbsInTheBox;
+  213d89ed82 galleryCommentsTombstone.
+
+## RE-AIMS (file: old; new; cause)
+- createFirstOneControl, createFirstScreen.guards: the gold action read by `--sf-btn-bg`; read by `--blot-ink`; the
+  shared Button draws a blot (BLOT EACH 1), whose ink token is `--blot-ink` and whose fill is `--blot-fill`.
+- createFormFrame: seven phone arms held the desk's form; on a phone no part of the form and the six sizes stand
+  (PHONE VIEW 1, GenerateWizard.jsx); its analytics double lacked `Funnel.homepageView`. The form of POP-UPS 8's re-aim.
+- exportDraftButton: an export-capable non-staff tier drew "Export dossier"; nothing drawn (the launch teaser is not
+  drawn while the launch switch is off, the owner's word of 2026-12-18).
+- welcomeJourney: the launch-locked "See Cartographer" drawn disabled; not drawn (same switch).
+- dossierBarLive: (1) the owner's face allowed no style on a button; a button's own blot shape (`--blot-own-calm` or
+  `--blot-own-tight`, a drawn mask) is allowed; (2) the mount scan read raw text; it reads code with comments blanked
+  (WizardOutputToolbar.jsx names the bar's file in comments alone).
+- editModeVerbsInTheBox: `chip={<PhaseBadge chipOnly />}`; `chip={<PhaseBadge chipOnly deskSize={14} />}` (FIXES 6 (BB)).
+- galleryCommentsTombstone: the kebab "Comment options" then a "Report" menu item; the "Report" line (GALLERY VISITOR 1).
+
+## RED, WHY
+- createFirstScreen.guards, the two markup snapshots of FoundingWorlds: moved by the blot, the font floors, "Visit" to
+  "Forge your own", the deck's line cut, AND the Mossgate teaser's "harbour" to "harbor"; lane long-pages moves that
+  teaser back to "harbour". Re-recorded after that lane joins, not before.
+- loadingNarrationRatchet: 37 silent `fallback={null}` against a pin of 36. Since the pin (f5d51f56da): App.jsx -1,
+  WizardOutputToolbar.jsx -1, OutputContainer.jsx +1, gallery/ReaderPreview.jsx +1, gallery/SharingPreview.jsx +1.
+  QUESTION to the chair: a narrated fallback adds words no order gives; proposed smallest answer: the chair names the
+  words, or rules the pin to 37 naming the three.
 
 ## NOT MINE (left, named)
 - tests/property/generatorGoldenMaster.test.js: stored reference towns, never recorded on a lane.
 - the browser case of the renames' quill: red while that page is closed, by order.
 - the first-paint budgets and the engine chunk's size: another seat's.
-- every case under tests/security: a proposed re-aim goes to the chair by message; written only on its word.
+- every case under tests/security (three of AB-2 point 2): a proposed re-aim goes to the chair by message.
+- AB-6 8: the gate's F1 to F7 and the rename's S1 to S9: their particulars are in the private hand-over; not found here.
+- AB-5 7, the second reader's four: hover words and comments of the money unit (dark until buying opens) and one test's
+  stale title (not found by name).
 
 ## FOR STRIKING
 (none yet)
 
 ## CHOICES NOT BUILT
-(none yet)
+- createFirstOneControl: its "plain face" check still compares `--sf-btn-bg` (now equal for every blot); not red, left.
+- galleryCommentsTombstone: the signed-out case asserts no "Comment options" button, which no longer exists; not red,
+  left; and the case's title still says "kebab".
