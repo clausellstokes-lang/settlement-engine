@@ -7,8 +7,8 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit } from '../../store/townEditSession.js';
 import { townRumorsOf, rumorFactsOf } from '../../domain/rumors/townRumors.js';
-import { townRumorWordsOf, rumorFrameOf } from '../../domain/rumors/rumorWords.js';
-import { rumourEditsOf, toldIdsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, ADDABLE_POOLS, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../../domain/rumors/rumourEdits.js';
+import { townRumorWordsOf, rumorFrameOf, namedSlotsOf } from '../../domain/rumors/rumorWords.js';
+import { rumourEditsOf, toldIdsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, ADDABLE_POOLS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../../domain/rumors/rumourEdits.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
@@ -42,8 +42,14 @@ const set = (fn) => useStore.setState(fn);
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, any>} */ (v) : null);
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {string} pool @returns {string[]} the person slots a pool's lines hold */
-const slotsOf = (pool) => PERSON_SLOTS.filter((k) => (RUMOR_LINES[pool] || []).some((l) => l.text.includes(`{${k}}`)));
+/**
+ * The maker's words taken off a rumour of a pool: its people again those its line has a place for, none left empty.
+ * @param {Record<string, any>} c @param {string} pool @returns {Record<string, any>}
+ */
+const unwritten = (c, pool) => {
+  const people = Object.fromEntries(namedSlotsOf(pool).map((k) => [k, c.people?.[k]]).filter(([, v]) => v));
+  return { ...c, words: undefined, people: Object.keys(people).length ? people : undefined };
+};
 /** A pool's line with its slots shown as a gap. @param {string} text */
 const gapped = (text) => text.replace(/\{[^}]*\}/g, '\u2026');
 /** A pool's line drawn as the person's page draws an option (TownPersonPage.jsx): its words wrap and stand at the left as a row's. */
@@ -75,14 +81,19 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
   const [draft, setDraft] = useState(stored);
   const moved = JSON.stringify(draft) !== JSON.stringify(stored);
   const preview = useMemo(() => (base ? { ...base, dmNotes: { ...(rec(base.dmNotes) || {}), rumours: draft } } : null), [base, draft]);
-  const words = useMemo(() => (preview ? townRumorWordsOf(preview) : []), [preview]);
+  const words = useMemo(() => {
+    const told = preview ? townRumorWordsOf(preview) : [];
+    // the maker's own rumour stays on the page while its words are empty
+    const bare = draft.added.filter((a) => !a.pool && !str(a.words)).map((a) => ({ id: a.id, telling: '', kind: '', so: a.truth || '' }));
+    return [...told, ...bare];
+  }, [preview, draft]);
   const made = useMemo(() => new Map((base ? townRumorsOf(base) : []).map((r) => [r.id, r])), [base]);
   const people = useMemo(() => {
     const map = base ? rumorFactsOf(base).people : new Map();
     return orderByName([...map.entries()].map(([id, n]) => ({ id, name: String(n?.name || id) })), (p) => p.name);
   }, [base]);
   const houses = useMemo(() => (base ? orderByName([...new Set(liveInstitutions(base).map((i) => String(rec(i)?.name || '').trim()).filter(Boolean))], (n) => n) : []), [base]);
-  const poolLines = useMemo(() => ADDABLE_POOLS.flatMap((pool) => (RUMOR_LINES[pool] || []).map((l, line) => ({ pool, line, text: gapped(l.text) }))), []);
+  const poolLines = useMemo(() => ADDABLE_POOLS.filter((pool) => namedSlotsOf(pool).length <= people.length).flatMap((pool) => (RUMOR_LINES[pool] || []).map((l, line) => ({ pool, line, text: gapped(l.text) }))), [people]);
   const found = rankAddingRows(poolLines, query, (r) => [r.text]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
@@ -111,8 +122,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
   });
   /** @param {string} pool @param {number} line */
   const addFromPool = (pool, line) => {
-    const slots = slotsOf(pool);
-    const picked = Object.fromEntries(slots.map((slot, i) => [slot, people[i % Math.max(people.length, 1)]?.id]).filter(([, v]) => v));
+    const picked = Object.fromEntries(namedSlotsOf(pool).map((slot, i) => [slot, people[i]?.id]).filter(([, v]) => v));
     setDraft((d) => ({ ...d, added: [...d.added, { id: mintId(), pool, line, people: picked }] }));
     setQuery('');
   };
@@ -188,7 +198,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                   <div className="tp-namerow">
                     <input id="tp-rumour-find" className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query} placeholder={W.searchRumours}
                       aria-label={W.findRumour} aria-describedby="tp-rumour-pool-head" disabled={working} onChange={(e) => setQuery(e.target.value)} />
-                    <DieMark label={W.rumourLine} disabled={working || !people.length}
+                    <DieMark label={W.rumourLine} disabled={working || !poolLines.length}
                       onPress={() => { const r = poolLines[Math.floor(Math.random() * poolLines.length)]; addFromPool(r.pool, r.line); }} />
                   </div>
                   {found && (found.length ? (
@@ -196,7 +206,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
                       {found.slice(0, 12).map((r) => (
                         <li key={`${r.pool}:${r.line}`} className="tp-item">
                           <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={draft.added.some((x) => x.pool === r.pool && x.line === r.line)}
-                            disabled={working || !people.length} onClick={() => addFromPool(r.pool, r.line)}>{r.text}</Button>
+                            disabled={working} onClick={() => addFromPool(r.pool, r.line)}>{r.text}</Button>
                         </li>
                       ))}
                     </ul>
@@ -218,19 +228,24 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
               const lines = RUMOR_LINES[pool] || [];
               const named = r ? toldIdsOf(r) : {};
               const written = !!e.words || (!!a && !a.pool);
+              // THE PEOPLE IT NAMES, beside the maker's own words too (the chair's order of 2026-12-21): there they change no word, a place may
+              // be left empty, and a second stands where the rumour had one or once a first is chosen
+              const own = namedSlotsOf(pool);
+              const places = namedSlotsOf(pool, written).map((slot) => ({ slot, value: String(e.people?.[slot] ?? (own.includes(slot) ? named[slot] : '') ?? '') }))
+                .filter((p, i, all) => !i || own.includes(p.slot) || p.value || all[0].value);
               const place = e.place !== undefined ? e.place : r ? String(r.place?.name || '') : '';
               return (
                 <section key={w.id} className="tp-class" data-town-rumour={w.id}>
                   <div className="tp-part tp-namerow">
                     <textarea className="tp-line-edit" rows={1} aria-label={W.rumourWords} maxLength={RUMOUR_WORDS_MAX} disabled={working}
                       value={e.words ?? w.telling}
-                      onChange={(ev) => { const v = ev.target.value.replace(/\n/g, ''); if (e.words === undefined && v === w.telling) return; change(w.id, (c) => ({ ...c, words: v.trim() ? v : undefined })); }} />
+                      onChange={(ev) => { const v = ev.target.value.replace(/\n/g, ''); if (e.words === undefined && v === w.telling) return; change(w.id, (c) => (v.trim() ? { ...c, words: v } : !a || a.pool ? unwritten(c, pool) : { ...c, words: '' })); }} />
                     {lines.length > 1 && <DieMark label={W.rumourLine} disabled={working}
-                      onPress={() => change(w.id, (c) => ({ ...c, words: undefined, line: another(lines.length, typeof c.line === 'number' ? c.line : -1) }))} />}
+                      onPress={() => change(w.id, (c) => ({ ...unwritten(c, pool), line: another(lines.length, typeof c.line === 'number' ? c.line : -1) }))} />}
                   </div>
-                  {!written && slotsOf(pool).map((slot, i) => (
-                    <PersonPick key={slot} label={i ? W.rumourAlsoNamed : W.rumourNamed} people={people} disabled={working}
-                      value={e.people?.[slot] ?? named[slot] ?? ''}
+                  {places.map(({ slot, value }, i) => (
+                    <PersonPick key={slot} label={i ? W.rumourAlsoNamed : W.rumourNamed} disabled={working} none={written}
+                      people={people.filter((p) => !places.some((o) => o.slot !== slot && o.value === p.id))} value={value}
                       onPick={(id) => change(w.id, (c) => ({ ...c, people: { ...(c.people || {}), [slot]: id } }))} />
                   ))}
                   <HeardPick houses={houses} value={place} disabled={working} onPick={(v) => change(w.id, (c) => ({ ...c, place: v }))} />
@@ -260,10 +275,11 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
 }
 
 /**
- * One person a rumour names: found by the adding pages' search (common words, spelling twins), chosen from the town's people.
- * @param {{ label: string, people: Array<{ id: string, name: string }>, value: string, disabled: boolean, onPick: (id: string) => void }} props
+ * One person a rumour names: found by the adding pages' search (common words, spelling twins), chosen from the town's people;
+ * `none`: it may be left empty (beside the maker's own words).
+ * @param {{ label: string, none: boolean, people: Array<{ id: string, name: string }>, value: string, disabled: boolean, onPick: (id: string) => void }} props
  */
-function PersonPick({ label, people, value, disabled, onPick }) {
+function PersonPick({ label, none, people, value, disabled, onPick }) {
   const id = useId();
   const [query, setQuery] = useState('');
   const ranked = rankAddingRows(people, query, (p) => [p.name]);
@@ -271,8 +287,8 @@ function PersonPick({ label, people, value, disabled, onPick }) {
   return (
     <div className="tp-part tp-typed">
       <div className="tp-find__field" id={id}>{label}</div>
-      <select className="lk-search" aria-labelledby={id} value={value} disabled={disabled} onChange={(e) => e.target.value && onPick(e.target.value)}>
-        {!value && <option value="">{'\u2026'}</option>}
+      <select className="lk-search" aria-labelledby={id} value={value} disabled={disabled} onChange={(e) => (e.target.value || none) && onPick(e.target.value)}>
+        {none ? <option value="">{W.none}</option> : !value && <option value="">{'\u2026'}</option>}
         {shown.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select>
       <input className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query} placeholder={W.findPerson} aria-label={`${label}: ${W.findPerson}`} disabled={disabled}
