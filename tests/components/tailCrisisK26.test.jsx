@@ -11,6 +11,11 @@
  *
  * THIS FILE REDS WHEN a surface prints a stake row under a label the leaf re-forms, or stops printing the re-formed row,
  * or re-forms a power whose label is already a name. The births are the census's own (r2s-<crisis>-<size>-<i>).
+ *
+ * THE OLD LABEL ON A TOWN STORED BEFORE (the chair's ruling of 2026-12-21, O labels): a birth now writes the simpler name
+ * "Military", never the label "Military/Guard", so the four towns whose row is the label's are each read as the town stored
+ * before the simpler names (`asStoredBefore`): the same seed born now, its simpler names written back as the old names,
+ * and the birth's close run on it as it ran. The label stays readable for a town born before.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -18,14 +23,18 @@ import { cleanup, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
 import { stakeLines } from '../../src/pdf/lib/crisisPrint.js';
 import { PROSE_FORMS, powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
+import { powerNameInSentence } from '../../src/data/people/powerSentenceName.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { CrisisSections } from '../../src/pdf/sections/CrisisSections.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
@@ -50,6 +59,28 @@ const SEEDS = [
   'r2s-monster_pressure-metropolis-2', // Monster Hunters / Adventurers loses
 ];
 
+/** The towns whose row is the label "Military/Guard"'s: each read as the town stored before the simpler names. */
+const STORED_BEFORE = new Set(['r2s-under_siege-village-3', 'r2s-occupied-city-33', 'r2s-famine-village-1', 'r2s-politically_fractured-town-2']);
+/**
+ * A town as one stored before the simpler names: born now, then each simpler base name written back as the old name the
+ * birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the town's size; "Military" as the declared label
+ * "Military/Guard") through the converged rename cascade (`applyFactionRenameToSettlement`), so every copy of the name and
+ * its sentence form reads as the birth wrote it ("the Guard"), and the birth's close run as it ran
+ * (`resolveFactionLabelsAtClose`: the label kept where a guard stands, its twin "Military Party" where none does).
+ * @param {any} rec @returns {any}
+ */
+const asStoredBefore = (rec) => {
+  const back = Object.fromEntries(Object.entries(BASE_POWER_RENAMES)
+    .filter(([old]) => old !== 'Military Party' && old !== (rec.tier === 'metropolis' ? 'Noble Families' : 'Noble Houses'))
+    .map(([old, now]) => [now, old]));
+  const stored = JSON.parse(JSON.stringify(rec));
+  for (const now of (stored.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f.faction))) {
+    if (Object.hasOwn(back, now)) applyFactionRenameToSettlement(stored, now, back[now]);
+  }
+  resolveFactionLabelsAtClose(stored);
+  return stored;
+};
+
 /** @type {Record<string, any>} */
 const born = {};
 /** @type {Record<string, string[]>} the tab's stake rows per town, rendered once */
@@ -58,7 +89,8 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   const { default: CrisisTab } = await import('../../src/components/new/tabs/CrisisTab.jsx');
   await Promise.all(SEEDS.map(async (seed) => {
-    born[seed] = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+    const rec = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+    born[seed] = STORED_BEFORE.has(seed) ? asStoredBefore(rec) : rec;
   }));
   // one render at a time (the DOM is shared): each town's tab, read and cleaned up before the next
   SEEDS.reduce((_, seed) => {
@@ -108,10 +140,13 @@ describe('K26: a stake row names its power by the one leaf, on the tab, the PDF 
       expectAbsentWithAnchor(journal, `- **${reformed.factionId}** ${word}: ${reformed.reason}.`, `- **${said}** ${word}: ${reformed.reason}.`, `${seed} journal`);
       // KEEP: where the same town prints a power already named, it prints under its own name on all three
       if (plain) {
-        const keep = `${plain.factionId} ${CRISIS_PAGE_COPY.stake[plain.stake]} · ${plain.reason}`;
-        expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(`${plain.factionId} ${CRISIS_PAGE_COPY.stake[plain.stake]}: ${plain.reason}`);
+        // BIRTHS d2: a simpler base name as the doors print it (its article at the head, its verb's number); any other name as before
+        const keepName = powerNameInSentence(plain.factionId, true);
+        const keepWord = CRISIS_PAGE_COPY.stake[stakeWordOf(plain.factionId, plain.stake)];
+        const keep = `${keepName} ${keepWord} · ${plain.reason}`;
+        expect(tab, `${seed} tab keeps ${plain.factionId}`).toContain(`${keepName} ${keepWord}: ${plain.reason}`);
         expect(pdf, `${seed} pdf keeps ${plain.factionId}`).toContain(keep);
-        expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(`- **${plain.factionId}** ${CRISIS_PAGE_COPY.stake[plain.stake]}: ${plain.reason}.`);
+        expect(journal, `${seed} journal keeps ${plain.factionId}`).toContain(`- **${keepName}** ${keepWord}: ${plain.reason}.`);
       }
     });
     expectNoSeedFailures(failures, 'each town prints its re-formed stake row by the leaf on every surface');

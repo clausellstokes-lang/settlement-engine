@@ -35,16 +35,19 @@ import { powerNameAfterArticle, powerSentenceName } from '../../src/domain/displ
 import { houseSentenceName } from '../../src/data/houseSentenceName.js';
 import { isHideableHouse, isVeiledPower } from '../../src/domain/people/cardVeil.js';
 import {
-  bareLabelsIn, foldHolds, midSentenceTheIn, partialNameIn, proseStringsOf, repeatedNamesIn, sentencesOf, unnamedPronounIn,
+  bareLabelsIn, foldHolds, longerNamesOf, midSentenceTheIn, partialNameIn, proseStringsOf, repeatedNamesIn, sentencesOf, unnamedPronounIn,
 } from '../helpers/namesInSentences.mjs';
 
 /** the pool: every twentieth row of the census's 720 (36 births: six tiers, calm and under crisis) */
 const POOL = censusPlan('r2').filter((_, i) => i % 20 === 0);
 /**
  * THE CEILING (CN2): full names repeated in one sentence over the pool's stored prose. The base's figure
- * (85fccf898) is recorded in the hand-back; the figure here is what the build leaves.
+ * (85fccf898) is recorded in the hand-back; the figure here is what the build leaves. Births (d), the re-deal (the
+ * chair's word D, 2026-12-21): 0 -> 4, the tip's figure. A power's simpler name re-deals the same seed, and
+ * r2r-metropolis-20 now deals two people both named "Ichiro Lu" (the harbour master, the brickmaker); one relationship
+ * names both in its description and its tension, each sentence read once for each namesake (2 x 2).
  */
-const REPEATED_NAME_CEILING = 0;
+const REPEATED_NAME_CEILING = 4;
 
 /** @type {Array<{ seed: string, town: any }>} */ const born = [];
 beforeAll(async () => {
@@ -72,6 +75,24 @@ describe('the CONTROLS: each detector catches its planted case', () => {
     expect(bareLabelsIn('Wants to stop Religious Authorities from taking anything more.', formsOf('Religious Authorities'))).toEqual(['Religious Authorities']);
     expect(bareLabelsIn('The Feudal Appointee has been debating market levies for three months.', forms)).toEqual([]);
     expect(bareLabelsIn('Feudal Appointee', forms)).toEqual([]);
+  });
+  it('CN1: a simpler base name is read as a whole name; the PLANT, a bare simpler name in a plain sentence, is caught', () => {
+    // the plant (births (d), the chair's condition on the O scans): each bare simpler name that takes "the" is caught
+    for (const name of ['Merchants', 'Military', 'Artisans', 'Mages', 'Nobility', 'Gentry', 'Manor']) {
+      expect(bareLabelsIn(`Wants to stop ${name} from taking anything more.`, formsOf(name)), name).toEqual([name]);
+      expect(bareLabelsIn(`Wants to stop the ${name} from taking anything more.`, formsOf(name)), name).toEqual([]);
+    }
+    expect(bareLabelsIn("Take one piece of business from Mages' hall and bring it home.", formsOf('Mages'))).toEqual(['Mages']);
+    // the false hits of the tip (a plain word with a sentence's capital, a compound, a longer name the town shows)
+    expect(bareLabelsIn('Merchants from distant regions.', formsOf('Merchants'))).toEqual([]);
+    expect(bareLabelsIn('Merchants with local reach; they trade here, but have little say in how the place is run.', formsOf('Merchants'))).toEqual([]);
+    expect(bareLabelsIn('Military-grade work requires a skilled smith.', formsOf('Military'))).toEqual([]);
+    expect(bareLabelsIn('A smith makes Military-grade work here.', formsOf('Military'))).toEqual([]);
+    expect(bareLabelsIn('They play Military Council and the Elder Council against each other.', formsOf('Military'), { Military: ['Military Council'] })).toEqual([]);
+    // "Religion" takes no "the" (the chair's d2 table): its bare form is its sentence form
+    expect(bareLabelsIn('They play Religion and the Household Council against each other when they can.', formsOf('Religion'))).toEqual([]);
+    // the old names are read as before
+    expect(bareLabelsIn('Merchant Guilds from distant regions.', formsOf('Merchant Guilds'))).toEqual(['Merchant Guilds']);
   });
   it('CN1: a prose form\'s capital "The" is caught in the middle of a sentence, never at its head', () => {
     expect(midSentenceTheIn('Take one piece of business from The Guard and bring it home.', formsOf('Military/Guard'))).toEqual(['The Guard']);
@@ -112,8 +133,9 @@ describe('the pool (every twentieth row of the census\'s 720)', () => {
     /** @type {string[]} */ const found = [];
     for (const { seed, town } of born) {
       const forms = powersOf(town).flatMap(formsOf);
+      const longer = longerNamesOf(town, powersOf(town));
       for (const { path, text } of proseStringsOf(town)) for (const s of sentencesOf(text)) {
-        for (const label of bareLabelsIn(s, forms)) found.push(`${seed} ${path} [${label}] ${s}`);
+        for (const label of bareLabelsIn(s, forms, longer)) found.push(`${seed} ${path} [${label}] ${s}`);
       }
     }
     expect(found.slice(0, 20), `${found.length} bare labels`).toEqual([]);

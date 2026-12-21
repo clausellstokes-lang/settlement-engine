@@ -35,6 +35,7 @@
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 import { pluralPowerName } from '../display/pluralPowerName.js'; // TAIL-TIES-7 (T25 (b)): the pure leaf
+import { withPowerArticle } from '../../data/people/powerSentenceName.js'; // the simpler names' article (the chair's ruling of 2026-12-21): the pure leaf
 import { faceOfRole } from '../../data/holderTitleForms.js'; // TAIL-TITLES K-C: the rank keys the face
 
 /**
@@ -442,6 +443,13 @@ function clericLead(c) {
  * @returns {string}
  */
 function factionLine(f, place) {
+  // the chair's ruling of 2026-12-21: a simpler base name that takes no article reads without one ("belongs to Religion",
+  // "Religion is suppressed"); every other name as before
+  return withPowerArticle(factionLineSaid(f, place), f.name);
+}
+
+/** @param {ReligiousFaction} f @param {string} place @returns {string} */
+function factionLineSaid(f, place) {
   if (f.governs) return `${cap(place)} is governed by the ${f.name}.`;
   // TAIL-CRISIS batch 4 (READ-ALL 03046: "A small voice in the metropolis’s affairs belongs to the New Faith Community" where
   // the record stands it Suppressed): a suppressed power has no voice in the place's affairs; the twin says its standing.

@@ -452,7 +452,7 @@ describe('the guild\'s push (car 2): I-5 the floors hold under a maximal push; I
     }
     expect(found).toEqual([]);
     // the noble-body floor is asserted, not left out: the two towns where the head and the landmark part
-    expect([...nobleFaced]).toEqual(expect.arrayContaining(['131 Noble Houses', '239 Noble Houses']));
+    expect([...nobleFaced]).toEqual(expect.arrayContaining(['131 Nobility', '239 Nobility']));
     expect(floorsSeen).toBeGreaterThan(200);
     expect(moved, 'the maximal push moves some power\'s weighted ranks').toBeGreaterThan(5);
     expect(agentWeighted.max, 'agents hold more weighted ranks under the push').toBeGreaterThan(agentWeighted.none);

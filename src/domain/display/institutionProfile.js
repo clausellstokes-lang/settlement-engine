@@ -26,6 +26,7 @@ import { RESOURCE_CHAINS } from '../../data/goods/chains.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { LOCALE_SERVICE_OVERRIDES } from '../../data/servicesData.js';
 import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name finds the house its old name found
 import { houseDescriptionLine } from './houseDescriptionLine.js';
 import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 // The backing relation lives in a leaf module so the generator's reader (castPowers via
@@ -196,12 +197,24 @@ function normInstName(name) {
  * tolerating the "(3-10)" count suffixes and the casing drift between faction
  * and institution labels (so a "Merchant Guilds" faction resolves to the
  * "Merchant guilds (15-40)" institution). Exact case-insensitive match wins; a
- * normalized match is the fallback. Returns null when nothing matches.
+ * normalized match is the fallback; a base power's new name that finds nothing
+ * is tried as its old name (`bornNameOf`), so a born town's "Merchants" finds
+ * the same house. Returns null when nothing matches.
  * @param {(string|null|undefined)} name
  * @param {any} settlement
  * @returns {(InstitutionLike|null)}
  */
 export function resolveInstitutionByName(name, settlement) {
+  const found = resolveByNameAsWritten(name, settlement);
+  if (found) return found;
+  // POWER LAW 5: a base power's new name ('Merchants') that finds nothing is read as its old name ('Merchant Guilds').
+  const born = bornNameOf(name);
+  return born !== name ? resolveByNameAsWritten(born, settlement) : null;
+}
+
+/** The match of `resolveInstitutionByName`, on the name as written.
+ *  @param {(string|null|undefined)} name @param {any} settlement @returns {(InstitutionLike|null)} */
+function resolveByNameAsWritten(name, settlement) {
   if (!name) return null;
   const insts = settlement?.institutions;
   if (!Array.isArray(insts)) return null;

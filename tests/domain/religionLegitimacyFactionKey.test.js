@@ -109,7 +109,7 @@ describe('rulerLens reads the canonical governing seat', () => {
     // label it already bears, so it takes the merchant alternate (2026-09-30, rulingPower.js
     // resolveGovernmentLabel: a change of government never reuses the outgoing seat's name).
     expect(nameOf(seat)).toBe('Merchant oligarchy');
-    expect(nameOf(wrongPick)).toBe('Merchant Guilds');
+    expect(nameOf(wrongPick)).toBe('Merchants');
     expect(Number(wrongPick.power)).toBeGreaterThan(Number(seat.power));
     // ⚠ THE ARCHETYPE HALF OF THE PREMISE CHANGED ON 2026-08-30, and the change is a FIX
     // rather than a drift, so it is recorded here rather than worked around. W-COIN-1a
@@ -173,7 +173,7 @@ describe('rulerLens reads the canonical governing seat', () => {
     const seat = governingFactionOf(s);
     const wrongPick = highestPower(s.powerStructure);
     expect(nameOf(seat)).toBe('Elder Council');
-    expect(nameOf(wrongPick)).toBe('Religious Authorities');
+    expect(nameOf(wrongPick)).toBe('Religion');
     // 14/44 -> 17/57 (LANDING-7 lane E, 2026-11-06): both powers moved with the institution budget, not the shape:
     // git bisect a07ee4e0a..8e60cb2a5, first bad 47829c070 (X-46 car 3, U3, the density factor: 14 -> 16), then
     // 16 -> 17 at a later budget stage (not bisected). The seat is still the Elder Council under the temple.

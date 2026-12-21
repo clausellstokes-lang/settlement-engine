@@ -12,6 +12,9 @@
  *   (4) near-twins: the "/" half, with and without "The", a possessive refused; another capitalisation open (case is the
  *       matcher's own: a named limit);
  *   (6) a town already holding a carried name (stored before the door) stays loadable, editable and renamable away.
+ * A birth now writes the simpler names ("Military", never the label "Military/Guard"; no base name of two words) (the chair's
+ * ruling of 2026-12-21, O labels): the cases whose witness is the label or a word of a base name read C dp-town-14 as
+ * stored before the simpler names (`storedTown`, by `asStoredBefore`).
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -33,6 +36,8 @@ import SettlementDetailEditNames from '../../src/components/settlementDetail/Set
 import { powerNameHeldBy, powerNameHeldSentence, withoutNamesHeld } from '../../src/domain/powerNameHeld.js';
 import { factionCompendium } from '../../src/domain/factions/factionCatalog.js';
 import { powerNameAfterArticle, powerSentenceName, powerPossessive } from '../../src/domain/display/powerSentenceName.js';
+import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { resolveFactionLabelsAtClose } from '../../src/generators/power/factionLabelClose.js';
 
 const HEAVY = 300_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -47,10 +52,33 @@ const SAID_CARRIED = (/** @type {string} */ n, /** @type {string} */ c) => `“$
 const SAID_HOUSE = (/** @type {string} */ n) => `“${n}” is already the name of a house here. Choose a different name, so renaming this power never rewrites that name.`;
 const KINDS = /** @type {const} */ (['power', 'person', 'house', 'quarter', 'town']);
 
+/**
+ * A town as one stored before the simpler names (the chair's ruling of 2026-12-21, O labels): born now, then each simpler
+ * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the
+ * town's size; "Military" as the declared label "Military/Guard") through the converged rename cascade
+ * (`applyFactionRenameToSettlement`), so every copy of the name and its sentence form reads as the birth wrote it ("the
+ * Guard"), and the birth's close run as it ran (`resolveFactionLabelsAtClose`: the label kept where a guard stands, its
+ * twin "Military Party" where none does).
+ * @param {any} rec @returns {any}
+ */
+const asStoredBefore = (rec) => {
+  const back = Object.fromEntries(Object.entries(BASE_POWER_RENAMES)
+    .filter(([old]) => old !== 'Military Party' && old !== (rec.tier === 'metropolis' ? 'Noble Families' : 'Noble Houses'))
+    .map(([old, now]) => [now, old]));
+  const stored = clone(rec);
+  for (const now of (stored.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f.faction))) {
+    if (Object.hasOwn(back, now)) applyFactionRenameToSettlement(stored, now, back[now]);
+  }
+  resolveFactionLabelsAtClose(stored);
+  return stored;
+};
+
 /** @type {any} */ let town;
+/** @type {any} C dp-town-14 as stored before the simpler names */ let storedTown;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-14', customContent: {} });
+  storedTown = asStoredBefore(town);
 }, HEAVY);
 
 /** a narrated, saved, active town @param {any} rec */
@@ -82,11 +110,11 @@ function wordOf(rec, kind) {
 
 describe('(2) the door refuses a bare word another entity\'s name carries, the carrier named, the record untouched', () => {
   it('C dp-town-14 "Town Mayor": a word of a power\'s, a person\'s, a house\'s, a quarter\'s and the town\'s name', async () => {
-    const i = town.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
+    const i = storedTown.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
     for (const kind of KINDS) {
-      const word = kind === 'town' ? town.name : wordOf(town, kind);
+      const word = kind === 'town' ? storedTown.name : wordOf(storedTown, kind);
       expect(word, `a word only a ${kind}'s name holds`).toBeTruthy();
-      const st = storeWith(town);
+      const st = storeWith(storedTown);
       const before = JSON.stringify(st.getState().settlement);
       const r = await st.getState().renameFaction(i, word);
       expect(r.changed, `${kind}: ${word}`).toBe(false);
@@ -94,7 +122,7 @@ describe('(2) the door refuses a bare word another entity\'s name carries, the c
       expect(r.refused?.of, `${kind}: ${word}`).toBe(kind);
       expect(r.refused?.carrier.includes(word), `${kind}: ${word} in ${r.refused?.carrier}`).toBe(true);
       expect(JSON.stringify(st.getState().settlement)).toBe(before);
-      expect(st.getState().savedSettlements[0].aiData.aiSettlement).toEqual(town);
+      expect(st.getState().savedSettlements[0].aiData.aiSettlement).toEqual(storedTown);
     }
   }, HEAVY);
   it('a house\'s exact name is refused (124e-13 (b)): the store\'s writer and the library\'s', async () => {
@@ -106,7 +134,7 @@ describe('(2) the door refuses a bare word another entity\'s name carries, the c
     expect(withFactionRenamed(save, true, town.name, OWN, house)).toBe(save);
   }, HEAVY);
   it('the exact cases keep their kinds; a fresh name stays open', () => {
-    expect(powerNameHeldBy(town, OWN, 'Merchant Guilds')).toEqual({ kind: 'power', name: 'Merchant Guilds' });
+    expect(powerNameHeldBy(town, OWN, 'Merchants')).toEqual({ kind: 'power', name: 'Merchants' });
     expect(powerNameHeldBy(town, OWN, town.npcs[0].name)).toEqual({ kind: 'person', name: town.npcs[0].name });
     expect(powerNameHeldBy(town, OWN, 'Zyx Quorum')).toBe(null);
   });
@@ -114,16 +142,16 @@ describe('(2) the door refuses a bare word another entity\'s name carries, the c
 
 describe('(4) near-twins of a carried name', () => {
   it('"Military/Guard": its "/" half, its prose form with and without "The", a possessive: refused; another capitalisation open', () => {
-    expect(town.powerStructure.factions.map((/** @type {any} */ f) => f.faction)).toContain('Military/Guard');
+    expect(storedTown.powerStructure.factions.map((/** @type {any} */ f) => f.faction)).toContain('Military/Guard');
     for (const n of ['Guard', 'Military', 'The Guard', 'Military/Guard\'s', 'Guard\'s']) {
-      expect(powerNameHeldBy(town, OWN, n), n).toEqual({ kind: 'carried', name: n, carrier: 'Military/Guard', of: 'power' });
+      expect(powerNameHeldBy(storedTown, OWN, n), n).toEqual({ kind: 'carried', name: n, carrier: 'Military/Guard', of: 'power' });
     }
     // THE NAMED LIMIT: case is the matcher's own; "guard" moves only "guard", never "Guard"
-    expect(powerNameHeldBy(town, OWN, 'guard')).toBe(null);
+    expect(powerNameHeldBy(storedTown, OWN, 'guard')).toBe(null);
     // a word the name only begins (the matcher's word boundary): "Merchant Guild" is not in "Merchant Guilds"
-    expect(powerNameHeldBy(town, OWN, 'Merchant Guild')).toBe(null);
+    expect(powerNameHeldBy(storedTown, OWN, 'Merchant Guild')).toBe(null);
     // the power's OWN name is no other entity's: "Military/Guard" may take its own half
-    expect(powerNameHeldBy(town, 'Military/Guard', 'Guard')).toBe(null);
+    expect(powerNameHeldBy(storedTown, 'Military/Guard', 'Guard')).toBe(null);
   });
 });
 
@@ -150,7 +178,7 @@ describe('(2) one matcher: the door asks the cascade\'s own', () => {
     expect(src('powerNameHeld.js')).toContain('.replace(UNTOUCHED_TOKEN, MASK)');
   });
   it('by identity: the cascade\'s prose rule IS the shared substitution, every power of the town over every form a sentence writes', () => {
-    const powers = town.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+    const powers = storedTown.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
     const texts = powers.flatMap((/** @type {string} */ p) => [`Ask anyone; ${p} answers.`, `${powerSentenceName(p)} answers.`, `Ask anyone; The ${powerNameAfterArticle(p)} answers.`,
       `about the ${powerNameAfterArticle(p)}'s men`, `${powerPossessive(p)} men`, `A list: ${powers.join('; ')}.`]);
     /** @type {string[]} */ const unlike = [];
@@ -194,7 +222,7 @@ describe('(3) the carried sentence, in the rename\'s own place', () => {
     expect(powerNameHeldSentence({ kind: 'carried', name: 'Market Quarter', carrier: 'Market Quarter', of: 'quarter' })).toBe('“Market Quarter” is already the name of a part of this town. Choose a different name, so renaming this power never rewrites that name.');
     expect(powerNameHeldSentence({ kind: 'carried', name: 'Ripacolonia', carrier: 'Ripacolonia', of: 'town' })).toBe('“Ripacolonia” is already this town\'s name. Choose a different name, so renaming this power never rewrites that name.');
     const apply = vi.fn();
-    render(<SettlementDetailEditNames settlement={town} editNamesOpen setEditNamesOpen={() => {}}
+    render(<SettlementDetailEditNames settlement={storedTown} editNamesOpen setEditNamesOpen={() => {}}
       editingName={{ type: 'faction', id: OWN, oldName: OWN }} setEditingName={() => {}}
       editDraft="Guard" setEditDraft={() => {}} isCanonLocked={false} handleApplyRename={apply} />);
     fireEvent.click(screen.getByText('Save'));
@@ -229,7 +257,7 @@ describe('124e-14 (2), (3): a power born under its house\'s name cannot type tha
 
 describe('(6) a town already holding a carried name stays loadable, editable and renamable away', () => {
   it('a power stored as "Guard" beside "Military/Guard": it renames away; another power renames; "Guard" is not given again', async () => {
-    const stored = clone(town);
+    const stored = clone(storedTown);
     const i = stored.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
     stored.powerStructure.factions[i].faction = 'Guard'; // a rename before the door
     const st = storeWith(stored);

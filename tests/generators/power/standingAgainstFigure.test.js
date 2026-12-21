@@ -82,8 +82,8 @@ describe('(b) a rival of the density law carries its own standing, never its hos
   it('rw3-city-calm-11: The Merchant Bloc (a rival of Craft Guilds) does not read its host\'s standing sentence', () => {
     const s = born('rw3-city-calm-11');
     const circle = s.powerStructure.factions.find((f) => f.faction === 'The Merchant Bloc');
-    const host = s.powerStructure.factions.find((f) => f.faction === 'Craft Guilds');
-    expect(circle?.contestsNiche, 'premise: the bloc is the density law\'s rival').toBe('Craft Guilds');
+    const host = s.powerStructure.factions.find((f) => f.faction === 'Artisans');
+    expect(circle?.contestsNiche, 'premise: the bloc is the density law\'s rival').toBe('Artisans');
     const HOSTS = 'Close enough to the two above that their support is worth buying';
     expect(String(host?.desc), 'premise: the host carries its own standing sentence').toContain(HOSTS);
     expectAbsentWithAnchor(String(circle.desc), HOSTS, 'The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life',

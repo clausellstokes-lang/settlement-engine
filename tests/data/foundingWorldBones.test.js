@@ -89,7 +89,7 @@ const PROMISES = {
     promises: [
       { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
       { clause: 'with docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
-      { clause: 'the merchant guilds hold power · tag Merchant guilds', holds: (s) => hasFaction(s, /^Merchant Guilds$/) },
+      { clause: 'the merchant guilds hold power · tag Merchant guilds', holds: (s) => hasFaction(s, /^Merchants$/) },
       // RE-KEYED BY IDENTITY (TAIL-CLOSE-POOLS-1, on the chair's ruling of 2026-11-12, "the founding worlds' cards, re-matched
       // when the worlds are made again": the promise is read by KIND, "a religious power stands, or rules"). The card's words are
       // unchanged. The move: 1df17289f (COHERENCE-POWERS 2B, the fold, declared and measured: a power of the ruler's own kind
@@ -104,7 +104,7 @@ const PROMISES = {
     promises: [
       { clause: 'a mountain city', holds: (s) => s.tier === 'city' && s.config.terrainType === 'mountain' },
       { clause: 'built on iron · tag Industrial (iron on the card, a Smelter, Specialized metalworkers)', holds: (s) => conditionOf(s, 'iron_deposits') != null && hasInstitution(s, /^Smelter$/) && hasInstitution(s, /^Specialized metalworkers$/) },
-      { clause: 'where the merchant guilds hold power · tag Guild power', holds: (s) => hasFaction(s, /^Merchant Guilds$/) },
+      { clause: 'where the merchant guilds hold power · tag Guild power', holds: (s) => hasFaction(s, /^Merchants$/) },
       // RE-KEYED BY IDENTITY (COHERENCE-AGREE-3, the chair's ruling of 2026-11-12): the card's promise is its own words
       // and unchanged; only the dossier label it quotes is re-spelled, the shortage label naming its own land.
       { clause: 'the mines now give up too little ore (the dossier\'s "Iron ore (local iron mines exhausted)")', holds: (s) => JSON.stringify(s.economicState).includes('Iron ore (local iron mines exhausted)') },

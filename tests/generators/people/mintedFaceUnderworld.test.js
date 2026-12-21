@@ -76,10 +76,14 @@ describe('COHERENCE-POWERS-7 leftover 1 · the four minted faces of the census\'
     // PLAUSIBLE, by reading: the lit roster seats a thieves' guild at r2r-metropolis-39 and re-deals the minted faces' draws, and
     // the payroll draw on a lord is rare. Under both laws at 1 the metropolis is the one the review read; the other three rows
     // stay lit.
-    ['r2r-metropolis-39', 'the lord', true],
+    // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal the minted faces' draws, and neither
+    // r2r-metropolis-39 (law 1) nor r2r-metropolis-213 keeps a minted face drawing the payroll line; scanned lit, r2r-city 0..299
+    // then r2r-metropolis 0..699, the first towns with no thieves' or criminal guild whose minted face reads the cured line (written
+    // by withTownsOwnUnderworld alone) are r2r-city-243 and r2r-city-246, each its lord (then r2r-city-279)
+    ['r2r-city-243', 'the lord', false],
     ['r2s-politically_fractured-city-1', "the bloc's speaker", false],
     ['r2s-indebted-city-0', 'the lord', false],
-    ['r2r-metropolis-213', 'the lord', false],
+    ['r2r-city-246', 'the lord', false],
   ], ([seed, title, lawOne]) => {
     const s = born(seed, lawOne);
     expect(hasGuild(s)).toBe(false);

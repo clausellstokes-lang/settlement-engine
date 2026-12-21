@@ -344,7 +344,7 @@ describe('(4) the kind reader', () => {
     expect(POOL.length).toBeGreaterThan(60);
     expect(POOL.some((r) => r.hidden === true)).toBe(true);
     expect(POOL.some((r) => r.category === 'criminal')).toBe(true);
-    expect(POOL.some((r) => /craft/i.test(r.faction || ''))).toBe(true);
+    expect(POOL.some((r) => /artisans/i.test(r.faction || ''))).toBe(true);
   });
 
   test('Craft Guilds (category economy) -> craft', () => {
@@ -562,13 +562,13 @@ describe('(d) born worlds at every tier, a town-size case among them', () => {
     const town = BORN.find((w) => w.tier === 'town' && w.i === 1).factions;
     expect(town.some((r) => r.hidden === true && r.category !== 'criminal'), 'the town holds a hidden non-criminal power').toBe(true);
     const today = {
-      'Merchant oligarchy': 'merchant_charter', 'Merchant Guilds': 'merchant_charter', "Thieves' Guild": 'criminal_shadow_rule',
-      'Military/Guard': 'military_order', 'Religious Authorities': 'temple_authority', 'Craft Guilds': 'merchant_charter',
-      'The Independent Bloc': 'council_rule', 'Landed Gentry': 'noble_patronage',
+      'Merchant oligarchy': 'merchant_charter', 'Merchants': 'merchant_charter', "Thieves' Guild": 'criminal_shadow_rule',
+      'Military': 'military_order', 'Religion': 'temple_authority', 'Artisans': 'merchant_charter',
+      'The Independent Bloc': 'council_rule', 'Gentry': 'noble_patronage',
     };
     expect(prefsByName(mintedStates(town, null))).toEqual(today);
     expect(prefsByName(mintedStates(town, { _seatLawVersion: 1 }))).toEqual(today);
-    expect(prefsByName(mintedStates(town, SEAT))).toEqual({ ...today, 'Craft Guilds': 'guild_charter' });
+    expect(prefsByName(mintedStates(town, SEAT))).toEqual({ ...today, 'Artisans': 'guild_charter' });
   });
 
   test('every born world: the old law is no law, byte for byte; the seat law gives each power its own kind\'s family, and no non-criminal power the criminal one', () => {

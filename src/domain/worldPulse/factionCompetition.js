@@ -14,7 +14,8 @@ import { governingCoalition } from './beliefMap.js';
 import { memoryWeaveActive } from './relationshipEvolution.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
-import { powerPossessive, powerSentenceName } from '../display/powerSentenceName.js';
+import { powerNameInSentence, powerPossessive } from '../display/powerSentenceName.js';
+import { basePowerWordsOf } from '../../data/basePowerNames.js'; // d2's pools: the simpler names' article and number
 import { factionPowerShare01 } from '../factionPowerShare.js';
 import { governingFactionOf } from '../rulingPower.js';
 // ES-5b — a REAL cross-layer pair (INFO→INTERIOR), TAKEN rather than avoided, and
@@ -709,13 +710,16 @@ export const FACTION_VERB_PHRASES = Object.freeze({
   faction_rival_power_contest:     { doing: "is contesting a rival's power",            did: "contests a rival's power" },
 });
 
-/** @param {string} candidateType @returns {{ doing: string, did: string }} */
-function factionVerbPhrase(candidateType) {
-  const mapped = FACTION_VERB_PHRASES[candidateType];
-  if (mapped) return mapped;
+// d2's pools: a deed in a plural simpler base name's number ("the Merchants are pressing", "press", "their services").
+/** @param {string} deed @returns {string} */
+const manyDeed = (deed) => deed.replace(/^is /, 'are ').replace(/^(\w+?(?:ss|sh|ch|x))es\b|^(\w+)s\b/, (m, a, b) => a || b || m).replace(/\bits\b/g, 'their').replace(/\bitself\b/, 'themselves');
+
+/** @param {string} candidateType @param {boolean} [many] a plural simpler base name @returns {{ doing: string, did: string }} */
+function factionVerbPhrase(candidateType, many = false) {
   // Grammatical generic fallback for any future faction_* type (a deed, never "may <noun>").
   const stem = String(candidateType).replace(/^faction_/, '').replace(/_/g, ' ');
-  return { doing: `is acting on its ${stem}`, did: `acts on its ${stem}` };
+  const one = FACTION_VERB_PHRASES[candidateType] || { doing: `is acting on its ${stem}`, did: `acts on its ${stem}` };
+  return many ? { doing: manyDeed(one.doing), did: manyDeed(one.did) } : one;
 }
 
 // STYLE-2 C2 (SW-12) — what each power action IS, said per kind (the old single line, "sees an
@@ -725,32 +729,47 @@ function factionVerbPhrase(candidateType) {
 // rival's state is read. Four vantages where a kind printed in the measured run.
 /** @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const POWER_ACTION_SUMMARY = Object.freeze({
-  faction_institution_capture: ["{name} means to put its own people in charge of {town}'s {target}.", "In {town}, {nameS} people are moving in on the {target}.", "Control of {town}'s {target} is passing to {name}.", "Whoever works at {town}'s {target} will soon answer to {name}."],
-  faction_institution_suppression: ['{name} is working to break the {targetS} standing in {town}.'],
-  faction_government_challenge: ["{name} is challenging {town}'s rulers, and wants {pref} in their place.", "In {town}, {name} is gathering support to replace the rulers with {pref}.", "{town}'s rulers face a challenge from {name}, who want {pref}.", "{name} has turned against the rulers of {town} and is pressing for {pref}."],
-  faction_service_bolster: ['{name} is doing more for the people of {town} while times are hard.'],
-  faction_law_preference_push: ['{name} is pushing for {law} in {town}.'],
+  faction_institution_capture: ["{name} {name|means|mean} to put {name|its|their} own people in charge of {town}'s {target}.", "In {town}, {nameS} people are moving in on the {target}.", "Control of {town}'s {target} is passing to {name}.", "Whoever works at {town}'s {target} will soon answer to {name}."],
+  faction_institution_suppression: ['{name} {name|is|are} working to break the {targetS} standing in {town}.'],
+  faction_government_challenge: ["{name} {name|is|are} challenging {town}'s rulers, and {name|wants|want} {pref} in their place.", "In {town}, {name} {name|is|are} gathering support to replace the rulers with {pref}.", "{town}'s rulers face a challenge from {name}, who {who|wants|want} {pref}.", "{name} {name|has|have} turned against the rulers of {town} and {name|is|are} pressing for {pref}."],
+  faction_service_bolster: ['{name} {name|is|are} doing more for the people of {town} while times are hard.'],
+  faction_law_preference_push: ['{name} {name|is|are} pushing for {law} in {town}.'],
   faction_exhaustion: ["{nameS} people are worn out and are holding back for now."],
-  faction_rival_power_contest: ["{name} is working to win over {rivalS} supporters in {town}.", 'In {town}, {name} and {rival} are fighting for the same supporters.', "{name} is out to weaken {rivalS} hold on {town}.", "{rivalS} friends in {town} are being courted by {name}."],
+  faction_rival_power_contest: ["{name} {name|is|are} working to win over {rivalS} supporters in {town}.", 'In {town}, {name} and {rival} are fighting for the same supporters.', "{name} {name|is|are} out to weaken {rivalS} hold on {town}.", "{rivalS} friends in {town} are being courted by {name}."],
 });
 /** @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const CHALLENGE_BAND_REASON = Object.freeze({ crisis: ["Few in {town} still accept the rulers' right to rule.", 'Most of {town} no longer accepts its rulers.', "In {town} the rulers have lost the people's trust."], contested: ['The rulers of {town} are only tolerated.', 'In {town} the rulers are put up with, not trusted.', 'The people of {town} doubt their rulers.'], stable: ['The rulers of {town} still hold, but the war has cost them support.'] });
-const CHALLENGE_RANK_REASON = Object.freeze(['{name} is one of the three strongest powers in {town}.', 'Few powers in {town} are stronger than {name}.', '{name} stands among the three strongest powers in {town}.']);
+const CHALLENGE_RANK_REASON = Object.freeze(['{name} {name|is|are} one of the three strongest powers in {town}.', 'Few powers in {town} are stronger than {name}.', '{name} {name|stands|stand} among the three strongest powers in {town}.']);
 // The institution move's receipt: the town's worst trouble (legitimacy, trade or crime) is the opening.
-const INSTITUTION_MOVE_REASON = Object.freeze(["{town}'s troubles have given {name} its chance.", "{name} has seen its chance in {town}'s troubles.", 'With {town} in trouble, {name} has room to move.']);
+const INSTITUTION_MOVE_REASON = Object.freeze(["{town}'s troubles have given {name} {name|its|their} chance.", "{name} {name|has|have} seen {name|its|their} chance in {town}'s troubles.", 'With {town} in trouble, {name} {name|has|have} room to move.']);
 /** @param {string} line @param {Record<string, string>} x */
 const fillLine = (line, x) => line.replace(/\{(\w+)\}/g, (_, k) => x[k]);
+// d2's pools (the chair's ruling of 2026-12-21): a simpler base name in these lines takes its sentence form
+// (`powerNameInSentence`) and number from the one table (`data/basePowerNames.js :: BASE_POWER_WORDS`): "the Merchants
+// are", "the Military is", "Religion is", and "The Merchants" at a sentence's head. Every other name, an old base name
+// among them, prints as it did: its prose form and the singular verb these lines were written in.
+/** @param {unknown} name @returns {boolean} */
+const manyPower = (name) => basePowerWordsOf(name)?.plural === true;
+/** A line opening on a simpler name's own "the" takes the capital. @param {string} line @returns {string} */
+const headed = (line) => line.replace(/^the /, 'The ');
+/** `{name|one|many}`: the power's verb or pronoun in its number. `{who|one|many}`: a verb these lines wrote plural for
+ * every name ("from {name}, who want"), singular only for a simpler name the table marks singular, so an old name prints as
+ * it did. @param {string} line @param {boolean} many @param {boolean} [single] @returns {string} */
+const agree = (line, many, single = false) => line.replace(/\{name\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (many ? more : one)).replace(/\{who\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (single ? one : more));
+/** A pool line drawn, agreed and filled. @param {string} line @param {Record<string, string>} x @param {boolean} many @param {boolean} [single] @returns {string} */
+const sayLine = (line, x, many, single = false) => headed(fillLine(agree(line, many, single), x));
 /** @param {{ name?: string, id?: unknown, settlement?: { name?: string } }} item */
 const townNameOf = (item) => item?.name || item?.settlement?.name || String(item?.id);
 
 function candidateBase(/** @type {any} */ { item, entry, state, tick, candidateType, ruleId, severity, probability, applyMode, recordMode = null, reasons, factionPatch, proposalPayload = null, condition = null, metadata = {}, conflictTags = [], say = {} }) {
-  const verb = factionVerbPhrase(candidateType);
+  const many = manyPower(state.name);
+  const verb = factionVerbPhrase(candidateType, many);
   const id = `candidate.faction.${stablePart(candidateType)}.${stablePart(state.factionId)}.${tick}`;
   const pool = POWER_ACTION_SUMMARY[candidateType];
-  const said = powerSentenceName(state.name); const rival = powerSentenceName(say.rival || 'its rival');
+  const said = powerNameInSentence(state.name); const rival = powerNameInSentence(say.rival || 'its rival');
   // COHERENCE-POWERS-6 item 8: {targetS} is the suppressed institution's possessive via the leaf, never a literal "'s" ("the craft guilds'", not "craft guilds's")
   const fill = { town: townNameOf(item), pref: state.governmentPreference.replace(/_/g, ' '), target: 'institution', law: 'its own laws', ...say, name: said, nameS: powerPossessive(said), rival, rivalS: powerPossessive(rival), targetS: powerPossessive(say.target ?? 'institution') };
-  const summary = pool ? fillLine(pickLine(pool, id), fill) : `${said} ${verb.doing} in ${fill.town}.`;
+  const summary = pool ? sayLine(pickLine(pool, id), fill, many, basePowerWordsOf(state.name)?.plural === false) : headed(`${said} ${verb.doing} in ${fill.town}.`);
   return {
     id,
     type: 'faction',
@@ -763,9 +782,9 @@ function candidateBase(/** @type {any} */ { item, entry, state, tick, candidateT
     probability: clamp01(probability),
     applyMode,
     ...(recordMode ? { recordMode } : {}),
-    headline: `${said} ${verb.doing}`,
+    headline: headed(`${said} ${verb.doing}`),
     // The applied twin (the de-hedger reads outcome.appliedHeadline first).
-    appliedHeadline: `${said} ${verb.did}`,
+    appliedHeadline: headed(`${said} ${verb.did}`),
     summary,
     reasons,
     factionPatch,
@@ -841,8 +860,8 @@ function governmentChallenge(item, entry, state, tick, legitimacyPressure, confl
     // existing institutions…") struck — it is the engine's, not the town's.
     reasons: [
       fillLine(pickLine(CHALLENGE_BAND_REASON[band] || CHALLENGE_BAND_REASON.stable, `faction.challenge.${stablePart(state.factionId)}.${tick}:band`), { town: townNameOf(item) }),
-      fillLine(pickLine(CHALLENGE_RANK_REASON, `faction.challenge.${stablePart(state.factionId)}.${tick}:rank`), { name: powerSentenceName(state.name), town: townNameOf(item) }),
-      ...(warPressure > 0 ? [`The war has turned ${powerSentenceName(state.name)} against the rulers.`] : []),
+      sayLine(pickLine(CHALLENGE_RANK_REASON, `faction.challenge.${stablePart(state.factionId)}.${tick}:rank`), { name: powerNameInSentence(state.name), town: townNameOf(item) }, manyPower(state.name)),
+      ...(warPressure > 0 ? [`The war has turned ${powerNameInSentence(state.name)} against the rulers.`] : []),
     ],
     factionPatch: {
       momentum: clamp01((state.momentum || 0) + severity * 0.18),
@@ -871,7 +890,7 @@ function governmentChallenge(item, entry, state, tick, legitimacyPressure, confl
     condition: {
       archetype: 'faction_challenge',
       label: 'Challenge to the rulers',
-      description: `${powerSentenceName(state.name)} is maneuvering to change local power dynamics.`,
+      description: headed(`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'are' : 'is'} maneuvering to change local power dynamics.`),
       severity,
       status: severity >= 0.7 ? 'worsening' : 'stable',
       duration: { elapsedTicks: 0, expiresAtTicks: 6 },
@@ -933,7 +952,7 @@ function institutionCandidate(item, entry, state, tick, legitimacyPressure, trad
     recordMode: suppressionLive && !suppressionBandChanged ? 'state_only' : null,
     reasons: [
       // Seeded without the tick: an auto capture is a drift outcome, whose reasons are the metronome key.
-      fillLine(pickLine(INSTITUTION_MOVE_REASON, `candidate.faction.${stablePart(candidateType)}.${stablePart(state.factionId)}:why`), { name: powerSentenceName(state.name), town: townNameOf(item) }),
+      sayLine(pickLine(INSTITUTION_MOVE_REASON, `candidate.faction.${stablePart(candidateType)}.${stablePart(state.factionId)}:why`), { name: powerNameInSentence(state.name), town: townNameOf(item) }, manyPower(state.name)),
       `Target institution: ${target.name}.`,
     ],
     // The institution as a noun that sits inside a sentence ("Steinhafen's mill"): institutionSentenceNoun.
@@ -980,8 +999,8 @@ function serviceOrLawCandidate(item, entry, state, tick, food, disease, trade) {
     applyMode: severity >= 0.74 ? 'proposal' : 'auto',
     reasons: [
       supportMove
-        ? `${powerSentenceName(state.name)} is feeding and tending people through the hard times, and they will remember who helped.`
-        : `${powerSentenceName(state.name)} has the weight now to push for ${lawPreference.replace(/_/g, ' ')}.`,
+        ? headed(`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'are' : 'is'} feeding and tending people through the hard times, and they will remember who helped.`)
+        : headed(`${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'have' : 'has'} the weight now to push for ${lawPreference.replace(/_/g, ' ')}.`),
     ],
     say: { law: lawPreference.replace(/_/g, ' ') },
     factionPatch: {
@@ -1018,7 +1037,7 @@ function rivalryOrExhaustionCandidate(item, entry, state, tick, legitimacyPressu
       severity,
       probability: 0.14 + severity * 0.24,
       applyMode: 'auto',
-      reasons: [`${powerPossessive(state.name)} people are worn out from campaigning and handing out aid.`],
+      reasons: [headed(`${powerPossessive(powerNameInSentence(state.name))} people are worn out from campaigning and handing out aid.`)],
       factionPatch: {
         momentum: clamp01((state.momentum || 0) - 0.08),
         exhaustion: clamp01((state.exhaustion || 0) - 0.1),
@@ -1043,7 +1062,7 @@ function rivalryOrExhaustionCandidate(item, entry, state, tick, legitimacyPressu
     severity,
     probability: 0.08 + severity * 0.3,
     applyMode: severity >= 0.7 ? 'proposal' : 'auto',
-    reasons: [`With ${townNameOf(item)} unsettled, ${powerSentenceName(state.name)} sees its chance against ${powerSentenceName(rivalName || 'its rival')}.`],
+    reasons: [`With ${townNameOf(item)} unsettled, ${powerNameInSentence(state.name)} ${manyPower(state.name) ? 'see their' : 'sees its'} chance against ${powerNameInSentence(rivalName || 'its rival')}.`],
     say: { rival: rivalName || 'its rival' },
     factionPatch: {
       momentum: clamp01((state.momentum || 0) + severity * 0.1),

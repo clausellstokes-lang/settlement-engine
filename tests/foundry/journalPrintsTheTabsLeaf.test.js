@@ -48,7 +48,7 @@ const NAME_RED = [
 const CELL_RED = [['r2r-city-16', 'Muluc Zuyua', '| Muluc Zuyua | the senior priestess | — | 7 |']];
 /** KEEP: [seed, a row that prints before and after]. */
 const KEEP = [
-  ['r2r-city-16', '| Tao Hau | the garrison commander | Military/Guard | 9 |'],
+  ['r2r-city-16', '| Tao Hau | the garrison commander | Military | 9 |'],
 ];
 
 /** @type {Map<string, string>} */

@@ -31,12 +31,12 @@ beforeAll(async () => {
 /** READER 127's plant: Eadgyth Klein also first of Merchant Guilds, so a kept transfer moves her hat; the heir is the winner's first. */
 const planted = (/** @type {(n: any) => any} */ heirEdit = (n) => n) => {
   const t = JSON.parse(JSON.stringify(born));
-  t.npcs = t.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, memberships: [...(n.memberships || []), { power: 'Merchant Guilds', rank: 1 }] }
+  t.npcs = t.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, memberships: [...(n.memberships || []), { power: 'Merchants', rank: 1 }] }
     : n.name === 'Meinhard Richter' ? heirEdit(n) : n));
   return t;
 };
 const heirAfter = (/** @type {any} */ t) => {
-  const { settlement, transfer, error } = transferRulingPower(t, 'Religious Authorities', { cause: 'succession' });
+  const { settlement, transfer, error } = transferRulingPower(t, 'Religion', { cause: 'succession' });
   expect(error ?? null, 'the transfer runs').toBe(null);
   expect(transfer?.toGovernment, 'anti-vacuity: the form is KEPT').toBe(transfer?.fromGovernment);
   return (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Meinhard Richter');
@@ -49,7 +49,7 @@ describe('127-33: a role handed on is the stored base word; each holder prints i
   test('the giver, her hat off: her stored role is her face word, "the priest" (the line\'s), and she prints "the priestess"', () => {
     const giver = born.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
     expect([giver?.title, giver?.institution?.title], 'anti-vacuity: a 127 face whose title is her form').toEqual(['the priestess', 'the priest']);
-    const { settlement } = transferRulingPower(planted(), 'Religious Authorities', { cause: 'succession' });
+    const { settlement } = transferRulingPower(planted(), 'Religion', { cause: 'succession' });
     const after = (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
     expect(after?.memberships?.some((/** @type {any} */ m) => m?.power === born.powerStructure?.governingName), 'anti-vacuity: her hat is off').toBe(false);
     expect(after?.role, 'the stored role: the face word, as the line writes it').toBe('the priest');
@@ -68,7 +68,7 @@ describe('127-33: a role handed on is the stored base word; each holder prints i
   test('from a man to a WOMAN whose title is a minted woman\'s form: stored "Elder Priest", printed "Elder Priestess" (127-32\'s limit goes)', () => {
     const t = planted((n) => ({ ...n, gender: 'female', title: 'the priestess', role: 'the priestess', institution: { ...n.institution, title: 'the priest' } }));
     t.npcs = t.npcs.map((/** @type {any} */ n) => (n.name === 'Eadgyth Klein' ? { ...n, gender: 'male', title: 'the priest' } : n));
-    const { settlement } = transferRulingPower(t, 'Religious Authorities', { cause: 'succession' });
+    const { settlement } = transferRulingPower(t, 'Religion', { cause: 'succession' });
     const heir = (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Meinhard Richter');
     expect(heir?.role, 'stored: the base word').toBe('Elder Priest');
     expect(officeAsHeld(heir), 'printed: her form').toBe('Elder Priestess');

@@ -8,7 +8,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
-import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../src/domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
+import { powerNameInSentence } from '../../src/domain/display/powerSentenceName.js';
 import { faithLinesOf, faithReadingOf } from '../../src/domain/dossier/faithReading.js';
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -41,30 +42,32 @@ beforeAll(async () => {
 }, 120000);
 
 /** The stakes rows as the PDF prints them, and the faith lines, joined. @param {any} s */
+// RE-AIMED 2026-12-21 (the chair's ruling): the row's name and verb through the PDF's own door (pdf/sections/CrisisSections.jsx:
+// `powerNameInSentence`, `stakeWordOf`), so a simpler base name prints its sentence form and its verb its number
 const page = (s) => [
-  ...composeCrisisPage(s).flatMap((sec) => sec.stakes.map((k) => `${k.factionId} ${CRISIS_PAGE_COPY.stake[k.stake]} · ${k.reason}`)),
+  ...composeCrisisPage(s).flatMap((sec) => sec.stakes.map((k) => `${powerNameInSentence(k.factionId, true)} ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]} · ${k.reason}`)),
   ...faithLinesOf(faithReadingOf(s), { tierNoun: s.tier }),
 ].join('\n');
 
 /** [seed, words that must NOT print, what prints in their place] (READ-ALL row ids) */
 const FALSE = [
-  ['r2s-famine-town-1', 'Merchant Guilds no stake yet', 'Merchant Guilds are already at odds · in their own quarrel with Merchant oligarchy'], // B12521
-  ['r2s-famine-city-0', 'Noble Families no stake yet', 'Noble Families are already at odds · in their own quarrel with Royal Authority'], // B13860
+  ['r2s-famine-town-1', 'Merchants no stake yet', 'The Merchants are already at odds · in their own quarrel with Merchant oligarchy'], // B12521
+  ['r2s-famine-city-0', 'Nobility no stake yet', 'The Nobility is already at odds · in its own quarrel with Royal Authority'], // B13860
   ['r2s-famine-metropolis-2', 'The Arcane Circle no stake yet', 'The Arcane Circle is already at odds · in its own quarrel with City-State Council'], // B18039
   ['r2s-mass_migration-city-1', 'Merchant Guild Council no stake yet', 'Merchant Guild Council must answer for it · it governs here'], // 13199
   ['r2s-mass_migration-city-3', 'Democratic assembly no stake yet', 'Democratic assembly must answer for it · it governs here'], // 06464
   ['r2s-mass_migration-city-2', 'Merchant oligarchy no stake yet', 'Merchant oligarchy must answer for it · it governs here'], // 13370
   ['r2r-hamlet-32', "Creditor's Representative no stake yet", "Creditor's Representative split · it speaks for the creditor the hamlet owes"], // K12: the verb; re-keyed by identity, TAIL-CRISIS-6 (K25 (a)): the debt's own party has its stake
-  ['r2r-village-57', 'Craft Guilds no stake yet', 'Merchant Guilds gains · a rival claim to govern gains by it'], // K12: the verb, agreeing; re-keyed by identity, TAIL-CRISIS-6 (K25 (c)): the untouched row is silent by design, the section's other rows print
+  ['r2r-village-57', 'Artisans no stake yet', 'The Merchants gain · a rival claim to govern gains by it'], // K12: the verb, agreeing; re-keyed by identity, TAIL-CRISIS-6 (K25 (c)): the untouched row is silent by design, the section's other rows print
   ['r2s-religious_conversion-metropolis-1', 'A small voice in the metropolis’s affairs belongs to the New Faith Community.', 'The New Faith Community is suppressed in the metropolis.'], // 03046
-  ['r2r-town-21', 'A small voice in the town’s affairs belongs to the Religious Authorities.', 'The Religious Authorities are suppressed in the town.'], // 03046's shape
+  ['r2r-town-21', 'A small voice in the town’s affairs belongs to Religion.', 'Religion is suppressed in the town.'], // 03046's shape (RE-AIMED 2026-12-21: "Religion" takes no article)
 ];
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
   ['r2s-famine-town-1', 'Merchant oligarchy loses · its own people feel the crisis first'], // a stake the record holds keeps its words
-  ['r2s-famine-city-0', 'Military/Guard gains · the military gains in a vacuum of governance'],
-  ['r2r-town-1', 'A voice in the town’s affairs belongs to the Religious Authorities.'], // a Minor faith keeps its voice
+  ['r2s-famine-city-0', 'The Military gains · the military gains in a vacuum of governance'],
+  ['r2r-town-1', 'A voice in the town’s affairs belongs to Religion.'], // a Minor faith keeps its voice (RE-AIMED 2026-12-21: "Religion" takes no article)
 ];
 
 describe('TAIL-CRISIS batch 4: the stakes say what the record bears; a suppressed faith has no voice', () => {

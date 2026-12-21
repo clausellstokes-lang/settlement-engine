@@ -32,7 +32,7 @@ import { foodBlockShown } from '../../src/domain/display/foodCarrier.js';
 import { institutionDisplayName } from '../../src/domain/display/institutionDisplayName.js';
 import { plotHookPrintGroups } from '../../src/pdf/lib/plotHookIndex.js';
 import { plotHookSourcePage } from '../../src/domain/dossier/plotHooks.js';
-import { powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
+import { powerNameInSentence } from '../../src/domain/display/powerSentenceName.js'; // RE-AIMED 2026-12-21: the headline's own door (a simpler base name in its sentence form, "the Military"; every other name its prose form as before)
 import { label as labelOf } from '../../src/pdf/lib/format.js';
 import { DefenseSecurity } from '../../src/pdf/sections/DefenseSecurity.jsx';
 import { NO_FORCE_LEAD } from '../../src/domain/display/noForceLine.js'; // AR-21d: the chapter's own no-force line, found in its element tree
@@ -92,24 +92,24 @@ const ARMS = [
   }, /It may not survive/],
   // ── 09 Power ──────────────────────────────────────────────────────────────────────────────────────────────────────
   ['power', 'the power named as governing holds the seat on the chapter\'s cards', 'PowerStructure.jsx faction cards (vm.power.factions, isGoverning)', (t) => {
-    const m = /^(.+?)(?: \([^)]*\))? (?:governs|holds the seat)/.exec(t.heads.power || '');
+    const m = /^(.+?)(?: \([^)]*\))? (?:governs?|holds? the seat)/.exec(t.heads.power || ''); // a plural simpler name takes "govern", "hold"
     if (!m) return null;
     const gov = t.vm.power.factions.find((/** @type {any} */ f) => f?.isGoverning);
     if (!gov) return `"${m[1]}" said to govern; no card holds the seat`;
-    return powerSentenceName(gov.name) !== m[1] ? `"${m[1]}" said to govern; the seat's card is ${gov.name}` : null;
-  }, /governs|holds the seat/],
+    return powerNameInSentence(gov.name, true) !== m[1] ? `"${m[1]}" said to govern; the seat's card is ${gov.name}` : null;
+  }, /governs?|holds? the seat/],
   ['power', '"more weight lies with Y" ⇒ Y outweighs the seat on the cards', 'PowerStructure.jsx faction cards (power)', (t) => {
     const m = /more weight lies with (.+)\.$/.exec(t.heads.power || '');
     if (!m) return null;
     const gov = t.vm.power.factions.find((/** @type {any} */ f) => f?.isGoverning) || t.vm.power.factions[0];
-    const y = t.vm.power.factions.find((/** @type {any} */ f) => powerSentenceName(f.name) === m[1]);
+    const y = t.vm.power.factions.find((/** @type {any} */ f) => powerNameInSentence(f.name) === m[1]);
     return !y || !(y.power > (gov?.power || 0)) ? `${m[1]} ${y?.power} vs seat ${gov?.power}` : null;
   }, /more weight lies with/],
   ['power', '"Y pressing close behind" ⇒ Y does not outweigh the seat', 'PowerStructure.jsx faction cards (power)', (t) => {
     const m = /, with (.+) pressing close behind\.$/.exec(t.heads.power || '');
     if (!m) return null;
     const gov = t.vm.power.factions.find((/** @type {any} */ f) => f?.isGoverning) || t.vm.power.factions[0];
-    const y = t.vm.power.factions.find((/** @type {any} */ f) => powerSentenceName(f.name) === m[1]);
+    const y = t.vm.power.factions.find((/** @type {any} */ f) => powerNameInSentence(f.name) === m[1]);
     return !y || y.power > (gov?.power || 0) ? `${m[1]} ${y?.power} vs seat ${gov?.power}` : null;
   }, /pressing close behind/],
   ['power', '"N other powers competing" = the cards less the seat', 'PowerStructure.jsx faction cards', (t) => {

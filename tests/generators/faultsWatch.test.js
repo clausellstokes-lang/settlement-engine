@@ -70,6 +70,11 @@ const SEEDS = Object.freeze([
   // of its (their) own" prints in either form
   'bar0-town-calm-rand-30', 'r2s-plague_onset-town-0', 'r2r-town-29', 'bar0-city-wartime-rand-7', // FR25: the court's lines
   'bar0-metropolis-calm-rand-2', // FR25 (c): the standing's courts beside a courthouse
+  // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal -7's ties (the judge's
+  // tie no longer drawn there; -7 stays in the guard's loops); FR25's NEGATIVE is bar0-city-wartime-rand-51, the lowest of its
+  // family of 200 with a courthouse on the roster whose ties print both the judge's line and the magistrate's (of 0..51 the
+  // others print one or none)
+  'bar0-city-wartime-rand-51',
 ]);
 
 /** @type {Map<string, any>} */
@@ -156,9 +161,9 @@ describe('3 · a power with no old standing takes the final roster\'s sentence (
   /** @param {string} name */
   const power = (name) => (BORN.get('bar0-city-under_siege+famine-rand-31')?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
   it('POSITIVE: bar0-city-under_siege+famine-rand-31: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
-    const guard = power('Military/Guard');
+    const guard = power('Military');
     expect(guard, 'premise: the guard power stands').toBeTruthy();
-    expect(power('Religious Authorities'), 'premise: the religious authorities stand on the final roster').toBeTruthy();
+    expect(power('Religion'), 'premise: the religious authorities stand on the final roster').toBeTruthy();
     expect(String(guard.desc)).toMatch(/ They and the religious authorities both keep people in line\. /);
   });
   it('NEGATIVE: the Garrison Bloc\'s twin (no standing of its own) takes no sentence', () => {
@@ -358,8 +363,8 @@ describe('8 · the court\'s ties print only where a court sits (FR25)', () => {
     });
     expectNoSeedFailures(failures, 'FR25 positives');
   });
-  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-7) both lines still print', () => {
-    const t = BORN.get('bar0-city-wartime-rand-7');
+  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-51) both lines still print', () => {
+    const t = BORN.get('bar0-city-wartime-rand-51');
     expect(courtHoldersOf({ institutions: t.institutions }).length, 'premise: a courthouse on the roster').toBeGreaterThan(0);
     const lines = tieLines(t);
     expect(lines.some((l) => JUDGE.test(l)), 'the judge').toBe(true);

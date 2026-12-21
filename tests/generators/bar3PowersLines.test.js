@@ -57,10 +57,13 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   ['C27440', 'r2r-town-2', conflictOf, 'The merchants have stopped attending the sessions.', 'The merchants have argued against every one of them, and nothing has been settled yet.'],
   ['C36418', 'r2r-hamlet-28', conflictOf, 'The last harvest failed badly.', `The ${FAILED_SOURCE_WORDS.fish} failed badly this year.`],
   ['C36418', 'r2s-famine-thorp-1', conflictOf, 'The last harvest failed badly.', `The ${FAILED_SOURCE_WORDS.livestock} failed badly this year.`],
-  ['C21481', 'r2r-town-1', (t) => relationOf(t, 'Arcane Council', 'Religious Authorities'), 'Each props up the other.', 'but the two are now at odds over'],
+  ['C21481', 'r2r-town-1', (t) => relationOf(t, 'Arcane Council', 'Religion'), 'Each props up the other.', 'but the two are now at odds over'],
   // the bargain may still be told, but it does not END the row: the quarrel follows it (' ‖' marks the row's end)
   ['C31100', 'r2s-occupied-hamlet-1', accountOf, 'Nothing large is settled in the hall without bargaining', 'Nothing large is settled in the hall until the occupiers have approved it.'],
-  ['C51168', 'r2r-town-9', (t) => `${relationOf(t, 'Guild Council', 'Military/Guard')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
+  // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
+  // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
+  // "each needs the other to stay strong" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
+  ['C51168', 'r2r-town-34', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */
 const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ ([
@@ -68,7 +71,7 @@ const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ 
   ['C27440', 'r2r-town-20', conflictOf, 'The merchants have stopped attending the sessions.'],
   ['C36418', 'r2s-famine-village-0', conflictOf, 'The last harvest failed badly.'],
   ['C31100', 'r2r-city-10', accountOf, 'Without bargaining with them first, the hall settles nothing large.'], // point 124: the same clause, in the arrangement the town's id draws
-  ['C21481', 'r2r-village-7', (t) => relationOf(t, 'Elder Council', 'Religious Authorities'), 'Each props up the other.'],
+  ['C21481', 'r2r-village-7', (t) => relationOf(t, 'Elder Council', 'Religion'), 'Each props up the other.'],
 ]);
 
 /** @type {Record<string, any>} */
