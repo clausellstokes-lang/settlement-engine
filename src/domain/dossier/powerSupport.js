@@ -455,6 +455,9 @@ function withoutBacksEdits(settlement) {
  * of the census's 720 at 600b7683a). Here a power the ruler is in high conflict with (`powerStructure.conflicts`, the
  * quarrel the page prints) leaves the seat's list, its share to the ruler's own landing. A second power with NO such quarrel
  * stays (a hall partly in another's pocket is true, and the line's interest); the DM's word and a founding mark stand.
+ * Since the base of support (POWER LAW, the chair's ruling of 2026-12-21) the same reading holds for EVERY Government-shelf
+ * house, as the law names the seat: in a crisis a government house's line shows the ruler alone; its lean stays in the
+ * arithmetic.
  * ⛔ PRINT ONLY. `houseBacksOf` stays the birth's arithmetic: `generators/people/castPowers.js` (the memberships) and
  * `generators/power/rulerKin.js` deal the cast from it, so a change there re-draws people and ties (measured on the wide
  * read's 150: 50 towns moved). The page's readers read this one.
@@ -465,18 +468,27 @@ export function houseBacksShownOf(settlement) {
   const byHouse = houseBacksOf(settlement);
   const institutions = settlement?.institutions;
   const ruler = Array.isArray(settlement?.powerStructure?.factions) ? powerIndex(settlement).ruler : null;
-  const seat = ruler && Array.isArray(institutions) ? seatHouseName(institutions) : null;
-  const list = seat ? byHouse.get(seat) : undefined;
-  const own = list ? list.find((b) => b.faction === ruler) : undefined;
-  if (!list || !own || list.some((b) => b.basis === 'authored' || b.basis === 'founded')) return byHouse;
+  if (!ruler || !Array.isArray(institutions)) return byHouse;
+  const seat = seatHouseName(institutions);
   const conflicts = /** @type {{ powerStructure?: { conflicts?: unknown } }} */ (settlement).powerStructure?.conflicts;
   const rivals = new Set((Array.isArray(conflicts) ? conflicts : [])
     .filter((c) => !!c && String(c.intensity).toLowerCase() === 'high' && Array.isArray(c.parties) && c.parties.includes(ruler))
     .flatMap((c) => c.parties.filter((/** @type {unknown} */ p) => p !== ruler)));
-  const refused = list.filter((b) => rivals.has(b.faction));
-  if (!refused.length) return byHouse;
-  const moved = refused.reduce((sum, b) => sum + b.share, 0);
-  byHouse.set(/** @type {string} */ (seat), list.filter((b) => !rivals.has(b.faction)).map((b) => (b === own ? { ...b, share: b.share + moved } : b)));
+  if (!rivals.size) return byHouse;
+  // POWER LAW (the chair's ruling of 2026-12-21, in the law's own words): the law calls a house the ruler's own seat when its
+  // shelf is Government, so the guard reads every Government-shelf house beside the seat's own (under a crisis the base leans
+  // a government house toward the kinds the crisis raises; the lean stays in the arithmetic, the printed line shows the ruler)
+  for (const inst of institutions) {
+    const key = String(inst?.name || '');
+    if (!key || (key !== seat && familyOfInstitution(inst)?.shelf !== 'Government')) continue;
+    const list = byHouse.get(key);
+    const own = list ? list.find((b) => b.faction === ruler) : undefined;
+    if (!list || !own || list.some((b) => b.basis === 'authored' || b.basis === 'founded')) continue;
+    const refused = list.filter((b) => rivals.has(b.faction));
+    if (!refused.length) continue;
+    const moved = refused.reduce((sum, b) => sum + b.share, 0);
+    byHouse.set(key, list.filter((b) => !rivals.has(b.faction)).map((b) => (b === own ? { ...b, share: b.share + moved } : b)));
+  }
   return byHouse;
 }
 
