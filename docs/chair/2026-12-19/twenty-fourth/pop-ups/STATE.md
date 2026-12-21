@@ -92,7 +92,12 @@ Seat now: POP-UPS 7 (its section is the first below). Before it: POP-UPS 6. Befo
 - RESUME PLAN (POP-UPS 7): (1) fetch the lane; its tip carries this file. (2) UNIT (5) IS WHOLE. (3) NEXT, UNIT (4) P1 (the
   measure's table "(4) THE PROFILE"): a page, the way back in the bookmark; HELD: what a reader's page shows must not grow (prove
   it with the cases that pin it today, say so here); the chair reads it with a second reader. (4) Then (6) G1 as ruled, the small
-  list (1), (4), (5) of POP-UPS 5, MONEY last (each money pop-up's old place, new place and words to the chair as built).
+  list (1), (4), (5) of POP-UPS 5; THEN THE CHAIR'S ADDED UNIT (its message of 12:59 UTC, read at the seat's close, not
+  begun): a signed-in free maker at the save limit who presses "Save to Library" meets the sign-in pop-up; cure: tell them so
+  where they pressed, in words the site already uses for the save limit (search; invent none), never the sign-in pop-up. Red
+  first: a case that a signed-in maker at the limit never opens the sign-in, and a case that a signed-out visitor still does.
+  A HELD LINE (a plan): a commit of its own, its words named here; the purchase gate and the limit unchanged. THEN MONEY last
+  (each money pop-up's old place, new place and words to the chair as built).
   (5) No browser case was run for unit (5); set-up as POP-UPS 5's. (6) The push hook lints the WORKING TREE: commit nothing
   half-edited while it runs.
 
