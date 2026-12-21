@@ -1,0 +1,7 @@
+/* THE CONFIG FIELDS' "?" UNFOLDED IN PLACE (POP-UPS 4, N4; compendium/HelpPopover.jsx). While its note is open the mark's host
+   is `display: contents`, so the mark and the note are items of the label's own row; that row is let wrap and the note takes
+   a row of its own under the label, in the page's flow. No layer, no box: nothing here places, fills or edges anything. */
+:has(> [data-help-open]) { flex-wrap: wrap; }
+/* The note is the row's whole width, so it always takes a row of its own; its words run to 18rem at most (the row's rest is
+   empty space, held by the padding: a max-width would let a short note sit beside the mark). */
+.sf-help-note { flex: 0 0 100%; box-sizing: border-box; padding-right: max(0px, calc(100% - 18rem)); margin: 0 0 var(--space-2, 8px); }

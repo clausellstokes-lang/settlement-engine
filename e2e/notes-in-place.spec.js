@@ -52,3 +52,28 @@ for (const viewport of [DESK, TABLET]) {
     await expect(note).toHaveCount(0);
   });
 }
+
+// N4 (POP-UPS 4): a config field's "?" on Create's Designer form unfolds its Compendium note under its label, in the page's flow.
+for (const viewport of [DESK, TABLET]) {
+  test(`at ${viewport.width} by ${viewport.height}: a config field's "?" unfolds its note under its label, no layer`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, MAKER);
+    await page.goto('/create');
+    await page.getByRole('button', { name: 'Designer mode' }).click();
+    const mark = page.getByRole('button', { name: 'Help: Size' });
+    await expect(mark, 'positive control: the Size field\'s "?" stands').toBeVisible({ timeout: 30_000 });
+    await mark.click();
+    const note = page.locator('[role="tooltip"].sf-help-note');
+    await expect(note).toBeVisible();
+    await expect(note.getByRole('link', { name: 'Go to the Compendium' })).toBeVisible();
+    await note.evaluate((el) => el.scrollIntoView({ block: 'center' })); // clear of the site's fixed foot
+    await noLayerAt(page, note);
+    const [m, n] = [await mark.boundingBox(), await note.boundingBox()];
+    expect(n.y, 'the note stands under the mark\'s row').toBeGreaterThanOrEqual(m.y + m.height - 1);
+    expect(await note.evaluate((el) => { const cs = getComputedStyle(el); return [cs.position, cs.backgroundColor, cs.borderTopWidth, cs.boxShadow]; }),
+      'placed by nothing, boxed by nothing').toEqual(['static', 'rgba(0, 0, 0, 0)', '0px', 'none']);
+    await page.keyboard.press('Escape');
+    await expect(note).toHaveCount(0);
+    await expect(mark, 'the writing mark back on the "?"').toBeFocused();
+  });
+}
