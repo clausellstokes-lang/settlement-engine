@@ -71,16 +71,25 @@ const searchLines = (page, query) => {
   return { cards, lines };
 };
 
-/** Open one trigger's popover, read its heading and its description line (null where it prints none), close it. */
+/** The triggers pressed and the profile pages found, counted by the case that presses them. */
+const tally = { pressed: 0, found: 0 };
+/**
+ * THE CHAIR'S NAMED RE-AIM (POP-UPS 9, P1: the profile is a page drawn in the tab's place, not a popover): press one trigger
+ * inside its host, read the profile page's heading and its description line (null where it prints none), press the way back.
+ */
 const openPopover = (trigger) => {
+  const host = trigger.closest('[data-institution-page-host]');
+  if (!host) throw new Error(`no host holds ${trigger.textContent}`);
+  tally.pressed += 1;
   fireEvent.click(trigger);
-  const dialog = trigger.nextElementSibling?.querySelector('[role="dialog"]');
-  if (!dialog) throw new Error(`no popover opened for ${trigger.textContent}`);
-  const read = { house: dialog.querySelector('h2')?.textContent ?? '', line: dialog.querySelector('header p')?.textContent ?? null };
-  fireEvent.click(dialog.querySelector('button[aria-label="Close"]'));
+  const page = host.parentElement?.querySelector(':scope > [data-institution-page]');
+  if (!page) throw new Error(`no profile page opened for ${trigger.textContent}`);
+  tally.found += 1;
+  const read = { house: page.querySelector('h2')?.textContent ?? '', line: page.querySelector('header p')?.textContent ?? null };
+  fireEvent.click([...page.querySelectorAll('button')].find((b) => b.textContent === 'Back'));
   return read;
 };
-const triggersIn = (el) => [...el.querySelectorAll('button[aria-haspopup="dialog"]')];
+const triggersIn = (el) => [...el.querySelectorAll('button[data-institution-link]')];
 /** Every house popover the players' Services tab opens, in page order. */
 const servicesPopovers = (page) => {
   const { container, unmount } = render(<ServicesTab services={page.availableServices} settlement={page} narrativeNote={null} publicDossier />);
@@ -166,8 +175,9 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
     expect(spared).toBe(births.length);
   }, 600000);
 
-  it('on a players\' page, a house whose description the share hides prints no description line in its popover', () => {
+  it('on a players\' page, a house whose description the share hides prints no description line in its profile page', () => {
     let opened = 0;
+    tally.pressed = 0; tally.found = 0;
     const failures = collectSeedFailures(births.map((b) => b.seed), (seed, k) => {
       const closed = playersPage(births[k].record, [{ address: EYE, hidden: true }]);
       const popovers = popoversOf(closed);
@@ -176,10 +186,13 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
     });
     expectNoSeedFailures(failures, 'a closed Descriptions eye leaves no description line in any house popover');
     expect(opened).toBeGreaterThan(1000); // NOT VACUOUS: the two tabs opened popovers on every tier
+    expect(tally.found).toBe(tally.pressed); // a profile page for every trigger pressed
+    expect(tally.found).toBeGreaterThan(0);
   }, 900000);
 
-  it('at rest and with the eye open, a house popover prints the line it printed before: the house\'s identity one-liner', () => {
+  it('at rest and with the eye open, a house profile page prints the line it printed before: the house\'s identity one-liner', () => {
     let lines = 0;
+    tally.pressed = 0; tally.found = 0;
     const failures = collectSeedFailures(births.map((b) => b.seed), (seed, k) => {
       const { record } = births[k];
       const restPage = playersPage(record, []);
@@ -192,5 +205,7 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
     });
     expectNoSeedFailures(failures, 'a shown description leaves each popover its line');
     expect(lines).toBeGreaterThan(1000);
+    expect(tally.found).toBe(tally.pressed); // a profile page for every trigger pressed
+    expect(tally.found).toBeGreaterThan(0);
   }, 900000);
 });
