@@ -8,7 +8,8 @@
 
 - `703101ed1a`: plain merge of `lane/africa-east-research-2026-12-14` at `0fead8dc3a` (documents only).
 - `a586f5d795`: ROWS.md part 1 (the highland people) and this file.
-- ROWS.md parts 2 and 3 (the Nile, proposed to leave: 0 men, 4 women; the coast: none): the commit that carries this line.
+- ROWS.md parts 2 and 3 (the Nile, proposed to leave: 0 men, 4 women; the coast: none): `5f2d7f1d4e`.
+- OWNER-PART.md: the commit that carries this line.
 
 ## RED AND WHY
 
@@ -16,8 +17,8 @@
 
 ## NOT FOUND
 
-- Second sources for 14 highland men and 7 highland women held SEEN on 2026-12-14 (named in ROWS.md, LEFT OUT).
-- Any search showing of the 49 highland men held FROM KNOWLEDGE, bar Basalota Mikael and Absadi (both now admitted).
+- Second sources for 19 highland men and 7 highland women held SEEN on 2026-12-14 (named in ROWS.md, LEFT OUT).
+- Any search showing of 33 highland men and 1 woman held FROM KNOWLEDGE (Basalota Mikael and Absadi now admitted).
 - A second source for 29 of the 31 place halves; for every house counterpart.
 
 ## NOT BUILT
@@ -35,7 +36,7 @@
 ## RESUME PLAN
 
 1. Read the start file named above whole, then COMMON-TWENTY-FIFTH.md on `lane/chair-2026-11-08`, then this file.
-2. ROWS.md parts 1 to 3 are pushed; OWNER-PART.md next, then the doubts by message.
+2. ROWS.md and OWNER-PART.md are pushed; the doubts are sent; the order is done until the chair rules.
 3. A row stands on two search-shown sources; R1 is the 2026-12-14 recorded search. Doubts are held, not counted.
 4. Doubts go to the second chair by message, five lines at most each.
 5. Push by `git push origin HEAD:refs/heads/lane/cultures-east-2026-12-21`, the hook's end read through a file.
