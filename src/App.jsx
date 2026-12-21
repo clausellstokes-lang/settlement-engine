@@ -51,7 +51,6 @@ import IconButton, { IconBlotContext } from './components/primitives/IconButton.
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
 import { AppViews, Loading } from './AppViews.jsx';
-import CommandPaletteHost from './components/CommandPaletteHost.jsx';
 
 // Modals stay in the shell (not view-switched): they overlay whatever view is up.
 const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
@@ -930,8 +929,6 @@ export default function App() {
       {/* ── Feedback widget (global floating affordance) ─────────
           Off the auth/checkout chrome; self-contained (reads the store, owns its
           open/submit state) so the mount is a one-liner. */}
-      <CommandPaletteHost />
-
       <Suspense fallback={null}>
         <FloatingAffordances visible={allowsFloatingFeedback(view)} />
       </Suspense>
