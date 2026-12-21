@@ -27,19 +27,19 @@
 --   The players' read: (1), (2) and the income figure always, with no exemption (the players' page takes neither the
 --     switch nor an entry's reveal). The prose of (3) as on the listed read.
 --   A shared map's member: (1), (2), the income figure and the prose of (3) always, pressed or not.
+--   The second record the listed read may send inside the maker's hides (the retiring frozen page, which a copy from before
+--     225 or a copy taken by a share that began may hold until its maker presses): the same cut as the listed read's served
+--     record (R226-3).
 --
 -- -- WHAT THIS DOES NOT DO
 --   The import read serves what it served: it reads public._shared_veil_whole, 225's _shared_veil_now word for word.
---   A SECOND RECORD the listed read may send inside the maker's hides (the retiring frozen page, which a copy from before
---     225 or a copy taken by a share that began may hold until its maker presses) is served as 225 serves it: the cut does
---     not reach it.
 --   On the listed read and the players' read, a copy NOT pressed under the new rules keeps the prose of (3) until its
 --     maker presses.
 --   No table, column or stored row is touched, and no reader's grant. ONE TRIGGER'S OUTCOME MOVES: the players' live
 --     stamp (_party_live_stamp) compares what the players' read sends before and after a write, and that now passes the
 --     cut, so a write that changes only something the cut removes no longer moves the stamp. It matches what is sent.
 --
--- @rollback: re-run 225's _shared_veil_now, _party_link_served, _closed_cards_cut(jsonb, text[]) and
+-- @rollback: re-run 225's _shared_veil_now, _shared_veil_frozen, _party_link_served, _closed_cards_cut(jsonb, text[]) and
 -- import_gallery_dossier; then drop function public._shared_veil_whole(jsonb, jsonb, jsonb, public.settlements),
 -- public._page_door_cut(jsonb, public.settlements), public._page_door_cut(jsonb, text[], boolean, text[]).
 -- -----------------------------------------------------------------------------
@@ -181,6 +181,32 @@ as $$
   select public._page_door_cut(public._shared_veil_whole(served, stored, record, s), s);
 $$;
 revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
+
+-- R226-3: the second record the listed read sends inside the maker's hides: 225's _shared_veil_frozen, word for word, each
+-- return then passed through the same cut as the served record
+create or replace function public._shared_veil_frozen(frozen jsonb, record jsonb, served jsonb, s public.settlements)
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+begin
+  if jsonb_typeof(frozen) is distinct from 'object'
+     or (s.shared_copy -> '$laid') is distinct from 'true'::jsonb
+     or jsonb_typeof(s.shared_copy -> 'gallery_member_overrides') is distinct from 'object'
+     or (s.gallery_member_overrides #> '{$veil,deltas}') is not distinct from (s.shared_copy #> '{gallery_member_overrides,$veil,deltas}')
+     or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
+                                                            then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
+                     where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
+    return public._page_door_cut(public._closed_cards_cut(frozen || jsonb_build_object('goneInstitutions', public._gone_houses(s)), public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb), s);
+  end if;
+  return public._page_door_cut(public._closed_cards_cut(public._gallery_veil_fields(frozen, null,
+           public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, served, frozen), true)
+           || jsonb_build_object('goneInstitutions', public._gone_houses(s)),
+           public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb), s);
+end;
+$$;
+revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
 -- the players' read: 225's _party_link_served, its veil then the cut with no exemption
 create or replace function public._party_link_served(s public.settlements)
