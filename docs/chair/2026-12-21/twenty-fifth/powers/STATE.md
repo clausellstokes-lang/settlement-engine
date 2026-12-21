@@ -5,42 +5,48 @@ the twenty-fifth chair alone. Documents only on this lane. No pull request. On c
 then closed. AT 07:01 UTC THE CHAIR ABOVE WAS MAKING THE JOIN from the family's tip `60b42efb5`: read ITS record for
 whether the family joined; if it did, steps 2 and 3 of the plan below are done and what is NOT MERGED rides the next join.
 
-## RESUME PLAN (the next chair of the powers starts here, alone)
+## RESUME PLAN (the next chair of the powers starts here, alone; the order is the twenty-fifth chair's of 07:21 UTC)
 
-1. FIRST UNIT, NOT BUILT, measure first, the security class (the owner's words of about 06:21 and 06:27 UTC on
-   2026-12-21 and the twenty-fifth chair's answer, unstruck; each point is the owner's to strike). See THE CRIMINAL
-   POWER below. It takes with it the stopped line's held share (NOT BUILT below).
-2. THE GATE: the five guarantees of what a reader is served (`lane/powers-served-2026-12-21`) are built and pushed
-   but NOT YET READ by the chair above and a second reader, and no whole security run has been made on them. Nothing
-   of the family joins before that reading and that run.
-3. MERGE what the family's lane does not hold yet, by plain merges, each a commit of its own:
-   `lane/powers-served-2026-12-21` at its tip, then `lane/powers-projection-2026-12-21` at `52ec5faea`. Read the
-   merging seat's `JOIN-STATE.md` on the family's lane first: it says what is merged.
-4. THE RENAME'S SAVE: built and read by this chair and one second reader; the chair above was reading it with a
-   reader of its own (commits `39ac34d5`, `d4716645`, `72357128`, `df778f2c`, `7328fd75`). A successor of
-   TOWN SECOND 8 stands for that reader's findings. A signed-in walk should press Save once after another
-   in-session write (a false refusal there is the safe side but is not proved absent).
-5. THE BASE NAMES' BIRTHS: not on any lane's code. The held patch, the measure and a plan stand beside the STATE of
-   `lane/power-law-2026-12-20` (POWER LAW 5 and 6). Rulings: see RULINGS. About 80 test files pin a birth's name or
-   a sentence form and are re-aimed with the births, whole or not at all.
-6. THE OWNER'S GATE stands: nothing of the powers or the economy joins a merge before they have seen three towns
-   old beside new. Shown twice on 2026-12-21 (the second time with membership cured); no strike had come back.
-   Picture again from the family's tip after step 3 if a figure a person reads has moved (the projection's line).
-7. AFTER THE JOIN: the legacy annotations (the list is in the STATE of `lane/power-law-2026-12-20`); the golden
-   master is recorded again once, by the chair above, on the combined copy.
-8. Seat builders from each lane's own RESUME PLAN, one page of orders each, this chair's session replaced by yours.
+FIRST read the twenty-fifth chair's record for join 26: the combined copy stood at `9bee5aa3758f` and the family's
+tip `5e5fb32f6` was being merged on top of it, tested and then pushed or left out. What follows holds either way.
+1. THE RENAME'S SAVE CURED. The renames' page is CLOSED (`POWERS_PAGE_OPEN = false`, commit `5e5fb32f6`). A seat of
+   the security class takes the findings S1 to S9 (by label here; their particulars by private hand-over only, from
+   the chair above), cures each red first, with a second reader; only then `POWERS_PAGE_OPEN` is set true, in a
+   commit of its own. The browser case `e2e/town-powers-rename.spec.js` is red while the page is closed and is on
+   the fix-afterwards list: not skipped, not changed.
+2. THE CRIMINAL DESIGN, as the owner approved it ("I like it"), with the two later orders letter for letter
+   (cohesion with the defence system; multipliers, not subtraction): see THE CRIMINAL POWER below. MEASURE FIRST:
+   order, crime, the safety word and the rungs in every corpus town, before and after; what a reader is served of
+   the criminal row and of a lawful row's part, under every eye, before a line is built; three towns old beside
+   new to the owner before it joins. It takes with it the stopped line's held share (NOT BUILT below).
+3. THE BASE POWERS BORN UNDER THE SIMPLER NAMES. Not on the family's tip (the readers alone are taught). On
+   `lane/power-law-2026-12-20`: the birth key and its proof `cab43a502` (births off, NOT MERGED), the births held as
+   a patch beside STATE, about 80 test files to re-aim, five questions for the next chair's ruling in its STATE.
+   Whole or not at all.
+4. THE DATABASE'S HALF OF THE SERVED POWER ROWS (by label; another chair's file, the owner applies it by hand).
+   Until then client equals server only for rows whose keys are all on the reader's list.
+5. THE WHOLE-SUITE RUN AND THE REDS NOT YET PLACED: no whole run was made on any tip of this chair's; the reds the
+   seats placed by name are in each lane's STATE and in JOIN-STATE.md; `tests/property/editCorpusRatchet.test.js`
+   (4 of 8) is listed by the rank lane as red on its own base; `tests/store/deadOperationRatchet.test.js` (1 of 10)
+   was named and not placed.
+ALSO WAITING, small: two commits on `lane/powers-served-2026-12-21` that ride a later join (`0370b3e6b`, one
+reading of a name for every rename road; `94fc769de`, its case files completed), and one finding there not cured
+(the store's guard and the door's differ in one form of name; sent by message). THE OWNER'S GATE stands for every
+later piece: three towns old beside new before anything of the powers or the economy joins. After a join: the
+legacy annotations (the list is in the rank lane's STATE); the golden master is recorded once, by the chair above.
+Seat builders from each lane's own RESUME PLAN, one page of orders each.
 
 ## LANES AND TIPS AT THE CLOSE
 
 | Lane | Tip | State |
 |---|---|---|
 | lane/powers-economy-2026-12-21 (the family's; cut at the combined copy b81a15f6) | 5e5fb32f6 (the renames' page closed; merges through 60b42efb5 are in JOIN-STATE.md on it) | holds every row below except where NOT MERGED; the tip named to the chair above for the join |
-| lane/town-second-2026-12-20 | 7328fd751bcf or later (STATE) | merged at 7328fd75 |
+| lane/town-second-2026-12-20 | 4e9fa8b34814 | merged at 7328fd75 |
 | lane/income-shares-2026-12-20 | ea536a636307 | merged; the seat closed |
-| lane/power-law-2026-12-20 | 9b8a9f741 or later | the readers taught, merged at 7bafeccaf5; the birth key `cab43a502` (births off) pushed and NOT MERGED; the births held as a patch |
+| lane/power-law-2026-12-20 | f9528b63b | the readers taught, merged at 7bafeccaf5; the birth key `cab43a502` (births off) pushed and NOT MERGED; the births held as a patch |
 | lane/powers-members-2026-12-21 | ab55134564b3 | merged at 5457948bd (STATE only since); the seat closed |
 | lane/powers-projection-2026-12-21 | 52ec5faeab8d | merged as 6c3e6d886 |
-| lane/powers-served-2026-12-21 | b504221ab merged as 982523687; later commits NOT MERGED | read by the chair above and a second reader: nothing stops the join on the page's side; two small commits ordered after (one cure, one of tests), riding a later join |
+| lane/powers-served-2026-12-21 | 94fc769de; b504221ab merged as 982523687; 0370b3e6b and 94fc769de NOT MERGED | read by the chair above and a second reader: nothing stops the join on the page's side; two small commits ordered after (one cure, one of tests), riding a later join |
 | lane/words-b-2026-12-21 (not this chair's) | fc53a5d4 | merged into the family's lane on the chair's order |
 
 ## BUILT TODAY, BY SHA
