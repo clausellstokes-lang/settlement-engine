@@ -169,3 +169,30 @@ The same three towns, old beside new, at S 0.25 (today -> the first measure -> t
 
 The shadow figure, the criminal income line, the criminal power's points and the rules of table 2 are as in the first measure: R1 and R2 change only the 0 to 100 reading and what is reckoned from it (order, the safety ratio, the rungs).
 
+## THE THIRD MEASURE (CRIME 3; S at 55 hundredths, "as today"; the petty floor in every town; the dial at 1)
+
+The chair's rulings of 09:15 UTC: S stands at 0.55; crime's strength is the greater of the curve (K = 6.11) and S x the dial x what the watch leaves x what the faith leaves, never below 2, in EVERY town (the second measure laid that floor only where no criminal house works).
+
+|  | over the 744 towns with a criminal house | over the 1074 with none | over all 1818 |
+|---|---|---|---|
+| crime strength, least / middle / most | 14.6 / 57.5 / 89.3 | 12.2 / 23.3 / 27.5 | 12.2 / 26 / 89.3 |
+| crime today, least / middle / most | 30 / 57.5 / 77.6 | 16.5 / 31.6 / 37.1 | 16.5 / 33.6 / 77.6 |
+| towns raised by the floor above the curve | 497 of 744 | 1074 of 1074 | 1571 of 1818 |
+| order after less order today, least / middle / most | -11 / 4 / 23 | 0 / 9 / 13 | -11 / 8 / 23 |
+| safety word moves in | 16 of 744 | 96 of 1074 | 112 of 1818 |
+| rung of capture moves in | 469 of 744 | 3 of 1074 | 472 of 1818 |
+| towns that read 100 | - | - | 0 |
+
+The three towns, today -> new (the criminal line is the take of the first measure; the floor and S do not move it):
+
+|  | Qaryatzamin (town, pl-occupied-town-13) | Bregko (city, pl-politically_fractured-city-0) | Skaldtun (city, c24-city-0) |
+|---|---|---|---|
+| crisis | occupied | politically_fractured | under_siege |
+| criminal houses (stopped) | 0 (0) | 2 (0) | 4 (1) |
+| crime strength | 16.5 -> 23.1 | 50 -> 48.6 | 62.5 -> 87.9 |
+| order score | 20 -> 25 | 55 -> 60 | 55 -> 52 |
+| criminal income line | none -> none | none -> none | 47 -> 28 |
+| criminal power, place | none -> none | 10 -> 10 | 7 -> 4 |
+| criminal power, points | none -> none | 7 -> 4 | 7 -> 13 |
+| rung | none -> none | adversarial -> none | equilibrium -> corrupted |
+

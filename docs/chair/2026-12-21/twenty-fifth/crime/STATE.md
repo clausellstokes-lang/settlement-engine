@@ -1,4 +1,4 @@
-# CRIME 2: STATE (lane/crime-2026-12-21; CRIME 1 closed at 0fa6ff79; written 2026-12-21 09:21 UTC; the lane's tip on the remote is 1445058d or the STATE commit after it)
+# CRIME 3: STATE (lane/crime-2026-12-21; CRIME 2 stopped at 48fd8bec; CRIME 3 seated 12:41 UTC 2026-12-21; written 13:06 UTC)
 
 ## BUILT, BY SHA
 - UNIT 1, THE MEASURE: measure.mjs and MEASURE.md, eee7bb18. Headline sent to the chair.
@@ -8,6 +8,8 @@
 - UNIT 3 (CRIME 2), THE SECOND MEASURE (R1, R2): measure.mjs mode `second`, MEASURE.md section "THE SECOND MEASURE". No src changed. Headline sent to the chair.
 - THE SECOND MEASURE'S FIGURES: K 6.11; no town reads 100 (most 89.3; the besieged city 87.9). At S 0 / 0.25 / 0.55: crime with no criminal house, middle 2 / 10.6 / 23.3; the safety word moves in 386 / 350 / 112 of 1,818. Pushed at 3a6594e2.
 - UNIT 4 (CRIME 2), THE ROAD, THE BRAKES AND THE READING AS PURE RULES: src/generators/economy/criminalPower.js (crimePointsBoughtOf, watchLeavesOf, faithLeavesOf, crimeReadingOf with R1 and R2, orderAfterCrimeOf), with tests/generators/criminalPower.test.js (12 cases; red on the base for want of the module, green after), 57e15a90, pushed in 6f2725de. Every number is handed in; the file holds none. READ BY NOTHING YET: no figure and no page moves.
+
+- UNIT 5 (CRIME 3), THE THIRD MEASURE: S at 0.55 ("as today"), the petty floor in EVERY town (the rulings of 09:15). measure.mjs `second <rows> third`; MEASURE.md section "THE THIRD MEASURE" (appended; earlier sections unchanged). No src changed. Table sent to the chair. Headline: no town reads 100 (most 89.3); the floor lifts 497 of 744 towns with a criminal house above the curve; the safety word moves in 112 of 1,818; the rung moves in 472 of 1,818 (469 of them with a criminal house).
 
 ## THE CHAIR'S RULINGS SINCE THE MEASURE (each told to the owner as theirs to strike)
 - R1, NO HARD TOP: the 0 to 100 crime reading is 100 x (1 - e^(-points / K)); K the one number, set so the middle town with a criminal house keeps today's middle reading. The besieged city must not read 100.
@@ -87,8 +89,9 @@
 - A floor of crime in a town with no criminal house above 2.
 
 ## RESUME PLAN
+0. CRIME 3's order (seats/SEAT-CRIME-3.txt on the record branch): (a) the third measure, DONE; (b) step (ii) below, R3's one file of named constants FIRST, then (iii) to (vii).
 1. Read the seating message (the chair's record), COMMON-TWENTY-FIFTH, AB-5 point 4, then MEASURE.md here.
-2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (two minutes), then `second <file>` (it re-writes only the section THE SECOND MEASURE). Do NOT run `report`: it re-writes the whole of MEASURE.md.
+2. Rows of the measure are remade by: node docs/chair/2026-12-21/twenty-fifth/crime/measure.mjs run <file outside the tree> 100 14 (two minutes), then `second <file>` (it re-writes only the section THE SECOND MEASURE and what follows it) or `second <file> third` (it re-writes only THE THIRD MEASURE). Do NOT run `report`: it re-writes the whole of MEASURE.md.
 3. DONE: the security measure of (e), above. Remade by: node docs/chair/2026-12-21/twenty-fifth/crime/served.mjs 40.
 4. NEXT, step (ii) (NOT BEGUN; no standing file of src/ or tests/ is touched yet): the opening and the take. src/generators/safetyProfile.js near 700 to 710 (blackMarketCapture = base + the lifts; the base to be read before the crisis multiplier), src/generators/economy/economicState.js 339 to 369 and 549 (the criminal row and its held share) and incomeShares.js (the criminal row from the take, not held at the shadow figure); the take never above the opening; a stopped criminal house earns nothing. Red first; run the named tests of each touched file on the base first and list the reds here.
 5. FIRST in the build, per R3: the one file of named constants (K 6.11, S 0.55, ceiling 20 and step 5, watch 0.12 / 170, broken chain 0.5, faith 0.72 / 290, the cut of order 0.4, floor 2, dial 1), each marked the owner's to strike; see FOR STRIKING for the tuning walker's ritual it needs. The pure rules that read them are BUILT (criminalPower.js; exponentials by the kernel's detExp, the lint's rule). Step (iii): the road, the dial in one named constant at 1, marked the owner's to strike; (iv) the brakes as multipliers and defenseGenerator.js near 418; (v) one crisis table; (vi) the rungs; (vii) an old town at its first edit (backsFeed.js is the precedent).

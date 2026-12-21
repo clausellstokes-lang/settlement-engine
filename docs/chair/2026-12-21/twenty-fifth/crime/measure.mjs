@@ -175,7 +175,7 @@ function afterOf(r, dial, second = null) {
   let crime = clamp(points * PROTO.scale, PROTO.floor, 100); // the same figure as the old readers hold it
   if (second) { // R1: the curve that nears 100 and never reaches it; R2: the dial's force where no criminal house works
     crime = Math.max(PROTO.floor, 100 * (1 - Math.exp(-points / second.K)));
-    if (r.crimHouses - r.stopped <= 0) crime = Math.max(crime, second.S * dialCrime * watch * faith);
+    if (second.floorEverywhere || r.crimHouses - r.stopped <= 0) crime = Math.max(crime, second.S * dialCrime * watch * faith);
   }
   const order = Math.round(clamp(orderBefore * (1 - W.crime.int * crime / 100)));
   const ratio = (mil0 * degrade(crime) / degrade(crime0)) / Math.max(8, crime);
@@ -338,7 +338,7 @@ if (mode === 'run') {
   console.log(L.join('\n'));
 }
 
-if (mode === 'second') {
+if (mode === 'second' && a3 !== 'third') {
   // THE SECOND MEASURE: appended under the first tables of MEASURE.md (which stay); the dial at 1.
   const all = JSON.parse(readFileSync(rowsPath, 'utf8')).filter((r) => !r.error);
   const three = all.filter((r) => r.kind === 'three');
@@ -391,6 +391,53 @@ if (mode === 'second') {
   L.push('The shadow figure, the criminal income line, the criminal power\'s points and the rules of table 2 are as in the first measure: R1 and R2 change only the 0 to 100 reading and what is reckoned from it (order, the safety ratio, the rungs).', '');
   const path = resolve(process.cwd(), 'docs/chair/2026-12-21/twenty-fifth/crime/MEASURE.md');
   const old = readFileSync(path, 'utf8'); const at = old.indexOf('\n## THE SECOND MEASURE');
+  writeFileSync(path, (at < 0 ? old.replace(/\n*$/, '\n') : old.slice(0, at)) + '\n' + L.join('\n') + '\n');
+  console.log(L.join('\n'));
+}
+
+if (mode === 'second' && a3 === 'third') {
+  // THE THIRD MEASURE (CRIME 3): the chair's rulings of 09:15 UTC; S at 55 hundredths ("as today") and the petty floor in
+  // EVERY town. Appended under the second section (which stays); the dial at 1. Run: second <rows.json> third
+  const all = JSON.parse(readFileSync(rowsPath, 'utf8')).filter((r) => !r.error);
+  const three = all.filter((r) => r.kind === 'three');
+  const rows = all.filter((r) => r.kind !== 'three');
+  const f1 = (v) => Math.round(v * 10) / 10;
+  const mid = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  const q = (a) => { if (!a.length) return '-'; const s = [...a].sort((x, y) => x - y); return `${f1(s[0])} / ${f1(s[Math.floor(s.length / 2)])} / ${f1(s[s.length - 1])}`; };
+  const withHouse = rows.filter((r) => r.crimHouses);
+  const midToday = mid(withHouse.map((r) => r.today.crime));
+  const midPts = mid(withHouse.map((r) => afterOf(r, 1).pts));
+  const K = Math.round((-midPts / Math.log(1 - midToday / 100)) * 100) / 100;
+  const SA = 0.55;
+  const m = new Map(rows.concat(three).map((r) => [r, afterOf(r, 1, { K, S: SA, floorEverywhere: true })]));
+  const L = ['## THE THIRD MEASURE (CRIME 3; S at 55 hundredths, "as today"; the petty floor in every town; the dial at 1)', ''];
+  const table = (head, body) => { L.push(`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`); for (const r of body) L.push(`| ${r.join(' | ')} |`); L.push(''); };
+  L.push(`The chair's rulings of 09:15 UTC: S stands at ${SA}; crime's strength is the greater of the curve (K = ${K}) and S x the dial x what the watch leaves x what the faith leaves, never below ${PROTO.floor}, in EVERY town (the second measure laid that floor only where no criminal house works).`, '');
+  const cnt = (list, fn) => `${list.filter((r) => fn(r, m.get(r))).length} of ${list.length}`;
+  const bare = rows.filter((r) => !r.crimHouses && !r.backing);
+  table(['', `over the ${withHouse.length} towns with a criminal house`, `over the ${bare.length} with none`, `over all ${rows.length}`], [
+    ['crime strength, least / middle / most', q(withHouse.map((r) => m.get(r).crime)), q(bare.map((r) => m.get(r).crime)), q(rows.map((r) => m.get(r).crime))],
+    ['crime today, least / middle / most', q(withHouse.map((r) => r.today.crime)), q(bare.map((r) => r.today.crime)), q(rows.map((r) => r.today.crime))],
+    ['towns raised by the floor above the curve', cnt(withHouse, (r, a) => a.crime > Math.max(PROTO.floor, 100 * (1 - Math.exp(-a.pts / K))) + 1e-9), cnt(bare, (r, a) => a.crime > Math.max(PROTO.floor, 100 * (1 - Math.exp(-a.pts / K))) + 1e-9), cnt(rows, (r, a) => a.crime > Math.max(PROTO.floor, 100 * (1 - Math.exp(-a.pts / K))) + 1e-9)],
+    ['order after less order today, least / middle / most', q(withHouse.map((r) => m.get(r).order - r.today.order)), q(bare.map((r) => m.get(r).order - r.today.order)), q(rows.map((r) => m.get(r).order - r.today.order))],
+    ['safety word moves in', cnt(withHouse, (r, a) => a.word !== r.today.word), cnt(bare, (r, a) => a.word !== r.today.word), cnt(rows, (r, a) => a.word !== r.today.word)],
+    ['rung of capture moves in', cnt(withHouse, (r, a) => a.rung !== r.today.rung), cnt(bare, (r, a) => a.rung !== r.today.rung), cnt(rows, (r, a) => a.rung !== r.today.rung)],
+    ['towns that read 100', '-', '-', String(rows.filter((r) => m.get(r).crime >= 99.95).length)],
+  ]);
+  const cell = (v) => (v == null ? 'none' : String(v));
+  L.push('The three towns, today -> new (the criminal line is the take of the first measure; the floor and S do not move it):', '');
+  table(['', ...three.map((r) => `${r.name} (${r.tier}, ${r.seed})`)], [
+    ['crisis', ...three.map((r) => r.stresses.join(', '))],
+    ['criminal houses (stopped)', ...three.map((r) => `${r.crimHouses} (${r.stopped})`)],
+    ['crime strength', ...three.map((r) => `${f1(r.today.crime)} -> ${f1(m.get(r).crime)}`)],
+    ['order score', ...three.map((r) => `${r.today.order} -> ${m.get(r).order}`)],
+    ['criminal income line', ...three.map((r) => `${cell(r.today.line)} -> ${r.take || 'none'}`)],
+    ['criminal power, place', ...three.map((r) => `${cell(r.today.place)} -> ${cell(m.get(r).place)}`)],
+    ['criminal power, points', ...three.map((r) => `${cell(r.today.power)} -> ${cell(m.get(r).power)}`)],
+    ['rung', ...three.map((r) => `${r.today.rung} -> ${m.get(r).rung}`)],
+  ]);
+  const path = resolve(process.cwd(), 'docs/chair/2026-12-21/twenty-fifth/crime/MEASURE.md');
+  const old = readFileSync(path, 'utf8'); const at = old.indexOf('\n## THE THIRD MEASURE');
   writeFileSync(path, (at < 0 ? old.replace(/\n*$/, '\n') : old.slice(0, at)) + '\n' + L.join('\n') + '\n');
   console.log(L.join('\n'));
 }
