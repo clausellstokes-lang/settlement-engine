@@ -93,7 +93,7 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="12"
-        title="NPC Quick Reference"
+        title="NPC quick reference"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={`${all.length} face${all.length === 1 ? '' : 's'}`}
       />

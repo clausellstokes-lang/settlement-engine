@@ -6,6 +6,7 @@ import { Entry, SectionFold, ClerksWord, Rating, labelWords } from '../../organi
 import { tokenCase } from '../labelLadder.js';
 import { trimViabilitySummary } from '../../../domain/display/viabilityFilter.js';
 import { useStore } from '../../../store/index.js';
+import { FIRST_SURVEY_SENTENCE } from '../../../copy/sectionHelp.js';
 import { SystemsLines } from './systemsLook.jsx';
 import {NarrativeNote} from '../NarrativeNote';
 // THE GENERAL DESK THROUGH ITS ONE CALLER (the registry's ARM 2), which also owns the
@@ -27,7 +28,7 @@ import { summaryOf, outlookOf, issueTextOf, stressTextOf, warningOf, warningText
  */
 
 /** The page's one first-survey vintage label (owner-queue #28 at one site per page, X-8). */
-export const FIRST_SURVEY_LABEL = 'Judged at the first survey.';
+export const FIRST_SURVEY_LABEL = FIRST_SURVEY_SENTENCE;
 
 /** DS-DEF-12's one position on this page (W2 DEF construction C3 to C5). */
 const ISOLATION_SUPPORT_MOUNT = 'viability.isolationSupport';

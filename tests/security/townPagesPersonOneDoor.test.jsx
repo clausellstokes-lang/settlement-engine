@@ -154,7 +154,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     fireEvent.click(hooks[0]);
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });
     fireEvent.click(rail(container, 'Cancel'));
-    const discard = await waitFor(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Discard and go back'); expect(b).toBeTruthy(); return b; });
+    const discard = await waitFor(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Discard edit'); expect(b).toBeTruthy(); return b; });
     fireEvent.click(discard);
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(watch.writes).toHaveLength(0);

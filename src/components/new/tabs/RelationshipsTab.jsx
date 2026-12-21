@@ -1,4 +1,3 @@
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import React, { useState, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
@@ -171,7 +170,7 @@ export function TieEntry({ rel, settlement, reader }) {
       particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}
         {!editing && marks}</>}>
       {hasBody
-        ? <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} aria-label={`Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}`} onClick={() => setOpen((v) => !v)}>
+        ? <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} aria-label={`${rel.npc1Name} and ${rel.npc2Name}`} onClick={() => setOpen((v) => !v)}>
           <span data-sf-chrome="" className="lk-relationships-roles">{roleLine}</span>
         </Button>
         : <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>}
@@ -262,7 +261,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
     <Surface as="article" className="lk-page lk-relationships-page">
 
       {/* Neighbour Network */}
-      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`} pill={SECTION_HELP.relationships}>
+      {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbour Network (${neighbours.length})`}>
         {neighbours.map((link,i)=><NeighbourEntry key={link.id||i} link={link} settlement={r}/>)}
       </SectionFold>}
 
@@ -344,8 +343,8 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
           B10(b); SW-9). `hasAny` reads exactly the three lists the line names. */}
       {!hasAny&&<p data-testid="relationships-empty" className="lk-i lk-relationships-empty">
         {conflictsElsewhere
-          ? 'No neighbours or ties between people are recorded for this settlement.'
-          : 'No neighbours, ties between people or conflicts are recorded for this settlement.'}
+          ? 'No neighbours or ties between people recorded.'
+          : 'No neighbours, ties between people or conflicts recorded.'}
       </p>}
     </Surface>
   );

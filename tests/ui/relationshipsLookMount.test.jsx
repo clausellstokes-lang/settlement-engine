@@ -75,7 +75,9 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
       const heads = [...container.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id);
       expect(heads, 'each section a head with its address').toEqual(HEADS);
       expect(entriesIn(container).map((e) => e.id), 'the frame\'s own door lists them (five heads, the rule of four met)').toEqual(HEADS);
-      expect(container.querySelector('#relationships-neighbours')?.closest('.lk-sechead')?.querySelector('.lk-pill'), 'the neighbours\' "?"').toBeTruthy();
+      expect(container.querySelector('#relationships-neighbours')?.closest('.lk-sechead'), 'the neighbours\' head').toBeTruthy();
+      // RE-AIMED (WORDS 2, group B): the neighbours' "?" is cut; a "?" with no words left is not drawn
+      expect(container.querySelector('#relationships-neighbours')?.closest('.lk-sechead')?.querySelector('.lk-pill'), 'the neighbours\' "?"').toBeNull();
       const ties = container.querySelectorAll('section.lk-entry.lk-relationships-tie');
       expect(ties.length, 'each tie an entry').toBe(2);
       for (const t of ties) {
@@ -83,7 +85,7 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
         expect(t.querySelector('.lk-word')?.textContent, 'its kind the clerk\'s word').toBeTruthy();
         expect(t.querySelector('[data-sf-chrome]')?.textContent, 'its role line keeps its hook').toBeTruthy();
       }
-      expect(container.querySelector('button[aria-label="Toggle relationship between Oren Vask and Ilsa Morrow"][aria-expanded="false"]'), 'the tie\'s own open control, its spoken name unchanged').toBeTruthy();
+      expect(container.querySelector('button[aria-label="Oren Vask and Ilsa Morrow"][aria-expanded="false"]'), 'the tie\'s own open control, its spoken name unchanged').toBeTruthy();
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-neighbour button[aria-expanded="false"]'), 'the neighbour\'s own open control').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-contact'), 'the contact an entry').toHaveLength(1);
       expect(container.querySelectorAll('section.lk-entry.lk-relationships-engagement'), 'the engagement an entry').toHaveLength(1);

@@ -61,7 +61,7 @@ export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetai
       <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
         <ChapterBand
           eyebrow="03"
-          title="Current State"
+          title="Current state"
           accent={narrativeMode ? palette.ai : palette.gold}
         />
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
@@ -75,7 +75,7 @@ export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetai
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
         eyebrow="03"
-        title="Current State"
+        title="Current state"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub="Four dimensions, scored 0-100, banded for quick reads"
       />

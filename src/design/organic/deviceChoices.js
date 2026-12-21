@@ -49,7 +49,7 @@ export const TERRAIN_PLACES = Object.freeze(['today', 'particulars']);
  * sample's form (look-economics-*: the dagger as a mark with its key). The owner's to rule.
  */
 export const TRANSIT_KEYS = Object.freeze({
-  blue: Object.freeze({ mark: null, words: 'Blue = re-exported transit goods' }),
+  blue: Object.freeze({ mark: null, words: 'Blue: re-exported transit goods' }),
   dagger: Object.freeze({ mark: '†', words: 're-exported transit goods' }),
 });
 

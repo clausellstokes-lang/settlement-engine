@@ -33,14 +33,14 @@ describe('a refused comment action says its own fixed sentence, not the server\'
     const { container } = await mount();
     fireEvent.change(screen.getByPlaceholderText('Add a public comment'), { target: { value: 'hello' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Post comment' })); await new Promise((r) => setTimeout(r, 0)); });
-    expect(container.textContent).toContain('Comment could not be posted.');
+    expect(container.textContent).toContain('The comment was not posted. Try again.');
     expect(container.textContent).not.toContain(SERVER);
   });
 
   test('comments that cannot be loaded', async () => {
     fetchGalleryComments.mockRejectedValue(new Error(SERVER));
     const { container } = await mount();
-    expect(container.textContent).toContain('Comments could not be loaded.');
+    expect(container.textContent).toContain('Comments did not load. Try again.');
     expect(container.textContent).not.toContain(SERVER);
   });
 });

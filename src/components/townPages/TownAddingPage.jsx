@@ -392,7 +392,7 @@ function AddingPage({ kind, saveId, onClose }) {
                             <span className="tp-row">
                               <span><span className="tp-name">{instName(choice.name, base)}</span>{choice.required && <span className="tp-core" title={W.coreTitle}>{W.core}</span>}
                                 {note && <span className="tp-note tp-note--row">{note}</span>}</span>
-                              {choice.sizes && <span className="tp-fact"><span className="sr-only">{`${W.size} `}</span>{sizeSpan(choice.sizes)}</span>}
+                              {choice.sizes && <span className="tp-fact"><span className="sr-only">{`${W.size}: `}</span>{sizeSpan(choice.sizes)}</span>}
                             </span>
                           </summary>
                           <div className="tp-detail">

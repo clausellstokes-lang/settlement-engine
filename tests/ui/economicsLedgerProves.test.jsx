@@ -830,7 +830,7 @@ describe('the transit key, in both of the owner\'s forms, on a hand-built view i
   test('the transit test and both keys read as the brief orders: today\'s words, and the dagger with its key', () => {
     expect(isTransit('Silk (transit)')).toBe(true);
     expect(isTransit('Silk')).toBe(false);
-    expect(TRANSIT_KEYS.blue.words).toBe('Blue = re-exported transit goods');
+    expect(TRANSIT_KEYS.blue.words).toBe('Blue: re-exported transit goods');
     expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
     const v = economicsViewOf({ settlement: { name: 'Probe', economicState: { prosperity: 'Modest', primaryExports: ['Silk (transit)'] } }, offerAudience: 'owner' });
     expect(v).not.toBeNull();

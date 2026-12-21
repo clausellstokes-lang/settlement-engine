@@ -191,8 +191,8 @@ describe('the cures of the chair\'s second read (1 to 4)', () => {
     await back();
     expect(question()).toBeTruthy();
     await act(async () => { fireEvent.click(within(rail()).getByRole('button', { name: 'Save' })); });
-    const discard = within(rail()).queryByRole('button', { name: 'Discard and go back' });
-    expect(!discard || discard.disabled, '"Discard and go back" cannot be pressed while the save runs').toBe(true);
+    const discard = within(rail()).queryByRole('button', { name: 'Discard edit' });
+    expect(!discard || discard.disabled, '"Discard edit" cannot be pressed while the save runs').toBe(true);
     await act(async () => { hold.kit.openPart(QUARREL); });
     expect(hold.kit.openAddress).toBe(QUARREL);
     await act(async () => { finish([{ part: FLOOD, field: ['description'], html: 'A month of water.', font: 'lora', size: 'body', ink: 'ink' }]); await new Promise((r) => setTimeout(r, 30)); });
@@ -295,7 +295,7 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     await openFlood(vi.fn(() => new Promise((r) => { finish = r; })));
     await act(async () => { fireEvent.click(within(rail()).getByRole('button', { name: 'Save' })); });
     await back();
-    await press(within(rail()).getByRole('button', { name: 'Discard and go back' }));
+    await press(within(rail()).getByRole('button', { name: 'Discard edit' }));
     expect(hold.kit.openAddress, 'the page closed').toBeFalsy();
     await act(async () => { hold.kit.openPart(QUARREL); });
     expect(document.querySelector(`[data-edit-kit-page="${QUARREL}"]`), 'a fresh page on the next part').toBeTruthy();
@@ -322,7 +322,7 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     const q = rail().querySelector('[data-question]');
     expect(q, 'Back asks in the Cancel line\'s place').toBeTruthy();
     expect(q.closest('li')?.querySelector('#ek-page-cancel'), 'the Cancel line gave its place').toBeNull();
-    expect(words(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard and go back');
+    expect(words(q)).toBe('Leave this edit? This edit is not saved and will be lost. Keep editing Discard edit'); // RE-AIMED (WORDS 2, group C)
     expect(document.activeElement?.textContent).toBe('Keep editing');
     await act(async () => { fireEvent.keyDown(document.activeElement, { key: 'Escape' }); await new Promise((r) => setTimeout(r, 30)); });
     expect(rail().querySelector('[data-question]'), 'Escape answered it').toBeNull();

@@ -79,7 +79,7 @@ export default function SettlementDossierHero({
   const body = (
     <div style={{ marginBottom: 12 }}>
       <DetailErrorBoundary>
-        <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: swatch['#6B5340'] }}>Loading...</div>}>
+        <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: swatch['#6B5340'] }}>Opening the dossier…</div>}>
           <OutputContainer
             settlement={settlement} readOnly saveId={saveId}
             canAuthorNpc={canAuthorNpc}

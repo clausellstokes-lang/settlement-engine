@@ -28,8 +28,7 @@ import Button from '../../primitives/Button.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicInstitutionsRoll.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { Entry, GroupLabel, InfoPill } from '../../organic/Devices.jsx';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
+import { Entry, GroupLabel } from '../../organic/Devices.jsx';
 import { literaryTitle, tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
 import { FS, swatch, MUTED, GOLD_TINT, GOLD_DEEP } from '../../theme.js';
@@ -250,10 +249,10 @@ const FABRIC_LABEL = 'The fabric of the settlement';
 export function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false, playerView = false }) {
   const { entries, houses, fabric, fabricRoll, ctx } = useMemo(() => housesPageOf(settlement, { publicDossier, playerView, canAuthor }), [settlement, publicDossier, playerView, canAuthor]);
   const { marks } = ctx;
-  if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions are recorded for this settlement.</p></Surface>;
+  if (!entries.length) return <Surface as="article" className="lk-page lk-houses-page"><p className="lk-houses-line">No institutions recorded.</p></Surface>;
   return (
     <Surface as="article" className="lk-page lk-houses-page">
-      <div className="lk-houses-head"><InfoPill text={SECTION_HELP.institutions} /><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>
+      <div className="lk-houses-head"><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>
       {marks.ordinaryLine && <p className="lk-houses-line lk-i">{marks.ordinaryLine}</p>}
       <Roll entries={houses} ctx={ctx} />
       {fabric.length > 0 && (

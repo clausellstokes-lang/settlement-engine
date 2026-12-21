@@ -35,7 +35,7 @@ const settlement = {
 describe('InstitutionLink — trigger', () => {
   test('renders a real institution name as a button trigger', () => {
     render(<InstitutionLink name="Mill" settlement={settlement} />);
-    const trigger = screen.getByRole('button', { name: 'Mill' });
+    const trigger = screen.getByRole('button', { name: 'Go to Mill' });
     expect(trigger).toBeTruthy();
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
   });
@@ -48,7 +48,7 @@ describe('InstitutionLink — trigger', () => {
 
   test('accepts an institution object directly', () => {
     render(<InstitutionLink institution={mill} settlement={settlement} />);
-    expect(screen.getByRole('button', { name: 'Mill' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Go to Mill' })).toBeTruthy();
   });
 });
 
@@ -57,7 +57,7 @@ describe('InstitutionLink — opens the card with derived content', () => {
     render(<InstitutionLink name="Mill" settlement={settlement} />);
     expect(screen.queryByRole('dialog')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Go to Mill' }));
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeTruthy();

@@ -195,7 +195,7 @@ function Legend({ words = [] }) {
       <Swatch color={STATUS.running.bg} border={STATUS.running.border} label="Running" />
       {words.length > 0 && <Swatch color={STATUS.vulnerable.bg} border={STATUS.vulnerable.border} label={words.join(' / ')} />}
       <Swatch color={STATUS.impaired.bg} border={STATUS.impaired.border} label="Supply disrupted / institution missing" />
-      <Swatch color={EXPORT.bg} border={EXPORT.border} label="EXPORT = exported for income" />
+      <Swatch color={EXPORT.bg} border={EXPORT.border} label="EXPORT: exported for income" />
     </View>
   );
 }

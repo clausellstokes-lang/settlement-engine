@@ -62,7 +62,7 @@ import { dmPowerViewOf } from '../../domain/people/patronage.js'; import { safet
 const LEGITIMACY_FACTOR_LABELS = {
   prosperity: 'Prosperity',
   safety:     'Safety',
-  defense:    'Defense',
+  defense:    'Defence',
   food:       'Food security', place: "Ruler's rank", // POWER LAW (the chair's ruling of 15:34 UTC on 2026-12-20, point 6, for the owner to strike): the cut of the ruler's place never prints by its raw key
 };
 
@@ -228,7 +228,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
 
   return {
     identity: {
-      name:         s?.name || 'Unnamed Settlement',
+      name:         s?.name || 'Unnamed settlement',
       tier:         s?.tier ? (TIER_LABELS[s.tier] || s.tier) : null,
       tierKey:      s?.tier || null,
       population:   s?.population || 0,

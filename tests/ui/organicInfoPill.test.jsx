@@ -38,7 +38,7 @@ const shown = ({ pill, button }) => pill.classList.contains('lk-pill--open') && 
 const hidden = ({ pill, button }) => !pill.classList.contains('lk-pill--open') && button.getAttribute('aria-expanded') === 'false';
 
 describe('the kit\'s "?" (unit K1)', () => {
-  it('(1) the keyboard reaches it: a button in the tab order, named "What this shows"', () => {
+  it('(1) the keyboard reaches it: a button in the tab order, named "About {the head beside it}"', () => { // RE-AIMED (WORDS 2, group B)
     const { container } = render(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
     const { button } = parts(container);
     expect(button, 'the "?" is drawn').toBeTruthy();
@@ -46,7 +46,7 @@ describe('the kit\'s "?" (unit K1)', () => {
     expect(button.getAttribute('type')).toBe('button');
     expect(button.tabIndex).toBe(0);
     expect(button.hasAttribute('disabled')).toBe(false);
-    expect(button.getAttribute('aria-label')).toBe('What this shows');
+    expect(button.getAttribute('aria-label')).toBe('About Economic flows');
     button.focus();
     expect(document.activeElement).toBe(button);
   });

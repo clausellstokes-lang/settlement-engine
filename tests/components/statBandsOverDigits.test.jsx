@@ -57,8 +57,8 @@ const BAND_RE = /^(Strong|Adequate|Weak|Critical)$/;
 const SCORE_ROWS = [
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
   ['Monster defence', 'monster'],
-  ['Economic Resilience', 'economic'],
-  ['Magical Capability', 'magical'],
+  ['Economic resilience', 'economic'],
+  ['Magical capability', 'magical'],
 ];
 
 /** Seeds chosen to land different bands; every one is a FRESH generation. */
@@ -462,7 +462,7 @@ describe('Two names, two facts — the Overview score and the Defense presence r
   test('the two label vocabularies are DISJOINT, so no name can answer two questions', () => {
     // Derived from the shipped producers, not retyped: the Systems Health row list this
     // file already drives, and the Defense tab's own capability list for a real town.
-    const systemsHealth = [...SCORE_ROWS.map(([label]) => label), 'Food Security'];
+    const systemsHealth = [...SCORE_ROWS.map(([label]) => label), 'Food security'];
     const capabilities = deriveSupportingCapabilities(settlements.find(([n]) => n === 'city')[1])
       .map((c) => c.label);
     expect(capabilities.length, 'the capability list is empty, so the overlap check is vacuous')
@@ -472,7 +472,7 @@ describe('Two names, two facts — the Overview score and the Defense presence r
       'a label appears in BOTH lists — one name now answers two different questions',
     ).toEqual([]);
     // …and both names really are in play, so the disjointness is not the absence of one side.
-    expect(systemsHealth).toContain('Magical Capability');
+    expect(systemsHealth).toContain('Magical capability');
     expect(capabilities).toContain('Arcane Support');
   });
 
@@ -486,7 +486,7 @@ describe('Two names, two facts — the Overview score and the Defense presence r
     expectAbsentWithAnchor(overviewLabels, 'Arcane Support', 'Monster defence',
       `${name}: the Defense tab's presence-read name on the Overview`);
     expect(overviewLabels, `${name}: the Overview's own magic row must render`)
-      .toContain('Magical Capability');
+      .toContain('Magical capability');
     cleanup();
 
     const { container: defense } = render(<DefenseTab settlement={settlement} />);
@@ -494,7 +494,7 @@ describe('Two names, two facts — the Overview score and the Defense presence r
     const defenseLabels = labelsIn(defense);
     // 'Legal Infrastructure' is the sibling capability row: it proves the fold is open and the
     // list rendered, which is exactly the drift that would make a bare exclusion vacuous.
-    expectAbsentWithAnchor(defenseLabels, 'Magical Capability', 'Legal Infrastructure',
+    expectAbsentWithAnchor(defenseLabels, 'Magical capability', 'Legal Infrastructure',
       `${name}: the Overview's score-row name on the Defense tab`);
     expect(defenseLabels, `${name}: the Defense tab's presence row must render`)
       .toContain('Arcane Support');
@@ -634,7 +634,7 @@ describe('DefenseTab Threat Assessment — one score, one word, both tabs', () =
     // The shared score is `scores.economic` since X-13 cut the Overview's Internal Security
     // bar: the Overview names it Economic Resilience, the Defense tab Economic Survival.
     const overviewWord = [...overview.querySelectorAll('th')] // re-aimed (LOOK SUMMARY 1): the register's row
-      .find((el) => el.textContent === 'Economic Resilience:').parentElement.querySelector('.lk-rating__word').textContent;
+      .find((el) => el.textContent === 'Economic resilience:').parentElement.querySelector('.lk-rating__word').textContent;
     cleanup();
 
     const { container: defense } = render(<DefenseTab settlement={settlement} />);

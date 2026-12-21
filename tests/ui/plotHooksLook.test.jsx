@@ -78,7 +78,7 @@ describe('Plot Hooks is drawn in the kit\'s devices on every face', () => {
     const { container } = render(<PlotHooksTab settlement={{ id: 'bare', name: 'Bare', history: {} }} />);
     const page = container.querySelector('article.lk-page');
     expect(page, 'the empty page is the kit\'s page').not.toBeNull();
-    expect(page.textContent).toBe('This settlement has no plot hooks yet.');
+    expect(page.textContent).toBe('No plot hooks yet.'); // RE-AIMED (WORDS 2, group B)
     expect(oldBoxes(container)).toEqual([]);
   });
 

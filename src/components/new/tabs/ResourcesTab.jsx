@@ -104,7 +104,7 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
   if (stage === 'failed') return (
     <div style={{background:swatch['#FDF8E8'],border:'1px solid #e0c060',borderLeft:'3px solid #8a2a1a',padding:'8px 14px'}}>
       <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#7A5010'],background:swatch['#F5E8C0'],padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>✗ Failed this year</span>
+        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:swatch['#7A5010'],background:swatch['#F5E8C0'],padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>Failed this year</span>
         <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{plainGoodName(resourceDisplayName(chain.rawResource))}</span>
       </div>
     </div>
@@ -245,7 +245,7 @@ export function ledgerEntriesOf(r) {
  */
 export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = false, playerView = false }) {
   const res = r?.resourceAnalysis;
-  if (!res) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No resource data available.</p></Surface>;
+  if (!res) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No resources recorded.</p></Surface>;
   const deskProse = economyDeskRead(r, { publicDossier, playerView, publicSite: 'economy:resources', tier: r?.tier });
   const gapLines = resourceGapLines(r);
   const groups = ledgerEntriesOf(r);

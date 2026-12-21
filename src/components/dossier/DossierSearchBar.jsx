@@ -81,7 +81,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
         role="searchbox"
         aria-label="Search this dossier"
         aria-controls={SEARCH_RESULTS_ID}
-        placeholder="Search this dossier, e.g. forger" // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3): an example until the reader types
+        placeholder="Search this dossier: forger" // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3): an example until the reader types
         autoComplete="off"
       />
       {query && <Button type="button" variant="ghost" className="lk-chrome-clear" style={AS_WORDS} aria-label="Clear search"

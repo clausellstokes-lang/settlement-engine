@@ -5,7 +5,6 @@ import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionFold, FieldList, Account, Roll, MarkKey, ClerksWord, Entry, GroupLabel, Fold, CommaLine } from '../../organic/Devices.jsx';
 import { DEVICE_CHOICES, TRANSIT_KEYS } from '../../../design/organic/deviceChoices.js'; import { orderByName } from '../../../design/organic/lookOrder.js';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { tokenCase } from '../labelLadder.js';
 import { useStore } from '../../../store/index.js';
 import { displayLabel, humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
@@ -204,7 +203,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, flowFilter === 'all' || flowFilter === 'services' ? services : [], (c) => chainPrintName(c, town).label, (c) => tokenCase(c.needLabel));
   return (
-    <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} pill={SECTION_HELP.supplyChains} id="economics-flows">
+    <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} id="economics-flows">
       <p className="lk-ledger-filters">
         {f.filters.map((x) => (
           <Button key={x.key} type="button" variant="ghost" className="lk-ledger-filter" style={AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
@@ -273,7 +272,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
           <p className="lk-ledger-line"><strong>{flowDrift.label}</strong> <span className="lk-secondary">measured now</span></p>
           <p className="lk-ledger-line">{drawnAtMount('economics.tradeFlow', tradeFlowRung)?.sentence || flowDrift.headline}</p>
           <FieldList rows={[{ label: 'Inbound', value: <span className="lk-ledger-cap">{flowDrift.inbound}</span> }, { label: 'Outbound', value: <span className="lk-ledger-cap">{flowDrift.outbound}</span> }]} />
-          <p className="lk-ledger-line lk-i">Live movement on the trade roads: a drift on top of the settlement&apos;s founding trade profile, not a replacement for it.</p>
+          <p className="lk-ledger-line lk-i">A drift on top of the founding trade profile, not a replacement for it.</p>
         </SectionFold>
       )}
       {tiles.length > 0 && (
@@ -295,7 +294,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
   const marketPrices = useMemo(() => marketPricesOf({ s, eco, campaigns, saveId, flowDrift, offerAudience }), [saveId, s, campaigns, eco, flowDrift, offerAudience]);
   const craftReasonLine = useMemo(() => generalDeskLines(s, { publicDossier, playerView, publicSite: 'general:economics', tier: s?.tier }).economics.craftReasonLine, [s, publicDossier, playerView]);
   const v = useMemo(() => economicsViewOf({ settlement: s, economicState: eco, offerAudience }), [s, eco, offerAudience]);
-  if (!v) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No economic data available.</p></Surface>;
+  if (!v) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No economy recorded.</p></Surface>;
 
   const deskProse = economyDeskRead(s, { publicDossier, playerView, publicSite: 'economy:economics', tier: s?.tier, ...economicsDeskArgs(s, { economicState: eco, flowDrift }) });
   const drawnFoodLine = drawnAtMount(FOOD_SECURITY_MOUNT, deskProse.foodSecurityRung);
@@ -308,7 +307,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
 
   return (
     <Surface as="article" className="lk-page lk-ledger-page">
-      {narrativeNote && <Fold summary="Narrative Layer" open>{narrativeNote}</Fold>}
+      {narrativeNote && <Fold summary="Narrative" open>{narrativeNote}</Fold>}
 
       <LedgerHead eco={{ ...eco, economicComplexity: complexityLabelShown(eco) }} settlement={s} tradeLabel={v.tradeLabel}
         headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />
@@ -428,7 +427,7 @@ export const FLOW_STATUS = {
   vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'}, // W2 (the owner's word, 2026-12-12): its chip's word is the line's cause (supplyLineWord.js)
   running:             {label:'✓ Running',           color:'#1a5a28', bg:'#f0faf4', border:'#a8d8b0'},
   entrepot:            {label:'Entrepôt',           color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},
-  magically_sustained: {label:'✦ Magically Sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
+  magically_sustained: {label:'✦ Magically sustained', color: swatch.info, bg: swatch.infoBg, border:'#a0b0d8'}, // info-blue, matches the magic tag + SupplyChainsPanel chip (ported master fix)
   operational:         {label:'○ Operational',        color:'#6b5340', bg:'#faf8f4', border:'#e0d0b0'},
 };
 import AddMark from '../../townPages/AddMark.jsx'; import TradeMarkFold from '../../townPages/TradeMarkFold.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 3: the trade goods' plus (the twenty-third chair's word of 09:27 UTC on 2026-12-19); at the end of the file, so no cited line moves

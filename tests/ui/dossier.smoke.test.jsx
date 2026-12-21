@@ -225,7 +225,7 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     const people = within(results.querySelector('[data-testid="search-group-npcs"]'));
     expect(people.getByRole('button', { name: 'NPCs' })).toBeTruthy();
     expect(people.getByText('Mara Voss')).toBeTruthy();
-    expect(within(results).getByRole('button', { name: 'Toggle relationship between Mara Voss and Odo Penn' })).toBeTruthy();
+    expect(within(results).getByRole('button', { name: 'Mara Voss and Odo Penn' })).toBeTruthy();
     // The hook card's text is whole, and her name inside it is a door to her card (X-20).
     const hooks = within(results.querySelector('[data-testid="search-group-plot_hooks"]'));
     expect(hooks.getByText((_, el) => el?.tagName === 'DIV' && el.textContent === 'Mara Voss needs the ledger found before the audit.')).toBeTruthy();
@@ -300,7 +300,7 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
 
     fireEvent.change(field, { target: { value: 'tithe ledger' } });
     const none = await findByRole('region', { name: 'Search results for tithe ledger' }, { timeout: 15000 });
-    expect(none.textContent).toBe('Nothing in this dossier matches "tithe ledger".');
+    expect(none.textContent).toBe('Nothing in this dossier matches “tithe ledger”.');
   });
 });
 

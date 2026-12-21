@@ -40,10 +40,10 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   leaveTitle: 'Leave this edit?',
   leaveBody: 'This edit is not saved and will be lost.',
   keep: 'Keep editing',
-  discard: 'Discard and go back',
-  customContent: 'This settlement holds custom content, so nothing can be added to it here.',
+  discard: 'Discard edit',
+  customContent: 'This settlement holds custom content, so nothing can be added here.',
   // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
-  addPerson: 'Add a person',
+  addPerson: 'Add an NPC',
   name: 'Name',
   temperament: 'Temperament',
   flaw: 'Flaw',
@@ -66,8 +66,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
   findTrade: 'Search trade goods',
-  searchInstitutions: 'Search institutions, e.g. blacksmith',
-  searchTrade: 'Search trade goods, e.g. salt',
+  searchInstitutions: 'Search this list: blacksmith',
+  searchTrade: 'Search this list: salt',
   nothingFound: 'Nothing found.',
   // A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3; the owner's order of 03:18 UTC on 2026-12-20): the name, the
   // affiliation (a pick, "Unaffiliated" first), the role; the die beside the name speaks the house word with the thing
@@ -185,12 +185,12 @@ export function refusalLine(code, town, detail) {
   switch (code) {
     // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
     case 'unknown_role': return 'This role is not in the Compendium.';
-    case 'name_refused': return 'This name cannot be used. Pick another.';
+    case 'name_refused': return 'This name cannot be used. Choose another.';
     case 'name_taken': return `Someone in ${town} already has this name.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
     case 'bad_name': return 'This name has a character that cannot be used.';
     case 'unknown_person': return `This person is no longer in ${town}.`;
-    case 'not_an_option': return 'This no longer fits. Pick another.';
+    case 'not_an_option': return 'This no longer fits. Choose another.';
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
     case 'name_held_power': return `Another power in ${town} already has this name.`;
     case 'name_held_person': return `Someone in ${town} already has this name.`;
@@ -200,7 +200,7 @@ export function refusalLine(code, town, detail) {
     case 'hides_not_carried': return 'A hidden power could not be kept hidden under its new name. Nothing was saved. Try again.';
     // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
     case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
-    case 'words_refused': return 'These words cannot be used. Pick others.';
+    case 'words_refused': return 'These words cannot be used. Choose others.';
     case 'bad_words': return 'This has a character that cannot be used.';
     case 'no_option': return 'Nothing else fits here.';
     case 'unknown_attribute':
@@ -225,6 +225,6 @@ export function refusalLine(code, town, detail) {
     case 'no_settlement': return 'Save this settlement to the Library first.';
     case 'save_refused':
     case 'save_failed': return 'Could not save this. Try again.';
-    default: return 'Could not add this. Try again.';
+    default: return 'Could not change this. Try again.';
   }
 }

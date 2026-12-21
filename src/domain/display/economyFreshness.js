@@ -189,8 +189,8 @@ export function economyShiftSinceSurvey(settlement) {
  * @type {Readonly<Record<'tallies'|'catalog', string>>}
  */
 export const ECONOMY_FRESHNESS_SENTENCES = Object.freeze({
-  tallies: "Something has changed in this town since these tallies were taken, and it may not show in them yet.",
-  catalog: "Something has changed in this town since this list of houses and services was drawn up, and it may not show on it yet.",
+  tallies: "An event has changed this town since these figures were counted. They may not show it yet.",
+  catalog: "An event has changed this town since this list was drawn up. It may not show it yet.",
 });
 
 /**

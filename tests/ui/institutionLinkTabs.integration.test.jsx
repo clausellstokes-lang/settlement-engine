@@ -28,7 +28,7 @@ describe('PowerTab — faction institutions link to their profile', () => {
   test('a guild faction renders as an InstitutionLink and opens the card', () => {
     render(<PowerTab powerStructure={city.powerStructure} settlement={city} />);
     // "Merchant Guilds" resolves to the "Merchant guilds (...)" institution → a trigger.
-    const trigger = screen.getByRole('button', { name: 'Merchant Guilds' });
+    const trigger = screen.getByRole('button', { name: 'Go to Merchant Guilds' });
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
     fireEvent.click(trigger);
     const dialog = screen.getByRole('dialog');

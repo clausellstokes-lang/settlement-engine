@@ -41,7 +41,7 @@ import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; import
 export function Overview({ settlement, narrativeMode, vm, stateProse, historyPrinted = true }) {
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): with History in the variant, the tension
   // descriptions and the historical character live there; without it (campaign_state), here in full.
-  const historyAt = 'History & Founding (17)';
+  const historyAt = 'History & founding (17)';
   const o = vm.overview;
   const id = vm.identity;
 

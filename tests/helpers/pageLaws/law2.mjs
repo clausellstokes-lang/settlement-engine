@@ -34,7 +34,7 @@ export const RULES = [
     reachFn: (T) => {
       const fr = T.record?.economicState?.foodSecurity;
       const failed = fr?.foodRecord?.failedSource;
-      const failLine = T.pageHas(/✗ Failed this year · Livestock|The herds failed this year/);
+      const failLine = T.pageHas(/Failed this year · Livestock|The herds failed this year/);
       if (failLine) return failLine;
       if (failed && /livestock|herd/i.test(String(failed))) return { tab: 'record', i: -1, text: `foodRecord.failedSource=${failed}` };
       if (fr && fr.chains && fr.chains['Pastoral & livestock'] === false && (fr.importCoverage || 0) === 0 && (T.crises.has('under_siege'))) {
@@ -49,7 +49,7 @@ export const RULES = [
   },
   {
     id: 'L2.famine.grain', crisis: 'famine',
-    reach: /✗ Failed this year · Grain|The (grain|harvest) failed this year/,
+    reach: /Failed this year · Grain|The (grain|harvest) failed this year/,
     claim: /\b(fresh bread|bread|flour|grain at harvest|grain sold|grain grinding|pastries)\b/i,
     rowsOnly: true,
     why: 'the grain failed this year; this unmarked row offers grain, flour or bread',

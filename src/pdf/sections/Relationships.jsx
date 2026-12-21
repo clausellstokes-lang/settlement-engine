@@ -225,7 +225,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
                   restated it (chair ruling 2026-10-30, the conflict card's one-fact law). */}
               {Array.isArray(c.parties) && c.title && (
                 <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1 }}>
-                  Parties: {c.parties.map(p => label(p) || humanize(String(p))).join('  vs  ')}
+                  Parties: {c.parties.map(p => label(p) || humanize(String(p))).join(' against ')}
                 </Text>
               )}
               <EditableText

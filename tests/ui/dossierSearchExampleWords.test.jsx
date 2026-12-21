@@ -10,7 +10,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { searchOwnWordsFor } from '../../src/domain/dossier/dossierSearch.js';
 
-const WORDS = 'Search this dossier, e.g. forger';
+const WORDS = 'Search this dossier: forger';
 
 /** The field at a width: window.matchMedia answers the hook's one query (max-width: 600px) for that width; a fresh module graph. */
 async function fieldAt(width) {

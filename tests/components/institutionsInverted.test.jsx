@@ -329,7 +329,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     // revert
     fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
     editor = pageOf(container);
-    fireEvent.click(within(editor).getByRole('button', { name: 'As recorded' }));
+    fireEvent.click(within(editor).getByRole('button', { name: 'Put back the original' }));
     await stepTaken(1);
     await saveAndWait(container);
     expect(saved().institutions[0]._userEdits).toBeUndefined();

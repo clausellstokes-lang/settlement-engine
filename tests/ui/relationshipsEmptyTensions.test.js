@@ -19,14 +19,14 @@ const BASE = { name: 'Hobb', tier: 'thorp', population: 40, npcs: [], relationsh
 describe('the empty Relationships line and the record\'s tensions', () => {
   test('a recorded tension: the line names only what this tab lacks', () => {
     expect(empty({ ...BASE, history: { currentTensions: [{ description: 'A dispute over grazing rights.' }] } }))
-      .toBe('No neighbours or ties between people are recorded for this settlement.');
+      .toBe('No neighbours or ties between people recorded.');
   });
   test('a recorded conflict of the powers: the same', () => {
     expect(empty({ ...BASE, powerStructure: { recentConflict: 'The church wants approval rights over trade.' } }))
-      .toBe('No neighbours or ties between people are recorded for this settlement.');
+      .toBe('No neighbours or ties between people recorded.');
   });
   test('nothing recorded anywhere: the full line, as before', () => {
-    expect(empty(BASE)).toBe('No neighbours, ties between people or conflicts are recorded for this settlement.');
+    expect(empty(BASE)).toBe('No neighbours, ties between people or conflicts recorded.');
   });
   test('generated thorps and hamlets: a line that denies conflicts never stands beside a recorded one', () => {
     const wrong = [];

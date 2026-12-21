@@ -317,8 +317,8 @@ function scanSourceTree(skip, titles) {
 
 describe('E13d (G35): the door does not count a role title or a fixed caption as a drawn sentence', () => {
   const skip = notDrawnSentences();
-  test('not vacuous: the four long face titles the door met and the NPCs pill are in the set', () => {
-    for (const x of ['the senior craft-guild master', 'the senior charter master', 'the speaker of the assembly', 'the guildmaster of thieves', 'The people worth knowing and what each one holds.']) expect(skip.has(x)).toBe(true);
+  test('not vacuous: the four long face titles the door met and the Systems health pill are in the set (RE-AIMED, WORDS 2, group B: the NPCs pill is cut)', () => {
+    for (const x of ['the senior craft-guild master', 'the senior charter master', 'the speaker of the assembly', 'the guildmaster of thieves', 'Judged at the first survey.']) expect(skip.has(x)).toBe(true);
   });
   test('every skipped string comes from the homes, by import: a face title (its own case or sentence case) or a sentence of a section caption', () => {
     const homeTitles = new Set([...Object.keys(FACE_HONORIFICS), ...Object.keys(FACE_HONORIFICS_INLAND), ...Object.values(FACE_HONORIFICS_BY_CULTURE).flatMap((t) => Object.keys(t)),
@@ -355,28 +355,28 @@ describe('E13d (G35): the door does not count a role title or a fixed caption as
   }, 300000);
   test('the guard reads a pool of any shape: a planted skipped sentence in a { text } row, a nested table, a template, JSX text or a JSON value is a hit; a key and a title table are not; an unreadable file is a failure', () => {
     const titles = new Set(roleTitles());
-    const caption = 'Who holds power and how firmly.';
+    const caption = 'Judged at the first survey.';
     expect(skip.has(caption)).toBe(true);
     const plants = {
-      'data/a.js': `export const P = Object.freeze({ food: [{ id: 'F1', text: 'Who holds power and how firmly.', needs: [] }] });`,
-      'domain/b.js': `const T = { a: { b: [['x', "Who holds power and how firmly."]] } }; export default T;`,
-      'domain/c.js': `export const f = (n) => \`Who holds power and how firmly.\`;`,
-      'components/d.jsx': `export const D = () => <p>Who holds power and how firmly.</p>;`,
+      'data/a.js': `export const P = Object.freeze({ food: [{ id: 'F1', text: 'Judged at the first survey.', needs: [] }] });`,
+      'domain/b.js': `const T = { a: { b: [['x', "Judged at the first survey."]] } }; export default T;`,
+      'domain/c.js': `export const f = (n) => \`Judged at the first survey.\`;`,
+      'components/d.jsx': `export const D = () => <p>Judged at the first survey.</p>;`,
     };
     for (const [file, src] of Object.entries(plants)) expect({ file, hits: scanSource(file, src, skip, titles).hits.length }).toEqual({ file, hits: 1 });
     expect(scanSource('data/e.json', JSON.stringify({ k: ['a', caption] }), skip, titles).hits).toHaveLength(1);
-    expect(scanSource('data/f.js', `export const K = { 'Who holds power and how firmly.': 1 };`, skip, titles).hits).toEqual([]);
+    expect(scanSource('data/f.js', `export const K = { 'Judged at the first survey.': 1 };`, skip, titles).hits).toEqual([]);
     expect(scanSource('data/g.js', `export const ORDER = ['the senior craft-guild master', 'the senior charter master'];`, skip, titles)).toMatchObject({ hits: [], titleTables: 1 });
     // the chair's condition (G52, accepted reading): a table of titles with ONE drawn sentence added is NOT a title table
-    expect(scanSource('data/m.js', `export const P = ['the senior craft-guild master', 'the senior charter master', 'Who holds power and how firmly.'];`, skip, titles)).toMatchObject({ titleTables: 0, hits: ['data/m.js:1: the senior craft-guild master', 'data/m.js:1: the senior charter master', 'data/m.js:1: Who holds power and how firmly.'] });
+    expect(scanSource('data/m.js', `export const P = ['the senior craft-guild master', 'the senior charter master', 'Judged at the first survey.'];`, skip, titles)).toMatchObject({ titleTables: 0, hits: ['data/m.js:1: the senior craft-guild master', 'data/m.js:1: the senior charter master', 'data/m.js:1: Judged at the first survey.'] });
     expect(scanSource('data/l.js', `export const P = ['the senior charter master', 'A line of the pool that is long enough.'];`, skip, titles).hits).toEqual(['data/l.js:1: the senior charter master']); // a title as a LINE of a pool is a hit
-    expect(scanSource('data/h.js', `export const X = [ 'Who holds power and how firmly.' `, skip, titles).unread).toHaveLength(1);
+    expect(scanSource('data/h.js', `export const X = [ 'Judged at the first survey.' `, skip, titles).unread).toHaveLength(1);
     expect(scanSource('data/i.yaml', 'x: 1', skip, titles).unread).toHaveLength(1);
   });
   test('a row KEYED by its title passes its key and never its body: a skipped sentence in the body of ["<title>", n, [...]] is a hit (the chair\'s condition on the third exception)', () => {
     const titles = new Set(roleTitles());
-    expect(scanSource('data/k.js', `export const ROWS = [['the senior charter master', 304, [['Who holds power and how firmly.', 'x']]]];`, skip, titles)).toMatchObject({ hits: ['data/k.js:1: Who holds power and how firmly.'], titleTables: 1 });
-    expect(scanSource('data/k2.js', `export const ROWS = [['the senior charter master', 304, { text: 'Who holds power and how firmly.' }]];`, skip, titles)).toMatchObject({ hits: ['data/k2.js:1: Who holds power and how firmly.'], titleTables: 1 });
+    expect(scanSource('data/k.js', `export const ROWS = [['the senior charter master', 304, [['Judged at the first survey.', 'x']]]];`, skip, titles)).toMatchObject({ hits: ['data/k.js:1: Judged at the first survey.'], titleTables: 1 });
+    expect(scanSource('data/k2.js', `export const ROWS = [['the senior charter master', 304, { text: 'Judged at the first survey.' }]];`, skip, titles)).toMatchObject({ hits: ['data/k2.js:1: Judged at the first survey.'], titleTables: 1 });
     expect(scanSource('data/k3.js', `export const ROWS = [['the senior charter master', 304, []]];`, skip, titles)).toMatchObject({ hits: [], titleTables: 1 }); // the key alone passes
   });
   test('the door skips by the whole sentence, never by length or by slot: a title alone is not counted, a drawn line beside it still is, and a line that holds a title is counted', () => {

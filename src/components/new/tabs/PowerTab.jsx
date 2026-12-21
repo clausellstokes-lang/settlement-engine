@@ -3,7 +3,6 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicPowerRegister.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { Entry, SectionHead, SectionFold, ClerksWord, FieldList, GroupLabel, Roll, Schedule, Rating, Verb } from '../../organic/Devices.jsx';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { usePageFocusTarget } from '../../dossier/useEntityFocus.js'; // N-17 point 4, the old tab's own cure, carried
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
@@ -102,7 +101,7 @@ function RulingChain({ settlement, reader }) {
   if (chain.absence) rows.push({ label: 'The seat', value: <span className="lk-i" data-testid="ruling-chain-absence">{chain.absence.line}</span> });
   return (
     <div className="lk-power-chain" data-testid="ruling-chain">
-      <SectionHead pill={SECTION_HELP.rulers} id="power-rulers">Who runs this settlement?</SectionHead>
+      <SectionHead id="power-rulers">Who runs this settlement?</SectionHead>
       <FieldList rows={rows} />
     </div>
   );
