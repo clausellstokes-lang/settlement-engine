@@ -187,12 +187,6 @@ export default function AboutManifesto() {
           can be undone.
         </p>
         )}
-        <p>
-          As time passes, economies, institutions and who holds power change. No named character
-          dies of it: that story is yours to tell.
-          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </p>
         <Mechanism title="What you set">
           Your priorities, trade route, terrain, stresses, the institutions you force or exclude and
           your neighbours are all conditions. Change one and you get a different settlement.
@@ -243,6 +237,12 @@ export default function AboutManifesto() {
           {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
           <UnderDevelopmentMark doors={DOOR.REALM} />
         </Mechanism>
+        <p>
+          As time passes, economies, institutions and who holds power change. No named character
+          dies of it: that story is yours to tell.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
+        </p>
         <Mechanism title="Every change has its reason">
           Each time a campaign moves forward, it records what changed in those measures, and
           the dossier shows the reason beside each change.
