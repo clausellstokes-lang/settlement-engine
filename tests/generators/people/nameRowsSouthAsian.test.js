@@ -35,6 +35,11 @@ const MARKED = ['Abhimanyu', 'Dharmaraj', 'Siddharth', 'Tukaram', 'Lopamudra', '
 /** The halves of a god, the scriptures, the holy river and the holy city (NAME FORMS MEASURE 3's AUTHOR line; the count's FAITH). */
 const HOLY_HALVES = ['Vishnu', 'Shiva', 'Brahma', 'Indra', 'Radha', 'Uma', 'Kashi', 'Ganga', 'Surya', 'Veda'];
 const MEN = P.SOUTH_ASIAN_MEN; const WOMEN = P.SOUTH_ASIAN_WOMEN;
+/** THE WIRED ROWS' GROUNDS (NAMES WIRE 2, WIRE-STATE kind (iii)): a row the name pools wired stands on its row in the wire
+ * file, shown to the owner before it was wired; read here as the ground list, never a looser check. */
+const WIRE = new URL('../../../docs/chair/2026-12-21/twenty-fifth/name-pools/wire/', import.meta.url);
+const wired = (/** @type {string} */ id) => readFileSync(new URL(`${id}.txt`, WIRE), 'utf8').split('\n').filter(Boolean);
+const WIRED_MEN = wired('SOUTH_ASIAN_MEN'); const WIRED_WOMEN = wired('SOUTH_ASIAN_WOMEN');
 
 describe('the South-Asian-inspired pools: each pool holds its own kind', () => {
   it('no pool holds a name twice, and no name is both a man\'s and a woman\'s', () => {
@@ -44,8 +49,8 @@ describe('the South-Asian-inspired pools: each pool holds its own kind', () => {
     expect(MEN.filter((n) => WOMEN.includes(n))).toEqual([]);
   });
   it('no authored name: a man\'s given name is the men\'s list\'s, a moved given name or the research\'s; a woman\'s the women\'s list\'s or the research\'s', () => {
-    for (const n of MEN) expect(LISTS.maleNames.includes(n) || MOVED_GIVENS.includes(n) || RESEARCH_MEN.includes(n), n).toBe(true);
-    for (const n of WOMEN) expect(LISTS.femaleNames.includes(n) || RESEARCH_WOMEN.includes(n), n).toBe(true);
+    for (const n of MEN) expect(LISTS.maleNames.includes(n) || MOVED_GIVENS.includes(n) || RESEARCH_MEN.includes(n) || WIRED_MEN.includes(n), n).toBe(true);
+    for (const n of WOMEN) expect(LISTS.femaleNames.includes(n) || RESEARCH_WOMEN.includes(n) || WIRED_WOMEN.includes(n), n).toBe(true);
     for (const n of RESEARCH_MEN) expect(MEN, n).toContain(n);
     for (const n of RESEARCH_WOMEN) expect(WOMEN, n).toContain(n);
   });
