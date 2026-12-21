@@ -223,7 +223,10 @@ language sql
 stable
 set search_path = public, pg_temp
 as $$
-  select public._page_door_cut(public._closed_cards_cut(served, closed, false), closed, false, '{}'::text[]);
+  -- the member's page hides the two groupings by the default set whatever the member's own copy is, so their stamped
+  -- prose leaves here whether or not `closed` names them
+  select public._page_door_cut(public._closed_cards_cut(served, closed, false),
+           closed || array['block:defense.criminalStructure', 'block:power.criminalUnderside'], false, '{}'::text[]);
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon, authenticated;
 

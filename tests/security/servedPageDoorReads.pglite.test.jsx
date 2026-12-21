@@ -8,6 +8,8 @@
  *   D2  a person on a power's roster is cut as a person of the town is, on the listed read, the players' read and a
  *       shared map's member.
  *   D3  the import read serves what it served: the figures a row is born with still travel there.
+ *   D4  a shared map's member is sent no stamped prose of a grouping held back to start with, whether or not its own
+ *       copy was pressed under the new rules.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
@@ -28,6 +30,7 @@ const TOWN = () => ({
   institutions: [{ name: 'Salt Exchange', category: 'economic', description: 'Where salt is weighed.' }],
   npcs: [person('npc_1', 'Mara Quell'), person('npc_2', 'Tob Lark')],
   economicState: { incomeSources: [{ source: 'Salt', percentage: 100, weight: 3 }] },
+  publicProse: { v: '1', blocks: { 'defense:criminal': { capture: 'The watch looks away.' }, 'power:desk': { captureReading: 'The council is bought.', seatReading: 'The council sits.' } } },
 });
 const TIES_CLOSED = [{ address: 'class:npc:ties', hidden: true }];
 const READER = '00000000-0000-0000-0000-0000000226b1';
@@ -80,6 +83,15 @@ describe('226: the page\'s door, read by read', () => {
       expect(roster(rec).filter((n) => n.institution != null), `${road}: the eye takes the house`).toEqual([]);
       expect(standing(roster(rec)), road).toEqual([]);
     }
+  });
+
+  it('D4: a shared map\'s member whose own copy was not pressed under the new rules: no stamped prose of a grouping held back to start with', async () => {
+    const slug = (await served.roads(TOWN())).gallery.public_slug;
+    await served.q(`update public.settlements set shared_copy = (shared_copy - 'pressed') || '{"before_225": true}'::jsonb where public_slug = $1`, [slug]);
+    const blocks = (await member(slug)).settlement.publicProse?.blocks;
+    expect(blocks?.['power:desk']?.seatReading, 'the member is served stamped prose').toBe('The council sits.');
+    expect('defense:criminal' in blocks).toBe(false);
+    expect('captureReading' in blocks['power:desk']).toBe(false);
   });
 
   it('D3: the import read serves the figures a row is born with; the listed read does not', async () => {
