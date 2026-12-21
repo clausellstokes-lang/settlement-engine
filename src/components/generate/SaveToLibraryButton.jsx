@@ -155,6 +155,9 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           onClick={handleSignupSave}
           disabled={saving}
           busy={saving}
+          // THE HOUSE BUTTON KEEPS ITS HOVER TITLE (POP-UPS 8, the small list's point (1)): the line form's "?" left with its note;
+          // the house button drew no "?", and its title is restored letter for letter. The line form carries none.
+          title={Control === Button ? 'Saves once you sign in.' : undefined}
         >
           {/* THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3): this door asked a village of
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,
