@@ -1,0 +1,98 @@
+/**
+ * THE NAME POOLS WIRED (the twenty-fifth chair's wiring order of about 16:50 UTC on 2026-12-21; the owner's words of
+ * about 05:54 UTC: "Expand every name pool to quadruple"). Each list holds the rows of its own file under
+ * `docs/chair/2026-12-21/twenty-fifth/name-pools/wire/`, each once; the Breton and Cornish rows stand apart and are wired
+ * nowhere; a name the NAMES lane took out of a list since join 27 is not put back. A list family is held here once its
+ * own unit wires it.
+ */
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { NAMING_DATA } from '../../../src/data/namingData.js';
+import * as arabic from '../../../src/data/people/nameFormPoolsArabic.js';
+import * as celtic from '../../../src/data/people/nameFormPoolsCeltic.js';
+import * as germanic from '../../../src/data/people/nameFormPoolsGermanic.js';
+import * as greek from '../../../src/data/people/nameFormPoolsGreek.js';
+import * as latin from '../../../src/data/people/nameFormPoolsLatin.js';
+import * as meso from '../../../src/data/people/nameFormPoolsMesoamerican.js';
+import * as norse from '../../../src/data/people/nameFormPoolsNorse.js';
+import * as slavic from '../../../src/data/people/nameFormPoolsSlavic.js';
+import * as southAsian from '../../../src/data/people/nameFormPoolsSouthAsian.js';
+import * as steppe from '../../../src/data/people/nameFormPoolsSteppe.js';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const WIRE = path.resolve(HERE, '../../../docs/chair/2026-12-21/twenty-fifth/name-pools/wire');
+const TAKEN_OUT = JSON.parse(fs.readFileSync(path.resolve(HERE, 'namesWired.takenOut.json'), 'utf8'));
+const POOLS = /** @type {Record<string, any>} */ ({ ...arabic, ...celtic, ...germanic, ...greek, ...latin, ...meso, ...norse, ...slavic, ...southAsian, ...steppe,
+  NAMING_DATA, GAELIC_MEN: celtic.CELTIC_POOLS.fathers, GAELIC_WOMEN: celtic.CELTIC_POOLS.givens.female });
+
+/** @param {string} id */
+function list(id) {
+  return id.split('.').reduce((/** @type {any} */ v, k) => v[k], POOLS);
+}
+/** @param {string} name */
+function rows(name) {
+  return fs.readFileSync(path.join(WIRE, `${name}.txt`), 'utf8').split('\n').filter(Boolean);
+}
+/** @param {string} s */
+const fold = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+
+/** THE FAMILIES WIRED SO FAR: each unit adds its own. */
+const WIRED = /** @type {string[]} */ ([
+  'NAMING_DATA.arabic.settlementPrefixes',
+  'NAMING_DATA.arabic.settlementSuffixes',
+  'NAMING_DATA.celtic.settlementPrefixes',
+  'NAMING_DATA.celtic.settlementSuffixes',
+  'NAMING_DATA.east_asian.settlementPrefixes',
+  'NAMING_DATA.east_asian.settlementSuffixes',
+  'NAMING_DATA.germanic.settlementPrefixes',
+  'NAMING_DATA.germanic.settlementSuffixes',
+  'NAMING_DATA.greek.settlementPrefixes',
+  'NAMING_DATA.greek.settlementSuffixes',
+  'NAMING_DATA.latin.settlementPrefixes',
+  'NAMING_DATA.latin.settlementSuffixes',
+  'NAMING_DATA.mesoamerican.settlementPrefixes',
+  'NAMING_DATA.mesoamerican.settlementSuffixes',
+  'NAMING_DATA.norse.settlementPrefixes',
+  'NAMING_DATA.norse.settlementSuffixes',
+  'NAMING_DATA.slavic.settlementPrefixes',
+  'NAMING_DATA.slavic.settlementSuffixes',
+  'NAMING_DATA.south_asian.settlementPrefixes',
+  'NAMING_DATA.south_asian.settlementSuffixes',
+  'NAMING_DATA.steppe.settlementPrefixes',
+  'NAMING_DATA.steppe.settlementSuffixes',
+]);
+
+describe('the name pools wired, list by list', () => {
+  for (const id of WIRED) {
+    it(`${id} holds each of its wired rows once`, () => {
+      const held = list(id);
+      for (const row of rows(id)) {
+        if (id === 'GREEK_KINDREDS') {
+          const [founder, kindred] = row.split(',').map((x) => x.trim());
+          expect(held.filter((/** @type {string[]} */ p) => p[0] === founder && p[1] === kindred), `${id}: ${row}`).toHaveLength(1);
+        } else {
+          expect(held.filter((/** @type {string} */ n) => n === row), `${id}: ${row}`).toHaveLength(1);
+        }
+      }
+    });
+    if (TAKEN_OUT[id]) {
+      it(`${id} takes back no name the NAMES lane took out`, () => {
+        const folded = new Set(list(id).map(fold));
+        for (const gone of TAKEN_OUT[id]) expect(folded.has(gone), `${id}: ${gone}`).toBe(false);
+      });
+    }
+  }
+  it('the Breton and Cornish rows stand apart: no Celtic list holds them', () => {
+    const celticLists = [
+      ...Object.values(/** @type {any} */ (NAMING_DATA).celtic).filter(Array.isArray),
+      celtic.CELTIC_POOLS.givens.male, celtic.CELTIC_POOLS.givens.female, celtic.CELTIC_BRITTONIC.givens,
+      celtic.CELTIC_KINDREDS, celtic.CELTIC_GREAT_KINDREDS, celtic.CELTIC_CRAFT_KINDREDS,
+    ].flat();
+    const all = new Set(celticLists);
+    for (const apart of [...rows('BRETON_APART'), ...rows('CORNISH_APART')]) {
+      if (WIRED.length) expect(all.has(apart), apart).toBe(false);
+    }
+  });
+});
