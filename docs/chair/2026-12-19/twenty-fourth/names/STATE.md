@@ -11,7 +11,7 @@ BUILT, BY SHA:
   Mongols (de Rachewiltz's translation, the shorter version of 2015, opened by this seat; its spelling beside each): 26
   ADMITTED, each in the place of the city, land, people or dynasty ROWS-1b names (`namingData.js` steppe surnames); 6 NOT
   FOUND THERE AND LEAVE with the entry they stood for, nothing in its place: Eljigin (Merv), Jaruud (Khwarezm), Bishi'ut
-  (Zunghar), Khinggiyad (Kalmyk), Gorlos (Tatar), Ebugejin (Karakalpak). The family list 62 to 57. The row's clan pool not
+  (Zunghar), Khinggiyad (Kalmyk), Gorlos (Tatar), Ebugejin (Karakalpak). The family list 62 to 56. The row's clan pool not
   touched. Case in `namesOwnLanguage.test.js`, red first (Urgench). STEPPE NAMES NOT IN PLAIN ENGLISH LETTERS: NONE. Green by
   name: namesOwnLanguage (42), nameRowsSteppe, namingDataCharset, namingDecontamination.
   - Uriangkhai (SH Uriangqai): "...uitable for game hunting, he was now moving into the territory of the Uriangqai Burqan Bosqaqsan and Cinci Bayan, lords of Burqan Qaldun...."
@@ -48,6 +48,18 @@ not traced, not re-aimed: `tests/domain/summary/inlandScopePhrases.test.js` (1),
 `tests/generators/people/holderTitleForms.test.js` (2), `tests/generators/x46NpcBand.test.js` (1). NOTE: the first eight of
 the 21 green ran before the Steppe commit's data change; a Steppe family name is read by none of them by name.
 
+NAMES 4'S SWEEPS: the 108 test files that name 'steppe', 'arabic', 'south_asian', 'celtic' or 'greek' and were in neither
+earlier sweep (less the stored reference towns), one at a time on 619c2932: 3 are no test files (a helper, a fixture); 82
+green; 21 RED ON THE BASE TOO (697fd8dc, a clean copy), the same failing cases on base and tip, not traced, not re-aimed:
+deepCraftKillList (2), bar4PeopleKinds (5), governmentNameClassifiers127 (1), nameHoldsItsRole (2), storedTitleHonorific127
+(2), bar2People2Trade (4), styledTitleOnRows (2), lookPatternGuard (2), generation (1), bar8People (1), seatHolderCard (2),
+tailTies2Batch1 (3), proseComposed.walker (1), proseWiringCensus.walker (9), townCartographyCalibration (2),
+presumptionClasses.walker (1 of 2 kinds: 2), dossierSearchWords (1), councilSeatsOfTheKind (2), npcCardAllegianceHandler
+(1), tailCrisisBatch2 (1); and UNDER tests/security, `ledgerLeakCriminalIncome.test.js` (1: "at rest the reader's page serves
+no row the hidden guild labels", a pinned count list), RED ON THE BASE TOO, same values, NAMED TO THE CHAIR. `addPerson`
+(PB blank) timed out at 20 s in the sweep under load; GREEN run alone on the tip (11 of 11). `editCorpusRatchet` ran past
+the sweep's 15 minutes: run again on base and tip without that limit (below when done).
+
 NOT CHECKED: celtic.md's modern Welsh names resting on one names website's lists (its masculine page did not answer); listed
 apart in GATHERED, not counted.
 
@@ -59,9 +71,8 @@ FOR STRIKING: in GATHERED's NOTES (names held out on the name-pools lane gathere
 RESUME PLAN (NAMES 6):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-6.txt`, this section, then NAMES 5's.
 2. (a) done. The split, Yves, Din and Rhos, "ab" wait for the owner's sight of GATHERED.
-3. (b) the 'slavic' sweep DONE; the Steppe clans DONE. NOW: NAMES 4's sweeps, the 108 test files that name 'steppe',
-   'arabic', 'south_asian', 'celtic' or 'greek' and were not in the 'mesoamerican' or 'slavic' sweeps, one at a time on
-   23ad9156 (`grep -rli <word> tests`, less the stored towns); each red run again on the clean copy of 697fd8dc. One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
+3. (b) the 'slavic' sweep, the Steppe clans, NAMES 4's sweeps DONE. OPEN: `tests/property/editCorpusRatchet.test.js` on
+   the base and the tip (it runs past 15 minutes; NAMES 4 found it red from the Norse commit on, never run on a base). One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
 4. (c) The East-Asian waits for NAME POOLS 2's women. (d) Pools not four times their size: counts in NAMES 5's section.
 
 ## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
