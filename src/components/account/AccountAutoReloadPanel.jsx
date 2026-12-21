@@ -126,8 +126,7 @@ export default function AccountAutoReloadPanel({ auth }) {
         <div>
           <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
             When your balance falls below the threshold, it is topped up to your target and your saved
-            card is charged. To save or change a card, buy a credit pack with
-            &ldquo;Save my card&rdquo; checked.
+            card is charged.
           </p>
 
           <Row
