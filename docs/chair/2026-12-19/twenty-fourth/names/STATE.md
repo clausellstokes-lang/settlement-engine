@@ -43,21 +43,35 @@ FOR STRIKING (old beside new):
 - A town-name half ROWS-1 (v) reads as of no block known (Chal, Kulub, chihua, ac, tzal) stands in both blocks; the day-name
   block's town reads the whole lists; a town whose cast reads no block (none, or a tie) reads the whole lists.
 
-POOLS NOT FOUR TIMES THEIR OLD SIZE: the Welsh block (3 men, 2 women); the Maya women (12); the Zapotec day names (20,
-held). Nothing invented to reach it.
+POOLS NOT FOUR TIMES THEIR OLD SIZE (the owner's "quadruple", 05:54 UTC on 2026-12-21): NONE IS. Every block's names were
+replaced one for one from the rows the owner saw; nothing invented to grow them. The counts at 46f8b2d0 (the row's own given
+names, men and women; then the culture's naming lists, men, women, family names):
+- germanic: (the lists) 118, 103, 96. latin: (the lists) 110, 85, 84.
+- norse 77, 76; lists 99, 84, 67. celtic 76, 63 (Welsh 4 and 2 of them); lists 92, 77, 88.
+- slavic east 73, 44; south 25, 19; lists 104, 89, 91. greek 89, 76; lists 89, 82, 67.
+- south_asian 58, 63; lists 100, 90, 82. arabic 91, 73; lists 110, 84, 68. steppe 83, 67; lists 86, 68, 62.
+- mesoamerican: nahua 27, 16 (and the high-born 26, 13); maya 38, 12, lineages 113; Zapotec day names 20 (held);
+  lists 81, 69, 67.
+- east_asian (no row): lists 110, 84, 84.
+The larger pools on `lane/name-pools-2026-12-21` are not read here (NAMES 4's plan point 6).
+
+EAST-ASIAN, COUNTED, NOT WIRED (the chair's ruling 5: nothing wired short): by ROWS-1 (iv) against the bar of 70 a sex and
+60 family names: Chinese men 83 at most, women 64 at most (SHORT BY 6 before overlaps), family names 62 at most; Japanese
+women 34 (short by 36), family names unresearched; Korean none can stand. Proposed smallest: a search for the Chinese women
+first; nothing built before it.
 
 THE TESTS RE-AIMED:
 - `nameRowsMesoamerican.test.js`, in 3248ec44: the Nahua block's day name's words (NDAY); "the Younger" 1 in 10 and 1 in 40
   to none; the reader's day names to the Nahuatl then the English.
 - `namingDecontamination.test.js`, e7942f5c: mesoamerican femaleNames 73 to 69 (4 leave, ROWS-1 (vi)).
 
-NOT BUILT: the East-Asian; the Steppe clans; the wider sweeps.
+NOT BUILT: the East-Asian (counted above); the Steppe clans; the wider sweeps.
 
 RESUME PLAN (NAMES 5):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-5.txt`, this section, then NAMES 4's RESUME PLAN below.
 2. The split and the Zapotec names wait for rulings; build neither.
-3. Next: the East-Asian (ROWS-1 (iv); the chair's ruling 5: nothing wired short; Chinese only when its women reach the count
-   by search; write the count).
+3. Next: the wider sweep of the tests that name 'mesoamerican' and 'slavic' (this seat's changes), then the Steppe clans (a
+   second source each), then NAMES 4's sweeps; the East-Asian waits for a search of the Chinese women.
 4. Then the East-Asian (the chair's ruling 5: nothing wired short; write its count), the Steppe clans (a second source
    each), then the wider sweeps of NAMES 4's plan point 2 and the tests that name 'mesoamerican'.
 5. Each: red first, its case in `namesOwnLanguage.test.js`, its count of names not in plain English letters here.
