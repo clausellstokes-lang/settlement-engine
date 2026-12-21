@@ -223,22 +223,42 @@ export function cardEyeState({ overrides, record, address }) {
  * state calls the eye's writer). Each address not yet closed is asked closed, one at a time and awaited, on the row as it stands;
  * CARRIED IS JUDGED BY RESULT: an answer that is no row, or does not show its address closed, throws and is handed to no one; every
  * address must read closed in the last answer, or it throws. Each good answer is handed to `onAnswer` as it comes.
+ * ALL OR NONE, AS FAR AS THIS SIDE CAN MAKE IT: where it throws, each address this call asked closed is asked open again through the
+ * same door, last first (an address that stood closed before the call is never asked), each answer handed to `onAnswer`; the row's
+ * hides then stand as they stood before the call. A taking back that fails is left; the throw is the first failure's.
  * @param {string|number} saveId @param {readonly string[]} addresses card addresses to close @param {unknown} overrides the row's hides
  * @param {{ setEye?: typeof setDossierEye, onAnswer?: (answer: object) => void }} [how]
  * @returns {Promise<unknown>} the row's hides after the last write
  */
 export async function closeCardEyes(saveId, addresses, overrides, { setEye = setDossierEye, onAnswer } = {}) {
   let held = overrides ?? null;
-  for (const address of addresses) {
-    if (closedCardAddresses(held).has(address)) continue;
-    const answer = await setEye(String(saveId), address, true);
-    if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
-    held = answer;
-    onAnswer?.(/** @type {object} */ (answer));
+  /** @type {string[]} */
+  const asked = [];
+  try {
+    for (const address of addresses) {
+      if (closedCardAddresses(held).has(address)) continue;
+      asked.push(address);
+      const answer = await setEye(String(saveId), address, true);
+      if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
+      held = answer;
+      onAnswer?.(/** @type {object} */ (answer));
+    }
+    const shut = closedCardAddresses(held);
+    if (addresses.some((a) => !shut.has(a))) throw new Error('not closed');
+    return held;
+  } catch (failure) {
+    for (const address of asked.reverse()) {
+      try {
+        const answer = await setEye(String(saveId), address, false);
+        // an answer is taken for the row only where it shows this address open and every other hide still closed
+        const shut = answer && typeof answer === 'object' ? closedCardAddresses(answer) : null;
+        if (!shut || shut.has(address) || [...closedCardAddresses(held)].some((a) => a !== address && !shut.has(a))) continue;
+        held = answer;
+        onAnswer?.(/** @type {object} */ (answer));
+      } catch { /* left: the first failure is the one told */ }
+    }
+    throw failure;
   }
-  const shut = closedCardAddresses(held);
-  if (addresses.some((a) => !shut.has(a))) throw new Error('not closed');
-  return held;
 }
 
 /**
