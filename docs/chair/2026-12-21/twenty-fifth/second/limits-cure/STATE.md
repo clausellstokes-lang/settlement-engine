@@ -14,9 +14,16 @@ Seated 2026-12-21 at 12:55 UTC. Every particular goes to the chair by message al
 - (b) the related files under tests/security by name, on 226 as it stands, each file ALONE with one worker (52 files that
   name a served read, a helper 226 states, the chain's served fixture, or the grants register): 51 green; 1 red, the
   PRESENCE pin named below. No worker exited: the earlier missing file was the memory limit of three workers.
-- (b) the measure over the 36 towns under every eye: RUNNING (13:57 UTC).
+- (b) the measure over the 36 towns under every eye, on 226 as it stands: WHOLE (16:06 UTC). The field and eyes of the
+  veil lens measure (36 towns, seeds by tier, the criminal priority raised in odd towns; every hideable class eye, every
+  grouping, every person's card at once, every house's card at once and each house alone; 1702 town-eyes), each read on
+  the Gallery, the players' link and a shared map's member beside the page's own record of the same row: 5106 reads; in
+  none does the served record hold a leaf the page drops. THE CONTROL: the same measure on one town with 226 taken out
+  of the chain finds served leaves the page drops in all 138 of its reads; 226 restored unchanged. The measure was a
+  git-excluded scratch file, deleted.
 
 ## OWED
+- (a)'s cure, then (c) the PRESENCE pin and (d) the head: wait on the chair's word on the two cases of (a).
 - (e): the particulars of its labels were asked of the chair (13:15 UTC); S8 and S4's second part are held.
 
 # LIMITS CURE 1 (the previous seat, as it closed)
