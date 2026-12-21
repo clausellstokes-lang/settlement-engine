@@ -1771,3 +1771,54 @@ otherwise.
     page will say so; no long page teaches what opens with the Realm.
   - 9. FOR THE JOIN, beside AB-11 point 8 and AB-13 point 7: the register's count of ANYONE rows is sixty on the
     merged copy (the fixing lane alone reads one lower).
+- **AB-15 THE FIRST TWO SHEETS OF THE SECOND PASS; ITS WORD BUILDERS; THE THIRD LIST OF MENDING** (written 23:41 UTC
+  on 2026-12-21)
+  - 1. THE SECOND PASS, SHEET BY SHEET. Sheet 1, the home page, the Founders' Hall, the First Hundred, mail, search
+    results and the status page: numbers 1 to 90, with the owner at 23:24 UTC (`second-pass/sheet-1.json`). Sheet 2,
+    the Gallery and what stands behind its closed tabs: numbers 91 to 194, with the owner at 23:30 UTC
+    (`second-pass/sheet-2.json`). The numbers run on from sheet to sheet and never change, so a strike needs the
+    number alone. A row in these files is built only on the word builders' lanes, and a struck row is taken back by
+    its number. In the public files a few words stand for what the record does not print (an address, a percent sign,
+    a letter code); the builders read the thing itself from the file each row names.
+  - 2. THE WORD BUILDERS, all cut from `lane/words-base-2026-12-21`. NEW WORDS 1 (`seats/SEAT-NEW-WORDS-1.txt`): rows
+    45 to 69 and 72 to 90. NEW WORDS 2 (`seats/SEAT-NEW-WORDS-2.txt`): rows 1 to 44, 70 and 71. NEW WORDS 3
+    (`seats/SEAT-NEW-WORDS-3.txt`): the whole of sheet 2. The first two are the trial of AB-13 point 1: like pieces on
+    two models, cost for each finished piece and faults found compared, the result told to the owner. No row waits for
+    the owner's answer once its sheet has been sent, except the one that asks which support address they read (row 79)
+    and the one on another company's name (row 144), which both stand as they are until they say.
+  - 3. BASE 1. One named commit of its own on the words' base, allowed by the chair: nine stale rows of the
+    implementation manifest, which the pre-commit check refuses on the combined copy too. Seven are aimed again at the
+    line that does the same duty today; two, for the credits pop-up that the owner had removed ("Remove this
+    entirely", 15:56 UTC on 2026-12-21), are retired and say so.
+  - 4. THE THIRD LIST OF MENDING, all HELD, with MEND 1 on its lane: (G) a signed-in buyer of a settlement's PDF comes
+    back to their own page and the line written for them, and not to the page of a buyer without an account (the
+    checkout function is named for this unit alone); (H) one bought PDF opens the PDF and nothing beside it; (I) a
+    share's cover image and its file.
+  - 5. MEND 2: (A) to (J) and (M) are built; (C), (D), (E), (I), (J) and (M) are with READER 4. The words of (I) are
+    settled: "Let others import a copy" (On, Off; Off first), "Anyone with the Cartographer plan can add the version
+    readers see to their Library. A copy once taken stays theirs, even after you stop sharing."
+  - 6. THE RUMOURS PAGE (RUMOURS EDIT 2, tip 5416aea702 and on): read by READER 4. The stamp stands on every road.
+    Ordered: three cures to the page's Save, each with its case; "Named" stays beside the maker's own words, for the
+    DM's line alone. Its pictures went to the owner at 23:35 UTC. RULED: words a maker types are the maker's own.
+  - 7. LIFT 3: H2 (the Library's rename of a power) and H3 (a snapshot restored) are built, `6eaf267bfe`, `f7e51b22a9`
+    and their cases `76610704db`, HELD READER 4; H4 is open. FOLDS 2: the phone's form of the players' faces gets a
+    security file of its own beside the re-aimed one (READER 4's finding: a check never moves to a looser one). NAMES
+    WIRE 3: the one exempt shape of a one-word name is counted at two in two hundred towns, by name.
+  - 8. RULINGS OF THE SECOND PASS, beside AB-14 point 8, binding every later writer. "Shadow economy" is all trade off
+    the books, everyone's; "Underground economy" is what the criminal houses earn, and the group of cards that shows
+    it: two things, two names. The word is "crisis", never "stress". "Housing", "Food security" (its best mark
+    "Strong"), "Connections", "What sets it apart", "Grievances", "What the facts leave out", "Arrival scene";
+    "against", never "vs". One wait for one act: "Opening the settlement...", with the page's own three dots. A
+    narration sends the campaign's context whenever one is written, and the page says so. Any press a signed-out
+    reader makes that needs an account opens the sign-in.
+  - 9. FOR THE JOIN: `835a8e572e` and `355b236144` of the no-folds lane go together or not at all.
+  - 10. PORTS 1 (`seats/SEAT-PORTS-1.txt`, lane `lane/ports-2026-12-21`, cut from the words' base): a fault of the
+    town's making, found by the second pass's reader of Forge and proved by the chair on two hundred and ten towns. A
+    settlement whose trade route is Port, River or Mountain pass, with the terrain left on "From the trade route", is
+    printed as coastal, riverside or mountain, but its nearby resources are dealt as if it had no terrain: thirty
+    ports in thirty held the ruins and the node at most, and never fish, a harbour or salt. The cure reads the terrain
+    the route gives; every other route stays to the byte. It moves what such towns are made of, so three towns, old
+    above new, go to the owner before it joins, and its stored test towns wait for the one record at the end.
+  - 11. THE BASE, 23:40 UTC: nineteen of nineteen lanes are in, its build, lint and types are green; it is pushed
+    before its long tests, so that the word builders can begin; a red that the merge made is cured on top and merged
+    in later by them.
