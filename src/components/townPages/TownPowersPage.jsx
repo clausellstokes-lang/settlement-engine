@@ -26,7 +26,8 @@ import './townPages.css';
  *
  * EVERY POWER OF THE ROSTER, A HIDDEN ONE TOO, A TO Z, its name as written in its own field. Nothing is written until Save: each new name
  * asked of the name guard with the row's narrative copy; ONE step through the working copy's door (`rename-powers`, the changed fields
- * together, kept in the unsaved working copy); THEN, ON EVERY PRESS, the saved row read fresh (a failed read refuses) and the check of
+ * together, kept in the unsaved working copy); THEN, ON EVERY PRESS, the saved row read fresh (a failed read refuses; a saved town that
+ * has moved since this page opened refuses) and the check of
  * every rename step against that row's writings
  * (renameHides.js: a writing it cannot move whole refuses in place); THEN THE HIDES, each card hide closed again under its new address
  * through the eye's one door and awaited, carried as judged by the answer, a failure refusing the Save with the working copy kept;
@@ -38,6 +39,11 @@ const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
 /** A typed name as the door reads it: trimmed, its runs of spaces made one. @param {string} v */
 const settled = (v) => v.trim().replace(/ {2,}/g, ' ');
+/** A record with every object's keys in one order, so two copies of one record read alike however each was stored. @param {unknown} v */
+const ordered = (v) => (Array.isArray(v) ? v.map(ordered)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordered(/** @type {any} */ (v)[k])])) : v);
+/** Whether two records are the same record. @param {unknown} a @param {unknown} b */
+const sameRecord = (a, b) => a === b || JSON.stringify(ordered(a)) === JSON.stringify(ordered(b));
 
 /** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
 export default function TownPowersPage({ saveId, onClose }) {
@@ -105,11 +111,15 @@ export default function TownPowersPage({ saveId, onClose }) {
     // ones judged and carried, never the ones this page was opened with, and are laid on the store's row so every eye agrees.
     const fresh = await saves.read(saveId).catch(() => null);
     if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+    // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
+    // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
+    // place, before the check, with nothing written and the working copy kept
+    const edit = get()[TOWN_EDIT_KEY];
+    if (!sameRecord(fresh.settlement ?? null, edit?.base?.settlement ?? base)) { stop({ code: 'saved_town_moved' }); return; }
     const writings = fresh.gallery_member_overrides ?? null;
     get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
     // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept
     // in the unsaved working copy, before any eye is written and before the record; the row's writings as just read
-    const edit = get()[TOWN_EDIT_KEY];
     const check = renameSaveCheck(writings, edit?.base?.settlement ?? base, edit?.steps);
     if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
     // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door (the kit's state calls it) and
