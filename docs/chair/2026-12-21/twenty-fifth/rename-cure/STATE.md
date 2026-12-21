@@ -42,11 +42,11 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | --- | --- | --- |
 | N2 | 1 | 11409670:  a write of the town made earlier on this device that waits to land still lands after a Save that fails. Case: tests/store/townEditSaveKeepsEarlier (2, red first, the real outbox). The three live pages' 16 named files: 62 cases green |
 | N3 | 2 | a5265c71, re-aim d351a621: a Save whose record the server holds is told as saved, on the three live pages and the powers page alike; one it does not hold is not; a row that holds the record this device wrote is not called changed somewhere else. Cases: tests/store/townEditSaveLanded (3, red first; a server double that stamps the record), tests/ui/townPowersSaveFails (its double now stamps the record, by the chair's ruling; one case added, red first). 25 named files, 118 cases green, the old lost-answer case aside, then re-aimed: 5 of 5 green |
-| N4 | 3 | held line 8e3cc3f5 (the chair's words); the commit that carries this row: once the record has landed and a hide is still owed, the page says so in that line, Cancel and leaving ask, the name fields are off; a read that finds no row still says could-not-save (true). Case added to tests/ui/townPowersLateHide, red first. 11 named files, 73 cases green |
+| N4 | 3 | held line 8e3cc3f5 (the chair's words); 4893f0af: once the record has landed and a hide is still owed, the page says so in that line, Cancel and leaving ask, the name fields are off; a read that finds no row still says could-not-save (true). Case added to tests/ui/townPowersLateHide, red first. 11 named files, 73 cases green |
 | N1 | 4 | 2f867e8c: a carried hide is closed at every id its card has after the rename, where cards meet under one true id. Case: tests/ui/renameHidesMeetingCards (2, red first; a plant reds it again, taken out). 17 named files (104 cases) and the two chain cases (6, one worker) green |
 | N5 | 5 | 7507f6e6: once the record has landed, a late carry that fails part way asks no address open. Case: tests/ui/townPowersLateHide, one case added (its double now takes two late hides and a failing eye), red first; a plant reds it again, taken out. 27 named files (235 cases, the 14 non-chain files under tests/security that read the kit's state among them) and the two chain files under tests/security (177 cases, one worker) green |
 | S2 | 6 | its two open parts cured as N2 (11409670) and N3 (a5265c71); 8426f62e makes the Cancel case of tests/store/townEditSaveFails strict, by the chair's ruling: the outbox's retries wired and run, nothing written after (a plant that keeps the failed write waiting reds it, taken out). 3 named files, 10 cases green |
-| S1 | 7 | leaving and Cancel while a carry is owed: cured with N4; a late field writing: ruled, next; the rest is the database's (below) |
+| S1 | 7 | leaving and Cancel while a carry is owed: cured with N4; a late field writing: the commit that carries this row (HELD, the chair's ruling): a field hidden since the first read is carried as a hide of its whole card, closed at its new addresses, and the carry is done. Case added to tests/ui/townPowersLateHide, red first; a plant reds it again, taken out. 8 named files, 62 cases green. NOT RUN: a chain case of what each audience is served for it; the rest is the database's (below) |
 | S4, second part | 8 | 2853b75b, the page's side: the kit's card eye is written (closed all or none, opened each) at every id the card is shown by. Case: tests/ui/cardEyeDrawnServed.pglite (3, on the chain, both roads, the kit's own eye pressed; red first; a plant reds it again, taken out). 27 named files (235 cases, the 14 non-chain kit files under tests/security among them) and 4 chain files (183 cases, one worker; the 2 chain kit files under tests/security among them) green |
 
 ## QUESTIONS, BY LABEL
@@ -61,7 +61,7 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | label | state |
 | --- | --- |
 | M1 | d56854f8: a waiting write of another column of the save is not called a write of the town. Case added to tests/store/townEditSaveFails, red first. 6 named files, 29 cases green |
-| M2 | not begun: a parked earlier write of the town keeps every later Save of the powers page told could-not-save. The cure is not settled by the finding: QUESTION, proposed smallest answer, a Save while a write of this device waits first tries that write again, and the press is judged after it |
+| M2 | NOT BEGUN, RULED YES by the chair: a Save first retries the parked earlier write of the town, then judges the press; red first, a commit of its own |
 | M3 | 2440635a: the lay-back after a failed Save leaves a change another writer made to the library's row (or the open town) meanwhile. Case added to tests/store/townEditSaveFails, red first. 18 named files (the shared Save, the three live pages and their two files under tests/security), 69 cases green |
 | M4 | run after a build at 2440635a: tests/build/vendorPdfLazy 5 red (the engine and anchored-leaf chunks in the entry closure, a chains-half table, a consumer's flag, a prose leaf), the SAME 5 red on a build of the base 92efa587; its byte cases and tests/build/firstPaintNonJs, townEditSessionLazy green; the entry closure's chunks of the same sizes on both builds. Not this lane's; nothing changed |
 
@@ -113,12 +113,11 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 ## RESUME PLAN
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed.
-2. Pushed and green by name: N2, N3 (and its re-aim), N1, N5, S2, S4's second part, M1, M3 (shas in the tables).
-3. N4 waits on the chair's words for its sentence (QUESTIONS); on the answer build N4 whole: the sentence, the leave
-   guard and Cancel's confirm while a carry is owed, the name fields off while owed, and the two cases that pin the old
-   sentence (townPowersLateHide's third, townPowersSmallTruths' first) moved to it in the same commit. S1's leave and
-   Cancel parts are cured by that.
-4. S1's late field writing waits on the chair (QUESTIONS). M2 not begun (a ruling is likely needed: see its row).
-5. M4 done (row M4): nothing of the lane's own reaches first paint by the build's measure.
-6. Before each new unit fetch lane/fifth-join-2026-12-13 and take a tip the chair names by a plain merge.
-7. When the list is done: one line to the chair.
+2. Pushed and green by name: N2, N3 (and its re-aim), N1, N5, N4 (its held line alone in 8e3cc3f5), S2, S1's page-side
+   parts, S4's second part, M1, M3, M4 (shas in the tables). RENAME 2 closed at its context line after S1.
+3. LEFT: M2 alone, ruled (its row). Where: TownPowersPage.jsx onSave, the branch that refuses when the fresh row differs
+   while saveWriteWaiting is true; first try the waiting write again (campaignSliceShared.js :: retryOutboxPersist, or the
+   outbox's drain for that save), then read the row again and judge the press. Case first in tests/ui/townPowersSaveFails
+   (its double: a waiting write that lands on retry), red on the tip; the three live pages' 16 files run by name after.
+4. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
+5. Then one line to the chair: the lane whole, with the tip.

@@ -193,4 +193,20 @@ describe('a hide written at a card\'s old address between the read and the recor
     expect(closed).toBe(0);
     expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).not.toBeNull();
   });
+
+  test('a late field hide at a card\'s old address closes the card at its new address, and the carry is done', async () => {
+    const town = clone(MADE);
+    const power = rivals(town)[0];
+    seat(town, null, null);
+    server.lateHide = `field:faction:${CARD_KINDS.faction.idOf(power)}:description`;
+    let closed = 0;
+    const { container } = render(
+      <EditKitContext.Provider value={{ ...INERT_KIT, owner: true, editing: true }}>
+        <DossierRail name="Power" settlement={row().settlement}><TownAddingPage kind="powers" saveId="s1" onClose={() => { closed += 1; }} /></DossierRail>
+      </EditKitContext.Provider>);
+    await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
+    await waitFor(() => expect(closed).toBe(1));
+    expect(shut(server.hides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
+    expect(shut(row().gallery_member_overrides).has(`card:faction:${idOf('Qx Bloc')}`)).toBe(true);
+  });
 });

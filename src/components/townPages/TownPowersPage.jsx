@@ -12,7 +12,8 @@ import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
 import { saveWriteWaiting } from '../../store/campaignSliceShared.js';
-import { renameSaveCheck } from './renameHides.js';
+import { renameSaveCheck, writingsOf } from './renameHides.js';
+import { writeShareVeil } from '../../domain/display/galleryVeil.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
@@ -110,7 +111,13 @@ export default function TownPowersPage({ saveId, onClose }) {
       const again = await saves.read(saveId);
       if (!again || typeof again !== 'object') return 'gone';
       const late = again.gallery_member_overrides ?? null;
-      const check = renameSaveCheck(late, due.baseTown, due.steps);
+      // A LATE FIELD HIDE (the chair's ruling on S1): a field hidden since the first read is carried as a hide of its whole card, so the
+      // card is closed at its new addresses (it hides more, never less) and the carry is done
+      const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));
+      const judged = asCards.length
+        ? writeShareVeil(null, [...writingsOf(late).filter((w) => w.type !== 'field').map((w) => ({ address: w.address, hidden: w.hidden })), ...asCards])
+        : late;
+      const check = renameSaveCheck(judged, due.baseTown, due.steps);
       if (check.refuse !== null) return false;
       get().updateSavedSettlement?.(saveId, { gallery_member_overrides: late });
       // THE RECORD HAS LANDED: the cards stand at these addresses now, so nothing this carry closed is asked open again
