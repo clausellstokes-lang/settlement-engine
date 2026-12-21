@@ -41,10 +41,12 @@
 
 - None.
 
+## RULED (second chair, 04:54 UTC)
+
+- The red of arm (f) is the old named red: left. Nothing left to build: nothing on P5 or P2. Seat closed.
+
 ## RESUME PLAN
 
-1. Read the seating prompt on `lane/second-chair-2026-12-21` and COMMON-TWENTY-FIFTH on `lane/chair-2026-11-08`.
-2. `npm ci`; check out this lane.
-3. Await the second chair's ruling on the security red and on the finding that unit 1 is already built.
-4. Unit 2 only after the rumours' tip is named: merge it plainly, then run `tests/pdf/printedCardLinesAndRumors.test.jsx` by name.
-5. Unit 3: nothing until ruled.
+1. Nothing is owed by this seat; the lane holds STATE alone.
+2. After the rumours' lane lands, run `tests/pdf/printedCardLinesAndRumors.test.jsx` by name on the merged tree (given to the rumours' seat).
+3. To picture: the Canon Dossier of seed pm1-print-village (Waldberg), the Notable NPCs page and the chapter "Rumours in Waldberg".
