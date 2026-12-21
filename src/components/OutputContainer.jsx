@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react';
 import { VoicesAudience } from './primitives/CardVoice.jsx';
-import { FS, MUTED, SP, sans, swatch } from './theme.js';
+import { FS, SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
@@ -61,7 +61,6 @@ const PendingChangesBar = lazy(() => import('./dossier/PendingChangesBar.jsx'));
 const TableView = lazy(() => import('./TableView.jsx'));
 // §807(b) — the READ-ONLY shared dossier KEEPS "How this was simulated"
 // (§777's survivor). The band is a sibling leaf; the drawer stays lazy inside.
-const PublicSimulationBand = lazy(() => import('./dossier/PublicSimulationBand.jsx'));
 const DossierSearchBar = lazy(() => import('./dossier/DossierSearchBar.jsx')); // X-19b: the dossier search (bar + results), both lazy
 const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); const TownAddingPage = lazy(() => import('./townPages/TownAddingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened // TOWN PAGES 1: an adding page, its chunk loaded only when opened
 // STRIP-1 (owner ruling, ODQ §725): the legacy settlement-map tab is GONE from the
@@ -892,12 +891,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
             aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} />
         )} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
-        {/* §807(b) — a shared world shows its machinery proudly: the read-only
-            public dossier keeps the "How this was simulated" drawer trigger.
-            THE ONE BOUNDARY FOR THIS CHUNK, and it NARRATES (the witnessed-wait
-            ratchet): PublicSimulationBand deliberately carries no Suspense of its
-            own, so this fallback covers both its lazy import and the drawer's. */}
-        {publicDossier && (!rail?.visit || rail.visit.band) && <Suspense fallback={<div role="status" style={{ padding: `${SP.sm}px ${SP.lg}px 0`, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening…</div>}><PublicSimulationBand settlement={rawSettlement} /></Suspense>}
+        {/* "HOW IT WAS MADE" LEAVES THE SHARED PAGES (M-ACT (2), the owner's words of 19:48 UTC on 2026-12-20, "And remove how it
+            was made"; POP-UPS 3): the read-only public dossier mounts no band of it. dossier/PublicSimulationBand.jsx stays, undrawn. */}
         {/* P121 — Single chrome band below the header — collapses the old violet
             narrative-layer strip + owner/visitor actions strip into one calm row
             (see DossierActionBand). Skipped in readOnly (public viewer), where

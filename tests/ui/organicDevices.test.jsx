@@ -8,8 +8,9 @@ import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs'; import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { resolve } from 'node:path';
+import * as Devices from '../../src/components/organic/Devices.jsx';
 import {
-  SheetHead, SectionHead, InfoPill, GroupLabel, Entry, ClerksWord, FieldList, Account, Schedule, Roll, CommaLine, MarkKey,
+  SheetHead, SectionHead, GroupLabel, Entry, ClerksWord, FieldList, Account, Schedule, Roll, CommaLine, MarkKey,
   DeviceRule, IndexTabs, Rating, SituationRegister, Quotation, FeintField, Fold, Verb, Timeline, SectionFold,
 } from '../../src/components/organic/Devices.jsx';
 import {
@@ -62,10 +63,12 @@ describe('the section head and the "?" pill (kept, X-42)', () => {
     expect(text(<SectionHead headCase="today">Systems Health</SectionHead>)).toBe('Systems Health');
     expect(text(<SectionHead>Systems Health</SectionHead>)).toBe('Systems health'); // the chair's choice, sentence case
     expect(text(<SectionHead headCase="sentence">Systems Health</SectionHead>)).toBe('Systems health');
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the head carried the pill, its words in a tip, and the kit's "?" was named "What this shows"; NEW a head handed a `pill` is its heading alone (no mark, no words, no tip, no name) and the kit exports no "?".
     const out = html(<SectionHead pill="Who is at odds.">Tensions</SectionHead>);
-    expect(out).toContain('class="lk-pill__q"');
-    expect(out).toContain('role="tooltip">Who is at odds.</span>');
-    expect(html(<InfoPill text="x" />)).toContain('aria-label="What this shows"');
+    expect(out).toBe('<div class="lk-sechead"><h2 class="lk-sechead__text">Tensions</h2></div>');
+    expect(out).not.toContain('lk-pill'); // anchored: the whole of out is pinned on the line above
+    expect(out).not.toMatch(/role="tooltip"|Who is at odds\.|aria-label="What this shows"|title=/); // anchored: the whole of out is pinned two lines above
+    expect(Devices.InfoPill, 'the kit exports no "?"').toBeUndefined();
   });
 });
 
@@ -204,8 +207,11 @@ describe('the section fold (F2)', () => {
       + '<h2 class="lk-sechead__text">Income Sources</h2></div><div class="lk-secfold__body">rows</div></div>');
     expect(html(<SectionFold head="Flows" open={false}>x</SectionFold>)).toBe('<div class="lk-secfold"><div class="lk-sechead lk-secfold__summary">'
       + '<h2 class="lk-sechead__text">Flows</h2></div><div class="lk-secfold__body">x</div></div>');
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD a section handed a `pill` drew the "?" beside its heading; NEW it draws the same as one handed none: no mark, no words.
     const pilled = html(<SectionFold head="Flows" pill="How the goods move.">x</SectionFold>);
-    expect(pilled).toContain('class="lk-pill__q"');
+    expect(pilled).toBe('<div class="lk-secfold"><div class="lk-sechead lk-secfold__summary">'
+      + '<h2 class="lk-sechead__text">Flows</h2></div><div class="lk-secfold__body">x</div></div>');
+    expect(pilled).not.toMatch(/lk-pill|role="tooltip"|How the goods move\.|What this shows/); // anchored: the whole of pilled is pinned on the two lines above
     expect(text(<SectionFold head="Systems Health" headCase="sentence">x</SectionFold>)).toBe('Systems health x');
     // anchored: the whole text of the same render is pinned on the next line, so this cannot pass on an empty render
     expect(text(<SectionFold head="Flows">x</SectionFold>)).not.toMatch(/[▲▼▴▾]/);

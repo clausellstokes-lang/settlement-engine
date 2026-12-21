@@ -44,9 +44,11 @@ describe('(b) row 8: the Institutions help', () => {
   // words left is not drawn. The guarantee re-aimed: no face draws the Institutions help, the Realm closed or opened.
   test('the one place the words were made holds none, and the Institutions tab draws no "?"', () => {
     const tab = readFileSync('src/components/new/tabs/InstitutionsTab.jsx', 'utf8');
-    expect(tab, 'positive control: the head the "?" stood in').toContain('<div className="lk-houses-head">');
-    expect(tab).not.toContain('SECTION_HELP.institutions');
-    expect(tab).not.toContain('<InfoPill');
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the tab mounts no "?" and reads the words no longer; the one place the words were made holds none (WORDS 2, group B).
+    expect(tab).toContain('lk-houses-head');
+    expect(tab).not.toContain('InfoPill'); // anchored: the tab's own head is read from this same source one line above
+    expect(tab).not.toContain('SECTION_HELP'); // anchored: the tab's own head is read from this same source two lines above
+    expect(tab).not.toContain('sectionHelp'); // anchored: the tab's own head is read from this same source three lines above
   });
 
   test('the Realm closed: no help, and a pill handed none draws nothing', () => {

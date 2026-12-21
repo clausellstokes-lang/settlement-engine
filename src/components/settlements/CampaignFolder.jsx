@@ -135,8 +135,10 @@ export function CampaignFolder({
   // busy + error so the click always has visible feedback.
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState(null);
-  // V-17 THE CAMPAIGN IMPORT — the import surface opens on demand (lazy-mounted).
+  // V-17 THE CAMPAIGN IMPORT — the import surface opens on demand (lazy-mounted): a row that unfolds under the head, in the
+  // page's flow (POP-UPS 4, N6); the control that opened it folds it, and takes the writing mark back when it is folded.
   const [importOpen, setImportOpen] = useState(false);
+  const importOpenerRef = useRef(null);
   // R-4 THE WORLD BOOK — busy/error for the bound-book export (both faces).
   const [wbBusy, setWbBusy] = useState(false);
   const [wbError, setWbError] = useState(null);
@@ -266,15 +268,18 @@ export function CampaignFolder({
                 means destructive-only again on this header (Delete keeps it). */}
             {menuOfOne && phone ? null : menuOfOne ? (
               <Button
+                ref={importOpenerRef}
                 variant="secondary"
                 size="sm"
                 icon={<ScrollText size={10}/>}
-                onClick={(e) => { e.stopPropagation(); setImportOpen(true); }}>
+                aria-expanded={importOpen}
+                onClick={(e) => { e.stopPropagation(); setImportOpen(o => !o); }}>
                 Import notes
               </Button>
             ) : (
               <div ref={exportMenuRef} style={{ position:'relative' }}>
                 <Button
+                  ref={importOpenerRef}
                   variant="secondary"
                   size="sm"
                   icon={<BookOpen size={10}/>}
@@ -315,7 +320,7 @@ export function CampaignFolder({
                       Icon={ScrollText}
                       label="Import notes"
                       disabled={false}
-                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />}
+                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(o => !o); }} />}
                   </div>
                 )}
               </div>
@@ -332,6 +337,18 @@ export function CampaignFolder({
             onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
         </span>
       </div>
+
+      {/* V-17 THE CAMPAIGN IMPORT: a row that unfolds right under the head, in the page's flow (POP-UPS 4, N6); lazy, nothing
+          loads until opened. Folded from inside (Close, Done, Escape), the writing mark goes back to the control that opened it. */}
+      {importOpen && (
+        <Suspense fallback={null}>
+          <CampaignImportPanel
+            campaign={campaign}
+            settlements={settlements}
+            onClose={() => { setImportOpen(false); importOpenerRef.current?.focus?.(); }}
+          />
+        </Suspense>
+      )}
 
       {/* Export error — inline alert so a failed export is never silent. One alert
           serves both the campaign PDF and the R-4 World Book (they never run at once). */}
@@ -448,16 +465,6 @@ export function CampaignFolder({
         </div>
       )}
 
-      {/* V-17 THE CAMPAIGN IMPORT — lazy-mounted overlay; nothing loads until opened */}
-      {importOpen && (
-        <Suspense fallback={null}>
-          <CampaignImportPanel
-            campaign={campaign}
-            settlements={settlements}
-            onClose={() => setImportOpen(false)}
-          />
-        </Suspense>
-      )}
     </div>
   );
 }

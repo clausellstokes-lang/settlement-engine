@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
@@ -43,14 +43,14 @@ export function SheetHead({ name, particulars: given = [], parts = null, order =
 }
 
 /**
- * A section's head at the head size, with its "?" pill beside it when the live page prints one (the pills stay). A head
- * given as a string is spelled by `headCase` (deviceChoices :: headIn).
+ * A section's head at the head size. No "?" stands beside it (the owner's order of 2026-12-21: "Remove the ? And their
+ * associated text"): a `pill` handed by an older caller is not read. A head given as a string is spelled by `headCase`
+ * (deviceChoices :: headIn).
  */
-export function SectionHead({ children, pill = null, as: Tag = 'h2', id, headCase = DEVICE_CHOICES.headCase }) {
+export function SectionHead({ children, as: Tag = 'h2', id, headCase = DEVICE_CHOICES.headCase }) {
   return (
     <div className="lk-sechead">
       <Tag className="lk-sechead__text" id={id}>{typeof children === 'string' ? headIn(children, headCase) : children}</Tag>
-      {pill && <InfoPill text={pill} label={typeof children === 'string' ? `About ${headIn(children, headCase)}` : undefined} />}
     </div>
   );
 }
@@ -76,83 +76,10 @@ export function pillTipPlace(pill, tip, view, gap = 6, edge = 8) {
  * The house's Button with every inline mark of its box unset (the flows' filter words do the same, EconomicsLedger.jsx ::
  * AS_WORDS), so that the kit's sheet alone draws the "?" and the button draws nothing of its own.
  */
-const NO_STORE = () => () => {};
-const RUNNING = () => true;
-const TYPESET = () => false;
 const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
   minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
-
-/**
- * The circled "?" pill, kept by the owner's ruling (X-42): the circle painted, the plain words in its tip. IT WORKS AS
- * THE LIVE "?" WORKS (primitives/InfoPill.jsx; E-38 point 3): a real button (the house's) the keyboard reaches; hover or focus shows
- * the words; a press toggles them (a phone has no hover); Escape and a press outside close them, however they were
- * opened; the words are its description, open or closed, under the name the live part spells from the same words. Opened,
- * the words are set in the page's top layer where the browser has one, so nothing of the page lies over them, and placed
- * inside the window (pillTipPlace). Nothing is stored. Typeset without a script (the sample pages), the sheet shows the
- * words on hover as before; the device takes them over once it runs.
- */
-export function InfoPill({ text, label = 'What this shows' }) {
-  const [open, setOpen] = useState(false);
-  const running = useSyncExternalStore(NO_STORE, RUNNING, TYPESET); // true where the device runs, false when typeset
-  const pinned = useRef(false);
-  const ref = useRef(null);
-  const tipRef = useRef(null);
-  const id = `info-pill-${slugify(text, { max: 48 })}`;
-  const show = () => setOpen(true);
-  const close = () => { pinned.current = false; setOpen(false); };
-  const letGo = () => { if (!pinned.current) setOpen(false); };
-  const press = () => { if (pinned.current) close(); else { pinned.current = true; setOpen(true); } };
-
-  useLayoutEffect(() => {
-    if (!open) return undefined;
-    const onPointerDown = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('pointerdown', onPointerDown, true);
-    document.addEventListener('keydown', onKey);
-    const tip = tipRef.current;
-    const lifted = !!(tip && typeof tip.showPopover === 'function');
-    const place = () => {
-      if (!tip || !ref.current) return;
-      const q = ref.current.getBoundingClientRect();
-      if (!q.width) return; // no layout (a document without a window's boxes): nothing to place
-      tip.style.setProperty('--lk-pill-width', '');
-      const r = tip.getBoundingClientRect();
-      const at = pillTipPlace(q, { width: r.width, height: r.height }, { width: window.innerWidth, height: window.innerHeight });
-      tip.style.setProperty('--lk-pill-width', `${at.width}px`);
-      const h = tip.getBoundingClientRect().height;
-      const fit = pillTipPlace(q, { width: at.width, height: h }, { width: window.innerWidth, height: window.innerHeight });
-      tip.style.setProperty('--lk-pill-x', `${lifted ? fit.left : fit.left - q.left}px`);
-      tip.style.setProperty('--lk-pill-y', `${lifted ? fit.top : fit.top - q.top}px`);
-    };
-    if (lifted) {
-      tip.setAttribute('popover', 'manual');
-      try { tip.showPopover(); } catch { /* already shown */ }
-    }
-    place();
-    window.addEventListener('scroll', place, true);
-    window.addEventListener('resize', place);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown, true);
-      document.removeEventListener('keydown', onKey);
-      window.removeEventListener('scroll', place, true);
-      window.removeEventListener('resize', place);
-      if (lifted) {
-        try { tip.hidePopover(); } catch { /* already hidden */ }
-        tip.removeAttribute('popover');
-      }
-    };
-  }, [open]);
-
-  return (
-    <span ref={ref} className={cx('lk-pill', running && 'lk-pill--running', open && 'lk-pill--open')}>
-      <Button className="lk-pill__press" style={AS_DRAWN} aria-label={label} aria-describedby={id} aria-expanded={open}
-        onClick={press} onMouseEnter={show} onMouseLeave={letGo} onFocus={show} onBlur={letGo}><span className="lk-pill__q">?</span></Button>
-      <span className="lk-pill__tip" id={id} role="tooltip" ref={tipRef}>{text}</span>
-    </span>
-  );
-}
 
 /** 2 · THE GROUP LABEL. Small capitals between two hairlines; a count, when the page prints one, after it. */
 export function GroupLabel({ children, count = null }) {
@@ -571,17 +498,16 @@ export function Fold({ summary, children, open = false }) {
 /**
  * A SECTION OF A SETTLEMENT'S PAGE (F2, the proving Economics tab, 2026-12-05). IT DOES NOT FOLD (CURES AFTER 12, unit C7; the
  * owner's words of 2026-12-19: "sections in the dossier itself are collapsible. They should not be. Remove those."; Z-15 point
- * 5): a plain heading at the head size, the "?" pill beside it when the page prints one, over a body that always stands. The
+ * 5): a plain heading at the head size (no "?" beside it: the owner's order of 2026-12-21), over a body that always stands. The
  * head is no control and draws no fold's mark. The head's line and the body keep their class names (`lk-secfold__summary`,
  * `lk-secfold__body`) so that a sheet placing a mark in the head's line still matches, and the heading keeps its id (the
  * bookmark's section links go to it). An `open` handed by a tab is no longer read: every section stands open.
  */
-export function SectionFold({ head, pill = null, id, headCase = DEVICE_CHOICES.headCase, children }) {
+export function SectionFold({ head, id, headCase = DEVICE_CHOICES.headCase, children }) {
   return (
     <div className="lk-secfold">
       <div className="lk-sechead lk-secfold__summary">
         <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>
-        {pill && <InfoPill text={pill} label={typeof head === 'string' ? `About ${headIn(head, headCase)}` : undefined} />}
       </div>
       <div className="lk-secfold__body">{children}</div>
     </div>

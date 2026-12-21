@@ -48,7 +48,6 @@ import SteadingsSection from './SteadingsSection.jsx';
 import { TONIGHT_COPY } from '../../../domain/summary/tonightSheet.js'; // the trigger opens the one Tonight sheet (TRIM-2 request 4)
 // The pointer's label, inline: the crisis page's composer (crisisPage.js :: CRISIS_PAGE_COPY.pointer) is the tab's chunk.
 const CRISIS_POINTER = 'Go to Crisis';
-import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 
 /**
  * THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14; the owner's order "get rid of the old look now in favor for
@@ -352,7 +351,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* ── SYSTEMS HEALTH: the status words, the three score bands and Food Security, one register. The vintage framing
             is the second sentence of the head's "?" (copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE). ⛔ NO SENTENCE LIST
             UNDER THE BARS (owner order 2026-09-17): the row `overview.systemsHealth` glances. ── */}
-      <SectionFold head="Systems Health" pill={SECTION_HELP.systemsHealth} id="overview-health">
+      <SectionFold head="Systems Health" id="overview-health">
         <SituationRegister rows={healthRows} />
       </SectionFold>
 

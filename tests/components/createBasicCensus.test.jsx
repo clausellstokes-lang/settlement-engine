@@ -49,6 +49,9 @@ function unfold(root) {
   for (const text of ['Custom…', 'Custom boundaries', 'Custom years']) choose(root, text);
 }
 
+/** A row of the stored census that was a "?" mark beside a label: a button printing "?" and spoken "Help: ...". */
+const isHelpRow = (r) => r.kind === 'button' && r.text === '?' && /^Help: /.test(r.name);
+
 beforeEach(() => { M.mobile = false; });
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
 
@@ -60,12 +63,15 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         seat({ tier });
         const { container } = render(<GenerateWizard isMobile={mobile} />);
         const rows = census(container);
-        expect(rows.length).toBe(36);
-        expect(rows).toEqual(EXPECTED.folded);
+        // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the six "Help: ..." rows left the form, so the census is the stored one less exactly those rows (36 less 6, 42 less 6); the stored file is read as it stands.
+        expect(EXPECTED.folded.filter(isHelpRow).length).toBe(6);
+        expect(EXPECTED.unfolded.filter(isHelpRow).length).toBe(6);
+        expect(rows.length).toBe(30);
+        expect(rows).toEqual(EXPECTED.folded.filter((r) => !isHelpRow(r)));
         act(() => unfold(container));
         const open = census(container);
-        expect(open.length).toBe(42);
-        expect(open).toEqual(EXPECTED.unfolded);
+        expect(open.length).toBe(36);
+        expect(open).toEqual(EXPECTED.unfolded.filter((r) => !isHelpRow(r)));
       });
     }
   }
@@ -124,11 +130,15 @@ describe('Create, Basic: every "?" mark is spoken "Help: " + the label its field
       M.mobile = mobile;
       seat({ tier: 'premium' });
       const { container } = render(<GenerateWizard isMobile={mobile} />);
+      // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): none of the marks stands beside a label: no "?" button, no control spoken "Help: ...", no tooltip; the labels they stood beside still print.
       const marks = [...container.querySelectorAll('button')].filter((b) => b.textContent.trim() === '?');
-      expect(marks.length).toBe(6);
-      const rows = marks.map((b) => ({ name: nameOf(b), label: b.parentElement.parentElement.querySelector(':scope > span').textContent.trim() }));
-      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic in the world?']);
-      for (const r of rows) expect(r.name).toBe(`Help: ${r.label}`);
+      expect(marks.length).toBe(0);
+      const controls = [...container.querySelectorAll('button, [role="button"], [aria-label]')];
+      expect(controls.length).toBeGreaterThan(0);
+      expect(controls.filter((el) => /^Help:/.test(nameOf(el)) || /^Help:/.test(el.getAttribute('aria-label') || ''))).toEqual([]);
+      expect(container.querySelector('[role="tooltip"]')).toBeNull();
+      const labels = [...container.querySelectorAll('select')].map((s) => printedLabel(s));
+      for (const label of ['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic in the world?']) expect(labels).toContain(label);
     });
   }
 });

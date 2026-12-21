@@ -3,30 +3,33 @@
  * ABSORBED).
  *
  * Drop a `<HelpPopover topic="trade-route" />` next to any config label and the
- * user gets a "?" affordance that opens a small PARCHMENT margin-popover with the
- * relevant Compendium snippet + a "Read full reference →" deep-link.
+ * user gets a "?" mark; pressed, it unfolds the relevant Compendium note and a
+ * link to the Compendium IN THE PAGE'S OWN FLOW, right after the mark (POP-UPS 4,
+ * N4; the owner's order of 2026-12-20: the sign-in is the one pop-up the site
+ * keeps). No layer (nothing placed over the page) and no box (no fill, no edge,
+ * no shadow, no arrow): while open the host is `display: contents`, so the mark
+ * and the note are items of the label's own row, which the sheet lets wrap
+ * (src/styles/helpInPlace.css); the note takes a row of its own under the label.
+ * Pressed again, or Escape on the mark or inside the note, it folds and the
+ * writing mark is on the "?"; a press elsewhere, or Escape in another field,
+ * does nothing: it is not a layer. Closed, the mark is drawn as it always was.
  *
- * Two things changed from the pre-guidance version:
- *   • The dark generic tooltip chrome (INK background, foreign to the study) is
- *     gone — the popover now renders from theme tokens in the callout grammar
- *     (parchment ground, gold accent, serif title), passing the dissociation
- *     test, and the trigger is a text glyph, not a lucide icon (the immersion law).
- *   • The inline COMPENDIUM_HINTS lookup is ABSORBED into the guidance registry
- *     (guidance whispers `config_*` with glossaryRefs) + the copy registry
- *     (en.js guidance.compendium.*), so the hint text and its Compendium anchor
- *     live with every other whisper and cannot drift from the reference.
+ * The hint text and its Compendium anchor live in the guidance registry
+ * (whispers `config_*` with glossaryRefs) and the copy registry
+ * (en.js guidance.compendium.*), so they cannot drift from the reference.
  *
  * Self-gates on flag('compendiumInlineHelp'); measurement rides the existing
  * HELP_POPOVER_OPENED event (§7 — no new event names).
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { FS, ELEV, PARCH_100, INK, BODY, GOLD, GOLD_DEEP, sans } from '../theme.js';
+import { FS, INK, BODY, GOLD_DEEP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { flag } from '../../lib/flags.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { whisperById } from '../../domain/display/guidanceRegistry.js';
 import { t } from '../../copy/index.js';
+import '../../styles/helpInPlace.css';
 
 /** topic → the registry whisper id + the camelCase copy stem. */
 function topicKeys(topic) {
@@ -41,20 +44,21 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
   const enabled = flag('compendiumInlineHelp');
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const markRef = useRef(null);
 
-  // Close on outside click + Esc
+  // Escape folds the note when pressed on the mark or inside the note, the writing mark on the "?"; pressed inside
+  // another field it does nothing, and a press elsewhere folds nothing (not a layer; as the section heads' "?").
   useEffect(() => {
     if (!open) return undefined;
-    const onPointerDown = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      const at = e.target;
+      if (at instanceof Element && at !== document.body && !ref.current?.contains(at)) return;
+      setOpen(false);
+      markRef.current?.focus?.();
     };
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown, true);
-      document.removeEventListener('keydown', onKey);
-    };
+    return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
   if (!enabled) return null;
@@ -73,8 +77,9 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
   };
 
   return (
-    <span ref={ref} style={{ position: 'relative', display: 'inline-block' }}>
+    <span ref={ref} data-help-open={open ? '' : undefined} style={open ? { display: 'contents' } : { position: 'relative', display: 'inline-block' }}>
       <Button
+        ref={markRef}
         variant="ghost"
         size="sm"
         onClick={handleToggle}
@@ -87,64 +92,23 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
       {open && (
         <div
           role="tooltip"
-          style={{
-            position: 'absolute',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            top: 26,
-            zIndex: 100,
-            width: 244,
-            padding: 12,
-            background: PARCH_100,
-            color: BODY,
-            border: `1px solid ${GOLD}`,
-            boxShadow: ELEV[3],
-            fontSize: FS.xs,
-            lineHeight: 1.55,
-            fontFamily: sans,
-          }}
+          className="sf-help-note"
+          style={{ color: BODY, fontSize: FS.xs, lineHeight: 1.55, fontFamily: sans }}
         >
-          {/* Parchment arrow (matches the callout ground + gold edge). */}
-          <div style={{
-            position: 'absolute',
-            top: -6, left: '50%', transform: 'translateX(-50%) rotate(45deg)',
-            width: 10, height: 10,
-            background: PARCH_100,
-            borderLeft: `1px solid ${GOLD}`,
-            borderTop: `1px solid ${GOLD}`,
-          }} />
-          {registered ? (
-            <>
-              {/* No title: a note does not say its field's name again (STRICT C, row N2). */}
-              <div style={{ color: INK }}>{body}</div>
-              <a
-                href={anchor ? `/compendium#${anchor}` : '/compendium'}
-                style={{
-                  display: 'inline-block', marginTop: 8,
-                  color: GOLD_DEEP, fontSize: FS.xxs, fontWeight: 700,
-                  textDecoration: 'underline',
-                }}
-              >
-                Go to the Compendium
-              </a>
-            </>
-          ) : (
-            <>
-              <div style={{ color: INK }}>
-                More about <b>{name || topic}</b> in the Compendium.
-              </div>
-              <a
-                href="/compendium"
-                style={{
-                  display: 'inline-block', marginTop: 8,
-                  color: GOLD_DEEP, fontSize: FS.xxs, fontWeight: 700,
-                  textDecoration: 'underline',
-                }}
-              >
-                Go to the Compendium
-              </a>
-            </>
-          )}
+          {/* No title: a note does not say its field's name again (STRICT C, row N2). */}
+          <div style={{ color: INK }}>
+            {registered ? body : <>More about <b>{name || topic}</b> in the Compendium.</>}
+          </div>
+          <a
+            href={registered && anchor ? `/compendium#${anchor}` : '/compendium'}
+            style={{
+              display: 'inline-block', marginTop: 8,
+              color: GOLD_DEEP, fontSize: FS.xxs, fontWeight: 700,
+              textDecoration: 'underline',
+            }}
+          >
+            Go to the Compendium
+          </a>
         </div>
       )}
     </span>

@@ -1,4 +1,4 @@
-import { LookPage, SampleSheet, SampleNote, InfoPill, GroupLabel, Entry, MarkKey, Voice } from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, GroupLabel, Entry, MarkKey, Voice } from './LookPrimitives.jsx';
 import { slugify } from '../../../../kernel/slugify.js';
 import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, wordsOf } from './townWords.js';
 
@@ -112,7 +112,6 @@ export function InstitutionsPage({ town, t, form, statuses, once = false }) {
         {form === 'c' && statuses.length > 0 && (
           <div className="lk-inst-key">{statuses.map((s) => <MarkKey key={s} marks={[[<span className="lk-swatch" style={{ '--lk-stripe': 'var(--lk-inst-keyed)' }} />, s]]} />)}</div>
         )}
-        {t.pill && <InfoPill text={t.pill} />}
       </div>
       <div className="lk-inst-roll">{t.houses.map((h, i) => <House key={i} h={h} form={form} runId={roll[i]} repeat={!!rollRepeats[i]} />)}</div>
       {t.fabric && (

@@ -118,12 +118,16 @@ const boxControls = (c) => [...c.querySelectorAll('.lk-dr__actions :is([data-dra
  * Library", inert).
  */
 const asLine = (k) => (c, i) => {
-  // the save-limit line (the chair's ruling of 20:17 UTC, rule 4): "Export" with its sentence behind the "?"
-  if (c.words === WAITING) return { words: 'Export', help: AT_CAP, disabled: c.disabled, launch: false };
+  // the save-limit line (the chair's ruling of 20:17 UTC, rule 4): "Export"; RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling on the five held marks): no "?" (was: its sentence behind the "?"); the sentence is pinned in plain sight in its own case below
+  if (c.words === WAITING) return { words: 'Export', help: null, disabled: c.disabled, launch: false };
   const save = i === 0;
   const words = save && !k.canSave ? 'Save to Library' : save && k.saveId ? 'Saved to Library' : c.words;
-  return { words, help: c.launch || c.title === c.words ? null : c.title, disabled: save && k.canSave && k.saveId ? true : c.disabled, launch: c.launch };
+  return { words, help: held(hintOf(c)), disabled: save && k.canSave && k.saveId ? true : c.disabled, launch: c.launch };
 };
+// RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"), and again (POP-UPS 5; the chair's ruling on the five held marks): no row's hover title is drawn behind a "?" in the box. Was (POP-UPS 4): only a title naming a plan, a sign-in, credits or an account. The one title still said on the page is the save-limit sentence, printed in plain sight (`printed`).
+const hintOf = (c) => (c.launch || c.title === c.words || !c.title ? null : c.title);
+const held = (_hint) => null;
+const printed = (hint) => hint === AT_CAP;
 const railOf = (k, draft, heads = 5) => (
   <DossierRail name="Overview" names={null} settlement={TOWN} draft={draft}><Heads n={heads} /></DossierRail>
 );
@@ -140,6 +144,16 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       // line is not drawn, since the save above it is the same act; the row drew it. Every other state: the row's controls as drawn.
       const expected = (k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row).map(asLine(k));
       expect(box.map(({ words, help, disabled, launch }) => ({ words, help, disabled, launch }))).toEqual(expected);
+      // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a title that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: the title equal to the words behind the line's "?".
+      const page = textOf(container);
+      for (const c of row) { const hint = hintOf(c); if (hint && !printed(hint)) expect(page, `${c.words}: its explanation is drawn nowhere`).not.toContain(hint); }
+      const drawn = [...container.querySelectorAll('.lk-dr__actions :is([data-draft-action="save"], [data-draft-action="buy"], [data-draft-action="export"]) .lk-act')];
+      expect(drawn.length, 'anchored: the same lines as read above').toBe(box.length);
+      drawn.forEach((line, i) => {
+        if (box[i].help !== null) return;
+        expect(line.querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), `${box[i].words}: no mark and no tooltip`).toBeNull();
+        expect([...line.querySelectorAll('button')].filter((b) => /^About /.test(b.getAttribute('aria-label') || '')), `${box[i].words}: no "About" button`).toEqual([]);
+      });
       // THE SAVE FIRST, A LINE LIKE EVERY OTHER (X-4 point 2 (c), replacing "the one filled control"); no line keeps a hover title.
       expect(box[0].words).toMatch(/^Save/);
       for (const b of box) expect(b.line, `${b.words}: a line`).toBe(true);
@@ -228,9 +242,30 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     // anchored: the same box is asserted on the line above to hold its one line, 'Save to Library'
     expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
   });
+  // NEW (2026-12-21, POP-UPS 5; the chair's ruling on the five held marks): the buying line's price is its quiet word; its sentence is said no more.
+  test('a visitor, purchases open: the buying line prints its price as its quiet word; no "?", no sentence', async () => {
+    const k = { tier: 'anon', canSave: false, purchases: true };
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const line = container.querySelector('[data-draft-action="buy"] .lk-act');
+    expect(line.querySelector('.lk-act__words').textContent).toBe('Buy this dossier');
+    expect(line.querySelector(':scope > .lk-act__state').textContent).toBe('$2.99');
+    expect(line.querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no mark and no tooltip').toBeNull();
+    expect(line.querySelector('.lk-act__press').getAttribute('title')).toBeNull();
+    expect(textOf(container)).not.toMatch(/Buy this dossier as a PDF|No account required/);
+  });
+  test('a visitor, purchases closed: the buying line prints its at-launch word and no price', async () => {
+    const k = { tier: 'anon', canSave: false };
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const line = container.querySelector('[data-draft-action="buy"] .lk-act');
+    expect(line.querySelector(':scope > .lk-act__state').textContent).toBe(BOX_AT_LAUNCH);
+    expect(textOf(line)).not.toContain('$2.99');
+  });
   // REPLACED BY THE CHAIR'S RULING OF 20:17 UTC (rule 4: a line that is a sentence is not a line): the line "Export", unavailable, with
-  // the state word "Save first"; the save-limit sentence whole, word for word, behind its "?" (it stood as a caption under the line)
-  test('at the save limit the line is "Export", unavailable, with "Save first"; the save-limit sentence whole behind its "?"', async () => {
+  // the state word "Save first". RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling on the five held marks): OLD the save-limit
+  // sentence whole behind its "?"; NEW the sentence whole, word for word, printed with the line in plain sight: no mark, no hover.
+  test('at the save limit the line is "Export", unavailable, with "Save first"; the save-limit sentence whole in plain sight, no "?"', async () => {
     const k = { tier: 'free', canSave: false };
     setStore(k);
     const { container } = await mount(railOf(k, draftOf(k)));
@@ -238,7 +273,14 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     expect(line.classList.contains('lk-act--unavailable')).toBe(true);
     expect(line.querySelector('.lk-act__words').textContent).toBe('Export');
     expect(line.querySelector(':scope > .lk-act__state').textContent).toBe('Save first');
-    expect(line.querySelector('.lk-pill__tip').textContent).toBe(AT_CAP);
+    const reason = line.querySelector(':scope > .lk-act__reason');
+    expect(reason.textContent, 'the reason and the way out, letter for letter').toBe(AT_CAP);
+    expect(AT_CAP).toBe('Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports.');
+    expect(reason.hasAttribute('hidden') || reason.getAttribute('role') === 'tooltip' || reason.hasAttribute('popover'), 'in plain sight: not hidden, no tooltip, no layer').toBe(false);
+    expect(line.querySelector('.lk-act__press').getAttribute('aria-describedby').split(' '), 'said with the line').toContain(reason.id);
+    expect(line.querySelector('.lk-act__press').getAttribute('title'), 'no hover note').toBeNull();
+    expect(line.querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no mark and no tooltip').toBeNull();
+    expect([...line.querySelectorAll('button')].length, 'the line\'s own press and no other button').toBe(1);
     expect(line.querySelector('.lk-act__press').disabled, 'its press is the same act').toBe(false);
     expect(textOf(container.querySelector('.lk-dr__actions')), 'positive control: the box holds the Export line').toContain('Export');
     // anchored: the line above proves the same box's words were read
@@ -305,9 +347,12 @@ describe('THE SAVE ACTS AS IN THE ROW', () => {
     const draft = draftOf(k);
     const { container } = await mount(railOf(k, draft));
     const door = container.querySelector('.lk-dr__actions .lk-act__press');
-    // X-4 point 2 (c): signed out the line reads as the signed-in save reads; its note behind the help mark, the same words
+    // X-4 point 2 (c): signed out the line reads as the signed-in save reads. RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling on
+    // the five held marks): OLD its note "Saves once you sign in." behind the help mark; NEW no mark and no note; the press below opens the sign-in.
     expect(door.textContent).toBe('Save to Library');
-    expect(lineOf(door).help).toBe('Saves once you sign in.');
+    expect(lineOf(door).help).toBeNull();
+    expect(door.closest('.lk-act').querySelector('.lk-act__help, .lk-pill, [role="tooltip"]'), 'no mark and no tooltip').toBeNull();
+    expect(textOf(container), 'the note is said nowhere').not.toContain('Saves once you sign in.');
     expect(door.getAttribute('title')).toBeNull();
     await act(async () => { fireEvent.click(door); });
     await vi.waitFor(() => expect(draft.onSignIn).toHaveBeenCalledTimes(1));

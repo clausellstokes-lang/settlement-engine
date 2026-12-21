@@ -54,9 +54,11 @@ describe('(1) the kit\'s section is a plain heading over a body that always stan
       expect(h2.textContent).toBe('Founding');
       expect(head.matches(CONTROL), 'the head\'s line is no control').toBe(false);
       expect(head.onclick, 'the head\'s line has no press').toBeFalsy();
-      // The "?" pill is its own control and stays; nothing else in the head is one.
-      expect([...head.querySelectorAll(CONTROL)].filter((n) => !n.closest('.lk-pill')).length, 'no control in the head but the pill').toBe(0);
-      expect(head.querySelector('.lk-pill'), 'the pill kept').toBeTruthy();
+      // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the "?" pill was the head's one control and was kept; NEW the head holds no control at all, and a `pill` handed draws no mark, no words, no tooltip.
+      expect(head.querySelectorAll(CONTROL).length, 'no control in the head').toBe(0);
+      expect(head.querySelector('.lk-pill'), 'no pill').toBeNull();
+      expect(container.querySelector('.lk-pill, [role="tooltip"], [aria-label="What this shows"], [title]'), 'no mark, no tooltip, no name, no hover note').toBeNull();
+      expect(container.textContent, 'the pill\'s words are not in the text: the heading and the body alone').toBe('FoundingThe body.');
       const body = section.querySelector(':scope > .lk-secfold__body');
       expect(body, 'the body keeps its class').toBeTruthy();
       expect(body.querySelector('.probe').textContent).toBe('The body.');

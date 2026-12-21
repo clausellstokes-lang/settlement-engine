@@ -7,14 +7,20 @@
  * is written until you press Add — and only the events you confirmed.
  *
  * THE CLARITY CLAUSE governs here (this writes to your world): plain language over
- * costume on every control and confirmation. Keyboard-completable end to end (the
- * a11y showcase): a focus trap, Escape to close, labelled controls throughout.
+ * costume on every control and confirmation. Keyboard-completable end to end,
+ * labelled controls throughout.
+ *
+ * A ROW THAT UNFOLDS IN THE PAGE'S FLOW (POP-UPS 4, N6; the owner's order of
+ * 2026-12-20: the sign-in is the one pop-up the site keeps): a named region its
+ * host draws under the campaign's head. No layer (no dimmed page, nothing fixed,
+ * nothing modal, no focus trap) and no box (no frame, no fill). Close, Done, or
+ * Escape pressed inside it fold it; Escape pressed elsewhere does nothing.
  *
  * The mechanics live in the schema wall (domain/tableEvents.js) and the resumable
  * session (lib/campaignImport.js); this component is presentation + the confirm gate.
  */
 import {
-  lazy, Suspense, useState, useRef,
+  lazy, Suspense, useEffect, useState, useRef,
 } from 'react';
 import { Upload, Check, X, Plus, Trash2, ScrollText, FileJson } from 'lucide-react';
 import {
@@ -24,7 +30,6 @@ import {
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
-import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import { useStore } from '../../store/index.js';
 import {
   TABLE_EVENT_KINDS, MAGNITUDE_BANDS, TABLE_EVENT_META,
@@ -145,7 +150,24 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
   const [committed, setCommitted] = useState(0);
   const [error, setError] = useState(null);
   const fileRef = useRef(null);
-  const dialogRef = useDialogFocusTrap(true, onClose);
+  const regionRef = useRef(null);
+  // Opened from a menu's row, the row leaves with its menu and the writing mark is on nothing: the region takes it.
+  useEffect(() => {
+    if (typeof document !== 'undefined' && (!document.activeElement || document.activeElement === document.body)) regionRef.current?.focus?.();
+  }, []);
+
+  // Escape folds the row only when pressed inside it; pressed in another field, or on nothing, it does nothing (not a layer).
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || !(e.target instanceof Node) || !regionRef.current?.contains(e.target)) return;
+      onCloseRef.current?.();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   const members = Array.isArray(settlements) ? settlements : [];
   const defaultTick = currentTick(campaign);
@@ -185,13 +207,10 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
   const summary = session ? importSummary(session) : { total: 0, confirmed: 0, skipped: 0, pending: 0, ready: false };
 
   return (
-    <div role="presentation" className="oc-m-warmdim"
-      style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: SP.lg }}
-      onMouseDown={e => { if (e.target === e.currentTarget) onClose?.(); }}>
-      <section ref={dialogRef} role="dialog" aria-modal="true" aria-label="Import notes"
-        tabIndex={-1}
-        style={{ width: 'min(100%, 760px)', maxHeight: 'min(92vh, 780px)', overflow: 'auto', border: `1px solid ${BORDER}`, background: CARD }}>
-        <header style={{ display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.lg}px ${SP.lg}px ${SP.md}px`, borderBottom: `1px solid ${BORDER}`, background: CARD_ALT }}>
+    <section ref={regionRef} aria-label="Import notes" data-import-notes=""
+      tabIndex={-1}
+      style={{ maxWidth: 760, outline: 'none' }}>
+        <header style={{ display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.md}px 0` }}>
           <ScrollText size={18} color={GOLD} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>
@@ -204,7 +223,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
           <IconButton Icon={X} label="Close" onClick={onClose} tone="ghost" size="sm" />
         </header>
 
-        <div style={{ padding: SP.lg }}>
+        <div style={{ padding: `0 0 ${SP.lg}px` }}>
           {step === 'paste' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
               <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans }}>
@@ -298,7 +317,6 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
             </div>
           )}
         </div>
-      </section>
-    </div>
+    </section>
   );
 }

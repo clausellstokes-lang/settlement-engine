@@ -199,10 +199,12 @@ describe('InstitutionsTab shape (owner addendum T1-14, inverted by X-35 on 2026-
     expect(desc.textContent.length).toBeGreaterThan(10);
     expect(desc.compareDocumentPosition(card.querySelector('[data-testid="institution-services"]')) & 4).toBeTruthy();
     // X-38/X-42: the legend row is gone; the page's ? pill carries the badge key.
-    expect(container.textContent).not.toContain('= Historically required'); // anchored: the roll's head is asserted present one line below
+    // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): the roll's head draws no "?" pill, no tip and no tooltip; the legend row stays gone.
     expect(container.querySelector('.lk-houses-head')).toBeTruthy();
-    // RE-AIMED (WORDS 2, group B): the Institutions "?" is cut; a "?" with no words left is not drawn
-    expect(container.querySelector('.lk-houses-head .lk-pill')).toBeNull();
+    expect(container.textContent).not.toContain('= Historically required'); // anchored: the roll's head is asserted present on this container one line above, and the cards counted above
+    expect(container.querySelector('.lk-pill')).toBeNull();
+    expect(container.querySelector('.lk-pill__tip')).toBeNull();
+    expect(container.querySelector('[role="tooltip"]')).toBeNull();
   });
 
   test('a house with no service row still appears, with its description line', () => {

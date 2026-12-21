@@ -75,9 +75,12 @@ describe("the Relationships tab in the kit's devices, on every face", () => {
       const heads = [...container.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id);
       expect(heads, 'each section a head with its address').toEqual(HEADS);
       expect(entriesIn(container).map((e) => e.id), 'the frame\'s own door lists them (five heads, the rule of four met)').toEqual(HEADS);
-      expect(container.querySelector('#relationships-neighbours')?.closest('.lk-sechead'), 'the neighbours\' head').toBeTruthy();
-      // RE-AIMED (WORDS 2, group B): the neighbours' "?" is cut; a "?" with no words left is not drawn
-      expect(container.querySelector('#relationships-neighbours')?.closest('.lk-sechead')?.querySelector('.lk-pill'), 'the neighbours\' "?"').toBeNull();
+      // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the neighbours' head carried its "?"; NEW that head's line holds its heading alone, and the page draws no pill, no tooltip, no button named "What this shows".
+      const neighboursLine = container.querySelector('#relationships-neighbours')?.closest('.lk-sechead');
+      expect(neighboursLine, 'the neighbours\' head\'s line').toBeTruthy();
+      expect(neighboursLine.querySelector('.lk-pill'), 'no "?" beside the neighbours\' head').toBeNull();
+      expect(neighboursLine.children.length, 'nothing stands in the mark\'s place').toBe(1);
+      expect(container.querySelector('.lk-pill, [role="tooltip"], [aria-label="What this shows"]'), 'no mark, no tooltip, no button of a mark').toBeNull();
       const ties = container.querySelectorAll('section.lk-entry.lk-relationships-tie');
       expect(ties.length, 'each tie an entry').toBe(2);
       for (const t of ties) {

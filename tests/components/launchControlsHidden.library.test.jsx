@@ -72,6 +72,35 @@ describe('row 4: the campaign menu, with the launch controls hidden', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
+  // POP-UPS 4, N6 (the owner's order of 2026-12-20: the sign-in is the one pop-up the site keeps).
+  it('"Import notes" pressed unfolds the import as a row right under the campaign\'s head, no layer; pressed again it folds', async () => {
+    owner(false);
+    const { container } = folder();
+    const imp = screen.getByRole('button', { name: 'Import notes' });
+    expect(imp.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(imp);
+    const region = await screen.findByRole('region', { name: 'Import notes' });
+    expect(imp.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(container.querySelector('[aria-modal]')).toBeNull();
+    const head = imp.closest('div[style*="border-top"]');
+    expect(head.nextElementSibling, 'the row right after the head').toBe(region);
+    fireEvent.click(imp);
+    expect(screen.queryByRole('region', { name: 'Import notes' })).toBeNull();
+    expect(imp.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('Escape inside the unfolded import folds it, the writing mark back on "Import notes"', async () => {
+    owner(false);
+    folder();
+    const imp = screen.getByRole('button', { name: 'Import notes' });
+    fireEvent.click(imp);
+    const region = await screen.findByRole('region', { name: 'Import notes' });
+    fireEvent.keyDown(region.querySelector('textarea'), { key: 'Escape' });
+    expect(screen.queryByRole('region', { name: 'Import notes' })).toBeNull();
+    expect(document.activeElement).toBe(imp);
+  });
+
   it('off, staff (exports open): the menu stands with its four rows, as before', () => {
     owner(true);
     folder();

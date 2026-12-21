@@ -1,9 +1,7 @@
 /**
- * A NOTE UNFOLDS IN PLACE (POP-UPS 1, unit (3); the owner's order of 13:01 UTC on 2026-12-20, "the only pop up in the whole site
- * is now just the sign in", and the plan's line (3)). At 1440 by 900 and at 820 by 1180: in the Library, a kept town's health
- * word unfolds its glossary note right after the word; no layer stands above the page (no dialog, nothing modal, and the point at
- * the note's centre is the note's own); a press inside the note leaves the Library where it stands; Escape folds it.
- * Another reader: tests/ui/notesInPlace.test.jsx.
+ * NO "?" AND NO NOTE (re-aimed on 2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"; before it,
+ * POP-UPS 1's unit (3): a note unfolded in place). At 1440 by 900 and at 820 by 1180: in the Library, a kept town's health word
+ * is plain text with no "?" and no glossary note; on Create's Designer form no "?" stands beside a label. No layer anywhere.
  */
 import { test, expect } from '@playwright/test';
 
@@ -25,30 +23,36 @@ async function forgeAndKeep(page, viewport) {
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 15_000 });
 }
-async function noLayerAt(page, el) {
-  expect(await page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]').count(), 'no dialog, nothing modal').toBe(0);
-  expect(await el.evaluate((n) => { const r = n.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!top && n.contains(top); }),
-    'the point at the note\'s centre is the note\'s own').toBe(true);
-}
-
+// RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD the health word was a button
+// that unfolded its glossary note in place; NEW the word is plain text, no "?" after it, and no note anywhere.
 for (const viewport of [DESK, TABLET]) {
-  test(`at ${viewport.width} by ${viewport.height}: the Library's health word unfolds its glossary note in place, no layer`, async ({ page }) => {
+  test(`at ${viewport.width} by ${viewport.height}: the Library's health word is plain text: no "?", no glossary note`, async ({ page }) => {
     test.setTimeout(240_000);
     await forgeAndKeep(page, viewport);
     await page.goto('/settlements');
-    const word = page.getByRole('button', { name: /what is/i }).first();
-    await expect(word, 'positive control: a health word stands').toBeVisible({ timeout: 30_000 });
-    await word.click();
-    const note = page.locator('.lk-note');
-    await expect(note).toBeVisible();
-    expect(await word.evaluate((w) => w.nextElementSibling?.classList.contains('lk-note')), 'the note right after the word').toBe(true);
-    await expect(note).toContainText('What am I reading?');
-    await expect(note.getByRole('link', { name: 'Read more in the Compendium' })).toBeVisible();
-    await noLayerAt(page, note);
-    const at = page.url();
-    await note.locator('span').nth(2).click();
-    expect(page.url(), 'a press inside the note leaves the Library where it stands').toBe(at);
-    await page.keyboard.press('Escape');
-    await expect(note).toHaveCount(0);
+    await expect(page.getByRole('heading').first(), 'positive control: the Library stands').toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: /what is/i })).toHaveCount(0);
+    await expect(page.locator('.lk-note')).toHaveCount(0);
+    await expect(page.getByText('What am I reading?')).toHaveCount(0);
+    expect(await page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]').count(), 'no dialog, nothing modal').toBe(0);
+    for (const pip of await page.locator('[data-testid="health-pip"]').all()) {
+      expect(await pip.evaluate((n) => n.querySelector('button, a, [title], [role="tooltip"]') === null && !n.textContent.includes('?')), 'a health word is words alone').toBe(true);
+    }
+  });
+}
+
+// N4, RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD a config field's "?" on
+// Create's Designer form unfolded its Compendium note under its label; NEW no "?" stands beside any label and no note is drawn.
+for (const viewport of [DESK, TABLET]) {
+  test(`at ${viewport.width} by ${viewport.height}: no "?" stands beside a config field's label, and no note`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, MAKER);
+    await page.goto('/create');
+    await page.getByRole('button', { name: 'Designer mode' }).click();
+    const label = page.locator('.sg-field-label', { hasText: 'Size' }).first();
+    await expect(label, 'positive control: the Size field\'s label stands').toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: /^Help: / })).toHaveCount(0);
+    await expect(page.locator('[role="tooltip"]')).toHaveCount(0);
+    expect(await label.evaluate((n) => [n.querySelectorAll('button, [title]').length, n.textContent.includes('?')]), 'the label is its words alone').toEqual([0, false]);
   });
 }

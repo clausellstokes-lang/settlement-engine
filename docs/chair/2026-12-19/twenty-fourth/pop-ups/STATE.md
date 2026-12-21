@@ -1,11 +1,157 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
-`0a38e54b837932e15b6e666a5de21b74990e5353` (checked). Its order is its seating message's point 3: (a) the three pins owed and two
-faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
-`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
+Seat now: POP-UPS 4, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+`9baf923ab25749f02060d774d88d8cfa526e143f` (checked). Its order is its seating message's point 3: (a) N4 then N6; (b) the units (7),
+(5), (4), (6); (c) money, unit (8), last, each sent to the chair first. Its rulebook is
+`docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 3, seated at `0a38e54b`.
 
-## POP-UPS 3 RESUMED (the chair's message of 03:44 UTC on 2026-12-21): CURES 12 TO 17 (written 03:55 UTC)
+## POP-UPS 4 (begun 04:51 UTC on 2026-12-21)
+
+- BUILT, N4 (`compendium/HelpPopover.jsx`, NEW `src/styles/helpInPlace.css`): a config field's "?" on Create's Designer form,
+  pressed, unfolds its note right after the mark as an item of the label's own row, a row of its own under the label; no layer
+  (nothing placed), no box (no fill, edge, shadow, arrow); pressed again, or Escape on the mark or inside the note, it folds, the
+  mark on the "?"; a press outside and Escape in another field do nothing. Closed, the mark byte for byte as before.
+  `ConfigurationPanel.jsx` not changed. WORDS: none changed.
+- BROWSER, kept: `e2e/notes-in-place.spec.js` two new cases (1440x900, 820x1180), green. At 390 the form draws no "?" (no
+  Designer mode there): nothing to move.
+- FOR STRIKING: OLD a press outside closed the note, Escape anywhere closed it; NEW as N2 and N3 (above). OLD the note 244 px
+  wide, centred under the mark; NEW the row's width, its words to 18rem.
+- NOT BUILT: `aria-controls` on the mark (the closed and pressed mark stay byte for byte); the note's role `tooltip` kept.
+- RE-AIMED BY THE SEAT: `tests/components/helpPopoverName.test.jsx` the OPEN half: OLD the open markup equal to the stored base
+  byte for byte (the layer and its box with it); NEW, against the same stored base (not re-recorded): the pressed mark's markup
+  byte for byte, the note's words, its link's words and address. The closed half kept byte for byte. NEW ARM (2 cases): the
+  form, the fold, Escape. Red on the base 2 of 2, green after (19 of 19).
+- RUN BY NAME: helpPopoverName, compendiumWorldInputs, guidanceOrigin.walker green; lint clean. RED ON THE BASE TOO (the same
+  cases in a scratch worktree of `9baf923a`): createFormFrame (7, all phone), createBasicCensus (4, all phone);
+  createAdvancedCensus (2) named red on the combined copy in the section "Q1 AND M-ACT (3)" below.
+- BUILT, N6 (`58b161e3`; `settlements/CampaignImportPanel.jsx`, `settlements/CampaignFolder.jsx`): "Import notes" unfolds as a
+  named region right under the campaign's head, in the page's flow: no dimmed page, nothing fixed or modal, no focus trap, no
+  frame or fill; the control that opened it folds it; Close, Done and Escape inside fold it, the mark back on the opener.
+  WORDS: none changed. RE-AIMED (`c2f996ec`): `tests/components/campaignImportPanel.test.jsx` case 1 OLD a modal dialog named
+  "Import notes"; NEW a region so named, no dialog, nothing modal; new cases there (Escape, Close) and in
+  `launchControlsHidden.library.test.jsx` (the row under the head; Escape). NOT SEEN IN A BROWSER by the seat.
+- THE OWNER'S ORDER OF ABOUT 04:56 UTC, by the chair's message of 04:58: "Remove the ? And their associated text". N4's unfolding
+  (above) is void by it: the form's "?" is gone.
+- BUILT, THE "?" REMOVAL (`89a7076c`), nothing in a mark's place: the section heads' "?" (12 mounts: `organic/Devices.jsx`
+  `InfoPill` deleted, `SectionHead` and `SectionFold` read no `pill`; eight tabs under `new/tabs` hand none; the look's
+  Institutions sample mounts none); an action line's "?" (`organic/ActionLine.jsx`), but the HELD ones below; the Forge
+  form's "?" (`ConfigurationPanel.jsx` `Lbl`); the Library's health word is plain text (`settlements/HealthPip.jsx`).
+- HELD FOR THE CHAIR (its point 3), drawn as before: an action line's explanation matching a plan, a sign-in, credits or an
+  account: "Cartographer" (Full editor; Edit); "Cartographer can import settlements." (Gallery Import); "Saves once you sign
+  in." (Save to Library); "Buy this dossier as a PDF for $2.99. No account required." (dark); "Your free account is at its
+  save limit. Free a slot, or move to Cartographer for unlimited exports." (Export).
+- RED BY THE REMOVAL ALONE, NOT TOUCHED, SENT TO THE CHAIR: `tests/copy/sectionHelp.test.js` (2);
+  `tests/lint/economyReadModelCoverage.walker.test.js` "FRAMED tabs really carry the first-survey framing";
+  `tests/components/g5FirstSurveyCopy.test.js` (1); `tests/components/g5FirstSurveyPdfTwins.test.js` (1). NOT RUN, expected
+  red: `tests/build/vendorPdfLazy.test.js` (its scan for an importer of HelpPopover).
+- LEFT UNDRAWN, pinned by a register or a test (named to the chair): `compendium/HelpPopover.jsx` and
+  `src/styles/helpInPlace.css`, `guidance/SurveyorGlossary.jsx`, `primitives/InfoPill.jsx` and the `help` of
+  `new/Primitives.jsx` (no caller), `copy/sectionHelp.js` (`SYSTEMS_HEALTH_VINTAGE` still read by a PDF), the flag
+  `compendiumInlineHelp`, the `.lk-pill` rules of `src/styles/organicDevices.css`, the samples' unread `pill` props.
+- OTHER "?" FOUND, LEFT: `settlements/LivingWorldGates.jsx:365` and `map/WorldMapToolbar.jsx:547` (both behind the Realm's
+  door). A verb's hover hint (`organic/Devices.jsx` `placeHint`) is no "?": listed, left. Words elsewhere pointing at a "?":
+  none found in the Guide, About or the copy file.
+- RE-AIMED BY THE SEAT to the marks' absence, every other assertion kept, no stored file re-recorded:
+  `tests/ui/organicInfoPill.test.jsx` (10: OLD the "?" device's behaviour; NEW Devices exports no `InfoPill`, a head handed
+  `pill` draws no mark, words, tooltip or focus stop); `tests/ui/organicDevices.test.jsx` (2); `sectionHeadsDoNotFold` (2);
+  `foundationsLook` (2); `relationshipsLookMount` (3): OLD `.lk-pill` in the head; NEW the heading alone.
+  `tests/components/createBasicCensus.test.jsx` (3 desk: OLD 36 and 42 rows, six "Help:" marks; NEW 30 and 36, the stored
+  list less its six "?" rows; no mark); `doorsCuresSectionHelp` (1), `institutionProvenanceBadges` (1), `servicesTabHeader`
+  (1), `tests/ui/tabs.smoke.test.js` (1): OLD the head's pill and its line; NEW none.
+  `tests/components/draftActionsInTheBox.test.jsx` (2), `tests/ui/dossierRailLive.test.jsx` (2),
+  `tests/ui/editModeVerbsInTheBox.test.jsx` (1): OLD every explanation behind its line's "?"; NEW only the HELD ones, the
+  rest absent from the page. `e2e/notes-in-place.spec.js` (4: OLD a note unfolded; NEW no "?" and no note, Library and form).
+- RUN BY NAME: the 14 re-aimed unit files and notesInPlace, lookSiteLibraryList, surveyorGlossary, helpPopoverName: green but
+  five RED ON THE BASE TOO (createBasicCensus 4 phone; editModeVerbsInTheBox the host case). The browser spec 4 of 4 green.
+  RED ON THE BASE TOO among the "?" readers (24 cases, the same in a scratch worktree of `9baf923a`): layerBoundaries,
+  createAdvancedCensus (2), createFormFrame (7), phoneChromeFloor.census (2), organicSamples, economyReadModelCoverage EXACT
+  SET, dossierWordsHold, lookPatternGuard (2), neighbourMirrorLine, peopleRollProves; under `tests/security`,
+  playerFilesAtRest (f), red on the base and sent to the chair.
+- NOT RE-AIMED, NOT RUN (browser specs that read a "?"): blot-each, box-action-lines, change-settings-line, draft-actions-box,
+  draft-share-line, phone-horizontal-overflow, phone-reads-pages, phone-reads, pinned-footer.
+- OWED: `tests/design/deepCraftKillList.test.js` boxShadow reads 47 against its ceiling 48 since N4 (a figure to lower in a
+  commit of its own; count it again after the dead files are ruled).
+- THE CHAIR'S RULINGS OF 05:37 UTC, READ AT 05:38 UTC, NOT BUILT (the seat was at its line):
+  - (A) HELD LINES, one commit holding them alone, its sha to the chair: `organic/editModeVerbs.jsx` "Full editor": the mark
+    goes; its word "Cartographer" becomes the line's quiet word (ActionLine's `state`), letter for letter; closed purchases
+    still print the at-launch word alone. `gallery/GalleryDetail.jsx` "Import (premium)": the mark goes with "Cartographer can
+    import settlements.", nothing in its place; the signed-in Import line's note goes with its mark too.
+  - NOT YET RULED (sent at 05:36 UTC): "Saves once you sign in."; "Buy this dossier as a PDF for $2.99. No account
+    required."; "Your free account is at its save limit. Free a slot, or move to Cartographer for unlimited exports."
+    Until ruled, ActionLine's `HELD` pattern keeps their marks.
+  - (B) ONE commit of re-aims, each named in its message: `tests/copy/sectionHelp.test.js` (2) to: no header in src wears an
+    entry, the constant the printed dossier reads still stands (keep `copy/sectionHelp.js`); `g5FirstSurveyCopy` and
+    `g5FirstSurveyPdfTwins`: the screen's half to absence, the print's half unchanged letter for letter;
+    `economyReadModelCoverage.walker` line 414: if the walker has no honest class for "the judged words on screen, the survey
+    named in print alone", add that one class with a comment naming the owner's order of 04:56 UTC on 2026-12-21 and move
+    `OverviewTab.jsx` alone into it; no other surface moves.
+  - The pinned dead files stay as left: dead by the owner's order.
+- KEPT NOTE: when the Realm opens, the sentence "Food Security is re-judged as your campaign goes on." has no place on screen
+  any more; where it goes is the owner's to decide then.
+- THE CHAIR'S PLAN OF 05:31 UTC: one join about 09:00 UTC; by 08:30 UTC one message with the lane's whole tip, what is on it
+  and what is not. At the join, where the removal meets a re-worded note that sat behind a "?", the removal wins.
+- VOID: the chair's addition of 04:51 UTC (a pressed mark that moves), by the order of 04:56.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch the lane; merge the combined copy's tip the chair names; (2) build the
+  rulings (A) then (B) above, each its own commit; ask the three not yet ruled; (3) re-aim the nine browser specs to the
+  marks' absence (scratch config, one file at a time); (4) lower the boxShadow ceiling in a commit of its own; (5) see N6
+  in a browser at 1440 and 820; (6) the units (7), (5), (4), (6) as the section below writes them; (7) MONEY, unit (8),
+  LAST, each sent to the chair (old place, new place, words) before it is pushed as done.
+
+## POP-UPS 3 CLOSES AT ITS LINE AFTER N2 AND N3 (written 04:27 UTC on 2026-12-21)
+
+- N2 AND N3 BUILT (one device, two copies): the section heads' "?" (`organic/Devices.jsx` `InfoPill`) and an action line's "?"
+  (`organic/ActionLine.jsx` `HelpMark`): a press unfolds the words right after the "?", in the page's own flow, no layer (no
+  popover, no absolute placing) and no box (no fill, no edge); pressed again, or Escape on the "?" or inside the words, they fold
+  and the mark is on the "?"; Escape pressed in another field does nothing (not a layer; one helper, `foldOnEscape`, in
+  Devices.jsx). Sheets: `src/styles/organicDevices.css` (the unfolded words in the flow under the "?", up to 18rem, never past
+  the line; the typeset sample pages keep their hover) and `organic/actionLine.css` (an action line with its words unfolded
+  wraps, the words a row of their own). `pillTipPlace` stays exported (the verb hint's `placeHint` reads it). The words' role
+  stays `tooltip` (the readers' selectors; a choice, below). WORDS: none changed.
+- FOR STRIKING (a gap closed by the smallest thing): OLD hover or focus showed the words and a press outside closed them; NEW
+  hover and focus open nothing and a press outside folds nothing, as the glossary note (N1): words in the flow opened by hover
+  or folded by a press elsewhere would move the page under the pointer.
+- CHOICES NOT BUILT: the words' role `tooltip` to `note` (kept for the readers' selectors).
+- RE-AIMED BY THE SEAT, in a commit of their own: `tests/ui/organicInfoPill.test.jsx` (2) OLD focus shows, leaving lets go; NEW
+  focus opens nothing, pressed open leaving does not fold. (3) OLD hover shows, leaving lets go; NEW hover opens nothing. (5) OLD
+  Escape closes however opened; NEW Escape on the "?" or inside the words folds, the mark on the "?", Escape in another field
+  leaves them. (6) OLD a press outside closes; NEW a press outside folds nothing; a press on the words does not (kept). NEW ARM
+  (12): unfolded, the words stand right after the "?", no popover, the open rule in the flow with no box. `e2e/box-action-lines.spec.js`
+  (4) OLD the hint shown under the pointer on its mark; NEW pressed, it unfolds (visible, its words letter for letter), pressed
+  again it folds. Every other assertion kept.
+- RUN BY NAME: the 23 unit readers of `lk-pill` and the tip (318 cases): green but four, RED ON THE TIP `d986dd40` TOO (a scratch
+  worktree, the same cases): phoneChromeFloor.census (2), peopleRollProves "each count at or below the live tab's",
+  editModeVerbsInTheBox "SettlementDetail draws no Back to list". Security editPagePreview and mapForkXssChain green.
+  organicInfoPill 12 of 12 green. BROWSER `e2e/box-action-lines.spec.js`: R2, R5 and R5 at 390 green; at 1440, at 1920 and R3
+  red at the saved page's actions (line 130/232), the base's own red recorded above, AFTER the re-aimed hint step passed.
+  `e2e/draft-share-line.spec.js` reads the words, not their showing: unchanged. THE LOOK NOT SEEN BY THE SEAT (a scratch
+  picture timed out): the chair to picture the unfolded "?" in a section head and in the box's Share line, at 1440 and 390.
+- RESUME PLAN FOR A SUCCESSOR, IN ORDER: (1) fetch `lane/pop-ups-2026-12-20` (its tip carries this section) and merge the
+  combined copy's tip the chair names; (2) the chair's picture of N2 and N3; (3) N4 (`compendium/HelpPopover.jsx`, the config
+  fields' "?", flag `compendiumInlineHelp`; readers in the M-POP table) by the same form; (4) N6 (`settlements/CampaignImportPanel.jsx`,
+  "Import notes", a row that unfolds; its mount in `CampaignFolder.jsx`: read that line of the table first); (5) the units (7)
+  slips and notices (the 19:43 ruling: S2, S3, S4 a line at the top of the main column), (5) tools (K1 to K6; K4 and K5 at a
+  phone's width only), (4) the institution's profile (P1), (6) "Go to" (G1); (7) MONEY, unit (8), LAST: take the combined copy's
+  tip first and move each pop-up with the words it then finds; before any joins, send the chair each one's old and new place
+  and words (the chair pictures it for the owner). Cure 14's 11 px and Q22 to Q24 (the town lane's) stay with the chair.
+
+## M-ACT (2)'S SHARED-PAGE MOUNT, POP-UPS 3 (written 03:58 UTC on 2026-12-21)
+
+- BUILT (`src/components/OutputContainer.jsx`): the read-only public dossier (the players' page, and the maker's "Preview as
+  reader" of it) mounts no `dossier/PublicSimulationBand.jsx`, so "How it was made" leaves the shared pages; nothing in its
+  place. The lazy import and the two theme names only its fallback used (`MUTED`, `sans`) are dropped. The band's file and
+  `dossier/SimulationDrawer.jsx` stay, undrawn, on the cleanup list. WORDS: none changed (one control gone).
+- RE-AIMED BY THE SEAT, in a commit of its own: `tests/components/pdfCureRoutes3.test.jsx` "the players' surface is the one that
+  hands the rail a record": OLD `expect(OutputContainer).toMatch(/\{publicDossier && <Suspense[^\n]*<PublicSimulationBand
+  settlement=\{rawSettlement\} \/>/)` (already red on the base: the mount had gained a condition); NEW `.not.toMatch(/<PublicSimulationBand\b/)`;
+  every other line of the case kept. The case 6 of 6 green.
+- RUN BY NAME: `tests/security/simulationRailReadsThePage` and `tests/security/editPagePreview` GREEN (no STOP);
+  createWorkflowRail, simulationDrawerPresentation, galleryVisitorGuarantee, a11yNavigationWiring, bottomAnchoredChrome.walker,
+  paperEdge, dossier.smoke green. RED ON THE BASE TOO, the same cases at `2cfef648` in a scratch worktree: deepCraftKillList
+  (borderRadius 45 > 44; rgbaLiterals 110, the ceiling 111). No browser case: the shared pages are reached only through a
+  stubbed server's "Preview as reader" or the closed party link (the chair's cut).
+- NEXT: N2, N3, N4, N6, then the units (7), (5), (4), (6); MONEY (8) LAST, each sent to the chair first.
+
+## POP-UPS 3 RESUMED (the chair's message of 03:44 UTC on 2026-12-21): CURES 12 TO 17 (written 03:52 UTC)
 
 - THE MERGE: the combined copy's tip `ff5f629ebbce793edb1fe7c0ebff523c8445337c` (JOIN 23) held this lane at `598a9b6b` whole: the
   merge was a fast-forward; nothing met. The chair's re-aim of `tests/ui/notesInPlace.test.jsx` (the link's approved words, "Go
