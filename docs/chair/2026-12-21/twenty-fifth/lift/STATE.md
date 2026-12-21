@@ -56,6 +56,20 @@ Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last
 - RED BEFORE AND AFTER ALIKE, of the 76 files naming the changed files: settlementWorkbenchMount (M1), versionDiffView (1),
   versionsTab (1 to 4 by the machine's load), pdf/recordBatteryReceiptOnly (1), campaignRuntimeCallerCoverage (1). evictedSaveRenewalOrder
   (5).
+### H4 BUILT (the chair's order of 23:21 UTC; HELD): a showing goes no further than the person or the name it was made for
+- 5017ec70cb THE CURE, four parts, in the leaves every road shares (veilRename.js :: carryWritingsTo NEW; veilRegeneration.js;
+  veilClosedFirst.js :: withoutShowingsNotHeld NEW; shareVeilFirst.js :: writeCarried, the one leaf that waits for the record's own
+  save on all four roads); settlementSlice.js :: persistActiveSaveEdit hands back its save's answer.
+  Fixtures of tests/ui/overridesWritersKeepRowHides.test.jsx say the record landed; no check changed.
+- b338378f9e THE CASES: tests/security/showingKeepsToItsOwn.pglite.test.jsx ADDED (14; 8 red before the cure; the control and the
+  guards green), with the three guards the order names.
+- 59ce82645e H3's three cures, READER 4's list. 517f256ea4 the cases of both roads and the five guards
+  (tests/security/hideGoesFirstRoads.pglite.test.jsx, now 22; tests/domain/display/veilRestore.test.js, now 8).
+- PLANTS, in scratch copies, each red by name: one for each part of the cure, each guard, each of READER 4's five.
+- NO EXISTING CASE under tests/security moved; the page's carry still agrees with the server's rule.
+- RED BEFORE AND AFTER ALIKE: densityCreateBoundary.walker (1), deadOperationRatchet (1: two town pages), personRenameHeldForms (1).
+- FOR STRIKING: a record whose save did not land at its first try leaves the closed set, on the row and in this store, though the
+  outbox lands the record later: more is hidden, never less, until the maker shows it again.
 ### LIMITS AND FOR STRIKING
 - A town with share overrides that was never shared is closed first too (its first share would serve the words); a town never
   shared that holds none is untouched.
@@ -402,9 +416,10 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 
 ## RESUME PLAN (LIFT 3, current at each push)
 1. Read SEAT-LIFT-3.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 3 and LIFT 2 sections at the head of this file.
-2. LIFT 2's list and LIFT 3's H1, H2 and H3 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
-3. HELD: H1 (6c997cf924, 428f125e18), H2 (6eaf267bfe), H3 (f7e51b22a9) and their cases (76610704db) for a fresh reader; for READER 3, L1d, L1e, L1e2, L1f. HELD for READER 2: as the LIFT 2 section lists.
-4. OPEN: H4 (the chair's order of 23:21 UTC, its four cures and three cases by message): a showing goes no further than the person or
-   the name it was made for. Then H2 and H3 read again by the same four.
+2. LIFT 2's list and LIFT 3's H1, H2, H3 and H4 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
+3. HELD for READER 4: H1 (6c997cf924, 428f125e18), H2 (6eaf267bfe), H3 (f7e51b22a9), their cases (76610704db), H4 (5017ec70cb,
+   b338378f9e), H3's three cures (59ce82645e) and the cases of both roads (517f256ea4). For READER 3: L1d, L1e, L1e2, L1f. For READER 2: as the
+   LIFT 2 section lists.
+4. OPEN: nothing ordered; LIFT 3's list is done.
 5. Not run here: the first-paint byte ratchet, the whole suite, the whole security run.
 6. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
