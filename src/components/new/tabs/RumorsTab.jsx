@@ -196,7 +196,9 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
-      {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
+      {includeGroundTruth
+        ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
+        : <LiftedRumors settlement={settlement} />}
       <p className="lk-rumors-line">
         What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
@@ -242,10 +244,11 @@ function TownRumorCard({ words }) {
   );
 }
 
-/** @param {{ settlement: any, saveId?: string | null }} props */
-function TownRumors({ settlement, saveId = null }) {
+/** E2: "No rumours at present." only where the tab shows no rumour at all (`realmWords`: the campaign ledger's words shown).
+ * @param {{ settlement: any, saveId?: string | null, realmWords?: number }} props */
+function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
-  if (!words.length) return <NoRumours />;
+  if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
