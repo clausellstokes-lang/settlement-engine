@@ -5,6 +5,40 @@ Seat now: POP-UPS 3, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL
 faults, measured first; (b) the RESUME PLAN's left list; (c) money, unit (8), last. Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch.
 
+## POP-UPS 3 RESUMED (the chair's message of 03:44 UTC on 2026-12-21): CURES 12 TO 17 (written 03:55 UTC)
+
+- THE MERGE: the combined copy's tip `ff5f629ebbce793edb1fe7c0ebff523c8445337c` (JOIN 23) held this lane at `598a9b6b` whole: the
+  merge was a fast-forward; nothing met. The chair's re-aim of `tests/ui/notesInPlace.test.jsx` (the link's approved words, "Go
+  to the Compendium") came with it.
+- THE CHAIR'S CUT (the owner's word of 02:12 UTC): no whole-suite run and no planted-fault proof for a look change; the tests of
+  the files touched are run by name.
+- CURE 12 DONE (`organic/DossierRail.jsx`): a question asked in the docked row's "Actions" menu, once answered and the mark gone
+  outside the menu (to the field after "Keep editing" or Escape; to the quill after "Discard and go back"), shuts the menu. Read
+  one turn after the question's own mark move. A pointer's Cancel then "Keep editing" sends the mark to the Cancel line (the
+  person was there; R1's "else the line"), inside the menu, which then stays open. CASE `questionsInPlace` "12: in the docked
+  row...": red without the cure (the menu open), green with it. BROWSER (820x1180, a scratch measure not kept): Back then Escape,
+  the menu shut and the mark in the field; Back then "Discard and go back", the page closed and the mark on the quill.
+- CURE 13 DONE (`src/styles/inPlaceQuestion.css`, the plan's own line): `.lk-dr:has([data-question]) { animation: none; }`.
+  MEASURED FIRST at 1440x900: the question raised by the pointer (Cancel pressed), the page scrolled to its end: the box at
+  opacity 0, the question not its own centre (REPRODUCED). Raised by Back, the window goes to the top and the keyboard's focus
+  lifts the fade: not seen there. With the cure: opacity 1, the question its own centre. KEPT AS A CASE: `e2e/questions-in-place.spec.js`
+  "at 1440 by 900, scrolled to the page's end: the question in the box stays in sight".
+- CURE 14 NOT REPRODUCED, nothing built: at 844x390 and 740x360 "Discard and go back" stands inside the screen (278 to 318 px);
+  the row's menu runs 11 px past the foot at 740x360 below the answers. FOR THE CHAIR: whether those 11 px count.
+- CURE 16 (words): R4's shared file is `tests/components/libraryDetailNoApplyRegenerate.test.js` (named in R4 above). The
+  re-aimed `tests/ui/dossierRailLive.test.jsx` reading, word for word as `5125390a` wrote it:
+  `const QUESTIONS = '[role="dialog"], [role="alertdialog"], [data-question]';` and
+  `const askedWords = (d) => { const c = d.cloneNode(true); c.querySelectorAll('header button').forEach((b) => b.remove()); return textOf(c).replace(/\s+/g, ' ').trim(); };`
+  It PASSES ON THE PARENT'S CODE TOO (`305d7028`, the question still a dialog; that file run there in a scratch worktree, 24
+  of 24): it reads the words, not the form. The form (no layer, the question in the line's place) is pinned only by
+  `tests/ui/questionsInPlace.test.jsx` and `e2e/questions-in-place.spec.js`. Q1 was released by R8's measure (above, under Q1).
+- CURE 17 (the run at the cured head): `npm run check` is the whole-suite run the chair's cut strikes (it holds the test ratchet
+  and the build): NOT RUN. By name, green: questionsInPlace (18), dossierRailLive, libraryDetailNoApplyRegenerate,
+  components/editKitPage, dossier.smoke, notesInPlace (72 cases); lint clean on the touched files; the browser spec
+  `e2e/questions-in-place.spec.js` 6 of 6 green.
+- NEXT: M-ACT (2)'s shared-page mount (the public band's "How it was made"); then N2, N3, N4, N6; then the units (7), (5), (4),
+  (6); MONEY (8) LAST, each sent to the chair (old and new place and words) before it joins.
+
 ## POP-UPS 3 PAUSED (the chair's message of about 02:10 UTC on 2026-12-21; written 02:13 UTC)
 
 THE OWNER'S NEW ORDER puts the wording pass first and the chair paused this seat to make room. Nothing of the lane is wrong.
