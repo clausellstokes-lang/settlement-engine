@@ -13,15 +13,15 @@
  * the same; the band's word, in the band's own ink, is the pip now.
  */
 
-import { FS, sans } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { sans } from '../theme.js';
+
+/** LOOK 1, the one pass, P1: the band's word at a sentence's floor of 14, at a desk and on a phone (was FS.xs, 12). */
+const BAND_WORD_SIZE = 14;
 
 /**
  * @param {{ pip: ReturnType<typeof import('./livingWorldSignals.js').healthPip> }} props
  */
 export default function HealthPip({ pip }) {
-  const mobile = useIsMobile();
   if (!pip) return null;
   // The band's word is plain text: its "?" and the glossary note it opened left the site (the owner's order of 2026-12-21,
   // "Remove the ? And their associated text"). No title, no hover note stands in their place.
@@ -31,7 +31,7 @@ export default function HealthPip({ pip }) {
       data-band={pip.band}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 4,
-        fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, fontFamily: sans, color: pip.color,
+        fontSize: BAND_WORD_SIZE, fontWeight: 700, fontFamily: sans, color: pip.color,
       }}
     >
       {pip.band}
