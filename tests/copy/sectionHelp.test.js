@@ -31,10 +31,11 @@ function walk(dir, out = []) {
 describe('the ? pills say one plain thing each', () => {
   const entries = Object.entries(SECTION_HELP);
 
-  it('holds the nine the owner saw listed, no more and no fewer', () => {
-    expect(entries.map(([k]) => k).sort()).toEqual([
-      'foundations', 'institutions', 'npcs', 'relationships', 'rulers', 'services', 'supplyChains', 'systemsHealth', 'tensions',
-    ]);
+  // RE-AIMED (2026-12-21, POP-UPS 5, the chair's ruling (B) of 05:37 UTC). OLD: the nine the owner saw listed. NEW: the one
+  // entry left. Cause: the words lane (WORDS 2, group B; the owner's sheet of 2026-12-21) cut the other eight from
+  // copy/sectionHelp.js; the one left is the sentence the printed dossier reads (the last case of this file).
+  it('holds the one entry left, the sentence the printed dossier reads, no more and no fewer', () => {
+    expect(entries.map(([k]) => k).sort()).toEqual(['systemsHealth']);
   });
 
   for (const [key, text] of entries) {
@@ -58,7 +59,10 @@ describe('the ? pills say one plain thing each', () => {
     'src/components/organic/proving/EconomicsLedger.jsx': 'src/components/new/tabs/EconomicsTab.jsx',
   };
 
-  it('every entry is worn by exactly one header in src, and no header wears an unknown key', () => {
+  // RE-AIMED (2026-12-21, POP-UPS 5, the chair's ruling (B) of 05:37 UTC). OLD: every entry worn by exactly one header in src.
+  // NEW: no header in src wears an entry. Cause: the owner's order of 2026-12-21, "Remove the ? And their associated text":
+  // the section heads draw no "?", so no file reads `SECTION_HELP.<key>`. The scan and its unknown-key arm are kept.
+  it('no header in src wears an entry, and no header wears an unknown key', () => {
     const wearers = new Map(entries.map(([k]) => [k, new Map()])); // key -> file -> count
     const unknown = [];
     for (const file of walk(join(ROOT, 'src'))) {
@@ -71,11 +75,15 @@ describe('the ? pills say one plain thing each', () => {
       }
     }
     expect(unknown).toEqual([]);
-    // Each key: one face (a twin read as its live tab), and every file of that face wears it exactly once.
-    const wrong = [...wearers.entries()]
-      .map(([k, byFile]) => [k, [...byFile.entries()]])
-      .filter(([, files]) => new Set(files.map(([f]) => PROVING_TWIN_OF[f] ?? f)).size !== 1 || files.some(([, n]) => n !== 1));
-    expect(wrong).toEqual([]);
+    // anchored: the walk reads the tree (the copy file itself is among the files read) and the entries are the live ones
+    expect(walk(join(ROOT, 'src')).map((f) => relative(ROOT, f).split(sep).join('/'))).toContain('src/copy/sectionHelp.js');
+    expect(wearers.size, 'anchored: the entries are read').toBe(entries.length);
+    expect(wearers.size).toBeGreaterThan(0);
+    // No key is worn by any file, a proving twin included.
+    const worn = [...wearers.entries()]
+      .map(([k, byFile]) => [k, [...byFile.entries()].map(([f, n]) => [PROVING_TWIN_OF[f] ?? f, n])])
+      .filter(([, files]) => files.length > 0);
+    expect(worn, 'a header in src wears a "?" entry').toEqual([]);
   });
 
   // NO PILL HOLDS MORE THAN TWO SENTENCES (PLAIN LAST 1, unit 4, 2026-12-14; the owner's word of 2026-11-02 as N-90 (b)

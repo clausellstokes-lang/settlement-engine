@@ -85,8 +85,14 @@ describe('G5 first-survey framing — OverviewTab', () => {
   test('the Systems Health header\'s ? pill is the page\'s one "First survey" label, with the live Food Security carve-out (T1-5; X-42)', () => {
     // X-38/X-42 (the owner, 2026-11-02): the caption left the section body for the header's ? pill,
     // whose second sentence is the shared vintage constant the document's chapter prints too.
+    // RE-AIMED (2026-12-21, POP-UPS 5, the chair's ruling (B) of 05:37 UTC), THE SCREEN'S HALF ALONE. OLD: the head of the
+    // section fold carries its "?" as `pill={SECTION_HELP.systemsHealth}`. NEW: the Systems Health head stands and wears no
+    // "?", and the tab reads the pill's words no more. Cause: the owner's order "Remove the ? And their associated text".
+    // The copy's half below (the sentence the printed dossier reads) is unchanged, letter for letter.
     const src = read(OVERVIEW_TAB);
-    expect(src).toMatch(/pill=\{SECTION_HELP\.systemsHealth\}/); // re-aimed (LOOK SUMMARY 1): the head of the kit's section fold carries its "?" as `pill`
+    expect(src).toMatch(/<SectionFold head="Systems Health" id="overview-health">/);
+    expect(src).not.toMatch(/pill=/); // anchored: the head is asserted present on this same source one line above
+    expect(src).not.toMatch(/SECTION_HELP/); // anchored: same source as the toMatch above
     expect(src).not.toMatch(/>Judged at the first survey/); // anchored: the help prop is asserted on this same source one line above
     const copy = read('src/copy/sectionHelp.js');
     expect(copy).toMatch(/Judged at the first survey · Food Security is re-judged as your campaign goes on\./); // RE-AIMED (WORDS 2, group B)

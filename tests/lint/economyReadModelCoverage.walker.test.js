@@ -32,6 +32,11 @@
  *                     and the print voice is owner-parked; standing deferral.
  *   FROZEN_DEFERRED — reaches an economy read-model but owns no user-facing
  *                     freshness claim. Each entry carries its written reason.
+ *   A FIFTH, ADDED 2026-12-21 (the chair's ruling (B) of 05:37 UTC, on the owner's
+ *   order of 04:56 UTC that day, "Remove the ? And their associated text"):
+ *   SURVEY_NAMED_IN_PRINT_ALONE — the judged words stand on screen with no survey
+ *                     label; the survey is named in the surface's printed twin
+ *                     alone. The Overview tab is its one member.
  *
  * SINGLE HOME. The two sentences are minted once (economyFreshness.js) and
  * rendered once (EconomyFreshnessNote.jsx). Both are pinned here, so the
@@ -136,7 +141,9 @@ const COVERED = [
 /** Carries the standing first-survey framing instead. */
 const FRAMED = [
   'src/components/new/tabs/DefenseTab.jsx',
-  'src/components/new/tabs/OverviewTab.jsx',
+  // OverviewTab.jsx LEFT this list on 2026-12-21 (POP-UPS 5; the chair's ruling (B) of 05:37 UTC): its framing sentence stood
+  // behind its Systems Health head's "?", which the owner's order of 04:56 UTC that day removed with its words
+  // ("Remove the ? And their associated text"). It is classified SURVEY_NAMED_IN_PRINT_ALONE below; no other surface moved.
   // ViabilityTab.jsx LEFT this list in the UX consolidation (2026-10-30, RULINGS-T2 T2-15): its
   // one economy read (the magic chain notes under the frozen magicDependency record) moved to
   // MagicTab.jsx with the block; MagicTab is classified FROZEN_DEFERRED below.
@@ -330,10 +337,22 @@ function freshnessConsumers() {
   return consumersOf(srcSources());
 }
 
+/**
+ * THE JUDGED WORDS ON SCREEN, THE SURVEY NAMED IN PRINT ALONE (added 2026-12-21, POP-UPS 5; the chair's ruling (B) of 05:37 UTC).
+ * The owner's order of 04:56 UTC on 2026-12-21, "Remove the ? And their associated text", took the "?" off the Overview's
+ * Systems Health head and its first-survey sentence with it. The screen prints the judged words with no survey label; the
+ * printed chapter named beside each surface still prints the sentence (copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE).
+ * A surface joins this class only by an order of the owner's that removes its label. Surface -> its printed twin.
+ */
+const SURVEY_NAMED_IN_PRINT_ALONE = {
+  'src/components/new/tabs/OverviewTab.jsx': 'src/pdf/sections/Overview.jsx',
+};
+
 const census = censusEconomyReaders();
 const classified = [
   ...COVERED,
   ...FRAMED,
+  ...Object.keys(SURVEY_NAMED_IN_PRINT_ALONE),
   ...PRINT_DEFERRED,
   ...Object.keys(FROZEN_DEFERRED),
 ];
@@ -362,6 +381,7 @@ describe('economy read-model census — fail closed on an unclassified reader', 
       + '  FRAMED          — the tab already carries the first-survey framing sentence\n'
       + '  PRINT_DEFERRED  — it is a src/pdf chapter (standing print deferral)\n'
       + '  FROZEN_DEFERRED — it owns no freshness claim; write the reason\n'
+      + '  (SURVEY_NAMED_IN_PRINT_ALONE is not for a new reader: only an order of the owner\'s puts a surface there)\n'
       + `Unclassified:\n${unclassified.join('\n')}\n`,
     ).toEqual([]);
 
@@ -373,7 +393,7 @@ describe('economy read-model census — fail closed on an unclassified reader', 
     ).toEqual([]);
   });
 
-  test('the four buckets are disjoint (one file, one classification)', () => {
+  test('the buckets are disjoint (one file, one classification)', () => {
     const seen = new Set();
     const doubled = classified.filter((rel) => (seen.has(rel) ? true : (seen.add(rel), false)));
     expect(doubled, `file(s) claimed by two buckets:\n${doubled.join('\n')}`).toEqual([]);
@@ -402,11 +422,23 @@ describe('each bucket means what it says', () => {
     }
   });
 
+  // NEW (2026-12-21, POP-UPS 5; the chair's ruling (B) of 05:37 UTC): the fifth class means what it says.
+  test('SURVEY_NAMED_IN_PRINT_ALONE: the screen carries no survey label and no event note; its printed twin prints the survey sentence', () => {
+    expect(Object.keys(SURVEY_NAMED_IN_PRINT_ALONE), 'the Overview tab alone').toEqual(['src/components/new/tabs/OverviewTab.jsx']);
+    for (const [rel, twin] of Object.entries(SURVEY_NAMED_IN_PRINT_ALONE)) {
+      const src = read(rel).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+      expect(src.length, `${rel}: anchored, the surface is read`).toBeGreaterThan(1000);
+      expect(/at the first survey|SECTION_HELP|SYSTEMS_HEALTH_VINTAGE|FIRST_SURVEY_SENTENCE/.test(src), `${rel} carries a survey label: it belongs in FRAMED`).toBe(false);
+      expect(src.includes('EconomyFreshnessNote'), `${rel} renders the event note: it belongs in COVERED`).toBe(false);
+      expect(PRINT_DEFERRED, `${twin} is a printed chapter of the census`).toContain(twin);
+      expect(read(twin), `${twin} prints the survey sentence`).toMatch(/\{SYSTEMS_HEALTH_VINTAGE\}/);
+    }
+  });
+
   test('FRAMED tabs really carry the first-survey framing', () => {
     for (const rel of FRAMED) {
-      // X-42 (the owner, 2026-11-02): the Overview's framing sentence left the section body for
-      // its header's ? pill, whose second sentence is copy/sectionHelp.js :: SYSTEMS_HEALTH_VINTAGE
-      // ("As judged at the first survey …"); the tab wears it as `help={SECTION_HELP.systemsHealth}`.
+      // RE-AIMED (2026-12-21, POP-UPS 5; the chair's ruling (B) of 05:37 UTC): the Overview left FRAMED for
+      // SURVEY_NAMED_IN_PRINT_ALONE (its "?" and the sentence behind it are gone by the owner's order); the assertion itself is unchanged.
       const src = read(rel);
       expect(
         src.includes('at the first survey') || src.includes('SECTION_HELP.systemsHealth'),

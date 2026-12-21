@@ -69,7 +69,12 @@ describe('G5 first-survey framing — PDF Overview twin', () => {
     const copy = read('src/copy/sectionHelp.js');
     expect(copy).toContain(SYSTEMS_HEALTH_CAPTION);
     expect(read(OVERVIEW_PDF)).toMatch(/\{SYSTEMS_HEALTH_VINTAGE\}/);
-    expect(read(OVERVIEW_TAB)).toMatch(/pill=\{SECTION_HELP\.systemsHealth\}/); // re-aimed (LOOK SUMMARY 1): the kit's section fold carries its "?" as `pill`
+    // RE-AIMED (2026-12-21, POP-UPS 5, the chair's ruling (B) of 05:37 UTC), THE SCREEN'S HALF ALONE. OLD: the screen's tab
+    // wears the sentence as `pill={SECTION_HELP.systemsHealth}`. NEW: the Systems Health head stands and wears no "?"; the
+    // constant has one reader, the printed chapter. Cause: the owner's order "Remove the ? And their associated text".
+    // The print's half (the lines above and below) is unchanged, letter for letter.
+    expect(read(OVERVIEW_TAB)).toMatch(/<SectionFold head="Systems Health" id="overview-health">/);
+    expect(read(OVERVIEW_TAB)).not.toMatch(/pill=|SECTION_HELP/); // anchored: the head is asserted present on this same source one line above
     expect(copy).toMatch(/systemsHealth: SYSTEMS_HEALTH_VINTAGE,/); // RE-AIMED (WORDS 2, group B): the pill is the vintage sentence alone
   });
 
