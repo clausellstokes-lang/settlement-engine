@@ -239,10 +239,6 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   const magicExists = config.magicExists !== false;
   const magPri = magicOn ? pri.magic : 0;
   const relPri = pri.religion;
-  // Each crisis in force by its table row's `crime` (COHERENCE-UPKEEP-6, the chair's ruling 3: every effect of a crisis
-  // on a defence score is a row of the one crisis table; wartime has none), laid on the reading of the brakes below.
-  /** @type {Array<[string, { crime: number }]>} */
-  const crimeRows = /** @type {any} */ (Object.entries(W.crises).filter(([k, row]) => stressSet.has(k) && Object.hasOwn(row, 'crime')));
   const names = defenseTraditionNamesOf(housedOf(institutions));
   const G = W.traditionGates;
   const t = {
@@ -414,7 +410,8 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   // AGAINST: crime works against order. CRIME 4, step (iv) c: A SHARE CUT, laid in its place here and reckoned after every
   // rule below (it touches order alone, and no rule reads it): what remains of crime (the reading of the brakes, from the
   // criminal houses' own part by R5's switch; `crimeReadingAt`, read from the record wherever this profile is derived
-  // again), times each crisis's row of the one crisis table (100 at most), cuts order before crime by a share.
+  // again) cuts order before crime by a share. No crisis row is laid on it (CRIME 5, step (v), the chair's ruling (B): a
+  // crisis reaches crime by the opening's lift alone; the crisis table's `crime` column is kept as data only).
   /** @type {any} */
   const crimePart = instead ? null : { group: 'AGAINST', id: 'crime', raw: {}, dims: {} };
   if (crimePart) parts.push(crimePart);
@@ -542,18 +539,12 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   if (crimePart) {
     orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q === crimePart ? 0 : (q.dims.int || 0)), 0)));
     const reading = crimeReadingAt(settlement, orderBefore, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
-    const crisisCrime = Math.min(100, crimeRows.reduce((a, [, row]) => a * row.crime, reading.crime));
-    const cutOf = (/** @type {number} */ crime) => orderBefore - orderAfterCrimeOf(orderBefore, crime, CRIMINAL_POWER_TUNING);
-    const cut = cutOf(crisisCrime);
+    const cut = orderBefore - orderAfterCrimeOf(orderBefore, reading.crime, CRIMINAL_POWER_TUNING);
     if (cut > 0) {
       crimePart.raw = { int: -cut };
       crimePart.dims = { int: -cut };
       crimePart.points = sumOf(crimePart.dims) / n;
       crimePart.listed = crimePart.points;
-      // The record shows each crisis's share of what it added to the cut (its row's `crime` away from one).
-      const added = cut - cutOf(reading.crime);
-      const weight = crimeRows.reduce((a, [, row]) => a + Math.abs(row.crime - 1), 0);
-      if (added && weight) crimePart.crisis = Object.fromEntries(crimeRows.map(([k, row]) => [k, added * Math.abs(row.crime - 1) / weight]));
     } else for (let k = parts.length - 1; k >= 0; k -= 1) if (parts[k] === crimePart) parts.splice(k, 1);
   }
   /** @type {Record<string, number>} */
