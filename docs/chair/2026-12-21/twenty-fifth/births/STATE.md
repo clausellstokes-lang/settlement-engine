@@ -145,6 +145,15 @@ message, in order; then one line to the chair.
   pins "Military Military City Council", the Backs line's text, since the council's own name holds "Military"),
   powersReadTheRosterP31 (3 S, 3 N), standingReadsTheRivalItRead (3 N, the KEEP's sentence), tailExportsPdfBatch1 (2),
   tailCrisisBatch4 (6), bar2PeoplePowers hamlet-128, tailCrisisBatch3, powerVerbAgreement (2), townBacksProjection (3).
+- d2 kind S, `db714b7c`: powerVerbAgreement ("; the Religion controls" to "; Religion controls"), tailDisplayCivic3V1
+  village-50 ("the Military and the Religion" to "the Military and Religion"), relationLinesSayTheRecord and
+  powersReadTheRosterP31 ("the Religion tells people" to "Religion tells people"), tailExportsPdfBatch1 12107 ("lies with
+  Military." to "lies with the Military."), tailCrisisBatch4 (its helper prints through the PDF's door; "Merchants gains"
+  to "The Merchants gain", "Nobility is" to "The Nobility is", "belongs to the Religion" to "belongs to Religion", "The
+  Religion is suppressed" to "Religion is suppressed", "Military gains" to "The Military gains"), faithContenderWeight
+  (the line door's own form), powerCardKeyStable (the rename round trip through `powerNameWithArticle`),
+  headlinesStanding.walker (card lookup through the headline's door; the seat match takes the plural verb too,
+  `governs?|holds? the seat`, so plural names are checked, not skipped).
 - Re-aim reading done by three helper agents of this seat, each on its own files, each file run again alone; every
   diff read by the seat before commit.
 
@@ -177,6 +186,6 @@ message, in order; then one line to the chair.
 
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
-2. Units (a) to (f) are built. Now the rulings above, in this order: R; d2; then run the held reds again on that tip;
-   then D, O labels, O scans. Each a commit of its own, STATE current, push.
+2. Units (a) to (f), R and d2 are built. Next: run the held reds again on the tip; then D (generationForkCensus A6 its
+   own commit, the registry too), O labels, O scans. Each a commit of its own, STATE current, push.
 3. Then one line to the chair that the rulings are done, with the tip.
