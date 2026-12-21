@@ -5,9 +5,8 @@ Seat: MAKERS 1, of the twenty-fifth chair. Order: a person's settlements by thei
 cut (checked 18:22 UTC). `npm ci` done.
 
 ## RESUME PLAN
-0. Done: (b) 236ea1b1ad + 5448359b06, (a) 93c9112a3f, (c) c660eba984 (all STAND, READER 3); (d1) the maker's line.
-   Next: (d2) comment and reply heads ("Reply to {name}" per Q2's ruling), (d3) About credits, (d4) the players' link
-   page; then (f) the pictures. MakerLink.jsx is the one link; tests/ui/galleryMakerLinks.test.jsx grows per surface.
+0. Done: (b), (a), (c) (STAND, READER 3); (d1) to (d4). STOPPED: "Reply to {name}" (STOP-1). Next: (f) the pictures
+   (390 and 1440 px, old beside new, from this lane's copy, a scratch Playwright config at /opt/pw-browsers/chromium).
 1. Read the seat page (record lane, `seats/SEAT-MAKERS-1.txt`), the common page, this STATE; then the chair's second
    message, held by label only: PRIVATE-1 (an older read's field: not ours, not changed, not drawn anywhere new, never
    named on the remote; our read serves the name only as the answer to (b)(i) and the rows with 224's fields alone),
@@ -37,6 +36,12 @@ cut (checked 18:22 UTC). `npm ci` done.
 - 225: 53 lanes; 224: 17 lanes; 222, 221, 219 one each; 218 seven; the rest lower.
 - No lane holds 231 or more: 231 is ours.
 
+## STOPS
+- STOP-1 (sent to the chair): "Reply to {name}" as text and link splits the head's text, and the existing case
+  `tests/ui/galleryCommentThreads.test.jsx` ("a pinned comment is headed ...", `getByText('Reply to BenOfTheHill')`) goes
+  red. Proposed smallest answer: the chair names that one line's re-aim (to read the head's whole text), then the link
+  goes in as built and reverted at 2763951a55's parent.
+
 ## BUILT
 - (b) migration 231 `list_gallery_by_maker_name` + `tests/security/galleryByMakerName.pglite.test.js`: red on base 19/19,
   green 19/19 (a plant per road: consent, listed, ban, taken down, banned, disabled, deleted, the name's rule, capitals,
@@ -46,6 +51,9 @@ cut (checked 18:22 UTC). `npm ci` done.
   red 3/4 on base, green 4/4; routes 49/49.
 - (c) c660eba984: `GalleryMakerPage.jsx` (lazy, its own chunk), `src/lib/galleryByMaker.js`, GalleryPage and AppViews
   wired; `tests/design/galleryMakerPage.test.jsx` red (no page), green 8/8. HELD (the page's words).
+- (d1) 7fbfece470: `MakerLink.jsx`, the maker's line (GalleryDetail hands DossierBar a wrapper; the bar imports nothing
+  new). (d2) 2763951a55: comment heads. (d3) 325aa4907d: the About credits. (d4) 9738e6612f: the players' link page.
+  Each red first on the tip, green; the neighbours' reds are the base's (listed below).
 - (c) THE BUDGET (tests/build/vendorPdfLazy.test.js, VERIFY_DIST=1 after a fresh build; red on base 10/59 both times):
   before (at (a)) closure 4,913,129 B, gzip 1,442,595 B, Brotli 1,173,205 B; after (c) 4,913,161 B, 1,442,630 B,
   1,173,112 B. +32 B raw: the one prop `routeMaker` in the app's eager view switch; the page is its own chunk.
@@ -59,6 +67,8 @@ cut (checked 18:22 UTC). `npm ci` done.
 - tests/components/phoneChromeFloor.census.test.js (3: /feedback has no row; five floored figures moved)
 - tests/lint/sourceCitationIntegrity.walker.test.js (3: past-end citations)
 - tests/ui/dossierBarLive.test.jsx (2: the owner's face; the bar's users) and tests/ui/dossierFrameSwitch.test.jsx (2)
+- tests/components/launchLock.upsells.test.jsx (1), tests/lib/terrainReaderRouting.test.jsx (2),
+  tests/ui/galleryCommentsTombstone.test.jsx (1), tests/ui/partyLinkView.test.jsx (1)
 - tests/build/vendorPdfLazy.test.js with VERIFY_DIST=1 (10: the first-paint closure far over its budget)
 
 ## RED BY THE RESERVED NUMBER (231 with 226 to 230 on other lanes; not re-aimed)
@@ -76,10 +86,11 @@ cut (checked 18:22 UTC). `npm ci` done.
 - The players' link page: the maker's name from its share; takes the link like every other place.
 - The campaigns gallery's "by" line: behind a closed door; CLOSED, left as it is.
 - The maker's line on a listed settlement's page (DossierBar, from GalleryDetail): name and picture together. LINKED (d1).
-- A comment's head and a reply's head (GalleryComments, the author's public name). TO LINK; never "A DM", a hidden or
+- A comment's head and a reply's head (GalleryComments, the author's public name). LINKED (d2); never "A DM", a hidden or
   removed comment, an @name in a comment's words.
-- A reply's head, "Reply to {name}" (the replied-to person's public name). Proposed: the name linked (Q2).
-- The About page's credits (FoundersRoll, `founders_roll`, the public name). TO LINK.
+- A posted reply's head, "Reply to {name}": ruled linked (Q2); STOPPED (STOP-1), drawn as it was.
+- The About page's credits (FoundersRoll, `founders_roll`, the public name). LINKED (d3).
+- The players' link page, "Shared with the players by {name}". LINKED (d4); not in the maker's own preview.
 - The Founders' Hall plates and drawer: the seat's own approved display name, not the public name. Proposed: NOT
   linked (Q2).
 - Account, Replies and mentions: the replier's name inside a line that is already one link. Proposed: NOT linked (Q2).
@@ -90,6 +101,9 @@ cut (checked 18:22 UTC). `npm ci` done.
 - The First Hundred's roll (another lane): its names and pictures take the same link at the join.
 
 ## FOR STRIKING
+- (d4) the players' link page's link takes the line's own ink by `color: inherit` on the one link (old: plain words; new:
+  the words as a link in their own ink, underlined as a browser draws a link): the page has no link rule above it.
+- (d4) the maker's own preview of the players' page draws the name unlinked (a press there would leave the preview).
 - (c) the page names its head through the existing page-not-found seam of lib/seo.js (robots noindex, no canonical), so
   no byte is added to the eager head writer (old: a collection's head with a canonical; new: noindex, no canonical).
 - (c) "Show more" is the action line FromTheMaker uses (old: a collection's "Load more" button; new: "Show more", the
