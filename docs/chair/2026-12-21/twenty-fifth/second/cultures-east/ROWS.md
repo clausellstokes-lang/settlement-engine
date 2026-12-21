@@ -21,7 +21,7 @@ sent to the second chair by message for ruling.
 |---|---|---|---|---|---|---|---|
 | the highland kingdom's people | 13 dated, 6 NOT DATED | 12 dated (11 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 2, 1 | 2 | 3 | none |
 | the Nile kingdoms' people | 0 | 4 dated | none owed: the father's name | 0, 0 | 0 | 0 | none |
-| the coast's towns | 3 NOT DATED (2 shared with the women) | 4 NOT DATED | none owed: the father's name | 0, 2 | 0 | 0 | none |
+| the coast's towns | 4 NOT DATED (2 shared with the women) | 5 NOT DATED | none owed: the father's name | 2, 5 | 4 (3 BORROWED) | 0 | Swahili forms of Arabic names (held) |
 
 AGAINST THE BAR (70 a sex) AND THE FLOOR (53 men, 30 women) OF THE 2026-12-14 SITTINGS: every list is short. Against the
 research's counted figures (highland 58 men and 31 women; Nile 9 and 14), the fall is the rulings': rows held FROM
@@ -238,47 +238,92 @@ The titles "Eparch" and "Domestikos" are Greek, not Old Nubian, and leave with t
 
 # 3. THE COAST'S TOWNS
 
-No names list, as 2026-12-14 found and ruled: the rulers' names of the age are the Arabic names of the Islamic world, the
-Arabic-inspired culture's stock. By A PEOPLE STAYS WITH ITS PEOPLE, the coast's words go with no other people of this
-culture. The second pass found NOT DATED Swahili names and two second halves (below).
+REDONE BY CULTURES EAST 4 (from 05:05 UTC on 2026-12-21) WITH THE SOURCES OPENED. Pages were fetched and read whole: the
+full texts of Krapf, A Dictionary of the Suahili Language (1882); Steere, A Handbook of the Swahili Language (1884 and
+1894) and Swahili Tales (1870); Buettner, Woerterbuch der Suahelisprache (1890); Madan, Swahili-English Dictionary
+(1903); Velten, Sitten und Gebraeuche der Suaheli (1903, the German of Mtoro bin Mwinyi Bakari's Desturi za Wasuaheli,
+with its Swahili text); Niese, Das Personen- und Familienrecht der Suaheli (1902); Seidel, Suahili
+Konversations-Grammatik (1900); Velten, Prosa und Poesie der Suaheli (1907); Stigand, A Grammar of Dialectic Changes
+(1915) and The Land of Zinj (1913, with the Pate chronicle); and the encyclopaedia's pages on the old towns. Madan's
+dictionary is a revision of Steere's: where the two agree, one more work is needed, and Krapf or Buettner is that work.
 
-## THE SEARCH PASS (about 4 searches, made first)
+WHAT THE OPENED SOURCES SHOW (the finding that governs this people): every person named in these works, about 70 men
+and some women, bears an Arabic name or a Swahili form of one (Ali, Salim, Abdallah, Shomari, Mbaraka, Hamisi, Fatuma),
+and the rulers of the Pate chronicle the same under the coast's titles. Krapf (under "jina") gives the people's own
+custom: a birth name, a circumcision name and a marriage name; the child named by the day of its birth. A name in
+Swahili itself is rare in every work. The Swahili forms of Arabic names are HELD (a doubt sent to the second chair: is a
+Swahili form, such as Shomari for Omari, the people's own?).
 
-- ORDINARY GIVEN NAMES: the birth-order names "Mosi", "Pili", "Tatu" were shown on popular name lists only, as names of
-  today, and a Kyoto study doubts that circumstance of birth sets names in the region: NOT ADMITTED. The Swahili naming
-  studies found (Buberwa; a Zanzibar study) gave day-of-the-week names, which are Arabic words. The Pate chronicle's
-  rulers ("Fumo Bakari", "Mwana Hadiji Umari") bear Arabic names under the coast's titles.
-- PLACE HALVES: the study of the Swahili toponymy of past towns (Baumanova and Tramutoli, 2022) was shown, its glosses
-  not; it says the age of most town names cannot be traced. "Mvita" with two folk meanings: no half admitted.
-- HOUSE COUNTERPARTS: none shown.
-- THE PASS RAN DRY at 0 men, 0 women (dated).
+THE RULE (Niese, section 12, and Krapf, unchanged in substance): one given name, then "son of" or "daughter of" and the
+father's name (in Swahili "bin", "binti", or "wa"; the joining words print in English).
 
-## NOT DATED, BY THE SECOND CHAIR'S RULING 3 (the second pass, about 6 searches)
+## Men's given names (4, all NOT DATED; 2 shared with the women)
 
-Swahili names by order or day of birth. Day names whose word is wholly Arabic (Juma, Khamisi) leave as another people's
-tongue; a name built in Swahili on a borrowed day word stands, named among the doubts.
-
-| name | list | language | first source | second source | what it is (not printed) |
+| name | language | as the source writes it | first source | second source | what it is (not printed) |
 |---|---|---|---|---|---|
-| Pili | men and women | Swahili | the open dictionary's entry: a unisex given name for a second-born child, from 'pili', "two" | name lists: "second born" | NOT DATED |
-| Tatu | men and women | Swahili | the open dictionary's lists of Swahili male and female given names | name lists: "third born" | NOT DATED |
-| Jumaane | men | Swahili | a scholar's study of Meru names: "the Swahili of East Africa had names like ... Jumaane born on Tuesday" | a study of Hehe personal names from registers: day names "Jumanne 'Tuesday'" | NOT DATED; 'juma' a borrowed word, 'nne' Swahili "four" |
-| Mwajuma | women | Swahili | the open dictionary's entry: a female given name, "born on Friday", maybe from Mwanajuma | the study of Meru names: "Mwajuma born on Friday" | NOT DATED; 'mwana', child |
-| Mosi | women | Swahili | the open dictionary's list of Swahili female given names | name lists: "first child" | NOT DATED; not the Swahili numeral 'moja' (a doubt) |
+| Mtoro | Swahili | mtoro; Mtoro | Velten, Sitten und Gebraeuche (1903), the birth chapter: after seven days a cord is tied on the child "and they give the child the name mtoro (runaway)", against fever and death | Niese (1902) and Velten's preface: a bearer, Mtoro bin Mwinyi Bakari of Bagamoyo; the dictionaries (Steere, Madan): 'mtoro', a runaway | NOT DATED (custom of the 1890s); a protective name |
+| Pili | Swahili | Pili | the open dictionary (as before) | name lists (as before); Krapf shows the Sunday girl's name Muapili on the same word | NOT DATED; 'two' |
+| Tatu | Swahili | Tatu | the open dictionary (as before) | name lists (as before); Krapf shows the Tuesday girl's name Muatatu on the same word | NOT DATED; 'three' |
+| Jumaane | Swahili | Jumaane | the study of Meru names (as before) | the study of Hehe names (as before) | NOT DATED; a doubt stands (a borrowed day word) |
 
-## PLACE HALVES (the second pass)
+## Women's given names (5, all NOT DATED)
 
-| half | position | language | first source | second source | what it is (not printed) |
+| name | language | as the source writes it | first source | second source | what it is (not printed) |
 |---|---|---|---|---|---|
-| mnara | second | Swahili | the open dictionary: 'mnara', tower (borrowed from Arabic long since) | the encyclopaedia's and the heritage list's Songo Mnara, a town of the 14th century | tower |
-| kisiwani | second | Swahili | the open dictionary: 'kisiwa', island ('-ni', at) | the heritage list's Kilwa Kisiwani, the medieval town | on the island |
+| Ninga | Swahili | Ninga | Steere, Swahili Tales (1870): a woman teller, "this story was made by Ninga"; Steere's Handbook: "a kind of green bird ... a woman's name" | Madan (1903): "Ninga, a kind of green dove. Used also as a woman's name" | NOT DATED (a bearer of the 1860s); 'green dove' |
+| Mosi | Swahili | Mosse; Mosi | Krapf (1882), under "jina": "A female child born on Saturday is called Mosse" | the open dictionary and name lists (as before) | NOT DATED; 'one', the first day of the Swahili week |
+| Pili | Swahili | Pili | as for the men | as for the men | NOT DATED |
+| Tatu | Swahili | Tatu | as for the men | as for the men | NOT DATED |
+| Mwajuma | Swahili | Mwajuma | the open dictionary (as before) | the study of Meru names (as before) | NOT DATED; a doubt stands (a borrowed day word) |
 
-No first half was shown (Ras, the old towns' first words: none). No house counterpart was shown.
+## Family or lineage names
 
-## LEFT OUT, THE COAST
+None owed: the father's given name, by the people's rule.
+
+## Place names (halves)
+
+| half | position | language | first source (dictionary) | second source (a town of the age so named) | what it is (not printed) |
+|---|---|---|---|---|---|
+| Mji | first | Swahili | Steere: "Mji, a town, a city, a village"; Madan; Buettner | the encyclopaedia's Stone Town of Zanzibar: "Mji Mkongwe (Swahili for 'old town')"; the heritage names of the ruins "Mji wa Kale wa Unguja Ukuu" | town |
+| Jumba | first | Swahili | Steere: "Jumba, a large house"; Madan: "a large house, mansion, palace" | the encyclopaedia's Jumba la Mtwana, a town of the 14th century north of Mombasa | great house |
+| mnara | second | Swahili | as before (a word borrowed long since) | as before (Songo Mnara) | tower |
+| kisiwani | second | Swahili | as before | as before (Kilwa Kisiwani) | on the island |
+| kisimani | second | Swahili | Steere: "Kisima, a well"; Madan: "well, water hole" ('-ni', at) | the encyclopaedia's Kisimani Mafia: its oldest mosques of the 10th and 11th centuries | at the well |
+| mkuu | second | Swahili | Steere: "Mkuu, a great man, a chief"; Madan: '-kuu', great | the encyclopaedia's Mtambwe Mkuu, a town of Pemba from the 11th to the 15th century | great |
+| mkongwe | second | Swahili | Steere: "-kongwe, over-old, worn out with age" | the encyclopaedia's Stone Town: "Mji Mkongwe (Swahili for 'old town')" | old |
+
+Two first halves and five second make ten names ("Mjimkuu", "Jumbakisimani"); the halves are joined by the game's rule.
+
+## House counterparts
+
+| house (stored name) | prints | language | first source | second source | what it is (not printed) |
+|---|---|---|---|---|---|
+| Town granary | Utaa | Swahili | Krapf: "utaa, an elevated hut constructed to keep corn"; Steere: "a raised stage to put corn" | Buettner (1890): "utaa, a scaffold, a hut on poles, to keep grain, a storehouse" | the raised grain store |
+| Market square | Soko | Swahili (BORROWED) | Krapf: "Soko, a market or a bazaar" (with the Arabic root) | Buettner: "soko, plural masoko, market, bazaar" | market; the Swahili form with its own plural |
+| Courthouse | Baraza | Swahili (BORROWED) | Krapf: "Baraza, a stone seat", the place of meeting (with the Arabic root) | Madan: "place of public audience or reception" | the audience seat and council |
+| Docks/port facilities | Bandari | Swahili (BORROWED) | Krapf: "Bandari, landing-place, harbour" | Buettner: "bandari, landing place, harbour" | harbour (Persian at root); replaces "Dhow harbour" |
+
+THE WORD FOR A QUARTER, "mtaa" (Krapf: "mta, the inhabitants of the quarter of that town"; Steere: "a district, a
+quarter of a town"; Buettner: "mtaa, plural mi-, Stadtviertel"), stands on three sources; no stored house is the bare
+quarter, so it prints nowhere today (FOR THE OWNER). THE MOSQUE: "msikiti" (Madan) is a living faith's own term and
+leaves; temples print the plain word, as ruled. BORROWED words are counted apart so the owner may strike them whole.
+
+## LEFT OUT, THE COAST (the sources opened)
 
 | row | list | ruling failed | one line |
 |---|---|---|---|
-| Fumo, Mwana | titles | people | the coast's, no people of this culture's names; one source each (R1) |
-| Ras, pwani | place halves | 5 and 6 | KNOWN only on 2026-12-14; pwani shown once (the open dictionary), Ras not at all |
-| Dhow harbour | house | people | as in part 1 |
+| Muapili, Muatatu, Muegniamme, Matano (Muegni Matano) | women, women, women, men | 5 | Krapf's day names for children; no second work shows them |
+| Fundi | men | 5, and a title | Krapf's example of a circumcision name; elsewhere 'craftsman' or an address ("Fundi Suleimani, a craftsman") |
+| Time | women | 5 | Steere alone ("Time, a woman's name"; a woman of a dance song in his Tales): one author |
+| Kisuse, Ngome | men | 5 | Krapf alone (his servant "Kisuse wa Ngome"); 'ngome' is a fort |
+| Sukari (Mwana Sukari binti Kae) | women | 5 | the Pate chronicle in Stigand alone |
+| Kayi | parent | 5 | "Hamisi wa Kayi", Steere's and Krapf's helper: the bearer's sex and the word not shown |
+| Shomari, Mbaraka, Hamisi, Abedi, Fatuma and the rest | both | another tongue (HELD) | Swahili forms of Arabic names, each borne in two or more works: held for the second chair's ruling |
+| Ali, Salim, Abdallah, Hassan, Omar, Ahmed and the rest | men | another tongue | Arabic names |
+| Bwana Mkuu, Fumoluti, Fumobakari | men | 4 | rulers of the Pate chronicle |
+| Ghala, Bohari | houses | another tongue | storeroom (Arabic) and warehouse; a Swahili word ("utaa") serves |
+| Msikiti | house | a faith's term | the plain word prints |
+| Kilwa, Mvita, Pate, Songo | place halves | 4 | the names of towns and states themselves |
+| Ras, pwani | place halves | 5 and 6 | as before |
+| Fumo, Mwana | titles | 5 | as before |
+| Juma, Khamisi | men | another tongue | as before (ruled 05:01 UTC) |

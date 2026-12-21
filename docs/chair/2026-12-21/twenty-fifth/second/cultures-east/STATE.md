@@ -1,4 +1,4 @@
-# CULTURES EAST 3: STATE (lists alone)
+# CULTURES EAST 4 (successor of 3): STATE (lists alone)
 
 - Seat: a builder of the second chair (session_01FbPLbbjmG951AXoET5pXVY). Lane `lane/cultures-east-2026-12-21`, cut at
   `b81a15f603f7691cc4eb125c435e0a33ce4bf1f5`. Order: `docs/chair/2026-12-21/twenty-fifth/second/prompts/START-CULTURES-EAST-3.txt`
@@ -12,7 +12,8 @@
 - `7ac354d3e7`: OWNER-PART.md, first form.
 - The second chair's rulings 1, 2, 3, 5 applied; the search passes (coast, highland, Nile) laid out; OWNER-PART.md again: `39fea5a77d`.
 - The chair's rulings of 04:57 UTC (saints leave; NOT DATED class) and the second pass (highland, coast, Nile); OWNER-PART.md with both classes apart: `5781dc82bf`.
-- The ruling of 05:01 UTC (Kapopi leaves; the rest stands) and the close: the commit that carries this line.
+- The ruling of 05:01 UTC (Kapopi leaves; the rest stands) and the close: `7b630802fb`.
+- CULTURES EAST 4, the coast redone with its sources OPENED (eleven works read whole; ROWS.md part 3, OWNER-PART.md coast): the commit that carries this line.
 
 ## RED AND WHY
 
@@ -26,7 +27,8 @@
 - Any search showing of 33 highland men and 1 woman held FROM KNOWLEDGE (Basalota Mikael and Absadi now admitted).
 - A second source for 29 of the 31 place halves; for every house counterpart.
 
-- NO PAGE WAS FETCHED this sitting (none attempted; the 2026-12-14 sittings found fetches refused): every row stands on search summaries alone.
+- CULTURES EAST 3 fetched no page. CULTURES EAST 4: fetches OPEN (the archive of digitized books, the encyclopaedia at a slow rate); the open dictionary throttles.
+- Coast: a Swahili-tongue name with two works is rare; the works' persons bear Arabic names or Swahili forms of them (HELD for ruling).
 - THE WORKS THAT WOULD MOST FILL THE LISTS, if opened:
   - highland: the Hamburg manuscripts project's persons' index read by person; Taddesse Tamrat, Church and State in Ethiopia 1270 to 1527, its index of persons; the land charters and chronicles in their editions (Conti Rossini; Perruchon; Kropp).
   - Nile: the Warsaw Database of Medieval Nubian Texts, its name index filtered by sex; Ochala, Nubica onomastica miscellanea I to V; Browne, Old Nubian Texts from Qasr Ibrim and the Old Nubian Dictionary.

@@ -75,31 +75,49 @@ Recommended: this people leaves the culture.
 
 ## The coast's towns (the Swahili stone towns)
 
+Redone with the old Swahili dictionaries and ethnographies
+opened and read (Krapf 1882, Steere, Buettner 1890, Madan
+1903, Velten 1903, Niese 1902). What they show: nearly
+every person of the coast bears an Arabic name or a Swahili
+form of one. A name in Swahili itself is rare.
+
 A person: the given name and the father's name.
 
 DATED: none (the rulers of the age bore Arabic names).
-NOT DATED: 3 men's names (Pili, Tatu, Jumaane), 4 women's
-(Pili, Tatu, Mwajuma, Mosi): names of birth order and day.
+NOT DATED: 4 men's names (Mtoro, Pili, Tatu, Jumaane),
+5 women's (Ninga, Mosi, Pili, Tatu, Mwajuma): names of
+protection ("runaway"), birth order and day, and a bird.
 
-      Jumaane son of Pili
-      Pili son of Tatu
-      Tatu son of Jumaane
-      Jumaane son of Tatu
-      Pili son of Jumaane
+      Mtoro son of Jumaane
+      Jumaane son of Mtoro
+      Pili son of Mtoro
       Tatu son of Pili
-      Mwajuma daughter of Jumaane
-      Mosi daughter of Pili
-      Pili daughter of Tatu
-      Tatu daughter of Jumaane
-      Mwajuma daughter of Tatu
+      Mtoro son of Tatu
+      Jumaane son of Pili
+      Ninga daughter of Mtoro
       Mosi daughter of Jumaane
+      Mwajuma daughter of Mtoro
+      Ninga daughter of Tatu
+      Pili daughter of Jumaane
+      Tatu daughter of Mtoro
 
-Town-name halves: 2 second halves (mnara, tower;
-kisiwani, on the island), no first half. No house names.
+Town-name halves: 2 first (Mji, town; Jumba, great house),
+5 second (mnara, tower; kisiwani, on the island; kisimani,
+at the well; mkuu, great; mkongwe, old): "Mjimkuu",
+"Jumbakisimani". Each half is in a real town of the age.
+Houses in the people's word: "Utaa" for the town granary
+(the raised grain store); and, BORROWED long since from
+Arabic or Persian, "Soko" (market square), "Baraza"
+(courthouse), "Bandari" (docks). The word for a quarter,
+"mtaa", is found but no house is a bare quarter.
 
-Recommended: no coast town. Seven names, all undated,
-would make a town of repeating names, and no town name
-can be made without a first half.
+Held for a ruling: Swahili forms of Arabic names (Shomari,
+Mbaraka, Hamisi, Fatuma and more). Ruled in, the lists
+would grow; ruled out, they stand as above.
+
+Recommended: no coast town on these lists alone (9 names
+would repeat); the town halves and houses now suffice. The
+people stands or leaves on the held ruling.
 
 ## What left, and why, one line each
 
@@ -119,7 +137,9 @@ can be made without a first half.
 - 2 titles (Tsahafe Taezaz, Bahr Negash) with one source; "Negest" never shown.
 - Greek titles (Eparch, Domestikos): not the people's own language.
 - The first research's English house names ("Mead houses", "Royal camp"): not the people's tongue.
-- "Dhow harbour": the word never shown as the coast's own.
+- "Dhow harbour": replaced by the coast's own word, "Bandari".
+- The coast: Krapf's other day names, "Time", "Fundi", "Kisuse" (one source or one author);
+  Arabic names; "Ghala" and "Bohari" (Arabic, a Swahili word serves); "msikiti" (a faith's term).
 
 ## The staples, in five lines
 
