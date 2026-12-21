@@ -2,11 +2,14 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 113 (83 ancient; the modern-only halves and Agia HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21); 5 more FOR RULING) | no, short by 7 |
-| settlementSuffixes (second halves) | 30 | 120 | 116 (82 ancient + 4 pre-Greek ADMITTED; the modern-only halves HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21); 3 more FOR RULING) | no, short by 4 |
+| settlementPrefixes (first halves) | 30 | 120 | 122 (83 ancient, and 9 ancient in the NAME POOLS 2 block; the modern-only halves and Agia HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21); 5 more FOR RULING) | yes, 2 over |
+| settlementSuffixes (second halves) | 30 | 120 | 121 (82 ancient + 4 pre-Greek ADMITTED, and 5 ancient in the NAME POOLS 2 block; the modern-only halves HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21); 3 more FOR RULING) | yes, 1 over |
 | femaleNames (namingData greek) | 82 | 328 | 328 (8 of the Roman age ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21); 42 more FOR RULING) | yes |
 | surnames (namingData greek) | 68 | 272 | 68 (none added) | not grown (the chair's ruling of 13:49 UTC 2026-12-21): today's list stands |
 | maleNames (namingData greek) | 89 | 356 | 369 (280 new, of which the 12 later-age names ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21); a helper seat, merged below) | yes, 13 over |
+| GREEK_NEVER_ALONE.male (nameFormPoolsGreek.js) | 27 | 108 | 27 (none added) | no: SHORT, see the row pools section |
+| GREEK_NEVER_ALONE.female (nameFormPoolsGreek.js) | 22 | 88 | 22 (none added) | no: SHORT, see the row pools section |
+| GREEK_KINDREDS (nameFormPoolsGreek.js, pairs) | 20 | 80 | 80 (60 new) | yes |
 
 ## Place halves
 
@@ -242,6 +245,30 @@ Reached, modern-only first halves: none counted; every modern-only half and Agia
 | aiika | Modern Greek (a neuter plural ending of family-named hamlets) | aiika | second (an ending) | Stamatogiannaiika (Aetolia-Acarnania); one place only shown | a blog study of Greek toponyms, "Exploring the geography of Greek toponyms" (J. G. Chaparro), search result (one source) HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21): modern-only, not counted |
 
 Reached, modern-only second halves: none counted; HELD OUT (the chair's ruling of 13:49 UTC 2026-12-21).
+
+
+### Place halves, NAME POOLS 2 block
+
+Ancient elements only, on real ancient towns of the Pleiades gazetteer (the place data file, read in this sitting, gives each place's Barrington Atlas map reference). Not taken: "ankyra" (the second-half list holds the ending "yra", cited on Ankyra), Agath- (Agathe may be named from Agathe Tyche, a goddess), modern-only halves and saints' elements (HELD OUT by ruling).
+
+| half | language | plain-letter spelling | first or second | two real places bearing it | source |
+|---|---|---|---|---|---|
+| Kyan | Ancient Greek ("dark blue") | Kyan | first | Kyaneai (city of Lycia); Kyaneai (islands at the Bosporus mouth) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| Ophi | Ancient Greek ("snake") | Ophi | first | Ophioussa (Tyras, Milesian colony on the Black Sea); Ophiussa (Formentera); Ophiussa (island in the Sea of Marmara) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| Elaph | Ancient Greek ("deer") | Elaph | first | Elaphonnesos (island); Elaphusa (island); Elaphoeis (mountain) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| Myo | Ancient Greek ("mouse's") | Myo | first | Myonnesos (island); Myonessos (island); Myos Hormos (Red Sea port) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| Ortyg | Ancient Greek ("quail") | Ortyg | first | Ortygia (Syracuse); Ortygia (near Ephesus) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (one name; sense from recall) |
+| Strongyl | Ancient Greek ("round") | Strongyl | first | Strongyle (Stromboli); Strongyle (three more islands of the name); Strongylion | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall). The second-half list holds the ending "yle", cited on Strongyle; a different element |
+| Arkt | Ancient Greek ("bear") | Arkt | first | Arktokome; Arktou Akra | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| Ennea | Ancient Greek ("nine") | Ennea | first | Ennea Hodoi (before Amphipolis); Enneapemethron | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| Rhamn | Ancient Greek ("buckthorn") | Rhamn | first | Rhamnous (Attica); Rhamnous Limen (Crete) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (one name; sense from recall) |
+| aulon | Ancient Greek ("glen, channel") | aulon | second | Aulon (BAtlas 51 C3); Aulon (BAtlas 58 B3); Aulon (BAtlas 60 C2), and more of the name | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| isthmos | Ancient Greek ("neck of land") | isthmos | second | Isthmos (Corinth); Astypalaia/Isthmos (Kos) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (one name; sense from recall) |
+| helos | Ancient Greek ("marsh") | helos | second | Helos (BAtlas 56 C4); Helos (BAtlas 58 D4) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (one name; sense from recall) |
+| kaminoi | Ancient Greek ("kilns") | kaminoi | second | Kaminoi (BAtlas 75); Leukai Kaminoi (BAtlas 38) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (sense from recall) |
+| naulochos | Ancient Greek ("ship-station") | naulochos | second | Naulochos (Sicily); Naulochos (Thrace, colony of Mesembria); Naulochos (Ionia) | Pleiades gazetteer (after Talbert, Barrington Atlas of the Greek and Roman World, 2000; its names and places data files, read in this sitting) (one name; sense from recall) |
+
+Reached in this block: 9 first halves (113 to 122) and 5 second halves (116 to 121).
 
 ## femaleNames (namingData greek)
 
@@ -854,7 +881,95 @@ Today (89): Kallias, Agamemnon, Aischylos, Alexandros, Hipponikos, Lysimachos, A
 - Wiktionary contributors, Category: Ancient Greek male given names, all pages read 2026-12-21 (dictionary entries, each citing its ancient attestation).
 - A Lexicon of Greek Personal Names, vol. II, Attica (M. J. Osborne and S. G. Byrne, eds, 1994): its commonest men's names, read as a compiled frequency list in a Behind the Name forum notice, 2026-12-21; the LGPN statistics pages for vols I and IV were opened but held only totals.
 
+## Row pools (nameFormPoolsGreek.js)
+
+### GREEK_NEVER_ALONE
+
+What the pool is (the code's own note): THE GUARD'S ROWS, a given name borne by one famous person alone, never drawn alone: a card that bears it always bears the father's name or its city after it. Today male 27, female 22; every one is also in the row's given names. Target four times: male 108, female 88.
+
+Not grown. The pool holds by definition one famous person's own name, and the method that binds this sitting admits no "one famous person's own name"; every row that could fit the pool is a row the method bars. Growing it would also mean adding the same names to the given-name lists. The chair may rule otherwise.
+
+SHORT: reached 27 of 108 (male) and 22 of 88 (female); the pool is famous single bearers' names, which the method holds out.
+
+### GREEK_KINDREDS
+
+What the pool is (the code's own note): THE GREAT KINDRED'S NAME, the founder a name a man of the polis's age is recorded bearing, none a god's, none a real kindred's, dynasty's or people's founder; beside it the kindred's name in the histories' English form; the founder's name never prints. Today 20 pairs; target 80.
+
+### GREEK_KINDREDS, NAME POOLS 2 block
+
+Each founder is an ordinary man's name of the row already in this file (the men's list, with its row's sources) or in the row's own given names, and is shown again on Attic stones of the archaic or classical age by an Attic Inscriptions Online search, read in this sitting (the count is of the search's results; the date is of one stone among the first thirty shown). Held out as founders: theophoric names (Dio-, Herm-, Apollo-, Athen-, Dionyso-, Artemi-, Theo-, Pytho-, Kephiso-), every name in GREEK_NEVER_ALONE, and every name whose -id form is a real kindred or dynasty (Androkles, for the Androclids of Ephesus; Euphemos, for the Euphemids of Kyrene; Prokles, Archias, Orthagoras, Aristodemos, Agis, Battos, Kypselos and the like); names with fewer than three results or no stone of the age (Agathonikos, Epimachos, Xenias, Euthymenes, Kritoboulos and others) were dropped.
+
+For the chair: the second column is formed from the founder by the same rule as the 20 accepted pairs (k to c, ei to i, ai to ae, ou to u, the ending to -ids, -ias to -iads, -on to -onids or -ontids by the stem), the histories' English form the pool asks for; it is not a kindred found in a source, as the pool's own rule (none a real kindred) requires.
+
+| founder | kindred as printed after "of the" | sources (founder) |
+|---|---|---|
+| Philokrates | Philocratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Philokrates" (55 results, among them a stone dated 485/4 BC) |
+| Timokrates | Timocratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Timokrates" (47 results, among them a stone dated 460-459 BC) |
+| Menekrates | Menecratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Menekrates" (35 results, among them a stone dated 350-300 BC) |
+| Aristokrates | Aristocratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Aristokrates" (33 results, among them a stone dated 418/7-415/4 BC) |
+| Charias | Chariads | the men's list above (its row's sources); Attic Inscriptions Online, search for "Charias" (38 results, among them a stone dated 433/2 BC) |
+| Epigenes | Epigenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Epigenes" (39 results, among them a stone dated 409/8 BC) |
+| Ameinokles | Aminoclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Ameinokles" (7 results, among them a stone dated 424/3 BC) |
+| Anaxikrates | Anaxicratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Anaxikrates" (14 results, among them a stone dated 418/7-415/4 BC) |
+| Androsthenes | Androsthenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Androsthenes" (8 results, among them a stone dated 460-459 BC) |
+| Antigenes | Antigenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Antigenes" (28 results, among them a stone dated 407/6 BC) |
+| Antikles | Anticlids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Antikles" (26 results, among them a stone dated 446/5 (or 424/3?) BC) |
+| Antikrates | Anticratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Antikrates" (20 results, among them a stone dated 422/1 BC) |
+| Antiphilos | Antiphilids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Antiphilos" (11 results, among them a stone dated 354/3 BC) |
+| Aristonymos | Aristonymids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Aristonymos" (13 results, among them a stone dated 424/3 BC) |
+| Aristophon | Aristophontids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Aristophon" (23 results, among them a stone dated 377/6-374/3 BC) |
+| Archedemos | Archedemids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Archedemos" (12 results, among them a stone dated 400-375 BC) |
+| Deinokrates | Dinocratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Deinokrates" (7 results, among them a stone dated 338/7 BC) |
+| Deinostratos | Dinostratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Deinostratos" (5 results, among them a stone dated 343/2 BC) |
+| Demokles | Democlids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Demokles" (30 results, among them a stone dated Shortly after 403 BC) |
+| Demophilos | Demophilids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Demophilos" (25 results, among them a stone dated 401/0 BC) |
+| Epikles | Epiclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Epikles" (10 results, among them a stone dated 367/6 BC) |
+| Euthykles | Euthyclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Euthykles" (9 results, among them a stone dated 371/0 or 363/2 BC) |
+| Hippokles | Hippoclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Hippokles" (3 results, among them a stone dated 371/0 BC) |
+| Kallikles | Calliclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kallikles" (19 results, among them a stone dated 460-459 BC) |
+| Kalliphon | Calliphontids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kalliphon" (4 results, among them a stone dated 424/3 BC) |
+| Kallixenos | Callixenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kallixenos" (5 results, among them a stone dated 460-459 BC) |
+| Kleainetos | Cleaenetids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kleainetos" (4 results, among them a stone dated 350-250 BC) |
+| Kleandros | Cleandrids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kleandros" (6 results, among them a stone dated 433/2 BC) |
+| Kleinias | Cliniads | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kleinias" (12 results, among them a stone dated 425/4 BC) |
+| Kleonymos | Cleonymids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Kleonymos" (7 results, among them a stone dated 430/29-424/3 BC) |
+| Ktesippos | Ctesippids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Ktesippos" (5 results, among them a stone dated 335/4 BC) |
+| Lysistratos | Lysistratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Lysistratos" (36 results, among them a stone dated 426/5-423/2 BC) |
+| Menexenos | Menexenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Menexenos" (5 results, among them a stone dated 458 or 457 BC) |
+| Mnesarchos | Mnesarchids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Mnesarchos" (6 results, among them a stone dated 361/0 BC) |
+| Neokles | Neoclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Neokles" (21 results, among them a stone dated 334/3 BC) |
+| Nikarchos | Nicarchids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Nikarchos" (6 results, among them a stone dated 460-459 BC) |
+| Nikeratos | Niceratids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Nikeratos" (22 results, among them a stone dated 426/5-423/2 BC) |
+| Pasikles | Pasiclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Pasikles" (8 results, among them a stone dated 377/6-374/3 BC) |
+| Thrasyllos | Thrasyllids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Thrasyllos" (17 results, among them a stone dated 409/8 BC) |
+| Sosias | Sosiads | the men's list above (its row's sources); Attic Inscriptions Online, search for "Sosias" (14 results, among them a stone dated 460-459 BC) |
+| Sosigenes | Sosigenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Sosigenes" (27 results, among them a stone dated 377/6-374/3 BC) |
+| Timodemos | Timodemids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Timodemos" (8 results, among them a stone dated 508-500 BC) |
+| Timoxenos | Timoxenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Timoxenos" (5 results, among them a stone dated 433/2 BC) |
+| Timosthenes | Timosthenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Timosthenes" (8 results, among them a stone dated 343/2 BC) |
+| Philoxenos | Philoxenids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Philoxenos" (23 results, among them a stone dated 371/0 BC) |
+| Charidemos | Charidemids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Charidemos" (23 results, among them a stone dated 434/3 BC) |
+| Charikles | Chariclids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Charikles" (24 results, among them a stone dated 418/7-415/4 BC) |
+| Demostratos | Demostratids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Demostratos" (27 results, among them a stone dated 445-438 BC) |
+| Euthydemos | Euthydemids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Euthydemos" (24 results, among them a stone dated 460-459 BC) |
+| Kallistratos | Callistratids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Kallistratos" (63 results, among them a stone dated 418/7-415/4 BC) |
+| Nikomachos | Nicomachids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Nikomachos" (41 results, among them a stone dated 394 BC) |
+| Epikrates | Epicratids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Epikrates" (38 results, among them a stone dated 377/6-374/3 BC) |
+| Lysanias | Lysaniads | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Lysanias" (30 results, among them a stone dated 408/7 BC) |
+| Ameinias | Aminiads | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Ameinias" (24 results, among them a stone dated 426/5-423/2 BC) |
+| Philokles | Philoclids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Philokles" (48 results, among them a stone dated 375/4 BC) |
+| Kallippos | Callippids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Kallippos" (26 results, among them a stone dated 422/1 BC) |
+| Antimachos | Antimachids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Antimachos" (31 results, among them a stone dated 418/7-415/4 BC) |
+| Eudemos | Eudemids | the men's list above (its row's sources); Attic Inscriptions Online, search for "Eudemos" (34 results, among them a stone dated 418/7-415/4 BC) |
+| Kallikrates | Callicratids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Kallikrates" (41 results, among them a stone dated 360/59 BC) |
+| Glaukon | Glauconids | namingData greek maleNames, the list as signed; Attic Inscriptions Online, search for "Glaukon" (22 results, among them a stone dated 460-459 BC) |
+
+Reached: 80 of 80 (20 today and 60 in this block).
+
 ## Sources opened
+
+- Pleiades: A Gazetteer of Past Places, its names and places data files (the dumps of 2026-12-21), read in this sitting for the NAME POOLS 2 place-halves block.
+- Attic Inscriptions Online (Stephen Lambert, ed.), its search, one query per kindred founder, read 2026-12-21.
 
 - Pleiades: A Gazetteer of Past Places (Ancient World Mapping Center and Institute for the Study of the Ancient World), built on Talbert, Barrington Atlas of the Greek and Roman World, 2000 (its place search queried in this sitting).
 
