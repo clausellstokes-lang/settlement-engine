@@ -74,12 +74,40 @@ the manuscripts' persons' database, which did not open.
 
 ## The Nile people (the Christian kingdoms of Nubia)
 
-DATED: 0 men's names, 4 women's (Iesousyko, Michaeliko,
-Eikkir, Marianta). NOT DATED: none (no dictionary of
-Old Nubian given names was reached). No town halves.
+Redone with the Warsaw database of medieval Nubian texts
+opened and read whole: every Old Nubian name, its sex,
+its meaning, and each separate text that names a bearer.
+A name stands where two or more separate texts name it.
 
-No sample persons: a town of this people has no men.
-Recommended: this people leaves the culture.
+A person: one name, and the father's where needed.
+
+DATED: 43 men's names (3 of them borne by either sex),
+27 women's (the same 3 among them). 74 more men's names
+stand but wait: only the forty most attested are taken.
+
+      Darme son of Papi
+      Tapara son of Mashshouda
+      Mariankouda son of Douddil
+      Ouna son of Anyonga
+      Iesousinkouda son of Tirnoukout
+      Shouda son of Ajola
+      Ionngoka daughter of Darme
+      Persil daughter of Paper
+      Iesousyko daughter of Teita
+      Kapopi daughter of Somom
+      Marianta daughter of Papon
+      Orosel daughter of Ouna
+
+Meanings, for you and never printed: Ouna 'the moon',
+Mashshouda from 'sun', Persil 'twin', Kapopi 'pearl',
+Orosel 'glory', Mariankouda 'servant of Mary'.
+
+No town halves and no house names (the database's place
+index was not read this sitting). No titles in the
+people's tongue ("Eparch" is Greek).
+
+Recommended: the people now stays, its lists full; a town
+name and houses wait for a reading of the place index.
 
 ## The coast's towns (the Swahili stone towns)
 
@@ -140,7 +168,8 @@ people stands or leaves on the held ruling.
   metropolitans from Egypt (Petros, Qerlos); Zamikael and the place half Dabra held for a ruling.
 - 28 men's names never shown, only recalled.
 - 4 highland men's and 11 women's names whose second source was missing or only restated the first.
-- 6 Nubian men's and 10 women's names with one source.
+- Nubian: names in one text only; 74 men's names that stand but wait (forty taken);
+  Ngonnen ('queen mother', a title).
 - Today's names shown on popular name lists only (Mulugeta, Getachew, Tigist, Hiwot and others): not taken.
 - Almaz, Juma, Khamisi, Baraka, Zawadi: words of another tongue (Persian, Arabic).
 - 28 highland town-name halves with one source each; the coast's Ras and pwani.

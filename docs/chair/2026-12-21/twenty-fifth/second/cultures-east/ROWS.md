@@ -20,7 +20,7 @@ sent to the second chair by message for ruling.
 | people | men | women | family or lineage | place halves (first, second) | house counterparts | titles | doubts held |
 |---|---|---|---|---|---|---|---|
 | the highland kingdom's people | 48 dated, 6 NOT DATED | 15 dated (12 ROYAL KIN), 2 NOT DATED | none owed: the father's given name | 4, 1 | 2 | 3 | Zamikael, Dabra; doubts sent |
-| the Nile kingdoms' people | 0 | 4 dated | none owed: the father's name | 0, 0 | 0 | 0 | none |
+| the Nile kingdoms' people | 43 dated (3 of either sex) | 27 dated (3 of either sex) | none owed: the father's name | 0, 0 | 0 | 0 | the reading of separate texts; Kapopi |
 | the coast's towns | 4 NOT DATED (2 shared with the women) | 5 NOT DATED | none owed: the father's name | 2, 5 | 4 (3 BORROWED) | 0 | Swahili forms of Arabic names (held) |
 
 AGAINST THE BAR (70 a sex) AND THE FLOOR (53 men, 30 women) OF THE 2026-12-14 SITTINGS: every list is short. Against the
@@ -78,7 +78,7 @@ own way of naming).
 | Amata Giyorgis | Ge'ez | Amata-Giyorgis | R1: the chronicle of Lebna Dengel, the queen's children | the encyclopaedia's article on Seble Wongel, her issue; a royal genealogy site's tables | ROYAL KIN; 'handmaid of George'; a king's daughter |
 | Ehta Krestos | Ge'ez | Eheta Krestos; Ehete Krestos | R1: the acts of Walatta Petros (1672) | the encyclopaedia's article on Walatta Petros; the African Christian biography's entry: her companion, abbess after her, died 1649 | 'sister of Christ'; within the window |
 
-## THE SOURCES OPENED (CULTURES EAST 4, from 05:40 UTC on 2026-12-21)
+## THE SOURCES OPENED (CULTURES EAST 4, from 05:12 UTC on 2026-12-21)
 
 Pages fetched and read whole, as full texts: LA, Conti Rossini's Liber Axumae (1910, the French of the land charters
 and lists of Aksum's cathedral, the 14th to the 18th century: sellers, guarantors, witnesses, officials, priests); VS,
@@ -271,15 +271,25 @@ THE AGE AND THE PEOPLE: the Christian kingdoms of Nubia, the 7th to the 14th cen
 Old Nubian on a revered name. Greek forms left on 2026-12-14 (T-2 (d)). THE RULE (`NAMING-RULES.md` of 2026-12-14,
 unchanged): one given name; the father's name where needed, "son of" or "daughter of"; no family name.
 
-PROPOSED TO LEAVE (the second chair's ruling): no man's name stands; four women's names stand. A town of this people
-cannot be named. The record holds thousands of persons in the Warsaw database of medieval Nubian texts, which no sitting
-has opened (its pages answer only through search summaries).
+REDONE BY CULTURES EAST 4 (from 05:18 UTC on 2026-12-21) WITH THE SOURCES OPENED. The Database of Medieval Nubian Texts
+(Warsaw) opened and was read whole: its index of 1,739 names (146 pages), each name's sex, origin and scholarly reading,
+and, for every name of Old Nubian origin of known sex (281), its list of attestations: each person and the separate
+text (an epitaph, a letter, a deed, a graffito) that names him or her. Also opened and read: Griffith, The Nubian Texts
+of the Christian Period (1913); Lajtar and van der Vliet, Empowering the Dead in Christian Nubia (2017); van Gerven Oei,
+The Old Nubian Texts from Attiri (2016) and The Old Nubian Language (2017); Shinnie, Christian Nubia (1979).
 
-## Men's given names (0)
+HOW A ROW STANDS HERE (a doubt sent to the second chair): the database is one page, but it shows each name in separate
+texts found and published apart; a name borne by persons in two or more separate texts is read as two independent
+witnesses. Where an opened book of another scholar also shows it, that is named. The other books are written mostly in
+the Old Nubian letters, which their text layers do not carry: few names could be matched in them.
 
-None stands (LEFT OUT below).
+THE BAR: about forty a sex. 114 men's names stand in two or more texts; the forty most attested are taken, and the rest
+wait (listed below). Every women's name that stands is taken. Kings' names leave (Qalidurut, Kudanbes, Kernabes, Siti,
+Tokiltoeton and the rest). "Ngonnen" leaves: its reading is 'queen mother', a title. "Kapopi", left at 05:01 UTC because
+its bearer's sex was not shown, is now shown a woman's name in five texts: admitted, and named among the doubts.
+"Iesousikol" and "Michaelikol" are the database's forms of the rows Iesousyko and Michaeliko and are not entered twice.
 
-## Women's given names (4)
+## Women's given names admitted before (4)
 
 | name | language | as the source writes it | first source | second source | what it is (not printed) |
 |---|---|---|---|---|---|
@@ -287,6 +297,93 @@ None stands (LEFT OUT below).
 | Michaeliko | Old Nubian on a revered name | Michaeliko | R1: Georges's list | a study of a stela: "the stela belongs to Michaeliko, the daughter of a priest Iohannou", dated 11 December 1037 | a priest's daughter |
 | Eikkir | Old Nubian | Eikkir | R1: Georges's list | a study of the epitaph of "a woman Eikkir" found at Ashkeit, now in the museum at Khartoum | a woman, 11th to 12th century |
 | Marianta | Old Nubian on a revered name | Marianta | R1: the Greek and Coptic inscriptions of Qasr Ibrim | a scholarly article noting "other attestations of the female name Marianta in the Qasr Ibrim inscriptions" | a woman of Qasr Ibrim |
+
+### Men's given names (40, and 3 borne by both sexes)
+
+| name | language | first source | second source | what it is (not printed; the database's reading) |
+|---|---|---|---|---|
+| Mariankouda | Old Nubian on a revered name | the database: 26 persons in 26 separate texts | the second of those texts | servant; servant of Mary |
+| Tapara | Old Nubian | the database: 15 persons in 22 separate texts | the second of those texts | to lose, destroy, escape; to touch; the one who loosens/touches |
+| Darme | Old Nubian | the database: 19 persons in 22 separate texts | Griffith (1913) and Lajtar and van der Vliet (2017) also show it | to be, exist |
+| Mashshouda | Old Nubian | the database: 10 persons in 22 separate texts | the second of those texts | sun |
+| Masi | Old Nubian | the database: 15 persons in 19 separate texts | the second of those texts | to be good; doer of good |
+| Iesousinkouda | Old Nubian on a revered name | the database: 15 persons in 17 separate texts | the second of those texts | Jesus; servant; servant of Jesus |
+| Gabrielinkouda | Old Nubian on a revered name | the database: 10 persons in 16 separate texts | the second of those texts | servant; servant of Gabriel |
+| Paper | Old Nubian | the database: 3 persons in 15 separate texts | the second of those texts | father |
+| Anyonga | Old Nubian | the database: 14 persons in 15 separate texts | the second of those texts | to live |
+| Michaelinkouda | Old Nubian on a revered name | the database: 16 persons in 15 separate texts | the second of those texts | servant; servant of Michael |
+| Iesousnoukout | Old Nubian on a revered name | the database: 9 persons in 13 separate texts | the second of those texts | servant; (male) slave; servant of Jesus |
+| Tirnoukout | Old Nubian | the database: 12 persons in 13 separate texts | the second of those texts | lord; supreme |
+| Mielkouda | Old Nubian | the database: 1 persons in 13 separate texts | the second of those texts | fault; servant; servant of fault |
+| Orinourta | Old Nubian | the database: 11 persons in 13 separate texts | the second of those texts | head; possession; the possession of head |
+| Raphaelkouda | Old Nubian on a revered name | the database: 10 persons in 12 separate texts | the second of those texts | Raphael; servant; servant of Raphael |
+| Douddil | Old Nubian | the database: 5 persons in 11 separate texts | the second of those texts | baby, child; thunder |
+| Papi | Old Nubian | the database: 10 persons in 10 separate texts | Griffith (1913): "Papi, son of Saiari, witness" | father |
+| Doureri | Old Nubian | the database: 6 persons in 10 separate texts | the second of those texts | to be, exist, dwell; the one who causes to exist |
+| Ajola | Old Nubian | the database: 3 persons in 9 separate texts | the second of those texts | box; the one who is a box |
+| Shouda | Old Nubian | the database: 9 persons in 9 separate texts | the second of those texts | lip |
+| Soukousapa | Old Nubian | the database: 3 persons in 8 separate texts | the second of those texts | to descend |
+| Papon | Old Nubian | the database: 7 persons in 8 separate texts | the second of those texts | O father |
+| Marianya | Old Nubian on a revered name | the database: 8 persons in 8 separate texts | the second of those texts | Mary; to live; living Mary; Mary lives |
+| Somom | Old Nubian | the database: 5 persons in 7 separate texts | the second of those texts | hot wind |
+| Ouna | Old Nubian | the database: 6 persons in 7 separate texts | Lajtar and van der Vliet (2017) also show it | moon; the moon |
+| Papou | Old Nubian | the database: 6 persons in 7 separate texts | the second of those texts | father |
+| Teita | Old Nubian | the database: 6 persons in 7 separate texts | the second of those texts | hope; the hope |
+| Koudanpesa | Old Nubian | the database: 6 persons in 7 separate texts | the second of those texts | servant; sibling; Schwester; the sibling of servant |
+| Souddinngal | Old Nubian | the database: 5 persons in 6 separate texts | the second of those texts | staff; son; son of Souddi; son of staff |
+| Tidawa | Old Nubian | the database: 4 persons in 6 separate texts | the second of those texts | meaning unknown |
+| Papannil | Old Nubian | the database: 3 persons in 6 separate texts | the second of those texts | father; to write; summer; ploughs; summer ploughs |
+| Ouloum | Old Nubian | the database: 5 persons in 6 separate texts | the second of those texts | crocodile |
+| Tounoukout | Old Nubian | the database: 5 persons in 6 separate texts | the second of those texts | belly; servant; (male) slave; servant of Jesus |
+| Iondisil | Old Nubian | the database: 3 persons in 6 separate texts | the second of those texts | mother; my mother; blood; blood of mother |
+| Marinnoukout | Old Nubian on a revered name | the database: 4 persons in 6 separate texts | the second of those texts | servant; (male) slave; servant of Mary |
+| Parinogija | Old Nubian | the database: 2 persons in 6 separate texts | the second of those texts | to write; man; man of writing |
+| Kouda | Old Nubian | the database: 5 persons in 6 separate texts | Lajtar and van der Vliet (2017) also show it | servant |
+| Joassi | Old Nubian | the database: 6 persons in 6 separate texts | the second of those texts | only, mere; pious; water; the only water; the pious water |
+| Penti | Old Nubian | the database: 6 persons in 6 separate texts | the second of those texts | meaning unknown |
+| Ogijino | Old Nubian | the database: 5 persons in 6 separate texts | the second of those texts | man |
+| Songoja | Old Nubian | the database: 21 persons in 18 separate texts; either sex | the second of those texts | eparch; the  |
+| Inyitta | Old Nubian | the database: 18 persons in 14 separate texts; either sex | the second of those texts | wealth; the wealth; the wealthy one |
+| Engngail | Old Nubian | the database: 2 persons in 3 separate texts; either sex | the second of those texts | brother; mother; salvation, mercy; salvation of mother |
+
+### Women's given names (20 more beside the 4 above, and the 3 borne by both sexes)
+
+| name | language | first source | second source | what it is (not printed; the database's reading) |
+|---|---|---|---|---|
+| Ionngoka | Old Nubian | the database: 7 persons in 14 separate texts | the second of those texts | mother; my mother; glory; the glory of mother |
+| Iesousinta | Old Nubian on a revered name | the database: 5 persons in 6 separate texts | the second of those texts | path; (the one who treads) the path of Jesus |
+| Kapopi | Old Nubian | the database: 2 persons in 5 separate texts | the second of those texts | pearl |
+| Persil | Old Nubian | the database: 3 persons in 5 separate texts | the second of those texts | twin |
+| Enoionngoka | Old Nubian | the database: 3 persons in 4 separate texts | the second of those texts | O mother!; mother; my mother; glory; the glory of mother |
+| Ionminne | Old Nubian | the database: 2 persons in 3 separate texts | the second of those texts | mother; my mother; dove; the dove of mother |
+| Enakissil | Old Nubian | the database: 2 persons in 3 separate texts | the second of those texts | mother; loosen; mother loosener |
+| Ashilla | Old Nubian | the database: 1 persons in 3 separate texts | the second of those texts | meaning unknown |
+| Mashankissi | Old Nubian | the database: 2 persons in 3 separate texts | the second of those texts | sun; church; church of the sun |
+| Aserimari | Old Nubian on a revered name | the database: 1 persons in 2 separate texts | the second of those texts | flask; Mary |
+| Irota | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | to be able; the power |
+| Argate | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | cogwheel |
+| Manyil | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | eye; the eye |
+| Arinyji | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | small bead, especially for necklaces and bracelets |
+| Orosel | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | glory; glory, praise |
+| Oila | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | foot; to be new |
+| Iesousanya | Old Nubian on a revered name | the database: 3 persons in 2 separate texts | the second of those texts | Jesus; to live; living Jesus; Jesus lives |
+| Iteisil | Old Nubian | the database: 1 persons in 2 separate texts | the second of those texts | man; woman |
+| Irasi | Old Nubian | the database: 1 persons in 2 separate texts | the second of those texts | to be able to |
+| Ettinel | Old Nubian | the database: 2 persons in 2 separate texts | the second of those texts | woman, wife; womanhood |
+
+### The men's names that stand but wait (74, in two to five texts each)
+
+Nalsi, Orinkouda, Arwa, Pirmeni, Ane, Ouarioskouda, Dolsi, Minnel, Ngapre, Tenyri, Dollisil, Gourresi, Ourouil, Tamsi,
+Touskonkouda, Mamel, Mariio, Kissenga, Ionkouda, Dolli, Ngilisa, Okkesi, Perse, Dollitakil, Dollai, Ougga, Gourronga,
+Shikami, Oilannga, Maltinait, Irti, Shadau, Koddi, Orna, Adojiri, Doukasi, Papli, Papinpesa, Mashalko, Kitou,
+Angeshouda, Kiddi, Kerti, Mogodikonya, Papia, Saio, Kapeni, Mariongal, Astigelli, Ngapinata, Aser, Teriko, Raphaelanya,
+Ketitou, Dadsoul, Toskonga, Tottina, Dollou, Posi, Pejjari, Ampapa, Outi, Ogojkemi, Okelo, Enyami, Kortali, Deshshi,
+Iarisi, Irtanngal, Ika, Angidoul, Uegar, Kiddonga, Iponga. (A SHORT LIST IS NOT FILLED: these are not entered; the owner
+may call for them.)
+
+### Place halves and houses
+
+NOT FOUND: the database's index of places was not read this sitting; no place half or house counterpart stands.
 
 ## Family or lineage names, place names, house counterparts, titles
 
@@ -308,8 +405,9 @@ The titles "Eparch" and "Domestikos" are Greek, not Old Nubian, and leave with t
 | row | list | ruling failed | one line |
 |---|---|---|---|
 | Qalidurut, Kudanbes, Kernabes | men | 4 | kings' own names (shown this sitting: the king of 652; kings of 1311 to 1324) |
-| Isiogoja, Papi, Ourouwi, Mariosa, Basili, Isaki | men | 5 | one source (R1); this sitting's search showed none |
-| Iesousanya, Ouareno, Enakissil, Persil, Paimeno, Pajaji, Marasta, Tittikoko, Doulista, Kapopa | women | 5 | one source (R1); this sitting's searches showed none |
+| Isiogoja, Ourouwi, Mariosa, Basili, Isaki | men | 5 | one source (R1); the database shows none in two texts under these forms (Papi admitted) |
+| Ngonnen | women | a title | the database reads it 'queen mother' |
+| Ouareno, Paimeno, Pajaji, Marasta, Tittikoko, Doulista, Kapopa | women | 5 | one source (R1); the database shows none in two texts (Iesousanya, Enakissil, Persil admitted by the opened database) |
 | Eparch, Domestikos | titles | own language | Greek titles, not the people's own tongue; and the people is proposed to leave |
 
 # 3. THE COAST'S TOWNS

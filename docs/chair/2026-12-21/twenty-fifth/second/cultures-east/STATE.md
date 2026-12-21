@@ -14,7 +14,8 @@
 - The chair's rulings of 04:57 UTC (saints leave; NOT DATED class) and the second pass (highland, coast, Nile); OWNER-PART.md with both classes apart: `5781dc82bf`.
 - The ruling of 05:01 UTC (Kapopi leaves; the rest stands) and the close: `7b630802fb`.
 - CULTURES EAST 4, the coast redone with its sources OPENED (eleven works read whole; ROWS.md part 3, OWNER-PART.md coast): `baac526d0`.
-- The highland redone with its sources OPENED (charters, the monks' acts, three chronicles; 35 men, 3 women, 2 place halves added): the commit that carries this line.
+- The highland redone with its sources OPENED (charters, the monks' acts, three chronicles; 35 men, 3 women, 2 place halves added): `d7b124d6c`.
+- The Nile redone with the Warsaw database OPENED (281 names' attestations read; 43 men, 27 women): the commit that carries this line.
 
 ## RED AND WHY
 
@@ -25,7 +26,7 @@
 - Second sources for 4 highland men (R1 only), 18 men in the charters alone, 11 women (named in ROWS.md, LEFT OUT).
 - The manuscripts project's persons' database: behind a browser check, not passed (not read).
 - Ordinary given names of the age for any people (all passes ran dry). NOT DATED admitted: highland 6 men, 2 women; coast 3 men, 4 women; Nile none.
-- A first town-name half for the coast; any house counterpart for the coast or the Nile.
+- Any place half or house counterpart for the Nile (the database's place index not read).
 - Any search showing of 33 highland men and 1 woman held FROM KNOWLEDGE (Basalota Mikael and Absadi now admitted).
 - A second source for 29 of the 31 place halves; for every house counterpart.
 
