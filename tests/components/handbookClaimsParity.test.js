@@ -43,13 +43,15 @@ const helpers = read('src/generators/priorityHelpers.js');
 const titleize = (k) => k.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
 describe('Keeper’s Handbook ↔ engine claims parity', () => {
-  it('the prose relationship roster is exactly the engine’s linkable REL_DYNAMICS set', () => {
+  // RE-AIMED (the long pages' row G1, the chair's ruling of 13:59 UTC on 2026-12-21): the part "Link settlements as
+  // neighbours" left the Guide with the control it taught, so the Guide names none of the seven.
+  it('the Guide names none of the engine’s linkable REL_DYNAMICS set (the part on linking left with its control)', () => {
     const linkable = Object.keys(REL_DYNAMICS).filter((k) => k !== 'neutral');
     expect(linkable.sort()).toEqual(
       ['allied', 'client', 'cold_war', 'hostile', 'patron', 'rival', 'trade_partner'].sort(),
     );
     for (const k of linkable) {
-      expect(handbook, `handbook must name the ${k} relationship`).toContain(titleize(k));
+      expect(handbook, `the Guide names no ${k} relationship`).not.toContain(titleize(k));
     }
   });
 
@@ -57,7 +59,7 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
     expect(REL_DYNAMICS.rival.economyMode).toBe('compete');
     expect(REL_DYNAMICS.rival.militaryBias).toBeGreaterThan(0);
     // THE TIP CUT (the chair's ruling of 11:22 UTC, 2026-12-14, signed): the Guide tells of no effect a link does not make.
-    expectAbsentWithAnchor(handbook, 'Rival crowds into the same export markets', 'A link adds each settlement to the other', 'the Tip cut, what a link makes stands');
+    expectAbsentWithAnchor(handbook, 'Rival crowds into the same export markets', 'Forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
     // The engine has NO rival→criminal-presence knob (REL_DYNAMICS carries
     // economyMode/govMirrorW/govAntithesisW/militaryBias only) — the old prose
     // claim drifted and was struck (C3 finding 1). Keep it out.
@@ -69,12 +71,12 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
 
   it('Patron: the dependency-chain claim rides the dependent economy mode', () => {
     expect(REL_DYNAMICS.patron.economyMode).toBe('dependent');
-    expectAbsentWithAnchor(handbook, 'Patron creates dependency chains', 'A link adds each settlement to the other', 'the Tip cut, what a link makes stands');
+    expectAbsentWithAnchor(handbook, 'Patron creates dependency chains', 'Forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
   });
 
   it('Cold War: clandestine intelligence FACTIONS — never "intelligence NPCs" (finding 9)', () => {
     expect(handbook).not.toMatch(/intelligence NPCs/);
-    expectAbsentWithAnchor(handbook, 'Cold War seeds clandestine intelligence powers', 'A link adds each settlement to the other', 'the Tip cut, what a link makes stands');
+    expectAbsentWithAnchor(handbook, 'Cold War seeds clandestine intelligence powers', 'Forced institutions stay, and excluded ones stay out, when the settlement is forged again.', 'the Tip cut and the part gone (G1), a line of the same section stands');
     expect(getMirrorFactionLabel('military', 'cold_war', 'X')).toMatch(/Deep Cover Operatives/);
     expect(getMirrorFactionLabel('criminal', 'cold_war', 'X')).toMatch(/Clandestine Network/);
   });
