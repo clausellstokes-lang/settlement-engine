@@ -54,6 +54,18 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
     e2e/flow-e-checkout-reconcile.spec.js stubs it. Reached in a closed build only by a checkout's return address.
   - BROWSER: e2e/flow-e-checkout-reconcile.spec.js after $5: 2 of 3; the third ("the purchase is not confirmed yet") red the
     same on the base `9d62aaf1` (App prints "Payment received, not yet confirmed."), not by this lane.
+  - READ AND STANDING (the chair, 15:53 UTC: the second reader's word): P1 `8a80ed97` and the named re-aim `1730350e` with
+    its selector. No longer held. $2, $1 and $5 are with the second reader.
+  - `3bce07e4`, `49b5fc21`, `6c28d2ef` UNIT (d), Q22 to Q24 (the chair's order of 15:50 UTC): "Leave this edit?" on Cancel
+    (and on leaving) with a step waiting, on the town's adding page, a house's Backs page and a person's page
+    (`townPages/TownAddingPage.jsx`, `TownBacksPage.jsx`, `TownPersonPage.jsx`), was a ConfirmDialog. It is asked in place as
+    the editing page asks it (Q15): the bookmark's Cancel line becomes the question, "Leave this edit?", "This edit is not
+    saved and will be lost.", "Keep editing", "Discard edit", letter for letter; where no bookmark stands the page asks it at
+    its foot. One page a commit. NEW `tests/ui/townLeaveInPlace.test.jsx` (3), red 3 of 3 on the base. Security town tests
+    (townPagesPersonOneDoor, townPagesOneDoor, editTabsNpcsSecretEye) green and unchanged; the town ui tests,
+    questionsInPlace, dialogExit and uiA11yContract green before and after. No re-aim, no picture (the page's look changes by
+    the question alone). Lint: the same two warnings EditingPage (Q15) carries for the same form, on each page. NOT ORDERED:
+    `townPages/TownPowersPage.jsx` keeps its own "Leave this edit?" ConfirmDialog.
 - THE CASES THAT PIN WHAT A READER'S PAGE SHOWS (houseDescEyeClosed), before P1 and after, every audience the file
   renders (players' page: the eye closed, at rest, open, the spared house): case 1 (the Institutions tab and the search:
   no line under a closed eye) green, green; case 2 (a shown line printed) green, green; case 3 (closed eye: no line on a
@@ -107,7 +119,29 @@ Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Befo
   profile is a page in the tab's place on the tab's paper, "Back" its one action in the bookmark.
 - CHOICES NOT BUILT: Escape as a way back from the profile page (not ordered). The purchase part's inner boxes (the balance
   box, the pack tiles) left as they stood (not ordered).
-- RESUME PLAN (POP-UPS 9): (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
+- UNIT (e) NOT BEGUN IN CODE (the chair's order of 16:01 UTC, the owner's word "Remove this entirely" on the "Buy credits"
+  picture; $1's move is superseded): PurchaseModal.jsx and its mount (App.jsx, inside SiteNotices) go, nothing in their
+  place. THE OPENERS, MEASURED AT `6c28d2ef` (file:line; proposed class by the chair's rule: (1) a buy or upgrade press goes
+  to the pricing page, its words kept; (2) after a refusal or shortage, nothing opens, the refusal's words stay; (3) a
+  control with no act left leaves with its words; (4) STOP, listed and not built): OutputContainer.jsx:832 credits
+  recovery CTA (1, to read); LivingWorldGates.jsx:142 and :241 (to read); FaithSection.jsx:256 (to read);
+  EventComposer.jsx:533 hands it to EventComposerDeityField.jsx:102 UpsellOrEmpty (1); PhaseBadge.jsx:75 (to read);
+  DeityAssignmentPanel.jsx:196 and :213 (1); editModeVerbs.jsx:26 "Full editor" (1, hidden while its switch is closed);
+  CustomContentGate.jsx:91 (1); SettlementsPanel.jsx:203 the size refusal (2); SettlementDetail.jsx:435 (to read) and
+  :536 hands editVerbs; LockedDestination.jsx:95 (1 unless onCta); PlaceInRegionCard.jsx:74 (1); PricingMomentCard.jsx:120
+  upgrade moment (1); InstantWorldEntry.jsx:87 (to read); SettlementDetailActions.jsx:47 (1; check it is mounted);
+  useNextActionRailHandlers.js:78 and :103 (to read); SettlementDossierHero.jsx:62 hands it on (to read); aiSlice.js:306
+  and :602 credit shortage (2). Store: creditsSlice.js:57 and :75, operationRegistry.js:537 (leave if nothing reads them).
+  Tests reading the part: purchaseModal, purchaseInPlace, purchaseReferralRedeem, referralFunnelTelemetry,
+  lookSitePurchaseSheet, launchLock.pricing, launchControlsHidden.pricing, uiA11yWave5 H13, authModalKeyGuard,
+  successorPromptNoPricingMoment, creditsRecoveryOpensNoFreeNarrative, engineAbsentInstantWorld, eventComposerApplyFlow,
+  lookPanelsSession, editModeVerbsInTheBox, launchPillHostWrap.walker, boxedPanels.base.json, dialogExit floor (19 to 18 if
+  the dialog count moves; PurchaseModal no longer counts since $1), e2e/flow-d-export. Pictures owed at 390: the pricing
+  page a press now leads to, and one refusal place (credits short), old and new.
+- THE CLOSING COUNT (the chair's order of 15:50 UTC): a read-only census was begun at `6c28d2ef`; its table is below if it
+  landed before this seat closed, else owed.
+- RESUME PLAN (POP-UPS 9): (0) NEXT IS UNIT (e) as listed above, then the closing count; (d) is WHOLE and pushed.
+  (1) fetch the lane; its tip carries this file. (2) (a) and (b) WHOLE; P1 and the re-aim HELD.
   (3) $2, $1 AND $5 BUILT (held); THE ORDER'S LIST IS DONE. Nothing is left to build. If the chair rules on the held
   pieces (P1, the re-aim's triggersIn line, $2, $1, $5), follow its word. A roll or account the local seam lacks: a
   configured dev server (the three variables of `playwright.config.js`'s second server) and Playwright route stubs. (4)
