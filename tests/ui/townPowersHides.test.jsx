@@ -17,6 +17,14 @@ const order = vi.hoisted(() => ({ calls: [], failEye: false, emptyEye: false }))
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()),
   persistSaveUpdate: async () => { order.calls.push(['record']); return true; } }));
+// the one saved row, read fresh at each press of Save (TOWN SECOND 8, unit 7 (c)): here the saved row is the store's own
+vi.mock('../../src/lib/saves.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, saves: { ...real.saves, read: async (id) => {
+    const { useStore } = await import('../../src/store/index.js');
+    return useStore.getState().savedSettlements.find((r) => String(r.id) === String(id)) || null;
+  } } };
+});
 vi.mock('../../src/lib/dossierEdits.js', async (importOriginal) => {
   const real = await importOriginal();
   const { useStore } = await import('../../src/store/index.js');

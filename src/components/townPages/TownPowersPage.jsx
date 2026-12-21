@@ -9,6 +9,7 @@ import { nameOf } from '../../domain/rulingPower.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
+import { saves } from '../../lib/saves.js';
 import { renameSaveCheck } from './renameHides.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
@@ -25,7 +26,8 @@ import './townPages.css';
  *
  * EVERY POWER OF THE ROSTER, A HIDDEN ONE TOO, A TO Z, its name as written in its own field. Nothing is written until Save: each new name
  * asked of the name guard with the row's narrative copy; ONE step through the working copy's door (`rename-powers`, the changed fields
- * together, kept in the unsaved working copy); THEN, ON EVERY PRESS, the check of every rename step against the row's writings
+ * together, kept in the unsaved working copy); THEN, ON EVERY PRESS, the saved row read fresh (a failed read refuses) and the check of
+ * every rename step against that row's writings
  * (renameHides.js: a writing it cannot move whole refuses in place); THEN THE HIDES, each card hide closed again under its new address
  * through the eye's one door and awaited, carried as judged by the answer, a failure refusing the Save with the working copy kept;
  * THEN the record. Cancel throws it all away; with a change
@@ -98,16 +100,22 @@ export default function TownPowersPage({ saveId, onClose }) {
       if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
       setTyped({});
     }
+    // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
+    // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
+    // ones judged and carried, never the ones this page was opened with, and are laid on the store's row so every eye agrees.
+    const fresh = await saves.read(saveId).catch(() => null);
+    if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+    const writings = fresh.gallery_member_overrides ?? null;
+    get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
     // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept
-    // in the unsaved working copy, before any eye is written and before the record; the row's writings as the store holds them
-    const now = (get().savedSettlements || []).find((r) => r && String(r.id) === String(saveId)) || null;
+    // in the unsaved working copy, before any eye is written and before the record; the row's writings as just read
     const edit = get()[TOWN_EDIT_KEY];
-    const check = renameSaveCheck(now?.gallery_member_overrides, edit?.base?.settlement ?? base, edit?.steps);
+    const check = renameSaveCheck(writings, edit?.base?.settlement ?? base, edit?.steps);
     if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
     // THE HIDES FIRST, then the record: each card hide's new address closed through the eye's one door (the kit's state calls it) and
     // awaited, its answer laid on the store's row; CARRIED IS JUDGED BY RESULT: a throw refuses the Save
     try {
-      await closeCardEyes(saveId, check.close, now?.gallery_member_overrides ?? null,
+      await closeCardEyes(saveId, check.close, writings,
         { onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
     } catch {
       stop({ code: 'hides_not_carried' });
