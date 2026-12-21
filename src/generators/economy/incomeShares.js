@@ -15,7 +15,8 @@
  *     it is the strongest power that does not hold it: a smaller lift.
  * A LINE GOES where its houses stand and none of them works (found first, so laying the rule twice equals once). A line
  * no house makes and no chain feeds keeps its figure. Floors and ceilings are laid on the weights. The criminal row is
- * HELD at its stored share and never read beyond it; an institution's own line (the rule of weight's) keeps its share.
+ * HELD at the take (`criminalTakeOf`, never above the opening; CRIME 3) and goes where there is none; an institution's
+ * own line (the rule of weight's) keeps its share.
  * The rows are shared by the making's own `shareIncomeRows`, unchanged.
  *
  * Pure: no draw, no store, no write. It answers each row's share and the order; it never writes `weight`.
@@ -176,7 +177,9 @@ export function reckonIncomeShares(town, given = {}) {
   const live = liveInstitutions(town);
   const byName = new Map(live.map((i) => [String(i?.name), i]));
   const crim = rows.find((r) => r?.isCriminal);
-  const held = crim ? Number(crim.percentage) || 0 : 0;
+  // CRIME 3, step (ii) 2: the criminal row is held at THE TAKE (what the working criminal houses earn, never above the
+  // opening), not at the share it was stored at; with no take it goes.
+  const held = crim ? criminalTakeOf(town, s) : 0;
   const ownSum = rows.filter((r) => r?.institution && !r?.isCriminal).reduce((a, r) => a + (Number(r.percentage) || 0), 0);
   const cut = at.siege || at.roadPoor;
   const n = (/** @type {unknown} */ a) => (Array.isArray(a) ? a.length : 0);
@@ -261,7 +264,7 @@ export function reckonIncomeShares(town, given = {}) {
   const list = [
     ...reckoned.map((x) => ({ source: x.l.source, weight: (x.w / tot) * H, percentage: 0, isCriminal: false })),
     ...rows.filter((r) => r?.institution && !r?.isCriminal).map((r) => ({ source: String(r.source), weight: Number(r.percentage) || 0, percentage: 0, isCriminal: false })),
-    ...rows.filter((r) => r?.isCriminal).map((r) => ({ source: String(r.source), weight: 0, percentage: Number(r.percentage) || 0, isCriminal: true })),
+    ...rows.filter((r) => r?.isCriminal && held > 0).map((r) => ({ source: String(r.source), weight: 0, percentage: held, isCriminal: true })),
   ];
   // one fixed order before the sharer and for ties after it (the line's name by codepoint), so the answer never
   // depends on the order the rows were handed in: laid twice equals laid once
@@ -269,7 +272,7 @@ export function reckonIncomeShares(town, given = {}) {
   list.sort(byLine);
   shareIncomeRows(list, held);
   list.sort((a, b) => b.percentage - a.percentage || byLine(a, b));
-  return { rows: list.map((x) => ({ source: x.source, percentage: x.percentage })), gone: lines.filter((l) => l.gone).map((l) => l.source) };
+  return { rows: list.map((x) => ({ source: x.source, percentage: x.percentage })), gone: [...lines.filter((l) => l.gone).map((l) => l.source), ...(crim && !(held > 0) ? [String(crim.source)] : [])] };
 }
 
 /**
@@ -277,7 +280,7 @@ export function reckonIncomeShares(town, given = {}) {
  * house's line is: the opening (the shadow figure the record holds) as the line's full strength, times the pool of the
  * live criminal houses (each counted by its size against the town and by how far it works), NEVER ABOVE THE OPENING,
  * whether or not a line prints. Read from the record only. Whole points. Read by the road (`criminalPower.js ::
- * criminalRoadOf`); the reckoner does not yet hold the row at it (step (ii) 2, held: the notes' patch).
+ * criminalRoadOf`) and by the reckoner, which holds the criminal row at it (step (ii) 2).
  * @param {any} town @param {typeof INCOME_SHARE_SETTINGS} [s]
  */
 export function criminalTakeOf(town, s = INCOME_SHARE_SETTINGS) {
