@@ -121,13 +121,11 @@ const SEED_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz';
  * that restates a width is the writer/reader spelling-drift class this estate has been
  * bitten by twice.
  *
- * THIRTEEN, ABOUT 67 BITS ("7a" of the ledger-leak cure, the chair's SEED-ORACLE ruling): a
- * served town's id is a hash of its seed and a born town regenerates from the served id and
- * config, so a seed a reader can guess hands back every original a DM typed over. Six
- * characters (about 31 bits beyond the mint time) fall to a first-step replay in hours of one
- * core; thirteen make the minted seed the wall. Minting only: no existing seed's stream moves.
+ * TWENTY-SIX (the chair's ruling, THE MINT'S LENGTH): A MINTED SEED IS LONGER THAN ITS ID CAN TELL
+ * (the seed-entropy suite under tests/kernel holds it). Minting only: no existing seed's stream moves, and a town
+ * already minted keeps its seed.
  */
-export const SEED_ENTROPY_LEN = 13;
+export const SEED_ENTROPY_LEN = 26;
 
 /**
  * Characters of PER-MILLISECOND SEQUENCE in a minted seed, spelled between the wall-clock

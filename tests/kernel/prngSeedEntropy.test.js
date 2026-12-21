@@ -182,11 +182,24 @@ describe('7a (the ledger-leak cure): a minted seed is a WALL, not a guess', () =
   // The chair's SEED-ORACLE ruling: the served town id is a hash of the seed and a born town
   // regenerates from the served id and config, so a guessable seed gives back every original a
   // DM typed over. Thirteen base36 characters of host entropy are about 67 bits.
-  test('the entropy is thirteen characters wide, and a mint carries all of them', () => {
-    expect(SEED_ENTROPY_LEN).toBe(13);
+  test('the entropy is twenty-six characters wide, and a mint carries all of them', () => {
+    expect(SEED_ENTROPY_LEN).toBe(26);
     const bits = SEED_ENTROPY_LEN * Math.log2(36);
-    expect(bits).toBeGreaterThan(67);
+    expect(bits).toBeGreaterThan(134);
     const seed = generateSeed();
-    expect(seed.slice(-SEED_ENTROPY_LEN)).toMatch(/^[0-9a-z]{13}$/);
+    expect(seed.slice(-SEED_ENTROPY_LEN)).toMatch(/^[0-9a-z]{26}$/);
+  });
+});
+
+/**
+ * A MINTED SEED IS LONGER THAN ITS ID CAN TELL (the chair's ruling, THE MINT'S LENGTH). The id's width is read from an
+ * id the record's own rule makes, never restated.
+ */
+describe('A MINTED SEED IS LONGER THAN ITS ID CAN TELL', () => {
+  test('the drawn characters hold more than twice what an id holds', async () => {
+    const { idFromSeed } = await import('../../src/domain/settlementId.js');
+    const id = idFromSeed(generateSeed());
+    const idBits = id.replace(/^s_/, '').length * 4;
+    expect(SEED_ENTROPY_LEN * Math.log2(36)).toBeGreaterThan(2 * idBits);
   });
 });
