@@ -91,7 +91,7 @@ changed on this lane.
 | (xii) | DOES NOT HOLD (measured off the combined copy) |
 | (iv) | HOLDS (the guarantee kept) |
 | (vi), and BACKS (3) | HOLDS as led |
-| (vii), (xiv) | DOES NOT HOLD (measured off the combined copy) |
+| (vii), (xiv) | ON THE MAKER'S OWN RECORD ONLY (off the combined copy); the readers' roads NOT MEASURED here |
 | (viii) | HOLDS (the guarantee kept) |
 | (x) | NOT FOUND by its name |
 | (xi) | NOT MEASURED |
@@ -112,6 +112,14 @@ changed on this lane.
 | (2) hosted half | as the predecessor sent; not re-run |
 | THE QUICK PASS OVER THE OTHER MAKERS | HOLDS; 36 towns, 14 makers, five records a town |
 | THE HOUSE HIDDEN WHOLE, the chronicle's half | IN PART: one town by hand |
+
+## RULED BY THE FIRST CHAIR, RELAYED
+| label | word |
+| --- | --- |
+| 18 | CLOSED |
+| 21 | CLOSED |
+| 19, measure (a) | NOT MADE |
+| 34, measure (b) | NOT MADE |
 
 ## RED AND WHY
 - none run red; no standing test was run by name (nothing changed).
@@ -135,7 +143,8 @@ changed on this lane.
 ## RESUME PLAN
 1. Read START-LIMITS-MEASURE-2.txt on the second chair's lane, the common page it names, and this file.
 2. Ask the second chair for the two tables this seat sent and for its rulings; the leads themselves reach a seat by message alone.
-3. Owed, by message alone: A CAPTURED SEAT's four channels; BACKS (ii); (x) and (xi); the chronicle's half beyond one town.
+3. Owed, by message alone: A CAPTURED SEAT's four channels; BACKS (ii); (x) and (xi); the chronicle's half beyond one town;
+   label 19 measure (a) and label 34 measure (b) (ask the second chair for their wording); (vii), (xiv) on the readers' roads.
 4. Owed, to firm table 2: the reader's page by rendering each tab under jsdom; the twin through its own fetch; (2) on the chain.
 5. Method: 36 towns as the veil lens measure's STATE names them; the local chain at head and the twin; hand cases.
 6. For a lead whose code is not in the combined copy: a scratch worktree of its lane outside the repository, removed before a push.
