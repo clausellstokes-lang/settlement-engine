@@ -62,9 +62,9 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 | label | state |
 | --- | --- |
 | M1 | d56854f8: a waiting write of another column of the save is not called a write of the town. Case added to tests/store/townEditSaveFails, red first. 6 named files, 29 cases green |
-| M2 | not begun: a parked earlier write of the town keeps every later Save told could-not-save |
-| M3 | the commit that carries this row: the lay-back after a failed Save leaves a change another writer made to the library's row (or the open town) meanwhile. Case added to tests/store/townEditSaveFails, red first. 18 named files (the shared Save, the three live pages and their two files under tests/security), 69 cases green |
-| M4 | not begun: the first-paint byte ratchet, after a build |
+| M2 | not begun: a parked earlier write of the town keeps every later Save of the powers page told could-not-save. The cure is not settled by the finding: QUESTION, proposed smallest answer, a Save while a write of this device waits first tries that write again, and the press is judged after it |
+| M3 | 2440635a: the lay-back after a failed Save leaves a change another writer made to the library's row (or the open town) meanwhile. Case added to tests/store/townEditSaveFails, red first. 18 named files (the shared Save, the three live pages and their two files under tests/security), 69 cases green |
+| M4 | run after a build at 2440635a: tests/build/vendorPdfLazy 5 red (the engine and anchored-leaf chunks in the entry closure, a chains-half table, a consumer's flag, a prose leaf), the SAME 5 red on a build of the base 92efa587; its byte cases and tests/build/firstPaintNonJs, townEditSessionLazy green; the entry closure's chunks of the same sizes on both builds. Not this lane's; nothing changed |
 
 ## NOT THIS LANE'S (they wait on a database file)
 
@@ -107,8 +107,12 @@ be seen. RENAME 1 closed at 92efa587bc; RENAME 2 took the lane up at that tip (1
 ## RESUME PLAN
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed.
-2. Work the RENAME 2 table in its order, each label red first with a new case of its own, then the cure, pushed alone.
-3. The three live pages that share the Save (the adding page, the backs page, the person page) must behave as on the
-   combined copy except for the cure: their cases run by name at each push of N2 and N3.
-4. A question that blocks one label goes here with its smallest answer, one line to the chair, then the next label.
-5. When the table is pushed whole: one line to the chair.
+2. Pushed and green by name: N2, N3 (and its re-aim), N1, N5, S2, S4's second part, M1, M3 (shas in the tables).
+3. N4 waits on the chair's words for its sentence (QUESTIONS); on the answer build N4 whole: the sentence, the leave
+   guard and Cancel's confirm while a carry is owed, the name fields off while owed, and the two cases that pin the old
+   sentence (townPowersLateHide's third, townPowersSmallTruths' first) moved to it in the same commit. S1's leave and
+   Cancel parts are cured by that.
+4. S1's late field writing waits on the chair (QUESTIONS). M2 not begun (a ruling is likely needed: see its row).
+5. M4 done (row M4): nothing of the lane's own reaches first paint by the build's measure.
+6. Before each new unit fetch lane/fifth-join-2026-12-13 and take a tip the chair names by a plain merge.
+7. When the list is done: one line to the chair.
