@@ -290,12 +290,15 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
   }, 120000); // RAISED 2026-12-21 by NAMES WIRE 2 (the chair's ruling): the grown pools; measured alone 59.9 s; was the default 20000
   it('a nickname is borne once in a town; the form\'s weight is the pool\'s count in a hundred, the freed weight the father\'s (the chair, 17:02 UTC on 2026-12-14)', () => {
     const n = P.ARABIC_NICKNAMES.length;
-    for (const over of [{ tier: 'city', title: 'the guild master' }, { tier: 'thorp' }]) {
-      const xs = many(8000, () => over);
-      expect(share(xs, 'nickname')).toBeGreaterThan(n / 100 - 0.012); expect(share(xs, 'nickname')).toBeLessThan(n / 100 + 0.012);
+    // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the chair's word of 22:48 UTC; the owner's order to quadruple the pools): n / 100 to min(n, 10) / 100 on the
+    // city's card and min(n, 15) / 100 on the thorp's, and the tailor's father share 0.34 to 0.40 to 0.27 to 0.33 (40 less 10, was 40 less 3): the old
+    // figures assumed the pool of 3, below the measure's own cap (10 of the middling, 15 of the country), which the pool of 12 now meets
+    for (const [over, cap] of /** @type {Array<[Record<string, string>, number]>} */ ([[{ tier: 'city', title: 'the guild master' }, 10], [{ tier: 'thorp' }, 15]])) {
+      const xs = many(8000, () => over); const w = Math.min(n, cap) / 100;
+      expect(share(xs, 'nickname')).toBeGreaterThan(w - 0.012); expect(share(xs, 'nickname')).toBeLessThan(w + 0.012);
     }
     const mid = many(8000, () => ({ tier: 'city', title: 'the tailor' })); // a face whose every form is open
-    expect(share(mid, 'father')).toBeGreaterThan(0.34); expect(share(mid, 'father')).toBeLessThan(0.40);
+    expect(share(mid, 'father')).toBeGreaterThan(0.27); expect(share(mid, 'father')).toBeLessThan(0.33);
     const taken = new Set(); const borne = [];
     for (let i = 0; i < 600; i += 1) {
       const { name, form } = make({ id: `k${i}`, value: (i * 7919) % 10007 / 10007, tier: 'thorp', takenNames: taken });
