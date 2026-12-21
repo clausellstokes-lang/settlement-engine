@@ -133,7 +133,8 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
       expect(container.querySelector('[data-testid="rumors-teaser"] [data-under-development-mark]'), 'the launch skin\'s mark').toBeTruthy();
       expect(container.querySelector('[data-testid="town-rumors"]')).toBeNull();
       expect(heads(container)).toEqual([]);
-      expect(container.textContent).toBe('Under development');
+      // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
+      expect(container.textContent).toBe('No rumours at present.Under development');
       expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });

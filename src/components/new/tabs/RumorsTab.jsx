@@ -243,7 +243,7 @@ function TownRumorCard({ words }) {
 /** @param {{ settlement: any }} props */
 function TownRumors({ settlement }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
-  if (!words.length) return null;
+  if (!words.length) return <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
@@ -268,7 +268,7 @@ import { publicProseOf } from '../../../domain/display/publicProse.js'; // THE L
 function LiftedRumors({ settlement }) {
   const site = publicProseOf(settlement, 'town:rumors');
   const rows = (Array.isArray(site) ? site : []).filter((r) => r && typeof r.telling === 'string' && r.telling && typeof r.heard === 'string');
-  if (!rows.length) return null;
+  if (!rows.length) return <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
@@ -283,4 +283,11 @@ function LiftedRumors({ settlement }) {
       </div>
     </section>
   );
+}
+import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
+
+/** NO RUMOURS AT PRESENT (the owner's words of 2026-12-21), as the crisis page with no crisis: one line in the body's own type
+ *  and ink, no head; on a reader's face the same whether the town holds none or none is lifted. */
+function NoRumours() {
+  return <p className="lk-rumors-line">{TOWN_PAGE_WORDS.noRumours}</p>;
 }

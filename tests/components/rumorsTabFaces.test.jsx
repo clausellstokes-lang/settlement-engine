@@ -59,8 +59,9 @@ describe('the Rumors tab: a reader\'s face loses the sentence and gains nothing'
     test(name, () => {
       const { container } = render(<RumorsTab settlement={town} saveId="rm-faces" {...props} />);
       // node for node: the tab (the kit's page, LOOK WORLD B 3), the teaser, its one paragraph, the mark
-      expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('article[rumors-tab](div[rumors-teaser](p(span[mark]())))');
-      expect(container.textContent).toBe(MARK);
+      // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
+      expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('article[rumors-tab](p(),div[rumors-teaser](p(span[mark]())))');
+      expect(container.textContent).toBe(`No rumours at present.${MARK}`);
       expect(container.textContent).not.toContain(sentence()); // anchored: the face's whole text is the mark, asserted on the line above
       expect(screen.queryByTestId('town-rumors')).toBeNull();
       for (const w of townRumorWordsOf(town)) {

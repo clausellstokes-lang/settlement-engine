@@ -672,7 +672,8 @@ describe('RumorsTab — the launch teaser (X-7b); the mark stands alone on every
     for (const props of [{ publicDossier: true }, { playerView: true }]) {
       useStore.__set({ auth: { tier: 'premium' }, campaigns: [], savedSettlements: [] });
       const { container } = render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" {...props} />);
-      expect(container.textContent).toBe('Under development');
+      // RE-AIMED (the owner's words of 2026-12-21, "No rumours at present."; LIFT 1, unit E): the face gains that one line before the teaser. Was: the mark alone.
+      expect(container.textContent).toBe('No rumours at present.Under development');
       cleanup();
     }
   });
