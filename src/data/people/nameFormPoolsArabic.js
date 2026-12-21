@@ -64,7 +64,12 @@ export const ARABIC_TRADE_OF = Object.freeze({
  * UTC on 2026-12-14: in a reader's ear one famous person's own).
  */
 export const ARABIC_TRADES = Object.freeze(['al-Khayyat', 'al-Najjar', 'al-Haddad', 'al-Dabbagh', 'al-Qassab', 'al-Khabbaz',
-  'al-Attar', 'al-Sayrafi', 'al-Sabbagh', 'al-Fakhkhar', 'al-Tahhan', 'al-Warraq', 'al-Bazzaz', 'al-Baqqal']);
+  'al-Attar', 'al-Sayrafi', 'al-Sabbagh', 'al-Fakhkhar', 'al-Tahhan', 'al-Warraq', 'al-Bazzaz', 'al-Baqqal',
+  'al-Ashshab', 'al-Assal', 'al-Banna', 'al-Baytar', 'al-Burnusi', 'al-Dahhan', 'al-Dallal', 'al-Dhari', 'al-Habbak',
+  'al-Habbal', 'al-Haffar', 'al-Hariri', 'al-Hassar', 'al-Jallab', 'al-Jannan', 'al-Jarrar', 'al-Jawhari', 'al-Juludi',
+  'al-Kammad', 'al-Karabisi', 'al-Kattani', 'al-Muallim', 'al-Muwaththiq', 'al-Nahhas', 'al-Nahwi', 'al-Qalanisi', 'al-Qammah',
+  'al-Qassar', 'al-Qattan', 'al-Rai', 'al-Rammah', 'al-Rashshash', 'al-Saigh', 'al-Sakkak', 'al-Sarraj', 'al-Shamma',
+  'al-Shuruti', 'al-Tammar', 'al-Wazzan', 'al-Zajjaj', 'al-Zaqqaq', 'al-Zayyat']);
 
 /**
  * A4, A HOME ELSEWHERE: the game's own device, so that no real city is named (N-34 point 3 (c)): a place-word of the culture's
@@ -81,18 +86,23 @@ export const ARABIC_PLACE_WORDS = Object.freeze({
  * three that serve; "al-Rashidi" is held out (the name of a dynasty and of the first caliphs in another shape). The measure gives
  * no count.
  */
-export const ARABIC_FAMILIES = Object.freeze(['al-Jabiri', 'al-Karimi', 'al-Nuri']);
+export const ARABIC_FAMILIES = Object.freeze(['al-Jabiri', 'al-Karimi', 'al-Nuri',
+  'al-Abdusi', 'al-Ammari', 'al-Asimi', 'al-Awfi', 'al-Humaydi', 'al-Labidi', 'al-Shabibi', 'al-Tarifi', 'al-Walidi']);
 
 /** A6, A TRIBE: a tribe's name of belonging (kin, as the Steppe-inspired clans are, N-20 point 4 (e)). The measure asks about 10: 7. */
 export const ARABIC_TRIBES = Object.freeze(['al-Tamimi', 'al-Azdi', 'al-Asadi', 'al-Sulami', 'al-Thaqafi', 'al-Hudhali',
-  'al-Juhani']);
+  'al-Juhani',
+  'al-Absi', 'al-Asbahi', 'al-Ansi', 'al-Bahili', 'al-Dabbi', 'al-Judhami', 'al-Jufi', 'al-Kalai', 'al-Khathami', 'al-Kilabi',
+  'al-Kinani', 'al-Laythi', 'al-Maafiri', 'al-Madhhiji', 'al-Muharibi', 'al-Nakhai', 'al-Qaysi', 'al-Ruayni', 'al-Sadusi',
+  'al-Taghlibi', 'al-Zubaydi']);
 
 /**
  * A9 AND A12, THE NOBLE HOUSE AND ITS CLIENTS: a house's name of belonging, one house a noble power of a town (N-20 point 6 (b)),
  * borne by its kin and by six in ten of its servants (N-20 point 3 (b)). Each the name of a patrician house of the age, none a
  * dynasty's. Disjoint from the families: a family's name never marks a house.
  */
-export const ARABIC_HOUSES = Object.freeze(['al-Bahiri', 'al-Balawi', 'al-Nasihi', 'al-Mahmi', 'al-Harashi']);
+export const ARABIC_HOUSES = Object.freeze(['al-Bahiri', 'al-Balawi', 'al-Nasihi', 'al-Mahmi', 'al-Harashi',
+  'al-Masarjisi', 'al-Suluki', 'al-Sabuni', 'al-Furati', 'al-Qushayri', 'al-Furaki', 'al-Shahhami', 'al-Saidi', 'al-Haskani']);
 
 /**
  * A10, THE SOVEREIGN'S TITLE OF REIGN, before the given name ("al-Mansur Yusuf"); none a name of God (so not "al-Zahir",
@@ -112,7 +122,8 @@ export const ARABIC_HONORIFICS = Object.freeze(['Amin al-Dawla', 'Amid al-Dawla'
  * as the owner saw it: "Salim al-Araj", "Dalila al-Awra"): the Lame, the Tall, the One-Eyed, a woman's in the woman's form; each
  * declared whole to the reader as a byname (`nameForms.js`), so none reads as a name of belonging.
  */
-export const ARABIC_NICKNAMES = Object.freeze(['al-Araj', 'al-Tawil', 'al-Awar']);
+export const ARABIC_NICKNAMES = Object.freeze(['al-Araj', 'al-Tawil', 'al-Awar',
+  'al-Darir', 'al-Saghir', 'al-Kabir', 'al-Tayyib', 'al-Jamil', 'al-Ashab', 'al-Musaffir', 'al-Thaghri', 'al-Sanna']);
 export const ARABIC_NICKNAMES_WOMEN = Object.freeze(['al-Arja', 'al-Tawila', 'al-Awra']);
 
 /**
