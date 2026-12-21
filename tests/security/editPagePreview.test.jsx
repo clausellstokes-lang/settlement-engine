@@ -237,6 +237,25 @@ describe('(g) where no answer comes the page does not become the preview', () =>
     await previewStands();
     expect(document.body.textContent).not.toContain(SHARING.previewFailed);
   }, 30000);
+
+  // ADDED (FIX 2, THE CHAIR'S NAMED CHANGE under the owner's signing of 19:28:49 UTC on 2026-12-20): the failure line is gone
+  // at the second press while that press's answer is still pending, the line found by its role and its class, never its words.
+  test('the failure line is gone after a second press, while the second answer is still pending', async () => {
+    statusRead.preview = { data: null, error: { message: 'no' } };
+    await page();
+    await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    expect(document.querySelector('.ms-error[role="alert"]'), 'anchored: the first press failed and its line stands').not.toBeNull();
+    let answer = () => {};
+    statusRead.preview = new Promise((r) => { answer = r; });
+    await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    expect(previewAsked.length, 'anchored: the second press asked the server, and its answer has not come').toBe(2);
+    expect(document.querySelector('[data-reader-preview]'), 'anchored: the answer is still pending').toBeNull();
+    expect(document.querySelector('.ms-error[role="alert"]'), 'the failure line is gone while the answer is pending').toBeNull();
+    await act(async () => { answer({ data: ROW, error: null }); });
+    await previewStands();
+  }, 30000);
 });
 
 describe('(V9) "Exit preview" leaves in one press; the preview never stands from an older answer', () => {
