@@ -95,6 +95,29 @@ export function withPowerArticle(text, name) {
 }
 
 /**
+ * A COMPOSED LINE THAT NAMES A SIMPLER BASE NAME IN A BARE SLOT (d2's pools, the chair's ruling of 2026-12-21; a pool fills
+ * the slot with `powerNameInSentence`): the name's own "the" opening a sentence takes its capital ("The Merchants and the
+ * Military are at odds"), and each held seam whose verb and pronoun follow that name alone takes a plural name's number
+ * (the `[one, many]` pairs the pool hands in: "the Merchants of Ashford are feuding with their rivals"). A line naming no
+ * simpler name is returned as it is (the same object), so a town stored before reads as before.
+ * @template {{text?: unknown}|null} L @param {L} line @param {ReadonlyArray<unknown>} names
+ * @param {ReadonlyArray<readonly [string, string]>} [seams] @returns {L}
+ */
+export function withBornPowerLine(line, names, seams = []) {
+  if (!line || typeof line.text !== 'string') return line;
+  let said = line.text;
+  for (const name of names) {
+    const words = basePowerWordsOf(name);
+    if (!words) continue;
+    const body = String(name).trim();
+    if (words.article) said = said.replace(new RegExp(`(^|[.!?]["\u201d\u2019')]?\\s+)the ${body}\\b`, 'g'), `$1The ${body}`);
+    if (!words.plural) continue;
+    for (const [one, many] of seams) said = said.replace(new RegExp(`\\b([Tt]he ${body}\\b[^;.!?]*?)${one.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'g'), `$1${many}`);
+  }
+  return said === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text: said }));
+}
+
+/**
  * A chip or a rank line that names a power by its roster label ("first of Military/Guard"), set inside a sentence: each
  * catalogue label in PROSE_FORMS takes its prose form ("first of The Guard"). For a sentence that quotes a chip whole
  * (pdf/lib/headlines.js :: npcsHeadline); the chip itself keeps the roster's label.
