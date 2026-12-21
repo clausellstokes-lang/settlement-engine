@@ -6,9 +6,9 @@
  *   - the control KEEPS ITS OWN LABEL and wears the launch skin (the regal purple ground with
  *     the gold letters): a Button child is given `variant="launch"`, any other child `launch`;
  *   - it is NOT disabled, so it still takes focus and hover;
- *   - on hover and on keyboard focus a small "Available at launch" pill shows beneath it, and
- *     the control is described by that pill (`aria-describedby`), so a screen reader announces
- *     "Export PDF, available at launch";
+ *   - the control is described by the "Available at launch" pill's words (`aria-describedby`), so
+ *     a screen reader announces "Export PDF, available at launch"; the pill is drawn for no eye
+ *     (POP-UPS 8, MONEY $4: it was a tooltip shown on hover and on keyboard focus);
  *   - a click (any device, touch included) is caught in the capture phase before the control's
  *     own handler, which never fires, and unfolds AvailableAtLaunchDialog's words UNDER THE
  *     CONTROL, IN THE PAGE'S FLOW (POP-UPS 8, MONEY $3: it was a pop-up on a dimmed ground). A
@@ -37,14 +37,18 @@ import { useStore } from '../../store/index.js';
  *   block: the control fills its row; sentence: the dialog's sentence when the control is not an
  *   export (the dialog's own export sentence otherwise)
  */
+/** Drawn for no eye: the description's words, read by a screen reader, taking no room and showing nothing (no layer). */
+const UNDRAWN = /** @type {const} */ ({
+  display: 'block', width: 1, height: 1, margin: -1, padding: 0, border: 0, overflow: 'hidden',
+  clip: 'rect(0 0 0 0)', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
+});
+
 export default function LaunchGatedExport({ gated: gatedOverride, gallery = false, block = false, sentence, children }) {
   const staff = useStore(selectExportStaff);
   const gated = typeof gatedOverride === 'boolean' ? gatedOverride : !exportsOpenFor({ staff, gallery });
   const pillId = useId();
   const wrapRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
   const partRef = useRef(/** @type {HTMLSpanElement | null} */ (null));
-  const [hover, setHover] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
   if (!gated) return children;
 
@@ -72,7 +76,6 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
     if (partRef.current?.contains(event.target)) return;
     event.preventDefault();
     event.stopPropagation();
-    setHover(false);
     setOpen(true);
   };
 
@@ -90,21 +93,12 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
       data-launch-gate=""
       style={{ position: 'relative', display: block ? 'block' : 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', width: block ? '100%' : undefined }}
       onClickCapture={intercept}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
     >
       {gatedChild}
-      <span
-        id={pillId}
-        role="tooltip"
-        style={{
-          display: (hover || focused) && !open ? 'block' : 'none',
-          position: 'absolute', top: '100%', left: 0, marginTop: 4, zIndex: 50,
-          whiteSpace: 'nowrap', pointerEvents: 'none',
-        }}
-      >
+      {/* $4 (POP-UPS 8, MONEY): the pill drawn under the control on hover and focus was a layer (a tooltip); it is drawn no
+          more. Its words stay the control's description, word for word, drawn for no eye, and stand in plain sight in the
+          part the press unfolds. */}
+      <span id={pillId} style={UNDRAWN}>
         <AvailableAtLaunchPill />
       </span>
       <span ref={partRef} style={{ display: 'block' }}>

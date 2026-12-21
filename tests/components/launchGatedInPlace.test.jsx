@@ -65,3 +65,17 @@ describe('$3: the press unfolds the words in place', () => {
     expect(screen.queryByRole('region', { name: WORDS })).toBeNull();
   });
 });
+
+describe('$4: no pill on hover or focus', () => {
+  it('hover and focus draw no layer; the words stay the control\'s description', () => {
+    const { button } = mount();
+    const id = button.getAttribute('aria-describedby');
+    const desc = id ? document.getElementById(id) : null;
+    expect(desc?.textContent).toBe(WORDS);
+    fireEvent.mouseEnter(button.parentElement);
+    fireEvent.focus(button);
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    expect(desc.style.position).not.toBe('absolute');
+    expect(desc.style.clip || desc.style.clipPath, 'drawn for no eye').toBeTruthy();
+  });
+});
