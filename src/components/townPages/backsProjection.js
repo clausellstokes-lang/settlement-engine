@@ -3,11 +3,11 @@
  * if anything is changed at all amongst the power situation because of this."; the chair's ruling of 16:27 UTC, point 7).
  *
  * Pure: the lines say what Save would change and no more. EACH LINE IS A DIFFERENCE OF THE POWER PAGE'S OWN READINGS of the two
- * records (`derivePowerStrata`, `rulerRiskOf`, `outrankingRivalOf`, `powerStructure.publicLegitimacy`): no second reckoning of power
+ * records (`derivePowerStrata`, `rulerRiskOf`, `powersAboveRulerOf`, `powerStructure.publicLegitimacy`): no second reckoning of power
  * is written here, so the projection can never disagree with the page. It names only the powers the page lists (`listedPowersOf`).
  * Where nothing changes, one line says so.
  */
-import { derivePowerStrata, outrankingRivalOf } from '../../domain/dossier/powerStrata.js';
+import { derivePowerStrata, powersAboveRulerOf } from '../../domain/dossier/powerStrata.js';
 import { listedPowersOf } from '../../domain/dossier/powerSupport.js';
 import { rulerRiskOf } from '../new/tabs/power/PowerStrata.jsx';
 import {
@@ -34,13 +34,14 @@ function readingsOf(settlement) {
     if (row.power > top) { top = row.power; most = name; tied = false; } else if (row.power === top) tied = true;
   }
   const risk = rulerRiskOf(settlement);
-  const rival = outrankingRivalOf(settlement);
+  // the listed powers standing above the ruling house (its floor read as `outrankingRivalOf` reads it)
+  const above = new Set(powersAboveRulerOf(settlement).filter((n) => listed.has(n)));
   const leg = settlement?.powerStructure?.publicLegitimacy;
   return {
     rows,
     most: tied ? null : most,
     risk: risk ? risk.label : null,
-    rival: rival && listed.has(rival) ? rival : null,
+    above,
     legitimacy: leg && typeof leg.score === 'number' ? { score: leg.score, word: String(leg.label || '') } : null,
   };
 }
@@ -65,7 +66,8 @@ export function backsProjection(before, after) {
     if (was && was.stand !== now.stand) lines.push(contendLine(name, now.stand));
   }
   if (a.risk && b.risk && a.risk !== b.risk) lines.push(seatRiskLine(b.risk));
-  if (b.rival && b.rival !== a.rival) lines.push(outranksLine(b.rival));
+  // a line for each listed power that NEWLY outranks the ruler; one that already stood above it gets none
+  for (const name of b.rows.keys()) if (b.above.has(name) && !a.above.has(name)) lines.push(outranksLine(name));
   if (a.legitimacy && b.legitimacy && a.legitimacy.score !== b.legitimacy.score) {
     lines.push(legitimacyLine(b.legitimacy.score > a.legitimacy.score, a.legitimacy.word !== b.legitimacy.word && b.legitimacy.word ? b.legitimacy.word : null));
   }

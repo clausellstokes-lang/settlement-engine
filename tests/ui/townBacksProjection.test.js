@@ -9,9 +9,10 @@ import { backingRowFor } from '../../src/data/institutionBacking.js';
 import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { backsProjection } from '../../src/components/townPages/backsProjection.js';
-import { derivePowerStrata, outrankingRivalOf } from '../../src/domain/dossier/powerStrata.js';
+import { derivePowerStrata, powersAboveRulerOf } from '../../src/domain/dossier/powerStrata.js';
 import { listedPowersOf } from '../../src/domain/dossier/powerSupport.js';
 import { rulerRiskOf } from '../../src/components/new/tabs/power/PowerStrata.jsx';
+import { moveShare } from '../../src/components/townPages/backsSliders.js';
 
 const make = (settType, i) => generateSettlementPipeline({ settType, culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: `ts5-${settType}-${i}`, customContent: {} });
 const TOWNS = [['village', 0], ['town', 0], ['city', 0]].map(([s, i]) => make(s, i));
@@ -90,8 +91,10 @@ describe('the projection', () => {
       }));
       const ra = rulerRiskOf(town)?.label; const rb = rulerRiskOf(after)?.label;
       expect(lines.includes(`Risk to the seat: ${String(rb).toLowerCase()}`)).toBe(!!ra && !!rb && ra !== rb);
-      const va = outrankingRivalOf(town); const vb = outrankingRivalOf(after);
-      expect(lines.includes(`${vb} now outranks the ruler`)).toBe(!!vb && vb !== va);
+      const va = powersAboveRulerOf(town); const vb = powersAboveRulerOf(after);
+      expect(lines.filter((l) => l.endsWith(' now outranks the ruler'))).toEqual(
+        [...b.keys()].filter((n) => vb.includes(n) && !va.includes(n)).map((n) => `${n} now outranks the ruler`),
+      );
       const la = town.powerStructure.publicLegitimacy; const lb = after.powerStructure.publicLegitimacy;
       expect(lines.some((l) => l.startsWith('Legitimacy falls'))).toBe(lb.score < la.score);
       expect(lines.some((l) => l.startsWith('Legitimacy rises'))).toBe(lb.score > la.score);
@@ -128,5 +131,41 @@ describe('the projection', () => {
       const lines = backsProjection(hide(town), hide(after));
       expect(lines.some((l) => l.includes(rival))).toBe(false);
     }
+  });
+
+  // THE RULE (the owner was told it): the line prints for a power only when it NEWLY outranks the ruler
+  test('a power that already outranked the ruler gets no outranks line', () => {
+    const s = generateSettlementPipeline({ settType: 'city', selectedStressesRandom: false, selectedStresses: ['politically_fractured'] }, null, { seed: 'pl-politically_fractured-city-0', customContent: {} });
+    expect(nameOf(governingFactionOf(s))).toBe('City Council');
+    const p = houseBackPointsOf(s, 'City hall');
+    const pts = moveShare(p.split, p.listed.indexOf('Military/Guard'), 60);
+    const result = applyTownChange(ROW(s), { kind: 'set-backs', house: 'City hall', split: p.listed.map((n, k) => [n, pts[k]]) });
+    expect(result.ok).toBe(true);
+    const power = (t, n) => t.powerStructure.factions.find((f) => f.faction === n).power;
+    expect(power(s, 'Military/Guard')).toBeGreaterThan(power(s, 'City Council'));
+    const lines = backsProjection(s, result.town.settlement);
+    expect(lines).not.toContain('Military/Guard now outranks the ruler');
+    expect(lines.filter((l) => l.endsWith(' now outranks the ruler'))).toEqual(
+      [...pageRows(result.town.settlement).keys()].filter((n) => n !== 'City Council'
+        && power(s, n) <= power(s, 'City Council') && power(result.town.settlement, n) > power(result.town.settlement, 'City Council'))
+        .map((n) => `${n} now outranks the ruler`),
+    );
+  });
+
+  test('a power that newly rises above the ruler gets the line; two that rise get a line each', () => {
+    const [village] = TOWNS;
+    const ruler = nameOf(governingFactionOf(village));
+    const rivals = village.powerStructure.factions.filter((f) => !f.hidden && f.faction !== ruler && listedPowersOf(village).includes(f.faction));
+    expect(powersAboveRulerOf(village).includes(rivals[0].faction) || powersAboveRulerOf(village).includes(rivals[1].faction)).toBe(false);
+    const one = structuredClone(village);
+    one.powerStructure.factions.find((f) => f.faction === rivals[0].faction).power = 99;
+    expect(backsProjection(village, one).filter((l) => l.endsWith(' now outranks the ruler'))).toEqual([`${rivals[0].faction} now outranks the ruler`]);
+    const two = structuredClone(one);
+    two.powerStructure.factions.find((f) => f.faction === rivals[1].faction).power = 98;
+    expect(backsProjection(village, two).filter((l) => l.endsWith(' now outranks the ruler')).sort()).toEqual(
+      [`${rivals[0].faction} now outranks the ruler`, `${rivals[1].faction} now outranks the ruler`].sort(),
+    );
+    // the one that already stood above: no line for it
+    expect(backsProjection(one, two).filter((l) => l.endsWith(' now outranks the ruler'))).toEqual([`${rivals[1].faction} now outranks the ruler`]);
   });
 });

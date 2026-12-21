@@ -500,18 +500,36 @@ export const APPEARS_TO_GOVERN = 'Holds the title, but the decisions that matter
  * @returns {string | null}
  */
 export function outrankingRivalOf(settlement, options) {
+  /** @type {StrataFaction | null} */
+  let best = null;
+  for (const f of rivalsAboveRulerOf(settlement, options)) if (!best || num(f.power) > num(best.power)) best = f;
+  return best ? nameOf(best) || null : null;
+}
+
+/**
+ * Every power standing above the ruling house's own floor, the governing power and the ruling house apart: the rows
+ * `outrankingRivalOf` chooses its foremost among, in the record's order.
+ * @param {RulingPowerSettlement | null | undefined} settlement
+ * @param {StrataOptions} [options] the audience (the reader's, unless the caller is the owner's own document)
+ * @returns {StrataFaction[]}
+ */
+function rivalsAboveRulerOf(settlement, options) {
   const governing = governingFactionOf(settlement);
-  if (!governing) return null;
+  if (!governing) return [];
   const factions = /** @type {StrataFaction[]} */ (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
   const house = rulingHouseApartOf(settlement, options)?.holder || governing;
   const floor = num(house.power);
-  /** @type {StrataFaction | null} */
-  let best = null;
-  for (const f of factions) {
-    if (f === governing || nameOf(f) === nameOf(governing) || f === house || nameOf(f) === nameOf(house)) continue;
-    if (num(f.power) > (best ? num(best.power) : floor)) best = f;
-  }
-  return best ? nameOf(best) || null : null;
+  return factions.filter((f) => !(f === governing || nameOf(f) === nameOf(governing) || f === house || nameOf(f) === nameOf(house)) && num(f.power) > floor);
+}
+
+/**
+ * The names of the powers standing above the ruling house, its floor read as `outrankingRivalOf` reads it.
+ * @param {RulingPowerSettlement | null | undefined} settlement
+ * @param {StrataOptions} [options]
+ * @returns {string[]}
+ */
+export function powersAboveRulerOf(settlement, options) {
+  return rivalsAboveRulerOf(settlement, options).map((f) => nameOf(f)).filter(Boolean);
 }
 
 /**
