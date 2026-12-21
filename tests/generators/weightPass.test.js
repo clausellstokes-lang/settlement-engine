@@ -48,8 +48,9 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     const after = forge(CUT_OFF);
     // RE-AIMED (CRIME 3, step (iii), the owner's ordered design of 2026-12-21): the road is laid after the weigher; the
     // criminal power holds what its money buys and the open powers share the rest: weighTown's figures, but
-    // City-State Council 24 -> 23 and Thieves' Guild 6 -> 7
-    expect(powersOf(after)).toEqual({ ...Object.fromEntries(expected.powers.map((p) => [p.faction, p.power])), 'City-State Council': 23, "Thieves' Guild": 7 });
+    // City-State Council 24 -> 23 and Thieves' Guild 6 -> 7; RE-AIMED AGAIN (step (iv) b: the points after the brakes,
+    // from the criminal houses' own part): City-State Council 25, Military/Guard 15, Thieves' Guild 4
+    expect(powersOf(after)).toEqual({ ...Object.fromEntries(expected.powers.map((p) => [p.faction, p.power])), 'City-State Council': 25, 'Military/Guard': 15, "Thieves' Guild": 4 });
     expect(powersOf(after)).not.toEqual(powersOf(before));
     expect(after.economicState.incomeSources).not.toEqual(before.economicState.incomeSources);
     // RE-AIMED (INCOME SHARES 3, the owner's ordered rule of 2026-12-20): the reckoner lays the shares and the order last,
