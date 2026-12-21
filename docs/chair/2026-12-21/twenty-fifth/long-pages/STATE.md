@@ -2,13 +2,29 @@
 
 Lane: lane/long-pages-2026-12-21. Base: lane/fifth-join-2026-12-13 at 9dfdb81e176e7555b9c8b749e53b877ba3c72d84 (join 27).
 Seat: LONG PAGES 1. Order: build every row of SHEET.md, in its order, a commit a row; HELD rows alone, "HELD" in the title.
-Updated: 2026-12-21 12:54 UTC.
+Updated: 2026-12-21 13:14 UTC.
 
 ## BUILT, by sha
-- SHEET.md and this STATE: the first commit.
+- 29e2fbe9 SHEET.md and this STATE.
+- 1cc3fdd8 H1.
+- a83c1855 H2 HELD.
+- 7af1b8b0 H3.
 
-## RED ON THE BASE (before any change)
-- (to be measured)
+## RED ON THE BASE (before any change; 76 named files, 13 red)
+- tests/build/vendorPdfLazy.test.js (2 cases)
+- tests/components/createFirstScreen.guards.test.jsx (4)
+- tests/components/layeredConfigurationPanel.test.jsx (1)
+- tests/components/welcomeJourney.test.jsx (1)
+- tests/copy/defencePrinted.test.jsx (1)
+- tests/copy/voiceMechanics.test.js (1)
+- tests/design/deepCraftKillList.test.js (2)
+- tests/lint/guideControls.guard.test.js (1; G1 cures it)
+- tests/lint/negativeAssertionAnchor.walker.test.js (2)
+- tests/lint/proseDrawnAnchors.walker.test.js (1)
+- tests/lint/sourceCitationIntegrity.walker.test.js (3)
+- tests/lint/sovereigntyLightingContract.walker.test.js (2)
+- tests/ui/pricingPageBands.test.jsx (1)
+- tests/lint/oneSpelling.walker.test.js (3) and tests/lint/presumedThings.walker.test.js (3), measured at H3; no row of this lane's added to them
 
 ## RED AND WHY
 - none yet
@@ -23,7 +39,10 @@ Updated: 2026-12-21 12:54 UTC.
 - none yet
 
 ## TESTS RE-AIMED (file; old; new; cause)
-- none yet
+- tests/components/sellingDoors.test.jsx (2), tests/ui/homeLanding.test.jsx, tests/copy/landingClaimsParity.test.js; "Copy from the Gallery"; "Import from the Gallery"; H2
+- tests/data/foundingWorldBones.test.js; teaser and two clause labels "harbor"; "harbour"; H3
+- tests/lint/presumedThings.widened.register.json (2 rows); old teaser, hash fc62ae5e4b99161a; new teaser, hash be53beba542ee95b; H3
+- tests/lint/oneSpelling.register.json; the sampleSettlements 'harbor' row; removed (cured, shrink-only); H3
 
 ## CHOICES NOT BUILT
 - none yet
