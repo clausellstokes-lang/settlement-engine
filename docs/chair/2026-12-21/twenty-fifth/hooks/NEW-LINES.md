@@ -530,3 +530,49 @@ NEW, NOT WIRED:
 28. Names the hour when they mean to stop talking, and keeps to it
 29. Says 'truly?' to everything, as if nothing had ever been true before
 30. Speaks in the present tense about things long past
+
+# THE SECOND SHEET, HOOKS: "OTHER" TO 120 (the chair's ruling of 2026-12-21). NOT WIRED.
+
+## HOOKS, OTHER (NPC_FACTION_LOYALTY.other): 80 wired today (the first sheet's 40 among them), 40 new here, 120 after
+
+NEW, NOT WIRED (each with its beat):
+1. They promised a dying friend to look after someone, and that someone has turned out to have enemies. [divided_loyalty]
+2. A neighbour has been wearing something that was buried with a member of their family. [grief]
+3. They have been given the wrong change, in their favour, by the same person three times running. [hidden_debt]
+4. Their roof was mended while they were away, and the bill has gone to someone they have never heard of. [secret_identity]
+5. A song about them is being sung where they cannot quite hear the words. [rivalry]
+6. They share a name with someone who has done something unforgivable, and people have stopped asking which one they are. [secret_identity]
+7. An old sweetheart has moved into the same street, married, and nods to them as to a stranger. [forbidden_love]
+8. They were given a fine thing in thanks, and have since seen its twin on someone who says theirs was stolen. [crime_ring]
+9. Only one other person still alive knows what they did years ago, and that person has started drinking. [blackmail]
+10. They were chosen to hold the stakes in a wager, and one of the parties has died. [hidden_debt]
+11. They have been asked to stand sponsor to a child whose father nobody will name. [secret_identity]
+12. Someone who did them a good turn asked only for their name in return, and has been using it. [betrayal]
+13. They wrote two letters in one evening and are fairly sure they sealed each in the other's cover. [looming_threat]
+14. A thing they said in drink has become a promise in the mouths of those who heard it. [hidden_debt]
+15. They cannot find the paper that proves the roof over their head is theirs, and someone has politely asked to see it. [looming_threat]
+16. A neighbour's child follows them everywhere and has started repeating what they say at home. [forbidden_knowledge]
+17. They have been left a share in something by a person they wronged, and cannot tell whether it is forgiveness. [old_wound]
+18. Someone they turned away from their door on a bad night was found dead in the morning. [grief]
+19. They have paid a small sum every month for years for a reason nobody remembers, and the collector has just stopped coming. [vanished_person]
+20. Two people have come to them separately to ask whether the other can be trusted. [divided_loyalty]
+21. A youth they once caught stealing and let go has grown up and come to thank them, a little too publicly. [old_wound]
+22. They buried a keepsake in the wrong place years ago, and someone is about to dig there. [forbidden_knowledge]
+23. The friend who always loses to them at dice has started winning, and smiling. [rivalry]
+24. They have been asked to speak at a burial for someone they could not stand. [grief]
+25. A new neighbour knows the inside of their house too well for a first visit. [outsider_suspicion]
+26. They overpaid a debt by mistake, and the lender insists the sum was exact. [hidden_debt]
+27. They have been asked to keep a neighbour's savings safe from the neighbour's own family. [divided_loyalty]
+28. Something they made or mended has been used to hurt someone. [old_wound]
+29. They know who has been stealing from a neighbour, and it is the neighbour's own child. [forbidden_knowledge]
+30. A bargain they struck on a handshake is remembered differently by the other hand. [rivalry]
+31. They have been sent the bill for a funeral they did not order, for a person they do not know. [secret_identity]
+32. Someone sits where they used to sit, and nobody has told them why. [rivalry]
+33. They were taught a remedy by their grandmother, and the last person they gave it to has not woken. [looming_threat]
+34. A neighbour they nursed through an illness has left without thanks and has been speaking ill of the care. [betrayal]
+35. They kept a lost thing in hope of a reward, and now no reward is offered and the owner is in real need. [hidden_debt]
+36. An old enemy has asked, through a friend, to be forgiven before dying, and wants an answer today. [old_wound]
+37. A meal they cooked for a gathering made no one ill but one, and that one is important. [looming_threat]
+38. They are the only witness to a kindness that the doer wants kept secret and the receiver wants known. [divided_loyalty]
+39. People have begun asking their advice on a matter they know nothing about, because of something a friend said of them. [secret_identity]
+40. They took the blame for something small long ago, and it is now being counted as the first of several. [looming_threat]
