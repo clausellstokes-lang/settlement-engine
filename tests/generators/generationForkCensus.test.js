@@ -364,7 +364,17 @@ const PICK_VARIANT_CALLS = 31;
 // `<seed>::rare-secrets::<family>::<person id>`), the natures, deeds and ties families for each of the probe row's ten named
 // people (30) and the outsiders' `::place` (1). Every string is the record's own seed and a person's own id: no clock, no
 // order of iteration, no view state; the town's stream of draws untouched. The register's fnv1a32External moves with it.
-const FNV_EXTERNAL_CALLS = 54;
+// RE-KEYED 2026-12-21 (BIRTHS (d) A6, lane/births-2026-12-21; the chair's ruling on (d): the two new callers named and registered,
+// not a re-deal pin): 54 -> 56, MEASURED by A6 at the lane's tip and attributed BY IDENTITY against the base 9dfdb81e (a probe
+// dumping each external fnv1a32 string with its first src frame on the probe row, on both trees): the base's 54 stand caller for
+// caller (foodways 3, fingerprintPowerEconomyInput 6, upkeep rolls 6, the tie prose 6, the faction conflicts 2, rare secrets 31;
+// the conflicts' strings now name 'Merchants>Artisans' and 'Artisans>Gentry', the rare secrets' 'npc_power_gentry', one tie
+// re-dealt 'Adela Hoffmann>Xavier Braun'). The +2: people/dealingLinesOfTown.js :: dealingLinesOfTown's `key`,
+// `<seed>::dealing::npc_courthouse` and `<seed>::dealing::npc_power_gentry`. The births re-deal the Gentry's lord (Xavier Braun,
+// was Gunter Schwarz), who now holds the courthouse face's dealing line, a pair's first line; the pass ranks the two cards of
+// that group by one hash each (a group of one is never hashed: at the base each card stood alone). No call site changed. The
+// register's fnv1a32External moves with it.
+const FNV_EXTERNAL_CALLS = 56;
 /** The fork law A1 pins: the mint wrapper's equivalence rests on this line and nothing else. */
 const FORK_LAW = 'fork: (label) => createPRNG(`${seed}::${label}`),';
 /** §6.4's off-corpus block: a wizard-reachable switch, the keys it moves, and 24 seeds. */
