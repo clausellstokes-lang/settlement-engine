@@ -47,11 +47,11 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
   (it mocked the hand list), now 10/10; `tests/config/firstHundred.test.js` was 1 of 5 red (it pinned the hand list
   empty), now 5/5.
 - Red on base before any change: `profileColumnGrants.pglite` 6/6 green, `hostedDefaultGrants.pglite` 53/53 green.
-- STOP (d), sent to the chair: with the migration, `tests/security/profileColumnGrants.pglite.test.js` reds (1: the new column
-  `first_hundred_shown` has no class) and `tests/security/hostedDefaultGrants.pglite.test.js` reds (31: the two new
-  functions have no row in `tests/security/functionGrantClasses.js`). Proposed smallest answer: one class line
-  `first_hundred_shown: 'SERVER'` and two register rows `first_hundred_roll()` ANYONE, `set_first_hundred_shown(boolean)`
-  USER, with the counts line, on the chair's named order (guarded path).
+- STOP (d) CLEARED by THE CHAIR'S NAMED CHANGE (one commit of its own, HELD with the migration): `first_hundred_shown:
+  'SERVER'` in `tests/security/profileColumnGrants.pglite.test.js` (checked: that file's own case "no SERVER column can be
+  changed by its owner" refuses a plain own-row update of it; only the setter writes it); `"first_hundred_roll()":
+  'ANYONE'` and `"set_first_hundred_shown(boolean)": 'USER'` with the counts note in `tests/security/functionGrantClasses.js`.
+  After it: profileColumnGrants 6/6, hostedDefaultGrants 53/53, as on base.
 
 ## NOT FOUND
 - (none)
