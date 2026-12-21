@@ -1,4 +1,7 @@
-/** @vitest-environment jsdom */
+/** @vitest-environment jsdom *
+ * RE-AIMED (POP-UPS 8, MONEY $3): "Available at launch" was a dialog; it unfolds as a region of the page under its control,
+ * word for word, so each read of the dialog so named reads the region so named, present and absent alike.
+ */
 /**
  * exportLaunchTeaserMapPack.test.jsx - the realm map's "Download map (PNG)" and the compendium's
  * content-pack "Export" are export buttons too.
@@ -103,11 +106,12 @@ describe('map PNG and content-pack export, NON-STAFF, before launch', () => {
       expect(control.getAttribute('data-skin')).toBe('launch');
       expect(description(control)).toContain(PILL);
       fireEvent.click(control);
-      const dialog = screen.getByRole('dialog', { name: PILL });
+      const dialog = screen.getByRole('region', { name: PILL });
       expect(fired()).toBe(0);
       // A press inside the dialog leaves its host (the map's More menu) open beneath it.
       fireEvent.mouseDown(dialog);
       fireEvent.click(screen.getByRole('button', { name: 'OK' }));
+      expect(screen.queryByRole('region', { name: PILL })).toBeNull();
       expect(screen.queryByRole('dialog')).toBeNull();
       expect(screen.getByRole('button', { name: new RegExp(label.replace(/[()]/g, '\\$&')) })).toBeTruthy();
     });
@@ -122,7 +126,7 @@ describe('map PNG and content-pack export, STAFF, before launch: they work', () 
       expect(control.getAttribute('data-skin')).not.toBe('launch');
       expect(description(control)).not.toContain(PILL); // anchored: the gated arm above reads PILL through this same description() on these mounts
       fireEvent.click(control);
-      expect(screen.queryByRole('dialog', { name: PILL })).toBeNull();
+      expect(screen.queryByRole('region', { name: PILL })).toBeNull();
       expect(fired()).toBe(1);
     });
   }
@@ -136,7 +140,7 @@ describe('map PNG and content-pack export, NON-STAFF, purchases OPEN: they work'
       const { control, fired } = mount();
       expect(control.getAttribute('data-skin')).not.toBe('launch');
       fireEvent.click(control);
-      expect(screen.queryByRole('dialog', { name: PILL })).toBeNull();
+      expect(screen.queryByRole('region', { name: PILL })).toBeNull();
       expect(fired()).toBe(1);
     });
   }
