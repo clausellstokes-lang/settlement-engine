@@ -617,7 +617,14 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // the owner's word 2026-11-18 about 19:07 UTC, "Yes to both"; the chair's line SIGN 2026-11-19 01:04 UTC): [695, 275, 2176] -> [695, 275, 2179], this arm's
     // received value at the landings' tip cc11c9504 (points 54 to 70 over the first close's tip 0dee69e17, where 2176 holds); E1 and E5 unmoved. ACCUMULATED over
     // points 54 to 70 (the re-dealt readings E6 reaches: the goals, ties, secrets and supply lists the points' declared cures move), not bisected by point.
-    expect([taken.E1, taken.E5, taken.E6], 'the edits that DO reach a reading').toEqual([695, 275, 2179]);
+    // 2026-12-21 (FIX 3, SEAT-FIX-3 (e3); value bisects as A3's, every move on the joined line's first parents):
+    // [695, 275, 2179] -> [695, 278, 2179] 31a0534450 (goals-3 point 84, GOALS-1 builder 5) -> [695, 278, 2177] e7096fe969
+    // (prose-3, point 89, the state sentences) -> [695, 278, 2183] 822d514b6a (place-3, point 91, the safety line) ->
+    // [695, 284, 2795] c3cf5f65da (point 117, the close's first hand-in) -> [695, 282, 2797] 072e6da09c (point 118, the
+    // second hand-in) -> [697, 282, 2791] 7d8b79401b (point 119, the Furrier's district) -> [697, 285, 2793] a49a1b3af5
+    // (faith) -> [693, 329, 2794] 430b203cbf (fifth join 1, the trunk) -> [692, 329, 2796] efcb252b1e (staple build) ->
+    // [692, 344, 2782] afa7f4c78a (town-weight) -> [692, 468, 2848] b20888c25e (Join 27, the powers and the economy).
+    expect([taken.E1, taken.E5, taken.E6], 'the edits that DO reach a reading').toEqual([692, 468, 2848]);
     // an npc ROLE reached ZERO readings over the whole corpus until CRISIS, recorded so the figure is not silence.
     // 2026-11-05 (LANDING-6, the same bisection): 0 → 48 CRISIS (d3e072368: the crisis record carries its derived cast,
     // and the cast is chosen by role) → 63 SELF-VOUCH (0be13b5cb) → 32 car 3 (90dc22f18) → 24 PINS (37b1e746d) → 28 F6
