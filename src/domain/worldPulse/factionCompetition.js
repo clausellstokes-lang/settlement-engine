@@ -731,7 +731,7 @@ function factionVerbPhrase(candidateType, many = false) {
 const POWER_ACTION_SUMMARY = Object.freeze({
   faction_institution_capture: ["{name} {name|means|mean} to put {name|its|their} own people in charge of {town}'s {target}.", "In {town}, {nameS} people are moving in on the {target}.", "Control of {town}'s {target} is passing to {name}.", "Whoever works at {town}'s {target} will soon answer to {name}."],
   faction_institution_suppression: ['{name} {name|is|are} working to break the {targetS} standing in {town}.'],
-  faction_government_challenge: ["{name} {name|is|are} challenging {town}'s rulers, and {name|wants|want} {pref} in their place.", "In {town}, {name} {name|is|are} gathering support to replace the rulers with {pref}.", "{town}'s rulers face a challenge from {name}, who want {pref}.", "{name} {name|has|have} turned against the rulers of {town} and {name|is|are} pressing for {pref}."],
+  faction_government_challenge: ["{name} {name|is|are} challenging {town}'s rulers, and {name|wants|want} {pref} in their place.", "In {town}, {name} {name|is|are} gathering support to replace the rulers with {pref}.", "{town}'s rulers face a challenge from {name}, who {who|wants|want} {pref}.", "{name} {name|has|have} turned against the rulers of {town} and {name|is|are} pressing for {pref}."],
   faction_service_bolster: ['{name} {name|is|are} doing more for the people of {town} while times are hard.'],
   faction_law_preference_push: ['{name} {name|is|are} pushing for {law} in {town}.'],
   faction_exhaustion: ["{nameS} people are worn out and are holding back for now."],
@@ -752,10 +752,12 @@ const fillLine = (line, x) => line.replace(/\{(\w+)\}/g, (_, k) => x[k]);
 const manyPower = (name) => basePowerWordsOf(name)?.plural === true;
 /** A line opening on a simpler name's own "the" takes the capital. @param {string} line @returns {string} */
 const headed = (line) => line.replace(/^the /, 'The ');
-/** `{name|one|many}`: the power's verb or pronoun in its number. @param {string} line @param {boolean} many @returns {string} */
-const agree = (line, many) => line.replace(/\{name\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (many ? more : one));
-/** A pool line drawn, agreed and filled. @param {string} line @param {Record<string, string>} x @param {boolean} many @returns {string} */
-const sayLine = (line, x, many) => headed(fillLine(agree(line, many), x));
+/** `{name|one|many}`: the power's verb or pronoun in its number. `{who|one|many}`: a verb these lines wrote plural for
+ * every name ("from {name}, who want"), singular only for a simpler name the table marks singular, so an old name prints as
+ * it did. @param {string} line @param {boolean} many @param {boolean} [single] @returns {string} */
+const agree = (line, many, single = false) => line.replace(/\{name\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (many ? more : one)).replace(/\{who\|([^|{}]*)\|([^|{}]*)\}/g, (_, one, more) => (single ? one : more));
+/** A pool line drawn, agreed and filled. @param {string} line @param {Record<string, string>} x @param {boolean} many @param {boolean} [single] @returns {string} */
+const sayLine = (line, x, many, single = false) => headed(fillLine(agree(line, many, single), x));
 /** @param {{ name?: string, id?: unknown, settlement?: { name?: string } }} item */
 const townNameOf = (item) => item?.name || item?.settlement?.name || String(item?.id);
 
@@ -767,7 +769,7 @@ function candidateBase(/** @type {any} */ { item, entry, state, tick, candidateT
   const said = powerNameInSentence(state.name); const rival = powerNameInSentence(say.rival || 'its rival');
   // COHERENCE-POWERS-6 item 8: {targetS} is the suppressed institution's possessive via the leaf, never a literal "'s" ("the craft guilds'", not "craft guilds's")
   const fill = { town: townNameOf(item), pref: state.governmentPreference.replace(/_/g, ' '), target: 'institution', law: 'its own laws', ...say, name: said, nameS: powerPossessive(said), rival, rivalS: powerPossessive(rival), targetS: powerPossessive(say.target ?? 'institution') };
-  const summary = pool ? sayLine(pickLine(pool, id), fill, many) : headed(`${said} ${verb.doing} in ${fill.town}.`);
+  const summary = pool ? sayLine(pickLine(pool, id), fill, many, basePowerWordsOf(state.name)?.plural === false) : headed(`${said} ${verb.doing} in ${fill.town}.`);
   return {
     id,
     type: 'faction',

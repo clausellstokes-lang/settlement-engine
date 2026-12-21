@@ -163,6 +163,20 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
     });
   }
 
+  // the relative clause after the name ("from {name}, who want {pref}") takes the name's number from the table; an old name
+  // keeps the line's own "want"
+  test.each([
+    ['Religion', 'Religion, who wants'],
+    ['Military', 'the Military, who wants'],
+    ['Merchants', 'the Merchants, who want'],
+    ['Mages', 'the Mages, who want'],
+    ['Merchant Guilds', 'Merchant Guilds, who want'],
+    ['Military/Guard', 'The Guard, who want'],
+  ])('the challenge line: %s', (name, words) => {
+    const said = sentencesOf(name, name === 'Nobility' ? 'Merchants' : 'Nobility');
+    expect(said).toContain(`Ashford's rulers face a challenge from ${words} merchant charter.`);
+  });
+
   test('a town stored before: the old names print exactly as they did', () => {
     const guilds = sentencesOf('Merchant Guilds', 'Noble Families');
     expect(guilds).toContain('Merchant Guilds is maneuvering to change local power dynamics.');
