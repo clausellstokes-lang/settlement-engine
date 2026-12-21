@@ -6,6 +6,9 @@ BUILT (by sha)
 - Unit 3's red list re-aimed, each file a commit of its own, each run by name on the tip first (every figure as listed):
   `b04bf87a` weightPass, `e2d34b58` incomeShares, `5409e9fa` corpusEcoTailGuards, `6ed1700f` displayEconRelianceFoodWords,
   `6fe85a34` journalMarksCrisisRows.
+- The settlers' two reds sorted (green on `c360db52` and `1fd415e0`, red on the tip; both moved by the ordered rule, no
+  settler fault): `0ad860b1` bar3DefeconLines, `66b33ad6` tailDefeconBatch3Lines.
+- Item 2 (the security case): measured, sent by message; waits for the chair's word. Not written.
 
 TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last in the making)
 - tests/generators/weightPass.test.js (i); rows = weighTown's (Property Rents 26 first); the same lines at the reckoner's
@@ -24,18 +27,24 @@ TESTS RE-AIMED (file; old; new; cause: the ordered rule, the reckoner laid last 
 - tests/components/displayEconRelianceFoodWords.test.jsx; r2s-famine-town-1 Grain Sales 4%, Entrepot 13%; 6%, 12%.
 - tests/components/displayEconRelianceFoodWords.test.jsx; r2r-city-6 Iron & Metalwork 5%; 3%.
 - tests/foundry/journalMarksCrisisRows.test.js; r2s-famine-town-1 Grain Sales 4%, Toll Revenue 15%; 6%, 13%.
+- tests/domain/bar3DefeconLines.test.js, the theocratic flag; r2r-town-19 (tithes 25 first); r2r-town-85 (tithes 44
+  first, Dominant): town-19's tithes 24 under Market Taxes 25, the third settler drops its flag.
+- tests/generators/tailDefeconBatch3Lines.test.js #10700 KEEP; r2r-city-18 Highly diversified; r2r-city-49: city-18's
+  leader 22, no broad spread, the second settler gives "Diversified - broad institutional economic base".
 
 RED AND WHY
 - tests/foundry/journalMarksCrisisRows.test.js: 4 cases (r2s-under_siege-town-3 x3, r2s-plague_onset-town-0) red on the
   base `c360db52` too, the same cases: not this lane's.
 - The golden master: not recorded again on this lane.
+- tests/security: two cases red on the base `1fd415e0` too (one pins printed shares, one a census of feeds): not this
+  lane's; sent by message.
 
 NOT FOUND / NOT BUILT / FOR STRIKING
 - (none)
 
 RESUME PLAN
-1. Item 2 of the order: the security file's measure, by message (not written until the chair answers).
-2. Item 3: the settlers' two reds, sorted against the base.
+1. Item 2: the security re-aim waits for the chair's word (sent by message); then a commit of its own.
+2. (item 3 done)
 3. Item 4: unit 4's measure at the town editor's step end.
 4. Item 5: the history count's reach in STATE, with its planted control.
 
