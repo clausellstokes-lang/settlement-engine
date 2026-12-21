@@ -200,7 +200,7 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
           redacted user reads, and AdminPanel renders only those for it. */}
       {view === 'admin'       && (authLoading ? <Loading /> : (isElevated || isSupport) ? <AdminPanel onBack={() => setView('account')} /> : <StaffOnlyPage />)}
       {view === 'pricing'     && <PricingPage onNavigate={setView} />}
-      {view === 'gallery'     && <GalleryPage onNavigate={setView} routeSlug={params.slug} routeHub={params.hub} />}
+      {view === 'gallery'     && <GalleryPage onNavigate={setView} routeSlug={params.slug} routeHub={params.hub} routeMaker={params.maker} />}
       {view === 'founders'    && <FoundersHallPage onNavigate={setView} />}
       {view === 'first-hundred' && <FirstHundredPage onNavigate={setView} />}
       {view === 'roadmap'     && <RoadmapPage onNavigate={setView} />}
