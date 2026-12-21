@@ -1,6 +1,6 @@
 # RENAME 1: STATE (lane/rename-cure-2026-12-21)
 
-Written 08:37 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
+Written 08:41 UTC on 2026-12-21. Lists alone. The findings (S1 to S10) were sent by the chair's second message and are
 named here by label only.
 
 ## BASE
@@ -19,7 +19,7 @@ named here by label only.
 
 | label | state |
 | --- | --- |
-| S4 | not begun (the settling run first) |
+| S4 | settled by a run at 08:37 UTC (tests/ui/renameCarryServed.pglite, on the chain, both roads, after a press): on the base the guarantee did NOT hold (1 of 2 cases red); cured on the page's side in this commit (the carry closes the card at every id it has after the step); 2 of 2 green after. The particulars were the chair's own message |
 | S2 | not begun |
 | S3 | not begun |
 | S7 | not begun |
@@ -32,11 +32,14 @@ named here by label only.
 
 ## FOR THE SECOND CHAIN FILE
 
-- none yet
+- S4, second part (no rename at all): the database's side of the same guarantee, for a card eye written by the kit; not
+  cured here, no migration written
 
 ## QUESTIONS, BY LABEL
 
-- none yet
+- S4, the chair's word on a new name that holds another power's name: PROPOSED AND BUILT, the smallest cure: no name is
+  refused; the carry closes every id of the card instead (src/components/townPages/renameHides.js). For the chair's
+  ruling at its reading
 
 ## FOR STRIKING
 

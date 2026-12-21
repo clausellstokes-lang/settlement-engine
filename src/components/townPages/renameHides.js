@@ -8,8 +8,9 @@
  *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads (a list held
  *     under another record too) matched by position (a rename renames in place); a card counts as moved where its true id OR the id it is drawn under for visitors changes,
  *     so a card's hide follows the card through every rename, under every name the card is shown by; over EVERY rename step of the working copy, each with its own town before and after.
- *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door; a hide carried by one rename
- *     step stays carried through every later step.
+ *   - A CARD HIDE at a moved key's old id is carried: the card's address is closed through the eye's one door at every id the card has
+ *     after the step (its true id, and the id it is drawn under for visitors); a hide carried by one rename step stays carried
+ *     through every later step.
  *   - REFUSED: a step that leaves a list of cards with another length, or a card with no id on either side (it cannot be read whole);
  *     any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
  *     moved key's new id. A hide at the new id is no reason to refuse: landing on a hide shows nothing more.
@@ -142,9 +143,12 @@ export function renameSaveCheck(overrides, baseTown, steps) {
           if (w.kind !== m.kind) continue;
           if (olds.has(w.id) && !news.has(w.id)) {
             if (w.type === 'card' && w.hidden) {
-              const address = `card:${m.kind}:${m.newId}`;
-              close.push(address);
-              carried.push({ ...w, address, id: m.newId });
+              // CLOSED AT EVERY ID THE CARD HAS AFTER THE STEP: its true id, and the id it is drawn under for visitors
+              for (const id of news) {
+                const address = `card:${m.kind}:${id}`;
+                close.push(address);
+                carried.push({ ...w, address, id });
+              }
             } else return { refuse: named };
           } else if (news.has(w.id) && !olds.has(w.id) && !w.hidden) return { refuse: named };
         }
