@@ -14,6 +14,7 @@ import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -276,6 +277,8 @@ const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'ob
 
 /** The narration's first verb, on the read page's list (`polish`) and in edit mode (`edit-generate`). */
 const NARRATE_IDS = new Set(['polish', 'edit-generate']);
+/** Every line that asks for a narration: the first, and the narration again. */
+const NARRATION_IDS = new Set([...NARRATE_IDS, 'regenerate', 'edit-regenerate']);
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
@@ -342,6 +345,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     || save?.aiData?.aiSettlement || save?.aiData?.aiDailyLife
   );
   const purchasesAreOpen = purchasesOpen();
+  const phone = useIsMobile(601);
   const exportsOpen = exportsOpenFor({ staff: useStore(selectExportStaff) });
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
@@ -364,7 +368,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   // THE FREE FIRST NARRATION (MEND 2 (D)): asked only where the press is drawn; its line then stands in the price's place.
   const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
-  const narrationFree = useFreeNarration({ asked: owner && !editMode && purchasesAreOpen, running: aiLoading });
+  const narrationFree = useFreeNarration({ asked: owner && !editMode && !phone && purchasesAreOpen, running: aiLoading });
 
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
@@ -407,6 +411,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (visit?.acts) {
     acts = visit.acts;
   }
+  // AT A PHONE'S WIDTH NO NARRATION IS ASKED FOR (MEND 2 (F)): a phone reads and does not change; what is drawn alone.
+  if (phone) acts = acts.filter((a) => !NARRATION_IDS.has(a.id));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
