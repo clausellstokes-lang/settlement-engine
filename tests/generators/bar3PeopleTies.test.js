@@ -42,17 +42,22 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-14', 'Chan Chan took Muluc Balam in as an apprentice and taught them the trade', 'Chan Chan took Muluc Balam under their wing early and taught them the customs, the clients, and the names worth knowing.'],
   ['r2r-hamlet-3', 'Guta Müller has fallen on hard times', "Guta Müller has begun to count the debt Sabine Schröder owes among the boat-master's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
   ['r2r-thorp-0', 'Cuauhtli Ahau has asked Cosij Chan for a second favour before repaying the first.', 'Cuauhtli Ahau has asked Cosij Chan for a second favour before repaying the first, which would put the camp foreman two favours ahead.'], // NAMES-1 (CN2): two men, the role,
-  ['r2r-hamlet-12', 'The friendship is warm and public', 'Tornikes Dalassenos and Glykeria Doukas are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
+  // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): hamlet-12's first pair is now dealt Long Acquaintance;
+  // the same claim stands in the same town on its other alliance (was Tornikes Dalassenos and Glykeria Doukas)
+  ['r2r-hamlet-12', 'The friendship is warm and public', 'Roxane Choniates and Tornikes Dalassenos are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-hamlet-42', "Ai Li has asked Rong Liu for a vote against the head shepherd's own interests."], // the voter is seated; NAMES-1 (CN2): the role
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now (was r2r-hamlet-42, Ai Li and Rong Liu)
+  ['r2r-hamlet-85', 'Josefine Braun has asked Philipp Müller for a vote against his own interests.'], // the voter is seated
   // RE-PICKED BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21 under the owner's order of that day: the
   // tie roll's two forced tests lean, they no longer force): r2r-hamlet-26's tie is rolled another kind. r2r-hamlet-69 is the
   // lowest r2r-hamlet of 200 that prints the vote line (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov). The claim is
   // the same: the pair holds one power in common, so the vote line stands.
-  ['r2r-hamlet-69', 'Sempronia Caesar and Cassia Severus sit on opposite sides of most questions and vote together'], // one power in common
-  ['r2r-hamlet-5', 'Panteleimon Akropolites voted against Dionysios Chomatenos on a small matter last week.'], // one power in common
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints each line now (was r2r-hamlet-69, Sempronia
+  // Caesar and Cassia Severus; r2r-hamlet-5, Panteleimon Akropolites and Dionysios Chomatenos)
+  ['r2r-hamlet-147', 'Caoimhe Murray and Inghean Ryan sit on opposite sides of most questions and vote together'], // one power in common
+  ['r2r-hamlet-52', 'Magnus Svensson voted against Gisli Magnusson on a small matter last week.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and
