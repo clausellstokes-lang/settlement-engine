@@ -6,12 +6,12 @@ Seat's note: every name below is a real Roman name read in a source opened this 
 |---|---|---|---|---|
 | LATIN_SINGLE_WOMEN | 6 | 24 | 24 | yes |
 | LATIN_SINGLE_MEN | 12 | 48 | 48 | yes |
-| LATIN_FORENAMES | 16 | 64 | 17 | no |
-| LATIN_THIRD_NAMES_WOMEN | 50 | 200 | 100 | no |
+| LATIN_FORENAMES | 16 | 64 | 17 (SHORT: a closed set) | no |
+| LATIN_THIRD_NAMES_WOMEN | 50 | 200 | 200 | yes |
 | LATIN_THIRD_NAMES | 63 | 252 | 252 | yes |
 | LATIN_FAMILY_NAMES | 59 | 236 | 236 | yes |
-| settlementPrefixes (first halves) | 30 | 120 | 68 (5 Celtic or Iberian halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
-| settlementSuffixes (second halves) | 28 | 120 | 60 (7 Celtic halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
+| settlementPrefixes (first halves) | 30 | 120 | 120 (5 Celtic or Iberian halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | yes |
+| settlementSuffixes (second halves) | 28 | 120 | 120 (7 Celtic halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | yes |
 | femaleNames | 85 | 340 | 340 | yes |
 | surnames | 84 | 336 | 336 | yes |
 | maleNames | 110 | 440 | 440 | yes |
@@ -98,6 +98,9 @@ Today (16): Gaius, Lucius, Marcus, Quintus, Titus, Decimus, Gnaeus, Aulus, Appiu
 |---|---|---|---|---|
 | Caeso | Latin | Caeso | man, forename | Wikipedia, Praenomen; Chase, The Origin of Roman Praenomina (as cited there) |
 
+
+SHORT: reached 17 of 64; the forenames of the age are a closed set of about eighteen, of which this pool holds every one in use but the ruled Mamercus; no further real forename exists to add.
+
 ## LATIN_THIRD_NAMES_WOMEN
 
 STOPPED AT 100. Only feminine forms read in a source as a woman's name are admitted. Making "-a" from a man's "-us" third name (the route the file's own comment records under N-138 point 4 (a) (ii)) is a rule-built name, which this brief bars; the chair may rule to allow it, in which case most of the 189 new men's third names have a feminine at once. Without that ruling the attested feminines in the sources opened run to 50 new.
@@ -156,6 +159,116 @@ Today (50): Marcella, Drusilla, Messalina, Plautilla, Plotina, Sabina, Grata, Ju
 | Romana | Latin | Romana | woman, third name | Hemelrijk (Bellaria LXXX) (one source) |
 | Pacata | Latin | Pacata | woman, third name | Hemelrijk (Bellaria LXXX) (one source) |
 | Musa | Greek, in Latin use | Musa | woman, third name | Hemelrijk (Bellaria LXXX) (one source) |
+
+
+### LATIN_THIRD_NAMES_WOMEN, NAME POOLS 2 block
+
+Every name below is borne as a third name by a woman who also bears a family name, in Latin inscriptions of the Roman West, read in the Epigraphic Database Heidelberg (EDH) through its cleaned export by the SDAM project, Aarhus (Heinrich and others, Zenodo, 2022). Two inscriptions are named for each (HD numbers); the database is one source, so each row is marked so. None is built from a man's form. Held out: empresses' and famous women's names (Faustina, Lucilla, Crispina, Salonina, Verina, Tranquillina, Flaccilla, Domitilla, Marciana, Matidia, Serena), saints' names (Paula, Iustina, Marina, Perpetua, Nonna, Helena), goddess names and their forms (Flora, Concordia, Veneria, Iovina, Bona), family-name forms (Iunia, Messia, Lucilia, Silvia and the like), Celtic and Greek names, and Iucunda and Iusta (Jucunda and Justa stand already).
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Ingenua | Latin | Ingenua | woman, third name | EDH, women with family name and this third name in 55 inscriptions, e.g. HD001005 and HD001480 (Britannia and Dacia) (one source) |
+| Victorina | Latin | Victorina | woman, third name | EDH, women with family name and this third name in 44 inscriptions, e.g. HD000147 and HD007718 (Africa Proconsularis and Britannia) (one source) |
+| Maximina | Latin | Maximina | woman, third name | EDH, women with family name and this third name in 29 inscriptions, e.g. HD001292 and HD021873 (Britannia and Dacia) (one source) |
+| Paterna | Latin | Paterna | woman, third name | EDH, women with family name and this third name in 26 inscriptions, e.g. HD000014 and HD003129 (Alpes Maritimae and Belgica) (one source) |
+| Maximilla | Latin | Maximilla | woman, third name | EDH, women with family name and this third name in 22 inscriptions, e.g. HD001737 and HD003814 (Apulia et Calabria (Regio II) and Dacia) (one source) |
+| Candida | Latin | Candida | woman, third name | EDH, women with family name and this third name in 20 inscriptions, e.g. HD005994 and HD020584 (Dacia and Dalmatia) (one source) |
+| Firmina | Latin | Firmina | woman, third name | EDH, women with family name and this third name in 19 inscriptions, e.g. HD002149 and HD010423 (Dalmatia and Moesia inferior) (one source) |
+| Primitiva | Latin | Primitiva | woman, third name | EDH, women with family name and this third name in 19 inscriptions, e.g. HD002540 and HD006660 (Aemilia (Regio VIII) and Alpes Cottiae) (one source) |
+| Festa | Latin | Festa | woman, third name | EDH, women with family name and this third name in 17 inscriptions, e.g. HD002513 and HD002927 (Aemilia (Regio VIII) and Dalmatia) (one source) |
+| Materna | Latin | Materna | woman, third name | EDH, women with family name and this third name in 16 inscriptions, e.g. HD009265 and HD056398 (Alpes Maritimae and Germania inferior) (one source) |
+| Matrona | Latin | Matrona | woman, third name | EDH, women with family name and this third name in 16 inscriptions, e.g. HD014671 and HD017345 (Alpes Maritimae and Britannia) (one source) |
+| Ursina | Latin | Ursina | woman, third name | EDH, women with family name and this third name in 15 inscriptions, e.g. HD001809 and HD024527 (Dalmatia and Hispania citerior) (one source) |
+| Respecta | Latin | Respecta | woman, third name | EDH, women with family name and this third name in 15 inscriptions, e.g. HD017495 and HD020728 (Dacia and Moesia inferior) (one source) |
+| Nigrina | Latin | Nigrina | woman, third name | EDH, women with family name and this third name in 13 inscriptions, e.g. HD001147 and HD001761 (Alpes Cottiae and Britannia) (one source) |
+| Proba | Latin | Proba | woman, third name | EDH, women with family name and this third name in 11 inscriptions, e.g. HD000175 and HD000415 (Aemilia (Regio VIII) and Africa Proconsularis) (one source) |
+| Cupita | Latin | Cupita | woman, third name | EDH, women with family name and this third name in 11 inscriptions, e.g. HD005611 and HD007968 (Alpes Maritimae and Hispania citerior) (one source) |
+| Aquilina | Latin | Aquilina | woman, third name | EDH, women with family name and this third name in 10 inscriptions, e.g. HD000527 and HD000871 (Alpes Cottiae and Dalmatia) (one source) |
+| Verecunda | Latin | Verecunda | woman, third name | EDH, women with family name and this third name in 10 inscriptions, e.g. HD000717 and HD006142 (Germania inferior and Lusitania) (one source) |
+| Procilla | Latin | Procilla | woman, third name | EDH, women with family name and this third name in 10 inscriptions, e.g. HD034213 and HD044480 (Dacia and Dalmatia) (one source) |
+| Placida | Latin | Placida | woman, third name | EDH, women with family name and this third name in 9 inscriptions, e.g. HD004172 and HD005487 (Dalmatia and Germania superior) (one source) |
+| Celerina | Latin | Celerina | woman, third name | EDH, women with family name and this third name in 9 inscriptions, e.g. HD007444 and HD007977 (Dalmatia and Hispania citerior) (one source) |
+| Bonosa | Latin | Bonosa | woman, third name | EDH, women with family name and this third name in 9 inscriptions, e.g. HD008368 and HD009502 (Baetica and Dacia) (one source) |
+| Modesta | Latin | Modesta | woman, third name | EDH, women with family name and this third name in 8 inscriptions, e.g. HD000109 and HD002306 (Apulia et Calabria (Regio II) and Baetica) (one source) |
+| Lupula | Latin | Lupula | woman, third name | EDH, women with family name and this third name in 8 inscriptions, e.g. HD001293 and HD036575 (Dalmatia and Germania inferior) (one source) |
+| Proculina | Latin | Proculina | woman, third name | EDH, women with family name and this third name in 8 inscriptions, e.g. HD001737 and HD034443 (Dacia and Dalmatia) (one source) |
+| Fusca | Latin | Fusca | woman, third name | EDH, women with family name and this third name in 8 inscriptions, e.g. HD016058 and HD040465 (Alpes Poeninae and Dalmatia) (one source) |
+| Decorata | Latin | Decorata | woman, third name | EDH, women with family name and this third name in 8 inscriptions, e.g. HD021989 and HD031897 (Dalmatia and Noricum) (one source) |
+| Silvina | Latin | Silvina | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD000443 and HD020984 (Dalmatia and Moesia superior) (one source) |
+| Sperata | Latin | Sperata | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD005559 and HD017359 (Dacia and Dalmatia) (one source) |
+| Clementilla | Latin | Clementilla | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD005811 and HD042089 (Alpes Maritimae and Dalmatia) (one source) |
+| Felicissima | Latin | Felicissima | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD006271 and HD022362 (Alpes Maritimae and Britannia) (one source) |
+| Censorina | Latin | Censorina | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD016055 and HD061004 (Britannia and Germania superior) (one source) |
+| Gemellina | Latin | Gemellina | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD017651 and HD017657 (Dacia and Dalmatia) (one source) |
+| Surilla | Latin | Surilla | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD020537 and HD043578 (Dacia and Dalmatia) (one source) |
+| Pudentilla | Latin | Pudentilla | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD031626 and HD032968 (Africa Proconsularis and Dalmatia) (one source) |
+| Privata | Latin | Privata | woman, third name | EDH, women with family name and this third name in 7 inscriptions, e.g. HD035078 and HD042038 (Dalmatia and Hispania citerior) (one source) |
+| Quieta | Latin | Quieta | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD000247 and HD002515 (Germania inferior and Germania superior) (one source) |
+| Sabinilla | Latin | Sabinilla | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD000634 and HD031729 (Alpes Maritimae and Dalmatia) (one source) |
+| Firmilla | Latin | Firmilla | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD000711 and HD000785 (Dalmatia and Lusitania) (one source) |
+| Casta | Latin | Casta | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD001593 and HD004674 (Moesia inferior and Moesia superior) (one source) |
+| Maura | Latin | Maura | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD001719 and HD001866 (Baetica and Germania superior) (one source) |
+| Accepta | Latin | Accepta | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD008167 and HD032502 (Dalmatia and Germania inferior) (one source) |
+| Celsina | Latin | Celsina | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD010099 and HD010328 (Dalmatia and Mauretania Caesariensis) (one source) |
+| Digna | Latin | Digna | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD016789 and HD035573 (Dacia and Noricum) (one source) |
+| Frontina | Latin | Frontina | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD032334 and HD034709 (Dalmatia and Germania inferior) (one source) |
+| Gratilla | Latin | Gratilla | woman, third name | EDH, women with family name and this third name in 6 inscriptions, e.g. HD035015 and HD037858 (Alpes Maritimae and Dalmatia) (one source) |
+| Lucana | Latin | Lucana | woman, third name | EDH, women with family name and this third name in 5 inscriptions, e.g. HD002806 and HD050206 (Alpes Graiae and Germania superior) (one source) |
+| Supera | Latin | Supera | woman, third name | EDH, women with family name and this third name in 5 inscriptions, e.g. HD031726 and HD035775 (Dalmatia and Moesia superior) (one source) |
+| Finita | Latin | Finita | woman, third name | EDH, women with family name and this third name in 5 inscriptions, e.g. HD037258 and HD039068 (Dalmatia and Germania superior) (one source) |
+| Clementina | Latin | Clementina | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD000602 and HD034474 (Dalmatia and Raetia) (one source) |
+| Modestina | Latin | Modestina | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD000632 and HD017802 (Alpes Poeninae and Belgica) (one source) |
+| Festiva | Latin | Festiva | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD004753 and HD035185 (Dalmatia and Hispania citerior) (one source) |
+| Quartina | Latin | Quartina | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD005499 and HD046331 (Africa Proconsularis and Noricum) (one source) |
+| Spectata | Latin | Spectata | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD008025 and HD009562 (Germania superior and Noricum) (one source) |
+| Procella | Latin | Procella | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD008200 and HD033670 (Germania superior and Pannonia inferior) (one source) |
+| Urbica | Latin | Urbica | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD010487 and HD057599 (Dalmatia and Noricum) (one source) |
+| Lucida | Latin | Lucida | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD032953 and HD052154 (Dalmatia) (one source) |
+| Exorata | Latin | Exorata | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD034877 and HD038812 (Dalmatia and Noricum) (one source) |
+| Aventina | Latin | Aventina | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD035325 and HD038908 (Germania superior and Noricum) (one source) |
+| Germana | Latin | Germana | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD043075 and HD056939 (Belgica and Hispania citerior) (one source) |
+| Faventina | Latin | Faventina | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD043550 and HD056276 (Germania superior and Hispania citerior) (one source) |
+| Ferocilla | Latin | Ferocilla | woman, third name | EDH, women with family name and this third name in 4 inscriptions, e.g. HD061990 and HD061991 (Dalmatia and Germania superior) (one source) |
+| Septimina | Latin | Septimina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD000752 and HD046185 (Dacia and Dalmatia) (one source) |
+| Rustica | Latin | Rustica | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD000690 and HD028523 (Baetica and Lusitania) (one source) |
+| Taurina | Latin | Taurina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD001754 and HD057785 (Latium et Campania (Regio I) and Noricum) (one source) |
+| Hispanilla | Latin | Hispanilla | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD001975 and HD055643 (Dalmatia and Latium et Campania (Regio I)) (one source) |
+| Profutura | Latin | Profutura | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD004766 and HD006691 (Latium et Campania (Regio I) and Raetia) (one source) |
+| Campana | Latin | Campana | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD006913 and HD061544 (Dalmatia and Roma) (one source) |
+| Graeca | Latin | Graeca | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD009305 and HD040438 (Pannonia superior) (one source) |
+| Catulla | Latin | Catulla | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD009310 and HD041768 (Hispania citerior) (one source) |
+| Pervinca | Latin | Pervinca | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD012527 and HD058569 (Alpes Poeninae and Germania superior) (one source) |
+| Latina | Latin | Latina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD018282 and HD035220 (Dalmatia and Noricum) (one source) |
+| Statuta | Latin | Statuta | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD018994 and HD037780 (Dacia and Noricum) (one source) |
+| Atticilla | Latin | Atticilla | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD020109 and HD034484 (Dalmatia and Hispania citerior) (one source) |
+| Valerina | Latin | Valerina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD020145 and HD039573 (Alpes Cottiae and Pannonia superior) (one source) |
+| Mansueta | Latin | Mansueta | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD025946 and HD070952 (Britannia and Germania superior) (one source) |
+| Nigella | Latin | Nigella | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD028466 and HD056792 (Baetica and Hispania citerior) (one source) |
+| Pusinna | Latin | Pusinna | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD028697 and HD071709 (Baetica and Germania superior) (one source) |
+| Pusilla | Latin | Pusilla | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD032739 and HD060218 (Dalmatia and Noricum) (one source) |
+| Hospita | Latin | Hospita | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD034881 and HD073882 (Germania superior and Noricum) (one source) |
+| Festina | Latin | Festina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD039430 and HD058499 (Germania superior and Pannonia superior) (one source) |
+| Decumina | Latin | Decumina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD042064 and HD065665 (Alpes Poeninae and Moesia inferior) (one source) |
+| Lasciva | Latin | Lasciva | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD046704 and HD058459 (Dacia and Dalmatia) (one source) |
+| Augurina | Latin | Augurina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD049281 and HD056408 (Germania inferior and Macedonia) (one source) |
+| Fida | Latin | Fida | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD053192 and HD057020 (Alpes Graiae and Dalmatia) (one source) |
+| Potentina | Latin | Potentina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD054778 and HD056635 (Germania superior and Noricum) (one source) |
+| Alpina | Latin | Alpina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD056857 and HD065611 (Alpes Maritimae and Germania superior) (one source) |
+| Dubitata | Latin | Dubitata | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD057566 and HD068635 (Noricum and Pannonia inferior) (one source) |
+| Honesta | Latin | Honesta | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD059242 and HD059294 (Africa Proconsularis and Germania superior) (one source) |
+| Maternina | Latin | Maternina | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD060113 and HD060169 (Raetia) (one source) |
+| Festilla | Latin | Festilla | woman, third name | EDH, women with family name and this third name in 3 inscriptions, e.g. HD079502 and HD079864 (Germania superior) (one source) |
+| Masculina | Latin | Masculina | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD000582 and HD025765 (Mauretania Caesariensis and Noricum) (one source) |
+| Tacita | Latin | Tacita | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD000589 and HD039399 (Etruria (Regio VII) and Pannonia superior) (one source) |
+| Amoena | Latin | Amoena | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD001978 and HD004445 (Latium et Campania (Regio I) and Venetia et Histria (Regio X)) (one source) |
+| Tuta | Latin | Tuta | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD002085 and HD057421 (Moesia superior and Noricum) (one source) |
+| Satulla | Latin | Satulla | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD002886 and HD013237 (Narbonensis and Transpadana (Regio XI)) (one source) |
+| Delicata | Latin | Delicata | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD005694 and HD028616 (Baetica and Roma) (one source) |
+| Hispana | Latin | Hispana | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD007658 and HD028928 (Baetica and Roma) (one source) |
+| Castellana | Latin | Castellana | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD008599 and HD014061 (Macedonia and Roma) (one source) |
+| Nundina | Latin | Nundina | woman, third name | EDH, women with family name and this third name in 2 inscriptions, e.g. HD011301 and HD069658 (Britannia and Noricum) (one source) |
+
+WHOLE at 200 (100 above this block, 100 in it).
 
 ## LATIN_THIRD_NAMES
 
@@ -555,6 +668,8 @@ Today (59): Aurelius, Cassius, Octavius, Antonius, Claudius, Fabius, Horatius, A
 - Iiro Kajanto, Women's praenomina reconsidered, Arctos 7, 1972 (inscriptions of women quoted; for the women's list).
 - Olli Salomies, Latin Cognomina in -illianus (Addendum) and Nomina in -inus, Arctos 56, 2022 (for the women's list).
 - Not opened, named only as the ground of the lists above: Kajanto 1965; Schulze 1904; Solin and Salomies, Repertorium nominum gentilium et cognominum Latinorum, 1988.
+- Epigraphic Database Heidelberg (EDH), inscriptions with persons marked by sex and name parts, in the cleaned export of the SDAM project, Aarhus University (Zenodo, version 2.0, 2022), read 2026-12-21 (for LATIN_THIRD_NAMES_WOMEN, NAME POOLS 2).
+- Pleiades gazetteer, names and places export read 2026-12-21 (after Talbert, Barrington Atlas of the Greek and Roman World, 2000) (for the place halves, NAME POOLS 2).
 
 ## Held out
 
@@ -580,8 +695,8 @@ Key `latin` in `src/data/namingData.js`. Today: settlementPrefixes 30, settlemen
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 68 (5 Celtic or Iberian halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
-| settlementSuffixes (second halves) | 28 | 120 | 60 (7 Celtic halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | no |
+| settlementPrefixes (first halves) | 30 | 120 | 120 (5 Celtic or Iberian halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | yes |
+| settlementSuffixes (second halves) | 28 | 120 | 120 (7 Celtic halves ADMITTED (the chair's ruling of 13:49 UTC 2026-12-21)) | yes |
 
 Today, first halves: Nova, Alta, Sancta, Magna, Alba, Porta, Villa, Aqua, Terra, Mons, Bella, Castellum, Castra, Insula, Ripa, Promontorium, Vallis, Silva, Portus, Campo, Arx, Turris, Caput, Lacus, Saltus, Forum, Collis, Fons, Pons, Litus.
 
@@ -665,6 +780,131 @@ FOR RULING: the rows marked so are Celtic or Iberian elements that Roman names c
 Place-half sources opened: Wikipedia contributors, List of Latin place names in Italy; in Continental Europe; in Iberia; in Britain (revisions read 2026-12-21; these rest on J. G. Th. Graesse, Orbis Latinus, 1861, and A. L. F. Rivet and Colin Smith, The Place-Names of Roman Britain, 1979, neither opened directly). Tabula Peutingeriana (a copy of about 1200 of a map of about AD 300), station names as transcribed by the ToposText project, read 2026-12-21; Itinerarium Antonini, the same project's transcription, read 2026-12-21. Wikipedia, List of Latin place names in the Balkans and in Africa, read 2026-12-21. Wikipedia, Celtic toponymy (citing Delamarre 2003, Lambert 1994), read 2026-12-21. Search notices: Pleiades (Thermae Himeraeae, Tropaeum Traiani, Arae Flaviae); Garcia Alonso, e-Keltoi 6, 2006, on -briga. Talbert, Barrington Atlas (2000) not opened. A search notice on the Pleiades gazetteer for Confluentes (Koblenz).
 
 Place halves held out: Aquae (a second spelling of Aqua, already in); Novum and Nova as first halves (already in); Herculis, Minervae, Veneris, Iovis as second halves (gods); Iulii, Augusti, Augusta, Hadriani, Caesaris (an emperor's or dynasty's name); Confluentes, Pax, Emerita, Petra, Locus, Statuas, Minor, Superior, Inferior, Regina, Acutus, Albas (one place only in the sources opened); Pontes, Turres (second forms of halves already in); Chester, Port, Street, Wick (Latin loans in English names: another people's).
+
+
+### settlementPrefixes, NAME POOLS 2 block
+
+| half | language | plain-letter spelling | first or second | real names bearing it | sources |
+|---|---|---|---|---|---|
+| Contra | Latin | Contra | first | Contra Aquincum (fort facing Aquincum, Budapest); Contra Florentiam (Pannonia); Contra Aginnum (Itinerary station) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Centum | Latin | Centum | first | Centum Cellae (Civitavecchia); Centum Putea (Dacia); Centum Prata (Kempraten) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in the Balkans (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Summus | Latin | Summus | first | Summus Poeninus (Great St Bernard pass); Summus Pyrenaeus (pass station); Summus Vicus | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Praedia | Latin | Praedia | first | Praedia Galbana; Praedia Quadratiana (estates) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Fundus | Latin | Fundus | first | Fundus Bassianus; Fundus Aufidianus (estates) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Pagus | Latin | Pagus | first | Pagus Arusnatium (Valpolicella); Pagus Agaminus | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Respublica | Latin | Respublica | first | Respublica Aiungitanorum (Aiungi); Respublica Leserensis (Lassira) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Limes | Latin | Limes | first | Limes Tubunensis; Limes Montensis (frontier districts in Africa) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Novem | Latin | Novem | first | Novem Pagi; Novem Craris (road station) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Vetus | Latin | Vetus | first | Vetus Salina (Adony); Vetus Hydreuma | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Centenarium | Latin | Centenarium | first | Centenarium Aqua Viva; Centenarium Solis; Centenarium Tibubuci (forts in Africa) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Trebula | Latin | Trebula | first | Trebula Mutuesca (Monteleone Sabino); Trebula Balliensium (Treglia); Trebula Suffenas | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Urbs | Latin | Urbs | first | Urbs Salvia (Urbisaglia); Urbs Victrix (Osca, Huesca) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Hasta | Latin | Hasta | first | Hasta (Asti); Hasta Regia (Mesa de Asta) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Putea | Latin | Putea | first | Putea Nigrorum; Putea Pallene (road stations) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Inter | Latin | Inter | first | Intercisa (Furlo pass, Via Flaminia); Interocrium (Antrodoco); Interpromium | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Trans | Latin | Trans | first | Transaquincum; Transdierna (Tekija); Transmarisca (Tutrakan) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Valentia | Latin | Valentia | first | Valentia (Valencia); Valentia (Valence) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Pollentia | Latin | Pollentia | first | Pollentia (Pollenzo); Pollentia (Alcudia, Mallorca) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| Potentia | Latin | Potentia | first | Potentia (Potenza); Potentia (Porto Recanati) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Calcaria | Latin | Calcaria | first | Calcaria (Tadcaster); Calcaria (road station in Gaul) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Metalla | Latin | Metalla | first | Metalla (Sardinia); Metalla Aeliana Pincensia (mines in Moesia) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Prata | Latin | Prata | first | Prata Quinctia (by Rome); Prata Aureliana; Centum Prata (Kempraten) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Nemus | Latin | Nemus | first | Nemus Sorabense; nemus Angitiae (Luco dei Marsi) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Quadrata | Latin | Quadrata | first | Quadrata (road station in Pannonia); Quadrata (road station in Cisalpine Gaul) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Agellum | Latin | Agellum | first | Agellum (two places so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Faventia | Latin | Faventia | first | Faventia (Faenza); Faventia, i.e. Colonia Faventia Barcino (Barcelona) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Ala | Latin | Ala | first | Ala Nova (Schwechat); Ala Miliaria (Benian, Algeria) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Cohors | Latin | Cohors | first | Cohors Breucorum; Cohors IV Gallorum (forts) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| In | Latin | In | first | In Alpe Pennino; In Alpe Cottia; In Medio (road stations) | Tabula Peutingeriana, station list as transcribed by the ToposText project; Itinerarium Antonini, as transcribed by the ToposText project; Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| Super | Latin | Super | first | Superaequum (Castelvecchio Subequo); Super Tamari Fluvium (road station) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Gallinaria | Latin | Gallinaria | first | Gallinaria (Isola Gallinara); Gallinaria Silva (Campania) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Colubraria | Latin | Colubraria | first | Colubraria (Columbretes); Colubraria (Formentera) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Mediana | Latin | Mediana | first | Mediana (by Naissus, Nis); Mediana (a second fort so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Ulmo | Latin | Ulmo | first | Ulmo (two road stations so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Ager | Latin | Ager | first | Ager Gallicus; Ager Veientanus | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Pinetum | Latin | Pinetum | first | Pinetum (two places so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Fraxinum | Latin | Fraxinum | first | Fraxinum (two places so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Argentaria | Latin | Argentaria | first | Argentaria (Pannonia); Argentariae Dalmaticae et Pannonicae (mines) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Firmum | Latin | Firmum | first | Firmum Picenum (Fermo); Firmum Iulium (Baetica) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Florentia | Latin | Florentia | first | Florentia (Florence); Florentia (Aemilia, a second place so named) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Gradus | Latin | Gradus | first | Gradus (Grado); Gradus Massilitanorum (mouth of the Rhone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Speluncae | Latin | Speluncae | first | Speluncae (Sperlonga); Speluncae, Speluncis on the itineraries (station in Apulia) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Tegulata | Latin | Tegulata | first | Tegulata (road station in Gaul); Tegulata (road station in Italy) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Compitum | Latin | Compitum | first | Compitum Acilii (Rome); Compitum ad Confluentes; Compitum (road station) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| Bivium | Latin | Bivium | first | Bivium (road station in Raetia); Ad Bivium | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Quadriburgium | Latin | Quadriburgium | first | Quadriburgium (Qualburg); Quadriburgium (a second fort so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Murus | Latin | Murus | first | Murus (road station); Ad Murum (road station) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Fabaria | Latin | Fabaria | first | Fabaria (two islands so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Quintana | Latin | Quintana | first | Quintana, Quintanis (Kunzing); Ad Quintanas (road station in Latium) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| Lapidaria | Latin | Lapidaria | first | Lapidaria (Raetia); Lapidarias (Iberia) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| Furnos | Latin | Furnos | first | Furnos Maius; Furnos Minus (Africa Proconsularis) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+
+### settlementSuffixes, NAME POOLS 2 block
+
+| half | language | plain-letter spelling | first or second | real names bearing it | sources |
+|---|---|---|---|---|---|
+| mons | Latin | mons | second | Herminius Mons (Serra da Estrela); Lunae Mons; Aureus Mons (fort in Moesia) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| portus | Latin | portus | second | Albus Portus; Alburnus Portus; Crindavinus Portus | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| castellum | Latin | castellum | second | Flevum Castellum (Velsen); Antiochia Castellum; Draudacum castellum | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| felix | Latin | felix | second | Arbor Felix (Arbon); Colonia Iulia Augusta Felix (Berytus, Beirut) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| gemella | Latin | gemella | second | Colonia Iulia Gemella (Acci, Guadix); Colonia Augusta Gemella (Tucci, Martos); Castra Gemella | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| gemina | Latin | gemina | second | Legio VII Gemina (Leon); Castra Gemina | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| parva | Latin | parva | second | Leptis Parva; Oasis Parva; Magadale Parva | Wikipedia, List of Latin place names in Africa; Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| pons | Latin | pons | second | Sociorum Pons; Mansuetiana Pons | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| praesidium | Latin | praesidium | second | Ballene Praesidium; Tamariceto Praesidium | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| turris | Latin | turris | second | Lascutana Turris; Stratonis Turris (Caesarea Maritima) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| putea | Latin | putea | second | Centum Putea (Dacia); Ad Putea (road station) | Wikipedia, List of Latin place names in the Balkans (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| frigida | Latin | frigida | second | Taberna Frigida (road station); Centenarium Aqua Frigida (fort in Africa) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| decimum | Latin | decimum | second | Ad Decimum (several road stations so named, a tenth milestone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| nonum | Latin | nonum | second | Ad Nonum (several road stations so named, a ninth milestone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| octavum | Latin | octavum | second | Ad Octavum (several road stations so named, an eighth milestone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| sextum | Latin | sextum | second | Ad Sextum (several road stations so named, a sixth milestone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| vicesimum | Latin | vicesimum | second | Ad Vicesimum (several road stations so named, a twentieth milestone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| duodecimum | Latin | duodecimum | second | Ad Duodecimum (several road stations so named, a twelfth milestone) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| metallum | Latin | metallum | second | Antonianum Metallum; Samariense Metallum (mines) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| fines | Latin | fines | second | Ad Fines (Pfyn); Ad Fines (Laktasi); Ad Fines (other stations so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project; Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| flexum | Latin | flexum | second | Ad Flexum (Mosonmagyarovar); Ad Flexum (Sermione mansio) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| medias | Latin | medias | second | Ad Medias (Carbantia); Ad Medias (other stations so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| palmam | Latin | palmam | second | Ad Palmam (several road stations so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| pirum | Latin | pirum | second | Ad Pirum (Hrusica, In Alpe Iulia); Ad Pirum Filumeni | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| dracones | Latin | dracones | second | Ad Dracones (Dagona); Ad Dracones (other stations so named) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| praetorium | Latin | praetorium | second | Ad Praetorium (road stations); Aritium Praetorium (Lusitania) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project; Itinerarium Antonini, as transcribed by the ToposText project |
+| centenarium | Latin | centenarium | second | Novum Centenarium; Ad Centenarium (forts in Africa) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| onia | Latin | onia | second | Bononia (Bologna); Bononia (Boulogne); Bononia (Vidin); Aquilonia | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in the Balkans (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ona | Latin | ona | second | Cremona; Verona; Dertona (Tortona); Cortona | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ulum | Latin | ulum | second | Tusculum; Asculum (Ascoli Piceno); Ocriculum (Otricoli); Corniculum | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| ulae | Latin | ulae | second | Faesulae (Fiesole); Carsulae; Lautulae | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| ellae | Latin | ellae | second | Fregellae; Vercellae (Vercelli) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| ernum | Latin | ernum | second | Salernum (Salerno); Tifernum (Citta di Castello); Liternum; Privernum | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| eria | Latin | eria | second | Nuceria (Nocera); Luceria (Lucera); Ameria (Amelia); Aleria | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| usium | Latin | usium | second | Clusium (Chiusi); Canusium (Canosa di Puglia) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project; Itinerarium Antonini, as transcribed by the ToposText project |
+| usia | Latin | usia | second | Venusia (Venosa); Perusia (Perugia) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| este | Latin | este | second | Ateste (Este); Tergeste (Trieste); Praeneste (Palestrina) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ate | Latin | ate | second | Reate (Rieti); Arelate (Arles); Vardacate | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| eia | Latin | eia | second | Aquileia; Celeia (Celje); Veleia | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in the Balkans (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ina | Latin | ina | second | Mutina (Modena); Tarracina (Terracina); Ricina | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ena | Latin | ena | second | Caesena (Cesena); Capena; Aufidena | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ula | Latin | ula | second | Suessula; Longula; Aefula | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| inium | Latin | inium | second | Lavinium; Aeminium (Coimbra); Londinium (London) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Britain (after Rivet and Smith, 1979); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| erium | Latin | erium | second | Crustumerium; Camerium; Laterium | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| oli | Latin | oli | second | Puteoli (Pozzuoli); Corioli; Carseoli | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| etia | Latin | etia | second | Vicetia (Vicenza); Setia (Sezze); Venetia | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) |
+| ua | Latin | ua | second | Capua; Genua (Genoa); Mantua | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| essa | Latin | essa | second | Suessa (Sessa Aurunca); Sinuessa | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| atia | Latin | atia | second | Collatia; Calatia; Caiatia (Caiazzo) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| entinum | Latin | entinum | second | Ferentinum (Ferentino); Tolentinum (Tolentino) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| icum | Latin | icum | second | Satricum; Labicum | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+| ella | Latin | ella | second | Atella; Bugella (Biella); Mucella | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ola | Latin | ola | second | Nola; Ameriola; Pola (Pula) | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in the Balkans (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| enna | Latin | enna | second | Ravenna; Cartenna (Tenes); Clarenna | Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ura | Latin | ura | second | Astura; Subura; Cossura (Pantelleria) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| iana | Latin | iana | second | Calvisiana; Antiana; Salviana (road stations named from estates) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| ianis | Latin | ianis | second | Bassianis; Donatianis; Nigrinianis (road stations named from estates) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Tabula Peutingeriana, station list as transcribed by the ToposText project |
+| alis | Latin | alis | second | Hispalis (Seville); Caralis (Cagliari) | Wikipedia, List of Latin place names in Iberia (after Graesse, Orbis Latinus, 1861); Wikipedia, List of Latin place names in Italy and Malta (after Graesse, Orbis Latinus, 1861); Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| illum | Latin | illum | second | Helvillum (Fossato di Vico); Regillum; Brixillum, i.e. Brixellum (Brescello) | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000); Itinerarium Antonini, as transcribed by the ToposText project |
+| orium | Latin | orium | second | Politorium; Lorium | Pleiades gazetteer (export of 2026-12-21, after Talbert, Barrington Atlas, 2000) (one source) |
+
+NAME POOLS 2 place-half sources: the Pleiades gazetteer names and places export (read 2026-12-21; its Latin names rest on the Barrington Atlas, Talbert 2000), with the Wikipedia lists and the ToposText itinerary transcriptions named above. Pleiades counted as one source; a row it alone carries is marked "(one source)". Held out this round: Petra, Minor, Statuas (in the held-out line above); Tabernae, Fontes, Aquas, Maius, Veteres, Novus, Magna (second forms of halves already in); Martius, Concordia, Fortunae, Salutis (gods); Iustiniana, Flavia, Ulpia, Traiana (an emperor or dynasty); Mediolanum and the ending iacum (Celtic, not under the ruling); fluvius, flumen, silva, campus, sinus (not a settlement word). The milestone halves (decimum, nonum, octavum, sextum, vicesimum, duodecimum) and the "Ad" station words (fines, flexum, medias, palmam, pirum, dracones) are the softest rows; the chair may strike them.
 
 ## namingData latin femaleNames (the women's list)
 
