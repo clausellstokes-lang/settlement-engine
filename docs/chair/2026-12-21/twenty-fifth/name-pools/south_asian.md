@@ -2,11 +2,11 @@
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes | 30 | 120 | 81 | no, short by 39 |
+| settlementPrefixes | 30 | 120 | 83 | no, short by 37 |
 | settlementSuffixes | 30 | 120 | 139 | yes, 19 over the target (kept, marked) |
-| femaleNames | 90 | 360 | 179 | no, short by 181, paused at the deadline |
+| femaleNames | 90 | 360 | 278 | no, short by 82: the one source read ran out; a second was not reached |
 
-The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves stop at 81 where the sources opened this session stopped (one sitting, about thirty minutes); the list is not filled. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
+The chair turned this seat to the place halves first; no person-name pool was begun, so there is no paused pool in this file. The first halves stop at 83 where the sources opened this session stopped (one sitting, about thirty minutes); the list is not filled. First halves are scarcer than endings because place-name studies gloss endings and leave the qualifier (a tree, a person, a god) unexplained; a dedicated regional dictionary (for Tamil Nadu, Karnataka, Bengal or Sri Lanka) would carry it further. The second halves passed the target: 139 stand, 19 above 120, so the chair may cut the rows marked "(one source)" or "not glossed in the source" to bring it to 120 exactly.
 
 The key covers the whole subcontinent, so each half is tagged with its own language (Sanskrit, Hindi, Rajasthani, Marathi, Gujarati, Odia, Bengali, Assamese, Punjabi, Sindhi, Urdu, Nepali, Gondi, Tamil, Telugu, Kannada, Malayalam, Sinhala). Four second halves (abad, ganj, bagh, and the first half dera) are Persian loans that became living place-name elements of Urdu and Hindustani; they are tagged so, and the chair may strike them if the key is meant to hold only Indic and Dravidian elements.
 
@@ -24,7 +24,7 @@ Today (30): Nava, Maha, Shri, Raji, Chandra, Surya, Ganga, Kashi, Puri, Deva, Vi
 | Chikka | Kannada (chikka, small) | Chikka | first | Chikkaballapur; Chikkamagaluru | Asianet Newsable, Karnataka place names feature, year not shown (one source) |
 | Hosa | Kannada (hosa, new) | Hosa | first | Hosapete; Hosanagar (also Hosahalli) | Wikipedia contributors, Place names in India (Hosapete), 2026; encyclopaedia entries for Hosanagar and Hosahalli shown in search |
 | Pedda | Telugu (pedda, big) | Pedda | first | Peddapalli; Pedda Komera (also Peddapuram) | Wikipedia contributors, Pedda (disambiguation: Pedda Komera the major village beside Chinna Komera), 2026; Wikipedia contributors, Place names in India (Peddapalli), 2026 |
-| Chinna | Telugu (chinna, small) | Chinna | first | Chinna Komera; Chinna Erasala | Wikipedia contributors, Pedda (disambiguation), 2026; Census of India 1921, village list (Chinna Erasala) shown in search |
+| Chinna | Telugu and Tamil (chinna, small; Tamil also sinna) | Chinna | first | Chinna Komera; Chinna Erasala | Wikipedia contributors, Pedda (disambiguation), 2026; Census of India 1921, village list (Chinna Erasala) shown in search; Tamil Nadu panchayat list (Chinnavedampatti) shown in search |
 | Pudu | Tamil (pudu, new) | Pudu | first | Puducherry; Pudukkottai | Wikipedia contributors, Place names in India (Puducherry, Pudukottai, Pudur "new town"), 2026 (one source) |
 | Puthu | Malayalam (puthu, new) | Puthu | first | Puthukkad; Puthuppally (also Puthanathani) | Wikipedia contributors, Place names in India, Kerala table, 2026 (one source) |
 | Naya | Hindi (naya, new) | Naya | first | Naya Raipur; Nayagarh | Wikipedia contributors, Place names in India (Nayagarh), 2026; search result on Naya Raipur as the new planned capital beside Raipur |
@@ -72,6 +72,8 @@ Today (30): Nava, Maha, Shri, Raji, Chandra, Surya, Ganga, Kashi, Puri, Deva, Vi
 | Shira | Kannada (not glossed in the source) | Shira | first | Shirahatti; Shiralkoppa | Siddeshwar, Toponymy across Karnataka, 2017 (one source) |
 | Sita | Sanskrit and Hindi (goddess name, as Radha and Uma in the list) | Sita | first | Sitapur; Sitamarhi | Wikipedia contributors, Sitapur and Sitamarhi, 2026, shown in search (one source) |
 | Narayan | Sanskrit and Hindi (Narayana, a name of the god Vishnu) | Narayan | first | Narayanpur; Narayanganj | Hira Lal, Place Names, Indian Antiquary vol. 60, 1931 (Narayanpur, among names from gods); Wikipedia contributors, Narayanganj, 2026, shown in search |
+| Chak | Hindi and Punjabi (land division, village; Sanskrit chakra or Persian chak, disputed) | Chak | first | Chak Jalala; Chak Jamalpur Purwa (also Chak Bachur Purwa) | Wikipedia contributors, Oikonyms in West and South Asia (chak, a common prefix), 2026; Census 2011 village lists for Purwa, Unnao, shown in search |
+| Periya | Tamil (periya, big) | Periya | first | Periya Negamam; Periya Puliyampatti (also Peria Mangodu) | Tamil Nadu panchayat list and Census of India 1921 village statement, Aruppukottai, shown in search; Tamil Nadu fisheries notification shown in search |
 
 ### settlementSuffixes (second halves)
 
@@ -196,7 +198,7 @@ Unless marked otherwise, the source for each row is Wikipedia contributors, Plac
 
 Today (90): Aarti, Aditi, Ananya, Anita, Anjali, Annapurna, Anuradha, Archana, Bhavana, Chhaya, Damayanti, Deepa, Devaki, Dhara, Diya, Durga, Esha, Ganga, Gayatri, Geetha, Girija, Hema, Indira, Jayanti, Jyoti, Kalpana, Kamala, Kavya, Kiran, Lakshmi, Lalita, Leela, Madhuri, Malati, Mamata, Mandakini, Manju, Meena, Meera, Mohini, Nalini, Nandini, Nirmala, Parvati, Pavithra, Pooja, Priya, Radha, Rajani, Rekha, Rohini, Savita, Shanti, Sharda, Sharada, Sheela, Shobha, Sita, Sneha, Sona, Sudha, Sumitra, Sunita, Supriya, Swati, Tara, Usha, Vandana, Vasudhara, Vijayalakshmi, Yamuna, Yashodha, Anusaya, Bharati, Chandravathi, Devayani, Ekaparnika, Gangamma, Hemavati, Indumati, Jambavati, Kaikeyyi, Lopamudra, Mandodari, Nalayani, Padmini, Renuka, Saraswati, Shakuntala, Suvarchala
 
-Every new name is tagged by the languages the source gives, so the chair can keep each people with its own; the last thirteen are Muslim names of Urdu and Bengali speakers (Arabic or Persian origin) and may be struck if the key is meant for Indic names only. Paused at the deadline (06:44 UTC) after the source's A to N names: not whole. Held out: goddess names and epithets (Devi, Devika, Gauri, Gowri, Aparna, Kamakshi, Meenakshi, Minakshi, Mahadevi, Indrani, Kaveri), one famous woman's own name (Gargi, Arundhati, Benazir, Jahanara), names the source gives as men's and women's both (Ezhil, Jothi, Kanta, Karuna, Kanchan, the Sikh names in -preet, -deep, -jeet), and spelling variants of names already in the list (Aarthi, Arati, Arti, Bhavna, Dipa, Dipali, Dipika, Dipti, Geeta, Gita, Gayathri, Jayanthi, Jyothi, Indumathi, Lalitha, Laxmi, Lila, Mamta, Kavitha, Mina, Mira).
+Every new name is tagged by the languages the source gives, so the chair can keep each people with its own; the rows tagged Urdu or Bengali with Arabic or Persian origin (46 in all) are Muslim names of Urdu and Bengali speakers (Arabic or Persian origin) and may be struck if the key is meant for Indic names only. The source's whole Indian feminine list (565 entries, A to Z) was read; the list stops at 278 because the rest are goddesses, one famous woman's name, names given as both men's and women's, or variants of names already in the list. A second names source (a census or names study) was not reached before the deadline, so every row stands on one source. Held out: goddess names and epithets (Devi, Devika, Gauri, Gowri, Aparna, Kamakshi, Meenakshi, Minakshi, Mahadevi, Indrani, Kaveri), one famous woman's own name (Gargi, Arundhati, Benazir, Jahanara, Urmila, Subhadra, Savitri, Razia, Zainab, Fatima; also Radhika, Shivani, Ramadevi, Sridevi, Vaishnavi, Shailaja, Rati, Reva, Urvashi, Rukmini, Satyavati as names of goddesses or epic figures), names the source gives as men's and women's both (Ezhil, Jothi, Kanta, Karuna, Kanchan, the Sikh names in -preet, -deep, -jeet), and spelling variants of names already in the list (Aarthi, Arati, Arti, Bhavna, Dipa, Dipali, Dipika, Dipti, Geeta, Gita, Gayathri, Jayanthi, Jyothi, Indumathi, Lalitha, Laxmi, Lila, Mamta, Kavitha, Mina, Mira, Nila, Pallabi, Rajni, Preethi, Priti, Puja, Punam, Seeta, Seetha, Shanthi, Shila, Sima, Sunitha, Susheela, Swathi, Rachna).
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
@@ -289,12 +291,111 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 | Najma | Urdu (Arabic origin) | Najma | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nargis | Bengali, Urdu (Persian origin) | Nargis | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 | Nasreen | Bengali, Urdu (Persian origin) | Nasreen | woman, wild rose | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Neela | Tamil, Hindi | Neela | woman, dark blue | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Neelima | Marathi, Hindi, Telugu | Neelima | woman, dark blue | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Neha | Hindi, Marathi, Malayalam, Kannada, Punjabi, Gujarati, Bengali, Telugu | Neha | woman, tenderness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nikhila | Telugu, Hindi | Nikhila | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nikita | Marathi, Hindi | Nikita | woman, dwelling | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nirupama | Hindi, Kannada | Nirupama | woman, matchless | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nisha | Hindi, Marathi, Kannada, Malayalam, Tamil, Telugu, Gujarati, Bengali, Nepali | Nisha | woman, night | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nithya | Tamil, Kannada, Telugu, Malayalam | Nithya | woman, eternal | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nitika | Hindi | Nitika | woman, moral conduct | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Pallavi | Hindi, Marathi, Kannada, Telugu, Tamil | Pallavi | woman, young shoot | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Poonam | Hindi | Poonam | woman, full moon | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Poornima | Tamil, Kannada, Hindi, Marathi | Poornima | woman, full moon | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Prachi | Hindi, Marathi, Gujarati | Prachi | woman, eastern | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Pratibha | Hindi, Marathi | Pratibha | woman, splendour, intelligence | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Pratima | Hindi, Marathi | Pratima | woman, image | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Praveena | Tamil, Telugu, Malayalam, Kannada, Marathi | Praveena | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Preeti | Hindi, Marathi, Gujarati | Preeti | woman, love | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Prema | Tamil, Kannada, Marathi, Nepali, Hindi | Prema | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Priyanka | Hindi, Marathi, Telugu, Tamil, Malayalam, Kannada, Bengali | Priyanka | woman, amiable | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rachana | Marathi, Hindi, Gujarati, Nepali | Rachana | woman, creation | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rajkumari | Hindi | Rajkumari | woman, princess | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rakhi | Hindi | Rakhi | woman, protecting band | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rani | Telugu, Hindi, Marathi, Bengali, Malayalam | Rani | woman, queen | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ranjana | Hindi, Marathi, Bengali, Assamese, Odia | Ranjana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Reena | Hindi, Marathi | Reena | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Reshma | Hindi, Marathi, Bengali, Telugu | Reshma | woman, silk | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Richa | Hindi, Marathi, Malayalam, Bengali | Richa | woman, verse | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ritika | Hindi | Ritika | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Ritu | Hindi, Marathi, Bengali, Punjabi | Ritu | woman, season | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Riya | Hindi, Marathi, Bengali | Riya | woman, singer | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Roshni | Marathi, Hindi | Roshni | woman, light | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rupa | Hindi, Marathi, Bengali, Nepali | Rupa | woman, form | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sadhana | Bengali, Hindi, Marathi | Sadhana | woman, accomplishment | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sakshi | Hindi, Marathi | Sakshi | woman, witness | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Samira | Marathi, Hindi, Telugu | Samira | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sandhya | Hindi, Marathi, Telugu, Tamil, Kannada, Malayalam | Sandhya | woman, twilight | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sangeeta | Hindi, Marathi, Nepali (Sangita in Bengali, Assamese, Odia) | Sangeeta | woman, music | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sanjana | Hindi, Marathi | Sanjana | woman, joining | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sarala | Tamil, Telugu, Kannada | Sarala | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sarika | Hindi, Marathi | Sarika | woman, myna bird | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sarita | Hindi, Marathi, Nepali | Sarita | woman, flowing | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Seema | Hindi, Marathi | Seema | woman, boundary | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shanta | Hindi, Marathi, Nepali | Shanta | woman, calm | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sharmila | Tamil, Marathi, Bengali | Sharmila | woman, comfort, joy | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sharmin | Bengali | Sharmin | woman, modesty | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shikha | Hindi | Shikha | woman, crest | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shreya | Hindi, Marathi, Bengali, Gujarati | Shreya | woman, better | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shweta | Marathi, Hindi, Gujarati | Shweta | woman, white | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shyamala | Tamil, Telugu, Marathi | Shyamala | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Siddhi | Marathi | Siddhi | woman, attainment | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sonal | Hindi, Marathi, Gujarati | Sonal | woman, gold | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sujata | Hindi, Marathi, Bengali, Odia (Sujatha in Telugu, Malayalam, Tamil, Sinhala) | Sujata | woman, well-born | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sukanya | Bengali, Kannada, Tamil, Telugu | Sukanya | woman, girl | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sulabha | Marathi | Sulabha | woman, easy, natural | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sulochana | Marathi, Hindi, Odia, Telugu, Malayalam | Sulochana | woman, having beautiful eyes | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sumati | Hindi | Sumati | woman, good mind | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Suniti | Hindi | Suniti | woman, good conduct | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Swapna | Telugu, Marathi | Swapna | woman, dream | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tamanna | Hindi, Bengali | Tamanna | woman, wish | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tanu | Hindi | Tanu | woman, slender | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tanvi | Hindi, Marathi, Gujarati | Tanvi | woman, slender woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tejal | Marathi, Gujarati | Tejal | woman, brilliance | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Thamarai | Tamil | Thamarai | woman, lotus | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Trishna | Hindi | Trishna | woman, thirst, desire | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Upasana | Hindi | Upasana | woman, devotion | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Urvi | Marathi, Gujarati | Urvi | woman, wide | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Varsha | Hindi, Marathi, Gujarati, Tamil | Varsha | woman, rain | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Vasanti | Marathi | Vasanti | woman, of spring | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Vidya | Marathi, Hindi, Kannada, Telugu, Tamil | Vidya | woman, learning | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Vimala | Tamil | Vimala | woman, pure | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nazia | Urdu, Bengali | Nazia | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nida | Urdu (Arabic origin) | Nida | woman, call | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nilofar | Urdu (Indian Muslim, Persian origin) | Nilofar | woman, water lily | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rehana | Urdu, Bengali | Rehana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rukhsana | Urdu | Rukhsana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Saba | Urdu (Persian origin) | Saba | woman, soft breeze | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sabiha | Urdu, Bengali (Arabic origin) | Sabiha | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sadia | Urdu, Bengali (Arabic origin) | Sadia | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Saima | Urdu | Saima | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Saira | Urdu | Saira | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sakina | Urdu (Arabic origin) | Sakina | woman, calm | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Salma | Urdu, Bengali (Arabic origin) | Salma | woman, safe | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sana | Urdu | Sana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shabnam | Urdu (Persian origin) | Shabnam | woman, dew | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shabana | Urdu | Shabana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shahnaz | Urdu (Persian origin) | Shahnaz | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shazia | Urdu | Shazia | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sitara | Urdu | Sitara | woman, star | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Sultana | Urdu, Bengali | Sultana | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tahira | Urdu (Arabic origin) | Tahira | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Tasnim | Bengali (Arabic origin) | Tasnim | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Yasmin | Urdu (Arabic origin) | Yasmin | woman, jasmine | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Zarina | Urdu | Zarina | woman, golden | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Zubaida | Urdu (Arabic origin) | Zubaida | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Shahida | Urdu, Bengali (Arabic origin) | Shahida | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rahima | Bengali (Arabic origin) | Rahima | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Nasima | Bengali (Arabic origin) | Nasima | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Taslima | Bengali (Arabic origin) | Taslima | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
+| Rabeya | Bengali | Rabeya | woman | Campbell, Behind the Name, Indian feminine names, 2026 (one source) |
 
 ## Sources opened
 
 - Wikipedia contributors, Place names in India (online encyclopaedia article, with state tables; cites Southworth, Linguistic Archaeology of South Asia, 2005, and Sankalia, Studies in the Historical and Cultural Geography and Ethnography of Gujarat, 1949), read 2026.
 - Wikipedia contributors, Oikonyms in West and South Asia (online encyclopaedia article), read 2026.
-- Campbell, Mike, Behind the Name (names dictionary), Indian feminine names listing, A to N read, 2026.
+- Campbell, Mike, Behind the Name (names dictionary), Indian feminine names listing, A to Z read, 2026.
 - Hira Lal, Place Names, The Indian Antiquary, vol. 60 (October and November 1931), 1931: village names of the Central Provinces by tree, animal, water, soil, crop and title.
 - Siddeshwar, Toponymy across Karnataka (Journeys across Karnataka, a place-name survey with a table of about fifty Kannada elements and their towns), 2017.
 - Wikipedia contributors, Sri Lankan place name etymology (online encyclopaedia article; cites Kularatnam, Tamil Place Names in Ceylon, 1966, and Gnanaprakasar, A Critical History of Jaffna, 1928), read 2026.
@@ -313,6 +414,7 @@ Every new name is tagged by the languages the source gives, so the chair can kee
 - Naba (Bengali, new: Nabadwip, Nabagram): the Bengali form of Nava, already in the list.
 - padu, peta, kuppam (Telugu and Tamil): no two places shown with the element in a place-name source.
 - gad (Marathi fort), kundi, gere, gudu, eshwar, palli, valli, ooru, pattana, nagar, mangala, ghatta, samudra, vati (Karnataka survey): forms of halves already in the list or in this file. lim: Portuguese, not of this people. camp, cross, doab: English or Persian administrative words.
+- Vadakku, Therku, Keela (Tamil north, south, east) and Nagla, Nawada (Hindi): one place shown each as a first half; Mela is the full form of Mel, already added.
 - Ten (Tamil, south): only Ten-Kalavalinadu shown this session; Tenkasi recalled, not shown.
 - Dodda (Kannada, big): seen only on a low-grade site; Mel, Kil, Ten, Vada (Tamil directions), Bara, Purana: meanings recalled but no place-name source shown this session.
 - Durga, Ananda, Sundar, Ram, Kanchi, Giri as first halves: only one place shown each.

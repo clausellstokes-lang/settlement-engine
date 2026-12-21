@@ -9,7 +9,8 @@ THE OWNER (about 05:55 UTC, 2026-12-21): "Expand every name pool to quadruple I 
 - 5d23e3da: this file and the table.
 - dba60db3: Arabic, Steppe and Latin small pools.
 - e3a6876d: every people's file as at 06:26 UTC.
-- the final push of the round: this STATE and every file as at about 06:46 UTC (its sha is in the report to the chair).
+- 4951a450: every file as at 06:31 UTC.
+- the next commit after 4951a450: the South Asian women and this STATE as at 06:33 UTC (the round's tip).
 
 ## Per people: pools, today, target (four times), reached
 
@@ -27,7 +28,7 @@ Whole means four times reached on sources. Short means the seat stopped: either 
 | Slavic | slavic.md | TRADE_SONS 8->32; SEAT_ENDINGS 3->6 (12); SEAT_PREFIXES 15->17 (60); FOUNDER_HOUSES 20->39 (80); NICKNAMES 22->44 (88); place first halves 30->41 (120); second halves 30->46 (120); femaleNames 89->116 (356) | one pool whole; the rest paused, not short in the record |
 | Greek | greek.md | place first halves 30->44 (120; ancient and modern-only tagged apart, ancient alone 34); second halves 30->41 (120; ancient and pre-Greek alone 37); femaleNames 82->175 (328, paused: LGPN holds many more); row pools not begun | none |
 | East Asian | east_asian.md | place first halves 30->83 (120; Chinese 55, Japanese 22, Korean 6); second halves 30->79 (120; C 56, J 18, K 5); example towns confirmed by search or the row marked and left out of the count | none |
-| South Asian | south_asian.md | place first halves 30->81 (120); second halves 30->139 (120: 19 over, the chair may cut the one-source rows; Persian loans tagged; Sinhala, Nepali, Sindhi and Gondi elements tagged by language) | the second halves |
+| South Asian | south_asian.md | place first halves 30->83 (120); femaleNames 90->278 (360; one source read, a second not reached); second halves 30->139 (120: 19 over, the chair may cut the one-source rows; Persian loans tagged; Sinhala, Nepali, Sindhi and Gondi elements tagged by language) | the second halves |
 
 THE SOURCES ARE THINNER THAN TWO A NAME in many rows: every file marks "(one source)" where it is so, and several rest on an encyclopaedia list that cites the study rather than on the study opened (each file's "Sources opened" says which). Strongest first: Germanic (Foerstemann, Socin, Bahlow, Kohlheim), Norse (Lind, Rygh, Finnur Jonsson), Latin (Kajanto and Schulze through lists), Celtic (Woulfe; the Placenames Database of Ireland), then the rest.
 
@@ -184,8 +185,8 @@ THE ORDER CHANGED (the first chair, by the second chair, 06:12 UTC): THE HALVES 
 1. Fetch lane/name-pools-2026-12-21; read this file and the people's file here.
 2. One seat a people. In each people's file, take the pool marked short of its target in the counts table, smallest first, and go on from its last admitted name. The method binds as in the seat's prompt: real names of that people in its own language, plain English letters (standard romanization), no invented or rule-built name, no English meaning as a name, no king's, dynasty's, saint's or one famous person's own name, women's names as women's, subcultures kept with their people, no slur, no outsiders' term; each name on a source opened or a search shown, two sources preferred, one-source names marked. Short of four times after honest research: stop and state the count.
 3. THE ORDER (the first chair's, 06:12 UTC): the halves of a place's name first, then the women's lists, then family, then men; the row pools last. What remains, in that order:
-   (a) place halves short of 120: Slavic (41, 46), Greek (44, 41), Arabic (47, 40), Latin (54, 38), Steppe (77, 79), East Asian (83, 79), South Asian (first 81), Mesoamerican (90, 62), Celtic (second 108). Seek a toponymy dictionary for each people (e.g. Rospond for Polish, Smilauer for Czech, Hansen and Nielsen for the Greek poleis, Rivet and Smith for Roman Britain, a Chinese, Japanese and Korean gazetteer).
-   (b) women's lists (namingData femaleNames): Slavic 116 of 356, Steppe 138 of 272, Greek 175 of 328, Mesoamerican 185 of 292, Celtic 268 of 320, and not begun: Arabic (87), Norse (86), East Asian (84), South Asian (90).
+   (a) place halves short of 120: Slavic (41, 46), Greek (44, 41), Arabic (47, 40), Latin (54, 38), Steppe (77, 79), East Asian (83, 79), South Asian (first 83), Mesoamerican (90, 62), Celtic (second 108). Seek a toponymy dictionary for each people (e.g. Rospond for Polish, Smilauer for Czech, Hansen and Nielsen for the Greek poleis, Rivet and Smith for Roman Britain, a Chinese, Japanese and Korean gazetteer).
+   (b) women's lists (namingData femaleNames): Slavic 116 of 356, Steppe 138 of 272, Greek 175 of 328, Mesoamerican 185 of 292, Celtic 268 of 320, South Asian 278 of 360, and not begun: Arabic (87), Norse (86), East Asian (84).
    (c) family (namingData surnames): every people but Germanic; Norse surnames are patronymics and are not grown by this method.
    (d) men (namingData maleNames): every people but Germanic.
    (e) the paused row pools: Celtic EPITHETS and KINDREDS, Slavic SEAT_ENDINGS, SEAT_PREFIXES, FOUNDER_HOUSES, NICKNAMES, Steppe CLANS, Mesoamerican HIGH_BORN.male and EVERYONE.male, Norse BYNAMES, BYNAMES_WOMEN, Greek NEVER_ALONE and KINDREDS, South Asian MEN, WOMEN, PLACE_PREFIXES, PLACE_ENDINGS.
