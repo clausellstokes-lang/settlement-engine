@@ -273,6 +273,14 @@ function PowerUser() {
       </div>
 
       <div className="guide-group">
+        <SubHead>Change a saved settlement</SubHead>
+        <ol className="guide-steps">
+        <Step>Open a saved settlement from the {LIBRARY}.</Step>
+        <Step>Press the quill beside a part, change it, then press <Q>Save</Q>.</Step>
+        </ol>
+      </div>
+
+      <div className="guide-group">
         <SubHead>Link settlements as neighbours</SubHead>
         <ol className="guide-steps">
         <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighbouring Settlement</Q>.</Step>
