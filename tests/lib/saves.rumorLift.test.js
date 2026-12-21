@@ -41,14 +41,16 @@ describe('the save stamps the rumours the row\'s share lifts', () => {
     const { saves } = await import('../../src/lib/saves.js');
     H.overrides = writeShareVeil({}, liftable.map((id) => ({ address: `card:rumor:${id}`, hidden: false })));
     await saves.update('row-1', { settlement: town });
-    expect(H.reads).toContain('gallery_member_overrides');
+    // RE-AIMED (R5, the chair's ruling: the save reads the row's way as well): was the select 'gallery_member_overrides'
+    expect(H.reads).toContain('gallery_member_overrides, is_public, public_slug, unlisted_slug');
     expect(H.updated?.data?.publicProse?.blocks?.['town:rumors']?.length).toBe(liftable.length);
   }, 120_000);
   it('overrides handed to the save are read in place of the row\'s (L1c: the next ones, before the row is written)', async () => {
     const { saves } = await import('../../src/lib/saves.js');
     H.overrides = writeShareVeil({}, liftable.map((id) => ({ address: `card:rumor:${id}`, hidden: false })));
     await saves.update('row-1', { settlement: town, memberOverrides: writeShareVeil({}, []) });
-    expect(H.reads).not.toContain('gallery_member_overrides');
+    // RE-AIMED (R5, the chair's ruling: the save reads the row's way as well): was no select equal to 'gallery_member_overrides'; now no select naming it (the way alone is read)
+    expect(H.reads.some((c) => c.includes('gallery_member_overrides'))).toBe(false);
     expect(H.updated?.data?.publicProse?.blocks?.['town:rumors']).toBeUndefined();
     expect(Object.keys(H.updated || {})).not.toContain('memberOverrides');
   }, 120_000);
