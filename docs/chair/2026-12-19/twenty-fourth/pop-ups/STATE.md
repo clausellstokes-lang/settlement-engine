@@ -62,8 +62,18 @@ Seat now: POP-UPS 11 (its section is the first below). Before it: POP-UPS 10. Be
   column's width: 300 at 390, 911 at 1440), the next comment below it.
   STALE: the lane's copies, not the combined copy; the town is a stub (no figures); "Comments 0" beside two drawn
   comments is the stub's count, the same in both; "flags" is the e2e build's own control.
-- RESUME PLAN (POP-UPS 11): THE LIST IS DONE: (2) `af6e20d3` HELD; (3) the pictures. A successor: fetch the lane, read
-  this section; open only what the chair rules next (the save-my-card finding above is the chair's).
+- THE SAVE-MY-CARD FINDING, RULED (the chair, 17:46 UTC; the owner's order "Remove this entirely"), both HELD for
+  READER 1: `e1e430b7` the cut: `AccountAutoReloadPanel.jsx` loses the one sentence "To save or change a card, buy a
+  credit pack with "Save my card" checked."; the sentence before it letter for letter; nothing else in the panel moved.
+  `5ce6faf0` the re-aim: `tests/copy/wordsBuildC.pins.test.js` AR2, OLD the first sentence then the cut one; NEW the first
+  sentence, the paragraph closing on it. Red on the base first; a plant (the sentence back) reds it; restored, 242 green.
+  Nothing new sends savePaymentMethod; no tick drawn. The panel's readers (accountAutoReload, accountRuled8Reads,
+  launchLock.account, launchControlsHidden.account, autoReloadAttemptInk, guidanceRegistry) green; proseNumerics (3) and
+  observedShapeReaders (6) red on the base, the same cases after (their baselines hold the panel by line and by file).
+- FOR LAUNCH: since the Buy credits part left, no surface saves a card, and auto-reload needs one; where that consent
+  lives at launch is the owner's.
+- RESUME PLAN (POP-UPS 11): THE LIST IS DONE: (2) `af6e20d3` HELD; (3) the pictures; the ruled cut `e1e430b7` and its
+  re-aim `5ce6faf0`, HELD. A successor: fetch the lane, read this section; open only what the chair rules next.
 
 ## POP-UPS 10 (begun 16:35 UTC on 2026-12-21)
 
