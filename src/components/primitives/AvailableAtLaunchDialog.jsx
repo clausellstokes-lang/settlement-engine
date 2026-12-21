@@ -51,6 +51,10 @@ export default function AvailableAtLaunchDialog({ open, onClose, sentence = AVAI
       data-launch-dialog=""
       tabIndex={-1}
       onKeyDown={(event) => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } }}
+      // THE PART'S PRESSES END IN THE PART, as the dialog's ground ended them: a press on OK must not reach the host (a menu that
+      // closes on a button press, a folder header that toggles). OK's own click still folds the part.
+      onClick={(event) => event.stopPropagation()}
+      onMouseDown={(event) => event.stopPropagation()}
       style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, padding: `${SP.sm}px 0`, fontFamily: sans, textAlign: 'left', whiteSpace: 'normal', outline: 'none' }}
     >
       <p id={titleId} style={{ margin: 0, color: INK, fontSize: FS.sm, lineHeight: 1.3, fontWeight: 800 }}>
