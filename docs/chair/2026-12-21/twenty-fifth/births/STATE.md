@@ -221,4 +221,10 @@ message, in order; then one line to the chair.
    written by `crisisNoteFor` itself: "made by the Guard"; plants red). 3 AND 4 STAY RED BY NAME: the stored fixtures
    (base-power-names, 4 towns; legacy-saves people-car-v1, 66 towns) hold no goal, quarrel, quarrel hook or standing
    naming the Guard; only city-0's people headline does, which would drop every sentence kind the ruling keeps.
+   RULED 17:5x UTC: 3 and 4 by a constructed witness through the birth's own writers. DONE: 3 `70cc9d20` (r2r-town-39 read
+   as stored, its quarrel and hook by `generateConflicts`, goals by `dealGoals`, standings by `settleStandingToRoster`, on
+   the witness's own stream; a goal, a quarrel and a standing each name the Guard; plants red). 4 STAYS RED BY NAME
+   (r2s-wartime-metropolis-1): `generateConflicts` draws at most three pairs, ranked by crossing rival ties; the two pairs
+   with "Military/Guard" rank fourth and fifth (1 tie each against 3, 2, 2), so no stream draws a quarrel naming the Guard
+   (40 tried), and no hook follows; only the goal kind can be written.
 3. On a word: each answer a commit of its own, run by name, STATE current, push.
