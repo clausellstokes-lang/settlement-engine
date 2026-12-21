@@ -72,8 +72,12 @@ Seat now: POP-UPS 11 (its section is the first below). Before it: POP-UPS 10. Be
   observedShapeReaders (6) red on the base, the same cases after (their baselines hold the panel by line and by file).
 - FOR LAUNCH: since the Buy credits part left, no surface saves a card, and auto-reload needs one; where that consent
   lives at launch is the owner's.
+  READER 1's flag (the chair, 18:0x UTC): "At launch the auto-reload panel's ON switch opens, but no road saves a card
+  since the Buy credits part left, so an account with no card saved before can switch auto-reload on and it never
+  charges, and the page does not say so. The owner's call at launch: keep ON closed until a road saves a card again, or
+  say on the panel that a saved card is needed and how one is saved."
 - RESUME PLAN (POP-UPS 11): THE LIST IS DONE: (2) `af6e20d3` HELD; (3) the pictures; the ruled cut `e1e430b7` and its
-  re-aim `5ce6faf0`, HELD. A successor: fetch the lane, read this section; open only what the chair rules next.
+  re-aim `5ce6faf0`, READ by READER 1 and STANDING. The seat closes. A successor: fetch the lane, read this section; open only what the chair rules next.
 
 ## POP-UPS 10 (begun 16:35 UTC on 2026-12-21)
 
