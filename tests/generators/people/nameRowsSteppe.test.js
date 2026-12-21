@@ -39,7 +39,7 @@ describe('the Steppe-inspired pools: each pool holds its own kind', () => {
     expect(P.STEPPE_WOMEN.length).toBeGreaterThanOrEqual(69);
     expect(P.STEPPE_MEN_RESEARCHED.length).toBe(39);
     expect(P.STEPPE_MEN.length).toBe(83); // SIGNED BY THE SEAT (NAMES 4): 84 less Babur, which ROWS-1b takes out of the list (Bolad stands for Maghan)
-    expect(P.STEPPE_CLANS.length).toBe(80); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 20 to 80, by exactly the 60 rows wired (the owner's order to quadruple the pools)
+    expect(P.STEPPE_CLANS.length).toBe(77); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 20 to 80, by exactly the 60 rows wired (the owner's order to quadruple the pools); 80 to 77, the three with no ground held out (Eljigin, Buyant, Dughlat)
     expect(P.STEPPE_WOMEN_RESEARCHED.length).toBe(46);
   });
   it('a trait is plain English after "the", no colour word; the consort clans are clans of the pool', () => {
