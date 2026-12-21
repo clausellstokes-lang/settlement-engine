@@ -561,7 +561,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // R5 (2026-11-10): a row stamped hidden leaves whatever its `faction` (missing or empty included),
   // so the removal sits OUTSIDE the name check, as in 210.
   if (isRow(ps) && Array.isArray(ps.factions)) {
-    ps.factions = ps.factions.filter((f) => !(isRow(f) && (f.hidden === true || hidden.has(factionDisplayNameOf(f)))));
+    ps.factions = ps.factions.filter((f) => !(isRow(f) && (f.hidden === true || hidden.has(factionDisplayNameOf(f))))).map(readerPowerRow); // and each shown row is built from the list of keys a reader may have (READER_POWER_KEYS)
   }
   pub = keptRefsOnly(pub); ps = pub.powerStructure; // SERVER-VEIL 10 (H): a token whose id the record does not keep is its display half, before the mask (217's twin)
   if (!hiddenNames.length) return pub;
@@ -622,7 +622,7 @@ export function publicVeiledRecordOf(settlement) {
   }
   // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does; then FIGURES: every share a
   // players' page prints is a share of its rows (the ruling "TITLES, THEN FIGURES")
-  followRoleEditTitles(out, src); return withPrintedFigures(out);
+  followRoleEditTitles(out, src); withoutPushLines(out, src); return withPrintedFigures(out); // and no house's line of pushes (withoutPushLines)
 }
 
 /**
@@ -695,7 +695,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
     delete clone.dmLayer;
     delete clone.decrees;
     // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants, the full share included (217 :: _gallery_dm_full_json alike)
-    if (isPlainRecord(clone.economicState)) delete clone.economicState.factionWants;
+    if (isPlainRecord(clone.economicState)) delete clone.economicState.factionWants; withoutCarriedShift(clone); // and no row's carried figure of the maker's pushes
     // 217 (13; SERVER-VEIL 18, the chair's E-69 point 2 (f)): a power's earlier names are the veil's own bookkeeping, served
     // on no road, the full share included (217 :: _gallery_dm_full_json alike); no page prints them
     const ps = clone.powerStructure;
@@ -863,7 +863,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // carries its canonical entity's CURRENT words, so an edit that reached one home cannot
   // leave the generated words readable in the other: those carries ran on the projection,
   // before its root pass (above). `full: true` is untouched by rule.
-  if (!full) {
+  withoutPushLines(result, settlement); if (!full) { // a house's line of pushes is the maker's alone: served on no road, the whole share included (first, in both modes)
     pruneUserEdits(result, { bare: true });
   }
 
@@ -1145,3 +1145,64 @@ import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end
 import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)
 import { keptRefsOnly } from './keptEntityRefs.js'; // SERVER-VEIL 10 (H): the references a served string may carry (at the end, so no cited line moves)
 import { unseenCaptureIds } from './unseenCaptureIds.js'; // 217 (10): a captured hidden power's minted ids (at the end, so no cited line moves)
+
+/** A part of a house's line that ends in signed points (userEditLines.js writes a push so). */
+const PUSHED_PART = /\s[+-]\d{1,3}$/;
+/**
+ * A HOUSE'S LINE OF PUSHES IS THE MAKER'S ALONE: every record of a served copy that carries a `backs` line holding a part with
+ * signed points, where that part is not itself a power's whole name, loses the line and its ledger entry (the ledger and the
+ * card's mark with it where no entry is left). An old line of names stands. Every home of a house is read (a house is filed
+ * again under other keys), so the walk is over the whole copy. Mutates `served`, which the caller owns; reads `source` alone.
+ * @param {unknown} served @param {unknown} source the record the copy was made from (its powers' names) @returns {void}
+ */
+function withoutPushLines(served, source) {
+  const ps = isPlainRecord(source) ? source.powerStructure : null;
+  const names = new Set(recordsOf(isPlainRecord(ps) && Array.isArray(ps.factions) ? ps.factions : []).map((f) => factionDisplayNameOf(f).toLowerCase()).filter(Boolean));
+  /** @param {unknown} value */
+  const walk = (value) => {
+    if (Array.isArray(value)) { for (const item of value) walk(item); return; }
+    if (!isPlainRecord(value)) return;
+    for (const [key, child] of Object.entries(value)) if (key !== '_userEdits') walk(child);
+    const line = value.backs;
+    if (typeof line !== 'string') return;
+    const parts = line.split(/[·\n]/).map((part) => part.trim()).filter(Boolean);
+    if (!parts.some((part) => PUSHED_PART.test(part) && !names.has(part.toLowerCase()))) return;
+    delete value.backs;
+    const ledger = value._userEdits;
+    if (!isPlainRecord(ledger) || !owns(ledger, 'backs')) return;
+    delete ledger.backs;
+    if (!Object.keys(ledger).length) { delete value._userEdits; delete value._authored; }
+  };
+  walk(served);
+}
+
+/**
+ * THE KEYS A READER MAY HAVE OF A SHOWN POWER (the page's door and the twin): a reader's row is BUILT from this list, so a key
+ * it does not name is not served, whatever wrote it. It names what a reader read of a power before the maker's pushes fed the
+ * shares: the birth's keys, the events', the pulse's, the weighed house's, an old save's, the edit ledger's. A new key of a
+ * row reaches a reader only by being added here. The whole share (the owner's own opening of everything) is not built from
+ * the list; it leaves out the carried figure alone (`withoutCarriedShift`).
+ */
+export const READER_POWER_KEYS = Object.freeze([
+  'faction', 'name', 'id', 'category', 'kind', 'power', 'rawPower', 'powerLabel', 'desc', 'description', 'isGoverning', 'hidden',
+  'modifier', 'modifiers', 'contestsNiche', 'legitimacyCrisis', 'crisisNote', 'source', 'neighbourName', 'status',
+  'impairments', 'internalSeats', 'memberNpcIds', 'members', 'createdByEventId', 'momentumBand', 'rivals',
+  'controlledInstitutions', 'suppressedInstitutions', 'powerHighWater', 'updatedByPulse', 'legitimacy',
+  'interregnumSinceTick', 'materializedBy', 'materializedAtTick', 'materializedCause', 'own', 'institution', 'person',
+  'label', 'type', 'governmentPreference', 'controlsInstitutionIds', 'influence', 'score', 'weight', 'strength',
+  '_userEdits', '_authored', '_timePressure', 'goals', 'seats', 'vacancy',
+]);
+const READER_POWER_KEY_SET = new Set(READER_POWER_KEYS);
+
+/** A shown power's row as a reader has it: the listed keys alone; the same row where it carries no other. @param {unknown} row */
+function readerPowerRow(row) {
+  if (!isPlainRecord(row) || Object.keys(row).every((k) => READER_POWER_KEY_SET.has(k))) return row;
+  return Object.fromEntries(Object.entries(row).filter(([k]) => READER_POWER_KEY_SET.has(k)));
+}
+
+/** The whole share's rows without the figure a maker's pushes carry (the feed's own field). Mutates `clone`, which the caller owns. @param {Record<string, any>} clone */
+function withoutCarriedShift(clone) {
+  const ps = clone.powerStructure;
+  if (!isPlainRecord(ps) || !Array.isArray(ps.factions)) return;
+  for (const row of ps.factions) if (isPlainRecord(row)) delete row.backsShift;
+}
