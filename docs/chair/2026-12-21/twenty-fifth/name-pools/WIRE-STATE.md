@@ -24,6 +24,13 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 ## Re-aimed (the owner's signing of 19:28:49 UTC on 2026-12-20): file, old, new, cause
 
 - KIND: a list's size pinned (each moves by exactly the rows wired): tests/data/namingDecontamination.test.js, "pool sizes are preserved": east_asian maleNames 110 to 439, femaleNames 84 to 377, settlementSuffixes 30 to 107; mesoamerican maleNames 81 to 322, femaleNames 69 to 278, surnames 67 to 163. Cause: the owner's order, four times the pools.
+- KIND (i), NAMES WIRE 2, a commit a file; cause for each: the owner's order, four times the pools; each by exactly the rows wired:
+  - 03c5e089 tests/data/namingSignedSwaps.test.js, the length kept: south_asian.settlementSuffixes 30 to 132, greek.maleNames 89 to 366, greek.femaleNames 82 to 328.
+  - 40149ffd tests/generators/people/nameRowsMesoamerican.test.js, the ruled counts: [27, 16, 26, 13] to [108, 64, 104, 50] (title: men 53 to 212, women 29 to 114).
+  - 8ce18e1c tests/generators/people/nameRowsSteppe.test.js, STEPPE_CLANS 20 to 80.
+  - e3c6cbbc tests/generators/people/nameRowsGreek.test.js, GREEK_KINDREDS, founders, kindreds 20 to 80 (title: twenty to eighty).
+  - e6ab96b2 tests/generators/people/namesOwnLanguage.test.js: Norse bynames 40 to 137; Norse origins (men) 4 to 16; Celtic town endings 30 to 134; Gaelic epithets (men) 12 to 39; Welsh epithets (men) 12 to 24; Greek kindreds 20 to 80; Arabic nicknames (men) 3 to 12; Arabic town second words 21 to 106; Steppe traits 4 to 17. Each pin: the old literal, then the wired rows as literals in their order. Women's lists unchanged.
+  - 3f09c486 tests/generators/people/nameRowsCeltic.test.js, the Welsh fathers' pattern: 3 to 12 names.
 
 ## THE NAMED RUN (the chair's order of about 19:20 UTC: the whole-suite sweep cut)
 
@@ -70,6 +77,11 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 - The Welsh list (WELSH.md GATHERED on names-1: men 72, women 57) is NOT wired as its own list on this lane: its names were left out of wire/CELTIC_BRITTONIC.givens.txt as "already gathered". TO DO, red first in namesWired, a commit of its own: wire GATHERED as the Welsh list (Brittonic givens Welsh only; Breton and Cornish apart).
 - East-Asian women: wired as gathered (NAMING_DATA.east_asian.femaleNames, 293 rows); short lists stay short.
 
+## SEEN WHILE ON (i), FOR THE LATER KINDS
+
+- (ii)-like, a copy not grown: readNameParts' declarations do not read the wired bynames (Maoilios Ballach, Bashir al-Darir, Jurchedei Yeke read as no byname); NAME_PART_DECLARATIONS.steppe.kin.names lacks the 60 wired clans (nameRowsSteppe:212).
+- (iv): NORSE_ORIGINS 'inn hjaltlendingr;' (a semicolon: plain letters and the byname form); GREEK_KINDREDS 'Philocratids', 'Philoxenids' (not -idai).
+
 ## FOR STRIKING (NAMES WIRE 2)
 
 - The 58 Brittonic givens wired before (Lowri ... Mihangel, WELSH.md's NOT CHECKED list) stand in CELTIC_BRITTONIC.givens only and are drawn by no pool, as before: old beside new, unchanged. Proposed smallest: leave as is.
@@ -79,6 +91,6 @@ Lane: lane/names-wire-2026-12-21, cut from lane/names-1-2026-12-20 at edfe8a0b (
 ## RESUME PLAN
 
 1. Fetch lane/names-wire-2026-12-21; read the seat page SEAT-NAMES-WIRE-2.txt on lane/chair-2026-11-08, this file, WIRE.md.
-2. DONE: unit (0), the Welsh list. NEXT: the seat page's point 3 in order: (i) a list's size pinned; (ii) the pool copies of the given names; (iii) grounds; (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files.
+2. DONE: unit (0), the Welsh list; kind (i) (see Re-aimed). NEXT: the seat page's point 3 in order: (ii) the pool copies of the given names; (iii) grounds; (iv) rows that break a pool's form rule come out, named here; (v) drawn names pinned by seed; (vi) the Celtic great kindred share; (vii) namesOffered alone; (viii) the named run again over the 153 files.
 3. A commit a kind, red first where it is behaviour; re-aims listed above with file, old, new, cause.
 4. Push each whole step by `git push origin HEAD:refs/heads/lane/names-wire-2026-12-21`; never forced, no pull request.
