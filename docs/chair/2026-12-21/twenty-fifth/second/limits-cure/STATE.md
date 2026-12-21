@@ -27,11 +27,20 @@ Every particular goes to the chair by message alone.
   reds its two chain cases alone; each out of the twin reds its twin case alone; taken out. HELD for READER 1.
 - (2) the chair's named change, e74acdc8b: veilMarksPerProducer's pinned mark writers gain the forms' two rows, 4 to 6;
   28 of 28. HELD for READER 1.
+- (4) DONE at 6589bb096: 63 related tests/security files, each alone, one worker: 61 green; 2 red (RED AND WHY).
+- the chair's named change, 772d2db25: shownPowerRowDoor's boot hook (old: "}, PGLITE_BOOT_TIMEOUT_MS * 2);"; new: an in-file
+  "const PGLITE_BOOT_HOOK_TIMEOUT_MS = 360_000;" and "}, PGLITE_BOOT_HOOK_TIMEOUT_MS);"), the same value; the ratchet 22 of
+  22, the file 3 of 3. HELD for READER 1.
+- READER 1's nit (parity of a house with no name and a label), 4f7f6d7cb: 227 restates 225's _closed_house_forms letter
+  for letter but its slug (the label where the name is empty, as the twin). No lane of this month restates it after 225.
+  New case tests/security/chronicleSlugFromLabel.pglite.test.jsx: red first on the chain's two roads, green 3 of 3; plant:
+  the old slug reds the chain's two; taken out. The gathering's readers green by name (ten files). HELD for READER 1.
 - (3) LABEL 11: the chair's word: NO cure. Label 11 stays as it stands (the copy withholds more, never less): a limit kept.
 
 ## RED AND WHY (HIDING 4)
 - negativeAssertionAnchor walker: 108 files of other programs, red on the base, unchanged.
 - tests/security/playerFilesAtRest.test.js (f), by src/domain/briefs/composers.js: known, not mine (HIDING 3's list).
+- tests/security/pgliteHookTimeoutRatchet.test.js: red on the base by shownPowerRowDoor (HIDING 3's file); GREEN at 772d2db25.
 - tests/lint/factLayers.walker.test.js (MagicTab.jsx readers) and tests/lint/moduleScopeCwdRatchet.test.js (tests/build
   30 of 29): not mine; no file of this lane in either.
 
@@ -43,6 +52,7 @@ Every particular goes to the chair by message alone.
 ## RE-AIMED (HIDING 4)
 - capturedHiddenPowerIds (the chair's named change, L1): bare not.toContain of the capture news id; now with a served anchor.
 - veilMarksPerProducer (the chair's named change, (2)): the mark writers' pin, 4 rows to 6 (the forms' mark: two writers).
+- shownPowerRowDoor (the chair's named change): the boot hook's timeout, the same value as an in-file const (772d2db25).
 - cardEyeWholeSave (L1, the chair's ruling): three bare not.toContain; now each with a served anchor.
 
 ## QUESTIONS (HIDING 4)
@@ -52,8 +62,8 @@ Every particular goes to the chair by message alone.
 1. Read SEAT-HIDING-4.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08; the private particulars are by message only.
 2. DONE and HELD: L1 above, by sha.
 3. (2) DONE and HELD (b79c422d0, e74acdc8b). (3) LABEL 11: no cure, by the chair's word.
-4. NEXT, (4): the related tests/security files by name, each alone, one worker (the list: files naming a served read, 226 or
-   227's helpers, the chronicle cut or its twin, or the grants register; 63 with the new case); the reds by name here.
+4. (4) DONE; the chair's change to shownPowerRowDoor and READER 1's nit DONE and HELD (772d2db25, 4f7f6d7cb). THE WHOLE LIST IS
+   DONE: wait for the chair's word (READER 1's verdicts, a join tip to merge).
 5. Push only: git push origin HEAD:refs/heads/lane/limits-cure-2026-12-21, hook on. No pull request. No supabase command.
 
 # HIDING 3 (a builder of the twenty-fifth chair, SECURITY CLASS; takes up this lane at 763d63ccc3)
