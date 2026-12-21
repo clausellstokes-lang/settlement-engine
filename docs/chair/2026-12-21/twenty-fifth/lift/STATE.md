@@ -31,7 +31,11 @@ and a second reader.
 - (next) (c)5 A READER'S RUMOURS TAB prints the lifted rumours off the stamp's one site of the record it is handed
   (src/components/new/tabs/RumorsTab.jsx), with tests/components/rumorsTabLifted.test.jsx NEW (red on the base, green
   after). Of the 10 test files naming the tab, 9 green; tests/components/silentFamilyRenders.test.jsx red with the tab at
-  its base too (not this unit's).
+  its base too (not this unit's). PUSHED at ed645d06.
+- (next) (c)6 THE CLOSING EYE: Done that takes a lifted rumour back writes the share's overrides, then saves the town (the
+  stamp composed again from them), then presses the shared page, in that order (src/hooks/useGalleryShareControls.js),
+  with tests/hooks/galleryShareClosingEye.test.jsx NEW (red on the base, green after). The 22 green files of (c)4 green
+  again by name.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (run by name, 2026-12-21 13:01 UTC)
 - tests/domain/rumors/rumorLiftable.test.js: green (5)
@@ -55,7 +59,10 @@ and a second reader.
   tests/store/savedSettlementPatchKeysWalker.test.js, tests/lib/terrainReaderRouting.test.jsx.
 
 ## NEEDS A CHANGE UNDER supabase (for the owner's hand; not written here)
-- (none yet)
+- THE KEPT STOP, at once: a rumour taken back stops being served the moment its hide is written, without a save and a
+  press. Needs 225's shared veil read at serve time to read the rumour rows, and the rumours' ids in the stamp's site.
+  Size: about 10 lines of SQL in one function, and the site's rows carrying their ids. Not written. The client's cure
+  (the closing eye, (c)6) is built.
 
 ## LINES NEWLY SEEN BY A MAKER OR A READER (old beside new)
 - MAKER, Sharing, "Choose what's hidden", section "Rumours & News": old: one row ("What the DM knows to be true"); new:

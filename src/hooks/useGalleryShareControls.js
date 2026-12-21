@@ -13,7 +13,9 @@ import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
 import {
   readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
-import { curateModelWithRumors } from '../domain/display/rumorLift.js';
+import { curateModelWithRumors, liftedRumorIdsOf } from '../domain/display/rumorLift.js';
+import { saves } from '../lib/saves.js';
+import { updateSharedPage } from '../lib/sharedPage.js';
 
 export default function useGalleryShareControls({
   saveId, settlement, shareDm, savedShareDm = false, memberOverrides, setMemberOverrides, importable, setImportable,
@@ -59,9 +61,10 @@ export default function useGalleryShareControls({
     };
   }
 
-  /** Persist a share change at once (curate Done, mode, refresh): overrides and import. */
+  /** Persist a share change at once (curate Done, mode, refresh): overrides and import. True once written. */
   async function persistShare(nextOverrides, nextImportable) {
     setBusy(true); setError(null);
+    let written = false;
     try {
       await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides, importable: nextImportable });
       setMemberOverrides(nextOverrides);
@@ -70,11 +73,13 @@ export default function useGalleryShareControls({
         updateSavedSettlement?.(saveId, { gallery_member_overrides: nextOverrides, gallery_importable: nextImportable });
       } catch { /* non-fatal */ }
       onSaved?.();
+      written = true;
     } catch (e) {
       setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }
+    return written;
   }
 
   function handleMode(nextMode) {
@@ -88,13 +93,27 @@ export default function useGalleryShareControls({
     persistShare(writeShareVeil(memberOverrides, veil.deltas, modeRecord(VEIL_MODES[0])), importable);
   }
 
-  function handleCurateDone(nextDeltas) {
+  async function handleCurateDone(nextDeltas) {
     setCurating(false);
+    // THE CLOSING EYE (N-145): a lifted rumour taken back would stay on the readers' page until the next save and press, so
+    // once the overrides are written the town is saved (its stamp composed again from them) and the page pressed, in order
+    const now = liftedRumorIdsOf(writeShareVeil({}, nextDeltas));
+    const closing = [...liftedRumorIdsOf(writeShareVeil({}, veil.deltas))].some((id) => !now.has(id));
     // LL-6: the held copy rides forward clamped to the switch (never re-taken from the town).
     // 6m (6e's sibling): Done writes only the share's overrides, never the switch, so it clamps by
     // the switch the ROW HOLDS (`savedShareDm`), never by an unsaved tick of the form: a tick not
     // saved neither keeps a DM-wide copy under a row that is off nor clamps a DM share's copy.
-    persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm)), importable);
+    const written = await persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm)), importable);
+    if (!written || !closing || !saveId || !settlement) return;
+    setBusy(true);
+    try {
+      await saves.update(saveId, { settlement });
+      await updateSharedPage(saveId);
+    } catch (e) {
+      setError(shareErrorWords(e, W.saveFailed));
+    } finally {
+      setBusy(false);
+    }
   }
 
   return {

@@ -1,0 +1,41 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/hooks/galleryShareClosingEye.test.jsx: THE CLOSING EYE MAKES THE SAVE AND THE SEND ITSELF (LIFT 1; N-145).
+ *
+ * A rumour lifted and then taken back would stay on the readers' page until the maker's next save and press. So when Done
+ * takes a lifted rumour back, the share's overrides are written first, then the town is saved (its stamp composed again
+ * from them) and the shared page pressed, in that order. Done that lifts, or changes no lifted rumour, makes neither.
+ */
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { renderHook, act } from '@testing-library/react';
+import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+
+const H = vi.hoisted(() => ({ /** @type {string[]} */ calls: [] }));
+vi.mock('../../src/lib/gallery.js', () => ({ updateGalleryMetadata: async () => { H.calls.push('overrides'); } }));
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: async (/** @type {string} */ id) => { H.calls.push(`save:${id}`); return id; } } }));
+vi.mock('../../src/lib/sharedPage.js', () => ({ updateSharedPage: async (/** @type {string} */ id) => { H.calls.push(`press:${id}`); return 'now'; } }));
+const { default: useGalleryShareControls } = await import('../../src/hooks/useGalleryShareControls.js');
+
+const A = 'card:rumor:rumor.1.0a0b0c0d';
+const B = 'card:rumor:rumor.2.1f2e3d4c';
+/** @param {any[]} deltas */
+const hookWith = (deltas) => renderHook(() => useGalleryShareControls({
+  saveId: 'row-1', settlement: { id: 'row-1', name: 'Ashby' }, shareDm: false, memberOverrides: writeShareVeil({}, deltas),
+  setMemberOverrides: () => {}, importable: false, setImportable: () => {}, isPublic: true, watching: false,
+  updateSavedSettlement: () => {}, onSaved: () => {}, setBusy: () => {}, setError: () => {}, galleryMemberOverrides: null,
+}));
+beforeEach(() => { H.calls = []; });
+
+describe('the closing eye', () => {
+  it('Done that takes a lifted rumour back writes the overrides, then saves the town, then presses', async () => {
+    const { result } = hookWith([{ address: A, hidden: false }, { address: B, hidden: false }]);
+    await act(async () => { await result.current.handleCurateDone([{ address: B, hidden: false }]); });
+    expect(H.calls).toEqual(['overrides', 'save:row-1', 'press:row-1']);
+  });
+  it('Done that lifts, or leaves every lifted rumour lifted, saves and presses nothing', async () => {
+    const { result } = hookWith([{ address: A, hidden: false }]);
+    await act(async () => { await result.current.handleCurateDone([{ address: A, hidden: false }, { address: B, hidden: false }]); });
+    await act(async () => { await result.current.handleCurateDone([{ address: A, hidden: false }, { address: 'tab:plot_hooks', hidden: false }]); });
+    expect(H.calls).toEqual(['overrides', 'overrides']);
+  });
+});
