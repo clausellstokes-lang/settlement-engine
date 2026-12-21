@@ -10,9 +10,9 @@ Every name below is a Nahuatl personal name as a source written in this sitting 
 | NAHUA_HIGH_BORN.male | 26 | 104 | 104 | WHOLE |
 | NAHUA_EVERYONE.male | 27 | 108 | 108 | WHOLE |
 | settlementPrefixes (first halves) | 30 | 120 | 120 | WHOLE |
-| settlementSuffixes (second halves) | 30 | 120 | 77 | NOT WHOLE: short |
-| femaleNames | 73 | 292 | 247 | NOT WHOLE: short |
-| surnames | 67 | 268 | 160 | NOT WHOLE: short |
+| settlementSuffixes (second halves) | 30 | 120 | 99 | NOT WHOLE: short |
+| femaleNames | 73 | 292 | 283 | NOT WHOLE: short |
+| surnames | 67 | 268 | 165 | NOT WHOLE: short |
 | maleNames | 81 | 324 | 324 | WHOLE |
 
 ## NAHUA_BIRTH_ORDER
@@ -72,6 +72,10 @@ SHORT: the one roster of noblewomen this sitting could open (Schroeder's tables 
 | Xiuhcanahualtzin | Nahuatl (a ruler's daughter, Azcapotzalco) | Xiuhcanahualtzin | woman, high-born | Online Nahuatl Dictionary, ed. Wood (Wired Humanities), citing Codex Chimalpahin, eds. Anderson and Schroeder, 1997 (one source) |
 | Cuatlecoatl | Nahuatl (a ruler's daughter) | Cuatlecoatl | woman, high-born | Online Nahuatl Dictionary, ed. Wood (Wired Humanities), citing Codex Chimalpahin, eds. Anderson and Schroeder, 1997 (one source) |
 | Xiuhtlatzin | Nahuatl (a lord's daughter of Tecaman, Tolteca Chichimeca) | Xiuhtlatzin | woman, high-born | Online Nahuatl Dictionary, ed. Wood (Wired Humanities), citing the Historia Tolteca-Chichimeca, 1976 (one source) |
+
+NAME POOLS 2: searched again in the Online Nahuatl Dictionary's personal-name entries citing the Codex Chimalpahin (1997) and the Historia Tolteca-Chichimeca, read entry by entry through the block of noblewomen, lords and children; every noblewoman there is held already in this pool or another, or stands held out above (Quetzalpetlatl as Quetzalpetlatzin; Huitzitl Xochitzin and Azcatl Xochitzin, two words; Anatzin, the Spanish Ana with -tzin).
+
+SHORT: reached 50 of 52; no further noblewoman's name was found.
 
 ## NAHUA_EVERYONE.female
 
@@ -325,6 +329,10 @@ WHOLE (with five men's names from the Online Nahuatl Dictionary at the end of th
 - Online Nahuatl Dictionary, its personal-name entries citing the Historia Tolteca-Chichimeca (1976) and the Codex Chimalpahin (1997) (opened for seventeen noblewomen, four women's names, thirty-six lords and five men's names).
 - Anderson, Arthur J. O., Las mujeres extraordinarias de Chimalpahin, Estudios de Cultura Nahuatl (shown in a search result only, quoting the Nahuatl passage).
 - For the Maya women's names: the sources ROWS-1 (2026-12-19) opened: Morley, The Ancient Maya, 1946; Tozzer, Landa's Relacion de las cosas de Yucatan, 1941; Pollock, Roys and others, Mayapan, Yucatan, Mexico, 1962; Royal Courts of the Ancient Maya, vol. II; the Xiu family tree, American Anthropologist, 1928 (not reopened this sitting; taken on ROWS-1's rows).
+- Ibarra de Anda, F., Geonimia indigena mexicana, o nombres geograficos indigenas de Mexico, 1932 (NAME POOLS 2; opened in full text, a scan's OCR; every entry a place name with its gloss; for the second halves).
+- Scholes, France V., and Ralph L. Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968) (NAME POOLS 2; opened in full text, a scan's OCR; Appendix C, the personal names of the Acalan, men's and women's apart, from the Tixchel matricula of 1569; for the Maya women and five lineage names).
+- Online Nahuatl Dictionary, ed. Wood, its personal-name entries citing the Codex Chimalpahin, read again in sequence (NAME POOLS 2; for the noblewomen; none new).
+- Not opened (NAME POOLS 2): Roys, The Titles of Ebtun, 1939; Roys, The Indian Background of Colonial Yucatan, 1943; Restall, The Maya World, 1997 (lending-library copies, text closed); Roys, Personal Names of the Maya of Yucatan, 1940, and the Cozumel census of 1570 (catalogue records only).
 
 ## Held out
 
@@ -349,7 +357,7 @@ The chair's order (the halves first): the key mesoamerican in namingData.js. The
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
 | settlementPrefixes (first halves) | 30 | 120 | 120 | WHOLE |
-| settlementSuffixes (second halves) | 30 | 120 | 77 | NOT WHOLE: short |
+| settlementSuffixes (second halves) | 30 | 120 | 99 | NOT WHOLE: short |
 
 WHY SHORT: Starr's 278 place names, Penafiel's dictionary (1885) and Robelo's two studies (1897, 1900), all opened in full text, were searched with the Online Nahuatl Dictionary for the glosses; every element Starr glosses that stands in two real place names of either book is taken, less gods, peoples and fragments. Penafiel holds more names, but an element needs a gloss from a source opened here, and the time ran out. Not filled.
 
@@ -502,11 +510,44 @@ WHY SHORT: Starr's 278 place names, Penafiel's dictionary (1885) and Robelo's tw
 
 Held out (halves): Eheca (the wind god's name), Acol (a people's name, Acolhua), Tla, Tzin, Hua, Tec (fragments, not elements standing alone), Acat and Tepetl (the same elements as Aca and Tepe), chco and nco (pieces of two elements), itlan and lan (the list's titlan and tlan already), Leon-Portilla's study of place names (seen in a search result only, not opened); Tonan and Xiuhtec (gods' names), Macuil, Mix, Ochpan (Penafiel's entries there are gods and feasts, not towns), Ahuaca, Camo, Huey, Epa, Tepex (one real town found or the reading unclear), malco, tenco, tizapan, nochco, huelic, pantla, pantepec, acalco, ayocan, amatitlan, itztlan, nochtitlan (a misread stem, two spellings of one town, or one famous city).
 
+### Second halves, NAME POOLS 2 block
+
+Searched again (NAME POOLS 2): Penafiel 1885 and Robelo 1897 and 1900 reopened in full text (a scan's OCR), with Ibarra de Anda, Geonimia indigena mexicana, 1932 (opened in full text; every entry a place name with its gloss). Every place-name ending of the three books not already in the list was tallied; an ending is taken where a gloss in these books names the element and two real place names bear it with something before it.
+
+| half | language | plain-letter spelling | first or second | two real place names | source |
+|---|---|---|---|---|---|
+| milpa | Nahuatl (in the field: milli and -pa) | milpa | second | Acamilpa, Chamilpa | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (the ending -pa, with Acamilpa, in the field of reeds); Ibarra de Anda, Geonimia indigena mexicana, 1932 (Chamilpa, Cacahuamilpa, glossed as sown fields) |
+| milpan | Nahuatl (on the field: milli and -pan) | milpan | second | Huimilpan, Timilpan | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, glossed as the fields); Robelo 1900 (Timilpan) |
+| iztac | Nahuatl (white (iztac)) | iztac | second | Atliztac, Tlaliztac | Ibarra de Anda, Geonimia indigena mexicana, 1932 (Atlixtac, white water; Tlalixtac, white earth; colonial spellings Atliztac, Tlaliztac); Robelo 1900 and Penafiel 1885 (Tlaliztac) |
+| atoyac | Nahuatl (at the river: atoyatl and -c) | atoyac | second | Acapanatoyac, Itzcuinatoyac | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, glossed at the river) (one source) |
+| itic | Nahuatl (inside, between: ititl, the belly, and -c) | itic | second | Tepeitic, Mexquitic | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (the element, its gloss, and Tepeitic); Ibarra de Anda, Geonimia indigena mexicana, 1932 (Mexquitic, among the mesquites) |
+| tecomatlan | Nahuatl (where the jars are: tecomatl and -tlan) | tecomatlan | second | Cuauhtecomatlan, Tzontecomatlan | Penafiel, Nombres geograficos de Mexico, 1885 (Cuauhtecomatlan); Ibarra de Anda, Geonimia indigena mexicana, 1932 (Zontecomatlan, Cuatecomatlan; Tecomatlan, where there are jars) |
+| nalco | Nahuatl (on the other side: nal- and -co) | nalco | second | Analco, Atoyanalco | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900, and of Morelos, 1897 (the element, its gloss, and both names); Ibarra de Anda, Geonimia indigena mexicana, 1932 (Analco, the other side of the water) |
+| inchan | Nahuatl (in their house: in- and chan, home) | inchan | second | Coatlinchan, Cuauhtinchan | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (chan, house, as a place ending); Ibarra de Anda, Geonimia indigena mexicana, 1932, and Penafiel 1885 (the names) |
+| pulco | Nahuatl (at the great one: the augmentative -pol and -co) | pulco | second | Acapulco, Huipulco | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (pol, greatness with scorn, after Molina); Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, Huipulco where there are great thorns) |
+| tianquiz | Nahuatl (market (tianquiztli)) | tianquiz | second | Macuiltianquiz, Xaltianquiz | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, five markets, sand market) (one source); the first halves hold Tianquiz, the same word |
+| tlaxco | Nahuatl (at the ball court: tlachtli and -co) | tlaxco | second | Tepetlaxco, Cuauhtlaxco | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, ball court of stone, of trees); Robelo 1900 (tlachtli and -co, in Tepetlachco) |
+| chichilco | Nahuatl (at the red: chichiltic and -co) | chichilco | second | Tlachichilco, Tepechichilco | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, in red earth, on the red hill) (one source) |
+| tlatlauhca | Nahuatl (at the red: tlatlauhqui) | tlatlauhca | second | Tetlatlauhca, Huatlatlauhca | Ibarra de Anda, Geonimia indigena mexicana, 1932 (Tetlatlahuca, among the red stones; Huatlatlauca, among the red gourds) (one source) |
+| maxac | Nahuatl (at the fork: maxactli and -c) | maxac | second | Atemaxac, Amaxac | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, where the water forks); Robelo 1897 and 1900 (Atlamaxac, Totolmaxac) |
+| tzonco | Nahuatl (at the top: tzontli, hair, the summit, and -co) | tzonco | second | Amatzonco, Texcaltzonco | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (the element, its gloss, and both names) (one source) |
+| atenco | Nahuatl (at the water's edge: atl, tentli and -co) | atenco | second | Chalcoatenco, Hueyatenco | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (Hueyatenco, from atentli, shore, and -co); Penafiel, Nombres geograficos de Mexico, 1885 (Chalcoatenco) |
+| tempan | Nahuatl (at the edge: tentli and -pan) | tempan | second | Acatempan, Atoyatempan | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, at the edge of the reeds, beside the river); Robelo 1897 and 1900 (Tlaltempan, Oztotempan) |
+| nepantla | Nahuatl (in the middle (nepantla)) | nepantla | second | Tlalnepantla, Tepenepantla | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900, and of Morelos, 1897 (the element, its gloss, and both names); Ibarra de Anda, Geonimia indigena mexicana, 1932 (Tlalnepantla) |
+| tzalan | Nahuatl (between (tzalan)) | tzalan | second | Atzalan, Tepetzalan | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (the element, its gloss, and Tepetzalan); Ibarra de Anda, Geonimia indigena mexicana, 1932 (Atzalan, between the waters); the list's tzal is a piece of it |
+| cuitlapan | Nahuatl (behind: cuitlatl and -pan) | cuitlapan | second | Tepecuitlapan, Apacuitlapan | Robelo, Nombres geograficos indigenas del Estado de Mexico, 1900 (the element, its gloss, and both names) (one source) |
+| apa | Nahuatl (in the water: atl and -pa) | apa | second | Comalapa, Xalapa | Ibarra de Anda, Geonimia indigena mexicana, 1932 (the names, water of the griddles, in sandy water) (one source) |
+| tetelco | Nahuatl (at the mound: tetelli and -co) | tetelco | second | Coatetelco, Cuauhtetelco | Ibarra de Anda, Geonimia indigena mexicana, 1932 (Coatetelco, Cuatetelco, Jantetelco, at the stony mound); Penafiel, Nombres geograficos de Mexico, 1885 (Cuauhtetelco) |
+
+Held out (NAME POOLS 2): metla (its towns are oyametl and coyotl with -tla, a misparse), petlac (Altepetlac is altepetl, atl and -c), comulco (glossed as the corner, as xomulco in the list), tlachco (tlaxco in another spelling), tempa and tzala (tempan and tzalan in another form), chinanco, caxic, tlapanco (one town or spellings unclear), manalco (a piece of nalco's string), tepetl (held out as a first half before).
+
+SHORT: reached 99 of 120; every place-name ending of Penafiel 1885, Robelo 1897 and 1900 and Ibarra de Anda 1932 not already in the list was tallied and checked; the rest are one-town endings, misparses of a stem, or another spelling of a half already held.
+
 ## namingData femaleNames (mesoamerican)
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
-| femaleNames | 73 | 292 | 247 | NOT WHOLE: short |
+| femaleNames | 73 | 292 | 283 | NOT WHOLE: short |
 
 LATER ROWS: the rows after the first table block add women's names from the Culhuacan testaments (2020), the Online Nahuatl Dictionary and a full scan of the glyph lexicon's Matricula entries that state a woman's name; searched again for more, none found. WHY SHORT: the Nahua women's names reached this sitting (101 new: every Nahua woman's name of the block's pools not already in the list, and the Matricula women's names the pools did not need) and the Maya women's names of the record (ROWS-1: twelve, Chan already held, so 11 new; the Maya women stand short in the record and are not filled). Not filled further.
 
@@ -693,11 +734,58 @@ The English entries, the gods' and goddesses' names (Coatlicue, Itzpapalotl, Xoc
 | Xochtlamali | Nahuatl (meaning as the lexicon reads it) | Xochtlamali | Nahua | Visual Lexicon of Aztec Hieroglyphs (Wired Humanities, ed. Wood), Matricula de Huexotzinco, folio MH738R, attested there as a woman's name (one source) |
 | Yohualxoch | Nahuatl (meaning as the lexicon reads it) | Yohualxoch | Nahua | Visual Lexicon of Aztec Hieroglyphs (Wired Humanities, ed. Wood), Matricula de Huexotzinco, folio MH632V, attested there as a woman's name (one source) |
 
+### femaleNames, NAME POOLS 2 block
+
+Searched again (NAME POOLS 2): Scholes and Roys's study of the Chontal Maya of Acalan (opened in full text) lists the women's names of the Tixchel matricula of 1569 apart from the men's. Ix- is the feminine prefix and Na- (mother) is borne by women only; following the file's rows (written "Ix Cahum", stored Cahum), the name is given without Ix-, and only where the rest is not also a man's name in the same list (so Ix-lamat, Ix-kanan, Ix-mulu and the like are left out). Readings the authors mark doubtful, garbled or Spanish are left out.
+
+| new name | language | plain-letter spelling | Nahua or Maya | sources |
+|---|---|---|---|---|
+| Bolon | Chontal Maya of Acalan (written "Ix-bolon"; Yxbolon, Ysbolun; seventeen times) | Bolon | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Coch | Chontal Maya of Acalan (written "Ix-coch") (perhaps the Nahuatl cocho, parrot, as the authors read it) | Coch | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Cochut | Chontal Maya of Acalan (written "Ix-cochut"; Yxcochute) (the Nahuatl cochotl, parrot, as the authors read it) | Cochut | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Chaci | Chontal Maya of Acalan (written "Ix-chaci"; Yschaqui) | Chaci | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Chauan | Chontal Maya of Acalan (written "Ix-chauan"; Yschauan; four times) | Chauan | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Chimali | Chontal Maya of Acalan (written "Ix-chimali"; Yschimali; twice) | Chimali | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Maci | Chontal Maya of Acalan (written "Ix-maci"; Yxmaqui, Ysmaaqui) | Maci | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Mala | Chontal Maya of Acalan (written "Ix-mala"; Ysmala; twice) | Mala | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Malin | Chontal Maya of Acalan (written "Ix-malin"; Ysmalin) | Malin | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Natzin | Chontal Maya of Acalan (written "Ix-natzin"; Ysnatzin; three times) (perhaps the Nahuatl nantli, mother, with -tzin, as the authors read it) | Natzin | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Tucun | Chontal Maya of Acalan (written "Ix-tucun") | Tucun | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Tuni | Chontal Maya of Acalan (written "Ix-tuni"; Ystuny; seven times) | Tuni | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Tunich | Chontal Maya of Acalan (written "Ix-tunich") (tunich, rock, as the authors read it) | Tunich | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Zapa | Chontal Maya of Acalan (written "Ix-zapa"; Yscapa; three times) | Zapa | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Cantzin | Chontal Maya of Acalan (written "Cantzin") (a Nahuatl form with -tzin, as the authors read it) | Cantzin | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nacat | Chontal Maya of Acalan (written "Ix-na-acat"; Yxnacat, Ysnacat; twelve times) | Nacat | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nacha | Chontal Maya of Acalan (written "Ix-na-acha"; Yxnacha, Ysnacha; twelve times) | Nacha | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nacelu | Chontal Maya of Acalan (written "Ix-na-celu"; Yxnazelu) | Nacelu | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nacelut | Chontal Maya of Acalan (written "Ix-na-celut"; Ysnazelut; seven times) | Nacelut | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nachauan | Chontal Maya of Acalan (written "Ix-na-chauan"; Ysnachavan; three times) | Nachauan | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nachimal | Chontal Maya of Acalan (written "Ix-na-chimal") | Nachimal | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Naicim | Chontal Maya of Acalan (written "Ix-na-icim"; Yxnaquin, Ysnaquin; six times) | Naicim | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Naiuit | Chontal Maya of Acalan (written "Ix-na-iuit"; Yxnaybit; four times) | Naiuit | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nakanan | Chontal Maya of Acalan (written "Ix-na-kanan"; Yxnacanan) | Nakanan | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nalahun | Chontal Maya of Acalan (written "Ix-na-lahun"; Yxnalahun in the matricula) | Nalahun | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nalamat | Chontal Maya of Acalan (written "Ix-na-lamat"; Ysnalamat; six times) | Nalamat | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Namacua | Chontal Maya of Acalan (written "Ix-na-macua"; Yxnamacua; four times) | Namacua | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Naoc | Chontal Maya of Acalan (written "Ix-na-oc"; Yxnoc, Ysnoc; four times) | Naoc | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Naoco | Chontal Maya of Acalan (written "Ix-na-oco"; Yxnoco) | Naoco | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Napatzin | Chontal Maya of Acalan (written "Ix-na-patzin"; Yxnapazin, Ysnapatzin; twelve times) | Napatzin | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Natutzin | Chontal Maya of Acalan (written "Ix-na-tutzin"; Ysnatutzin; three times) | Natutzin | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nauitz | Chontal Maya of Acalan (written "Ix-na-uitz"; Ysnahuiz) (uitz, hill, as the authors read it) | Nauitz | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Namucuy | Chontal Maya of Acalan (written "Ix-na-mucuy") | Namucuy | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nalabin | Chontal Maya of Acalan (written "Ix-nal-abin"; Ysnalavin) | Nalabin | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Naluchcoy | Chontal Maya of Acalan (written "Ix-na-luch-coy"; Ysnaluchcoy in the matricula) (luch, the tree gourd, as the authors read it) | Naluchcoy | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+| Nauacan | Chontal Maya of Acalan (written "Ix-naua-can") | Nauacan | Maya | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, Women's Names, from the Tixchel matricula of 1569, the Chontal Text and the Zapotitlan records (one source) |
+
+Held out (NAME POOLS 2): Chamali (the authors read it as Chimali in another spelling), Mantzin (Ixnantzin may be meant), Suchil (Xochitl, held already), Nauat (in the file already), Cipac (held out before), Zulu, An, Aua, Coy, Put, Uan (under four letters, or a modern word), Ix-lamat, Ix-kanan, Ix-icim, Ix-maman, Ix-mulu, Ix-locen, Ix-cab, Ix-celu, Ix-celut, Ix-popo, Ix-patzin, Ix-acha, Ix-bol (the bare name is a man's in the same list), and the doubtful readings (Ix-apata, Ix-coanen, Ix-cuco, Ix-kumun, Ix-nala, Ix-taam, Ix-zu, Ix-na-cua, Ix-na-izcin, Ix-na-maman, Ix-na-uain, Ix-na-pez-iuit), Ecat (a god's day name), Ix-comulgada (Spanish).
+
+SHORT: reached 283 of 292; the Nahua women's names of the Matricula, the census names, the testaments and the dictionary were taken before, and the Acalan list is the one further roster of Maya women's names this sitting could open whole.
+
 ## namingData surnames (mesoamerican)
 
 | list | today | target | reached | whole? |
 |---|---|---|---|---|
-| surnames | 67 | 268 | 160 | NOT WHOLE: short |
+| surnames | 67 | 268 | 165 | NOT WHOLE: short |
 
 THE BLOCK: the Nahua-inspired block bears one name and no family name; the surname list is the Maya-inspired people's. Every new entry is a Yucatec Maya lineage name (chibal) that ROWS-1 (2026-12-19) admitted on its sources; 93 of its 113 are not in the list already. WHY SHORT: the record's lineage names reached are these; not filled.
 
@@ -798,6 +886,22 @@ Today (67), each tagged: Ahau (Maya, a title, rank or god), Balam (Maya (a linea
 | Camal | Yucatec Maya | Camal | a lineage (family) name | the Cozumel census of 1570 (Roys, Scholes and Adams, 1940), as a surname table compiles it; admitted by ROWS-1, 2026-12-19 (one source) |
 | Pan | Yucatec Maya | Pan | a lineage (family) name | Roys, The Indian Background of Colonial Yucatan, 1943; admitted by ROWS-1, 2026-12-19 (one source) |
 | Chunab | Yucatec Maya | Chunab | a lineage (family) name | Pollock, Roys and others, Mayapan, Yucatan, Mexico, 1962; admitted by ROWS-1, 2026-12-19 (one source) |
+
+### surnames, NAME POOLS 2 block
+
+Searched again (NAME POOLS 2): Roys's Titles of Ebtun (1939), Restall's The Maya World (1997) and Roys's Indian Background (1943) stand in a lending library whose text could not be opened; the Cozumel census of 1570 and Roys's Personal Names of the Maya of Yucatan (1940) were found in catalogues only. Scholes and Roys's study of the Chontal of Acalan (opened in full text) names Yucatec patronymics in passing; those not in the list are added.
+
+| new name | language | plain-letter spelling | kind | sources |
+|---|---|---|---|---|
+| Nal | Yucatec Maya (young maize plant, as the authors gloss it) | Nal | a lineage (family) name | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, where the authors name it a Maya patronymic (one source) |
+| Zima | Yucatec Maya | Zima | a lineage (family) name | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, where the authors name it a Maya patronymic (one source) |
+| Kumun | Yucatec Maya (meaning not known to the authors) | Kumun | a lineage (family) name | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, where the authors name it a Maya patronymic (one source) |
+| To | Yucatec Maya (meaning not found by the authors) | To | a lineage (family) name | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, where the authors name it a Maya patronymic (one source) |
+| Uitz | Yucatec Maya (hill, mountain) | Uitz | a lineage (family) name | Scholes and Roys, The Maya Chontal Indians of Acalan-Tixchel, 1948 (reprint 1968), Appendix C, where the authors name it a Maya patronymic, "a common patronymic in northern Yucatan" (one source) |
+
+Held out (NAME POOLS 2): Chimal (stands in the file as a place half), Coy (the scan reads Covi; the reading is unsure), Tutul (the Xiu dynasty's name), Zulu (a modern word as well).
+
+SHORT: reached 165 of 268; the record's further lineage names stand in works this sitting could not open (Roys 1940; the Cozumel census of 1570; Restall 1997), so the list is not filled.
 
 ## namingData maleNames (mesoamerican)
 
