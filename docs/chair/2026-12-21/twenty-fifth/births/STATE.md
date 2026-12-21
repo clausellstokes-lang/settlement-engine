@@ -72,8 +72,13 @@ message, in order; then one line to the chair.
     kept (GREEN on the base, a guard); a maker's old base name on a town born now is kept (RED on the base: a town
     born now holds no "Religion").
 
+- (c) THE BIRTH (this commit): `src/generators/power/rulingStructure.js`, POWER LAW 5's held patch whole: the eight
+  literals write "Merchants", "Manor", "Gentry", "Nobility" (city and metropolis), "Religion", "Artisans", "Mages";
+  the military row writes "Military" in place of the declared label (its table `data/factionLabelSiblings.js` untouched,
+  for a town born before). The (b) cases and the two POWER LAW 5 cases green by name (22 of 22).
+
 ## RED AND WHY
-- the three cases of (b) named above: red by the order (no birth writes a simpler name yet); unit (c) cures them.
+- the tests the births move: unit (d), not yet run on the tip.
 
 ## TESTS RE-AIMED (file, old, new, cause)
 (none yet)
@@ -90,7 +95,6 @@ message, in order; then one line to the chair.
 ## RESUME PLAN
 1. Fetch `lane/births-2026-12-21`; read this file, the seating message, `COMMON-TWENTY-FIFTH.md`.
 2. Next unit is the first of (b) to (f) not listed under BUILT.
-3. (c): `git apply --unidiff-zero` the rulingStructure.js half of POWER-LAW-5-BIRTHS-HELD.patch; one commit; run the (b) cases.
 4. (d): run the 269 files of the base run on the tip (list: the files of `BASE-RED.txt` plus every test file that names an
    old base name or `rulingStructure`); a red new beside BASE-RED.txt is re-aimed to the SAME power's simpler name, a
    commit per kind of re-aim, listed below; a red not traced to the births: one line to the chair.
