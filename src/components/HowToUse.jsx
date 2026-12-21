@@ -230,12 +230,11 @@ function QuickStart() {
       <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Without an account, you get {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, kept in this browser.</Step>
       <Step>Signed in, choose any size first, or press <Q>Designer mode</Q> to set the details yourself.</Step>
       <Step>In the designer, choose a <Q>Size</Q>, a <Q>Trade route</Q> and a <Q>Terrain</Q>, then press <Q>Forge a settlement</Q>.</Step>
-      <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
       <Step>Press <Q>Save to Library</Q>.</Step>
       {/* Row 34, RULED by the chair's message of 05:49 UTC on 2026-12-16: the price from the constant the page reads, never typed. */}
       <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement. Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys that settlement’s dossier as a PDF.</Step>
+      <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
       </ol>
-      <Tip>For a settlement with a service such as Remove Curse, find the institution that provides it in the Compendium. Then, in <Q>Advanced</Q>, force it under <Q>Institutions</Q>.</Tip>
     </>
   );
 }
@@ -270,6 +269,7 @@ function PowerUser() {
         <Tip>Each stress changes which institutions are likely, what NPCs want, power tensions and safety. Several stresses can apply at once.</Tip>
         <Tip>Forced institutions stay, and excluded ones stay out, when the settlement is forged again.</Tip>
         <Tip>A forced institution is placed unless the world’s rules refuse it. Forced below its usual size, it keeps its own description, and the settlement’s other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
+        <Tip>For a settlement with a service such as Remove Curse, find the institution that provides it in the Compendium. Then, in <Q>Advanced</Q>, force it under <Q>Institutions</Q>.</Tip>
       </div>
 
       <div className="guide-group">
