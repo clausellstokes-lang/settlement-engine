@@ -472,3 +472,21 @@ describe('the Steppe-inspired block (ROWS-1 (iii) and (vi); ROWS-1b): the 32 cla
     }
   }, 120000);
 });
+
+describe('the South-Asian-inspired block (ROWS-1 (vi); ROWS-1b)', () => {
+  const lists = /** @type {any} */ (NAMING_DATA).south_asian;
+  it('the six town-name endings of another tongue leave for Sanskrit; a title used as a name leaves for a man\'s name', () => {
+    for (const [gone, now] of [['puram', 'sthana'], ['palli', 'prastha'], ['varam', 'pataka'], ['valli', 'agrahara'], ['mangalam', 'durga'], ['kudi', 'dvara']]) {
+      expect(lists.settlementSuffixes, gone).not.toContain(gone);
+      expect(lists.settlementSuffixes.filter((/** @type {string} */ x) => x === now), now).toHaveLength(1);
+    }
+    expect(lists.maleNames).not.toContain('Pandit');
+    expect(lists.maleNames.filter((/** @type {string} */ x) => x === 'Somadeva')).toHaveLength(1);
+  });
+  it('every entry of the lists and the pools is written in plain English letters', () => {
+    const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
+    const entries = [...lists.settlementPrefixes, ...lists.settlementSuffixes, ...lists.maleNames, ...lists.femaleNames, ...lists.surnames, ...Object.values(NAME_FORM_ROWS.south_asian.pools).flatMap(strings)];
+    expect(entries.length).toBeGreaterThan(400);
+    expect(entries.filter((e) => !/^[A-Za-z' -]*$/.test(e))).toEqual([]);
+  });
+});

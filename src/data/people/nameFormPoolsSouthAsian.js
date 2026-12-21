@@ -74,9 +74,9 @@ export const SOUTH_ASIAN_HELD_OUT = Object.freeze(['Ganesh', 'Hari', 'Krishna', 
 export const SOUTH_ASIAN_PLACE_PREFIXES = Object.freeze(['Nava', 'Maha', 'Shri', 'Raji', 'Chandra', 'Puri', 'Deva', 'Arya',
   'Dharma', 'Satya', 'Kripa', 'Amar', 'Nanda', 'Bhaga', 'Soma', 'Jaya', 'Vara', 'Padma', 'Kamala', 'Prabha']);
 /** The endings: the culture's town endings as they stand. */
-export const SOUTH_ASIAN_PLACE_ENDINGS = Object.freeze(['kheta', 'puram', 'giri', 'nagara', 'pura', 'thal', 'ghatta', 'kund',
-  'pat', 'kuta', 'kataka', 'kudi', 'palli', 'vataka', 'vati', 'mala', 'varam', 'valli', 'kota', 'bari', 'hatta', 'samudra', 'nand',
-  'mangalam', 'pattana', 'agam', 'vasaka', 'parvata', 'tala', 'grama']);
+export const SOUTH_ASIAN_PLACE_ENDINGS = Object.freeze(['kheta', 'sthana', 'giri', 'nagara', 'pura', 'thal', 'ghatta', 'kund',
+  'pat', 'kuta', 'kataka', 'dvara', 'prastha', 'vataka', 'vati', 'mala', 'pataka', 'agrahara', 'kota', 'bari', 'hatta', 'samudra', 'nand',
+  'durga', 'pattana', 'agam', 'vasaka', 'parvata', 'tala', 'grama']); // NAMES 4 (ROWS-1b): the six endings of another tongue leave for Sanskrit, as the list's
 /** The halves the places leave out: a god's or a goddess's, the scriptures', the holy river's and the holy city's. */
 export const SOUTH_ASIAN_PLACE_HELD_OUT = Object.freeze(['Surya', 'Ganga', 'Kashi', 'Vishnu', 'Shiva', 'Brahma', 'Indra', 'Veda',
   'Uma', 'Radha']);
