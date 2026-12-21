@@ -20,6 +20,7 @@
 
 import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
+import { navigate } from '../../hooks/useRoute.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -33,7 +34,6 @@ export default function PlaceInRegionCard() {
   const campaigns = useStore(s => s.campaigns || []);
   const customContent = useStore(s => s.customContent);
   const canManage = useStore(s => (typeof s.canUseCustomContent === 'function' ? s.canUseCustomContent() : false));
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // Purchases stay closed until launch (lib/launchGate.js): the Upgrade CTA is
   // disabled and wears the Available at launch pill.
   const purchasesAreOpen = purchasesOpen();
@@ -71,7 +71,7 @@ export default function PlaceInRegionCard() {
           <span className="sg-help-line">
             Place this settlement in a campaign with a patron deity, then advance the region by years.
           </span>
-          <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => setPurchaseModalOpen?.(true)} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
+          <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => navigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
             Upgrade
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
           </Button>

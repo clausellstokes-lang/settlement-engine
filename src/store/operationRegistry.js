@@ -534,7 +534,6 @@ export const EXEMPT_OPERATIONS = Object.freeze({
   // itself; only the nudge-toast channel remains on onboardingSlice.
   setOnboardingNudge: { slice: 'onboardingSlice', reason: 'transient nudge toast; session-only, excluded from persist partialize' },
   clearOnboardingNudge: { slice: 'onboardingSlice', reason: 'clears the transient nudge toast; session-only, excluded from persist partialize' },
-  setPurchaseModalOpen: { slice: 'creditsSlice', reason: 'UI modal visibility flag' },
   setDossierClaimToast: { slice: 'uiSlice', reason: 'transient toast; excluded from persist partialize' },
   setAuthModalOpen: { slice: 'uiSlice', reason: 'UI modal visibility flag; excluded from persist partialize' },
   setUserPref: { slice: 'uiSlice', reason: 'userPrefs (e.g. tableViewOpen) deliberately excluded from persist; transient overlay flag' },

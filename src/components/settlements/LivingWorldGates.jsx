@@ -117,7 +117,6 @@ const DIVERGENCE_NOTE = 'Terrain tools were used. Geography may have changed sin
 function SpatialCanonGate({ campaign, canWrite }) {
   const mobile = useIsMobile();
   const canonizeSpatial = useStore(s => s.canonizeCampaignWorldSpatial);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
   const tier = useStore(s => s.auth?.tier);
   const isImportedMap = useStore(s => !!s.mapState?.customBackdrop?.imageUrl);
@@ -139,7 +138,6 @@ function SpatialCanonGate({ campaign, canWrite }) {
 
   const handleLockedReach = () => {
     triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier });
-    setPurchaseModalOpen?.(true);
   };
 
   const onClick = async () => {
@@ -227,7 +225,6 @@ function SpatialCanonGate({ campaign, canWrite }) {
 function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
   const mobile = useIsMobile();
   const updateRules = useStore(s => s.updateCampaignSimulationRules);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
   const tier = useStore(s => s.auth?.tier);
   const controlId = useId();
@@ -238,7 +235,6 @@ function Gate({ gate, rules, campaignId, canWrite, busyKey, setBusyKey }) {
 
   const handleLockedReach = () => {
     triggerPricingMoment(gate.moment, setActivePricingMoment, { tier });
-    setPurchaseModalOpen?.(true);
   };
 
   const onChange = async (next) => {

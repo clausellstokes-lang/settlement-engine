@@ -2,6 +2,7 @@ import BuyThisDossier from '../BuyThisDossier.jsx';
 import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import PhaseBadge from '../settlement/PhaseBadge.jsx';
+import { navigate } from '../../hooks/useRoute.js';
 import { BoxVerb } from './DraftActions.jsx';
 
 /**
@@ -23,7 +24,7 @@ export function editModeActs(v, narrative) {
     id: 'edit-stop', main: true, launch: locked, disabled: locked,
     words: !v.canEdit ? 'Full editor' : 'Stop editing',
     state: v.canEdit ? undefined : 'Cartographer',
-    onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else if (v.setPurchaseModalOpen) { v.setPurchaseModalOpen(true); } },
+    onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else { navigate('pricing'); } },
   }, ...narrative];
   // "Full editor" HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)); "Stop Editing" is always drawn.
   if (!v.canEdit && !FULL_EDITOR_LINE_SHOWN) acts.shift();

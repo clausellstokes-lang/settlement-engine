@@ -54,7 +54,6 @@ import { AppViews, Loading } from './AppViews.jsx';
 
 // Modals stay in the shell (not view-switched): they overlay whatever view is up.
 const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
-const PurchaseModal = lazy(() => import('./components/PurchaseModal.jsx'));
 // The cloud-sync banner renders null unless a persist actually fails, so it is
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
@@ -170,8 +169,6 @@ export default function App() {
   const clearOnboardingNudge = useStore(s => s.clearOnboardingNudge);
   // ⛔ A REFUSAL BELONGS TO THE CLICK THAT RAISED IT (see the route effect below).
   const clearRefusal = useStore(s => s.clearRefusal);
-  const purchaseModalOpen = useStore(s => s.purchaseModalOpen);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setCreditBalance = useStore(s => s.setCreditBalance);
   const creditBalance = useStore(s => s.creditBalance);
   const loadCampaigns = useStore(s => s.loadCampaigns);
@@ -788,14 +785,7 @@ export default function App() {
               resolved view; resetKeys={[view]} clears the error on navigation. */}
           {/* THE SITE'S NOTICES, LINES AT THE TOP OF THE MAIN COLUMN (POP-UPS 6, unit (7); components/SiteNotices.jsx): outside
               the route's boundary, so a page that failed still says them. */}
-          {/* MONEY $1 (POP-UPS 9): the purchase part unfolds with the site's notices, at the head of the page (where a page's
-              sheet sets the notices' head, else the head of the main column), in the page's flow. */}
           <SiteNotices><Suspense fallback={null}><SessionEvictedBanner /><CampaignSyncBanner /></Suspense><StaleDeployNotice />
-            {purchaseModalOpen && (
-              <Suspense fallback={null}>
-                <PurchaseModal onClose={() => setPurchaseModalOpen(false)} />
-              </Suspense>
-            )}
             {/* ── Checkout result notice ── F23: `checkoutToast` is { text, persistent }. A confirmed success leaves by
                 itself; a "still processing" / failed-to-confirm notice is PERSISTENT and dismissible (never a false
                 success), so a lagging or failed webhook cannot leave the user misinformed. MONEY $5 (POP-UPS 9): a line

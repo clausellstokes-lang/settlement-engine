@@ -46,7 +46,6 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
   const isElevated = useStore(s => (typeof s.isElevated === 'function' ? s.isElevated() : false));
   const instantWorld = useStore(s => s.instantWorld);
   const busy = useStore(s => s.instantWorldBusy);
-  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
   // The remembered answer to the magic question (device-scoped, MG-1). Clamped
   // HERE rather than in the slice: the vocabulary lives in the lazy composer
@@ -84,7 +83,6 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
 
   const handleLockedReach = () => {
     triggerPricingMoment('map_realm_teaser', setActivePricingMoment, { tier });
-    setPurchaseModalOpen?.(true);
   };
 
   const handleEntry = () => {
