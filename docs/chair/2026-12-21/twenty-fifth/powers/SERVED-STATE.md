@@ -23,6 +23,7 @@
 - tests/security/ledgerLeakCriminalIncome.test.js: 2 of 24 red on the base 1cf18ff30 itself. Not this lane's. Said to the chair.
 - tests/security/playerFilesAtRest.test.js: 1 of 9 red (the census with its count pin). No file this lane changed is in its census. Said to the chair.
 - SERVED 2, a whole run of every tests/security file by name on c53138f7bf (one test line beyond the base 94fc769deb), so each red below stands on the base and is not this lane's: ledgerLeakCriminalIncome 2 of 24; playerFilesAtRest 1 of 9; allegianceVeil.pglite 1 of 8; playerExportFeedAtRest 1 of 4; houseDescReadCensus 1 of 2; editKitPage 1 of 8; editTabsGuidance 1 of 7; editModeSharedCopy.pglite, a worker that timed out (the run ran short of memory once). Said to the chair.
+- SERVED 2, every tests/security file run ONE AT A TIME by name with one worker on 67e3786f02 (the cure): 302 files; the same seven files red with the same counts as above, all on the base; renameRoadsHiddenName green; editModeSharedCopy.pglite green alone.
 - No existing security case is red by this lane's change: tests/security/gallerySanitizer.pglite.test.js 36 of 36, tests/security/servedVeilWhole.pglite.test.jsx 73 of 73.
 
 - tests/store/deadOperationRatchet.test.js: 1 of 10 red (the scanner's premise); it names two pages under src/components/townPages this lane did not change.
