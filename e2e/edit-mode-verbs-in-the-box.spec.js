@@ -69,7 +69,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // Stop Editing left edit mode; new, with the bit set by force the page draws nothing of the old editor: no Stop Editing, no
     // Mark Canon, no panel of its stack; the box holds the read face's lines, and the chip stands once, in the bar.
     const box = await actions(page);
-    for (const words of [/^Stop Editing$/, /^Mark Canon$/, /^Reset$/, /^Revert to Raw$/]) {
+    for (const words of [/^Stop editing$/, /^Mark Canon$/, /^Reset to draft$/, /^Remove narrative$/]) {
       await expect(page.getByRole('button', { name: words }), `${words} not drawn`).toHaveCount(0);
     }
     for (const words of [/Link a Neighbouring Settlement/, /^Edit Names$/, /Make Changes/i]) {

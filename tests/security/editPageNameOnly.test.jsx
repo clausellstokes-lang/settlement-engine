@@ -256,7 +256,7 @@ describe('G-P1: no mark of the kit on a reader\'s page, on any tab (A CASE FOR T
     test(`every tab of ${page}`, async () => {
       const c = await mount(page);
       const groups = () => [...c.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
-      const subs = () => [...c.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+      const subs = () => [...c.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
       let walked = 0;
       for (let g = 0; g < groups().length; g++) {
         await act(async () => { fireEvent.click(groups()[g]); });

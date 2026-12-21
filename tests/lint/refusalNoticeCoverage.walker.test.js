@@ -89,9 +89,6 @@ const CAP_READERS_ADMITTED = Object.freeze({
     'RENDERS rather than refuses: `atCap` swaps the hero CTA for the at-cap unlock block '
     + '(a visible, deliberate surface with its own copy and its own door), and the '
     + 'free-today line reads the two buckets to say how much is left. Neither is a refusal.',
-  'src/components/organic/DraftActions.jsx':
-    'RENDERS rather than refuses: after a signed-out visitor\'s one forge of the day the draft\'s Actions line reads '
-    + '"Sign in to forge again" and opens the sign-in pop-up; the gate still refuses every forge itself.',
 });
 
 /**

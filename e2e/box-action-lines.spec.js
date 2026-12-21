@@ -13,6 +13,8 @@
  * THE CHAIR'S RULING OF 20:46 UTC (the owner's words: the actions "should be consistent with the section links above in format"),
  * proved by (R5): AN ACTION LINE IS DRAWN AS A SECTION LINK IS: no underline at rest; under the pointer and on the keyboard's focus
  * the links' own underline (the hairline colour, the 0.16em offset); a quiet line and a line that cannot be pressed never underlined.
+ * RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1)): "Forge again" leaves a made town's
+ * Actions; the acting line with an explanation read in (4) and (R5) is the saved draft's "Share", and "Forge again" is found absent.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`). Where the open tab prints fewer
  * than four heads, four are laid into its column as e2e/dossier-bookmarks-box.spec.js lays them, so the links stand to be measured.
  */
@@ -105,18 +107,19 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       };
       const unsaved = await read('a made draft');
       expect(unsaved.lines[0].words, 'the save first, a line').toBe('Save to Library');
-      // (4) an explanation shows under the pointer on its help mark
-      const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' });
-      await forge.locator('.lk-act__help button').hover();
-      await expect(forge.locator('.lk-pill__tip')).toBeVisible();
-      await expect(forge.locator('.lk-pill__tip')).toHaveText('The same settings, a new draft. The current draft is discarded.');
-      await page.mouse.move(0, 0);
+      await expect(page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' }), 'no "Forge again"').toHaveCount(0);
       await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
       const save = page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press');
       await expect(save).toHaveText('Saved to Library', { timeout: 10_000 });
       await page.waitForTimeout(3300);
       await expect(save).toHaveText('Saved to Library');
       await expect(save).toBeDisabled();
+      // (4) an explanation shows under the pointer on its help mark
+      const share = page.locator('.lk-dr__actions .lk-act', { hasText: 'Share' });
+      await share.locator('.lk-act__help button').hover();
+      await expect(share.locator('.lk-pill__tip')).toBeVisible();
+      await expect(share.locator('.lk-pill__tip')).toHaveText('List it in the Gallery, or make a link for your players.');
+      await page.mouse.move(0, 0);
       await read('the draft saved');
       const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
       expect(id).toBeTruthy();
@@ -138,9 +141,13 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+    // RE-AIMED BY POP-UPS 2 (M-ACT (1)): the lines with a help mark the measure copies ("Forge again" and the like) are drawn no more;
+    // the draft is saved first, so its "Share" line, which carries one, stands in the box
+    await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act', { hasText: 'Share' }).locator('.lk-act__help')).toHaveCount(1, { timeout: 10_000 });
     // THE FOUR REAL LINES THE SEAT NAMED, each as the part draws it (words, quiet word, mark), set into a line of the box: each must be
     // whole on one line in the box's line at every width
-    const FOUR = [['Narrate again', '5 credits', true], ['Buy this dossier', 'At launch', false], ['Apply your first event', null, true], ['Export', 'Save first', true]];
+    const FOUR = [['Narrate again', '5 credits', true], ['Buy this dossier', 'At launch', false], ['Apply an event', null, true], ['Export', 'Save first', true]];
     for (const width of [1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.waitForTimeout(800);
@@ -262,7 +269,8 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     // so each reading is taken once the element's own transitions have ended, never mid-fade
     const deco = async (el) => { await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => {}))); const cs = getComputedStyle(el); return { line: cs.textDecorationLine, color: cs.textDecorationColor, offset: cs.textUnderlineOffset }; };
     const link = page.locator('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a:not([aria-current])').first();
-    const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
+    await expect(page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' }), 'no "Forge again"').toHaveCount(0);
+    const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Share' }).locator('.lk-act__press'); // the acting line read
     const words = (press) => press.locator('.lk-act__words');
     await page.mouse.move(0, 0);
     const linkRest = await link.evaluate(deco);
@@ -309,17 +317,22 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await more.locator('summary').click();
     const presses = more.locator('.lk-dr-row__menu .lk-act__press');
     await expect(presses.first()).toBeVisible();
+    // the save first, so the menu holds an acting line beside it ("Share"; "Forge again" is drawn no more)
+    await more.locator('.lk-dr-row__menu .lk-act__press', { hasText: /^Save to Library$/ }).click();
+    if (!(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
+    await expect(more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Share' })).toBeVisible({ timeout: 10_000 });
+    await expect(more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Forge again' }), 'no "Forge again"').toHaveCount(0);
     await page.mouse.move(0, 0);
     const lines = await presses.evaluateAll((ps) => ps.map((p) => ({ words: p.querySelector('.lk-act__words').textContent,
       line: getComputedStyle(p.querySelector('.lk-act__words')).textDecorationLine, weight: getComputedStyle(p).fontWeight, height: p.getBoundingClientRect().height })));
     const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-    expect(lines.length, 'positive control: the menu draws its lines').toBeGreaterThan(2);
+    expect(lines.length, 'positive control: the menu draws its lines (the saved line and "Share")').toBeGreaterThan(1);
     for (const l of lines) {
       expect(l.line, `${l.words}: no underline at rest`).toBe('none');
       expect(l.weight, `${l.words}: weight normal`).toBe('400');
       expect(l.height, `${l.words}: a finger's height (2.75rem)`).toBeGreaterThanOrEqual(2.75 * rem - 0.5);
     }
-    const forge = more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
+    const forge = more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Share' }).locator('.lk-act__press'); // the acting line read
     await forge.hover();
     expect(await forge.locator('.lk-act__words').evaluate((el) => getComputedStyle(el).textDecorationLine), 'an acting line under the pointer').toBe('underline');
   });

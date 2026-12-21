@@ -5,6 +5,8 @@
  * account", ruled by the chair at 11:19 UTC). After the day's forge, the draft's Actions line reads "Sign in to forge again", its
  * note "One forge a day without an account.", and a press opens the house's sign-in pop-up (the draft's onSignIn), never a forge.
  * Before the day is spent, and for a signed-in visitor, "Forge again" stands as it was.
+ * RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1)): neither line is drawn in a made
+ * town's Actions any more, for any visitor, and nothing stands in their place.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -29,28 +31,27 @@ const draftOf = (over = {}) => ({ settlement: { name: 'Lyssoka', tier: 'town' },
   handleNewSettlement: vi.fn(), onSignIn: vi.fn(), generating: false, ...over });
 
 describe('the draft\'s forge again, signed out', () => {
-  it('after the day\'s forge: "Sign in to forge again", its note, and a press opens sign-in, never a forge', () => {
+  it('after the day\'s forge: no "Sign in to forge again", no note, and nothing in the Actions forges', () => {
     const draft = draftOf();
     const { container } = render(<DraftActions draft={draft} reveal={() => {}} />);
-    const line = screen.getByRole('button', { name: /^Sign in to forge again/ });
-    expect(container.textContent).toContain('One forge a day without an account.');
+    expect(screen.queryByRole('button', { name: /^Sign in to forge again/ })).toBeNull();
+    expect(container.textContent).not.toContain('One forge a day without an account.');
     expect(screen.queryByRole('button', { name: /^Forge again/ })).toBeNull();
-    fireEvent.click(line);
-    expect(draft.onSignIn).toHaveBeenCalledTimes(1);
+    for (const b of screen.queryAllByRole('button')) fireEvent.click(b);
     expect(draft.handleGenerate).not.toHaveBeenCalled();
   });
 
-  it('before the day is spent: "Forge again" as it was', () => {
+  it('before the day is spent: no "Forge again"', () => {
     state.atCap = false;
     render(<DraftActions draft={draftOf()} reveal={() => {}} />);
-    expect(screen.getByRole('button', { name: /^Forge again/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Forge again/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /^Sign in to forge again/ })).toBeNull();
   });
 
-  it('signed in: "Forge again" as it was, whatever the visitor counter reads', () => {
+  it('signed in: no "Forge again", whatever the visitor counter reads', () => {
     state.store.auth = { tier: 'free' };
     render(<DraftActions draft={draftOf()} reveal={() => {}} />);
-    expect(screen.getByRole('button', { name: /^Forge again/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Forge again/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /^Sign in to forge again/ })).toBeNull();
   });
 });

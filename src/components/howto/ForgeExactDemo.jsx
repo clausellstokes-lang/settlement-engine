@@ -72,8 +72,7 @@ export default function ForgeExactDemo() {
     <>
       <h3>The same settlement every time</h3>
       <p>
-        <strong>{fixture.town.name}</strong>, the settlement on the landing page, comes out the
-        same each time it is forged.
+        <strong>{fixture.town.name}</strong> is the settlement on the home page.
       </p>
       <div className="sg-actions">
         <Button variant="secondary" size="md" busy={forging} onClick={forge}>

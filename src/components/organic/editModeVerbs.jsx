@@ -21,13 +21,13 @@ export function editModeActs(v, narrative) {
   const locked = !v.canEdit && !v.purchasesAreOpen;
   const acts = [{
     id: 'edit-stop', main: true, launch: locked, disabled: locked,
-    words: !v.canEdit ? 'Full editor' : 'Stop Editing',
-    hint: v.canEdit ? 'Stop editing. Fields return to read-only display.' : 'Cartographer',
+    words: !v.canEdit ? 'Full editor' : 'Stop editing',
+    hint: v.canEdit ? undefined : 'Cartographer',
     onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else if (v.setPurchaseModalOpen) { v.setPurchaseModalOpen(true); } },
   }, ...narrative];
   // "Full editor" HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)); "Stop Editing" is always drawn.
   if (!v.canEdit && !FULL_EDITOR_LINE_SHOWN) acts.shift();
-  if (v.narrated) acts.push({ id: 'edit-revert', words: 'Revert to Raw', onAction: v.onRevertToRaw, hint: 'Removes the narrative.' });
+  if (v.narrated) acts.push({ id: 'edit-revert', words: 'Remove narrative', onAction: v.onRevertToRaw });
   acts.push({ id: 'edit-phase', node: <PhaseBadge verbs={BoxVerb} /> });
   if (v.sessionModeEnabled) {
     acts.push({ id: 'edit-session', words: 'Session mode', onAction: v.onOpenSession,
@@ -35,7 +35,7 @@ export function editModeActs(v, narrative) {
   }
   // "edit-buy" HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): off, no line is pushed for it.
   if (v.exportAllowed) {
-    acts.push({ id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true });
+    acts.push({ id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export dossier', onAction: v.onOpenExportSheet, busy: v.exporting, gate: true });
   } else if (BUY_THIS_DOSSIER_ON) {
     acts.push({ id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
   }

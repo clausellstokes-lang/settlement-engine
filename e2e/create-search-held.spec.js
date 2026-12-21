@@ -28,7 +28,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-const FIELD = 'Search institutions, services and goods';
+const FIELD = 'Search this section';
 const SECTION = 'section[aria-labelledby="cr-constraints"]';
 const REST_PIN = new URL('./fixtures/createSearchHeldRest.json', import.meta.url);
 const PHONE_NOTICE = 'Open on a wider screen to force or exclude.';

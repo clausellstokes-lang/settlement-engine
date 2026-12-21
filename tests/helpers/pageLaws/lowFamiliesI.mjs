@@ -55,7 +55,7 @@ export function lowFamiliesI(T, town) {
   const KEY = { 'old families': /famil|noble|clan|elder/i, reformers: /reform/i, 'reform party': /reform/i, loyalists: /loyal/i, hardliners: /hardline/i, radicals: /radical/i, traditionalists: /tradition/i, zealots: /zealot|fanatic/i };
   const held = JSON.stringify([rec.powerStructure?.factions?.map((f) => f?.faction), rec.conflicts, rec.history?.currentTensions, rec.stress, rec.powerStructure?.recentConflict]);
   each(T, PARTY, (x, s) => {
-    if (!/^(Summary\/Plot Hooks|Systems\/Defense|Summary\/Overview)$/.test(x.tab)) return;
+    if (!/^(Summary\/Plot hooks|Systems\/Defense|Summary\/Overview)$/.test(x.tab)) return;
     const p = PARTY.exec(s)[1].toLowerCase();
     if (!KEY[p].test(held)) push('low.hook-party', x, s, { tab: 'record', line: `no power, conflict, tension or crisis names ${p}` }, `names "the ${p}"; the record holds no such party`);
   });

@@ -164,8 +164,7 @@ export default function GalleryList({
                   {!isFiltered && (
                     <Button
                       variant="ghost" size="sm" style={LINK}
-                      aria-label="Dismiss the gallery invitation"
-                      title="Dismiss the gallery invitation"
+                      aria-label="Dismiss"
                       onClick={() => { markGuidanceDismissed('gallery_empty_invitation'); setInvited(false); }}
                     >
                       Dismiss
@@ -207,7 +206,7 @@ export default function GalleryList({
                 busy={listLoading}
                 disabled={listLoading}
               >
-                {listLoading ? 'Loading\u2026' : 'Load more'}
+                {listLoading ? 'Loading settlements\u2026' : 'Load more'}
               </Button>
             </p>
           )}

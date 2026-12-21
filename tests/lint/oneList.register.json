@@ -796,7 +796,7 @@
     {
       "rule": "tier",
       "file": "src/copy/landing.js",
-      "text": "Turns on when you do. The free tier keeps working.",
+      "text": "Turns on when you subscribe. Wanderer keeps working.",
       "count": 1,
       "unit": "A",
       "keeps": "the strict pass, unit A (the landing), cures it"

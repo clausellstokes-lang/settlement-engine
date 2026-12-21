@@ -9,7 +9,7 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../../styles/editKit.css';
@@ -89,6 +89,10 @@ export default function EditingPage({ address }) {
   const [saving, setSaving] = useState(false);
   const [refused, setRefused] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
+  // EACH HELD MOVE ITS OWN KEY (the chair's cure 1 of 21:17 UTC on 2026-12-20): a counter bumped wherever a move is held, carried
+  // on the question, so every Back and every site move opens the bookmark's "Actions" again and puts the mark on the question again
+  const [askKey, setAskKey] = useState(0);
+  const raise = (/** @type {() => void} */ go) => { setAsking(() => go); setAskKey((n) => n + 1); };
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
   const refs = useRef(/** @type {Record<string, any>} */ ({}));
@@ -116,7 +120,7 @@ export default function EditingPage({ address }) {
   const clearGuard = useRef(() => {});
   useEffect(() => {
     if (!changed || saving) return undefined;
-    const clear = setLeaveGuard((go) => { setAsking(() => go); return false; });
+    const clear = setLeaveGuard((go) => { raise(go); return false; });
     clearGuard.current = clear;
     return clear;
   }, [changed, saving]);
@@ -128,7 +132,7 @@ export default function EditingPage({ address }) {
     if (typeof window === 'undefined') return undefined;
     window.history.pushState({ editKitPage: true }, '');
     const onPop = () => {
-      if (changedRef.current) { window.history.pushState({ editKitPage: true }, ''); setAsking(() => () => leaveFromHistory()); }
+      if (changedRef.current) { window.history.pushState({ editKitPage: true }, ''); raise(() => leaveFromHistory()); }
       else { window.removeEventListener('popstate', onPop); leave(); }
     };
     const leaveFromHistory = () => { clearGuard.current(); window.removeEventListener('popstate', onPop); if (window.history.state?.editKitPage) window.history.back(); leave(); };
@@ -138,11 +142,16 @@ export default function EditingPage({ address }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const closeHistory = useRef(() => {});
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  const kitNow = useRef(kit);
+  useLayoutEffect(() => { kitNow.current = kit; });
   const close = () => { clearGuard.current(); closeHistory.current(); leave(); };
 
-  const onCancel = () => { if (changed) setAsking(() => close); else close(); };
+  const onCancel = () => { if (changed) raise(close); else close(); };
   const onSave = async () => {
     if (saving) return;
+    setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
     setRefused(false);
     const entries = Object.keys(start).filter((k) => makerAt(k)).map((k) => {
@@ -152,8 +161,11 @@ export default function EditingPage({ address }) {
     });
     try {
       const list = await kit.savePart(address, entries);
+      if (!mounted.current) return;
       setSaving(false);
       if (list === null) return; // signed out: the sign-in pop-up stands over the page, every word kept; Save is pressed again
+      // the chair's cure 2: the page closes only if it still stands on the part this save wrote
+      if (kitNow.current.openAddress !== address) return;
       close();
     } catch {
       setSaving(false);
@@ -201,11 +213,17 @@ export default function EditingPage({ address }) {
   const latest = useRef({ onSave, onCancel });
   useLayoutEffect(() => { latest.current = { onSave, onCancel }; });
   const stands = !!kit.owner && !!frame;
+  // THE LEAVE QUESTION, ASKED IN PLACE (POP-UPS 1, unit (2)): in the Cancel line's place, its words and its two answers as before
+  const ask = asking ? {
+    key: askKey, tone: 'warning', title: PAGE_WORDS.leaveTitle, body: PAGE_WORDS.leaveBody, cancelLabel: PAGE_WORDS.keep, confirmLabel: PAGE_WORDS.discard,
+    onCancel: () => setAsking(null),
+    onConfirm: () => { const go = asking; setAsking(null); changedRef.current = false; clearGuard.current(); go?.(); },
+  } : null;
   const acts = useMemo(() => (stands ? [
     { id: 'ek-page-save', words: saving ? PAGE_WORDS.saving : PAGE_WORDS.save, onAction: () => latest.current.onSave(), disabled: saving },
-    { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving },
-  ] : null), [stands, saving]);
-  useHandRailActions(acts);
+    { id: 'ek-page-cancel', words: PAGE_WORDS.cancel, onAction: () => latest.current.onCancel(), disabled: saving, ask },
+  ] : null), [stands, saving, asking, askKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const inRail = useHandRailActions(acts);
 
   if (!stands) return null;
   const partName = (fields.find((f) => f.field.join('.') === 'name') || {}).words || frame.heading;
@@ -216,6 +234,7 @@ export default function EditingPage({ address }) {
           <span className="ek-page__state">{PAGE_WORDS.editing}</span>
         </div>
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
+        {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
         <h2 className="ek-page__heading">{frame.heading}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
@@ -267,10 +286,6 @@ export default function EditingPage({ address }) {
         </div>
         <div className="ek-page__room" aria-hidden="true" />
       </div>
-      <ConfirmDialog open={!!asking} tone="warning" title={PAGE_WORDS.leaveTitle} body={PAGE_WORDS.leaveBody}
-        cancelLabel={PAGE_WORDS.keep} confirmLabel={PAGE_WORDS.discard}
-        onCancel={() => setAsking(null)}
-        onConfirm={() => { const go = asking; setAsking(null); changedRef.current = false; clearGuard.current(); go?.(); }} />
     </Surface>
   );
 }

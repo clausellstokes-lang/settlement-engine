@@ -190,7 +190,7 @@ export function law8H(T, town) {
   // ---- 8h · A PERSON'S OWN LINES
   const persons = readPersons(T);
   const census = [];
-  const hooks = T.tabs['Summary/Plot Hooks'] || [];
+  const hooks = T.tabs['Summary/Plot hooks'] || [];
   for (const p of persons) {
     const c = cardOf(p.house); const m = c && marked.get(c.name);
     if (!m || !m.lead) continue;
@@ -281,7 +281,7 @@ census.push({ kind: 'hook', front: false, trade: true, cause: m.short && !m.cris
   }
 
   // ---- 8k · A SCENE OR AN OVERVIEW LINE OVER A MARKED TRADE OR A FAILED MARKET
-  const SCENE_TABS = ['Summary/Overview', 'World/Daily Life'];
+  const SCENE_TABS = ['Summary/Overview', 'World/Daily life'];
   const markets = T.cards.filter((c) => /\b(market|fair|bazaar|shambles)\b/i.test(c.name) && !/black market/i.test(c.name));
   const SCENE = [
     ['clothMade', /\b(looms?|weaving|shuttles?|tenters?|fulling stocks|bolts of (?:new )?cloth)\b/i],

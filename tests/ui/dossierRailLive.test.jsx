@@ -102,6 +102,11 @@ const partOf = (P, k, h, extra = {}) => (
 // ── WHAT IS READ ─────────────────────────────────────────────────────────────────────────────────────────────────
 /** What a control says beyond its name: its description's text nodes, each a word run of its own, the middle dot a separator. */
 const textOf = (el) => { const out = []; const w = el.ownerDocument.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n.nodeValue); return out.join(' '); };
+// RE-AIMED BY POP-UPS 1, unit (2) (the owner's order of 13:01 UTC on 2026-12-20, "the only pop up in the whole site is now just the
+// sign in"): a question is read where it stands, a dialog or the question asked in its line's place, by its title, its body and
+// its two answers; the dialog's own close door ("Close"), which the question in place has no need of, is not read. Was: the dialog alone, its close door read.
+const QUESTIONS = '[role="dialog"], [role="alertdialog"], [data-question]';
+const askedWords = (d) => { const c = d.cloneNode(true); c.querySelectorAll('header button').forEach((b) => b.remove()); return textOf(c).replace(/\s+/g, ' ').trim(); };
 const said = (doc, el) => (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
   .map((id) => (doc.getElementById(id) ? textOf(doc.getElementById(id)) : '')).join(' ').replace(/[\s·]+/g, ' ').trim();
 /** The live panel's rows, every one (its fold opened), each as a person reads it: its words, what it says, inert or not. */
@@ -187,14 +192,14 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       const b = press(container);
       expect(b, 'the Regenerate rung').toBeTruthy();
       await act(async () => { fireEvent.click(b); });
-      const d = document.querySelector('[role="dialog"], [role="alertdialog"]');
-      const words = d ? textOf(d).replace(/\s+/g, ' ').trim() : '';
+      const d = document.querySelector(QUESTIONS);
+      const words = d ? askedWords(d) : '';
       cleanup();
       return words;
     };
     const live = await dialog(<NextActionRail settlement={TOWN} save={k.save} handlers={handlersOf(k)} canEdit galleryPublished={false} />,
       (c) => c.querySelector('button[aria-label="Narrate again"]'));
-    expect(live, 'the live panel\'s confirm').toMatch(/Regenerate the narrative\?/);
+    expect(live, 'the live panel\'s confirm').toMatch(/Narrate again\?/);
     const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Narrate again/.test(x.textContent)));
     expect(mine).toBe(live);
   }, 120000);
@@ -244,11 +249,11 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
       const out = [];
       for (const b of buttons(container)) {
         const before = HANDLER_KEYS.map((key) => h[key]?.mock.calls.length ?? 0);
-        const open = document.querySelectorAll('[role="dialog"], [role="alertdialog"]').length;
+        const open = document.querySelectorAll(QUESTIONS).length;
         await act(async () => { fireEvent.click(b); });
-        const asked = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"]')].slice(open).map((d) => textOf(d).replace(/\s+/g, ' ').trim());
-        const confirm = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Regenerate');
-        if (confirm && /Regenerate the narrative\?/.test(document.body.textContent)) await act(async () => { fireEvent.click(confirm); });
+        const asked = [...document.querySelectorAll(QUESTIONS)].slice(open).map(askedWords);
+        const confirm = [...document.querySelectorAll(QUESTIONS)].flatMap((q) => [...q.querySelectorAll('button')]).find((x) => x.textContent === 'Narrate again'); // RE-AIMED (WORDS 2, group A row 88): the answer now shares the line's words, so it is sought in the question
+        if (confirm && /Narrate again\?/.test(document.body.textContent)) await act(async () => { fireEvent.click(confirm); });
         const called = HANDLER_KEYS.filter((key, i) => (h[key]?.mock.calls.length ?? 0) !== before[i]).map((key) => [key, h[key].mock.calls.length - before[HANDLER_KEYS.indexOf(key)]]);
         out.push({ called, asked });
       }

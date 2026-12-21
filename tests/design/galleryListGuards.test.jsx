@@ -174,7 +174,7 @@ describe('THE BEHAVIOUR: the same choices ask the server the same question and l
         const before = calls.length;
         if (kind === 'filter') fireEvent.click(filterControl(value));
         if (kind === 'search') fireEvent.change(document.querySelector('#gallery-search'), { target: { value } });
-        if (kind === 'sort') fireEvent.change(screen.getByRole('combobox', { name: 'Sort by, sort settlements by' }), { target: { value } });
+        if (kind === 'sort') fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), { target: { value } });
         await waitFor(() => expect(calls.length).toBeGreaterThan(before), { timeout: 2000 });
         await settle();
       }

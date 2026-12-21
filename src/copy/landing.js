@@ -43,8 +43,9 @@ export const landing = {
     // second button ("Sign in", which the header offers), the pointer to prices and the cue to scroll are gone.
     sub:       'Each comes with its economy, its people and the quarrel it is having this week.',
     cta:       'Forge your first settlement',
-    // A member may have forged one already: the same act in the one list's words (part two, row M1).
-    ctaMember: 'Forge a settlement',
+    // Signed in, the button says where it goes (the owner's words of 2026-12-21: "For signed in accounts the landing
+    // page button should say \"Go to Forge\""). It opens the Forge page and forges nothing by itself.
+    ctaMember: 'Go to Forge',
     reassure:  'Free. No account needed.',
   },
 
@@ -117,7 +118,7 @@ export const landing = {
     // now lives on `forge.readOn`, where it is actually painted. Two unrendered
     // strings are the same rot as `realm.whyTraceTag`, caught in the same act.
     tabs:    ['Summary', 'Systems', 'World', 'Notes'],
-    population: 'Population {n}',
+    population: 'Population: {n}',
     more:    '{n} more in the dossier',
     save:     'Save to Library',
     // The one interactive artifact control (owner addition W-L2/5): replays the
@@ -152,7 +153,7 @@ export const landing = {
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'AI writes the narration. You can remove it at any time.',
+    aiNote: 'AI writes the narration. You can remove it.',
     rawTag: 'As forged',
     // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
     // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
@@ -221,7 +222,7 @@ export const landing = {
     // launch lock stops being enforced without anyone deciding that it should.
     // Owner-gated (paid-surface behaviour); the chair rules. See .lane-resume.md.
     cta:   'See Cartographer',
-    micro: 'Turns on when you do. The free tier keeps working.',
+    micro: 'Turns on when you subscribe. Wanderer keeps working.',
     // The card's head names the span once (part two, row R3); the stamp "12 weeks in" left with it.
     whyTraceTitle: 'The first {week} weeks',
     // ⛔ `whyTraceTag` ('why-trace') IS DELETED (owner, 2026-09-19). The card

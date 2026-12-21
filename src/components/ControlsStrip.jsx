@@ -36,7 +36,7 @@ export function StripSearch({ search, setSearch, placeholder = 'Search…', exam
         value={search}
         onChange={e => setSearch(e.target.value)}
         onKeyDown={e => { if (e.key === 'Escape' && search) { e.preventDefault(); e.stopPropagation(); clear(); } }}
-        placeholder={example ? `${placeholder}, e.g. ${example}` : placeholder}
+        placeholder={example ? `${placeholder}: ${example}` : placeholder}
         aria-label={placeholder}
       />
       {search && (

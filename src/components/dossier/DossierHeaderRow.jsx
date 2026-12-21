@@ -61,7 +61,7 @@ export default function DossierHeaderRow({
                 {nameEditable ? (
                   <EditableInline
                     value={settlement.name || ''}
-                    ariaLabel="Edit settlement name"
+                    ariaLabel="Rename settlement"
                     textStyle={{ fontFamily: 'Crimson Text, Georgia, serif', fontSize: FS.h1, fontWeight: 600, color: swatch['#C49A3C'], lineHeight: 1.1 }}
                     trackEvent={EVENTS.EDIT_PENDING_QUEUED}
                     provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}

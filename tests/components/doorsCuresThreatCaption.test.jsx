@@ -24,8 +24,8 @@ import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
-const OPEN = 'Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judged as your campaign goes on. A longer bar is safer.';
-const CLOSED = 'Each bar shows how ready the settlement is for that threat, as judged at the first survey. A longer bar is safer.';
+const OPEN = 'How ready the settlement is for each threat, as judged at the first survey; Disasters & Famine is re-judged as your campaign goes on.'; // RE-AIMED (WORDS 2, group A row 115)
+const CLOSED = 'How ready the settlement is for each threat, as judged at the first survey.';
 
 /** The PDF tree walked to its text leaves (as tests/components/houseLabelEverySurface.test.jsx does). */
 function pdfText(node, out = []) {
@@ -45,9 +45,9 @@ function captions(town) {
   const { container } = render(<DefenseTab settlement={town} />);
   const page = [...container.querySelectorAll('div')]
     .map((el) => el.textContent)
-    .filter((t) => t.startsWith('Each bar shows how ready'));
+    .filter((t) => t.startsWith('How ready the settlement is for each threat'));
   const pdf = pdfText({ type: SettlementPDF, props: { settlement: town, phase: 'canon', variant: 'canon_dossier', faithUnlocked: true } })
-    .join('').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('Each bar shows how ready'));
+    .join('').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('How ready the settlement is for each threat'));
   return { page, pdf };
 }
 

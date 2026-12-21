@@ -26,6 +26,12 @@ import {
 
 const CATEGORIES = ['general', 'billing', 'bug', 'account', 'gallery', 'feature', 'other'];
 const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
+// The words a reader sees; the values sent and stored stay the lower-case keys above.
+const CATEGORY_LABEL = {
+  general: 'General', billing: 'Billing', bug: 'Bug', account: 'Account',
+  gallery: 'Gallery', feature: 'Feature', other: 'Other',
+};
+const PRIORITY_LABEL = { low: 'Low', normal: 'Normal', high: 'High', urgent: 'Urgent' };
 
 const STATUS_LABEL = {
   new: 'New', triage: 'Triage', assigned: 'Assigned', in_progress: 'In progress',
@@ -265,14 +271,14 @@ export default function AccountTickets({ operatorMessage = null }) {
               Category
               <select id="ticket-category" value={category} onChange={(e) => setCategory(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>
-                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
               </select>
             </label>
             <label htmlFor="ticket-priority" style={{ flex: 1, fontSize: FS['14'], color: BODY, fontFamily: sans }}>
               Priority
               <select id="ticket-priority" value={priority} onChange={(e) => setPriority(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>
-                {PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
+                {PRIORITIES.map((p) => <option key={p} value={p}>{PRIORITY_LABEL[p]}</option>)}
               </select>
             </label>
           </div>

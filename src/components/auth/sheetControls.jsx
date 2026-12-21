@@ -143,7 +143,6 @@ export function SheetOAuthButton({ glyph, label, onClick, disabled }) {
       fullWidth
       onClick={onClick}
       disabled={disabled}
-      title={`Sign in with ${label}`}
       icon={glyph}
       style={SHEET_ACTION}
     >

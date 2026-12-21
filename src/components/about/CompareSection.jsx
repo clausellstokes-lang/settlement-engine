@@ -46,18 +46,13 @@ export default function CompareSection() {
           How SettlementForge compares
         </h2>
       <Insight heading="Map-first tools">
-        A map-first tool is a fine map and hex editor, and some will fill a city with NPCs and
-        shops as they draw. Most do not move time forward or tell you why the place is the way it
-        is. Draw the world there, then let SettlementForge
-        simulate the economies, power structures, and history inside its settlements, with every fact
-        carrying the cause it came from.
+        A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as
+        they draw. Few tell you why a place is the way it is. Draw the world there, then forge its
+        settlements here, each fact with the cause it came from.
       </Insight>
       <Insight heading="Campaign wikis">
-        A campaign wiki is excellent at organizing and cross-linking the lore you already have. It does
-        not build settlements for you, and it
-        does not run time forward. Use SettlementForge to <strong>forge</strong> coherent
-        settlements and export the brief, then store and interlink them in your wiki as your living
-        campaign bible.
+        A campaign wiki organizes and links the lore you already have. It does not build settlements.
+        Forge them here, export them, and keep them in your wiki.
       </Insight>
       </section>
     </>

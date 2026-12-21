@@ -6,16 +6,21 @@
  * ground called the wash (`src/styles/siteWash.css`; the view is listed in
  * `VIEW_GROUNDS`): the page's own head set plain (kicker, title, deck), the
  * reading sheet, prose in the reading serif, each section parted from the last by
- * space alone (no rule: `src/styles/legalPages.css`) with its heading. A visible "under review" note is stamped with POLICY_STATUS + the
- * effective date, so a reader always knows this is an honest working draft, not
- * reviewed legal text. Type only: no box, no stripe, no ornament.
+ * space alone (no rule: `src/styles/legalPages.css`) with its heading. A visible note under the head gives the
+ * effective date and the version, both drawn from lib/policyVersion.js (never typed), so a reader always knows
+ * this is a draft not yet reviewed. Type only: no box, no stripe, no ornament.
  *
  * The stylesheets are imported by the two pages' own modules (TermsPage.jsx,
  * PrivacyPage.jsx), so they arrive with the page's chunk and never with the
  * landing's first paint.
  */
 import { BODY } from '../theme.js';
-import { POLICY_STATUS, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
+import { POLICY_VERSION, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
+
+/** The effective date in the British order ("2 August 2026"), from the stored ISO day, read in UTC so the day is
+ *  the stored day wherever the page is read. */
+export const POLICY_EFFECTIVE_LABEL = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
+  .format(new Date(`${POLICY_EFFECTIVE}T00:00:00Z`));
 
 /** A titled prose section, parted by space alone. Its id is the heading's (the /refunds address opens at one). */
 export function LegalSection({ heading, id, children }) {
@@ -66,12 +71,9 @@ export default function LegalPage({ eyebrow, title, subtitle, children }) {
           {subtitle && <p className="sg-deck">{subtitle}</p>}
         </div>
 
-        {/* Under-review note — this is a first honest draft, version-stamped so a
-            reader never mistakes it for reviewed legal text. */}
+        {/* The note under the head: the date and the version, each drawn from its stored value. */}
         <div role="note" className="sg-notice">
-          <strong>{POLICY_STATUS}.</strong>{' '}
-          This page is a working draft written from how the product actually
-          behaves. It is not yet reviewed legal text. Last updated {POLICY_EFFECTIVE}.
+          Last updated {POLICY_EFFECTIVE_LABEL}. Version {POLICY_VERSION}, a draft not yet reviewed by a lawyer.
         </div>
 
         {children}

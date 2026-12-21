@@ -385,7 +385,7 @@ describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
       const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] a, nav[aria-label="Footer"] button')]
         .map((b) => b.textContent.trim());
       expect(labels, `the footer row emptied at ${mobile ? 375 : 1440}`)
-        .toEqual(['Pricing', 'Feedback & support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
+        .toEqual(['Pricing', 'Support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
       view.unmount();
     }
   });
@@ -470,7 +470,7 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
       ['type', 'aria-current', 'style'],
       ['type', 'style'], ['type', 'style'], ['type', 'style'], ['type', 'style'],
     ]);
-    expect(attrs(seats[5]), 'the arrow\'s seat').toEqual(['type', 'title', 'aria-label', 'style']);
+    expect(attrs(seats[5]), 'the arrow\'s seat').toEqual(['type', 'aria-label', 'style']);
     expect(seats.every((b) => b.getAttribute('type') === 'button')).toBe(true);
     phone.unmount();
 

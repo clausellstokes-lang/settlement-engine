@@ -31,7 +31,7 @@ export function WizardLoadedBanners({
           }
         >
           <ClerkNoteStrong>{loadedFromSave.name}</ClerkNoteStrong>
-          {loadedFromSave.tier ? <>{' · '}{SIZE_LABEL[loadedFromSave.tier] || loadedFromSave.tier}</> : null}
+          {loadedFromSave.tier ? <>{', '}{(SIZE_LABEL[loadedFromSave.tier] || loadedFromSave.tier).toLowerCase()}</> : null}
         </ClerkNote>
       )}
 
@@ -43,7 +43,7 @@ export function WizardLoadedBanners({
           }
         >
           <ClerkNoteStrong>{importedNeighbour.name}</ClerkNoteStrong>
-          {importedNeighbour.tier ? <>{' · '}{SIZE_LABEL[importedNeighbour.tier] || importedNeighbour.tier}</> : null}
+          {importedNeighbour.tier ? <>{', '}{(SIZE_LABEL[importedNeighbour.tier] || importedNeighbour.tier).toLowerCase()}</> : null}
         </ClerkNote>
       )}
     </>

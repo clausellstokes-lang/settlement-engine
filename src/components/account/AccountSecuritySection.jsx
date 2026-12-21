@@ -37,7 +37,7 @@ function formatSignedInAt(iso) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return null;
     // §69.4: `undefined` as the first argument IS the host-locale read, in a costume.
-    return d.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+    return d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
   } catch { return null; }
 }
 
@@ -278,7 +278,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
           {identities === null ? (
-            <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
+            <div style={{ fontSize: FS['14'], color: BODY }}>Loading sign-in methods…</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
               {LINKABLE.map(({ provider, label }) => {

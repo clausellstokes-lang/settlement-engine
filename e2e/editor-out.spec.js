@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 import { AUTH } from './support/pageProof.js';
 
 /** What only the old editor drew: its switch's words, its stack's words, its pages. */
-const SWITCH_WORDS = [/^Stop Editing$/, /^Full editor$/, /^Edit dossier$/i, /^Apply (your first|an) event$/];
+const SWITCH_WORDS = [/^Stop editing$/, /^Full editor$/, /^Edit dossier$/i, /^Apply (your first|an) event$/];
 const STACK_WORDS = [/Link a Neighbouring Settlement/, /^Edit Names$/, /Neighbour network/i, /Narrative Chronicles/, /Make Changes/i];
 
 async function savedPage(page, who, viewport) {
@@ -56,7 +56,7 @@ for (const who of ['paid', 'free']) {
       let walked = 0;
       for (const gid of groups.length ? groups : [null]) {
         if (gid && await page.locator(`#${gid}`).isVisible()) await page.locator(`#${gid}`).click();
-        const tabs = await page.locator('[role="tablist"][aria-label="Dossier tabs"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
+        const tabs = await page.locator('[role="tablist"][aria-label="Dossier pages"] [role="tab"]').evaluateAll((els) => els.map((e) => e.id));
         for (const tid of tabs) {
           const tab = page.locator(`#${tid}`);
           if (!(await tab.isVisible())) continue;

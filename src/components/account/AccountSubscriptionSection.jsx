@@ -129,7 +129,7 @@ export default function AccountSubscriptionSection({
               </b>{' '}
               {/* "cloud sync" struck (TIER-PARITY-FIX V6's rule, routed to SW-9): free saves are server
                   rows too (migrations 014/024/033), so sync is no Cartographer difference. */}
-              Cartographer has unlimited saves.
+              Cartographer has unlimited saved settlements.
             </div>
           )}
         </div>
@@ -216,17 +216,10 @@ export default function AccountSubscriptionSection({
                     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs,
                     opacity: purchasing ? 0.6 : 1, position: 'relative',
                   }}>
-                  {p.discount && (
-                    <span style={{
-                      position: 'absolute', top: -8, right: -4,
-                      padding: '2px 6px', background: accent,
-                      color: swatch.white, fontSize: FS['14'], fontWeight: 800,
-                    }}>{p.discount}</span>
-                  )}
                   <span style={{ fontSize: FS.lg, fontWeight: 700, ...(purchasesAreOpen ? { color: INK } : launchSkin.shimmer) }}>{p.credits}</span>
                   <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
                   <span style={{ fontSize: FS['14'], fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
-                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + ' each'}</span>
+                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + ' a credit'}</span>
                   {/* The pill wraps inside the tile with narrower side padding, so three
                       tiles still share a 375px phone row; narrower screens wrap the row. */}
                   {!purchasesAreOpen && (

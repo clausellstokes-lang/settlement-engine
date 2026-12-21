@@ -60,14 +60,14 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
                 </figure>
               )}
               <h3>{sample.name}</h3>
-              <p className="sg-card-meta sg-fw-meta">{sample.tier} · {sample.terrain}</p>
+              <p className="sg-card-meta sg-fw-meta">{sample.tier.charAt(0).toUpperCase() + sample.tier.slice(1)}, {sample.terrain}</p>
               <p>{sample.teaser}</p>
               <ul className="sg-fw-tags">
                 {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
               <div className="sg-fw-foot">
                 <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
-                  {busyId === sample.id ? 'Opening…' : `Open ${sample.name}`}
+                  {busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
                 </Button>
               </div>
             </article>

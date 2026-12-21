@@ -42,7 +42,7 @@ afterEach(cleanup);
 describe('AccountAutoReloadPanel', () => {
   test('renders the form after load and saves mapped settings', async () => {
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    const toggle = await screen.findByLabelText(/enable auto-reload/i);
+    const toggle = await screen.findByLabelText(/reload credits automatically/i);
     expect(toggle.checked).toBe(false);
     fireEvent.click(toggle);
     fireEvent.change(screen.getByLabelText(/when balance falls below/i), { target: { value: '8' } });
@@ -58,7 +58,7 @@ describe('AccountAutoReloadPanel', () => {
   test('forces target above threshold on save', async () => {
     mocks.fetchSettings.mockResolvedValue({ enabled: true, thresholdCredits: 5, targetCredits: 25, monthlyCapCents: 4000, exists: true });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByLabelText(/enable auto-reload/i);
+    await screen.findByLabelText(/reload credits automatically/i);
     fireEvent.change(screen.getByLabelText(/when balance falls below/i), { target: { value: '30' } });
     fireEvent.change(screen.getByLabelText(/top up to/i), { target: { value: '30' } }); // == threshold
     fireEvent.click(screen.getByRole('button', { name: /save auto-reload/i }));
@@ -76,7 +76,7 @@ describe('AccountAutoReloadPanel', () => {
   test('surfaces a save error', async () => {
     mocks.saveSettings.mockRejectedValue(new Error('target_credits must exceed threshold_credits'));
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    await screen.findByLabelText(/enable auto-reload/i);
+    await screen.findByLabelText(/reload credits automatically/i);
     fireEvent.click(screen.getByRole('button', { name: /save auto-reload/i }));
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toMatch(/exceed threshold/i);

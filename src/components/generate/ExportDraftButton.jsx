@@ -98,9 +98,9 @@ export default function ExportDraftButton({ as: Control = Button } = {}) {
           variant="secondary"
           size="lg"
           onClick={() => { setError(null); setOpen(true); }}
-          title="PDF without saving"
+          title="Without saving"
         >
-          Export PDF
+          Export dossier
         </Control>
       </LaunchGatedExport>
       {error && (

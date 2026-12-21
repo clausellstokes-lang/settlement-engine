@@ -21,7 +21,7 @@
    ["size","other","There are defenses, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel","61350579f398099e"]
   ],
   "src/components/new/tabs/NotesTab.jsx": [
-   ["sovereign","none","How does this settlement fit your campaign? e.g. an orc warband hold with a militarized culture; the baron here owes the","ff99ca0ec5db17a0"]
+   ["sovereign","none","How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the part","3f09d57cb2a9ac5b"]
   ],
   "src/components/new/tabs/WarTab.jsx": [
    ["office","none","From here you raise ${name}'s troops, send them out, call them home, and read what they report back.","72c0b30a3403b00b"]

@@ -29,7 +29,7 @@ let windowAsked;
 let rowSets;
 const scrolled = new WeakMap();
 const box = (left, right) => ({ left, right, top: 0, bottom: 40, width: right - left, height: 40, x: left, y: 0 });
-const isRow = (el) => el.getAttribute && el.getAttribute('aria-label') === 'Dossier tabs';
+const isRow = (el) => el.getAttribute && el.getAttribute('aria-label') === 'Dossier pages';
 
 beforeEach(() => {
   calledIntoView = [];
@@ -39,7 +39,7 @@ beforeEach(() => {
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function rect() {
     if (isRow(this)) return box(ROW.left, ROW.right);
     if (this.id in AT) {
-      const row = this.closest('[aria-label="Dossier tabs"]');
+      const row = this.closest('[aria-label="Dossier pages"]');
       const x = AT[this.id] - (scrolled.get(row) || 0);
       return box(x, x + 120);
     }
@@ -64,7 +64,7 @@ afterEach(() => {
 const sel = (props = {}) => (
   <IndexTabs groups={GROUPS} active="summary" tabs={TABS} activeTab="overview" onGroup={() => {}} onTab={() => {}} {...props} />
 );
-const row = (container) => container.querySelector('[role="tablist"][aria-label="Dossier tabs"]');
+const row = (container) => container.querySelector('[role="tablist"][aria-label="Dossier pages"]');
 
 describe('the index\'s row alone moves (T-34 point 3)', () => {
   it('(1) a re-render with a NEW handler and the same selection moves nothing', () => {

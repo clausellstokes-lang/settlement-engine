@@ -73,10 +73,10 @@ const MOCK_STAFF_EXPORT_AUTH = {
 
 const SAVES_KEY = 'dnd_settlement_saves';
 
-// RE-AIMED (CURES BROWSER 3): Create's hero is labelled "Make a settlement" (HomeHero.jsx), as
+// RE-AIMED (CURES BROWSER 3): Create's hero is labelled "Forge a settlement" (HomeHero.jsx), as
 // e2e/flow-c-save-journey.spec.js and e2e/dossier-wheel.spec.js read it; no section of the page is named a generator.
 function hero(page) {
-  return page.locator('section[aria-label="Make a settlement"]').first();
+  return page.locator('section[aria-label="Forge a settlement"]').first();
 }
 function sizeButton(scope, label) {
   return scope.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);

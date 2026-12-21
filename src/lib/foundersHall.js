@@ -362,7 +362,6 @@ export const HALL_LETTER_PROMPTS = Object.freeze([
   Object.freeze({
     key: 'why',
     label: 'Why do you want to be a founder?',
-    help: 'The Hall keeps a founder\'s name for as long as SettlementForge runs.',
   }),
   Object.freeze({
     key: 'meaning',

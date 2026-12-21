@@ -57,7 +57,7 @@ describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () 
 });
 
 // ---- commit 2b, THE SWITCH (SITE-PAGE CREATE M): one field on the section's line in place of the three boxes ----
-const FIELD = 'Search institutions, services and goods';
+const FIELD = 'Search this section';
 const FOLDS = ['institutions', 'services', 'trade'];
 const LABEL = { institutions: 'Institutions', services: 'Services', trade: 'Exports and imports' };
 const BAG = { institutions: 'institutionToggles', services: 'servicesToggles', trade: 'goodsToggles' };
@@ -84,7 +84,7 @@ function rowsOf(panel, c) {
   if (panel === 'trade') return [...new Set([...c.querySelectorAll('[role="button"][tabindex="0"]')].map((row) => leafTexts(row)[0]))];
   if (panel === 'services') {
     return [...c.querySelectorAll('button[aria-label]')].map((b) => b.getAttribute('aria-label'))
-      .filter((l) => / services, (expand|collapse)$/.test(l)).map((l) => l.replace(/ services, (expand|collapse)$/, ''));
+      .filter((l) => / services$/.test(l)).map((l) => l.replace(/ services$/, ''));
   }
   return [...c.querySelectorAll('[role="button"][title]')].map((card) => leafTexts(card)[0]);
 }
@@ -102,7 +102,7 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('at a desk: named, square strip field, seen with the folds shut, before the first fold in focus order', () => {
     const c = drawSection();
     const field = screen.getByRole('textbox', { name: FIELD });
-    expect(field.getAttribute('placeholder')).toBe(`${FIELD}, e.g. blacksmith`);
+    expect(field.getAttribute('placeholder')).toBe(`${FIELD}: blacksmith`);
     expect(field.closest('.cr-strip-search')?.parentElement?.className).toBe('cr-search');
     expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, false, false]);
     expect(field.compareDocumentPosition(headOf(c, 'institutions')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -303,7 +303,7 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
 // match, so every group drawn stands open unless a person's hand (a press, Expand All, Collapse All) shut it while the
 // text stands; emptying the text returns every group to how it stood before, a group the text hid included.
 const GROUPED = ['institutions', 'services'];
-const SVC_HEAD = / services, (expand|collapse)$/;
+const SVC_HEAD = / services$/;
 function groupsOf(c, id) {
   const fold = foldOf(c, id);
   if (id === 'services') {

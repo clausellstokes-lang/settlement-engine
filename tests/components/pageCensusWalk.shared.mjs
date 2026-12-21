@@ -92,7 +92,7 @@ export function linesOf(root) {
  */
 export async function walkDossier(container, { fireEvent, waitFor, expect }) {
   const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
-  const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+  const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
   await waitFor(() => expect(groupTabs().length).toBeGreaterThan(0));
   /** @type {Record<string, string[]>} */ const views = {};
   for (let g = 0; g < groupTabs().length; g++) {

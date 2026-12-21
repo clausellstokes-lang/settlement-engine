@@ -11,7 +11,7 @@
 //                holds no seat and keeps no house of command (C6865)
 //   14g.sexTitle  a card's title in the other sex's form of a sex-paired title ("Emir" on a woman) (C36170)
 //   14h.winMore   "Win N more people in <power>" where the page prints that power with fewer others than N (C14564)
-const POW = 'Systems/Power', NPC = 'World/NPCs', HOOKS = 'Summary/Plot Hooks';
+const POW = 'Systems/Power', NPC = 'World/NPCs', HOOKS = 'Summary/Plot hooks';
 
 // not a hireling hall (read on the 720: it hires out fighters for coin, and a hook of customers is true of it)
 const MILITARY = /\b(garrison|watch|barracks|citadel|militia|guard|fort|fortress|castle|keep|army|soldier|warband|war council)\b/i;

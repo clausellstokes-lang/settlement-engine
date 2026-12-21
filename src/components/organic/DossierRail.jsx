@@ -1,11 +1,11 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
-import { ConfirmDialog } from '../primitives/Dialog.jsx';
+import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
 import { ActionLine } from './ActionLine.jsx';
@@ -79,7 +79,15 @@ export function useHandRailActions(acts) {
   const hand = useContext(HandRailActs);
   useLayoutEffect(() => { hand?.(acts); }, [hand, acts]);
   useLayoutEffect(() => () => hand?.(null), [hand]);
+  return !!hand;
 }
+
+/** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
+const REGEN_ASK = (onConfirm, onCancel) => ({
+  tone: 'warning', title: 'Narrate again?',
+  body: 'The narrative is replaced, and this spends credits. The chronicle is kept.',
+  cancelLabel: 'Cancel', confirmLabel: 'Narrate again', onConfirm, onCancel,
+});
 
 const ACTIONS = 'Actions';
 const JUMP = 'Jump to';
@@ -292,7 +300,7 @@ export function hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen }) {
  * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the row's menu), so that each
  * line's own ids differ. A running action prints its progress words on its line where its price stood.
  */
-function Verbs({ acts, place }) {
+function Verbs({ acts, place, asks = true }) {
   return (
     <ul className="lk-dr__verbs">
       {acts.map((a) => {
@@ -305,7 +313,7 @@ function Verbs({ acts, place }) {
         };
         return (
           <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
-            {a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
+            {a.ask ? (asks ? (() => { const { key, ...q } = a.ask; return <InPlaceQuestion key={key ?? 'q'} {...q} restoreId={line.id} />; })() : null) : a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}
           </li>
         );
       })}
@@ -345,6 +353,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   // THE CONFIRM, as the live panel holds it.
   const [confirmRegen, setConfirmRegen] = useState(false);
+  // THE MONEY'S QUESTION BELONGS TO ITS TOWN (the chair's cure 3 of 21:17 UTC on 2026-12-20): handed another town, it is put away
+  const [regenFor, setRegenFor] = useState(save?.id ?? null);
+  if ((save?.id ?? null) !== regenFor) { setRegenFor(save?.id ?? null); if (confirmRegen) setConfirmRegen(false); }
   const owner = !!save && !!handlers;
   const railHandlers = owner && handlers.onRegenerateAi
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
@@ -392,9 +403,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];
+  // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
+  if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
   const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
   if (handed) acts = handed;
+  // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
+  // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)
+  if (confirmRegen && (handed || aiLoading || aiRegenerating)) setConfirmRegen(false);
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
   const drafted = !owner && !!draft && !handed;
@@ -452,6 +468,21 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
   const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
   const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
+  // A QUESTION ASKED (POP-UPS 1, unit (2)) is shown where it stands: the actions unfolded, the row's menu opened.
+  // EACH HELD MOVE BY ITS OWN KEY (the chair's cure 1): a question asked again (another Back, another site move) opens them again.
+  const asked = acts.find((a) => a.ask)?.ask;
+  const askKey = asked ? (asked.key ?? 'q') : null;
+  useLayoutEffect(() => { if (askKey == null) return; showBox(); if (box === false) showMenu(); }, [askKey, box, showBox, showMenu]);
+  // THE ROW'S MENU SHUTS AFTER THE ANSWER (POP-UPS 3, the second read's cure 12): a question asked in the docked row's menu,
+  // answered, and the mark gone outside the menu (to the field, or to the quill when the page closed): the menu shuts. Read after
+  // the question has moved the mark (its own move waits a turn; this waits one more).
+  const askedWas = useRef(/** @type {any} */ (null));
+  useEffect(() => {
+    const was = askedWas.current;
+    askedWas.current = askKey;
+    if (was == null || askKey != null || box !== false) return;
+    setTimeout(() => { const d = moreEl.current; if (d?.open && !d.contains(document.activeElement)) d.open = false; }, 0);
+  }, [askKey, box]);
   // A PRESS: that part folded or opened, the other as it stands; the sheet does not move (THE EQUAL BANDS).
   const pressOf = (/** @type {'sections' | 'actions'} */ part) => (e) => {
     e.preventDefault();
@@ -471,7 +502,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
         {has && (
           <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
             <Head part="actions" words={ACTIONS} open={!folds.actions} onPress={pressOf('actions')} />
-            {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" />}
+            {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" asks={box !== false} />}
           </div>
         )}
       </div>
@@ -482,7 +513,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
       <summary className="lk-dr-row__ctl lk-secfold__summary">{ACTIONS}</summary>
       <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
-        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" />}
+        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} />}
       </div>
     </details>
   ) : null;
@@ -492,17 +523,6 @@ export default function DossierRail({ name, names = null, children, settlement, 
       <HandRailActs.Provider value={setHanded}>
       <SectionList name={name} names={names} rail={rail} more={more} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
       </HandRailActs.Provider>
-      {owner && (
-        <ConfirmDialog
-          open={confirmRegen}
-          tone="warning"
-          title="Regenerate the narrative?"
-          body="The current narrative and daily-life prose will be replaced by a fresh pass, and this spends credits. Chronicle history is preserved."
-          confirmLabel="Regenerate"
-          onConfirm={() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }}
-          onCancel={() => setConfirmRegen(false)}
-        />
-      )}
     </div>
   );
 }

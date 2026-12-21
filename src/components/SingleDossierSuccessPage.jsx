@@ -239,8 +239,8 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   const stateTitle = {
     failed: 'This purchase could not be confirmed',
     retryable: 'The payment is not confirmed yet',
-    checking: 'Confirming your purchase',
-    verified: 'Your dossier is ready',
+    checking: 'Confirming your purchase…',
+    verified: 'The dossier is ready',
   }[verification.status];
   useEffect(() => {
     setViewStateTitle('dossier-success', stateTitle);
@@ -279,7 +279,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
             its link), in the main button's gold on the paper (`--oc-btn-blotgold`, unit (18)). */}
         <p style={{ margin: `${SP.lg}px 0 0` }}>
           <a
-            href={supportMailto('Single dossier recovery')}
+            href={supportMailto('Settlement bundle not confirmed')}
             className="sg-btn sg-btn--main"
             style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
           >
@@ -312,7 +312,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         </Button>
         </div>
         <p style={{ margin: `${SP.md}px auto 0`, maxWidth: 420, fontSize: proseFontSize(FS.xs, mobile), color: MUTED }}>
-          If this keeps failing, <a href={supportMailto('Single dossier recovery')} style={{ fontWeight: 600 }}>email support</a>.
+          If this keeps failing, <a href={supportMailto('Settlement bundle not confirmed')} style={{ fontWeight: 600 }}>email support</a>.
         </p>
       </Sheet>
     );
@@ -323,7 +323,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   if (verification.status === 'checking') {
     return (
       <Sheet>
-        <h1 style={{ margin: 0 }}>Confirming your purchase</h1>
+        <h1 style={{ margin: 0 }}>Confirming your purchase…</h1>
         {/* Wave-D human verification (INERT until activated). Managed/invisible;
             mints a best-effort token for the verify call and releases the M11
             initial-verify gate. This is post-payment, so the server never blocks
@@ -341,7 +341,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       <Check size={32} color={GREEN} aria-hidden="true" />
 
       <h1 style={{ margin: `${SP.lg}px 0 0` }}>
-        Your dossier is ready
+        The dossier is ready
       </h1>
       <p style={{
         margin: `${SP.sm}px auto 0`, maxWidth: 460,
@@ -390,7 +390,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
             <span style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>{SINGLE_DOSSIER.priceLabel}</span>
           </div>
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-            {new Intl.DateTimeFormat('en', { dateStyle: 'long' }).format(new Date())}
+            {new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date())}
           </div>
         </div>
         <p style={{

@@ -26,7 +26,7 @@ window.matchMedia = window.matchMedia || /** @type {any} */ ((q) => ({ media: q,
 const SID = 'sav_page';
 const EMPTY = { campaigns: [], savedSettlements: [], settlement: null, aiSettlement: null, focusedEntity: null };
 const groups = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
-const subs = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
+const subs = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
 /** The group and the tab the page stands on. @param {Element} c */
 const standing = (c) => `${groups(c).find((t) => t.getAttribute('aria-selected') === 'true')?.id || ''} / ${subs(c).find((t) => t.getAttribute('aria-selected') === 'true')?.id || ''}`;
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 250)); });

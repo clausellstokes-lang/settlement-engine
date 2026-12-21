@@ -22,8 +22,8 @@ export function ModeSelector({ mode, onModeChange, large = false, plain = false 
   // not a mode listed here. Anonymous users see the hero only — these mode
   // cards are gated to signed-in users (Basic/Advanced require a free sign-in).
   const modes = [
-    { id: 'basic',    label: 'Basic',    desc: 'Character + foundations. The rest is rolled.' },
-    { id: 'advanced', label: 'Advanced', desc: 'Every dial: institutions, services, trade.' },
+    { id: 'basic',    label: 'Basic',    desc: 'Archetype and foundations. The rest is rolled.' },
+    { id: 'advanced', label: 'Advanced', desc: 'Every dial: institutions, services and trade.' },
   ];
 
   // `plain` (Create's first screen on the paper; the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): each

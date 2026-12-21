@@ -522,7 +522,7 @@ test('focusing footer controls mid-page never scrolls the document', async ({ pa
   // Privacy · Guide · Roadmap; five Tabs from the first therefore end on Roadmap, and
   // what this arm measures — that focusing a band control never scrolls — is unchanged.
   expect(seen.map((s) => s.active), 'presence control: focus walked the whole footer')
-    .toEqual(['Pricing', 'Feedback & support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
+    .toEqual(['Pricing', 'Support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
   expect(seen.map((s) => s.scrollY)).toEqual([2000, 2000, 2000, 2000, 2000, 2000]);
 });
 

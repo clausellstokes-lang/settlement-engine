@@ -219,7 +219,9 @@ describe('Tier 7.14 migration coverage', () => {
   it('exposes auth modal button + placeholder + subtitle keys', () => {
     // Buttons (password-primary floor, W5.1 — the disclosure/method-toggle
     // keys are retired; the email link + magic-close actions replace them):
-    expect(t('auth.button.working')).toBe('Working...');
+    expect(t('auth.button.findingAccount')).toBe('Finding the account…');
+    expect(t('auth.button.checkingAnswer')).toBe('Checking the answer…');
+    expect(t('auth.button.settingPassword')).toBe('Setting password…');
     expect(t('auth.button.createAcct')).toBe('Create account');
     expect(t('auth.button.signIn')).toBe('Sign in');
     expect(t('auth.button.emailLink')).toBe('Email me a sign-in link');

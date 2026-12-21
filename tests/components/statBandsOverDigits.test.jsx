@@ -56,7 +56,7 @@ const BAND_RE = /^(Strong|Adequate|Weak|Critical)$/;
  */
 const SCORE_ROWS = [
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-  ['Monster Defence', 'monster'],
+  ['Monster defence', 'monster'],
   ['Economic Resilience', 'economic'],
   ['Magical Capability', 'magical'],
 ];
@@ -199,7 +199,7 @@ describe('OverviewTab Systems Health — bands, not digits', () => {
     const settlement = settlements.find(([n]) => n === 'city')[1];
     const { container } = render(<OverviewTab settlement={settlement} />);
     // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the bar is the rating's graduated rule, filled to the score's level.
-    const labelEl = [...container.querySelectorAll('th')].find((el) => el.textContent === 'Monster Defence:');
+    const labelEl = [...container.querySelectorAll('th')].find((el) => el.textContent === 'Monster defence:');
     const bar = labelEl.parentElement.querySelector('.lk-scale__fill');
     const n = Math.min(100, Math.max(0, settlement.defenseProfile.scores.monster || 0));
     expect(bar.style.getPropertyValue('--lk-level')).toBe(`${n}%`);
@@ -481,9 +481,9 @@ describe('Two names, two facts — the Overview score and the Defense presence r
 
     const { container: overview } = render(<OverviewTab settlement={settlement} />);
     const overviewLabels = labelsIn(overview);
-    // 'Monster Defence' is the sibling ScoreRow: it proves the Systems Health block rendered,
+    // 'Monster defence' is the sibling ScoreRow: it proves the Systems Health block rendered,
     // so the exclusion below is a name that is not here rather than a section that is not.
-    expectAbsentWithAnchor(overviewLabels, 'Arcane Support', 'Monster Defence',
+    expectAbsentWithAnchor(overviewLabels, 'Arcane Support', 'Monster defence',
       `${name}: the Defense tab's presence-read name on the Overview`);
     expect(overviewLabels, `${name}: the Overview's own magic row must render`)
       .toContain('Magical Capability');

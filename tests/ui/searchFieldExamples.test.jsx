@@ -41,16 +41,16 @@ afterEach(() => cleanup());
 const matches = (row, phrase) => [row.name, row.description || '', ...row.tags].some((v) => String(v).toLowerCase().includes(phrase.toLowerCase()));
 
 describe('(G) the Gallery\'s settlements search', () => {
-  it('prints "Search the Gallery, e.g. village" as temporary text, with its label and spoken name kept', () => {
+  it('prints "Search this Gallery: village" as temporary text, with its label and spoken name kept', () => {
     const { container } = render(<GalleryFindFields search="" setSearch={() => {}} sort="newest" setSort={() => {}} />);
     const input = container.querySelector('#gallery-search');
-    expect(GALLERY_SEARCH_EXAMPLE).toBe('Search the Gallery, e.g. village');
-    expect(input.getAttribute('placeholder')).toBe('Search the Gallery, e.g. village');
+    expect(GALLERY_SEARCH_EXAMPLE).toBe('Search this Gallery: village');
+    expect(input.getAttribute('placeholder')).toBe('Search this Gallery: village');
     expect(input.getAttribute('aria-label')).toBe('Search settlements');
     expect(container.querySelector('.sg-field-label').textContent).toBe('Search');
   });
   it('the example, typed as it stands, finds a shared village by the search\'s own rule; a made-up word finds none (the plant)', () => {
-    const example = GALLERY_SEARCH_EXAMPLE.split('e.g. ')[1];
+    const example = GALLERY_SEARCH_EXAMPLE.split(': ')[1];
     const village = { name: 'Ashford', tags: suggestedTagsFor({ tier: 'village', config: { magicLevel: 'low' } }) };
     expect(matches(village, example)).toBe(true);
     expect(matches(village, 'zzqxvkj')).toBe(false);
@@ -61,10 +61,10 @@ describe('(G) the Gallery\'s settlements search', () => {
 
 describe('(L) the Library\'s search', () => {
   it('the count as it is printed, then the example; the people face keeps its own words; none saved says only what it searches', () => {
-    expect(libraryFieldWords({ totalCount: 4, example: 'Ashford' })).toBe('Search your 4 settlements, e.g. Ashford');
-    expect(libraryFieldWords({ totalCount: 1, example: 'Ashford' })).toBe('Search your 1 settlement, e.g. Ashford');
-    expect(libraryFieldWords({ totalCount: 5, example: 'Ashford', withPeople: true })).toBe('Search your 5 settlements, NPCs and powers, e.g. Ashford');
-    expect(libraryFieldWords({ totalCount: 0 })).toBe('Search your Library');
+    expect(libraryFieldWords({ totalCount: 4, example: 'Ashford' })).toBe('Search this Library: Ashford');
+    expect(libraryFieldWords({ totalCount: 1, example: 'Ashford' })).toBe('Search this Library: Ashford');
+    expect(libraryFieldWords({ totalCount: 5, example: 'Ashford' })).toBe('Search this Library: Ashford');
+    expect(libraryFieldWords({ totalCount: 0 })).toBe('Search this Library');
   });
   it('the example, typed as it stands, finds its row by the field\'s own rule; a made-up word finds none (the plant)', () => {
     const saves = [{ id: 1, name: 'Ashford', tier: 'village', settlement: {} }, { id: 2, name: 'Bram', tier: 'town', settlement: {} }];
@@ -78,10 +78,10 @@ describe('(L) the Library\'s search', () => {
 
 describe('(D) the Designer\'s one search', () => {
   it('prints its words as they were and then ", e.g. blacksmith"; its spoken name stays the words it had', () => {
-    const { container } = render(<StripSearch search="" setSearch={() => {}} placeholder="Search institutions, services and goods" example={DESIGNER_SEARCH_EXAMPLE} />);
+    const { container } = render(<StripSearch search="" setSearch={() => {}} placeholder="Search this section" example={DESIGNER_SEARCH_EXAMPLE} />);
     const input = container.querySelector('input');
-    expect(input.getAttribute('placeholder')).toBe('Search institutions, services and goods, e.g. blacksmith');
-    expect(input.getAttribute('aria-label')).toBe('Search institutions, services and goods');
+    expect(input.getAttribute('placeholder')).toBe('Search this section: blacksmith');
+    expect(input.getAttribute('aria-label')).toBe('Search this section');
   });
   it('without an example the strip\'s other fields read as they did', () => {
     const { container } = render(<StripSearch search="" setSearch={() => {}} />);
@@ -105,7 +105,7 @@ describe('(P) the command palette', () => {
   it('says its words as they were, then ", e.g. Gallery"; the spoken name is unchanged; the example finds a page', () => {
     render(<CommandPalette onClose={() => {}} />);
     const input = screen.getByRole('combobox');
-    expect(input.getAttribute('placeholder')).toBe('Go to a page, a settlement or an NPC, e.g. Gallery');
+    expect(input.getAttribute('placeholder')).toBe('Search this site: Gallery');
     expect(input.getAttribute('aria-label')).toBe('Go to a page, a settlement or an NPC');
     fireEvent.change(input, { target: { value: 'Gallery' } });
     expect(screen.getAllByRole('option').length).toBeGreaterThan(0);

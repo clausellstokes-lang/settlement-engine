@@ -6,7 +6,7 @@
 //   { law: 'L6', rule, town, tab, i, line, against: { tab, line } , why }
 import { sentencesOfPage, nameStripper, sentences } from './pageC.mjs';
 
-const OWN_FACT_TABS = /^(Summary\/Plot Hooks|World\/Rumours & news|World\/History|Notes\/)/;
+const OWN_FACT_TABS = /^(Summary\/Plot hooks|World\/Rumours & news|World\/History|Notes\/)/;
 const inst = (rule, town, x, against, why) => ({ law: 'L6', rule, town, tab: x.tab, i: x.i, line: x.s ?? x.line, against, why });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -62,7 +62,7 @@ const OUT_SCENE = /\b(road out|carted out|for market abroad)\b/i; // "waiting fo
 // a scene of goods PILED: plenty that a siege denies for a good the town does not make
 const PILED = /\b(piled|stacked|stand open|fill(s)? the|heaped)\b/i;
 const NEGATED = /\b(no|not|nobody|none|empty|nearly bare|once|gone|thin|half empty|given up|short|little)\b/i;
-const SCENE_TABS = /^(Summary\/Overview|World\/Daily Life)$/;
+const SCENE_TABS = /^(Summary\/Overview|World\/Daily life)$/;
 
 /** The page's own denial of a good: a Resources gap, a short mark on its maker, the need not brought in, a chain impaired. */
 function denialOf(T, g, key) {

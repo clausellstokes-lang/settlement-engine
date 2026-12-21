@@ -55,7 +55,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     render(<FeedbackWidget />);
     openPanel();
     expect(await screen.findByRole('dialog')).toBeTruthy();
-    expect(screen.getByText('Feedback & support')).toBeTruthy();
+    expect(screen.getByText('Support')).toBeTruthy();
     // anchored: the dialog and its heading are proven above; the lead's matter stands in the Guide (ruling n).
     expect(screen.getByLabelText('Message')).toBeTruthy();
     expect(screen.queryByText('Tell us what you found, or ask a question.')).toBeNull();

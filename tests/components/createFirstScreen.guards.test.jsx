@@ -49,12 +49,12 @@ import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js
 import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refusalReasons.js';
 
 /** The mounts that draw the sample towns' cards and run their act. */
-// Each mount with the word its button prints: Create's cards say "Open" (STRICT C, row R4; one list (f)); the landing's
+// Each mount with the word its button prints: Create's cards say "Forge your own <name>"; the landing's
 // old component says "Forge your own <name>" (RE-AIMED, CURES AFTER 2, L14: the chair's ruling on the strict pass's
 // unit A, row 33, built at 371316b30; was "Visit").
 const CARD_MOUNTS = [
   ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds, 'Forge your own'],
-  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards, 'Open'],
+  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards, 'Forge your own'],
 ];
 
 function state({ tier, user }) {
@@ -111,13 +111,13 @@ describe('the census of the first screen\'s controls, by name', () => {
   // RE-AIMED (CURES AFTER 2, L14): CURES LOOK 3 unit (27), accepted for the ninth merge: a visitor's title is the one
   // gold button and the station and "Forge a town" left; its words (w3, w9): the note's "Sign in" is a link. Was: the
   // station "Town300–2,500" and "Forge a town" (the trailing "Sign in" of STRICT C, row R4, stays cut).
-  test('a visitor: the title\'s one button, the note\'s "Sign in", and the three "Open <name>" (five)', () => {
+  test('a visitor: the title\'s one button, the note\'s "sign in", and the three "Open <name>" (five)', () => {
     S.state = state(VISITOR);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     expect(controlNames(container)).toEqual([
       'Forge a settlement',
-      'Sign in',
-      ...SAMPLE_SETTLEMENTS.map((s) => `Open ${s.name}`),
+      'sign in',
+      ...SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`),
     ]);
   });
 
@@ -131,7 +131,7 @@ describe('the census of the first screen\'s controls, by name', () => {
     // The owner's word of 2026-12-09 (SITE-PAGE CREATE FIRST 6): the two modes are one control that opens the form
     // in Basic; the form's own switch chooses the mode (tests/components/createFirstOneControl.test.jsx).
     expect(names.slice(7, 8)).toEqual(['Designer mode']);
-    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Open ${s.name}`));
+    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`));
   });
 });
 
@@ -304,7 +304,7 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const { visited, boxes } = boxesOverWords(root);
       // RE-AIMED (CURES AFTER 2, L14): a visitor's one forge is the title's button (unit (27)); a member's is "Forge a town".
       const must = ['A save was interrupted', 'Restore', 'Discard', who === MEMBER ? 'Forge a town' : 'Forge a settlement', 'Sample settlements',
-        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Open ${s.name}`])];
+        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Forge your own ${s.name}`])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Designer mode');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);

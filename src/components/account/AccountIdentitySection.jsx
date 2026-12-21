@@ -238,12 +238,6 @@ export default function AccountIdentitySection() {
         file, and anything your camera recorded in it, stays in this browser.
       </span>
 
-      {!avatarUrl && (
-        <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
-          Without an image, your initial shows.
-        </span>
-      )}
-
       {error && <ErrorLine text={error} />}
 
       <input

@@ -275,7 +275,7 @@ describe('THE PRESENCE LAW (§5b) — both arms, one ledger fixture', () => {
   test('held < thirty ⇒ the Request control is PRESENT', async () => {
     await renderHall(fill(29));
     expect(screen.getByRole('heading', { name: 'Request a chair' })).toBeTruthy();
-    expect(screen.getByText(/A letter may not be answered with a chair/)).toBeTruthy();
+    expect(screen.getByText(/Not every letter is answered with a chair/)).toBeTruthy();
     expect(screen.queryByText(/The Hall is full/)).toBeNull();
   });
 
@@ -352,7 +352,7 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
     for (const promise of ['position in', 'we will respond within', 'status:', 'estimated', 'business days']) {
       expect(text.includes(promise), `the letterbox promised "${promise}"`).toBe(false);
     }
-    expect(text).toContain('may not be answered with a chair');
+    expect(text).toContain('not every letter is answered with a chair');
     expect(text, 'RULED-4 HC6 cut this pledge').not.toContain('every letter is read');  // anchored: the letterbox's line is asserted present just above
   });
 });

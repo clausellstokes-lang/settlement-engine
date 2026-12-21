@@ -98,7 +98,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     // The year in full (site defects B, section G, measured 2026-12-06: "Dec 6, 26,
     // 10:14 AM" read the year as a day): the product's date form elsewhere (the
     // Gallery's, the purchase ledger's "Dec 6, 2026"), with the row's time kept.
-    try { return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); } catch { return ''; }
+    try { return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); } catch { return ''; }
   };
   const active = isSaveActive(s);
   const planInactive = isPlanInactiveSave(s);
@@ -386,7 +386,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 : s.name}
             </h3>
             {/* "name · world" — the owning campaign after the interpunct. */}
-            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">· </span>{campaignName}</span>}
+            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">{', '}</span>{campaignName}</span>}
           </div>
           {/* ⛔ THE FOLDED COLUMNS (browser pass 3, 2026-09-19). At phone width the Size and
               Status cells below do not render — six columns of ledger measured 547 px inside a
@@ -398,13 +398,13 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {mobile && (
             <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
               <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
-              <span aria-hidden="true" style={{ color:MUTED }}>·</span>
+              <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
               {isCanon
                 ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-                : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
+                : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved').toLowerCase()}</span>}
               {alreadyDestroyed && (
                 <>
-                  <span aria-hidden="true" style={{ color:MUTED }}>·</span>
+                  <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
                   <span style={{ ...rubric(mobile), color:swatch.danger }}>Destroyed</span>
                 </>
               )}
@@ -460,7 +460,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     {(s.settlement.neighbourNetwork||[]).slice(0,3).map((n,ni) => {
                       const nc = relColor(n.relationshipType);
                       return <span key={ni} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, background:`${nc}12`, padding:'1px 6px', whiteSpace:'nowrap' }}>
-                        {n.neighbourName||n.name} · {(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ')}
+                        {n.neighbourName||n.name}, {(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ')}
                       </span>;
                     })}
                     {(s.settlement.neighbourNetwork||[]).length > 3 && <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY}}>+{s.settlement.neighbourNetwork.length - 3} more</span>}

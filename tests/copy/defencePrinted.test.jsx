@@ -74,7 +74,7 @@ describe('"Defense" is printed "Defence" through one map; the stored word stays'
     mocks.store = storeFor(town, vi.fn);
     const { container } = render(<OutputContainer settlement={town} />);
     const views = await walkDossier(container, { fireEvent, waitFor, expect });
-    const tabs = [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')].map((t) => (t.textContent || '').trim());
+    const tabs = [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')].map((t) => (t.textContent || '').trim());
     expect(tabs.length).toBeGreaterThan(0);
     // the Systems group stands selected last but one; read every tab word the walk met through the keys instead
     expect(Object.keys(views)).toContain('Systems/Defense');
@@ -91,7 +91,7 @@ describe('"Defense" is printed "Defence" through one map; the stored word stays'
     const groups = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
     await waitFor(() => expect(groups().length).toBeGreaterThan(0));
     fireEvent.click(groups().find((g) => (g.textContent || '').trim() === 'Systems'));
-    const tabs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')].map((t) => (t.textContent || '').trim());
+    const tabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')].map((t) => (t.textContent || '').trim());
     await waitFor(() => expect(tabs()).toContain('Defence'));
     expect(tabs()).not.toContain('Defense');
   }, 120000);

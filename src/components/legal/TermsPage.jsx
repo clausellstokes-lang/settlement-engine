@@ -44,7 +44,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
   return (
     <LegalPage
       eyebrow="Legal"
-      title="Terms of Service"
+      title="Terms of service"
       subtitle="The agreement between you and SettlementForge when you use the service."
     >
       <LegalSection heading="The service" id="terms-service">

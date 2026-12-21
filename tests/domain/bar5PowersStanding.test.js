@@ -161,7 +161,7 @@ describe('BAR5-POWERS · 1c and 1d (detector: law1c, law1d over the record\'s pr
       'Systems/Power': [...record.powerStructure.factions.map((f) => f.desc),
         String(noRival).replace('{seat}', 'Church Council').replace('{settlement}', 'Pratonovum').replace('{faction}', 'Church Council')],
       'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade in quiet times; its hold is secure and its say is real.', 'Standing marginal'],
-      'World/Daily Life': [String(upLine).replace('{settlement}', 'Pratonovum')],
+      'World/Daily life': [String(upLine).replace('{settlement}', 'Pratonovum')],
     };
     const laws = [...law1c({ record, tabs, town: 'control' }), ...law1d({ record, tabs, town: 'control' })].map((x) => x.law).sort();
     expect(laws).toEqual(['1c-force/roster', '1c-norival/outranked', '1c-npc/marginal', '1c-weight/Suppressed', '1d-up/underfunded']);

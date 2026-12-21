@@ -54,7 +54,7 @@ describe('row 12: the custom content switch while the custom content page is clo
       render(<ConfigurationPanel />);
       expect(screen.queryByLabelText(SWITCH)).toBeNull();
       expect(screen.queryByText(SWITCH)).toBeNull();
-      expect(screen.queryByText(/3 items · institutions/)).toBeNull();
+      expect(screen.queryByText(/3 items: institutions/)).toBeNull();
       expect(useStore.getState().config).toBe(config);
       expect(JSON.stringify(useStore.getState().config)).toBe(frozen);
       cleanup();
@@ -68,7 +68,7 @@ describe('row 12: the custom content switch while the custom content page is clo
     const box = screen.getByLabelText(SWITCH);
     expect(box.checked).toBe(true);
     expect(screen.getByText(SWITCH)).toBeTruthy();
-    expect(screen.getByText(/3 items · institutions/)).toBeTruthy();
+    expect(screen.getByText(/3 items: institutions/)).toBeTruthy();
     fireEvent.click(box);
     expect(useStore.getState().config.useCustomContent).toBe(false);
   });
