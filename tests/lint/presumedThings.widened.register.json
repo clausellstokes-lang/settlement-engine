@@ -71,6 +71,12 @@
     "after-base: site-verb-2026-12",
     "Forge a settlement",
     "4b089af875d12f18"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a new settlement",
+    "dce579bfc81d96ae"
    ]
   ],
   "src/components/HowToUse.jsx": [
@@ -443,8 +449,8 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Back to Forge",
-    "a6206e97f2cc9b55"
+    "Forge, back to Forge",
+    "7a70ed27db39554e"
    ]
   ],
   "src/components/generate/FoundingWorlds.jsx": [
@@ -721,6 +727,18 @@
     "word",
     "Show settlements under siege or besieging a neighbour.",
     "24ba17c0b9656b46"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Search this Library",
+    "53bfed3096686836"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Search this Library: ",
+    "ace23b35d94199c1"
    ]
   ],
   "src/components/map/LiveWarStatus.jsx": [
@@ -28758,6 +28776,22 @@
     "after-base: site-legal-2026-12",
     ", a draft not yet reviewed by a lawyer.",
     "fe4a513c9b01a714"
+   ]
+  ],
+  "src/components/HomeHero.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ]
+  ],
+  "src/components/generate/FoundingWorldsCards.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own ",
+    "5ef882a0f111c47f"
    ]
   ]
  },
