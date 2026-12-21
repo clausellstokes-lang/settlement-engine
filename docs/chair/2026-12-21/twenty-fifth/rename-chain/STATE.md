@@ -27,6 +27,7 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
   townPagesSecretLineReaders, veilNamesInCampaignRecord, serverOwnedColumns, hostedDefaultGrants (53, with the register row),
   pgliteHookTimeoutRatchet
 - red: capturedHiddenPowerIds, partyLiveVersion: the same case as on the base (above)
+- with S1 (and S7's cure): the same 32 files and chainRenameCarry: 31 green, the same two red as on the base
 
 ## BUILT, BY SHA (all in supabase/migrations/228_rename_chain_database_half.sql, written 2026-12-21, applied nowhere)
 
@@ -36,6 +37,8 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
 | S3, the register | 167fd71d5b | the list door's row in the grants register, USER and signed-in only; the signed-in-only pin 9 to 10 (the chair's ruling (1)) | hostedDefaultGrants.pglite: 31 red without the row (every one the row), green with it |
 | S7 | 49f251f10e | at the press, a hide that no copy holds any longer is taken away; never one a copy holds, under its true id or the id the page draws it by; a hide it cannot judge is kept | chainPressRetiresStale.pglite: red on the base 2 of 6, green 6 of 6; a plant that reads true ids alone reds both roads, a plant that takes nothing away reds both roads; each taken out byte for byte |
 | S7, READER 3's fault | e22689fc1e | the narrated copy counts as a copy that holds cards whenever the row holds one, whatever the narration switch reads (the chair's ruling): a hide only it holds is kept at the press | chainPressRetiresStale.pglite, one case added: red on 49f251f10e on both roads, green 8 of 8; the switch test put back reds both roads, taken out byte for byte. HELD for READER 3 |
+| S1 | b68b1181ca | a hide set on a card while a rename is saved holds on the shared page whatever the order of the writes and wherever the maker stops: the record's own write carries every hide of a card it moved (a trigger; by the card's stored id, then a power's earlier names; with no key it fails closed onto every card of the kind the write made new or changed; never by place); a hide at a card's old address closes the card where the town holds it now, up to the next press; after it, an address neither the town nor any copy holds is refused, nothing written. The narrated copies count whatever the switch reads (the chair's ruling on S7) | chainRenameCarry.pglite: red before the cure 10 of 10 (the stored-key case added after, red 2 of 12 before the key), green 12 of 12; plants that each red both roads, taken out byte for byte: the trigger off, the door's old-address carry off, the door's refusal off, the fail-closed carry off, the stored-id key off |
+| S1, the register | 5b80c68cb0 | three NOBODY rows and one TRIGGER row for S1's helpers and trigger (the chair's ruling (1)); no pin moves | hostedDefaultGrants.pglite: green 53 of 53 with the rows |
 
 ## NOT FOUND
 
@@ -47,6 +50,13 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
 
 ## FOR STRIKING
 
+- S1 (LIMIT, named by the chair's ruling): where a moved card has no key, its hide fails closed onto every card of its kind the
+  write made new or whose words it changed, so an open card of that kind may be withheld until the maker opens it; a reorder
+  with no change of words carries nothing (each card keeps its own id)
+- S1: the record's carry runs for a writer signed in or out (the roles 225's people carry runs for), as 225's does
+- S1: the door's refusal names no card (one sentence: the address names no card the town or its shared page holds)
+- S1: the stored key read is the card's own stored id (HIDING 3's S8b key, 227 at ddae9e6d06 on lane/limits-cure), then a power's
+  earlier names; built to the chair's S8b-1 form before reading S8b's code; S8b read after (its key is the same stored id)
 - S3: the list door holds 1 to 64 addresses (the order names no bound)
 - S7: a person's hide, a shown writing and an event's hide where a copy holds an event with no id of its own are never taken
   away at the press (kept where the press cannot judge them: hides more only)
@@ -61,6 +71,8 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
 ## WHAT THE RENAMING PAGE OWES ON ITS OWN LANE (by label)
 
 - S3: the kit's eye press over several addresses calls the list door once, in place of one call per address
+- S1: nothing new is owed for the carry (the record's own write carries); the page may drop its own late carry once 228 is applied
+- S1: the door's refusal of an address no copy holds reaches the page as a failed eye (its existing failure line)
 
 ## QUESTIONS, BY LABEL
 
@@ -81,7 +93,7 @@ CHAIN 3 seated 17:57 UTC on 2026-12-21.
    each keeping its words, one closed: the closed one withheld.
 3. (2) S1 (b): up to the next press by the in-place match against the pressed copy; after it NO new table: the door refuses a
    hide at an address neither the town nor any copy holds; a kind that cannot be refused so: STOP, one line to the chair.
-4. READER 3: S3 and its register row STAND; S7's fault CURED at e22689fc1e (HELD). Order left: S1 (a) and (b), then P2 (the door takes a power's field address as a card's; S1's late field hide then
+4. READER 3: S3 and its register row STAND; S7's fault CURED at e22689fc1e (HELD). S1 BUILT b68b1181ca, register 5b80c68cb0 (HELD). Order left: P2 (the door takes a power's field address as a card's; S1's late field hide then
    carries; more than the door's list and the carry: STOP). Its case is drafted: chainPowerFieldEye.pglite (not yet run).
 5. 228 restates no function 227 restates; no supabase command; nothing applied; POWERS_PAGE_OPEN stays false.
 6. Run by name the pglite cases that reach the press or the doors, one file at a time; a red under tests/security: STOP.
