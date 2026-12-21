@@ -1,27 +1,30 @@
 # STATE: HOOKS 3, after HOOKS 2 and HOOKS 1 (lane/hooks-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f6)
 
-Written 2026-12-21 13:33 UTC by HOOKS 3. HOOKS 2's and HOOKS 1's lines below are kept.
+Written 2026-12-21 13:40 UTC by HOOKS 3. HOOKS 2's and HOOKS 1's lines below are kept.
 
 HOOKS 3 (seated 2026-12-21 about 12:45 UTC on 1ab18c61, HOOKS 2's last push; the chair's rulings (a) to (f) of SEAT-HOOKS-3.txt)
 
 RED ON THE BASE BEFORE HOOKS 3 TOUCHED ANYTHING: as HOOKS 2's RED AND WHY below (finalRecordCensus NOT VACUOUS; finalGatesHeld NOT VACUOUS); the rest not run again.
 
-(a) finalRecordCensus NOT VACUOUS: the test NOT changed (red, by the chair's ruling); a planted witness added.
+(a) finalRecordCensus NOT VACUOUS: the fourth anchor re-aimed (e6b574b5) and a planted witness added (5f653f1c), by the chair's ruling of 13:31 UTC.
 - MEASURED at 1ab18c61 (the stored replay over the census's own 54-town sample): refused stored lines are 6 house descriptions and 2 hooks, C:dp-hamlet-26 'Someone is sabotaging both guilds' and V:dp-hamlet-106 'A journeyman denied mastership', BOTH OF THE HISTORY STORE. NO STORED PERSON'S HOOK IS REFUSED ON THE SAMPLE, so no anchor of the ruled kind exists.
 - QUESTION, sent to the chair in one line; PROPOSED SMALLEST ANSWER: the fourth anchor to 'V:dp-hamlet-106 hook: A journeyman denied mastership' (a stored hook the record refuses, not a person's), in a commit of its own.
 - THE CHAIR RULED (12:56 UTC): the census STAYS AS IT IS, RED; its anchor is settled at the join. WHAT A SAMPLE TOWN MUST HOLD for the fourth anchor: a stored person's hook (a loyalty store's line) that its final record refuses, among the hooks the collector prints.
+- SUPERSEDED BY THE CHAIR'S RULING OF 13:31 UTC (it governs): the fourth anchor moves to 'V:dp-hamlet-106 hook: A journeyman denied mastership', DONE e6b574b5 (finalRecordCensus green by name, 3 of 3); the planted file below stands as the person's-hook witness; red first by a scratch plant that took the refusal out (the line's needs lifted): 3 of 4 red; restored.
 - BUILT, 5f653f1c: tests/domain/facts/finalRecordCensusPlanted.test.js (NEW, 4 cases): V:dp-town-107, one person's stored hook planted as the dead-settler line (needs a succession crisis the town lacks); the replay over stored lines finds it, over printed lines none; NOT VACUOUS, without the plant the person's own hook is admitted and prints. Green by name; the gate taken out of the target on a scratch copy reds it.
 
-(b) finalGatesHeld NOT VACUOUS (a case under tests/security, the chair's): the file NOT changed (red, by the chair's ruling); a planted witness added.
+(b) finalGatesHeld NOT VACUOUS (a case under tests/security, the chair's): THE CHAIR'S NAMED RE-AIM, 36d2d2a8, HELD; green.
 - MEASURED at 1ab18c61: THE HOOK HALF STILL HOLDS on its own witness (C:dp-hamlet-26 drops one hook; also V:dp-hamlet-106). THE TONIGHT HALF IS WHAT IS RED: on all 37 towns of surveyFinalTowns.json the gate moves no line of the Tonight sheet, nor on 600 more (C plan, dp-{town,city,village,metropolis,hamlet}-0 to 119).
 - WHY: the sheet carries the three hooks of highest priority; a moved line needs a refused stored hook among them, and no stored person's hook is refused on the sample any more (as (a)).
 - NO WITNESS EXISTS IN THE FIXTURE (born() reads surveyFinalTowns.json alone), so the arm cannot move to a sample town without a new fixture town. Not done: a question for the chair, with (a).
 - THE CHAIR RULED (13:09 UTC): finalGatesHeld STAYS AS IT IS, RED; a planted witness ADDED in a new file under tests/security; no fixture town changed.
+- SUPERSEDED BY THE CHAIR'S RULING OF 13:31 UTC (it governs): THE CHAIR'S NAMED RE-AIM, DONE 36d2d2a8, A HELD COMMIT (a second reader before it joins): finalGatesHeld's t.tonight is V:dp-town-107 with one stored person's hook planted inside the test (no fixture change), among the sheet's three highest; t.hooks stays C:dp-hamlet-26; every assertion kept. Green by name, 7 of 7. Mutants on the working copy, restored: the gate out reds NOT VACUOUS; TableView's Tonight from the stored record reds F9; SessionMode's reds F11.
+- THE EARLIER ADDED FILE (4cafa588, below) is now redundant beside the re-aim; kept (no test deleted); droppable by reverting 4cafa588, the chair's to say.
 - BUILT, 4cafa588: tests/security/finalGatesHeldPlanted.test.jsx (NEW, 4 cases): the same plant on a copy of V:dp-town-107, at the town's highest standing so it stands on the Tonight sheet; NOT VACUOUS, without the plant the gate moves no line, with it the planted line; F9 and F11 planted (Table View, Session Mode). Green by name; the gate taken out on the working copy (npcHookShown returning the stored text): 3 of 4 red; the plant removed (no diff). NO EXISTING CASE UNDER tests/security CHANGED.
 
 FOR STRIKING (HOOKS 3)
 - The chair's words were "a stored person's hook whose line no store holds"; old (as worded): a line of no store; new (built): a store's own line the town's final record refuses. Why: a hook no store holds prints as written (storedHookShown.js), so no gate or replay could move it.
-- The four fronts and theatre rows of tailTiesBatch2 left as they are (see (c)).
+- The four fronts and theatre rows of tailTiesBatch2 left as they are (see (c); the chair's ruling).
 
 (c) THE 37 VACUOUS NOT ROWS: 33 GIVEN LIVE WITNESSES, a file a commit; 4 NOT WITNESSABLE.
 - METHOD: a scratch probe lifts one line's needs and excludes in memory and births towns of the row's own family; a witness is a town where the draw then lands on the line, the line's declaration refuses it there, and no titled card is mute. The probe reproduces HOOKS 2's LIVE rows (armoury r2r-town-23, provenance r2r-metropolis-44) and found all 37 old rows vacuous.
@@ -29,7 +32,7 @@ FOR STRIKING (HOOKS 3)
 - ab40de9b tests/generators/tailTiesBatch2.test.js: 22 rows. Red on each with its rule lifted (r2r-city-415 with the suppliers rule alone lifted; lifting all at once shifts its draw), green with it; the sea row's town draws the twin.
 - OLD BESIDE NEW: in each commit's message and in a comment under each NOT list.
 - A WITNESS OF ANOTHER TIER, where no town of the row's own tier was found (seeds 0 to 899): scales r2r-thorp-17 to r2r-hamlet-3; lender r2r-thorp-38 to r2r-hamlet-246; cargo r2r-city-49 found in its tier at 394 (no change of tier).
-- NOT WITNESSABLE: tailTiesBatch2 fronts (r2r-city-32, r2r-city-4) and theatre (r2s-occupied-metropolis-0, -2): their words in L are no longer in the source (both lines were reworded), so no town can hold them. QUESTION: PROPOSED SMALLEST ANSWER, left as they are (they hold that the old words never return); the other way, their L key to the reworded words, has no refusal to witness (the fronts line carries none).
+- THE CHAIR RULED (13:31 UTC): the 4 rows left as they are, each named with why. NOT WITNESSABLE: tailTiesBatch2 fronts (r2r-city-32, r2r-city-4) and theatre (r2s-occupied-metropolis-0, -2): their words in L are no longer in the source (both lines were reworded), so no town can hold them. QUESTION: PROPOSED SMALLEST ANSWER, left as they are (they hold that the old words never return); the other way, their L key to the reworded words, has no refusal to witness (the fronts line carries none).
 
 (d) The six lists wired beyond the ruling STAY (the chair's ruling; each droppable by its revert: 833c9c0d, f82a113e).
 (e) The by-title lists: not owed, left as they are.
@@ -42,7 +45,7 @@ FOR STRIKING (HOOKS 3)
 
 RESUME PLAN (HOOKS 3; this one governs; HOOKS 2's below is history)
 1. Read SEAT-HOOKS-3.txt and COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08, then this block.
-2. (a) and (b): ruled and built (planted witnesses, 5f653f1c, 4cafa588); the two red cases stay red for the join. The 4 rows of (c): the chair's to rule.
+2. (a) e6b574b5 and 5f653f1c; (b) 36d2d2a8 (HELD: a second reader); (c) the 4 rows left as ruled. 4cafa588 is redundant, droppable by revert on the chair's word. Nothing open.
 3. (f) DONE (above). Never UPDATE_GOLDEN on a lane.
 4. The list is done and said to the chair; what is left is the chair's rulings on (a), (b) and the 4 rows of (c).
 5. Push: git push origin HEAD:refs/heads/lane/hooks-2026-12-21 (about four minutes; read its end from a file). No pull request.
