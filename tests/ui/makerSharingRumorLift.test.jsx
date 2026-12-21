@@ -13,7 +13,7 @@ import { cleanup, render, fireEvent, screen, waitFor, within } from '@testing-li
 
 /** @type {any[]} */ const sent = [];
 /** The overrides the row holds, as the last write left them (the save reads them back before it stamps). */
-const held = vi.hoisted(() => ({ overrides: /** @type {any} */ (null) }));
+const held = vi.hoisted(() => ({ overrides: /** @type {any} */ (null), failSave: false }));
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (/** @type {string} */ table) => {
     /** @type {any} */ const b = { table };
@@ -22,9 +22,11 @@ vi.mock('../../src/lib/supabase.js', () => {
     b.update = (/** @type {any} */ patch) => {
       sent.push({ write: table, keys: Object.keys(patch).sort(), patch });
       if (patch.gallery_member_overrides) held.overrides = patch.gallery_member_overrides;
+      b.saving = !!patch.data;
       return b;
     };
-    b.then = (/** @type {any} */ resolve) => resolve({ data: [{ id: 'zq-row', gallery_member_overrides: held.overrides }], error: null, count: 0 });
+    b.then = (/** @type {any} */ resolve) => resolve(held.failSave && b.saving ? { data: null, error: { message: 'refused' } }
+      : { data: [{ id: 'zq-row', gallery_member_overrides: held.overrides }], error: null, count: 0 });
     return b;
   };
   return {
@@ -57,7 +59,7 @@ beforeAll(async () => {
   town = JSON.parse(JSON.stringify(pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-5', customContent: {} })));
   rows = townRumorWordsOf(town).filter((w) => rumorLiftable(town, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard }));
 }, 120_000);
-beforeEach(() => { sent.length = 0; held.overrides = null; });
+beforeEach(() => { sent.length = 0; held.overrides = null; held.failSave = false; });
 afterEach(cleanup);
 
 /** @param {any} overrides */
@@ -104,6 +106,18 @@ describe('the lift on the Sharing page', () => {
     expect(order).toEqual(['overrides', 'save']);
     const stamp = sent.find((x) => x.write === 'settlements' && x.keys.includes('data')).patch.data.publicProse;
     expect(JSON.stringify(stamp?.blocks?.['town:rumors'] ?? null).includes(rows[0].telling)).toBe(false);
+  }, 90_000);
+  test('taken back, and the save that follows refused: the lift is written back to the row, the error line shows, nothing pressed', async () => {
+    const lifted = writeShareVeil({}, [{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    held.overrides = lifted;
+    held.failSave = true;
+    render(<MakerSharing saveId="zq-row" save={row(lifted)} settlement={town} auth={ME} />);
+    fireEvent.click(await screen.findByRole('button', { name: `Hide ${rows[0].telling}` }));
+    await waitFor(() => expect(memberOverridesSent().length).toBe(2), { timeout: 60_000 });
+    expect(memberOverridesSent()[1].patch.gallery_member_overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    expect(held.overrides.$veil.deltas).toEqual([{ address: `card:rumor:${rows[0].id}`, hidden: false }]);
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(sent.some((x) => x.rpc === 'update_shared_page')).toBe(false);
   }, 90_000);
   test('a record with no liftable rumour draws no such group', async () => {
     render(<MakerSharing saveId="zq-row" save={row(writeShareVeil({}, []))} settlement={{ name: 'Zq Town', npcs: [] }} auth={ME} />);

@@ -334,7 +334,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       const patch = await updateGalleryMetadata(saveId, { memberOverrides: nextOverrides });
       try { updateSavedSettlement?.(saveId, { gallery_member_overrides: patch.gallery_member_overrides }); } catch { /* non-fatal */ }
       if (closing && settlement) {
-        await savesService.update(saveId, { settlement });
+        try {
+          await savesService.update(saveId, { settlement });
+        } catch (e) {
+          // L1b: a save refused leaves the stamp as it was, so the lift is written back and the eye tells the truth
+          const back = await updateGalleryMetadata(saveId, { memberOverrides: overrides });
+          try { updateSavedSettlement?.(saveId, { gallery_member_overrides: back.gallery_member_overrides }); } catch { /* non-fatal */ }
+          throw e;
+        }
         if (way !== 'none') await updateSharedPage(saveId);
       }
       await refresh();
