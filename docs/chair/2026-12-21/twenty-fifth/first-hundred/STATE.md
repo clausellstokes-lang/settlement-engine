@@ -102,3 +102,36 @@ Lane: `lane/first-hundred-2026-12-21`, cut from `a94c5925a6a4a72ef85c49d2dc6f03e
 3. Rename 228 -> 230 (chair's reserved number) `e6fa20a311`. Chair's named registry rows `3c6633ee66`, HELD.
 4. READER 2 FINDING 1 + the 101st setter case `47c0bba9c1`, HELD. Then the stale 228 in the switch test header made 230.
 5. SEAT CLOSED by the chair: READER 2 found the rename, the rows and the cure STAND. Nothing to build.
+
+# HUNDRED 2 (seat of the twenty-fifth chair; the window: "First 100 will only show for the first six months")
+
+Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the record branch.
+
+## CENSUS (every place that draws, links or names the First Hundred)
+- The address `/first-hundred`: `src/lib/routes.js` (ROUTES row and resolveLocation; also the old `?view=first-hundred`).
+- The page: `src/AppViews.jsx` (the lazy FirstHundredPage); its roll read `src/lib/firstHundredRoll.js`.
+- The crawler's title and description: `src/lib/seo.js` (DESCRIPTIONS row, headForView), baked per route by
+  `scripts/prerender-routes.mjs` (reads ROUTES).
+- The site map: `public/sitemap.xml`, written by `scripts/generate-sitemap.mjs` from ROUTES at every build (prebuild).
+- The link on the Founders' Hall page: `src/components/founders/FoundersHallPage.jsx`.
+- The switch on the Account page: `src/components/account/FirstHundredToggle.jsx` (mounted in AccountProfileSection).
+- NOT a surface: the footer (no link), the top and bottom bars (no nav row), `src/config/pageBackgrounds.js` (the
+  page's painting key only), `src/config/firstHundred.js` (helpers).
+- An unknown address: resolveLocation answers `notFound`; App draws NotFoundPage, address kept, noindex, no canonical.
+
+## BUILT (by sha)
+- (a) `firstHundredShown(env, now)` in `src/lib/launchGate.js`, no import; `tests/lib/firstHundredShown.test.js`
+  (new, 8 cases: red 8/8 on base, green 8/8; launchGate and launchControlsShown tests green beside it).
+
+## RED AND WHY (HUNDRED 2)
+- (none new yet)
+
+## FOR STRIKING (HUNDRED 2)
+- (none yet)
+
+## CHOICES NOT BUILT (HUNDRED 2)
+- (none yet)
+
+## RESUME PLAN (HUNDRED 2)
+1. (a) pushed. Next: (b) surface by surface: routes (notFound), seo/prerender, sitemap, Founders' Hall link.
+2. Then (c) the switch (HELD commit), then (e) first paint before/after, then (f) the launch line.
