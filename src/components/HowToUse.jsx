@@ -108,7 +108,7 @@ function GuideSection({ unit, children }) {
 function SectionNav() {
   return (
     <nav aria-labelledby="guide-index-head" className="guide-block">
-      <p id="guide-index-head" className="guide-index-head">In this guide</p>
+      <p id="guide-index-head" className="guide-index-head">In this Guide</p>
       <ul className="sg-roll guide-roll">
         {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
           <li key={u.id}>
@@ -362,7 +362,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['overview', 'Overview', 'The settlement at a glance: what it is, any crisis, and who governs.'],
     ['crisis', 'Crisis', 'Shown while a crisis is active: what happened, who is involved and why, and what follows if nothing is done.'],
     ['substrate', 'Foundations', 'What is holding and what is strained, reading by reading.'],
-    ['plot_hooks', 'Plot Hooks', 'Every plot hook, grouped by the tab it comes from.'],
+    ['plot_hooks', 'Plot hooks', 'Every plot hook, grouped by the tab it comes from.'],
     ['dm_compass', 'Guidance', 'After narration: plot hooks, warning signs, a twist, and the ties between people, powers and institutions.'],
   ]},
   { group: 'systems', label: 'Systems', tabs: [
@@ -378,7 +378,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   { group: 'world', label: 'World', tabs: [
     ['npcs', 'NPCs', 'Every named character, with personality, goals, secrets and plot hooks.'],
     ['relationships', 'Relationships', 'Ties between people, active conflicts, and linked settlements with their contacts.'],
-    ['daily_life', 'Daily Life', 'Wealth, diet, crime and safety: what it is like to live here.'],
+    ['daily_life', 'Daily life', 'Wealth, diet, crime and safety: what it is like to live here.'],
     ['traditions', 'Traditions', 'Holidays, festivals and rites, from the founding on.'],
     ['history', 'History', 'Past events that explain how things stand now.'],
     ['rumors', 'Rumours & news', 'What this settlement has heard of the wider realm.'],
@@ -386,8 +386,8 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['faith', 'Faith', null],
   ]},
   { group: 'notes', label: 'Notes', tabs: [
-    ['dm_notes', 'DM Notes', 'Your notes on the settlement.'],
-    ['ai_notes', 'AI Notes', 'What narration should know about your campaign.'],
+    ['dm_notes', 'DM notes', 'Your notes on the settlement.'],
+    ['ai_notes', 'AI notes', 'What narration should know about your campaign.'],
     ['chronicle', 'Chronicle', 'Every event that has touched the settlement, newest first.'],
     ['versions', 'Versions', 'Earlier versions of a saved settlement, and a way back to one.'],
   ]},
@@ -425,7 +425,7 @@ function Reference() {
         : NAV_DESCRIPTIONS[n.id]]),
       // THE DM SCREEN'S ROW WENT (CURES LOOK B 3, unit (63)): the screen is hidden for release (lib/routes.js
       // redirectForView), so the Guide no longer names it or links to it.
-      ['Feedback & support', 'Send the team a note or a question, from the footer.'],
+      ['Support', 'Send the team a message from the footer.'],
     ]},
     ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier',
       // TABLE-2 row 4, ruled by the chair at 10:19 UTC on 2026-12-16.
@@ -441,7 +441,7 @@ function Reference() {
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface stands here instead.
       ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbours</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
       ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>Actions</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
-      ['Import', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import notes</Q> reads what you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
+      ['Import notes', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import notes</Q> reads what you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.

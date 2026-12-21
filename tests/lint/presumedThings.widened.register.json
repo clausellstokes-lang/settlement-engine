@@ -580,26 +580,26 @@
    [
     "watch",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "mill",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "temple",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "smith",
     "family",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
-    "cf8da4420e955acd"
+    "It is also somewhere to go. A city here is full of working institutions: the mill, the forge, the church, the watch, eac",
+    "9672a742d6d25457"
    ],
    [
     "temple",
@@ -634,8 +634,8 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Your conditions and what came before go in; the same start always forges the same settlement.",
-    "ed8c30e5fa884228"
+    "Your conditions and what came before go in; the same start forges the same settlement.",
+    "1f315efab6173709"
    ],
    [
     "smith",
@@ -690,20 +690,6 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
-   ]
-  ],
-  "src/components/howto/aboutSchematics.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "The loop: your conditions forge the dossier, the dossier draws the maps, AI writes the narration from the dossier, and p",
-    "14dcc80028b14cc1"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "One step: your conditions go in, and the same start always forges the same settlement.",
-    "8c51d32881ea4977"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -28749,6 +28735,20 @@
     "after-base: r3-code-c",
     "Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained an",
     "d58d6c2b46cc28f7"
+   ]
+  ],
+  "src/components/about/CompareSection.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A map-first tool is a fine map and hex editor, and some fill a city with NPCs and shops as they draw. Few tell you why a",
+    "29b27a438ace05a6"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A campaign wiki organizes and links the lore you already have. It does not build settlements. Forge them here, export th",
+    "37cfe0e2c6ba36f8"
    ]
   ]
  },
