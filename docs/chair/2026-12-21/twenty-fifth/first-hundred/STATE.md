@@ -155,6 +155,11 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
 - `tests/build/vendorPdfLazy.test.js` with VERIFY_DIST=1: 10 of 59 red on base and the same 10 on the lane (the three
   budget cases, the engine and anchored-leaf closure cases, goods, roster and corpus cases); not mine, unchanged.
 
+## STOPPED (HUNDRED 2)
+- (c2), the chair's added unit (a refused turn-off keeps the switch drawn, its state unchanged, with the switch's
+  existing failure line): STOPPED, the switch has no failure line (a refused setter hides it today). Proposed to the
+  chair, the house's own form (copy `persistFail`, `namingFail`): "That change could not be saved. Try again."
+
 ## FOR STRIKING (HUNDRED 2)
 - The Founders' Hall's rule above the line goes with the line: old drawn / new not drawn outside the window.
 - The site map and the prerendered page are made at a build: old none / new a build made inside the window keeps
@@ -167,4 +172,6 @@ Base: `aac93bb3dc` (checked 18:20 UTC 2026-12-21). Order: SEAT-HUNDRED-2 on the 
 ## RESUME PLAN (HUNDRED 2)
 1. (a) `f1160c2866` pushed. (b) `5bd3309fff` pushed.
 2. (c) `56aeeed361` pushed, HELD, told to the chair. (e) and (f) written in this file (the commit after (c)).
-3. The whole list is built. Nothing left but the chair's second reader on (c).
+3. (e)(f) `bb440fc576`. (c2) STOPPED awaiting the chair's word on the failure line (STOPPED above).
+4. On the word: red first (a refused turn-off, inside and outside the window, in tests/ui/firstHundredToggleWindow.test.jsx),
+   cure in FirstHundredToggle.jsx (keep drawn, state unchanged, the line shown), a plant, a commit of its own, HELD.
