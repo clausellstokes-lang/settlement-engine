@@ -27,14 +27,22 @@
 --   pushes feed it. The Reveal DM share is not built from the list; it loses the carried figure alone, and no push line. 226's
 --   cut is restated word for word with this at its end. It only removes.
 --
+--   (C1) A CLOSED EVENT CARD'S OWN NEWS LINE LEAVES THE CHRONICLE on every read that cuts it (the listed read, a shared map's
+--   member; the players' read serves none): a line whose id equals the news id the writer stamps for the card's history line,
+--   rebuilt by that writer's own format (a capture; a stressor's graduation), as written and as a hidden power's capture id is
+--   served. 225's _closed_chronicle_cut is restated word for word after it. The twin: src/domain/display/closedEventNews.js.
+--   It only removes.
+--
 -- -- WHAT THIS DOES NOT DO
 --   S4 and S8: a shared map's member, the import read and the retiring frozen page are read as 226 reads them.
+--   C1: a settlement's lifecycle line is not matched (its news id is not made from its history line).
 --   F1: the import read is not cut (it reads 226's _shared_veil_whole, without the page's door). The import read serves the
 --   copy the maker let be taken; F1 governs what a reader is served.
 --   No table, column or stored row is touched, and no reader's grant.
 --
 -- @rollback: re-run 226's _shared_veil_now, _party_link_served and _page_door_cut(jsonb, text[], boolean, text[]), and 225's
--- _shared_row; then drop function public._without_push_lines(jsonb, text[]), public._reader_power_keys().
+-- _shared_row, and 225's _closed_chronicle_cut; then drop function public._without_push_lines(jsonb, text[]),
+-- public._reader_power_keys().
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
@@ -373,3 +381,62 @@ begin
 end;
 $$;
 revoke all on function public._page_door_cut(jsonb, text[], boolean, text[]) from public, anon, authenticated;
+
+-- -- 5. C1: A CLOSED EVENT CARD'S OWN NEWS LINE LEAVES THE CHRONICLE ---------------------------------------------------------
+-- 225's _closed_chronicle_cut, word for word, and before it: each line whose id EQUALS the news id a writer stamps for a
+-- closed event card's history line, rebuilt by that writer's own format from the history line (a capture:
+-- campaign.faction_capture.<faction id>.<tick> to wizard_news.<tick>.faction_capture.<faction id>; a stressor's graduation:
+-- campaign.<stressor id>.<n> with its tick to wizard_news.<tick>.history.<stressor id>), as written and as a hidden power's
+-- capture id is served (217's _gallery_unseen_capture_id). Never a prefix, a part or a word. Every read that cuts the
+-- chronicle (the listed read, a shared map's member) takes it. It only removes.
+create or replace function public._closed_chronicle_cut(chron jsonb, rec jsonb, closed text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  names text[];
+  news text[];
+begin
+  if jsonb_typeof(chron) is distinct from 'array' or cardinality(closed) = 0 then
+    return chron;
+  end if;
+  -- (C1) the news ids of the closed event cards' history lines, by each writer's own format
+  select coalesce(array_agg(distinct x.id) filter (where x.id is not null), '{}'::text[]) into news
+    from jsonb_array_elements(case jsonb_typeof(rec) when 'array' then rec when 'object' then jsonb_build_array(rec) else '[]'::jsonb end) as r(j)
+   cross join lateral (select coalesce(array_agg(public._gallery_stable_part(u.n)), '{}'::text[]) as parts
+                         from unnest(public._gallery_hidden_power_names(r.j)) as u(n)) as hp
+   cross join lateral jsonb_array_elements(case when jsonb_typeof(r.j #> '{history,historicalEvents}') = 'array'
+                                                then r.j #> '{history,historicalEvents}' else '[]'::jsonb end) as h(e)
+   cross join lateral (select regexp_match(h.e ->> 'campaignEventId', '^campaign\.faction_capture\.(.+)\.([0-9]+)$') as cap,
+                              regexp_match(h.e ->> 'campaignEventId', '^campaign\.(.+)\.[^.]+$') as grad,
+                              case when jsonb_typeof(h.e -> 'tick') = 'number' and (h.e ->> 'tick') ~ '^[0-9]+$' then h.e ->> 'tick' end as tick) as m
+   cross join lateral (select case when m.cap is not null then 'wizard_news.' || m.cap[2] || '.faction_capture.' || m.cap[1]
+                                   when m.grad is not null and m.tick is not null and m.grad[1] !~ '^(faction_capture|lifecycle_)'
+                                        then 'wizard_news.' || m.tick || '.history.' || m.grad[1] end as raw) as b
+   cross join lateral (values (b.raw), (case when b.raw is not null then public._gallery_unseen_capture_id(b.raw, hp.parts) end)) as x(id)
+   where jsonb_typeof(r.j) = 'object' and jsonb_typeof(h.e) = 'object' and jsonb_typeof(h.e -> 'campaignEventId') = 'string'
+     and ('event:' || public._gallery_veil_card_id('event', h.e)) = any(closed);
+  if cardinality(news) > 0 then
+    chron := (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
+                from jsonb_array_elements(chron) with ordinality as e(v, n)
+               where not (jsonb_typeof(e.v) = 'object' and jsonb_typeof(e.v -> 'id') = 'string' and (e.v ->> 'id') = any(news)));
+  end if;
+  select coalesce(array_agg(distinct public._page_fold(f.t)), '{}'::text[]) into names
+    from jsonb_array_elements(case jsonb_typeof(rec) when 'array' then rec when 'object' then jsonb_build_array(rec) else '[]'::jsonb end) as r(j)
+   cross join lateral public._closed_house_forms(r.j, closed) as f
+   where jsonb_typeof(r.j) = 'object' and f.t is not null and btrim(f.t) <> ''
+     and (f.form <> 'slug' or char_length(f.t) >= 3);
+  if cardinality(names) = 0 then
+    return chron;
+  end if;
+  return (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
+            from jsonb_array_elements(chron) with ordinality as e(v, n)
+           where not (jsonb_typeof(e.v) = 'object' and jsonb_typeof(e.v -> 'narrativeSummary') = 'string'
+                      and exists (select 1 from unnest(names) as m(t)
+                                   where public._page_fold(e.v ->> 'narrativeSummary')
+                                         ~ ('(^|[^A-Za-z0-9])(' || regexp_replace(m.t, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || ')($|[^A-Za-z0-9])'))));
+end;
+$$;
+revoke all on function public._closed_chronicle_cut(jsonb, jsonb, text[]) from public, anon, authenticated;
