@@ -5,12 +5,13 @@
  * A writing of the eye (a hide, or a shown exception) is kept on the saved row by an address, and a card's address takes its id from a
  * name for several kinds: a power's own card, a quarrel's by its parties, and others. A rename gives such a card a new id. THE RULE: THE
  * SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS.
- *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads matched by
- *     position (a rename renames in place); a card counts as moved where its true id OR the id it is drawn under for visitors changes,
+ *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads (a list held
+ *     under another record too) matched by position (a rename renames in place); a card counts as moved where its true id OR the id it is drawn under for visitors changes,
  *     so a card's hide follows the card through every rename, under every name the card is shown by; over EVERY rename step of the working copy, each with its own town before and after.
  *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door; a hide carried by one rename
  *     step stays carried through every later step.
- *   - REFUSED: any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
+ *   - REFUSED: a step that leaves a list of cards with another length, or a card with no id on either side (it cannot be read whole);
+ *     any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
  *     moved key's new id. A hide at the new id is no reason to refuse: landing on a hide shows nothing more.
  */
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../../domain/display/galleryVeil.js';
@@ -30,32 +31,59 @@ function listAt(root, path) {
 }
 
 /**
- * The cards a step re-keyed, read from the raw records before and after it: every card kind, each list the veil reads, by position.
- * @param {unknown} before @param {unknown} after @returns {Move[]}
+ * The card lists a path names, each a list of records: a plain path names one; a '*' walks a record's lists or a list's records, as
+ * the veil reads them. @param {unknown} root @param {readonly string[]} path @returns {any[][]}
  */
-export function movedKeys(before, after) {
+function listsAt(root, path) {
+  const star = path.indexOf('*');
+  if (star < 0) return [listAt(root, path)];
+  if (star === path.length - 1) {
+    let cur = root;
+    for (const seg of path.slice(0, star)) cur = cur && typeof cur === 'object' && !Array.isArray(cur) ? /** @type {any} */ (cur)[seg] : undefined;
+    return cur && typeof cur === 'object' && !Array.isArray(cur) ? Object.values(cur).map((v) => listAt({ v }, ['v'])) : [];
+  }
+  return listAt(root, path.slice(0, star)).map((owner) => listAt(owner, path.slice(star + 1)));
+}
+
+/**
+ * The cards a step re-keyed, read from the raw records before and after it: every card kind, every list the veil reads (a list held
+ * under another record too), by position. `whole` is false where the step cannot be read whole: a list of cards with another length
+ * after it, or a card with no id on either side (TOWN SECOND 8, the chair's ruling of 05:56 UTC on 2026-12-21).
+ * @param {unknown} before @param {unknown} after @returns {{ moves: Move[], whole: boolean }}
+ */
+export function stepMoves(before, after) {
   /** @type {Map<string, Move>} */
   const out = new Map();
+  let whole = true;
   // the ids each card is drawn under for visitors, where they are not its true ids (THE ONE RULE's own pairs; unit 7 (b))
   const drawnBefore = servedCardIdsOf(before);
   const drawnAfter = servedCardIdsOf(after);
   for (const [kind, spec] of Object.entries(CARD_KINDS)) {
     for (const path of spec.lists) {
-      if (path.includes('*')) continue;
-      const was = listAt(before, path);
-      const now = listAt(after, path);
-      if (was.length !== now.length) continue;
-      for (let i = 0; i < was.length; i += 1) {
-        const oldId = spec.idOf(was[i]);
-        const newId = spec.idOf(now[i]);
-        if (!oldId || !newId) continue;
-        const oldDrawn = drawnBefore.get(`${kind}:${oldId}`) ?? oldId;
-        const newDrawn = drawnAfter.get(`${kind}:${newId}`) ?? newId;
-        if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
+      const wasLists = listsAt(before, path);
+      const nowLists = listsAt(after, path);
+      if (wasLists.length !== nowLists.length) { whole = false; continue; }
+      for (let l = 0; l < wasLists.length; l += 1) {
+        const was = wasLists[l];
+        const now = nowLists[l];
+        if (was.length !== now.length) { whole = false; continue; }
+        for (let i = 0; i < was.length; i += 1) {
+          const oldId = spec.idOf(was[i]);
+          const newId = spec.idOf(now[i]);
+          if (!oldId || !newId) { whole = false; continue; }
+          const oldDrawn = drawnBefore.get(`${kind}:${oldId}`) ?? oldId;
+          const newDrawn = drawnAfter.get(`${kind}:${newId}`) ?? newId;
+          if (oldId !== newId || oldDrawn !== newDrawn) out.set(`${kind}\u0000${oldId}\u0000${oldDrawn}`, { kind, oldId, newId, oldDrawn, newDrawn });
+        }
       }
     }
   }
-  return [...out.values()];
+  return { moves: [...out.values()], whole };
+}
+
+/** The cards a step re-keyed (`stepMoves`, its moves alone). @param {unknown} before @param {unknown} after @returns {Move[]} */
+export function movedKeys(before, after) {
+  return stepMoves(before, after).moves;
 }
 
 /**
@@ -103,7 +131,10 @@ export function renameSaveCheck(overrides, baseTown, steps) {
       // writings that stood before it)
       /** @type {Writing[]} */
       const carried = [];
-      for (const m of movedKeys(before, after)) {
+      // A STEP THE CHECK CANNOT READ WHOLE REFUSES, as a writing it cannot move whole does
+      const { moves, whole } = stepMoves(before, after);
+      if (!whole) return { refuse: power };
+      for (const m of moves) {
         const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
         const olds = new Set([m.oldId, m.oldDrawn]);
         const news = new Set([m.newId, m.newDrawn]);
