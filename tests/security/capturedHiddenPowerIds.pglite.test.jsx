@@ -132,9 +132,12 @@ describe('(a) a captured hidden power on every road, by the real writers', () =>
       const { rec, news, saveId } = captured(TOWN('Saltford', [h]), [h]);
       const minted = [`${saveId}:${stablePart(h)}`, stablePart(h), slugifyEntity(h)];
       const { roads } = await serve(rec, { eventLog: news, overrides: hideCards(rec, ['The Capture']) });
+      // RE-AIMED (the chair's named change (2)(b) of 2026-12-21): on the players' link the anchor is an event card the maker leaves
+      // open and the link still serves (227 sends no card the maker closes, so the capture's card no longer travels there)
+      const openCard = rec.history.historicalEvents.find((e) => e.name === 'The Great Fire').description.toLowerCase(); // its depth
       for (const [road, v] of Object.entries(roads)) {
         const text = JSON.stringify(v).toLowerCase();
-        for (const form of minted) expectAbsentWithAnchor(text, form, UNSEEN, `${h} on ${road}: ${form}`);
+        for (const form of minted) expectAbsentWithAnchor(text, form, road === 'link' ? openCard : UNSEEN, `${h} on ${road}: ${form}`);
       }
       // every reference still joins: the history line's id and the news line's id name the same new faction id
       const hist = roads.gallery.data.history.historicalEvents.find((e) => e.campaignEventId);
