@@ -5,10 +5,16 @@ Seat: RUMOURS EDIT 1, twenty-fifth chair (seats/SEAT-RUMOURS-EDIT-1.txt). Order:
 and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 
 ## BUILT
-- (0) the census, below. Nothing else.
+- (0) the census, below: 43f684bbbe.
+- (1) THE STORED CHOICES (pure, through the one door): kind `edit-rumours` (src/domain/townEdit/rumourEdit.js, one line in
+  kindTable.js); the overlay's reader and the truth reader (src/domain/rumors/rumourEdits.js); laid over the made set at
+  view time in rumorWords.js :: townRumorWordsOf (fill extracted to fillOf, no line of the made words changed); the made
+  set (townRumors.js) untouched. tests/domain/rumors/rumourEdits.test.js NEW: red 8 of 9 on the base (unknown_kind), green
+  9. The sha is in the next push's STATE.
 
-## RED ON THE BASE, BEFORE ANY CHANGE
-- not yet run (the base is not yet cut).
+## RED ON THE BASE, BEFORE ANY CHANGE (4634dfc17b; the 82 files naming rumorWords, townRumors.js, kindTable or door.js)
+- tests/copy/sectionLabelsBritish.test.jsx: 1 red (the PDF arm: "Defence & Security" count 0). Every other file green.
+- After (1): the same 82 plus the new file: only that red.
 
 ## (0) THE CENSUS (read at lift tip 08726f646f, 2026-12-21 21:16 UTC)
 - THE SET AT VIEW TIME: townRumors.js :: townRumorsOf, memoised per record object; nothing stored. Draws on the stored seed by
@@ -73,7 +79,14 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - none yet.
 
 ## FOR STRIKING (old beside new)
-- none yet.
+- The pools an added rumour is picked from: none (new) / the eight whose every slot names a person: true.secret,
+  tell.cold-tie, tell.debt, true.bond, false.short-weight, false.night-goods, false.favour-bought, false.sweetheart.
+- Bounds: none / the maker's words for a telling 200, the maker's truth 200, at most 40 added rumours.
+- A pool rumour whose people the maker chose: its truth read from the record with the town's own truth lines (no new
+  words): a bond not held but another held reads "<a> and <their pair> are a pair." with the kind False; no bond at all
+  reads "Nothing stands against <a>." with the kind False.
+- A rumour in the maker's own words: its fold's kind empty, its truth the maker's (Q3 asks how the tab draws it).
+- An added rumour naming a person who has left the town is not told (the made-set rumour goes back to the town's own).
 
 ## RE-AIMED TESTS
 - none.
@@ -83,6 +96,10 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
 - Q2 (to send with (1)): may an added or edited rumour be lifted, and by which judge? Proposed: the maker's own words are
   liftable by the maker's eye; a pool rumour with chosen people is judged by rumorLiftable on its made form plus the
   page's names check on the people chosen.
+
+- Q3 (to send): the tab's fold draws "<kind>." and "<card tab>: <card name>"; a rumour in the maker's own words has no kind
+  and no card. Proposed smallest: in the quill's one commit to RumorsTab.jsx, the fold leaves out the kind and the card line
+  where they are empty.
 
 ## RESUME PLAN
 1. Base fixed: 4634dfc17b (do not follow later lift tips). Read the chair's messages in STATE.

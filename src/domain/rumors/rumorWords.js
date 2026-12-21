@@ -160,7 +160,9 @@ export function townRumorWordsOf(settlement) {
   if (held) return held;
   /** @type {Set<string>} WITHIN ONE TOWN NO SENTENCE PRINTS TWICE (N-112 point 1) */
   const said = new Set();
-  const out = Object.freeze(townRumorsOf(settlement).map((r) => tell(settlement, r, said)).filter((w) => w !== null));
+  const made = townRumorsOf(settlement).map((r) => tell(settlement, r, said)).filter((w) => w !== null);
+  // RUMOURS EDIT 1: the maker's stored choices laid over the made set (`rumourEdits.js`); with none, the made set as it is
+  const out = Object.freeze(layRumourEdits(settlement, /** @type {RumorWords[]} */ (made)));
   MEMO.set(settlement, /** @type {ReadonlyArray<RumorWords>} */ (out));
   return /** @type {ReadonlyArray<RumorWords>} */ (out);
 }
@@ -171,10 +173,7 @@ export function townRumorWordsOf(settlement) {
  */
 function tell(s, r, said) {
   const facts = rumorFactsOf(s);
-  const pick = (/** @type {string} */ pool, /** @type {string} */ what) => {
-    const lines = RUMOR_LINES[pool] || [];
-    return lines.length ? lines[Math.floor(rumorDrawOf(facts, `rumors.${what}::${r.id}`) * lines.length)].text : '';
-  };
+  const pick = pickerOf(s, r.id);
   /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
   const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values, /** @type {number} */ from = -1) => {
     const lines = RUMOR_LINES[pool] || [];
@@ -186,27 +185,11 @@ function tell(s, r, said) {
     return '';
   };
   const person = (/** @type {unknown} */ id) => spokenNameOf(facts.people.get(str(id)));
-  const power = (/** @type {unknown} */ name) => powerNameWithArticle(str(name), false);
   const houseOf = (/** @type {unknown} */ id) => liveInstitutions(s).find((/** @type {unknown} */ i) => str(rec(i)?.catalogId) === str(id) || str(rec(i)?.name) === str(id));
   const matter = str(r.matter);
   const crime = matter.startsWith('crime.') ? matter.slice('crime.'.length) : '';
   const good = str(r.want) ? `${str(r.want).charAt(0).toLowerCase()}${str(r.want).slice(1)}` : '';
-  /** @type {Record<string, string>} the right fill, as the record holds it */
-  const fill = {
-    person: person(r.person), other: person(r.other), wrong: person(r.wrong), target: person(r.target),
-    power: power(r.power), otherPower: power(r.otherPower), rightPower: power(r.rightPower),
-    trouble: label(`noun.trouble.${str(r.trouble)}`), crime: crime ? label(`noun.crime.${crime}`) : '', good,
-    house: r.house ? houseNamed(str(houseOf(r.house)?.name) || str(r.house), s) : '',
-    wrongHouse: r.wrongHouse ? houseNamed(str(r.wrongHouse), s) : '',
-    // the place by its kind: where the rumor is heard, else the town by its name
-    where: r.place && str(r.place.name) ? houseNamed(str(r.place.name), s) : str(s.name),
-  };
-  // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words; a dead wrong one of an
-  // opened subject names whom it is aimed at in the subject's own slot
-  const told = { ...fill, ...(r.kind === 'false' && OPEN_MATTERS.includes(matter) && !POWER_MATTERS.includes(matter) ? { person: fill.target } : {}),
-    ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
-    ...(r.kind === 'half' && matter === 'cold-tie' ? { other: fill.wrong } : {}),
-    ...(r.kind === 'half' && crime ? { house: fill.wrongHouse } : {}) };
+  const { fill, told } = fillOf(s, r);
   const frame = rumorFrameOf(s, r);
   const telling = frame ? fresh(frame.pool, 'line', told, frame.at) : '';
   if (!telling) return null;
@@ -224,3 +207,116 @@ function tell(s, r, said) {
     : card.kind === 'house' ? institutionDisplayNameShownIn(houseOf(card.id) || str(card.id), s) : capital(good);
   return { id: str(r.id), telling, heard, kind: label(`kind.${r.kind}`), so, card: { tab: label(`card.${card.kind}`), name: str(cardName) } };
 }
+
+/**
+ * A line of a label pool by the rumour's own keyed draw (`rumors.<what>::<id>`). @param {Record<string, unknown>} s @param {string} id
+ * @returns {(pool: string, what: string) => string}
+ */
+function pickerOf(s, id) {
+  const facts = rumorFactsOf(s);
+  return (pool, what) => {
+    const lines = RUMOR_LINES[pool] || [];
+    return lines.length ? lines[Math.floor(rumorDrawOf(facts, `rumors.${what}::${id}`) * lines.length)].text : '';
+  };
+}
+
+/**
+ * THE FILL OF A RUMOUR'S SLOTS: `fill` the right fill, as the record holds it; `told` the fill its telling speaks (a half right
+ * rumour of a person speaks of the wrong one in the true pool's words; a dead wrong one of an opened subject names whom it is
+ * aimed at in the subject's own slot).
+ * @param {Record<string, unknown>} s @param {Record<string, any>} r @returns {{ fill: Record<string, string>, told: Record<string, string> }}
+ */
+function fillOf(s, r) {
+  const facts = rumorFactsOf(s);
+  const person = (/** @type {unknown} */ id) => spokenNameOf(facts.people.get(str(id)));
+  const power = (/** @type {unknown} */ name) => powerNameWithArticle(str(name), false);
+  const houseOf = (/** @type {unknown} */ id) => liveInstitutions(s).find((/** @type {unknown} */ i) => str(rec(i)?.catalogId) === str(id) || str(rec(i)?.name) === str(id));
+  const matter = str(r.matter);
+  const crime = matter.startsWith('crime.') ? matter.slice('crime.'.length) : '';
+  const good = str(r.want) ? `${str(r.want).charAt(0).toLowerCase()}${str(r.want).slice(1)}` : '';
+  /** @type {Record<string, string>} */
+  const fill = {
+    person: person(r.person), other: person(r.other), wrong: person(r.wrong), target: person(r.target),
+    power: power(r.power), otherPower: power(r.otherPower), rightPower: power(r.rightPower),
+    trouble: label(`noun.trouble.${str(r.trouble)}`), crime: crime ? label(`noun.crime.${crime}`) : '', good,
+    house: r.house ? houseNamed(str(houseOf(r.house)?.name) || str(r.house), s) : '',
+    wrongHouse: r.wrongHouse ? houseNamed(str(r.wrongHouse), s) : '',
+    // the place by its kind: where the rumor is heard, else the town by its name
+    where: r.place && str(r.place.name) ? houseNamed(str(r.place.name), s) : str(s.name),
+  };
+  const told = { ...fill, ...(r.kind === 'false' && OPEN_MATTERS.includes(matter) && !POWER_MATTERS.includes(matter) ? { person: fill.target } : {}),
+    ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
+    ...(r.kind === 'half' && matter === 'cold-tie' ? { other: fill.wrong } : {}),
+    ...(r.kind === 'half' && crime ? { house: fill.wrongHouse } : {}) };
+  return { fill, told };
+}
+
+/**
+ * WHERE A RUMOUR IS HEARD, at a house the maker chose by its name ('' for nowhere): the town's own lines, drawn on the rumour's id.
+ * @param {Record<string, unknown>} s @param {string} id @param {string} name @returns {string}
+ */
+function heardAt(s, id, name) {
+  const pick = pickerOf(s, id);
+  const house = name ? liveInstitutions(s).find((/** @type {unknown} */ i) => str(rec(i)?.name) === name) : null;
+  if (!house) return put(pick('heard.none', 'heard'), { teller: pick('teller.none', 'teller') });
+  const family = houseFamilyOf(house) || '';
+  const tellers = RUMOR_LINES[`teller.${family}`] ? `teller.${family}` : 'teller.none';
+  return put(pick('heard', 'heard'), { place: houseNamed(name, s), teller: pick(tellers, 'teller') });
+}
+
+/**
+ * The words of a rumour whose people the maker chose: the truth read from the record for them (`rumourEdits.js ::
+ * rumourTruthOf`), so a choice that makes it untrue says so. @param {Record<string, unknown>} s @param {string} matter
+ * @param {Record<string, string>} ids @returns {{ kind: string, so: string, card: { tab: string, name: string } } | null}
+ */
+function truthWordsOf(s, matter, ids) {
+  const t = rumourTruthOf(/** @type {Record<string, any>} */ (s), matter, ids);
+  if (!t) return null;
+  const facts = rumorFactsOf(s);
+  const names = Object.fromEntries(Object.entries(t.names).map(([k, id]) => [k, spokenNameOf(facts.people.get(id))]));
+  const first = t.names.person || t.names.target;
+  return { kind: label(`kind.${t.kind}`), so: put(label(t.so), names), card: { tab: label('card.person'), name: str(spokenNameOf(facts.people.get(first))) } };
+}
+
+/**
+ * RUMOURS EDIT 1: THE MAKER'S STORED CHOICES LAID OVER THE MADE SET (`rumourEdits.js`), at view time; the made set unchanged. A
+ * rumour whose chosen person has left the town goes back to the one the town made; an added one naming such a person is not told.
+ * @param {Record<string, unknown>} s @param {RumorWords[]} made @returns {RumorWords[]}
+ */
+function layRumourEdits(s, made) {
+  const { edits, added } = rumourEditsOf(s);
+  if (!Object.keys(edits).length && !added.length) return made;
+  const facts = rumorFactsOf(s);
+  const byId = new Map(townRumorsOf(s).map((r) => [r.id, r]));
+  const here = (/** @type {Record<string, string> | undefined} */ people) => Object.values(people || {}).every((id) => facts.people.has(id));
+  const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, id]) => [k, spokenNameOf(facts.people.get(id))]));
+  const out = made.map((w) => {
+    const e = edits[w.id];
+    const r = byId.get(w.id);
+    if (!e || !r || !here(e.people)) return w;
+    const frame = rumorFrameOf(s, r);
+    const lines = frame ? RUMOR_LINES[frame.pool] || [] : [];
+    const { told } = fillOf(s, r);
+    const was = lines.findIndex((l) => put(l.text, told) === w.telling);
+    const at = e.line !== undefined && e.line < lines.length ? e.line : was >= 0 ? was : frame ? frame.at : 0;
+    const retold = (e.line !== undefined || e.people) && lines[at] ? put(lines[at].text, { ...told, ...names(e.people) }) : '';
+    const telling = e.words || retold || w.telling;
+    const heard = e.place !== undefined ? heardAt(s, w.id, e.place) || w.heard : w.heard;
+    if (e.words) return { ...w, telling, heard, kind: '', so: e.truth || '' };
+    const truth = e.people && frame ? truthWordsOf(s, matterOfPool(frame.pool), { ...toldIdsOf(r), ...e.people }) : null;
+    return { ...w, telling, heard, ...(truth || {}) };
+  });
+  for (const a of added) {
+    if (!here(a.people)) continue;
+    const heard = heardAt(s, a.id, a.place || '');
+    if (!a.pool) { out.push({ id: a.id, telling: str(a.words), heard, kind: '', so: a.truth || '', card: { tab: '', name: '' } }); continue; }
+    const line = (RUMOR_LINES[a.pool] || [])[a.line ?? -1];
+    const telling = a.words || (line ? put(line.text, names(a.people)) : '');
+    if (!telling) continue;
+    const truth = a.words ? { kind: '', so: a.truth || '', card: { tab: '', name: '' } } : truthWordsOf(s, matterOfPool(a.pool), a.people || {});
+    if (truth) out.push({ id: a.id, telling, heard, ...truth });
+  }
+  return out;
+}
+import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
+import { houseFamilyOf } from '../voices/houseFamily.js';
