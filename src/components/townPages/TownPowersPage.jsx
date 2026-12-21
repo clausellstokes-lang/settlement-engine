@@ -33,8 +33,9 @@ import './townPages.css';
  * every rename step against that row's writings
  * (renameHides.js: a writing it cannot move whole refuses in place); THEN THE HIDES, each card hide closed again under its new address
  * through the eye's one door and awaited, carried as judged by the answer, a failure refusing the Save with the working copy kept;
- * THEN the record. Cancel throws it all away; with a change
- * waiting, leaving asks once.
+ * THEN the record; THEN THE SAVED ROW READ AGAIN, and a hide written at a card's old address since the first read carried too, before
+ * the page closes (where that cannot be done the page stays, says it could not save, and the next press does it alone). Cancel throws
+ * the working copy away; with a change waiting, leaving asks once.
  */
 
 const get = () => useStore.getState();
@@ -59,6 +60,9 @@ export default function TownPowersPage({ saveId, onClose }) {
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
   const [typed, setTyped] = useState(/** @type {Record<string, string>} */ ({}));
   const closedRef = useRef(false);
+  // THE CARRY STILL OWED AFTER A RECORD THAT LANDED (the town the check began from, and its steps): while it is set, Save does it alone
+  const owedRef = useRef(/** @type {null | { baseTown: unknown, steps: any[] }} */ (null));
+  const [owed, setOwed] = useState(false);
 
   const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
   const steps = useMemo(() => (held && Array.isArray(held.steps) ? held.steps : []), [held]);
@@ -90,12 +94,44 @@ export default function TownPowersPage({ saveId, onClose }) {
     return clear;
   }, [moved, working]);
 
+  // THE SAVED ROW READ AGAIN ONCE THE RECORD HAS LANDED: a hide written at a card's old address since the press's first read is carried
+  // to the card's address in the town just written, through the eye's one door; true where nothing is left to carry
+  const carryLate = async () => {
+    const due = owedRef.current;
+    if (!due) return true;
+    try {
+      const again = await saves.read(saveId);
+      if (!again || typeof again !== 'object') return false;
+      const late = again.gallery_member_overrides ?? null;
+      const check = renameSaveCheck(late, due.baseTown, due.steps);
+      if (check.refuse !== null) return false;
+      get().updateSavedSettlement?.(saveId, { gallery_member_overrides: late });
+      await closeCardEyes(saveId, check.close, late,
+        { onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
+    } catch {
+      return false;
+    }
+    owedRef.current = null;
+    return true;
+  };
+  const finish = () => { clearGuard.current(); closedRef.current = true; onClose(); };
+
   const onSave = async () => {
-    if (working || (!moved && !count)) return;
+    if (working || (!moved && !count && !owedRef.current)) return;
     setWorking(true);
     setSaving(true);
     setSaveFault(null);
     setRefused(null);
+    // THE RECORD HAS LANDED AND A CARRY IS STILL OWED: this press does that alone
+    if (owedRef.current) {
+      const done = await carryLate();
+      setWorking(false);
+      setSaving(false);
+      if (!done) { setSaveFault('save_failed'); return; }
+      setOwed(false);
+      finish();
+      return;
+    }
     const stop = (/** @type {{ code: string, detail?: unknown }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
     if (moved) {
       // THE GUARD BEFORE THE DOOR (the chair's ruling of 19:41 UTC, point 3): each new name asked of the town and of the row's narrative
@@ -142,24 +178,27 @@ export default function TownPowersPage({ saveId, onClose }) {
       stop({ code: 'hides_not_carried' });
       return;
     }
+    const due = { baseTown: edit?.base?.settlement ?? base, steps: Array.isArray(edit?.steps) ? edit.steps : [] };
     const result = await saveTownEdit(get, set);
+    if (!result.ok) { setWorking(false); setSaving(false); setSaveFault(result.code); return; }
+    // THE RECORD HAS LANDED: the row read again, and a hide that appeared since the first read carried, before success is told
+    owedRef.current = due;
+    const done = await carryLate();
     setWorking(false);
     setSaving(false);
-    if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current();
-    closedRef.current = true;
-    onClose();
+    if (!done) { setOwed(true); setSaveFault('save_failed'); return; }
+    finish();
   };
   const onCancel = () => { if (moved || count) setAsking(() => close); else close(); };
 
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone
-  const saveOff = working || (!moved && !count) || !!blocked;
+  const saveOff = working || (!moved && !count && !owed) || !!blocked;
   const acts = useMemo(() => [
     ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held, blocked, moved, typed]);
+  ], [saving, saveOff, working, count, held, blocked, moved, typed, owed]);
   useHandRailActions(acts);
 
   const heading = W.powersHeading;
