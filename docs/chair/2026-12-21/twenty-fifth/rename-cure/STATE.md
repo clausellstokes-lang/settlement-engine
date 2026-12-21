@@ -31,10 +31,10 @@ ad46957d89 (14:50 UTC on 2026-12-21).
   - printedFiguresOnPlayersPage, the guard of a hidden power's one writer: green on the base, red from ad46957d (the lane's).
     STOP sent; RULED by the chair (a named change): d0b823700, one line added to the case's list, alone, HELD for the fresh
     reader; red before, green after, a plant reds it, taken out byte for byte
-- tests/security, the 150 chain files (one worker): RUNNING; so far 1 red:
+- tests/security, the 150 chain files (one worker): 149 green (2127 cases), 1 red:
   - pgliteHookTimeoutRatchet (every boot hook guarded): green on the base, red at ad46957d (the lane's): a file the lane ADDED
     under tests/security for S10 had one boot hook the ratchet reads as unguarded. STOP sent; RULED by the chair (a named
-    change): the commit after d0b823700, alone, HELD for the fresh reader; the ratchet red before, green after; the file's 4
+    change): 637eed50d, alone, HELD for the fresh reader; the ratchet red before, green after; the file's 4
     cases green
 
 ## BY LABEL: RENAME 1 (a second reader's verdict beside each)
@@ -110,7 +110,7 @@ ad46957d89 (14:50 UTC on 2026-12-21).
   every waiting write of the device, not this town's alone; old, the press refused at once; new, retried first, then judged
 - the chair's named change d0b823700 (tests/security/printedFiguresOnPlayersPage.test.js): NOT_A_POWER gains the renaming page's one
   veil-delta line; old, the line counted as a power's writer; new, listed as not a power. HELD
-- the chair's named change after d0b823700 (tests/security/servedBacksArticle.pglite.test.js): the boot hook's second argument;
+- the chair's named change 637eed50d (tests/security/servedBacksArticle.pglite.test.js): the boot hook's second argument;
   old, PGLITE_BOOT_TIMEOUT_MS * 2; new, PGLITE_BOOT_TIMEOUT_MS (the ruling said to add the constant: it already stood, so only the
   argument moved). HELD
 - M2: the fresh row is held to the working copy's base with the server's stamp aside on both sides (old, compared whole); without it a
@@ -139,8 +139,8 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed. "Thieves' Guild" keeps its name.
 2. Pushed and green by name: N1 to N5, S2, S1's page-side parts, S4's second part, M1, M2, M3, M4 (shas in the tables).
-3. (c) RUN, results in its section above. OPEN: the chain files' run to its end (both named changes pushed, HELD).
+3. (a) to (c) DONE and pushed; (c)'s results in its section above; both named changes pushed alone, HELD for the fresh reader.
    A lane red under tests/security: STOP, tell the chair.
 4. townPowersSmallTruths' first case stays as RENAME 2 left it (above).
 5. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
-6. Then one line to the chair: (a) to (c) pushed; the chair seats a fresh reader for the lane whole.
+6. SENT: the one line to the chair; the chair seats a fresh reader for the lane whole.
