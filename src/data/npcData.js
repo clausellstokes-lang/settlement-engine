@@ -1888,7 +1888,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
     tension: pairProse('t', [
       { line: (r, s) =>
         `The contract is up for renewal. ${s.name} has been approached by a competitor. ${r.name} doesn't know yet.`, colour: true },
-      { line: (r, s) => `${s.name}'s men have started asking what exactly they are guarding. ${r.name} prefers them incurious.`, colour: true },
+      { line: (r, s) => `${s.name}'s people have started asking what exactly they are guarding. ${r.name} prefers them incurious.`, colour: true },
       { line: (r, s) => `The last shipment was short, and ${r.name} and ${s.name} each privately blame the other. The next one will settle the question.`, colour: true },
       { line: (r, s) =>
         `${r.name} has cut ${s.name}'s fee by a fifth. ${s.name}'s people still guard the wagons, but more slowly.`, colour: true },
@@ -1911,7 +1911,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s, f) =>
         `${r.name} blesses whatever ${s.name}'s ${f.body} enforces, and nobody dares ask which of the two has the final word.`, colour: true },
       { line: (r, s, f) =>
-        `${r.name} preaches the cause and ${s.name} raises the men. The shrine's coffers pay for the ${f.body}'s swords.`, needs: ["institution: temple"] },
+        `${r.name} preaches the cause and ${s.name} raises the fighters. The shrine's coffers pay for the ${f.body}'s swords.`, needs: ["institution: temple"] },
       { line: (r, s, f) =>
         `${s.name}'s ${f.members} take their oaths before ${r.name}'s altar. To ${r.name}'s faithful, ${s.name}'s orders carry the weight of scripture.`, colour: true },
       { line: (r, s) =>
@@ -1928,7 +1928,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s, f) =>
         `${r.name} has declared a holy day on which no ${f.member} may bear arms. ${s.name} has a patrol scheduled for it.`, colour: true },
       { line: (r, s) =>
-        `${s.name}'s men have started praying at a different shrine. ${r.name} counts the empty places at every service.`, needs: ["institution: temple"] },
+        `${s.name}'s people have started praying at a different shrine. ${r.name} counts the empty places at every service.`, needs: ["institution: temple"] },
       { line: (r, s) =>
         `${r.name} wants an armed march against a rival sect. ${s.name} has counted the cost in men and wants to wait a year.`, colour: true },
       (r, s, f) =>
@@ -1962,7 +1962,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `A visiting cleric has asked to audit the shrine's books. ${s.name} has offered to handle it.`, needs: ["institution: temple"] },
       { line: (r, s) => `${r.name} has started keeping a second set of records. Confession, of a kind.`, colour: true },
       { line: (r, s) =>
-        `A member of ${r.name}'s congregation saw ${s.name}'s men carrying crates out of the shrine at night, and has asked ${r.name} about it twice.`, needs: ["institution: temple"] },
+        `A member of ${r.name}'s congregation saw ${s.name}'s people carrying crates out of the shrine at night, and has asked ${r.name} about it twice.`, needs: ["institution: temple"] },
       { line: (r, s) =>
         `${s.name} wants to store weapons beneath ${r.name}'s altar. ${r.name} has refused once and been asked again.`, colour: true },
       { line: (r, s) =>
@@ -2328,7 +2328,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} owes ${s.name} for an old kindness. Neither mentions it, and both know exactly how much is still owed.`, colour: true },
       { line: (r, s) =>
-        `${s.name} paid ${r.name}'s bail eleven years ago and has never mentioned it. ${r.name} mentions it to no one.`, colour: true },
+        `${s.name} once paid a fine that would have ruined ${r.name} and has never mentioned it. ${r.name} mentions it to no one.`, colour: true },
       { line: (r, s) =>
         `${r.name} owes ${s.name} a large sum in coin, borrowed in a bad year and repaid in small amounts ever since.`, colour: true },
       { line: (r, s) =>
@@ -2377,8 +2377,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} married into ${s.name}'s family. ${s.name} opposed the match and still calls ${r.name} by surname.`, colour: true },
       { line: (r, s) =>
-        `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. Their grandmother still seats them together.`, colour: true },
-      { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, raised in the same house and left out of the same will.`, colour: true },
+        `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. The family still seats them together.`, colour: true },
+      { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, and the two were left out of the same will.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} are in-laws. They are polite at family dinners and avoid each other everywhere else.`, colour: true },
       { line: (r, s) =>
@@ -2410,7 +2410,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `The quarrel between ${r.name} and ${s.name} is old enough that no one else remembers the cause. They remember. They have simply stopped explaining.`, colour: true, trust: 'none' },
       { line: (r, s) => // BAR4-PEOPLE (P1, C18833; the chair's TI1): a silence needs the two to carry no other tie (5 towns of the 720)
-        `${r.name} testified against ${s.name} in a case ten years ago. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
+        `${r.name} once testified against ${s.name} in a case. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
       { line: (r, s) =>
         `${s.name} took the post ${r.name} had been promised. ${r.name} has treated ${s.name} as an enemy from that day.`, colour: true, trust: 'none' },
       { line: (r, s) =>

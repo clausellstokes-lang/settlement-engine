@@ -1,6 +1,6 @@
 # TIES 1: STATE (lane/ties-2026-12-21, cut from lane/fifth-join-2026-12-13 at b81a15f60)
 
-Written 2026-12-21 06:31 UTC.
+Written 2026-12-21 07:04 UTC.
 
 ## BUILT, BY SHA
 - (a) MEASURE: sent to the chair by message (24 towns, 692 ties, 22 quarrels). No file.
@@ -11,8 +11,11 @@ Written 2026-12-21 06:31 UTC.
   the rule on the base are forged letter for letter (the whole record's hash); the 16 outside it move, and all 36
   stand inside the rule after.
 
+- (d) UPDATE ROWS U1 to U8 and U10: this commit (src/data/npcData.js, src/data/tensionCauses.js and their pins).
+
 ## NOT BUILT YET
-- (d) the wiring: update rows U1 to U10, kinds K1 to K9, causes C1 to C40, the security case for K8 and K9.
+- (d) U9 (a stored, matched word: left letter for letter, the chair to rule).
+- (d) kinds K1 to K9, causes C1 to C40, the security case for K8 and K9.
 
 ## RED AND WHY
 - none of mine by name.
@@ -23,7 +26,15 @@ Written 2026-12-21 06:31 UTC.
 
 ## STORED REFERENCE TOWNS
 - (c) moves every stored town that held a kind of tie over its quarter or a cause twice. Not recorded again here.
-- the count of stored files that go red: OWED (not yet run; see RESUME PLAN 2).
+- with (c) on: of the 114 test files that read a stored town, 23 are red (61 cases): build/engineBundleReplay,
+  build/vendorPdfLazy, components/dossierPhoneFloorAllViews, domain/editWorldFactResources, domain/mergeLadderHeldKeys,
+  domain/recordMerge, domain/townCartographyCalibration, domain/worldFactRederive, generators/generationForkCensus,
+  generators/nameHeldThroughAssembly, generators/people/goalSentencesOnceInTown, generators/pipelinePinnedChoosers,
+  generators/pipelinePinnedMode, generators/powerEconomyFreshness, generators/rosterFinalUnderHeldRoster,
+  lint/proseWiringCensus.walker, lint/sovereigntyLightingContract.walker, property/dmLayerGoldenIsolation,
+  property/dossierProseManifest, property/editCorpusRatchet, property/generatorGoldenMaster,
+  property/generatorGoldenMasterLit, property/heraldKnowledgeDeskGolden.
+- NOT SEPARATED from the base's own reds: the same 114 were not run on the base (about 20 minutes; RESUME PLAN 2).
 
 ## NOT FOUND
 - none.
@@ -32,6 +43,14 @@ Written 2026-12-21 06:31 UTC.
 - see NEW-LINES.md part D (four lines).
 
 ## TESTS RE-AIMED
+- with the update rows, in their commit: tests/generators/bar3People2Rows.test.js (the KEEP row of r2r-village-29: old
+  "paid ... bail eleven years ago", new "once paid a fine that would have ruined ..."); tests/domain/tensionCauses.test.js
+  (crime_wave digest de7d5b90d47f4378 to 5aeaeec5a4be932a, row U10); tests/lint/samenessHideable.houseReadings.json (three
+  shas of the three shrine lines of U6, U7, U8); tests/lint/presumedThings.widened.register.json (the same three lines'
+  text and hash); docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json (the ledger text of U1 to U8).
+- RED ON THE BASE TOO among the tests these rows name, not mine: lint/presumedThings.walker (three cases),
+  lint/oneSpelling.walker (three), lint/samenessHideable.walker (TOTALITY), domain/display/tensionCause (payCut),
+  generators/bar3People2Rows (r2s-religious_conversion-village-0).
 - tests/generators/bar3PeopleTies.test.js (e3ebd792, the file alone): the witness row r2r-village-0 (Mord Bjarnarson
   and Dag Magnusson) is now r2r-hamlet-161 (Obaid al-Amin and Zainab al-Amin); the witness row r2r-hamlet-36
   (Ghalia al-Jabbar and Ziyad al-Hassan) is now r2r-hamlet-183 (Hierotheos Comnenus and Theophanes Comnenus). Cause:
@@ -42,9 +61,9 @@ Written 2026-12-21 06:31 UTC.
 
 ## RESUME PLAN
 1. Read the seating message's unit (d) and NEW-LINES.md whole; (a), (b), (c) are done and pushed.
-2. Owed for (c): run by name the tests that read tests/fixtures/generator-golden-master.json and the other stored
-   towns, count the stored files that go red, write the count here. Record none of them again.
-3. (d) first the update rows U1 to U10 (a sentence and its pin in one commit), then each kind a commit of its own.
+2. Owed for (c), if the chair asks: run the 114 stored-town test files on the base (b81a15f60) and take the
+   difference from the 23 listed above. Record none of them again.
+3. (d) the update rows are done but U9; next the causes C1 to C40, then each kind a commit of its own.
 4. A new kind is a new key in STRESS_ECONOMIC_EFFECTS (src/data/npcData.js) with a STANDING type word; the hiding
    reads the type. It is dealt by widening after the roll (NEW-LINES.md part A), keyed, in src/generators/npc/tieKind.js.
 5. A kind that names one card first needs its order: see how mentor ties are written elder first in

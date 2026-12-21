@@ -69,7 +69,7 @@ export const TENSION_CAUSES = Object.freeze({
       Object.freeze({ id: 'rival_rings', rank: 1, holds: 'rivalRings', hideable: true, wordings: Object.freeze([
         Object.freeze({ text: 'Crime is rising as rival rings work this place and no one of them rules the rest.', needs: ['rival rings'] }),
         Object.freeze({ text: 'More than one criminal crew operates here, none master of the others, and crime is rising.', needs: ['rival rings'] }),
-        Object.freeze({ text: 'With rival rings at odds and no single organisation over them, crime here is rising.', needs: ['rival rings'] }),
+        Object.freeze({ text: 'With rival rings at odds and no single organization over them, crime here is rising.', needs: ['rival rings'] }),
       ]) }),
       Object.freeze({ id: 'no_force', rank: 1, holds: 'noForceKept', hideable: true, wordings: Object.freeze([
         Object.freeze({ text: 'Crime is rising, and the place keeps no garrison, watch or militia to answer it.', excludes: ['force: kept', 'garrison', 'watch', 'militia'] }),

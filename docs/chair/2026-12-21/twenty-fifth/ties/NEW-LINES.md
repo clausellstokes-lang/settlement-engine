@@ -22,6 +22,7 @@ wordings of `tensionCauses.js`.
 | U9 | cause "Military conscription of guild apprentices", its stakes | Labor control | Labour control | not British; the wartime row already says "Labour" |
 | U10 | tensionCauses, crime_wave, rival_rings, wording 3 | With rival rings at odds and no single organisation over them, crime here is rising. | With rival rings at odds and no single organization over them, crime here is rising. | Rule N1: the -ize form kept, as the tie store's "organization" |
 
+U9 is NOT wired: "Labor control" is a stored word that pages match, so it stands letter for letter unless the chair rules.
 Nothing else is changed. The spellings "recognises" and "apologise" stand as stored (the spelling table keeps them).
 
 ## PART TWO: EXPAND
