@@ -22,6 +22,7 @@ const card = (/** @type {string} */ id, /** @type {Record<string, any>} */ over 
 /** Each new kind: a pair its fact holds of (the first is the one its lines name first) and a pair it does not. */
 const PAIRS = /** @type {Record<string, { holds: [any, any], not: [any, any], directed?: boolean }>} */ ({
   patron_favour: { holds: [card('great', { power: 9 }), card('small', { power: 2 })], not: [card('a', { power: 6 }), card('b', { power: 4 })] },
+  elder_counsel: { holds: [card('old', { physical: { age: 'mid-sixties' } }), card('young', { physical: { age: 'mid-twenties' } })], not: [card('a', { physical: { age: 'late thirties' } }), card('b', { physical: { age: 'mid-forties' } })] },
 });
 
 describe('the new kinds of tie', () => {

@@ -346,6 +346,7 @@ export const THEME_OF_REL_ARCHETYPE = Object.freeze({
   bitter_history: 'old_wound',
   // TIES 2: the new kinds (data/people/widenedTieLines.js)
   patron_favour: 'ambition',
+  elder_counsel: 'succession',
 });
 
 /** Built once at module init: folded key → theme. @type {Map<string, string>} */

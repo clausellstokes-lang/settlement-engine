@@ -617,8 +617,8 @@ describe('relationship archetype pools hold eight variants each (GS-1)', () => {
   const masked = line => line.split(A.name).join('X').split(B.name).join('Y');
   const keys = Object.keys(STRESS_ECONOMIC_EFFECTS);
 
-  test('all 19 archetypes, both fields, eight distinct variants', () => {
-    expect(keys).toHaveLength(19);
+  test('all 20 archetypes, both fields, eight distinct variants', () => {
+    expect(keys).toHaveLength(20);
     for (const key of keys) {
       for (const field of ['desc', 'tension']) {
         const pool = STRESS_ECONOMIC_EFFECTS[key][field];
@@ -647,6 +647,6 @@ describe('relationship archetype pools hold eight variants each (GS-1)', () => {
         }
       }
     }
-    expect(scanned).toBe(19 * 2 * 8);
+    expect(scanned).toBe(20 * 2 * 8);
   });
 });

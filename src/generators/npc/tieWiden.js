@@ -14,11 +14,17 @@
 import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
 import { TIE_WIDENS } from '../../data/people/widenedTieLines.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js';
 
 /** @typedef {Record<string, any> | null | undefined} Card */
 
 /** A card's power as a number (NaN where it carries none). @param {Card} card */
 const powerOf = (card) => (typeof card?.power === 'number' ? card.power : Number.NaN);
+/** A card's age in years by its age words (`data/rareSecrets.js`); NaN where it has none the table knows. @param {Card} card */
+const ageOf = (card) => {
+  const words = String(card?.physical?.age ?? '').trim().toLowerCase();
+  return Object.hasOwn(RARE_SECRET_AGE_YEARS, words) ? /** @type {Record<string, number>} */ (RARE_SECRET_AGE_YEARS)[words] : Number.NaN;
+};
 
 /** @type {Readonly<Record<string, Readonly<{ holds: (from: Card, to: Card) => boolean, leads?: (a: Card, b: Card) => boolean }>>>} */
 export const WIDENED_TIE_FACTS = Object.freeze({
@@ -26,6 +32,11 @@ export const WIDENED_TIE_FACTS = Object.freeze({
   patron_favour: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(powerOf(a) - powerOf(b)) >= 4,
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => powerOf(a) > powerOf(b),
+  }),
+  // K2: their ages stand twenty years or more apart; the elder is named first
+  elder_counsel: Object.freeze({
+    holds: (/** @type {Card} */ a, /** @type {Card} */ b) => Math.abs(ageOf(a) - ageOf(b)) >= 20,
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => ageOf(a) > ageOf(b),
   }),
 });
 
