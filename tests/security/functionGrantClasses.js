@@ -74,6 +74,9 @@
  * from public, anon and authenticated by name; they run only inside its definer functions and triggers); _dossier_edits_guard(),
  * _dossier_edits_check() and _dossier_people_kept() TRIGGER. The eleven functions 225 re-states keep their rows. USER +5, NOBODY +34,
  * TRIGGER +3.
+ * CHAIN 3 (2026-12-21), by hand, by the chair's ruling, by the grants migration 228 states: press_dossier_eyes(uuid,text[],boolean)
+ * USER (granted to authenticated by name, revoked from public and anon; the maker alone, checked inside), also in SIGNED_IN_ONLY.
+ * The function 228 re-states keeps its row. USER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -81,6 +84,7 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "press_dossier_eyes(uuid,text[],boolean)": "one press of several eyes: the maker alone, signed in; 228 revokes it from anon and public",
   "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
   "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
@@ -466,6 +470,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "pick_recovery_question(text)": 'SERVER',
   "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
+  "press_dossier_eyes(uuid,text[],boolean)": 'USER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'ANYONE',
