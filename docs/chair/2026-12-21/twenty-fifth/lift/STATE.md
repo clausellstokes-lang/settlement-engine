@@ -52,6 +52,9 @@ Order, in order: R1, U, S, R5, E2; then pictures; then one line with the tip.
 - 41cb7b66ae RE-AIMED tests/lib/saves.rumorLift.test.js: the select read (old 'gallery_member_overrides'; new
   'gallery_member_overrides, is_public, public_slug, unlisted_slug'); with overrides handed (old: no select equal to
   'gallery_member_overrides'; new: no select naming it). The 33 files naming saves.js's lift or the Sharing page green.
+- READER 2 on R5: d9be39580a and 41cb7b66ae STAND; 568881ee85 a FAULT (fail-open: an unread way read as the Gallery's).
+  898f51a242 CURED, HELD for READER 2: an unread or missing way reads as a private link (no rumour stamped). Case ADDED in
+  tests/lib/saves.rumorLift.test.js, red first; the plant (privateLink false again) reds it. R5's 33 files green.
 - NOT RUN: the first-paint byte ratchet (saves.js gains about 12 lines, no import).
 ### U ("Remove under development from rumors tab")
 - the cure: src/components/new/tabs/RumorsTab.jsx, the teaser drawn only while the Realm's door is open (as it stood).
