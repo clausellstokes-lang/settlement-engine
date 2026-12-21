@@ -813,6 +813,35 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
 }
 
 /**
+ * THE HALVES OF THE TOWN'S OWN BLOCK (NAMES 5): the block read from what the town already stores, its people's names (no seed is
+ * handed to the town's name): the Mesoamerican-inspired row's block whose names most of the cast bears; that block's halves of the
+ * lists by the row's tags, a half of no block known in both. Null where no block is read or the block has no halves of its own.
+ * @param {ReadonlyArray<string>} prefixes @param {ReadonlyArray<string>} suffixes @param {string} culture
+ * @param {Iterable<{ name?: unknown } | null | undefined> | null | undefined} cast @param {Readonly<Record<string, NameFormRow>>} rows
+ * @returns {{ prefixes: ReadonlyArray<string>, suffixes: ReadonlyArray<string> } | null}
+ */
+function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
+  const p = rows[culture]?.pools;
+  if (!p?.townHalves || !p.maya || !cast) return null;
+  const n = p.nahua;
+  const tzin = (/** @type {string} */ g) => n.tzin.declared[g] || (n.tzin.asStored.includes(g) ? g : `${g.replace(/(tli|tl|li)$/, '')}${n.tzin.ending}`);
+  const maya = new Set([...p.maya.men, ...p.maya.women, ...p.maya.lords]);
+  const nahua = new Set([...n.everyone.male, ...n.everyone.female, ...[...n.highBorn.male, ...n.highBorn.female, ...n.everyone.male, ...n.everyone.female].map(tzin)]);
+  const days = new Set(p.dayNumbers);
+  const count = { maya: 0, nahua: 0 };
+  for (const card of cast) {
+    const given = readNameParts(String(card?.name || '').replace(/\s+\([^()]*\)$/, '')).given;
+    if (maya.has(given)) count.maya += 1;
+    else if (nahua.has(given) || days.has(given.split(' ')[0])) count.nahua += 1;
+  }
+  const block = count.maya > count.nahua ? 'maya' : count.nahua > count.maya ? 'nahua' : null;
+  if (!block) return null;
+  const ofBlock = (/** @type {string} */ h) => !p.townHalves[h] || p.townHalves[h] === block;
+  const own = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
+  return own.prefixes.length && own.suffixes.length ? own : null;
+}
+
+/**
  * THE TOWN'S NAME YIELDS (N-27 point 5 (b), N-33 point 4): the name today's two draws picked, unless a person of the cast is
  * said to come from a place of that name; then the next pair in the culture's own order (the suffix's, then the prefix's) that
  * no person is said to come from. No draw more: the caller has spent today's two, and the people keep their names.
@@ -823,6 +852,10 @@ export function originPlacesOf(culture, cast, rows = NAME_FORM_ROWS) {
  * @returns {string}
  */
 export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS) {
+  // A TOWN'S NAME FROM ITS OWN BLOCK (NAMES 5): where the cast is named by one block of the row, the halves of that block alone,
+  // today's two draws read within them; no draw more
+  const own = townHalvesOf(prefixes, suffixes, culture, cast, rows);
+  if (own) { i %= own.prefixes.length; j %= own.suffixes.length; prefixes = own.prefixes; suffixes = own.suffixes; }
   // A SECOND HALF THAT IS A WORD OF ITS OWN (NAMES 4: the Arabic-inspired "Khan al-Hayr") is stored with its space; after a first
   // half that already ends in the article it stands without its own ("Bab-al-Hayr")
   const joined = (/** @type {string} */ a, /** @type {string} */ b) => (/al-$/i.test(a) && /^ al-/.test(b) ? `${a}${b.slice(4)}` : `${a}${b}`);

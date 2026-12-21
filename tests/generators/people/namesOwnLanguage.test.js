@@ -580,6 +580,21 @@ describe('the Mesoamerican-inspired blocks (ROWS-1 (i), (ii), (iii) and (vi); RO
     }
     for (const gone of ['Underworld Queen', 'Venus Woman', 'Water Lily', 'Yellow Corn']) expect(lists.femaleNames, gone).not.toContain(gone);
   });
+  it('a town\'s name from its own block: a Maya-inspired town\'s halves are Maya or of no block known, a Nahua-inspired town\'s Nahua or of no block known', () => {
+    const tags = pools.townHalves;
+    let seen = 0;
+    for (let n = 0; n < 40; n += 1) {
+      const seed = `names5-town-${n}`;
+      const block = maker.mesoamericanBlockOf(seed);
+      if (block === 'day') continue;
+      const town = generateSettlementPipeline({ settType: ['village', 'town', 'city'][n % 3], culture: 'mesoamerican' }, null, { seed, customContent: {} });
+      const splits = lists.settlementPrefixes.flatMap((/** @type {string} */ a) => lists.settlementSuffixes.filter((/** @type {string} */ b) => `${a}${b}` === town.name).map((/** @type {string} */ b) => [a, b]));
+      expect(splits.length, town.name).toBeGreaterThan(0);
+      expect(splits.some(([a, b]) => [a, b].every((h) => !tags[h] || tags[h] === block)), `${seed} (${block}): ${town.name}`).toBe(true);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(20);
+  }, 120000);
   it('every entry of the lists and the pools is written in plain English letters; so is every born name of twenty-four towns', () => {
     const strings = (/** @type {unknown} */ v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flat(3).filter((x) => typeof x === 'string') : v && typeof v === 'object' ? Object.values(v).flat(3).filter((x) => typeof x === 'string') : []);
     const deep = (/** @type {unknown} */ v) => /** @type {string[]} */ (strings(v).concat(v && typeof v === 'object' ? Object.values(v).filter((x) => x && typeof x === 'object' && !Array.isArray(x)).flatMap(deep) : []));

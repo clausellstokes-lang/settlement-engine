@@ -145,11 +145,29 @@ export const MAYA_LINEAGES = Object.freeze([
   'Bacal', 'Cutz', 'Kutz', 'Muan', 'Nic', 'Ppizte', 'Coyi', 'Chable', 'Kuk', 'Mas', 'Mut', 'Chay', 'Chinab', 'Tzek',
   'Dzay', 'Hoil', 'Cetz', 'Ueuet', 'Tzotz', 'Cach', 'Yabun', 'Kahuil', 'Camal', 'Pan', 'Chunab']);
 
+/**
+ * A TOWN'S NAME FROM ITS OWN BLOCK (NAMES 5; ROWS-1 (v)'s tags, ROWS-1b's three first halves): each half of the culture's lists
+ * that is one block's alone, Nahua-inspired or Maya-inspired. A half ROWS-1 (v) reads as of no block known ("Chal", "Kulub",
+ * "chihua", "ac", "tzal") is named by neither and stands in both. The day-name block has no halves of its own: its town reads
+ * the whole lists, as today.
+ */
+export const TOWN_HALF_BLOCKS = Object.freeze({
+  Teoti: 'nahua', Xochi: 'nahua', Tlal: 'nahua', Teno: 'nahua',
+  Itza: 'maya', Chich: 'maya', Ox: 'maya', Coba: 'maya', Sak: 'maya', Tulum: 'maya', Uxmal: 'maya', Tzul: 'maya', Yaxch: 'maya', Kaan: 'maya',
+  Muul: 'maya', Dzib: 'maya', Peten: 'maya', Uaym: 'maya', Becan: 'maya', Oxte: 'maya', Kabah: 'maya', Edzna: 'maya', Izam: 'maya',
+  Quirig: 'maya', Copan: 'maya', Tikal: 'maya', Uaxac: 'maya', Ek: 'maya',
+  titlan: 'nahua', calco: 'nahua', tlan: 'nahua', huacan: 'nahua', tepec: 'nahua', tzin: 'nahua', co: 'nahua', pan: 'nahua', coatl: 'nahua',
+  xochitl: 'nahua', huitz: 'nahua', atl: 'nahua', oatl: 'nahua',
+  ucan: 'maya', balam: 'maya', ha: 'maya', kin: 'maya', ich: 'maya', mal: 'maya', ek: 'maya', tun: 'maya', che: 'maya', itza: 'maya',
+  peten: 'maya', coba: 'maya', mul: 'maya', ahau: 'maya',
+});
+
 /** THE POOLS AS THE ROW READS THEM, by block. "-tzin": a lord's or a lady's name of the Nahua-inspired block (N-19 point 8 (e)). */
 export const MESOAMERICAN_POOLS = Object.freeze({
   nahua: Object.freeze({ everyone: NAHUA_EVERYONE, highBorn: NAHUA_HIGH_BORN, birthOrder: NAHUA_BIRTH_ORDER, tzin: TZIN }),
   zapotec: Object.freeze({ dayNumbers: DAY_NUMBERS, daySigns: DAY_SIGNS }),
   maya: Object.freeze({ men: MAYA_MEN, women: MAYA_WOMEN, lords: MAYA_LORDS, lineages: MAYA_LINEAGES }),
+  townHalves: TOWN_HALF_BLOCKS,
   dayNumbers: NAHUA_DAY_NUMBERS,
   daySigns: NAHUA_DAY_SIGNS,
 });
