@@ -45,7 +45,7 @@ describe('the Greek-inspired row\'s pools: the given names', () => {
   it('the men\'s are the culture\'s list as signed, whole and in its order; the held-out never', () => {
     const men = GREEK_POOLS.givens.male;
     expect(men).toEqual([...NAMING_DATA.greek.maleNames]);
-    expect(men).toHaveLength(89);
+    expect(men).toHaveLength(366); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 89 to 366, by exactly the 277 rows wired
     for (const [i, name] of Object.entries(CHAIRS_MOVES.male)) expect(men[Number(i)]).toBe(name);
     for (const g of HELD_OUT.male) expect(men, g).not.toContain(g);
   });
@@ -53,7 +53,7 @@ describe('the Greek-inspired row\'s pools: the given names', () => {
   it('the women\'s are the culture\'s list as signed without its six NOT FOUND cells; the held-out never', () => {
     const women = GREEK_POOLS.givens.female;
     expect(women).toEqual(NAMING_DATA.greek.femaleNames.filter((n) => !NOT_FOUND_WOMEN.includes(n)));
-    expect(women).toHaveLength(76);
+    expect(women).toHaveLength(322); // RE-AIMED 2026-12-21 by NAMES WIRE 2: 76 to 322, by exactly the 246 rows wired
     for (const g of NOT_FOUND_WOMEN) { expect(NAMING_DATA.greek.femaleNames, g).toContain(g); expect(women, g).not.toContain(g); }
     for (const g of CHAIRS_MOVES.female) expect(women, g).toContain(g);
     for (const g of HELD_OUT.female) expect(women, g).not.toContain(g);
