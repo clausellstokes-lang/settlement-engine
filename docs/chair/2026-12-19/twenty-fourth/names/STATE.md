@@ -41,6 +41,13 @@ BUILT, BY SHA:
   - Tokhura'ut (SH Toqura'ut): "...13 Further, Cinggis Qa'an said to the steward Onggur, 'You, the three Toqura'ut and the five Tarqut, and you, Onggur, son of Monggetu Kiyan, with your Cangsi'ut..."
   - Ubchikh (SH Ubciq): "At these words of Jamuqa, Gurin Ba'atur of the Ubciq said, 'How can you speak so deceitfully'"
 
+THE 'SLAVIC' SWEEP: the 27 test files that name 'slavic' and not 'mesoamerican' (less the stored reference towns), one at
+a time on the tip: 21 green; 6 RED ON THE BASE TOO (697fd8dc, a clean copy), the same failing cases on base and tip (23ad9156),
+not traced, not re-aimed: `tests/domain/summary/inlandScopePhrases.test.js` (1), `tests/domain/traditionDescription.test.js`
+(2), `tests/generators/arrivalIndebtedDistrictTwin.test.js` (1), `tests/generators/institutionBudgetPromise.test.js` (1),
+`tests/generators/people/holderTitleForms.test.js` (2), `tests/generators/x46NpcBand.test.js` (1). NOTE: the first eight of
+the 21 green ran before the Steppe commit's data change; a Steppe family name is read by none of them by name.
+
 NOT CHECKED: celtic.md's modern Welsh names resting on one names website's lists (its masculine page did not answer); listed
 apart in GATHERED, not counted.
 
@@ -52,8 +59,9 @@ FOR STRIKING: in GATHERED's NOTES (names held out on the name-pools lane gathere
 RESUME PLAN (NAMES 6):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-6.txt`, this section, then NAMES 5's.
 2. (a) done. The split, Yves, Din and Rhos, "ab" wait for the owner's sight of GATHERED.
-3. Next: (b) the tests that name 'slavic' (27 not also naming 'mesoamerican'; a run on the tip began 14:4x UTC; a red
-   run again on a clean copy of 697fd8dc, named, not traced, not re-aimed); the Steppe clans DONE; then NAMES 4's sweeps. One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
+3. (b) the 'slavic' sweep DONE; the Steppe clans DONE. NOW: NAMES 4's sweeps, the 108 test files that name 'steppe',
+   'arabic', 'south_asian', 'celtic' or 'greek' and were not in the 'mesoamerican' or 'slavic' sweeps, one at a time on
+   23ad9156 (`grep -rli <word> tests`, less the stored towns); each red run again on the clean copy of 697fd8dc. One block a commit, red first, its case in `namesOwnLanguage.test.js`, its count here.
 4. (c) The East-Asian waits for NAME POOLS 2's women. (d) Pools not four times their size: counts in NAMES 5's section.
 
 ## NAMES 5 (the twenty-fifth chair's seat; seated 12:5x UTC on 2026-12-21 on 697fd8dc1b, checked equal to the remote)
