@@ -17,7 +17,7 @@ import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { applyTownEditChange, beginTownEdit, cancelTownEdit, saveTownEdit, selectTownEdit } from '../../src/store/townEditSession.js';
 import { kindsByWord, runTownChange } from '../../src/domain/townEdit/door.js';
 import { OP_KIND_BARRIER, activateOutboxOwner, peekOps, resetOutbox, setOutboxClock, setOutboxScheduler } from '../../src/store/outbox.js';
-import { saveWriteWaiting } from '../../src/store/campaignSliceShared.js';
+import { retryOutboxPersist, saveWriteWaiting } from '../../src/store/campaignSliceShared.js';
 
 const PAINT_SIGN = {
   kind: 'paint-sign',
@@ -82,8 +82,16 @@ describe('a save whose write fails leaves nothing of it behind', () => {
   });
 
   it('Cancel after it throws the working copy away, and nothing is written afterwards', async () => {
+    // the outbox's retries wired, as the app wires them: every retry it schedules is run, and every waiting write tried again
+    /** @type {Array<() => void>} */
+    const scheduled = [];
+    setOutboxScheduler((fn) => { scheduled.push(fn); });
     const { get, set } = await failedSave();
     expect(cancelTownEdit(get, set)).toEqual({ ok: true });
+    setOutboxClock(() => 1_000_000 + 24 * 60 * 60 * 1000);
+    for (const fn of scheduled.splice(0)) fn();
+    await retryOutboxPersist();
+    await new Promise((r) => setTimeout(r, 0));
     expect(get().savedSettlements[0]).toEqual(ROW());
     expect(waiting()).toEqual([]);
     expect(saves.update).toHaveBeenCalledTimes(1);
