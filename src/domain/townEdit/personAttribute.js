@@ -21,7 +21,7 @@
  * its words; `rows` beside the options with the stakes, `pool`, and for the category's pool the holder's class) and
  * `temperament` (TOWN PEOPLE 6: its two printed parts, the temperament (`personality.dominant`) and the flaw, each chosen
  * alone by the change's `part`, 'temperament' when absent; the modifier is printed nowhere and is not offered) and
- * `name` (TOWN PEOPLE 6: the culture's pool, `namePoolOf`, or a typed name under A4 and the civility guard; every stored
+ * `name` (TOWN PEOPLE 6: a name of the culture's, `isPoolName`, or a typed name under A4 and the civility guard; every stored
  * line of the present naming the person follows, the history and the words not the simulator's held and listed). So
  * every attribute of `PERSON_ATTRIBUTES` is built. The standing and the title are the engine's working (`ENGINE_WORKED`),
  * answered `engine_worked` (TOWN PEOPLE 6, the town chair's ruling).
@@ -52,9 +52,8 @@ import { generatePressureSentence } from '../../generators/narrativeGenerator.js
 import { allegianceOf } from '../people/allegiance.js';
 import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
 import { wholeNameTest } from './removePerson.js';
-import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from './typedWords.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, drawPoolName, isPoolName } from './typedWords.js';
 // the name's pool, under this module's name as before
-export { namePoolOf } from './typedWords.js';
 import { checkCivility } from '../../lib/civility.js';
 import { applyPersonRename } from '../factionRename.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
@@ -400,17 +399,35 @@ function traitDealingOf(settlement, card, personality) {
 /** A person's name without the display pass's qualifier. @param {unknown} n */
 const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
 /**
- * THE NAME'S OPTIONS: the pool, none another person carries, the person's own left out; and none the site's rename would refuse
+ * WHICH NAMES ARE FREE for a person: none another person carries, the person's own left out; and none the site's rename would refuse
  * for another person's sake (`personRename.js :: personNameRefusal`): a one-word name that is a word of another person's name,
- * or a name one of whose words is another person's whole one-word name. @param {Rec} settlement @param {Rec} card
+ * or a name one of whose words is another person's whole one-word name.
+ * @param {Rec} settlement @param {Rec} card @returns {(name: string) => boolean}
  */
-function nameOptions(settlement, card) {
+function freeNameFor(settlement, card) {
   const people = list(settlement.npcs);
   const carried = new Set(people.map((p) => bareName(p.name)));
   const others = people.filter((p) => String(p.id) !== String(card.id)).map((p) => bareName(p.name)).filter(Boolean);
   const ones = new Set(others.filter((n) => !/\s/.test(n)));
   const words = new Set(others.flatMap((n) => n.split(/\s+/)));
-  return namePoolOf(settlement, card).filter((n) => !carried.has(n) && (/\s/.test(n) ? !ones.size || !n.split(' ').some((w) => ones.has(w)) : !words.has(n)));
+  return (n) => !carried.has(n) && (/\s/.test(n) ? !ones.size || !n.split(' ').some((w) => ones.has(w)) : !words.has(n));
+}
+const personOf = (/** @type {Rec} */ settlement, /** @type {unknown} */ id) => list(settlement.npcs).find((p) => p.id != null && String(p.id) === String(id));
+/** WHETHER A NAME IS AN OPTION of a person's: one the editor offers, and free. @param {Rec} settlement @param {unknown} id @param {string} name */
+export function isNameOption(settlement, id, name) {
+  const card = personOf(rec(settlement), id);
+  return !!card && !!name && freeNameFor(settlement, card)(name) && isPoolName(settlement, card, name);
+}
+/**
+ * ONE PRESS OF A PERSON'S NAME DIE: a free name the editor offers, never one `shown` holds; null when nothing else fits.
+ * @param {Rec} settlement @param {unknown} id @param {number} ask the press @param {ReadonlySet<string>} [shown] the names this opening has shown
+ * @returns {string | null}
+ */
+export function drawNameOption(settlement, id, ask, shown) {
+  const card = personOf(rec(settlement), id);
+  if (!card) return null;
+  const free = freeNameFor(settlement, card);
+  return drawPoolName(settlement, card, ask, (n) => !shown?.has(n) && free(n));
 }
 
 /**
@@ -496,7 +513,7 @@ function renameByTheSitesWriter(settlement, card, newName) {
 }
 
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: nameOptions };
+const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: () => [] };
 
 /** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @param {Rec} settlement @returns {string | null} */
 function currentOf(attribute, card, opts, settlement) {
@@ -511,7 +528,8 @@ function currentOf(attribute, card, opts, settlement) {
 }
 
 /**
- * The options for one attribute of one person, drawing nothing.
+ * The options for one attribute of one person, drawing nothing. A name's are never listed (there are millions): `isNameOption` answers
+ * for one, `drawNameOption` draws one.
  * @param {Rec} settlement the town's record @param {unknown} id @param {unknown} attribute
  * @param {{ part?: unknown }} [opts] for the goal, its part ('short' when absent, or 'long'); for the temperament, its
  *   part ('temperament' when absent, or 'flaw')
@@ -570,16 +588,20 @@ function apply(settlement, change) {
   let value;
   if (change.value !== undefined) {
     value = text(change.value);
-    if (attribute === 'name' && !options.includes(value)) {
+    if (attribute === 'name') {
+     if (!isNameOption(settlement, change.id, value)) {
       // a typed name, held as the add holds one (A4, the civility guard)
       const typed = typedName(change.value, list(settlement.npcs), rec(list(settlement.npcs).find((p) => String(p.id) === String(change.id))));
       if ('code' in typed) return 'detail' in typed ? { ok: false, code: typed.code, detail: typed.detail } : { ok: false, code: typed.code };
       value = typed.name;
+     }
     } else if (!options.includes(value)) return { ok: false, code: 'not_an_option' };
   } else {
-    if (!options.length) return { ok: false, code: 'no_option' };
+    if (attribute !== 'name' && !options.length) return { ok: false, code: 'no_option' };
     const stream = base.fork(`ask-${ask}`);
-    value = options[Math.floor(stream.random() * options.length)];
+    const drawn = attribute === 'name' ? drawNameOption(settlement, change.id, ask) : options[Math.floor(stream.random() * options.length)];
+    if (!drawn) return { ok: false, code: 'no_option' };
+    value = drawn;
   }
   const people = list(settlement.npcs);
   const card = /** @type {Rec} */ (people.find((p) => String(p.id) === id));
