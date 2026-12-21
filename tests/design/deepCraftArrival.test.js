@@ -17,7 +17,10 @@ import { resolve } from 'node:path';
 
 import { MOTION_DURATION } from '../../src/design/organic/motion.js';
 
-const css = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');
+// BOOT 2, STOP 2: the lazily drawn motion rules left organic.css for organicMotion.css, whole and in their order; the two
+// are read as one, the moved sheet first, so the reduced-motion block is still the text after organic.css's own media head.
+const css = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organicMotion.css'), 'utf-8')
+  + readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');
 const wizard = readFileSync(resolve(process.cwd(), 'src', 'components', 'GenerateWizard.jsx'), 'utf-8');
 
 const ms = (v) => Number(/^(\d+(?:\.\d+)?)ms$/.exec(v)[1]);
