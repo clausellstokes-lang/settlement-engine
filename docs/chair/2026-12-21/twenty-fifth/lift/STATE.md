@@ -31,14 +31,31 @@ Order: H1, the hide goes first, with READER 3's amendment of 22:14 UTC (the last
   parity file is the same 4 red after H1.
 - Green after H1: the 27 other files naming the two roads that were run (store, lib, lint, security, ui).
 ### OTHER ROADS, LOOKED AT ONCE (a name or key a share's hide is keyed on)
-- A power renamed in the Library's "Edit names" (SettlementsPanel.jsx :: applyRename): a finding, sent to the chair. NOT BUILT.
-- A snapshot restored (settlementVersionHistoryActions.js :: revertToSnapshotAction): a finding, sent to the chair. NOT BUILT.
+- Two more roads carry the hides the same way: BUILT (H2, H3, below).
 - A person renamed: no; people are keyed by id (36 born towns, 1,254 people, none without one; no key moved). An old save's
   people with no id: not measured.
 - A town renamed: no key moved in the same 36 towns. A house or a place renamed: no road renames one.
 - The renaming page's Save (TownPowersPage.jsx) on this tip: the hides go first, its own way. The rename lane has since moved it to
   record first: that lane's matter and its reader's; not touched.
 - An import: it makes new rows, never writes over a saved town. No.
+### H2 AND H3 BUILT (the chair's order of 22:57 UTC; HELD)
+- 6eaf267bfe H2, a power renamed in the Library's "Edit names": src/components/settlements/libraryRenameHides.js NEW; SettlementsPanel.jsx ::
+  applyRename closes each moved town that holds share overrides, then the batch, then the last write.
+- f7e51b22a9 H3, a snapshot restored: settlementVersionHistoryActions.js :: restoreClosedFirst; src/domain/display/veilRestore.js NEW,
+  pure, tests/domain/display/veilRestore.test.js NEW (5); VersionsTab.jsx takes an answer that comes later, one restore at a time.
+- 76610704db THE CASES: tests/security/hideGoesFirstRoads.pglite.test.jsx ADDED (11: the Library's page and the store's action whole),
+  tests/ui/hideGoesFirstRoads.test.jsx ADDED (7: the plain roads, no read and no wait, and the Versions page).
+- FAILURE LINES, existing words: errors.persistFail (the Library), errors.snapshotRestoreFail (the Versions page; the Change Dock's
+  own failed state). The Library draws its line on the shelf, not over the open town, as it does today for a batch not saved.
+- RED ON H1's TIP: 9 of 11 and 3 of 7; the others are controls, the plain roads and the refused batch. PLANTS, in scratch copies,
+  each red by name: a refusal ignored (each road), the carry left out (each road, and the people's), no cloud or no overrides not
+  asked (each road), a second press.
+- FOR STRIKING: (a) the renamed town itself refused, the rename is refused whole and no neighbour moves (H1's rule); a neighbour
+  refused stays and the others go on (the order's words). (b) A snapshot restored knows a person as the same by their name, where
+  one alone bears it; a showing made for a person renamed since the snapshot is dropped, and the maker shows it again.
+- RED BEFORE AND AFTER ALIKE, of the 76 files naming the changed files: settlementWorkbenchMount (M1), versionDiffView (1),
+  versionsTab (1 to 4 by the machine's load), pdf/recordBatteryReceiptOnly (1), campaignRuntimeCallerCoverage (1). evictedSaveRenewalOrder
+  (5).
 ### LIMITS AND FOR STRIKING
 - A town with share overrides that was never shared is closed first too (its first share would serve the words); a town never
   shared that holds none is untouched.
@@ -385,8 +402,9 @@ on the born town rr-germanic-town-5 with one rumour lifted, in pictures/ (old be
 
 ## RESUME PLAN (LIFT 3, current at each push)
 1. Read SEAT-LIFT-3.txt and COMMON-TWENTY-FIFTH on the record lane, then the LIFT 3 and LIFT 2 sections at the head of this file.
-2. LIFT 2's list and LIFT 3's H1 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
-3. HELD for READER 3: H1 (6c997cf924, 428f125e18), and L1d, L1e, L1e2, L1f. HELD for READER 2: as the LIFT 2 section lists.
-4. OPEN, SENT TO THE CHAIR, NOT ORDERED: the two findings under OTHER ROADS above.
+2. LIFT 2's list and LIFT 3's H1, H2 and H3 ARE DONE AND PUSHED. FINDING (2) of LIFT 2 is cured by H1.
+3. HELD: H1 (6c997cf924, 428f125e18), H2 (6eaf267bfe), H3 (f7e51b22a9) and their cases (76610704db) for a fresh reader; for READER 3, L1d, L1e, L1e2, L1f. HELD for READER 2: as the LIFT 2 section lists.
+4. OPEN: H4 (the chair's order of 23:21 UTC, its four cures and three cases by message): a showing goes no further than the person or
+   the name it was made for. Then H2 and H3 read again by the same four.
 5. Not run here: the first-paint byte ratchet, the whole suite, the whole security run.
 6. A successor waits for the chair's next order; it changes nothing held without a reader's finding sent through the chair.
