@@ -29,12 +29,22 @@ BUILT, BY SHA:
   in it ("Bab-al-Hayr"); the names: Hisham and Abbasa join the list AND the row's pool (the row's own rule: every unmarked
   name of the list stands in its pool), Hisham the reader's names of honour. ARABIC NAMES NOT IN PLAIN ENGLISH LETTERS: NONE
   (the lists and every pool; 24 towns, seeds names4-arabic-0 to -23).
+- 2aaa5c15, THE STEPPE-INSPIRED BLOCK: the 4 traits in Middle Mongol (Sechen, Mergen, Boke, Bayan), declared whole to the
+  reader; 10 first and 6 second halves; the names; the row's pool follows its list (Bolad for Maghan, Babur leaves) and is
+  written in English letters. STEPPE NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (the lists, every pool; 24 towns, seeds
+  names4-steppe-0 to -23). NOT BUILT: the 32 clans of the family list (each needs a second source; this seat fetched none).
+- 65b53066, THE SOUTH-ASIAN-INSPIRED BLOCK: the 6 endings in Sanskrit (the list and the row's own places); "Pandit" to
+  "Somadeva". SOUTH-ASIAN NAMES NOT IN PLAIN ENGLISH LETTERS: NONE (the lists, every pool).
 
 RED, AND WHY (each red on the pushed tip ca88757d before the blocks, not re-aimed):
 - `tests/domain/tailCrisisBatch3.test.js` (r2r-thorp-1: "Julius Varus the Younger", the Latin block's; not the mark alone).
 - `tests/domain/personRenameReachesSentences.test.js` (2: dp-thorp-5200's premise, the Germanic block's).
 - `tests/generation.test.js` (village_riverside_river structure: a stored town, the join's).
+- `tests/lint/proseWiringCensus.walker.test.js`: red on ca88757d too.
 - NAMES 3's list below, less the three unit (a) cured.
+- NOT RUN after the Arabic, Steppe and South-Asian blocks: the wider tests that name those cultures (a pinned person of an
+  Arabic-inspired or Steppe-inspired town may have moved: the Arabic pools grew by one each, the Steppe men's fell by one).
+  The Norse block's wider sweep (67 files that name 'norse', on a clean copy of 43449b17) showed no red of its own.
 
 HELD, ASKED OF THE CHAIR (09:3x UTC; proposed smallest answer: hold until the owner has seen a Welsh pool):
 - THE CELTIC SPLIT into a Gaelic and a Welsh town's block, the 15 Welsh endings, a town's name from its own block: the Welsh
@@ -46,7 +56,7 @@ FOUND, SENT IN STATE ONLY (outside the files this seat may write): three other r
 they print the article twice ("Bab-al- al-Hayr"). Proposed smallest: each reads `nameMaker.js :: townNameYielding`'s join.
 
 NOT BUILT:
-- The four peoples after the Arabic (RESUME PLAN).
+- The Mesoamerican and the East-Asian peoples (RESUME PLAN).
 - A town's name from its own block (the Slavic "Crnatsy", the Mesoamerican "Ekhuacan"): with each block's own unit.
 - The Norse and Celtic `titles` of `namingData.js` (an office's word, not a name) keep their marked letters.
 - FOUND, not ordered: letters that are not plain English letters in the naming lists of peoples already wired
@@ -75,17 +85,28 @@ THE TESTS RE-AIMED:
 - `nameRowsGreek.test.js`, in c0395f16: the kindred's shape "(ids|iads)" to "(idai|iadai)", the four named kindreds, the
   seat "Sostratids" to "Sostratidai"; the real kindreds still refused (the "-ds" reading added).
 - `nameRowsArabic.test.js`, in the Arabic commit: a nickname's shape "the X" to "al-X", both lists.
+- `nameRowsSteppe.test.js`, in 2aaa5c15: every name of its lists in English letters ('Borte', 'Hoelun', 'Mongke' leave
+  HELD_GIVEN: the plain spelling is now the pool's one); a trait's shape "the X" to one word; TAGS gains the four traits;
+  "Bayan the Rich" to "Bayan Bayan"; SIGNED BY THE SEAT: `STEPPE_MEN.length` 84 to 83 (Babur leaves the list by ROWS-1b).
+- `namingSignedSwaps.test.js`, 5fc70c98: south_asian.settlementSuffixes cells 11 (kudi to dvara) and 23 (mangalam to durga).
 - `nameParts.test.js` line 104, e4b21690: the premise `!parts.particle` gains `&& !parts.reads` (an Irish epithet reads as a
   byname with no particle).
 
 RESUME PLAN (NAMES 4):
 1. Read COMMON-TWENTY-FIFTH, `seats/SEAT-NAMES-3.txt`, the seating message of NAMES 4 (from the chair), this section.
-2. THE BLOCKS STILL OWED, a people a commit, in this order: Steppe (4 traits declared whole; 16 halves, 10 names; the 32 clans only with a second
-   source), South-Asian (6 halves; "Pandit" to "Somadeva"), Mesoamerican (Nahuatl day names in two words, "the Younger"
-   dropped; the Maya block; the Zapotec day names; 3 halves), East-Asian (nothing wired short). From ROWS-1, ROWS-1b,
-   OWNER-NAMES beside this file. Each: its case appended to `tests/generators/people/namesOwnLanguage.test.js`, red first;
-   then the count of that people's names not in plain English letters written above (it must be none).
-3. HOW A BLOCK WAS BUILT (the Norse, f676e9b9, is the pattern): the naming list edited in place, entry for entry; a byname
+2. THE BLOCKS STILL OWED, a people a commit: MESOAMERICAN (ROWS-1 (i) the Maya block: 38 men, 12 women, 25 lords, 113
+   family names, the forms "Ah Kom Pech", "Ix Kukil Xiu", the lord "Napot Xiu"; ROWS-1 (ii) the Nahuatl day names in two
+   words, "Macuilli Atl", and the Zapotec block's 20 whole day names; "the Younger" dropped; ROWS-1 (vi)'s English and Spanish
+   entries; ROWS-1b's 3 first halves; a town's name from its own block; the reader's `dayNames` declare the new number and
+   sign words, the English ones kept for a stored name; the row's blocks are picked in `nameMaker.js :: mesoamericanBlockOf`,
+   which gives 'day' and 'nahua' today). Then EAST-ASIAN: nothing is wired short (the chair's ruling 5); write its count.
+   From ROWS-1, ROWS-1b, OWNER-NAMES beside this file. Each: its case appended to
+   `tests/generators/people/namesOwnLanguage.test.js`, red first; then the count of that people's names not in plain English
+   letters written above (it must be none). THEN: the wider tests that name 'arabic', 'steppe', 'south_asian', 'celtic',
+   'greek' (the Norse sweep is the pattern: `git archive` a commit into scratch, run each file there, a red run again on a
+   clean copy of the tip before it), re-aiming each pinned name by name in a commit of its own.
+3. HOW A BLOCK WAS BUILT (the Norse, f676e9b9, is the pattern; a row whose test holds its pool to its list, the Arabic
+   6e08d953 and the Steppe 2aaa5c15, has its pool follow the list): the naming list edited in place, entry for entry; a byname
    with a woman's form as a second pool beside the first, the same keyed pick; a byname with no particle in the reader's
    `bynames`; the row's test re-aimed in the block's commit; any other pinned name in a commit of its own.
 4. After a block: run by name its row's test, `nameParts`, `nameMaker`, `namesOffered`, `nameFormsGuarantee`, the three
