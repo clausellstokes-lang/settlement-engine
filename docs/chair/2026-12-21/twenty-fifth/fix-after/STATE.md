@@ -2,7 +2,7 @@
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
-FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 15:49 UTC on 2026-12-21.
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:02 UTC on 2026-12-21.
 
 ## RESUME PLAN (FIX 2)
 1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip; units in order (a) to (e).
@@ -27,6 +27,19 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 15:49 UTC on 2026-1
   a phone's width: stays null, named in the pin's comment. Its chunks beyond the town page: 7 files, 23,345 bytes gzip. The
   built copy here is blank (AB-9 3 (a), BOOT's lane), so the measure ran on the dev server. Pin 36 -> 35, printed 35; 6 of 6.
   Run by name, green: dossierBarOneRow 8, security editPageNameOnly 29, editPageSharing 25, editPagePreview 17.
+- (b) BUILT, RED, QUESTION SENT (this commit): the walk reads a line's size by its class through routeSheetFloors' reader
+  (moved whole into tests/helpers/sheetReader.js, imported by both); inherit, em and % take the parent's size; an unresolved
+  line FAILS (0 found); the two walks render the maker's saved page (readOnly, saveId); the shared page ADDED (floor 19);
+  every view must measure (EMPTY_VIEWS no longer excuses). Base: 2 of 3 red (19 views < 20). Plant `.lk-comma` 10px: four
+  10px rows reported, restored. routeSheetFloors 4 of 4. NOW 3 of 4 red, each a finding, NOT CURED (src or a ruling):
+  (1) PowerTab.jsx:256 `.lk-power-caption` (var(--lk-t5)) reads 12.02px at 390, judged prose (floor 14), both pages; one
+      more Power line the same on the maker's page. (2) silent views: shared War, Rumours (the 17-char mark); maker War,
+      DM notes, Chronicle (empty fixture). (3) maker panel wait: DM notes prints 18 chars (heading and Save notes).
+      (4) chrome reads 0 everywhere: case, tracking and weight live in the sheets, jsdom computes none; (5) desktop sub14
+      reads 0 (the desk floor 14 of CURES LOOK 1 (12)), so 'sub14 > 0' cannot hold; (6) both baselines differ throughout.
+  PROPOSED SMALLEST ANSWER (sent): a ruled short form's one line is measured whatever its length; DM notes and the empty
+  Chronicle as SHORT_PANELS on the maker's walk and named fixture facts; the Power caption a src cure for its seat (or
+  ruled chrome); then the two baselines re-recorded to this walk and the desk anchor re-aimed to 0, each a commit alone.
 
 ## FIX 1's RESUME PLAN (superseded by FIX 2's above; kept for the record)
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
@@ -217,6 +230,9 @@ defenceMeanAsShown, lookPanelsExportSheet, dossierBarOneRow, welcomeFilmOnce, pa
   stale title (not found by name).
 
 ## FOR STRIKING
+- FIX 2 (b): routeSheetFloors' reader functions moved, unchanged, to tests/helpers/sheetReader.js (old: inside the test,
+  not exported; new: one helper both import). The added check reports floors before silent views. Rumours' short form
+  is not applied on the maker's walk (R7 rules it for a walk that is not the maker's page).
 - phoneChromeFloor.census: seven figures re-banked down (above), read as fallen by the sheets' move, not traced line by
   line.
 - dossierFrameSwitch: purchases opened in the file (a test's switch), not a site change.

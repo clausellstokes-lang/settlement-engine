@@ -73,6 +73,7 @@ import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 
 import { PHONE_CHROME_FLOOR, PHONE_PROSE_FLOOR } from '../../src/design/proseScale.js';
+import { rulesOf, holdsAt, customPropertiesOf, resolveLength, reachedSheets, everySheetUnderSrc } from '../helpers/sheetReader.js';
 
 const mocks = vi.hoisted(() => ({ store: {} }));
 
@@ -101,6 +102,9 @@ const MIN_CHARS = 45;
 // 18 -> 17 (2026-10-30, ODQ §934.101): the DM Summary tab is removed (X-5); 17 -> 18 the same day:
 // the Institutions tab joins Systems (T1-14); 18 -> 20: War and Rumors & News are always registered (X-7a).
 const MIN_VIEWS = 20;
+/** The SHARED page's own floor (FIX 2, the chair's answer (b)): 19, for a shared page shows no Notes and no Chronicle while
+ *  the chronicle is empty (the chair's order of 09:35 UTC on 2026-12-16). The maker's own saved page keeps MIN_VIEWS. */
+const SHARED_MIN_VIEWS = 19;
 /** A tab panel holding less text than this has not finished resolving its chunk.
  *  Measured against the SHORTEST real view (Faith's gated panel, ~160 chars), so
  *  the wait proves the chunk resolved without demanding a long tab. */
@@ -183,6 +187,109 @@ beforeAll(() => {
   // measures the shared page a viewer actually meets: the town as its save path writes it.
   town = withPublicProse(town, composePublicProse(town));
 }, 120_000);
+
+/**
+ * A LINE'S SIZE IS READ BY ITS CLASS (FIX 2, the twenty-fifth chair's answer (b)). The sizes left the JSX for the style
+ * sheets, which jsdom does not compute, so the walk read no size and measured nothing. A line's size is now its own inline
+ * size, else the size the sheets give it by its class, else its nearest ancestor's, read through the reader
+ * tests/design/routeSheetFloors.test.js uses (tests/helpers/sheetReader.js): every sheet a route reaches, at the walk's
+ * width (390 on the phone, 1440 on the desk), the custom properties of every sheet under src/. Of the rules that match an
+ * element at that width the most specific wins (!important first); within one sheet the later; across sheets the smallest.
+ * A LINE WHOSE SIZE CANNOT BE RESOLVED FAILS (it is reported as unresolved), never passes.
+ */
+let SHEET_SIZES = [];
+let SHEET_DEFS = {};
+beforeAll(async () => {
+  const reached = await reachedSheets();
+  SHEET_DEFS = customPropertiesOf(everySheetUnderSrc());
+  let order = 0;
+  for (const [file, css] of reached) {
+    for (const r of rulesOf(css)) {
+      const sizes = [...r.body.matchAll(/(?:^|;|\s)font-size\s*:\s*([^;]+)/g)];
+      if (!sizes.length) continue;
+      const raw = sizes[sizes.length - 1][1].trim();
+      for (const branch of splitSelectors(r.selector)) {
+        if (/::|:(before|after|first-letter|first-line|placeholder|marker)\b/i.test(branch)) continue; // generated content, not the element
+        SHEET_SIZES.push({ file, selector: branch, conds: r.conds, value: raw.replace(/!important/i, '').trim(),
+          important: /!important/i.test(raw), specificity: specificityOf(branch), order: order++ });
+      }
+    }
+  }
+}, 120_000);
+
+/** A selector list split at its top-level commas. */
+function splitSelectors(list) {
+  const out = []; let depth = 0; let cur = '';
+  for (const ch of list) {
+    if (ch === '(' || ch === '[') depth += 1;
+    if (ch === ')' || ch === ']') depth -= 1;
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+/** A selector's specificity as one comparable number: ids, then classes, attributes and pseudo-classes, then types. */
+function specificityOf(selector) {
+  let sel = selector.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '');
+  sel = sel.replace(/:(not|is|has)\(((?:[^()]|\([^()]*\))*)\)/g, ' $2 ');
+  const ids = (sel.match(/#[\w-]+/g) || []).length;
+  const classes = (sel.match(/\.[\w-]+|\[[^\]]*\]|:[\w-]+/g) || []).length;
+  const types = (sel.replace(/\[[^\]]*\]/g, '').match(/(^|[\s>+~])[a-zA-Z][\w-]*/g) || []).length;
+  return ids * 1e6 + classes * 1e3 + types;
+}
+
+const matchesSafely = (el, selector) => { try { return el.matches(selector); } catch { return false; } };
+
+/** A size relative to the parent's: inherit (x1), em (xn), % (xn/100); null where the value is not of these forms. */
+function parentFactor(value) {
+  const v = value.trim();
+  if (/^inherit$/i.test(v)) return 1;
+  let m;
+  if ((m = v.match(/^(-?[\d.]+)em$/))) return +m[1];
+  if ((m = v.match(/^(-?[\d.]+)%$/))) return +m[1] / 100;
+  return null;
+}
+
+/** One size value at width W: { px } resolved, { factor } of the parent's, or null where unresolved. */
+function sizeValue(value, W) {
+  const factor = parentFactor(value);
+  if (factor != null) return { factor };
+  const px = resolveLength(value, W, SHEET_DEFS);
+  return px == null ? null : { px };
+}
+
+/** The size the sheets give `el` itself at width W: a sizeValue, null where unresolved, undefined where none is given. */
+function sheetSizeOf(el, W) {
+  const hits = SHEET_SIZES.filter((r) => holdsAt(r.conds, W) && matchesSafely(el, r.selector));
+  if (!hits.length) return undefined;
+  const rank = (r) => (r.important ? 1e12 : 0) + r.specificity;
+  const top = Math.max(...hits.map(rank));
+  const lastOf = new Map();
+  for (const r of hits.filter((h) => rank(h) === top)) if (!lastOf.has(r.file) || lastOf.get(r.file).order < r.order) lastOf.set(r.file, r);
+  const xs = [...lastOf.values()].map((r) => sizeValue(r.value, W));
+  if (xs.some((x) => x == null)) return null;
+  if (xs.length === 1) return xs[0];
+  // across sheets the smallest wins; a parent-relative size there cannot be weighed against a fixed one: unresolved
+  return xs.every((x) => x.px != null) ? { px: Math.min(...xs.map((x) => x.px)) } : null;
+}
+
+/**
+ * A line's size at width W: its own inline size, else its class's, else its nearest ancestor's; a size relative to the
+ * parent (inherit, em, %) is the parent's size so scaled. null where unresolved.
+ */
+function lineSize(el, W) {
+  let scale = 1;
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+    const inline = node.style?.fontSize;
+    const own = inline ? sizeValue(inline, W) : sheetSizeOf(node, W);
+    if (own === undefined) continue;
+    if (own === null) return null;
+    if (own.px != null) return own.px * scale;
+    scale *= own.factor;
+  }
+  return null;
+}
 
 /**
  * ⛔ THE VIEWPORT IS ONE CONTROLLED SOURCE, NOT A FRESH MOCK PER TEST — AND THE
@@ -429,7 +536,9 @@ afterEach(cleanup);
  * Click through every group and every sub-tab the strip offers, measuring each
  * view's prose. Returns what was seen so the caller can assert on it.
  */
-async function walkEveryView(container) {
+async function walkEveryView(container, W = viewport.matches ? 390 : 1440, { maker = false } = {}) {
+  // R7's short form of Rumours & News is ruled for a walk that is NOT the maker's own saved page (SHORT_PANELS above)
+  const shortOf = (tabId) => (maker && tabId === 'rumors' ? null : SHORT_PANELS[tabId]);
   const groupTabs = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subTabs = () => [...container.querySelectorAll('[aria-label="Dossier pages"] [role="tab"]')];
   await waitFor(() => expect(groupTabs().length).toBeGreaterThan(0));
@@ -439,6 +548,8 @@ async function walkEveryView(container) {
   const visited = [];
   /** @type {string[]} */
   const markerAbuse = [];
+  /** @type {string[]} */
+  const unresolved = [];
   /** @type {Record<string, string[]>} */
   const routes = {};
   /** @type {Record<string, {prose: number, chrome: number, sub14: number, sub12: number}>} */
@@ -476,7 +587,7 @@ async function walkEveryView(container) {
         // panel-length floor below is the real wait, and is what actually proves
         // the chunk resolved.
         const text = p.textContent || '';
-        if (SHORT_PANELS[tabId]) expect(text).toBe(SHORT_PANELS[tabId].text);
+        if (shortOf(tabId)) expect(text).toBe(shortOf(tabId).text);
         else expect(text.length).toBeGreaterThan(PANEL_MIN_CHARS);
       }, { timeout: 10_000 });
       const panel = container.querySelector(`#sf-panel-${tabId}`);
@@ -499,8 +610,11 @@ async function walkEveryView(container) {
           if (counted.has(el)) continue;
           counted.add(el);
           const cs = getComputedStyle(el);
-          const size = Number.parseFloat(cs.fontSize);
-          if (!Number.isFinite(size)) continue;
+          const size = lineSize(el, W);
+          if (size == null || !Number.isFinite(size)) {
+            unresolved.push(`  ${view}  ::  <${el.tagName.toLowerCase()} class="${el.className}">  "${(el.textContent || '').trim().slice(0, 60)}"`);
+            continue;
+          }
           const chrome = isChrome(el, cs);
           const floor = chrome ? PHONE_CHROME_FLOOR : PHONE_PROSE_FLOOR;
           measured += 1;
@@ -520,7 +634,7 @@ async function walkEveryView(container) {
       });
     }
   }
-  return { violations, visited, measured, perView, markerAbuse, routes };
+  return { violations, visited, measured, perView, markerAbuse, routes, unresolved };
 }
 
 /** DESKTOP_BASELINE's shape, from the richer per-view record the walk now keeps. */
@@ -954,15 +1068,21 @@ const MOBILE_BASELINE = Object.freeze({
 
 describe('THE PHONE FLOORS — every dossier view', () => {
   test(`every line in every tab clears its floor (prose ${PHONE_PROSE_FLOOR}px, chrome ${PHONE_CHROME_FLOOR}px) at phone width`, async () => {
-    const { container } = render(<OutputContainer settlement={town} readOnly />);
-    const { violations, visited, measured, perView, markerAbuse, routes } = await walkEveryView(container);
+    // THE MAKER'S OWN SAVED PAGE (FIX 2, the chair's answer (b)), as SettlementDossierHero draws it: readOnly with its saveId.
+    const { container } = render(<OutputContainer settlement={town} readOnly saveId="save-1" />);
+    const { violations, visited, measured, perView, markerAbuse, routes, unresolved } = await walkEveryView(container, 390, { maker: true });
 
     // ── ANTI-VACUITY, asserted before the floors ─────────────────────────────
     expect(visited.length, `the walk visited ${visited.length} views: ${visited.join(', ')}`)
       .toBeGreaterThanOrEqual(MIN_VIEWS);
     expect(new Set(visited).size, 'the walk revisited a view instead of moving on')
       .toBe(visited.length);
-    const silent = visited.filter(v => perView[v].prose + perView[v].chrome === 0 && !EMPTY_VIEWS[v]);
+    expect(unresolved, `\n${unresolved.length} line(s) whose size could not be resolved; a line unresolved FAILS:\n${unresolved.join('\n')}\n`)
+      .toEqual([]);
+    // EVERY VIEW MEASURES AT LEAST ONE LINE (FIX 2, the chair's answer (b)): EMPTY_VIEWS no longer excuses a view; it is
+    // quoted in the report so its reason is read beside the red.
+    const silent = visited.filter(v => perView[v].prose + perView[v].chrome === 0)
+      .map(v => (EMPTY_VIEWS[v] ? `${v} (EMPTY_VIEWS says: ${EMPTY_VIEWS[v]})` : v));
     expect(
       silent,
       `\n${silent.length} view(s) contributed NO measured line. Either the surface stopped `
@@ -1020,10 +1140,11 @@ describe('THE PHONE FLOORS — every dossier view', () => {
 
   test('desktop is untouched — the SAME walk, pinned to DESKTOP_BASELINE', async () => {
     installMatchMedia(false);
-    const { container } = render(<OutputContainer settlement={town} readOnly />);
-    const { visited, perView } = await walkEveryView(container);
+    const { container } = render(<OutputContainer settlement={town} readOnly saveId="save-1" />);
+    const { visited, perView, unresolved } = await walkEveryView(container, 1440, { maker: true });
 
     expect(visited.length).toBeGreaterThanOrEqual(MIN_VIEWS);
+    expect(unresolved, `a line unresolved FAILS:\n${unresolved.join('\n')}`).toEqual([]);
     expect(
       desktopShape(perView),
       `\nDESKTOP_BASELINE mismatch. Each number counts lines rendered ABOVE the breakpoint, `
@@ -1039,6 +1160,19 @@ describe('THE PHONE FLOORS — every dossier view', () => {
     const sub14 = Object.values(perView).reduce((n, v) => n + v.sub14, 0);
     expect(sub14, 'desktop renders NO line below 14px — the floors have stopped being a phone rule')
       .toBeGreaterThan(0);
+  }, 240_000);
+
+  // ADDED (FIX 2, the chair's answer (b)): THE SHARED PAGE, `readOnly` with no save, at phone width, on its own floor of views.
+  test(`the shared page: every line clears its floor at phone width, over at least ${SHARED_MIN_VIEWS} views`, async () => {
+    const { container } = render(<OutputContainer settlement={town} readOnly />);
+    const { violations, visited, perView, unresolved } = await walkEveryView(container);
+    expect(visited.length, `the walk visited ${visited.length} views: ${visited.join(', ')}`).toBeGreaterThanOrEqual(SHARED_MIN_VIEWS);
+    expect(new Set(visited).size, 'the walk revisited a view instead of moving on').toBe(visited.length);
+    expect(unresolved, `\n${unresolved.length} line(s) whose size could not be resolved; a line unresolved FAILS:\n${unresolved.join('\n')}\n`)
+      .toEqual([]);
+    expect(violations.map(v => `${v.size}px < ${v.floor}px [${v.kind}] ${v.view} :: ${v.text}`)).toEqual([]);
+    const silent = visited.filter(v => perView[v].prose + perView[v].chrome === 0);
+    expect(silent, `every view measures at least one line; these measured none:\n  ${silent.join('\n  ')}`).toEqual([]);
   }, 240_000);
 });
 
