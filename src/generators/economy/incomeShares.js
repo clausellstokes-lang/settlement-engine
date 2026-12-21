@@ -283,7 +283,13 @@ export function reckonIncomeShares(town, given = {}) {
 export function criminalTakeOf(town, s = INCOME_SHARE_SETTINGS) {
   const opening = Math.max(0, Math.min(100, Number(town?.economicState?.safetyProfile?.blackMarketCapture) || 0));
   const tier = String(town?.tier || '');
-  const count = liveInstitutions(town).filter((i) => isCriminalInstitution(/** @type {any} */ (i)))
+  // CRIME 3, step (ii) 3: A CRIMINAL HOUSE WHOSE CHAIN IS STOPPED EARNS NOTHING: a smuggling house under a siege or on a
+  // road the making reads as cut off; a criminal house whose chain is impaired or broken
+  const at = conditionsOf(town);
+  const chains = /** @type {any[]} */ (town?.economicState?.activeChains || []);
+  const stopped = (/** @type {any} */ i) => (/smuggl/i.test(String(i?.name || '')) && (at.siege || at.roadPoor))
+    || chains.some((c) => (c?.processingInstitutions || []).includes(String(i?.name)) && (c?.status === 'impaired' || c?.status === 'broken'));
+  const count = liveInstitutions(town).filter((i) => isCriminalInstitution(/** @type {any} */ (i)) && !stopped(i))
     .reduce((a, i) => a + sizeCount(String(i.name), tier, s) * houseStateFactor(i, town), 0);
   return Math.round(Math.min(opening, opening * poolCurve(count, s)));
 }
