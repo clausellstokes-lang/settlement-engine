@@ -4,10 +4,10 @@ By the chair's changed order the place halves come first, then women's names, th
 
 | pool | today | target | reached | whole? |
 |---|---|---|---|---|
-| settlementPrefixes (first halves) | 30 | 120 | 91 (C 55, J 30, K 6) | no: short by 29 |
-| settlementSuffixes (second halves) | 30 | 120 | 94 (C 61, J 24, K 9; 1 more put to the chair) | no: short by 26 |
+| settlementPrefixes (first halves) | 30 | 120 | 120 (C 62, J 42, K 16) | yes |
+| settlementSuffixes (second halves) | 30 | 120 | 109 (C 63, J 33, K 13; 1 more put to the chair) | no: short by 11 (SHORT line under the block) |
 | maleNames | 110 | 440 | 440 (new 330: Japanese 239, Chinese 47, Korean 44; a helper seat, merged below) | yes |
-| femaleNames | 84 | 336 | 336 (new: Japanese 180, Chinese 29, Korean 43; 29 more put to the chair, 10 Japanese held back as surplus) | yes |
+| femaleNames | 84 | 336 | 368, 32 over the target (new: Japanese 180, Chinese 39, Korean 65; 29 more put to the chair, 10 Japanese held back as surplus) | yes (over, by the chair's ruling: Chinese and Korean first) |
 | surnames | 82 distinct (84 entries) | 328 | 328 (new: Japanese 84, Korean 51, Chinese 111) | yes |
 
 NOTE ON THE WOMEN'S LIST: it reaches 336, but the new names are 180 Japanese, 29 Chinese and 43 Korean (10 more Japanese held back as surplus). Old Chinese women's names are thin in the sources reached, and the Korean ones stated as girls' names are of the twentieth century and later. Nearly every new name, women's or family, stands on one source (an encyclopaedia category or article, the Song surname primer, or the 2020 name report) and is marked "(one source)". The chair may wish to rule on the balance among the three peoples and on the age of the names before the rows are entered.
@@ -88,6 +88,42 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | Gyeong | Korean | Gyeong | first | Gyeongju, Gyeongsan | Wikipedia, Korean placename etymologies (one source) |
 | Hwa | Korean | Hwa | first | Hwaseong, Hwacheon | Wikipedia, Korean placename etymologies (one source) |
 
+### First halves (settlementPrefixes), NAME POOLS 2 block: 29 new (C 7, J 12, K 10)
+
+THE METHOD, THIS BLOCK. Chinese: further characters of Henderson's table (1998) standing first in Chinese city names, each with two county-level places confirmed by their own encyclopaedia entries with the same character (Xiaojin and Zuogong were dropped as Tibetan names in Chinese letters; Zuo was then short of a second place). Korean pung was dropped: the two towns found bear the hanja of plenty, not Jung's hanja of wind. Korean: the front morphemes of Jung Chi-young's count of Korean village names before 1914 (Korea Journal 52.1, 2012, opened this sitting: location terms jung, sang, ha, nae, oe, seo; water terms su, ha (river), hae; climate terms chun and un, all shown as front morphemes), each with two real towns, districts or counties whose own Korean encyclopaedia entry gives the same hanja. Japanese: headwords of the Guide to Japanese Place Name Kanji (a web guide, the weakest source here), each with two real cities, towns or wards whose own Japanese encyclopaedia entry gives the same kanji and reading. The Korean front morphemes (C 55, J 30, K 6 before this block) were taken first to mend the balance.
+
+| half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
+|---|---|---|---|---|---|
+| Cheng | Chinese | Cheng (city) | first | Chengkou, Chenggu | Henderson 1998 (cheng, 37 first) (one source) |
+| Gu | Chinese | Gu (ancient) | first | Gutian, Gulin | Henderson 1998 (gu, 33 first) (one source) |
+| Xiao | Chinese | Xiao (little) | first | Xiaodian, Xiaolan | Henderson 1998 (xiao, 38 first) (one source) |
+| Dao | Chinese | Dao (path) | first | Daozhen, Daoxian | Henderson 1998 (dao, 6 first) (one source) |
+| Du | Chinese | Du (capital) | first | Dujiangyan, Duyun | Henderson 1998 (du, 9 first) (one source) |
+| Bao | Chinese | Bao (treasure) | first | Baoji, Baoshan | Henderson 1998 (bao, 13 first) (one source) |
+| Jing | Chinese | Jing (well) | first | Jingxing, Jinggangshan | Henderson 1998 (jing, 5 first) (one source) |
+| Sang | Korean | Sang (upper) | first | Sangdong-eup, Sanggye-dong | Jung Chi-young, Korea Journal 52.1, 2012 (sang, the commonest location term, a front morpheme) (one source) |
+| Ha | Korean | Ha (river) | first | Hadong-gun, Hanam-si | Jung 2012 (ha, river, among the water terms used as front morphemes) (one source) |
+| Jung | Korean | Jung (middle) | first | Jung-gu (Seoul), Jungnang-gu | Jung 2012 (jung, center, a front morpheme) (one source) |
+| Nae | Korean | Nae (inner) | first | Naeseo-eup, Naesu-eup | Jung 2012 (nae, inside, a front morpheme) (one source) |
+| Oe | Korean | Oe (outer) | first | Oedong-eup, Oeseo-myeon | Jung 2012 (oe, outside, a front morpheme) (one source) |
+| Seo | Korean | Seo (west) | first | Seodaemun-gu, Seo-gu (Daegu) | Jung 2012 (seo, west) (one source) |
+| Su | Korean | Su (water) | first | Suwon, Suyeong-gu | Jung 2012 (su, water, a front morpheme); Wikipedia, Korean placenames (Suwon, "watersource") |
+| Hae | Korean | Hae (sea) | first | Haenam-gun, Haeju | Jung 2012 (hae, sea, a front morpheme) (one source) |
+| Chun | Korean | Chun (spring) | first | Chuncheon, Chunyang-myeon | Jung 2012 (chun, spring, the commonest climate term, a front morpheme) (one source) |
+| Un | Korean | Un (cloud) | first | Unbong-eup, Unnam-myeon | Jung 2012 (un, cloud, a front morpheme) (one source) |
+| Ko | Japanese | Ko (small) | first | Kobayashi, Komaki | Guide to Japanese Place Name Kanji (one source) |
+| Taka | Japanese | Taka (high) | first | Takamatsu, Takasaki | Guide to Japanese Place Name Kanji (one source) |
+| Hiro | Japanese | Hiro (wide) | first | Hiroshima, Hirono | Guide to Japanese Place Name Kanji (one source) |
+| Fuka | Japanese | Fuka (deep) | first | Fukagawa, Fukaya | Guide to Japanese Place Name Kanji (one source) |
+| Furu | Japanese | Furu (old) | first | Furukawa, Furudono | Guide to Japanese Place Name Kanji (one source) |
+| Kuro | Japanese | Kuro (black) | first | Kurobe, Kuroishi | Guide to Japanese Place Name Kanji (one source) |
+| Shira | Japanese | Shira (white) | first | Shirakawa, Shiraoka | Guide to Japanese Place Name Kanji (one source) |
+| Aka | Japanese | Aka (red) | first | Akaiwa, Akasaka | Guide to Japanese Place Name Kanji (one source) |
+| Ao | Japanese | Ao (blue, green) | first | Aomori, Aoyama | Guide to Japanese Place Name Kanji (one source) |
+| Miya | Japanese | Miya (shrine, palace) | first | Miyazaki, Miyako | Guide to Japanese Place Name Kanji (one source) |
+| Kuma | Japanese | Kuma (bear) | first | Kumamoto, Kumagaya | Guide to Japanese Place Name Kanji (one source) |
+| Tsuru | Japanese | Tsuru (crane) | first | Tsuruoka, Tsurumi-ku | Guide to Japanese Place Name Kanji (one source) |
+
 ### Second halves (settlementSuffixes): 64 new (and 1 put to the chair)
 
 | half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
@@ -158,6 +194,30 @@ THE SHORTFALL, WHY. The Chinese could reach further with a full toponymic dictio
 | pyeong | Korean | pyeong (FOR RULING, not counted) | second | Gapyeong, Yangpyeong | the two counties' encyclopaedia entries, shown in a search result, give both with the same character (plain, level); no Korean place-name study shown, only the Chinese ping in Henderson 1998 |
 | won | Korean | won | second | Suwon, Changwon | Wikipedia, Korean placename etymologies (one source) |
 
+### Second halves (settlementSuffixes), NAME POOLS 2 block: 15 new (C 2, J 9, K 4)
+
+THE METHOD, THIS BLOCK. As for the first halves of this round: Korean back morphemes from Jung 2012 (the topography and water terms, shown there as used mostly as back morphemes); Chinese from Henderson's table and the encyclopaedia's article Place names in China; Japanese from the Guide to Japanese Place Name Kanji and the article Place names in Japan. Every example town's own encyclopaedia entry (Chinese, Japanese or Korean) was read and shows the same character. Korean pyeong (also a back morpheme in Jung 2012, 3.18 percent of village names) stays FOR RULING above as it was.
+
+| half | language | plain-letter spelling | first or second | two real place names (evidence) | source |
+|---|---|---|---|---|---|
+| yin | Chinese | yin (shaded bank) | second | Huayin, Jiangyin | Wikipedia, Place names in China (yin and yang of river banks and mountain faces; Hanyin its example) (one source) |
+| tan | Chinese | tan (pool) | second | Xiangtan, Longtan (Jilin) | Henderson 1998 (tan, pond, 21 second) (one source) |
+| miya | Japanese | miya (shrine, palace) | second | Omiya-ku, Nishinomiya | Guide to Japanese Place Name Kanji (Omiya its example) (one source) |
+| ji | Japanese | ji (temple) | second | Kokubunji, Tennoji-ku | Guide to Japanese Place Name Kanji (Kokubunji its example) (one source) |
+| shiro | Japanese | shiro (castle) | second | Shinshiro, Yamashiro | Guide to Japanese Place Name Kanji (shiro, jo); Wikipedia, Place names in Japan (jo, castle towns) |
+| moto | Japanese | moto (root, origin) | second | Matsumoto, Kumamoto | Wikipedia, Place names in Japan (hon, moto: the original); the two towns shown in the Guide to Japanese Place Name Kanji under other headwords (one source for the element) |
+| kyo | Japanese | kyo (capital) | second | Tokyo, Sakyo-ku | Guide to Japanese Place Name Kanji (Tokyo its example) (one source) |
+| uchi | Japanese | uchi (within) | second | Marunouchi, Kawauchi | Guide to Japanese Place Name Kanji (Marunouchi its example) (one source) |
+| hayashi | Japanese | hayashi (bayashi, grove) | second | Kobayashi, Wakabayashi-ku | Guide to Japanese Place Name Kanji (Kobayashi, Wakabayashi its examples) (one source) |
+| kami | Japanese | kami (upper) | second | Murakami, Kawakami | Guide to Japanese Place Name Kanji (Kawakami its example); Wikipedia, Place names in Japan (kami, upper) |
+| take | Japanese | take (bamboo) | second | Otake, Kotake | Guide to Japanese Place Name Kanji (one source) |
+| gye | Korean | gye (creek) | second | Sanggye-dong, Junggye-dong | Jung Chi-young, Korea Journal 52.1, 2012 (gye, creek, a back morpheme) (one source) |
+| bong | Korean | bong (peak) | second | Unbong-eup, Sinbong-dong (Daejeon) | Jung 2012 (bong, peak) (one source) |
+| jeong | Korean | jeong (well) | second | Sujeong-gu, Geumjeong-gu | Jung 2012 (jeong, well, a back morpheme) (one source) |
+| ho | Korean | ho (lake) | second | Geumho-dong (Seoul), Seoho-dong (Daegu) | Jung 2012 (ho, lake, a back morpheme) (one source) |
+
+SHORT: reached 109 of 120; the Chinese second-place characters of Henderson's table and the generic lists are spent (the rest are words but no place element, or royal), the Japanese lists end, and Korean back morphemes beyond these lacked two towns with the same hanja that this seat could confirm (taek: Pyeongtaek only; ji: Yongji-dong only).
+
 ## femaleNames (women's given names)
 
 Today (84): Bing, Caihong, Dan, Fang, Hua, Juan, Lan, Li, Mei, Ning, Qian, Rong, Shan, Shu, Tian, Wen, Xia, Xiao, Yan, Ying, Yue, Zhen, Zhi, Ai, Akemi, Chiyo, Emiko, Fumiko, Hanako, Isako, Jun, Kazuko, Keiko, Midori, Natsuko, Noriko, Reiko, Sakura, Tomoko, Umeko, Yoko, Yoshiko, Chae, Dawon, Eun, Hana, Hyunji, Ji, Jiyeon, Seoyeon, Minjung, Narae, Sohee, Sujin, Yuna, Bixia, Chunhua, Daiyu, Fenghua, Guiying, Huilan, Jiangli, Lingling, Manchu, Nuan, Peiyun, Qiong, Ruihua, Shufen, Tianmei, Wanru, Xiaoling, Yafang, Zixuan, Riko, Setsuko, Tama, Ukon, Yuki, Haruka, Natsuki, Miho, Asuka, Koharu
@@ -168,104 +228,104 @@ THE METHOD. Japanese: names drawn from the encyclopaedia's category of Japanese 
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Akiko | Japanese | Akiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Akiko | Japanese | Akiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Asako | Japanese | Asako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Atsuko | Japanese | Atsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Ayako | Japanese | Ayako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Chieko | Japanese | Chieko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Chikako | Japanese | Chikako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Chiyoko | Japanese | Chiyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Chizuko | Japanese | Chizuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Eiko | Japanese | Eiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Etsuko | Japanese | Etsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Atsuko | Japanese | Atsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Ayako | Japanese | Ayako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Chieko | Japanese | Chieko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Chikako | Japanese | Chikako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Chiyoko | Japanese | Chiyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Chizuko | Japanese | Chizuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Eiko | Japanese | Eiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Etsuko | Japanese | Etsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Fujiko | Japanese | Fujiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Fusako | Japanese | Fusako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Fuyuko | Japanese | Fuyuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Haruko | Japanese | Haruko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Fuyuko | Japanese | Fuyuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Haruko | Japanese | Haruko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Hatsuko | Japanese | Hatsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Hideko | Japanese | Hideko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Hiroko | Japanese | Hiroko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Hisako | Japanese | Hisako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Hideko | Japanese | Hideko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Hiroko | Japanese | Hiroko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Hisako | Japanese | Hisako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Ikuko | Japanese | Ikuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Itsuko | Japanese | Itsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Kikuko | Japanese | Kikuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kimiko | Japanese | Kimiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Kimiko | Japanese | Kimiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Kinuko | Japanese | Kinuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kiyoko | Japanese | Kiyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kumiko | Japanese | Kumiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Kiyoko | Japanese | Kiyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kumiko | Japanese | Kumiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Kuniko | Japanese | Kuniko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Machiko | Japanese | Machiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Masako | Japanese | Masako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Masako | Japanese | Masako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Matsuko | Japanese | Matsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Michiko | Japanese | Michiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Mitsuko | Japanese | Mitsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Miyako | Japanese | Miyako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Michiko | Japanese | Michiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Mitsuko | Japanese | Mitsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Miyako | Japanese | Miyako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Mutsuko | Japanese | Mutsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Nagako | Japanese | Nagako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Naoko | Japanese | Naoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Nobuko | Japanese | Nobuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Naoko | Japanese | Naoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Nobuko | Japanese | Nobuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Ritsuko | Japanese | Ritsuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Sachiko | Japanese | Sachiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Sadako | Japanese | Sadako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Sachiko | Japanese | Sachiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Sadako | Japanese | Sadako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Sawako | Japanese | Sawako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Sayoko | Japanese | Sayoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Shigeko | Japanese | Shigeko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Shizuko | Japanese | Shizuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Shigeko | Japanese | Shigeko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Shizuko | Japanese | Shizuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Sueko | Japanese | Sueko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Sumiko | Japanese | Sumiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Sumiko | Japanese | Sumiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Taeko | Japanese | Taeko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Takako | Japanese | Takako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Takako | Japanese | Takako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Takeko | Japanese | Takeko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Tamako | Japanese | Tamako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Teruko | Japanese | Teruko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Teruko | Japanese | Teruko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Tokiko | Japanese | Tokiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Toshiko | Japanese | Toshiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Toyoko | Japanese | Toyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Toshiko | Japanese | Toshiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Toyoko | Japanese | Toyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Tsuneko | Japanese | Tsuneko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Utako | Japanese | Utako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Wakako | Japanese | Wakako | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Yaeko | Japanese | Yaeko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Yasuko | Japanese | Yasuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Yaeko | Japanese | Yaeko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Yasuko | Japanese | Yasuko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Yoriko | Japanese | Yoriko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Yukiko | Japanese | Yukiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Yuriko | Japanese | Yuriko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Aya | Japanese | Aya | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Ayame | Japanese | Ayame | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Yukiko | Japanese | Yukiko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Yuriko | Japanese | Yuriko | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Aya | Japanese | Aya | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Ayame | Japanese | Ayame | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Chidori | Japanese | Chidori | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Chigusa | Japanese | Chigusa | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Chitose | Japanese | Chitose | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Fusa | Japanese | Fusa | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Hisa | Japanese | Hisa | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kiku | Japanese | Kiku | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Kiku | Japanese | Kiku | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Kinu | Japanese | Kinu | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Kozue | Japanese | Kozue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Ume | Japanese | Ume | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Ume | Japanese | Ume | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Sada | Japanese | Sada | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Sayo | Japanese | Sayo | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Sono | Japanese | Sono | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Sumi | Japanese | Sumi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Tae | Japanese | Tae | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Tsuru | Japanese | Tsuru | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Tsuru | Japanese | Tsuru | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Yae | Japanese | Yae | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Hatsue | Japanese | Hatsue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Shizue | Japanese | Shizue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kasumi | Japanese | Kasumi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kaori | Japanese | Kaori | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Hatsue | Japanese | Hatsue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Shizue | Japanese | Shizue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kasumi | Japanese | Kasumi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kaori | Japanese | Kaori | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Michi | Japanese | Michi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Fumi | Japanese | Fumi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Fumi | Japanese | Fumi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Kimi | Japanese | Kimi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Kumi | Japanese | Kumi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Masae | Japanese | Masae | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Tomoyo | Japanese | Tomoyo | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Yachiyo | Japanese | Yachiyo | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Sayuri | Japanese | Sayuri | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Shizuka | Japanese | Shizuka | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Kazue | Japanese | Kazue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Sayuri | Japanese | Sayuri | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Shizuka | Japanese | Shizuka | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kazue | Japanese | Kazue | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Fujie | Japanese | Fujie | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Kiyomi | Japanese | Kiyomi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Yayoi | Japanese | Yayoi | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 | Nanae | Japanese | Nanae | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
-| Sanae | Japanese | Sanae | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
+| Sanae | Japanese | Sanae | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Mie | Japanese | Mie | woman | Wikipedia, category Japanese feminine given names (the name's own article, borne by several women) (one source) |
 
 ### Chinese women: 13 new
@@ -276,16 +336,16 @@ The encyclopaedia's category of Chinese feminine given names holds only 27 entri
 |---|---|---|---|---|
 | Ailing | Chinese | Ailing | woman | Wikipedia, the name's own article ("female Chinese given name"), category Chinese feminine given names (one source) |
 | Chunxia | Chinese | Chunxia | woman | Wikipedia, the name's own article ("Chinese female given name"), category Chinese feminine given names (one source) |
-| Lijuan | Chinese | Lijuan | woman | Wikipedia, the name's own article ("feminine given name"), category Chinese feminine given names (one source) |
+| Lijuan | Chinese | Lijuan | woman | Wikipedia, the name's own article ("feminine given name"), category Chinese feminine given names; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Meiling | Chinese | Meiling | woman | Wikipedia, the name's own article ("feminine Chinese given name"), category Chinese feminine given names (one source) |
 | Mingzhu | Chinese | Mingzhu | woman | Wikipedia, the name's own article ("Chinese feminine given name"), category Chinese feminine given names (one source) |
 | Ruolin | Chinese | Ruolin | woman | Wikipedia, the name's own article ("female Chinese given name"), category Chinese feminine given names (one source) |
 | Shujiao | Chinese | Shujiao | woman | Wikipedia, the name's own article ("female given name of Chinese origin"), category Chinese feminine given names (one source) |
-| Tingting | Chinese | Tingting | woman | Wikipedia, the name's own article ("feminine name of Chinese origin"), category Chinese feminine given names (one source) |
-| Xiaoyan | Chinese | Xiaoyan | woman | Wikipedia, the name's own article ("Chinese-language feminine given name"), category Chinese feminine given names (one source) |
+| Tingting | Chinese | Tingting | woman | Wikipedia, the name's own article ("feminine name of Chinese origin"), category Chinese feminine given names; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Xiaoyan | Chinese | Xiaoyan | woman | Wikipedia, the name's own article ("Chinese-language feminine given name"), category Chinese feminine given names; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Xinying | Chinese | Xinying | woman | Wikipedia, the name's own article ("Chinese female given name"), category Chinese feminine given names (one source) |
 | Yanmin | Chinese | Yanmin | woman | Wikipedia, the name's own article ("female given name of Chinese origin"), category Chinese feminine given names (one source) |
-| Yumei | Chinese | Yumei | woman | Wikipedia, the name's own article ("female given name of Chinese origin"), category Chinese feminine given names (one source) |
+| Yumei | Chinese | Yumei | woman | Wikipedia, the name's own article ("female given name of Chinese origin"), category Chinese feminine given names; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Liwen | Chinese | Liwen | woman | Wikipedia, the name's own article ("feminine given name (Li-wun, Li-wen)"), category Chinese feminine given names (one source) |
 
 ### Korean women: 22 new
@@ -294,28 +354,28 @@ The encyclopaedia's category of Korean given names (704 entries) does not mark s
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Eunju | Korean | Eunju (source spelling Eun-ju) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Eungyeong | Korean | Eungyeong (source spelling Eun-kyung) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Eunyeong | Korean | Eunyeong (source spelling Eun-young) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Hyejin | Korean | Hyejin (source spelling Hye-jin) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Hyeonsuk | Korean | Hyeonsuk (source spelling Hyun-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
+| Eunju | Korean | Eunju (source spelling Eun-ju) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Eungyeong | Korean | Eungyeong (source spelling Eun-kyung) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Eunyeong | Korean | Eunyeong (source spelling Eun-young) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Hyejin | Korean | Hyejin (source spelling Hye-jin) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Hyeonsuk | Korean | Hyeonsuk (source spelling Hyun-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Insuk | Korean | Insuk (source spelling In-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
 | Jeonghui | Korean | Jeonghui (source spelling Jung-hee) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Jeongsuk | Korean | Jeongsuk (source spelling Jung-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
+| Jeongsuk | Korean | Jeongsuk (source spelling Jung-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Jeongsun | Korean | Jeongsun (source spelling Jung-soon) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Gyeonghui | Korean | Gyeonghui (source spelling Kyung-hee) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
+| Gyeonghui | Korean | Gyeonghui (source spelling Kyung-hee) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Gyeongok | Korean | Gyeongok (source spelling Kyung-ok) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Gyeongsuk | Korean | Gyeongsuk (source spelling Kyung-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Migyeong | Korean | Migyeong (source spelling Mi-kyung) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Misuk | Korean | Misuk (source spelling Mi-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Miyeong | Korean | Miyeong (source spelling Mi-young) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Myeongsuk | Korean | Myeongsuk (source spelling Myung-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Sukja | Korean | Sukja (source spelling Sook-ja) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
+| Gyeongsuk | Korean | Gyeongsuk (source spelling Kyung-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Migyeong | Korean | Migyeong (source spelling Mi-kyung) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Misuk | Korean | Misuk (source spelling Mi-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Miyeong | Korean | Miyeong (source spelling Mi-young) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Myeongsuk | Korean | Myeongsuk (source spelling Myung-sook) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Sukja | Korean | Sukja (source spelling Sook-ja) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Sunhui | Korean | Sunhui (source spelling Soon-hee) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
 | Sunja | Korean | Sunja (source spelling Soon-ja) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Seonyeong | Korean | Seonyeong (source spelling Sun-young) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Yeonghui | Korean | Yeonghui (source spelling Young-hee) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
-| Yeongja | Korean | Yeongja (source spelling Young-ja) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data) (one source) |
+| Seonyeong | Korean | Seonyeong (source spelling Sun-young) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Yeonghui | Korean | Yeonghui (source spelling Young-hee) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Yeongja | Korean | Yeongja (source spelling Young-ja) | woman | Wikipedia, the name's own article (shown among the most common names of girls born in South Korea, 1940 to 1980, from government data); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 
 ### Japanese women, a second reading of the same category: 68 new
 
@@ -323,10 +383,10 @@ Older-stock names from the same category (names in -e, -yo and plain names, and 
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Akane | Japanese | Akane | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Akane | Japanese | Akane | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Asa | Japanese | Asa | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Chiharu | Japanese | Chiharu | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Chika | Japanese | Chika | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Chika | Japanese | Chika | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Haruyo | Japanese | Haruyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Hisae | Japanese | Hisae | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Kazuyo | Japanese | Kazuyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
@@ -337,13 +397,13 @@ Older-stock names from the same category (names in -e, -yo and plain names, and 
 | Masayo | Japanese | Masayo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Michie | Japanese | Michie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Mitsuyo | Japanese | Mitsuyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Miyo | Japanese | Miyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Miyo | Japanese | Miyo | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Nobue | Japanese | Nobue | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Noriyo | Japanese | Noriyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Sachie | Japanese | Sachie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Sachie | Japanese | Sachie | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Sachiyo | Japanese | Sachiyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Sumie | Japanese | Sumie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Suzu | Japanese | Suzu | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Suzu | Japanese | Suzu | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Tamae | Japanese | Tamae | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Tamayo | Japanese | Tamayo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Teruyo | Japanese | Teruyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
@@ -359,31 +419,31 @@ Older-stock names from the same category (names in -e, -yo and plain names, and 
 | Katsuyo | Japanese | Katsuyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Shige | Japanese | Shige | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Tane | Japanese | Tane | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Uta | Japanese | Uta | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Uta | Japanese | Uta | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Waka | Japanese | Waka | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Ayano | Japanese | Ayano | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Ayano | Japanese | Ayano | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Chise | Japanese | Chise | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Chie | Japanese | Chie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Emi | Japanese | Emi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Chie | Japanese | Chie | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Emi | Japanese | Emi | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Eri | Japanese | Eri | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Aiko | Japanese | Aiko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Kayoko | Japanese | Kayoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Kyoko | Japanese | Kyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Mieko | Japanese | Mieko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Junko | Japanese | Junko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Miyoko | Japanese | Miyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Kanako | Japanese | Kanako | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Mariko | Japanese | Mariko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Aiko | Japanese | Aiko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kayoko | Japanese | Kayoko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kyoko | Japanese | Kyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Mieko | Japanese | Mieko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Junko | Japanese | Junko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Miyoko | Japanese | Miyoko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Kanako | Japanese | Kanako | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Mariko | Japanese | Mariko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Sayako | Japanese | Sayako | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Sonoko | Japanese | Sonoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Kotoko | Japanese | Kotoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Tokuko | Japanese | Tokuko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Fumie | Japanese | Fumie | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Tomiko | Japanese | Tomiko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Fumie | Japanese | Fumie | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Tomiko | Japanese | Tomiko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Shoko | Japanese | Shoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Yuko | Japanese | Yuko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Ryoko | Japanese | Ryoko | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Hanae | Japanese | Hanae | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Yuko | Japanese | Yuko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Ryoko | Japanese | Ryoko | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Hanae | Japanese | Hanae | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Harue | Japanese | Harue | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Hatsumi | Japanese | Hatsumi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Nao | Japanese | Nao | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
@@ -398,17 +458,17 @@ Read the same way (the name's own article showing it among girls' names). Chaewo
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Chaewon | Korean | Chaewon (source spelling Chae-won) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 2013) (one source) |
-| Eunji | Korean | Eunji (source spelling Eun-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
+| Chaewon | Korean | Chaewon (source spelling Chae-won) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 2013); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Eunji | Korean | Eunji (source spelling Eun-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Eunjeong | Korean | Eunjeong (source spelling Eun-jung) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1970) (one source) |
-| Haeun | Korean | Haeun (source spelling Ha-eun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 2011) (one source) |
-| Hyeonju | Korean | Hyeonju (source spelling Hyun-joo) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1970) (one source) |
+| Haeun | Korean | Haeun (source spelling Ha-eun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 2011); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Hyeonju | Korean | Hyeonju (source spelling Hyun-joo) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1970); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Hyeonjeong | Korean | Hyeonjeong (source spelling Hyun-jung) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, the 1970s) (one source) |
-| Jieun | Korean | Jieun (source spelling Ji-eun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1980) (one source) |
-| Jihye | Korean | Jihye (source spelling Ji-hye) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1980 to 1990) (one source) |
+| Jieun | Korean | Jieun (source spelling Ji-eun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1980); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Jihye | Korean | Jihye (source spelling Ji-hye) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1980 to 1990); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Jihyeon | Korean | Jihyeon (source spelling Ji-hyun) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
-| Jiyeong | Korean | Jiyeong (source spelling Ji-young) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, the 1970s) (one source) |
-| Minji | Korean | Minji (source spelling Min-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990) (one source) |
+| Jiyeong | Korean | Jiyeong (source spelling Ji-young) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, the 1970s); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
+| Minji | Korean | Minji (source spelling Min-ji) | woman | Wikipedia, the name's own article (among the most common names of girls born in South Korea, 1990); Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 
 ### Chinese women, from the national name report: 16 new
 
@@ -416,21 +476,21 @@ The Ministry of Public Security's 2020 report on names gives the ten most used w
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Xiuying | Chinese | Xiuying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 1; 1960s, 1), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Xiulan | Chinese | Xiulan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 3; 1960s, 6), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Yulan | Chinese | Yulan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 4; 1960s, 4), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Guilan | Chinese | Guilan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 5), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Xiuzhen | Chinese | Xiuzhen | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 6), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Fengying | Chinese | Fengying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 7), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Yuzhen | Chinese | Yuzhen | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 8), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Yuying | Chinese | Yuying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 9), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Lanying | Chinese | Lanying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 10), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Xiuying | Chinese | Xiuying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 1; 1960s, 1), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Xiulan | Chinese | Xiulan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 3; 1960s, 6), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Yulan | Chinese | Yulan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 4; 1960s, 4), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Guilan | Chinese | Guilan | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 5), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Xiuzhen | Chinese | Xiuzhen | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 6), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Fengying | Chinese | Fengying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 7), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Yuzhen | Chinese | Yuzhen | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 8), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Yuying | Chinese | Yuying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 9), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
+| Lanying | Chinese | Lanying | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1959 and before, 10), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Ping | Chinese | Ping | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1960s, 5), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Hongmei | Chinese | Hongmei | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1970s, 7), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Hongmei | Chinese | Hongmei | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1970s, 7), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Jing | Chinese | Jing | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1970s, 5; 1980s and 1990s, 1), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Na | Chinese | Na | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1980s, 7), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Na | Chinese | Na | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1980s, 7), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Ling | Chinese | Ling | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1980s, 10), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
-| Ting | Chinese | Ting | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1990s, 2; 2000s, 1), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
+| Ting | Chinese | Ting | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1990s, 2; 2000s, 1), as excerpted and translated on the Behind the Name boards, 2025; Campbell, Behind the Name, Chinese feminine names, 2026 (feminine only) |
 | Xue | Chinese | Xue | woman | China, Ministry of Public Security, 2020 national name report, table of the most used women's names by birth decade (1990s, 6; 2000s, 8), as excerpted and translated on the Behind the Name boards, 2025 (one source) |
 | Xinyi | Chinese | Xinyi | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
 | Jiayi | Chinese | Jiayi | woman (FOR RULING, not counted: a name of girls born after 2000) | the same report and excerpt |
@@ -444,19 +504,19 @@ The Ministry of Public Security's 2020 report on names gives the ten most used w
 
 | new name | language | plain-letter spelling | sex or kind | sources |
 |---|---|---|---|---|
-| Aki | Japanese | Aki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Aki | Japanese | Aki | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Akiyo | Japanese | Akiyo | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Fumino | Japanese | Fumino | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Haruno | Japanese | Haruno | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Machi | Japanese | Machi | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Maki | Japanese | Maki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Mami | Japanese | Mami | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Mari | Japanese | Mari | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Miki | Japanese | Miki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Maki | Japanese | Maki | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Mami | Japanese | Mami | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Mari | Japanese | Mari | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
+| Miki | Japanese | Miki | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Misa | Japanese | Misa | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Misato | Japanese | Misato | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Miwa | Japanese | Miwa | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
-| Miyuki | Japanese | Miyuki | woman | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
+| Miyuki | Japanese | Miyuki | woman | Wikipedia, category Japanese feminine given names (the name's own article); Campbell, Behind the Name, Japanese feminine names, 2026 (feminine only) |
 | Mutsumi | Japanese | Mutsumi | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Nami | Japanese | Nami | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
 | Rie | Japanese | Rie | woman (SURPLUS, not counted: held back to balance the three peoples) | Wikipedia, category Japanese feminine given names (the name's own article) (one source) |
@@ -477,11 +537,11 @@ The encyclopaedia's list of the most popular given names in South Korea, from go
 | Chunja | Korean | Chunja (source spelling Chun-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists (one source) |
 | Hwaja | Korean | Hwaja (source spelling Hwa-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1945); the name's own article where one exists (one source) |
 | Jeongja | Korean | Jeongja (source spelling Jeong-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists (one source) |
-| Gyeongja | Korean | Gyeongja (source spelling Kyung-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists (one source) |
+| Gyeongja | Korean | Gyeongja (source spelling Kyung-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940, 1945); the name's own article where one exists; Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Myeongja | Korean | Myeongja (source spelling Myung-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1945); the name's own article where one exists (one source) |
 | Okja | Korean | Okja (source spelling Ok-ja) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1945); the name's own article where one exists (one source) |
 | Yeongmi | Korean | Yeongmi (source spelling Young-mi) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1960); the name's own article where one exists (one source) |
-| Yeongsuk | Korean | Yeongsuk (source spelling Young-sook) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940 to 1960); the name's own article where one exists (one source) |
+| Yeongsuk | Korean | Yeongsuk (source spelling Young-sook) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1940 to 1960); the name's own article where one exists; Campbell, Behind the Name, Korean feminine names, 2026 (feminine only) |
 | Yujin | Korean | Yujin (source spelling Yu-jin) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1990); the name's own article where one exists (one source) |
 | Seulgi | Korean | Seulgi (source spelling Seul-ki) | woman | Wikipedia, List of the most popular given names in South Korea (girls' tables, 1990); the name's own article where one exists (one source) |
 | Jiwon | Korean | Jiwon | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
@@ -506,6 +566,49 @@ The encyclopaedia's list of the most popular given names in South Korea, from go
 | Arin | Korean | Arin | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
 | Ayun | Korean | Ayun | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
 | Iseo | Korean | Iseo | woman (FOR RULING, not counted: a name of girls born after 2000) | the same list |
+
+### femaleNames, NAME POOLS 2 block: Chinese and Korean women first (the chair's ruling of 13:49 UTC 2026-12-21): 32 new, OVER TARGET
+
+THE COUNT. The list stood at its target of 336; these 32 bring it to 368, 32 over the target, added by the chair's ruling that the next women's names come from the Chinese and the Korean. None is a name of girls born after 2000: names that the sources tie to this century (Chae-yeong, Ye-won and the like) are left out.
+
+THE METHOD, THIS BLOCK. Chinese: names the names dictionary (Campbell, Behind the Name, its editorial entries, not its user-submitted ones) gives as feminine only, with Haiyan, which the dictionary gives as chiefly feminine and the 2021 national name report counts among the ten commonest two-character names (979,000 women, 43,000 men). Korean: (a) the names held in the round before because the opening of their encyclopaedia article did not state the sex; their articles' lists of bearers were read in full this sitting, and only those whose named bearers are all or nearly all women are admitted (held again, bearers of both sexes: Myung-hee, Hee-kyung, Soo-kyung, Jung-hwa, Hee-jung, In-young, Hye-won, Bo-kyung, Bo-yeon, Chun-hee, Chun-hwa, Sung-hee, Yeon-hee, Hwa-young, Myung-ok, Myung-hwa, Seon-ok, Bok-hee, Ae-jung, Jang-mi, Sung-mi); the -ja names are those the articles say were common under Japanese rule; (b) names the names dictionary gives as Korean and feminine only. Spellings in Revised Romanization, the hyphen dropped, the article's spelling in brackets.
+
+| new name | language | plain-letter spelling | sex or kind | sources |
+|---|---|---|---|---|
+| Haiyan | Chinese | Haiyan | woman | China, Ministry of Public Security, 2021 national name report, table of the ten most used two-character names (10th; chiefly women), as reported by China News Service, 2022, and excerpted and translated on the Behind the Name boards; Campbell, Behind the Name, Chinese names (feminine and masculine, feminine first) |
+| Lihua | Chinese | Lihua | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Liping | Chinese | Liping | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Qianqian | Chinese | Qianqian | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Shujuan | Chinese | Shujuan | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Xiaomei | Chinese | Xiaomei | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Xuemei | Chinese | Xuemei | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Yaling | Chinese | Yaling | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Yawen | Chinese | Yawen | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Yuanyuan | Chinese | Yuanyuan | woman | Campbell, Behind the Name, Chinese feminine names (feminine only) (one source) |
+| Mija | Korean | Mija (source spelling Mi-ja) | woman | Wikipedia, the name's own article (bearers all women, born 1941 to 1970; a -ja name of the years of Japanese rule) (one source) |
+| Hyeja | Korean | Hyeja (source spelling Hye-ja) | woman | Wikipedia, the name's own article (bearers all women, born 1938 to 1966; a -ja name of the years of Japanese rule) (one source) |
+| Seongja | Korean | Seongja (source spelling Seong-ja, Sung-ja) | woman | Wikipedia, the name's own article (bearers women, born 1918 to 1980; a -ja name of the years of Japanese rule) (one source) |
+| Mihui | Korean | Mihui (source spelling Mi-hee) | woman | Wikipedia, the name's own article (bearers women, born 1957 to 1974) (one source) |
+| Eunhui | Korean | Eunhui (source spelling Eun-hee) | woman | Wikipedia, the name's own article (bearers all women, born 1926 to 1994) (one source) |
+| Eunhye | Korean | Eunhye (source spelling Eun-hye) | woman | Wikipedia, the name's own article (bearers women, born 1955 to 1989) (one source) |
+| Eunmi | Korean | Eunmi (source spelling Eun-mi) | woman | Wikipedia, the name's own article (bearers women, born 1966 to 1988, and one of 2004) (one source) |
+| Eunsuk | Korean | Eunsuk (source spelling Eun-sook) | woman | Wikipedia, the name's own article (bearers women, born 1959 to 1986) (one source) |
+| Hyegyeong | Korean | Hyegyeong (source spelling Hye-kyung) | woman | Wikipedia, the name's own article (bearers all women, the earliest of the eighteenth century) (one source) |
+| Gyeonghwa | Korean | Gyeonghwa (source spelling Kyung-hwa) | woman | Wikipedia, the name's own article (bearers women, born 1948 to 1986) (one source) |
+| Seonhui | Korean | Seonhui (source spelling Sun-hee, Seon-hui) | woman | Wikipedia, the name's own article (bearers women, the earliest born 1696) (one source) |
+| Sunok | Korean | Sunok (source spelling Sun-ok, Soon-ok) | woman | Wikipedia, the name's own article (bearers women, born 1917 to 1983) (one source) |
+| Miseon | Korean | Miseon (source spelling Mi-sun) | woman | Wikipedia, the name's own article (bearers women, born 1959 to 1996) (one source) |
+| Miran | Korean | Miran (source spelling Mi-ran) | woman | Wikipedia, the name's own article (bearers all women, born 1975 to 1985) (one source) |
+| Hyemi | Korean | Hyemi (source spelling Hye-mi) | woman | Wikipedia, the name's own article (bearers women, born 1974 to 1991) (one source) |
+| Huiseon | Korean | Huiseon (source spelling Hee-sun) | woman | Wikipedia, the name's own article (bearers women, born 1972 to 1986) (one source) |
+| Myeongsun | Korean | Myeongsun (source spelling Myung-soon) | woman | Wikipedia, the name's own article (bearers women, born 1929 to 1992) (one source) |
+| Hyeyeong | Korean | Hyeyeong (source spelling Hye-yeong, Hye-young) | woman | Campbell, Behind the Name, Korean feminine names (feminine only) (one source) |
+| Euna | Korean | Euna (source spelling Eun-a) | woman | Campbell, Behind the Name, Korean feminine names (feminine only) (one source) |
+| Bora | Korean | Bora | woman | Campbell, Behind the Name, Korean feminine names (feminine only; a native Korean word, "purple") (one source) |
+| Iseul | Korean | Iseul | woman | Campbell, Behind the Name, Korean feminine names (feminine only; a native Korean word, "dew") (one source) |
+| Nari | Korean | Nari | woman | Campbell, Behind the Name, Korean feminine names (feminine only; a native Korean word, "lily") (one source) |
+
+AN AGE NOTE FOR THE CHAIR. The Korean names here are of the twentieth century, as all the Korean women's names found so far; Bora, Iseul and Nari are native-word names, which came into use in the later twentieth century. Lihua was also the name of a Han empress consort; the dictionary gives it as a general feminine name, not hers alone.
 
 ## surnames (family names)
 
@@ -935,7 +1038,7 @@ New rows: 330; with today 110 the list stands at 440 of 440. Tags: Chinese (piny
 | Akihisa | Japanese (Hepburn) | Akihisa | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
 | Akinobu | Japanese (Hepburn) | Akinobu | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
 | Akinori | Japanese (Hepburn) | Akinori | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
-| Akito | Japanese (Hepburn) | Akito | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
+| Akito | Japanese (Hepburn) | Akito | man | Wikipedia contributors, Category: Japanese masculine given names, 2026; Campbell, Behind the Name, Japanese masculine names, 2026 |
 | Akitoshi | Japanese (Hepburn) | Akitoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
 | Akiyoshi | Japanese (Hepburn) | Akiyoshi | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
 | Asao | Japanese (Hepburn) | Asao | man | Wikipedia contributors, Category: Japanese masculine given names, 2026 (one source) |
@@ -1122,6 +1225,18 @@ New rows: 330; with today 110 the list stands at 440 of 440. Tags: Chinese (piny
 - Wikipedia contributors, Category: Japanese masculine given names (A to Kanehisa, two pages), and Category: Chinese masculine given names, read 2026.
 
 ## Sources opened
+
+- NAME POOLS 2 (this sitting): Jung Chi-young, Korean Perceptions of the Environment as Viewed through Village Names, Korea Journal 52.1, 2012 (opened in full: the front and back morphemes of Korean village names before 1914).
+
+- NAME POOLS 2: Henderson, Chinese Place Names, 1998 (the table reopened, the remaining characters read); Wikipedia contributors, Place names in China and Korean placenames, 2026; Guide to Japanese Place Name Kanji, 2026 (opened in full this time).
+
+- NAME POOLS 2: the Chinese, Japanese and Korean encyclopaedias' own entries for every new example town (county, city, ward, town and neighbourhood entries), read by query, 2026.
+
+- NAME POOLS 2: Campbell, Mike, Behind the Name, Chinese, Korean and Japanese feminine names listings and Japanese, Chinese and Korean masculine names listings (the editorial entries with their gender marks; not the user-submitted names), read 2026; used for the new women's rows and as the second source added to 121 one-source given-name rows (point f), each only where the dictionary gives the name for that sex alone.
+
+- NAME POOLS 2: China, Ministry of Public Security, 2021 national name report, as reported by China News Service, 24 January 2022, and excerpted and translated on the Behind the Name boards (the ten most used two-character names with counts by sex).
+
+- NAME POOLS 2: Wikipedia contributors, the Korean given-name articles held in the round before (Mi-ja, Hye-ja, Eun-hee and 39 more), read in full with their lists of bearers, 2026.
 
 - Wikipedia contributors: List of the most popular given names in South Korea (girls' tables, 1940 to 2021, from South Korean government data), 2026.
 
