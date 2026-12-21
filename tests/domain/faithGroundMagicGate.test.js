@@ -39,7 +39,7 @@ function draws(town, band) {
 
 describe('AR-8b: DS-FTH-4 states no worked magic in a town configured without magic', () => {
   test('the fixture: Becanha is born magic off, and its twin with magic on', () => {
-    expect(TOWN.off.name).toBe('Becanha');
+    expect(TOWN.off.name).toBe('Matlalapan'); // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same town's new name; was Becanha
     expect(TOWN.off.config.magicExists).toBe(false);
     expect(TOWN.on.config.magicExists).not.toBe(false);
   });
