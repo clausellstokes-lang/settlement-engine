@@ -312,3 +312,12 @@ by itself; the next chair rules on each step.
    words) with the apple pass's rows beside it and OWNER-NAMES.md on the names lane (the names); nothing on them is
    built until the owner has struck. The base powers' simpler names are ruled and told to the owner (AA-20 point 12),
    and are built by the rank rule's next seat unless struck. (5) If a later entry follows this one, it governs.
+
+26. AT AA-21 (written 00:38 UTC on 2026-12-21): AFTER THE STOP. (1) On the owner's word, the strict pass (the apple
+   pass) is FINISHED over every surface, a settlement's page in Read and Edit mode included; nothing was built (AA-21
+   points 2 to 5). (2) THE OWNER APPROVED the first sheet whole (231 changes; "Off by default" cut from the two card
+   lines) and holds the second (140 changes) to strike. (3) The building of both is the next account's: page by page,
+   in small merges, with a second reader for every line about money, sign-in, consent or what a share shows; then the
+   page-level read of the long pages (AA-21 point 7, strikeable). (4) Two seats closed after AA-20 with their notes
+   alone (AA-21 point 1); the combined copy is unchanged. Everything else in point 25 stands. If a later entry follows
+   this one, it governs.

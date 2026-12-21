@@ -4330,3 +4330,57 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     names have joined; (9) the rest of entry N-145, in the owner's order.
   - 14. If a later entry follows this one, it governs.
 
+- **AA-21 AFTER THE STOP: THE OWNER ORDERS THE STRICT PASS FINISHED, A SETTLEMENT'S PAGE INCLUDED, AND THE BUILDING
+  LEFT TO THE NEXT ACCOUNT; THE FIRST SHEET IS APPROVED WHOLE; THE PASS IS FINISHED AND ITS SECOND SHEET GOES TO THE
+  OWNER; A PAGE-LEVEL READ OF THE LONG PAGES IS DECIDED FOR THE NEXT ACCOUNT; TWO MORE SEATS CLOSE (written 00:38 UTC
+  on 2026-12-21)**
+  - 1. THE RECORD stood pushed at `eb118806c38a5ebebd3e45d5a15eaea69f954fa7` (AA-20) before this entry. Since it, two
+    seats closed with their notes alone, each read by name: the town editor's lane `lane/town-second-2026-12-20` at
+    `1c54802f61afc26e87cb1d753448c34572adbb4e` (its last code at `ad6a5ef111c9d5378a0632ba9ce1f027a5ed331d`, unit 7
+    (b); two questions wait for a ruling with a second reader, both named in its RESUME PLAN), and the merger's lane
+    `lane/fifth-join-2026-12-13` at `22747bf4953c18ccc6c28604622379520b27befa` (the whole suite's shards 1 to 3 of 8
+    run on merge 21, no new red; shards 4 to 8 and the browser files are its RESUME PLAN). The combined copy is
+    unchanged: `2f669b080f5314cfabc5b0c053f389409bec07a0`.
+  - 2. THE OWNER'S WORDS, letter for letter (UTC, 2026-12-21). 00:06:42: "Also apply the apple pass to the dossier on
+    everything that is not specific to the settlements (labels, instructions, examples, etc)". About 00:11, quoting
+    the chair's line (its bullet written here as a dash): "Strike: - I marked 2 lines that cut "Off by default" from a
+    consent line. Strike those to keep it. I approve everything else Also finish the rest of the apple pass leaving
+    the implementation to the next account." 00:12:56: "Actually i meant to cut "off by default" from those lines".
+    00:13:33: "How do you think this improves the language of the website?" 00:15:44: "Does the apple pass also cover
+    organization, flow, coherence, and cohesiveness of whole pages, paragraphs, and texts? Like the guide or the about
+    pages?"
+  - 3. RULED BY THE OWNER: the first sheet of the strict pass (the owner's name for it: the apple pass), 231 changes,
+    is APPROVED WHOLE, and "Off by default" goes from the two card lines (the save-my-card box when buying credits,
+    and the automatic top-up line on the Subscription page). The box and the switch still start off; only the words
+    go, and the second reader confirms that both start off when they are built. The chair reads "everything else" as
+    covering the census's sheet of 91 too (the chair's brief had said they go along with the pass); a second reader
+    confirms that reading before any of the 91 is built.
+  - 4. THE PASS IS FINISHED over every surface it names. One workflow of three readers (00:12 to about 00:33 UTC),
+    each reading the pass's lessons through before its table, as the owner ordered on 2026-12-20: the rest of a
+    settlement's page in Read mode; a settlement's page in Edit mode (with the town editor's and the pop-ups' lanes
+    where they change a page); and the rest of the Forge's, the Library's and the Account's tables. The table of
+    About, the Guide and the legal pages was already whole. Not read: the Library's campaign import pages (about a
+    thousand lines) and the DM Screen (hidden for release). The Forge's Advanced form was read from its code alone.
+    Nothing was built and no seat was opened.
+  - 5. THE SECOND SHEET went to the owner at about 00:36 UTC: 140 changes, 23 of them held lines (money, sign-in,
+    account, consent, what a share shows). The chair read the held lines first: two drafts were reworded because they
+    said more than is true; one consent keeps its exact word for what is collected; one draft was dropped because it
+    read as every plan's limit; one line follows the owner's own ruling of 00:12:56 (strikeable); one plan name is to
+    be checked when built. The tables, the chair's reading and both sheets are in the chair's private state. The owner
+    strikes, and what is left is built.
+  - 6. FOUND BY THE READERS, NOT WORDS, for the next account: a switch on the Account's Data page whose own words say
+    it controls nothing; the Library's bulk bar offering an action that each row hides; a status filter for a state no
+    town can reach; a support form field whose name a word change alone would not make true; one preferences section
+    that nothing mounts. Two rows need care when built: one renames a fold whose old name the Terms still use (the
+    Terms are the owner's), and one changes two sentences held fixed elsewhere, which change together (a reading for
+    the second reader: it may change a test).
+  - 7. DECIDED BY THE CHAIR, STRIKEABLE BY THE OWNER: the pass reads line by line, so it does not test a long page as
+    a whole. After the line pass is built, one page-level read of the long pages (the home page, About, the Guide, the
+    Founders' pages, the Roadmap, pricing) for their order, one point a paragraph, their flow and one description of
+    the site, old beside new, for the owner to strike; the legal texts stay the owner's. Not begun on this account, to
+    keep inside the owner's line.
+  - 8. THE NEXT ACCOUNT works in the order of AA-20 point 13 and PICK-UP point 25, with this added: the building of
+    both sheets (what the owner leaves), page by page, in small merges, with a second reader for every line about
+    money, sign-in, consent or what a share shows; then the page-level read of point 7. If a later entry follows this
+    one, it governs.
+
