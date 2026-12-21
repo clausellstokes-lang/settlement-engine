@@ -150,6 +150,10 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
   variables, the dashed line, the fill, the words' colours, both drag-over values); a second case: the picker opens.
 - Run by name, green: coverImageFieldStorageLifecycle, shareSettingsWords, organicVars, blotGrey; deepCraftKillList's
   two ceilings red as on the base.
+- THE PICTURES, 1440 by 900, scale 2, the Sharing page's empty cover zone: `pictures/L3-struck-old.png` (OLD, the tip
+  `5db6229e`: the blot) and `pictures/L3-struck-new.png` (NEW, `ff658fbe4`: the box); each on its own tree's dev server
+  (`vite --mode e2e`), by `pictures.mjs --row L3`. STALE: the lane alone, not the combined site; a dev server, not a
+  build; its "flags" button is not the product's.
 
 ## LOOK 2: STOP
 
@@ -173,4 +177,4 @@ hides_not_carried (the powers page closed); shareSettings.js:56, 58 (ShareToGall
 2. `git fetch origin lane/look-2026-12-21`, check it out, `npm ci`.
 3. LOOK 2's list is DONE: the measure, F1 to F8, H1 to H4 (previewFailed by the chair's re-aim) and the chair's
    three (c) rulings, built and pushed; L3 struck (`ff658fbe4`). HELD commits wait for a second reader.
-4. Owed: the picture pair of the empty cover zone (OLD `5db6229e`, NEW `ff658fbe4`) at desk width.
+4. The L3 picture pair is taken (above). Nothing owed.
