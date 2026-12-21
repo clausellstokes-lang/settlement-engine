@@ -6,6 +6,7 @@ import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
 import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
+import { allowsGeneratedContent, resolveGenerationContentProfile } from '../domain/generationContentProfile.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): the card prints the British word; the toggle's key and the filter keep the stored name (the filter finds both)
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
@@ -95,6 +96,17 @@ export function goodsOfTier(tier) {
   return getGoodsForTier(tier);
 }
 
+// THE CHOSEN THEME'S GOODS ALONE (MEND 1 (F6)): the tier's list less what the theme does not allow, by the generator's own
+// question (domain/generationContentProfile.js); a force left standing from another theme is refused by the generator itself.
+function useGoodsOffered(tier) {
+  const contentProfile = useStore(s => s.config?.contentProfile);
+  const contentBoundaries = useStore(s => s.config?.contentBoundaries);
+  return useMemo(() => {
+    const theme = resolveGenerationContentProfile({ contentProfile, contentBoundaries });
+    return goodsOfTier(tier).filter(g => allowsGeneratedContent(theme, g.name));
+  }, [tier, contentProfile, contentBoundaries]);
+}
+
 // SITE-PAGE CREATE R, cures (f) and (j): a good matches when every word of the text is found, in any order, in its name,
 // its description or its category (searchWords.js).
 export function goodsMatching(goods, search) {
@@ -133,7 +145,7 @@ export function goodsShown(goods, search, filterMode, goodsToggles, tier) {
 export function useGoodsMatchCount(query, filterMode = 'all') {
   const tier = useStore(selectTierForGrid);
   const goodsToggles = useStore(s => s.goodsToggles);
-  const goods = useMemo(() => goodsOfTier(tier), [tier]);
+  const goods = useGoodsOffered(tier);
   return goodsShown(goods, query, filterMode, goodsToggles, tier).length;
 }
 
@@ -148,7 +160,7 @@ function GoodsPanel({ query = '' } = {}) {
   const search = query;
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
 
-  const goods = useMemo(() => goodsOfTier(tier), [tier]);
+  const goods = useGoodsOffered(tier);
 
   const getKey = name => goodKeyOf(tier, name);
 
