@@ -340,14 +340,25 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (every.length > 1) {
       const hide = act === 'hide';
       setHeld({ base: overrides, value: every.reduce((v, a) => (closedCardAddresses(v).has(a) !== hide ? overridesAfterEye(v, a) : v), shown) });
+      // A SHOW LAYS EACH GOOD ANSWER ON THE ROW AS IT COMES, so a show that fails part way leaves the page reading what the row holds
+      /** @type {object | null} */
+      let laid = null;
       try {
         let answer = /** @type {unknown} */ (shown);
         if (hide) answer = await closeCardEyes(saveId, every, shown, { setEye });
-        else for (const a of every) if (closedCardAddresses(answer).has(a)) answer = await setEye(saveId, a, false);
+        else {
+          for (const a of every) {
+            if (!closedCardAddresses(answer).has(a)) continue;
+            answer = await setEye(saveId, a, false);
+            if (!answer || typeof answer !== 'object') throw new Error('not carried');
+            laid = /** @type {object} */ (answer);
+            updateSavedSettlement?.(saveId, { gallery_member_overrides: laid });
+          }
+        }
         setHeld({ base: overrides, value: /** @type {object} */ (answer) });
         updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
       } catch {
-        setHeld(null);
+        setHeld(laid ? { base: overrides, value: laid } : null);
         setFailed({ address, act });
       }
       return;

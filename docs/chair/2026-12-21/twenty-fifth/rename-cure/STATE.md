@@ -81,6 +81,14 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 | M3 | 2440635a: the lay-back after a failed Save leaves a change another writer made to the library's row (or the open town) meanwhile. Case added to tests/store/townEditSaveFails, red first. 18 named files (the shared Save, the three live pages and their two files under tests/security), 69 cases green |
 | M4 | run after a build at 2440635a: tests/build/vendorPdfLazy 5 red (the engine and anchored-leaf chunks in the entry closure, a chains-half table, a consumer's flag, a prose leaf), the SAME 5 red on a build of the base 92efa587; its byte cases and tests/build/firstPaintNonJs, townEditSessionLazy green; the entry closure's chunks of the same sizes on both builds. Not this lane's; nothing changed |
 
+## READER 3'S FAULTS (the chair's order of 2026-12-21; each red first, a commit of its own, HELD for READER 3)
+
+| label | state |
+| --- | --- |
+| F1 (the kit, a live page) | the commit that carries this row: a show of a card drawn under more than one id lays each good answer on the row as it comes, so a show that fails part way leaves the page and the store reading what the row holds. Case: tests/ui/cardEyeShowFails (3; under two ids and under three, the door failing on its 2nd call; red on beb68193, the anchor green). 30 named files (415 cases; 3 chain files, one worker) green |
+| F2 (the closed page) | NOT BEGUN: the leave dialog while a hide is owed, in the chair's words |
+| W1 (N1's case) | NOT BEGUN: the second card's check |
+
 ## NOT THIS LANE'S (they wait on a database file)
 
 - S8
@@ -139,7 +147,7 @@ ad46957d89 (14:50 UTC on 2026-12-21).
 
 1. POWERS_PAGE_OPEN stays false; e2e/town-powers-rename.spec.js stays red while it is closed. "Thieves' Guild" keeps its name.
 2. Pushed and green by name: N1 to N5, S2, S1's page-side parts, S4's second part, M1, M2, M3, M4 (shas in the tables).
-3. (a) to (c) DONE and pushed; (c)'s results in its section above; both named changes pushed alone, HELD for the fresh reader.
+3. (a) to (c) DONE and pushed; both named changes pushed alone, HELD. NOW: READER 3's F1, F2, W1 in that order (their table); then one line to the chair.
    A lane red under tests/security: STOP, tell the chair.
 4. townPowersSmallTruths' first case stays as RENAME 2 left it (above).
 5. Owed for the chair's reading: the held lines (N4's, S1's field carry), FOR STRIKING, the re-aims.
