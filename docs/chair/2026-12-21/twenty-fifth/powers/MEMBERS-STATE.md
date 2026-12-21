@@ -1,4 +1,4 @@
-# MEMBERS 1 STATE (2026-12-21 05:47 UTC)
+# MEMBERS 1 STATE (2026-12-21 06:20 UTC)
 
 LANE: lane/powers-members-2026-12-21, made at fed27035b (the tip of lane/powers-economy-2026-12-21)
 
@@ -12,6 +12,11 @@ BUILT (by sha: see the commits' subjects on this lane, in order)
 - the cure: houseOwnBacksOf in src/domain/dossier/powerSupport.js, read by castPowers.js, addPerson.js (two sites), houseCrisis.js, rulerKin.js and by nothing else
 - the roster walker's row for houseCrisis.js names the function it now hands the roster to
 
+UNIT 2, THE LIST BEHIND A POWER (the chair's order of 05:37 UTC): built
+- the red case: tests/domain/dossier/supportAboveNought.test.js (the base part of nought red before the filter; the slider at nought was already unlisted and is pinned)
+- the filter: one line in deriveFactionSupport (src/domain/dossier/powerSupport.js), the one home of PowerTab.jsx and power/PowerStrata.jsx; a back at nought is not listed and not counted
+- no pin and no stored town's count moved: the 97 test files naming the list, the Power tab or the strata show the same red cases with and without the filter (16 files red either way, none the filter's)
+
 THE TESTS RE-AIMED (file, old, new, cause)
 - tests/lint/ruinFilterRoster.walker.test.js: the HANDS ON row of src/domain/townEdit/houseCrisis.js, fn houseBacksOf, now fn houseOwnBacksOf; the file calls the new reading
 
@@ -24,9 +29,10 @@ RED AND WHY (run by name: the 78 test files that name the changed files)
 - red on fed27035, green after the cure: goalSentencesOnceInTown's thorp case
 
 FOR STRIKING
+- unit 2: a house nothing landed on (the default, at nought by design) is still listed behind the ruling power; the order named the slider and the base part alone
 - the order's red case names the occupied town's ruling power; that town's ruler (Town Council) held 9 members before and after the base, so the case pins the whole table there (the occupiers at 2) and a second town under one ruling kind (c24-town-5) for the ruling power
 
-THE ONE FACT (order point 4): sent to the chair by message; nothing built
+THE ONE FACT (order point 4): sent to the chair by message; then built as unit 2 above
 
 CHOICES NOT BUILT
 - castPowers.test.js's Church Council case re-aimed to read houseOwnBacksOf at its figures before the base
@@ -35,7 +41,7 @@ NOT FOUND: nothing
 
 RESUME PLAN
 1. Fetch origin lane/powers-members-2026-12-21; npm ci.
-2. The cure is whole: one reading, four readers. Build nothing more unless the chair orders it.
+2. Both units are whole: one reading with four readers; one filter in deriveFactionSupport. Build nothing more unless the chair orders it.
 3. If the chair rules the Church Council case moves: in tests/generators/people/castPowers.test.js read houseOwnBacksOf in that case, figures as before 607fa3b9c, a commit of its own.
-4. Rerun by name through scripts/gate-tail.sh: castMembersBeforeBase, castPowers, houseCrisis, addPerson, ruinFilterRoster.walker.
+4. Rerun by name through scripts/gate-tail.sh: castMembersBeforeBase, supportAboveNought, castPowers, powerSupport, houseCrisis, addPerson, ruinFilterRoster.walker.
 5. Push by git push origin HEAD:refs/heads/lane/powers-members-2026-12-21; one line to the chair with the sha.
