@@ -115,12 +115,15 @@ export const SOUTH_ASIAN_PLACE_PREFIXES = Object.freeze(['Nava', 'Maha', 'Shri',
   'Vijaya', 'Naga', 'Kil', 'Mel', 'Vada', 'Singha', 'Am', 'Bel', 'Pipar', 'Jam', 'Char', 'Bagh', 'Bhains', 'Hathi', 'Panch',
   'Tumri', 'Dhan', 'Rani', 'Raja', 'Kotta', 'Lal', 'Ane', 'Kanaka', 'Periya', 'Madhu', 'Rai', 'Son', 'Shanti', 'Vadakku',
   'Thekke', 'Bara', 'Thulo', 'Ratna', 'Puli', 'Poon', 'Perum', 'Sem', 'Vella', 'Mayil', 'Karun', 'Kal', 'Then', 'Idai', 'Pazha',
-  'Siru', 'Nedu']);
+  'Siru', 'Nedu',
+  // WIRED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (ii)): the list's wired town halves the pool's copy did not take, in the list's order
+  'Dera', 'Gin', 'Kolon', 'Mee', 'Bad', 'Teka', 'Mur', 'Yera', 'Kappa', 'Shira', 'Narayan', 'Chak', 'Kali', 'Vadakke',
+  'Juna', 'Sano', 'Kovil', 'Chhui', 'Puthen', 'Gopal', 'Mala', 'Fateh', 'Di', 'Pal', 'Thalai', 'Aatru', 'Kuru', 'Mettu']);
 /** The endings: the culture's town endings as they stand. */
 export const SOUTH_ASIAN_PLACE_ENDINGS = Object.freeze(['kheta', 'sthana', 'giri', 'nagara', 'pura', 'thal', 'ghatta', 'kund',
   'pat', 'kuta', 'kataka', 'dvara', 'prastha', 'vataka', 'vati', 'mala', 'pataka', 'agrahara', 'kota', 'bari', 'hatta', 'samudra', 'nand',
   'durga', 'pattana', 'agam', 'vasaka', 'parvata', 'tala', 'grama',
-  'garh', 'halli', 'palle', 'ur', 'uru', 'patnam', 'cherla', 'gudem', 'seema', 'vada', 'gaon', 'para', 'padra', 'vasana', 'wadi',
+  'palle', 'ur', 'uru', 'patnam', 'cherla', 'gudem', 'seema', 'vada', 'gaon', 'para', 'padra', 'vasana', 
   'wari', 'auli', 'oli', 'vali', 'ner', 'khed', 'tur', 'bhavi', 'gud', 'keri', 'pete', 'kote', 'cheri', 'nad', 'kulam', 'angadi',
   'kad', 'kunnu', 'puzha', 'kode', 'kara', 'kal', 'patti', 'madai', 'adam', 'pettai', 'mura', 'chhara', 'mau', 'gama', 'goda',
   'pitiya', 'tota', 'watta', 'wela', 'wila', 'mulla', 'ana', 'pe', 'tar', 'pokhari', 'chowk', 'dih', 'sar', 'pani', 'bandh',

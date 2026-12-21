@@ -58,8 +58,8 @@ export const STEPPE_CLANS = Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merk
   'Yorqin', 'Jirgin', 'Barlas',
   'Belgunud', 'Bugunud', "Je'ured", 'Adargin', "Uru'ud", 'Oronar', 'Qongqotan', 'Qabturqas', 'Jurkin', 'Qorilar', 'Ikires',
   'Saqayid', 'Qorulas', "Toqura'ud", 'Tarqud', 'Uduyid', "U'as", "Qa'ad", "Duta'ud", 'Alchi', 'Aruqai', "Ayiri'ud", "Buiru'ud",
-  'Dongqayid', 'Tubegen', 'Chinos', 'Sukeken', 'Nichugud', 'Guchugud', "Qarta'ad", 'Kingqiyadai', 'Eljigin', "Jarchi'ud",
-  'Buyant', 'Dughlat', 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi', "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud",
+  'Dongqayid', 'Tubegen', 'Chinos', 'Sukeken', 'Nichugud', 'Guchugud', "Qarta'ad", 'Kingqiyadai', "Jarchi'ud",
+  'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi', "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud",
   'Mudan', 'Tudaqlin', 'Albad', "Toba'ud", "Changshi'ud", 'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin',
   'Ildurgin', 'Qaranud', "Ja'uriyad", "Qongli'ud"]);
 /** T8: the ruling house and its blood kin (N-34 point 3 (b)); a wife keeps her birth clan. */
@@ -84,6 +84,25 @@ export const STEPPE_GROUNDS = Object.freeze({
   Bayan: 'the Rich: bayan, rich (the same glossary); never "Bayan Bayan" (the row\'s `refused`)',
   Qonggirad: 'the chief consort clan: the first wife and many empresses (an encyclopaedia)',
   "Olqunu'ud": 'an offshoot of the Qonggirad (an encyclopaedia); the mother of the first khan\'s clan (recalled)',
+  // GROUNDED 2026-12-21 by NAMES WIRE 2 (WIRE-STATE kind (iii)): a wired row's ground is its row in the name pools' wire file, shown to the owner
+  Soqor: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Mungqaq: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Ebugen: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Yeke: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Uchugen: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Kuluk: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  "Qacha'u": 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Sem: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Girte: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  "Qo'a": 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Otchigin: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Doqshin: 'its row in the name pools\' wire file STEPPE_TRAITS',
+  Ikires: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',
+  Merkit: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',
+  Jalayir: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',
+  Suldus: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',
+  Taichiud: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',
+  Qorulas: 'its row in the name pools\' wire file STEPPE_CONSORT_CLANS',
 });
 
 /**

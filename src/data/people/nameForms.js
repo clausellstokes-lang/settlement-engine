@@ -201,7 +201,7 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Belgunud', 'Bugunud', "Je'ured", 'Adargin', "Uru'ud", 'Oronar', 'Qongqotan', 'Qabturqas', 'Jurkin', 'Qorilar',
         'Ikires', 'Saqayid', 'Qorulas', "Toqura'ud", 'Tarqud', 'Uduyid', "U'as", "Qa'ad", "Duta'ud", 'Alchi', 'Aruqai',
         "Ayiri'ud", "Buiru'ud", 'Dongqayid', 'Tubegen', 'Chinos', 'Sukeken', 'Nichugud', 'Guchugud', "Qarta'ad",
-        'Kingqiyadai', 'Eljigin', "Jarchi'ud", 'Buyant', 'Dughlat', 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi',
+        'Kingqiyadai', "Jarchi'ud", 'Mangqol', 'Jait', "Qongqa'ud", 'Kirkin', 'Turi',
         "Kumsa'ud", 'Nilqan', 'Sungqud', 'Kuyin', "Nira'ud", 'Mudan', 'Tudaqlin', 'Albad', "Toba'ud", "Changshi'ud",
         'Harigan', "Sanchi'ud", "Suqai'ud", "Budu'ud", 'Kilungqud', 'Qirjin', 'Ildurgin', 'Qaranud', "Ja'uriyad",
         "Qongli'ud", 'Golden Kin']),
