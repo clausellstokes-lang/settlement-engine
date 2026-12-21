@@ -1,8 +1,76 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat now: POP-UPS 9 (its section is the first below). Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
+Seat now: POP-UPS 10 (its section is the first below). Before it: POP-UPS 9. Before it: POP-UPS 8. Before it: POP-UPS 7. Before it: POP-UPS 6. Before it: POP-UPS 5, a builder of the twenty-fifth chair (session_01FbPLbfh7dQQL1Kuspv9seL), seated at
 `0b18f6b10b0897aa0d79349e9f269d4ab6be3b8b` (checked). Its order is its seating message's point 4, units (a) to (g). Its rulebook is
 `docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md` on the record branch. Before it: POP-UPS 4, seated at `9baf923a`.
+
+## POP-UPS 10 (begun 16:35 UTC on 2026-12-21)
+
+- SEATED at `d4af42d9` (checked). Order: its seating message's point 3: (e) "Buy credits" removed entirely; (f1), (f2),
+  (f3); (g) the gallery's Report form in place; (h) the closing count.
+- UNIT (e), THE OPENERS' TABLE (measured at `d4af42d9`; class by the chair's rule; every one built so):
+  - (1) TO THE PRICING PAGE, words kept: `OutputContainer.jsx` "View plans" (the credits recovery, via
+    DossierSessionNotices); `FaithSection.jsx` "Awaken the pantheon" (drawn only while the Realm door is open; its
+    moment kept); `eventComposer/EventComposerDeityField.jsx` "Upgrade to premium" (EventComposer has no live mount);
+    `DeityAssignmentPanel.jsx` both upsell buttons (mounted by the map's AssignDeityFromMap, tabled); `organic/
+    editModeVerbs.jsx` "Full editor" (hidden while its switch is closed); `compendium/CustomContentGate.jsx` "Upgrade to
+    Premium"; `primitives/LockedDestination.jsx` the default CTA (an onCta still wins); `generate/PlaceInRegionCard.jsx`
+    "Upgrade"; `pricing/PricingMomentCard.jsx` a slate or signed-in moment's press; `settlementDetail/
+    SettlementDetailActions.jsx` the Edit press (no live mount). The pricing page's navigate keeps every leave guard.
+  - (2) NOTHING OPENS, the refusal's words stay: `SettlementsPanel.jsx` the size refusal (RefusalNotice states it);
+    `store/aiSlice.js` both credit shortages (aiError "Insufficient credits ..." stays, with "View plans");
+    `settlements/LivingWorldGates.jsx` both locked reaches and `instant/InstantWorldEntry.jsx` the locked reach (each keeps
+    its pricing moment; all three behind the closed Realm door).
+  - NOTHING OPENS, NO CLASS FITS (FOR STRIKING below): the moments fired after a success, not a press or a refusal:
+    `settlement/PhaseBadge.jsx` and `settlementDetail/useNextActionRailHandlers.js` first_canonize, the rail's first_ai_use
+    (narrate), `SettlementDetail.jsx` first_canon_export. Each moment's call goes whole (its one act was the part).
+  - HANDED ON, now gone: `EventComposer.jsx` and `SettlementDossierHero.jsx` (the prop), `SettlementDetail.jsx` editVerbs.
+  - (3) none. (4) none.
+  - STORE: `creditsSlice.js` purchaseModalOpen and setPurchaseModalOpen go; `operationRegistry.js` loses its row (the
+    exempt ceiling, a "no more than", left at 70: CHOICES NOT BUILT). App.jsx: the lazy import, the two reads, the mount.
+  - UNCHANGED: PricingPage.jsx, AccountPage's packs, the purchase gate, startCheckout, RedeemCodeField, ReferralIntentField.
+- BUILT, by sha: `a4192a08` (e) THE REMOVAL, HELD for a second reader (one commit; the table above). `c4687b27` the
+  openers' re-aims. `8404ad17`, `97a31b8b`, `a3ebcfed`, `c0a58709` signed by the seat (below). `8d5bcec4` the added case
+  `tests/components/purchasePartGone.test.js` (2): red 2 of 2 on the base, green, red under a plant (a reader of the
+  setter in PricingMomentCard), the plant out. `f61202e6` (f1), new case in chairPlateInPlace red on the base (the mark
+  went to A), green after. `72962b14` (f2), green on the tip, red on a mutant drawing Dismiss on a success, the mutant out.
+  `a6057648` (f3): CONFIRMED dark on dark (the Dismiss kept the ghost tone #6b5340 on the hero); cured by SiteNotices'
+  NoticeIconButton (inverse on a light head, as CampaignSyncBanner); new checkoutNoticeLightInk (2), red 2 of 2 first.
+- THE TESTS RE-AIMED (file: old; new; the owner's word "Remove this entirely"): creditsRecoveryOpensNoFreeNarrative,
+  deityAssignmentPanel (FREE upgrade), lockedDestination (default CTA), pricingMomentRouting (2 cases),
+  editModeVerbsInTheBox (Full editor): the part opened; the page goes to /pricing. silentRefusalSurfaces (TIER control):
+  the part opened; nothing opens, the alert says the TIER rubric, the page stays.
+- SIGNED BY THE SEAT (rows the removal takes out): `tests/design/boxedPanels.base.json` the PurchaseModal row;
+  `tests/lint/launchPillHostWrap.walker.test.js` OTHER_HOSTS the PurchaseModal row (2); `tests/lint/rawColorLiteral.test.js`
+  BUDGET 848 to 846 (measured by the walk); `scripts/.raw-button-baseline.json` the PurchaseModal row. Regenerated with the
+  removal (not a test): `compendiumData.generated.js` exemptCount 70 to 69 (the registry row).
+- STOP, NOT RE-AIMED (a re-aim to the part's absence would assert nothing of the case's subject), RED ON THE TIP: every
+  case that renders the part itself: purchaseModal (6), purchaseInPlace (4), purchaseReferralRedeem (5),
+  lookSitePurchaseSheet (4), and the cases of launchLock.pricing (its PurchaseModal block), launchControlsHidden.pricing
+  (1), referralFunnelTelemetry (its PurchaseModal cases and source scan), uiA11yWave5 H13; each file fails to import, so
+  its sibling cases (the pricing page's, the Account page's) do not run either. PROPOSED SMALLEST ANSWER, for the chair:
+  in the four mixed files drop the part's import and re-aim each part case to one line (the part's file absent); in the
+  four whole files the same per case. Sent to the chair in one line.
+- RED ON THE BASE `d4af42d9`, THE SAME ON THE TIP (the named run, 303 files naming a changed file, compared by file on
+  the base copy): npcAuthoringScope (16), observedShapeReaders (6), evictedSaveRenewalOrder (5), lookChromeIndexTabs (4),
+  powerTabSwitch, proseNumerics, phoneChromeFloor.census, governmentNameTwinPage127 (3 each), dossierFrameSwitch,
+  dossierBarLive, lifecycleRoundTrip, sovereigntyLightingContract, proseCorpusBytes, crisisTripleSync, deepCraftKillList,
+  dossierPhoneFloorAllViews, vendorPdfLazy (2 each), and 1 each: peopleRollProves, editModeVerbsInTheBox (the host case),
+  deadOperationRatchet, campaignRuntimeCallerCoverage, finalLinesPrintGate, economyReadModelCoverage,
+  powersStrongestFirstReaders, governmentNameClassifiers127, defencePrinted, viewPages, placeInRegionCard,
+  libraryDetailNoApplyRegenerate, layeredConfigurationPanel, launchLock.upsells, exportDraftButton,
+  engineAbsentInstantWorld, boxedPanels (townPages.css). No case under tests/security went red (17 files named).
+- FOR STRIKING: OLD "Buy credits" and every upgrade press opened the purchase part; NEW the press goes to the pricing page.
+  OLD a size refusal or a credit shortage opened the part; NEW nothing opens, the refusal's words stay. OLD after a first
+  canon, a first narration or a canon export the part could open by itself; NEW nothing opens (no class fits: a gap closed
+  by the smallest thing). OLD the checkout line's Dismiss dark on the landing's dark head; NEW in the light ink.
+- CHOICES NOT BUILT: the exempt ceiling in operationRegistry.js left at 70 (a "no more than"; the list is 69). The
+  pricing moment kept before the pricing page on the Faith upsell (its words kept).
+- RESUME PLAN (POP-UPS 10): (1) fetch the lane; its tip carries this file. (2) (e), (f1), (f2), (f3) BUILT. (3) NEXT: the
+  (e) PICTURES at 390 (OLD `d4af42d9`, NEW the tip): the pricing page a press leads to, and the credits-short place
+  ("Insufficient credits", "View plans"); then (g) the gallery's Report form in place, red first, a commit of its own;
+  then (h) the closing count, read only; then STATE and one line to the chair. Pictures: `git archive <sha> | tar -x`,
+  link node_modules, `npx vite --mode e2e --port <n>`, a mock account (`settlement_mock_auth`), 390 by 844, scale 2.
 
 ## POP-UPS 9 (begun 14:05 UTC on 2026-12-21)
 
