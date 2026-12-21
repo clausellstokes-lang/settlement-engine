@@ -2,7 +2,7 @@
 
 Seat: FIX 2, seated by the twenty-fifth chair (SEAT-FIX-2.txt on the record branch). Base: this lane at aa0c7a0bcf (FIX 1's
 close 6f7e030df5 and one STATE commit). Order: the chair's answers (a) to (e) of SEAT-FIX-2 point 3, in that order; where
-FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:02 UTC on 2026-12-21.
+FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:06 UTC on 2026-12-21.
 
 ## RESUME PLAN (FIX 2)
 1. Read SEAT-FIX-2.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip; units in order (a) to (e).
@@ -40,6 +40,15 @@ FIX 1's RESUME PLAN below differs, SEAT-FIX-2 rules. Updated 16:02 UTC on 2026-1
   PROPOSED SMALLEST ANSWER (sent): a ruled short form's one line is measured whatever its length; DM notes and the empty
   Chronicle as SHORT_PANELS on the maker's walk and named fixture facts; the Power caption a src cure for its seat (or
   ruled chrome); then the two baselines re-recorded to this walk and the desk anchor re-aimed to 0, each a commit alone.
+- (c) houseDescReadCensus: base 1 of 2 red (total 21 vs 19); the rows' check green (no unlisted reader). EVERY READER THE
+  ROWS NAME, by the census's own measure: houseDescriptionLine.js:34 institutionDescShown, :38 identityForInstitution;
+  InstitutionsTab.jsx:78 houseDescriptionLine, :313 institutionDescription; institutionProfile.js:280 houseDescriptionLine;
+  InstitutionCard.jsx:58 deriveInstitutionProfile, :133 and :135 .oneLiner; InstitutionLink.jsx:79 deriveInstitutionProfile;
+  TownAddingPage.jsx:298 institutionDescShown (NEW, row listed: owner audience, the maker's page alone); DefenseTab.jsx:370
+  institutionDescShown, :369 and :370 BARE; printRecord.js:56 and :70 institutionDescShown; viewModelBodySlices.js:257 BARE;
+  CatalogTabs.jsx:414, :558 x2 BARE; CatalogPicker.jsx:47 BARE; institutionsView.js:81 institutionDescription (NEW, row
+  listed: the tab's wrapper handed in, the page's audience). 21 reads, 16 rows, none unlisted. THE CHAIR'S NAMED RE-AIM
+  19 -> 21 next, a commit of its own, HELD for a second reader.
 
 ## FIX 1's RESUME PLAN (superseded by FIX 2's above; kept for the record)
 1. Read SEAT-FIX-1.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; fetch this lane and work at its tip.
