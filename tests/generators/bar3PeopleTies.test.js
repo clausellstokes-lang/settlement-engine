@@ -29,28 +29,54 @@ function born(seed) {
 /** [town, the line that must not print, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-10', 'Antonia Nero has asked Macer Varro for a vote against', "Antonia Nero has asked Macer Varro for a favour against his own interests. It is the first payment Antonia Nero has asked for."], // NAMES-1 (CN2): the second mention a pronoun,
-  ['r2r-village-0', 'Mord Bjarnarson and Dag Magnusson sit on opposite sides of most questions and vote together', 'Mord Bjarnarson and Dag Magnusson take opposite sides of most questions and stand together on the few that touch their shared interests.'],
-  ['r2r-hamlet-36', 'Ghalia al-Jabbar voted against Ziyad al-Hassan on a small matter', 'Ghalia al-Jabbar spoke against Ziyad al-Hassan on a small matter last week.'],
+  // RE-PICKED BY THE PREMISE (TIES 1, the owner's order of 2026-12-21: no kind of tie takes more than a quarter of a town's
+  // ties): r2r-village-0 and r2r-hamlet-36 each held one kind twice among fewer than eight ties, so the cap re-picks a tie
+  // there and the witness tie is no longer dealt. r2r-hamlet-161 and r2r-hamlet-183 are the lowest r2r-hamlet of 200 that
+  // print each twin under the cap (was r2r-village-0, Mord Bjarnarson and Dag Magnusson; r2r-hamlet-36, Ghalia al-Jabbar
+  // and Ziyad al-Hassan). The claim is the same: the vote line refused, its twin in the same slot.
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-161)
+  ['r2r-hamlet-87', 'Klara Schulz and Ulrich Wolf sit on opposite sides of most questions and vote together', 'Klara Schulz and Ulrich Wolf take opposite sides of most questions and stand together on the few that touch their shared interests.'],
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-183)
+  ['r2r-hamlet-349', 'Valentinus Maximus voted against Zoilus Silanus on a small matter', 'Valentinus Maximus spoke against Zoilus Silanus on a small matter last week.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
-  ['r2r-hamlet-14', 'Chan Chan took Muluc Balam in as an apprentice and taught them the trade', 'Chan Chan took Muluc Balam under their wing early and taught them the customs, the clients, and the names worth knowing.'],
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-14)
+  ['r2r-hamlet-27', "Ra'id ibn Rashid took Asma al-Malik in as an apprentice and taught them the trade", "Ra'id ibn Rashid took Asma al-Malik under their wing early and taught them the customs, the clients, and the names worth knowing."],
   ['r2r-hamlet-3', 'Guta Müller has fallen on hard times', "Guta Müller has begun to count the debt Sabine Schröder owes among the boat-master's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
-  ['r2r-thorp-0', 'Cuauhtli Ahau has asked Cosij Chan for a second favour before repaying the first.', 'Cuauhtli Ahau has asked Cosij Chan for a second favour before repaying the first, which would put the camp foreman two favours ahead.'], // NAMES-1 (CN2): two men, the role,
-  ['r2r-hamlet-12', 'The friendship is warm and public', 'Tornikes Dalassenos and Glykeria Doukas are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-thorp-0)
+  ['r2r-thorp-160', 'Volso Maximus has asked Fabia Cato for a second favour before repaying the first.', 'Volso Maximus has asked Fabia Cato for a second favour before repaying the first, which would put him two favours ahead.'],
+  // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): hamlet-12's first pair is now dealt Long Acquaintance;
+  // the same claim stands in the same town on its other alliance (was Tornikes Dalassenos and Glykeria Doukas)
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-12)
+  ['r2r-hamlet-20', 'The friendship is warm and public', 'Skadi Ragnarsson and Kjara Eriksson are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-hamlet-42', "Ai Li has asked Rong Liu for a vote against the head shepherd's own interests."], // the voter is seated; NAMES-1 (CN2): the role
-  ['r2r-hamlet-26', 'Anastasia Borisov and Egor Petrov sit on opposite sides of most questions and vote together'], // one power in common
-  ['r2r-hamlet-5', 'Panteleimon Akropolites voted against Dionysios Chomatenos on a small matter last week.'], // one power in common
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now (was r2r-hamlet-42, Ai Li and Rong Liu)
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-85)
+  ['r2r-hamlet-21', "Yordan Morozov has asked Vaclav Sokolov for a vote against Sokolov's own interests."], // the voter is seated
+  // RE-PICKED BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21 under the owner's order of that day: the
+  // tie roll's two forced tests lean, they no longer force): r2r-hamlet-26's tie is rolled another kind. r2r-hamlet-69 is the
+  // lowest r2r-hamlet of 200 that prints the vote line (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov). The claim is
+  // the same: the pair holds one power in common, so the vote line stands.
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints each line now (was r2r-hamlet-69, Sempronia
+  // Caesar and Cassia Severus; r2r-hamlet-5, Panteleimon Akropolites and Dionysios Chomatenos)
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-147)
+  ['r2r-hamlet-158', 'Ulrich Wagner and Bertram Müller sit on opposite sides of most questions and vote together'], // one power in common
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-52)
+  ['r2r-hamlet-174', 'Haruto Zhao voted against Fujio Zhang on a small matter last week.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and
   // shared: `npcData.js :: pairTradeKnown`, `pairSharesTrade`), never the line's words (was r2r-town-14, Hassan al-Basri and Badr ibn Khaldun)
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc): the same tie and the same trade line, written elder first
   // (Hildegard Goldstein, late forties, taught Norbert Meyer, mid-twenties; was "Norbert Meyer took Hildegard Goldstein …")
-  ['r2r-town-34', 'Hildegard Goldstein took Norbert Meyer in as an apprentice and taught them the trade'], // the pair shares a trade
+  // RE-PICKED BY THE PREMISE (TIES 2, the same ruling): r2r-town-34's tie is rolled another kind. r2r-town-2 is the lowest
+  // r2r-town of 200 that prints the trade line, a mentor tie at the same index written elder first (Xenodoche Lekapenos, early
+  // fifties, and Akakisa Argyros, mid-twenties; was r2r-town-34, Hildegard Goldstein and Norbert Meyer)
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-town-2)
+  ['r2r-town-94', 'Pius Cicero took Domitia Severus in as an apprentice and taught them the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */

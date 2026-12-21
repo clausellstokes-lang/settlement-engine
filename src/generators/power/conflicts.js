@@ -170,7 +170,14 @@ export function carryBornQuarrels(born, regen) {
   const cap = 3; // generateConflicts :: randInt(1, 3), the most quarrels one draw deals
   const kept = (Array.isArray(born) ? born : []).slice(0, cap);
   const named = new Set(kept.map(pairKeyOf).filter(Boolean));
-  const drawn = (Array.isArray(regen) ? regen : []).filter((c) => !named.has(pairKeyOf(c))).slice(0, cap - kept.length);
+  // TIES 1 (the owner's order of 2026-12-21, unit (c)): NO CAUSE STANDS TWICE IN A TOWN. A re-rolled quarrel whose cause
+  // a born quarrel (or an earlier re-rolled one) already holds is left out; the born are kept whole, as before.
+  const causes = new Set(kept.map((c) => String(c?.issue ?? '')));
+  const drawn = (Array.isArray(regen) ? regen : []).filter((c) => {
+    if (named.has(pairKeyOf(c)) || causes.has(String(c?.issue ?? ''))) return false;
+    causes.add(String(c?.issue ?? ''));
+    return true;
+  }).slice(0, cap - kept.length);
   return { conflicts: [...kept, ...drawn], drawn };
 }
 
@@ -188,6 +195,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
   const instFlags = getInstFlags(config, institutions),
     stressFlags = getStressFlags(config, institutions),
     conflicts = [],
+    takenCauses = new Set(), // TIES 1 (unit (c)): the causes this town's quarrels hold, by the issue's stable id
     conflictCount = Math.min(randInt(1, 3), rivalPairs.length),
     stressTypes = config.stressTypes || (config.stressType ? [config.stressType] : []),
     // THE ISSUES (COHERENCE-QUARREL): the table lives beside this file, each issue with its cast.
@@ -225,11 +233,23 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
       castOpen = applicableTemplates.filter((template) => castFilled(template, kindsA, kindsB)),
       castFree = applicableTemplates.filter((template) => !template.cast.length),
       offered = castOpen.length ? castOpen : castFree.length ? castFree : applicableTemplates.length ? applicableTemplates : issueTemplates,
-      chosen = drawDeclared(offered, {
-        draw: (pool) => pick(pool), facts, key: `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`,
-        poolId: 'conflicts:ISSUES', surface: 'power', drawKind: 'R', keepRefused: true,
-      }).line || offered[0],
+      issueDraw = { facts, key: `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`, poolId: 'conflicts:ISSUES', surface: 'power', keepRefused: true },
+      picked = drawDeclared(offered, { ...issueDraw, draw: (pool) => pick(pool), drawKind: 'R' }).line || offered[0],
+      // TIES 1 (the owner's order of 2026-12-21, unit (c)): NO CAUSE STANDS TWICE IN A TOWN. The pick above is the draw,
+      // as before. A cause an earlier quarrel of this town holds is resolved again BY THE DRAW'S OWN KEY (the seed and
+      // the pair, hashed with each free cause; the greatest that the town's facts admit): first among the causes the
+      // pair's powers can fill, then among every cause the town admits. No draw is added, so a town whose quarrels
+      // already differ is dealt exactly as before; only where every admitted cause is taken does the pick stand.
+      chosen = !takenCauses.has(picked.id) ? picked
+        : [offered, applicableTemplates].reduce((found, pool) => found || pool
+          .filter((row) => !takenCauses.has(row.id))
+          .map((row) => ({ row, rank: fnv1a32(`${issueDraw.key}::${row.id}`) }))
+          .sort((x, y) => y.rank - x.rank)
+          .map(({ row }) => row)
+          .find((row) => drawDeclared([row], { facts, key: issueDraw.key, poolId: issueDraw.poolId, surface: issueDraw.surface, draw: () => row, drawKind: 'H' }).line === row)
+          || null, /** @type {any} */ (null)) || picked,
       intensity = ties > 1 ? 'high' : 'moderate';
+    takenCauses.add(chosen.id);
     // THE TOUCHED POWERS ARE NAMED (COHERENCE-QUARREL cure 3): an issue that reaches a kind of
     // power that need not be a party (the craft guilds, in a conscription quarrel) says so in one
     // clause, naming the first such power the town has, when it is not a party.

@@ -80,7 +80,10 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved, and the pair's mentor tie draws
   // mentor_legacy #0 lit (was #7's twin, "Bing Shimizu once told a full room that Wei Kimura was the best pupil they had taught.")
-  ['C41801', 'bar0-town-occupied-rand-22', 'Bing Shimizu named Wei Kimura as successor in front of witnesses.', "Bing Shimizu made Wei Kimura's career, and he rarely says so."],
+  // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): the town's ties moved again and the pair draws
+  // mentor_legacy #7, the successor line itself, which prints its twin where the namer heads no power the named sits in
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): no successor twin in -22 now; bar0-town-occupied-rand-5 is the lowest of its family that prints it
+  ['C41801', 'bar0-town-occupied-rand-5', 'Drifa Ormsson named Böðvildr Eriksson as successor in front of witnesses.', 'Drifa Ormsson once told a full room that Böðvildr Eriksson was the best pupil they had taught.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
   ['C37293', 'bar0-town-calm-rand-22', "Bashir al-Jabbar governs on Imad al-Andalusi's credit.", "Bashir al-Jabbar holds office on Imad al-Andalusi's credit."],
   ['C23720', 'bar0-metropolis-calm-rand-21', 'a good ear on the waterfront.', 'a good ear at the berths.'],
@@ -92,7 +95,11 @@ const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} *
 ]);
 /** KEEP: a successor's line that is true (the namer heads a power the named sits in: the place is the head's seat) still prints */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-hamlet-18', 'Rian Fitzgerald named Sadhbh Doherty as successor in front of witnesses.'],
+  // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now; the namer heads the Feudal
+  // Stewardship (rank 1) the named sits in (was r2r-hamlet-18, Rian Fitzgerald and Sadhbh Doherty)
+  // RE-AIMED BY THE GROWN HEADS (TIES 3, change (iii)): the lowest r2r-hamlet of 600 that prints it now; the namer heads the Free
+  // Elder Council (rank 1) the named sits in (was r2r-hamlet-160)
+  ['r2r-hamlet-251', 'Genji Huang named Jin Wu as successor in front of witnesses.'],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the

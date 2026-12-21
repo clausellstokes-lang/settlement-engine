@@ -62,6 +62,8 @@ const THEY_OTHER = [
   { id: 'STRESS_ECONOMIC_EFFECTS.mutual_leverage.desc[1].line', who: 's', why: 'them binds the pair together' },
   { id: 'STRESS_ECONOMIC_EFFECTS.mutual_leverage.desc[1].line', who: 'r', why: 'them binds the pair together' },
   { id: 'STRESS_ECONOMIC_EFFECTS.genuine_respect.desc[3].line', who: 's', why: 'them binds the difficult cases' },
+  { id: 'STRESS_ECONOMIC_EFFECTS.shared_calling.tension[5].line', who: 'r', why: 'them binds the two others' },
+  { id: 'STRESS_ECONOMIC_EFFECTS.shared_allegiance.tension[2].line', who: 'r', why: 'their binds the pair together' },
 ];
 /** @param {string} id @param {string} who */
 const isBound = (id, who) => THEY_BOUND.some((t) => t.id === id && t.who === who);
@@ -275,7 +277,7 @@ describe('every template with a person\'s slot (the ties and the wants)', () => 
     expect(unbound).toEqual([]);
     // every hand-classed row is met by the walk (a table row no template carries is stale)
     expect([...THEY_BOUND, ...THEY_OTHER].map((t) => `${t.id} ${t.who}`).sort()).toEqual([...met].sort());
-    expect(met).toHaveLength(8);
+    expect(met).toHaveLength(10);
   });
 
   it('CLASSED + PRINTED: the wants (goalFamilies.js :: GOAL_FAMILY_LINES, GOAL_RESERVE_LINES)', () => {

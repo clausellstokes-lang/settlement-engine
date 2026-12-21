@@ -558,6 +558,16 @@ export const THEME_OF_REL_ARCHETYPE = Object.freeze({
   old_debt: 'hidden_debt',
   family_complication: 'succession',
   bitter_history: 'old_wound',
+  // TIES 2: the new kinds (data/people/widenedTieLines.js)
+  patron_favour: 'ambition',
+  elder_counsel: 'succession',
+  shared_calling: 'betrayal',
+  shared_allegiance: 'divided_loyalty',
+  precedence_rivals: 'rivalry',
+  long_acquaintance: 'old_wound',
+  conscience_counsel: 'faith_crisis',
+  money_on_account: 'hidden_debt',
+  secret_between: 'blackmail',
 });
 
 /** Built once at module init: folded key → theme. @type {Map<string, string>} */

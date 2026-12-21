@@ -120,13 +120,18 @@ describe('TAIL-TIES-2 batch 1', () => {
   });
 
   it('NOT (T3): no passed threat while one stands; nobody from outside under a siege; KEEP: the calm alliance', () => {
-    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-9', 'r2r-hamlet-36'], (seed) => {
+    // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): r2r-hamlet-9 (a monster presses) holds no
+    // alliance now; r2r-hamlet-10 is the lowest r2r-hamlet with a threat standing and an alliance drawn
+    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-10', 'r2r-hamlet-36'], (seed) => {
       const s = town(seed);
       expect(ties(s).filter((t) => /threat that has since passed|The threat that brought .* is gone/.test(tieText(t))).map(tieText), seed).toEqual([]);
       expect(ties(s).some((t) => t.archetypeKey === 'wary_alliance'), `${seed}: the alliance still stands`).toBe(true);
     });
     expectNoSeedFailures(passed, 'no passed threat is drawn while one stands, and the alliance still stands');
-    expect(ties(town('r2r-thorp-13')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-13').toBe(true);
+    // RE-AIMED BY THE NEW KINDS (TIES 3): r2r-thorp-13's alliance is now dealt Shared Allegiance; r2r-thorp-8 is the lowest
+    // r2r-thorp of 200 that prints the calm alliance's line (no threat stands there)
+    // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): r2r-thorp-106 is now the lowest r2r-thorp of 200 that prints the calm line (was r2r-thorp-8)
+    expect(ties(town('r2r-thorp-106')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-106').toBe(true);
     const outside = collectSeedFailures(['r2s-under_siege-city-0', 'r2s-under_siege-metropolis-0', 'r2s-plague_onset-city-0', 'r2r-thorp-45'], (seed) => {
       expect(hooks(town(seed)).filter((h) => h.includes('someone from outside the settlement') || h.includes('toward a visitor from outside')), seed).toEqual([]);
     });

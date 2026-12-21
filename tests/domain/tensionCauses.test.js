@@ -52,7 +52,7 @@ const POWER_CAUSES = new Set(['outside_debt:merchants_rule']);
 /** THE PIN: per kind, the wordings' count and the first 16 hex of the sha256 of its causes' ids and wordings, its plain
  * and (guild_conflict) its `withoutItsHouse`, the chair's sentence of 15:35. */
 const PINNED = Object.freeze({
-crime_wave: [28, 'de7d5b90d47f4378'],
+crime_wave: [28, '5aeaeec5a4be932a'],
   guild_conflict: [25, '91eb3b6ba43399b8'],
   resource_scarcity: [16, 'ee322988e4898ca0'],
   external_threat: [17, 'fe4c91dd9696867a'],

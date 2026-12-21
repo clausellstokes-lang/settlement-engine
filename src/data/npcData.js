@@ -3,6 +3,7 @@
 
 import { pickVariant } from '../kernel/proseHash.js';
 import { HANDLER_TIE_LINES } from './people/handlerTieLines.js';
+import { WIDENED_TIE_LINES } from './people/widenedTieLines.js'; // TIES 2: the new kinds of tie
 import { reflexiveOf, secondMentions } from './people/personMention.js';
 import { sharesPower } from '../domain/facts/sharedPower.js';
 import { pairSharesPlaceOf } from '../domain/facts/pairPlace.js'; // BAR4-CLOSE-SWEEP (the chair's PD1, PD1b): `shared place`'s one reader, for the successor line's twin
@@ -2299,7 +2300,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
     tension: pairProse('t', [
       { line: (r, s) =>
         `The contract is up for renewal. ${s.name} has been approached by a competitor. ${r.name} doesn't know yet.`, colour: true },
-      { line: (r, s) => `${s.name}'s men have started asking what exactly they are guarding. ${r.name} prefers them incurious.`, colour: true },
+      { line: (r, s) => `${s.name}'s people have started asking what exactly they are guarding. ${r.name} prefers them incurious.`, colour: true },
       { line: (r, s) => `The last shipment was short, and ${r.name} and ${s.name} each privately blame the other. The next one will settle the question.`, colour: true },
       { line: (r, s) =>
         `${r.name} has cut ${s.name}'s fee by a fifth. ${s.name}'s people still guard the wagons, but more slowly.`, colour: true },
@@ -2322,7 +2323,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s, f) =>
         `${r.name} blesses whatever ${s.name}'s ${f.body} enforces, and nobody dares ask which of the two has the final word.`, colour: true },
       { line: (r, s, f) =>
-        `${r.name} preaches the cause and ${s.name} raises the men. The shrine's coffers pay for the ${f.body}'s swords.`, needs: ["institution: temple"] },
+        `${r.name} preaches the cause and ${s.name} raises the fighters. The shrine's coffers pay for the ${f.body}'s swords.`, needs: ["institution: temple"] },
       { line: (r, s, f) =>
         `${s.name}'s ${f.members} take their oaths before ${r.name}'s altar. To ${r.name}'s faithful, ${s.name}'s orders carry the weight of scripture.`, colour: true },
       { line: (r, s) =>
@@ -2339,7 +2340,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s, f) =>
         `${r.name} has declared a holy day on which no ${f.member} may bear arms. ${s.name} has a patrol scheduled for it.`, colour: true },
       { line: (r, s) =>
-        `${s.name}'s men have started praying at a different shrine. ${r.name} counts the empty places at every service.`, needs: ["institution: temple"] },
+        `${s.name}'s people have started praying at a different shrine. ${r.name} counts the empty places at every service.`, needs: ["institution: temple"] },
       { line: (r, s) =>
         `${r.name} wants an armed march against a rival sect. ${s.name} has counted the cost in men and wants to wait a year.`, colour: true },
       (r, s, f) =>
@@ -2373,7 +2374,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `A visiting cleric has asked to audit the shrine's books. ${s.name} has offered to handle it.`, needs: ["institution: temple"] },
       { line: (r, s) => `${r.name} has started keeping a second set of records. Confession, of a kind.`, colour: true },
       { line: (r, s) =>
-        `A member of ${r.name}'s congregation saw ${s.name}'s men carrying crates out of the shrine at night, and has asked ${r.name} about it twice.`, needs: ["institution: temple"] },
+        `A member of ${r.name}'s congregation saw ${s.name}'s people carrying crates out of the shrine at night, and has asked ${r.name} about it twice.`, needs: ["institution: temple"] },
       { line: (r, s) =>
         `${s.name} wants to store weapons beneath ${r.name}'s altar. ${r.name} has refused once and been asked again.`, colour: true },
       { line: (r, s) =>
@@ -2560,9 +2561,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         // BAR4-CLOSE-SWEEP (the chair's PD1, 2026-11-16): ITS TWIN where the pair shares no place (as desc 3, 4, 6 carry theirs), so the
         // pool keeps its eight lines for every pair; the twin names no successor (`successor` is the line's, never the twin's)
         twin: (r, s) => `${r.name} once told a full room that ${s.name} was the best pupil they had taught. ${r.name} has not said it since.` },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} still gives ${s.name} advice now and then, unasked, and ${s.name} still hears out every word of it.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} taught ${s.name} patience, which ${r.name} never managed to learn.`, colour: true },
     ]),
@@ -2578,9 +2579,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} has asked ${s.name} for a loan. It is the first time a debt between teacher and student has run that way.`, colour: true },
       { line: (r, s) => `${s.name} has begun teaching ${r.name}'s methods as ${s.name}'s own.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has stopped answering ${r.name}'s advice, though ${s.name} still follows most of it.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} means to take a pupil this year and has not yet asked ${r.name}'s blessing.`, colour: true },
     ]),
@@ -2607,9 +2608,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} sit on opposite sides of most questions and vote together on the few that touch their shared interests.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', // BAR3-PEOPLE (P5, C27108): a vote is cast only from a seat; its twin where the roster gives none
         twin: (r, s) => `${r.name} and ${s.name} take opposite sides of most questions and stand together on the few that touch their shared interests.` },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} cannot finish what they have started without ${s.name}'s help, and ${s.name} cannot finish theirs without ${r.name}'s. Neither lets the other forget it.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} needs ${s.name}'s goodwill this year, and ${s.name} will need ${r.name}'s the next. Both of them have counted the years.`, colour: true },
       { line: (r, s) =>
@@ -2636,9 +2637,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       // opposite sides of most questions …", true everywhere), and the pair closure has no town facts to write a twin by: measured,
       // it silenced the description in 49 towns of the fresh 300 and moved the tie. The copy's keeper is no office.
       { line: (r, s) => `${s.name} has written down what ${r.name} owes and left a sealed copy with a third party.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} wants the arrangement with ${s.name} written down and witnessed. ${s.name} would rather keep it a matter of word.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name}'s year of need has come early, and ${s.name} has not yet decided how generous to be.`, colour: true },
       { line: (r, s) =>
@@ -2668,9 +2669,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} signed a pact after their last quarrel cost them both. They keep to its terms exactly.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} are allies with separate interests. They meet to coordinate and leave by different doors.`, colour: true },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} and ${s.name} want the same thing for the settlement, for different reasons, and keep their reasons to themselves.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} and ${s.name} are allies on one matter only, agreed in plain terms, and never stretch it to anything else.`, colour: true },
     ]),
@@ -2688,9 +2689,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} both want the same office, and the alliance cannot survive one of them winning it.`, colour: true },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
-    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} for those reasons at last, and ${r.name} has not decided how much to say.`, colour: true },
+    ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to stretch the alliance to a second matter. ${r.name} has not said yes or no.`, colour: true },
     ]),
@@ -2739,7 +2740,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} owes ${s.name} for an old kindness. Neither mentions it, and both know exactly how much is still owed.`, colour: true },
       { line: (r, s) =>
-        `${s.name} paid ${r.name}'s bail eleven years ago and has never mentioned it. ${r.name} mentions it to no one.`, colour: true },
+        `${s.name} once paid a fine that would have ruined ${r.name} and has never mentioned it. ${r.name} mentions it to no one.`, colour: true },
       { line: (r, s) =>
         `${r.name} owes ${s.name} a large sum in coin, borrowed in a bad year and repaid in small amounts ever since.`, colour: true },
       { line: (r, s) =>
@@ -2748,9 +2749,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${s.name} nursed ${r.name} through a winter fever when no one else would come. ${r.name} still owes the debt and still knows it.`, colour: true },
       { line: (r, s) => `${r.name} borrowed ${s.name}'s good name to win a post. ${s.name} has never asked for it back.`, colour: true },
-    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} once spoke up for ${r.name} when it cost ${s.name} something to do it. ${r.name} has never been asked for anything in return.`, colour: true },
+    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} stood surety for ${r.name} once, and ${r.name} has kept every term since so that ${s.name} would never have to pay.`, colour: true },
     ]),
@@ -2768,9 +2769,9 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} has refused ${s.name} a small favour for the first time in years.`, colour: true },
       // BAR3-PEOPLE (P1, C31676 C44190): the creditor may hold the seat (a monarch, a governor): no ruin is claimed
       { line: (r, s) => `${s.name} has begun to count the debt ${r.name} owes among ${s.name}'s assets, and has had it written down before witnesses.`, colour: true },
-    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} has asked ${r.name} to speak up for someone else, as ${s.name} once spoke up for ${r.name}.`, colour: true },
+    ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name}'s surety for ${r.name} still stands, and ${s.name} would like to be released from it.`, colour: true },
     ]),
@@ -2788,8 +2789,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} married into ${s.name}'s family. ${s.name} opposed the match and still calls ${r.name} by surname.`, colour: true },
       { line: (r, s) =>
-        `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. Their grandmother still seats them together.`, colour: true },
-      { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, raised in the same house and left out of the same will.`, colour: true },
+        `${r.name} and ${s.name} are cousins on opposite sides of the settlement's politics. The family still seats them together.`, colour: true },
+      { line: (r, s) => `${s.name} is ${r.name}'s half-sibling, and the two were left out of the same will.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} are in-laws. They are polite at family dinners and avoid each other everywhere else.`, colour: true },
       { line: (r, s) =>
@@ -2821,7 +2822,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `The quarrel between ${r.name} and ${s.name} is old enough that no one else remembers the cause. They remember. They have simply stopped explaining.`, colour: true, trust: 'none' },
       { line: (r, s) => // BAR4-PEOPLE (P1, C18833; the chair's TI1): a silence needs the two to carry no other tie (5 towns of the 720)
-        `${r.name} testified against ${s.name} in a case ten years ago. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
+        `${r.name} once testified against ${s.name} in a case. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
       { line: (r, s) =>
         `${s.name} took the post ${r.name} had been promised. ${r.name} has treated ${s.name} as an enemy from that day.`, colour: true, trust: 'none' },
       { line: (r, s) =>
@@ -2843,6 +2844,15 @@ export const STRESS_ECONOMIC_EFFECTS = {
     ]),
     type: 'enemy',
   },
+  // TIES 2 (the owner's order of 2026-12-21, "Update and expand ties and quarrels"): THE NEW KINDS, joined here so every
+  // reader of the store (the draw's key, the re-render, the walkers) reads them as it reads the standing kinds. Their
+  // lines are data/people/widenedTieLines.js; a rolled kind widens into one by generators/npc/tieWiden.js, never by the roll.
+  ...Object.fromEntries(Object.entries(WIDENED_TIE_LINES).map(([key, row]) => [key, {
+    label: row.label,
+    desc: pairProse('d', row.desc),
+    tension: pairProse('t', row.tension),
+    type: row.type,
+  }])),
 };
 
 // THE HANDLER TIE'S ARCHETYPES (the allegiance train, car 1, ALLEGIANCE-CAR1, 2026-11-08; the design §1.5): an
