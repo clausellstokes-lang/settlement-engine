@@ -106,7 +106,8 @@ beforeAll(async () => {
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
   born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
-  born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // K12-S3 (READER 124d's F2). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
+  born.V575 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-575', customContent: {} }); // K12-S1, re-picked by NAMES WIRE 3 (the case says how)
+  born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-3042', customContent: {} }); // K12-S3 (READER 124d's F2). RE-PICKED BY THE PREMISE 2026-12-21 by NAMES WIRE 3: under the grown pools dp-thorp-5200's pair prints another line; dp-thorp-3042 is the lowest plan-C thorp whose later mention is a second name (was dp-thorp-5200, Megingoz Clemens). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
   // "a hold on <surname> too" (its pair's tie draws another line), nor does any plan-C thorp of 0 to 599 (two print the line, each
   // with a pronoun); dp-metropolis-10 is the lowest plan-C metropolis whose line takes the surname as the later mention (was
@@ -406,9 +407,9 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
   };
   /** @param {any} s @param {string} needle */ const leafWith = (s, needle) => strings(s).filter((t) => t.includes(needle));
 
-  it('READER 124d\'s four renames on V dp-village-98, through the writer: each new name written once', () => {
-    const s = born.V98;
-    expect(leafWith(s, 'how much is owed to Minghao Ma.').length, 'the premise: a keyed goal names Minghao Ma').toBe(1);
+  it('READER 124d\'s four renames on V dp-village-575, through the writer: each new name written once', () => {
+    const s = born.V575;
+    expect(leafWith(s, 'how much is owed to Moge daughter of Yisugei.').length, 'the premise: a keyed goal names Moge daughter of Yisugei').toBe(1);
     // RE-KEYED BY IDENTITY (LINE-REDS, the fifteenth chair's seat, 2026-12-05): THE CAUSE, pdfcure AR-24 (3079fdeecc: a mentor tie is
     // written elder first), bisected 9ef2cdc3a (green) -> 9d8a1b64ac (red). Daiyu Li's two mentor ties in this town now print the elder
     // first, so the line that held her possessive ("Gwon Wei vouched for Daiyu Li when nobody else would. Daiyu Li's first post came
@@ -416,19 +417,22 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
     // same ids): "Minghao Ma spent seven years at Daiyu Li's side. … through Daiyu Li's door." The same town, the same person, the
     // same form (her plain possessive, twice in one sentence), so the arm reads that line; every assertion is unchanged in kind. The
     // tie is also the town's prominent relationship, so the sentence is stored twice (the tie's description, prominentRelationship.full).
-    expect(leafWith(s, 'at Daiyu Li\'s side').length, 'the premise: a sentence holds Daiyu Li\'s possessive (the tie and the prominent tie)').toBe(2);
-    const old = judge(s, 'Minghao Ma', 'Old Minghao Ma', 'Odalric Venn').got;
-    expect(leafWith(old, 'how much is owed to'), 'Old Minghao Ma, once').toEqual(['Make sure no one else learns how much is owed to Old Minghao Ma.']);
-    const second = judge(s, 'Minghao Ma', 'Minghao Ma II', 'Odalric Venn').got;
-    expect(leafWith(second, 'how much is owed to'), 'Minghao Ma II, once').toEqual(['Make sure no one else learns how much is owed to Minghao Ma II.']);
-    // the bracket's arm reads the person whose possessive prints (re-keyed with the line above: before AR-24 it was Minghao Ma's, at
-    // the same tie read the other way round; at the tip Minghao Ma's possessive prints nowhere in this town)
-    const elder = judge(s, 'Daiyu Li', 'Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
+    // RE-AIMED 2026-12-21 by NAMES WIRE 3, RE-PICKED BY THE PREMISE: under the pools the owner ordered grown, dp-village-98's tie draws a line with
+    // no possessive twice in one sentence; dp-village-575 is the lowest plan-V village of 0 to 1127 whose keyed goal names one person and whose mentor tie
+    // of that person holds the other's possessive twice, stored in both homes (was dp-village-98, Minghao Ma and Daiyu Li)
+    expect(leafWith(s, 'at Moge of the Ba\'arin\'s side').length, 'the premise: a sentence holds Moge of the Ba\'arin\'s possessive (the tie and the prominent tie)').toBe(2);
+    const old = judge(s, 'Moge daughter of Yisugei', 'Old Moge daughter of Yisugei', 'Odalric Venn').got;
+    expect(leafWith(old, 'how much is owed to'), 'Old Moge daughter of Yisugei, once').toEqual(['Make sure no one else learns how much is owed to Old Moge daughter of Yisugei.']);
+    const second = judge(s, 'Moge daughter of Yisugei', 'Moge daughter of Yisugei II', 'Odalric Venn').got;
+    expect(leafWith(second, 'how much is owed to'), 'Moge daughter of Yisugei II, once').toEqual(['Make sure no one else learns how much is owed to Moge daughter of Yisugei II.']);
+    // the bracket's arm reads the person whose possessive prints (re-keyed with the line above: before AR-24 it was Moge daughter of Yisugei's, at
+    // the same tie read the other way round; at the tip Moge daughter of Yisugei's possessive prints nowhere in this town)
+    const elder = judge(s, "Moge of the Ba'arin", 'Moge of the Ba\'arin (the elder)', 'Odalric Venn (the elder)').got;
     expect(leafWith(elder, 'the elder) the elder'), 'no possessive rewritten twice').toEqual([]);
-    expect(leafWith(elder, 'Daiyu Li the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
-    const sir = judge(s, 'Daiyu Li', 'Sir Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
-    expect(leafWith(sir, 'spent seven years at'), 'Sir Daiyu Li the elder\'s, once').toEqual(leafWith(s, 'at Daiyu Li\'s side')
-      .map((t) => t.replace('at Daiyu Li\'s side', 'at Sir Daiyu Li the elder\'s side').replace('through Daiyu Li\'s door', 'through Sir Daiyu Li the elder\'s door')));
+    expect(leafWith(elder, 'Moge of the Ba\'arin the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
+    const sir = judge(s, "Moge of the Ba'arin", 'Sir Moge of the Ba\'arin (the elder)', 'Odalric Venn (the elder)').got;
+    expect(leafWith(sir, 'spent seven years at'), 'Sir Moge of the Ba\'arin the elder\'s, once').toEqual(leafWith(s, 'at Moge of the Ba\'arin\'s side')
+      .map((t) => t.replace('at Moge of the Ba\'arin\'s side', 'at Sir Moge of the Ba\'arin the elder\'s side').replace('through Moge of the Ba\'arin\'s door', 'through Sir Moge of the Ba\'arin the elder\'s door')));
   });
   it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
     /** @type {string[]} */ const faults = [];
@@ -524,41 +528,42 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
   // (`data/people/personMention.js :: secondMentions`). Where the generator's own function reproduces the sentence from the
   // full name, the later mention takes the form that function gives the NEW name; anywhere else the sentence is left to the rule.
   /** @param {any} s @param {string} needle */ const lineWith = (s, needle) => strings(s).find((t) => t.includes(needle));
-  it('C dp-thorp-5200: "... Megingoz Clemens\'s seal ...; Clemens needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
-    const s = born.T5200; const line = lineWith(s, '; Clemens needs the fence');
+  it('C dp-thorp-3042: "... Rognvald Fjallgeisson\'s seal ...; Fjallgeisson needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
+    const s = born.T5200; const line = lineWith(s, '; Fjallgeisson needs the fence');
     expect(line, 'the premise: the later mention').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Megingoz Clemens', NEW);
-    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Megingoz Clemens\'s', `${NEW}'s`).replace('; Clemens needs', '; Venn needs'));
-    applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Rognvald Fjallgeisson', NEW);
+    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Rognvald Fjallgeisson\'s', `${NEW}'s`).replace('; Fjallgeisson needs', '; Venn needs'));
+    applyNpcRenameToSettlement(rec, NEW, 'Rognvald Fjallgeisson');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
   });
   it('K12-S10 (READER 124d\'s N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte', () => {
     // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
-    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-5200's own sentence, set in the two homes that hold no id.
-    const s = born.T5200; const line = String(lineWith(s, '; Clemens needs the fence'));
+    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-3042's own sentence, set in the two homes that hold no id.
+    const s = born.T5200; const line = String(lineWith(s, '; Fjallgeisson needs the fence'));
     const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
-    rec0.prominentRelationship = { npc1: 'Megingoz Clemens', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
-    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Megingoz Clemens', NEW);
-    const want = line.replace('Megingoz Clemens\'s', `${NEW}'s`).replace('; Clemens needs', '; Venn needs');
+    rec0.prominentRelationship = { npc1: 'Rognvald Fjallgeisson', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
+    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Rognvald Fjallgeisson', NEW);
+    const want = line.replace('Rognvald Fjallgeisson\'s', `${NEW}'s`).replace('; Fjallgeisson needs', '; Venn needs');
     expect(rec.pressureSentence, 'the pressure sentence').toBe(want);
     expect([rec.prominentRelationship.full, rec.prominentRelationship.phrasing, rec.prominentRelationship.tension], 'the prominent tie').toEqual([want, want, want]);
-    applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
+    applyNpcRenameToSettlement(rec, NEW, 'Rognvald Fjallgeisson');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
   });
-  it('C dp-city-71: "... a hold on Chen too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
-    const s = born.C_C71; const line = lineWith(s, 'a hold on Chen too');
+  it('C dp-city-71: "... a hold on Wang too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
+    // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card (npc_merchant_guilds_15_40), the same line; was the Chen of dp-city-71, Ruihua
+    const s = born.C_C71; const line = lineWith(s, 'a hold on Wang too');
     expect(line, 'the premise').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Ruihua Chen', NEW);
-    expect(strings(rec).filter((t) => /(?<![\p{L}'’-])Chen(?![\p{L}'’-])/u.test(t) && !/Ruihua Chen/.test(t)), 'no later mention of the old name').toEqual([]);
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Lanying Wang', NEW);
+    expect(strings(rec).filter((t) => /(?<![\p{L}'’-])Wang(?![\p{L}'’-])/u.test(t) && !/Lanying Wang/.test(t)), 'no later mention of the old name').toEqual([]);
     expect(lineWith(rec, 'a hold on Venn too'), 'the new surname').toBeTruthy();
-    applyNpcRenameToSettlement(rec, NEW, 'Ruihua Chen');
+    applyNpcRenameToSettlement(rec, NEW, 'Lanying Wang');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte', () => {
     const s = born.T5200; const rec = clone(s);
-    applyNpcRenameToSettlement(rec, 'Megingoz Clemens', 'Bjorn');
-    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Clemens needs the fence')).replace('Megingoz Clemens\'s', 'Bjorn\'s').replace('; Clemens needs', '; Bjorn needs'));
-    applyNpcRenameToSettlement(rec, 'Bjorn', 'Megingoz Clemens');
+    applyNpcRenameToSettlement(rec, 'Rognvald Fjallgeisson', 'Bjorn');
+    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Fjallgeisson needs the fence')).replace('Rognvald Fjallgeisson\'s', 'Bjorn\'s').replace('; Fjallgeisson needs', '; Bjorn needs'));
+    applyNpcRenameToSettlement(rec, 'Bjorn', 'Rognvald Fjallgeisson');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('V dp-city-78: a BRACKETED name\'s later possessive ("as Koh\'s own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator)', () => {
